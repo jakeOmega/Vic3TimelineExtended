@@ -402,7 +402,7 @@ te_late_start_PCN_rongzhen_nie = {
 }
 te_late_start_PCN_long_he = {
 	first_name = te_late_start_long
-	last_name = te_late_start_he
+	last_name = te_late_start_he_pcn
 	historical = yes
 	birth_date = 1896.3.22
 	is_general = yes

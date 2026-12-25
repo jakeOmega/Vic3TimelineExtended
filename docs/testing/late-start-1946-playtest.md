@@ -33,13 +33,19 @@ What the twenty-fifth plays first:
 
 | Seen before | Changed |
 |---|---|
-| West Germany took in Austria on February 1, 1953 and faced Britain in a nuclear crisis that spring. Within the year most of Europe was at war, and by the summer of 1954 Germany was in zones again (24th; Austria went in the 22nd too) | The AI takes in no country of its own nation before 1966, by a union or by war (`te_ai_may_found_unions`) |
+| West Germany took in Austria in February 1953 and at once claimed 17 states of eight neighbors to unite Germany. It stood alone against the Soviet Union, France, Italy, Poland, Belgium, Denmark, Yugoslavia and their subjects from May 1953 to August 1954, and lost Austria and two zones (24th; Austria went in the 22nd too) | Until 1966 the AI takes in no country of its own nation (`te_ai_may_found_unions`) and is no candidate for a major union, since `ai_will_do` alone didn't stop the claim. A German state that takes Austria, a player's too, hears from the four powers (`te_ls_germany.1`, `.2`; `TE_LATE_START ... holds Austria` in the log) |
 | Stalin died of old age on March 4, 1950, a day the engine had drawn when the game was made (23rd, probably the 22nd too). The day is drawn anew each game: April 1966 in the 24th | Nobody dies of old age before they really did (check `late_start_old_age`, September 1946), and Stalin not before his stroke. Expect te_ecw.78 in March 1953 and the check `late_start_stalins_heir` a month or two later |
+| Israel had 3 battalions in its war and lost it: of the 12 barracks it opens with, 3 went with the land given to Transjordan the same day, and the AI closed 6 within two months, since vanilla has it want 2 or 3 in so small a country (24th) | The land goes first, the AI wants 12 for six years (`te_ai_army_floor`, read by the main mod), and the gifts from abroad pay for them. Check `late_start_israel`; the `Palestine month=` lines count the manned battalions |
+| The main mod's review of colonies freed West Germany in June 1949, 24 days after it became a protectorate: no alliance, -62 with America, and none of the events of 1954 (24th) | It is independent from its first day, under the Occupation Statute and guaranteed by America, Britain and France, who may station troops there (`te_ls_statute_begins`). It opens on better terms with all three. Look for `West Germany sovereign` in 1955 |
 | Shared states got their farmland from an effect of ours | The main mod gives it to them (PR 3050): `late_start_split_land` and `arable_shared_region` should both be OK |
+| Britain's treaty with Portugal was gone by the first save, and the Soviet one with Mongolia by 1948 (24th) | Dated 1943 instead of 1373, and binding for twenty years instead of ten. `late_start_treaties` counts all 66 treaties in the first month |
+| Romania, Bulgaria, Hungary and Albania had no claim on Moscow, nor Greece, Norway, Denmark, Italy, Iran or Austria on anybody (24th) | Fourteen guarantees (`data/ties/commitments.csv`). `TE_LATE_START commitments` lines with each census say how many stand, and `tie gone` lines which don't. Watch for a great power in a war over one of them, and America's spare influence: 243 at the end of 1947, and its guarantees cost 50 each, 200 at the start, 100 more with the Truman Doctrine and 50 for West Germany |
+| Iraq joined the Commonwealth in March 1946 and Greece in January 1947 (24th) | Leverage from pacts and guarantees is canceled for the years before NATO (`te_late_start_no_strings`) |
+| No treaty of 1947 to 1954 but NATO existed (24th) | Dunkirk, Rio, Brussels, ANZUS and the Balkan pact (`te_pact46`). `TE_LATE_START ... signed` lines give the dates; `is asked about an attack on` and `joins a friend's war` lines name every use of them. Watch for a power that joins a small war more than once in a game |
+| Moscow was bound to defend Yugoslavia after their break (24th) | It renounces the pact in te_ecw.42, with a truce of six years |
 
 Still open after the twenty-fourth:
 
-- Israel had fewer than 3 battalions a month after its founding (`late_start_israel` BROKEN), 3 in its war, and lost it.
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
   to 0.46 in Finland between 1948 and 1955. Finland's trade centers are 18% staffed and Switzerland's 33%, and fruit, tobacco,
   copper, rubber and coffee cost far too much there.
@@ -65,6 +71,10 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
+| `late_start_treaties` | On about January 15, every treaty of `common/history/treaties/` stands, by country pair and article | The `TE_LATE_START tie gone` lines name them. A guarantee gone at once was refused for the giver's rank or interest in the region, or dropped by its AI: create it again with `te_late_start_give_guarantee` in the first month, or drop its row |
+| `late_start_brussels` | A month after Brussels is signed by all five, Britain and France guarantee Belgium | `te_late_start_give_guarantee` was refused for rank, or the AI already had a pact with Belgium: read `TE_LATE_START commitments` |
+| `late_start_bled` | A month after Bled is signed, Greece or Turkey has a defensive pact with Yugoslavia | `create_treaty` refused a pact with a Communist country, or influence ran out. Fall back on the question of `te_pact46.50` alone |
+| `late_start_friend_joins` | A country that chose war for a friend (`te_pact46.50`) is in it a month later | `join_war` as in Korea and Palestine; BROKEN also comes if the war ended within the month |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
@@ -81,7 +91,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 | `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
-| `late_start_israel` | A month after it is founded Israel has three battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
+| `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
+| `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -120,6 +132,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
+  In the twenty-fourth Switzerland still bought too few: 16 of the 57 its center used, at 1.7 to 1.85 times the base price
+  from 1948 on, so freight took nearly all a level earned and 6 of 15 levels had staff. A French goods transfer of 60 a week
+  (`te_late_start_treaty_swiss_fleet`) makes up the rest since. The census should show Swiss merchant marine below 1.3 times
+  the base price; if it stays above 1.6, the treaty is frozen or gone.
 - **Incomes in the long games.** The mean distance from the real income against the US was .25 in February 1946, .31 in July
   1947, .35 in January 1950 and .42 in February 1952 (the sixteenth game). The world may diverge; the first two years shouldn't.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
@@ -130,6 +146,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
   as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
   worth about 200 since. In the sixteenth none emptied to August 1947, against 6 to 17 a game before, and 4 in six years.
+  In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
+  year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
+  The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began

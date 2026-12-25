@@ -1,0 +1,1466 @@
+{
+ "je_te_ecw_oil_dispute": {
+  "en": "The Oil of Abadan",
+  "zh": "阿巴丹的石油"
+ },
+ "je_te_ecw_oil_dispute_coup_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b new government#! in Tehran.",
+  "zh": "这一$concept_journal_entry$以德黑兰成立#b 新政府#!告终。"
+ },
+ "je_te_ecw_oil_dispute_half_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the profits #b shared#!.",
+  "zh": "这一$concept_journal_entry$以利润#b 平分#!告终。"
+ },
+ "je_te_ecw_oil_dispute_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because Iran and Britain have #b other quarrels#! now.",
+  "zh": "由于伊朗和英国现在有了#b 别的争端#!，这一$concept_journal_entry$结束了。"
+ },
+ "je_te_ecw_oil_dispute_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the oil in #b Iran's hands#!.",
+  "zh": "这一$concept_journal_entry$以石油归于#b 伊朗之手#!告终。"
+ },
+ "je_te_ecw_oil_dispute_reason": {
+  "en": "Iran has taken over the oilfields that a British company used to run, and Britain is keeping every tanker away from them.\\n\\nAfter six months either country can end the quarrel. Iran can settle for half of the profits, and Britain can take money for the refinery and give it up.",
+  "zh": "伊朗接管了原由一家英国公司经营的油田，英国则不让任何油轮靠近它们。\\n\\n六个月后，任何一方都可以结束争端。伊朗可以接受分得一半利润，英国可以收下炼油厂的价款并放弃它。"
+ },
+ "je_te_ecw_oil_dispute_status": {
+  "en": "The boycott has lasted for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months. The refinery stands idle.",
+  "zh": "抵制行动已持续[GetGlobalVariable('te_ecw_oil_months').GetValue|0]个月。炼油厂处于闲置状态。"
+ },
+ "je_te_ecw_oil_dispute_status_iran": {
+  "en": "We have sold almost no oil for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months.",
+  "zh": "[GetGlobalVariable('te_ecw_oil_months').GetValue|0]个月以来，我们几乎没有卖出任何石油。"
+ },
+ "te_ecw.64.a": {
+  "en": "Say nothing. Let them find the dust.",
+  "zh": "什么也不说。让他们自己发现尘埃。"
+ },
+ "te_ecw.64.b": {
+  "en": "Tell the whole world, on the radio, tonight.",
+  "zh": "今晚就用无线电告诉全世界。"
+ },
+ "te_ecw.64.c": {
+  "en": "Tell them, and offer to put every bomb under control.",
+  "zh": "告诉他们，并提议把所有炸弹置于管制之下。"
+ },
+ "te_ecw.64.d": {
+  "en": "The bomb works. It was set off on a tower in the steppe at seven in the morning, and nothing is left of the tower. Until now the Americans were the only ones who could do this, and their generals have planned around it. Their aircraft collect dust over the Pacific, so they will find out sooner or later. The committee asks whether we should say anything first.",
+  "zh": "炸弹成功了。它早上七点在草原上的一座铁塔上引爆，那座塔什么也没剩下。在此之前，只有美国人做得到这一点，他们的将军也一直以此为前提制订计划。他们的飞机在太平洋上空收集尘埃，所以迟早会发现。委员会问：我们是否应该抢先说点什么。"
+ },
+ "te_ecw.64.f": {
+  "en": "Inventory of the test field, second page.\\nBrick house, three floors: not found.\\nRailway bridge: one span found, on its side.\\nTanks, ten: found. Two upside down.\\nDogs in cages, listed separately.\\nHangar with two aircraft: not found.\\nCamel, belonging to nobody: seen on the ridge at noon, alive. Not in the plan. The driver says that it was not there yesterday.\\nSoil at the center: turned to glass, pale green, thin. The comrades have been told not to put it in their pockets. Several already have.",
+  "zh": "试验场清单，第二页。\\n三层砖房：未找到。\\n铁路桥：找到一跨，侧翻着。\\n坦克，十辆：已找到。两辆底朝天。\\n笼中的狗，另行登记。\\n停有两架飞机的机库：未找到。\\n骆驼，无主：中午见于山脊上，活着。不在计划之内。司机说它昨天还不在那儿。\\n爆心的泥土：化为玻璃，淡绿色，很薄。已告知同志们不要装进口袋。有几位已经装了。"
+ },
+ "te_ecw.64.t": {
+  "en": "First Lightning",
+  "zh": "第一道闪电"
+ },
+ "te_ecw.65.a": {
+  "en": "Build the bigger bomb, before they do.",
+  "zh": "抢在他们前头，造出更大的炸弹。"
+ },
+ "te_ecw.65.b": {
+  "en": "Pay for an army that can do without it.",
+  "zh": "出钱建一支没有它也能打仗的军队。"
+ },
+ "te_ecw.65.c": {
+  "en": "Offer to put both arsenals under inspection.",
+  "zh": "提议把双方的核武库都置于核查之下。"
+ },
+ "te_ecw.65.d": {
+  "en": "A weather plane on its way from Japan to Alaska came back with radioactive dust on its filters. There is only one thing that makes that kind of dust. The Soviet Union has the bomb, and has not said a word. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger.",
+  "zh": "一架从日本飞往阿拉斯加的气象飞机返航时，滤网上带回了放射性尘埃。只有一样东西会产生这种尘埃。苏联有了炸弹，却一声没吭。谁也没料到会这么快。我们保卫欧洲的计划，是以只有我国拥有这种武器为前提的。一些物理学家想造一种威力大一千倍的。"
+ },
+ "te_ecw.65.d_offered": {
+  "en": "The Soviet Union has told us that it has the bomb, and in the same note it offers to put every such weapon under a common control. The dust on our filters says that the first part is true. Nobody expected it so soon. Some of our people think that the offer is a trick to stop us while we are ahead. Others say that we made nearly the same one in 1946.",
+  "zh": "苏联告诉我们它已经拥有炸弹，并在同一份照会中提议把所有此类武器置于共同管制之下。滤网上的尘埃表明前半句是真的。谁也没料到会这么快。我们有些人认为，这个提议是趁我们领先时叫我们停手的诡计。另一些人说，我们在1946年提出过几乎一样的方案。"
+ },
+ "te_ecw.65.d_told": {
+  "en": "Radio Moscow has announced that the Soviet Union has the bomb, and our filters say that it is telling the truth. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger, and they say that the Russians will be thinking of it as well.",
+  "zh": "莫斯科广播电台宣布苏联拥有了炸弹，我们的滤网表明它说的是实话。谁也没料到会这么快。我们保卫欧洲的计划，是以只有我国拥有这种武器为前提的。一些物理学家想造一种威力大一千倍的，他们说俄国人肯定也会这么想。"
+ },
+ "te_ecw.65.f": {
+  "en": "\\\"They made us sign the paper one at a time. I said what am I signing, and the admiral said, that you believe it. So I looked at the numbers again. Cerium, barium, all of it about a month old. It was the same as ours, that was the thing, it was so like ours that I thought somebody had mixed up the filters. I asked if they had mixed up the filters. He said that he had asked that too. He was a nice man. He wanted very much for me to say that it could have been a reactor.\\\"",
+  "zh": "“他们让我们一个一个地在那张纸上签字。我问我签的是什么，海军上将说，签的是你相信这件事。于是我又看了一遍那些数字。铈、钡，全都大约一个月大。跟我们自己的一样，问题就在这儿，太像我们的了，我还以为有人把滤网搞混了。我问他们是不是把滤网搞混了。他说他也这么问过。他是个好人。他非常希望我说，那可能是反应堆。”"
+ },
+ "te_ecw.65.t": {
+  "en": "Dust over the Pacific",
+  "zh": "太平洋上空的尘埃"
+ },
+ "te_ecw.66.a": {
+  "en": "No foreigner is going to count our bombs.",
+  "zh": "休想让外国人来数我们的炸弹。"
+ },
+ "te_ecw.66.b": {
+  "en": "Let them count, and we will count theirs.",
+  "zh": "让他们数，我们也数他们的。"
+ },
+ "te_ecw.66.d": {
+  "en": "The Americans propose that inspectors from both sides should count the bombs, seal the plants and publish the figures. They offered something like it in 1946, when they had bombs and we had none, and we said no. Now we both have them. The foreign ministry thinks that it might be meant. The police ministry points out that inspectors would have to see the plants, and that the plants are in cities which are not on any map.",
+  "zh": "美国人提议由双方的核查员清点炸弹、封存工厂并公布数字。1946年他们有炸弹而我们没有的时候，提过类似的建议，我们拒绝了。现在双方都有了。外交部认为这次可能是认真的。警察部则指出，核查员得看到工厂才行，而这些工厂所在的城市在任何地图上都找不到。"
+ },
+ "te_ecw.66.f": {
+  "en": "\\\"Suppose that they come,\\\" said the general. \\\"Where do they get off the train?\\\"\\nThe minister said that he did not follow.\\n\\\"There's no station. There's a siding with a number on it. If I put up a sign I have to put a name on the sign, and the town hasn't got one. It's a post box. Forty thousand people live in a post box.\\\"\\n\\\"Give it a name, then.\\\"\\nThe general wrote this down. He asked who should be consulted about the name, and the minister said that he supposed the people who lived there, and the general wrote that down as well, more slowly.",
+  "zh": "“假定他们来了，”将军说，“他们在哪儿下火车？”\\n部长说他没听明白。\\n“没有车站。只有一条编了号的侧线。我要是立一块牌子，就得在牌子上写个名字，可这座城没有名字。它只是个邮政信箱。四万人住在一个邮政信箱里。”\\n“那就给它起个名字。”\\n将军记了下来。他问起名字该征求谁的意见，部长说大概是住在那儿的人吧，将军把这句也记了下来，写得更慢了。"
+ },
+ "te_ecw.66.t": {
+  "en": "The American Plan",
+  "zh": "美国方案"
+ },
+ "te_ecw.67.a": {
+  "en": "Announce it. Coal and steel, for all who will come.",
+  "zh": "公布它。煤和钢，欢迎所有愿意来的国家。"
+ },
+ "te_ecw.67.b": {
+  "en": "Modernize our own mills, and owe nobody anything.",
+  "zh": "把自己的钢厂现代化，谁也不欠。"
+ },
+ "te_ecw.67.c": {
+  "en": "Keep a hand on the Ruhr, whatever Washington says.",
+  "zh": "不管华盛顿怎么说，鲁尔还得捏在手里。"
+ },
+ "te_ecw.67.d": {
+  "en": "The head of our planning office has brought the foreign minister nine pages. They propose to put the whole of French and German coal and steel under one authority, which other countries may join, and which neither government could overrule. A war between the two would then be hard to arrange. The Germans are making steel again and will soon make more than we do. We have held them down through the Ruhr authority until now, and the Americans are losing patience with it.",
+  "zh": "我国计划署署长给外交部长送来九页纸。他们提议把法德两国的全部煤炭和钢铁置于一个机构管辖之下，其他国家可以加入，而两国政府都无权推翻它。这样一来，两国之间就很难打得起仗了。德国人又在炼钢了，产量很快就会超过我们。迄今为止，我们靠鲁尔管制机构压着他们，而美国人对此越来越不耐烦。"
+ },
+ "te_ecw.67.f": {
+  "en": "The minister took the paper with him on the Friday train to Metz, because he had promised to read it. He had a house there with a garden and not much of a telephone. On Monday his chief of staff was waiting on the platform at the Gare de l'Est. The minister got down with his hat and his bag and said that he had read it. \\\"Well?\\\" said the chief of staff. \\\"I'll use it,\\\" said the minister. They had to walk the length of the platform behind a woman with a birdcage, and neither of them said anything else.",
+  "zh": "部长星期五乘火车去梅斯时把文件带上了，因为他答应过要读。他在那儿有一所带花园的房子，电话不大灵通。星期一，他的办公室主任在巴黎东站的站台上等他。部长提着帽子和皮包下了车，说他读过了。“怎么样？”主任问。“我用它了。”部长说。他们跟在一个提鸟笼的女人后面走完了整条站台，两人再没说别的话。"
+ },
+ "te_ecw.67.t": {
+  "en": "An Authority for Coal and Steel",
+  "zh": "煤钢管理机构"
+ },
+ "te_ecw.68.a": {
+  "en": "Say yes, today, before they think again.",
+  "zh": "今天就答应，趁他们还没变卦。"
+ },
+ "te_ecw.68.b": {
+  "en": "Say yes, but the controls on the Ruhr must go.",
+  "zh": "答应，但鲁尔的管制必须取消。"
+ },
+ "te_ecw.68.c": {
+  "en": "Not now. We won't be tied to one side.",
+  "zh": "现在不行。我们不能绑在某一边。"
+ },
+ "te_ecw.68.d": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that we would be tying ourselves to the west and making the split with the other Germany permanent.",
+  "zh": "法国人想把他们的煤钢和我们的合在一起，由一个对双方都有管辖权的机构掌管。他们给出的是平等条件，战后还没人这么做过。对鲁尔的管制迟早得取消，因为二者很难并存。反对党说，这样我们就会把自己绑在西方，使与另一个德国的分裂永久化。"
+ },
+ "te_ecw.68.d_whole": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that a country which has only just been put back together should not tie itself to one side of Europe.",
+  "zh": "法国人想把他们的煤钢和我们的合在一起，由一个对双方都有管辖权的机构掌管。他们给出的是平等条件，战后还没人这么做过。对鲁尔的管制迟早得取消，因为二者很难并存。反对党说，一个刚刚重新拼合起来的国家，不应把自己绑在欧洲的某一边。"
+ },
+ "te_ecw.68.f": {
+  "en": "The messenger was a judge from Lorraine who had been a prisoner here, and he had two letters in his pocket, one official and one written by hand. The chancellor was in a cabinet meeting and they sent the letters in to him. After a while he came out in person. He had read the second one first. He asked the judge whether he had had anything to eat. There was some soup. Then he went back in, and they could hear him through the door, telling the cabinet that he had been waiting twenty-five years for this.",
+  "zh": "信使是一位洛林的法官，曾在我国当过战俘，口袋里揣着两封信，一封公函，一封手书。总理正在开内阁会议，他们把信递了进去。过了一会儿，他亲自出来了。他先读的是第二封。他问法官吃过东西没有。有一点汤。然后他回到会议室，他们隔着门听见他对内阁说，这件事他已经等了二十五年。"
+ },
+ "te_ecw.68.t": {
+  "en": "A Letter from Paris",
+  "zh": "巴黎来信"
+ },
+ "te_ecw.69.a": {
+  "en": "Count us in, and open the border.",
+  "zh": "算我们一个，开放边界。"
+ },
+ "te_ecw.69.b": {
+  "en": "Wish them well, and keep our own mills.",
+  "zh": "祝他们顺利，我们守着自己的钢厂。"
+ },
+ "te_ecw.69.d": {
+  "en": "France and Germany mean to pool their coal and steel, and they have asked who else would like to come. The authority would set quotas and prices, close bad mines and pay the miners to move. No government could overrule it by itself. Our steelmakers are afraid of the Ruhr. Our farmers and shippers would like anything that opens a border. If we stay out, we will be selling to the pool from the wrong side of its fence.",
+  "zh": "法国和德国打算把煤钢合营，并问还有谁愿意加入。该机构将制定配额和价格，关闭劣质矿井，出钱让矿工搬迁。任何一国政府都无法单独推翻它。我国钢铁商害怕鲁尔。我国农民和航运商则欢迎任何能打开边界的东西。如果我们置身事外，就只能隔着围墙向这个联营体卖东西。"
+ },
+ "te_ecw.69.f": {
+  "en": "\\\"So a man in some office will tell us to shut the pit.\\\"\\n\\\"He may.\\\"\\n\\\"And he'll be a German.\\\"\\n\\\"He might be a Belgian.\\\"\\nThe delegate thought about this.\\n\\\"And who pays the lads?\\\"\\n\\\"The office does, for two years. It is in the draft.\\\"\\n\\\"Which page?\\\"\\nThe secretary found the page. The delegate read it with his finger under the line, twice, and then asked if he could keep it to show them, and the secretary said that it was the only copy but that he would have it typed.",
+  "zh": "“这么说，办公室里的哪个人会叫我们关掉矿井。”\\n“也许会。”\\n“而且他是个德国人。”\\n“也可能是个比利时人。”\\n代表琢磨了一会儿。\\n“那弟兄们的工钱谁付？”\\n“由那个机构付，付两年。草案里写着。”\\n“在哪一页？”\\n秘书找到那一页。代表用手指点着字行读了两遍，然后问能不能留着拿给他们看，秘书说只有这一份，不过他可以叫人打一份出来。"
+ },
+ "te_ecw.69.t": {
+  "en": "Room for More",
+  "zh": "还有空位"
+ },
+ "te_ecw.70.a": {
+  "en": "The Durham miners won't wear it.",
+  "zh": "达勒姆的矿工不会买账。"
+ },
+ "te_ecw.70.b": {
+  "en": "Say yes in principle. We can argue from inside.",
+  "zh": "原则上答应。进去以后再争。"
+ },
+ "te_ecw.70.c": {
+  "en": "Send someone to sit in the corridor and take notes.",
+  "zh": "派个人坐在走廊里做记录。"
+ },
+ "te_ecw.70.d": {
+  "en": "The French told the Americans about their plan for coal and steel, and then the Germans, and then us. They want an answer in principle before they will discuss the details. The miners are against it, and our mills make nearly half the steel in western Europe. The Commonwealth takes most of our trade. The mandarins say that it won't come to anything, and that if it does, we can always join it later.",
+  "zh": "法国人把煤钢计划先告诉了美国人，然后是德国人，最后才是我们。他们要求先原则上表态，然后才肯讨论细节。矿工反对，而我国钢厂的产量占西欧钢铁的近一半。我国贸易大部分是同英联邦做的。官僚们说这事成不了，就算成了，我们以后随时可以加入。"
+ },
+ "te_ecw.70.f": {
+  "en": "Lord President's room, half past five, everyone tired. The minister was at the Ivy and had to be called to the telephone in the cloakroom. He listened to the whole thing with a coat against his ear. Then he said that it was no good, that he couldn't do it, the Durham miners wouldn't wear it. There was a pause while somebody at our end tried to put this into the language of a reply to a friendly government. The minister said was that all, because his fish was getting cold.",
+  "zh": "枢密院议长的办公室，五点半，人人都累了。大臣正在常春藤餐厅，只好被叫到衣帽间接电话。他耳朵边贴着一件大衣听完了全部内容。然后他说这可不行，他办不到，达勒姆的矿工不会买账。一阵沉默，我们这边有人在设法把这话改成给友好政府的复文措辞。大臣问还有没有别的事，他的鱼要凉了。"
+ },
+ "te_ecw.70.t": {
+  "en": "The French Plan",
+  "zh": "法国计划"
+ },
+ "te_ecw.71.a": {
+  "en": "Sign. The High Authority can start in Luxembourg.",
+  "zh": "签字。高级机构可以先在卢森堡开张。"
+ },
+ "te_ecw.71.b": {
+  "en": "Sign, and begin work on a constitution for all of us.",
+  "zh": "签字，并着手为我们大家起草宪法。"
+ },
+ "te_ecw.71.c": {
+  "en": "Sign, once every government has a veto.",
+  "zh": "只要各国政府都有否决权，就签字。"
+ },
+ "te_ecw.71.d": {
+  "en": "The treaty is ready. The ministers will sign it in the clock room of the foreign ministry, and it will put the coal and steel of the member countries under a High Authority. Nobody has decided where that is to sit. The lawyers would like each government to be able to block it. The planning office says that then it would be one more committee. There are also people who want a parliament to follow, an army, and in the end a constitution.",
+  "zh": "条约准备好了。部长们将在外交部的时钟厅签字，成员国的煤炭和钢铁将交由一个高级机构管理。这个机构设在哪里，还没人决定。律师们希望每个政府都能否决它的决定。计划署说，那样它就不过是又多了一个委员会。也有人希望接下来还要有议会、军队，最终还要有一部宪法。"
+ },
+ "te_ecw.71.f": {
+  "en": "The printers sent it over at the last minute and only the final page was fit to be seen, so that was the one they signed. French type, on Dutch paper, with German ink. The binding came from Belgium and Luxembourg and the ribbons from Italy. All the other pages were blank. The ministers were told this and seemed to like it. An usher went around afterward with a blotter. He was asked what they had signed and said that he had looked, naturally, and that he couldn't see anything there.",
+  "zh": "印刷厂到最后一刻才把它送来，只有最后一页拿得出手，于是他们签的就是那一页。法国的铅字，荷兰的纸，德国的油墨。装订材料来自比利时和卢森堡，缎带来自意大利。其余各页都是空白的。部长们被告知了这一点，似乎还挺喜欢。事后一名引座员拿着吸墨纸转了一圈。有人问他部长们签的是什么，他说他自然看过了，可什么也没看见。"
+ },
+ "te_ecw.71.t": {
+  "en": "A Treaty Without a Text",
+  "zh": "没有正文的条约"
+ },
+ "te_ecw.72.a": {
+  "en": "Take it. The oil is ours.",
+  "zh": "收回来。石油是我们的。"
+ },
+ "te_ecw.72.b": {
+  "en": "Ask for half, as the Saudis got.",
+  "zh": "要一半，像沙特人拿到的那样。"
+ },
+ "te_ecw.72.c": {
+  "en": "Leave the concession alone. We need the royalty.",
+  "zh": "别动租让权。我们需要矿区使用费。"
+ },
+ "te_ecw.72.d": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
+  "zh": "一家英国公司开采我们的石油，在阿巴丹提炼。去年它向伦敦缴纳的税款，比为这些石油付给我们的钱还多。美国人已经同意在沙特阿拉伯与当地对半分利。公司的人住在围墙后面，有自己的电影院和公共汽车。议会里，一位老议员领导的委员会已投票决定把它整个收归国有。外面的群众要求也一样。"
+ },
+ "te_ecw.72.f": {
+  "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
+  "zh": "“在卡加扎巴德，房子是用敲扁的油桶盖的。夏天墙壁烫得碰不得。我们只有一个水龙头。运河对岸有草坪，水从管子里喷到草上，一圈一圈地转。我和弟弟常去看。一个穿白短裤的男人走过来，我以为他要吼人。他问我们是不是迷路了。他挺和气。那些人里头，我想起他的时候最多。”"
+ },
+ "te_ecw.72.t": {
+  "en": "The Refinery at Abadan",
+  "zh": "阿巴丹的炼油厂"
+ },
+ "te_ecw.73.a": {
+  "en": "Nobody is to buy a barrel of it.",
+  "zh": "谁也不许买它的一桶油。"
+ },
+ "te_ecw.73.b": {
+  "en": "Take the money, and let them have the place.",
+  "zh": "拿钱走人，地方归他们。"
+ },
+ "te_ecw.73.c": {
+  "en": "Offer them half. We should have done it last year.",
+  "zh": "给他们一半。去年就该这么办。"
+ },
+ "te_ecw.73.d": {
+  "en": "Iran's parliament has taken over the refinery at Abadan and all the oilfields. It is our largest single investment abroad, and the navy sails on what comes out of it. The company says that nobody will buy a barrel of stolen oil if we tell them not to. The Iranians have no tankers and few engineers. The admirals would like to send a cruiser and leave it in the river where it can be seen. The Americans are asking us to be sensible.",
+  "zh": "伊朗议会接管了阿巴丹炼油厂和所有油田。这是我国最大的一笔海外投资，海军的舰艇靠它产的油航行。公司说，只要我们发话，就没人会买一桶赃油。伊朗人没有油轮，工程师也寥寥无几。海军将领们想派一艘巡洋舰停在河里，让人看得见。美国人要求我们理智一些。"
+ },
+ "te_ecw.73.f": {
+  "en": "They left on the cruiser, on a Wednesday, by launch from the jetty in front of the Gymkhana Club. Everyone had brought tennis rackets. The padre locked the church and had the register under his arm. A man had shot his dogs that morning and did not want to talk. The band on board played the Iranian anthem, which was correct, and then \\\"Colonel Bogey\\\", and people on the launches sang the version that isn't printed. The clerks who weren't coming stood on the bank. One of them waved the keys to the filing room.",
+  "zh": "他们是星期三乘巡洋舰走的，从金卡纳俱乐部门前的码头坐汽艇上船。人人都带着网球拍。牧师锁了教堂，胳膊下夹着登记册。有个人那天早上开枪打死了自己的狗，不愿说话。舰上的乐队奏了伊朗国歌，这合乎礼数，接着奏《布基上校进行曲》，汽艇上的人唱起了没有印出来的那个版本。不走的文员站在岸上。其中一个挥着档案室的钥匙。"
+ },
+ "te_ecw.73.t": {
+  "en": "The Flag over Abadan",
+  "zh": "阿巴丹上空的旗帜"
+ },
+ "te_ecw.74.a": {
+  "en": "We will live without oil, then.",
+  "zh": "那我们就过没有石油收入的日子。"
+ },
+ "te_ecw.74.b": {
+  "en": "Half the profits, and let the tankers come back.",
+  "zh": "利润对半，让油轮回来。"
+ },
+ "te_ecw.74.c": {
+  "en": "Give the prime minister the powers he asks for.",
+  "zh": "把首相要的权力给他。"
+ },
+ "te_ecw.74.d": {
+  "en": "The refinery at Abadan has stood idle since the British left. They have told every shipping line in the world that our oil is stolen, and only a few small captains have come to see. The men at Abadan are still paid, for sweeping. The treasury sells bonds to schoolchildren. We could offer to split the profits and have the British back as partners, or carry on selling carpets and dried fruit. The prime minister says that he could manage it with wider powers.",
+  "zh": "自英国人离开后，阿巴丹炼油厂一直闲置。他们告诉世界上每一家航运公司，我们的石油是赃物，只有几个小船长前来看过。阿巴丹的工人照领工资，活计是扫地。国库向学童兜售公债。我们可以提出平分利润，让英国人回来当合伙人，也可以继续靠卖地毯和干果过活。首相说，如果给他更大的权力，他就应付得了。"
+ },
+ "te_ecw.74.d_offer": {
+  "en": "The British have offered to share the profits of our oil in equal parts, as the Americans do in Saudi Arabia. The company would run the wells and the refinery as before. A year ago this would have been a triumph. Now parliament has voted to take everything, the flag is up over the gate, and the men who led the crowds are in the government. If we refuse, the British say that no tanker will call at Abadan.",
+  "zh": "英国人提出与我们平分石油利润，就像美国人在沙特阿拉伯那样。油井和炼油厂仍由公司照旧经营。一年前，这会是一场胜利。如今议会已投票决定全部收归国有，国旗已在大门上升起，带领群众的人进了政府。英国人说，如果我们拒绝，就不会有一艘油轮停靠阿巴丹。"
+ },
+ "te_ecw.74.f": {
+  "en": "The prime minister received the ambassador in bed, in gray pajamas, with a wool jacket over them. There were telephones on the blanket. He wept a little when he spoke about the villages, and laughed a good deal in between, and once he got up and walked quite briskly to the window to shut it. The ambassador had brought a proposal of four pages. The prime minister gave it back at the end. He said that it was very well typed. He asked whether the ambassador's wife was sleeping any better, and recommended lettuce.",
+  "zh": "首相在床上接见了大使，身穿灰色睡衣，外面套着羊毛外套。毯子上摆着几部电话。谈到乡村时他落了几滴泪，间或又开怀大笑，有一次还下床相当利索地走到窗边把窗关上。大使带来一份四页的建议书。临别时首相把它还给了他。他说打字打得很好。他问大使夫人睡眠是否好些了，并推荐她吃生菜。"
+ },
+ "te_ecw.74.f_abadan": {
+  "en": "The brass was still polished on Mondays, because nobody had said to stop. Eleven men did the control room. They cleaned the dials, all of which stood at nothing, and wrote nothing in the book under each hour, and signed it. In the canteen there was a map with pins for the tankers. Somebody's boy had moved them all into the harbor, so that it looked like the busiest day that there had ever been. The foreman saw it, and he put one of them back out by Karachi, to be going on with, and left the rest.",
+  "zh": "铜件仍在每周一擦亮，因为没人叫停。控制室有十一个人值班。他们擦拭仪表，所有指针都停在零上，在值班簿每个钟点下面什么也不写，然后签名。食堂里有一张插着油轮小旗的地图。不知谁家的孩子把它们全挪进了港里，看上去像是有史以来最忙的一天。工头看见了，把其中一艘放回卡拉奇外海，算是还有点事干，其余的就由它去了。"
+ },
+ "te_ecw.74.t": {
+  "en": "Abadan Stands Idle",
+  "zh": "闲置的阿巴丹"
+ },
+ "te_ecw.74.t_offer": {
+  "en": "An Offer from London",
+  "zh": "伦敦的提议"
+ },
+ "te_ecw.75.a": {
+  "en": "Go ahead. A suitcase of money will do most of it.",
+  "zh": "干吧。一箱子钱能办成大半。"
+ },
+ "te_ecw.75.b": {
+  "en": "Bring both sides to a table instead.",
+  "zh": "还是把双方请到谈判桌前。"
+ },
+ "te_ecw.75.c": {
+  "en": "It is their oil and their prime minister.",
+  "zh": "那是他们的石油、他们的首相。"
+ },
+ "te_ecw.75.d": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "zh": "伊朗的石油封在地下已两年多，而它的首相不肯和解。英国人说他正在为共产党人打开大门，而共产党是该国组织最严密的政党。他们有个除掉他的计划。国王下诏将他解职，一位将军接手，再花钱雇人群上街欢呼。他们自己办不了，因为他关闭了他们的大使馆。他们希望由我们来办。"
+ },
+ "te_ecw.75.f": {
+  "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
+  "zh": "“这么说，我们就这样除掉那个疯子。”国务卿说着拿起了文件。一共二十二页。他绕着桌子问了一圈。他挨个问我们，我们挨个说行，或者说了些可以记成“行”的话。大使说我们别无选择。此后我常想起他的声音。我是专程飞去开这个会的，一夜没睡，我记得桌上有一碟薄荷糖，有人正在极慢地剥糖纸，生怕弄出声响。"
+ },
+ "te_ecw.75.t": {
+  "en": "A Plan for Tehran",
+  "zh": "针对德黑兰的计划"
+ },
+ "te_ecw.76.a": {
+  "en": "The shah governs now. Put the old man on trial.",
+  "zh": "现在由国王执政。审判那个老头。"
+ },
+ "te_ecw.76.b": {
+  "en": "Send the old man home to his village, and call parliament.",
+  "zh": "送老人回村里去，召集议会。"
+ },
+ "te_ecw.76.d": {
+  "en": "The prime minister has fallen. The first try failed, and the shah flew to Rome with two suitcases. Three days later crowds came up from the bazaar with clubs and portraits, and tanks followed them to the prime minister's house. He got away over the garden wall and then gave himself up. The shah is coming home. British and American companies are ready to run the oilfields together and to pay us half. The old man is waiting in a cell.",
+  "zh": "首相倒台了。第一次行动失败，国王带着两只手提箱飞往罗马。三天后，人群手持棍棒和画像从巴扎涌出，坦克跟着他们开到首相官邸。他翻过花园围墙逃走，随后投案。国王就要回国了。英美公司准备联合经营油田，并付给我们一半。那位老人正在牢房里等候发落。"
+ },
+ "te_ecw.76.f": {
+  "en": "Paid out on Wednesday, from the green trunk.\\nTo the wrestlers of the south, by way of their trainer.\\nTo the butchers.\\nHire of trucks, eleven.\\nHire of a tank: not needed, the lieutenant came by himself.\\nPortraits of the shah, framed, forty. Unframed, several hundred, some of them of his father.\\nCab fares.\\nTo a man with a drum.\\nRemaining in the trunk, about nine-tenths. It was counted twice because nobody could believe it. The colonel has asked to whom he should give it back.",
+  "zh": "星期三支付，取自绿色大箱。\\n付南城的摔跤手，经由其教头。\\n付屠户。\\n租卡车，十一辆。\\n租坦克：不需要，中尉自己来了。\\n国王肖像，带框的，四十幅。不带框的数百幅，其中一些是他父亲的。\\n出租车费。\\n付一个敲鼓的。\\n箱中余额，约十分之九。因为没人敢相信，数了两遍。上校问该把钱交还给谁。"
+ },
+ "te_ecw.76.t": {
+  "en": "The Second Attempt",
+  "zh": "第二次尝试"
+ },
+ "te_ecw.77.a": {
+  "en": "Keep the shah, and keep him out of politics.",
+  "zh": "留下国王，但不许他插手政治。"
+ },
+ "te_ecw.77.b": {
+  "en": "The shah has left. So has the monarchy.",
+  "zh": "国王走了。君主制也一起走。"
+ },
+ "te_ecw.77.c": {
+  "en": "Settle the oil quickly, before they try again.",
+  "zh": "趁他们还没再动手，赶快了结石油问题。"
+ },
+ "te_ecw.77.d": {
+  "en": "A colonel of the guard came to the prime minister's house at midnight with a decree from the shah dismissing him. The prime minister had been warned. He had the colonel arrested on the doorstep, and in the morning he told the country about it on the radio. The shah has flown to Baghdad. Papers found on the plotters lead to the American embassy. Statues of the shah's father are being pulled down in the squares, and the cabinet is asking whether to go further.",
+  "zh": "近卫军的一名上校午夜带着国王的解职诏书来到首相官邸。首相事先得到了警告。他在门口就把上校逮捕了，早上通过无线电把此事告诉了全国。国王飞往巴格达。从密谋者身上搜出的文件牵出了美国大使馆。广场上国王父亲的雕像正被一座座拉倒，内阁在问是否要更进一步。"
+ },
+ "te_ecw.77.f": {
+  "en": "\\\"We tied the rope to a truck, and the truck slid. So a man climbed up to see how it was fixed. He was a plumber. He said that it was only four bolts, whoever had put it up had been cheating the municipality. He went home for a wrench. We all waited. People were eating melon. When he came back he undid the four bolts and got down and said now, and it came over all in one piece and lay there with its hand up. The boots stayed behind. They are still there, I think, the boots.\\\"",
+  "zh": "“我们把绳子拴在卡车上，可卡车打滑。于是有个人爬上去看它是怎么固定的。他是个水管工。他说只有四颗螺栓，装它的人一直在坑市政府的钱。他回家取扳手。我们都等着。大家吃着甜瓜。他回来拧下四颗螺栓，爬下来说了声拉，它就整个儿倒了下来，躺在那儿，手还举着。靴子留在了上面。我想现在还在那儿，那双靴子。”"
+ },
+ "te_ecw.77.t": {
+  "en": "A Colonel at Midnight",
+  "zh": "午夜上门的上校"
+ },
+ "te_ecw.78.a": {
+  "en": "He is sleeping. Let nobody disturb him.",
+  "zh": "他在睡觉。谁也不要打扰他。"
+ },
+ "te_ecw.78.b": {
+  "en": "Fetch doctors, from the prison if need be.",
+  "zh": "去请医生，必要时从监狱里提人。"
+ },
+ "te_ecw.78.d": {
+  "en": "The leader has not come out of his rooms all day. The guards were afraid to knock. When one of them went in with the mail at eleven at night he found him on the floor beside the table, awake and unable to speak. The guards rang the ministers, who came, looked, and said that he was sleeping. The best doctors in Moscow are in prison, accused of plotting to murder him. Somebody now has to decide who is sent for, and how fast.",
+  "zh": "领袖一整天没有走出房间。卫兵们不敢敲门。晚上十一点，其中一人送信件进去，发现他倒在桌旁的地板上，醒着，却说不出话。卫兵给部长们打了电话，部长们来了，看了看，说他在睡觉。莫斯科最好的医生都关在监狱里，罪名是密谋害死他。现在总得有人决定去请谁，以及要多快。"
+ },
+ "te_ecw.78.f": {
+  "en": "He was lying by the little dining table on his arm. There was a newspaper, and a bottle of mineral water, and his watch had stopped at half past six. Lozgachev asked him what was the matter and he made a sound. They put him on the sofa. They covered him with a rug and turned down his sleeves, which had been rolled up, because he must have been cold. Then they went out to telephone. The first minister said to ring the second. The second said to tell nobody. It was a warm night for the first of March, and the snow was coming off the roof.",
+  "zh": "他枕着胳膊躺在小餐桌旁。地上有一张报纸、一瓶矿泉水，他的表停在六点半。洛兹加乔夫问他怎么了，他发出一点声音。他们把他抬到沙发上，给他盖上毯子，把卷起的袖子放下来，因为他一定很冷。然后他们出去打电话。第一位部长说打给第二位。第二位说对谁也别讲。那是三月一日一个暖和的夜晚，屋顶上的雪正往下掉。"
+ },
+ "te_ecw.78.t": {
+  "en": "The Dacha at Kuntsevo",
+  "zh": "昆采沃别墅"
+ },
+ "te_ecw.79.a": {
+  "en": "They will rule together, with Malenkov in the chair.",
+  "zh": "他们将集体领导，由马林科夫主持。"
+ },
+ "te_ecw.79.b": {
+  "en": "The party decides. That means Khrushchev.",
+  "zh": "由党决定。那就是赫鲁晓夫。"
+ },
+ "te_ecw.79.c": {
+  "en": "Beria knows everything about everyone.",
+  "zh": "贝利亚掌握着所有人的底细。"
+ },
+ "te_ecw.79.d": {
+  "en": "Stalin is dead. He lies in the Hall of Columns, and so many people have come to see him that hundreds have been crushed in the streets around it. He named nobody to follow him. His ministers shared out his offices within hours, and each is watching the others. One of them runs the government, one the party, and one the police. The camps are full, the villages are poor, and half of Europe is waiting to see who signs the next order.",
+  "zh": "斯大林死了。他的遗体停放在圆柱大厅，前来瞻仰的人太多，周围街道上已有数百人被挤压致死伤。他没有指定继任者。他的部长们几小时内就瓜分了他的职位，人人都盯着别人。一个掌管政府，一个掌管党，一个掌管警察。劳改营人满为患，乡村贫困，半个欧洲都在等着看下一道命令由谁签署。"
+ },
+ "te_ecw.79.f": {
+  "en": "\\\"I went because my friend Zina went. We thought we would just go and see him, like the New Year tree. At Trubnaya the street goes downhill and there were trucks across the bottom of it. I lost a galosh and then I lost Zina. A soldier on one of the trucks was pulling girls up by the collar, he was crying and shouting move the trucks, and somebody shouted back that there were no orders. I got home at night with one shoe. My mother hit me and then she sat down on the floor of the passage and held my foot.\\\"",
+  "zh": "“我去是因为我朋友济娜去。我们以为就是去看看他，像去看新年枞树一样。到了特鲁布纳亚，街道是下坡，坡底横着卡车。我丢了一只套鞋，接着又丢了济娜。一辆卡车上有个士兵揪着领子把姑娘们往上拽，他一边哭一边喊把车挪开，有人喊回去说没有命令。我半夜穿着一只鞋回到家。妈妈打了我，然后她坐在过道的地板上，抱住了我的脚。”"
+ },
+ "te_ecw.79.t": {
+  "en": "The Hall of Columns",
+  "zh": "圆柱大厅"
+ },
+ "te_ecw.80.a": {
+  "en": "Ask for deeds, and promise some in return.",
+  "zh": "要求他们拿出行动，并许诺以行动回报。"
+ },
+ "te_ecw.80.b": {
+  "en": "Say something civil, and wait.",
+  "zh": "说几句客气话，静观其变。"
+ },
+ "te_ecw.80.c": {
+  "en": "Make it harder for them, while they are looking at each other.",
+  "zh": "趁他们互相盯着对方，给他们添点难处。"
+ },
+ "te_ecw.80.d": {
+  "en": "Radio Moscow has played slow music since early morning, and now it has said why. Stalin is dead. We have spent years asking what would happen on this day, and there turns out to be no plan. The new men in the Kremlin have said that there is no quarrel that can't be settled by talking. They may mean it, or they may only need time. The president would like to give a speech, and wants to know what he should ask for in it.",
+  "zh": "莫斯科广播电台从清早起一直播放哀乐，现在它说明了原因。斯大林死了。我们多年来一直在问这一天会发生什么，结果发现根本没有预案。克里姆林宫的新领导人说，没有什么争端是不能通过谈判解决的。他们也许是真心的，也许只是需要时间。总统想发表一篇演说，想知道应该在演说里提什么要求。"
+ },
+ "te_ecw.80.f": {
+  "en": "\\\"What do we have?\\\"\\n\\\"We have a paper, Mr. President, from the last time he was ill.\\\"\\n\\\"And what does it say to do?\\\"\\n\\\"It says that a plan should be prepared.\\\"\\nThe president took off his glasses and rubbed his eyes. He said that for years the experts had been yapping about what would happen when this fellow died, and now he was dead, and he'd sent for the files, and he'd like somebody to look him in the face. Nobody did. Somebody's chair creaked.",
+  "zh": "“我们手头有什么？”\\n“总统先生，我们有一份文件，是他上次生病时写的。”\\n“上面说该怎么办？”\\n“上面说应当拟订一个计划。”\\n总统摘下眼镜，揉了揉眼睛。他说多年来专家们一直在喋喋不休地谈这个家伙死了会怎样，现在他死了，他叫人把档案调来，他倒想看看谁敢正眼看他。没人敢。不知谁的椅子吱呀响了一声。"
+ },
+ "te_ecw.80.t": {
+  "en": "The Morning Bulletin from Moscow",
+  "zh": "莫斯科的晨间公报"
+ },
+ "te_ecw.81.a": {
+  "en": "Send the tanks in.",
+  "zh": "把坦克开进去。"
+ },
+ "te_ecw.81.b": {
+  "en": "Take back the quotas, and bring some butter.",
+  "zh": "收回定额，运些黄油来。"
+ },
+ "te_ecw.81.c": {
+  "en": "This half of Germany costs too much. See what it fetches.",
+  "zh": "这半个德国花销太大。看看能卖什么价。"
+ },
+ "te_ecw.81.d": {
+  "en": "Building workers on the Stalinallee in Berlin put down their tools over a rise in the work quotas. By the next morning there were strikes in hundreds of East German towns, and crowds were shouting for free elections. In some places they have opened the prisons. The East German ministers have taken shelter in our headquarters at Karlshorst. We have twenty divisions in the country. We also have a good many people who told the Germans months ago that the quotas were a mistake.",
+  "zh": "柏林斯大林大街的建筑工人因提高劳动定额而放下了工具。到第二天早上，东德数百个城镇爆发罢工，人群高呼要求自由选举。有些地方监狱被打开了。东德的部长们躲进了我们在卡尔斯霍斯特的总部。我们在该国驻有二十个师。我们这边也有不少人几个月前就告诉过德国人，提高定额是个错误。"
+ },
+ "te_ecw.81.f": {
+  "en": "The bricklayers of Block 40 had written a letter about the quotas, politely, with their names. Two of them were to carry it to the ministry. The others said that they had better all go, so that the two would come back. There were eighty when they started. Somebody had taken down the banner from the site, the one that said that they were raising their quotas in honor of the first of May, and turned it around and painted on the back. At the Alexanderplatz a woman selling newspapers asked them where they were off to, and packed up her stall.",
+  "zh": "40号工地的砌砖工就定额问题写了一封信，措辞客气，署了名。原定由两个人送到部里。其他人说最好大家一起去，好让那两个能回得来。出发时有八十人。有人把工地上那条写着为庆祝五一节而提高定额的横幅取了下来，翻过来在背面刷了字。在亚历山大广场，一个卖报的女人问他们上哪儿去，然后收拾了摊子。"
+ },
+ "te_ecw.81.t": {
+  "en": "The Stalinallee Walks Out",
+  "zh": "斯大林大街的罢工"
+ },
+ "te_ecw.82.a": {
+  "en": "Open the food stores to anyone who comes.",
+  "zh": "向所有前来的人开放食品仓库。"
+ },
+ "te_ecw.82.b": {
+  "en": "Say that we are sorry, and nothing else.",
+  "zh": "表示遗憾，别的什么也不说。"
+ },
+ "te_ecw.82.c": {
+  "en": "Tell them over the radio to keep going.",
+  "zh": "通过无线电叫他们坚持下去。"
+ },
+ "te_ecw.82.d": {
+  "en": "Soviet tanks have put down a rising in East Germany. Boys threw stones at them near the Potsdamer Platz, a few hundred yards from our own sentries, and our sentries watched. Some dozens of people are dead and thousands are under arrest. Our radio station in Berlin had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food in the west of the city.",
+  "zh": "苏联坦克镇压了东德的起义。在离我方哨兵几百码的波茨坦广场附近，男孩们朝坦克扔石头，我方哨兵看着。数十人死亡，数千人被捕。我们在柏林的电台每小时播报一次罢工者的要求。它没有号召起义，但那边的人从中受到了鼓舞。我们在西柏林存有大量食品。"
+ },
+ "te_ecw.82.d_no_berlin": {
+  "en": "Soviet tanks have put down a rising in East Germany. We have had nobody in Berlin since our garrison left, and what we know comes from people who got over the zone border at night. Some dozens are dead and thousands are under arrest. Our radio had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food on our side of the line.",
+  "zh": "苏联坦克镇压了东德的起义。自驻军撤走后，我们在柏林就没有任何人了，我们所知道的消息来自夜里越过占领区边界的人。数十人死亡，数千人被捕。我们的电台每小时播报一次罢工者的要求。它没有号召起义，但那边的人从中受到了鼓舞。我们在分界线这一侧存有大量食品。"
+ },
+ "te_ecw.82.f": {
+  "en": "The storekeeper had been counting the reserve for years and had never been asked for any of it. Canned milk, lard, flour, dried peas, four thousand tons of peas. On the Friday an old man with a rucksack came over from the Soviet side and asked if this was where one bought things. It wasn't, the storekeeper said. The old man had seven ration cards with him, for his whole staircase. He had written down what each of them wanted. The one on the third floor would like to know whether there was any coffee. The storekeeper said that he would ask.",
+  "zh": "仓库保管员清点储备多年，从来没人向他要过一点。炼乳、猪油、面粉、干豌豆，四千吨豌豆。星期五，一个背着帆布包的老人从苏联占领区那边过来，问这是不是买东西的地方。保管员说不是。老人身上带着七张配给证，是整个楼道各户的。他记下了每户要什么。四楼那位想知道有没有咖啡。保管员说他去问问。"
+ },
+ "te_ecw.82.t": {
+  "en": "Tanks in the Leipziger Strasse",
+  "zh": "莱比锡大街上的坦克"
+ },
+ "te_ecw.83.a": {
+  "en": "It is a trick to keep the Germans out of our hands.",
+  "zh": "这是让我们抓不住德国人的诡计。"
+ },
+ "te_ecw.83.b": {
+  "en": "Take it. One Germany, on nobody's side.",
+  "zh": "接受。一个德国，不站任何一边。"
+ },
+ "te_ecw.83.d": {
+  "en": "Moscow has told us that it would give up East Germany. The whole country could have one government and a free vote, if it kept out of every alliance. They seem to think that their half costs more than it brings in. Our military staff say that there is no defending Europe without the Germans. The West German chancellor, who is not neutral about anything, asks us to hear him before we answer.",
+  "zh": "莫斯科告诉我们，它愿意放弃东德。只要不加入任何同盟，整个德国就可以有一个政府和一次自由投票。他们似乎认为他们那一半是赔本买卖。我们的军事参谋说，没有德国人就无法保卫欧洲。西德总理对什么事都不中立，他请求我们在答复之前先听他说说。"
+ },
+ "te_ecw.83.f": {
+  "en": "\\\"Say it is a trap. Then why does it look like that? If I was setting a trap I'd put more cheese in it.\\\"\\n\\\"That's what they would want us to think.\\\"\\n\\\"All right. Say it isn't a trap.\\\"\\nNobody had prepared for that one. The man from the Pentagon turned his folder over and looked at the back. The desk officer for Germany, who had been there since 1945 and had a brother-in-law in Magdeburg, said that he would only like to point out that nobody had asked the Germans. It was entered in the minutes under other business.",
+  "zh": "“就算是个陷阱吧。那它怎么是这副样子？要是我设陷阱，我会多放点奶酪。”\\n“他们就是想让我们这么想。”\\n“好吧。就算不是陷阱。”\\n这一点谁也没有准备。五角大楼来的人把文件夹翻过来看了看封底。德国事务科的主管从1945年起就在任上，还有个内弟在马格德堡，他说他只想指出，还没有人问过德国人。这话记在了会议记录的“其他事项”下。"
+ },
+ "te_ecw.83.t": {
+  "en": "One Germany, for a Price",
+  "zh": "一个德国，要价不菲"
+ },
+ "te_ecw.84.a": {
+  "en": "Make them sovereign, and make them an ally.",
+  "zh": "给他们主权，让他们做盟友。"
+ },
+ "te_ecw.84.b": {
+  "en": "Make them sovereign, and leave the uniforms out of it.",
+  "zh": "给他们主权，军服就免谈了。"
+ },
+ "te_ecw.84.c": {
+  "en": "Leave things as they are.",
+  "zh": "一切照旧。"
+ },
+ "te_ecw.84.d": {
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "zh": "我们向盟国许诺要在易北河保卫欧洲，可我们没有那么多人。德国人有。西德自己治理自己已有几年了。它有警察，没有军队，而且根据1949年的占领法规，它的外交政策需要我方同意。法国人曾提议建一支欧洲联军，后来又改了主意。英国人建议干脆让西德成为主权国家，加入北约，组建自己的十二个师。许多德国人表示反对。"
+ },
+ "te_ecw.84.d_again": {
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "zh": "两年前我们让西德保持原状：有自己的政府，没有军队，头上还压着1949年的占领法规。我们向盟国许诺在易北河保卫欧洲的话还算数，人手还是不够。英国人又拿出了他们的方案：一个拥有主权的西德，加入北约并组建十二个师。许多德国人仍然反对。波恩政府要求书面答复，并且不会再问第二次。"
+ },
+ "te_ecw.84.d_alone": {
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "zh": "西德自己治理自己已有几年了。它有警察，没有军队，而且根据1949年的占领法规，它的外交政策需要我方同意。如今它要求拥有主权。它没有可以加入的西方同盟。国务院愿意照样放手，让它没有武装、不受任何约束。参谋长联席会议想要十二个德国师，为此愿意单独与波恩签订条约。许多德国人根本反对建军。"
+ },
+ "te_ecw.84.e": {
+  "en": "Make them sovereign, and sign a pact with them alone.",
+  "zh": "给他们主权，单独与他们签约。"
+ },
+ "te_ecw.84.f": {
+  "en": "The office in Bonn that was not a ministry of war had been given two floors over a barracks stable and told to be discreet. A tailor had sent a uniform for them to look at. It was double-breasted and slate gray, so that nobody could say that it looked like the last one, and it was generally agreed that it looked like a bus conductor's. The clerk who fitted it best had to put it on and walk up and down. Someone asked him to salute. He started to and stopped, and asked which kind.",
+  "zh": "波恩那个不叫战争部的办公室，分到了一座军营马厩上头的两层房间，并被嘱咐要低调。一位裁缝送来一套军服请他们过目。双排扣，石板灰色，这样谁也不能说它像上一套，大家一致认为它像公共汽车售票员的制服。身材最合适的那个文员只好穿上它来回走动。有人请他敬个礼。他刚抬手又停住了，问敬哪一种。"
+ },
+ "te_ecw.84.f_again": {
+  "en": "The office in Bonn that was not a ministry of war had moved twice and still had the uniform. It hung in a cupboard with the brooms. The clerk who used to put it on for visitors had grown too stout for it, so a younger one was sent for, and stood on a chair while the tailor let down the trousers. The tailor asked if there would be an order this time. He had been keeping four bales of the cloth for them in his back room, and he needed the room.",
+  "zh": "波恩那个不叫战争部的办公室搬了两次家，那套军服还在。它和扫帚一起挂在柜子里。从前穿给来访者看的那个文员发福了，穿不下了，于是叫来一个年轻些的，让他站在椅子上，好让裁缝放长裤脚。裁缝问这回会不会下订单。他在后屋给他们留了四匹料子，现在他要用那间屋子了。"
+ },
+ "te_ecw.84.t": {
+  "en": "Twelve Divisions",
+  "zh": "十二个师"
+ },
+ "te_ecw.85.a": {
+  "en": "Agree. Better beside us than across from us.",
+  "zh": "同意。让他们站在身边总比站在对面好。"
+ },
+ "te_ecw.85.b": {
+  "en": "Agree, if the British stay on the Rhine.",
+  "zh": "同意，条件是英国人留在莱茵河上。"
+ },
+ "te_ecw.85.c": {
+  "en": "Never. Let the assembly throw this one out as well.",
+  "zh": "绝不。让议会把这个方案也扔出去。"
+ },
+ "te_ecw.85.d": {
+  "en": "The Americans want West Germany to have an army and a place in NATO. Three times in seventy years a German army has come over our border, the last time in 1940. The assembly has already sung the Marseillaise over the grave of one plan for German soldiers. This one has limits written into it, with inspectors, and lists what the Germans may not build. The British say that they would keep four divisions on the Rhine if that would help us sleep.",
+  "zh": "美国人希望西德拥有一支军队并在北约占一席之地。七十年间，德国军队三次越过我国边界，最后一次是在1940年。议会已经在一个德国军人方案的墓前唱过《马赛曲》了。这一个写明了限制条款，有核查员，还列出了德国人不得制造的东西。英国人说，如果能让我们睡得安稳些，他们愿意在莱茵河上保留四个师。"
+ },
+ "te_ecw.85.f": {
+  "en": "\\\"I was asked to vote for it by a very intelligent young man from the ministry. He had a diagram. I told him that I was at Verdun with my brother and at Buchenwald without him, and that I would look at the diagram. It was a good one. There were arrows. I asked him which of the arrows was the Germans and he showed me, and it went from left to right, away from us. So I said, well, that's something. I voted against it all the same. My wife says that I should have abstained.\\\"",
+  "zh": "“部里一个非常聪明的年轻人来请我投赞成票。他带了一张图。我告诉他，我和弟弟一起到过凡尔登，又独自到过布痕瓦尔德，我会看看那张图。图画得很好。有箭头。我问他哪个箭头是德国人，他指给我看，它从左指向右，背着我们。于是我说，嗯，这倒是件好事。我还是投了反对票。我老婆说我本该弃权。”"
+ },
+ "te_ecw.85.t": {
+  "en": "Germans in Uniform",
+  "zh": "穿军装的德国人"
+ },
+ "te_ecw.86.a": {
+  "en": "One treaty, one command, one marshal.",
+  "zh": "一个条约，一个司令部，一位元帅。"
+ },
+ "te_ecw.86.b": {
+  "en": "Offer them a neutral Germany, one last time.",
+  "zh": "最后一次向他们提议一个中立的德国。"
+ },
+ "te_ecw.86.c": {
+  "en": "Send an ambassador to Bonn, and see what they want.",
+  "zh": "派一位大使去波恩，看看他们想要什么。"
+ },
+ "te_ecw.86.d": {
+  "en": "West Germany is a sovereign state. In the west they are talking about its new divisions and who will command them. Our own allies are tied to us by twenty separate treaties. The general staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that there is still a way to buy a neutral Germany, if there is anyone left to buy it from.",
+  "zh": "西德已是主权国家。西方正在谈论它的新建各师以及由谁指挥。我们自己的盟国靠二十个单独的条约与我们相连。总参谋部希望用一个条约把它们全部囊括，设一位统帅，由我方人员担任。外交官们认为，还有办法买到一个中立的德国，如果还有谁可以向他买的话。"
+ },
+ "te_ecw.86.d_unarmed": {
+  "en": "West Germany is a sovereign state. It has no army and has joined no alliance, and our general staff doesn't expect that to last. Our own allies are tied to us by twenty separate treaties. The staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that an unarmed Germany in the west might still be joined to the one in the east, if we made the offer.",
+  "zh": "西德已是主权国家。它没有军队，也没有加入任何同盟，而我们的总参谋部认为这种状况不会持久。我们自己的盟国靠二十个单独的条约与我们相连。参谋部希望用一个条约把它们全部囊括，设一位统帅，由我方人员担任。外交官们认为，只要我们提出建议，西边那个没有武装的德国仍有可能同东边的德国合并。"
+ },
+ "te_ecw.86.f": {
+  "en": "It was signed in the palace on the Krakowskie Przedmieście, in the room where the Poles hold their dances. Everyone had a flag and a small bottle of water. The text had come from Moscow in good time, and the Albanians had suggested a comma. The interpreter from Budapest had to translate the word for 'voluntary' four times in one paragraph, and said that by the fourth it had begun to sound like the name of a village. After lunch they were shown the reconstruction of the old town. It was coming along very well.",
+  "zh": "条约是在克拉科夫郊区街的那座宫殿里签署的，就在波兰人举办舞会的大厅里。每人面前都有一面旗子和一小瓶水。文本早早从莫斯科送到，阿尔巴尼亚人建议加一个逗号。布达佩斯来的翻译在一个段落里不得不把“自愿”一词翻译了四遍，他说到第四遍时，这词听起来已经像个村庄的名字了。午饭后，他们参观了老城的重建工程。进展非常顺利。"
+ },
+ "te_ecw.86.t": {
+  "en": "The Treaty in Warsaw",
+  "zh": "华沙的条约"
+ },
+ "te_ecw.87.a": {
+  "en": "Leave, and let them be another Switzerland.",
+  "zh": "撤走，让他们做第二个瑞士。"
+ },
+ "te_ecw.87.b": {
+  "en": "Leave, once they have paid for the oilfields.",
+  "zh": "等他们付清油田的钱就撤走。"
+ },
+ "te_ecw.87.c": {
+  "en": "We don't leave places. Tell them so nicely.",
+  "zh": "我们不撤离任何地方。客气地告诉他们。"
+ },
+ "te_ecw.87.d": {
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "zh": "自1945年以来，我们在奥地利东部一直驻有军队，其余地区则驻着美军、英军和法军。该国有自己的民选政府，希望我们大家都回家去。我们一直在开采它的石油、经营它的工厂。奥地利人说，如果我们撤走，他们会像瑞士人那样保持中立。这样，在德国和意大利的西方军队之间就会隔着两个中立国。我们还从来没有撤离过任何地方。"
+ },
+ "te_ecw.87.d_again": {
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
+  "zh": "奥地利人又来了。两年前我们告诉他们，我军将继续驻留在他们国家的东部。他们的提议没有变：如果四国军队全部回国，奥地利将像瑞士人那样保持中立。外交部认为，在德国和意大利的西方军队之间有两个中立国，比一支驻军更有价值。总参谋部想保住通往维也纳的道路。总理说，不会有第三次来访了。"
+ },
+ "te_ecw.87.f": {
+  "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
+  "zh": "奥地利总理带来了一把吉他。准确地说，是他的外交部长带的，或者是别人借给他的。晚饭后他唱了那首歌，说我们不在了美酒仍在，他们叫人把歌词翻译出来，元帅们很喜欢。外交国务秘书不喝酒，坐在大使旁边把石油桶数一笔笔加起来。价值一亿五千万美元的货物，一千万吨石油。一点半时他低声说数字对上了。没人听见，因为大家正唱到第二段。"
+ },
+ "te_ecw.87.f_again": {
+  "en": "They were given the same rooms as the last time, and the foreign minister found the collar stud he had lost then, in a saucer on the washstand. The woman who kept the floor had saved it for him. She asked if they had brought the guitar. They had not. The chancellor was sitting on the bed with the draft on his knees, and he read her the paragraph about the troops, slowly, in his bad Russian. She listened with the towels over her arm. She said that her son was with them, in Baden, in the stores, and that he never wrote.",
+  "zh": "他们住进了上次的房间，外交部长在脸盆架上的小碟里找到了当时丢失的领扣。楼层的女服务员替他收着。她问他们带吉他来了没有。没带。总理坐在床上，草案摊在膝头，用蹩脚的俄语慢慢地给她念关于军队的那一段。她胳膊上搭着毛巾听着。她说她儿子就在那些部队里，在巴登，管仓库，从来不写信。"
+ },
+ "te_ecw.87.t": {
+  "en": "A Chancellor in Moscow",
+  "zh": "莫斯科来了位总理"
+ },
+ "te_ecw.88.a": {
+  "en": "Neutral for ever, and glad of it.",
+  "zh": "永久中立，并为此高兴。"
+ },
+ "te_ecw.88.b": {
+  "en": "Thank them all, and apply to join NATO.",
+  "zh": "向各方致谢，申请加入北约。"
+ },
+ "te_ecw.88.c": {
+  "en": "Thank them all, and promise nothing.",
+  "zh": "向各方致谢，什么也不承诺。"
+ },
+ "te_ecw.88.d": {
+  "en": "The four foreign ministers have signed the treaty at the Belvedere, and the crowd in the gardens wouldn't go home until they had waved from the balcony together. The last foreign soldiers will be gone within months. In Moscow we said that we would be neutral, and it is for our parliament to make that a law. It has to do it freely, after the troops have left, so nobody could stop us from choosing something else.",
+  "zh": "四国外长在美景宫签署了条约，花园里的人群直到他们一起在阳台上挥手致意后才肯回家。最后一批外国士兵将在几个月内撤离。我们在莫斯科说过将保持中立，这要由我国议会定为法律。议会必须在外国军队撤离后自由地去做，因此谁也无法阻止我们另作选择。"
+ },
+ "te_ecw.88.f": {
+  "en": "\\\"He held it up, the treaty, open, with all the seals hanging off it, and we couldn't hear a word because they had forgotten to turn on the loudspeaker. It didn't matter. My father was standing on a flower bed. He never walked on a flower bed in his life. Then they all came out and there was the Russian one with his hat, waving it, and somebody behind me said, look at him, he's gladder to go than we are. We walked home along the Rennweg. There was a jeep with four of them in it, and they looked as if they'd like to be told something.\\\"",
+  "zh": "“他把条约举起来，摊开着，上面挂满了火漆印，我们一个字也听不见，因为他们忘了开扩音器。没关系。我父亲站在花坛上。他这辈子从没踩过花坛。后来他们都出来了，那个俄国人拿着帽子挥舞着，我身后有人说，瞧他，走了比我们还高兴。我们沿着伦韦格大街走回家。路上有一辆吉普车，里面坐着四个兵，看样子很想有人告诉他们点什么。”"
+ },
+ "te_ecw.88.t": {
+  "en": "Austria Is Free",
+  "zh": "奥地利自由了"
+ },
+ "te_ecw.91.a": {
+  "en": "Promise it. They stay for as long as they are wanted.",
+  "zh": "答应。需要他们多久就驻多久。"
+ },
+ "te_ecw.91.b": {
+  "en": "They stay, and Bonn pays for them.",
+  "zh": "他们留下，费用由波恩出。"
+ },
+ "te_ecw.91.c": {
+  "en": "We won't tie the army down. Tell Paris no.",
+  "zh": "不能把军队拴死。告诉巴黎不行。"
+ },
+ "te_ecw.91.d": {
+  "en": "The French will let West Germany into NATO if we promise to keep four divisions and an air force on the Rhine for as long as our allies want them there. If we refuse, they will vote the plan down. No British government has ever bound itself to keep an army on the continent in peacetime. The Treasury says that the divisions cost us marks, which we have to buy. The chiefs of staff would have kept them there in any case.",
+  "zh": "如果我们答应在盟国需要的期间内，一直在莱茵河上保留四个师和一支空军，法国人就同意西德加入北约。如果我们拒绝，他们就会投票否决该方案。历届英国政府从未承诺在和平时期在欧洲大陆驻军。财政部说，这几个师要花掉我们马克，而马克得用钱去买。三军参谋长本来就打算把它们留在那儿。"
+ },
+ "te_ecw.91.f": {
+  "en": "\\\"It's a nice flat, I'll say that. There's a boiler in the cellar, and a man who sees to it. But we were told eighteen months, and I left my mother's dresser with my sister, and now Ron comes in and says that it's for as long as we're wanted. I said, wanted by who? He said the French. I said, well, nobody asked me. The girl downstairs is teaching me to do the thing with the potatoes. Our Susan says ja to the milkman. I suppose I had better write about the dresser.\\\"",
+  "zh": "“房子不错，这我得说。地窖里有锅炉，有个人专门照看。可当初跟我们说的是十八个月，我把妈妈的碗柜留在姐姐家了，现在罗恩回来说，要待到人家不需要我们为止。我说，谁需要？他说法国人。我说，可没人问过我。楼下的姑娘在教我做那道土豆。我们家苏珊对送奶工说ja。我看我最好写封信问问碗柜的事。”"
+ },
+ "te_ecw.91.t": {
+  "en": "Four Divisions on the Rhine",
+  "zh": "莱茵河上的四个师"
+ },
+ "te_ecw_abadan_lost": {
+  "en": "The Refinery Lost",
+  "zh": "痛失炼油厂"
+ },
+ "te_ecw_abadan_lost_desc": {
+  "en": "The largest refinery in the world stands idle, and it used to be ours.",
+  "zh": "世界上最大的炼油厂闲置着，它曾经是我们的。"
+ },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "zh": "大赦"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "zh": "一百万囚犯正在回家路上，警察头子则大谈法制。"
+ },
+ "te_ecw_associate": {
+  "en": "An Observer in Luxembourg",
+  "zh": "驻卢森堡观察员"
+ },
+ "te_ecw_associate_desc": {
+  "en": "Our mission sits in on the coal and steel talks and signs nothing.",
+  "zh": "我国代表团列席煤钢会谈，但什么也不签。"
+ },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "zh": "奥地利自由了"
+ },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "zh": "最后一名外国士兵走了，我们也宣誓保持中立。"
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "zh": "不作承诺"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "zh": "外国军人走了，我们还没说下一步要做什么。"
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "zh": "齐斯特斯多夫的石油"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "zh": "奥地利用原油换取条约。"
+ },
+ "te_ecw_bomb_paraded": {
+  "en": "A Bomb Announced",
+  "zh": "高调宣布的炸弹"
+ },
+ "te_ecw_bomb_paraded_desc": {
+  "en": "The whole world knows that we have the bomb.",
+  "zh": "全世界都知道我们有了炸弹。"
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "zh": "和平的机会"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "zh": "总统要求苏联拿出实际行动。"
+ },
+ "te_ecw_coal_and_steel": {
+  "en": "Coal and Steel Pool",
+  "zh": "煤钢联营"
+ },
+ "te_ecw_coal_and_steel_desc": {
+  "en": "Coal and steel cross the borders of the member countries without duties or quotas.",
+  "zh": "煤炭和钢铁可免关税、不限配额地跨越成员国边界。"
+ },
+ "te_ecw_coal_and_vetoes": {
+  "en": "Coal and Steel by Agreement",
+  "zh": "协商一致的煤钢"
+ },
+ "te_ecw_coal_and_vetoes_desc": {
+  "en": "The member countries share coal and steel, and each may block what it doesn't like.",
+  "zh": "成员国共享煤钢，但任何一国都可以否决自己不喜欢的事项。"
+ },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "zh": "集体领导"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "zh": "从前一个人独掌的权力，如今由几个人分享，彼此盯着对方。"
+ },
+ "te_ecw_concession_stands": {
+  "en": "The Concession Stands",
+  "zh": "租让权不变"
+ },
+ "te_ecw_concession_stands_desc": {
+  "en": "A foreign company keeps the oil on the terms of 1933.",
+  "zh": "一家外国公司按1933年的条款保有石油经营权。"
+ },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "zh": "国际财团"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "zh": "英国、美国、荷兰和法国的公司开采我们的石油，付给我们一半。"
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "zh": "伊朗石油的一份"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "zh": "我们的公司在阿巴丹的财团中占有一份。"
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "zh": "无石油经济"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "zh": "政府靠债券、地毯和干果维持开支。"
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "zh": "第一道闪电"
+ },
+ "te_ecw_first_lightning_desc": {
+  "en": "Our bomb works, and few of our own people know it yet.",
+  "zh": "我们的炸弹成功了，本国还很少有人知道。"
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "zh": "全权"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "zh": "议会已允许首相以敕令治国。"
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "zh": "莱茵河上的军队"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "zh": "只要德国需要，我们的师就一直留在那里。"
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "zh": "利润对半"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "zh": "公司让油井继续运转，并把所得的一半付给我们。"
+ },
+ "te_ecw_inspectors": {
+  "en": "Inspectors",
+  "zh": "核查员"
+ },
+ "te_ecw_inspectors_desc": {
+  "en": "Foreign inspectors count our bombs, and ours count theirs.",
+  "zh": "外国核查员清点我们的炸弹，我们的核查员清点他们的。"
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "zh": "伊朗共和国"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "zh": "沙阿走了，国家没有等他回来。"
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "zh": "撤出奥地利"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "zh": "我们的部队撤离了奥地利，谁也没料到。"
+ },
+ "te_ecw_let_abadan_go": {
+  "en": "Abadan Let Go",
+  "zh": "放弃了阿巴丹"
+ },
+ "te_ecw_let_abadan_go_desc": {
+  "en": "We were paid for the refinery, and gave it up without a quarrel.",
+  "zh": "我们收了炼油厂的价款，不吵不闹地放弃了它。"
+ },
+ "te_ecw_name_beria": {
+  "en": "Beria",
+  "zh": "贝利亚"
+ },
+ "te_ecw_name_khrushchev": {
+  "en": "Khrushchev",
+  "zh": "赫鲁晓夫"
+ },
+ "te_ecw_name_lavrentiy": {
+  "en": "Lavrentiy",
+  "zh": "拉夫连季"
+ },
+ "te_ecw_name_malenkov": {
+  "en": "Malenkov",
+  "zh": "马林科夫"
+ },
+ "te_ecw_name_nikita": {
+  "en": "Nikita",
+  "zh": "尼基塔"
+ },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "zh": "换上新军装的军队"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "zh": "一支德国军队正在从零组建，配着美国坦克，还为钢盔争论不休。"
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "zh": "新方针"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "zh": "劳动定额恢复原状，商店里也有黄油了。"
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "zh": "开荒与玉米"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "zh": "新任第一书记想开垦草原，还亲自跑去察看。"
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "zh": "不要德国兵"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "zh": "我们投票否决了一支德国军队。"
+ },
+ "te_ecw_no_takers": {
+  "en": "No Takers",
+  "zh": "无人应邀"
+ },
+ "te_ecw_no_takers_desc": {
+  "en": "We offered our old enemy a partnership and were turned down.",
+  "zh": "我们向宿敌提出合作，遭到了拒绝。"
+ },
+ "te_ecw_oil_boycott": {
+  "en": "No Tankers at Abadan",
+  "zh": "阿巴丹无油轮"
+ },
+ "te_ecw_oil_boycott_desc": {
+  "en": "The British keep tankers and engineers away from our oil.",
+  "zh": "英国人不让油轮和工程师接近我们的石油。"
+ },
+ "te_ecw_oil_coup_header": {
+  "en": "Coup in Tehran",
+  "zh": "德黑兰政变"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "zh": "国有石油"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "zh": "谁派来油轮，伊朗的石油公司就卖给谁。"
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "zh": "给莫斯科的石油"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "zh": "我们欠苏联十年的石油和货物。"
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "zh": "放弃阿巴丹"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "zh": "我们不再假装那座炼油厂是我们的了。"
+ },
+ "te_ecw_oil_half_button": {
+  "en": "Settle for Half",
+  "zh": "接受对半分"
+ },
+ "te_ecw_oil_half_button_desc": {
+  "en": "Take half of the profits, and let the British company run the wells.",
+  "zh": "拿一半利润，让英国公司经营油井。"
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "zh": "石油是我们的"
+ },
+ "te_ecw_oil_is_ours_desc": {
+  "en": "The flag of Iran flies over the refinery at Abadan.",
+  "zh": "伊朗国旗飘扬在阿巴丹炼油厂上空。"
+ },
+ "te_ecw_oil_kept_header": {
+  "en": "Iran's Oil",
+  "zh": "伊朗的石油"
+ },
+ "te_ecw_oil_pay_button": {
+  "en": "Let Abadan Go",
+  "zh": "放弃阿巴丹"
+ },
+ "te_ecw_oil_pay_button_desc": {
+  "en": "Accept that the refinery is Iran's, and take money for it.",
+  "zh": "承认炼油厂归伊朗所有，并为此收取款项。"
+ },
+ "te_ecw_oil_settled_header": {
+  "en": "Half Each",
+  "zh": "各得一半"
+ },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "zh": "保住阿巴丹"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "zh": "我们熬过了抵制，保住了自己的石油。"
+ },
+ "te_ecw_own_steel": {
+  "en": "Our Own Steel",
+  "zh": "我们自己的钢铁"
+ },
+ "te_ecw_own_steel_desc": {
+  "en": "We buy and sell coal and steel as we see fit.",
+  "zh": "我们按自己的意愿买卖煤炭和钢铁。"
+ },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "zh": "食品包裹"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "zh": "东德人纷纷过来领取我们的猪油和奶粉。"
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "zh": "巴黎协定"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "zh": "西德已书面承诺不制造哪些东西。"
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "zh": "国家人民军"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "zh": "驻营人民警察换上了灰绿色军装，也有了新名称。"
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "zh": "失败的密谋"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "zh": "密谋者进了监狱，人人都知道是谁出的钱。"
+ },
+ "te_ecw_political_community": {
+  "en": "Talk of a United Europe",
+  "zh": "欧洲联合之议"
+ },
+ "te_ecw_political_community_desc": {
+  "en": "We are drafting a constitution for the countries of the coal and steel pool.",
+  "zh": "我们正在为煤钢联营各国起草一部宪法。"
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "zh": "对东方广播"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "zh": "我们的电台把东欧报纸略去不提的事告诉那里的人。"
+ },
+ "te_ecw_rearmament": {
+  "en": "Rearmament",
+  "zh": "重整军备"
+ },
+ "te_ecw_rearmament_desc": {
+  "en": "The defense budget has grown several times over.",
+  "zh": "国防预算已增长了好几倍。"
+ },
+ "te_ecw_ruhr_held": {
+  "en": "The Ruhr Under Control",
+  "zh": "管制下的鲁尔"
+ },
+ "te_ecw_ruhr_held_desc": {
+  "en": "Foreign officials decide how much steel the Ruhr may make and where its coal goes.",
+  "zh": "外国官员决定鲁尔可以生产多少钢铁、它的煤炭运往何处。"
+ },
+ "te_ecw_ruhr_unbound": {
+  "en": "The Ruhr Unbound",
+  "zh": "解除束缚的鲁尔"
+ },
+ "te_ecw_ruhr_unbound_desc": {
+  "en": "We asked for an end to the controls on the Ruhr, and got a date.",
+  "zh": "我们要求结束对鲁尔的管制，得到了一个日期。"
+ },
+ "te_ecw_ruhr_watched": {
+  "en": "The Ruhr Watched",
+  "zh": "监督下的鲁尔"
+ },
+ "te_ecw_ruhr_watched_desc": {
+  "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
+  "zh": "我国官员在分配鲁尔煤炭的委员会中占有席位。"
+ },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "zh": "沙阿亲政"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "zh": "沙阿凭借军队和警察治国，议会唯命是从。"
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "zh": "沙阿与议会"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "zh": "老首相遭到软禁，议会仍照常开会。"
+ },
+ "te_ecw_sovereign_steel": {
+  "en": "A Veto on Steel",
+  "zh": "钢铁否决权"
+ },
+ "te_ecw_sovereign_steel_desc": {
+  "en": "The new council can do nothing to our mills without us.",
+  "zh": "没有我国同意，新理事会对我国钢厂无可奈何。"
+ },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "zh": "领袖病了"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "zh": "几个月来没人在公开场合见过领袖，也没人敢问。"
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "zh": "吉普车上的四国兵"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "zh": "四大国的士兵仍在维也纳联合巡逻。"
+ },
+ "te_ecw_super": {
+  "en": "The Super",
+  "zh": "超级炸弹"
+ },
+ "te_ecw_super_desc": {
+  "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
+  "zh": "新墨西哥和加利福尼亚的实验室正在研制氢弹。"
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "zh": "油轮归来"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "zh": "船只又在阿巴丹装油了。"
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "zh": "波茨坦广场上的坦克"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "zh": "一场工人起义被苏联坦克镇压了。"
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "zh": "坦克对付工人"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "zh": "我们的坦克向罢工者开了火。"
+ },
+ "te_ecw_tt_austria_neutral": {
+  "en": "We stay out of every bloc of the great powers.",
+  "zh": "我们不加入任何列强的集团。"
+ },
+ "te_ecw_tt_austria_no_word": {
+  "en": "We may join NATO or stay out of it.",
+  "zh": "我们可以加入北约，也可以置身其外。"
+ },
+ "te_ecw_tt_austria_occupied": {
+  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
+  "zh": "在五年内，奥地利有：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+ },
+ "te_ecw_tt_austria_offer": {
+  "en": "Austria is free to decide where it stands.",
+  "zh": "奥地利可以自由决定自己的立场。"
+ },
+ "te_ecw_tt_austria_pays": {
+  "en": "Austria is free to decide where it stands. For ten years it has:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]",
+  "zh": "奥地利可以自由决定自己的立场。在十年内，它有：\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]"
+ },
+ "te_ecw_tt_austria_west": {
+  "en": "We are asked to join NATO.",
+  "zh": "我们受邀加入北约。"
+ },
+ "te_ecw_tt_bomb_offered": {
+  "en": "The Americans get our offer of a common control.",
+  "zh": "美国人收到我们关于共同管制的提议。"
+ },
+ "te_ecw_tt_bomb_quiet": {
+  "en": "The Americans find out for themselves in about a month.",
+  "zh": "美国人将在大约一个月后自行发现。"
+ },
+ "te_ecw_tt_bomb_told": {
+  "en": "The Americans hear of it from us.",
+  "zh": "美国人从我们这里得知此事。"
+ },
+ "te_ecw_tt_bonn_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "zh": "占领法规约六个月后终止。西德组建军队，并受邀加入北约，除非法国反对。"
+ },
+ "te_ecw_tt_bonn_no_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "zh": "占领法规约六个月后终止。西德不组建军队，也不加入任何同盟。"
+ },
+ "te_ecw_tt_bonn_pact": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "zh": "占领法规约六个月后终止。西德组建军队，并与我国签订为期十年的共同防御条约。"
+ },
+ "te_ecw_tt_bonn_waits": {
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "zh": "占领法规继续生效。西德人民原本期望更多。"
+ },
+ "te_ecw_tt_control_agreed": {
+  "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
+  "zh": "在十年内，我们双方都有：\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]"
+ },
+ "te_ecw_tt_control_offered": {
+  "en": "The Soviet Union decides whether to let inspectors in.",
+  "zh": "由苏联决定是否允许核查员入境。"
+ },
+ "te_ecw_tt_control_refused": {
+  "en": "Neither side counts the other's bombs.",
+  "zh": "双方都不清点对方的炸弹。"
+ },
+ "te_ecw_tt_germany_neutral": {
+  "en": "West Germany takes in East Germany. The new Germany is independent and belongs to no bloc.",
+  "zh": "西德接纳东德。新德国保持独立，不属于任何集团。"
+ },
+ "te_ecw_tt_germany_offered": {
+  "en": "The United States is offered one neutral Germany, with East Germany as part of it.",
+  "zh": "向美国提议建立一个中立的德国，东德为其一部分。"
+ },
+ "te_ecw_tt_germany_refused": {
+  "en": "Germany stays in two halves.",
+  "zh": "德国仍分为两半。"
+ },
+ "te_ecw_tt_heir_beria": {
+  "en": "Lavrentiy Beria becomes our leader.",
+  "zh": "拉夫连季·贝利亚成为我国领导人。"
+ },
+ "te_ecw_tt_heir_khrushchev": {
+  "en": "Nikita Khrushchev becomes our leader.",
+  "zh": "尼基塔·赫鲁晓夫成为我国领导人。"
+ },
+ "te_ecw_tt_heir_malenkov": {
+  "en": "Georgy Malenkov becomes our leader.",
+  "zh": "格奥尔基·马林科夫成为我国领导人。"
+ },
+ "te_ecw_tt_oil_boycott": {
+  "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
+  "zh": "在争端解决之前，伊朗有：\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\n而我们有：\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]"
+ },
+ "te_ecw_tt_oil_british_half": {
+  "en": "Iran decides whether half of the profits is enough.",
+  "zh": "由伊朗决定分得一半利润是否足够。"
+ },
+ "te_ecw_tt_oil_broker": {
+  "en": "Iran is asked again whether to settle for half of the profits.",
+  "zh": "再次询问伊朗是否愿意以分得一半利润和解。"
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "zh": "围绕我国石油的争端结束。在十年内，伊朗有：\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
+ },
+ "te_ecw_tt_oil_coup": {
+  "en": "We pay for a coup in Tehran.",
+  "zh": "我们出钱在德黑兰发动政变。"
+ },
+ "te_ecw_tt_oil_coup_fails": {
+  "en": "The plot is found out, and Iran learns who paid for it.",
+  "zh": "阴谋败露，伊朗得知是谁出的钱。"
+ },
+ "te_ecw_tt_oil_coup_works": {
+  "en": "Iran's prime minister falls.",
+  "zh": "伊朗首相倒台。"
+ },
+ "te_ecw_tt_oil_half": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]",
+  "zh": "围绕我国石油的争端结束。在十年内，伊朗有：\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]"
+ },
+ "te_ecw_tt_oil_holds_out": {
+  "en": "No tanker loads at Abadan until the quarrel is settled.",
+  "zh": "在争端解决之前，没有油轮在阿巴丹装油。"
+ },
+ "te_ecw_tt_oil_paid": {
+  "en": "Iran keeps the oil and pays 1% of its yearly GDP for it. For ten years Iran has:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]",
+  "zh": "伊朗保有石油，并为此支付其年度GDP的1%。在十年内，伊朗有：\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]"
+ },
+ "te_ecw_tt_oil_powers": {
+  "en": "No tanker loads at Abadan until the quarrel is settled. The prime minister may rule by decree.",
+  "zh": "在争端解决之前，没有油轮在阿巴丹装油。首相可以敕令治国。"
+ },
+ "te_ecw_tt_oil_republic": {
+  "en": "Iran becomes a republic. The boycott goes on.",
+  "zh": "伊朗成为共和国。抵制行动继续。"
+ },
+ "te_ecw_tt_oil_shah_stays": {
+  "en": "The boycott goes on, and so does the government.",
+  "zh": "抵制行动继续，政府也继续执政。"
+ },
+ "te_ecw_tt_oil_six_months": {
+  "en": "The boycott has lasted for six months",
+  "zh": "抵制行动已持续六个月"
+ },
+ "te_ecw_tt_oil_taken": {
+  "en": "The oilfields of Khuzestan belong to our government. Britain decides what to do about it.",
+  "zh": "胡齐斯坦的油田归我国政府所有。英国将决定如何应对。"
+ },
+ "te_ecw_tt_oil_when_coup": {
+  "en": "Iran's government has fallen, and foreign companies run the oilfields",
+  "zh": "伊朗政府已倒台，外国公司经营油田"
+ },
+ "te_ecw_tt_oil_when_half": {
+  "en": "Iran has settled for half of the profits",
+  "zh": "伊朗已接受分得一半利润"
+ },
+ "te_ecw_tt_oil_when_kept": {
+  "en": "Iran keeps its oil",
+  "zh": "伊朗保有其石油"
+ },
+ "te_ecw_tt_paris_agrees": {
+  "en": "West Germany may join NATO.",
+  "zh": "西德可以加入北约。"
+ },
+ "te_ecw_tt_paris_british": {
+  "en": "Britain is asked to keep its divisions on the Rhine. If it refuses, West Germany is not asked to join NATO.",
+  "zh": "要求英国在莱茵河上保留其各师。如果英国拒绝，则不邀请西德加入北约。"
+ },
+ "te_ecw_tt_paris_vetoes": {
+  "en": "West Germany is not asked to join NATO.",
+  "zh": "不邀请西德加入北约。"
+ },
+ "te_ecw_tt_pool_alone": {
+  "en": "There is no coal and steel pool.",
+  "zh": "不会成立煤钢联营。"
+ },
+ "te_ecw_tt_pool_associate": {
+  "en": "We stay outside the coal and steel pool, and hear what goes on in it.",
+  "zh": "我们不加入煤钢联营，但可了解其内部动向。"
+ },
+ "te_ecw_tt_pool_joins": {
+  "en": "We join the coal and steel pool when its treaty is signed.",
+  "zh": "煤钢联营条约签署时，我们即加入。"
+ },
+ "te_ecw_tt_pool_joins_later": {
+  "en": "We join the coal and steel pool when its treaty is signed, and the controls on the Ruhr are to end.",
+  "zh": "煤钢联营条约签署时，我们即加入，对鲁尔的管制也将结束。"
+ },
+ "te_ecw_tt_pool_offered": {
+  "en": "We ask Germany, Italy, the Low Countries and Britain to join. If Germany agrees, the treaty is ready in about a year.",
+  "zh": "我们邀请德国、意大利、低地国家和英国加入。如果德国同意，条约约一年后准备就绪。"
+ },
+ "te_ecw_tt_pool_opens": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_refused": {
+  "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
+  "zh": "不会成立煤钢联营。在三年内，法国有：\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
+ },
+ "te_ecw_tt_pool_ruhr": {
+  "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
+  "zh": "不会成立煤钢联营。在五年内，德国有：\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
+ },
+ "te_ecw_tt_rhine_bonn_pays": {
+  "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "zh": "西德可以加入北约，并向我国支付其年度GDP的0.5%。在四年内，法国有：\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_promised": {
+  "en": "West Germany may join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "zh": "西德可以加入北约。在四年内，法国有：\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_refused": {
+  "en": "West Germany is not asked to join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]",
+  "zh": "不邀请西德加入北约。在四年内，法国有：\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]"
+ },
+ "te_ecw_tt_rising_parcels": {
+  "en": "We feed anyone from East Germany who comes for a parcel. Its government won't like it.",
+  "zh": "凡从东德前来领取食品包裹的人，我们都予以接济。东德政府不会高兴。"
+ },
+ "te_ecw_tt_rising_quotas": {
+  "en": "The strikers go home. For five years East Germany has:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]",
+  "zh": "罢工者回家。在五年内，东德有：\\n[GetStaticModifier('te_ecw_new_course').GetDesc]"
+ },
+ "te_ecw_tt_rising_radio": {
+  "en": "There is more unrest in East Germany.",
+  "zh": "东德出现更多动荡。"
+ },
+ "te_ecw_tt_rising_tanks": {
+  "en": "The rising is put down. For five years East Germany has:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]",
+  "zh": "起义被镇压。在五年内，东德有：\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]"
+ },
+ "te_ecw_tt_stalin_dies": {
+  "en": "Stalin dies.",
+  "zh": "斯大林去世。"
+ },
+ "te_ecw_tt_stalin_doctors": {
+  "en": "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]",
+  "zh": "他或许还能康复，尽管希望不大。如果康复，他将继续执政，并且在两年内我们有：\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
+ },
+ "te_ecw_tt_stalin_lives": {
+  "en": "Stalin lives, and rules. He will be a year older next March.",
+  "zh": "斯大林活着，并继续执政。到明年三月他又长一岁。"
+ },
+ "te_ecw_tt_super": {
+  "en": "Our laboratories start on a hydrogen bomb.",
+  "zh": "我国实验室开始研制氢弹。"
+ },
+ "te_ecw_tt_warsaw": {
+  "en": "Our bloc gains cohesion now, and for ten years it has:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nIf East Germany is still under our protection, it has:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]",
+  "zh": "我方集团立即提升凝聚力，并在十年内有：\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\n如果东德仍受我国保护，它有：\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]"
+ },
+ "te_ecw_unity_first": {
+  "en": "Unity First",
+  "zh": "统一优先"
+ },
+ "te_ecw_unity_first_desc": {
+  "en": "We sign nothing in the west that might close the door to the east.",
+  "zh": "凡是可能关上东方大门的东西，我们一概不在西方签署。"
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "zh": "华沙司令部"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "zh": "一位苏联元帅统率整个阵营的军队。"
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "zh": "华沙条约"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "zh": "阵营各成员承诺在统一指挥下互相保卫。"
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "zh": "食言"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "zh": "我们告诉莫斯科将保持中立，后来又改了主意。"
+ }
+}

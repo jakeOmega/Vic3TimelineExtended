@@ -215,7 +215,7 @@ def merge_appends(hunk: Hunk) -> list[str] | None:
 def resolver(path: str):
     if fnmatch.fnmatch(path, "localization/*.yml"):
         return lambda hunk: merge_keyed(hunk, LOC_KEY_RE)
-    if fnmatch.fnmatch(path, "i18n/*/tm/*.json"):
+    if fnmatch.fnmatch(path, "i18n/*/tm/*.json") or fnmatch.fnmatch(path, "companions/*/i18n/*/tm/*.json"):
         return lambda hunk: merge_keyed(hunk, TM_KEY_RE)
     if path.endswith(".md"):
         return merge_appends

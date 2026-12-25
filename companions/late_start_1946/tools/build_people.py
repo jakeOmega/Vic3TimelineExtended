@@ -254,6 +254,12 @@ def key(text: str) -> str:
     return re.sub(r"\W+", "_", plain.lower()).strip("_")
 
 
+# Names spelled alike in English and not in another language, by country: each gets a key of its own, so a translation can
+# tell them apart. Mackenzie King's last name isn't the title of George VI, He Long's (賀) isn't He Yingqin's (何), and
+# Charles and José are said one way in Paris and Mexico and another in London and Rio.
+OWN_KEYS = {("King", "CAN"), ("He", "PCN"), ("Charles", "BHN"), ("Charles", "CAN"), ("José", "BRZ"), ("Eduardo", "BRZ")}
+
+
 def ruler_problems(rows: list[dict[str, str]]) -> list[str]:
     """Rulers the game replaces as the campaign opens, by the country's laws (the first test game's log)."""
     found = []
@@ -444,8 +450,8 @@ def outputs() -> dict[Path, str]:
     found, names, rulers = {}, {}, {}
     common = ROOT / "common"
 
-    def name(text: str) -> str:
-        found_key = f"te_late_start_{key(text)}"
+    def name(text: str, tag: str = "") -> str:
+        found_key = f"te_late_start_{key(text)}" + (f"_{tag.lower()}" if (text, tag) in OWN_KEYS else "")
         while names.setdefault(found_key, text) != text:        # José and Jose
             found_key += "_2"
         return found_key
@@ -474,8 +480,8 @@ def outputs() -> dict[Path, str]:
                 lives[template] = f" on_created = {{ te_late_start_lives_on = {{ DAYS = {days} }} }}"
             lines = [f"{template} = {{"]
             if row["first"]:
-                lines.append(f"\tfirst_name = {name(row['first'])}")
-            lines += [f"\tlast_name = {name(row['last'])}", "\thistorical = yes", f"\tbirth_date = {row['born']}"]
+                lines.append(f"\tfirst_name = {name(row['first'], tag)}")
+            lines += [f"\tlast_name = {name(row['last'], tag)}", "\thistorical = yes", f"\tbirth_date = {row['born']}"]
             if row["female"]:
                 lines.append("\tfemale = yes")
             if {"ruler", "heir"} & set(roles) and "law_monarchy" in nations()[tag][2]:

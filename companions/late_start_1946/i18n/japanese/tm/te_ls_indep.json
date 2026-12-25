@@ -1,0 +1,786 @@
+{
+ "je_te_ls_indep_promises": {
+  "en": "Promised Dates",
+  "ja": "約束された期日"
+ },
+ "je_te_ls_indep_promises_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: no promised date is still open",
+  "ja": "$concept_journal_entry$は、未決の約束の期日がなくなり完了しました"
+ },
+ "je_te_ls_indep_promises_goal_tt": {
+  "en": "Every promise has been answered.",
+  "ja": "すべての約束に回答しました。"
+ },
+ "je_te_ls_indep_promises_reason": {
+  "en": "We have promised other countries that they will govern themselves. Each question comes up on its date, and until then nothing is decided. We can bring a date forward, put it off for two years once when we are asked, or refuse.[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]",
+  "ja": "我が国は他の国々に自治を約束しています。それぞれの問題は期日が来ると提起され、それまでは何も決まりません。期日を繰り上げることも、問われたときに一度だけ2年間先送りすることも、拒否することもできます。[ROOT.GetCountry.GetCustom('te_ls_indep_line_PHI')][ROOT.GetCountry.GetCustom('te_ls_indep_line_EOT')][ROOT.GetCountry.GetCustom('te_ls_indep_line_BUR')][ROOT.GetCountry.GetCustom('te_ls_indep_line_CEY')]"
+ },
+ "je_te_ls_indep_waiting": {
+  "en": "Waiting for Our Date",
+  "ja": "我々の期日を待って"
+ },
+ "je_te_ls_indep_waiting_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: the promise was withdrawn",
+  "ja": "$concept_journal_entry$は、約束が撤回されて終了しました"
+ },
+ "je_te_ls_indep_waiting_lost_tt": {
+  "en": "The promise has been withdrawn.",
+  "ja": "約束は撤回されました。"
+ },
+ "je_te_ls_indep_waiting_reason": {
+  "en": "We have been promised a government of our own.\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\nWe can press [ROOT.GetCountry.GetOverlord.GetName] for an earlier date once a year.",
+  "ja": "我が国は自らの政府を持つことを約束されています。\\n\\n[ROOT.GetCountry.GetCustom('te_ls_indep_our_date')]\\n\\n年に1回、[ROOT.GetCountry.GetOverlord.GetName]に期日の繰り上げを迫ることができます。"
+ },
+ "je_te_ls_indep_waiting_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded: we govern ourselves",
+  "ja": "$concept_journal_entry$は、我が国が自らを統治することになり完了しました"
+ },
+ "je_te_ls_indep_waiting_won_tt": {
+  "en": "We are independent or a dominion.",
+  "ja": "我が国は独立国か自治領です。"
+ },
+ "te_ls_indep.1.a": {
+  "en": "We gave our word and a date. Haul down the flag.",
+  "ja": "言葉と日付を与えたのだ。旗を降ろせ。"
+ },
+ "te_ls_indep.1.b": {
+  "en": "Give them independence, a rebuilding fund, and no conditions.",
+  "ja": "独立と復興基金を与え、条件は付けない。"
+ },
+ "te_ls_indep.1.c": {
+  "en": "Rebuild Manila first. Two more years.",
+  "ja": "まずマニラを再建する。あと2年だ。"
+ },
+ "te_ls_indep.1.d": {
+  "en": "A law of 1934 made the Philippines a commonwealth for ten years and set July 4, 1946, for its independence. The war took four of those years. Manila is in ruins, and most of the sugar mills are not working. Congress has a trade bill ready that would keep our market open to Philippine goods and give our citizens an equal right to the islands' land and mines. The War Department wants to know which bases it may keep.",
+  "ja": "1934年の法律により、フィリピンは10年間のコモンウェルス（独立準備政府）とされ、1946年7月4日に独立することが定められました。そのうち4年は戦争に奪われました。マニラは廃墟となり、製糖工場の大半は操業していません。議会は、フィリピンの産品に我が国の市場を開き続ける代わりに、我が国の市民に島々の土地と鉱山への平等な権利を与える通商法案を用意しています。陸軍省は、どの基地を残せるのかを知りたがっています。"
+ },
+ "te_ls_indep.1.e": {
+  "en": "The islands stay American.",
+  "ja": "島々はアメリカのままだ。"
+ },
+ "te_ls_indep.1.f": {
+  "en": "To the Secretary, from the High Commissioner's office in Manila. The stand for the ceremony is up in front of the burned legislature, and the carpenters have asked to be paid in rice. Eight hundred chairs are promised and three hundred have come. We have found a halyard long enough for the two flags to pass each other. The old general who fought us in 1899 has been asked to march and says that he will. We have told the ships in the bay to fire twenty-one guns and no more, since the walls near the river are not sound.",
+  "ja": "長官殿、マニラの高等弁務官府より。式典の観覧台は焼けた議事堂の前に組み上がりましたが、大工たちは賃金を米で払ってほしいと言っております。椅子は800脚の約束で、届いたのは300脚です。二枚の旗がすれ違える長さの揚げ綱は見つかりました。1899年に我々と戦った老将軍には行進を依頼し、出ると返事がありました。湾内の艦艇には、礼砲は21発まで、それ以上は撃たぬよう伝えました。川沿いの城壁がもろくなっておりますので。"
+ },
+ "te_ls_indep.1.t": {
+  "en": "The Fourth of July",
+  "ja": "7月4日"
+ },
+ "te_ls_indep.10.a": {
+  "en": "A republic, outside the Commonwealth.",
+  "ja": "英連邦に属さない共和国とする。"
+ },
+ "te_ls_indep.10.b": {
+  "en": "A republic, with the army at its head until order is restored.",
+  "ja": "共和国とし、秩序が回復するまで軍が頂点に立つ。"
+ },
+ "te_ls_indep.10.c": {
+  "en": "A dominion for now. We need the loans.",
+  "ja": "当面は自治領とする。借款が必要だ。"
+ },
+ "te_ls_indep.10.d": {
+  "en": "The assembly in Rangoon has finished our constitution, and the governor's bags are packed. It makes Burma a republic, which the Commonwealth has never had as a member, so we would leave the Commonwealth on our first day. The British would sooner have us stay as a dominion, with trade and loans on easier terms and their king on our coins. The astrologers have been asked for a lucky hour, and they name one before dawn.",
+  "ja": "ラングーンの議会は我が国の憲法を仕上げ、総督の荷造りも済みました。憲法はビルマを共和国と定めていますが、英連邦には共和国の加盟国がかつてなかったため、独立の初日に英連邦を離れることになります。イギリスは、我が国が自治領として残り、より有利な条件の貿易と借款を受け、硬貨に彼らの国王を刻み続けることを望んでいます。占星術師に吉時を尋ねたところ、夜明け前の時刻を示しました。"
+ },
+ "te_ls_indep.10.f": {
+  "en": "People had been coming in since midnight, on foot and by bullock cart, and they filled the road between the lamps. Nobody had told them when it would be. They sat on mats with children asleep across their knees. On the lawn two sailors stood at the foot of the pole and kept their hands in their sleeves. A little after four an officer looked at his watch and said something, and they took hold of the rope. The first flag came down wet with dew. Somebody shook it out, folded it and carried it to a car.",
+  "ja": "人々は真夜中から、徒歩で、あるいは牛車で集まり続け、街灯の間の道を埋めた。何時に行われるのか、誰も知らされていなかった。人々は子供を膝に寝かせて、敷物に座っていた。芝生では二人の水兵が旗竿の根元に立ち、手を袖に入れていた。4時を少し過ぎた頃、一人の将校が時計を見て何か言い、二人は綱を握った。最初の旗は露に濡れて降りてきた。誰かがそれを振り、畳んで、車へ運んでいった。"
+ },
+ "te_ls_indep.10.t": {
+  "en": "Before Sunrise",
+  "ja": "日の出前"
+ },
+ "te_ls_indep.11.a": {
+  "en": "Write most of it off, and send the officers.",
+  "ja": "大部分を帳消しにし、将校を送る。"
+ },
+ "te_ls_indep.11.b": {
+  "en": "A debt is a debt. They will pay as the rice sells.",
+  "ja": "借金は借金だ。米が売れるのに合わせて払わせる。"
+ },
+ "te_ls_indep.11.c": {
+  "en": "Drop the matter, and leave them to it.",
+  "ja": "この件は打ち切り、あとは好きにさせる。"
+ },
+ "te_ls_indep.11.d": {
+  "en": "Burma has left the Commonwealth. It owes us for the civil administration we set up behind the army in 1945, and it cannot pay. We could write off part of the debt and send officers to train its forces, which buy their rifles from us. Members of Parliament ask why we should pay for a country that has walked out.",
+  "ja": "ビルマは英連邦を離れました。1945年に我が軍の後方で設けた民政の費用を我が国に負っていますが、支払うことができません。債務の一部を帳消しにし、将校を派遣して、我が国から小銃を買っている彼らの軍を訓練することもできます。議会の議員たちは、出ていった国のためになぜ我々が金を出すのかと問うています。"
+ },
+ "te_ls_indep.11.f": {
+  "en": "Minute to the Treasury, from the Burma section. I have been through the claim again. A third of it is for rice, trucks and cloth given out in 1945 to people who had none, and the receipts are signed by officers who have since gone home. Of the trucks we could trace nineteen. The Burmese do not dispute the sum. They say that the bridges we blew up in 1942 were worth more. I recommend that we settle for what can be paid and ask for the training mission in the same letter, while the men who would run it are still in Rangoon.",
+  "ja": "ビルマ課より大蔵省への覚書。請求を改めて精査しました。3分の1は、1945年に何も持たない人々に支給した米、トラック、布の代金で、受領書にはその後帰国した将校の署名があります。トラックのうち追跡できたのは19台です。ビルマ側は金額そのものには異議を唱えていません。1942年に我々が爆破した橋のほうが値打ちがあった、と言っております。支払える額で決着させ、訓練使節団の件は、その運営にあたる者がまだラングーンにいるうちに、同じ書簡で要請することを勧告します。"
+ },
+ "te_ls_indep.11.t": {
+  "en": "What Burma Owes",
+  "ja": "ビルマの借り"
+ },
+ "te_ls_indep.12.a": {
+  "en": "A dominion, like Canada. The navy keeps its harbor.",
+  "ja": "カナダのような自治領とする。海軍は港を使い続ける。"
+ },
+ "te_ls_indep.12.b": {
+  "en": "Full independence, and a treaty for the harbor.",
+  "ja": "完全な独立を認め、港については条約を結ぶ。"
+ },
+ "te_ls_indep.12.c": {
+  "en": "We should see how India turns out first.",
+  "ja": "まずインドがどうなるか見極めよう。"
+ },
+ "te_ls_indep.12.d": {
+  "en": "Ceylon's ministers have run most of the island's own affairs since 1931 and worked with us all through the war. They have an elected house and a new constitution, and they ask for the rest: foreign policy and defense. They offer us the harbor at Trincomalee and the airfield at Katunayake for as long as both sides want it. The Admiralty has no other harbor of that size between Aden and Singapore.",
+  "ja": "セイロンの大臣たちは1931年以来、島の内政の大半を自ら運営し、戦争中もずっと我々に協力してきました。彼らには公選の議院と新しい憲法があり、残る外交と防衛の権限を求めています。そして、双方が望む限り、トリンコマリーの港とカトゥナーヤカの飛行場を我々に提供すると申し出ています。海軍省には、アデンからシンガポールまでの間に、これほどの規模の港はほかにありません。"
+ },
+ "te_ls_indep.12.e": {
+  "en": "The island is worth more to us than their manners.",
+  "ja": "あの島は、彼らの礼儀より我々にとって値打ちがある。"
+ },
+ "te_ls_indep.12.f": {
+  "en": "Two men stood in the shade of the customs shed at Trincomalee and watched the pilot boat go out.\\n\\n\\\"They say that the navy stays,\\\" said the younger one.\\n\\n\\\"It was here when my father had this desk. The Dutch were here before that. What changes for us is the form.\\\"\\n\\n\\\"Which form?\\\"\\n\\n\\\"The one for harbor dues. At the top it says who the money is for.\\\" He took a sheet from the pile, crossed out a line with his pen and wrote another above it. \\\"Take that to the printer and ask him for two thousand.\\\"",
+  "ja": "トリンコマリーの税関の上屋の陰に二人の男が立ち、水先船が出ていくのを眺めていた。\\n\\n「海軍は残るそうですよ」と若いほうが言った。\\n\\n「私の父がこの机に座っていた頃も、海軍はいた。その前はオランダ人だ。我々にとって変わるのは用紙さ。」\\n\\n「どの用紙です？」\\n\\n「港湾使用料のだ。いちばん上に、金の宛先が書いてある。」彼は束から一枚取り、ペンで一行を消して、その上に別の一行を書いた。「これを印刷屋に持っていって、2,000枚頼んでくれ。」"
+ },
+ "te_ls_indep.12.t": {
+  "en": "Ceylon Has Waited Politely",
+  "ja": "礼儀正しく待ったセイロン"
+ },
+ "te_ls_indep.13.a": {
+  "en": "Pass it as drafted.",
+  "ja": "原案のまま可決する。"
+ },
+ "te_ls_indep.13.b": {
+  "en": "Seven years on the island is enough. Register them.",
+  "ja": "島に7年住めば十分だ。登録せよ。"
+ },
+ "te_ls_indep.13.c": {
+  "en": "Leave the bill on the table and talk to Delhi.",
+  "ja": "法案は棚上げにして、デリーと話し合う。"
+ },
+ "te_ls_indep.13.d": {
+  "en": "Our first citizenship bill is before the house. It asks people to prove that their fathers were born in Ceylon. The Tamils who pick the tea on the hill estates came from India, some of them three generations ago, and very few have papers. As drafted, the bill would leave about seven hundred thousand people citizens of nowhere. Many of them voted for the left in the last election. India's government says that they are Ceylon's people.",
+  "ja": "我が国初の市民権法案が議院にかけられています。父親がセイロン生まれであることの証明を求めるものです。丘陵の農園で茶を摘むタミル人はインドから来た人々で、中には三世代前に渡った者もおり、書類を持つ者はごくわずかです。原案のままでは、約70万人がどの国の市民でもなくなります。彼らの多くは前回の選挙で左派に投票しました。インド政府は、彼らはセイロンの国民だと言っています。"
+ },
+ "te_ls_indep.13.f": {
+  "en": "A tea picker at the registrar's table on a hill estate: \\\"My mother was born in the third line room, there, behind the store. My father in the same row. Nobody wrote it down. The kangany kept a book, and it had our names in it for the pay, and that book was burned when they built the new office. I have the basket number. I have the scar from the pruning knife from when I was nine, in that field. You ask for a paper from a time when nobody gave us one. Write that I was born here. Write that I told you.\\\"",
+  "ja": "丘陵の農園の登録官の卓の前で、茶摘みが語る：「母はあそこの、店の裏の三番目の長屋の部屋で生まれました。父も同じ並びです。誰も書き留めませんでした。カンガーニが帳簿をつけていて、賃金のために私たちの名前が載っていましたが、その帳簿は新しい事務所を建てるときに燃やされました。籠の番号はあります。9歳のとき、あの畑で剪定ナイフで切った傷もあります。誰も紙をくれなかった時代の紙を出せと言うのですね。私はここで生まれたと書いてください。私がそう言ったと書いてください。」"
+ },
+ "te_ls_indep.13.t": {
+  "en": "Who Is a Citizen",
+  "ja": "誰が市民か"
+ },
+ "te_ls_indep.14.a": {
+  "en": "Take Insein back, street by street.",
+  "ja": "通りを一つずつ攻めて、インセインを取り戻せ。"
+ },
+ "te_ls_indep.14.b": {
+  "en": "Offer them a state of their own inside the union.",
+  "ja": "連邦内に彼ら自身の州を与えると申し出る。"
+ },
+ "te_ls_indep.14.c": {
+  "en": "Let them have Tenasserim, and let that be the end of it.",
+  "ja": "テナセリムはくれてやり、それで終わりにする。"
+ },
+ "te_ls_indep.14.d": {
+  "en": "The Karen soldiers of our army fought beside the British to the end of the war, and their leaders have asked for a country of their own ever since. They want Tenasserim and most of the delta, where more Burmese than Karen live. Their volunteers hold several towns already. This week the militia and the volunteers fired on each other at Insein, nine miles from the capital, and some of our own Karen battalions have stopped answering orders.",
+  "ja": "我が軍のカレン族兵士は終戦までイギリスと共に戦い、指導者たちはそれ以来、自分たちの国を求め続けています。彼らはテナセリムとデルタ地帯の大部分を望んでいますが、そこにはカレン族よりビルマ族のほうが多く住んでいます。すでに義勇兵がいくつもの町を押さえています。今週、首都から9マイルのインセインで民兵と義勇兵が撃ち合い、我が軍のカレン族大隊の中には命令に応じなくなったものもあります。"
+ },
+ "te_ls_indep.14.f": {
+  "en": "Voices from the road between Insein and Rangoon.\\n\\n\\\"My husband is in the First Karen Rifles, and my brother is in the militia. I am taking the children to my aunt, and I have not told either of them where she lives.\\\"\\n\\n\\\"The British promised them something. They promised everybody something.\\\"\\n\\n\\\"The nine o'clock train will go as far as the bridge. After that you walk.\\\"\\n\\n\\\"They were our neighbors before the war, and on some nights during it they were not. People here remember both.\\\"",
+  "ja": "インセインとラングーンの間の道で聞かれた声。\\n\\n「夫は第1カレン小銃大隊にいて、兄は民兵にいます。子供たちを叔母のところへ連れていきますが、叔母の住まいは二人のどちらにも教えていません。」\\n\\n「イギリスは彼らに何か約束したんだ。誰にでも何か約束していたよ。」\\n\\n「9時の列車は橋まで行きます。その先は歩いてください。」\\n\\n「戦争の前は隣人でした。戦争中の幾晩かは、そうではありませんでした。ここの人はどちらも覚えています。」"
+ },
+ "te_ls_indep.14.t": {
+  "en": "The Karen Want a State",
+  "ja": "州を求めるカレン族"
+ },
+ "te_ls_indep.15.a": {
+  "en": "They have a point. Bring us the papers.",
+  "ja": "もっともな言い分だ。書類を持ってこい。"
+ },
+ "te_ls_indep.15.b": {
+  "en": "We named a date, and we will keep to it.",
+  "ja": "期日は示した。それを守る。"
+ },
+ "te_ls_indep.15.d": {
+  "en": "The government of [SCOPE.sCountry('te_ls_indep_asker').GetName] asks us to settle its future now and not wait for the date we had in mind. Its ministers say that a promise with a year on it is worth less every month, and that they can keep order better with an answer in their hands.",
+  "ja": "[SCOPE.sCountry('te_ls_indep_asker').GetName]の政府が、我が国の考えていた期日を待たず、今すぐ自国の将来を決めるよう求めています。大臣たちは、年限付きの約束は月を追うごとに価値が下がり、回答を手にしていたほうが秩序を保ちやすいと言っています。"
+ },
+ "te_ls_indep.15.f": {
+  "en": "Note of a meeting, for the file. Their minister stayed forty minutes and did not sit down. I said that the date had been chosen with care. The minister asked who had chosen it, and I said that I would find out. We went through the list of what must be ready first: the courts, the currency, the pensions of our own officials. The minister had an answer for each and had brought them in writing. I have put the paper behind this one. A reply was asked for by the end of the month.",
+  "ja": "会談記録、綴り込み用。先方の大臣は40分滞在し、一度も腰を下ろさなかった。私は、期日は慎重に選ばれたものだと述べた。大臣は誰が選んだのかと尋ね、私は調べると答えた。我々は、先に整えておくべき事柄を順に検討した。裁判所、通貨、我が国の官吏の年金。大臣はそのすべてに答えを持ち、書面にして持参していた。その文書はこの記録の後ろに綴じた。回答は月末までにと求められた。"
+ },
+ "te_ls_indep.15.t": {
+  "en": "A Request for an Earlier Date",
+  "ja": "期日繰り上げの要請"
+ },
+ "te_ls_indep.16.a": {
+  "en": "Keep the shops open and the crowds calm.",
+  "ja": "店は開けさせ、群衆を落ち着かせる。"
+ },
+ "te_ls_indep.16.b": {
+  "en": "Call the whole country out for a day.",
+  "ja": "一日、国中に立ち上がるよう呼びかける。"
+ },
+ "te_ls_indep.16.d_held": {
+  "en": "We asked for an earlier date and have been told to wait for the one we were promised. The letter thanks us for our patience. The newspapers have printed it on the front page.",
+  "ja": "期日の繰り上げを求めたところ、約束された期日を待つようにと告げられました。書簡は我が国の忍耐に感謝しています。新聞はそれを一面に載せました。"
+ },
+ "te_ls_indep.16.d_put_off": {
+  "en": "The question of our independence has been put off for two years. The letter says that the country is not ready, and lists the railways and the budget. The parties have called a meeting for tonight.",
+  "ja": "我が国の独立の問題は2年間先送りされました。書簡は、国の準備が整っていないと述べ、鉄道と予算を挙げています。各党は今夜の集会を呼びかけています。"
+ },
+ "te_ls_indep.16.d_withdrawn": {
+  "en": "We have been told that we will not be independent. The letter speaks of our common history and names no date. The parties have called a meeting for tonight, and the police have asked for more men.",
+  "ja": "我が国は独立させないと告げられました。書簡は共通の歴史を語るばかりで、期日は一つも挙げていません。各党は今夜の集会を呼びかけ、警察は増員を求めています。"
+ },
+ "te_ls_indep.16.f": {
+  "en": "Remarks heard outside the government offices on the day the answer came.\\n\\n\\\"I closed the shop at noon. Everybody did. There was nobody to sell to.\\\"\\n\\n\\\"They write a very good letter. You have to read it twice to find the no.\\\"\\n\\n\\\"My son wants to march. I told him to eat first.\\\"\\n\\n\\\"I have worked for their administration for twenty years, and today I came in by the back door.\\\"",
+  "ja": "回答が届いた日、政庁の外で聞かれた声。\\n\\n「昼に店を閉めました。みんなそうしましたよ。売る相手がいませんでしたから。」\\n\\n「あの人たちは実に立派な手紙を書く。『否』がどこにあるか、二度読まないと分からない。」\\n\\n「息子はデモに行きたがっています。まず飯を食えと言いました。」\\n\\n「20年あの行政府で働いてきましたが、今日は裏口から入りました。」"
+ },
+ "te_ls_indep.16.t": {
+  "en": "The Answer",
+  "ja": "回答"
+ },
+ "te_ls_indep.17.a": {
+  "en": "A holiday for everyone. The work can start tomorrow.",
+  "ja": "全員に祝日を。仕事は明日から始めればいい。"
+ },
+ "te_ls_indep.17.b": {
+  "en": "Put the money for the fireworks into the schools.",
+  "ja": "花火の金は学校に回せ。"
+ },
+ "te_ls_indep.17.d_BUR": {
+  "en": "The governor now signs what our own cabinet sends him, and Burma has become a dominion. The streets of Rangoon are full. Some of the banners ask why the king is still on the coins.",
+  "ja": "総督は今や、我が国の内閣が送る文書に署名するだけとなり、ビルマは自治領になりました。ラングーンの通りは人で埋まっています。横断幕の中には、なぜ硬貨にまだ国王がいるのかと問うものもあります。"
+ },
+ "te_ls_indep.17.d_CEY": {
+  "en": "Ceylon governs itself. The lion flag of Kandy, which the British took down in 1815, has been raised again in the capital. Our ministers have moved into the offices of the men who used to check their work.",
+  "ja": "セイロンは自らを統治しています。1815年にイギリスが降ろしたキャンディの獅子の旗が、首都に再び掲げられました。我が国の大臣たちは、かつて自分たちの仕事を検閲していた官吏の執務室に移りました。"
+ },
+ "te_ls_indep.17.d_EOT": {
+  "en": "The mandate is over, and Transjordan is independent. We have a small treasury, a good army and long borders in the desert. Our neighbors have sent their congratulations.",
+  "ja": "委任統治は終わり、トランスヨルダンは独立しました。我が国にあるのは、小さな国庫と、精強な軍と、砂漠を走る長い国境です。近隣諸国からは祝辞が届いています。"
+ },
+ "te_ls_indep.17.d_PHI": {
+  "en": "Our flag flies alone over Manila. It flew beside the American one for ten years, and before that we could be jailed for showing it. We have a president, a congress and a debt, and the capital still has to be rebuilt.",
+  "ja": "マニラには我が国の旗だけが翻っています。10年の間はアメリカの旗と並んで翻り、それ以前は掲げただけで投獄されることもありました。我が国には大統領と議会と負債があり、首都はこれから再建しなければなりません。"
+ },
+ "te_ls_indep.17.f": {
+  "en": "The school had one flag to sew and eleven girls to sew it. The teacher had drawn it on the blackboard with the measurements, and they had argued over which way up it went until she turned the newspaper around to show them. It was too long for the pole. They hemmed it again on the steps while the others were being lined up by height. When it went up there was no wind, and it hung against the pole so that nobody could see the design. The small ones at the front kept their hands at their sides and looked up at it.",
+  "ja": "学校には縫うべき旗が一枚、縫う少女が11人いた。教師は黒板に寸法を添えて旗を描いておいたが、どちらを上にするかで少女たちが言い争い、教師が新聞をこちらに向けて見せるまで収まらなかった。旗は竿に対して長すぎた。ほかの児童が背の順に並ばされている間に、少女たちは階段で裾を縫い直した。旗が揚がると風はなく、竿に垂れ下がって、図柄は誰にも見えなかった。前列の小さな子供たちは手を脇につけたまま、それを見上げていた。"
+ },
+ "te_ls_indep.17.t": {
+  "en": "A Flag of Our Own",
+  "ja": "我らの旗"
+ },
+ "te_ls_indep.18.a": {
+  "en": "Try him in open court, with a lawyer of his own.",
+  "ja": "公開の法廷で、本人の弁護士を付けて裁け。"
+ },
+ "te_ls_indep.18.b": {
+  "en": "Let him leave the country, and his party keep its seats.",
+  "ja": "彼は国を去らせ、党には議席を残す。"
+ },
+ "te_ls_indep.18.c": {
+  "en": "A military court, this week.",
+  "ja": "軍事法廷だ。今週中に。"
+ },
+ "te_ls_indep.18.d": {
+  "en": "Four men in army uniform drove up to the Secretariat in a jeep this morning, while the council was meeting. The soldiers on the gate asked for their papers, and there was shooting. Two of the four are dead, and the other two have told the police who sent them. General Aung San went on with the meeting. U Saw has been arrested at his house by the lake, where some of the missing guns were found in the water. His party says that the case was made up. The council has to decide what is done with him.",
+  "ja": "今朝、評議会の開会中に、軍服を着た4人の男がジープで政庁に乗りつけました。門の兵士が書類の提示を求め、銃撃戦になりました。4人のうち2人は死亡し、残る2人は誰の差し金かを警察に話しました。アウンサン将軍はそのまま会議を続けました。ウー・ソーは湖畔の屋敷で逮捕され、行方不明の銃の一部が水中で見つかりました。彼の党は事件はでっち上げだと言っています。評議会は彼の処分を決めなければなりません。"
+ },
+ "te_ls_indep.18.f": {
+  "en": "The doorkeeper, to the police: \\\"The soldiers had been there for days and they were bored. One of them was showing me a trick with a coin. Then the jeep came, and the corporal stood up and put out his hand for the paper, as he had been told to. I got under the stairs. It was not long. When I came out he was sitting on the step with his hand wrapped in his cap, and he asked me if I had the coin. I looked for it, but there was glass all over the floor.\\\"",
+  "ja": "門番の警察への供述：「兵隊たちは何日もそこにいて退屈していました。一人は私に硬貨の手品を見せてくれていました。そこへジープが来て、伍長が立ち上がり、言われていたとおり書類を出せと手を差し出しました。私は階段の下に潜り込みました。長くはかかりませんでした。出てくると、伍長は段に座って手を帽子でくるんでいて、硬貨を持っているかと私に聞きました。探しましたが、床はガラスだらけでした。」"
+ },
+ "te_ls_indep.18.t": {
+  "en": "The Soldiers on the Gate",
+  "ja": "門の兵士たち"
+ },
+ "te_ls_indep.2.a": {
+  "en": "Accept all of it. We have a country to rebuild.",
+  "ja": "すべて受け入れる。再建すべき国がある。"
+ },
+ "te_ls_indep.2.b": {
+  "en": "They may keep their bases. The land is ours.",
+  "ja": "基地は置いてよい。土地は我々のものだ。"
+ },
+ "te_ls_indep.2.c": {
+  "en": "No to both. We have had enough of other people's soldiers.",
+  "ja": "どちらも断る。他国の兵士はもうたくさんだ。"
+ },
+ "te_ls_indep.2.d": {
+  "en": "The Americans have offered free trade for eight years, help with rebuilding, and a treaty of defense. In return they want their citizens to have the same rights as ours to our land, mines and forests, which our constitution forbids, and they want to keep their air and naval bases. The army says that it cannot defend the islands alone. The bill's opponents say that we would be independent in name.",
+  "ja": "アメリカは8年間の自由貿易、復興支援、防衛条約を申し出ています。見返りに、我が国の土地、鉱山、森林について自国民に我々と同じ権利を求めていますが、これは我が国の憲法が禁じるものです。さらに空軍基地と海軍基地の保持も望んでいます。陸軍は、単独では島々を守れないと言います。法案の反対派は、名ばかりの独立になると言っています。"
+ },
+ "te_ls_indep.2.f": {
+  "en": "Remarks heard in Manila about the American trade act.\\n\\n\\\"My cousin has work at the air base, and eleven people eat from it.\\\"\\n\\n\\\"I read the constitution to my class each year. Now I am to tell them that one article of it is for sale.\\\"\\n\\n\\\"The mill burned in forty-five. The bank in San Francisco will lend if the act passes, and nobody here has the money.\\\"\\n\\n\\\"They fought beside us in Bataan. I do not see why they should need a paper to dig our gold.\\\"\\n\\n\\\"Sell the sugar where it sells. We can argue about the rest when there are roofs on the houses.\\\"",
+  "ja": "アメリカの通商法についてマニラで聞かれた声。\\n\\n「いとこが空軍基地で働いていて、11人がそれで食べています。」\\n\\n「私は毎年、教室で憲法を読み聞かせています。今度はその一条が売り物だと教えなければならないのですか。」\\n\\n「工場は45年に焼けました。法が通ればサンフランシスコの銀行が貸してくれます。こちらには誰も金がありません。」\\n\\n「彼らはバターンで我々と共に戦いました。我々の金を掘るのに、なぜ紙が要るのか分かりません。」\\n\\n「砂糖は売れるところで売ればいい。ほかのことは、家に屋根がついてから議論すればいい。」"
+ },
+ "te_ls_indep.2.t": {
+  "en": "Equal Rights",
+  "ja": "平等な権利"
+ },
+ "te_ls_indep.3.a": {
+  "en": "Send in the constabulary.",
+  "ja": "警察軍を送れ。"
+ },
+ "te_ls_indep.3.b": {
+  "en": "Send the guards home, pardon the Huks and hear them out.",
+  "ja": "私兵を帰し、フク団を赦免して言い分を聞く。"
+ },
+ "te_ls_indep.3.c": {
+  "en": "Give the tenant seven parts of the crop in ten, by law.",
+  "ja": "法律で、収穫の10分の7を小作人に与える。"
+ },
+ "te_ls_indep.3.d": {
+  "en": "The Huks of central Luzon fought the Japanese for three years and did not hand in their rifles afterward. They are tenant farmers for the most part, and they want a larger share of the rice they grow. The landowners have hired guards of their own, and men are being shot on both sides. The constabulary asks for leave to clear the villages. The Huk leaders say they will talk if the guards go home.",
+  "ja": "中部ルソンのフク団は3年間日本軍と戦い、その後も小銃を引き渡しませんでした。大半は小作農で、自分たちが育てる米の取り分を増やすよう求めています。地主たちは私兵を雇い、双方で死者が出ています。警察軍は村々を掃討する許可を求めています。フク団の指導者は、私兵が引き揚げれば話し合うと言っています。"
+ },
+ "te_ls_indep.3.f": {
+  "en": "A tenant in Pampanga, to the officer taking his statement: \\\"I plant the rice, I cut it and I carry it. Half goes to the owner. From my half I pay for the seed, and for what I borrowed to eat while it grew. When the Japanese came the owner went to Manila, and we kept the field and we kept the rifles. Now he is back with twelve men in a truck and he wants the rent for those years. You ask me who is a Huk in this village. I am telling you about the rice.\\\"",
+  "ja": "調書をとる将校に向かって、パンパンガの小作人：「米を植えて、刈って、運ぶのは私です。半分は地主のものになります。残りの半分から、種代と、育つまで食いつなぐために借りた分を払います。日本軍が来たとき地主はマニラへ行き、私たちは田を守り、小銃を持ち続けました。今、地主はトラックに12人を乗せて戻り、あの年月の地代をよこせと言うのです。この村で誰がフク団かとお尋ねですね。私は米の話をしているのです。」"
+ },
+ "te_ls_indep.3.t": {
+  "en": "The Huks Keep Their Rifles",
+  "ja": "フク団は銃を手放さない"
+ },
+ "te_ls_indep.4.a": {
+  "en": "Sign the treaty. We will go on paying the Legion.",
+  "ja": "条約に署名する。軍団の費用は払い続ける。"
+ },
+ "te_ls_indep.4.b": {
+  "en": "Independence, and we bring our own men home.",
+  "ja": "独立を認め、我が兵は引き揚げる。"
+ },
+ "te_ls_indep.4.c": {
+  "en": "Not before Palestine is settled.",
+  "ja": "パレスチナが決着するまではだめだ。"
+ },
+ "te_ls_indep.4.d": {
+  "en": "Emir Abdullah of Transjordan sent the Arab Legion to fight beside us in Iraq and Syria in 1941, and has asked for his country's independence ever since. We hold Transjordan under a mandate of the old League of Nations, and we have said that it will end. The emir offers an alliance, our bases left where they are, and the Legion under its British officers. He cannot pay for the Legion himself.",
+  "ja": "トランスヨルダンのアミール・アブドゥッラーは、1941年にアラブ軍団を送ってイラクとシリアで我々と共に戦わせ、それ以来、自国の独立を求め続けています。我々は旧国際連盟の委任統治としてトランスヨルダンを治めており、これを終わらせると述べています。アミールは同盟を申し出て、我が国の基地は現状のまま、軍団はイギリス人将校の指揮下に置くと言っています。彼には軍団の費用を自分で賄うことはできません。"
+ },
+ "te_ls_indep.4.e": {
+  "en": "We keep the mandate. The desert road is ours.",
+  "ja": "委任統治は続ける。砂漠の道は我々のものだ。"
+ },
+ "te_ls_indep.4.f": {
+  "en": "Items to settle before the mandate over Transjordan ends, from the Resident's office in Amman:\\n\\nThe Legion's pay comes from us each quarter. The emir's treasury could carry it for about a month.\\nThe airfields at Amman and Mafraq stay in our use, and the emir asks that the guards salute his flag as well as ours.\\nThe postage stamps say Transjordan and may be used up before new ones are ordered.\\nThe emir will need a crown, or he may prefer none. The question has been put to his secretary.\\nThe Resident's house could be our legation once the roof is mended, and the emir has said that we may keep the garden.",
+  "ja": "トランスヨルダン委任統治の終了前に決めておくべき事項、アンマンの駐在官事務所より：\\n\\n軍団の給与は四半期ごとに我が国から出ています。アミールの国庫で賄えるのは約1か月分です。\\nアンマンとマフラクの飛行場は引き続き我が国が使用し、アミールは衛兵が我が国の旗と同じく彼の旗にも敬礼することを求めています。\\n郵便切手にはトランスヨルダンと刷られており、新しいものを発注する前に使い切ってもかまいません。\\nアミールには王冠が必要になるかもしれませんし、要らないと言うかもしれません。秘書に問い合わせ中です。\\n駐在官邸は屋根を直せば公使館にできます。庭は残してよいとアミールは言っています。"
+ },
+ "te_ls_indep.4.t": {
+  "en": "The Emir Asks Again",
+  "ja": "アミールの再度の求め"
+ },
+ "te_ls_indep.5.a": {
+  "en": "King of this country, with the British as our friends.",
+  "ja": "この国の王となり、イギリスを友とする。"
+ },
+ "te_ls_indep.5.b": {
+  "en": "King, and Damascus should hear what we think of the border.",
+  "ja": "王となる。国境をどう考えているか、ダマスカスに聞かせてやる。"
+ },
+ "te_ls_indep.5.c": {
+  "en": "King, and one Arab among Arabs. We vote with Cairo.",
+  "ja": "王となり、アラブの中の一人のアラブでいる。カイロに票を合わせる。"
+ },
+ "te_ls_indep.5.d": {
+  "en": "The legislative council in Amman means to make Emir Abdullah a king. He has spoken for years of ruling one kingdom of Transjordan, Syria, Lebanon and Palestine, and he could say so from the throne. The Syrians and the Saudis would take it as a threat, and the British would rather not hear of it. Egypt and the Arab League would welcome a quieter king who voted with them.",
+  "ja": "アンマンの立法評議会は、アミール・アブドゥッラーを国王にしようとしています。彼は長年、トランスヨルダン、シリア、レバノン、パレスチナを合わせた一つの王国を治めると語ってきており、玉座からそう宣言するかもしれません。シリアとサウジはそれを脅威と受け止め、イギリスはそんな話は聞きたくないでしょう。エジプトとアラブ連盟は、自分たちに票を合わせる、もっと物静かな国王を歓迎するはずです。"
+ },
+ "te_ls_indep.5.f": {
+  "en": "The tailor had been given four days. He knelt on the palace carpet with pins in his mouth while the emir stood by the window and read his speech to himself. Twice the emir raised an arm to turn a page, and twice the tailor sat back and waited for it to come down. A secretary came in with a telegram and was told to leave it on the chair. \\\"Longer in the sleeve,\\\" the emir said, still reading. The tailor nodded and moved the pins. Out in the court the Legion's band was practicing the same eight bars, and the drummer kept coming in early.",
+  "ja": "仕立屋に与えられた日数は4日だった。彼は宮殿の絨毯に膝をつき、口にまち針をくわえ、アミールは窓辺に立って演説を黙読していた。アミールはページをめくるために二度腕を上げ、二度とも仕立屋は腰を落として腕が下りるのを待った。秘書が電報を持って入ってくると、椅子の上に置いておけと言われた。「袖をもう少し長く」とアミールは読みながら言った。仕立屋はうなずき、まち針を打ち直した。外の中庭では軍団の軍楽隊が同じ8小節を練習していて、太鼓手が何度も早く入っていた。"
+ },
+ "te_ls_indep.5.t": {
+  "en": "A Crown in Amman",
+  "ja": "アンマンの王冠"
+ },
+ "te_ls_indep.6.a": {
+  "en": "Within the year, and they choose whether to stay in the Commonwealth.",
+  "ja": "年内に。英連邦に残るかどうかは彼らが選ぶ。"
+ },
+ "te_ls_indep.6.b": {
+  "en": "A dominion under the king, starting now.",
+  "ja": "今から、国王の下の自治領とする。"
+ },
+ "te_ls_indep.6.c": {
+  "en": "Burma must be rebuilt first. The governor stays two years.",
+  "ja": "まずビルマの再建だ。総督はあと2年残る。"
+ },
+ "te_ls_indep.6.d": {
+  "en": "General Aung San raised an army beside the Japanese in 1942 and turned it against them in 1945. Now he leads the largest party in Burma, and he has come to London with a delegation to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "ja": "アウンサン将軍は1942年に日本軍と共に軍を起こし、1945年にはその軍を日本軍に向けました。今や彼はビルマ最大の政党を率いており、代表団を伴ってロンドンに来て、1年以内の独立を求めています。1945年の我が国の計画では、国が再建されるまで総督が統治することになっていました。ラングーンの警察と事務員はこれに抗議してストライキに入る構えで、インドの指導者たちは、現地の秩序維持にインド兵が使われることを望んでいません。"
+ },
+ "te_ls_indep.6.d_others": {
+  "en": "A Burmese delegation has come to London to ask for independence within a year. Our plan of 1945 kept the governor in charge until the country was rebuilt. The police and the clerks in Rangoon are ready to strike against it, and India's leaders do not want Indian troops used to keep order there.",
+  "ja": "ビルマの代表団がロンドンに来て、1年以内の独立を求めています。1945年の我が国の計画では、国が再建されるまで総督が統治することになっていました。ラングーンの警察と事務員はこれに抗議してストライキに入る構えで、インドの指導者たちは、現地の秩序維持にインド兵が使われることを望んでいません。"
+ },
+ "te_ls_indep.6.e": {
+  "en": "The governor stays, and the police will see to the strikers.",
+  "ja": "総督は残り、ストライキをする者は警察が片づける。"
+ },
+ "te_ls_indep.6.f": {
+  "en": "To my sister, from a clerk at the India and Burma offices. The Burmese delegation came on Thursday, and we had put out one chair too few. Their leader wore a greatcoat that somebody had lent him on the way, and he did not take it off until the second hour. I carried in the papers and saw that he had written a year at the top of his page and underlined it. Afterward they asked where they could buy rice, and nobody in the office knew. I have written to three departments about it, and tomorrow I am to take two of them to see Parliament from the gallery.",
+  "ja": "姉上へ、インド・ビルマ省の一書記より。木曜にビルマの代表団が来ましたが、椅子が一脚足りませんでした。団長は道中で誰かに借りた厚手の外套を着ていて、2時間目になるまで脱ぎませんでした。私が書類を運んでいくと、彼が紙のいちばん上に年号を書いて下線を引いているのが見えました。そのあと、米はどこで買えるのかと尋ねられましたが、省内の誰も知りませんでした。私は三つの部署にその件で手紙を書き、明日は代表のうち二人を案内して、傍聴席から議会を見せることになっています。"
+ },
+ "te_ls_indep.6.t": {
+  "en": "A Visitor from Rangoon",
+  "ja": "ラングーンからの客"
+ },
+ "te_ls_indep.7.a": {
+  "en": "One union, with states of their own and the right to leave.",
+  "ja": "一つの連邦。各州を置き、離脱の権利を認める。"
+ },
+ "te_ls_indep.7.b": {
+  "en": "One country, one law. We make no promises.",
+  "ja": "一つの国、一つの法。約束はしない。"
+ },
+ "te_ls_indep.7.c": {
+  "en": "Let the Shan princes stay with the British, if they prefer it.",
+  "ja": "シャンの土侯がそのほうがよいなら、イギリスのもとに残ればいい。"
+ },
+ "te_ls_indep.7.d": {
+  "en": "The Shan princes and the chiefs of the Kachin and Chin hills have met us at Panglong. The British governed them apart from the rest of Burma, and they are free to stay apart. They will join us if they keep their own courts and customs and are paid a fair share of the revenue. The Shan also want it in the constitution that they may leave after ten years. The Karen sent four men to listen and signed nothing.",
+  "ja": "シャンの土侯と、カチンおよびチンの丘陵の首長たちが、パンロンで我々と会いました。イギリスは彼らをビルマの他の地域とは別に統治しており、彼らは別のままでいることもできます。独自の法廷と慣習を保ち、歳入の公平な分け前を受け取れるなら、彼らは我々に加わります。シャンはさらに、10年後に離脱できると憲法に書くことを望んでいます。カレン族は話を聞くために4人を送っただけで、何にも署名しませんでした。"
+ },
+ "te_ls_indep.7.f": {
+  "en": "The tables had been carried out of the market hall and set end to end under a bamboo roof. The princes sat on one side in silk headcloths, the hill chiefs on the other in blankets against the morning cold. A man went along the row with a kettle. The paper had been typed three times during the night, and the third copy lay in the middle with a stone on it. One chief could not write. He pressed his thumb to the pad, looked at the mark for a while, wiped his hand on the grass and passed the paper to the next man.",
+  "ja": "卓は市場の建物から運び出され、竹の屋根の下に端から端へと並べられた。片側には絹の頭巾を巻いた土侯たちが、もう片側には朝の冷え込みに毛布をまとった山地の首長たちが座った。やかんを持った男が列に沿って回った。文書は夜の間に三度タイプし直され、三通目が真ん中に石を載せて置かれていた。一人の首長は字が書けなかった。彼は親指を肉に押し当て、その跡をしばらく眺め、手を草で拭って、次の者へ紙を回した。"
+ },
+ "te_ls_indep.7.t": {
+  "en": "The Hill Leaders at Panglong",
+  "ja": "パンロンの山地指導者"
+ },
+ "te_ls_indep.8.a": {
+  "en": "Ask the police to go on looking. The council meets as usual.",
+  "ja": "警察に捜索を続けさせる。評議会はいつもどおり開く。"
+ },
+ "te_ls_indep.8.b": {
+  "en": "Put soldiers on the gate, whatever the general says.",
+  "ja": "将軍が何と言おうと、門に兵を置け。"
+ },
+ "te_ls_indep.8.c": {
+  "en": "Arrest U Saw tonight. We can look for the proof tomorrow.",
+  "ja": "今夜ウー・ソーを逮捕しろ。証拠は明日探せばいい。"
+ },
+ "te_ls_indep.8.d": {
+  "en": "Men in police uniform drew two hundred Bren guns from the ordnance depot with a forged order, and no police station has seen them. The detectives think that they went to U Saw, who was prime minister before the war and expects to be prime minister again. General Aung San's council meets on Saturdays in the old Secretariat, whose gate has no guard after nine. The general dislikes guards.",
+  "ja": "警官の制服を着た男たちが、偽の命令書で兵站廠から200挺のブレン軽機関銃を引き出しましたが、どの警察署もそれを目にしていません。刑事たちは、銃はウー・ソーの手に渡ったと考えています。彼は戦前の首相で、再び首相になるつもりでいます。アウンサン将軍の評議会は土曜に旧政庁で開かれ、その門には9時を過ぎると衛兵がいません。将軍は衛兵を嫌っています。"
+ },
+ "te_ls_indep.8.f": {
+  "en": "Found by the police among the papers of the Botataung ordnance depot:\\n\\nAn issue order for two hundred Bren guns, stamped and signed. The officer whose name is on it was in the hospital that day.\\nA second order for spare barrels, dated a week later and in the same hand.\\nThe gate book, in which the trucks are entered as police trucks. Their numbers belong to two buses.\\nA note from the storekeeper asking why the police need so many, with no answer written under it.",
+  "ja": "ボタタウン兵站廠の書類の中から警察が発見したもの：\\n\\nブレン軽機関銃200挺の払い出し命令書。印と署名がある。名前の載っている将校は、その日は入院していた。\\n予備銃身の第二の命令書。日付は一週間後、筆跡は同じ。\\n門の記録簿。トラックは警察車両として記入されている。その番号は2台のバスのものである。\\n警察がなぜこれほど多く必要とするのかを尋ねる倉庫係の覚え書き。下に回答は書かれていない。"
+ },
+ "te_ls_indep.8.t": {
+  "en": "Two Hundred Bren Guns",
+  "ja": "200挺のブレン軽機関銃"
+ },
+ "te_ls_indep.9.a": {
+  "en": "Send for Thakin Nu. The council meets tomorrow, in this building.",
+  "ja": "タキン・ヌーを呼べ。評議会は明日、この建物で開く。"
+ },
+ "te_ls_indep.9.b": {
+  "en": "His soldiers will finish what he began.",
+  "ja": "彼の始めたことは、彼の兵士たちがやり遂げる。"
+ },
+ "te_ls_indep.9.d": {
+  "en": "At half past ten this morning four men in army uniform ran up the stairs of the Secretariat and fired into the council room. General Aung San and six of his ministers are dead. The police followed the jeep to U Saw's house by the lake and have arrested him. His party wants its vice president, Thakin Nu, to form a government tonight. The veterans of the general's army want one of their own.",
+  "ja": "今朝10時半、軍服を着た4人の男が政庁の階段を駆け上がり、評議会室に銃を撃ち込みました。アウンサン将軍と6人の大臣が死亡しました。警察はジープを追って湖畔のウー・ソーの屋敷に至り、彼を逮捕しました。将軍の党は、副総裁のタキン・ヌーが今夜組閣することを望んでいます。将軍の軍の古参兵たちは、自分たちの中から首班を出したいと考えています。"
+ },
+ "te_ls_indep.9.f": {
+  "en": "The doorkeeper, to the police: \\\"They came past me on the stairs. They had the badge of the Twelfth Army, and I stood aside for them, because you stand aside for soldiers. I heard the chairs. I thought that they were moving the chairs. Then a boy who carries files for the minister came out backward and sat down on the floor. I have worked in this building since the British built the new wing. I know everyone's step on those stairs. I did not know theirs, and I stood aside.\\\"",
+  "ja": "門番の警察への供述：「あの連中は階段で私の横を通りました。第12軍の徽章を付けていたので、道を空けました。兵隊には道を空けるものですから。椅子の音が聞こえました。椅子を動かしているのだと思いました。そのあと、大臣の書類を運ぶ少年が後ろ向きに出てきて、床に座り込みました。私はイギリス人が新しい棟を建てた頃からこの建物で働いています。あの階段を上る足音なら、誰のものでも分かります。あの連中の足音は知らなかった。それでも道を空けたのです。」"
+ },
+ "te_ls_indep.9.t": {
+  "en": "The Council Room",
+  "ja": "評議会室"
+ },
+ "te_ls_indep.again": {
+  "en": "We put this question off once and said that we would come back to it.\\n\\n",
+  "ja": "我々は一度この問題を先送りし、改めて取り上げると述べました。\\n\\n"
+ },
+ "te_ls_indep_american_bases_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact and military access for the Americans.",
+  "ja": "アメリカ合衆国との10年間の条約：防衛協定と、アメリカへの軍事アクセス。"
+ },
+ "te_ls_indep_american_pact_tt": {
+  "en": "A defensive pact with the United States for ten years.",
+  "ja": "アメリカ合衆国との10年間の防衛協定。"
+ },
+ "te_ls_indep_american_terms_tt": {
+  "en": "A treaty with the United States for ten years: a defensive pact, military access and trade privileges for the Americans, and the right for them to invest here.",
+  "ja": "アメリカ合衆国との10年間の条約：防衛協定、アメリカへの軍事アクセスと貿易特権、そしてアメリカ人が我が国に投資する権利。"
+ },
+ "te_ls_indep_burma_date_tt": {
+  "en": "From January 1948 on, Burma chooses whether to become a republic or a dominion. Until it has chosen, it stays our colony.",
+  "ja": "1948年1月以降、ビルマは共和国になるか自治領になるかを選びます。選ぶまでは、我が国の植民地のままです。"
+ },
+ "te_ls_indep_burma_republic_tt": {
+  "en": "We become a parliamentary republic in which every adult votes.",
+  "ja": "我が国は、成人全員が投票する議会共和制になります。"
+ },
+ "te_ls_indep_burma_soldiers_tt": {
+  "en": "We become a presidential republic under an autocracy.",
+  "ja": "我が国は、専制政治の下の大統領共和制になります。"
+ },
+ "te_ls_indep_ceylon_republic_tt": {
+  "en": "Ceylon becomes a parliamentary republic.",
+  "ja": "セイロンは議会共和制になります。"
+ },
+ "te_ls_indep_council_guarded_tt": {
+  "en": "If somebody comes for the council, the guards have an even chance of stopping them.",
+  "ja": "何者かが評議会を襲いに来ても、衛兵が阻止できる可能性は五分五分です。"
+ },
+ "te_ls_indep_council_open_tt": {
+  "en": "If somebody comes for the council, nothing will stop them.",
+  "ja": "何者かが評議会を襲いに来れば、それを止めるものはありません。"
+ },
+ "te_ls_indep_council_safe_tt": {
+  "en": "Aung San and his council are safe from U Saw.",
+  "ja": "アウンサンと彼の評議会は、ウー・ソーから守られます。"
+ },
+ "te_ls_indep_dominion_tt": {
+  "en": "Becomes a dominion: a parliament that every adult votes for and a cabinet of its own, under the king.",
+  "ja": "自治領になります：国王の下で、成人全員が投票する議会と独自の内閣を持ちます。"
+ },
+ "te_ls_indep_fighting_at_home": {
+  "en": "Fighting at Home",
+  "ja": "国内の戦闘"
+ },
+ "te_ls_indep_fighting_at_home_desc": {
+  "en": "Our army is fighting rebels inside our own borders.",
+  "ja": "我が軍は自国の国境内で反乱軍と戦っています。"
+ },
+ "te_ls_indep_forward_BUR": {
+  "en": "Settle Burma Now",
+  "ja": "今ビルマ問題を決着させる"
+ },
+ "te_ls_indep_forward_BUR_desc": {
+  "en": "Puts the question of Burma's independence now. Once we have agreed to it, Burma chooses now what it will be.",
+  "ja": "ビルマ独立の問題を今提起します。我が国が同意すれば、ビルマは自らの今後の形を今選びます。"
+ },
+ "te_ls_indep_forward_CEY": {
+  "en": "Settle Ceylon Now",
+  "ja": "今セイロン問題を決着させる"
+ },
+ "te_ls_indep_forward_CEY_desc": {
+  "en": "Puts the question of Ceylon's self-government before February 4, 1948, or before the two years are up.",
+  "ja": "1948年2月4日より前に、または2年の猶予が過ぎる前に、セイロン自治の問題を提起します。"
+ },
+ "te_ls_indep_forward_EOT": {
+  "en": "Settle Transjordan Now",
+  "ja": "今トランスヨルダン問題を決着させる"
+ },
+ "te_ls_indep_forward_EOT_desc": {
+  "en": "Puts the question of Transjordan's independence before March 22, 1946, or before the two years are up.",
+  "ja": "1946年3月22日より前に、または2年の猶予が過ぎる前に、トランスヨルダン独立の問題を提起します。"
+ },
+ "te_ls_indep_forward_PHI": {
+  "en": "Settle the Philippines Now",
+  "ja": "今フィリピン問題を決着させる"
+ },
+ "te_ls_indep_forward_PHI_desc": {
+  "en": "Puts the question of Philippine independence before July 4, 1946, or before the two years are up.",
+  "ja": "1946年7月4日より前に、または2年の猶予が過ぎる前に、フィリピン独立の問題を提起します。"
+ },
+ "te_ls_indep_forward_tt": {
+  "en": "The question is put within days, and it can still be answered any way.",
+  "ja": "問題は数日以内に提起され、どのようにでも回答できます。"
+ },
+ "te_ls_indep_greater_syria_tt": {
+  "en": "We claim Syria and Lebanon.",
+  "ja": "我が国はシリアとレバノンの領有を主張します。"
+ },
+ "te_ls_indep_karen_country_tt": {
+  "en": "Our part of Tenasserim becomes the independent country of Karen.",
+  "ja": "テナセリムの我が国の領土は、独立国カレンになります。"
+ },
+ "te_ls_indep_karen_state": {
+  "en": "Karen State",
+  "ja": "カレン州"
+ },
+ "te_ls_indep_karen_state_desc": {
+  "en": "The Karen have a state of their own inside the union, with its own council.",
+  "ja": "カレン族は連邦内に、独自の評議会を持つ自分たちの州を持っています。"
+ },
+ "te_ls_indep_keep_tt": {
+  "en": "We won't be asked again.",
+  "ja": "二度と問われることはありません。"
+ },
+ "te_ls_indep_line_BUR_asked": {
+  "en": "\\n\\n#b Burma:#! the question is being answered now.",
+  "ja": "\\n\\n#b ビルマ：#! この問題は今、回答が出されるところです。"
+ },
+ "te_ls_indep_line_BUR_date": {
+  "en": "\\n\\n#b Burma:#! we have agreed. From January 4, 1948, it chooses whether to be a republic or a dominion.",
+  "ja": "\\n\\n#b ビルマ：#! 我が国は同意しました。1948年1月4日から、ビルマは共和国になるか自治領になるかを選びます。"
+ },
+ "te_ls_indep_line_BUR_later": {
+  "en": "\\n\\n#b Burma:#! put off for two years. After that we can't put it off again.",
+  "ja": "\\n\\n#b ビルマ：#! 2年間先送り。その後は再び先送りできません。"
+ },
+ "te_ls_indep_line_BUR_waits": {
+  "en": "\\n\\n#b Burma:#! we are asked on January 27, 1947.",
+  "ja": "\\n\\n#b ビルマ：#! 1947年1月27日に問われます。"
+ },
+ "te_ls_indep_line_CEY_asked": {
+  "en": "\\n\\n#b Ceylon:#! the question is being answered now.",
+  "ja": "\\n\\n#b セイロン：#! この問題は今、回答が出されるところです。"
+ },
+ "te_ls_indep_line_CEY_later": {
+  "en": "\\n\\n#b Ceylon:#! put off for two years. After that we can't put it off again.",
+  "ja": "\\n\\n#b セイロン：#! 2年間先送り。その後は再び先送りできません。"
+ },
+ "te_ls_indep_line_CEY_waits": {
+  "en": "\\n\\n#b Ceylon:#! we are asked on February 4, 1948.",
+  "ja": "\\n\\n#b セイロン：#! 1948年2月4日に問われます。"
+ },
+ "te_ls_indep_line_EOT_asked": {
+  "en": "\\n\\n#b Transjordan:#! the question is being answered now.",
+  "ja": "\\n\\n#b トランスヨルダン：#! この問題は今、回答が出されるところです。"
+ },
+ "te_ls_indep_line_EOT_later": {
+  "en": "\\n\\n#b Transjordan:#! put off for two years. After that we can't put it off again.",
+  "ja": "\\n\\n#b トランスヨルダン：#! 2年間先送り。その後は再び先送りできません。"
+ },
+ "te_ls_indep_line_EOT_waits": {
+  "en": "\\n\\n#b Transjordan:#! we are asked on March 22, 1946.",
+  "ja": "\\n\\n#b トランスヨルダン：#! 1946年3月22日に問われます。"
+ },
+ "te_ls_indep_line_PHI_asked": {
+  "en": "\\n\\n#b The Philippines:#! the question is being answered now.",
+  "ja": "\\n\\n#b フィリピン：#! この問題は今、回答が出されるところです。"
+ },
+ "te_ls_indep_line_PHI_later": {
+  "en": "\\n\\n#b The Philippines:#! put off for two years. After that we can't put it off again.",
+  "ja": "\\n\\n#b フィリピン：#! 2年間先送り。その後は再び先送りできません。"
+ },
+ "te_ls_indep_line_PHI_waits": {
+  "en": "\\n\\n#b The Philippines:#! we are asked on July 4, 1946.",
+  "ja": "\\n\\n#b フィリピン：#! 1946年7月4日に問われます。"
+ },
+ "te_ls_indep_ne": {
+  "en": "Ne",
+  "ja": "ネ"
+ },
+ "te_ls_indep_no_terms_tt": {
+  "en": "We will not ask the Philippines for military bases or for special rights.",
+  "ja": "フィリピンに軍事基地や特別な権利を求めません。"
+ },
+ "te_ls_indep_not_asked_tt": {
+  "en": "The question is not already waiting for an answer.",
+  "ja": "この問題は、すでに回答待ちになってはいません。"
+ },
+ "te_ls_indep_not_pressed_tt": {
+  "en": "We have not asked for an earlier date in the last year.",
+  "ja": "過去1年間、期日の繰り上げを求めていません。"
+ },
+ "te_ls_indep_nu": {
+  "en": "Nu",
+  "ja": "ヌー"
+ },
+ "te_ls_indep_one_administration": {
+  "en": "One Administration",
+  "ja": "単一の行政"
+ },
+ "te_ls_indep_one_administration_desc": {
+  "en": "We refused the hill leaders any promise and govern their states from the capital.",
+  "ja": "我が国は山地の指導者にいかなる約束も与えず、彼らの州を首都から統治しています。"
+ },
+ "te_ls_indep_our_date_BUR": {
+  "en": "The British are to answer at the end of January 1947.",
+  "ja": "イギリスは1947年1月末に回答します。"
+ },
+ "te_ls_indep_our_date_BUR_agreed": {
+  "en": "The British have agreed. From January 4, 1948, we choose whether to be a republic or a dominion.",
+  "ja": "イギリスは同意しました。1948年1月4日から、共和国になるか自治領になるかを我が国が選びます。"
+ },
+ "te_ls_indep_our_date_CEY": {
+  "en": "The British are to answer on February 4, 1948.",
+  "ja": "イギリスは1948年2月4日に回答します。"
+ },
+ "te_ls_indep_our_date_EOT": {
+  "en": "The British are to answer on March 22, 1946.",
+  "ja": "イギリスは1946年3月22日に回答します。"
+ },
+ "te_ls_indep_our_date_PHI": {
+  "en": "The date in American law is July 4, 1946.",
+  "ja": "アメリカの法律で定められた期日は、1946年7月4日です。"
+ },
+ "te_ls_indep_our_date_asked": {
+  "en": "The question is being answered now.",
+  "ja": "この問題は今、回答が出されるところです。"
+ },
+ "te_ls_indep_our_date_later": {
+  "en": "Our date has been put off for two years. After that it can't be put off again.",
+  "ja": "我が国の期日は2年間先送りされました。その後は、再び先送りすることはできません。"
+ },
+ "te_ls_indep_press_overlord": {
+  "en": "Press for an Earlier Date",
+  "ja": "期日の繰り上げを迫る"
+ },
+ "te_ls_indep_press_overlord_desc": {
+  "en": "Asks our overlord to settle our future now. If it refuses, our relations fall by 10. We can ask once a year.",
+  "ja": "宗主国に、我が国の将来を今決めるよう求めます。拒否された場合、両国の関係は10低下します。求めることができるのは年に1回です。"
+ },
+ "te_ls_indep_press_overlord_tt": {
+  "en": "Our overlord decides within days whether to settle our future now or keep to the date.",
+  "ja": "宗主国は数日以内に、我が国の将来を今決めるか、期日を守るかを決定します。"
+ },
+ "te_ls_indep_put_off_tt": {
+  "en": "We will be asked again in two years, and then we can't put it off.",
+  "ja": "2年後に改めて問われ、そのときは先送りできません。"
+ },
+ "te_ls_indep_soldiers_tt": {
+  "en": "When Burma becomes independent, its army will head the government.",
+  "ja": "ビルマが独立すると、軍が政府の頂点に立ちます。"
+ },
+ "te_ls_indep_tenants_share": {
+  "en": "Seven Parts in Ten",
+  "ja": "10分の7"
+ },
+ "te_ls_indep_tenants_share_desc": {
+  "en": "A law gives the tenant seven parts of the rice crop in ten and the owner three.",
+  "ja": "法律により、米の収穫の10分の7が小作人に、10分の3が地主に与えられます。"
+ },
+ "te_ls_indep_terms_later_tt": {
+  "en": "From early 1947 on, we will ask the Philippines for military bases and for equal rights for our businesses. If it accepts, we pay it 10% of its yearly output for rebuilding.",
+  "ja": "1947年初め以降、我が国はフィリピンに軍事基地と我が国の企業への平等な権利を求めます。フィリピンが受け入れた場合、復興のためにその年間生産高の10%を支払います。"
+ },
+ "te_ls_indep_thakin": {
+  "en": "Thakin",
+  "ja": "タキン"
+ },
+ "te_ls_indep_treaty_CEY": {
+  "en": "Anglo-Ceylonese Defense Agreement",
+  "ja": "英セイロン防衛協定"
+ },
+ "te_ls_indep_treaty_CEY_tt": {
+  "en": "Two days later we sign a treaty with Ceylon for ten years: a defensive pact, and military access for our forces.",
+  "ja": "2日後、セイロンと10年間の条約に署名します：防衛協定と、我が軍の軍事アクセス。"
+ },
+ "te_ls_indep_treaty_EOT": {
+  "en": "Treaty of London",
+  "ja": "ロンドン条約"
+ },
+ "te_ls_indep_treaty_EOT_tt": {
+  "en": "Two days later we sign a treaty with Transjordan for ten years: a defensive pact, and military access for our forces.",
+  "ja": "2日後、トランスヨルダンと10年間の条約に署名します：防衛協定と、我が軍の軍事アクセス。"
+ },
+ "te_ls_indep_treaty_manila": {
+  "en": "Treaty of Manila",
+  "ja": "マニラ条約"
+ },
+ "te_ls_indep_union_of_states": {
+  "en": "Panglong Agreement",
+  "ja": "パンロン協定"
+ },
+ "te_ls_indep_union_of_states_desc": {
+  "en": "The hill states joined us on the promise of their own courts, their own customs and the right to leave.",
+  "ja": "山地の諸州は、独自の法廷、独自の慣習、そして離脱の権利の約束を受けて、我が国に加わりました。"
+ },
+ "te_ls_indep_win": {
+  "en": "Win",
+  "ja": "ウィン"
+ }
+}

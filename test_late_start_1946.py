@@ -39,7 +39,7 @@ BY_HAND = (
     "localization/english/te_late_start_l_english.yml",
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
-    "localization/english/te_ls_indep_l_english.yml",
+    "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
@@ -49,6 +49,7 @@ BY_HAND = (
     "common/country_definitions/te_asia46_countries.txt",
     "localization/english/te_asia46_l_english.yml",
     "localization/english/te_amer46_l_english.yml",
+    "localization/english/te_pact46_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
@@ -85,7 +86,7 @@ class MapTablesTest(unittest.TestCase):
     def test_game_files_are_current(self):
         outputs = self.build.outputs()
         for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money",
-                     "build_parties"):
+                     "build_parties", "build_ties"):
             outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
@@ -102,6 +103,18 @@ class MapTablesTest(unittest.TestCase):
             text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
             self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
             self.assertEqual(text.count("{"), text.count("}"), name)
+
+    def test_every_script_file_closes_its_braces(self):
+        for folder in ("common", "events"):
+            for path in (MOD / folder).rglob("*.txt"):
+                text = re.sub(r'"[^"\n]*"|#.*', "", path.read_text(encoding="utf-8-sig"))
+                depth = 0
+                for number, line in enumerate(text.splitlines(), 1):
+                    # Every entry in our files begins at the margin, so a brace left open shows at the next one
+                    if re.match(r"[\w.:]+ = \{", line):
+                        self.assertEqual(0, depth, f"{path.name}:{number}: the entry above isn't closed")
+                    depth += line.count("{") - line.count("}")
+                self.assertEqual(0, depth, path.name)
 
     def test_vanilla_history_is_dropped_where_ours_replaces_it(self):
         metadata = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8"))
@@ -281,6 +294,65 @@ class MoneyTest(unittest.TestCase):
         effects = (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig")
         for field in figures:
             self.assertIn(f"{field}=[THIS.ScriptValue('te_late_start_money_{field}')", effects)
+
+
+class TiesTest(unittest.TestCase):
+    """Relations, pacts and guarantees: data/ties and what tools/build_ties.py makes of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_ties")
+
+    def broken(self, name: str, find: dict[str, str], **values: str) -> str:
+        """What the tool reports with one row of a table changed."""
+        real = self.tool.table
+        rows = [dict(row) for row in real(name)]
+        next(row for row in rows if find.items() <= row.items()).update(values)
+        with mock.patch.object(self.tool, "table", lambda which: rows if which == name else real(which)):
+            return "\n".join(self.tool.problems())
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+
+    def test_mistakes_are_reported(self):
+        greece = {"giver": "GBR", "receiver": "GRE"}
+        self.assertIn("CAN is a subject", self.broken("commitments", greece, receiver="CAN"))
+        self.assertIn("cites ['nope']", self.broken("commitments", greece, sources="nope"))
+        self.assertIn("have no source", self.broken("commitments", greece, sources=""))
+        self.assertIn("have two rows", self.broken("commitments", greece, receiver="TUR"))
+        self.assertIn("bind beyond the start", self.broken("commitments", greece, months="12"))
+        self.assertIn("on bad terms", self.broken("commitments", greece, receiver="ALB"))
+        self.assertIn("has it otherwise", self.broken("commitments", {"receiver": "POR"}, since="1373.6.16"))
+        self.assertIn("no row for te_late_start_treaty_soviet_polish",
+                      self.broken("commitments", {"receiver": "POL"}, receiver="FIN"))
+        self.assertIn("XXX is not on the map", self.broken("camps", {"camp": "nordic"}, members="DEN;XXX"))
+        self.assertIn("relations of '101'", self.broken("relations", {"first": "USA", "second": "GBR"}, value="101"))
+
+    def test_a_row_of_its_own_beats_the_camp(self):
+        stands = self.tool.relations()
+        self.assertEqual(-20, stands["POL", "CZH"])
+        self.assertEqual(-20, stands["IRQ", "ARA"])       # both in the Arab League
+        self.assertEqual(70, stands["GBR", "SAF"])        # an Ally and a Dominion: the better of the two
+        self.assertEqual(len(stands), len({frozenset(pair) for pair in stands}))
+
+    def test_every_treaty_is_named_and_counted(self):
+        names = (MOD / "localization/english/te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
+        checks = self.tool.render_checks()
+        for path in (MOD / "common/history/treaties").iterdir():
+            for treaty in self.tool.written_treaties(path):
+                self.assertIn(f" {treaty['name']}:0", names)
+                self.assertTrue(treaty["articles"], treaty["name"])
+                if set(treaty["articles"]) != {"host_power_bloc_embassy"}:
+                    article = self.tool.counted(treaty)
+                    self.assertIn(f"FIRST = {treaty['first']} SECOND = {treaty['second']} ARTICLE = {article} ", checks)
+
+    def test_the_help_against_blocs_ends_before_nato_asks(self):
+        text = (MOD / "events/te_late_start_events.txt").read_text(encoding="utf-8-sig")
+        asked = set(re.findall(r"te_late_start_invite_to_nato = \{ TAG = (\w+) \}", text))
+        self.assertIn("NOR", asked)
+        for row in self.tool.table("commitments"):
+            if row["aloof"] and row["receiver"] in asked:
+                self.assertLessEqual(int(row["aloof"]), 36, row["receiver"])
 
 
 def blocks(folder: str):
@@ -476,6 +548,18 @@ class EconomyTest(unittest.TestCase):
                            ("IRE", "livestock_ranch"), ("ICL", "fishing_wharf"), ("LUX", "steel_mill"), ("URU", "livestock_ranch")):
             self.assertGreater(levels[tag, maker], 0, f"{tag} {maker}")
             self.assertGreater(levels[tag, "trade_center"], 0, tag)
+
+    def test_ports_have_a_shipyard_behind_them(self):
+        """Without any steamers a port hires nobody and buys none: a dozen countries' ports stood idle for years."""
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                name = re.search(r'building = "building_(\w+)"', part)[1]
+                levels[owner, name] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        for tag in ("NOR", "GRE", "BUL", "CLM", "CUB", "IRE", "POL", "POR", "SIA", "SKO", "GUK", "PHI", "JAP"):
+            self.assertGreater(levels[tag, "port"], 0, tag)
+            self.assertGreater(levels[tag, "shipyard"], 0, tag)
+        self.assertGreaterEqual(levels["NOR", "port"], 12)
 
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
@@ -959,7 +1043,7 @@ class SettlementsTest(unittest.TestCase):
 class FormationsTest(unittest.TestCase):
     """The unions the AI has to wait for are copies of vanilla's, so a patch that changes vanilla's has to reach them."""
 
-    def test_only_the_ai_line_differs_from_vanilla(self):
+    def test_only_the_lines_for_the_ai_differ_from_vanilla(self):
         vanilla = json.loads((REPO / "vanilla_parsed" / "common" / "country_formation.json").read_text(encoding="utf-8"))
         parser = ParadoxFileParser()
         parser.parse_file(str(MOD / "common" / "country_formation" / "zz_te_late_start_formations.txt"))
@@ -968,6 +1052,13 @@ class FormationsTest(unittest.TestCase):
             with self.subTest(tag):
                 mine, theirs = dict(ours[tag][1]), dict(vanilla[tag][1])
                 self.assertNotEqual(mine.pop("ai_will_do"), theirs.pop("ai_will_do"))
+                candidate = mine["can_be_formation_candidate"][1]
+                if tag == "SCA":
+                    self.assertEqual(["=", "no"], candidate.pop("is_ai"))
+                else:
+                    self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
+                if tag == "GER":
+                    self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
                 self.assertEqual(theirs, mine)
 
 

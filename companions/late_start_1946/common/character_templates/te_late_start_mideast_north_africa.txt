@@ -779,7 +779,7 @@ te_late_start_BHN_sheikh_isa_bin_salman = {
 	traits = { trait_child }
 }
 te_late_start_BHN_charles_belgrave = {
-	first_name = te_late_start_charles
+	first_name = te_late_start_charles_bhn
 	last_name = te_late_start_belgrave
 	historical = yes
 	birth_date = 1894.12.9

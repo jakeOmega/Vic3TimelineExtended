@@ -1,12 +1,14 @@
 ﻿# Treaties in force on January 1, 1946. Written by hand. The Anglo-Soviet, Franco-Soviet and Sino-Soviet alliances are
-# left out: they bound against Germany and Japan, but a pact in the game binds against everyone.
+# left out: they bound against Germany and Japan, but a pact in the game binds against everyone. Guarantees come from
+# data/ties (te_late_start_guarantees.txt), which also has a source for every pact here. Once a treaty's binding years are
+# over the AI may leave it at any time.
 TREATIES = {
 	create_treaty = {
 		name = te_late_start_treaty_anglo_portuguese
 		first_country = c:GBR
 		second_country = c:POR
 		is_draft = no
-		entered_into_force_on = 1373.6.16
+		entered_into_force_on = 1943.10.12
 		binding_period = { years = 20 }
 		articles_to_create = {
 			{ article = defensive_pact }
@@ -143,7 +145,7 @@ TREATIES = {
 			second_country = c:MGL
 			is_draft = no
 			entered_into_force_on = 1936.3.12
-			binding_period = { years = 10 }
+			binding_period = { years = 20 }
 			articles_to_create = {
 				{ article = defensive_pact }
 				{ article = military_access source_country = c:MGL target_country = c:RUS }
@@ -355,6 +357,29 @@ TREATIES = {
 		articles_to_create = {
 			# Marseille and the French railways. Genoa and Antwerp mattered as much
 			{ article = transit_rights source_country = c:FRA target_country = c:SWI }
+		}
+	}
+	# Switzerland's own merchant fleet sailed the high seas from April 9, 1941. The game makes ships only in ports, so
+	# they come from France, a neighbor with a coast. In the twenty-fourth test game Switzerland bought 16 of the 57 its
+	# trade center needed, at 1.8 times the base price, and the freight left too little to pay the clerks: 6 of 15 levels
+	# had staff in 1951. A treaty of its own, so that ending it leaves the transit rights alone
+	create_treaty = {
+		name = te_late_start_treaty_swiss_fleet
+		first_country = c:FRA
+		second_country = c:SWI
+		is_draft = no
+		entered_into_force_on = 1941.4.9
+		binding_period = { years = 25 }
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = c:FRA
+				target_country = c:SWI
+				inputs = {
+					{ goods = g:merchant_marine }
+					{ quantity = 60 }
+				}
+			}
 		}
 	}
 	create_treaty = {

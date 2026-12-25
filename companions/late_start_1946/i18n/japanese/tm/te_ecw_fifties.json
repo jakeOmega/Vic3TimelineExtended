@@ -1,0 +1,1466 @@
+{
+ "je_te_ecw_oil_dispute": {
+  "en": "The Oil of Abadan",
+  "ja": "アーバーダーンの石油"
+ },
+ "je_te_ecw_oil_dispute_coup_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b new government#! in Tehran.",
+  "ja": "この$concept_journal_entry$は、テヘランの#b 新政府#!により終了しました。"
+ },
+ "je_te_ecw_oil_dispute_half_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the profits #b shared#!.",
+  "ja": "この$concept_journal_entry$は、利益を#b 折半#!して終了しました。"
+ },
+ "je_te_ecw_oil_dispute_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because Iran and Britain have #b other quarrels#! now.",
+  "ja": "イランとイギリスが今や#b 別の争い#!を抱えているため、この$concept_journal_entry$は終了しました。"
+ },
+ "je_te_ecw_oil_dispute_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the oil in #b Iran's hands#!.",
+  "ja": "この$concept_journal_entry$は、石油が#b イランの手#!に残って終了しました。"
+ },
+ "je_te_ecw_oil_dispute_reason": {
+  "en": "Iran has taken over the oilfields that a British company used to run, and Britain is keeping every tanker away from them.\\n\\nAfter six months either country can end the quarrel. Iran can settle for half of the profits, and Britain can take money for the refinery and give it up.",
+  "ja": "イランは、イギリスの会社が運営していた油田を接収し、イギリスはあらゆるタンカーを油田から遠ざけています。\\n\\n6か月後には、どちらの国も争いを終わらせることができます。イランは利益の折半で決着でき、イギリスは製油所の代金を受け取って手放すことができます。"
+ },
+ "je_te_ecw_oil_dispute_status": {
+  "en": "The boycott has lasted for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months. The refinery stands idle.",
+  "ja": "ボイコットは[GetGlobalVariable('te_ecw_oil_months').GetValue|0]か月続いています。製油所は止まったままです。"
+ },
+ "je_te_ecw_oil_dispute_status_iran": {
+  "en": "We have sold almost no oil for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months.",
+  "ja": "[GetGlobalVariable('te_ecw_oil_months').GetValue|0]か月の間、石油はほとんど売れていません。"
+ },
+ "te_ecw.64.a": {
+  "en": "Say nothing. Let them find the dust.",
+  "ja": "何も言うな。塵は向こうに見つけさせよう。"
+ },
+ "te_ecw.64.b": {
+  "en": "Tell the whole world, on the radio, tonight.",
+  "ja": "今夜、ラジオで全世界に知らせよう。"
+ },
+ "te_ecw.64.c": {
+  "en": "Tell them, and offer to put every bomb under control.",
+  "ja": "知らせたうえで、すべての爆弾を管理下に置こうと申し出よう。"
+ },
+ "te_ecw.64.d": {
+  "en": "The bomb works. It was set off on a tower in the steppe at seven in the morning, and nothing is left of the tower. Until now the Americans were the only ones who could do this, and their generals have planned around it. Their aircraft collect dust over the Pacific, so they will find out sooner or later. The committee asks whether we should say anything first.",
+  "ja": "爆弾は成功しました。朝7時、草原の塔の上で起爆され、塔は跡形もありません。これまで、これができるのはアメリカだけで、彼らの将軍はそれを前提に計画を立ててきました。彼らの航空機は太平洋上で塵を集めていますから、遅かれ早かれ気づくでしょう。委員会は、こちらから先に何か発表すべきかと尋ねています。"
+ },
+ "te_ecw.64.f": {
+  "en": "Inventory of the test field, second page.\\nBrick house, three floors: not found.\\nRailway bridge: one span found, on its side.\\nTanks, ten: found. Two upside down.\\nDogs in cages, listed separately.\\nHangar with two aircraft: not found.\\nCamel, belonging to nobody: seen on the ridge at noon, alive. Not in the plan. The driver says that it was not there yesterday.\\nSoil at the center: turned to glass, pale green, thin. The comrades have been told not to put it in their pockets. Several already have.",
+  "ja": "実験場の目録、2ページ目。\\nれんが造りの家屋、3階建て：発見できず。\\n鉄道橋：橋桁1本を発見。横倒し。\\n戦車10両：発見。うち2両は裏返し。\\n檻の犬は別途記載。\\n航空機2機を収めた格納庫：発見できず。\\nラクダ、持ち主なし：正午に尾根で目撃。生存。計画にはない。運転手によれば昨日はいなかった。\\n爆心地の土：ガラス化。薄緑色で薄い。同志諸君にはポケットに入れぬよう通達した。すでに数名が入れている。"
+ },
+ "te_ecw.64.t": {
+  "en": "First Lightning",
+  "ja": "最初の稲妻"
+ },
+ "te_ecw.65.a": {
+  "en": "Build the bigger bomb, before they do.",
+  "ja": "相手より先に、より大きな爆弾を造ろう。"
+ },
+ "te_ecw.65.b": {
+  "en": "Pay for an army that can do without it.",
+  "ja": "爆弾に頼らずに済む軍隊に金を出そう。"
+ },
+ "te_ecw.65.c": {
+  "en": "Offer to put both arsenals under inspection.",
+  "ja": "両国の兵器庫を査察下に置こうと申し出よう。"
+ },
+ "te_ecw.65.d": {
+  "en": "A weather plane on its way from Japan to Alaska came back with radioactive dust on its filters. There is only one thing that makes that kind of dust. The Soviet Union has the bomb, and has not said a word. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger.",
+  "ja": "日本からアラスカへ向かっていた気象観測機が、フィルターに放射性の塵をつけて帰ってきました。あのような塵を生むものは一つしかありません。ソビエト連邦は爆弾を持っており、一言も発表していません。こんなに早いとは誰も予想していませんでした。我々のヨーロッパ防衛計画は、この兵器を持つのが我が国だけであることを前提にしています。物理学者の中には、1,000倍強力なものを造りたいという者もいます。"
+ },
+ "te_ecw.65.d_offered": {
+  "en": "The Soviet Union has told us that it has the bomb, and in the same note it offers to put every such weapon under a common control. The dust on our filters says that the first part is true. Nobody expected it so soon. Some of our people think that the offer is a trick to stop us while we are ahead. Others say that we made nearly the same one in 1946.",
+  "ja": "ソビエト連邦が爆弾を保有していると通告してきました。同じ覚書で、こうした兵器をすべて共同管理の下に置くことも提案しています。フィルターの塵は、前半が事実であることを示しています。こんなに早いとは誰も予想していませんでした。この提案は、我々が先行しているうちに足止めするための策略だと考える者もいます。我々も1946年にほぼ同じ提案をしたではないかと言う者もいます。"
+ },
+ "te_ecw.65.d_told": {
+  "en": "Radio Moscow has announced that the Soviet Union has the bomb, and our filters say that it is telling the truth. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger, and they say that the Russians will be thinking of it as well.",
+  "ja": "モスクワ放送が、ソビエト連邦は爆弾を保有していると発表しました。我々のフィルターも、それが事実だと示しています。こんなに早いとは誰も予想していませんでした。我々のヨーロッパ防衛計画は、この兵器を持つのが我が国だけであることを前提にしています。物理学者の中には、1,000倍強力なものを造りたいという者もおり、ロシア側も同じことを考えるだろうと言っています。"
+ },
+ "te_ecw.65.f": {
+  "en": "\\\"They made us sign the paper one at a time. I said what am I signing, and the admiral said, that you believe it. So I looked at the numbers again. Cerium, barium, all of it about a month old. It was the same as ours, that was the thing, it was so like ours that I thought somebody had mixed up the filters. I asked if they had mixed up the filters. He said that he had asked that too. He was a nice man. He wanted very much for me to say that it could have been a reactor.\\\"",
+  "ja": "「書類には一人ずつ署名させられたよ。何に署名するんですかと聞いたら、提督が、君がそれを信じるということにだ、と言う。それで数字をもう一度見た。セリウム、バリウム、どれもできて一月ほど。うちのと同じだった。そこが問題でね、あまりにうちのと似ているから、誰かがフィルターを取り違えたんだと思った。取り違えたんじゃないですかと聞いたら、自分もそう聞いた、と言う。いい人だったよ。原子炉だった可能性もあると、どうしても私に言ってほしそうだった」"
+ },
+ "te_ecw.65.t": {
+  "en": "Dust over the Pacific",
+  "ja": "太平洋上の塵"
+ },
+ "te_ecw.66.a": {
+  "en": "No foreigner is going to count our bombs.",
+  "ja": "外国人に我が国の爆弾は数えさせない。"
+ },
+ "te_ecw.66.b": {
+  "en": "Let them count, and we will count theirs.",
+  "ja": "数えさせよう。こちらも向こうのを数える。"
+ },
+ "te_ecw.66.d": {
+  "en": "The Americans propose that inspectors from both sides should count the bombs, seal the plants and publish the figures. They offered something like it in 1946, when they had bombs and we had none, and we said no. Now we both have them. The foreign ministry thinks that it might be meant. The police ministry points out that inspectors would have to see the plants, and that the plants are in cities which are not on any map.",
+  "ja": "アメリカは、双方の査察官が爆弾を数え、工場を封印し、数字を公表することを提案しています。彼らは1946年にも似た提案をしましたが、そのとき爆弾を持つのは彼らだけで、我々は拒否しました。今は双方が持っています。外務省は本気の提案かもしれないと考えています。一方、警察担当省は、査察官は工場を見ることになり、その工場はどの地図にも載っていない都市にあると指摘しています。"
+ },
+ "te_ecw.66.f": {
+  "en": "\\\"Suppose that they come,\\\" said the general. \\\"Where do they get off the train?\\\"\\nThe minister said that he did not follow.\\n\\\"There's no station. There's a siding with a number on it. If I put up a sign I have to put a name on the sign, and the town hasn't got one. It's a post box. Forty thousand people live in a post box.\\\"\\n\\\"Give it a name, then.\\\"\\nThe general wrote this down. He asked who should be consulted about the name, and the minister said that he supposed the people who lived there, and the general wrote that down as well, more slowly.",
+  "ja": "「仮に彼らが来るとしてです」と将軍は言った。「どこで列車を降りるのですか？」\\n大臣は、話が見えないと言った。\\n「駅がないのです。番号のついた引込線があるだけです。看板を立てるなら看板に名前を書かねばなりませんが、町には名前がない。私書箱なのです。4万人が私書箱に住んでいます」\\n「では名前をつけたまえ」\\n将軍はそれを書き留めた。名前については誰に相談すべきかと尋ねると、大臣は、そこに住む人々だろうな、と言った。将軍はそれも、さっきよりゆっくりと書き留めた。"
+ },
+ "te_ecw.66.t": {
+  "en": "The American Plan",
+  "ja": "アメリカの提案"
+ },
+ "te_ecw.67.a": {
+  "en": "Announce it. Coal and steel, for all who will come.",
+  "ja": "発表しよう。参加を望むすべての国に、石炭と鉄鋼を。"
+ },
+ "te_ecw.67.b": {
+  "en": "Modernize our own mills, and owe nobody anything.",
+  "ja": "自国の製鉄所を近代化し、誰にも借りを作らない。"
+ },
+ "te_ecw.67.c": {
+  "en": "Keep a hand on the Ruhr, whatever Washington says.",
+  "ja": "ワシントンが何と言おうと、ルールから手を離すな。"
+ },
+ "te_ecw.67.d": {
+  "en": "The head of our planning office has brought the foreign minister nine pages. They propose to put the whole of French and German coal and steel under one authority, which other countries may join, and which neither government could overrule. A war between the two would then be hard to arrange. The Germans are making steel again and will soon make more than we do. We have held them down through the Ruhr authority until now, and the Americans are losing patience with it.",
+  "ja": "我が国の計画庁長官が、9ページの文書を外務大臣のもとに持ち込みました。フランスとドイツの石炭と鉄鋼のすべてを一つの機関の下に置き、他国の参加も認め、両国政府のどちらもその決定を覆せないようにするという提案です。そうなれば、両国間の戦争は起こしにくくなります。ドイツは再び鉄鋼を生産しており、まもなく我が国を上回ります。これまではルール国際機関を通じて抑えてきましたが、アメリカはそれにしびれを切らしつつあります。"
+ },
+ "te_ecw.67.f": {
+  "en": "The minister took the paper with him on the Friday train to Metz, because he had promised to read it. He had a house there with a garden and not much of a telephone. On Monday his chief of staff was waiting on the platform at the Gare de l'Est. The minister got down with his hat and his bag and said that he had read it. \\\"Well?\\\" said the chief of staff. \\\"I'll use it,\\\" said the minister. They had to walk the length of the platform behind a woman with a birdcage, and neither of them said anything else.",
+  "ja": "大臣は読むと約束していたので、文書を金曜の列車でメスへ持って行った。あちらには庭のある家があり、電話はろくに通じない。月曜、首席補佐官はパリ東駅のホームで待っていた。大臣は帽子と鞄を手に降りてきて、読んだと言った。「それで？」と首席補佐官が聞いた。「これでいく」と大臣は言った。二人は鳥かごを持った女の後ろをホームの端まで歩かねばならず、その間どちらもそれ以上何も言わなかった。"
+ },
+ "te_ecw.67.t": {
+  "en": "An Authority for Coal and Steel",
+  "ja": "石炭と鉄鋼の機関"
+ },
+ "te_ecw.68.a": {
+  "en": "Say yes, today, before they think again.",
+  "ja": "向こうが考え直す前に、今日、承諾しよう。"
+ },
+ "te_ecw.68.b": {
+  "en": "Say yes, but the controls on the Ruhr must go.",
+  "ja": "承諾する。ただしルールの管理は撤廃してもらう。"
+ },
+ "te_ecw.68.c": {
+  "en": "Not now. We won't be tied to one side.",
+  "ja": "今はやめておく。片側に縛られるつもりはない。"
+ },
+ "te_ecw.68.d": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that we would be tying ourselves to the west and making the split with the other Germany permanent.",
+  "ja": "フランスは、両国の石炭と鉄鋼をまとめ、双方に権限を持つ一つの機関の下に置きたいと言っています。対等な条件の提示で、戦後そんなことをした国はありません。ルールの管理は、この機関と並び立つことがほぼ不可能なため、遅かれ早かれ撤廃されることになります。野党は、我々が自らを西側に縛りつけ、もう一つのドイツとの分断を固定することになると言っています。"
+ },
+ "te_ecw.68.d_whole": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that a country which has only just been put back together should not tie itself to one side of Europe.",
+  "ja": "フランスは、両国の石炭と鉄鋼をまとめ、双方に権限を持つ一つの機関の下に置きたいと言っています。対等な条件の提示で、戦後そんなことをした国はありません。ルールの管理は、この機関と並び立つことがほぼ不可能なため、遅かれ早かれ撤廃されることになります。野党は、ようやく一つに戻ったばかりの国が、ヨーロッパの片側に自らを縛りつけるべきではないと言っています。"
+ },
+ "te_ecw.68.f": {
+  "en": "The messenger was a judge from Lorraine who had been a prisoner here, and he had two letters in his pocket, one official and one written by hand. The chancellor was in a cabinet meeting and they sent the letters in to him. After a while he came out in person. He had read the second one first. He asked the judge whether he had had anything to eat. There was some soup. Then he went back in, and they could hear him through the door, telling the cabinet that he had been waiting twenty-five years for this.",
+  "ja": "使者はロレーヌ出身の判事で、かつてこの国で捕虜だった。ポケットには手紙が2通、1通は公式のもの、1通は手書きだった。首相は閣議中で、手紙は中へ届けられた。しばらくして首相本人が出てきた。先に読んだのは2通目のほうだった。彼は判事に、何か食べたかと尋ねた。スープがあった。それから首相は中へ戻り、この日を25年待っていたのだと閣僚に話すのがドア越しに聞こえた。"
+ },
+ "te_ecw.68.t": {
+  "en": "A Letter from Paris",
+  "ja": "パリからの手紙"
+ },
+ "te_ecw.69.a": {
+  "en": "Count us in, and open the border.",
+  "ja": "我々も加わろう。国境を開くのだ。"
+ },
+ "te_ecw.69.b": {
+  "en": "Wish them well, and keep our own mills.",
+  "ja": "成功を祈るが、自国の製鉄所は手放さない。"
+ },
+ "te_ecw.69.d": {
+  "en": "France and Germany mean to pool their coal and steel, and they have asked who else would like to come. The authority would set quotas and prices, close bad mines and pay the miners to move. No government could overrule it by itself. Our steelmakers are afraid of the Ruhr. Our farmers and shippers would like anything that opens a border. If we stay out, we will be selling to the pool from the wrong side of its fence.",
+  "ja": "フランスとドイツは石炭と鉄鋼を共同管理するつもりで、ほかに参加したい国はないかと尋ねています。この機関は生産割当と価格を定め、採算の悪い鉱山を閉鎖し、炭鉱労働者に移住費用を出します。どの政府も単独ではその決定を覆せません。我が国の製鋼業者はルールを恐れています。農家と海運業者は、国境を開くものなら何でも歓迎です。参加しなければ、我々はこの共同市場の柵の外から品を売ることになります。"
+ },
+ "te_ecw.69.f": {
+  "en": "\\\"So a man in some office will tell us to shut the pit.\\\"\\n\\\"He may.\\\"\\n\\\"And he'll be a German.\\\"\\n\\\"He might be a Belgian.\\\"\\nThe delegate thought about this.\\n\\\"And who pays the lads?\\\"\\n\\\"The office does, for two years. It is in the draft.\\\"\\n\\\"Which page?\\\"\\nThe secretary found the page. The delegate read it with his finger under the line, twice, and then asked if he could keep it to show them, and the secretary said that it was the only copy but that he would have it typed.",
+  "ja": "「じゃあ、どこかの事務所の男が、この坑を閉めろと言ってくるわけか」\\n「かもしれない」\\n「しかもドイツ人だろう」\\n「ベルギー人かもしれないぞ」\\n代表はこれについて考えた。\\n「で、若い連中の給料は誰が払うんだ？」\\n「その事務所が2年間払う。草案に書いてある」\\n「何ページだ？」\\n書記がそのページを探した。代表は指で行をなぞりながら二度読み、みんなに見せるので持って帰っていいかと聞いた。書記は、写しはこれしかないが、タイプで打たせると言った。"
+ },
+ "te_ecw.69.t": {
+  "en": "Room for More",
+  "ja": "まだ席はある"
+ },
+ "te_ecw.70.a": {
+  "en": "The Durham miners won't wear it.",
+  "ja": "ダラムの炭鉱夫が呑まんよ。"
+ },
+ "te_ecw.70.b": {
+  "en": "Say yes in principle. We can argue from inside.",
+  "ja": "原則として承諾しよう。議論は中でできる。"
+ },
+ "te_ecw.70.c": {
+  "en": "Send someone to sit in the corridor and take notes.",
+  "ja": "誰かを送って、廊下に座ってメモを取らせよう。"
+ },
+ "te_ecw.70.d": {
+  "en": "The French told the Americans about their plan for coal and steel, and then the Germans, and then us. They want an answer in principle before they will discuss the details. The miners are against it, and our mills make nearly half the steel in western Europe. The Commonwealth takes most of our trade. The mandarins say that it won't come to anything, and that if it does, we can always join it later.",
+  "ja": "フランスは石炭と鉄鋼の計画を、まずアメリカに、次にドイツに、そして我々に伝えてきました。詳細を協議する前に、原則的な回答を求めています。炭鉱労働者は反対しており、我が国の製鉄所は西ヨーロッパの鉄鋼のほぼ半分を生産しています。貿易の大半は英連邦が相手です。官僚たちは、どうせ物にならないし、もし物になれば後からいつでも参加できると言っています。"
+ },
+ "te_ecw.70.f": {
+  "en": "Lord President's room, half past five, everyone tired. The minister was at the Ivy and had to be called to the telephone in the cloakroom. He listened to the whole thing with a coat against his ear. Then he said that it was no good, that he couldn't do it, the Durham miners wouldn't wear it. There was a pause while somebody at our end tried to put this into the language of a reply to a friendly government. The minister said was that all, because his fish was getting cold.",
+  "ja": "枢密院議長の部屋、5時半、全員疲れていた。大臣はレストラン「アイヴィー」にいて、クロークの電話に呼び出された。外套を耳に押しつけられながら、一部始終を聞いた。それから、これは駄目だ、私にはできん、ダラムの炭鉱夫が呑まんよ、と言った。こちら側の誰かが、それを友好国政府への回答の文面に直そうとして、しばし沈黙があった。大臣は、話はそれだけか、魚が冷める、と言った。"
+ },
+ "te_ecw.70.t": {
+  "en": "The French Plan",
+  "ja": "フランスの計画"
+ },
+ "te_ecw.71.a": {
+  "en": "Sign. The High Authority can start in Luxembourg.",
+  "ja": "署名する。最高機関はルクセンブルクで始動できる。"
+ },
+ "te_ecw.71.b": {
+  "en": "Sign, and begin work on a constitution for all of us.",
+  "ja": "署名し、我々全員の憲法づくりに取りかかろう。"
+ },
+ "te_ecw.71.c": {
+  "en": "Sign, once every government has a veto.",
+  "ja": "署名する。ただし全政府に拒否権を認めること。"
+ },
+ "te_ecw.71.d": {
+  "en": "The treaty is ready. The ministers will sign it in the clock room of the foreign ministry, and it will put the coal and steel of the member countries under a High Authority. Nobody has decided where that is to sit. The lawyers would like each government to be able to block it. The planning office says that then it would be one more committee. There are also people who want a parliament to follow, an army, and in the end a constitution.",
+  "ja": "条約の準備が整いました。各国の大臣は外務省の時計の間で署名し、加盟国の石炭と鉄鋼は最高機関の下に置かれます。その所在地はまだ誰も決めていません。法律家は、各国政府がその決定を阻止できるようにしたがっています。計画庁は、それではまた一つ委員会が増えるだけだと言っています。さらに、続いて議会を、軍を、そしていずれは憲法をと望む人々もいます。"
+ },
+ "te_ecw.71.f": {
+  "en": "The printers sent it over at the last minute and only the final page was fit to be seen, so that was the one they signed. French type, on Dutch paper, with German ink. The binding came from Belgium and Luxembourg and the ribbons from Italy. All the other pages were blank. The ministers were told this and seemed to like it. An usher went around afterward with a blotter. He was asked what they had signed and said that he had looked, naturally, and that he couldn't see anything there.",
+  "ja": "印刷所が土壇場で送ってきた条約書は、人に見せられるのが最後のページだけだったので、署名はそのページに行われた。フランスの活字、オランダの紙、ドイツのインク。装丁はベルギーとルクセンブルクから、リボンはイタリアから来た。ほかのページはすべて白紙だった。大臣たちはそれを聞かされ、気に入った様子だった。後で守衛が吸取紙を持って回った。大臣たちは何に署名したのかと聞かれ、もちろん見てみたが、何も見当たらなかったと答えた。"
+ },
+ "te_ecw.71.t": {
+  "en": "A Treaty Without a Text",
+  "ja": "本文のない条約"
+ },
+ "te_ecw.72.a": {
+  "en": "Take it. The oil is ours.",
+  "ja": "接収せよ。石油は我々のものだ。"
+ },
+ "te_ecw.72.b": {
+  "en": "Ask for half, as the Saudis got.",
+  "ja": "サウジと同じく、半分を要求しよう。"
+ },
+ "te_ecw.72.c": {
+  "en": "Leave the concession alone. We need the royalty.",
+  "ja": "利権には手をつけるな。使用料が必要だ。"
+ },
+ "te_ecw.72.d": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
+  "ja": "イギリスの会社が我が国の石油を汲み上げ、アーバーダーンで精製しています。昨年、同社がロンドンに納めた税金は、我が国に支払った石油代を上回りました。アメリカはサウジアラビアで利益を折半することに同意しています。同社の社員は、専用の映画館とバスのある柵の内側で暮らしています。議会では、ある老議員率いる委員会が、全事業の接収を議決しました。外の群衆も同じことを求めています。"
+ },
+ "te_ecw.72.f": {
+  "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
+  "ja": "「カーガザーバードの家は、ドラム缶を叩いて平らにしたものでできている。夏は壁に触れない。水道の蛇口は一つだけだった。運河の向こう側には芝生があって、管から出た水が草の上にまかれ、くるくる、くるくる回っていた。兄と二人でよく見に行ったものだ。白い半ズボンの男がやって来たので、怒鳴られると思った。迷子かい、と聞かれた。とても親切な人だった。ほかの誰よりも、あの人のことを考えてきた」"
+ },
+ "te_ecw.72.t": {
+  "en": "The Refinery at Abadan",
+  "ja": "アーバーダーンの製油所"
+ },
+ "te_ecw.73.a": {
+  "en": "Nobody is to buy a barrel of it.",
+  "ja": "あの石油は一樽たりとも買わせるな。"
+ },
+ "te_ecw.73.b": {
+  "en": "Take the money, and let them have the place.",
+  "ja": "金を受け取り、あの場所はくれてやろう。"
+ },
+ "te_ecw.73.c": {
+  "en": "Offer them half. We should have done it last year.",
+  "ja": "折半を申し出よう。去年やっておくべきだった。"
+ },
+ "te_ecw.73.d": {
+  "en": "Iran's parliament has taken over the refinery at Abadan and all the oilfields. It is our largest single investment abroad, and the navy sails on what comes out of it. The company says that nobody will buy a barrel of stolen oil if we tell them not to. The Iranians have no tankers and few engineers. The admirals would like to send a cruiser and leave it in the river where it can be seen. The Americans are asking us to be sensible.",
+  "ja": "イラン議会がアーバーダーンの製油所と全油田を接収しました。あれは我が国最大の単一の海外投資であり、海軍はそこから出る油で動いています。会社は、我々が買うなと言えば、盗まれた石油を一樽でも買う者はいないと言っています。イランにはタンカーもなく、技術者もほとんどいません。提督たちは巡洋艦を派遣し、川の見える場所に停泊させたがっています。アメリカは我々に分別を求めています。"
+ },
+ "te_ecw.73.f": {
+  "en": "They left on the cruiser, on a Wednesday, by launch from the jetty in front of the Gymkhana Club. Everyone had brought tennis rackets. The padre locked the church and had the register under his arm. A man had shot his dogs that morning and did not want to talk. The band on board played the Iranian anthem, which was correct, and then \\\"Colonel Bogey\\\", and people on the launches sang the version that isn't printed. The clerks who weren't coming stood on the bank. One of them waved the keys to the filing room.",
+  "ja": "彼らは水曜日、ジムカーナ・クラブ前の桟橋から小艇に乗り、巡洋艦で去った。誰もがテニスラケットを持っていた。牧師は教会に鍵をかけ、教区の記録簿を小脇に抱えていた。その朝飼い犬を撃ってきた男は、口をききたがらなかった。艦の軍楽隊は礼儀どおりイランの国歌を演奏し、続いて「ボギー大佐」を奏でた。小艇の人々は活字にできない替え歌のほうを歌った。帰らない事務員たちは岸に立っていた。一人は書類室の鍵を振っていた。"
+ },
+ "te_ecw.73.t": {
+  "en": "The Flag over Abadan",
+  "ja": "アーバーダーンに翻る旗"
+ },
+ "te_ecw.74.a": {
+  "en": "We will live without oil, then.",
+  "ja": "ならば石油なしで暮らそう。"
+ },
+ "te_ecw.74.b": {
+  "en": "Half the profits, and let the tankers come back.",
+  "ja": "利益を折半し、タンカーに戻ってきてもらおう。"
+ },
+ "te_ecw.74.c": {
+  "en": "Give the prime minister the powers he asks for.",
+  "ja": "首相に求める権限を与えよう。"
+ },
+ "te_ecw.74.d": {
+  "en": "The refinery at Abadan has stood idle since the British left. They have told every shipping line in the world that our oil is stolen, and only a few small captains have come to see. The men at Abadan are still paid, for sweeping. The treasury sells bonds to schoolchildren. We could offer to split the profits and have the British back as partners, or carry on selling carpets and dried fruit. The prime minister says that he could manage it with wider powers.",
+  "ja": "アーバーダーンの製油所は、イギリス人が去って以来止まったままです。彼らは世界中の海運会社に我が国の石油は盗品だと通告し、様子を見に来たのは数人の小さな船の船長だけです。アーバーダーンの従業員には今も給料が払われています。掃除の給料です。国庫は学童にまで国債を売っています。利益の折半を申し出てイギリスを共同事業者として呼び戻すか、絨毯と干し果物を売り続けることもできます。首相は、より広い権限があれば乗り切れると言っています。"
+ },
+ "te_ecw.74.d_offer": {
+  "en": "The British have offered to share the profits of our oil in equal parts, as the Americans do in Saudi Arabia. The company would run the wells and the refinery as before. A year ago this would have been a triumph. Now parliament has voted to take everything, the flag is up over the gate, and the men who led the crowds are in the government. If we refuse, the British say that no tanker will call at Abadan.",
+  "ja": "イギリスは、サウジアラビアでアメリカがしているように、我が国の石油の利益を折半すると申し出ています。油井と製油所は従来どおり会社が運営します。1年前なら大勝利だったでしょう。今や議会は全面接収を議決し、門には国旗が掲げられ、群衆を率いた者たちは政府にいます。拒否すれば、アーバーダーンに寄港するタンカーは一隻もないとイギリスは言っています。"
+ },
+ "te_ecw.74.f": {
+  "en": "The prime minister received the ambassador in bed, in gray pajamas, with a wool jacket over them. There were telephones on the blanket. He wept a little when he spoke about the villages, and laughed a good deal in between, and once he got up and walked quite briskly to the window to shut it. The ambassador had brought a proposal of four pages. The prime minister gave it back at the end. He said that it was very well typed. He asked whether the ambassador's wife was sleeping any better, and recommended lettuce.",
+  "ja": "首相は、灰色の寝間着に毛の上着を羽織り、ベッドで大使を迎えた。毛布の上には電話機が並んでいた。村々のことを話すときは少し泣き、その合間によく笑い、一度は立ち上がって、かなりきびきびと窓まで歩いて閉めた。大使は4ページの提案書を持参していた。首相は最後にそれを返した。実にきれいにタイプされていると言った。大使の奥方は少しは眠れるようになったかと尋ね、レタスを勧めた。"
+ },
+ "te_ecw.74.f_abadan": {
+  "en": "The brass was still polished on Mondays, because nobody had said to stop. Eleven men did the control room. They cleaned the dials, all of which stood at nothing, and wrote nothing in the book under each hour, and signed it. In the canteen there was a map with pins for the tankers. Somebody's boy had moved them all into the harbor, so that it looked like the busiest day that there had ever been. The foreman saw it, and he put one of them back out by Karachi, to be going on with, and left the rest.",
+  "ja": "真鍮は今も月曜ごとに磨かれていた。やめろと言う者がいなかったからだ。制御室は11人が受け持った。どれもゼロを指している計器盤を拭き、帳簿の各時刻の欄には何も書かずに署名した。食堂にはタンカーの位置をピンで示す地図があった。誰かの子供がピンをすべて港に移してしまい、史上いちばん忙しい日のように見えた。職長はそれを見て、とりあえず1本だけカラチ沖に戻し、残りはそのままにした。"
+ },
+ "te_ecw.74.t": {
+  "en": "Abadan Stands Idle",
+  "ja": "止まったままのアーバーダーン"
+ },
+ "te_ecw.74.t_offer": {
+  "en": "An Offer from London",
+  "ja": "ロンドンからの申し出"
+ },
+ "te_ecw.75.a": {
+  "en": "Go ahead. A suitcase of money will do most of it.",
+  "ja": "やれ。鞄一杯の金でほとんど片がつく。"
+ },
+ "te_ecw.75.b": {
+  "en": "Bring both sides to a table instead.",
+  "ja": "代わりに双方を交渉の席に着かせよう。"
+ },
+ "te_ecw.75.c": {
+  "en": "It is their oil and their prime minister.",
+  "ja": "彼らの石油であり、彼らの首相だ。"
+ },
+ "te_ecw.75.d": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "ja": "イランの石油は2年以上も閉じ込められたままで、イランの首相は和解に応じません。イギリスは、彼が共産主義者に扉を開こうとしており、その党は国内で最もよく組織されていると言います。彼らには首相を排除する計画があります。シャーが勅令で解任し、ある将軍が後を引き継ぎ、金で雇った群衆に歓呼させるというものです。首相がイギリス大使館を閉鎖したため、自分たちでは実行できません。そこで我々にやってほしいのです。"
+ },
+ "te_ecw.75.f": {
+  "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
+  "ja": "「これであの狂人を片づけるわけだ」と長官は言い、書類を手に取った。22ページあった。長官はテーブルを順に回った。我々一人一人に尋ね、我々はそれぞれ、はいと言うか、はいと記録できることを言った。大使は、選択の余地はないと言った。それ以来、あの声のことを考えている。私はこのために飛行機で駆けつけて眠っていなかった。覚えているのは、ミントキャンディーの皿があって、誰かが音を立てないようにひどくゆっくり包み紙をむいていたことだ。"
+ },
+ "te_ecw.75.t": {
+  "en": "A Plan for Tehran",
+  "ja": "テヘランへの一計"
+ },
+ "te_ecw.76.a": {
+  "en": "The shah governs now. Put the old man on trial.",
+  "ja": "今はシャーが統治する。老人は裁判にかけよ。"
+ },
+ "te_ecw.76.b": {
+  "en": "Send the old man home to his village, and call parliament.",
+  "ja": "老人は故郷の村へ帰し、議会を召集しよう。"
+ },
+ "te_ecw.76.d": {
+  "en": "The prime minister has fallen. The first try failed, and the shah flew to Rome with two suitcases. Three days later crowds came up from the bazaar with clubs and portraits, and tanks followed them to the prime minister's house. He got away over the garden wall and then gave himself up. The shah is coming home. British and American companies are ready to run the oilfields together and to pay us half. The old man is waiting in a cell.",
+  "ja": "首相は倒れました。最初の試みは失敗し、シャーはスーツケース2つを持ってローマへ飛びました。3日後、棍棒と肖像画を持った群衆がバザールから押し寄せ、戦車がその後について首相の家へ向かいました。首相は庭の塀を越えて逃れ、その後自首しました。シャーは帰国の途にあります。イギリスとアメリカの会社は、共同で油田を運営し、我々に半分を支払う用意ができています。老人は独房で待っています。"
+ },
+ "te_ecw.76.f": {
+  "en": "Paid out on Wednesday, from the green trunk.\\nTo the wrestlers of the south, by way of their trainer.\\nTo the butchers.\\nHire of trucks, eleven.\\nHire of a tank: not needed, the lieutenant came by himself.\\nPortraits of the shah, framed, forty. Unframed, several hundred, some of them of his father.\\nCab fares.\\nTo a man with a drum.\\nRemaining in the trunk, about nine-tenths. It was counted twice because nobody could believe it. The colonel has asked to whom he should give it back.",
+  "ja": "水曜日支払分、緑のトランクより。\\n南部の力士たちへ、その師匠を通じて。\\n肉屋たちへ。\\nトラックの借り賃、11台。\\n戦車の借り賃：不要。中尉が自分から来た。\\nシャーの肖像、額入り40枚。額なし数百枚、うち何枚かは父君の肖像。\\n辻馬車代。\\n太鼓を持った男へ。\\nトランクの残り、約9割。誰も信じられなかったので二度数えた。大佐は、誰に返せばよいのかと尋ねている。"
+ },
+ "te_ecw.76.t": {
+  "en": "The Second Attempt",
+  "ja": "二度目の試み"
+ },
+ "te_ecw.77.a": {
+  "en": "Keep the shah, and keep him out of politics.",
+  "ja": "シャーは残すが、政治には関わらせない。"
+ },
+ "te_ecw.77.b": {
+  "en": "The shah has left. So has the monarchy.",
+  "ja": "シャーは去った。王政も去ったのだ。"
+ },
+ "te_ecw.77.c": {
+  "en": "Settle the oil quickly, before they try again.",
+  "ja": "連中がまた仕掛ける前に、石油問題を早く片づけよう。"
+ },
+ "te_ecw.77.d": {
+  "en": "A colonel of the guard came to the prime minister's house at midnight with a decree from the shah dismissing him. The prime minister had been warned. He had the colonel arrested on the doorstep, and in the morning he told the country about it on the radio. The shah has flown to Baghdad. Papers found on the plotters lead to the American embassy. Statues of the shah's father are being pulled down in the squares, and the cabinet is asking whether to go further.",
+  "ja": "真夜中、近衛隊の大佐がシャーの首相解任の勅令を携えて首相の家にやって来ました。首相は事前に警告を受けていました。大佐を玄関先で逮捕させ、朝にはラジオで国民にそのことを伝えました。シャーはバグダードへ飛びました。陰謀者から見つかった文書は、アメリカ大使館につながっています。広場ではシャーの父の像が引き倒されており、内閣はさらに踏み込むべきかと問うています。"
+ },
+ "te_ecw.77.f": {
+  "en": "\\\"We tied the rope to a truck, and the truck slid. So a man climbed up to see how it was fixed. He was a plumber. He said that it was only four bolts, whoever had put it up had been cheating the municipality. He went home for a wrench. We all waited. People were eating melon. When he came back he undid the four bolts and got down and said now, and it came over all in one piece and lay there with its hand up. The boots stayed behind. They are still there, I think, the boots.\\\"",
+  "ja": "「ロープをトラックに結んだが、トラックのタイヤが滑った。そこで一人が、どう固定してあるのか見に登った。配管工だった。ボルト4本だけだ、建てた奴は市をだましていたんだと言った。そいつはレンチを取りに家へ帰った。みんなで待った。メロンを食べている者もいた。戻ってくるとボルト4本を外し、降りてきて、今だと言った。像は丸ごと倒れてきて、片手を上げたまま横たわった。長靴は残った。まだあそこにあると思う、あの長靴は」"
+ },
+ "te_ecw.77.t": {
+  "en": "A Colonel at Midnight",
+  "ja": "真夜中の大佐"
+ },
+ "te_ecw.78.a": {
+  "en": "He is sleeping. Let nobody disturb him.",
+  "ja": "お眠りになっている。誰も邪魔をするな。"
+ },
+ "te_ecw.78.b": {
+  "en": "Fetch doctors, from the prison if need be.",
+  "ja": "医師を呼べ。必要なら監獄からでもだ。"
+ },
+ "te_ecw.78.d": {
+  "en": "The leader has not come out of his rooms all day. The guards were afraid to knock. When one of them went in with the mail at eleven at night he found him on the floor beside the table, awake and unable to speak. The guards rang the ministers, who came, looked, and said that he was sleeping. The best doctors in Moscow are in prison, accused of plotting to murder him. Somebody now has to decide who is sent for, and how fast.",
+  "ja": "指導者は一日中、部屋から出てきません。警備兵は恐れてノックできませんでした。夜11時に一人が郵便物を持って入ると、テーブルのそばの床に倒れていました。意識はあるものの、話すことができません。警備兵は大臣たちに電話し、大臣たちはやって来て様子を見て、眠っておられると言いました。モスクワの最も優れた医師たちは、指導者の殺害を企てた罪で獄中にいます。今や誰かが、誰をどれほど急いで呼ぶかを決めねばなりません。"
+ },
+ "te_ecw.78.f": {
+  "en": "He was lying by the little dining table on his arm. There was a newspaper, and a bottle of mineral water, and his watch had stopped at half past six. Lozgachev asked him what was the matter and he made a sound. They put him on the sofa. They covered him with a rug and turned down his sleeves, which had been rolled up, because he must have been cold. Then they went out to telephone. The first minister said to ring the second. The second said to tell nobody. It was a warm night for the first of March, and the snow was coming off the roof.",
+  "ja": "彼は小さな食卓のそばで、片腕を下にして横たわっていた。新聞が一部、鉱水の瓶が一本あり、腕時計は6時半で止まっていた。ロズガチョフがどうなさいましたと聞くと、彼は声のようなものを出した。彼らはソファに寝かせた。膝掛けをかけ、寒かったに違いないので、まくってあった袖を下ろした。それから電話をかけに出た。第一の大臣は第二の大臣にかけろと言った。第二の大臣は誰にも言うなと言った。3月1日にしては暖かい夜で、屋根の雪が滑り落ちていた。"
+ },
+ "te_ecw.78.t": {
+  "en": "The Dacha at Kuntsevo",
+  "ja": "クンツェヴォの別荘"
+ },
+ "te_ecw.79.a": {
+  "en": "They will rule together, with Malenkov in the chair.",
+  "ja": "集団で統治する。議長はマレンコフだ。"
+ },
+ "te_ecw.79.b": {
+  "en": "The party decides. That means Khrushchev.",
+  "ja": "決めるのは党だ。つまりフルシチョフだ。"
+ },
+ "te_ecw.79.c": {
+  "en": "Beria knows everything about everyone.",
+  "ja": "ベリヤは誰のことでも何でも知っている。"
+ },
+ "te_ecw.79.d": {
+  "en": "Stalin is dead. He lies in the Hall of Columns, and so many people have come to see him that hundreds have been crushed in the streets around it. He named nobody to follow him. His ministers shared out his offices within hours, and each is watching the others. One of them runs the government, one the party, and one the police. The camps are full, the villages are poor, and half of Europe is waiting to see who signs the next order.",
+  "ja": "スターリンは死にました。遺体は円柱の間に安置され、あまりに多くの人が一目見ようと押し寄せたため、周辺の通りで何百人も圧死しています。彼は後継者を指名しませんでした。大臣たちは数時間のうちにその役職を分け合い、今は互いの出方をうかがっています。一人は政府を、一人は党を、一人は警察を握っています。収容所は満員で、村は貧しく、ヨーロッパの半分は次の命令に誰が署名するのかを見守っています。"
+ },
+ "te_ecw.79.f": {
+  "en": "\\\"I went because my friend Zina went. We thought we would just go and see him, like the New Year tree. At Trubnaya the street goes downhill and there were trucks across the bottom of it. I lost a galosh and then I lost Zina. A soldier on one of the trucks was pulling girls up by the collar, he was crying and shouting move the trucks, and somebody shouted back that there were no orders. I got home at night with one shoe. My mother hit me and then she sat down on the floor of the passage and held my foot.\\\"",
+  "ja": "「友達のジーナが行くから、私も行った。新年のもみの木を見るみたいに、ちょっと行って見てこようと思ったの。トルブナヤでは通りが下り坂になっていて、坂の下をトラックがふさいでいた。オーバーシューズを片方なくして、それからジーナを見失った。トラックの上の兵隊さんが女の子の襟をつかんで引き上げていた。泣きながら、トラックをどけろと叫んで、誰かが、命令がないと叫び返していた。夜、靴を片方だけ履いて帰った。母は私をぶって、それから廊下の床に座り込んで、私の足を抱いた」"
+ },
+ "te_ecw.79.t": {
+  "en": "The Hall of Columns",
+  "ja": "円柱の間"
+ },
+ "te_ecw.80.a": {
+  "en": "Ask for deeds, and promise some in return.",
+  "ja": "行動を求め、見返りも約束しよう。"
+ },
+ "te_ecw.80.b": {
+  "en": "Say something civil, and wait.",
+  "ja": "礼儀正しい言葉を述べて、様子を見よう。"
+ },
+ "te_ecw.80.c": {
+  "en": "Make it harder for them, while they are looking at each other.",
+  "ja": "向こうが互いをにらんでいる隙に、圧力を強めよう。"
+ },
+ "te_ecw.80.d": {
+  "en": "Radio Moscow has played slow music since early morning, and now it has said why. Stalin is dead. We have spent years asking what would happen on this day, and there turns out to be no plan. The new men in the Kremlin have said that there is no quarrel that can't be settled by talking. They may mean it, or they may only need time. The president would like to give a speech, and wants to know what he should ask for in it.",
+  "ja": "モスクワ放送は早朝から沈んだ音楽を流していましたが、ようやく理由を明かしました。スターリンが死んだのです。我々は何年も、この日が来たら何が起きるかと問い続けてきましたが、計画は何もないことがわかりました。クレムリンの新しい顔ぶれは、話し合いで解決できない争いはないと述べています。本気かもしれませんし、時間が必要なだけかもしれません。大統領は演説をしたいと考えており、そこで何を求めるべきかを知りたがっています。"
+ },
+ "te_ecw.80.f": {
+  "en": "\\\"What do we have?\\\"\\n\\\"We have a paper, Mr. President, from the last time he was ill.\\\"\\n\\\"And what does it say to do?\\\"\\n\\\"It says that a plan should be prepared.\\\"\\nThe president took off his glasses and rubbed his eyes. He said that for years the experts had been yapping about what would happen when this fellow died, and now he was dead, and he'd sent for the files, and he'd like somebody to look him in the face. Nobody did. Somebody's chair creaked.",
+  "ja": "「手元には何がある？」\\n「大統領、前回あの男が病気になったときの文書がございます」\\n「それで、何をしろと書いてある？」\\n「計画を準備すべきである、と」\\n大統領は眼鏡を外して目をこすった。専門家どもは何年も、あの男が死んだらどうなるかとわめき立てていた、そして今、男は死んだ、だから資料を取り寄せた、さあ誰か私の顔をまともに見てくれ、と言った。誰も見なかった。誰かの椅子がきしんだ。"
+ },
+ "te_ecw.80.t": {
+  "en": "The Morning Bulletin from Moscow",
+  "ja": "モスクワからの朝の速報"
+ },
+ "te_ecw.81.a": {
+  "en": "Send the tanks in.",
+  "ja": "戦車を送り込め。"
+ },
+ "te_ecw.81.b": {
+  "en": "Take back the quotas, and bring some butter.",
+  "ja": "ノルマを撤回し、バターを届けよう。"
+ },
+ "te_ecw.81.c": {
+  "en": "This half of Germany costs too much. See what it fetches.",
+  "ja": "このドイツの半分は金がかかりすぎる。いくらで売れるか見てみよう。"
+ },
+ "te_ecw.81.d": {
+  "en": "Building workers on the Stalinallee in Berlin put down their tools over a rise in the work quotas. By the next morning there were strikes in hundreds of East German towns, and crowds were shouting for free elections. In some places they have opened the prisons. The East German ministers have taken shelter in our headquarters at Karlshorst. We have twenty divisions in the country. We also have a good many people who told the Germans months ago that the quotas were a mistake.",
+  "ja": "ベルリンのスターリン大通りの建設労働者が、作業ノルマの引き上げに抗議して仕事を放棄しました。翌朝には東ドイツの何百もの町でストライキが起き、群衆は自由選挙を叫んでいました。監獄を開け放った所もあります。東ドイツの大臣たちは、カールスホルストの我が方の司令部に避難しています。我々はこの国に20個師団を置いています。何か月も前に、あのノルマは間違いだとドイツ人に忠告した者も大勢います。"
+ },
+ "te_ecw.81.f": {
+  "en": "The bricklayers of Block 40 had written a letter about the quotas, politely, with their names. Two of them were to carry it to the ministry. The others said that they had better all go, so that the two would come back. There were eighty when they started. Somebody had taken down the banner from the site, the one that said that they were raising their quotas in honor of the first of May, and turned it around and painted on the back. At the Alexanderplatz a woman selling newspapers asked them where they were off to, and packed up her stall.",
+  "ja": "第40区画のれんが工たちは、ノルマについて、丁寧な言葉で、名前を連ねて手紙を書いた。二人が省へ届けるはずだった。ほかの者は、その二人がちゃんと帰ってこられるように、全員で行くほうがいいと言った。出発したときは80人だった。誰かが現場の横断幕、メーデーを祝してノルマを引き上げますと書かれたものを下ろし、裏返して裏に文字を書いた。アレクサンダー広場では、新聞を売っていた女がどこへ行くのかと尋ね、売り台をたたんだ。"
+ },
+ "te_ecw.81.t": {
+  "en": "The Stalinallee Walks Out",
+  "ja": "スターリン大通りのストライキ"
+ },
+ "te_ecw.82.a": {
+  "en": "Open the food stores to anyone who comes.",
+  "ja": "来る者には誰にでも食料庫を開こう。"
+ },
+ "te_ecw.82.b": {
+  "en": "Say that we are sorry, and nothing else.",
+  "ja": "お気の毒にとだけ言い、それ以上は何も言うな。"
+ },
+ "te_ecw.82.c": {
+  "en": "Tell them over the radio to keep going.",
+  "ja": "ラジオで、闘いを続けろと伝えよう。"
+ },
+ "te_ecw.82.d": {
+  "en": "Soviet tanks have put down a rising in East Germany. Boys threw stones at them near the Potsdamer Platz, a few hundred yards from our own sentries, and our sentries watched. Some dozens of people are dead and thousands are under arrest. Our radio station in Berlin had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food in the west of the city.",
+  "ja": "ソ連の戦車が東ドイツの蜂起を鎮圧しました。我が方の歩哨から数百ヤードのポツダム広場近くで、少年たちが戦車に石を投げ、歩哨はそれを見ていました。数十人が死亡し、数千人が逮捕されています。ベルリンの我が国のラジオ局は、ストライキ参加者の要求を毎時読み上げていました。蜂起を呼びかけはしませんでしたが、向こう側の人々はそれに勇気づけられました。市の西側には大量の食料備蓄があります。"
+ },
+ "te_ecw.82.d_no_berlin": {
+  "en": "Soviet tanks have put down a rising in East Germany. We have had nobody in Berlin since our garrison left, and what we know comes from people who got over the zone border at night. Some dozens are dead and thousands are under arrest. Our radio had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food on our side of the line.",
+  "ja": "ソ連の戦車が東ドイツの蜂起を鎮圧しました。駐留部隊が去って以来、ベルリンには我が国の者がおらず、わかっているのは夜に占領地区の境界を越えてきた人々から聞いたことだけです。数十人が死亡し、数千人が逮捕されています。我が国のラジオは、ストライキ参加者の要求を毎時読み上げていました。蜂起を呼びかけはしませんでしたが、向こう側の人々はそれに勇気づけられました。境界のこちら側には大量の食料備蓄があります。"
+ },
+ "te_ecw.82.f": {
+  "en": "The storekeeper had been counting the reserve for years and had never been asked for any of it. Canned milk, lard, flour, dried peas, four thousand tons of peas. On the Friday an old man with a rucksack came over from the Soviet side and asked if this was where one bought things. It wasn't, the storekeeper said. The old man had seven ration cards with him, for his whole staircase. He had written down what each of them wanted. The one on the third floor would like to know whether there was any coffee. The storekeeper said that he would ask.",
+  "ja": "倉庫番は何年も備蓄を数えてきたが、一度も出せと言われたことがなかった。練乳、ラード、小麦粉、干しエンドウ、エンドウだけで4,000トン。金曜、リュックサックを背負った老人がソ連側からやって来て、ここで物が買えるのかと尋ねた。いや、買えない、と倉庫番は言った。老人は同じ階段の住人全員分、7冊の配給手帳を持っていた。それぞれの希望も書き留めてあった。4階の人はコーヒーがあるか知りたがっていた。倉庫番は、聞いてみようと言った。"
+ },
+ "te_ecw.82.t": {
+  "en": "Tanks in the Leipziger Strasse",
+  "ja": "ライプツィヒ通りの戦車"
+ },
+ "te_ecw.83.a": {
+  "en": "It is a trick to keep the Germans out of our hands.",
+  "ja": "ドイツ人を我々の手に渡さないための策略だ。"
+ },
+ "te_ecw.83.b": {
+  "en": "Take it. One Germany, on nobody's side.",
+  "ja": "受け入れよう。どちらの側にもつかない一つのドイツを。"
+ },
+ "te_ecw.83.d": {
+  "en": "Moscow has told us that it would give up East Germany. The whole country could have one government and a free vote, if it kept out of every alliance. They seem to think that their half costs more than it brings in. Our military staff say that there is no defending Europe without the Germans. The West German chancellor, who is not neutral about anything, asks us to hear him before we answer.",
+  "ja": "モスクワは、東ドイツを手放してもよいと伝えてきました。あらゆる同盟に加わらないのであれば、国全体が一つの政府と自由な投票を持てるというのです。彼らは自分たちの半分が稼ぎより金食いだと考えているようです。我が方の軍事幕僚は、ドイツ人抜きではヨーロッパを守れないと言っています。何事にも中立ではない西ドイツの首相は、回答の前に自分の話を聞いてほしいと求めています。"
+ },
+ "te_ecw.83.f": {
+  "en": "\\\"Say it is a trap. Then why does it look like that? If I was setting a trap I'd put more cheese in it.\\\"\\n\\\"That's what they would want us to think.\\\"\\n\\\"All right. Say it isn't a trap.\\\"\\nNobody had prepared for that one. The man from the Pentagon turned his folder over and looked at the back. The desk officer for Germany, who had been there since 1945 and had a brother-in-law in Magdeburg, said that he would only like to point out that nobody had asked the Germans. It was entered in the minutes under other business.",
+  "ja": "「罠だとしよう。なら、なぜあんな見た目なんだ？　私が罠を仕掛けるなら、もっとチーズを入れる」\\n「そう思わせたいんですよ」\\n「よし。では罠ではないとしよう」\\nこちらの用意は誰もしていなかった。ペンタゴンの男はファイルを裏返して裏表紙を眺めた。1945年から勤め、マクデブルクに義兄のいるドイツ担当官は、一つだけ指摘しておきたいが、誰もドイツ人の意見を聞いていない、と言った。それは議事録の「その他」に記載された。"
+ },
+ "te_ecw.83.t": {
+  "en": "One Germany, for a Price",
+  "ja": "一つのドイツ、ただし代償つき"
+ },
+ "te_ecw.84.a": {
+  "en": "Make them sovereign, and make them an ally.",
+  "ja": "主権を与え、同盟国にしよう。"
+ },
+ "te_ecw.84.b": {
+  "en": "Make them sovereign, and leave the uniforms out of it.",
+  "ja": "主権は与えるが、軍服は抜きだ。"
+ },
+ "te_ecw.84.c": {
+  "en": "Leave things as they are.",
+  "ja": "現状のままにしておこう。"
+ },
+ "te_ecw.84.d": {
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "ja": "我々は同盟国にエルベ川でヨーロッパを守ると約束しましたが、兵が足りません。ドイツ人にはいます。西ドイツは数年前から自らの政府を持っています。警察はあっても軍はなく、1949年の占領条例により、その外交政策には我が国の同意が必要です。フランスは欧州共通の軍を提案しながら、考え直しました。イギリスは、西ドイツをあっさり主権国家にし、NATOに加盟させて自前の12個師団を編成させるべきだと提案しています。多くのドイツ人はこれに反対しています。"
+ },
+ "te_ecw.84.d_again": {
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "ja": "2年前、我々は西ドイツを、自らの政府を持ち、軍はなく、1949年の占領条例の下に置いたまま据え置きました。それでも同盟国にはエルベ川でヨーロッパを守ると約束したままで、兵は今も足りません。イギリスは例の案、主権を持つ西ドイツがNATOに加盟して12個師団を編成するという案を再び持ち出しました。多くのドイツ人は今も反対しています。ボンの政府は書面での回答を求めており、二度と求めることはありません。"
+ },
+ "te_ecw.84.d_alone": {
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "ja": "西ドイツは数年前から自らの政府を持っています。警察はあっても軍はなく、1949年の占領条例により、その外交政策には我が国の同意が必要です。今、主権を求めています。加盟できる西側の同盟はありません。国務省はそれでも、武装させず誰にも縛らないまま独り立ちさせたいと考えています。統合参謀本部はドイツの12個師団を欲しがっており、それを得るためならボンと単独で条約を結ぶつもりです。多くのドイツ人は、軍を持つこと自体に反対しています。"
+ },
+ "te_ecw.84.e": {
+  "en": "Make them sovereign, and sign a pact with them alone.",
+  "ja": "主権を与え、彼らとだけ協定を結ぼう。"
+ },
+ "te_ecw.84.f": {
+  "en": "The office in Bonn that was not a ministry of war had been given two floors over a barracks stable and told to be discreet. A tailor had sent a uniform for them to look at. It was double-breasted and slate gray, so that nobody could say that it looked like the last one, and it was generally agreed that it looked like a bus conductor's. The clerk who fitted it best had to put it on and walk up and down. Someone asked him to salute. He started to and stopped, and asked which kind.",
+  "ja": "戦争省ではないボンのその役所は、兵舎の厩の上の二つの階を与えられ、目立たぬようにと言い渡されていた。仕立屋が見本の軍服を一着送ってきた。以前のものに似ていると言われないように、ダブルで灰青色だった。そして、バスの車掌のようだというのが一致した意見だった。いちばん寸法の合う事務員が着せられて、行ったり来たりさせられた。誰かが敬礼してみろと言った。彼はしかけて手を止め、どの敬礼ですかと聞いた。"
+ },
+ "te_ecw.84.f_again": {
+  "en": "The office in Bonn that was not a ministry of war had moved twice and still had the uniform. It hung in a cupboard with the brooms. The clerk who used to put it on for visitors had grown too stout for it, so a younger one was sent for, and stood on a chair while the tailor let down the trousers. The tailor asked if there would be an order this time. He had been keeping four bales of the cloth for them in his back room, and he needed the room.",
+  "ja": "戦争省ではないボンのその役所は二度引っ越したが、軍服はまだあった。ほうきと一緒に戸棚に掛かっていた。来客のたびに着ていた事務員は太って入らなくなったので、若いのが呼ばれ、仕立屋がズボンの裾を下ろす間、椅子の上に立たされた。仕立屋は、今度こそ注文が出るのかと尋ねた。彼は奥の部屋に生地を4反、取り置いてくれていて、その部屋が必要なのだった。"
+ },
+ "te_ecw.84.t": {
+  "en": "Twelve Divisions",
+  "ja": "12個師団"
+ },
+ "te_ecw.85.a": {
+  "en": "Agree. Better beside us than across from us.",
+  "ja": "賛成する。向こう側より、こちら側にいるほうがいい。"
+ },
+ "te_ecw.85.b": {
+  "en": "Agree, if the British stay on the Rhine.",
+  "ja": "イギリスがライン川に留まるなら賛成する。"
+ },
+ "te_ecw.85.c": {
+  "en": "Never. Let the assembly throw this one out as well.",
+  "ja": "断じて認めない。議会にこれも葬らせよう。"
+ },
+ "te_ecw.85.d": {
+  "en": "The Americans want West Germany to have an army and a place in NATO. Three times in seventy years a German army has come over our border, the last time in 1940. The assembly has already sung the Marseillaise over the grave of one plan for German soldiers. This one has limits written into it, with inspectors, and lists what the Germans may not build. The British say that they would keep four divisions on the Rhine if that would help us sleep.",
+  "ja": "アメリカは、西ドイツに軍とNATOの席を持たせることを望んでいます。この70年で三度、ドイツ軍は我が国の国境を越えてきました。直近は1940年です。議会はすでに、ドイツ兵に関するある計画の墓の上で「ラ・マルセイエーズ」を歌いました。今回の案には制限が明記され、査察官が置かれ、ドイツが製造してはならないものが列挙されています。イギリスは、我々の安眠の助けになるなら、ライン川に4個師団を残すと言っています。"
+ },
+ "te_ecw.85.f": {
+  "en": "\\\"I was asked to vote for it by a very intelligent young man from the ministry. He had a diagram. I told him that I was at Verdun with my brother and at Buchenwald without him, and that I would look at the diagram. It was a good one. There were arrows. I asked him which of the arrows was the Germans and he showed me, and it went from left to right, away from us. So I said, well, that's something. I voted against it all the same. My wife says that I should have abstained.\\\"",
+  "ja": "「省のたいそう頭のいい若者に、賛成票を入れてくれと頼まれた。図を持っていた。私は、ヴェルダンには弟と一緒にいたが、ブーヘンヴァルトには弟なしでいた、その図は見せてもらおう、と言った。いい図だった。矢印があった。どの矢印がドイツ人かと聞くと教えてくれた。左から右へ、こちらから離れる向きだった。それで、まあ、それは何よりだ、と言った。それでも反対票を入れた。妻は、棄権すべきだったと言っている」"
+ },
+ "te_ecw.85.t": {
+  "en": "Germans in Uniform",
+  "ja": "軍服を着たドイツ人"
+ },
+ "te_ecw.86.a": {
+  "en": "One treaty, one command, one marshal.",
+  "ja": "一つの条約、一つの指揮系統、一人の元帥。"
+ },
+ "te_ecw.86.b": {
+  "en": "Offer them a neutral Germany, one last time.",
+  "ja": "最後にもう一度、中立のドイツを持ちかけよう。"
+ },
+ "te_ecw.86.c": {
+  "en": "Send an ambassador to Bonn, and see what they want.",
+  "ja": "ボンに大使を送り、彼らの望みを探ろう。"
+ },
+ "te_ecw.86.d": {
+  "en": "West Germany is a sovereign state. In the west they are talking about its new divisions and who will command them. Our own allies are tied to us by twenty separate treaties. The general staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that there is still a way to buy a neutral Germany, if there is anyone left to buy it from.",
+  "ja": "西ドイツは主権国家です。西側では、その新しい師団と誰がそれを指揮するかが話題になっています。我が同盟国は20の個別の条約で我々と結ばれています。参謀本部は、全同盟国を一本の条約にまとめ、司令官は一人、それも我が国の人間にしたがっています。外交官は、中立のドイツを買い取る道はまだあると考えています。売り手がまだ残っていればの話ですが。"
+ },
+ "te_ecw.86.d_unarmed": {
+  "en": "West Germany is a sovereign state. It has no army and has joined no alliance, and our general staff doesn't expect that to last. Our own allies are tied to us by twenty separate treaties. The staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that an unarmed Germany in the west might still be joined to the one in the east, if we made the offer.",
+  "ja": "西ドイツは主権国家です。軍を持たず、どの同盟にも加わっていませんが、我が参謀本部はそれが続くとは考えていません。我が同盟国は20の個別の条約で我々と結ばれています。参謀本部は、全同盟国を一本の条約にまとめ、司令官は一人、それも我が国の人間にしたがっています。外交官は、こちらから申し出れば、西の非武装のドイツを東のドイツとまだ一つにできるかもしれないと考えています。"
+ },
+ "te_ecw.86.f": {
+  "en": "It was signed in the palace on the Krakowskie Przedmieście, in the room where the Poles hold their dances. Everyone had a flag and a small bottle of water. The text had come from Moscow in good time, and the Albanians had suggested a comma. The interpreter from Budapest had to translate the word for 'voluntary' four times in one paragraph, and said that by the fourth it had begun to sound like the name of a village. After lunch they were shown the reconstruction of the old town. It was coming along very well.",
+  "ja": "署名はクラクフ郊外通りの宮殿、ポーランド人が舞踏会を開く広間で行われた。全員に小旗と小瓶の水が配られた。条文はモスクワから余裕をもって届いており、アルバニア側は読点を一つ提案した。ブダペストから来た通訳は、一つの段落の中で「自発的」という語を四度訳さねばならず、四度目にはどこかの村の名前のように聞こえてきたと言った。昼食後、一行は旧市街の再建ぶりを見せられた。実に順調に進んでいた。"
+ },
+ "te_ecw.86.t": {
+  "en": "The Treaty in Warsaw",
+  "ja": "ワルシャワの条約"
+ },
+ "te_ecw.87.a": {
+  "en": "Leave, and let them be another Switzerland.",
+  "ja": "撤退し、もう一つのスイスにしてやろう。"
+ },
+ "te_ecw.87.b": {
+  "en": "Leave, once they have paid for the oilfields.",
+  "ja": "油田の代金を払ってもらってから撤退しよう。"
+ },
+ "te_ecw.87.c": {
+  "en": "We don't leave places. Tell them so nicely.",
+  "ja": "我々は撤退などしない。丁重にそう伝えよ。"
+ },
+ "te_ecw.87.d": {
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "ja": "我々は1945年以来、オーストリア東部に部隊を置いており、残りの地域にはアメリカ、イギリス、フランスがいます。この国は選挙で選ばれた自らの政府を持ち、その政府は我々全員に帰ってほしいと望んでいます。我々はその石油を汲み上げ、工場を動かしてきました。オーストリア側は、我々が去ればスイスのように中立を保つと言っています。そうなれば、ドイツとイタリアにいる西側の軍の間に、二つの中立国が横たわることになります。我々はこれまで、どこからも撤退したことがありません。"
+ },
+ "te_ecw.87.d_again": {
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
+  "ja": "オーストリア側がまた来ています。2年前、我々は部隊を同国の東部に残すと伝えました。彼らの提案は変わっていません。4か国の軍がすべて引き揚げれば、オーストリアはスイスのように中立を保つというものです。外務省は、ドイツとイタリアにいる西側の軍の間に二つの中立国があることは、駐留軍より価値があると考えています。参謀本部はウィーンへの道を確保しておきたがっています。首相は、三度目の訪問はないと言っています。"
+ },
+ "te_ecw.87.f": {
+  "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
+  "ja": "オーストリアの首相はギターを持参していた。つまり、外務大臣が持ってきたか、誰かが彼に貸したのである。夕食後、首相は、我々がいなくなってもワインはまだそこにある、という歌を歌い、それを訳させたところ、元帥たちは気に入った。外務担当の次官は酒を飲まず、大使の隣に座って樽の数を足していた。物品で1億5000万ドル、石油1,000万トン。1時半、彼は静かに、数字は合いましたと言った。誰にも聞こえなかった。皆は2番を歌っていた。"
+ },
+ "te_ecw.87.f_again": {
+  "en": "They were given the same rooms as the last time, and the foreign minister found the collar stud he had lost then, in a saucer on the washstand. The woman who kept the floor had saved it for him. She asked if they had brought the guitar. They had not. The chancellor was sitting on the bed with the draft on his knees, and he read her the paragraph about the troops, slowly, in his bad Russian. She listened with the towels over her arm. She said that her son was with them, in Baden, in the stores, and that he never wrote.",
+  "ja": "彼らは前回と同じ部屋をあてがわれ、外務大臣は前回なくしたカラーボタンが洗面台の小皿にあるのを見つけた。その階の係の女が取っておいてくれたのだ。彼女はギターは持ってきたかと尋ねた。持ってきていなかった。首相は草案を膝に載せてベッドに腰かけ、部隊に関する段落を、下手なロシア語でゆっくり読んで聞かせた。彼女はタオルを腕に掛けて聞いていた。息子があの人たちの中に、バーデンの倉庫にいるんです、手紙をよこしたことがないんです、と言った。"
+ },
+ "te_ecw.87.t": {
+  "en": "A Chancellor in Moscow",
+  "ja": "モスクワに来た首相"
+ },
+ "te_ecw.88.a": {
+  "en": "Neutral for ever, and glad of it.",
+  "ja": "永世中立だ。それを喜ぼう。"
+ },
+ "te_ecw.88.b": {
+  "en": "Thank them all, and apply to join NATO.",
+  "ja": "皆に礼を言い、NATO加盟を申請しよう。"
+ },
+ "te_ecw.88.c": {
+  "en": "Thank them all, and promise nothing.",
+  "ja": "皆に礼を言い、何も約束しない。"
+ },
+ "te_ecw.88.d": {
+  "en": "The four foreign ministers have signed the treaty at the Belvedere, and the crowd in the gardens wouldn't go home until they had waved from the balcony together. The last foreign soldiers will be gone within months. In Moscow we said that we would be neutral, and it is for our parliament to make that a law. It has to do it freely, after the troops have left, so nobody could stop us from choosing something else.",
+  "ja": "4か国の外務大臣がベルヴェデーレ宮殿で条約に署名し、庭園の群衆は大臣たちがそろってバルコニーから手を振るまで帰ろうとしませんでした。数か月のうちに最後の外国兵が去ります。モスクワで我々は中立を保つと述べましたが、それを法律にするのは我が国の議会です。部隊が去った後に自由に行わねばならないので、我々が別の道を選んでも誰も止められません。"
+ },
+ "te_ecw.88.f": {
+  "en": "\\\"He held it up, the treaty, open, with all the seals hanging off it, and we couldn't hear a word because they had forgotten to turn on the loudspeaker. It didn't matter. My father was standing on a flower bed. He never walked on a flower bed in his life. Then they all came out and there was the Russian one with his hat, waving it, and somebody behind me said, look at him, he's gladder to go than we are. We walked home along the Rennweg. There was a jeep with four of them in it, and they looked as if they'd like to be told something.\\\"",
+  "ja": "「あの人が条約を、開いたまま、封印をいっぱいぶら下げて掲げたけど、スピーカーを入れ忘れていたから一言も聞こえなかった。それでもよかった。父は花壇の上に立っていた。生まれてこのかた花壇を踏んだことのない人なのに。それから全員が出てきて、ロシアの人が帽子を振っていて、後ろの誰かが言った。見ろよ、あいつ、帰れるのが俺たちより嬉しそうだ。レンヴェークを歩いて帰った。兵隊が4人乗ったジープがいて、何か声をかけてほしそうな顔をしていた」"
+ },
+ "te_ecw.88.t": {
+  "en": "Austria Is Free",
+  "ja": "オーストリアは自由だ"
+ },
+ "te_ecw.91.a": {
+  "en": "Promise it. They stay for as long as they are wanted.",
+  "ja": "約束しよう。必要とされる限り駐留する。"
+ },
+ "te_ecw.91.b": {
+  "en": "They stay, and Bonn pays for them.",
+  "ja": "駐留する。費用はボンに払わせる。"
+ },
+ "te_ecw.91.c": {
+  "en": "We won't tie the army down. Tell Paris no.",
+  "ja": "陸軍を縛るつもりはない。パリには断れ。"
+ },
+ "te_ecw.91.d": {
+  "en": "The French will let West Germany into NATO if we promise to keep four divisions and an air force on the Rhine for as long as our allies want them there. If we refuse, they will vote the plan down. No British government has ever bound itself to keep an army on the continent in peacetime. The Treasury says that the divisions cost us marks, which we have to buy. The chiefs of staff would have kept them there in any case.",
+  "ja": "フランスは、同盟国が望む限りライン川に4個師団と空軍を駐留させると我々が約束すれば、西ドイツのNATO加盟を認めます。拒めば、議会でこの計画を否決するでしょう。イギリス政府が平時に大陸に軍を置き続けると自らを縛ったことは一度もありません。大蔵省は、師団の駐留にはマルクがかかり、それを買わねばならないと言っています。参謀総長たちは、いずれにせよ駐留させ続けるつもりでした。"
+ },
+ "te_ecw.91.f": {
+  "en": "\\\"It's a nice flat, I'll say that. There's a boiler in the cellar, and a man who sees to it. But we were told eighteen months, and I left my mother's dresser with my sister, and now Ron comes in and says that it's for as long as we're wanted. I said, wanted by who? He said the French. I said, well, nobody asked me. The girl downstairs is teaching me to do the thing with the potatoes. Our Susan says ja to the milkman. I suppose I had better write about the dresser.\\\"",
+  "ja": "「いいアパートよ、それは認める。地下にボイラーがあって、面倒を見る男の人もいる。でも18か月と聞いていたから、母さんの食器棚は姉さんに預けてきたのに、ロンが帰ってきて、必要とされる限りだって言うの。誰に必要とされるのって聞いたら、フランス人だって。私は何も聞かれてませんけど、って言ったわ。下の階の娘さんが、じゃがいもであれを作るのを教えてくれてる。うちのスーザンは牛乳屋さんにヤーって言うの。食器棚のこと、手紙に書いたほうがよさそうね」"
+ },
+ "te_ecw.91.t": {
+  "en": "Four Divisions on the Rhine",
+  "ja": "ライン川の4個師団"
+ },
+ "te_ecw_abadan_lost": {
+  "en": "The Refinery Lost",
+  "ja": "失われた製油所"
+ },
+ "te_ecw_abadan_lost_desc": {
+  "en": "The largest refinery in the world stands idle, and it used to be ours.",
+  "ja": "世界最大の製油所が止まったままです。かつては我が国のものでした。"
+ },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "ja": "大赦"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "ja": "100万人の囚人が家路につき、警察長官は合法性について演説している。"
+ },
+ "te_ecw_associate": {
+  "en": "An Observer in Luxembourg",
+  "ja": "ルクセンブルクのオブザーバー"
+ },
+ "te_ecw_associate_desc": {
+  "en": "Our mission sits in on the coal and steel talks and signs nothing.",
+  "ja": "我が国の代表団は石炭と鉄鋼の協議に同席し、何にも署名しません。"
+ },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "ja": "オーストリアは自由だ"
+ },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "ja": "最後の外国兵が去り、我々は中立を守ると誓った。"
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "ja": "約束はしない"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "ja": "外国兵は去ったが、我々は次に何をするかを明言していない。"
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "ja": "ツィスタースドルフの石油"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "ja": "オーストリアは条約の代価を原油で支払っている。"
+ },
+ "te_ecw_bomb_paraded": {
+  "en": "A Bomb Announced",
+  "ja": "公表された爆弾"
+ },
+ "te_ecw_bomb_paraded_desc": {
+  "en": "The whole world knows that we have the bomb.",
+  "ja": "我が国が爆弾を持っていることは全世界が知っています。"
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "ja": "平和への機会"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "ja": "大統領はソビエト連邦に行動で示すよう求めた。"
+ },
+ "te_ecw_coal_and_steel": {
+  "en": "Coal and Steel Pool",
+  "ja": "石炭鉄鋼プール"
+ },
+ "te_ecw_coal_and_steel_desc": {
+  "en": "Coal and steel cross the borders of the member countries without duties or quotas.",
+  "ja": "石炭と鉄鋼は、関税も割当もなく加盟国の国境を越えます。"
+ },
+ "te_ecw_coal_and_vetoes": {
+  "en": "Coal and Steel by Agreement",
+  "ja": "合意による石炭と鉄鋼"
+ },
+ "te_ecw_coal_and_vetoes_desc": {
+  "en": "The member countries share coal and steel, and each may block what it doesn't like.",
+  "ja": "加盟国は石炭と鉄鋼を分かち合い、各国は気に入らない決定を阻止できます。"
+ },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "ja": "集団指導体制"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "ja": "一人が握っていた権力を数人で分け合い、互いを見張っている。"
+ },
+ "te_ecw_concession_stands": {
+  "en": "The Concession Stands",
+  "ja": "利権の存続"
+ },
+ "te_ecw_concession_stands_desc": {
+  "en": "A foreign company keeps the oil on the terms of 1933.",
+  "ja": "外国の会社が、1933年の条件で石油を握り続けます。"
+ },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "ja": "国際石油合弁"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "ja": "イギリス、アメリカ、オランダ、フランスの企業が我々の石油を汲み上げ、半分を我々に支払う。"
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "ja": "イラン石油の分け前"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "ja": "我が国の企業がアーバーダーンの合弁事業に参加している。"
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "ja": "石油なき経済"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "ja": "政府は国債と絨毯と干し果物で支払いをまかなっている。"
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "ja": "最初の稲妻"
+ },
+ "te_ecw_first_lightning_desc": {
+  "en": "Our bomb works, and few of our own people know it yet.",
+  "ja": "我が国の爆弾は成功しましたが、国内でもそれを知る者はまだわずかです。"
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "ja": "全権"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "ja": "議会は首相に法令による統治を認めた。"
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "ja": "ライン駐留軍"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "ja": "我が国の師団は、望まれる限りドイツに留まる。"
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "ja": "利益の折半"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "ja": "会社は油井の操業を続け、収益の半分を我々に支払う。"
+ },
+ "te_ecw_inspectors": {
+  "en": "Inspectors",
+  "ja": "査察官"
+ },
+ "te_ecw_inspectors_desc": {
+  "en": "Foreign inspectors count our bombs, and ours count theirs.",
+  "ja": "外国の査察官が我が国の爆弾を数え、我が国の査察官が相手の爆弾を数えます。"
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "ja": "イラン共和国"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "ja": "シャーは去り、国は彼を待たなかった。"
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "ja": "オーストリアからの撤退"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "ja": "我が軍はオーストリアから撤退した。誰も予想しなかったことだ。"
+ },
+ "te_ecw_let_abadan_go": {
+  "en": "Abadan Let Go",
+  "ja": "手放したアーバーダーン"
+ },
+ "te_ecw_let_abadan_go_desc": {
+  "en": "We were paid for the refinery, and gave it up without a quarrel.",
+  "ja": "製油所の代金を受け取り、争うことなく手放しました。"
+ },
+ "te_ecw_name_beria": {
+  "en": "Beria",
+  "ja": "ベリヤ"
+ },
+ "te_ecw_name_khrushchev": {
+  "en": "Khrushchev",
+  "ja": "フルシチョフ"
+ },
+ "te_ecw_name_lavrentiy": {
+  "en": "Lavrentiy",
+  "ja": "ラヴレンチー"
+ },
+ "te_ecw_name_malenkov": {
+  "en": "Malenkov",
+  "ja": "マレンコフ"
+ },
+ "te_ecw_name_nikita": {
+  "en": "Nikita",
+  "ja": "ニキータ"
+ },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "ja": "新しい軍服の軍隊"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "ja": "ドイツ軍が一から編成されている。アメリカ製の戦車と、鉄帽をめぐる論争とともに。"
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "ja": "新路線"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "ja": "作業ノルマは元の水準に戻り、店にはバターがある。"
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "ja": "処女地とトウモロコシ"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "ja": "新しい第一書記は草原を開墾しようとし、自ら視察に出かけていく。"
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "ja": "ドイツ兵は不要"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "ja": "我々はドイツ軍の創設を否決した。"
+ },
+ "te_ecw_no_takers": {
+  "en": "No Takers",
+  "ja": "応じる者なし"
+ },
+ "te_ecw_no_takers_desc": {
+  "en": "We offered our old enemy a partnership and were turned down.",
+  "ja": "かつての敵に提携を申し出て、断られました。"
+ },
+ "te_ecw_oil_boycott": {
+  "en": "No Tankers at Abadan",
+  "ja": "タンカーの来ないアーバーダーン"
+ },
+ "te_ecw_oil_boycott_desc": {
+  "en": "The British keep tankers and engineers away from our oil.",
+  "ja": "イギリスは、タンカーと技術者を我が国の石油から遠ざけています。"
+ },
+ "te_ecw_oil_coup_header": {
+  "en": "Coup in Tehran",
+  "ja": "テヘランのクーデター"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "ja": "国営の石油"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "ja": "イランの石油会社は、タンカーをよこした者なら誰にでも売る。"
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "ja": "モスクワへの石油"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "ja": "我々はソビエト連邦に10年分の石油と物資を負っている。"
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "ja": "手放したアーバーダーン"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "ja": "製油所が我々のものだというふりは、もうやめた。"
+ },
+ "te_ecw_oil_half_button": {
+  "en": "Settle for Half",
+  "ja": "折半で決着する"
+ },
+ "te_ecw_oil_half_button_desc": {
+  "en": "Take half of the profits, and let the British company run the wells.",
+  "ja": "利益の半分を受け取り、イギリスの会社に油井を運営させます。"
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "ja": "石油は我々のもの"
+ },
+ "te_ecw_oil_is_ours_desc": {
+  "en": "The flag of Iran flies over the refinery at Abadan.",
+  "ja": "アーバーダーンの製油所にイランの国旗が翻っています。"
+ },
+ "te_ecw_oil_kept_header": {
+  "en": "Iran's Oil",
+  "ja": "イランの石油"
+ },
+ "te_ecw_oil_pay_button": {
+  "en": "Let Abadan Go",
+  "ja": "アーバーダーンを手放す"
+ },
+ "te_ecw_oil_pay_button_desc": {
+  "en": "Accept that the refinery is Iran's, and take money for it.",
+  "ja": "製油所がイランのものであることを認め、代金を受け取ります。"
+ },
+ "te_ecw_oil_settled_header": {
+  "en": "Half Each",
+  "ja": "利益の折半"
+ },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "ja": "守り抜いたアーバーダーン"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "ja": "我々は不買運動に耐え抜き、石油を守った。"
+ },
+ "te_ecw_own_steel": {
+  "en": "Our Own Steel",
+  "ja": "自前の鉄鋼"
+ },
+ "te_ecw_own_steel_desc": {
+  "en": "We buy and sell coal and steel as we see fit.",
+  "ja": "石炭と鉄鋼は、我々の判断で自由に売買します。"
+ },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "ja": "食料小包"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "ja": "東ドイツ人がラードと粉ミルクを受け取りに越境してくる。"
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "ja": "パリ協定"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "ja": "西ドイツは製造しない兵器を文書で約束した。"
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "ja": "国家人民軍"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "ja": "兵営人民警察には灰緑色の軍服と新しい名が与えられた。"
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "ja": "失敗した陰謀"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "ja": "首謀者たちは獄中にあり、誰が金を出したかは皆が知っている。"
+ },
+ "te_ecw_political_community": {
+  "en": "Talk of a United Europe",
+  "ja": "欧州統合の機運"
+ },
+ "te_ecw_political_community_desc": {
+  "en": "We are drafting a constitution for the countries of the coal and steel pool.",
+  "ja": "石炭鉄鋼プールの加盟国のための憲法を起草しています。"
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "ja": "東方向けラジオ"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "ja": "我々の放送局は、東ヨーロッパの新聞が書かないことを伝えている。"
+ },
+ "te_ecw_rearmament": {
+  "en": "Rearmament",
+  "ja": "再軍備"
+ },
+ "te_ecw_rearmament_desc": {
+  "en": "The defense budget has grown several times over.",
+  "ja": "国防予算は数倍に膨れ上がりました。"
+ },
+ "te_ecw_ruhr_held": {
+  "en": "The Ruhr Under Control",
+  "ja": "管理下のルール"
+ },
+ "te_ecw_ruhr_held_desc": {
+  "en": "Foreign officials decide how much steel the Ruhr may make and where its coal goes.",
+  "ja": "ルールがどれだけ鉄鋼を生産してよいか、石炭がどこへ行くかは、外国の役人が決めます。"
+ },
+ "te_ecw_ruhr_unbound": {
+  "en": "The Ruhr Unbound",
+  "ja": "解き放たれるルール"
+ },
+ "te_ecw_ruhr_unbound_desc": {
+  "en": "We asked for an end to the controls on the Ruhr, and got a date.",
+  "ja": "ルールの管理の撤廃を求め、期日を得ました。"
+ },
+ "te_ecw_ruhr_watched": {
+  "en": "The Ruhr Watched",
+  "ja": "監視されるルール"
+ },
+ "te_ecw_ruhr_watched_desc": {
+  "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
+  "ja": "ルールの石炭を配分する委員会に、我が国の役人が座っています。"
+ },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "ja": "シャーの統治"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "ja": "シャーは軍と警察によって統治し、議会は言われたとおりに動く。"
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "ja": "シャーと議会"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "ja": "前首相は自宅軟禁となり、議会はなおも開かれている。"
+ },
+ "te_ecw_sovereign_steel": {
+  "en": "A Veto on Steel",
+  "ja": "鉄鋼への拒否権"
+ },
+ "te_ecw_sovereign_steel_desc": {
+  "en": "The new council can do nothing to our mills without us.",
+  "ja": "新しい理事会は、我が国抜きでは我が国の製鉄所に何もできません。"
+ },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "ja": "病床の指導者"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "ja": "指導者はもう何か月も公の場に姿を見せず、誰もそのわけを尋ねない。"
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "ja": "ジープの四人"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "ja": "四大国の兵士が今もそろってウィーンを巡回している。"
+ },
+ "te_ecw_super": {
+  "en": "The Super",
+  "ja": "スーパー"
+ },
+ "te_ecw_super_desc": {
+  "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
+  "ja": "ニューメキシコとカリフォルニアの研究所が水素爆弾の開発を進めています。"
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "ja": "タンカーの帰還"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "ja": "アーバーダーンで再び船の積み込みが始まっている。"
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "ja": "ポツダム広場の戦車"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "ja": "労働者の蜂起はソ連の戦車に鎮圧された。"
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "ja": "労働者に向けた戦車"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "ja": "我々の戦車がストライキに発砲した。"
+ },
+ "te_ecw_tt_austria_neutral": {
+  "en": "We stay out of every bloc of the great powers.",
+  "ja": "列強のいかなる勢力ブロックにも加わりません。"
+ },
+ "te_ecw_tt_austria_no_word": {
+  "en": "We may join NATO or stay out of it.",
+  "ja": "NATOに加盟することも、加盟しないこともできます。"
+ },
+ "te_ecw_tt_austria_occupied": {
+  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
+  "ja": "5年間、オーストリアに以下の効果があります：\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+ },
+ "te_ecw_tt_austria_offer": {
+  "en": "Austria is free to decide where it stands.",
+  "ja": "オーストリアは自らの立場を自由に決められます。"
+ },
+ "te_ecw_tt_austria_pays": {
+  "en": "Austria is free to decide where it stands. For ten years it has:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]",
+  "ja": "オーストリアは自らの立場を自由に決められます。10年間、オーストリアに以下の効果があります：\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]"
+ },
+ "te_ecw_tt_austria_west": {
+  "en": "We are asked to join NATO.",
+  "ja": "NATOへの加盟を打診されます。"
+ },
+ "te_ecw_tt_bomb_offered": {
+  "en": "The Americans get our offer of a common control.",
+  "ja": "アメリカに共同管理の提案が届きます。"
+ },
+ "te_ecw_tt_bomb_quiet": {
+  "en": "The Americans find out for themselves in about a month.",
+  "ja": "アメリカは約1か月で自ら気づきます。"
+ },
+ "te_ecw_tt_bomb_told": {
+  "en": "The Americans hear of it from us.",
+  "ja": "アメリカは我々の口から知ることになります。"
+ },
+ "te_ecw_tt_bonn_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成し、フランスが反対しない限り、NATOへの加盟を打診されます。"
+ },
+ "te_ecw_tt_bonn_no_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成せず、どの同盟にも加わりません。"
+ },
+ "te_ecw_tt_bonn_pact": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成し、我が国と10年間の防衛協定を結びます。"
+ },
+ "te_ecw_tt_bonn_waits": {
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "ja": "占領条例は効力を保ちます。西ドイツの国民はそれ以上を望んでいました。"
+ },
+ "te_ecw_tt_control_agreed": {
+  "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
+  "ja": "10年間、双方に以下の効果があります：\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]"
+ },
+ "te_ecw_tt_control_offered": {
+  "en": "The Soviet Union decides whether to let inspectors in.",
+  "ja": "ソビエト連邦が査察官を受け入れるかどうかを決めます。"
+ },
+ "te_ecw_tt_control_refused": {
+  "en": "Neither side counts the other's bombs.",
+  "ja": "どちらの側も相手の爆弾を数えません。"
+ },
+ "te_ecw_tt_germany_neutral": {
+  "en": "West Germany takes in East Germany. The new Germany is independent and belongs to no bloc.",
+  "ja": "西ドイツが東ドイツを取り込みます。新しいドイツは独立し、どの勢力ブロックにも属しません。"
+ },
+ "te_ecw_tt_germany_offered": {
+  "en": "The United States is offered one neutral Germany, with East Germany as part of it.",
+  "ja": "東ドイツを含む一つの中立ドイツが、アメリカに提案されます。"
+ },
+ "te_ecw_tt_germany_refused": {
+  "en": "Germany stays in two halves.",
+  "ja": "ドイツは二つに分かれたままになります。"
+ },
+ "te_ecw_tt_heir_beria": {
+  "en": "Lavrentiy Beria becomes our leader.",
+  "ja": "ラヴレンチー・ベリヤが我が国の指導者になります。"
+ },
+ "te_ecw_tt_heir_khrushchev": {
+  "en": "Nikita Khrushchev becomes our leader.",
+  "ja": "ニキータ・フルシチョフが我が国の指導者になります。"
+ },
+ "te_ecw_tt_heir_malenkov": {
+  "en": "Georgy Malenkov becomes our leader.",
+  "ja": "ゲオルギー・マレンコフが我が国の指導者になります。"
+ },
+ "te_ecw_tt_oil_boycott": {
+  "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
+  "ja": "争いが決着するまで、イランに以下の効果があります：\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nまた、我が国に以下の効果があります：\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]"
+ },
+ "te_ecw_tt_oil_british_half": {
+  "en": "Iran decides whether half of the profits is enough.",
+  "ja": "利益の折半で十分かどうかをイランが決めます。"
+ },
+ "te_ecw_tt_oil_broker": {
+  "en": "Iran is asked again whether to settle for half of the profits.",
+  "ja": "利益の折半で決着するかどうかを、イランに改めて打診します。"
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "ja": "石油をめぐる争いが終わります。10年間、イランに以下の効果があります：\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
+ },
+ "te_ecw_tt_oil_coup": {
+  "en": "We pay for a coup in Tehran.",
+  "ja": "我が国がテヘランのクーデターに資金を出します。"
+ },
+ "te_ecw_tt_oil_coup_fails": {
+  "en": "The plot is found out, and Iran learns who paid for it.",
+  "ja": "陰謀が露見し、誰が金を出したかをイランが知ります。"
+ },
+ "te_ecw_tt_oil_coup_works": {
+  "en": "Iran's prime minister falls.",
+  "ja": "イランの首相が失脚します。"
+ },
+ "te_ecw_tt_oil_half": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]",
+  "ja": "石油をめぐる争いが終わります。10年間、イランに以下の効果があります：\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]"
+ },
+ "te_ecw_tt_oil_holds_out": {
+  "en": "No tanker loads at Abadan until the quarrel is settled.",
+  "ja": "争いが決着するまで、アーバーダーンで積み荷をするタンカーはありません。"
+ },
+ "te_ecw_tt_oil_paid": {
+  "en": "Iran keeps the oil and pays 1% of its yearly GDP for it. For ten years Iran has:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]",
+  "ja": "イランは石油を保持し、年間GDPの1%を代金として支払います。10年間、イランに以下の効果があります：\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]"
+ },
+ "te_ecw_tt_oil_powers": {
+  "en": "No tanker loads at Abadan until the quarrel is settled. The prime minister may rule by decree.",
+  "ja": "争いが決着するまで、アーバーダーンで積み荷をするタンカーはありません。首相は法令による支配を行えるようになります。"
+ },
+ "te_ecw_tt_oil_republic": {
+  "en": "Iran becomes a republic. The boycott goes on.",
+  "ja": "イランは共和国になります。ボイコットは続きます。"
+ },
+ "te_ecw_tt_oil_shah_stays": {
+  "en": "The boycott goes on, and so does the government.",
+  "ja": "ボイコットは続き、政府も存続します。"
+ },
+ "te_ecw_tt_oil_six_months": {
+  "en": "The boycott has lasted for six months",
+  "ja": "ボイコットが6か月続いている"
+ },
+ "te_ecw_tt_oil_taken": {
+  "en": "The oilfields of Khuzestan belong to our government. Britain decides what to do about it.",
+  "ja": "フーゼスターンの油田は我が国政府のものになります。イギリスがどう対応するかを決めます。"
+ },
+ "te_ecw_tt_oil_when_coup": {
+  "en": "Iran's government has fallen, and foreign companies run the oilfields",
+  "ja": "イランの政府が倒れ、外国企業が油田を運営している"
+ },
+ "te_ecw_tt_oil_when_half": {
+  "en": "Iran has settled for half of the profits",
+  "ja": "イランが利益の折半で決着した"
+ },
+ "te_ecw_tt_oil_when_kept": {
+  "en": "Iran keeps its oil",
+  "ja": "イランが石油を保持している"
+ },
+ "te_ecw_tt_paris_agrees": {
+  "en": "West Germany may join NATO.",
+  "ja": "西ドイツはNATOに加盟できるようになります。"
+ },
+ "te_ecw_tt_paris_british": {
+  "en": "Britain is asked to keep its divisions on the Rhine. If it refuses, West Germany is not asked to join NATO.",
+  "ja": "イギリスにライン川の師団の維持を求めます。イギリスが拒否した場合、西ドイツはNATOへの加盟を打診されません。"
+ },
+ "te_ecw_tt_paris_vetoes": {
+  "en": "West Germany is not asked to join NATO.",
+  "ja": "西ドイツはNATOへの加盟を打診されません。"
+ },
+ "te_ecw_tt_pool_alone": {
+  "en": "There is no coal and steel pool.",
+  "ja": "石炭鉄鋼プールは存在しません。"
+ },
+ "te_ecw_tt_pool_associate": {
+  "en": "We stay outside the coal and steel pool, and hear what goes on in it.",
+  "ja": "石炭鉄鋼プールには加わらず、内部の動きを聞き知ります。"
+ },
+ "te_ecw_tt_pool_joins": {
+  "en": "We join the coal and steel pool when its treaty is signed.",
+  "ja": "条約が署名されると、我が国は石炭鉄鋼プールに加盟します。"
+ },
+ "te_ecw_tt_pool_joins_later": {
+  "en": "We join the coal and steel pool when its treaty is signed, and the controls on the Ruhr are to end.",
+  "ja": "条約が署名されると、我が国は石炭鉄鋼プールに加盟し、ルールの管理は終了することになります。"
+ },
+ "te_ecw_tt_pool_offered": {
+  "en": "We ask Germany, Italy, the Low Countries and Britain to join. If Germany agrees, the treaty is ready in about a year.",
+  "ja": "ドイツ、イタリア、低地諸国、イギリスに参加を呼びかけます。ドイツが同意すれば、約1年で条約がまとまります。"
+ },
+ "te_ecw_tt_pool_opens": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_refused": {
+  "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
+  "ja": "石炭鉄鋼プールは存在しません。3年間、フランスに以下の効果があります：\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
+ },
+ "te_ecw_tt_pool_ruhr": {
+  "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
+  "ja": "石炭鉄鋼プールは存在しません。5年間、ドイツに以下の効果があります：\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
+ },
+ "te_ecw_tt_rhine_bonn_pays": {
+  "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ja": "西ドイツはNATOに加盟できるようになり、年間GDPの0.5%を我が国に支払います。4年間、フランスに以下の効果があります：\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_promised": {
+  "en": "West Germany may join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ja": "西ドイツはNATOに加盟できるようになります。4年間、フランスに以下の効果があります：\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_refused": {
+  "en": "West Germany is not asked to join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]",
+  "ja": "西ドイツはNATOへの加盟を打診されません。4年間、フランスに以下の効果があります：\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]"
+ },
+ "te_ecw_tt_rising_parcels": {
+  "en": "We feed anyone from East Germany who comes for a parcel. Its government won't like it.",
+  "ja": "小包を求めて東ドイツから来る者には、誰にでも食料を与えます。東ドイツ政府は快く思わないでしょう。"
+ },
+ "te_ecw_tt_rising_quotas": {
+  "en": "The strikers go home. For five years East Germany has:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]",
+  "ja": "ストライキ参加者は家に帰ります。5年間、東ドイツに以下の効果があります：\\n[GetStaticModifier('te_ecw_new_course').GetDesc]"
+ },
+ "te_ecw_tt_rising_radio": {
+  "en": "There is more unrest in East Germany.",
+  "ja": "東ドイツでさらに騒乱が起こります。"
+ },
+ "te_ecw_tt_rising_tanks": {
+  "en": "The rising is put down. For five years East Germany has:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]",
+  "ja": "蜂起は鎮圧されます。5年間、東ドイツに以下の効果があります：\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]"
+ },
+ "te_ecw_tt_stalin_dies": {
+  "en": "Stalin dies.",
+  "ja": "スターリンが死亡します。"
+ },
+ "te_ecw_tt_stalin_doctors": {
+  "en": "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]",
+  "ja": "可能性は低いものの、回復するかもしれません。回復した場合は支配を続け、2年間、我が国に以下の効果があります：\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
+ },
+ "te_ecw_tt_stalin_lives": {
+  "en": "Stalin lives, and rules. He will be a year older next March.",
+  "ja": "スターリンは生き延び、支配を続けます。次の3月には1つ年を重ねます。"
+ },
+ "te_ecw_tt_super": {
+  "en": "Our laboratories start on a hydrogen bomb.",
+  "ja": "我が国の研究所が水素爆弾の開発を始めます。"
+ },
+ "te_ecw_tt_warsaw": {
+  "en": "Our bloc gains cohesion now, and for ten years it has:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nIf East Germany is still under our protection, it has:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]",
+  "ja": "我が勢力ブロックの結束力がただちに上昇し、10年間、ブロックに以下の効果があります：\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\n東ドイツがまだ我が国の保護下にある場合、東ドイツに以下の効果があります：\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]"
+ },
+ "te_ecw_unity_first": {
+  "en": "Unity First",
+  "ja": "統一が第一"
+ },
+ "te_ecw_unity_first_desc": {
+  "en": "We sign nothing in the west that might close the door to the east.",
+  "ja": "東への扉を閉ざしかねないものは、西側で一切署名しません。"
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "ja": "ワルシャワの司令部"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "ja": "ソ連の元帥が陣営全体の軍を指揮している。"
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "ja": "ワルシャワ条約"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "ja": "陣営の加盟国は、単一の指揮下で互いを防衛すると約束した。"
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "ja": "守られなかった約束"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "ja": "我々はモスクワに中立を約束しておきながら、考えを変えた。"
+ }
+}

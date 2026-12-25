@@ -918,6 +918,13 @@ te_ecw.39 = {
 				te_ecw_leave_program = yes
 			}
 		}
+		if = {
+			limit = { te_late_start_guarantees = { BY = USA FOR = ITA } }
+			custom_tooltip = {
+				text = te_ecw_tt_no_american_protection
+				te_late_start_end_guarantee = { BY = USA FOR = ITA }
+			}
+		}
 		te_ecw_raise_tension = { BY = 10 }
 		if = {
 			limit = { exists = c:USA }
@@ -1151,6 +1158,15 @@ te_ecw.42 = {
 	option = {
 		name = te_ecw.42.a
 		default_option = yes
+		if = {
+			limit = {
+				c:YUG ?= { has_treaty_defensive_pact_with = { TARGET = ROOT } }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_tito_no_ally
+				te_ecw_disown_tito = yes
+			}
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_tito_blockaded
 			c:YUG ?= { add_modifier = { name = te_ecw_advisers_gone months = 48 } }
@@ -1161,6 +1177,15 @@ te_ecw.42 = {
 
 	option = {
 		name = te_ecw.42.b
+		if = {
+			limit = {
+				c:YUG ?= { has_treaty_defensive_pact_with = { TARGET = ROOT } }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_tito_no_ally
+				te_ecw_disown_tito = yes
+			}
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_tito_border
 			c:YUG ?= {

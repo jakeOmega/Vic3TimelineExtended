@@ -19,6 +19,13 @@ on_monthly_pulse = {
 		te_late_start_transfers
 		te_late_start_quiet_borders
 		te_late_start_old_age
+		te_ls_germany_monthly
+	}
+}
+
+te_ls_germany_monthly = {
+	effect = {
+		te_ls_germany_month = yes
 	}
 }
 
@@ -46,6 +53,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
+		te_late_start_log_ports = yes
 		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
 		te_late_start_skills_again = yes
@@ -67,6 +75,14 @@ te_late_start_selfcheck_start = {
 			}
 		}
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:USA ?= { add_modifier = { name = te_late_start_american_reach months = 120 } }
+		c:GUS ?= {
+			te_ls_watch_germany = yes
+			te_ls_no_army = yes
+		}
+		c:GUK ?= { te_ls_no_army = yes }
+		c:GFR ?= { te_ls_no_army = yes }
+		c:GSV ?= { te_ls_watch_germany = yes }
 		c:AST ?= { te_late_start_statute_of_westminster = yes }
 		c:CAN ?= { te_late_start_statute_of_westminster = yes }
 		c:NZL ?= { te_late_start_statute_of_westminster = yes }
@@ -192,6 +208,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
+			te_late_start_check_ties = yes
 			te_late_start_check_war_damage_fades = yes
 			if = {
 				limit = {
@@ -348,9 +365,11 @@ te_late_start_census = {
 	effect = {
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
+		te_late_start_log_ports = yes
 		te_late_start_log_idle = yes
 		te_late_start_log_budgets = yes
 		te_late_start_log_money = yes
+		te_late_start_log_ties = yes
 	}
 }
 

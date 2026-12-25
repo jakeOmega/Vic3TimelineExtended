@@ -9,7 +9,8 @@ data/economy/, in 1990 dollars. The game's money has no fixed rate against those
 `off` is the game's share over the real one, and 1.0 is right.
 
 After the tables come the markets of eight big economies and seven small ones: each good's price above or below its base
-(75% is a shortage, -75% a glut), dearest first, and how full each kind of building is."""
+(75% is a shortage, -75% a glut), dearest first, and how full each kind of building is.
+Then the ports that stand idle, and the states with idle workers."""
 
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data" / "economy"
 LINE = re.compile(r"TE_LATE_START census ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 IDLE = re.compile(r"TE_LATE_START idle ([^|]+?) \| ([A-Z0-9]{3}) (.*?) in (.+)")
+PORTS = re.compile(r"TE_LATE_START ports ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 MARKET = re.compile(r"TE_LATE_START (prices|levels|staffed) ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 FIELD = re.compile(r"(\w+)=(-?[\d.]+)")
 
@@ -82,6 +84,13 @@ def main() -> int:
             print(f"{tag} prices: " + ", ".join(f"{good} {price:+.0%}" for good, price in prices))
             print(f"{tag} staff: " + ", ".join(f"{kind} {c['staffed'].get(kind, 0) / n:.0%} of {n:.0f}"
                                               for kind, n in c["levels"].items() if n))
+    print("\nPorts with less than a quarter of their levels staffed, or short of an input: levels, and prices as shares above base")
+    for path in sys.argv[1:]:
+        for m in PORTS.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):
+            c = {k: float(v) for k, v in FIELD.findall(m[3])}
+            if c["short"] or c["staffed"] < c["levels"] / 4:
+                print(f"{m[1]:18} {m[2]} {c['staffed']:.1f} of {c['levels']:.0f} staffed, {c['short']:.0f} short, "
+                      f"steamers {c['steamers']:+.0%}, merchant marine {c['merchant_marine']:+.0%}")
     print("\nStates with idle workers: the date, the share without work, people, farmland and what is free of it")
     for path in sys.argv[1:]:
         for m in IDLE.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):

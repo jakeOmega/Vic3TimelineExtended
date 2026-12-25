@@ -380,6 +380,11 @@ BHA = {
 	# power (e.g. Persia) could otherwise leak in. A Pakistan-capital state stays
 	# a valid candidate — its capital is inside geographic_region_india.
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_india }
 	}
@@ -441,6 +446,11 @@ NUS = {
 	max_num_formation_candidates = 3
 	# Bind candidacy to an Indonesia-capital power (malay is shared with DAR).
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_indonesia }
 	}
@@ -469,6 +479,11 @@ ZHO = {
 	# Bind candidacy to a China-capital power (mongol/tibetan/uighur are shared
 	# with neighbours; deliberately excludes Manchuria per geographic_region_china).
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:major_power
 		capital = { is_in_geographic_region = geographic_region_china }
 	}
@@ -756,6 +771,11 @@ BKF = {
 
 	max_num_formation_candidates = 3
 	can_be_formation_candidate = {
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
 		country_rank >= rank_value:minor_power
 		capital = { is_in_geographic_region = geographic_region_balkan_federation }
 	}

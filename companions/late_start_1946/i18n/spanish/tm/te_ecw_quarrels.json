@@ -1,0 +1,1534 @@
+{
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "es": "Guerra de Corea"
+ },
+ "dp_te_ecw_korean_war_desc": {
+  "en": "North and South Korea each say that they are the only government of the whole country.",
+  "es": "Corea del Norte y Corea del Sur dicen ser cada una el único gobierno de todo el país."
+ },
+ "je_te_ecw_korean_war": {
+  "en": "The Korean War",
+  "es": "La guerra de Corea"
+ },
+ "je_te_ecw_korean_war_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because one of the two Koreas is #b gone#!.",
+  "es": "La $concept_journal_entry$ terminó porque una de las dos Coreas #b ya no existe#!."
+ },
+ "je_te_ecw_korean_war_line_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b armistice#!!",
+  "es": "La $concept_journal_entry$ concluyó con un #b armisticio#!."
+ },
+ "je_te_ecw_korean_war_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with Korea united on #b the other side#!!",
+  "es": "La $concept_journal_entry$ concluyó con Corea unida en #b el otro bando#!."
+ },
+ "je_te_ecw_korean_war_reason": {
+  "en": "North and South Korea are fighting for the whole country, and we are in it. The side that wins the war takes over the other.\\n\\nAfter six months either side can offer an armistice. If the other takes it, each Korea keeps the land that its side holds.",
+  "es": "Corea del Norte y Corea del Sur luchan por todo el país, y nosotros estamos metidos. El bando que gane la guerra se hará con el otro.\\n\\nPasados seis meses, cualquiera de los dos bandos puede ofrecer un armisticio. Si el otro lo acepta, cada Corea conserva la tierra que ocupa su bando."
+ },
+ "je_te_ecw_korean_war_status": {
+  "en": "The war has lasted for [GetGlobalVariable('te_ecw_korea_months').GetValue|0] months.",
+  "es": "Duración de la guerra en meses: [GetGlobalVariable('te_ecw_korea_months').GetValue|0]."
+ },
+ "je_te_ecw_korean_war_status_asked": {
+  "en": "The war has lasted for [GetGlobalVariable('te_ecw_korea_months').GetValue|0] months. An armistice was offered lately.",
+  "es": "Duración de la guerra en meses: [GetGlobalVariable('te_ecw_korea_months').GetValue|0]. Hace poco se ofreció un armisticio."
+ },
+ "je_te_ecw_korean_war_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with Korea united on #b our side#!!",
+  "es": "La $concept_journal_entry$ concluyó con Corea unida en #b nuestro bando#!."
+ },
+ "te_ecw.28.a": {
+  "en": "Send the note. We will defend the Straits together.",
+  "es": "Envíen la nota. Defenderemos juntos los Estrechos."
+ },
+ "te_ecw.28.b": {
+  "en": "Ask for a conference, and nothing about bases.",
+  "es": "Pidan una conferencia, y nada de bases."
+ },
+ "te_ecw.28.c": {
+  "en": "Leave the Turks alone. We have enough to rebuild.",
+  "es": "Dejen en paz a los turcos. Bastante tenemos que reconstruir."
+ },
+ "te_ecw.28.d": {
+  "en": "The convention that lets Turkey close the Straits was written ten years ago, and our navy has never liked it. German ships passed through during the war while Ankara looked the other way. The foreign ministry has drafted a note. It says that the Black Sea powers alone should set the rules, and that we and Turkey should hold the forts together. The Georgians would like their old provinces added, but the draft leaves them out.",
+  "es": "La convención que permite a Turquía cerrar los Estrechos se redactó hace diez años, y a nuestra marina nunca le ha gustado. Durante la guerra pasaron buques alemanes mientras Ankara miraba para otro lado. El Ministerio de Asuntos Exteriores ha redactado una nota. Dice que solo las potencias del mar Negro deben fijar las reglas, y que nosotros y Turquía debemos guarnecer juntos los fuertes. A los georgianos les gustaría que se añadieran sus antiguas provincias, pero el borrador las deja fuera."
+ },
+ "te_ecw.28.f": {
+  "en": "The admiral had brought a chart from 1915 because the new ones were being reprinted. He laid a pencil across the narrows and said that a battery here and a battery here would be enough. The lieutenant holding down the corner asked how wide it was at that point. Seven hundred meters, the admiral said. He told us that he had been through it once as a cadet, on a training ship, and that people had waved from the windows of the houses. You could see what they were having for breakfast.",
+  "es": "El almirante había traído una carta náutica de 1915 porque las nuevas se estaban reimprimiendo. Puso un lápiz atravesado sobre la angostura y dijo que con una batería aquí y otra aquí bastaría. El teniente que sujetaba la esquina preguntó qué anchura tenía en ese punto. Setecientos metros, dijo el almirante. Nos contó que había pasado por allí una vez de cadete, en un buque escuela, y que la gente saludaba desde las ventanas de las casas. Se veía lo que estaban desayunando."
+ },
+ "te_ecw.28.t": {
+  "en": "Bases on the Bosporus",
+  "es": "Bases en el Bósforo"
+ },
+ "te_ecw.29.a": {
+  "en": "The Straits are Turkish. Tell him so, politely.",
+  "es": "Los Estrechos son turcos. Díganselo, con educación."
+ },
+ "te_ecw.29.b": {
+  "en": "Let them have their batteries. We cannot fight them.",
+  "es": "Que tengan sus baterías. No podemos combatirlos."
+ },
+ "te_ecw.29.c": {
+  "en": "Offer to talk about the rules, with everyone present.",
+  "es": "Ofrezcan hablar de las reglas, con todos presentes."
+ },
+ "te_ecw.29.d": {
+  "en": "The Soviet ambassador has delivered a note on the Straits. It lists the German ships that got through during the war, each with its date, and says that Turkey can no longer be trusted to guard the passage by itself. Moscow wants the Black Sea countries to write new rules. Our staff officers have read the note beside their map of the Caucasus. The army has never been sent home since 1945, and it is costing us more than a third of what we spend.",
+  "es": "El embajador soviético ha entregado una nota sobre los Estrechos. Enumera los buques alemanes que consiguieron pasar durante la guerra, cada uno con su fecha, y dice que ya no se puede confiar en que Turquía vigile el paso por sí sola. Moscú quiere que los países del mar Negro redacten reglas nuevas. Nuestros oficiales de estado mayor han leído la nota junto a su mapa del Cáucaso. El ejército no se ha licenciado desde 1945, y nos cuesta más de un tercio de lo que gastamos."
+ },
+ "te_ecw.29.f": {
+  "en": "\\\"My husband has been in the army for four years and he has not fired at anyone. He writes that they are digging again, the same hill, because the last lot of trenches fell in. Yesterday the grocer turned off the wireless so that everyone could hear him explain it. The Russians want the Bosporus. Well, I can see the Bosporus from the washing line. There was a tanker, and two boats after bonito, and the ferry was late. I thought, if they take it I hope they do something about the ferry.\\\"",
+  "es": "«Mi marido lleva cuatro años en el ejército y no ha disparado contra nadie. Escribe que están cavando otra vez, en la misma colina, porque las últimas trincheras se hundieron. Ayer el tendero apagó la radio para que todos le oyéramos explicarlo. Los rusos quieren el Bósforo. Bueno, yo veo el Bósforo desde el tendedero. Había un petrolero, y dos barcas pescando bonito, y el transbordador llegaba tarde. Pensé que, si se lo quedan, ojalá hagan algo con el transbordador.»"
+ },
+ "te_ecw.29.t": {
+  "en": "A Note from Moscow",
+  "es": "Una nota de Moscú"
+ },
+ "te_ecw.30.a": {
+  "en": "Send the carrier, and keep it there.",
+  "es": "Envíen el portaaviones, y que se quede allí."
+ },
+ "te_ecw.30.b": {
+  "en": "Tell the Turks that we agree with them.",
+  "es": "Digan a los turcos que estamos de acuerdo con ellos."
+ },
+ "te_ecw.30.c": {
+  "en": "It is not our strait. Stay out of it.",
+  "es": "No es nuestro estrecho. No se metan."
+ },
+ "te_ecw.30.d": {
+  "en": "Ankara has shown us its answer to the Soviet note before sending it, and would like to know what we think. The answer is a refusal. The War and Navy Departments believe that the note is meant to turn Turkey into a satellite, and that Greece and the Near East would follow. They want a carrier and its escorts sent into the eastern Mediterranean to stay. The president has asked them whether they understand where this could lead, and they say that they do.",
+  "es": "Ankara nos ha enseñado su respuesta a la nota soviética antes de enviarla, y quiere saber qué nos parece. La respuesta es una negativa. Los Departamentos de Guerra y de Marina creen que la nota pretende convertir a Turquía en un satélite, y que Grecia y Oriente Próximo irían detrás. Quieren que un portaaviones y su escolta se envíen al Mediterráneo oriental para quedarse. El presidente les ha preguntado si entienden adónde puede llevar esto, y dicen que sí."
+ },
+ "te_ecw.30.f": {
+  "en": "\\\"He had a big map in the drawer of his desk, a rolled one, and he got it out and gave us a lecture on the Straits going back to Persia. It took ten minutes. Eisenhower had come in thinking that he would have to explain it to him. Then he said that we might as well find out now whether the Russians were bent on world conquest as in five or ten years. I wrote it down. Somebody asked if he would like that in the minutes, and he said to put that he agreed.\\\"",
+  "es": "«Tenía un mapa grande en el cajón del escritorio, uno enrollado, y lo sacó y nos dio una lección sobre los Estrechos que se remontaba a los persas. Duró diez minutos. Eisenhower había entrado creyendo que tendría que explicárselo él. Luego dijo que más valía averiguar ahora si los rusos estaban empeñados en conquistar el mundo que dentro de cinco o diez años. Lo anoté. Alguien preguntó si quería que eso constara en el acta, y dijo que pusiéramos que estaba de acuerdo.»"
+ },
+ "te_ecw.30.t": {
+  "en": "A Battleship to Istanbul",
+  "es": "Un acorazado a Estambul"
+ },
+ "te_ecw.31.a": {
+  "en": "Leave it there. We have made our point.",
+  "es": "Déjenlo ahí. Ya hemos dicho lo nuestro."
+ },
+ "te_ecw.31.b": {
+  "en": "Hold the exercises where they can see them.",
+  "es": "Hagan las maniobras donde puedan verlas."
+ },
+ "te_ecw.31.d": {
+  "en": "Turkey has refused to share the defense of the Straits with us. Its answer goes through our note point by point, admits that a few German ships were let past in error, and says that joint bases would be the end of Turkish independence. We can write again, or leave it there. The generals in Tbilisi have divisions in hand, and suggest that they hold their autumn exercises closer to Kars than usual.",
+  "es": "Turquía se ha negado a compartir con nosotros la defensa de los Estrechos. Su respuesta rebate nuestra nota punto por punto, admite que se dejó pasar por error a unos pocos buques alemanes, y dice que unas bases conjuntas serían el fin de la independencia turca. Podemos escribir de nuevo o dejarlo ahí. Los generales de Tiflis tienen divisiones disponibles, y proponen celebrar sus maniobras de otoño más cerca de Kars que de costumbre."
+ },
+ "te_ecw.31.d_conference": {
+  "en": "Turkey has turned down our conference on the Straits. Its answer goes through our note point by point, admits that a few German ships were let past in error, and says that the convention has ten years left to run. We can write again, or leave it there. The generals in Tbilisi have divisions in hand, and suggest that they hold their autumn exercises closer to Kars than usual.",
+  "es": "Turquía ha rechazado nuestra conferencia sobre los Estrechos. Su respuesta rebate nuestra nota punto por punto, admite que se dejó pasar por error a unos pocos buques alemanes, y dice que a la convención le quedan diez años de vigencia. Podemos escribir de nuevo o dejarlo ahí. Los generales de Tiflis tienen divisiones disponibles, y proponen celebrar sus maniobras de otoño más cerca de Kars que de costumbre."
+ },
+ "te_ecw.31.f": {
+  "en": "The third secretary had been told to file the Turkish reply and could not decide where. It was the ninth paper on the subject since June of last year. There was a folder for the convention, one for the provinces and one for the friendship treaty that we had let lapse, and the reply spoke of all three. He made three copies. His chief asked whether there was to be a tenth paper, because the cabinet would not shut. The third secretary said that he had not been told.",
+  "es": "Al tercer secretario le habían mandado archivar la respuesta turca y no sabía dónde. Era el noveno documento sobre el asunto desde junio del año pasado. Había una carpeta para la convención, otra para las provincias y otra para el tratado de amistad que habíamos dejado caducar, y la respuesta hablaba de las tres cosas. Hizo tres copias. Su jefe preguntó si iba a haber un décimo documento, porque el armario no cerraba. El tercer secretario dijo que no le habían informado."
+ },
+ "te_ecw.31.t": {
+  "en": "The Turks Say No",
+  "es": "Los turcos dicen que no"
+ },
+ "te_ecw.32.a": {
+  "en": "Accept the resignations. The Communists can have their ministers.",
+  "es": "Acepten las dimisiones. Que los comunistas tengan sus ministros."
+ },
+ "te_ecw.32.b": {
+  "en": "Turn the Communists out, and let the country vote.",
+  "es": "Echen a los comunistas, y que vote el país."
+ },
+ "te_ecw.32.c": {
+  "en": "Talk to all of them until somebody gives way.",
+  "es": "Hablen con todos hasta que alguien ceda."
+ },
+ "te_ecw.32.d": {
+  "en": "Twelve ministers from three parties have resigned over the police. The Communist interior minister had replaced eight district commanders in Prague with members of the party, and would not put the old ones back. The twelve expected the president to refuse their resignations and call an election. The Communists want them accepted, with new ministers of their own choosing in the empty seats. Trade unionists with rifles are parading in the capital, and a Soviet deputy minister has flown in to see to grain deliveries.",
+  "es": "Doce ministros de tres partidos han dimitido a causa de la policía. El ministro del Interior, comunista, había sustituido a ocho jefes de distrito de Praga por miembros del partido, y se negaba a reponer a los antiguos. Los doce esperaban que el presidente rechazara sus dimisiones y convocara elecciones. Los comunistas quieren que se acepten, y que los sillones vacíos se ocupen con ministros nuevos elegidos por ellos. Sindicalistas armados con fusiles desfilan por la capital, y un viceministro soviético ha llegado en avión para ocuparse de las entregas de grano."
+ },
+ "te_ecw.32.f": {
+  "en": "\\\"It was snowing and we stood in the Old Town Square from eight. Somebody had brought tea in a milk can. He came out on the balcony without a hat and the man beside him took off his own and put it on his head, and everyone laughed, and then he told us what they had done, the twelve of them, and we stopped laughing. My brother was across the river with the students. They walked up to the castle that week to ask the president to hold on. He said that the police were very quiet. He said it was like walking past a school.\\\"",
+  "es": "«Nevaba y estábamos en la plaza de la Ciudad Vieja desde las ocho. Alguien había traído té en una lechera. Él salió al balcón sin sombrero, y el hombre que tenía al lado se quitó el suyo y se lo puso en la cabeza, y todo el mundo se rio, y luego nos contó lo que habían hecho aquellos doce, y dejamos de reírnos. Mi hermano estaba al otro lado del río con los estudiantes. Subieron al castillo aquella semana a pedir al presidente que aguantara. Dijo que la policía estaba muy callada. Dijo que era como pasar por delante de una escuela.»"
+ },
+ "te_ecw.32.t": {
+  "en": "Twelve Resignations",
+  "es": "Doce dimisiones"
+ },
+ "te_ecw.33.a": {
+  "en": "Stop the grain, and the ore trains as well.",
+  "es": "Paren el grano, y también los trenes de mineral."
+ },
+ "te_ecw.33.b": {
+  "en": "Send the grain. Prague will need a friend on this side.",
+  "es": "Envíen el grano. Praga necesitará un amigo a este lado."
+ },
+ "te_ecw.33.c": {
+  "en": "Restore a friendly government there, by force if we must.",
+  "es": "Restauren allí un gobierno amigo, por la fuerza si es preciso."
+ },
+ "te_ecw.33.d": {
+  "en": "Czechoslovakia's president has thrown the Communists out of the government and called an election. The police obeyed whoever gave the last order, and the army stayed in its barracks. Our friends there ask why nobody came. The country makes tanks, machine tools and uranium ore, and it reaches from our border to the American zone of Germany. We had promised it grain for a bad year.",
+  "es": "El presidente de Checoslovaquia ha echado a los comunistas del gobierno y ha convocado elecciones. La policía obedeció al último que dio una orden, y el ejército no salió de los cuarteles. Nuestros amigos de allí preguntan por qué nadie acudió. El país fabrica tanques, maquinaria y mineral de uranio, y se extiende desde nuestra frontera hasta la Zona estadounidense de Alemania. Le habíamos prometido grano para un mal año."
+ },
+ "te_ecw.33.f": {
+  "en": "The grain was already on the sidings at Čierna, four hundred wagons of it. The man from the trade mission had a telegram that said to hold it, and an hour later one that said to await instructions, and he showed both to the stationmaster. The stationmaster said that he had no opinion, but that he needed the track for the Košice train. They agreed to move two hundred wagons back over the border and leave the rest. Then it began to rain and they went looking for tarpaulins.",
+  "es": "El grano estaba ya en los apartaderos de Čierna, cuatrocientos vagones. El hombre de la misión comercial tenía un telegrama que decía que lo retuviera, y una hora después otro que decía que esperara instrucciones, y enseñó los dos al jefe de estación. El jefe de estación dijo que no tenía ninguna opinión, pero que necesitaba la vía para el tren de Košice. Acordaron devolver doscientos vagones al otro lado de la frontera y dejar el resto. Luego empezó a llover y fueron a buscar lonas."
+ },
+ "te_ecw.33.t": {
+  "en": "The President in Prague",
+  "es": "El presidente en Praga"
+ },
+ "te_ecw.34.a": {
+  "en": "Use it. Europe has to see that we are serious.",
+  "es": "Aprovéchenlo. Europa tiene que ver que vamos en serio."
+ },
+ "te_ecw.34.b": {
+  "en": "Stop selling them machines.",
+  "es": "Dejen de venderles maquinaria."
+ },
+ "te_ecw.34.c": {
+  "en": "It is done. No speech will undo it.",
+  "es": "Está hecho. Ningún discurso lo deshará."
+ },
+ "te_ecw.34.d": {
+  "en": "The Communist Party has taken over the government of Czechoslovakia in five days, with the president's signature. It was the last country east of the Elbe where the parties still governed together. The army thinks that war may come sooner than it had believed. Congressmen who had never mentioned Czechoslovakia are now making speeches about it.",
+  "es": "El Partido Comunista se ha hecho con el gobierno de Checoslovaquia en cinco días, con la firma del presidente. Era el último país al este del Elba donde los partidos aún gobernaban juntos. El ejército cree que la guerra puede llegar antes de lo que pensaba. Congresistas que jamás habían mencionado Checoslovaquia pronuncian ahora discursos sobre ella."
+ },
+ "te_ecw.34.d_bill": {
+  "en": "The Communist Party has taken over the government of Czechoslovakia in five days, with the president's signature. It was the last country east of the Elbe where the parties still governed together. The army thinks that war may come sooner than it had believed. The bill for European recovery is still being argued over in Congress, and congressmen who had never mentioned Czechoslovakia are now making speeches about it.",
+  "es": "El Partido Comunista se ha hecho con el gobierno de Checoslovaquia en cinco días, con la firma del presidente. Era el último país al este del Elba donde los partidos aún gobernaban juntos. El ejército cree que la guerra puede llegar antes de lo que pensaba. El proyecto de ley para la recuperación europea todavía se discute en el Congreso, y congresistas que jamás habían mencionado Checoslovaquia pronuncian ahora discursos sobre ella."
+ },
+ "te_ecw.34.f": {
+  "en": "\\\"I had fourteen calls before nine, and the first three were the same man. He wants to know what we are going to do. I said that the senator is concerned. He said, his mother's from Plzeň, she's got a sister there, and what is the senator going to do. I looked it up on the wall map so I'd know where I was talking about. The senator came in and asked what the mail was like. I told him that they'd stopped writing about meat prices.\\\"",
+  "es": "«Antes de las nueve había tenido catorce llamadas, y las tres primeras eran del mismo hombre. Quiere saber qué vamos a hacer. Le dije que el senador está preocupado. Me dijo que su madre es de Pilsen, que tiene allí una hermana, y que qué va a hacer el senador. Lo busqué en el mapa de la pared para saber de dónde estaba hablando. El senador entró y preguntó cómo venía el correo. Le dije que habían dejado de escribir sobre el precio de la carne.»"
+ },
+ "te_ecw.34.t": {
+  "en": "The News from Prague",
+  "es": "Las noticias de Praga"
+ },
+ "te_ecw.35.a": {
+  "en": "Write the letters, and pay for the posters.",
+  "es": "Escriban las cartas, y paguen los carteles."
+ },
+ "te_ecw.35.b": {
+  "en": "Say in public what a wrong vote would cost them.",
+  "es": "Digan en público lo que les costaría votar mal."
+ },
+ "te_ecw.35.c": {
+  "en": "Let the Italians pick their own government.",
+  "es": "Que los italianos elijan su propio gobierno."
+ },
+ "te_ecw.35.d": {
+  "en": "Italy votes on April 18. Its Communists and Socialists are running together under one list, with Garibaldi's face on it, and our embassy thinks that they could win. A new office in Washington has a plan. It would carry money to the other side's parties in bags, and nobody would sign for it. Italian parishes in New York and Chicago want everyone to write to their cousins. A public warning is also possible, because Rome is counting on our wheat and coal.",
+  "es": "Italia vota el 18 de abril. Sus comunistas y socialistas concurren juntos en una sola lista, con la cara de Garibaldi, y nuestra embajada cree que podrían ganar. Una nueva oficina de Washington tiene un plan. Llevaría dinero en bolsas a los partidos del otro bando, y nadie firmaría por él. Las parroquias italianas de Nueva York y Chicago quieren que todo el mundo escriba a sus primos. También cabe una advertencia pública, porque Roma cuenta con nuestro trigo y nuestro carbón."
+ },
+ "te_ecw.35.f": {
+  "en": "\\\"Concetta,\\nThe priest gave us the letter already typed but I am writing my own. We are all well. Sal has the truck now. They say if the Communists win there will be no more packages and I don't know if this is true but Father says it is. I am sending the coffee and the blue wool. Your brother-in-law was always a red and I don't say anything about him, he was good to Mamma. But you vote how you think is best for the children. Write and tell me if the sugar got wet.\\\"",
+  "es": "«Concetta:\\nEl cura nos dio la carta ya escrita a máquina, pero yo te escribo la mía. Estamos todos bien. Sal ya tiene el camión. Dicen que si ganan los comunistas no habrá más paquetes, y no sé si es verdad, pero el padre dice que sí. Te mando el café y la lana azul. Tu cuñado siempre fue un rojo, y de él no digo nada, se portó bien con mamá. Pero tú vota lo que creas mejor para los niños. Escribe y dime si se mojó el azúcar.»"
+ },
+ "te_ecw.35.t": {
+  "en": "Letters to Calabria",
+  "es": "Cartas a Calabria"
+ },
+ "te_ecw.36.a": {
+  "en": "Find them the money, and do not get caught.",
+  "es": "Consíganles el dinero, y que no los descubran."
+ },
+ "te_ecw.36.b": {
+  "en": "Wish them luck. We need it here.",
+  "es": "Deséenles suerte. Aquí lo necesitamos."
+ },
+ "te_ecw.36.d": {
+  "en": "Italy's Communists, the largest party of their kind in the west, think that they can win the election with the Socialists beside them. They have asked for money for paper and trucks. Their opponents have the Church and the Americans to pay for theirs. We could sell goods through Italian firms and leave the profit where the party can find it. Our embassy in Rome warns that a victory might bring the Americans in, and that the comrades are not to try anything with guns.",
+  "es": "Los comunistas de Italia, el mayor partido de su clase en Occidente, creen que pueden ganar las elecciones con los socialistas a su lado. Han pedido dinero para papel y camiones. Sus adversarios tienen a la Iglesia y a los estadounidenses para pagarles lo suyo. Podríamos vender mercancías a través de empresas italianas y dejar los beneficios donde el partido pueda encontrarlos. Nuestra embajada en Roma advierte de que una victoria podría atraer a los estadounidenses, y de que los camaradas no deben intentar nada con armas."
+ },
+ "te_ecw.36.f": {
+  "en": "\\\"He asked for a sum. I asked what it was for, because Moscow would ask me. Paper, he said, and gasoline, and four hundred loudspeakers, and he had a page of it all in his handwriting. The priests have a loudspeaker in every tower, he said, and they have had them for a thousand years. I told him that I would pass it on. He is a careful man. He folded the page up again and would not leave it with me, so I had to remember the figures as far as the car.\\\"",
+  "es": "«Pidió una suma. Le pregunté para qué era, porque Moscú me lo preguntaría a mí. Papel, dijo, y gasolina, y cuatrocientos altavoces, y tenía una hoja con todo escrito de su puño y letra. Los curas tienen un altavoz en cada campanario, dijo, y los tienen desde hace mil años. Le dije que lo transmitiría. Es un hombre prudente. Volvió a doblar la hoja y no quiso dejármela, así que tuve que acordarme de las cifras hasta llegar al coche.»"
+ },
+ "te_ecw.36.t": {
+  "en": "The Comrades in Rome",
+  "es": "Los camaradas de Roma"
+ },
+ "te_ecw.37.a": {
+  "en": "Church, family and American bread. Fill every square.",
+  "es": "Iglesia, familia y pan estadounidense. Llenen todas las plazas."
+ },
+ "te_ecw.37.b": {
+  "en": "Promise the laborers the land before the others do.",
+  "es": "Prometan la tierra a los jornaleros antes que los otros."
+ },
+ "te_ecw.37.c": {
+  "en": "Keep it civil. We will need each other afterward.",
+  "es": "Sin juego sucio. Después nos necesitaremos."
+ },
+ "te_ecw.37.d": {
+  "en": "The country votes on April 18 for the first parliament under the new order. The Popular Front of Communists and Socialists drew more votes than anyone in the last local elections in several cities. The parties of the center have the parishes on their side, and thousands of new committees knocking on doors. In the south, laborers have been walking onto the big estates with flags and starting to plow. The government has five weeks left to decide what it is asking for.",
+  "es": "El país vota el 18 de abril el primer parlamento del nuevo orden. El Frente Popular de comunistas y socialistas obtuvo más votos que nadie en las últimas elecciones municipales en varias ciudades. Los partidos de centro tienen de su lado a las parroquias, y miles de comités nuevos llaman a las puertas. En el sur, los jornaleros han estado entrando en las grandes fincas con banderas y empezando a arar. Al gobierno le quedan cinco semanas para decidir qué va a pedir."
+ },
+ "te_ecw.37.f": {
+  "en": "One wall on the Via Ostiense, read from the bottom up. A Garibaldi with a star behind his head. Over him, a skeleton in a Russian cap, stepping across the Alps. Over that a loaf of bread cut in two, with the bigger half marked as American flour. A notice about a lost dog, name of Pippo. A second Garibaldi, upside down, so that he turned into Stalin. Someone had painted the word LAND across the whole of it in lime, and the lime had run. The paste was still wet at the top and a boy with a ladder was waiting his turn.",
+  "es": "Un muro de la vía Ostiense, leído de abajo arriba. Un Garibaldi con una estrella detrás de la cabeza. Encima, un esqueleto con gorro ruso que cruza los Alpes a zancadas. Encima, una hogaza partida en dos, con la mitad más grande marcada como harina estadounidense. Un aviso sobre un perro perdido, de nombre Pippo. Un segundo Garibaldi, boca abajo, de modo que se convertía en Stalin. Alguien había pintado con cal la palabra TIERRA de lado a lado, y la cal había chorreado. Arriba el engrudo seguía fresco y un muchacho con una escalera esperaba su turno."
+ },
+ "te_ecw.37.t": {
+  "en": "The Eighteenth of April",
+  "es": "El 18 de abril"
+ },
+ "te_ecw.38.a": {
+  "en": "Form a government, and let the country rest.",
+  "es": "Formen gobierno, y que el país descanse."
+ },
+ "te_ecw.38.b": {
+  "en": "Start with the estates. We owe the south that much.",
+  "es": "Empiecen por las fincas. Se lo debemos al sur."
+ },
+ "te_ecw.38.c": {
+  "en": "Leave a few chairs for the other side.",
+  "es": "Dejen unos sillones para el otro bando."
+ },
+ "te_ecw.38.d": {
+  "en": "The votes are counted, and the center has won. The Popular Front did well in the big factories and in the red provinces along the Po, but it lost ground nearly everywhere else. More than nine voters in ten turned out. Leaders of the Front say that the priests won it from the confessional and the Americans with flour. They will take their seats in opposition. The south voted for the government, and it is waiting to hear about the estates.",
+  "es": "Los votos están contados y ha ganado el centro. Al Frente Popular le fue bien en las grandes fábricas y en las provincias rojas del Po, pero perdió terreno en casi todas partes. Votaron más de nueve de cada diez electores. Los dirigentes del Frente dicen que ganaron los curas desde el confesionario y los estadounidenses con harina. Ocuparán sus escaños en la oposición. El sur votó al gobierno, y está esperando noticias de las fincas."
+ },
+ "te_ecw.38.f": {
+  "en": "\\\"They carried my grandmother down in a chair. She is ninety-one and she had never voted in her life until the time about the king. She wouldn't let my uncle go behind the curtain with her. She was in there for so long that the man with the register got up, and then she came out and folded it, very small, and put it in herself. In the street my uncle asked who she had voted for. She said it was secret, they had told her so, there was a notice.\\\"",
+  "es": "«Bajaron a mi abuela en una silla. Tiene noventa y un años y no había votado en su vida hasta lo del rey. No dejó que mi tío entrara con ella tras la cortina. Estuvo dentro tanto tiempo que el hombre del registro se levantó, y entonces salió, la dobló en un cuadradito y la metió ella misma. En la calle mi tío le preguntó a quién había votado. Dijo que era secreto, que así se lo habían dicho, que había un aviso.»"
+ },
+ "te_ecw.38.t": {
+  "en": "The Center Holds",
+  "es": "El centro resiste"
+ },
+ "te_ecw.39.a": {
+  "en": "They won. They govern.",
+  "es": "Han ganado. Que gobiernen."
+ },
+ "te_ecw.39.b": {
+  "en": "Offer them a place beside the center.",
+  "es": "Ofrézcanles un sitio junto al centro."
+ },
+ "te_ecw.39.c": {
+  "en": "Find a reason to keep them out.",
+  "es": "Busquen un motivo para dejarlos fuera."
+ },
+ "te_ecw.39.d": {
+  "en": "The votes are counted, and the Popular Front has won. Communists and Socialists together have the largest number of seats, and they expect to be asked to form a government. Crowds have filled the squares of Bologna and Turin. In Rome people are queuing at the banks. The Front says that it will govern by the constitution that it helped to write. Officers have been to see the president in private, and so has an American who gave no name.",
+  "es": "Los votos están contados y ha ganado el Frente Popular. Comunistas y socialistas suman el mayor número de escaños, y esperan que se les encargue formar gobierno. Las multitudes han llenado las plazas de Bolonia y Turín. En Roma la gente hace cola en los bancos. El Frente dice que gobernará según la constitución que ayudó a redactar. Unos oficiales han ido a ver al presidente en privado, y también un estadounidense que no dio su nombre."
+ },
+ "te_ecw.39.f": {
+  "en": "The porter at the Viminale had been told to have the rooms ready and had asked for whom. Nobody could say. He had the beds of the ministers' secretaries aired in any case. At eleven a man with a red neckerchief came to the side door and asked, very politely, whether he might see the room. The porter showed him up. It was a large room with a carpet. The man stood on the wooden part and looked for a while at the telephones, of which there were six, and then he thanked the porter and went down again.",
+  "es": "Al portero del Viminal le habían dicho que tuviera listos los despachos, y había preguntado para quién. Nadie supo decírselo. Por si acaso, mandó airear las camas de los secretarios de los ministros. A las once un hombre con un pañuelo rojo al cuello llamó a la puerta lateral y preguntó, muy educadamente, si podría ver el despacho. El portero lo acompañó arriba. Era una sala grande con alfombra. El hombre se quedó en la parte de madera y contempló un rato los teléfonos, que eran seis, y luego dio las gracias al portero y volvió a bajar."
+ },
+ "te_ecw.39.t": {
+  "en": "Garibaldi's List",
+  "es": "La lista de Garibaldi"
+ },
+ "te_ecw.40.a": {
+  "en": "Call the advisers home, and send the letter.",
+  "es": "Manden volver a los asesores, y envíen la carta."
+ },
+ "te_ecw.40.b": {
+  "en": "Let it pass. He is a good Communist, for a general.",
+  "es": "Déjenlo pasar. Es un buen comunista, para ser general."
+ },
+ "te_ecw.40.c": {
+  "en": "Invite him to Moscow, to explain himself in person.",
+  "es": "Invítenlo a Moscú, a explicarse en persona."
+ },
+ "te_ecw.40.d": {
+  "en": "Yugoslavia has been behaving as though nobody had to be asked. It has moved troops toward Albania, discussed a federation with Bulgaria and called its own road to socialism a model, all without a word to us. The marshal took power with his own army and has not forgotten it. The leader of our party believes that one letter would bring him down. He has a draft that calls our advisers home, because they have been followed and refused figures that they asked for.",
+  "es": "Yugoslavia se ha estado comportando como si no hubiera que pedir permiso a nadie. Ha movido tropas hacia Albania, ha hablado de una federación con Bulgaria y ha llamado modelo a su propia vía al socialismo, todo sin decirnos una palabra. El mariscal tomó el poder con su propio ejército y no lo ha olvidado. El dirigente de nuestro partido cree que una sola carta lo derribaría. Tiene un borrador que manda volver a nuestros asesores, porque los han seguido y les han negado cifras que pidieron."
+ },
+ "te_ecw.40.f": {
+  "en": "\\\"I was in the room for the last part. He was walking up and down behind them with the pipe. He said that he would move his little finger, and there would be no more Tito, and he held the finger up. I noticed that everyone looked at it. Then he sat down and went through the draft with a pencil, changing small words, for an hour. He asked if 'surrounded by hostility' was strong enough. Somebody said that it was very strong. He put 'ill-will' and then changed it back.\\\"",
+  "es": "«Yo estuve en la sala en la última parte. Él iba y venía a espaldas de ellos con la pipa. Dijo que movería el dedo meñique y no habría más Tito, y levantó el dedo. Me fijé en que todos lo miraban. Luego se sentó y repasó el borrador con un lápiz, cambiando palabritas, durante una hora. Preguntó si “rodeados de hostilidad” era lo bastante fuerte. Alguien dijo que era muy fuerte. Puso “animadversión” y luego lo volvió a cambiar.»"
+ },
+ "te_ecw.40.t": {
+  "en": "The Marshal in Belgrade",
+  "es": "El mariscal en Belgrado"
+ },
+ "te_ecw.41.a": {
+  "en": "We love our own country no less. Send the answer.",
+  "es": "No amamos menos a nuestro país. Envíen la respuesta."
+ },
+ "te_ecw.41.b": {
+  "en": "Confess to something, and ask to be forgiven.",
+  "es": "Confiesen algo, y pidan perdón."
+ },
+ "te_ecw.41.c": {
+  "en": "Write back at length, and see how long it lasts.",
+  "es": "Contesten largo y tendido, a ver cuánto dura."
+ },
+ "te_ecw.41.d": {
+  "en": "A letter has come from Moscow. It says that our party is run without elections, that its foreign minister protects a British spy, and that we have forgotten who liberated us. The Soviet engineers and officers are packing. Moscow means to put the matter before the other parties, who will say what they are told to. The marshal has already written out an answer by hand. Some comrades on the central committee think that we should confess to something.",
+  "es": "Ha llegado una carta de Moscú. Dice que nuestro partido se dirige sin elecciones, que su ministro de Asuntos Exteriores protege a un espía británico y que hemos olvidado quién nos liberó. Los ingenieros y oficiales soviéticos están haciendo las maletas. Moscú piensa llevar el asunto ante los demás partidos, que dirán lo que les manden decir. El mariscal ya ha redactado una respuesta a mano. Algunos camaradas del comité central creen que deberíamos confesar algo."
+ },
+ "te_ecw.41.f": {
+  "en": "He wrote for two hours in the library and nobody was to go in. When they were let in there were thirty pages on green baize, in pencil, with hardly a line crossed out. He read it aloud. \\\"No matter how much each of us loves the land of socialism, he can in no case love his own country less.\\\" He asked them one by one, by name, to say what they thought and not to hide behind anybody. They did it standing up. It took until dark. One of them voted the other way, and was allowed to finish what he had to say.",
+  "es": "Escribió durante dos horas en la biblioteca y nadie podía entrar. Cuando los dejaron pasar había treinta páginas sobre el tapete verde, a lápiz, sin apenas una línea tachada. Las leyó en voz alta. «Por mucho que cada uno de nosotros ame el país del socialismo, en ningún caso puede amar menos al suyo.» Les preguntó uno por uno, por su nombre, qué opinaban, y les pidió que no se escondieran detrás de nadie. Lo hicieron de pie. Duró hasta que anocheció. Uno de ellos votó en contra, y le dejaron terminar lo que tenía que decir."
+ },
+ "te_ecw.41.t": {
+  "en": "The First Letter",
+  "es": "La primera carta"
+ },
+ "te_ecw.42.a": {
+  "en": "Stop the trade. Let him eat his copper.",
+  "es": "Corten el comercio. Que se coma su cobre."
+ },
+ "te_ecw.42.b": {
+  "en": "Stop the trade, and move troops up to his borders.",
+  "es": "Corten el comercio, y lleven tropas a sus fronteras."
+ },
+ "te_ecw.42.c": {
+  "en": "Leave a door open for him to come back by.",
+  "es": "Dejen una puerta abierta para que pueda volver."
+ },
+ "te_ecw.42.d": {
+  "en": "The other parties have thrown out the Yugoslavs, as they were told to. Nothing has happened in Belgrade. The healthy forces in the party who were asked to change its leaders have mostly been arrested. The marshal opened his congress under portraits of our own leader, and the hall sang for both. We buy Yugoslavia's copper and sell it nearly everything that it uses to build with. Hungary, Romania and Bulgaria have long borders with it.",
+  "es": "Los demás partidos han expulsado a los yugoslavos, tal como les mandaron. En Belgrado no ha pasado nada. Las fuerzas sanas del partido, a las que se pidió que cambiaran de dirigentes, han sido detenidas en su mayoría. El mariscal inauguró su congreso bajo retratos de nuestro propio dirigente, y la sala cantó por los dos. Compramos el cobre de Yugoslavia y le vendemos casi todo lo que usa para construir. Hungría, Rumanía y Bulgaria tienen largas fronteras con ella."
+ },
+ "te_ecw.42.f": {
+  "en": "From the frontier post at Gorna, for the week.\\nMonday. Nothing.\\nTuesday. Their side has taken down the portrait over the barrier and put it up again a meter to the left.\\nWednesday. One shot at 0310, nobody hurt. They say that it was ours. We say theirs.\\nThursday. Their lieutenant called across to ask if the football was still on for Sunday. Corporal Dinev told him that he had no orders about football.\\nFriday. Orders about football. It is off.",
+  "es": "Del puesto fronterizo de Gorna, parte de la semana.\\nLunes. Nada.\\nMartes. Su lado ha quitado el retrato de encima de la barrera y lo ha vuelto a colgar un metro a la izquierda.\\nMiércoles. Un disparo a las 0310, sin heridos. Dicen que fue nuestro. Decimos que suyo.\\nJueves. Su teniente preguntó a voces si seguía en pie lo del fútbol del domingo. El cabo Dinev le dijo que no tenía órdenes sobre fútbol.\\nViernes. Órdenes sobre fútbol. Se suspende."
+ },
+ "te_ecw.42.t": {
+  "en": "A Heretic in Belgrade",
+  "es": "Un hereje en Belgrado"
+ },
+ "te_ecw.43.a": {
+  "en": "Keep him afloat. Offer wheat and credits.",
+  "es": "Manténganlo a flote. Ofrezcan trigo y créditos."
+ },
+ "te_ecw.43.b": {
+  "en": "Wish him well, and send nothing.",
+  "es": "Deséenle suerte, y no envíen nada."
+ },
+ "te_ecw.43.c": {
+  "en": "One Communist is much like another. Leave him to it.",
+  "es": "Un comunista es como cualquier otro. Allá él."
+ },
+ "te_ecw.43.d": {
+  "en": "Yugoslavia has been out of the Soviet camp for some months, and its marshal is still in office. He is as much of a Communist as he ever was. He shot down two of our transport planes in 1946, and his police are filling an island with people who take Moscow's side. But he has thirty divisions, a long coast and a bad harvest. Our embassy says to keep him afloat and to ask for nothing out loud.",
+  "es": "Yugoslavia lleva unos meses fuera del bando soviético, y su mariscal sigue en el cargo. Es tan comunista como siempre. En 1946 derribó dos de nuestros aviones de transporte, y su policía está llenando una isla con los que toman partido por Moscú. Pero tiene treinta divisiones, una larga costa y una mala cosecha. Nuestra embajada dice que hay que mantenerlo a flote y no pedir nada en voz alta."
+ },
+ "te_ecw.43.f": {
+  "en": "\\\"You are asking me to go up there and tell them we want to feed a Red.\\\"\\n\\\"Yes, sir.\\\"\\n\\\"The one with the airplanes.\\\"\\n\\\"He paid for the airplanes, sir. He paid the families.\\\"\\n\\\"What does he give us for it?\\\"\\n\\\"Nothing, sir. He stays where he is.\\\"\\nThe congressman looked at the photograph again. It was a man in a white uniform, with a dog.\\n\\\"What's the dog called?\\\"\\nNobody had that. The young man from the department said that he would find out.",
+  "es": "—Me pide que suba ahí a decirles que queremos dar de comer a un rojo.\\n—Sí, señor.\\n—El de los aviones.\\n—Pagó los aviones, señor. Pagó a las familias.\\n—¿Qué nos da a cambio?\\n—Nada, señor. Se queda donde está.\\nEl congresista volvió a mirar la fotografía. Era un hombre de uniforme blanco, con un perro.\\n—¿Cómo se llama el perro?\\nNadie tenía ese dato. El joven del departamento dijo que lo averiguaría."
+ },
+ "te_ecw.43.t": {
+  "en": "A Communist We Can Use",
+  "es": "Un comunista útil"
+ },
+ "te_ecw.44.a": {
+  "en": "Take the wheat. We asked for nothing, and nor did they.",
+  "es": "Acepten el trigo. Ni nosotros pedimos nada, ni ellos."
+ },
+ "te_ecw.44.b": {
+  "en": "No gifts. We will trade with them.",
+  "es": "Nada de regalos. Comerciaremos con ellos."
+ },
+ "te_ecw.44.c": {
+  "en": "We are not for sale to that side either.",
+  "es": "Tampoco estamos en venta para ese bando."
+ },
+ "te_ecw.44.d": {
+  "en": "The Americans have offered us wheat and money. They say that there are no conditions, and their ambassador said it twice. The harvest was poor, the engineers who were to build our steelworks went home to Moscow with the drawings, and we have no coke. If we accept, every party in the Soviet camp will say that it was right about us. We could also ask only to be allowed to buy and sell in the west like anybody else.",
+  "es": "Los estadounidenses nos han ofrecido trigo y dinero. Dicen que no hay condiciones, y su embajador lo dijo dos veces. La cosecha fue mala, los ingenieros que iban a construir nuestra acería se volvieron a Moscú con los planos, y no tenemos coque. Si aceptamos, todos los partidos del bando soviético dirán que tenían razón sobre nosotros. También podríamos pedir solo que se nos deje comprar y vender en Occidente como a cualquier otro."
+ },
+ "te_ecw.44.f": {
+  "en": "\\\"The first ship was called something like the Daniel Boone. We unloaded it at Rijeka in the rain and there was flour, and dried egg, which nobody had seen. It was a yellow powder. The women were told to put water with it. A man from the committee came down to say that we should not make too much of it, and not to take photographs of the sacks because of the writing. We turned the sacks around so that the writing was on the inside. My wife made a sort of omelet. It wasn't bad if you did not think about it.\\\"",
+  "es": "«El primer barco se llamaba algo así como Daniel Boone. Lo descargamos en Rijeka bajo la lluvia, y había harina, y huevo en polvo, que nadie había visto nunca. Era un polvo amarillo. A las mujeres les dijeron que le echaran agua. Bajó un hombre del comité a decir que no le diéramos demasiado bombo, y que no fotografiáramos los sacos por lo que llevaban escrito. Dimos la vuelta a los sacos para que las letras quedaran por dentro. Mi mujer hizo una especie de tortilla. No estaba mal si no lo pensabas.»"
+ },
+ "te_ecw.44.t": {
+  "en": "An Offer Without Conditions",
+  "es": "Una oferta sin condiciones"
+ },
+ "te_ecw.45.a": {
+  "en": "Hold the vote where we can, in the south.",
+  "es": "Celebren la votación donde podamos, en el sur."
+ },
+ "te_ecw.45.b": {
+  "en": "Offer Moscow one Korea, neutral, with nobody's army in it.",
+  "es": "Ofrezcan a Moscú una Corea única, neutral y sin ejércitos ajenos."
+ },
+ "te_ecw.45.c": {
+  "en": "No election. The army stays and governs.",
+  "es": "Nada de elecciones. El ejército se queda y gobierna."
+ },
+ "te_ecw.45.d": {
+  "en": "We and the Soviets split Korea along a line that two colonels drew on a magazine map, and two years of meetings on joining it again have come to nothing. The United Nations has offered to watch over an election, but its commission has been turned back at the parallel, so the vote would be in the south alone. Many Koreans say that this would cut their country in two for good.",
+  "es": "Nosotros y los soviéticos partimos Corea por una línea que dos coroneles trazaron en el mapa de una revista, y dos años de reuniones para volver a unirla no han dado nada. Las Naciones Unidas se han ofrecido a supervisar unas elecciones, pero a su comisión le han cerrado el paso en el paralelo, así que solo se votaría en el sur. Muchos coreanos dicen que eso partiría su país en dos para siempre."
+ },
+ "te_ecw.45.d_again": {
+  "en": "Two years ago we decided against an election in the south of Korea, and our army still governs there. The commission of the United Nations has written again. It can watch over a vote in the south, and it is still turned back at the parallel. Korean politicians who agree on nothing else want our military government to end. The commission says that it will close its office in Seoul after this, whatever we answer.",
+  "es": "Hace dos años decidimos no celebrar elecciones en el sur de Corea, y nuestro ejército sigue gobernando allí. La comisión de las Naciones Unidas ha vuelto a escribir. Puede supervisar una votación en el sur, y en el paralelo se le sigue cerrando el paso. Políticos coreanos que no coinciden en nada más quieren que termine nuestro gobierno militar. La comisión dice que después de esto cerrará su oficina de Seúl, contestemos lo que contestemos."
+ },
+ "te_ecw.45.f": {
+  "en": "\\\"My field is on both sides. They came with paint and posts, a Russian and an American, very friendly, and they put a post in the middle of the beans. The American gave my son some gum. For the first year I walked across with the ox and nobody minded. Then they wanted a paper. Now there's a boy on the other side from Hamhung with a rifle, and he says uncle, I can let you come but not the ox. So my cousin does that half, and we meet at the post, and he hands me the beans.\\\"",
+  "es": "«Mi campo está a los dos lados. Vinieron con pintura y postes, un ruso y un estadounidense, muy simpáticos, y plantaron un poste en medio de las judías. El estadounidense le dio un chicle a mi hijo. El primer año yo cruzaba con el buey y a nadie le importaba. Luego querían un papel. Ahora al otro lado hay un chico de Hamhung con un fusil, y me dice: tío, a usted puedo dejarlo pasar, pero al buey no. Así que mi primo cultiva esa mitad, y nos vemos en el poste, y me entrega las judías.»"
+ },
+ "te_ecw.45.f_again": {
+  "en": "The interpreter had been with the colonel long enough to leave out the greetings. Three old men had come about the school, which was full of army blankets. They asked when the blankets would be leaving. The colonel said that this depended on Washington, and the interpreter told them so. One of the old men wanted to know if he should write there himself, and in what language. The interpreter copied out the address for him on the back of a ration form, and showed him where the stamp went.",
+  "es": "El intérprete llevaba con el coronel el tiempo suficiente para saltarse los saludos. Habían venido tres ancianos por la escuela, que estaba llena de mantas del ejército. Preguntaron cuándo se irían las mantas. El coronel dijo que eso dependía de Washington, y el intérprete así se lo dijo. Uno de los ancianos quiso saber si debía escribir allí él mismo, y en qué idioma. El intérprete le copió la dirección en el reverso de un impreso de raciones, y le enseñó dónde iba el sello."
+ },
+ "te_ecw.45.t": {
+  "en": "The Thirty-Eighth Parallel",
+  "es": "El paralelo 38"
+ },
+ "te_ecw.46.a": {
+  "en": "The answer is no. We will found a state of our own.",
+  "es": "La respuesta es no. Fundaremos un Estado propio."
+ },
+ "te_ecw.46.b": {
+  "en": "Agree. One Korea, and everyone's soldiers go home.",
+  "es": "Acepten. Una sola Corea, y los soldados de todos a casa."
+ },
+ "te_ecw.46.d": {
+  "en": "The Americans have made us an offer on Korea. Both armies would leave, the whole country would vote, and it would belong to neither side. There are twice as many voters in the south as in the north, and the party there has been driven into the hills. On the other hand we would have no Americans on that border, and none across the water from Vladivostok except in Japan. Our officers in Pyongyang have already picked out an army, a flag and a government.",
+  "es": "Los estadounidenses nos han hecho una oferta sobre Corea. Los dos ejércitos se marcharían, todo el país votaría y no pertenecería a ningún bando. En el sur hay el doble de votantes que en el norte, y allí el partido ha tenido que echarse al monte. Por otra parte, no habría estadounidenses en esa frontera, ni ninguno frente a Vladivostok salvo en Japón. Nuestros oficiales de Pionyang ya han escogido un ejército, una bandera y un gobierno."
+ },
+ "te_ecw.46.f": {
+  "en": "Minutes, tenth session, Duksoo Palace, Seoul.\\nThe Soviet delegate said that the parties which had opposed trusteeship could not be consulted.\\nThe American delegate said that this left the Soviet delegate's friends.\\nThe Soviet delegate said that it left the democratic parties.\\nThe American delegate asked for a list.\\nThe Soviet delegate said that a list had been given at the fourth session.\\nThe chairman noted that it was past one o'clock and that the stove had gone out.",
+  "es": "Acta de la décima sesión, palacio Deoksu, Seúl.\\nEl delegado soviético dijo que no se podía consultar a los partidos que se habían opuesto a la administración fiduciaria.\\nEl delegado estadounidense dijo que así quedaban los amigos del delegado soviético.\\nEl delegado soviético dijo que quedaban los partidos democráticos.\\nEl delegado estadounidense pidió una lista.\\nEl delegado soviético dijo que la lista se había entregado en la cuarta sesión.\\nEl presidente hizo constar que era más de la una y que la estufa se había apagado."
+ },
+ "te_ecw.46.t": {
+  "en": "One Korea",
+  "es": "Una sola Corea"
+ },
+ "te_ecw.48.a": {
+  "en": "Pass it. The land goes to those who farm it.",
+  "es": "Apruébenla. La tierra para quien la trabaja."
+ },
+ "te_ecw.48.b": {
+  "en": "Leave the landlords in peace. We need them.",
+  "es": "Dejen en paz a los terratenientes. Los necesitamos."
+ },
+ "te_ecw.48.d": {
+  "en": "Most of the farmers in our country work land that belongs to somebody else, and they pay for it with a third of the crop or more. In the north all of the land was shared out in three weeks, for nothing, and everyone here has heard about it. A bill before the assembly would buy the rest from the landlords with government bonds and let the tenants pay in rice for five years. Many of the assembly's members are landlords.",
+  "es": "La mayoría de los campesinos de nuestro país trabaja tierra ajena, y paga por ella un tercio de la cosecha o más. En el norte toda la tierra se repartió en tres semanas, a cambio de nada, y aquí todo el mundo se ha enterado. Un proyecto de ley presentado ante la asamblea compraría el resto a los terratenientes con bonos del Estado y dejaría que los arrendatarios pagaran en arroz durante cinco años. Muchos miembros de la asamblea son terratenientes."
+ },
+ "te_ecw.48.f": {
+  "en": "\\\"He came to the house himself this time, he didn't send the boy. He sat on the step and took off his shoes. He said there will be a law and I'll get a piece of paper for it, and what am I to do with a piece of paper. I said that I did not know, sir. He said that his grandfather bought that field. I said that mine had cleared it. We drank some barley tea. Then he said that he could sell it to me now, for a bit less than the law, and I said I would ask my wife.\\\"",
+  "es": "«Esta vez vino él mismo a casa, no mandó al chico. Se sentó en el escalón y se quitó los zapatos. Dijo que habrá una ley y que a él le darán un papel, y que qué va a hacer él con un papel. Le dije que no lo sabía, señor. Dijo que su abuelo compró ese campo. Le dije que el mío lo había desbrozado. Tomamos té de cebada. Luego dijo que podía vendérmelo ya, por algo menos que lo que marca la ley, y le dije que lo consultaría con mi mujer.»"
+ },
+ "te_ecw.48.t": {
+  "en": "Whose Rice Fields",
+  "es": "De quién son los arrozales"
+ },
+ "te_ecw.49.a": {
+  "en": "Found the republic, and bring our army home.",
+  "es": "Funden la república, y traigan a casa nuestro ejército."
+ },
+ "te_ecw.49.b": {
+  "en": "Our officers will go on running the north.",
+  "es": "Nuestros oficiales seguirán gobernando el norte."
+ },
+ "te_ecw.49.d": {
+  "en": "South Korea has a constitution and a president. It claims to be the government of the whole country. Our own people in Pyongyang are ready to do the same. They have held a vote with one list, and they say that southern delegates came over the hills to take part in it. Once there is a state in the north, our army can go home and the Americans will have to explain why theirs does not.",
+  "es": "Corea del Sur tiene constitución y presidente. Afirma ser el gobierno de todo el país. Los nuestros en Pionyang están listos para hacer lo mismo. Han celebrado una votación con una sola lista, y dicen que delegados del sur cruzaron los montes para participar en ella. Cuando haya un Estado en el norte, nuestro ejército podrá volver a casa y los estadounidenses tendrán que explicar por qué el suyo no lo hace."
+ },
+ "te_ecw.49.f": {
+  "en": "The band had two flags in the case, the old one and the new, and had been told to bring both. The new one had arrived on the Tuesday train. The bandmaster asked the captain which it would be. The captain had not been told either. They stood in the yard behind the city hall for an hour, in white gloves, and the drummer ate an apple. Then a car came with an officer who said the new one, and to hurry. The cords were a hand too short, and someone went to find string.",
+  "es": "La banda tenía dos banderas en el estuche, la vieja y la nueva, y le habían dicho que llevara ambas. La nueva había llegado en el tren del martes. El director de la banda preguntó al capitán cuál sería. Al capitán tampoco se lo habían dicho. Estuvieron una hora en el patio de detrás del ayuntamiento, con guantes blancos, y el del tambor se comió una manzana. Luego llegó un coche con un oficial que dijo que la nueva, y que deprisa. Los cordones se quedaban un palmo cortos, y alguien fue a buscar cuerda."
+ },
+ "te_ecw.49.t": {
+  "en": "The Other Half",
+  "es": "La otra mitad"
+ },
+ "te_ecw.50.a": {
+  "en": "Bring them home. We have done what we came for.",
+  "es": "Tráiganlos a casa. Hemos hecho lo que vinimos a hacer."
+ },
+ "te_ecw.50.b": {
+  "en": "Sign a pact. An attack on them is an attack on us.",
+  "es": "Firmen un pacto. Atacarlos a ellos es atacarnos a nosotros."
+ },
+ "te_ecw.50.c": {
+  "en": "Leave, but leave them guns that work.",
+  "es": "Márchense, pero déjenles cañones que funcionen."
+ },
+ "te_ecw.50.d": {
+  "en": "One regiment of ours is still in South Korea. The Joint Chiefs say that the country has no strategic value to us and that the men are needed elsewhere. The new government begs us to stay. It has an army of infantry with old rifles and no tanks, and its president talks loudly about marching north. The embassy thinks that if we leave him heavy weapons he may use them. The partisans in the southern hills are getting their orders from somewhere.",
+  "es": "Un regimiento nuestro sigue en Corea del Sur. El Estado Mayor Conjunto dice que el país no tiene valor estratégico para nosotros y que los hombres hacen falta en otra parte. El nuevo gobierno nos suplica que nos quedemos. Tiene un ejército de infantería con fusiles viejos y sin tanques, y su presidente habla a voces de marchar hacia el norte. La embajada cree que, si le dejamos armas pesadas, es posible que las use. Los partisanos de los montes del sur reciben órdenes de alguna parte."
+ },
+ "te_ecw.50.f": {
+  "en": "\\\"We turned in the blankets on the Thursday. There was a Korean captain who had been to Fort Benning, spoke better English than Kowalski, and he walked around the motor pool with me writing down what was staying. He asked about the medium tanks. I said there weren't any on the list. He said yes, he could see that. He asked was it because of the bridges. I said, sure, the bridges. He wrote it down. It's a pretty country and I never did get used to the smell of the fields.\\\"",
+  "es": "«El jueves entregamos las mantas. Había un capitán coreano que había estado en Fort Benning, hablaba inglés mejor que Kowalski, y recorrió conmigo el parque de vehículos anotando lo que se quedaba. Preguntó por los tanques medios. Le dije que no había ninguno en la lista. Dijo que sí, que ya lo veía. Preguntó si era por los puentes. Dije que claro, por los puentes. Lo anotó. Es un país bonito y nunca me acostumbré al olor de los campos.»"
+ },
+ "te_ecw.50.t": {
+  "en": "The Last Regiment",
+  "es": "El último regimiento"
+ },
+ "te_ecw.51.a": {
+  "en": "Ask Moscow for leave to finish it.",
+  "es": "Pidan permiso a Moscú para acabar de una vez."
+ },
+ "te_ecw.51.b": {
+  "en": "Send more partisans. Let the south rot from inside.",
+  "es": "Envíen más partisanos. Que el sur se pudra por dentro."
+ },
+ "te_ecw.51.c": {
+  "en": "Let them watch us build.",
+  "es": "Que nos vean construir."
+ },
+ "te_ecw.51.d": {
+  "en": "The country is still in two pieces. Our army has been drilled by Soviet officers, and thousands of its men fought in China's war. The south's soldiers have little beyond rifles. Our people there report that the villages would rise as soon as we crossed, though they have been reporting it for two years and the police have been catching them. The generals say that they could be in Busan in three weeks. They would need fuel, shells and leave from Moscow.",
+  "es": "El país sigue partido en dos. A nuestro ejército lo han instruido oficiales soviéticos, y miles de sus hombres combatieron en la guerra de China. Los soldados del sur tienen poco más que fusiles. Nuestra gente allí informa de que las aldeas se levantarían en cuanto cruzáramos, aunque llevan dos años informando de ello y la policía ha estado deteniéndolos. Los generales dicen que podrían estar en Busan en tres semanas. Necesitarían combustible, proyectiles y permiso de Moscú."
+ },
+ "te_ecw.51.d_no_war": {
+  "en": "The country is still in two pieces. Our army has been drilled by Soviet officers, and some of its men fought the Japanese in Manchuria for years. The south's soldiers have little beyond rifles. Our people there report that the villages would rise as soon as we crossed, though they have been reporting it for two years and the police have been catching them. The generals say that they could be in Busan in three weeks. They would need fuel, shells and leave from Moscow.",
+  "es": "El país sigue partido en dos. A nuestro ejército lo han instruido oficiales soviéticos, y algunos de sus hombres combatieron durante años a los japoneses en Manchuria. Los soldados del sur tienen poco más que fusiles. Nuestra gente allí informa de que las aldeas se levantarían en cuanto cruzáramos, aunque llevan dos años informando de ello y la policía ha estado deteniéndolos. Los generales dicen que podrían estar en Busan en tres semanas. Necesitarían combustible, proyectiles y permiso de Moscú."
+ },
+ "te_ecw.51.f": {
+  "en": "On the sand table in the staff school the hills were sacking over chicken wire, and the Han was a strip of blue silk. The instructor moved a red block down to the silk and stopped. \\\"Day three,\\\" he said. \\\"What does he do now?\\\" The colonels said that he would surrender. \\\"And if he doesn't?\\\" They said that the people would rise. The instructor was a Russian and had been at Königsberg. He turned the block over in his fingers. \\\"Show me where you cross,\\\" he said, \\\"if the people have blown the bridges.\\\"",
+  "es": "En el cajón de arena de la escuela de estado mayor los montes eran arpillera sobre tela metálica, y el Han una cinta de seda azul. El instructor bajó un taco rojo hasta la seda y se detuvo. «Tercer día —dijo—. ¿Qué hace él ahora?» Los coroneles dijeron que se rendiría. «¿Y si no lo hace?» Dijeron que el pueblo se levantaría. El instructor era ruso y había estado en Königsberg. Dio vueltas al taco entre los dedos. «Enséñenme por dónde cruzan —dijo—, si el pueblo ha volado los puentes.»"
+ },
+ "te_ecw.51.t": {
+  "en": "South of the Parallel",
+  "es": "Al sur del paralelo"
+ },
+ "te_ecw.52.a": {
+  "en": "No. Nobody is to cross that line.",
+  "es": "No. Nadie debe cruzar esa línea."
+ },
+ "te_ecw.52.b": {
+  "en": "Yes. Give them the tanks, and a plan to go with them.",
+  "es": "Sí. Denles los tanques, y un plan para usarlos."
+ },
+ "te_ecw.52.c": {
+  "en": "It is their country. They can do it without us.",
+  "es": "Es su país. Pueden hacerlo sin nosotros."
+ },
+ "te_ecw.52.d": {
+  "en": "The North Koreans have asked for leave to cross the parallel. They say that it would be over before the Americans could load a ship. They want tanks, artillery and a plan, and officers of ours to draw the plan up. Our own embassy in Pyongyang has written that the southern army is weak and that the north's is not as strong as it believes. If the Americans did come, we would have to choose between losing a friend and meeting them ourselves.",
+  "es": "Los norcoreanos han pedido permiso para cruzar el paralelo. Dicen que todo acabaría antes de que los estadounidenses pudieran cargar un barco. Quieren tanques, artillería y un plan, y oficiales nuestros que lo redacten. Nuestra propia embajada en Pionyang ha escrito que el ejército del sur es débil y que el del norte no es tan fuerte como cree. Si los estadounidenses acudieran, tendríamos que elegir entre perder a un amigo y enfrentarnos a ellos nosotros mismos."
+ },
+ "te_ecw.52.f": {
+  "en": "The visitors had been given the dacha with the good stove. They were called in after dinner. He let them talk, and when they had finished he asked about roads. He asked how many days it took to dig in a battery in that soil. He asked what their neighbor thought of it, and said that they should ask him, because if they were kicked in the teeth he would not lift a finger. It was put to them just so, and the interpreter looked for a polite way of saying it in Korean and did not find one.",
+  "es": "A los visitantes les habían dado la dacha de la estufa buena. Los llamaron después de cenar. Los dejó hablar, y cuando terminaron preguntó por las carreteras. Preguntó cuántos días se tardaba en atrincherar una batería en aquel suelo. Preguntó qué pensaba de ello su vecino, y dijo que debían preguntárselo, porque si les partían los dientes él no movería un dedo. Así mismo se lo soltaron, y el intérprete buscó una manera cortés de decirlo en coreano y no la encontró."
+ },
+ "te_ecw.52.t": {
+  "en": "Leave to Attack",
+  "es": "Permiso para atacar"
+ },
+ "te_ecw.53.a": {
+  "en": "Give the order. We will be one country by August.",
+  "es": "Den la orden. En agosto seremos un solo país."
+ },
+ "te_ecw.53.b": {
+  "en": "March them back. This is not the year.",
+  "es": "Que vuelvan. No va a ser este año."
+ },
+ "te_ecw.53.d": {
+  "en": "Seven divisions are lying in the hills above the parallel under nets and cut branches. The orders are in the commanders' cases. They say that the south has attacked, and that we are answering. It is Sunday, and half of the southern army is on weekend leave to help with the rice. The guns are to open at four. The commanders want to know by midnight if they are to go or to march back to barracks.",
+  "es": "Siete divisiones esperan en los montes al norte del paralelo, bajo redes y ramas cortadas. Las órdenes están en las carteras de los comandantes. Dicen que el sur ha atacado y que estamos respondiendo. Es domingo, y la mitad del ejército del sur está de permiso de fin de semana para ayudar con el arroz. Los cañones deben abrir fuego a las cuatro. Los comandantes quieren saber antes de medianoche si han de avanzar o volver a los cuarteles."
+ },
+ "te_ecw.53.f": {
+  "en": "\\\"We were told that it was an exercise. Then on the Friday they collected our letters and said that they would post them later. I'd written to my sister about her shoes. It rained. Old Pak had been in Manchuria for nine years and he went around looking at everyone's feet, and gave a boy a pair of dry wrappings, and he said sleep now. Nobody slept. About three the drivers took the branches off the tanks. You would think that you couldn't do that quietly but they did it quietly.\\\"",
+  "es": "«Nos dijeron que eran maniobras. Luego el viernes recogieron nuestras cartas y dijeron que las echarían más tarde. Yo le había escrito a mi hermana sobre sus zapatos. Llovió. El viejo Pak había pasado nueve años en Manchuria e iba mirándole los pies a todo el mundo, y dio a un chico un par de vendas secas, y dijo: ahora a dormir. Nadie durmió. Sobre las tres los conductores quitaron las ramas de los tanques. Cualquiera diría que eso no se puede hacer en silencio, pero lo hicieron en silencio.»"
+ },
+ "te_ecw.53.t": {
+  "en": "Four in the Morning",
+  "es": "Las cuatro de la madrugada"
+ },
+ "te_ecw.54.a": {
+  "en": "Fight, under the flag of the United Nations.",
+  "es": "A combatir, bajo la bandera de las Naciones Unidas."
+ },
+ "te_ecw.54.b": {
+  "en": "Send guns and money, but no soldiers.",
+  "es": "Envíen armas y dinero, pero no soldados."
+ },
+ "te_ecw.54.c": {
+  "en": "It is a war between Koreans.",
+  "es": "Es una guerra entre coreanos."
+ },
+ "te_ecw.54.d": {
+  "en": "North Korean tanks have crossed the parallel, and the South Korean army is falling back. The south has nothing that will stop a tank, and our men in Japan have been on garrison duty for years. The United Nations is meeting, and the draft before it asks members to help repel the attack. If we send aircraft we will soon be asked for infantry. If we send nothing, everybody whom we have promised to defend will take note of it.",
+  "es": "Los tanques norcoreanos han cruzado el paralelo, y el ejército surcoreano se repliega. El sur no tiene nada que detenga un tanque, y nuestros hombres en Japón llevan años haciendo servicio de guarnición. Las Naciones Unidas están reunidas, y el proyecto que tienen delante pide a los miembros que ayuden a repeler el ataque. Si enviamos aviones pronto nos pedirán infantería. Si no enviamos nada, tomarán nota todos aquellos a los que hemos prometido defender."
+ },
+ "te_ecw.54.f": {
+  "en": "0926. Embassy says artillery at Kaesong since four. Ambassador playing it down.\\n1005. Not playing it down.\\n1130. United Press has it ahead of us. Who is talking to them?\\n1400. Tried to reach the secretary at his farm. The line is in use.\\n1415. The line is in use.\\n1420. Sent a car.\\n1910. The president is in Independence for the weekend, fixing a roof. He is coming back tomorrow. He asked if anybody had thought about Formosa.\\n2300. Sandwiches. Somebody find out how many tanks.",
+  "es": "0926. La embajada informa de artillería en Kaesong desde las cuatro. El embajador le quita hierro.\\n1005. Ya no le quita hierro.\\n1130. United Press lo tiene antes que nosotros. ¿Quién habla con ellos?\\n1400. Intentamos localizar al secretario en su granja. La línea está ocupada.\\n1415. La línea está ocupada.\\n1420. Enviado un coche.\\n1910. El presidente está en Independence el fin de semana, arreglando un tejado. Vuelve mañana. Ha preguntado si alguien había pensado en Formosa.\\n2300. Bocadillos. Que alguien averigüe cuántos tanques."
+ },
+ "te_ecw.54.t": {
+  "en": "War in Korea",
+  "es": "Guerra en Corea"
+ },
+ "te_ecw.55.a": {
+  "en": "Send pilots, and deny it.",
+  "es": "Envíen pilotos, y niéguenlo."
+ },
+ "te_ecw.55.b": {
+  "en": "Keep well clear. They were warned.",
+  "es": "Manténganse bien lejos. Se les avisó."
+ },
+ "te_ecw.55.c": {
+  "en": "Our army goes in, under its own flag.",
+  "es": "Nuestro ejército entra, bajo su propia bandera."
+ },
+ "te_ecw.55.d": {
+  "en": "The Americans have gone to war in Korea. Our friends in Pyongyang had promised us that there would be no time for that. They are asking for aircraft first of all, because their columns can only move at night. We could send fighter regiments to fields across the Yalu, in Chinese markings, with orders to speak Korean on the radio. The Americans would find out before long. They might also prefer not to mention it.",
+  "es": "Los estadounidenses han entrado en guerra en Corea. Nuestros amigos de Pionyang nos habían prometido que no daría tiempo a eso. Piden ante todo aviación, porque sus columnas solo pueden moverse de noche. Podríamos enviar regimientos de caza a aeródromos al otro lado del Yalu, con distintivos chinos y órdenes de hablar en coreano por la radio. Los estadounidenses lo descubrirían al poco tiempo. También puede que prefirieran no mencionarlo."
+ },
+ "te_ecw.55.d_no_china": {
+  "en": "The Americans have gone to war in Korea. Our friends in Pyongyang had promised us that there would be no time for that. They are asking for aircraft first of all, because their columns can only move at night. We could send fighter regiments to fields near our border, in North Korean markings, with orders to speak Korean on the radio. The Americans would find out before long. They might also prefer not to mention it.",
+  "es": "Los estadounidenses han entrado en guerra en Corea. Nuestros amigos de Pionyang nos habían prometido que no daría tiempo a eso. Piden ante todo aviación, porque sus columnas solo pueden moverse de noche. Podríamos enviar regimientos de caza a aeródromos cercanos a nuestra frontera, con distintivos norcoreanos y órdenes de hablar en coreano por la radio. Los estadounidenses lo descubrirían al poco tiempo. También puede que prefirieran no mencionarlo."
+ },
+ "te_ecw.55.f": {
+  "en": "\\\"They gave us a card with the words on it. Turn, climb, enemy on the left. In Korean, but in our letters. You strapped it to your knee. I had it by heart on the ground, I could say it to my mother. Then there were six of them above us with the sun behind, and Fedya shouted, and I'll tell you what he shouted, and it was not on the card. Everybody was at it. Afterward the political officer wrote it up that radio discipline had been excellent.\\\"",
+  "es": "«Nos dieron una tarjeta con las palabras. Vira, sube, enemigo a la izquierda. En coreano, pero con nuestras letras. Te la sujetabas a la rodilla. En tierra me la sabía de memoria, podía recitársela a mi madre. Luego aparecieron seis encima de nosotros con el sol a la espalda, y Fedia gritó, y ya te contaré lo que gritó, y no estaba en la tarjeta. Todos estábamos igual. Después el comisario político puso en el parte que la disciplina de radio había sido excelente.»"
+ },
+ "te_ecw.55.t": {
+  "en": "The Americans Are In",
+  "es": "Los estadounidenses intervienen"
+ },
+ "te_ecw.56.a": {
+  "en": "Send a brigade of volunteers.",
+  "es": "Envíen una brigada de voluntarios."
+ },
+ "te_ecw.56.b": {
+  "en": "Send a hospital, and our best wishes.",
+  "es": "Envíen un hospital, y nuestros mejores deseos."
+ },
+ "te_ecw.56.c": {
+  "en": "This is not our quarrel.",
+  "es": "Esta disputa no es nuestra."
+ },
+ "te_ecw.56.d": {
+  "en": "The Americans are fighting in Korea with the blessing of the United Nations, and they have asked who else will come. They have divisions of their own, and what they want most from us is our flag. The chiefs of staff can put together one brigade of volunteers and reservists, though they do not say where it would be missed. A hospital ship would cost less. If we send nothing, it will be remembered the next time that we need something from Washington.",
+  "es": "Los estadounidenses combaten en Corea con la bendición de las Naciones Unidas, y han preguntado quién más irá. Tienen divisiones propias, y lo que más quieren de nosotros es nuestra bandera. Los jefes de estado mayor pueden reunir una brigada de voluntarios y reservistas, aunque no dicen dónde se la echaría en falta. Un buque hospital costaría menos. Si no enviamos nada, se recordará la próxima vez que necesitemos algo de Washington."
+ },
+ "te_ecw.56.f": {
+  "en": "\\\"You've got flat feet.\\\"\\n\\\"Yes, doctor. They were flat last time.\\\"\\n\\\"And where was last time?\\\"\\n\\\"All over, doctor. I finished up in Italy.\\\"\\n\\\"It says that you've a trade now. Plasterer.\\\"\\n\\\"Yes, doctor.\\\"\\n\\\"Do you know where Korea is?\\\"\\n\\\"My brother-in-law showed me on the globe. It's the bit that hangs down.\\\"\\nThe doctor had passed two hundred men since the morning. He looked at the feet again, and stamped the paper.",
+  "es": "—Tiene usted los pies planos.\\n—Sí, doctor. La última vez ya eran planos.\\n—¿Y dónde fue la última vez?\\n—Por todas partes, doctor. Acabé en Italia.\\n—Aquí dice que ahora tiene un oficio. Yesero.\\n—Sí, doctor.\\n—¿Sabe dónde está Corea?\\n—Mi cuñado me la enseñó en el globo. Es el trozo que cuelga.\\nEl médico llevaba vistos doscientos hombres desde la mañana. Volvió a mirar los pies, y selló el papel."
+ },
+ "te_ecw.56.t": {
+  "en": "A Brigade for Korea",
+  "es": "Una brigada para Corea"
+ },
+ "te_ecw.57.a": {
+  "en": "Send in the volunteers.",
+  "es": "Envíen a los voluntarios."
+ },
+ "te_ecw.57.b": {
+  "en": "Send guns, and let them do the fighting.",
+  "es": "Envíen armas, y que combatan ellos."
+ },
+ "te_ecw.57.c": {
+  "en": "Stay behind the river. We have a country to rebuild.",
+  "es": "Quédense detrás del río. Tenemos un país que reconstruir."
+ },
+ "te_ecw.57.d": {
+  "en": "The Americans are in the war in Korea, and it may soon be on our border. We have told them through other governments that we would not sit by if they came north, and we do not think that they believed us. Our armies there are infantry with mortars and what they can carry. They would go in on foot, at night, as volunteers. The other leaders are divided, for the country has only just stopped fighting.",
+  "es": "Los estadounidenses están en la guerra de Corea, y pronto puede llegar a nuestra frontera. Les hemos hecho saber por medio de otros gobiernos que no nos quedaríamos de brazos cruzados si avanzaban hacia el norte, y no creemos que nos hayan creído. Nuestros ejércitos allí son infantería con morteros y lo que puedan cargar. Entrarían a pie, de noche, como voluntarios. Los demás dirigentes están divididos, pues el país apenas acaba de dejar de combatir."
+ },
+ "te_ecw.57.f": {
+  "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
+  "es": "El puente de Andong había sido bombardeado por el centro, así que cruzaron por uno flotante a un palmo bajo el agua, donde los aviones no podían verlo. Cada hombre iba agarrado a la mochila del de delante. Se habían quitado las insignias de las gorras, y en la tela quedaban estrellitas oscuras donde no había dado el sol. Un cocinero llevaba a la espalda una cazuela que reflejaba la luna. El sargento recorrió la fila, se quitó la bufanda y la ató sobre la cazuela."
+ },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "es": "Al otro lado del Yalu"
+ },
+ "te_ecw.58.a": {
+  "en": "Fight on. We did not come this far for a line.",
+  "es": "A seguir luchando. No hemos llegado hasta aquí por una línea."
+ },
+ "te_ecw.58.b": {
+  "en": "Ask the other side for an armistice.",
+  "es": "Pidan al otro bando un armisticio."
+ },
+ "te_ecw.58.d": {
+  "en": "The war goes on, and most of it is fought over hills that have numbers and no names. Towns have changed hands so often that nobody has troubled to put the signs back up. Our people are living in cellars, on roads and with relations. The army believes that it can still win if it is given the men. Others in the government say that the best we will ever get is a line across the country, and that we could have it now.",
+  "es": "La guerra continúa, y casi toda se libra por colinas que tienen números y no nombres. Los pueblos han cambiado de manos tantas veces que nadie se ha molestado en volver a poner los letreros. Nuestra gente vive en sótanos, en las carreteras y en casa de parientes. El ejército cree que aún puede ganar si le dan los hombres. Otros en el gobierno dicen que lo más que conseguiremos es una línea que cruce el país, y que podríamos tenerla ya."
+ },
+ "te_ecw.58.f": {
+  "en": "\\\"There are nineteen of us in the house and eleven are family. The others just came. One is a schoolteacher, so in the mornings there is a school. She has them do sums with cartridge cases. My mother keeps a list on the door of everyone who has gone out and she crosses them off when they come in, and she won't lie down until it's all crossed. My uncle has been on the door since the first month. Nobody says anything. She writes out a new list each week, and she puts him at the top.\\\"",
+  "es": "«Somos diecinueve en casa y once son de la familia. Los demás simplemente llegaron. Una es maestra, así que por las mañanas hay escuela. Les pone las cuentas con casquillos. Mi madre tiene en la puerta una lista con todos los que han salido y los va tachando cuando entran, y no se acuesta hasta que están todos tachados. Mi tío está en la puerta desde el primer mes. Nadie dice nada. Ella escribe una lista nueva cada semana, y a él lo pone arriba del todo.»"
+ },
+ "te_ecw.58.t": {
+  "en": "The Hills Have Numbers",
+  "es": "Las colinas tienen números"
+ },
+ "te_ecw.59.a": {
+  "en": "Stop the guns where they are.",
+  "es": "Detengan los cañones donde están."
+ },
+ "te_ecw.59.b": {
+  "en": "Not while we can still win it.",
+  "es": "No mientras aún podamos ganar."
+ },
+ "te_ecw.59.d": {
+  "en": "The other side in Korea has offered an armistice. The guns would stop where they stand, each army would keep the ground it holds, and nobody would call it a peace. Delegations could meet in a tent between the lines. There would be the prisoners to argue over, and islands, and airfields. The generals expect a better line after another offensive, as they did before the last one.",
+  "es": "El otro bando en Corea ha ofrecido un armisticio. Los cañones callarían donde están, cada ejército conservaría el terreno que ocupa y nadie lo llamaría paz. Las delegaciones podrían reunirse en una tienda entre las líneas. Habría que discutir lo de los prisioneros, y las islas, y los aeródromos. Los generales esperan una línea mejor tras otra ofensiva, como la esperaban antes de la anterior."
+ },
+ "te_ecw.59.f": {
+  "en": "They had put the table exactly across the line, with a cord down the middle to prove it. The two flags were the same height until the second morning, when ours was found to be shorter. A taller one was sent for. By the end of the week neither would go through the door of the tent. The interpreters had begun to nod to one another. One afternoon nobody said anything for two hours and eleven minutes, and the stenographer took that down as well, with the times.",
+  "es": "Habían puesto la mesa exactamente sobre la línea, con un cordón por el medio para demostrarlo. Las dos banderas tuvieron la misma altura hasta la segunda mañana, cuando se vio que la nuestra era más corta. Se mandó traer una más alta. Al final de la semana ninguna de las dos pasaba por la puerta de la tienda. Los intérpretes habían empezado a saludarse con la cabeza. Una tarde nadie dijo nada durante dos horas y once minutos, y el taquígrafo también lo anotó, con las horas."
+ },
+ "te_ecw.59.t": {
+  "en": "A Tent on the Line",
+  "es": "Una tienda en la línea"
+ },
+ "te_ecw.60.a": {
+  "en": "Record it, and bring our attention home.",
+  "es": "Tomen nota, y volvamos a ocuparnos de lo nuestro."
+ },
+ "te_ecw.60.d": {
+  "en": "The fighting in Korea is over, and there are still two countries there. Each of them keeps the land that its army held on the last day. A strip of ground between the two has been left to the mines and the cranes. There is an armistice and no treaty, and both governments still say that they are the only one.",
+  "es": "Han terminado los combates en Corea, y allí sigue habiendo dos países. Cada uno conserva la tierra que su ejército ocupaba el último día. Una franja de terreno entre ambos ha quedado para las minas y las grullas. Hay un armisticio y ningún tratado, y los dos gobiernos siguen diciendo que son el único."
+ },
+ "te_ecw.60.d_north": {
+  "en": "The fighting in Korea is over, and the north has won it. There is one Korea now, and it is governed from Pyongyang by a Communist party. The last boats out of Busan were full. Governments that had an embassy in Seoul are deciding whether to open one in the other city.",
+  "es": "Han terminado los combates en Corea, y ha ganado el norte. Ahora hay una sola Corea, gobernada desde Pionyang por un partido comunista. Los últimos barcos que salieron de Busan iban llenos. Los gobiernos que tenían embajada en Seúl están decidiendo si abren una en la otra ciudad."
+ },
+ "te_ecw.60.d_south": {
+  "en": "The fighting in Korea is over, and the south has won it. There is one Korea now, and it is governed from Seoul. What is left of the northern government crossed the Yalu with its archives. The new border runs along the river, and there are soldiers on both banks.",
+  "es": "Han terminado los combates en Corea, y ha ganado el sur. Ahora hay una sola Corea, gobernada desde Seúl. Lo que queda del gobierno del norte cruzó el Yalu con sus archivos. La nueva frontera sigue el curso del río, y hay soldados en las dos orillas."
+ },
+ "te_ecw.60.f": {
+  "en": "At ten that night the flares went up, white ones, all along the ridge, and nobody shot at them. Men climbed out and stood on the parapets. It was the first time that most of them had seen the whole of the valley. Someone on the other side was singing. A corporal from the signals said that they had better take the wire in, and then he said that he supposed there was no hurry. They sat on the sandbags and ate a tin of peaches.",
+  "es": "A las diez de aquella noche subieron las bengalas, blancas, a lo largo de toda la cresta, y nadie disparó contra ellas. Los hombres salieron y se pusieron de pie en los parapetos. Era la primera vez que la mayoría veía el valle entero. Alguien del otro lado estaba cantando. Un cabo de transmisiones dijo que más valía recoger el cable, y luego dijo que suponía que no corría prisa. Se sentaron en los sacos terreros y se comieron una lata de melocotones."
+ },
+ "te_ecw.60.f_whole": {
+  "en": "The first train in years to go the whole way had no glass in its windows, and people had brought their own stools. At the old parallel it slowed down, because the driver had always had to stop there, and then he took it through. A woman by the door had a parcel for her brother in the other half. She had no address for him, only the name of a school. Somebody knew the school. It had been a hospital, he said, and it had been hit, but there was a man there who kept a list.",
+  "es": "El primer tren en años que hizo todo el trayecto no tenía cristales en las ventanillas, y la gente había traído sus propios taburetes. En el antiguo paralelo redujo la marcha, porque el maquinista siempre había tenido que pararse allí, y luego lo cruzó. Una mujer junto a la puerta llevaba un paquete para su hermano, que estaba en la otra mitad. No tenía su dirección, solo el nombre de una escuela. Alguien conocía la escuela. Había sido un hospital, dijo, y la habían bombardeado, pero allí había un hombre que llevaba una lista."
+ },
+ "te_ecw.60.t": {
+  "en": "The Guns Stop in Korea",
+  "es": "Callan los cañones en Corea"
+ },
+ "te_ecw_advisers_gone": {
+  "en": "The Advisers Have Gone Home",
+  "es": "Los asesores se han marchado"
+ },
+ "te_ecw_advisers_gone_desc": {
+  "en": "Moscow and its friends have called back their engineers and stopped trading with us.",
+  "es": "Moscú y sus amigos han retirado a sus ingenieros y han dejado de comerciar con nosotros."
+ },
+ "te_ecw_alarm_over_prague": {
+  "en": "Alarm over Prague",
+  "es": "Alarma por Praga"
+ },
+ "te_ecw_alarm_over_prague_desc": {
+  "en": "Congress has stopped arguing about whether Europe is any of its business.",
+  "es": "El Congreso ha dejado de discutir si Europa es asunto suyo."
+ },
+ "te_ecw_all_parties_again": {
+  "en": "Everyone in the Cabinet",
+  "es": "Todos en el gabinete"
+ },
+ "te_ecw_all_parties_again_desc": {
+  "en": "The left and the center govern together, slowly.",
+  "es": "La izquierda y el centro gobiernan juntos, despacio."
+ },
+ "te_ecw_american_arms": {
+  "en": "American Arms",
+  "es": "Armas estadounidenses"
+ },
+ "te_ecw_american_arms_desc": {
+  "en": "American rifles, trucks and instructors have reached our army.",
+  "es": "Fusiles, camiones e instructores estadounidenses han llegado a nuestro ejército."
+ },
+ "te_ecw_army_on_the_border": {
+  "en": "Divisions on the Border",
+  "es": "Divisiones en la frontera"
+ },
+ "te_ecw_army_on_the_border_desc": {
+  "en": "Our troops hold exercises within sight of a neighbor's posts.",
+  "es": "Nuestras tropas hacen maniobras a la vista de los puestos de un vecino."
+ },
+ "te_ecw_bases_given": {
+  "en": "Soviet Guns on the Straits",
+  "es": "Cañones soviéticos en los Estrechos"
+ },
+ "te_ecw_bases_given_desc": {
+  "en": "We share the defense of the Straits with the Soviet Union, on its terms.",
+  "es": "Compartimos la defensa de los Estrechos con la Unión Soviética, en sus condiciones."
+ },
+ "te_ecw_belgrade_stalls": {
+  "en": "Long Letters to Moscow",
+  "es": "Largas cartas a Moscú"
+ },
+ "te_ecw_belgrade_stalls_desc": {
+  "en": "We answer each letter from Moscow with a longer one.",
+  "es": "Contestamos cada carta de Moscú con una más larga."
+ },
+ "te_ecw_belgrade_yields": {
+  "en": "Self-Criticism in Belgrade",
+  "es": "Autocrítica en Belgrado"
+ },
+ "te_ecw_belgrade_yields_desc": {
+  "en": "Our party has confessed to errors that Moscow found in it.",
+  "es": "Nuestro partido ha confesado los errores que Moscú le encontró."
+ },
+ "te_ecw_border_incidents": {
+  "en": "Shots on the Border",
+  "es": "Tiros en la frontera"
+ },
+ "te_ecw_border_incidents_desc": {
+  "en": "There are Soviet and allied troops along our borders, and shots most weeks.",
+  "es": "Hay tropas soviéticas y aliadas a lo largo de nuestras fronteras, y tiros casi todas las semanas."
+ },
+ "te_ecw_border_pressed": {
+  "en": "Soviet Divisions Next Door",
+  "es": "Divisiones soviéticas al lado"
+ },
+ "te_ecw_border_pressed_desc": {
+  "en": "Soviet troops hold exercises within sight of our posts.",
+  "es": "Las tropas soviéticas hacen maniobras a la vista de nuestros puestos."
+ },
+ "te_ecw_brigade_abroad": {
+  "en": "A Brigade in Korea",
+  "es": "Una brigada en Corea"
+ },
+ "te_ecw_brigade_abroad_desc": {
+  "en": "A brigade of ours holds a hill in Korea beside the Americans.",
+  "es": "Una brigada nuestra defiende una colina en Corea junto a los estadounidenses."
+ },
+ "te_ecw_build_north": {
+  "en": "The Two-Year Plan",
+  "es": "El plan bienal"
+ },
+ "te_ecw_build_north_desc": {
+  "en": "Steel and cement go into power stations and not into tanks.",
+  "es": "El acero y el cemento van a centrales eléctricas y no a tanques."
+ },
+ "te_ecw_coal_withheld": {
+  "en": "No More Soviet Grain",
+  "es": "Se acabó el grano soviético"
+ },
+ "te_ecw_coal_withheld_desc": {
+  "en": "The Soviet Union has stopped the grain and ore we were counting on.",
+  "es": "La Unión Soviética ha cortado el grano y el mineral con los que contábamos."
+ },
+ "te_ecw_convention_reopened": {
+  "en": "The Convention Reopened",
+  "es": "La convención, reabierta"
+ },
+ "te_ecw_convention_reopened_desc": {
+  "en": "We are talking with Moscow about who may pass the Straits.",
+  "es": "Estamos hablando con Moscú sobre quién puede cruzar los Estrechos."
+ },
+ "te_ecw_fair_count": {
+  "en": "All Parties in the Campaign",
+  "es": "Todos los partidos en campaña"
+ },
+ "te_ecw_fair_count_desc": {
+  "en": "The parties that fought the Germans together have agreed on how to fight each other.",
+  "es": "Los partidos que lucharon juntos contra los alemanes han acordado cómo combatirse entre sí."
+ },
+ "te_ecw_fight_on": {
+  "en": "No Line Across Korea",
+  "es": "Sin línea que divida Corea"
+ },
+ "te_ecw_fight_on_desc": {
+  "en": "We have told everyone that the war in Korea goes on until it is won.",
+  "es": "Hemos dicho a todo el mundo que la guerra de Corea seguirá hasta que se gane."
+ },
+ "te_ecw_fleet_in_aegean": {
+  "en": "A Fleet in the Aegean",
+  "es": "Una flota en el Egeo"
+ },
+ "te_ecw_fleet_in_aegean_desc": {
+  "en": "American warships call at Istanbul and Piraeus.",
+  "es": "Buques de guerra estadounidenses hacen escala en Estambul y El Pireo."
+ },
+ "te_ecw_front_in_office": {
+  "en": "The Popular Front in Office",
+  "es": "El Frente Popular en el poder"
+ },
+ "te_ecw_front_in_office_desc": {
+  "en": "Communists and Socialists govern, and foreign lenders are waiting to see how.",
+  "es": "Gobiernan comunistas y socialistas, y los prestamistas extranjeros esperan a ver cómo."
+ },
+ "te_ecw_garrison_abroad": {
+  "en": "Regiments in Korea",
+  "es": "Regimientos en Corea"
+ },
+ "te_ecw_garrison_abroad_desc": {
+  "en": "American troops stay in Korea under a treaty.",
+  "es": "Las tropas estadounidenses permanecen en Corea en virtud de un tratado."
+ },
+ "te_ecw_korea_armistice_button": {
+  "en": "Offer an Armistice",
+  "es": "Ofrecer un armisticio"
+ },
+ "te_ecw_korea_armistice_button_desc": {
+  "en": "Ask the other side to stop the war where the armies stand.",
+  "es": "Pide al otro bando que detenga la guerra donde están los ejércitos."
+ },
+ "te_ecw_korea_ended": {
+  "en": "The Guns Stopped in Korea",
+  "es": "Callan los cañones en Corea"
+ },
+ "te_ecw_korea_ended_desc": {
+  "en": "The war in Korea ended with a line across it.",
+  "es": "La guerra de Corea terminó con una línea que la atraviesa."
+ },
+ "te_ecw_korea_let_be": {
+  "en": "Korea Left to Itself",
+  "es": "Corea, a su suerte"
+ },
+ "te_ecw_korea_let_be_desc": {
+  "en": "We stood by when the North Korean army crossed the parallel.",
+  "es": "Nos quedamos al margen cuando el ejército norcoreano cruzó el paralelo."
+ },
+ "te_ecw_korea_line_header": {
+  "en": "Armistice",
+  "es": "Armisticio"
+ },
+ "te_ecw_korea_lost": {
+  "en": "Korea Lost",
+  "es": "Corea perdida"
+ },
+ "te_ecw_korea_lost_desc": {
+  "en": "The war in Korea ended with the whole country on the other side.",
+  "es": "La guerra de Corea terminó con todo el país en el otro bando."
+ },
+ "te_ecw_korea_won": {
+  "en": "One Korea, Ours",
+  "es": "Una sola Corea, la nuestra"
+ },
+ "te_ecw_korea_won_desc": {
+  "en": "The war in Korea ended with the whole country on our side.",
+  "es": "La guerra de Corea terminó con todo el país en nuestro bando."
+ },
+ "te_ecw_korean_war_name": {
+  "en": "Korean War",
+  "es": "Guerra de Corea"
+ },
+ "te_ecw_land_after_the_vote": {
+  "en": "Estates Broken Up",
+  "es": "Latifundios repartidos"
+ },
+ "te_ecw_land_after_the_vote_desc": {
+  "en": "The great estates are being cut into farms for the people who work them.",
+  "es": "Las grandes fincas se están dividiendo en parcelas para quienes las trabajan."
+ },
+ "te_ecw_land_kept": {
+  "en": "The Landlords Kept Their Fields",
+  "es": "Los terratenientes conservan sus campos"
+ },
+ "te_ecw_land_kept_desc": {
+  "en": "Tenants still hand over part of every crop.",
+  "es": "Los arrendatarios siguen entregando parte de cada cosecha."
+ },
+ "te_ecw_land_promised": {
+  "en": "Land Promised",
+  "es": "Tierra prometida"
+ },
+ "te_ecw_land_promised_desc": {
+  "en": "The government has promised to break up the great estates.",
+  "es": "El gobierno ha prometido repartir los latifundios."
+ },
+ "te_ecw_land_shared": {
+  "en": "The Land Shared Out",
+  "es": "La tierra repartida"
+ },
+ "te_ecw_land_shared_desc": {
+  "en": "Tenants own the fields they farm and pay for them in rice over five years.",
+  "es": "Los arrendatarios son dueños de los campos que cultivan y los pagan en arroz durante cinco años."
+ },
+ "te_ecw_letters_home": {
+  "en": "Letters to Italy",
+  "es": "Cartas a Italia"
+ },
+ "te_ecw_letters_home_desc": {
+  "en": "Ten million letters from Italians in America told their cousins how to vote.",
+  "es": "Diez millones de cartas de italianos de América dijeron a sus primos cómo votar."
+ },
+ "te_ecw_not_our_war": {
+  "en": "Not Our War",
+  "es": "No es nuestra guerra"
+ },
+ "te_ecw_not_our_war_desc": {
+  "en": "We left the fighting in Korea to others.",
+  "es": "Dejamos a otros los combates en Corea."
+ },
+ "te_ecw_notes_unanswered": {
+  "en": "A Neighbor Said No",
+  "es": "Un vecino dijo que no"
+ },
+ "te_ecw_notes_unanswered_desc": {
+  "en": "A neighbor went its own way, and we let the matter drop.",
+  "es": "Un vecino siguió su camino, y dejamos estar el asunto."
+ },
+ "te_ecw_parish_committees": {
+  "en": "Parish Committees",
+  "es": "Comités parroquiales"
+ },
+ "te_ecw_parish_committees_desc": {
+  "en": "The parishes are bringing out the vote.",
+  "es": "Las parroquias están llevando a la gente a votar."
+ },
+ "te_ecw_partisans_sent": {
+  "en": "Partisans Sent South",
+  "es": "Partisanos enviados al sur"
+ },
+ "te_ecw_partisans_sent_desc": {
+  "en": "We feed and arm bands on the far side of the parallel.",
+  "es": "Alimentamos y armamos a bandas al otro lado del paralelo."
+ },
+ "te_ecw_party_in_line": {
+  "en": "The Party in Line",
+  "es": "El partido, en vereda"
+ },
+ "te_ecw_party_in_line_desc": {
+  "en": "Every party in the camp has been reminded who leads it.",
+  "es": "A todos los partidos del bando se les ha recordado quién manda."
+ },
+ "te_ecw_police_action": {
+  "en": "A Police Action",
+  "es": "Una acción policial"
+ },
+ "te_ecw_police_action_desc": {
+  "en": "We are fighting in Korea under the flag of the United Nations.",
+  "es": "Combatimos en Corea bajo la bandera de las Naciones Unidas."
+ },
+ "te_ecw_ports_open": {
+  "en": "Ports Open to the West",
+  "es": "Puertos abiertos a Occidente"
+ },
+ "te_ecw_ports_open_desc": {
+  "en": "We sell copper and timber to anyone who pays.",
+  "es": "Vendemos cobre y madera a quien pague."
+ },
+ "te_ecw_prague_between": {
+  "en": "Between Two Camps",
+  "es": "Entre dos bandos"
+ },
+ "te_ecw_prague_between_desc": {
+  "en": "Every party still sits in the government, and no two of them agree.",
+  "es": "Todos los partidos siguen en el gobierno, y no hay dos que estén de acuerdo."
+ },
+ "te_ecw_prague_new_order": {
+  "en": "February Government",
+  "es": "El gobierno de febrero"
+ },
+ "te_ecw_prague_new_order_desc": {
+  "en": "The Communist Party runs the ministries, the police and the factories.",
+  "es": "El Partido Comunista dirige los ministerios, la policía y las fábricas."
+ },
+ "te_ecw_prague_stands": {
+  "en": "The President Held Out",
+  "es": "El presidente aguantó"
+ },
+ "te_ecw_prague_stands_desc": {
+  "en": "The president turned the Communists out of the government and called an election.",
+  "es": "El presidente echó a los comunistas del gobierno y convocó elecciones."
+ },
+ "te_ecw_quiet_south": {
+  "en": "A Quiet Southern Border",
+  "es": "Frontera sur en calma"
+ },
+ "te_ecw_quiet_south_desc": {
+  "en": "We have let the question of the Straits lie.",
+  "es": "Hemos dejado dormir la cuestión de los Estrechos."
+ },
+ "te_ecw_southern_rising": {
+  "en": "Partisans in the South",
+  "es": "Partisanos en el sur"
+ },
+ "te_ecw_southern_rising_desc": {
+  "en": "Armed bands sent and paid by the north hold villages in the hills.",
+  "es": "Bandas armadas, enviadas y pagadas por el norte, dominan aldeas en los montes."
+ },
+ "te_ecw_soviet_arms": {
+  "en": "Soviet Tanks",
+  "es": "Tanques soviéticos"
+ },
+ "te_ecw_soviet_arms_desc": {
+  "en": "Soviet tanks and artillery have crossed the Tumen by rail, with officers to teach their use.",
+  "es": "Tanques y artillería soviéticos han cruzado el Tumen en tren, con oficiales que enseñan a usarlos."
+ },
+ "te_ecw_soviet_pilots": {
+  "en": "Help Nobody Admits",
+  "es": "Ayuda que nadie admite"
+ },
+ "te_ecw_soviet_pilots_desc": {
+  "en": "Pilots and guns from a friendly country are in the war, and nobody says so.",
+  "es": "En la guerra hay pilotos y cañones de un país amigo, y nadie lo dice."
+ },
+ "te_ecw_straits_watch": {
+  "en": "The Army Watches the Straits",
+  "es": "El ejército vigila los Estrechos"
+ },
+ "te_ecw_straits_watch_desc": {
+  "en": "Our divisions stay under arms between the Black Sea and the Aegean.",
+  "es": "Nuestras divisiones siguen en armas entre el mar Negro y el Egeo."
+ },
+ "te_ecw_tito_alone": {
+  "en": "Alone Between the Camps",
+  "es": "Solos entre dos bandos"
+ },
+ "te_ecw_tito_alone_desc": {
+  "en": "We told Moscow no, and are still here.",
+  "es": "Dijimos que no a Moscú, y aquí seguimos."
+ },
+ "te_ecw_treaty_straits": {
+  "en": "Agreement on the Straits",
+  "es": "Acuerdo sobre los Estrechos"
+ },
+ "te_ecw_tt_front_governs": {
+  "en": "The Communists and Socialists take over the government. If the United States founds an alliance, we will not be asked to join.",
+  "es": "Los comunistas y socialistas toman el gobierno. Si Estados Unidos funda una alianza, no se nos invitará a entrar."
+ },
+ "te_ecw_tt_garrison_home": {
+  "en": "Our troops leave South Korea, with no promise to return.",
+  "es": "Nuestras tropas abandonan Corea del Sur, sin promesa de volver."
+ },
+ "te_ecw_tt_italy_aid_stops": {
+  "en": "The United States said what it would do if the Popular Front governed. We leave the recovery program.",
+  "es": "Estados Unidos dijo lo que haría si gobernaba el Frente Popular. Abandonamos el programa de recuperación."
+ },
+ "te_ecw_tt_italy_campaign_1": {
+  "en": "The Popular Front is a little less likely to win on April 18.",
+  "es": "Es un poco menos probable que el Frente Popular gane el 18 de abril."
+ },
+ "te_ecw_tt_italy_campaign_2": {
+  "en": "The Popular Front is much less likely to win on April 18.",
+  "es": "Es mucho menos probable que el Frente Popular gane el 18 de abril."
+ },
+ "te_ecw_tt_italy_campaign_3": {
+  "en": "The Popular Front is much more likely to win on April 18.",
+  "es": "Es mucho más probable que el Frente Popular gane el 18 de abril."
+ },
+ "te_ecw_tt_italy_left_alone": {
+  "en": "The campaign goes on without us.",
+  "es": "La campaña sigue sin nosotros."
+ },
+ "te_ecw_tt_italy_money": {
+  "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
+  "es": "Pagamos carteles, papel y camiones. Es menos probable que gane el Frente Popular."
+ },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "es": "La campaña sigue sin nosotros."
+ },
+ "te_ecw_tt_italy_soviet_money": {
+  "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
+  "es": "Pagamos carteles, papel y camiones. Es más probable que gane el Frente Popular."
+ },
+ "te_ecw_tt_italy_warned": {
+  "en": "The Popular Front is less likely to win. If it does and governs, Italy gets no more American aid.",
+  "es": "Es menos probable que gane el Frente Popular. Si gana y gobierna, Italia no recibirá más ayuda estadounidense."
+ },
+ "te_ecw_tt_korea_armed": {
+  "en": "Our troops leave South Korea. For five years it has:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]",
+  "es": "Nuestras tropas abandonan Corea del Sur. Durante cinco años, el país tiene:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]"
+ },
+ "te_ecw_tt_korea_armistice": {
+  "en": "The war ends. Each Korea keeps the land that its side holds, and there is a truce of five years. A side that holds nothing is taken over by the other.",
+  "es": "La guerra termina. Cada Corea conserva la tierra que ocupa su bando, y hay una tregua de cinco años. Un bando que no conserve nada pasa a manos del otro."
+ },
+ "te_ecw_tt_korea_asked_lately": {
+  "en": "Nobody has offered an armistice in the last 200 days",
+  "es": "Nadie ha ofrecido un armisticio en los últimos 200 días"
+ },
+ "te_ecw_tt_korea_brigade": {
+  "en": "We send a brigade, and South Korea gets money worth 2% of its yearly GDP. We do not enter the war ourselves.",
+  "es": "Enviamos una brigada, y Corea del Sur recibe dinero equivalente al 2% de su PIB anual. Nosotros no entramos en la guerra."
+ },
+ "te_ecw_tt_korea_china_arms": {
+  "en": "For two years North Korea has:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]",
+  "es": "Durante dos años, Corea del Norte tiene:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]"
+ },
+ "te_ecw_tt_korea_china_joins": {
+  "en": "We join the war on North Korea's side.",
+  "es": "Entramos en la guerra del lado de Corea del Norte."
+ },
+ "te_ecw_tt_korea_fights_on": {
+  "en": "The war goes on.",
+  "es": "La guerra continúa."
+ },
+ "te_ecw_tt_korea_line": {
+  "en": "The war has ended with a line across Korea",
+  "es": "La guerra ha terminado con una línea que divide Corea"
+ },
+ "te_ecw_tt_korea_offer": {
+  "en": "The Soviet Union is offered one neutral Korea. If it refuses, the south votes on its own.",
+  "es": "Se ofrece a la Unión Soviética una Corea única y neutral. Si la rechaza, el sur vota por su cuenta."
+ },
+ "te_ecw_tt_korea_offers": {
+  "en": "The other side is offered an armistice, and decides whether to take it.",
+  "es": "Se ofrece un armisticio al otro bando, que decide si lo acepta."
+ },
+ "te_ecw_tt_korea_ours": {
+  "en": "All of Korea is on our side",
+  "es": "Toda Corea está en nuestro bando"
+ },
+ "te_ecw_tt_korea_pact": {
+  "en": "We sign a defensive pact with South Korea for at least ten years. North Korea is much less likely to attack.",
+  "es": "Firmamos un pacto de defensa con Corea del Sur durante al menos diez años. Es mucho menos probable que Corea del Norte ataque."
+ },
+ "te_ecw_tt_korea_pilots": {
+  "en": "For three years North Korea has:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]",
+  "es": "Durante tres años, Corea del Norte tiene:\\n[GetStaticModifier('te_ecw_soviet_pilots').GetDesc]"
+ },
+ "te_ecw_tt_korea_refused": {
+  "en": "South Korea votes on its own, and becomes an independent country in about three months.",
+  "es": "Corea del Sur vota por su cuenta, y se convierte en un país independiente en unos tres meses."
+ },
+ "te_ecw_tt_korea_six_months": {
+  "en": "The war has lasted for six months",
+  "es": "La guerra dura ya seis meses"
+ },
+ "te_ecw_tt_korea_soviets_join": {
+  "en": "We join the war on North Korea's side, against the United States.",
+  "es": "Entramos en la guerra del lado de Corea del Norte, contra Estados Unidos."
+ },
+ "te_ecw_tt_korea_theirs": {
+  "en": "All of Korea is on the other side",
+  "es": "Toda Corea está en el otro bando"
+ },
+ "te_ecw_tt_korea_us_arms": {
+  "en": "For three years South Korea has:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]",
+  "es": "Durante tres años, Corea del Sur tiene:\\n[GetStaticModifier('te_ecw_american_arms').GetDesc]"
+ },
+ "te_ecw_tt_korea_us_joins": {
+  "en": "We join the war on South Korea's side.",
+  "es": "Entramos en la guerra del lado de Corea del Sur."
+ },
+ "te_ecw_tt_korea_votes": {
+  "en": "South Korea votes, and becomes an independent country in about three months. The Soviet Union decides what to do with the north.",
+  "es": "Corea del Sur vota, y se convierte en un país independiente en unos tres meses. La Unión Soviética decide qué hacer con el norte."
+ },
+ "te_ecw_tt_korea_waits": {
+  "en": "Korea stays as it is, under two armies.",
+  "es": "Corea sigue como está, bajo dos ejércitos."
+ },
+ "te_ecw_tt_korea_whole": {
+  "en": "North and South Korea become one independent country, governed from Seoul.",
+  "es": "Corea del Norte y Corea del Sur se convierten en un solo país independiente, gobernado desde Seúl."
+ },
+ "te_ecw_tt_moscow_approves": {
+  "en": "North Korea may attack within weeks. For three years it has:\\n[GetStaticModifier('te_ecw_soviet_arms').GetDesc]",
+  "es": "Corea del Norte puede atacar en cuestión de semanas. Durante tres años tiene:\\n[GetStaticModifier('te_ecw_soviet_arms').GetDesc]"
+ },
+ "te_ecw_tt_moscow_refuses": {
+  "en": "North Korea does not attack this year.",
+  "es": "Corea del Norte no ataca este año."
+ },
+ "te_ecw_tt_moscow_waits": {
+  "en": "North Korea may attack within weeks, without our help.",
+  "es": "Corea del Norte puede atacar en cuestión de semanas, sin nuestra ayuda."
+ },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "es": "Renunciamos a la garantía estadounidense de nuestra independencia."
+ },
+ "te_ecw_tt_north_asks": {
+  "en": "The Soviet Union decides whether we may attack South Korea.",
+  "es": "La Unión Soviética decide si podemos atacar Corea del Sur."
+ },
+ "te_ecw_tt_north_attacks": {
+  "en": "We start a diplomatic play against South Korea for the whole of Korea. War breaks out within days. The Americans and the Chinese may join it.",
+  "es": "Iniciamos una jugada diplomática contra Corea del Sur por toda Corea. La guerra estalla en cuestión de días. Los estadounidenses y los chinos pueden sumarse."
+ },
+ "te_ecw_tt_north_builds": {
+  "en": "There is no attack this year.",
+  "es": "Este año no hay ataque."
+ },
+ "te_ecw_tt_north_founded": {
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
+  "es": "Corea del Norte se convierte en un país independiente bajo su partido comunista, y entra en nuestro bloque de poder si lideramos uno."
+ },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "es": "Este año no hay ataque."
+ },
+ "te_ecw_tt_north_infiltrates": {
+  "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
+  "es": "Durante un año y medio, Corea del Sur tiene:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
+ },
+ "te_ecw_tt_north_kept": {
+  "en": "North Korea stays under our army.",
+  "es": "Corea del Norte sigue bajo nuestro ejército."
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "es": "Durante tres años, Checoslovaquia tiene:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "te_ecw_tt_prague_patched": {
+  "en": "The twelve go back to their ministries.",
+  "es": "Los doce vuelven a sus ministerios."
+ },
+ "te_ecw_tt_prague_punished": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_coal_withheld').GetDesc]",
+  "es": "Durante tres años, Checoslovaquia tiene:\\n[GetStaticModifier('te_ecw_coal_withheld').GetDesc]"
+ },
+ "te_ecw_tt_prague_refuses": {
+  "en": "The Communists leave the government. The Soviet Union decides how to answer.",
+  "es": "Los comunistas salen del gobierno. La Unión Soviética decide cómo responder."
+ },
+ "te_ecw_tt_prague_threatened": {
+  "en": "We start a diplomatic play to change Czechoslovakia's government, and it may end in war.",
+  "es": "Iniciamos una jugada diplomática para cambiar el gobierno de Checoslovaquia, y puede acabar en guerra."
+ },
+ "te_ecw_tt_straits_alone": {
+  "en": "Turkey stands alone. The Soviet Union decides whether to press on.",
+  "es": "Turquía se queda sola. La Unión Soviética decide si insiste."
+ },
+ "te_ecw_tt_straits_backed": {
+  "en": "Turkey has our support. The Soviet Union decides whether to press on.",
+  "es": "Turquía cuenta con nuestro apoyo. La Unión Soviética decide si insiste."
+ },
+ "te_ecw_tt_straits_conference": {
+  "en": "Turkey is asked to a conference on who may pass the Straits.",
+  "es": "Se invita a Turquía a una conferencia sobre quién puede cruzar los Estrechos."
+ },
+ "te_ecw_tt_straits_dropped": {
+  "en": "We ask for nothing more.",
+  "es": "No pedimos nada más."
+ },
+ "te_ecw_tt_straits_granted": {
+  "en": "The Soviet Union gets military access to our land for at least ten years.",
+  "es": "La Unión Soviética obtiene acceso militar a nuestro territorio durante al menos diez años."
+ },
+ "te_ecw_tt_straits_note": {
+  "en": "Turkey receives a demand for joint bases on the Straits, and decides how to answer.",
+  "es": "Turquía recibe una exigencia de bases conjuntas en los Estrechos, y decide cómo responder."
+ },
+ "te_ecw_tt_straits_pressed": {
+  "en": "For three years Turkey has:\\n[GetStaticModifier('te_ecw_border_pressed').GetDesc]",
+  "es": "Durante tres años, Turquía tiene:\\n[GetStaticModifier('te_ecw_border_pressed').GetDesc]"
+ },
+ "te_ecw_tt_straits_refused": {
+  "en": "We refuse. The United States hears of it, and decides whether to back us.",
+  "es": "Nos negamos. Estados Unidos se entera, y decide si nos respalda."
+ },
+ "te_ecw_tt_straits_talks": {
+  "en": "The matter goes to a conference, and nothing changes on the Straits.",
+  "es": "El asunto pasa a una conferencia, y nada cambia en los Estrechos."
+ },
+ "te_ecw_tt_straits_words": {
+  "en": "Turkey has our good wishes. The Soviet Union decides whether to press on.",
+  "es": "Turquía cuenta con nuestros buenos deseos. La Unión Soviética decide si insiste."
+ },
+ "te_ecw_tt_tito_blockaded": {
+  "en": "For four years Yugoslavia has:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]",
+  "es": "Durante cuatro años, Yugoslavia tiene:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]"
+ },
+ "te_ecw_tt_tito_border": {
+  "en": "For four years Yugoslavia has:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]\\nand for three years:\\n[GetStaticModifier('te_ecw_border_incidents').GetDesc]",
+  "es": "Durante cuatro años, Yugoslavia tiene:\\n[GetStaticModifier('te_ecw_advisers_gone').GetDesc]\\ny durante tres años:\\n[GetStaticModifier('te_ecw_border_incidents').GetDesc]"
+ },
+ "te_ecw_tt_tito_defies": {
+  "en": "The Soviet Union decides what to do about us. The United States may take an interest.",
+  "es": "La Unión Soviética decide qué hacer con nosotros. Estados Unidos puede interesarse."
+ },
+ "te_ecw_tt_tito_expelled": {
+  "en": "Moscow loses patience and puts us out of its power bloc. It then decides what else to do about us.",
+  "es": "Moscú pierde la paciencia y nos expulsa de su bloque de poder. Después decide qué más hacer con nosotros."
+ },
+ "te_ecw_tt_tito_letters": {
+  "en": "Yugoslavia receives our letter, and decides how to answer.",
+  "es": "Yugoslavia recibe nuestra carta, y decide cómo responder."
+ },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "es": "Denunciamos nuestro tratado de 1945 con Yugoslavia y ya no tenemos que defenderla. Tenemos una tregua de seis años."
+ },
+ "te_ecw_tt_tito_offered": {
+  "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
+  "es": "Se ofrece a Yugoslavia una subvención equivalente al 1% de su PIB anual, que pagamos nosotros."
+ },
+ "te_ecw_tt_tito_paid": {
+  "en": "The United States pays us a grant worth 1% of our yearly GDP.",
+  "es": "Estados Unidos nos paga una subvención equivalente al 1% de nuestro PIB anual."
+ },
+ "te_ecw_tt_tito_spared": {
+  "en": "Our advisers stay in Yugoslavia.",
+  "es": "Nuestros asesores se quedan en Yugoslavia."
+ },
+ "te_ecw_tt_tito_stalls": {
+  "en": "One of two things happens:",
+  "es": "Ocurre una de estas dos cosas:"
+ },
+ "te_ecw_tt_tito_stalls_well": {
+  "en": "Moscow lets the matter rest.",
+  "es": "Moscú deja estar el asunto."
+ },
+ "te_ecw_tt_tito_summoned": {
+  "en": "Yugoslavia is called to account, and decides how to answer.",
+  "es": "Se piden cuentas a Yugoslavia, que decide cómo responder."
+ },
+ "te_ecw_tt_tito_trades": {
+  "en": "We take no grant.",
+  "es": "No aceptamos ninguna subvención."
+ },
+ "te_ecw_tt_tito_yields": {
+  "en": "We stay in the Soviet Union's camp, and do as it asks.",
+  "es": "Seguimos en el bando de la Unión Soviética, y hacemos lo que pide."
+ },
+ "te_ecw_tt_vote_set_aside": {
+  "en": "The president asks somebody else to form a government.",
+  "es": "El presidente encarga a otro que forme gobierno."
+ },
+ "te_ecw_volunteers": {
+  "en": "People’s Volunteers",
+  "es": "Voluntarios del pueblo"
+ },
+ "te_ecw_volunteers_desc": {
+  "en": "Our volunteers in Korea wear no badges.",
+  "es": "Nuestros voluntarios en Corea no llevan insignias."
+ },
+ "te_ecw_vote_of_april": {
+  "en": "The Vote of April",
+  "es": "El voto de abril"
+ },
+ "te_ecw_vote_of_april_desc": {
+  "en": "The center won the election of April 1948 by a wide margin.",
+  "es": "El centro ganó las elecciones de abril de 1948 por amplio margen."
+ },
+ "te_ecw_vote_set_aside": {
+  "en": "An Election Set Aside",
+  "es": "Elecciones sin efecto"
+ },
+ "te_ecw_vote_set_aside_desc": {
+  "en": "The winners of an election were kept out of office.",
+  "es": "Los ganadores de unas elecciones fueron apartados del poder."
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "es": "Trigo estadounidense"
+ },
+ "te_ecw_wheat_for_tito_desc": {
+  "en": "American wheat and credits are keeping our cities fed.",
+  "es": "El trigo y los créditos estadounidenses mantienen alimentadas nuestras ciudades."
+ },
+ "te_ecw_wheat_kept_home": {
+  "en": "Spent at Home",
+  "es": "Gastado en casa"
+ },
+ "te_ecw_wheat_kept_home_desc": {
+  "en": "What we might have sent abroad stays in the country.",
+  "es": "Lo que podríamos haber enviado fuera se queda en el país."
+ },
+ "war_goal_te_ecw_all_korea": {
+  "en": "All of Korea, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "es": "Toda Corea, de [WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_ecw_all_korea_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] takes over all of Korea.",
+  "es": "[WAR_GOAL_DRAFT.GetHolder.GetName] se hace con toda Corea."
+ },
+ "war_goal_te_ecw_all_korea_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to unite Korea.",
+  "es": "Intenta convencer a [WAR_GOAL_DRAFT.GetHolder.GetName] de que se una a nuestro bando ayudándole a unificar Corea."
+ },
+ "war_goal_te_ecw_all_korea_type_desc": {
+  "en": "The winner takes over the other Korea. If a side gives way before the fighting starts, both stay as they were.",
+  "es": "El vencedor se hace con la otra Corea. Si un bando cede antes de que empiecen los combates, las dos quedan como estaban."
+ },
+ "war_goal_te_ecw_all_korea_type_name": {
+  "en": "All of Korea",
+  "es": "Toda Corea"
+ }
+}

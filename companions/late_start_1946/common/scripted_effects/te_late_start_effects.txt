@@ -211,6 +211,39 @@ te_late_start_log_markets = {
 	}
 }
 
+# With each census: the ports of every country with a market of its own. A port without any steamers makes a quarter of its
+# ships and hires nobody: in the twenty-fourth test game a dozen countries' stood idle for years.
+te_late_start_log_ports = {
+	every_country = {
+		limit = {
+			market.owner ?= this
+			te_late_start_ports_levels >= 1
+		}
+		debug_log = "TE_LATE_START ports [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_ports_levels')|0] staffed=[THIS.ScriptValue('te_late_start_ports_staffed')|1] short=[THIS.ScriptValue('te_late_start_ports_short')|0] steamers=[THIS.ScriptValue('te_late_start_price_steamers')|2] merchant_marine=[THIS.ScriptValue('te_late_start_price_merchant_marine')|2]"
+	}
+	# Once, in January 1948: do the shipyards data gives nearly every coast keep the ports at work?
+	if = {
+		limit = {
+			game_date >= 1948.1.1
+			game_date < 1948.2.1
+		}
+		if = {
+			limit = {
+				any_country = {
+					count > 3
+					market.owner ?= this
+					te_late_start_ports_levels >= 3
+					te_late_start_ports_staffed < te_late_start_ports_quarter
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN late_start_ports (over three countries with three ports or more have less than a quarter of them staffed: see the TE_LATE_START ports lines)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK late_start_ports"
+		}
+	}
+}
+
 # With each census: the states where more than an eighth of the workers have no work, though land may lie free.
 te_late_start_log_idle = {
 	every_state = {

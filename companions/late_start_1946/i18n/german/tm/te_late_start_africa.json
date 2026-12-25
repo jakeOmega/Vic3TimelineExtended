@@ -1,0 +1,45 @@
+{
+ "RHS": {
+  "en": "Southern Rhodesia",
+  "de": "Südrhodesien"
+ },
+ "RHS_ADJ": {
+  "en": "Rhodesian",
+  "de": "Rhodesisch"
+ },
+ "RHS_AKK": {
+  "en": "Southern Rhodesia",
+  "de": "Südrhodesien",
+  "base": "RHS"
+ },
+ "RHS_DAT": {
+  "en": "Southern Rhodesia",
+  "de": "Südrhodesien",
+  "base": "RHS"
+ },
+ "RHS_GEN": {
+  "en": "Southern Rhodesia",
+  "de": "Südrhodesiens",
+  "base": "RHS"
+ },
+ "RHS_IN": {
+  "en": "Southern Rhodesia",
+  "de": "in Südrhodesien",
+  "base": "RHS"
+ },
+ "RHS_NACH": {
+  "en": "Southern Rhodesia",
+  "de": "nach Südrhodesien",
+  "base": "RHS"
+ },
+ "RHS_NOM": {
+  "en": "Southern Rhodesia",
+  "de": "Südrhodesien",
+  "base": "RHS"
+ },
+ "RHS_VON": {
+  "en": "Southern Rhodesia",
+  "de": "von Südrhodesien",
+  "base": "RHS"
+ }
+}

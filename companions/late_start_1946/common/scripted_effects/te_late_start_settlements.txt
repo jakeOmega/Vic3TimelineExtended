@@ -210,6 +210,17 @@ te_late_start_partition_palestine = {
 		state = s:STATE_PALESTINE.region_state:GBR
 		on_created = { set_country_type = recognized }
 	}
+	# Before the army is raised: land that changes hands takes its share of the barracks along, 3 of 12 in the twenty-fourth game
+	if = {
+		limit = { exists = c:EOT }
+		s:STATE_PALESTINE = {
+			set_owner_of_provinces = {
+				country = c:EOT
+				provinces = { xC9CBC0 xE05060 }
+			}
+			add_claim = c:EOT
+		}
+	}
 	c:ISR ?= {
 		if = {
 			limit = { is_subject = yes }
@@ -223,19 +234,11 @@ te_late_start_partition_palestine = {
 			name = te_late_start_haganah
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
 		}
+		# The AI wants 2 or 3 barracks in so small a country and closes the rest within two months
+		set_variable = { name = te_ai_army_floor value = 12 years = 6 }
 		add_modifier = { name = te_late_start_gifts_from_abroad months = 120 }
 		trigger_event = { id = te_late_start.34 days = 1 }
-		trigger_event = { id = te_late_start.33 days = 30 }
-	}
-	if = {
-		limit = { exists = c:EOT }
-		s:STATE_PALESTINE = {
-			set_owner_of_provinces = {
-				country = c:EOT
-				provinces = { xC9CBC0 xE05060 }
-			}
-			add_claim = c:EOT
-		}
+		trigger_event = { id = te_late_start.33 days = 60 }
 	}
 	te_late_start_hostile_to_israel = { TAG = EGY }
 	te_late_start_hostile_to_israel = { TAG = SYR }
@@ -296,10 +299,7 @@ te_late_start_two_germanies = {
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		set_variable = te_late_start_divided_germany
-		if = {
-			limit = { is_subject = yes }
-			change_subject_type = subject_type_protectorate
-		}
+		hidden_effect = { te_ls_statute_begins = yes }
 		if = {
 			limit = { exists = c:GSV }
 			change_relations = { country = c:GSV value = -60 }
@@ -318,6 +318,15 @@ te_late_start_one_germany = {
 		if = {
 			limit = { is_subject = yes }
 			make_independent = yes
+		}
+		hidden_effect = {
+			te_ls_statute_ends = yes
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
 		}
 		change_tag = GER
 	}
@@ -453,6 +462,92 @@ te_late_start_american_pact = {
 			}
 		}
 	}
+}
+
+# No scope: BY promises to defend FOR against anyone who attacks it. NAME is the treaty's
+te_late_start_give_guarantee = {
+	if = {
+		limit = { te_late_start_can_guarantee = { BY = $BY$ FOR = $FOR$ } }
+		create_treaty = {
+			name = $NAME$
+			first_country = c:$BY$
+			second_country = c:$FOR$
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = guarantee_independence source_country = c:$BY$ target_country = c:$FOR$ }
+			}
+		}
+	}
+}
+
+# Country scope: ends BY's guarantee of FOR. The country in scope withdraws. By script that costs nothing even in the
+# binding years (no apply_break_penalties)
+te_late_start_end_guarantee = {
+	every_scope_treaty = {
+		limit = {
+			binds = c:$BY$
+			binds = c:$FOR$
+			any_scope_article = {
+				has_type = guarantee_independence
+				source_country = c:$BY$
+			}
+		}
+		withdraw = { country = PREV }
+	}
+}
+
+# No scope. For tools/build_ties.py's te_late_start_count_ties, which starts the count
+te_late_start_count_tie = {
+	if = {
+		limit = {
+			exists = c:$FIRST$
+			exists = c:$SECOND$
+		}
+		change_global_variable = { name = te_late_start_ties_due add = 1 }
+		if = {
+			limit = {
+				c:$FIRST$ = {
+					any_scope_treaty = {
+						binds = c:$SECOND$
+						any_scope_article = { has_type = $ARTICLE$ }
+					}
+				}
+			}
+			change_global_variable = { name = te_late_start_ties_stand add = 1 }
+		}
+		else = {
+			debug_log = "TE_LATE_START tie gone $FIRST$ $SECOND$ $ARTICLE$"
+		}
+	}
+}
+
+te_late_start_start_count = {
+	set_global_variable = { name = te_late_start_ties_due value = 0 }
+	set_global_variable = { name = te_late_start_ties_stand value = 0 }
+}
+
+# No scope, once, in the first month
+te_late_start_check_ties = {
+	te_late_start_start_count = yes
+	te_late_start_count_ties = yes
+	if = {
+		limit = {
+			global_var:te_late_start_ties_due > 40
+			global_var:te_late_start_ties_stand >= global_var:te_late_start_ties_due
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_treaties standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_treaties (every treaty of history/treaties should stand in the first month: the TE_LATE_START tie gone lines name those that don't) standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0]"
+	}
+}
+
+# No scope, with each census: which pacts and guarantees of 1946 still stand
+te_late_start_log_ties = {
+	te_late_start_start_count = yes
+	te_late_start_count_commitments = yes
+	debug_log = "TE_LATE_START commitments standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Country scope (a dominion): its overlord can't make a colony of it

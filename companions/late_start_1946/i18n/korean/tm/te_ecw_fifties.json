@@ -1,0 +1,1466 @@
+{
+ "je_te_ecw_oil_dispute": {
+  "en": "The Oil of Abadan",
+  "ko": "아바단의 석유"
+ },
+ "je_te_ecw_oil_dispute_coup_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a #b new government#! in Tehran.",
+  "ko": "$concept_journal_entry$이 테헤란의 #b 새 정부#! 수립으로 끝났습니다."
+ },
+ "je_te_ecw_oil_dispute_half_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the profits #b shared#!.",
+  "ko": "$concept_journal_entry$이 이익을 #b 나누는 것#!으로 끝났습니다."
+ },
+ "je_te_ecw_oil_dispute_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because Iran and Britain have #b other quarrels#! now.",
+  "ko": "이란과 영국 사이에 이제 #b 다른 분쟁#!이 생겨 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_ecw_oil_dispute_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the oil in #b Iran's hands#!.",
+  "ko": "$concept_journal_entry$이 석유가 #b 이란의 손에#! 들어가며 끝났습니다."
+ },
+ "je_te_ecw_oil_dispute_reason": {
+  "en": "Iran has taken over the oilfields that a British company used to run, and Britain is keeping every tanker away from them.\\n\\nAfter six months either country can end the quarrel. Iran can settle for half of the profits, and Britain can take money for the refinery and give it up.",
+  "ko": "이란이 영국 회사가 운영하던 유전을 접수했고, 영국은 모든 유조선이 유전에 접근하지 못하게 막고 있습니다.\\n\\n6개월이 지나면 어느 나라든 분쟁을 끝낼 수 있습니다. 이란은 이익의 절반으로 타협할 수 있고, 영국은 정유소 대금을 받고 포기할 수 있습니다."
+ },
+ "je_te_ecw_oil_dispute_status": {
+  "en": "The boycott has lasted for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months. The refinery stands idle.",
+  "ko": "불매 운동이 [GetGlobalVariable('te_ecw_oil_months').GetValue|0]개월 동안 이어지고 있습니다. 정유소는 멈춰 서 있습니다."
+ },
+ "je_te_ecw_oil_dispute_status_iran": {
+  "en": "We have sold almost no oil for [GetGlobalVariable('te_ecw_oil_months').GetValue|0] months.",
+  "ko": "[GetGlobalVariable('te_ecw_oil_months').GetValue|0]개월 동안 석유를 거의 팔지 못했습니다."
+ },
+ "te_ecw.64.a": {
+  "en": "Say nothing. Let them find the dust.",
+  "ko": "아무 말도 하지 않는다. 먼지는 알아서 찾게 두자."
+ },
+ "te_ecw.64.b": {
+  "en": "Tell the whole world, on the radio, tonight.",
+  "ko": "오늘 밤 라디오로 온 세상에 알린다."
+ },
+ "te_ecw.64.c": {
+  "en": "Tell them, and offer to put every bomb under control.",
+  "ko": "알리고, 모든 폭탄을 통제 아래 두자고 제안한다."
+ },
+ "te_ecw.64.d": {
+  "en": "The bomb works. It was set off on a tower in the steppe at seven in the morning, and nothing is left of the tower. Until now the Americans were the only ones who could do this, and their generals have planned around it. Their aircraft collect dust over the Pacific, so they will find out sooner or later. The committee asks whether we should say anything first.",
+  "ko": "폭탄은 성공했다. 아침 7시에 초원의 탑 위에서 터뜨렸고, 탑은 흔적도 남지 않았다. 지금까지 이런 일을 할 수 있는 것은 미국뿐이었고, 미국의 장군들은 그것을 전제로 계획을 짜 왔다. 미국 항공기가 태평양 상공에서 먼지를 모으고 있으니, 그들은 조만간 알게 될 것이다. 위원회는 우리가 먼저 무슨 말을 해야 할지 묻고 있다."
+ },
+ "te_ecw.64.f": {
+  "en": "Inventory of the test field, second page.\\nBrick house, three floors: not found.\\nRailway bridge: one span found, on its side.\\nTanks, ten: found. Two upside down.\\nDogs in cages, listed separately.\\nHangar with two aircraft: not found.\\nCamel, belonging to nobody: seen on the ridge at noon, alive. Not in the plan. The driver says that it was not there yesterday.\\nSoil at the center: turned to glass, pale green, thin. The comrades have been told not to put it in their pockets. Several already have.",
+  "ko": "시험장 재산 목록, 둘째 장.\\n벽돌집, 3층: 발견되지 않음.\\n철교: 경간 하나 발견, 옆으로 누워 있음.\\n전차 10대: 발견. 2대는 뒤집힘.\\n우리 속의 개: 별도 기재.\\n격납고와 항공기 2대: 발견되지 않음.\\n낙타, 임자 없음: 정오에 능선 위에서 목격, 살아 있음. 계획에 없음. 운전병의 말로는 어제는 거기 없었다고 함.\\n폭심의 흙: 유리로 변함, 연녹색, 얇음. 동지들에게 주머니에 넣지 말라고 지시함. 이미 몇 명은 넣었음."
+ },
+ "te_ecw.64.t": {
+  "en": "First Lightning",
+  "ko": "첫 번째 번개"
+ },
+ "te_ecw.65.a": {
+  "en": "Build the bigger bomb, before they do.",
+  "ko": "그들보다 먼저 더 큰 폭탄을 만든다."
+ },
+ "te_ecw.65.b": {
+  "en": "Pay for an army that can do without it.",
+  "ko": "그것 없이도 버틸 수 있는 군대에 돈을 댄다."
+ },
+ "te_ecw.65.c": {
+  "en": "Offer to put both arsenals under inspection.",
+  "ko": "양쪽의 핵무기를 모두 사찰 아래 두자고 제안한다."
+ },
+ "te_ecw.65.d": {
+  "en": "A weather plane on its way from Japan to Alaska came back with radioactive dust on its filters. There is only one thing that makes that kind of dust. The Soviet Union has the bomb, and has not said a word. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger.",
+  "ko": "일본에서 알래스카로 가던 기상 관측기가 필터에 방사성 먼지를 묻혀 돌아왔다. 그런 먼지를 만드는 것은 단 하나뿐이다. 소련이 폭탄을 가졌고, 한마디도 하지 않았다. 이렇게 빨리 그럴 줄은 아무도 예상하지 못했다. 우리의 유럽 방위 계획은 그런 무기를 가진 나라가 우리뿐이라는 데 기대고 있다. 일부 물리학자들은 천 배 더 강한 것을 만들고 싶어 한다."
+ },
+ "te_ecw.65.d_offered": {
+  "en": "The Soviet Union has told us that it has the bomb, and in the same note it offers to put every such weapon under a common control. The dust on our filters says that the first part is true. Nobody expected it so soon. Some of our people think that the offer is a trick to stop us while we are ahead. Others say that we made nearly the same one in 1946.",
+  "ko": "소련이 폭탄을 가졌다고 우리에게 알려 왔고, 같은 각서에서 그런 무기를 모두 공동 통제 아래 두자고 제안한다. 우리 필터의 먼지는 앞부분이 사실이라고 말해 준다. 이렇게 빨리 그럴 줄은 아무도 예상하지 못했다. 우리 가운데 어떤 이들은 그 제안이 우리가 앞서 있을 때 발을 묶으려는 속임수라고 생각한다. 다른 이들은 우리도 1946년에 거의 똑같은 제안을 했다고 말한다."
+ },
+ "te_ecw.65.d_told": {
+  "en": "Radio Moscow has announced that the Soviet Union has the bomb, and our filters say that it is telling the truth. Nobody expected it so soon. Our plans for the defense of Europe rest on our being the only country with such a weapon. Some of the physicists want to build one a thousand times stronger, and they say that the Russians will be thinking of it as well.",
+  "ko": "모스크바 방송이 소련이 폭탄을 가졌다고 발표했고, 우리 필터는 그 말이 사실이라고 한다. 이렇게 빨리 그럴 줄은 아무도 예상하지 못했다. 우리의 유럽 방위 계획은 그런 무기를 가진 나라가 우리뿐이라는 데 기대고 있다. 일부 물리학자들은 천 배 더 강한 것을 만들고 싶어 하며, 러시아인들도 그 생각을 할 것이라고 말한다."
+ },
+ "te_ecw.65.f": {
+  "en": "\\\"They made us sign the paper one at a time. I said what am I signing, and the admiral said, that you believe it. So I looked at the numbers again. Cerium, barium, all of it about a month old. It was the same as ours, that was the thing, it was so like ours that I thought somebody had mixed up the filters. I asked if they had mixed up the filters. He said that he had asked that too. He was a nice man. He wanted very much for me to say that it could have been a reactor.\\\"",
+  "ko": "\\\"한 사람씩 서류에 서명하게 하더군요. 제가 무엇에 서명하는 거냐고 물었더니, 제독이 말하기를, 당신이 그걸 믿는다는 데 서명하는 거라고 했습니다. 그래서 수치를 다시 봤지요. 세륨, 바륨, 전부 한 달쯤 된 것들이었습니다. 우리 것과 똑같았어요, 그게 문제였습니다. 우리 것과 너무 비슷해서 누가 필터를 바꿔 놓은 줄 알았습니다. 필터가 섞인 것 아니냐고 물었지요. 제독은 자기도 그걸 물어봤다고 했습니다. 좋은 사람이었어요. 원자로에서 나온 것일 수도 있다고 제가 말해 주기를 간절히 바라더군요.\\\""
+ },
+ "te_ecw.65.t": {
+  "en": "Dust over the Pacific",
+  "ko": "태평양 상공의 먼지"
+ },
+ "te_ecw.66.a": {
+  "en": "No foreigner is going to count our bombs.",
+  "ko": "어떤 외국인도 우리 폭탄을 세지 못한다."
+ },
+ "te_ecw.66.b": {
+  "en": "Let them count, and we will count theirs.",
+  "ko": "세라고 하자. 우리도 그들 것을 셀 테니."
+ },
+ "te_ecw.66.d": {
+  "en": "The Americans propose that inspectors from both sides should count the bombs, seal the plants and publish the figures. They offered something like it in 1946, when they had bombs and we had none, and we said no. Now we both have them. The foreign ministry thinks that it might be meant. The police ministry points out that inspectors would have to see the plants, and that the plants are in cities which are not on any map.",
+  "ko": "미국은 양쪽의 사찰단이 폭탄을 세고, 공장을 봉인하고, 수치를 공개하자고 제안한다. 1946년에도 비슷한 것을 내놓은 적이 있는데, 그때 그들에게는 폭탄이 있었고 우리에게는 없었으며, 우리는 거절했다. 이제는 둘 다 가지고 있다. 외무부는 이번에는 진심일지도 모른다고 생각한다. 경찰 담당 부처는 사찰단이 공장을 보아야 할 텐데, 공장들은 어느 지도에도 없는 도시에 있다고 지적한다."
+ },
+ "te_ecw.66.f": {
+  "en": "\\\"Suppose that they come,\\\" said the general. \\\"Where do they get off the train?\\\"\\nThe minister said that he did not follow.\\n\\\"There's no station. There's a siding with a number on it. If I put up a sign I have to put a name on the sign, and the town hasn't got one. It's a post box. Forty thousand people live in a post box.\\\"\\n\\\"Give it a name, then.\\\"\\nThe general wrote this down. He asked who should be consulted about the name, and the minister said that he supposed the people who lived there, and the general wrote that down as well, more slowly.",
+  "ko": "\\\"그들이 온다고 칩시다.\\\" 장군이 말했다. \\\"기차는 어디서 내립니까?\\\"\\n장관은 무슨 말인지 모르겠다고 했다.\\n\\\"역이 없어요. 번호가 붙은 측선이 하나 있을 뿐이오. 표지판을 세우려면 표지판에 이름을 써야 하는데, 그 도시는 이름이 없소. 그냥 사서함이오. 4만 명이 사서함 안에 살고 있단 말이오.\\\"\\n\\\"그럼 이름을 지어 주시오.\\\"\\n장군은 이것을 받아 적었다. 그는 이름을 누구와 상의해야 하느냐고 물었고, 장관은 거기 사는 사람들이 아니겠느냐고 했다. 장군은 그것도 받아 적었는데, 이번에는 더 천천히 적었다."
+ },
+ "te_ecw.66.t": {
+  "en": "The American Plan",
+  "ko": "미국의 안"
+ },
+ "te_ecw.67.a": {
+  "en": "Announce it. Coal and steel, for all who will come.",
+  "ko": "발표한다. 올 사람은 모두 오라, 석탄과 철강이다."
+ },
+ "te_ecw.67.b": {
+  "en": "Modernize our own mills, and owe nobody anything.",
+  "ko": "우리 제철소를 현대화하고, 누구에게도 빚지지 않는다."
+ },
+ "te_ecw.67.c": {
+  "en": "Keep a hand on the Ruhr, whatever Washington says.",
+  "ko": "워싱턴이 뭐라 하든 루르에서 손을 떼지 않는다."
+ },
+ "te_ecw.67.d": {
+  "en": "The head of our planning office has brought the foreign minister nine pages. They propose to put the whole of French and German coal and steel under one authority, which other countries may join, and which neither government could overrule. A war between the two would then be hard to arrange. The Germans are making steel again and will soon make more than we do. We have held them down through the Ruhr authority until now, and the Americans are losing patience with it.",
+  "ko": "우리 계획청장이 외무장관에게 아홉 장짜리 문서를 가져왔다. 프랑스와 독일의 석탄·철강 전체를 하나의 기구 아래 두되, 다른 나라도 가입할 수 있고, 어느 정부도 그 결정을 뒤집을 수 없게 하자는 안이다. 그렇게 되면 두 나라 사이의 전쟁은 꾸미기 어려워질 것이다. 독일인들은 다시 강철을 만들고 있고, 머지않아 우리보다 많이 만들 것이다. 우리는 지금까지 루르 국제기구를 통해 그들을 눌러 왔는데, 미국은 거기에 인내심을 잃어 가고 있다."
+ },
+ "te_ecw.67.f": {
+  "en": "The minister took the paper with him on the Friday train to Metz, because he had promised to read it. He had a house there with a garden and not much of a telephone. On Monday his chief of staff was waiting on the platform at the Gare de l'Est. The minister got down with his hat and his bag and said that he had read it. \\\"Well?\\\" said the chief of staff. \\\"I'll use it,\\\" said the minister. They had to walk the length of the platform behind a woman with a birdcage, and neither of them said anything else.",
+  "ko": "장관은 읽겠다고 약속했기에 그 서류를 들고 금요일 메스행 기차에 올랐다. 그곳에는 정원이 있고 전화라 할 만한 것은 별로 없는 그의 집이 있었다. 월요일, 비서실장이 파리 동역 승강장에서 기다리고 있었다. 장관은 모자와 가방을 들고 내려서는 읽었다고 말했다. \\\"그래서요?\\\" 비서실장이 물었다. \\\"쓰겠네.\\\" 장관이 말했다. 두 사람은 새장을 든 여자 뒤를 따라 승강장 끝까지 걸어야 했고, 둘 다 더는 아무 말도 하지 않았다."
+ },
+ "te_ecw.67.t": {
+  "en": "An Authority for Coal and Steel",
+  "ko": "석탄과 철강을 위한 기구"
+ },
+ "te_ecw.68.a": {
+  "en": "Say yes, today, before they think again.",
+  "ko": "그들 마음이 바뀌기 전에 오늘 바로 수락한다."
+ },
+ "te_ecw.68.b": {
+  "en": "Say yes, but the controls on the Ruhr must go.",
+  "ko": "수락하되, 루르 통제는 없애야 한다."
+ },
+ "te_ecw.68.c": {
+  "en": "Not now. We won't be tied to one side.",
+  "ko": "지금은 아니다. 한쪽에 묶이지 않겠다."
+ },
+ "te_ecw.68.d": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that we would be tying ourselves to the west and making the split with the other Germany permanent.",
+  "ko": "프랑스가 자국의 석탄·철강을 우리 것과 합쳐, 양쪽 모두에 권한을 갖는 하나의 기구 아래 두자고 한다. 그들은 대등한 조건을 제안하고 있는데, 전쟁 이후 누구도 그런 적이 없었다. 루르에 대한 통제는 이 기구와 나란히 존속하기 어려우니 조만간 없어져야 할 것이다. 야당은 우리가 서방에 묶이게 되고 다른 쪽 독일과의 분단이 영구화될 것이라고 말한다."
+ },
+ "te_ecw.68.d_whole": {
+  "en": "The French want to put their coal and steel together with ours, under one authority with power over both. They are offering us equal terms, which nobody has done since the war. The controls on the Ruhr would have to go sooner or later, because they could hardly stand beside it. The opposition says that a country which has only just been put back together should not tie itself to one side of Europe.",
+  "ko": "프랑스가 자국의 석탄·철강을 우리 것과 합쳐, 양쪽 모두에 권한을 갖는 하나의 기구 아래 두자고 한다. 그들은 대등한 조건을 제안하고 있는데, 전쟁 이후 누구도 그런 적이 없었다. 루르에 대한 통제는 이 기구와 나란히 존속하기 어려우니 조만간 없어져야 할 것이다. 야당은 이제 막 다시 하나가 된 나라가 유럽의 한쪽에 스스로를 묶어서는 안 된다고 말한다."
+ },
+ "te_ecw.68.f": {
+  "en": "The messenger was a judge from Lorraine who had been a prisoner here, and he had two letters in his pocket, one official and one written by hand. The chancellor was in a cabinet meeting and they sent the letters in to him. After a while he came out in person. He had read the second one first. He asked the judge whether he had had anything to eat. There was some soup. Then he went back in, and they could hear him through the door, telling the cabinet that he had been waiting twenty-five years for this.",
+  "ko": "전령은 이곳에서 포로 생활을 한 적이 있는 로렌 출신의 판사였고, 주머니에 편지 두 통을 넣고 있었다. 하나는 공식 서한이고 하나는 손으로 쓴 것이었다. 총리가 각의 중이었으므로 편지는 안으로 전해졌다. 잠시 뒤 총리가 몸소 나왔다. 두 번째 편지를 먼저 읽은 모양이었다. 그는 판사에게 뭘 좀 먹었느냐고 물었다. 수프가 조금 있었다. 그러고는 다시 들어갔고, 문 너머로 그가 각료들에게 이것을 25년 동안 기다려 왔다고 말하는 소리가 들렸다."
+ },
+ "te_ecw.68.t": {
+  "en": "A Letter from Paris",
+  "ko": "파리에서 온 편지"
+ },
+ "te_ecw.69.a": {
+  "en": "Count us in, and open the border.",
+  "ko": "우리도 끼워 주게. 국경을 열자."
+ },
+ "te_ecw.69.b": {
+  "en": "Wish them well, and keep our own mills.",
+  "ko": "잘되기를 빌고, 우리 제철소는 우리가 지킨다."
+ },
+ "te_ecw.69.d": {
+  "en": "France and Germany mean to pool their coal and steel, and they have asked who else would like to come. The authority would set quotas and prices, close bad mines and pay the miners to move. No government could overrule it by itself. Our steelmakers are afraid of the Ruhr. Our farmers and shippers would like anything that opens a border. If we stay out, we will be selling to the pool from the wrong side of its fence.",
+  "ko": "프랑스와 독일이 석탄과 철강을 공동 관리하기로 하고, 또 누가 참여하고 싶은지 물어 왔다. 기구는 할당량과 가격을 정하고, 채산이 맞지 않는 광산을 닫고, 광부들에게 이주비를 지급할 것이다. 어느 정부도 단독으로 그 결정을 뒤집을 수 없다. 우리 제철업자들은 루르를 두려워한다. 우리 농민과 해운업자들은 국경을 여는 것이라면 무엇이든 반길 것이다. 우리가 빠지면, 울타리 바깥에서 공동체에 물건을 팔게 될 것이다."
+ },
+ "te_ecw.69.f": {
+  "en": "\\\"So a man in some office will tell us to shut the pit.\\\"\\n\\\"He may.\\\"\\n\\\"And he'll be a German.\\\"\\n\\\"He might be a Belgian.\\\"\\nThe delegate thought about this.\\n\\\"And who pays the lads?\\\"\\n\\\"The office does, for two years. It is in the draft.\\\"\\n\\\"Which page?\\\"\\nThe secretary found the page. The delegate read it with his finger under the line, twice, and then asked if he could keep it to show them, and the secretary said that it was the only copy but that he would have it typed.",
+  "ko": "\\\"그러니까 어느 사무실에 앉은 사람이 우리더러 갱을 닫으라고 한다는 거군.\\\"\\n\\\"그럴 수도 있지.\\\"\\n\\\"게다가 그게 독일 놈이고.\\\"\\n\\\"벨기에 사람일 수도 있네.\\\"\\n대의원은 이 말을 곱씹었다.\\n\\\"그럼 우리 애들 급료는 누가 주나?\\\"\\n\\\"2년 동안은 그 사무실이 주네. 초안에 있어.\\\"\\n\\\"몇 쪽에?\\\"\\n서기가 해당 쪽을 찾아 주었다. 대의원은 손가락으로 줄을 짚어 가며 두 번 읽더니, 동료들에게 보여 주게 가져가도 되느냐고 물었다. 서기는 그것이 하나뿐인 사본이지만 타자로 쳐 주겠다고 했다."
+ },
+ "te_ecw.69.t": {
+  "en": "Room for More",
+  "ko": "자리는 더 있다"
+ },
+ "te_ecw.70.a": {
+  "en": "The Durham miners won't wear it.",
+  "ko": "더럼 광부들이 받아들이지 않을 겁니다."
+ },
+ "te_ecw.70.b": {
+  "en": "Say yes in principle. We can argue from inside.",
+  "ko": "원칙적으로 수락합시다. 안에서 따지면 됩니다."
+ },
+ "te_ecw.70.c": {
+  "en": "Send someone to sit in the corridor and take notes.",
+  "ko": "누구 하나 보내 복도에 앉아 받아 적게 합시다."
+ },
+ "te_ecw.70.d": {
+  "en": "The French told the Americans about their plan for coal and steel, and then the Germans, and then us. They want an answer in principle before they will discuss the details. The miners are against it, and our mills make nearly half the steel in western Europe. The Commonwealth takes most of our trade. The mandarins say that it won't come to anything, and that if it does, we can always join it later.",
+  "ko": "프랑스는 석탄·철강 계획을 미국에 먼저, 다음에 독일에, 그러고 나서 우리에게 알렸다. 그들은 세부 사항을 논의하기 전에 원칙적인 답변을 원한다. 광부들은 반대하고, 우리 제철소는 서유럽 강철의 거의 절반을 만든다. 무역의 대부분은 영연방과 이루어진다. 고위 관료들은 그 계획이 흐지부지될 것이며, 만일 성사되더라도 나중에 언제든 가입할 수 있다고 말한다."
+ },
+ "te_ecw.70.f": {
+  "en": "Lord President's room, half past five, everyone tired. The minister was at the Ivy and had to be called to the telephone in the cloakroom. He listened to the whole thing with a coat against his ear. Then he said that it was no good, that he couldn't do it, the Durham miners wouldn't wear it. There was a pause while somebody at our end tried to put this into the language of a reply to a friendly government. The minister said was that all, because his fish was getting cold.",
+  "ko": "추밀원 의장실, 5시 반, 모두 지쳐 있었다. 장관은 아이비 식당에 있어서 외투 보관실의 전화로 불러내야 했다. 그는 외투 자락에 귀를 파묻은 채 전문 전체를 들었다. 그러고는 안 되겠다고, 자기는 못 하겠다고, 더럼의 광부들이 받아들이지 않을 거라고 말했다. 이쪽에서 누군가 이 말을 우방 정부에 보내는 답신의 언어로 옮겨 보려는 동안 침묵이 흘렀다. 장관은 생선이 식는데 용건이 그게 다냐고 물었다."
+ },
+ "te_ecw.70.t": {
+  "en": "The French Plan",
+  "ko": "프랑스의 안"
+ },
+ "te_ecw.71.a": {
+  "en": "Sign. The High Authority can start in Luxembourg.",
+  "ko": "서명합시다. 고등관리청은 룩셈부르크에서 시작하면 됩니다."
+ },
+ "te_ecw.71.b": {
+  "en": "Sign, and begin work on a constitution for all of us.",
+  "ko": "서명하고, 우리 모두의 헌법 작업을 시작합시다."
+ },
+ "te_ecw.71.c": {
+  "en": "Sign, once every government has a veto.",
+  "ko": "모든 정부가 거부권을 갖는다면 서명합시다."
+ },
+ "te_ecw.71.d": {
+  "en": "The treaty is ready. The ministers will sign it in the clock room of the foreign ministry, and it will put the coal and steel of the member countries under a High Authority. Nobody has decided where that is to sit. The lawyers would like each government to be able to block it. The planning office says that then it would be one more committee. There are also people who want a parliament to follow, an army, and in the end a constitution.",
+  "ko": "조약이 준비되었다. 장관들은 외무부의 시계의 방에서 서명할 것이며, 조약은 회원국의 석탄과 철강을 고등관리청 아래 둘 것이다. 그 관리청을 어디에 둘지는 아직 아무도 정하지 않았다. 법률가들은 각 정부가 결정을 막을 수 있기를 바란다. 계획청은 그러면 위원회가 하나 더 느는 것에 지나지 않는다고 말한다. 뒤이어 의회와 군대, 그리고 마침내 헌법까지 원하는 사람들도 있다."
+ },
+ "te_ecw.71.f": {
+  "en": "The printers sent it over at the last minute and only the final page was fit to be seen, so that was the one they signed. French type, on Dutch paper, with German ink. The binding came from Belgium and Luxembourg and the ribbons from Italy. All the other pages were blank. The ministers were told this and seemed to like it. An usher went around afterward with a blotter. He was asked what they had signed and said that he had looked, naturally, and that he couldn't see anything there.",
+  "ko": "인쇄소가 막판에야 보내온 데다 남에게 보일 만한 것은 마지막 장뿐이어서, 그 장에 서명했다. 프랑스 활자, 네덜란드 종이, 독일 잉크였다. 제본은 벨기에와 룩셈부르크에서, 리본은 이탈리아에서 왔다. 나머지 장은 모두 백지였다. 장관들은 이 사실을 전해 듣고 마음에 들어 하는 듯했다. 그 뒤 수위 한 사람이 압지를 들고 돌아다녔다. 장관들이 무엇에 서명했느냐는 질문을 받자, 그는 당연히 들여다보았지만 거기에는 아무것도 안 보였다고 말했다."
+ },
+ "te_ecw.71.t": {
+  "en": "A Treaty Without a Text",
+  "ko": "본문 없는 조약"
+ },
+ "te_ecw.72.a": {
+  "en": "Take it. The oil is ours.",
+  "ko": "접수한다. 석유는 우리 것이다."
+ },
+ "te_ecw.72.b": {
+  "en": "Ask for half, as the Saudis got.",
+  "ko": "사우디가 받은 것처럼 절반을 요구한다."
+ },
+ "te_ecw.72.c": {
+  "en": "Leave the concession alone. We need the royalty.",
+  "ko": "조차권은 건드리지 않는다. 사용료가 필요하다."
+ },
+ "te_ecw.72.d": {
+  "en": "A British company pumps our oil and refines it at Abadan. Last year it paid more in tax to London than it paid to us for the oil. The Americans have agreed to split their profits in Saudi Arabia down the middle. The company's men live behind a fence with their own cinema and buses. In parliament a committee under an old deputy has voted to take the whole of it. The crowds outside want the same.",
+  "ko": "영국 회사가 우리 석유를 퍼 올려 아바단에서 정제한다. 지난해 그 회사는 석유 대금으로 우리에게 준 것보다 많은 세금을 런던에 냈다. 미국인들은 사우디아라비아에서 이익을 절반씩 나누기로 했다. 회사 직원들은 자기들만의 영화관과 버스를 갖추고 울타리 뒤에서 산다. 의회에서는 노의원이 이끄는 위원회가 전부 접수하기로 표결했다. 바깥의 군중도 같은 것을 원한다."
+ },
+ "te_ecw.72.f": {
+  "en": "\\\"In Kaghazabad the houses are made of oil drums, beaten flat. In summer you can't touch the wall. We had one tap. On the other side of the canal there were lawns, and the water came out of a pipe onto the grass and turned around and around. My brother and I used to go and look at it. A man in white shorts came over and I thought that he was going to shout. He asked us if we were lost. He was quite kind. I have thought about that more than about any of the others.\\\"",
+  "ko": "\\\"카가자바드의 집들은 기름통을 두들겨 펴서 지었어요. 여름에는 벽에 손도 못 대요. 수도꼭지는 하나였지요. 운하 건너편에는 잔디밭이 있었고, 관에서 나온 물이 풀밭 위로 빙글빙글 뿌려졌어요. 형과 저는 그걸 구경하러 가곤 했어요. 흰 반바지를 입은 남자가 다가와서 저는 고함을 지를 줄 알았지요. 그는 우리더러 길을 잃었느냐고 물었어요. 꽤 친절했어요. 저는 다른 어떤 사람보다도 그 사람 생각을 많이 했습니다.\\\""
+ },
+ "te_ecw.72.t": {
+  "en": "The Refinery at Abadan",
+  "ko": "아바단의 정유소"
+ },
+ "te_ecw.73.a": {
+  "en": "Nobody is to buy a barrel of it.",
+  "ko": "누구도 그 기름을 한 배럴도 사지 못한다."
+ },
+ "te_ecw.73.b": {
+  "en": "Take the money, and let them have the place.",
+  "ko": "돈을 받고, 그곳은 넘겨준다."
+ },
+ "te_ecw.73.c": {
+  "en": "Offer them half. We should have done it last year.",
+  "ko": "절반을 제안한다. 작년에 그랬어야 했다."
+ },
+ "te_ecw.73.d": {
+  "en": "Iran's parliament has taken over the refinery at Abadan and all the oilfields. It is our largest single investment abroad, and the navy sails on what comes out of it. The company says that nobody will buy a barrel of stolen oil if we tell them not to. The Iranians have no tankers and few engineers. The admirals would like to send a cruiser and leave it in the river where it can be seen. The Americans are asking us to be sensible.",
+  "ko": "이란 의회가 아바단의 정유소와 모든 유전을 접수했다. 그것은 우리의 해외 단일 투자 가운데 가장 큰 것이며, 해군은 거기서 나오는 것으로 움직인다. 회사는 우리가 사지 말라고 하면 아무도 훔친 기름을 한 배럴도 사지 않을 것이라고 말한다. 이란에는 유조선이 없고 기술자도 거의 없다. 제독들은 순양함을 보내 눈에 띄는 강 위에 세워 두고 싶어 한다. 미국은 우리에게 분별 있게 처신하라고 요청한다."
+ },
+ "te_ecw.73.f": {
+  "en": "They left on the cruiser, on a Wednesday, by launch from the jetty in front of the Gymkhana Club. Everyone had brought tennis rackets. The padre locked the church and had the register under his arm. A man had shot his dogs that morning and did not want to talk. The band on board played the Iranian anthem, which was correct, and then \\\"Colonel Bogey\\\", and people on the launches sang the version that isn't printed. The clerks who weren't coming stood on the bank. One of them waved the keys to the filing room.",
+  "ko": "그들은 수요일에 짐카나 클럽 앞 부두에서 거룻배를 타고 순양함으로 떠났다. 모두 테니스 라켓을 들고 있었다. 목사는 교회 문을 잠그고 교적부를 옆구리에 끼었다. 한 남자는 그날 아침 자기 개들을 쏘아 죽이고는 말을 하려 하지 않았다. 함상의 군악대는 예법대로 이란 국가를 연주한 다음 \\\"보기 대령\\\"을 연주했고, 거룻배의 사람들은 인쇄되지 않는 쪽 가사로 노래를 불렀다. 함께 가지 않는 사무원들은 강둑에 서 있었다. 그중 한 사람이 서류실 열쇠를 흔들었다."
+ },
+ "te_ecw.73.t": {
+  "en": "The Flag over Abadan",
+  "ko": "아바단에 걸린 깃발"
+ },
+ "te_ecw.74.a": {
+  "en": "We will live without oil, then.",
+  "ko": "그렇다면 석유 없이 살겠다."
+ },
+ "te_ecw.74.b": {
+  "en": "Half the profits, and let the tankers come back.",
+  "ko": "이익을 반씩 나누고, 유조선을 다시 받아들인다."
+ },
+ "te_ecw.74.c": {
+  "en": "Give the prime minister the powers he asks for.",
+  "ko": "총리가 요청하는 권한을 준다."
+ },
+ "te_ecw.74.d": {
+  "en": "The refinery at Abadan has stood idle since the British left. They have told every shipping line in the world that our oil is stolen, and only a few small captains have come to see. The men at Abadan are still paid, for sweeping. The treasury sells bonds to schoolchildren. We could offer to split the profits and have the British back as partners, or carry on selling carpets and dried fruit. The prime minister says that he could manage it with wider powers.",
+  "ko": "영국인이 떠난 뒤로 아바단 정유소는 멈춰 서 있다. 그들은 전 세계의 모든 해운 회사에 우리 석유가 장물이라고 알렸고, 보러 온 것은 작은 배의 선장 몇 사람뿐이다. 아바단의 직원들은 여전히 급료를 받는다. 비질을 하는 대가다. 국고는 학생들에게까지 국채를 판다. 이익을 나누자고 제안해 영국인을 동업자로 다시 맞을 수도 있고, 계속 양탄자와 말린 과일을 팔며 버틸 수도 있다. 총리는 더 넓은 권한만 있으면 해낼 수 있다고 말한다."
+ },
+ "te_ecw.74.d_offer": {
+  "en": "The British have offered to share the profits of our oil in equal parts, as the Americans do in Saudi Arabia. The company would run the wells and the refinery as before. A year ago this would have been a triumph. Now parliament has voted to take everything, the flag is up over the gate, and the men who led the crowds are in the government. If we refuse, the British say that no tanker will call at Abadan.",
+  "ko": "영국이 미국인들이 사우디아라비아에서 하는 것처럼 우리 석유의 이익을 똑같이 나누자고 제안해 왔다. 유정과 정유소는 전처럼 회사가 운영한다. 1년 전이라면 대승리였을 것이다. 지금은 의회가 전부 접수하기로 표결했고, 정문 위에는 깃발이 올랐으며, 군중을 이끌던 사람들이 정부에 들어와 있다. 영국은 우리가 거절하면 어떤 유조선도 아바단에 들르지 않을 것이라고 말한다."
+ },
+ "te_ecw.74.f": {
+  "en": "The prime minister received the ambassador in bed, in gray pajamas, with a wool jacket over them. There were telephones on the blanket. He wept a little when he spoke about the villages, and laughed a good deal in between, and once he got up and walked quite briskly to the window to shut it. The ambassador had brought a proposal of four pages. The prime minister gave it back at the end. He said that it was very well typed. He asked whether the ambassador's wife was sleeping any better, and recommended lettuce.",
+  "ko": "총리는 회색 잠옷 위에 모직 상의를 걸치고 침대에서 대사를 맞았다. 담요 위에는 전화기들이 놓여 있었다. 그는 마을 이야기를 하며 조금 울었고 그사이에는 많이 웃었으며, 한번은 일어나 꽤 씩씩하게 창가로 걸어가 창을 닫았다. 대사는 네 장짜리 제안서를 가져왔었다. 총리는 마지막에 그것을 돌려주었다. 타자가 아주 잘 쳐졌다고 했다. 그는 대사 부인이 잠을 좀 더 잘 자는지 묻고는 상추를 권했다."
+ },
+ "te_ecw.74.f_abadan": {
+  "en": "The brass was still polished on Mondays, because nobody had said to stop. Eleven men did the control room. They cleaned the dials, all of which stood at nothing, and wrote nothing in the book under each hour, and signed it. In the canteen there was a map with pins for the tankers. Somebody's boy had moved them all into the harbor, so that it looked like the busiest day that there had ever been. The foreman saw it, and he put one of them back out by Karachi, to be going on with, and left the rest.",
+  "ko": "아무도 그만두라고 하지 않았기에, 월요일이면 놋쇠에는 여전히 광을 냈다. 제어실은 열한 명이 맡았다. 그들은 모두 영을 가리키는 계기판을 닦고, 일지의 매시간 칸에 아무것도 적지 않은 뒤 서명했다. 구내식당에는 유조선을 핀으로 표시한 지도가 있었다. 누구네 아이가 핀을 모두 항구로 옮겨 놓아, 사상 가장 바쁜 날처럼 보였다. 감독은 그것을 보고, 당분간은 이것으로 됐다며 핀 하나를 카라치 앞바다에 도로 꽂고 나머지는 그대로 두었다."
+ },
+ "te_ecw.74.t": {
+  "en": "Abadan Stands Idle",
+  "ko": "멈춰 선 아바단"
+ },
+ "te_ecw.74.t_offer": {
+  "en": "An Offer from London",
+  "ko": "런던의 제안"
+ },
+ "te_ecw.75.a": {
+  "en": "Go ahead. A suitcase of money will do most of it.",
+  "ko": "진행하라. 돈 가방 하나면 일은 거의 다 된다."
+ },
+ "te_ecw.75.b": {
+  "en": "Bring both sides to a table instead.",
+  "ko": "대신 양쪽을 협상 탁자에 앉힌다."
+ },
+ "te_ecw.75.c": {
+  "en": "It is their oil and their prime minister.",
+  "ko": "그들의 석유이고 그들의 총리다."
+ },
+ "te_ecw.75.d": {
+  "en": "Iran's oil has been shut in for more than two years, and its prime minister won't settle. The British say that he is opening the door to the Communists, whose party is the best organized in the country. They have a plan to be rid of him. The shah would dismiss him by decree, a general would take over, and crowds would be paid to cheer. They can't carry it out themselves, because he has closed their embassy. They would like us to do it.",
+  "ko": "이란의 석유는 2년 넘게 묶여 있고, 이란 총리는 타협하려 하지 않는다. 영국은 그가 그 나라에서 가장 잘 조직된 정당을 가진 공산주의자들에게 문을 열어 주고 있다고 말한다. 그들에게는 총리를 없앨 계획이 있다. 샤가 칙령으로 총리를 해임하고, 장군이 정권을 잡고, 돈을 받은 군중이 환호하는 것이다. 총리가 영국 대사관을 폐쇄했기 때문에 영국은 직접 실행할 수 없다. 그들은 우리가 해 주기를 바란다."
+ },
+ "te_ecw.75.f": {
+  "en": "\\\"So this is how we get rid of that madman,\\\" the secretary said, and picked up the paper. It was twenty-two pages. He went around the table. He asked each of us and we each said yes, or said something that could be written down as yes. The ambassador said that we had no choice. I've thought about his voice since. I had flown in for it, I hadn't slept, and I remember that there was a dish of mints and that somebody was taking the paper off one very slowly so as not to make a noise.",
+  "ko": "\\\"그러니까 이게 그 미치광이를 치워 버리는 방법이군.\\\" 장관이 말하고는 서류를 집어 들었다. 스물두 장이었다. 그는 탁자를 한 바퀴 돌았다. 우리에게 한 사람씩 물었고, 우리는 저마다 예라고 하거나, 예라고 받아 적을 수 있는 말을 했다. 대사는 선택의 여지가 없다고 했다. 나는 그 뒤로 그 목소리를 종종 생각했다. 나는 그 회의 때문에 비행기를 타고 왔고 잠을 자지 못했는데, 박하사탕이 담긴 접시가 있었고, 누군가 소리를 내지 않으려고 아주 천천히 사탕 종이를 벗기던 것이 기억난다."
+ },
+ "te_ecw.75.t": {
+  "en": "A Plan for Tehran",
+  "ko": "테헤란을 위한 계획"
+ },
+ "te_ecw.76.a": {
+  "en": "The shah governs now. Put the old man on trial.",
+  "ko": "이제 샤가 다스린다. 노인을 재판에 넘겨라."
+ },
+ "te_ecw.76.b": {
+  "en": "Send the old man home to his village, and call parliament.",
+  "ko": "노인은 고향 마을로 보내고, 의회를 소집하라."
+ },
+ "te_ecw.76.d": {
+  "en": "The prime minister has fallen. The first try failed, and the shah flew to Rome with two suitcases. Three days later crowds came up from the bazaar with clubs and portraits, and tanks followed them to the prime minister's house. He got away over the garden wall and then gave himself up. The shah is coming home. British and American companies are ready to run the oilfields together and to pay us half. The old man is waiting in a cell.",
+  "ko": "총리가 실각했다. 첫 번째 시도는 실패했고, 샤는 여행 가방 두 개를 들고 로마로 날아갔다. 사흘 뒤 몽둥이와 초상화를 든 군중이 시장에서 몰려나왔고, 전차가 그들을 따라 총리의 집까지 갔다. 총리는 정원 담을 넘어 달아났다가 자수했다. 샤는 귀국길에 올랐다. 영국과 미국의 회사들은 함께 유전을 운영하고 우리에게 절반을 지불할 준비가 되어 있다. 노인은 감방에서 기다리고 있다."
+ },
+ "te_ecw.76.f": {
+  "en": "Paid out on Wednesday, from the green trunk.\\nTo the wrestlers of the south, by way of their trainer.\\nTo the butchers.\\nHire of trucks, eleven.\\nHire of a tank: not needed, the lieutenant came by himself.\\nPortraits of the shah, framed, forty. Unframed, several hundred, some of them of his father.\\nCab fares.\\nTo a man with a drum.\\nRemaining in the trunk, about nine-tenths. It was counted twice because nobody could believe it. The colonel has asked to whom he should give it back.",
+  "ko": "수요일 지급, 녹색 트렁크에서.\\n남부의 씨름꾼들에게, 사범을 통해.\\n푸줏간 주인들에게.\\n트럭 임차, 11대.\\n전차 임차: 불필요, 중위가 제 발로 옴.\\n샤의 초상화, 액자 있는 것 40점. 액자 없는 것 수백 점, 일부는 부친의 것.\\n택시비.\\n북 치는 남자에게.\\n트렁크 잔액, 약 10분의 9. 아무도 믿지 못해 두 번 셈. 대령이 누구에게 돌려주어야 하느냐고 물어 옴."
+ },
+ "te_ecw.76.t": {
+  "en": "The Second Attempt",
+  "ko": "두 번째 시도"
+ },
+ "te_ecw.77.a": {
+  "en": "Keep the shah, and keep him out of politics.",
+  "ko": "샤는 두되, 정치에서 손을 떼게 한다."
+ },
+ "te_ecw.77.b": {
+  "en": "The shah has left. So has the monarchy.",
+  "ko": "샤는 떠났다. 왕정도 마찬가지다."
+ },
+ "te_ecw.77.c": {
+  "en": "Settle the oil quickly, before they try again.",
+  "ko": "저들이 또 시도하기 전에 석유 문제를 빨리 매듭짓는다."
+ },
+ "te_ecw.77.d": {
+  "en": "A colonel of the guard came to the prime minister's house at midnight with a decree from the shah dismissing him. The prime minister had been warned. He had the colonel arrested on the doorstep, and in the morning he told the country about it on the radio. The shah has flown to Baghdad. Papers found on the plotters lead to the American embassy. Statues of the shah's father are being pulled down in the squares, and the cabinet is asking whether to go further.",
+  "ko": "근위대의 한 대령이 총리를 해임한다는 샤의 칙령을 들고 자정에 총리의 집을 찾아왔다. 총리는 미리 귀띔을 받았다. 그는 문간에서 대령을 체포하게 하고, 아침에 라디오로 이 일을 나라에 알렸다. 샤는 바그다드로 날아갔다. 음모자들에게서 발견된 문서는 미국 대사관을 가리킨다. 광장마다 샤의 부친 동상이 끌어내려지고 있으며, 내각은 더 나아갈 것인지 묻고 있다."
+ },
+ "te_ecw.77.f": {
+  "en": "\\\"We tied the rope to a truck, and the truck slid. So a man climbed up to see how it was fixed. He was a plumber. He said that it was only four bolts, whoever had put it up had been cheating the municipality. He went home for a wrench. We all waited. People were eating melon. When he came back he undid the four bolts and got down and said now, and it came over all in one piece and lay there with its hand up. The boots stayed behind. They are still there, I think, the boots.\\\"",
+  "ko": "\\\"트럭에 밧줄을 묶었더니 트럭이 미끄러졌어요. 그래서 한 남자가 어떻게 고정돼 있는지 보러 올라갔지요. 배관공이었어요. 볼트가 네 개뿐이라고, 누가 세웠는지 몰라도 시청을 속여 먹었다고 하더군요. 그는 렌치를 가지러 집에 갔어요. 우리는 모두 기다렸지요. 사람들은 멜론을 먹었고요. 돌아와서 볼트 네 개를 풀고 내려오더니 자, 하니까 통째로 넘어와서 손을 치켜든 채 거기 누워 있더군요. 장화는 뒤에 남았어요. 아직도 거기 있을 겁니다, 그 장화는.\\\""
+ },
+ "te_ecw.77.t": {
+  "en": "A Colonel at Midnight",
+  "ko": "한밤의 대령"
+ },
+ "te_ecw.78.a": {
+  "en": "He is sleeping. Let nobody disturb him.",
+  "ko": "주무시고 계신다. 아무도 방해하지 마라."
+ },
+ "te_ecw.78.b": {
+  "en": "Fetch doctors, from the prison if need be.",
+  "ko": "의사를 불러라. 필요하면 감옥에서라도."
+ },
+ "te_ecw.78.d": {
+  "en": "The leader has not come out of his rooms all day. The guards were afraid to knock. When one of them went in with the mail at eleven at night he found him on the floor beside the table, awake and unable to speak. The guards rang the ministers, who came, looked, and said that he was sleeping. The best doctors in Moscow are in prison, accused of plotting to murder him. Somebody now has to decide who is sent for, and how fast.",
+  "ko": "지도자가 온종일 방에서 나오지 않았다. 경호원들은 문을 두드리기를 두려워했다. 밤 11시에 한 경호원이 우편물을 들고 들어갔다가 탁자 옆 바닥에 쓰러진 그를 발견했다. 깨어 있었지만 말을 하지 못했다. 경호원들은 장관들에게 전화했고, 장관들은 와서 보고는 그가 자고 있다고 말했다. 모스크바 최고의 의사들은 그를 살해하려 음모를 꾸몄다는 혐의로 감옥에 있다. 이제 누군가가 누구를 얼마나 빨리 부를지 정해야 한다."
+ },
+ "te_ecw.78.f": {
+  "en": "He was lying by the little dining table on his arm. There was a newspaper, and a bottle of mineral water, and his watch had stopped at half past six. Lozgachev asked him what was the matter and he made a sound. They put him on the sofa. They covered him with a rug and turned down his sleeves, which had been rolled up, because he must have been cold. Then they went out to telephone. The first minister said to ring the second. The second said to tell nobody. It was a warm night for the first of March, and the snow was coming off the roof.",
+  "ko": "그는 작은 식탁 곁에서 팔을 깔고 누워 있었다. 신문 한 부와 광천수 한 병이 있었고, 그의 시계는 6시 반에 멈춰 있었다. 로즈가초프가 무슨 일이냐고 묻자 그는 소리를 냈다. 그들은 그를 소파에 눕혔다. 추울 것 같아서 담요를 덮어 주고 걷어 올려져 있던 소매를 내려 주었다. 그러고는 전화를 걸러 나갔다. 첫 번째 장관은 두 번째 장관에게 걸라고 했다. 두 번째 장관은 아무에게도 말하지 말라고 했다. 3월 1일치고는 따뜻한 밤이었고, 지붕에서는 눈이 흘러내리고 있었다."
+ },
+ "te_ecw.78.t": {
+  "en": "The Dacha at Kuntsevo",
+  "ko": "쿤체보의 별장"
+ },
+ "te_ecw.79.a": {
+  "en": "They will rule together, with Malenkov in the chair.",
+  "ko": "말렌코프를 의장으로 하여 함께 다스린다."
+ },
+ "te_ecw.79.b": {
+  "en": "The party decides. That means Khrushchev.",
+  "ko": "당이 결정한다. 곧 흐루쇼프라는 뜻이다."
+ },
+ "te_ecw.79.c": {
+  "en": "Beria knows everything about everyone.",
+  "ko": "베리야는 모두의 모든 것을 알고 있다."
+ },
+ "te_ecw.79.d": {
+  "en": "Stalin is dead. He lies in the Hall of Columns, and so many people have come to see him that hundreds have been crushed in the streets around it. He named nobody to follow him. His ministers shared out his offices within hours, and each is watching the others. One of them runs the government, one the party, and one the police. The camps are full, the villages are poor, and half of Europe is waiting to see who signs the next order.",
+  "ko": "스탈린이 죽었다. 그는 원주의 홀에 안치되어 있고, 그를 보러 너무 많은 사람이 몰려 주변 거리에서 수백 명이 압사했다. 그는 누구도 후계자로 지명하지 않았다. 장관들은 몇 시간 만에 그의 직책을 나눠 가졌고, 서로가 서로를 지켜보고 있다. 한 사람은 정부를, 한 사람은 당을, 한 사람은 경찰을 쥐고 있다. 수용소는 가득 찼고, 농촌은 가난하며, 유럽의 절반이 다음 명령서에 누가 서명할지 기다리고 있다."
+ },
+ "te_ecw.79.f": {
+  "en": "\\\"I went because my friend Zina went. We thought we would just go and see him, like the New Year tree. At Trubnaya the street goes downhill and there were trucks across the bottom of it. I lost a galosh and then I lost Zina. A soldier on one of the trucks was pulling girls up by the collar, he was crying and shouting move the trucks, and somebody shouted back that there were no orders. I got home at night with one shoe. My mother hit me and then she sat down on the floor of the passage and held my foot.\\\"",
+  "ko": "\\\"친구 지나가 간다기에 나도 갔어요. 새해 욜카 나무 구경하듯 그냥 가서 보고 올 생각이었지요. 트루브나야에서는 길이 내리막인데, 그 아래를 트럭들이 가로막고 있었어요. 덧신 한 짝을 잃고 그다음에는 지나를 잃었어요. 트럭 위의 병사 하나가 여자애들의 옷깃을 잡아 끌어 올리면서, 울며 트럭을 치우라고 소리치고 있었고, 누군가 명령이 없다고 맞받아 소리쳤지요. 밤에 신발 한 짝만 신고 집에 왔어요. 어머니는 저를 때리고는 복도 바닥에 주저앉아 제 발을 붙들었어요.\\\""
+ },
+ "te_ecw.79.t": {
+  "en": "The Hall of Columns",
+  "ko": "원주의 홀"
+ },
+ "te_ecw.80.a": {
+  "en": "Ask for deeds, and promise some in return.",
+  "ko": "행동을 요구하고, 우리도 얼마간 약속하시오."
+ },
+ "te_ecw.80.b": {
+  "en": "Say something civil, and wait.",
+  "ko": "점잖은 말 한마디 하고 기다립시다."
+ },
+ "te_ecw.80.c": {
+  "en": "Make it harder for them, while they are looking at each other.",
+  "ko": "그들이 서로를 살피는 동안 더 몰아붙입시다."
+ },
+ "te_ecw.80.d": {
+  "en": "Radio Moscow has played slow music since early morning, and now it has said why. Stalin is dead. We have spent years asking what would happen on this day, and there turns out to be no plan. The new men in the Kremlin have said that there is no quarrel that can't be settled by talking. They may mean it, or they may only need time. The president would like to give a speech, and wants to know what he should ask for in it.",
+  "ko": "모스크바 방송이 이른 아침부터 느린 음악만 내보내더니, 이제 그 이유를 밝혔다. 스탈린이 죽었다. 우리는 이날이 오면 무슨 일이 벌어질지 몇 년 동안 물어 왔는데, 알고 보니 계획이 없다. 크렘린의 새 사람들은 대화로 풀지 못할 다툼은 없다고 말했다. 진심일 수도 있고, 그저 시간이 필요한 것일 수도 있다. 대통령은 연설을 하고 싶어 하며, 거기서 무엇을 요구해야 할지 알고자 한다."
+ },
+ "te_ecw.80.f": {
+  "en": "\\\"What do we have?\\\"\\n\\\"We have a paper, Mr. President, from the last time he was ill.\\\"\\n\\\"And what does it say to do?\\\"\\n\\\"It says that a plan should be prepared.\\\"\\nThe president took off his glasses and rubbed his eyes. He said that for years the experts had been yapping about what would happen when this fellow died, and now he was dead, and he'd sent for the files, and he'd like somebody to look him in the face. Nobody did. Somebody's chair creaked.",
+  "ko": "\\\"우리에게 뭐가 있소?\\\"\\n\\\"지난번 그가 앓았을 때 만든 보고서가 있습니다, 대통령 각하.\\\"\\n\\\"거기서는 어떻게 하라고 하오?\\\"\\n\\\"계획을 준비해야 한다고 되어 있습니다.\\\"\\n대통령은 안경을 벗고 눈을 비볐다. 그는 전문가들이 몇 년 동안 이 작자가 죽으면 무슨 일이 생길지 떠들어 댔는데, 이제 그자가 죽어서 서류를 가져오라고 했으니, 누가 자기 얼굴 좀 똑바로 보라고 말했다. 아무도 보지 않았다. 누군가의 의자가 삐걱거렸다."
+ },
+ "te_ecw.80.t": {
+  "en": "The Morning Bulletin from Moscow",
+  "ko": "모스크바의 아침 속보"
+ },
+ "te_ecw.81.a": {
+  "en": "Send the tanks in.",
+  "ko": "전차를 투입하라."
+ },
+ "te_ecw.81.b": {
+  "en": "Take back the quotas, and bring some butter.",
+  "ko": "할당량을 철회하고, 버터를 좀 가져다주어라."
+ },
+ "te_ecw.81.c": {
+  "en": "This half of Germany costs too much. See what it fetches.",
+  "ko": "독일의 이 절반은 돈이 너무 든다. 얼마나 받을 수 있는지 보자."
+ },
+ "te_ecw.81.d": {
+  "en": "Building workers on the Stalinallee in Berlin put down their tools over a rise in the work quotas. By the next morning there were strikes in hundreds of East German towns, and crowds were shouting for free elections. In some places they have opened the prisons. The East German ministers have taken shelter in our headquarters at Karlshorst. We have twenty divisions in the country. We also have a good many people who told the Germans months ago that the quotas were a mistake.",
+  "ko": "베를린 스탈린 대로의 건설 노동자들이 작업 할당량 인상에 항의해 연장을 내려놓았다. 이튿날 아침에는 동독의 수백 개 도시에서 파업이 일어났고, 군중은 자유선거를 외쳤다. 어떤 곳에서는 감옥 문을 열었다. 동독의 장관들은 카를스호르스트에 있는 우리 사령부로 피신했다. 그 나라에는 우리의 20개 사단이 있다. 그리고 몇 달 전에 그 할당량은 실수라고 독일인들에게 말한 사람도 우리 쪽에 적지 않다."
+ },
+ "te_ecw.81.f": {
+  "en": "The bricklayers of Block 40 had written a letter about the quotas, politely, with their names. Two of them were to carry it to the ministry. The others said that they had better all go, so that the two would come back. There were eighty when they started. Somebody had taken down the banner from the site, the one that said that they were raising their quotas in honor of the first of May, and turned it around and painted on the back. At the Alexanderplatz a woman selling newspapers asked them where they were off to, and packed up her stall.",
+  "ko": "40블록의 벽돌공들은 할당량에 관해 정중한 편지를 쓰고 이름을 적었다. 두 사람이 그것을 청사에 가져가기로 했다. 다른 사람들은 두 사람이 돌아올 수 있으려면 모두 함께 가는 편이 낫다고 했다. 출발할 때는 여든 명이었다. 누군가 공사장의 현수막, 5월 1일을 기념해 할당량을 올리겠다고 적힌 그 현수막을 떼어 뒤집고는 뒷면에 글씨를 써 놓았다. 알렉산더 광장에서 신문을 팔던 여자가 어디로 가느냐고 묻더니, 좌판을 걷었다."
+ },
+ "te_ecw.81.t": {
+  "en": "The Stalinallee Walks Out",
+  "ko": "스탈린 대로의 파업"
+ },
+ "te_ecw.82.a": {
+  "en": "Open the food stores to anyone who comes.",
+  "ko": "찾아오는 누구에게나 식량 창고를 연다."
+ },
+ "te_ecw.82.b": {
+  "en": "Say that we are sorry, and nothing else.",
+  "ko": "유감이라고만 말하고 더는 말하지 않는다."
+ },
+ "te_ecw.82.c": {
+  "en": "Tell them over the radio to keep going.",
+  "ko": "라디오로 계속하라고 전한다."
+ },
+ "te_ecw.82.d": {
+  "en": "Soviet tanks have put down a rising in East Germany. Boys threw stones at them near the Potsdamer Platz, a few hundred yards from our own sentries, and our sentries watched. Some dozens of people are dead and thousands are under arrest. Our radio station in Berlin had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food in the west of the city.",
+  "ko": "소련 전차가 동독의 봉기를 진압했다. 우리 초병에게서 몇백 미터 떨어진 포츠담 광장 근처에서 소년들이 전차에 돌을 던졌고, 우리 초병들은 지켜보았다. 수십 명이 죽고 수천 명이 체포되었다. 베를린의 우리 방송국은 파업 노동자의 요구를 매시간 낭독했다. 봉기를 촉구하지는 않았지만, 저쪽 사람들은 거기서 용기를 얻었다. 우리는 도시 서쪽에 대량의 식량을 비축해 두고 있다."
+ },
+ "te_ecw.82.d_no_berlin": {
+  "en": "Soviet tanks have put down a rising in East Germany. We have had nobody in Berlin since our garrison left, and what we know comes from people who got over the zone border at night. Some dozens are dead and thousands are under arrest. Our radio had read out the strikers' demands every hour. It did not call for a rising, but people over there took heart from it. We have large stocks of food on our side of the line.",
+  "ko": "소련 전차가 동독의 봉기를 진압했다. 우리 주둔군이 떠난 뒤로 베를린에는 우리 사람이 아무도 없으며, 우리가 아는 것은 밤에 점령 지구 경계를 넘어온 사람들에게서 들은 것이다. 수십 명이 죽고 수천 명이 체포되었다. 우리 방송은 파업 노동자의 요구를 매시간 낭독했다. 봉기를 촉구하지는 않았지만, 저쪽 사람들은 거기서 용기를 얻었다. 우리는 경계선 이쪽에 대량의 식량을 비축해 두고 있다."
+ },
+ "te_ecw.82.f": {
+  "en": "The storekeeper had been counting the reserve for years and had never been asked for any of it. Canned milk, lard, flour, dried peas, four thousand tons of peas. On the Friday an old man with a rucksack came over from the Soviet side and asked if this was where one bought things. It wasn't, the storekeeper said. The old man had seven ration cards with him, for his whole staircase. He had written down what each of them wanted. The one on the third floor would like to know whether there was any coffee. The storekeeper said that he would ask.",
+  "ko": "창고지기는 여러 해 동안 비축품을 세어 왔지만 그중 무엇 하나 내달라는 말을 들은 적이 없었다. 연유, 돼지기름, 밀가루, 말린 완두콩, 완두콩만 4,000톤. 금요일에 배낭을 멘 노인이 소련 구역에서 건너와 여기가 물건 사는 곳이냐고 물었다. 창고지기는 아니라고 했다. 노인은 한 계단을 쓰는 이웃 전부의 배급표 일곱 장을 가지고 있었다. 저마다 원하는 것도 적어 왔다. 3층 사람은 커피가 있는지 알고 싶어 했다. 창고지기는 물어보겠다고 했다."
+ },
+ "te_ecw.82.t": {
+  "en": "Tanks in the Leipziger Strasse",
+  "ko": "라이프치히 거리의 전차"
+ },
+ "te_ecw.83.a": {
+  "en": "It is a trick to keep the Germans out of our hands.",
+  "ko": "독일인을 우리 손에서 떼어 놓으려는 속임수다."
+ },
+ "te_ecw.83.b": {
+  "en": "Take it. One Germany, on nobody's side.",
+  "ko": "받아들이자. 누구의 편도 아닌 하나의 독일을."
+ },
+ "te_ecw.83.d": {
+  "en": "Moscow has told us that it would give up East Germany. The whole country could have one government and a free vote, if it kept out of every alliance. They seem to think that their half costs more than it brings in. Our military staff say that there is no defending Europe without the Germans. The West German chancellor, who is not neutral about anything, asks us to hear him before we answer.",
+  "ko": "모스크바가 동독을 포기하겠다고 알려 왔다. 모든 동맹에 가담하지 않는다면, 나라 전체가 하나의 정부를 두고 자유선거를 치를 수 있다는 것이다. 그들은 자기네 절반이 벌어들이는 것보다 드는 것이 많다고 여기는 듯하다. 우리 참모들은 독일인 없이는 유럽을 방어할 수 없다고 말한다. 어느 일에도 중립적이지 않은 서독 총리는 답하기 전에 자기 말을 들어 달라고 청한다."
+ },
+ "te_ecw.83.f": {
+  "en": "\\\"Say it is a trap. Then why does it look like that? If I was setting a trap I'd put more cheese in it.\\\"\\n\\\"That's what they would want us to think.\\\"\\n\\\"All right. Say it isn't a trap.\\\"\\nNobody had prepared for that one. The man from the Pentagon turned his folder over and looked at the back. The desk officer for Germany, who had been there since 1945 and had a brother-in-law in Magdeburg, said that he would only like to point out that nobody had asked the Germans. It was entered in the minutes under other business.",
+  "ko": "\\\"함정이라고 칩시다. 그럼 왜 저렇게 생겼소? 내가 덫을 놓는다면 치즈를 더 넣겠소.\\\"\\n\\\"우리가 그렇게 생각하기를 바라는 겁니다.\\\"\\n\\\"좋소. 함정이 아니라고 칩시다.\\\"\\n거기에 대비한 사람은 아무도 없었다. 펜타곤에서 온 사람은 서류철을 뒤집어 뒷면을 들여다보았다. 1945년부터 그 자리에 있었고 마그데부르크에 처남이 있는 독일 담당관은, 아무도 독일인들에게는 물어보지 않았다는 점만 지적하고 싶다고 말했다. 그 말은 회의록의 '기타 안건'에 올랐다."
+ },
+ "te_ecw.83.t": {
+  "en": "One Germany, for a Price",
+  "ko": "대가가 붙은 하나의 독일"
+ },
+ "te_ecw.84.a": {
+  "en": "Make them sovereign, and make them an ally.",
+  "ko": "주권을 주고, 동맹국으로 삼는다."
+ },
+ "te_ecw.84.b": {
+  "en": "Make them sovereign, and leave the uniforms out of it.",
+  "ko": "주권은 주되, 제복 이야기는 뺀다."
+ },
+ "te_ecw.84.c": {
+  "en": "Leave things as they are.",
+  "ko": "지금 그대로 둔다."
+ },
+ "te_ecw.84.d": {
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "ko": "우리는 동맹국에 엘베강에서 유럽을 지키겠다고 약속했지만, 병력이 없다. 독일인에게는 있다. 서독은 몇 해째 스스로 통치하고 있다. 경찰은 있되 군대는 없으며, 1949년의 점령 조례에 따라 외교 정책에는 우리의 동의가 필요하다. 프랑스는 유럽 공동의 군대를 제안했다가 생각을 바꾸었다. 영국은 서독이 그냥 주권을 갖고, 북대서양 조약 기구에 가입해, 자체 사단 12개를 편성해야 한다고 제안한다. 많은 독일인이 반대한다."
+ },
+ "te_ecw.84.d_again": {
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "ko": "2년 전 우리는 서독을 그대로 두었다. 자체 정부는 있고 군대는 없으며, 그 위에 1949년의 점령 조례가 있는 채로였다. 우리는 여전히 동맹국에 엘베강에서 유럽을 지키겠다고 약속하고 있고, 여전히 병력이 없다. 영국이 자기네 안을 다시 내놓았다. 주권을 가진 서독이 북대서양 조약 기구에 가입해 12개 사단을 편성하는 것이다. 여전히 많은 독일인이 반대한다. 본의 정부는 서면 답변을 요청했으며, 다시 묻지는 않겠다고 한다."
+ },
+ "te_ecw.84.d_alone": {
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "ko": "서독은 몇 해째 스스로 통치하고 있다. 경찰은 있되 군대는 없으며, 1949년의 점령 조례에 따라 외교 정책에는 우리의 동의가 필요하다. 이제 주권을 요구한다. 서독이 가입할 서방 동맹은 없다. 국무부는 그래도 무장 없이, 누구에게도 묶이지 않은 채 놓아주려 한다. 합동참모본부는 독일 12개 사단을 원하며, 그것을 얻기 위해서라면 본과 단독으로 조약을 맺을 것이다. 많은 독일인이 군대를 갖는 것 자체에 반대한다."
+ },
+ "te_ecw.84.e": {
+  "en": "Make them sovereign, and sign a pact with them alone.",
+  "ko": "주권을 주고, 우리하고만 조약을 맺는다."
+ },
+ "te_ecw.84.f": {
+  "en": "The office in Bonn that was not a ministry of war had been given two floors over a barracks stable and told to be discreet. A tailor had sent a uniform for them to look at. It was double-breasted and slate gray, so that nobody could say that it looked like the last one, and it was generally agreed that it looked like a bus conductor's. The clerk who fitted it best had to put it on and walk up and down. Someone asked him to salute. He started to and stopped, and asked which kind.",
+  "ko": "전쟁부가 아닌 본의 그 사무실은 병영 마구간 위의 두 층을 받았고, 조용히 지내라는 말을 들었다. 한 재단사가 살펴보라고 제복 한 벌을 보내왔다. 겹여밈에 청회색이었는데, 지난번 것과 닮았다는 말을 아무도 못 하게 하려는 것이었고, 버스 차장 같아 보인다는 데 대체로 의견이 모였다. 옷이 가장 잘 맞는 직원이 그것을 입고 왔다 갔다 해야 했다. 누군가 경례해 보라고 했다. 그는 손을 올리려다 멈추고, 어느 식으로 하느냐고 물었다."
+ },
+ "te_ecw.84.f_again": {
+  "en": "The office in Bonn that was not a ministry of war had moved twice and still had the uniform. It hung in a cupboard with the brooms. The clerk who used to put it on for visitors had grown too stout for it, so a younger one was sent for, and stood on a chair while the tailor let down the trousers. The tailor asked if there would be an order this time. He had been keeping four bales of the cloth for them in his back room, and he needed the room.",
+  "ko": "전쟁부가 아닌 본의 그 사무실은 두 번 이사했고 제복을 아직 가지고 있었다. 제복은 빗자루들과 함께 벽장에 걸려 있었다. 방문객 앞에서 그것을 입어 보이던 직원은 살이 너무 쪄서 더 젊은 직원을 불러왔고, 재단사가 바짓단을 내리는 동안 그 직원은 의자 위에 서 있었다. 재단사는 이번에는 주문이 있겠느냐고 물었다. 그는 그들을 위해 옷감 네 필을 뒷방에 보관해 왔는데, 그 방이 필요했다."
+ },
+ "te_ecw.84.t": {
+  "en": "Twelve Divisions",
+  "ko": "12개 사단"
+ },
+ "te_ecw.85.a": {
+  "en": "Agree. Better beside us than across from us.",
+  "ko": "동의한다. 맞은편보다는 우리 곁이 낫다."
+ },
+ "te_ecw.85.b": {
+  "en": "Agree, if the British stay on the Rhine.",
+  "ko": "영국이 라인강에 남는다면 동의한다."
+ },
+ "te_ecw.85.c": {
+  "en": "Never. Let the assembly throw this one out as well.",
+  "ko": "절대 안 된다. 의회가 이번 것도 내던지게 하라."
+ },
+ "te_ecw.85.d": {
+  "en": "The Americans want West Germany to have an army and a place in NATO. Three times in seventy years a German army has come over our border, the last time in 1940. The assembly has already sung the Marseillaise over the grave of one plan for German soldiers. This one has limits written into it, with inspectors, and lists what the Germans may not build. The British say that they would keep four divisions on the Rhine if that would help us sleep.",
+  "ko": "미국은 서독이 군대를 갖고 북대서양 조약 기구에 자리를 얻기를 바란다. 70년 사이 세 번 독일군이 우리 국경을 넘어왔고, 마지막은 1940년이었다. 의회는 이미 독일 군인에 관한 한 가지 안의 무덤 위에서 '라 마르세예즈'를 부른 바 있다. 이번 안에는 사찰과 함께 제한 조항이 적혀 있고, 독일인이 만들 수 없는 것의 목록이 있다. 영국은 우리가 잠을 자는 데 도움이 된다면 라인강에 4개 사단을 두겠다고 한다."
+ },
+ "te_ecw.85.f": {
+  "en": "\\\"I was asked to vote for it by a very intelligent young man from the ministry. He had a diagram. I told him that I was at Verdun with my brother and at Buchenwald without him, and that I would look at the diagram. It was a good one. There were arrows. I asked him which of the arrows was the Germans and he showed me, and it went from left to right, away from us. So I said, well, that's something. I voted against it all the same. My wife says that I should have abstained.\\\"",
+  "ko": "\\\"청사에서 온 아주 똑똑한 젊은이가 찬성표를 부탁했소. 그에게는 도표가 있었소. 나는 베르됭에는 형과 함께 있었고 부헨발트에는 형 없이 있었다고, 그리고 도표를 보겠다고 말했소. 좋은 도표였소. 화살표들이 있었지. 어느 화살표가 독일인이냐고 물었더니 보여 주던데, 왼쪽에서 오른쪽으로, 우리한테서 멀어지는 쪽이었소. 그래서 그건 뭐 다행이라고 했지. 그래도 나는 반대표를 던졌소. 아내는 기권했어야 한다더군.\\\""
+ },
+ "te_ecw.85.t": {
+  "en": "Germans in Uniform",
+  "ko": "제복 입은 독일인"
+ },
+ "te_ecw.86.a": {
+  "en": "One treaty, one command, one marshal.",
+  "ko": "하나의 조약, 하나의 지휘부, 한 명의 원수."
+ },
+ "te_ecw.86.b": {
+  "en": "Offer them a neutral Germany, one last time.",
+  "ko": "마지막으로 한 번, 중립 독일을 제안한다."
+ },
+ "te_ecw.86.c": {
+  "en": "Send an ambassador to Bonn, and see what they want.",
+  "ko": "본에 대사를 보내 그들이 무엇을 원하는지 알아본다."
+ },
+ "te_ecw.86.d": {
+  "en": "West Germany is a sovereign state. In the west they are talking about its new divisions and who will command them. Our own allies are tied to us by twenty separate treaties. The general staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that there is still a way to buy a neutral Germany, if there is anyone left to buy it from.",
+  "ko": "서독은 주권 국가다. 서방에서는 서독의 새 사단들과 누가 그것을 지휘할지를 이야기하고 있다. 우리의 동맹국들은 스무 개의 개별 조약으로 우리와 묶여 있다. 참모본부는 모두를 아우르는 하나의 조약과, 우리 사람이 맡을 한 명의 사령관을 원한다. 외교관들은 중립 독일을 사들일 길이 아직 있다고 생각한다. 사들일 상대가 남아 있다면 말이다."
+ },
+ "te_ecw.86.d_unarmed": {
+  "en": "West Germany is a sovereign state. It has no army and has joined no alliance, and our general staff doesn't expect that to last. Our own allies are tied to us by twenty separate treaties. The staff would like one treaty for all of them, with one commander, who would be ours. The diplomats think that an unarmed Germany in the west might still be joined to the one in the east, if we made the offer.",
+  "ko": "서독은 주권 국가다. 군대도 없고 어떤 동맹에도 가담하지 않았으며, 우리 참모본부는 그것이 오래가리라 보지 않는다. 우리의 동맹국들은 스무 개의 개별 조약으로 우리와 묶여 있다. 참모본부는 모두를 아우르는 하나의 조약과, 우리 사람이 맡을 한 명의 사령관을 원한다. 외교관들은 우리가 제안한다면 서쪽의 비무장 독일이 아직 동쪽의 독일과 합쳐질 수도 있다고 생각한다."
+ },
+ "te_ecw.86.f": {
+  "en": "It was signed in the palace on the Krakowskie Przedmieście, in the room where the Poles hold their dances. Everyone had a flag and a small bottle of water. The text had come from Moscow in good time, and the Albanians had suggested a comma. The interpreter from Budapest had to translate the word for 'voluntary' four times in one paragraph, and said that by the fourth it had begun to sound like the name of a village. After lunch they were shown the reconstruction of the old town. It was coming along very well.",
+  "ko": "조약은 크라쿠프스키에 프셰드미에시치에 거리의 궁전, 폴란드인들이 무도회를 여는 방에서 서명되었다. 모두에게 깃발 하나와 작은 물병 하나가 주어졌다. 본문은 모스크바에서 제때 도착했고, 알바니아 측은 쉼표 하나를 제안했다. 부다페스트에서 온 통역은 한 단락에서 '자발적'이라는 말을 네 번 옮겨야 했는데, 네 번째에 이르니 어느 마을 이름처럼 들리기 시작하더라고 했다. 점심 뒤에는 구시가지 복원 현장을 구경했다. 아주 잘되어 가고 있었다."
+ },
+ "te_ecw.86.t": {
+  "en": "The Treaty in Warsaw",
+  "ko": "바르샤바의 조약"
+ },
+ "te_ecw.87.a": {
+  "en": "Leave, and let them be another Switzerland.",
+  "ko": "떠나고, 그들이 또 하나의 스위스가 되게 한다."
+ },
+ "te_ecw.87.b": {
+  "en": "Leave, once they have paid for the oilfields.",
+  "ko": "유전 값을 치르면 떠난다."
+ },
+ "te_ecw.87.c": {
+  "en": "We don't leave places. Tell them so nicely.",
+  "ko": "우리는 떠나는 법이 없다. 좋게 말해 주어라."
+ },
+ "te_ecw.87.d": {
+  "en": "We have had troops in eastern Austria since 1945, beside the Americans, the British and the French in the rest of it. The country has its own elected government, which would like us all to go home. We have been pumping its oil and running its factories. The Austrians say that they would stay neutral, as the Swiss do, if we left. Two neutral countries would then lie between the western armies in Germany and in Italy. We have never left anywhere.",
+  "ko": "1945년부터 우리는 오스트리아 동부에 군대를 두고 있으며, 나머지 지역에는 미국, 영국, 프랑스가 있다. 그 나라에는 선거로 뽑힌 자체 정부가 있고, 그 정부는 우리 모두가 돌아가기를 바란다. 우리는 그 나라의 석유를 퍼 올리고 공장을 돌려 왔다. 오스트리아인들은 우리가 떠나면 스위스처럼 중립을 지키겠다고 말한다. 그러면 독일과 이탈리아의 서방 군대 사이에 중립국 두 곳이 놓이게 된다. 우리는 어디에서도 떠난 적이 없다."
+ },
+ "te_ecw.87.d_again": {
+  "en": "The Austrians are here again. Two years ago we told them that our troops would stay in the east of their country. Their offer hasn't changed: if all four armies go home, Austria will stay neutral, as the Swiss do. The foreign ministry thinks that two neutral countries between the western armies in Germany and in Italy are worth more than a garrison. The general staff would like to keep its road to Vienna. The chancellor says that there will not be a third visit.",
+  "ko": "오스트리아인들이 또 왔다. 2년 전 우리는 우리 군이 그 나라 동부에 계속 남을 것이라고 말했다. 그들의 제안은 달라지지 않았다. 네 나라 군대가 모두 돌아가면 오스트리아는 스위스처럼 중립을 지키겠다는 것이다. 외무부는 독일과 이탈리아의 서방 군대 사이에 놓인 중립국 두 곳이 주둔군보다 값지다고 생각한다. 참모본부는 빈으로 가는 길을 지키고 싶어 한다. 총리는 세 번째 방문은 없을 것이라고 말한다."
+ },
+ "te_ecw.87.f": {
+  "en": "The Austrian chancellor had brought a guitar. That is, his foreign minister had, or somebody had lent it to him. After dinner he sang the one about the wine that will still be there when we are not, and they had it translated, and the marshals liked it. The state secretary for foreign affairs did not drink, and sat beside the ambassador adding up barrels. A hundred and fifty million dollars in goods, ten million tons of oil. At half past one he said quietly that the figures agreed. Nobody heard him, because they were on the second verse.",
+  "ko": "오스트리아 총리는 기타를 가져왔다. 정확히는 외무장관이 가져왔거나, 누가 그에게 빌려준 것이었다. 만찬 뒤에 총리는 우리가 없어져도 포도주는 남아 있으리라는 노래를 불렀고, 통역이 옮겨 주자 원수들이 좋아했다. 외무 담당 정무차관은 술을 마시지 않고 대사 곁에 앉아 통 수를 더했다. 물품 1억 5천만 달러어치, 석유 1,000만 톤. 1시 반에 그는 숫자가 맞는다고 나직이 말했다. 아무도 듣지 못했다. 다들 2절을 부르고 있었기 때문이다."
+ },
+ "te_ecw.87.f_again": {
+  "en": "They were given the same rooms as the last time, and the foreign minister found the collar stud he had lost then, in a saucer on the washstand. The woman who kept the floor had saved it for him. She asked if they had brought the guitar. They had not. The chancellor was sitting on the bed with the draft on his knees, and he read her the paragraph about the troops, slowly, in his bad Russian. She listened with the towels over her arm. She said that her son was with them, in Baden, in the stores, and that he never wrote.",
+  "ko": "지난번과 같은 방이 배정되었고, 외무장관은 그때 잃어버린 칼라 단추를 세면대의 접시에서 찾았다. 그 층을 맡은 여자가 간직해 둔 것이었다. 그녀는 기타를 가져왔느냐고 물었다. 가져오지 않았다. 총리는 초안을 무릎에 올려놓고 침대에 앉아, 서툰 러시아어로 병력에 관한 대목을 천천히 읽어 주었다. 그녀는 수건을 팔에 걸친 채 들었다. 그녀는 아들이 거기, 바덴의 보급 창고에 있는데 편지 한 장 쓰지 않는다고 말했다."
+ },
+ "te_ecw.87.t": {
+  "en": "A Chancellor in Moscow",
+  "ko": "모스크바에 온 총리"
+ },
+ "te_ecw.88.a": {
+  "en": "Neutral for ever, and glad of it.",
+  "ko": "영원히 중립이다. 기쁜 일이다."
+ },
+ "te_ecw.88.b": {
+  "en": "Thank them all, and apply to join NATO.",
+  "ko": "모두에게 감사하고, 북대서양 조약 기구 가입을 신청한다."
+ },
+ "te_ecw.88.c": {
+  "en": "Thank them all, and promise nothing.",
+  "ko": "모두에게 감사하고, 아무것도 약속하지 않는다."
+ },
+ "te_ecw.88.d": {
+  "en": "The four foreign ministers have signed the treaty at the Belvedere, and the crowd in the gardens wouldn't go home until they had waved from the balcony together. The last foreign soldiers will be gone within months. In Moscow we said that we would be neutral, and it is for our parliament to make that a law. It has to do it freely, after the troops have left, so nobody could stop us from choosing something else.",
+  "ko": "네 나라 외무장관이 벨베데레에서 조약에 서명했고, 정원의 군중은 장관들이 발코니에서 함께 손을 흔들 때까지 돌아가려 하지 않았다. 마지막 외국 병사는 몇 달 안에 떠날 것이다. 우리는 모스크바에서 중립을 지키겠다고 말했고, 그것을 법으로 만드는 일은 우리 의회의 몫이다. 의회는 군대가 떠난 뒤에 자유롭게 그렇게 해야 하므로, 우리가 다른 길을 택해도 아무도 막을 수 없다."
+ },
+ "te_ecw.88.f": {
+  "en": "\\\"He held it up, the treaty, open, with all the seals hanging off it, and we couldn't hear a word because they had forgotten to turn on the loudspeaker. It didn't matter. My father was standing on a flower bed. He never walked on a flower bed in his life. Then they all came out and there was the Russian one with his hat, waving it, and somebody behind me said, look at him, he's gladder to go than we are. We walked home along the Rennweg. There was a jeep with four of them in it, and they looked as if they'd like to be told something.\\\"",
+  "ko": "\\\"그 양반이 조약을 치켜들었어요. 펼친 채로, 봉인이 주렁주렁 매달린 걸요. 확성기 켜는 걸 잊어서 우리는 한마디도 못 들었지요. 상관없었어요. 아버지는 화단 위에 서 있었어요. 평생 화단에 발 한 번 들인 적 없는 분이에요. 그러고는 다들 나왔는데, 러시아 사람이 모자를 흔들고 있었고, 뒤에서 누가, 저것 좀 봐, 우리보다 가는 걸 더 좋아하네, 하더군요. 우리는 렌베크를 따라 걸어서 집에 갔어요. 네 명이 탄 지프가 한 대 있었는데, 누가 무슨 말이라도 해 주기를 바라는 얼굴들이었어요.\\\""
+ },
+ "te_ecw.88.t": {
+  "en": "Austria Is Free",
+  "ko": "자유로운 오스트리아"
+ },
+ "te_ecw.91.a": {
+  "en": "Promise it. They stay for as long as they are wanted.",
+  "ko": "약속한다. 원하는 동안 계속 주둔한다."
+ },
+ "te_ecw.91.b": {
+  "en": "They stay, and Bonn pays for them.",
+  "ko": "주둔하되, 비용은 본이 낸다."
+ },
+ "te_ecw.91.c": {
+  "en": "We won't tie the army down. Tell Paris no.",
+  "ko": "육군을 묶어 두지 않겠다. 파리에 거절한다고 전하라."
+ },
+ "te_ecw.91.d": {
+  "en": "The French will let West Germany into NATO if we promise to keep four divisions and an air force on the Rhine for as long as our allies want them there. If we refuse, they will vote the plan down. No British government has ever bound itself to keep an army on the continent in peacetime. The Treasury says that the divisions cost us marks, which we have to buy. The chiefs of staff would have kept them there in any case.",
+  "ko": "프랑스는 우리가 동맹국이 원하는 한 라인강에 4개 사단과 공군을 두겠다고 약속하면 서독의 북대서양 조약 기구 가입을 허용하겠다고 한다. 우리가 거절하면 그들은 그 안을 부결시킬 것이다. 평시에 대륙에 군대를 두겠다고 스스로를 묶은 영국 정부는 이제껏 없었다. 재무부는 그 사단들 때문에 마르크가 드는데, 마르크는 사 와야 한다고 말한다. 참모총장들은 어차피 그곳에 병력을 두었을 것이다."
+ },
+ "te_ecw.91.f": {
+  "en": "\\\"It's a nice flat, I'll say that. There's a boiler in the cellar, and a man who sees to it. But we were told eighteen months, and I left my mother's dresser with my sister, and now Ron comes in and says that it's for as long as we're wanted. I said, wanted by who? He said the French. I said, well, nobody asked me. The girl downstairs is teaching me to do the thing with the potatoes. Our Susan says ja to the milkman. I suppose I had better write about the dresser.\\\"",
+  "ko": "\\\"좋은 아파트이긴 해요, 그건 인정해요. 지하실에 보일러가 있고 그걸 돌보는 남자도 있고요. 하지만 열여덟 달이라고 해서 어머니의 찬장을 언니한테 맡기고 왔는데, 이제 론이 들어와서는 우리를 원하는 동안은 계속 있는 거래요. 내가, 누가 원하는데? 했지요. 프랑스 사람들이래요. 내가, 글쎄, 나한테는 아무도 안 물어봤는데, 했어요. 아래층 아가씨가 감자로 그거 만드는 법을 가르쳐 주고 있어요. 우리 수전은 우유 배달부한테 야, 하고 대답해요. 찬장 얘기는 편지를 써야겠어요.\\\""
+ },
+ "te_ecw.91.t": {
+  "en": "Four Divisions on the Rhine",
+  "ko": "라인강의 4개 사단"
+ },
+ "te_ecw_abadan_lost": {
+  "en": "The Refinery Lost",
+  "ko": "잃어버린 정유소"
+ },
+ "te_ecw_abadan_lost_desc": {
+  "en": "The largest refinery in the world stands idle, and it used to be ours.",
+  "ko": "세계 최대의 정유소가 멈춰 서 있으며, 그것은 한때 우리 것이었습니다."
+ },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "ko": "대사면"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "ko": "죄수 100만 명이 집으로 돌아가는 중이고, 경찰 수장은 합법성에 대해 연설합니다."
+ },
+ "te_ecw_associate": {
+  "en": "An Observer in Luxembourg",
+  "ko": "룩셈부르크의 옵서버"
+ },
+ "te_ecw_associate_desc": {
+  "en": "Our mission sits in on the coal and steel talks and signs nothing.",
+  "ko": "우리 대표단은 석탄·철강 회담에 참관하되 아무것에도 서명하지 않습니다."
+ },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "ko": "자유로운 오스트리아"
+ },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "ko": "마지막 외국 군인이 떠났고, 우리는 중립을 지키겠다고 맹세했습니다."
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "ko": "약속 없음"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "ko": "외국 군인들은 떠났고, 우리는 다음에 무엇을 할지 말하지 않았습니다."
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "ko": "치스터스도르프의 석유"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "ko": "오스트리아는 조약의 대가를 원유로 치릅니다."
+ },
+ "te_ecw_bomb_paraded": {
+  "en": "A Bomb Announced",
+  "ko": "폭탄 공표"
+ },
+ "te_ecw_bomb_paraded_desc": {
+  "en": "The whole world knows that we have the bomb.",
+  "ko": "우리가 폭탄을 가졌다는 것을 온 세상이 압니다."
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "ko": "평화의 기회"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "ko": "대통령이 소련에 행동으로 보여 달라고 요청했습니다."
+ },
+ "te_ecw_coal_and_steel": {
+  "en": "Coal and Steel Pool",
+  "ko": "석탄·철강 공동체"
+ },
+ "te_ecw_coal_and_steel_desc": {
+  "en": "Coal and steel cross the borders of the member countries without duties or quotas.",
+  "ko": "석탄과 강철이 관세나 할당량 없이 회원국의 국경을 넘나듭니다."
+ },
+ "te_ecw_coal_and_vetoes": {
+  "en": "Coal and Steel by Agreement",
+  "ko": "합의에 의한 석탄·철강"
+ },
+ "te_ecw_coal_and_vetoes_desc": {
+  "en": "The member countries share coal and steel, and each may block what it doesn't like.",
+  "ko": "회원국들이 석탄과 강철을 함께 나누며, 각국은 마음에 들지 않는 것을 막을 수 있습니다."
+ },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "ko": "집단 지도 체제"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "ko": "한 사람이 쥐었던 권력을 여러 사람이 나눠 갖고 서로를 감시합니다."
+ },
+ "te_ecw_concession_stands": {
+  "en": "The Concession Stands",
+  "ko": "유지되는 조차권"
+ },
+ "te_ecw_concession_stands_desc": {
+  "en": "A foreign company keeps the oil on the terms of 1933.",
+  "ko": "외국 회사가 1933년의 조건으로 석유를 계속 차지합니다."
+ },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "ko": "컨소시엄"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "ko": "영국, 미국, 네덜란드, 프랑스의 회사들이 우리 석유를 퍼 올리고 절반을 우리에게 지급합니다."
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "ko": "이란 석유의 지분"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "ko": "우리 회사들이 아바단의 컨소시엄에 참여하고 있습니다."
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "ko": "석유 없는 경제"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "ko": "정부는 채권과 양탄자와 말린 과일로 살림을 꾸려 갑니다."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "ko": "첫 번째 번개"
+ },
+ "te_ecw_first_lightning_desc": {
+  "en": "Our bomb works, and few of our own people know it yet.",
+  "ko": "우리 폭탄은 성공했지만, 우리 국민 중에도 아는 사람이 거의 없습니다."
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "ko": "전권"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "ko": "의회가 내각총리에게 칙령으로 통치할 권한을 주었습니다."
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "ko": "라인강의 군대"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "ko": "우리 사단은 필요로 하는 동안 독일에 남습니다."
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "ko": "이익의 절반"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "ko": "회사가 유정을 계속 가동하고 버는 돈의 절반을 우리에게 지급합니다."
+ },
+ "te_ecw_inspectors": {
+  "en": "Inspectors",
+  "ko": "사찰단"
+ },
+ "te_ecw_inspectors_desc": {
+  "en": "Foreign inspectors count our bombs, and ours count theirs.",
+  "ko": "외국 사찰단이 우리 폭탄을 세고, 우리 사찰단은 그들의 폭탄을 셉니다."
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "ko": "이란 공화국"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "ko": "샤는 떠났고, 나라는 그를 기다리지 않았습니다."
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "ko": "오스트리아 철수"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "ko": "아무도 예상하지 못했지만, 우리 군대가 오스트리아를 떠났습니다."
+ },
+ "te_ecw_let_abadan_go": {
+  "en": "Abadan Let Go",
+  "ko": "아바단 포기"
+ },
+ "te_ecw_let_abadan_go_desc": {
+  "en": "We were paid for the refinery, and gave it up without a quarrel.",
+  "ko": "우리는 정유소 대금을 받고 다툼 없이 넘겨주었습니다."
+ },
+ "te_ecw_name_beria": {
+  "en": "Beria",
+  "ko": "베리야"
+ },
+ "te_ecw_name_khrushchev": {
+  "en": "Khrushchev",
+  "ko": "흐루쇼프"
+ },
+ "te_ecw_name_lavrentiy": {
+  "en": "Lavrentiy",
+  "ko": "라브렌티"
+ },
+ "te_ecw_name_malenkov": {
+  "en": "Malenkov",
+  "ko": "말렌코프"
+ },
+ "te_ecw_name_nikita": {
+  "en": "Nikita",
+  "ko": "니키타"
+ },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "ko": "새 군복의 군대"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "ko": "미국 전차와 철모를 둘러싼 논쟁과 함께, 독일 군대가 맨바닥에서 창설되고 있습니다."
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "ko": "신노선"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "ko": "작업 할당량이 예전 수준으로 돌아갔고, 상점에는 버터가 있습니다."
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "ko": "처녀지와 옥수수"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "ko": "새 제1서기는 초원을 갈아엎고 싶어 하며, 직접 보러 갑니다."
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "ko": "독일 군인은 없다"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "ko": "우리는 독일 군대를 표결로 부결했습니다."
+ },
+ "te_ecw_no_takers": {
+  "en": "No Takers",
+  "ko": "응하는 이 없음"
+ },
+ "te_ecw_no_takers_desc": {
+  "en": "We offered our old enemy a partnership and were turned down.",
+  "ko": "우리는 옛 적에게 동반자 관계를 제안했다가 거절당했습니다."
+ },
+ "te_ecw_oil_boycott": {
+  "en": "No Tankers at Abadan",
+  "ko": "아바단에 유조선 없음"
+ },
+ "te_ecw_oil_boycott_desc": {
+  "en": "The British keep tankers and engineers away from our oil.",
+  "ko": "영국이 유조선과 기술자가 우리 석유에 접근하지 못하게 막습니다."
+ },
+ "te_ecw_oil_coup_header": {
+  "en": "Coup in Tehran",
+  "ko": "테헤란의 쿠데타"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "ko": "국유 석유"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "ko": "이란의 석유 회사는 유조선을 보내는 사람이면 누구에게나 팝니다."
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "ko": "모스크바로 가는 석유"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "ko": "우리는 소련에 10년 치의 석유와 상품을 빚지고 있습니다."
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "ko": "포기한 아바단"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "ko": "우리는 그 정유소가 우리 것인 척하기를 그만두었습니다."
+ },
+ "te_ecw_oil_half_button": {
+  "en": "Settle for Half",
+  "ko": "절반에 타협"
+ },
+ "te_ecw_oil_half_button_desc": {
+  "en": "Take half of the profits, and let the British company run the wells.",
+  "ko": "이익의 절반을 받고, 영국 회사가 유정을 운영하게 합니다."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "ko": "석유는 우리의 것"
+ },
+ "te_ecw_oil_is_ours_desc": {
+  "en": "The flag of Iran flies over the refinery at Abadan.",
+  "ko": "아바단의 정유소에 이란의 깃발이 휘날립니다."
+ },
+ "te_ecw_oil_kept_header": {
+  "en": "Iran's Oil",
+  "ko": "이란의 석유"
+ },
+ "te_ecw_oil_pay_button": {
+  "en": "Let Abadan Go",
+  "ko": "아바단 포기"
+ },
+ "te_ecw_oil_pay_button_desc": {
+  "en": "Accept that the refinery is Iran's, and take money for it.",
+  "ko": "정유소가 이란의 것임을 인정하고, 그 대가로 돈을 받습니다."
+ },
+ "te_ecw_oil_settled_header": {
+  "en": "Half Each",
+  "ko": "절반씩"
+ },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "ko": "지켜 낸 아바단"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "ko": "우리는 불매 운동을 끝까지 버텨 내고 석유를 지켰습니다."
+ },
+ "te_ecw_own_steel": {
+  "en": "Our Own Steel",
+  "ko": "우리 자신의 강철"
+ },
+ "te_ecw_own_steel_desc": {
+  "en": "We buy and sell coal and steel as we see fit.",
+  "ko": "우리는 석탄과 강철을 우리 뜻대로 사고팝니다."
+ },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "ko": "식료품 꾸러미"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "ko": "동독 사람들이 우리의 돼지기름과 분유를 받으러 넘어오고 있습니다."
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "ko": "파리 협정"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "ko": "서독은 무엇을 만들지 않을지 문서로 약속했습니다."
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "ko": "국가인민군"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "ko": "병영 경찰이 야전 회색 군복과 새 이름을 받았습니다."
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "ko": "실패한 음모"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "ko": "음모자들은 감옥에 있고, 누가 그들에게 돈을 댔는지는 모두가 압니다."
+ },
+ "te_ecw_political_community": {
+  "en": "Talk of a United Europe",
+  "ko": "하나의 유럽 논의"
+ },
+ "te_ecw_political_community_desc": {
+  "en": "We are drafting a constitution for the countries of the coal and steel pool.",
+  "ko": "우리는 석탄·철강 공동체 국가들을 위한 헌법 초안을 쓰고 있습니다."
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "ko": "동방을 향한 방송"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "ko": "우리 방송국은 동유럽의 신문이 빼놓는 것을 동유럽에 알려 줍니다."
+ },
+ "te_ecw_rearmament": {
+  "en": "Rearmament",
+  "ko": "재무장"
+ },
+ "te_ecw_rearmament_desc": {
+  "en": "The defense budget has grown several times over.",
+  "ko": "국방 예산이 몇 배로 늘었습니다."
+ },
+ "te_ecw_ruhr_held": {
+  "en": "The Ruhr Under Control",
+  "ko": "통제받는 루르"
+ },
+ "te_ecw_ruhr_held_desc": {
+  "en": "Foreign officials decide how much steel the Ruhr may make and where its coal goes.",
+  "ko": "루르가 강철을 얼마나 만들고 석탄이 어디로 갈지를 외국 관리들이 정합니다."
+ },
+ "te_ecw_ruhr_unbound": {
+  "en": "The Ruhr Unbound",
+  "ko": "풀려난 루르"
+ },
+ "te_ecw_ruhr_unbound_desc": {
+  "en": "We asked for an end to the controls on the Ruhr, and got a date.",
+  "ko": "우리는 루르 통제의 종료를 요구했고, 날짜를 받아 냈습니다."
+ },
+ "te_ecw_ruhr_watched": {
+  "en": "The Ruhr Watched",
+  "ko": "감시받는 루르"
+ },
+ "te_ecw_ruhr_watched_desc": {
+  "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
+  "ko": "우리 관리들이 루르의 석탄을 배분하는 위원회에 참여합니다."
+ },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "ko": "샤의 통치"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "ko": "샤가 군대와 경찰을 앞세워 통치하고, 의회는 시키는 대로 합니다."
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "ko": "샤와 의회"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "ko": "전 내각총리인 노인은 가택 연금 중이고, 의회는 여전히 열립니다."
+ },
+ "te_ecw_sovereign_steel": {
+  "en": "A Veto on Steel",
+  "ko": "강철에 대한 거부권"
+ },
+ "te_ecw_sovereign_steel_desc": {
+  "en": "The new council can do nothing to our mills without us.",
+  "ko": "새 이사회는 우리 동의 없이는 우리 제철소에 아무것도 할 수 없습니다."
+ },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "ko": "병석의 지도자"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "ko": "몇 달째 지도자를 공개 석상에서 본 사람이 없고, 아무도 묻지 않습니다."
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "ko": "지프 한 대에 네 사람"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "ko": "4대국의 군인들이 아직도 함께 빈을 순찰합니다."
+ },
+ "te_ecw_super": {
+  "en": "The Super",
+  "ko": "슈퍼 폭탄"
+ },
+ "te_ecw_super_desc": {
+  "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
+  "ko": "뉴 멕시코와 캘리포니아의 연구소들이 수소 폭탄을 개발하고 있습니다."
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "ko": "돌아온 유조선"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "ko": "아바단에서 다시 배에 짐이 실리고 있습니다."
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "ko": "포츠담 광장의 전차"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "ko": "노동자들의 봉기가 소련 전차에 진압되었습니다."
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "ko": "노동자를 향한 전차"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "ko": "우리 전차가 파업 현장에 발포했습니다."
+ },
+ "te_ecw_tt_austria_neutral": {
+  "en": "We stay out of every bloc of the great powers.",
+  "ko": "우리는 열강의 어떤 블록에도 가담하지 않습니다."
+ },
+ "te_ecw_tt_austria_no_word": {
+  "en": "We may join NATO or stay out of it.",
+  "ko": "우리는 북대서양 조약 기구에 가입할 수도, 밖에 머물 수도 있습니다."
+ },
+ "te_ecw_tt_austria_occupied": {
+  "en": "For five years Austria has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]",
+  "ko": "5년 동안 오스트리아가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]"
+ },
+ "te_ecw_tt_austria_offer": {
+  "en": "Austria is free to decide where it stands.",
+  "ko": "오스트리아가 자국의 입장을 자유롭게 정합니다."
+ },
+ "te_ecw_tt_austria_pays": {
+  "en": "Austria is free to decide where it stands. For ten years it has:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]",
+  "ko": "오스트리아가 자국의 입장을 자유롭게 정합니다. 10년 동안 오스트리아가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_oil_for_moscow').GetDesc]"
+ },
+ "te_ecw_tt_austria_west": {
+  "en": "We are asked to join NATO.",
+  "ko": "우리에게 북대서양 조약 기구 가입 요청이 옵니다."
+ },
+ "te_ecw_tt_bomb_offered": {
+  "en": "The Americans get our offer of a common control.",
+  "ko": "미국이 우리의 공동 통제 제안을 받습니다."
+ },
+ "te_ecw_tt_bomb_quiet": {
+  "en": "The Americans find out for themselves in about a month.",
+  "ko": "미국은 약 한 달 뒤에 스스로 알아냅니다."
+ },
+ "te_ecw_tt_bomb_told": {
+  "en": "The Americans hear of it from us.",
+  "ko": "미국은 우리에게서 소식을 듣습니다."
+ },
+ "te_ecw_tt_bonn_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "ko": "약 6개월 뒤 점령 조례가 종료됩니다. 서독은 군대를 창설하며, 프랑스가 반대하지 않는 한 북대서양 조약 기구 가입 요청을 받습니다."
+ },
+ "te_ecw_tt_bonn_no_army": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "ko": "약 6개월 뒤 점령 조례가 종료됩니다. 서독은 군대를 창설하지 않고 어떤 동맹에도 가입하지 않습니다."
+ },
+ "te_ecw_tt_bonn_pact": {
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "ko": "약 6개월 뒤 점령 조례가 종료됩니다. 서독은 군대를 창설하고 우리와 10년 기한의 방위 조약을 체결합니다."
+ },
+ "te_ecw_tt_bonn_waits": {
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "ko": "점령 조례는 계속 적용됩니다. 서독 국민은 더 많은 것을 바랐습니다."
+ },
+ "te_ecw_tt_control_agreed": {
+  "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
+  "ko": "10년 동안 양쪽 모두 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]"
+ },
+ "te_ecw_tt_control_offered": {
+  "en": "The Soviet Union decides whether to let inspectors in.",
+  "ko": "소련이 사찰단을 받아들일지 결정합니다."
+ },
+ "te_ecw_tt_control_refused": {
+  "en": "Neither side counts the other's bombs.",
+  "ko": "어느 쪽도 상대의 폭탄을 세지 않습니다."
+ },
+ "te_ecw_tt_germany_neutral": {
+  "en": "West Germany takes in East Germany. The new Germany is independent and belongs to no bloc.",
+  "ko": "서독이 동독을 흡수합니다. 새 독일은 독립국이며 어느 블록에도 속하지 않습니다."
+ },
+ "te_ecw_tt_germany_offered": {
+  "en": "The United States is offered one neutral Germany, with East Germany as part of it.",
+  "ko": "동독을 포함하는 하나의 중립 독일을 미국에 제안합니다."
+ },
+ "te_ecw_tt_germany_refused": {
+  "en": "Germany stays in two halves.",
+  "ko": "독일은 둘로 나뉜 채 남습니다."
+ },
+ "te_ecw_tt_heir_beria": {
+  "en": "Lavrentiy Beria becomes our leader.",
+  "ko": "라브렌티 베리야가 우리의 지도자가 됩니다."
+ },
+ "te_ecw_tt_heir_khrushchev": {
+  "en": "Nikita Khrushchev becomes our leader.",
+  "ko": "니키타 흐루쇼프가 우리의 지도자가 됩니다."
+ },
+ "te_ecw_tt_heir_malenkov": {
+  "en": "Georgy Malenkov becomes our leader.",
+  "ko": "게오르기 말렌코프가 우리의 지도자가 됩니다."
+ },
+ "te_ecw_tt_oil_boycott": {
+  "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",
+  "ko": "분쟁이 해결될 때까지 이란이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\n그리고 우리는 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]"
+ },
+ "te_ecw_tt_oil_british_half": {
+  "en": "Iran decides whether half of the profits is enough.",
+  "ko": "이란이 이익의 절반으로 충분한지 결정합니다."
+ },
+ "te_ecw_tt_oil_broker": {
+  "en": "Iran is asked again whether to settle for half of the profits.",
+  "ko": "이익의 절반으로 타협할지를 이란에 다시 묻습니다."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "ko": "석유를 둘러싼 분쟁이 끝납니다. 10년 동안 이란이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
+ },
+ "te_ecw_tt_oil_coup": {
+  "en": "We pay for a coup in Tehran.",
+  "ko": "우리가 테헤란의 쿠데타 자금을 댑니다."
+ },
+ "te_ecw_tt_oil_coup_fails": {
+  "en": "The plot is found out, and Iran learns who paid for it.",
+  "ko": "음모가 발각되고, 이란은 누가 돈을 댔는지 알게 됩니다."
+ },
+ "te_ecw_tt_oil_coup_works": {
+  "en": "Iran's prime minister falls.",
+  "ko": "이란 총리가 실각합니다."
+ },
+ "te_ecw_tt_oil_half": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]",
+  "ko": "석유를 둘러싼 분쟁이 끝납니다. 10년 동안 이란이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_half_the_profits').GetDesc]"
+ },
+ "te_ecw_tt_oil_holds_out": {
+  "en": "No tanker loads at Abadan until the quarrel is settled.",
+  "ko": "분쟁이 해결될 때까지 어떤 유조선도 아바단에서 선적하지 않습니다."
+ },
+ "te_ecw_tt_oil_paid": {
+  "en": "Iran keeps the oil and pays 1% of its yearly GDP for it. For ten years Iran has:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]",
+  "ko": "이란이 석유를 차지하고, 그 대가로 연간 GDP의 1%를 지불합니다. 10년 동안 이란이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_oil_for_iran').GetDesc]"
+ },
+ "te_ecw_tt_oil_powers": {
+  "en": "No tanker loads at Abadan until the quarrel is settled. The prime minister may rule by decree.",
+  "ko": "분쟁이 해결될 때까지 어떤 유조선도 아바단에서 선적하지 않습니다. 총리는 칙령으로 통치할 수 있게 됩니다."
+ },
+ "te_ecw_tt_oil_republic": {
+  "en": "Iran becomes a republic. The boycott goes on.",
+  "ko": "이란이 공화국이 됩니다. 불매 운동은 계속됩니다."
+ },
+ "te_ecw_tt_oil_shah_stays": {
+  "en": "The boycott goes on, and so does the government.",
+  "ko": "불매 운동이 계속되고, 정부도 그대로 유지됩니다."
+ },
+ "te_ecw_tt_oil_six_months": {
+  "en": "The boycott has lasted for six months",
+  "ko": "불매 운동이 6개월 동안 이어짐"
+ },
+ "te_ecw_tt_oil_taken": {
+  "en": "The oilfields of Khuzestan belong to our government. Britain decides what to do about it.",
+  "ko": "후제스탄의 유전이 우리 정부의 것이 됩니다. 영국이 어떻게 대응할지 결정합니다."
+ },
+ "te_ecw_tt_oil_when_coup": {
+  "en": "Iran's government has fallen, and foreign companies run the oilfields",
+  "ko": "이란 정부가 무너지고, 외국 기업이 유전을 운영함"
+ },
+ "te_ecw_tt_oil_when_half": {
+  "en": "Iran has settled for half of the profits",
+  "ko": "이란이 이익의 절반으로 타협함"
+ },
+ "te_ecw_tt_oil_when_kept": {
+  "en": "Iran keeps its oil",
+  "ko": "이란이 석유를 지킴"
+ },
+ "te_ecw_tt_paris_agrees": {
+  "en": "West Germany may join NATO.",
+  "ko": "서독이 북대서양 조약 기구에 가입할 수 있게 됩니다."
+ },
+ "te_ecw_tt_paris_british": {
+  "en": "Britain is asked to keep its divisions on the Rhine. If it refuses, West Germany is not asked to join NATO.",
+  "ko": "영국에 라인강의 사단을 계속 두라고 요청합니다. 영국이 거절하면 서독은 북대서양 조약 기구 가입 요청을 받지 않습니다."
+ },
+ "te_ecw_tt_paris_vetoes": {
+  "en": "West Germany is not asked to join NATO.",
+  "ko": "서독은 북대서양 조약 기구 가입 요청을 받지 않습니다."
+ },
+ "te_ecw_tt_pool_alone": {
+  "en": "There is no coal and steel pool.",
+  "ko": "석탄·철강 공동체가 생기지 않습니다."
+ },
+ "te_ecw_tt_pool_associate": {
+  "en": "We stay outside the coal and steel pool, and hear what goes on in it.",
+  "ko": "석탄·철강 공동체 밖에 머물며, 안에서 벌어지는 일을 전해 듣습니다."
+ },
+ "te_ecw_tt_pool_joins": {
+  "en": "We join the coal and steel pool when its treaty is signed.",
+  "ko": "석탄·철강 공동체의 조약이 서명되면 우리도 가입합니다."
+ },
+ "te_ecw_tt_pool_joins_later": {
+  "en": "We join the coal and steel pool when its treaty is signed, and the controls on the Ruhr are to end.",
+  "ko": "석탄·철강 공동체의 조약이 서명되면 우리도 가입하며, 루르 통제는 종료될 예정입니다."
+ },
+ "te_ecw_tt_pool_offered": {
+  "en": "We ask Germany, Italy, the Low Countries and Britain to join. If Germany agrees, the treaty is ready in about a year.",
+  "ko": "독일, 이탈리아, 저지대 국가들, 영국에 참여를 요청합니다. 독일이 동의하면 약 1년 뒤 조약이 준비됩니다."
+ },
+ "te_ecw_tt_pool_opens": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ko": "15년 동안 모든 회원국이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ko": "15년 동안 모든 회원국이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
+ "te_ecw_tt_pool_refused": {
+  "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
+  "ko": "석탄·철강 공동체가 생기지 않습니다. 3년 동안 프랑스가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
+ },
+ "te_ecw_tt_pool_ruhr": {
+  "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
+  "ko": "석탄·철강 공동체가 생기지 않습니다. 5년 동안 독일이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "ko": "15년 동안 모든 회원국이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
+ },
+ "te_ecw_tt_rhine_bonn_pays": {
+  "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ko": "서독이 북대서양 조약 기구에 가입할 수 있게 되며, 우리에게 연간 GDP의 0.5%를 지불합니다. 4년 동안 프랑스가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_promised": {
+  "en": "West Germany may join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",
+  "ko": "서독이 북대서양 조약 기구에 가입할 수 있게 됩니다. 4년 동안 프랑스가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]"
+ },
+ "te_ecw_tt_rhine_refused": {
+  "en": "West Germany is not asked to join NATO. For four years France has:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]",
+  "ko": "서독은 북대서양 조약 기구 가입 요청을 받지 않습니다. 4년 동안 프랑스가 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_no_german_soldiers').GetDesc]"
+ },
+ "te_ecw_tt_rising_parcels": {
+  "en": "We feed anyone from East Germany who comes for a parcel. Its government won't like it.",
+  "ko": "동독에서 식량 꾸러미를 받으러 오는 사람은 누구든 먹입니다. 동독 정부는 달가워하지 않을 것입니다."
+ },
+ "te_ecw_tt_rising_quotas": {
+  "en": "The strikers go home. For five years East Germany has:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]",
+  "ko": "파업 노동자들이 집으로 돌아갑니다. 5년 동안 동독이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_new_course').GetDesc]"
+ },
+ "te_ecw_tt_rising_radio": {
+  "en": "There is more unrest in East Germany.",
+  "ko": "동독의 소요가 더 커집니다."
+ },
+ "te_ecw_tt_rising_tanks": {
+  "en": "The rising is put down. For five years East Germany has:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]",
+  "ko": "봉기가 진압됩니다. 5년 동안 동독이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_tanks_in_berlin').GetDesc]"
+ },
+ "te_ecw_tt_stalin_dies": {
+  "en": "Stalin dies.",
+  "ko": "스탈린이 사망합니다."
+ },
+ "te_ecw_tt_stalin_doctors": {
+  "en": "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]",
+  "ko": "가능성은 낮지만 그가 회복할 수도 있습니다. 회복하면 통치를 계속하며, 우리는 2년 동안 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
+ },
+ "te_ecw_tt_stalin_lives": {
+  "en": "Stalin lives, and rules. He will be a year older next March.",
+  "ko": "스탈린은 살아서 통치합니다. 내년 3월이면 한 살 더 먹게 됩니다."
+ },
+ "te_ecw_tt_super": {
+  "en": "Our laboratories start on a hydrogen bomb.",
+  "ko": "우리 연구소들이 수소 폭탄 개발에 착수합니다."
+ },
+ "te_ecw_tt_warsaw": {
+  "en": "Our bloc gains cohesion now, and for ten years it has:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\nIf East Germany is still under our protection, it has:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]",
+  "ko": "우리 블록의 결속력이 지금 증가하며, 10년 동안 블록이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_warsaw_treaty').GetDesc]\\n동독이 아직 우리의 보호 아래 있다면, 동독이 다음 효과를 받습니다:\\n[GetStaticModifier('te_ecw_peoples_army').GetDesc]"
+ },
+ "te_ecw_unity_first": {
+  "en": "Unity First",
+  "ko": "통일이 먼저"
+ },
+ "te_ecw_unity_first_desc": {
+  "en": "We sign nothing in the west that might close the door to the east.",
+  "ko": "우리는 동쪽으로 가는 문을 닫을지도 모르는 것에는 서방에서 서명하지 않습니다."
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "ko": "바르샤바 사령부"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "ko": "소련의 원수 한 사람이 블록 전체의 군대를 지휘합니다."
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "ko": "바르샤바 조약"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "ko": "블록의 회원국들이 하나의 지휘 아래 서로를 방위하기로 약속했습니다."
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "ko": "지키지 않은 약속"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "ko": "우리는 모스크바에 중립을 지키겠다고 말했다가 마음을 바꿨습니다."
+ }
+}

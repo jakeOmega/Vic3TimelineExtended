@@ -87,7 +87,43 @@ with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
 Relations between the United States and the Soviet Union start at 0. They won the
-war together and haven't fallen out yet.
+war together and haven't fallen out yet. Countries of one camp start on good terms:
+the western Allies, the Commonwealth's Dominions, Moscow's friends, the American
+republics, the Arab League and the Nordic countries.
+
+Some have a stronger country bound to defend them if they are attacked. A pact works
+both ways, a guarantee doesn't.
+
+| Defender | Pacts | Guarantees |
+|---|---|---|
+| Britain | Portugal, Egypt, Iraq, Turkey | Greece, Norway, Denmark, Austria |
+| United States | None | Iceland, Italy, Iran, Saudi Arabia, Austria |
+| Soviet Union | Czechoslovakia, Poland, Yugoslavia, Mongolia | Romania, Hungary, Bulgaria, Albania, Austria |
+| France | None | Austria |
+
+Few of the guarantees were ever written down. They stand for troops on the ground, a
+declaration or what everyone expected. Britain's and America's can be dropped without
+penalty at some point between 1947 and 1951, Austria's from May 1955, and the Soviet
+Union's others between 1955 and 1968. Nobody guarantees Belgium, the Netherlands,
+Luxembourg, Finland or China.
+
+#### The pacts that come later
+
+Five more treaties are put to the countries that signed them in fact. Most of them ask
+for help and don't demand it. If somebody attacks a country that signed, its partners
+get An Attack on a Friend, and choose between weapons, war and a note. The AI mostly
+sends weapons. A revolt never raises the question.
+
+| Treaty | Asked in | What it does |
+|---|---|---|
+| Dunkirk: Britain and France | February 1947 | They ask each other about an attack by Germany, the Soviet Union or its camp, and about no other |
+| Rio: the American republics | August 1947 | The United States is asked if a country outside the treaty attacks a member |
+| Brussels: Britain, France and the Low Countries | February 1948 | Britain and France guarantee Belgium, the Netherlands and Luxembourg. The Dutch have to leave the Indies first |
+| ANZUS: Australia, New Zealand, United States | February 1951 | The United States is asked if one of the others is attacked |
+| The Balkan pact: Yugoslavia, Greece, Turkey | January 1953 | At first each is asked about the others. From August 1954 Yugoslavia may have defensive pacts with both |
+
+From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
+can also offer France an alliance against anyone, which is an ordinary defensive pact.
 
 ### War damage
 
@@ -329,6 +365,9 @@ and at 0 Athens falls.
 | Arms from Yugoslavia | −1.5 |
 | Arms from Albania or Bulgaria | −0.5 each |
 
+If Britain stops paying it also withdraws its guarantee. The Truman Doctrine brings an
+American one for Greece, and for Turkey if it takes the grant.
+
 With no help you lose slowly, so an ally matters more than any battle. Clear a
 Range adds 6 once a year and makes military goods dearer for six months. Offer
 Talks opens after a year, while your hold is between 30 and 70. If Athens falls
@@ -561,10 +600,13 @@ a recovery program, an airlift, a NATO and a West Germany.
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | April 1947 | Two Countries on a Map | Help for Greece and Turkey, only if Britain has stopped paying |
 | June 1947 | Commencement Day | A recovery program for all of Europe, for the west, at half price, or none |
+| August 1947 | A Treaty at Petrópolis | A treaty of defense for the Americas, the same with your weapons, or another delay |
+| September 1947 | Copper, Tin and Rubber | A fund for Latin America, private companies, or talks next year, if the treaty is signed |
 | February 1948 | The News from Prague | How to answer a Communist takeover in Czechoslovakia |
 | March 1948 | Letters to Calabria | Whether to meddle in the Italian vote |
 | March 1948 | What the Occupation Is For | Rebuild Japan, finish the reforms, or make peace soon |
 | April 1948 | The Thirty-Eighth Parallel | A state in South Korea, an offer of one neutral Korea, or neither |
+| June 1948 | Senator Vandenberg's Paragraph | How far to back the countries that signed at Brussels |
 | July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
 | April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
@@ -574,6 +616,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
 | If the north attacks | War in Korea | Fight, send arms, or stay out |
 | April 1951 | There Is No Substitute for Victory | Whether to dismiss MacArthur, if you and China are fighting in Korea |
+| Summer 1951 | Three for the Pacific | A treaty with Australia and New Zealand, one with the Philippines too, or a statement, if Australia asks |
 | August 1951 | A Treaty with Japan | Peace with bases, a neutral Japan, two more years, or no treaty |
 | Third year of the war in Indochina | The Bill for Indochina | Pay France, press for a conference, or stay out |
 | During China's war | The China Bill | Whether to go on arming the Nationalists |
@@ -657,12 +700,14 @@ Meanwhile the empire asks its questions one after another.
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | January 1947 | A Visitor from Rangoon | Independence for Burma |
 | February 1947 | Whose City Is Trieste? | A free territory, Italy or Yugoslavia |
+| February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
 | June 1947 | A Date for India | Two countries, one dominion, or not yet |
 | August 1947 | The Dollars Run Out | Suspend, keep paying, or devalue, only if you took the loan |
 | November 1947 | The Mandate Comes Up for a Vote | Partition of Palestine, one state, or staying |
 | Early 1948 | What Burma Owes | Burma's debts, if it is a republic |
 | February 1948 | Ceylon Has Waited Politely | A dominion, independence, or neither |
+| February 1948 | Western Union | One treaty with France and the Low Countries, a promise of your own to the three, or neither |
 | March 1948 | The Crossroads at Christiansborg | Arrests, reforms or troops after riots in the Gold Coast |
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
@@ -672,6 +717,7 @@ Meanwhile the empire asks its questions one after another.
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
 | February 1951 | The Member for Accra Central | Who governs the Gold Coast, if you called an election there |
 | Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
+| Late 1951 | Not Invited | How to take Australia's treaty with the United States |
 | December 1951 | Christmas Eve in Benghazi | Whether to free Libya |
 | January 1952 | The Governor's Telephone | Whether to storm the barracks at Ismailia |
 | October 1952 | The Oath | How to meet the Mau Mau in Kenya |
@@ -701,10 +747,12 @@ government.
 | June 1946 | A Republic in Saigon | Whether the south becomes a republic of its own |
 | September 1946 | The Conference at Fontainebleau | What to sign with Hanoi |
 | Winter 1946 | The Customs Boat, or The Treaty Is Ready | A war or a treaty, by how the talks stand |
+| March 1947 | The Draft from London | Whether to sign an alliance with Britain, and at what price |
 | May 1947 | A Vote of Confidence | Whether to dismiss the Communist ministers |
 | Eighteen months into the war | The Emperor Abroad | A State of Vietnam, a conference, or neither |
 | Fourth year of the war | The Dirty War | A conference, one more plan, or Saigon's own army |
 | September 1947 | The Statute of Algeria | Who votes for Algeria's assembly |
+| March 1948 | The Table at Brussels | Sign with Britain and the Low Countries, ask for American divisions as well, or refuse |
 | April 1948 | An Algerian Election | Whether to rig it |
 | April 1949 | An Invitation to Washington | Whether to join NATO |
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
@@ -731,6 +779,7 @@ These countries mostly answer for themselves in stories that others begin.
 |---|---|---|---|
 | Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
+| Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955 | Austria Is Free | Neutrality, NATO, or no promise, if Moscow leaves |
@@ -755,9 +804,12 @@ from the east.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
-Germany. If the Americans agree in October 1954, West Germany is independent the
-next spring under Adenauer, and NATO invites it the day after unless France objected.
-Without NATO, they may free it unarmed or with a defensive pact of their own.
+Germany. West Germany is its own country under Adenauer, but the Occupation Statute
+binds it: it can't start a diplomatic play, join a power bloc or build atomic bombs. The
+United States, Britain and France each guarantee its independence and may station troops
+there. If the Americans agree in October 1954, the statute ends the next spring, and NATO
+invites West Germany the day after unless France objected. Without NATO, they may leave it
+unarmed or sign a defensive pact of their own with it.
 
 ### Eastern Europe and the Balkans
 
@@ -774,6 +826,10 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |
 | Yugoslavia | Spring 1948 | The First Letter | Defy Stalin, submit, or play for time |
 | Yugoslavia | Autumn 1948 | An Offer Without Conditions | Whether to take American wheat |
+| Yugoslavia | January 1953 | The Roads to Athens and Ankara | A treaty of friendship with Greece and Turkey, weapons without one, or neither |
+| Turkey, Greece | February 1953 | A Communist at the Table, Old Neighbors | Whether to sign it |
+| Yugoslavia, then Greece and Turkey | Summer 1954 | From Friends to Allies, The Treaty of Bled | Whether to turn it into a defensive pact |
+| Yugoslavia | May 1955 | Visitors from Moscow | Whether to let the treaty sleep, if you signed it |
 
 Expelling everyone empties farms and workshops, and other people move in over time.
 Stopping the trains keeps your workers. If you stay in the recovery program against
@@ -892,6 +948,7 @@ wins.
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Argentina | February 1946 | Braden or Perón | A fair count, a helping hand for Perón, or no vote |
+| Argentina | August 1947 | The Rule of Two Thirds | Whether to join the treaty of defense |
 | Argentina | November 1954 | The Bishops' Party | Whether Perón breaks with the Church |
 | Bolivia | July 1946 | A Teachers' Strike | Whether Villarroel stands, flies or gives way |
 | Bolivia | May 1951 | Elected from Buenos Aires | Honor the vote, or a junta |
@@ -909,6 +966,13 @@ wins.
 Perón falls in 1955 only if he has quarreled with the Church. Gaitán is shot 70 times
 in 100, or 25 with a guard and an inquiry. Paying Guatemala's biggest landowner in full keeps
 the Americans from backing an invasion.
+
+### Australia and New Zealand
+
+You can play them, though Britain is above them. In February 1951 Australia is asked, in The
+Price of a Soft Peace, whether it wants a treaty with the United States, the president's
+word, or the Royal Navy as before. If it wants the treaty, New Zealand answers next, in
+Across the Tasman.
 
 ### Events many countries share
 
@@ -962,6 +1026,12 @@ already have the technology for them:
 
 Nor may it take in a whole country of its own nation, by a voluntary union or by a war
 to reunify the two. West Germany leaves Austria alone, for example.
+
+A player can do all of this at any time, but the powers that won the war watch Germany. For
+20 years both Germanys gain 50% more infamy and lose it 25% more slowly. If a German state
+takes any of Austria, the United States, Britain, France and the Soviet Union each decide
+whether to demand it back. Germany can free Austria, keep it as a protectorate for 10
+infamy, or refuse for 30.
 
 West Germany and East Germany still appear in 1949, because an event makes them. One
 neutral Germany can still come from an event too.
