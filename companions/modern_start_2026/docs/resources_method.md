@@ -18,6 +18,13 @@ Three tables of what each country took out of the ground. Sources are in `data/s
   about two dozen smaller producers, because no state they hold has an oil field. Their oil is in the table and can't be
   built until one does.
 - **Gold** is what governments and the USGS count. Smuggled gold from Sudan, the Congo and the Sahel isn't in it.
+- **Mines the map lacked.** On December 25, 2026, deposits were added to `deposits_config.json` for every country that digs 1% or more of
+  the world's bauxite, manganese, graphite, lithium or nickel and had nowhere to put the mine: bauxite in China (Shanxi, Guangxi, Henan,
+  Guizhou), Indonesia (West Borneo), Russia (Ural), Saudi Arabia (Nejd) and Kazakhstan (Akmolinsk); manganese in Ghana, Ivory Coast and Brazil
+  (Pará); graphite in Russia (Chelyabinsk) and India (Orissa); lithium in Brazil (Minas Gerais), Mali and Canada (Quebec); nickel in Brazil
+  (Goiás). The figures by country are the USGS's, in `minerals.csv`; the states, and how large each deposit is, are judgment. The map is the main mod's, so games
+  that start in 1836 or 1946 have these deposits too, undiscovered. Potash (Russia, Laos), phosphate and salt have gaps of the same kind,
+  left alone because `build_economy.py` places none of those mines.
 
 ## `minerals.csv`
 

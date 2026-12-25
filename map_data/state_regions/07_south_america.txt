@@ -1017,6 +1017,11 @@ STATE_PARA = {
         type = "building_bauxite_mine"
         undiscovered_amount = 150
     }
+
+    resource = {
+        type = "building_manganese_mine"
+        undiscovered_amount = 55
+    }
     naval_exit_id = 3142
     blockade_locator = {
         position = { 2930 0 1510 }
@@ -1110,6 +1115,11 @@ STATE_GOIAS = {
     resource = {
         type = "building_rubber_plantation"
         discovered_amount = 16
+    }
+
+    resource = {
+        type = "building_nickel_cobalt_mine"
+        undiscovered_amount = 20
     }
 }
 
@@ -1279,6 +1289,11 @@ STATE_MINAS_GERAIS = {
     resource = {
         type = "building_specialty_alloy_metal_mine"
         undiscovered_amount = 200
+    }
+
+    resource = {
+        type = "building_lithium_mine"
+        undiscovered_amount = 20
     }
 }
 

@@ -617,6 +617,11 @@ STATE_EASTERN_MALI = {
     wood = "xD5F34F"
     arable_land = 70
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_cotton_plantation" "building_opium_plantation" "building_tobacco_plantation" }
+
+    resource = {
+        type = "building_lithium_mine"
+        undiscovered_amount = 20
+    }
 }
 
 STATE_WESTERN_MALI = {
