@@ -123,9 +123,9 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 ## How builders choose their method
 
-`common/production_method_groups/13_construction.txt` replaces the main mod's file, to take out `ai_selection =
-most_productive`. That line, vanilla's, has the AI run the method that builds the most, whatever it earns, which suits vanilla,
-where the state pays the sectors. Here they live off their sales. By January 1950 in the twenty-fifth test game China's AI had 84 of
+The AI goes by what a method earns, since the main mod took vanilla's `ai_selection = most_productive` out of
+`common/production_method_groups/13_construction.txt`. That line has the AI run the method that builds the most, whatever it earns, which
+suits vanilla, where the state pays the sectors. Here they live off their sales. By January 1950 in the twenty-fifth test game China's AI had 84 of
 97 levels on steel frames, 41.5 of them staffed: glass was 71% over base, steel and explosives also dear, and two sectors looked at
 could offer 12% and 35% of the usual wage. Iron frames next door were full.
 
