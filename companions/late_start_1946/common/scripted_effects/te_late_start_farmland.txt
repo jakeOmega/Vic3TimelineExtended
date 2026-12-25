@@ -125,7 +125,7 @@ te_late_start_add_farmland = {
 	s:STATE_LIMA = { add_arable_land = 17 }
 	s:STATE_LINDI = { add_arable_land = 11 }
 	s:STATE_LITHUANIA = { add_arable_land = 15 }
-	s:STATE_LOWER_EGYPT = { add_arable_land = 250 }
+	s:STATE_LOWER_EGYPT = { add_arable_land = 249 }
 	s:STATE_LOWER_SILESIA = { add_arable_land = 27 }
 	s:STATE_LUZON = { add_arable_land = 57 }
 	s:STATE_MACEDONIA = { add_arable_land = 26 }
@@ -139,7 +139,7 @@ te_late_start_add_farmland = {
 	s:STATE_MECKLENBURG = { add_arable_land = 25 }
 	s:STATE_MEKONG = { add_arable_land = 90 }
 	s:STATE_MIDDLE_EGYPT = { add_arable_land = 61 }
-	s:STATE_MINAS_GERAIS = { add_arable_land = 45 }
+	s:STATE_MINAS_GERAIS = { add_arable_land = 46 }
 	s:STATE_MOCAMBIQUE = { add_arable_land = 231 }
 	s:STATE_MOSCOW = { add_arable_land = 53 }
 	s:STATE_MOSUL = { add_arable_land = 8 }
@@ -168,7 +168,7 @@ te_late_start_add_farmland = {
 	s:STATE_PASHTUNISTAN = { add_arable_land = 46 }
 	s:STATE_PEGU = { add_arable_land = 90 }
 	s:STATE_PELOPONNESE = { add_arable_land = 15 }
-	s:STATE_PERNAMBUCO = { add_arable_land = 81 }
+	s:STATE_PERNAMBUCO = { add_arable_land = 80 }
 	s:STATE_POMERANIA = { add_arable_land = 41 }
 	s:STATE_PUERTO_RICO = { add_arable_land = 6 }
 	s:STATE_PUNJAB = { add_arable_land = 154 }

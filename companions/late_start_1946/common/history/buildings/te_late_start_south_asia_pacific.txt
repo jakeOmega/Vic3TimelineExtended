@@ -2581,7 +2581,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:DEI" levels = 1 region = "STATE_CELEBES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
+				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5251,7 +5251,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:IDN" levels = 10 region = "STATE_CENTRAL_JAVA" }
+					building = { type = "building_financial_district" country = "c:IDN" levels = 9 region = "STATE_CENTRAL_JAVA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }

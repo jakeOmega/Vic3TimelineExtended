@@ -335,6 +335,8 @@ te_ecw_stalin_rules_no_more = {
 
 # Scope: the Soviet Union
 te_ecw_seat_heir = {
+	# See te_ecw_seat_ruler
+	set_variable = { name = keep_current_ruler_var days = 7 }
 	create_character = {
 		template = $WHO$
 		on_created = {
