@@ -1,0 +1,40 @@
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md). All run two months at a time and are added again each
+# month (te_aw_refresh_state, te_aw_refresh_country).
+
+# On a bombed state, each x its damage, 0 to 1.
+te_aw_industry_damage_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.5
+}
+
+te_aw_rail_damage_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_infrastructure_mult = -0.6
+}
+
+te_aw_city_damage_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_standard_of_living_add = -4
+	state_tax_collection_mult = -0.25
+}
+
+# On a country whose bombers are away, x its effort, 1 to 3.
+te_aw_away_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_combat_unit_type_bomber_aircraft_offense_mult = -0.2
+	unit_combat_unit_type_jet_powered_fighters_offense_mult = -0.2
+	unit_combat_unit_type_stealth_aircraft_offense_mult = -0.2
+	unit_combat_unit_type_orbital_tactical_vehicles_offense_mult = -0.2
+	unit_combat_unit_type_orbital_weapons_platforms_offense_mult = -0.2
+	unit_combat_unit_type_bomber_aircraft_defense_mult = -0.2
+	unit_combat_unit_type_jet_powered_fighters_defense_mult = -0.2
+	unit_combat_unit_type_stealth_aircraft_defense_mult = -0.2
+	unit_combat_unit_type_orbital_tactical_vehicles_defense_mult = -0.2
+	unit_combat_unit_type_orbital_weapons_platforms_defense_mult = -0.2
+}
+
+# On its barracks and conscription centers, x the share of aircraft lost.
+te_aw_losses_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_aeroplanes_mult = 1
+}

@@ -1,0 +1,43 @@
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md). Both pulses run with the rule off too, so a save's
+# campaigns end and its states are cleared.
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_aw_monthly_country
+	}
+}
+
+on_monthly_pulse_state = {
+	on_actions = {
+		te_aw_monthly_state
+	}
+}
+
+te_aw_monthly_country = {
+	effect = {
+		if = {
+			limit = { te_aw_runs = yes }
+			te_aw_month = yes
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_variable = te_aw_in
+					has_variable = te_aw_threat_by
+					has_variable = te_aw_by
+				}
+			}
+			te_aw_end = yes
+		}
+	}
+}
+
+# ROOT = the state.
+te_aw_monthly_state = {
+	trigger = {
+		te_aw_state_damaged = yes
+	}
+	effect = {
+		te_aw_state_month = yes
+	}
+}

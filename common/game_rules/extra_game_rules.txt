@@ -867,3 +867,21 @@ te_organizations_rule = {
 		flag = te_organizations_disabled
 	}
 }
+
+# Strategic air war (docs/systems/mod_systems/air_war.md): campaigns against an enemy's
+# industry, railways and cities, and the defense against them. Off by default
+# until it has been played: read only through te_air_war_on
+# (te_air_war_triggers.txt), written against the enabled setting, so no game runs
+# it unasked. Switched off mid-game, the next monthly pulses end every campaign
+# (te_aw_end) and clear every bombed state (te_aw_state_month).
+te_air_war_rule = {
+	default = te_air_war_disabled
+
+	te_air_war_enabled = {
+		flag = te_air_war_enabled
+	}
+
+	te_air_war_disabled = {
+		flag = te_air_war_disabled
+	}
+}

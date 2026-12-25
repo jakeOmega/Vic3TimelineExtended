@@ -1,0 +1,11 @@
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md), written by te_aw_month.
+te_aw_control_bar = {
+	name = "te_aw_control_bar_name"
+	desc = "te_aw_control_bar_desc"
+
+	default_green = yes
+
+	start_value = 50
+	min_value = 0
+	max_value = 100
+}

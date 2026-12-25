@@ -1,0 +1,667 @@
+﻿# ============================================================================
+# STRATEGIC AIR WAR - effects (docs/systems/mod_systems/air_war.md)
+#
+# On a country at war:
+#   te_aw_in        it takes part: je_te_air_war stands on it
+#   te_aw_target    its orders: 0 or none Home Defense, 1 Industry, 2 Railways,
+#                   3 Cities             te_aw_effort  1 to 3
+#   te_aw_enemies   list: the enemies its bombers reach, rebuilt each month
+#   te_aw_enemy     the one it aims at
+#   te_aw_flown     the effort it flew last month, 0 at home
+#   te_aw_through   the share that got through   te_aw_met  the defense they met
+#   te_aw_hits      states hit last month        te_aw_s1 to te_aw_s3  which
+#   te_aw_city_run  months in a row it has bombed cities
+#   te_aw_told_home te_aw.2 has been fired for this war
+#   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
+# On the country it bombs or could bomb:
+#   te_aw_threat_by timed: a country whose bombers reach it
+#   te_aw_by        timed: the last country that bombed it
+#   te_aw_dead      its dead of this war's raids
+#   te_aw_terror, te_aw_terror_months   city damage over its people, and months
+#   te_aw_told      te_aw.1 has been fired for this war
+#   te_aw_shelters  timed: raids kill half as many
+# On a state:
+#   te_aw_ind, te_aw_rail, te_aw_city   damage, 0 to 1, set and removed together
+#   te_aw_rng       timed: how well the country now taking its turn reaches it,
+#                   written over all of an enemy's states before each use
+#
+# The countries' monthly pulse flies the raids; the states' own repairs them, so
+# the damage goes with a state that changes hands.
+# ============================================================================
+
+# A country's month. Scope: that country.
+te_aw_month = {
+	save_scope_as = te_aw_a
+	if = {
+		limit = { NOT = { has_variable = te_aw_target } }
+		set_variable = { name = te_aw_target value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_aw_effort } }
+		set_variable = { name = te_aw_effort value = 2 }
+	}
+	te_aw_find_enemies = yes
+	te_aw_count_terror = yes
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_aw_enemy
+				has_variable = te_aw_threat_by
+				has_variable = te_aw_by
+			}
+		}
+		set_variable = te_aw_in
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_air_war } }
+			add_journal_entry = { type = je_te_air_war }
+		}
+		if = {
+			limit = { has_variable = te_aw_enemy }
+			var:te_aw_enemy = { save_scope_as = te_aw_e }
+			if = {
+				limit = { is_ai = yes }
+				te_aw_ai_choose = yes
+			}
+		}
+		# A law passed since the order was given.
+		if = {
+			limit = {
+				te_aw_aims_at = { KIND = 3 }
+				te_aw_cities_forbidden = yes
+			}
+			set_variable = { name = te_aw_target value = 1 }
+		}
+		te_aw_clear_last_month = yes
+		if = {
+			limit = { te_aw_is_bombing = yes }
+			te_aw_raid = yes
+		}
+		else = {
+			set_variable = { name = te_aw_city_run value = 0 }
+		}
+		te_aw_refresh_country = yes
+		je:je_te_air_war ?= {
+			set_bar_progress = { name = te_aw_control_bar value = scope:te_aw_a.te_aw_control }
+		}
+	}
+	else = {
+		te_aw_end = yes
+	}
+}
+
+te_aw_clear_last_month = {
+	set_variable = { name = te_aw_flown value = 0 }
+	set_variable = { name = te_aw_hits value = 0 }
+	remove_variable = te_aw_s1
+	remove_variable = te_aw_s2
+	remove_variable = te_aw_s3
+	remove_variable = te_aw_through
+	remove_variable = te_aw_met
+}
+
+# ---- Reach ----
+
+# The enemies our bombers reach, and the one they aim at: the same as last
+# month's while it can be reached, otherwise the largest. Scope: scope:te_aw_a.
+te_aw_find_enemies = {
+	if = {
+		limit = { has_variable_list = te_aw_enemies }
+		clear_variable_list = te_aw_enemies
+	}
+	if = {
+		limit = { te_aw_has_bombers = yes }
+		add_to_temporary_list = te_aw_side
+		every_country_strategic_region = { add_to_temporary_list = te_aw_regions }
+		every_cobelligerent_in_war = {
+			add_to_temporary_list = te_aw_side
+			every_country_strategic_region = { add_to_temporary_list = te_aw_regions }
+		}
+		every_enemy_in_war = {
+			limit = { any_scope_state = { always = yes } }
+			save_scope_as = te_aw_e
+			te_aw_mark_reach = yes
+			if = {
+				limit = { any_scope_state = { te_aw_reach_here > 0 } }
+				set_variable = { name = te_aw_threat_by value = scope:te_aw_a days = 62 }
+				scope:te_aw_a = {
+					add_to_variable_list = { name = te_aw_enemies target = scope:te_aw_e }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_aw_enemy
+			NOT = { te_aw_enemy_listed = yes }
+		}
+		remove_variable = te_aw_enemy
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_aw_enemy }
+			has_variable_list = te_aw_enemies
+		}
+		ordered_in_list = {
+			variable = te_aw_enemies
+			order_by = gdp
+			max = 1
+			save_scope_as = te_aw_pick
+		}
+		if = {
+			limit = { exists = scope:te_aw_pick }
+			set_variable = { name = te_aw_enemy value = scope:te_aw_pick }
+		}
+	}
+}
+
+# How well scope:te_aw_a reaches each state of an enemy: 1 next to a base or in
+# a region where one of its side holds land, less in the rest of a region it
+# reaches, less again beyond that, and 0 where its own side stands already.
+# Scope: the enemy, saved as te_aw_e.
+te_aw_mark_reach = {
+	every_scope_state = {
+		set_variable = { name = te_aw_rng value = 0 days = 20 }
+		if = {
+			limit = {
+				te_aw_state_taken = no
+				te_aw_near = yes
+			}
+			set_variable = { name = te_aw_rng value = 1 days = 20 }
+		}
+	}
+	every_scope_state = {
+		limit = {
+			te_aw_reach_here = 0
+			te_aw_state_taken = no
+		}
+		if = {
+			limit = {
+				region = {
+					any_scope_state = {
+						owner = scope:te_aw_e
+						te_aw_reach_here = 1
+					}
+				}
+			}
+			set_variable = { name = te_aw_rng value = te_aw_region_share days = 20 }
+		}
+		else = {
+			set_variable = { name = te_aw_rng value = scope:te_aw_a.te_aw_far_share days = 20 }
+		}
+	}
+}
+
+# ---- The raids ----
+
+# Scope: scope:te_aw_a, with orders to bomb scope:te_aw_e.
+te_aw_raid = {
+	set_variable = { name = te_aw_flown value = te_aw_effort_now }
+	set_variable = { name = te_aw_through value = te_aw_through_now }
+	set_variable = { name = te_aw_met value = scope:te_aw_e.te_aw_defense_now }
+	# Reach was last marked for the last enemy in the walk, and another
+	# attacker's marks may stand on these states.
+	scope:te_aw_e = {
+		te_aw_mark_reach = yes
+		if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 1 } } }
+			te_aw_hit_states = { KIND = 1 }
+		}
+		else_if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 2 } } }
+			te_aw_hit_states = { KIND = 2 }
+		}
+		else = {
+			te_aw_hit_states = { KIND = 3 }
+		}
+	}
+	if = {
+		limit = { var:te_aw_hits >= 1 }
+		add_treasury = {
+			value = te_aw_sortie_cost
+			multiply = -1
+		}
+		scope:te_aw_e = {
+			set_variable = { name = te_aw_by value = scope:te_aw_a days = 100 }
+			if = {
+				limit = { NOT = { has_variable = te_aw_told } }
+				set_variable = te_aw_told
+				trigger_event = { id = te_aw.1 days = 1 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			te_aw_aims_at = { KIND = 3 }
+			var:te_aw_hits >= 1
+		}
+		change_infamy = te_aw_cities_infamy
+		un_dossier_record = { RECORD = aggression POINTS = te_aw_un_points }
+		if = {
+			limit = { NOT = { has_variable = te_aw_city_run } }
+			set_variable = { name = te_aw_city_run value = 0 }
+		}
+		change_variable = { name = te_aw_city_run add = 1 }
+		if = {
+			limit = {
+				var:te_aw_city_run >= 6
+				NOT = { has_variable = te_aw_told_home }
+			}
+			set_variable = te_aw_told_home
+			trigger_event = { id = te_aw.2 days = 3 }
+		}
+	}
+	else = {
+		set_variable = { name = te_aw_city_run value = 0 }
+	}
+}
+
+# The best targets of a kind, as many as the effort. Scope: scope:te_aw_e.
+te_aw_hit_states = {
+	ordered_scope_state = {
+		limit = { te_aw_reach_here > 0 }
+		order_by = te_aw_rank_$KIND$
+		max = 3
+		if = {
+			limit = { scope:te_aw_a = { var:te_aw_hits < te_aw_effort_now } }
+			te_aw_hit_state = yes
+		}
+	}
+}
+
+# One state's raid. Scope: the state.
+te_aw_hit_state = {
+	save_scope_as = te_aw_s
+	scope:te_aw_a = {
+		change_variable = { name = te_aw_hits add = 1 }
+		if = {
+			limit = { var:te_aw_hits = 1 }
+			set_variable = { name = te_aw_s1 value = scope:te_aw_s }
+		}
+		else_if = {
+			limit = { var:te_aw_hits = 2 }
+			set_variable = { name = te_aw_s2 value = scope:te_aw_s }
+		}
+		else = {
+			set_variable = { name = te_aw_s3 value = scope:te_aw_s }
+		}
+	}
+	set_local_variable = { name = te_aw_h value = te_aw_hit_size }
+	set_local_variable = { name = te_aw_hc value = local_var:te_aw_h }
+	if = {
+		limit = { NOT = { has_variable = te_aw_ind } }
+		set_variable = { name = te_aw_ind value = 0 }
+		set_variable = { name = te_aw_rail value = 0 }
+		set_variable = { name = te_aw_city value = 0 }
+	}
+	if = {
+		limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 3 } } }
+		# Factories burn with the city around them.
+		change_variable = { name = te_aw_ind add = { value = local_var:te_aw_h multiply = 0.3 } }
+	}
+	else = {
+		change_local_variable = { name = te_aw_hc multiply = scope:te_aw_a.te_aw_stray }
+		if = {
+			limit = { scope:te_aw_a = { te_aw_aims_at = { KIND = 1 } } }
+			change_variable = { name = te_aw_ind add = local_var:te_aw_h }
+		}
+		else = {
+			change_variable = { name = te_aw_rail add = local_var:te_aw_h }
+		}
+	}
+	change_variable = { name = te_aw_city add = local_var:te_aw_hc }
+	clamp_variable = { name = te_aw_ind min = 0 max = 1 }
+	clamp_variable = { name = te_aw_rail min = 0 max = 1 }
+	clamp_variable = { name = te_aw_city min = 0 max = 1 }
+	te_aw_kill_people = yes
+	te_aw_refresh_state = yes
+}
+
+# The dead of a raid whose hit on the city is local_var:te_aw_hc. The kill effect
+# is only known to take a literal, so the share is the nearest step. Scope: the
+# state; scope:te_aw_e its owner.
+te_aw_kill_people = {
+	set_local_variable = {
+		name = te_aw_d
+		value = {
+			value = local_var:te_aw_hc
+			multiply = te_aw_deaths_full
+		}
+	}
+	if = {
+		limit = { scope:te_aw_e = { has_variable = te_aw_shelters } }
+		change_local_variable = { name = te_aw_d multiply = te_aw_shelter_mult }
+	}
+	if = {
+		limit = { local_var:te_aw_d >= 0.0025 }
+		te_aw_kill_share = { SHARE = 0.003 }
+	}
+	else_if = {
+		limit = { local_var:te_aw_d >= 0.0015 }
+		te_aw_kill_share = { SHARE = 0.002 }
+	}
+	else_if = {
+		limit = { local_var:te_aw_d >= 0.00075 }
+		te_aw_kill_share = { SHARE = 0.001 }
+	}
+	else_if = {
+		limit = { local_var:te_aw_d >= 0.00035 }
+		te_aw_kill_share = { SHARE = 0.0005 }
+	}
+	else_if = {
+		limit = { local_var:te_aw_d >= 0.0001 }
+		te_aw_kill_share = { SHARE = 0.0002 }
+	}
+}
+
+te_aw_kill_share = {
+	set_local_variable = {
+		name = te_aw_n
+		value = {
+			value = state_population
+			multiply = $SHARE$
+		}
+	}
+	te_demog_note_kills = { VALUE = local_var:te_aw_n }
+	kill_population_percent_in_state = { percent = $SHARE$ }
+	scope:te_aw_e = {
+		if = {
+			limit = { NOT = { has_variable = te_aw_dead } }
+			set_variable = { name = te_aw_dead value = 0 }
+		}
+		change_variable = { name = te_aw_dead add = local_var:te_aw_n }
+	}
+}
+
+# ---- The bombed country ----
+
+# City damage over its people, for war support. Scope: country, monthly.
+te_aw_count_terror = {
+	if = {
+		limit = { has_variable = te_aw_by }
+		set_variable = { name = te_aw_terror value = te_aw_terror_measure }
+		if = {
+			limit = { NOT = { has_variable = te_aw_terror_months } }
+			set_variable = { name = te_aw_terror_months value = 0 }
+		}
+		if = {
+			limit = { var:te_aw_terror >= te_aw_terror_from }
+			change_variable = { name = te_aw_terror_months add = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_aw_terror }
+		remove_variable = te_aw_terror
+		remove_variable = te_aw_terror_months
+	}
+}
+
+# ---- States ----
+
+# A damaged state's month: it repairs. Scope: state, whoever owns it, with the
+# rule off too, when everything goes at once.
+te_aw_state_month = {
+	change_variable = { name = te_aw_ind multiply = te_aw_keep }
+	change_variable = { name = te_aw_rail multiply = te_aw_keep }
+	change_variable = { name = te_aw_city multiply = te_aw_keep }
+	if = {
+		limit = {
+			OR = {
+				te_air_war_on = no
+				te_aw_damage_max < te_aw_floor
+			}
+		}
+		te_aw_drop_state_modifiers = yes
+		remove_variable = te_aw_ind
+		remove_variable = te_aw_rail
+		remove_variable = te_aw_city
+	}
+	else = {
+		te_aw_refresh_state = yes
+	}
+}
+
+# The three damage modifiers, counted afresh. Their one refresh site. Scope: a
+# state with te_aw_ind.
+te_aw_refresh_state = {
+	te_aw_drop_state_modifiers = yes
+	if = {
+		limit = { var:te_aw_ind >= te_aw_floor }
+		add_modifier = {
+			name = te_aw_industry_damage_modifier
+			months = 2
+			multiplier = var:te_aw_ind
+		}
+	}
+	if = {
+		limit = { var:te_aw_rail >= te_aw_floor }
+		add_modifier = {
+			name = te_aw_rail_damage_modifier
+			months = 2
+			multiplier = var:te_aw_rail
+		}
+	}
+	if = {
+		limit = { var:te_aw_city >= te_aw_floor }
+		add_modifier = {
+			name = te_aw_city_damage_modifier
+			months = 2
+			multiplier = var:te_aw_city
+		}
+	}
+}
+
+te_aw_drop_state_modifiers = {
+	if = {
+		limit = { has_modifier = te_aw_industry_damage_modifier }
+		remove_modifier = te_aw_industry_damage_modifier
+	}
+	if = {
+		limit = { has_modifier = te_aw_rail_damage_modifier }
+		remove_modifier = te_aw_rail_damage_modifier
+	}
+	if = {
+		limit = { has_modifier = te_aw_city_damage_modifier }
+		remove_modifier = te_aw_city_damage_modifier
+	}
+}
+
+# ---- The attacker's own ----
+
+# Aircraft over the enemy's cities don't support its armies, and the barracks
+# replace those that don't come back. Scope: country; the one refresh site.
+te_aw_refresh_country = {
+	te_aw_check_losses = yes
+	te_aw_drop_country_modifiers = yes
+	if = {
+		limit = { var:te_aw_flown >= 1 }
+		add_modifier = {
+			name = te_aw_away_modifier
+			months = 2
+			multiplier = var:te_aw_flown
+		}
+		every_scope_state = {
+			b:building_barrack ?= { te_aw_add_losses = yes }
+			b:building_conscription_center ?= { te_aw_add_losses = yes }
+		}
+	}
+}
+
+# TE_SELF_CHECK aw_losses, once a game: a month after the losses were put on a
+# barracks, it carries them (docs/testing/air-war-playtest.md).
+te_aw_check_losses = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_aw_checked }
+			any_scope_state = {
+				b:building_barrack ?= { has_modifier = te_aw_losses_modifier }
+			}
+		}
+		set_global_variable = te_aw_checked
+		if = {
+			limit = {
+				any_scope_state = {
+					b:building_barrack ?= {
+						has_modifier = te_aw_losses_modifier
+						modifier:goods_input_aeroplanes_mult > 0
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK aw_losses: [THIS.GetCountry.GetNameNoFormatting] strength [THIS.GetCountry.MakeScope.ScriptValue('te_aw_force_now')|1]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN aw_losses: [THIS.GetCountry.GetNameNoFormatting] strength [THIS.GetCountry.MakeScope.ScriptValue('te_aw_force_now')|1]"
+		}
+	}
+}
+
+# Scope: a building that keeps battalions; scope:te_aw_a its owner.
+te_aw_add_losses = {
+	add_modifier = {
+		name = te_aw_losses_modifier
+		months = 2
+		multiplier = scope:te_aw_a.te_aw_loss_rate
+	}
+}
+
+te_aw_drop_losses = {
+	if = {
+		limit = { has_modifier = te_aw_losses_modifier }
+		remove_modifier = te_aw_losses_modifier
+	}
+}
+
+te_aw_drop_country_modifiers = {
+	if = {
+		limit = { has_modifier = te_aw_away_modifier }
+		remove_modifier = te_aw_away_modifier
+		every_scope_state = {
+			b:building_barrack ?= { te_aw_drop_losses = yes }
+			b:building_conscription_center ?= { te_aw_drop_losses = yes }
+		}
+	}
+}
+
+# ---- Orders ----
+
+# $KIND$ is 0 to 3. They count from the next raids. Scope: country.
+te_aw_order = {
+	set_variable = { name = te_aw_target value = $KIND$ }
+}
+
+# The next enemy down by GDP, then the largest again. Scope: country.
+te_aw_next_enemy = {
+	save_scope_as = te_aw_a
+	var:te_aw_enemy ?= { save_scope_as = te_aw_e }
+	if = {
+		limit = {
+			exists = scope:te_aw_e
+			any_in_list = {
+				variable = te_aw_enemies
+				gdp < scope:te_aw_e.gdp
+			}
+		}
+		ordered_in_list = {
+			variable = te_aw_enemies
+			limit = { gdp < scope:te_aw_e.gdp }
+			order_by = gdp
+			max = 1
+			save_scope_as = te_aw_pick
+		}
+	}
+	else = {
+		ordered_in_list = {
+			variable = te_aw_enemies
+			order_by = gdp
+			max = 1
+			save_scope_as = te_aw_pick
+		}
+	}
+	if = {
+		limit = { exists = scope:te_aw_pick }
+		set_variable = { name = te_aw_enemy value = scope:te_aw_pick }
+	}
+}
+
+# The AI's orders for the month. Scope: scope:te_aw_a; scope:te_aw_e.
+te_aw_ai_choose = {
+	if = {
+		limit = {
+			OR = {
+				is_losing_war_against = { ENEMY = scope:te_aw_e }
+				has_law = law_type:law_total_war
+			}
+			gold_reserves > te_aw_ai_reserve
+		}
+		set_variable = { name = te_aw_effort value = 3 }
+	}
+	else_if = {
+		limit = { gold_reserves > te_aw_ai_reserve }
+		set_variable = { name = te_aw_effort value = 2 }
+	}
+	else = {
+		set_variable = { name = te_aw_effort value = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				in_default = yes
+				te_aw_force_now < te_aw_ai_force_min
+				te_aw_through_now < te_aw_ai_through_min
+				te_aw_ai_losing_the_air = yes
+			}
+		}
+		te_aw_order = { KIND = 0 }
+	}
+	else_if = {
+		limit = {
+			has_law = law_type:law_total_war
+			te_aw_cities_forbidden = no
+			NOT = { has_variable = te_aw_spare }
+			OR = {
+				has_variable = te_aw_terror
+				is_losing_war_against = { ENEMY = scope:te_aw_e }
+			}
+		}
+		te_aw_order = { KIND = 3 }
+	}
+	else_if = {
+		limit = { te_aw_ai_war_is_stuck = yes }
+		te_aw_order = { KIND = 2 }
+	}
+	else = {
+		te_aw_order = { KIND = 1 }
+	}
+}
+
+# ---- The end ----
+
+# The war is over, nobody's bombers are in reach, or the rule is off. The states
+# keep their damage and repair it. Scope: country; safe to run twice.
+te_aw_end = {
+	te_aw_drop_country_modifiers = yes
+	if = {
+		limit = { has_variable_list = te_aw_enemies }
+		clear_variable_list = te_aw_enemies
+	}
+	remove_variable = te_aw_in
+	remove_variable = te_aw_target
+	remove_variable = te_aw_effort
+	remove_variable = te_aw_enemy
+	remove_variable = te_aw_flown
+	remove_variable = te_aw_through
+	remove_variable = te_aw_met
+	remove_variable = te_aw_hits
+	remove_variable = te_aw_s1
+	remove_variable = te_aw_s2
+	remove_variable = te_aw_s3
+	remove_variable = te_aw_city_run
+	remove_variable = te_aw_told_home
+	remove_variable = te_aw_spare
+	remove_variable = te_aw_threat_by
+	remove_variable = te_aw_by
+	remove_variable = te_aw_dead
+	remove_variable = te_aw_terror
+	remove_variable = te_aw_terror_months
+	remove_variable = te_aw_told
+	remove_variable = te_aw_shelters
+}
