@@ -57,10 +57,21 @@ class ModernStartSystemsTest(unittest.TestCase):
                          for p in (REPO / folder).glob("*.txt"))
         marks = set(re.findall(r"name = (\w+) value = yes", block(self.records, "te_modern_start_country_marks")))
         marks |= {"sr_completed_" + m for m in re.findall(r"MILESTONE = (\w+)", self.effects)}
-        marks |= {"gw_t_adapted", "gw_t_warm_gap_last", "gw_g_emis_prev", "gw_mild_event_fired", "gw_moderate_event_fired",
+        marks |= {"gw_t_adapted", "gw_t_warm_gap_last", "gw_g_emis_prev", "gw_g_global_emis", "gw_mild_event_fired", "gw_moderate_event_fired",
                   "colonial_empire_completed", "decol_collapse_grace", "un_igo_age", "un_hq_country", "sol_expectations_shift"}
         for name in marks:
             self.assertRegex(script, rf"\b{name}\b", name)
+
+    def test_first_year_emissions_are_what_the_ai_reads(self):
+        counted = block(self.effects, "te_modern_start_count_emissions")
+        self.assertIn("gw_snapshot_country_emissions_effect = yes", counted)
+        snapshot = block(read(REPO / "common/scripted_effects/global_warming_effects.txt"), "gw_snapshot_country_emissions_effect")
+        for name in ("gw_disp_country_emis", "gw_capture_cost_pct"):
+            self.assertIn(f"name = {name}", snapshot)
+        share = block(read(REPO / "common/script_values/global_warming_ai_values.txt"), "gw_ai_capture_standard_share")
+        for name in ("var:gw_disp_country_emis", "global_var:gw_g_global_emis"):
+            self.assertIn(name, share)
+        self.assertNotIn("greenhouse_gas_emissions", counted, "this must not warm the world")
 
     def test_each_treaty_has_a_name_and_two_countries(self):
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_other.txt")

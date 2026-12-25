@@ -179,6 +179,66 @@ te_modern_start_expect_todays_living = {
 	}
 }
 
+# No scope, once in February 2026: a year's emissions for every country and the world, from January's industry. The main mod
+# takes each country's on its capital's day of the year and the world's only in January, so until 2027 the AI would find no
+# emissions to weigh a carbon capture law by. The same call estimates the law's cost as a share of GDP, for which January 1 is
+# too early: Germany's GDP read 152M that day and 297M on February 1. Warming doesn't change: that is added up on the capitals' days alone
+te_modern_start_count_emissions = {
+	set_global_variable = { name = gw_g_global_emis value = 0 }
+	set_global_variable = { name = gw_g_gross_emis value = 0 }
+	every_country = {
+		gw_snapshot_country_emissions_effect = yes
+		change_global_variable = { name = gw_g_global_emis add = var:gw_disp_country_emis }
+		if = {
+			limit = { var:gw_disp_country_emis > 0 }
+			change_global_variable = { name = gw_g_gross_emis add = var:gw_disp_country_emis }
+		}
+	}
+}
+
+# Any scope, in March 2026. In the fourth test game's first year China had 18% of the world's, India 12% and the United
+# States 6%, so the United States is asked to be among the three largest
+te_modern_start_selfcheck_emissions = {
+	if = {
+		limit = {
+			c:CHI ?= {
+				te_modern_start_emissions_share >= 10
+				te_modern_start_emissions_share <= 45
+			}
+			NOT = { any_country = { te_modern_start_emissions_share > c:CHI.te_modern_start_emissions_share } }
+			c:USA ?= {
+				te_modern_start_emissions_share >= 4
+				te_modern_start_emissions_share <= 30
+			}
+			NOT = {
+				any_country = {
+					count >= 3
+					te_modern_start_emissions_share > c:USA.te_modern_start_emissions_share
+				}
+			}
+			c:GER ?= {
+				has_variable = gw_capture_cost_pct
+				var:gw_capture_cost_pct >= 1
+				var:gw_capture_cost_pct <= 12
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_emissions world=[GetGlobalVariable('gw_g_global_emis').GetValue|1]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_emissions world=[GetGlobalVariable('gw_g_global_emis').GetValue|1] (China should be the largest emitter and the United States among the three largest, and Germany's capture equipment should cost 1 to 12% of its GDP: see te_modern_start_count_emissions and the lines 'TE_MODERN_START emissions')"
+	}
+	every_country = {
+		limit = {
+			has_variable = gw_capture_cost_pct
+			OR = {
+				te_modern_start_emissions_share >= 2
+				c:GER ?= this
+			}
+		}
+		debug_log = "TE_MODERN_START emissions [THIS.GetCountry.GetTagName] share=[THIS.ScriptValue('te_modern_start_emissions_share')|1] capture_cost=[THIS.Var('gw_capture_cost_pct').GetValue|1]"
+	}
+}
+
 # Any scope, in March 2026
 te_modern_start_selfcheck_systems = {
 	if = {

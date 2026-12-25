@@ -1,0 +1,15 @@
+﻿# Country scope: percent of the world's emissions, as gw_ai_capture_standard_share reads them. Read by
+# te_modern_start_selfcheck_emissions
+te_modern_start_emissions_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = gw_disp_country_emis
+			has_global_variable = gw_g_global_emis
+			global_var:gw_g_global_emis > 0
+		}
+		add = var:gw_disp_country_emis
+		divide = global_var:gw_g_global_emis
+		multiply = 100
+	}
+}
