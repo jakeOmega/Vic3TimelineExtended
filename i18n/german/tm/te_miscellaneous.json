@@ -67888,8 +67888,8 @@
   "de": "Hilfe aus dem Ausland, teils aus unbekannter Quelle"
  },
  "te_reb_anger_tt": {
-  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
-  "de": "Der [Concept('concept_activism','Bewegungsaktivismus')] der Bewegung. Bei 100% beginnt sie einen [concept_civil_war], und die Rebellen nehmen das Gebiet, das sie halten, mit hinein.\\n\\nDiese [concept_te_rebellion] und unsere Antwort darauf ändern ihn um #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!."
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!.",
+  "de": "Der [Concept('concept_activism','Bewegungsaktivismus')] der Bewegung. Bei 100% beginnt sie einen [concept_civil_war], und die Rebellen nehmen das Gebiet, das sie halten, mit hinein.\\n\\nDiese [concept_te_rebellion] und unsere Antwort darauf ändern ihn um #v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!."
  },
  "te_reb_anger_value": {
   "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",

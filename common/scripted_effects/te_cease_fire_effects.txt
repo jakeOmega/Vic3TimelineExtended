@@ -45,7 +45,33 @@ te_cfl_begin_signing = {
 		te_cfl_drop_marks = yes
 		te_cfl_mark_land = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
 		te_cfl_mark_land = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
+		te_cfl_log_allies = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }
+		te_cfl_log_allies = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }
 		te_cfl_stop_war = yes
+	}
+}
+
+# Any scope. For the play-test: who fights beside $SIGNER$ as the offer is taken, and whether it has a say.
+te_cfl_log_allies = {
+	every_country = {
+		limit = {
+			NOT = { this = $SIGNER$ }
+			has_war_with = $ENEMY$
+			NOT = { has_war_with = $SIGNER$ }
+		}
+		if = {
+			limit = {
+				te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
+			}
+			debug_log = "TE_CFL ally [THIS.GetCountry.GetNameNoFormatting] must_agree=1 date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = { country_rank < $SIGNER$.country_rank }
+			debug_log = "TE_CFL ally [THIS.GetCountry.GetNameNoFormatting] must_agree=0 (lower rank) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_CFL ally [THIS.GetCountry.GetNameNoFormatting] must_agree=0 (no war goal, or a subject) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }
 
@@ -650,7 +676,7 @@ te_cfl_incident = {
 			15 = {
 				trigger = {
 					te_cfl_divided = yes
-					var:te_cfl_months >= 12
+					te_cfl_months_now >= 12
 				}
 				trigger_event = { id = te_cfl.5 }
 			}

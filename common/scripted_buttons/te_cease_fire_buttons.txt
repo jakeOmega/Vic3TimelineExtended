@@ -85,11 +85,11 @@ te_cfl_recognize_button = {
 		value = 0
 		if = {
 			limit = {
-				var:te_cfl_months >= 60
+				te_cfl_months_now >= 60
 				te_cfl_tension_now < 50
 				OR = {
 					te_cfl_holds_land = yes
-					var:te_cfl_months >= 180
+					te_cfl_months_now >= 180
 				}
 			}
 			add = 30
@@ -125,6 +125,7 @@ te_cfl_extend_button = {
 		value = 0
 		if = {
 			limit = {
+				has_variable = te_cfl_other
 				te_cfl_ai_would_break = no
 			}
 			add = 30
@@ -166,7 +167,7 @@ te_cfl_ask_back_button = {
 		value = 0
 		if = {
 			limit = {
-				var:te_cfl_months >= 60
+				te_cfl_months_now >= 60
 				te_cfl_tension_now < 60
 			}
 			add = 20
@@ -213,7 +214,7 @@ te_cfl_break_button = {
 	possible = {
 		custom_tooltip = {
 			text = te_cfl_break_wait_tt
-			var:te_cfl_months >= te_cfl_break_wait
+			te_cfl_months_now >= te_cfl_break_wait
 		}
 		custom_tooltip = {
 			text = te_cfl_break_claim_tt
