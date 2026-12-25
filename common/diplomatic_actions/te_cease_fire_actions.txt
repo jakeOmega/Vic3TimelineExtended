@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # OFFER AN ARMISTICE (docs/systems/mod_systems/cease_fire_lines.md)
 # One of the two countries that began a war offers the other a line where the
-# armies stand. No pact: te_cfl.90 to .92 end the war, move the land and open the
+# armies stand, for the states they hold of each other. No pact: te_cfl.90 to .92 end the war, move the land and open the
 # line over the next days (te_cease_fire_effects.txt).
 # ============================================================================
 te_cfl_armistice_action = {
@@ -30,7 +30,12 @@ te_cfl_armistice_action = {
 			text = te_cfl_need_war_tt
 			save_temporary_scope_as = te_cfl_t_actor
 			te_cfl_may_sign = yes
-			scope:target_country = { te_cfl_may_sign = yes }
+			scope:target_country = {
+				te_cfl_may_sign = yes
+				NOT = { is_subject_of = scope:te_cfl_t_actor }
+				save_temporary_scope_as = te_cfl_t_target
+			}
+			NOT = { is_subject_of = scope:te_cfl_t_target }
 			any_diplomatic_play = {
 				te_cfl_is_war_of = { A = scope:te_cfl_t_actor B = scope:target_country }
 			}
@@ -49,7 +54,7 @@ te_cfl_armistice_action = {
 		}
 		custom_tooltip = {
 			text = te_cfl_need_not_refused_tt
-			NOT = { has_variable = te_cfl_refused }
+			NOT = { var:te_cfl_refused ?= scope:target_country }
 		}
 	}
 
@@ -58,6 +63,10 @@ te_cfl_armistice_action = {
 		custom_tooltip = te_cfl_armistice_effect_line_tt
 		hidden_effect = {
 			set_variable = { name = te_cfl_pending value = scope:target_country days = 10 }
+			save_scope_as = te_cfl_offerer
+			scope:target_country = {
+				set_variable = { name = te_cfl_pending value = scope:te_cfl_offerer days = 10 }
+			}
 			trigger_event = { id = te_cfl.90 days = 1 }
 		}
 	}
@@ -65,7 +74,7 @@ te_cfl_armistice_action = {
 	decline_effect = {
 		custom_tooltip = te_cfl_armistice_declined_tt
 		hidden_effect = {
-			set_variable = { name = te_cfl_refused days = 180 }
+			set_variable = { name = te_cfl_refused value = scope:target_country days = 180 }
 		}
 	}
 
@@ -95,6 +104,24 @@ te_cfl_armistice_action = {
 				add = {
 					desc = "TE_CFL_ACCEPT_STALEMATE"
 					value = te_cfl_w_stalemate
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_war_weary = { OTHER = scope:actor }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_WEARY"
+					value = te_cfl_w_weary
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_anti_war_movement = yes
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_MOVEMENT"
+					value = te_cfl_w_movement
 				}
 			}
 			if = {

@@ -5,8 +5,8 @@
 
 # ---- The armistice ----
 te_cfl_min_months = 6
-# Of the infamy a conquest would cost.
-te_cfl_infamy_share = 0.5
+# Of the infamy a conquest would cost: all of it, or an armistice is a cheap war goal.
+te_cfl_infamy_share = 1
 # SCOPE: a country that took land (te_cfl_take_land counts te_cfl_bill).
 te_cfl_bill_due = {
 	value = 0
@@ -43,8 +43,10 @@ te_cfl_people_lost = {
 
 # What weighs on a country the AI plays when an armistice is on the table. The
 # action's accept_score shows each as a line.
-te_cfl_w_base = -60
-te_cfl_w_stalemate = 45
+te_cfl_w_base = -40
+te_cfl_w_stalemate = 20
+te_cfl_w_weary = 20
+te_cfl_w_movement = 10
 te_cfl_w_year = 10
 te_cfl_w_order = 25
 te_cfl_w_default = 15
@@ -62,6 +64,14 @@ te_cfl_ai_wish = {
 	if = {
 		limit = { te_cfl_war_stalled = { OTHER = scope:target_country } }
 		add = te_cfl_w_stalemate
+	}
+	if = {
+		limit = { te_cfl_war_weary = { OTHER = scope:target_country } }
+		add = te_cfl_w_weary
+	}
+	if = {
+		limit = { te_cfl_anti_war_movement = yes }
+		add = te_cfl_w_movement
 	}
 	if = {
 		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 12 } }
@@ -101,7 +111,7 @@ te_cfl_ai_wish = {
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
 # ---- reads the same from both sides.
 te_cfl_start_tension = 50
-te_cfl_t_base = 35
+te_cfl_t_base = 40
 te_cfl_t_relations = {
 	value = 0
 	if = {
@@ -109,9 +119,9 @@ te_cfl_t_relations = {
 		var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_other }
 		add = "relations(scope:te_cfl_v_other)"
 	}
-	divide = -5
-	min = -20
-	max = 20
+	divide = -4
+	min = -25
+	max = 25
 }
 te_cfl_t_rivals = {
 	value = 0
@@ -126,7 +136,7 @@ te_cfl_t_rivals = {
 				}
 			}
 		}
-		value = 10
+		value = 15
 	}
 }
 te_cfl_t_politics = {
@@ -161,15 +171,6 @@ te_cfl_t_forts = {
 		add = 10
 	}
 }
-te_cfl_talks_months = 24
-te_cfl_talks_points = -15
-te_cfl_t_talks = {
-	value = 0
-	if = {
-		limit = { te_cfl_talks_run = yes }
-		value = te_cfl_talks_points
-	}
-}
 te_cfl_t_peacekeepers = {
 	value = 0
 	if = {
@@ -199,7 +200,6 @@ te_cfl_target = {
 	add = te_cfl_t_politics
 	add = te_cfl_t_divided
 	add = te_cfl_t_forts
-	add = te_cfl_t_talks
 	add = te_cfl_t_peacekeepers
 	add = te_cfl_t_years
 	min = 0
@@ -226,18 +226,22 @@ te_cfl_tension_next = {
 	max = 100
 }
 
-# ---- What Tension does ----
-# Below it the truce renews itself.
-te_cfl_truce_until = 75
+# The truce an armistice brings, as long as any peace's (DEFAULT_TRUCE_MONTHS), and
+# each extension.
+te_cfl_truce_months = 60
+# At it or above, an incident can be made the start of a war, for no infamy.
+te_cfl_flash_tension = 60
+# Nobody breaks an armistice before this.
+te_cfl_break_wait = 24
 # A percent chance a month. SCOPE: a country with a line.
 te_cfl_incident_chance = {
 	value = te_cfl_tension_now
 	divide = 8
 }
 te_cfl_incident_gap = 240
-# So many months at this Tension or below, and the line is an ordinary border.
+# So many months in all at this Tension or below, and the line is an ordinary border.
 te_cfl_quiet_tension = 20
-te_cfl_quiet_months = 120
+te_cfl_quiet_months = 60
 te_cfl_quiet_now = {
 	value = 0
 	if = {
@@ -245,16 +249,12 @@ te_cfl_quiet_now = {
 		value = var:te_cfl_quiet
 	}
 }
-te_cfl_quiet_years = {
-	value = te_cfl_quiet_months
-	divide = 12
-}
-# Breaking a calm line costs up to 15 infamy, breaking a lapsed truce nothing.
+# 5 to 25: the calmer the line, the more.
 te_cfl_break_infamy = {
-	value = te_cfl_truce_until
+	value = 100
 	subtract = te_cfl_tension_now
 	divide = 5
-	min = 0
+	add = 5
 }
 
 # ---- The land and the settlement ----
@@ -290,22 +290,7 @@ te_cfl_settlement_pay = {
 	}
 }
 te_cfl_posture_days = 365
-te_cfl_asked_days = 730
-
-te_cfl_sol_across = {
-	value = 0
-	if = {
-		limit = { exists = var:te_cfl_other }
-		value = var:te_cfl_other.average_sol
-	}
-}
-te_cfl_gdp_across = {
-	value = 0
-	if = {
-		limit = { exists = var:te_cfl_other }
-		value = var:te_cfl_other.gdp
-	}
-}
+te_cfl_asked_days = 365
 
 # ---- The AI ----
 te_cfl_ai_army_needed = {
@@ -317,13 +302,3 @@ te_cfl_ai_army_needed = {
 	}
 }
 
-# What the other half's standard of living must reach for its neighbors to walk
-# over. SCOPE: a country with a line; reads the other side.
-te_cfl_other_sol_needed = {
-	value = 100
-	if = {
-		limit = { exists = var:te_cfl_other }
-		value = var:te_cfl_other.average_sol
-		add = 3
-	}
-}

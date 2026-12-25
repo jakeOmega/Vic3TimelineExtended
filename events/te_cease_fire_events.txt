@@ -180,10 +180,6 @@ te_cfl.3 = {
 		name = te_cfl.3.a
 		ai_chance = {
 			base = 1
-			modifier = {
-				trigger = { te_cfl_ai_would_break = yes }
-				add = 3
-			}
 		}
 		te_cfl_shift = { WAY = add N = 10 }
 		ig:ig_armed_forces ?= {
@@ -210,61 +206,20 @@ te_cfl.3 = {
 			}
 		}
 	}
-}
 
-# Over the Line by Night: people come over from the other half.
-te_cfl.4 = {
-	type = country_event
-	placement = ROOT
-
-	event_image = { video = "southamerica_war_civilians" }
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
-
-	title = te_cfl.4.t
-	desc = te_cfl.4.d
-	flavor = te_cfl.4.f
-
-	duration = 3
-
-	trigger = {
-		te_cfl_stands = yes
-	}
-
-	immediate = {
-		var:te_cfl_other ?= { save_scope_as = te_cfl_them }
-	}
-
+	# The incident is the pretext: no infamy, unlike the button.
 	option = {
-		name = te_cfl.4.a
+		name = te_cfl.3.c
+		trigger = { te_cfl_near_war = yes }
 		ai_chance = {
-			base = 2
-		}
-		te_cfl_shift = { WAY = add N = 10 }
-		add_loyalists = {
-			value = very_small_radicals
-		}
-		scope:te_cfl_them = {
-			add_radicals = { value = very_small_radicals }
-		}
-	}
-
-	option = {
-		name = te_cfl.4.b
-		default_option = yes
-		ai_chance = {
-			base = 2
+			base = 0
 			modifier = {
-				trigger = { te_cfl_tension_now >= 60 }
-				add = 2
+				trigger = { te_cfl_ai_would_break = yes }
+				add = 6
 			}
 		}
-		te_cfl_shift = { WAY = subtract N = 10 }
-		add_radicals = {
-			value = very_small_radicals
-		}
+		custom_tooltip = te_cfl_demand_tt
+		hidden_effect = { te_cfl_break = yes }
 	}
 }
 
@@ -298,16 +253,22 @@ te_cfl.5 = {
 		ai_chance = {
 			base = 2
 			modifier = {
-				trigger = { average_sol >= te_cfl_sol_across }
+				trigger = { average_sol >= scope:te_cfl_them.average_sol }
 				add = 2
 			}
 		}
 		te_cfl_shift = { WAY = subtract N = 20 }
-		if = {
-			limit = { average_sol >= te_cfl_sol_across }
-			add_loyalists = { value = very_small_radicals }
+		change_relations = {
+			country = scope:te_cfl_them
+			value = 10
 		}
-		else = {
+		add_loyalists = {
+			value = very_small_radicals
+		}
+		if = {
+			limit = {
+				scope:te_cfl_them = { average_sol > ROOT.average_sol }
+			}
 			custom_tooltip = te_cfl.5.a_tt
 			add_radicals = { value = small_radicals }
 		}
@@ -326,24 +287,24 @@ te_cfl.5 = {
 	}
 }
 
-# A Way Under the Line.
-te_cfl.6 = {
+# Five More Years: the other side offers to extend the truce.
+te_cfl.7 = {
 	type = country_event
 	placement = ROOT
 
-	event_image = { video = "middleeast_battlefield_trenches" }
+	event_image = { video = "africa_diplomats_negotiating" }
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
-	title = te_cfl.6.t
-	desc = te_cfl.6.d
-	flavor = te_cfl.6.f
+	title = te_cfl.7.t
+	desc = te_cfl.7.d
+	flavor = te_cfl.7.f
 
 	duration = 3
 
-	trigger = {
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: the button asks on a standing line; cancels if the line ends within the three days
 		te_cfl_stands = yes
 	}
 
@@ -352,114 +313,42 @@ te_cfl.6 = {
 	}
 
 	option = {
-		name = te_cfl.6.a
+		name = te_cfl.7.a
 		ai_chance = {
-			base = 2
+			base = 4
+			modifier = {
+				trigger = { te_cfl_holds_land = yes }
+				add = 4
+			}
+			# Waiting to take it back.
+			modifier = {
+				trigger = {
+					te_cfl_has_claim_across = yes
+					army_power_projection > te_cfl_ai_army_needed
+				}
+				factor = 0.2
+			}
+		}
+		custom_tooltip = te_cfl.7.a_tt
+		te_cfl_shift = { WAY = subtract N = 20 }
+		hidden_effect = { te_cfl_extend_truce = yes }
+	}
+
+	option = {
+		name = te_cfl.7.b
+		default_option = yes
+		ai_chance = {
+			base = 3
 		}
 		te_cfl_shift = { WAY = add N = 10 }
-		scope:te_cfl_them = { change_infamy = 2 }
-	}
-
-	option = {
-		name = te_cfl.6.b
-		default_option = yes
-		ai_chance = {
-			base = 1
-			modifier = {
-				trigger = { te_cfl_tension_now >= 60 }
-				add = 2
-			}
-		}
-		te_cfl_shift = { WAY = subtract N = 10 }
-		ig:ig_armed_forces ?= {
-			add_modifier = {
-				name = ig_approval_negative_modifier
-				months = 24
-				is_decaying = yes
-			}
-		}
-	}
-}
-
-# The Crowd at the Checkpoint: our people want to join the other half.
-te_cfl.8 = {
-	type = country_event
-	placement = ROOT
-
-	event_image = { video = "africa_public_protest" }
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	icon = "gfx/interface/icons/event_icons/event_protest.dds"
-
-	title = te_cfl.8.t
-	desc = te_cfl.8.d
-	flavor = te_cfl.8.f
-
-	duration = 3
-
-	trigger = {
-		te_cfl_stands = yes
-		te_cfl_divided = yes
-	}
-
-	immediate = {
-		var:te_cfl_other ?= { save_scope_as = te_cfl_them }
-	}
-
-	option = {
-		name = te_cfl.8.a
-		ai_chance = {
-			base = 1
-			modifier = {
-				trigger = { legitimacy < 20 }
-				add = 3
-			}
-			modifier = {
-				trigger = { country_has_opposed_ideology = { TARGET = scope:te_cfl_them } }
-				factor = 0.5
-			}
-		}
-		te_cfl_shift = { WAY = subtract N = 20 }
-		custom_tooltip = te_cfl_reunite_button_tt
 		hidden_effect = {
-			te_cfl_ask = yes
-			var:te_cfl_other ?= {
-				trigger_event = { id = te_cfl.12 days = 3 popup = yes }
-			}
-		}
-	}
-
-	option = {
-		name = te_cfl.8.b
-		default_option = yes
-		ai_chance = {
-			base = 2
-		}
-		te_cfl_shift = { WAY = subtract N = 10 }
-		add_radicals = {
-			value = medium_radicals
-		}
-	}
-
-	option = {
-		name = te_cfl.8.c
-		ai_chance = {
-			base = 1
-			modifier = {
-				trigger = { country_is_authoritarian = yes }
-				add = 2
-			}
-		}
-		te_cfl_shift = { WAY = add N = 20 }
-		change_infamy = 5
-		add_radicals = {
-			value = small_radicals
+			save_scope_as = te_cfl_us
+			scope:te_cfl_them = { post_notification = te_cfl_refused_notice }
 		}
 	}
 }
 
-# A Border Like Any Other: the other side offers to recognize the line. scope:te_cfl_asker.
+# A Border Like Any Other: the other side offers to recognize the line.
 te_cfl.10 = {
 	type = country_event
 	placement = ROOT
@@ -534,7 +423,8 @@ te_cfl.10 = {
 	}
 }
 
-# One Country Again: the other half asks to reunite. scope:te_cfl_asker.
+# One Country Again: the free half of a divided people asks the protector of the other
+# half (ROOT) to give it up. scope:te_cfl_them asked; scope:te_cfl_half is the subject.
 te_cfl.12 = {
 	type = country_event
 	placement = ROOT
@@ -551,64 +441,60 @@ te_cfl.12 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: [2 calls] the button and te_cfl.8 ask on a standing line of two free halves; cancels if one of them changes that within the three days
-		te_cfl_stands = yes
-		te_cfl_divided = yes
-		te_cfl_own_master = yes
-		var:te_cfl_other ?= { te_cfl_own_master = yes }
-	}
-
-	immediate = {
-		var:te_cfl_other ?= { save_scope_as = te_cfl_them }
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: the button asks the protector of a half on a standing line; cancels if any of the three changes within the three days
+		exists = scope:te_cfl_them
+		exists = scope:te_cfl_half
+		scope:te_cfl_them = {
+			te_cfl_stands = yes
+			te_cfl_half_has_protector = yes
+			var:te_cfl_other ?= scope:te_cfl_half
+			NOT = { has_war_with = ROOT }
+		}
+		scope:te_cfl_half = { is_subject_of = ROOT }
 	}
 
 	option = {
 		name = te_cfl.12.a
 		ai_chance = {
 			base = 0
-			# We would be the ones to take them in.
-			modifier = {
-				trigger = { gdp >= te_cfl_gdp_across }
-				add = 8
-			}
 			modifier = {
 				trigger = { "relations(scope:te_cfl_them)" >= relations_threshold:amicable }
+				add = 4
+			}
+			modifier = {
+				trigger = { scope:te_cfl_half = { liberty_desire >= 50 } }
+				add = 3
+			}
+			modifier = {
+				trigger = { in_default = yes }
 				add = 2
 			}
 			modifier = {
-				trigger = { legitimacy < 35 }
-				add = 2
-			}
-			modifier = {
-				trigger = { average_sol < te_cfl_sol_across }
-				add = 1
-			}
-			modifier = {
-				trigger = { te_cfl_tension_now >= 50 }
-				factor = 0
+				trigger = { country_has_opposed_ideology = { TARGET = scope:te_cfl_them } }
+				factor = 0.3
 			}
 		}
-		if = {
-			limit = { gdp >= te_cfl_gdp_across }
-			custom_tooltip = te_cfl.12.a_us_tt
+		custom_tooltip = te_cfl.12.a_tt
+		change_relations = {
+			country = scope:te_cfl_them
+			value = 30
 		}
-		else = {
-			custom_tooltip = te_cfl.12.a_them_tt
+		hidden_effect = {
+			scope:te_cfl_them = { set_owes_obligation_to = { country = ROOT setting = yes } }
+			te_cfl_give_up_half = yes
 		}
-		hidden_effect = { te_cfl_reunite = yes }
 	}
 
 	option = {
 		name = te_cfl.12.b
 		default_option = yes
 		ai_chance = {
-			base = 4
+			base = 6
 		}
 		change_relations = {
 			country = scope:te_cfl_them
 			value = -10
 		}
-		te_cfl_shift = { WAY = add N = 10 }
 		hidden_effect = {
 			save_scope_as = te_cfl_us
 			scope:te_cfl_them = { post_notification = te_cfl_refused_notice }

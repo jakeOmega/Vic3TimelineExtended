@@ -1,45 +1,5 @@
 ﻿# Cease-fire lines (docs/systems/mod_systems/cease_fire_lines.md). The AI presses these too.
 
-te_cfl_talks_button = {
-	name = "TE_CFL_TALKS_BUTTON"
-	desc = "TE_CFL_TALKS_BUTTON_DESC"
-
-	visible = { always = yes }
-
-	ai_chance = {
-		value = 0
-		if = {
-			limit = {
-				te_cfl_tension_now >= 45
-				te_cfl_ai_would_break = no
-				influence >= 50
-			}
-			add = 30
-		}
-	}
-
-	possible = {
-		custom_tooltip = {
-			text = te_cfl_talks_running_tt
-			te_cfl_talks_run = no
-		}
-	}
-
-	effect = {
-		custom_tooltip = te_cfl_talks_button_tt
-		add_modifier = {
-			name = te_cfl_talks_modifier
-			months = te_cfl_talks_months
-		}
-		hidden_effect = {
-			set_variable = { name = te_cfl_talks value = te_cfl_talks_months }
-			var:te_cfl_other ?= {
-				set_variable = { name = te_cfl_talks value = te_cfl_talks_months }
-			}
-		}
-	}
-}
-
 te_cfl_fortify_button = {
 	name = "TE_CFL_FORTIFY_BUTTON"
 	desc = "TE_CFL_FORTIFY_BUTTON_DESC"
@@ -155,21 +115,18 @@ te_cfl_recognize_button = {
 	}
 }
 
-te_cfl_reunite_button = {
-	name = "TE_CFL_REUNITE_BUTTON"
-	desc = "TE_CFL_REUNITE_BUTTON_DESC"
+te_cfl_extend_button = {
+	name = "TE_CFL_EXTEND_BUTTON"
+	desc = "TE_CFL_EXTEND_BUTTON_DESC"
 
-	visible = {
-		te_cfl_divided = yes
-	}
+	visible = { always = yes }
 
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
-				te_cfl_tension_now < 40
-				var:te_cfl_months >= 60
-				gdp > te_cfl_gdp_across
+				te_cfl_ai_would_break = no
+				NOT = { has_truce_with = var:te_cfl_other }
 			}
 			add = 30
 		}
@@ -177,10 +134,43 @@ te_cfl_reunite_button = {
 
 	possible = {
 		custom_tooltip = {
-			text = te_cfl_reunite_masters_tt
-			te_cfl_own_master = yes
-			var:te_cfl_other ?= { te_cfl_own_master = yes }
+			text = te_cfl_asked_tt
+			NOT = { has_variable = te_cfl_asked }
 		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_extend_button_tt
+		hidden_effect = {
+			te_cfl_ask = yes
+			var:te_cfl_other ?= {
+				trigger_event = { id = te_cfl.7 days = 3 popup = yes }
+			}
+		}
+	}
+}
+
+# Shown to the free half of a divided people while the other half has a protector.
+te_cfl_ask_back_button = {
+	name = "TE_CFL_ASK_BACK_BUTTON"
+	desc = "TE_CFL_ASK_BACK_BUTTON_DESC"
+
+	visible = {
+		te_cfl_half_has_protector = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_cfl_months >= 60
+				te_cfl_tension_now < 60
+			}
+			add = 20
+		}
+	}
+
+	possible = {
 		custom_tooltip = {
 			text = te_cfl_asked_tt
 			NOT = { has_variable = te_cfl_asked }
@@ -188,11 +178,15 @@ te_cfl_reunite_button = {
 	}
 
 	effect = {
-		custom_tooltip = te_cfl_reunite_button_tt
+		custom_tooltip = te_cfl_ask_back_button_tt
 		hidden_effect = {
 			te_cfl_ask = yes
+			save_scope_as = te_cfl_them
 			var:te_cfl_other ?= {
-				trigger_event = { id = te_cfl.12 days = 3 popup = yes }
+				save_scope_as = te_cfl_half
+				overlord ?= {
+					trigger_event = { id = te_cfl.12 days = 3 popup = yes }
+				}
 			}
 		}
 	}
@@ -202,25 +196,24 @@ te_cfl_break_button = {
 	name = "TE_CFL_BREAK_BUTTON"
 	desc = "TE_CFL_BREAK_BUTTON_DESC"
 
-	visible = { always = yes }
+	# Without a truce, a play opens the ordinary way.
+	visible = {
+		has_truce_with = var:te_cfl_other
+	}
 
+	# The AI breaks a truce over an incident (te_cfl.3), not out of a calm sky.
 	ai_chance = {
 		value = 0
-		if = {
-			limit = { te_cfl_ai_would_break = yes }
-			add = 20
-		}
 	}
 
 	possible = {
 		custom_tooltip = {
-			text = te_cfl_break_claim_tt
-			te_cfl_has_claim_across = yes
+			text = te_cfl_break_wait_tt
+			var:te_cfl_months >= te_cfl_break_wait
 		}
 		custom_tooltip = {
-			text = te_cfl_break_busy_tt
-			is_diplomatic_play_committed_participant = no
-			var:te_cfl_other ?= { is_diplomatic_play_committed_participant = no }
+			text = te_cfl_break_claim_tt
+			te_cfl_can_demand = yes
 		}
 	}
 

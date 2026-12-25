@@ -27,11 +27,14 @@ je_te_cease_fire_line = {
 		}
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_cease_fire_line_truce_open
-				trigger = { te_cfl_tension_now >= te_cfl_truce_until }
+				desc = je_te_cease_fire_line_truce_holds
+				trigger = {
+					has_variable = te_cfl_other
+					has_truce_with = var:te_cfl_other
+				}
 			}
 			triggered_desc = {
-				desc = je_te_cease_fire_line_truce_holds
+				desc = je_te_cease_fire_line_truce_open
 				trigger = { always = yes }
 			}
 		}
@@ -45,11 +48,11 @@ je_te_cease_fire_line = {
 
 	scripted_progress_bar = te_cfl_tension_bar
 
-	scripted_button = te_cfl_talks_button
+	scripted_button = te_cfl_extend_button
 	scripted_button = te_cfl_fortify_button
 	scripted_button = te_cfl_stand_down_button
 	scripted_button = te_cfl_recognize_button
-	scripted_button = te_cfl_reunite_button
+	scripted_button = te_cfl_ask_back_button
 	scripted_button = te_cfl_break_button
 
 	outcome = {

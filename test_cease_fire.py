@@ -63,13 +63,14 @@ class SwitchTests(unittest.TestCase):
         self.assertRegex(pulse, r"limit = \{ has_variable = te_cfl_other \}\s*te_cfl_month = yes")
 
     def test_no_visible_event_fires_without_a_line(self):
-        for n in (1, 2, 3, 4, 5, 6, 8, 10, 12):
+        for n in (1, 2, 3, 5, 7, 10, 12):
             with self.subTest(event=n):
                 self.assertIn("te_cfl_stands = yes", _block(EVENTS, f"te_cfl.{n}"))
 
 
 class RecordTests(unittest.TestCase):
-    TIMED_WHILE_SIGNING = {"te_cfl_in", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede", "te_cfl_held"}
+    TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
+                           "te_cfl_held"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -84,7 +85,7 @@ class RecordTests(unittest.TestCase):
         self.assertIn("te_cfl_mirror_tension = yes", _block(EFFECTS, "te_cfl_shift"))
         step = _block(EFFECTS, "te_cfl_step")
         other = step[step.index("scope:te_cfl_y = {"):]
-        for name in ("te_cfl_tension", "te_cfl_months", "te_cfl_talks", "te_cfl_quiet"):
+        for name in ("te_cfl_tension", "te_cfl_months", "te_cfl_quiet"):
             self.assertIn(f"name = {name} value = scope:te_cfl_x.var:{name}", other)
 
     def test_a_civil_wars_winner_is_repaired_before_the_uprisings(self):
@@ -95,12 +96,34 @@ class RecordTests(unittest.TestCase):
 class ArmisticeTests(unittest.TestCase):
     def test_the_land_is_marked_before_the_war_ends(self):
         stop = _block(EFFECTS, "te_cfl_stop_war")
-        self.assertLess(stop.index("te_cfl_mark_land = yes"), stop.index("end_play = yes"))
+        self.assertLess(stop.rindex("te_cfl_mark_land = {"), stop.index("end_play = yes"))
         self.assertLess(stop.index("end_play = yes"), stop.index("te_cfl.91"))
 
     def test_a_capital_never_changes_hands(self):
         self.assertIn("is_capital = no", _block(EFFECTS, "te_cfl_mark_land"))
         self.assertIn("is_capital = no", _block(TRIGGERS, "te_cfl_holds_land_of"))
+
+    def test_only_the_two_signers_trade_land(self):
+        """An ally was never asked, so nothing of its own may change hands."""
+        signing = EFFECTS[:EFFECTS.index("te_cfl_draw_line = {")]
+        self.assertNotIn("every_country", signing)
+        self.assertNotIn("every_scope_play_involved", signing)
+        self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b \}")
+        self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a \}")
+
+    def test_a_un_order_gives_the_land_back(self):
+        self.assertIn("te_cfl_ordered_out_of", _block(EFFECTS, "te_cfl_mark_land"))
+        self.assertIn("un_cf_victim", _block(TRIGGERS, "te_cfl_ordered_out_of"))
+
+    def test_no_rising_is_an_interstate_war(self):
+        self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))
+        rising = _block(TRIGGERS, "te_cfl_is_rising")
+        for play in ("dp_revolution", "dp_secession", "dp_independence", "dp_te_independence_war",
+                     "dp_te_colonial_uprising"):
+            self.assertRegex(rising, rf"\b{play}\b")
+
+    def test_an_armistice_is_no_cheaper_than_a_conquest(self):
+        self.assertEqual(_value("te_cfl_infamy_share"), 1)
 
     def test_the_offer_and_the_answer_weigh_the_same_things(self):
         score = ACTION[ACTION.index("accept_score = {"):]
@@ -132,11 +155,10 @@ class TextTests(unittest.TestCase):
         fort = LOC["te_cfl_fortify_button_tt"]
         self.assertIn(f"+{self._mod('te_cfl_fortified_modifier', 'battle_defense_owned_province_mult'):.0%}", fort)
         self.assertIn(f"#R {self._mod('te_cfl_fortified_modifier', 'country_authority_cost_add'):.0f}#!", fort)
-        self.assertIn(f"#G {-_value('te_cfl_talks_points'):.0f}#! points", LOC["te_cfl_talks_button_tt"])
         keep = LOC["te_cfl.2.a_tt"]
         self.assertIn(f"{-self._mod('te_cfl_held_land_modifier', 'state_tax_collection_mult'):.0%}#! less tax", keep)
         self.assertIn(f"{self._mod('te_cfl_held_land_modifier', 'state_turmoil_effects_mult'):.0%}#! worse", keep)
-        self.assertEqual(_value("te_cfl_asked_days"), 730)
+        self.assertEqual(_value("te_cfl_asked_days"), 365)
         self.assertEqual(_value("te_cfl_posture_days"), 365)
         self.assertRegex(_block(EFFECTS, "te_cfl_recognize"), r"create_bidirectional_truce = \{[^}]*months = 120")
         self.assertRegex(_block(EFFECTS, "te_cfl_break"), r"change_relations = \{[^}]*value = -30")
