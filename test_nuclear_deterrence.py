@@ -324,6 +324,15 @@ class TestWarLawGate(unittest.TestCase):
         self.assertIn("nd_war_law_permits_strategic_strike = yes",
                       option_body(text, "nuclear_incident.50.c"))
 
+    def test_monopoly_window_ai_first_use_is_judged_like_the_others(self):
+        body = " ".join(option_body(strip_comments(read(INCIDENT_EVENTS)), "nuclear_incident.50.c").split())
+        self.assertIn("trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } } } factor = 0",
+                      body)
+        crisis = " ".join(option_body(strip_comments(read(CRISIS_EVENTS)), "nuclear_crisis.4.g").split())
+        rung = r"modifier = \{ trigger = \{ (?:nd_taboo_price_value [<>]=? \d+ ?)+\} factor = [\d.]+ \}"
+        self.assertEqual(re.findall(rung, body), re.findall(rung, crisis))
+        self.assertEqual(len(re.findall(rung, body)), 5)
+
     def test_the_government_launch_order_passes_every_deliberate_gate(self):
         """nuclear_incident.1.c is the government's own order (owner ruling
         2026-09-26): the same gates as nuke_diplo_action, shown greyed, except
