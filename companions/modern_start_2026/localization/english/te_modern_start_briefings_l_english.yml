@@ -116,7 +116,7 @@
  te_briefing.15.a:0 "They will all want work. We start today."
  te_briefing.100.t:0 "January 1, 2026"
  te_briefing.100.d:0 "The war in Ukraine is close to its fifth year, and Sudan's army and the Rapid Support Forces have been fighting since April 2023. The ceasefire in Gaza is in its third month. The United States and China are in a trade truce that runs until the autumn. Nine countries hold nuclear weapons. The last three years have been the warmest on record. On our own desk are the budget, the price of food and fuel, and the neighbors.\n\n#b In the game#!"
- te_briefing.100.d_laws:0 "\n#b Government:#! the ruler, the laws and the date of the next election are those of today."
+ te_briefing.100.d_laws:0 "\n#b Government:#! the ruler and the laws are those of this day."
  te_briefing.100.d_war:0 "\n#b War:#! we are at war as the year begins, and the army is in the field."
  te_briefing.100.d_eu:0 "\n#b European Union:#! we belong to it, as a member of the power bloc that Germany leads."
  te_briefing.100.d_america:0 "\n#b Alliances:#! the United States is bound by treaty to defend us, and we to defend it."
