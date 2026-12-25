@@ -12,6 +12,7 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
 | `steel_oxygen`, `steel_electric`, `steel_open_hearth`, million tonnes | 2025 | 56 countries | 1,830 of 1,849 |
 | `semiconductor_capacity`, thousand 200 mm wafers a month | 2025 | 14 | 33,690 of 33,700 |
 | `chip_exports`, `electronics_exports` (all of HS 85), billion dollars | 2024 | 39, 101 | electronics 3,230 of 3,150 without Hong Kong |
+| `oil_refining`, `oil_refining_capacity`, thousand barrels of crude a day | 2025 | 69, 68 | 82,200 of 83,100, and 101,600 of 103,800 |
 | `motor_vehicles`, thousand | 2025 | 41 | 94,300 of 96,400 |
 | `ships`, thousand gross tons of merchant ships | 2025 | 27 | 77,200 of 77,300 |
 | `aircraft_revenue`, `aircraft_exports`, billion dollars | mostly 2024, 2023 | 20, 31 | none |
@@ -47,6 +48,8 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
   group as electric.
 - **Chips:** SEMI publishes regions, as a forecast for 2025 made in June 2024. Inside Europe the split follows the turnover of
   makers of electronic components, which counts more than chips. Singapore, Malaysia and Israel are what is left over.
+- **Refining** is what plants took in. India, Algeria, Vietnam and Australia took in more than the capacity listed. New Zealand's
+  listed capacity is left out, since nothing is refined there. Eurostat's figures for 2024 agree within 20%.
 - **Aircraft revenue isn't one measure.** Europe's is the turnover of aircraft makers, America's all of aerospace and defense,
   and those of China, Russia and India are from 2017. Use it for the order of countries, not for shares.
 - **Software revenue** lacks Britain, Japan and South Korea, for which no figure was found. Their exports are in. Ireland's

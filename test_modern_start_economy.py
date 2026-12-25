@@ -75,7 +75,8 @@ class ResourcesTest(EconomyTest):
 class IndustryTest(EconomyTest):
     # What the world makes, from the same sources or their own totals (docs/industry_method.md), and how far off the rows may be
     WORLD = {"electricity": (31770, 0.02), "steel": (1849, 0.02), "semiconductor_capacity": (33700, 0.01),
-             "electronics_exports": (3154, 0.04), "motor_vehicles": (96384, 0.03), "ships": (77300, 0.01),
+             "electronics_exports": (3154, 0.04), "motor_vehicles": (96384, 0.03), "oil_refining": (83102, 0.02),
+             "oil_refining_capacity": (103756, 0.03), "ships": (77300, 0.01),
              "refrigerator_exports": (66, 0.03), "air_conditioner_exports": (70.3, 0.05), "tourist_arrivals": (1520, 0.16),
              "air_passengers": (4269, 0.01), "grain": (3133, 0.01), "meat": (374, 0.01), "fertilizer": (215.6, 0.01),
              "cotton": (26570, 0.05), "cement": (3800, 0.02)}
