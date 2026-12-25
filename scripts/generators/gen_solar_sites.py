@@ -1705,6 +1705,8 @@ def _transfer() -> list[str]:
         f"\t\tscope:sr_site_from_{k} ?= {{",
         "\t\t\tif = {",
         "\t\t\t\tlimit = { is_country_alive = yes }",
+        "\t\t\t\t# The sync recounts through the mirror, which an occupied world has none of.",
+        "\t\t\t\tset_variable = { name = sr_colony_count value = sr_sites_held_count }",
         f"\t\t\t\tsr_site_lost_$CAUSE$ = {{ INDEX = {i} }}",
         "\t\t\t}",
         "\t\t}",

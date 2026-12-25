@@ -53,6 +53,8 @@ te_pa_pv_ai_seat_fit = {
 	var:te_pa_posture ?= 1
 	var:te_pa_ig_gov ?= 1
 	NOT = { has_variable = te_pa_pv_seat }
+	# never beside a Political Activity Bar (te_pa_pv_can_seat_row)
+	NOT = { has_variable = te_pa_pv_pol }
 	te_pa_pv_ai_room = { W = 1 }
 	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
 }
@@ -79,6 +81,8 @@ te_pa_pv_ai_pat_fit = {
 	var:te_pa_ig_gov ?= 1
 	NOT = { has_variable = te_pa_org_banned }
 	NOT = { has_variable = te_pa_pv_pat }
+	# never beside its bar (te_pa_pv_can_pat_row)
+	NOT = { has_variable = te_pa_pv_pob }
 	te_pa_pv_ai_room = { W = 1 }
 	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
 }
