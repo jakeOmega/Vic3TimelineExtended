@@ -364,7 +364,8 @@ unconfirmed start keeps the exchange open as above rather than leaving the
 strike unanswered. Peacetime damage is independent of this engine transition.
 
 `nuclear_incident.50` remains a separate monthly 8% Monopoly Window check with
-its 12-month cooldown. Concealment exposure remains 3% monthly (`.60`).
+its 12-month cooldown. Its AI strike (`.50.c`) passes `nd_ai_nuclear_use_justified`
+and the taboo's rungs like every other since 2026-12-25; the taboo had missed it. Concealment exposure remains 3% monthly (`.60`).
 
 **Offline balance:** run `python3 scripts/analysis/nuclear_incident_rates.py`.
 It evaluates the actual script-value arithmetic and incident-family weights,
