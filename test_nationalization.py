@@ -120,7 +120,7 @@ class ClaimTest(unittest.TestCase):
 		for effect in ("te_nz_threaten", "te_nz_call_boycott"):
 			self.assertIn("te_nz_claim_stands = yes", body(effects, effect))
 		self.assertIn("te_nz_claim_stands = yes", body(code(TRIGGERS), "te_nz_can_threaten"))
-		self.assertEqual(events.count("te_nz_claim_stands = yes"), 3)
+		self.assertEqual(events.count("te_nz_claim_stands = yes"), 4)  # its picture of the boycott, three options
 		self.assertEqual(events.count("te_nz_claim_stands = no"), 1)
 
 	def test_a_boycott_never_turns_into_a_bonus(self):
