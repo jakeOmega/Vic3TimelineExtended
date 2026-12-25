@@ -7553,11 +7553,11 @@
 #
 # TE_NATIONALIZATION
 #
- te_nationalization.1.a:0 "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice."
+ te_nationalization.1.a:0 "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting] government notice."
  te_nationalization.1.a_tt:0 "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year."
- te_nationalization.1.b:0 "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice."
+ te_nationalization.1.b:0 "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting] government notice."
  te_nationalization.1.b_tt:0 "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year."
- te_nationalization.1.c:0 "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice."
+ te_nationalization.1.c:0 "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting] government notice."
  te_nationalization.1.c_tt:0 "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year."
  te_nationalization.1.d:0 "A few foreign countries hold most of the foreign property here. If we mean to take any of it, one of their governments must be told first. What it answers will show us what the property is worth to it."
  te_nationalization.1.e:0 "Leave them all as they are."
