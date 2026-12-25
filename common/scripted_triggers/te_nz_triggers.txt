@@ -17,8 +17,8 @@ te_nz_is_host = {
 }
 
 # Country scope: the entry stands. It opens once foreigners own te_nz_share_open of the economy and stays while they
-# own te_nz_share_keep, and while a claim, a debt, a notice or an agreement is left, for a country that has become a
-# subject too: neither a claim nor a debt goes with its independence. The monthly pulse adds the entry on this and the
+# own te_nz_share_keep, and while a claim, a debt, a notice, an agreement or lenders' distrust is left, for a country that
+# has become a subject too: neither a claim nor a debt goes with its independence. The monthly pulse adds the entry on this and the
 # entry's invalid outcome ends it on this, so the two never disagree.
 te_nz_stands = {
 	te_nz_on = yes
@@ -28,6 +28,8 @@ te_nz_stands = {
 		te_nz_owes = yes
 		has_variable = te_nz_who
 		has_variable = te_nz_deal
+		# The entry carries the distrust: taking the last foreign property must not wipe it out.
+		has_variable = te_nz_distrust
 		AND = {
 			te_nz_is_host = yes
 			te_nz_v_share >= te_nz_share_open
@@ -52,8 +54,9 @@ te_nz_owes = {
 
 # Country scope: OWNER's property here is what we are quarreling over: notice given, a takeover under way or a claim
 # open. The mod's other answers to a nationalization stand back for it (decolonization_events.19, Private Actors'
-# petition and pledge). False while the rule is off, since nothing sets the variables.
+# petition and pledge). False while the rule is off: te_nz_last can outlast the entry.
 te_nz_quarrel_with = {
+	te_nz_on = yes
 	OR = {
 		var:te_nz_who ?= $OWNER$
 		var:te_nz_claimant ?= $OWNER$
@@ -118,7 +121,7 @@ te_nz_has_any_owner = {
 	}
 }
 # Country scope, an owner: it speaks for itself, and the rights its investors hold in HOST are HOST's to end. A power
-# bloc whose principle lets its members invest in lower ones gives them rights no treaty of HOST's can take back.
+# bloc whose principle lets its members invest in those of lower rank gives them rights no treaty of HOST's can take back.
 te_nz_owner_reachable = {
 	is_country_alive = yes
 	is_subject = no
@@ -128,6 +131,7 @@ te_nz_owner_reachable = {
 		AND = {
 			is_in_same_power_bloc = $HOST$
 			power_bloc ?= { modifier:power_bloc_allow_foreign_investment_lower_rank_bool = yes }
+			country_rank > $HOST$.country_rank
 		}
 	}
 }
@@ -165,18 +169,30 @@ te_nz_rights_stand = {
 	}
 }
 
+# Play scope, in on_diplomatic_play_started (scope:initiator, scope:target): the play a decree opens and wins in one effect
+# (te_nz_run_play), which attacks nobody. te_nz_got stands from just before it opens until .91, three days on.
+te_nz_is_decree_play = {
+	is_diplomatic_play_type = dp_force_nationalization
+	scope:initiator ?= {
+		has_variable = te_nz_got
+		var:te_nz_who ?= scope:target
+	}
+}
+
 # Country scope: the takeover ordered is the sale the owner agreed to.
 te_nz_agreed = {
 	var:te_nz_reply ?= 1
 	var:te_nz_terms ?= 1
 }
 
-# Country scope, a player's with nothing under way: te_nz_watch looks for property taken by vanilla's button.
+# Country scope, a player's: te_nz_watch looks for property taken by vanilla's button. During a notice or a signed decree
+# too, or a notice withdrawn afterward would hide it; not once the decree's own play has run.
 te_nz_watched = {
 	is_ai = no
+	te_nz_is_host = yes
 	has_journal_entry = je_te_foreign_property
 	te_nz_disputed = no
-	NOT = { has_variable = te_nz_who }
+	NOT = { has_variable = te_nz_got }
 }
 
 # Country scope, a claimant in te_nationalization.10 (ROOT; scope:te_nz_host the country it claims from): its claim has not

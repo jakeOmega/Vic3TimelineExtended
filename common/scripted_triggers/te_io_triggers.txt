@@ -9,10 +9,18 @@ te_io_on = {
 	has_game_rule = te_organizations_enabled
 }
 
-# The country has a foreign policy of its own, so it may join: the UN's own test,
-# less a civil war's uprising. Scope: country.
+# The country has a foreign policy of its own, so it may join, unless it is a civil
+# war's uprising. The UN's test (un_membership_eligible, held to it by the test)
+# without its bar on a government most members don't recognize: that keeps East
+# Germany out of the UN, not out of its own camp's pact. Scope: country.
 te_io_can_act = {
-	un_membership_eligible = yes
+	NOT = { is_country_type = decentralized }
+	OR = {
+		is_subject = no
+		is_subject_type = subject_type_dominion
+		is_subject_type = subject_type_protectorate
+		is_subject_type = subject_type_tributary
+	}
 	is_revolutionary = no
 	is_secessionist = no
 }
@@ -151,6 +159,22 @@ te_io_threat = {
 	}
 }
 
+# The same for a member weighing its own seat (scope:te_io_c): a rival of its own
+# alone is shared with nobody.
+te_io_threat_to_others = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			NOT = { this = scope:te_io_c }
+			OR = {
+				has_diplomatic_pact = { who = scope:te_io_tc type = rivalry }
+				has_war_with = scope:te_io_tc
+			}
+		}
+	}
+}
+
 # ---- what the rest of the mod asks -------------------------------------------
 # A country's te_io_o_def, te_io_o_trd and te_io_o_con point to the organization of
 # each purpose whose bonus it has (te_io_refresh). With the rule off nobody has
@@ -209,10 +233,36 @@ te_io_union_whole = {
 }
 
 # ---- a member is attacked ---------------------------------------------------
-# A play that unifies a region, or settles who leads it, attacks nobody. Held to
-# common/diplomatic_plays/te_unification_plays.txt by the test. Scope: play.
+# A play that is no attack on its target, so nobody is put out or called for it:
+# one that unifies a region, one that enforces a UN mandate, and the one a
+# nationalization decree opens and wins at once. Scope: play.
+te_io_play_no_attack = {
+	OR = {
+		te_io_play_unifies = yes
+		is_diplomatic_play_type = dp_te_un_mandate_restore_state
+		te_nz_is_decree_play = yes
+	}
+}
+# A play that unifies a region, or settles who leads it. Held by the test to the
+# plays with a unification war goal, vanilla's and ours, and Russia's civil war.
+# Arabia's and Ethiopia's are not here: they annex one country, for infamy, and
+# that is an attack. Scope: play.
 te_io_play_unifies = {
 	OR = {
+		is_diplomatic_play_type = dp_unify_germany
+		is_diplomatic_play_type = dp_unify_italy
+		is_diplomatic_play_type = dp_unify_scandinavia
+		is_diplomatic_play_type = dp_unify_yugoslavia
+		is_diplomatic_play_type = dp_unify_andes
+		is_diplomatic_play_type = dp_unify_russia
+		is_diplomatic_play_type = dp_leadership_germany
+		is_diplomatic_play_type = dp_leadership_italy
+		is_diplomatic_play_type = dp_leadership_scandinavia
+		is_diplomatic_play_type = dp_leadership_yugoslavia
+		is_diplomatic_play_type = dp_leadership_andes
+		is_diplomatic_play_type = dp_unify_china
+		is_diplomatic_play_type = dp_unify_india
+		is_diplomatic_play_type = dp_unify_indonesia
 		is_diplomatic_play_type = dp_unify_african_union
 		is_diplomatic_play_type = dp_leadership_african_union
 		is_diplomatic_play_type = dp_leadership_bharat
@@ -268,6 +318,9 @@ te_io_callable = {
 	NOT = { this = scope:te_io_target }
 	# Committed, that is: a neighbor still undecided in the play is one to ask.
 	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
+	# Nor one fighting either of them already, as te_io_call_stands has it for a player.
+	NOT = { has_war_with = scope:te_io_target }
+	NOT = { has_war_with = scope:te_io_att }
 	NOT = { has_truce_with = scope:te_io_att }
 	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_att } }
 	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_att } }
@@ -368,6 +421,12 @@ te_io_btn_idle = {
 	}
 }
 te_io_btn_influence = {
+	# A seat's influence shows a day or two after it is taken: until then the figure
+	# would pay for a second.
+	custom_tooltip = {
+		text = te_io_need_settled
+		NOT = { has_variable = te_io_jn }
+	}
 	custom_tooltip = {
 		text = te_io_need_influence
 		influence >= te_io_price
