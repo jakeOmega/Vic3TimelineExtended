@@ -213,7 +213,7 @@ te_ops_purge_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_ops_purge_tt
-			set_variable = { name = te_ops_plot_open days = 100 }
+			te_ops_plot_opens = yes
 		}
 		trigger_event = { id = te_one_party.4 popup = yes }
 	}

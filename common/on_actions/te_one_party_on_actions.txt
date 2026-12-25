@@ -3,6 +3,22 @@
 #  The monthly work is je_te_one_party's own pulse.
 # ======================================================================
 
+on_monthly_pulse_country = {
+	on_actions = { te_ops_net_on_action }
+}
+
+te_ops_net_on_action = {
+	trigger = { te_ops_on = yes }
+	effect = {
+		te_entry_net = {
+			JE = je_te_one_party
+			NET = te_ops_net
+			DUE = te_ops_entry_due
+			CHECK = te_ops_entry_return
+		}
+	}
+}
+
 # ROOT = the country. Where elections pick the ruler (te_ops_votes), the engine then
 # seats the leader of the interest group with the most clout
 # (transfer_of_power_presidential_elective_desc). Two days later

@@ -2,7 +2,7 @@
 #  ONE-PARTY LEADERSHIP: events (docs/systems/mod_systems/one_party_leadership.md)
 #    .1 a plot           .2 it failed         .3 it succeeded
 #    .4 a purge          .5 the congress      .6 voted out
-#    .7 a leader's death .10 a rival
+#    .7 a leader's death .10 a rival            .12 a rival's coup
 #    .8, .9, .11 hidden: the congress's vote, the day after a death, self-checks
 # ======================================================================
 
@@ -39,6 +39,7 @@ te_one_party.1 = {
 	}
 
 	immediate = {
+		te_ops_plot_opens = yes
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 	}
 
@@ -67,9 +68,13 @@ te_one_party.1 = {
 				chance = te_ops_odds_army
 				set_variable = te_ops_won
 			}
+			if = {
+				limit = { has_variable = te_ops_won }
+				remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
+				add_modifier = { name = te_ops_army_called months = 24 }
+			}
 			te_ops_plot_ends = yes
 		}
-		add_modifier = { name = te_ops_army_called months = 24 }
 		ai_chance = {
 			base = 0
 			modifier = { add = te_ops_odds_army }
@@ -114,6 +119,7 @@ te_one_party.2 = {
 	cancellation_trigger = { te_ops_rival_here = no }
 
 	immediate = {
+		te_ops_plot_opens = yes
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 	}
 
@@ -134,6 +140,7 @@ te_one_party.2 = {
 		trigger = { te_ops_may_execute = yes }
 		te_ops_punish_group = yes
 		add_radicals = { value = 0.02 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_show_trial }
 		add_modifier = { name = te_ops_show_trial months = 36 }
 		scope:te_ops_rival_now = { kill_character = yes } # REVIEWED 2026-12-25: this event's immediate saves the rival, and its trigger tests that they live
 		custom_tooltip = {
@@ -192,6 +199,7 @@ te_one_party.3 = {
 	cancellation_trigger = { te_ops_rival_here = no }
 
 	immediate = {
+		te_ops_plot_opens = yes
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 		ruler = { save_scope_as = te_ops_fallen }
 	}
@@ -261,6 +269,7 @@ te_one_party.4 = {
 	}
 
 	immediate = {
+		te_ops_plot_opens = yes
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 	}
 
@@ -322,8 +331,12 @@ te_one_party.4 = {
 	}
 
 	option = { # Not now
-		name = te_one_party.4.c # REVIEWED 2026-12-25 (no_effect_option): calling the purge off is the choice; the button stays
+		name = te_one_party.4.c
 		te_ops_plot_done = yes
+		custom_tooltip = {
+			text = te_ops_purge_off_tt
+			set_variable = { name = te_ops_purge_lock days = 730 }
+		}
 		ai_chance = { base = 0 }
 	}
 }
@@ -343,7 +356,7 @@ te_one_party.5 = {
 
 	duration = 3
 
-	trigger = {
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): nothing waits for this congress, so one overtaken by a change of law may be dropped
 		te_ops_runs = yes
 		exists = ruler
 	}
@@ -357,6 +370,7 @@ te_one_party.5 = {
 
 	option = { # Packed
 		name = te_one_party.5.a
+		te_ops_forget_congress = yes
 		add_modifier = { name = te_ops_packed_congress months = 48 }
 		custom_tooltip = te_ops_packed_tt
 		ai_chance = {
@@ -382,6 +396,7 @@ te_one_party.5 = {
 	option = { # Open debate
 		name = te_one_party.5.c
 		default_option = yes
+		te_ops_forget_congress = yes
 		add_modifier = { name = te_ops_open_congress months = 48 }
 		custom_tooltip = te_ops_open_tt
 		ai_chance = {
@@ -489,6 +504,13 @@ te_one_party.7 = {
 		exists = ruler
 	}
 
+	cancellation_trigger = {
+		OR = {
+			te_ops_runs = no
+			NOT = { has_variable = te_ops_awaiting }
+		}
+	}
+
 	immediate = {
 		ruler = { save_scope_as = te_ops_new }
 		if = {
@@ -526,11 +548,11 @@ te_one_party.7 = {
 		name = te_one_party.7.c
 		trigger = { NOT = { var:te_ops_style ?= 1 } }
 		ruler ?= { save_scope_as = te_ops_new }
+		te_ops_succeed = yes # by the style that ends here
 		custom_tooltip = {
 			text = te_ops_shared_succession_tt
 			set_variable = { name = te_ops_style value = 1 }
 			set_variable = { name = te_ops_style_lock days = 1825 }
-			te_ops_new_leader = { START = 55 }
 			te_ops_show_bars = yes
 		}
 		show_as_tooltip = {
@@ -650,6 +672,51 @@ te_one_party.10 = {
 		name = te_one_party.10.b
 		custom_tooltip = te_ops_give_office_tt
 		te_ops_placate_rival = yes
+		ai_chance = { base = 1 }
+	}
+}
+
+# te_ops_rival_strikes: the rival has troops and has started the base game's coup, whose own first event this stands for.
+te_one_party.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.12.t
+	desc = te_one_party.12.d
+	flavor = te_one_party.12.f
+
+	gui_window = event_window_2char
+	left_icon = ruler
+	right_icon = scope:te_ops_rival_now
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_here = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = { te_ops_rival_here = no }
+
+	immediate = {
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # Resist, as ip4_coup.1 has it
+		name = te_one_party.12.a
+		default_option = yes
+		add_modifier = { name = coup_resisted days = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = { # Go quietly
+		name = te_one_party.12.b
+		scope:te_ops_rival_now = {
+			add_modifier = { name = coup_supported days = short_modifier_time }
+		}
 		ai_chance = { base = 1 }
 	}
 }

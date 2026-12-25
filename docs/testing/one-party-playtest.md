@@ -10,6 +10,7 @@ An observed game of about ten years with several Single-Party States covers the 
 |---|---|---|---|---|
 | `TE_SELF_CHECK … one_party_congress` | a week after the first election at which the game replaced a leader who had enough backing, and the party put them back | the leader rules again | `set_character_as_ruler` two days after a campaign doesn't last, or the leader died that week | put the leader back a day later, or make the strongest group's leader the party's candidate before the campaign ends |
 | `TE_SELF_CHECK … one_party_takeover` | a week after the first rival took over | the rival rules | the switch of ruler doesn't last, or the rival died that week | seat the rival from a hidden event a day after the option |
+| `TE_SELF_CHECK … te_ops_entry_return` | a month after the net gave a country the entry again | the entry runs | it doesn't open though it is due | none needed: the net tries again and then rests for a year |
 
 No congress line after two elections means that the strongest group's leader was the ruler each time, which is common.
 

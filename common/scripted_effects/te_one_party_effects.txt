@@ -121,6 +121,15 @@ te_ops_month = {
 		# Someone else rules, by a road that is not ours: a resignation, a coup, a revolution, another event.
 		else = {
 			ruler = { save_scope_as = te_ops_new }
+			# Their own group's leader now rules: whoever carried its hopes has what they wanted.
+			if = {
+				limit = {
+					var:te_ops_rival ?= {
+						interest_group ?= scope:te_ops_new.interest_group
+					}
+				}
+				te_ops_clear_rival = yes
+			}
 			te_ops_new_leader = { START = 45 }
 		}
 	}
@@ -170,18 +179,37 @@ te_ops_rival_strikes = {
 			limit = { var:coup_reason_var ?= 0 }
 			set_variable = { name = coup_reason_var value = 4 }
 		}
+		trigger_event = { id = te_one_party.12 popup = yes }
 	}
 	else = {
-		set_variable = { name = te_ops_plot_open days = 100 }
+		te_ops_plot_opens = yes
 		trigger_event = { id = te_one_party.1 popup = yes }
 	}
+}
+
+# Country scope. Every event of a plot or a purge opens it again. The base game's
+# own variable closes its interactions with the plotter (retire, exile, arrange an
+# accident) and holds back ip4_coup.1, as in its own coup events.
+te_ops_plot_opens = {
+	set_variable = { name = te_ops_plot_open days = 100 }
+	set_variable = { name = coup_event_active days = 100 }
 }
 
 te_ops_plot_done = {
 	if = {
 		limit = { has_variable = te_ops_plot_open }
 		remove_variable = te_ops_plot_open
+		if = {
+			limit = { has_variable = coup_event_active }
+			remove_variable = coup_event_active
+		}
 	}
+}
+
+# Country scope. One congress is remembered at a time.
+te_ops_forget_congress = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_packed_congress }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_open_congress }
 }
 
 # Country scope. Every commander gets the modifier once; new ones the next month.

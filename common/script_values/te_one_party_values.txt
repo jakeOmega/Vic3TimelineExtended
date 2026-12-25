@@ -69,15 +69,17 @@ te_ops_t_age = {
 	value = 0
 	if = {
 		limit = { ruler ?= { age > 70 } }
-		add = ruler.age
-		subtract = 70
-		multiply = -1.5
+		add = {
+			value = ruler.age
+			subtract = 70
+			multiply = -1.5
+			min = -20
+		}
 		if = {
 			limit = { var:te_ops_style ?= 2 }
 			multiply = 2
 		}
 	}
-	min = -40
 }
 
 # The average loyalty of our commanders, the same figure the base game's coups
@@ -373,10 +375,10 @@ te_ops_policing_now = {
 	}
 }
 
-# A week of the generals' rewards: 0.2% of GDP a year.
+# A week of the generals' rewards: 0.4% of GDP a year.
 te_ops_rewards_cost = {
 	value = gdp
-	multiply = 0.002
+	multiply = 0.004
 	divide = 52
 }
 
