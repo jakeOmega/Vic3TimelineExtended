@@ -1867,42 +1867,118 @@ global_tech_spread_script_value = {
 	add = te_frontier_ai_open_weights_spread
 }
 
-tmp_tst = {
-	value = var:arable_land_added
-}
+# ---- Arable land from state_arable_land_mult (minor_events_timelineextended.1) ----
+# The engine adds arable land to a whole state region and shares it out among the
+# states there, so what has been added is noted once per region, on the region
+# (`te_arable_land_added`): a state's own note is lost when two parts merge.
 
-# State scope. The land this system has added to the state's region, summed over
-# the region's states with the state's owner. It names the state it was asked
-# about, not ROOT: building ai_values and other callers evaluate it with a ROOT
-# that has no owner, and `owner = ROOT.owner` logged about 5,700 errors at each
-# month start and read 0 for them (#1703). Vanilla's state_infamy_base saves its
-# scope the same way.
-same_owner_state_region_arable_land_added = {
+# State region scope. The land this system has added to the region. Until its
+# first refresh a region has no note of its own, and the states' older notes
+# (`arable_land_added`, from saves before 2026-12-25 and from the late start
+# companion mod's te_late_start_add_split_land) are summed instead.
+te_region_arable_land_added = {
 	value = 0
-	save_temporary_scope_as = te_arable_land_state
-	state_region = {
-		every_scope_state = { # REVIEWED 2026-11-22: one state region's states, a handful
-			limit = { owner = scope:te_arable_land_state.owner }
-			if = {
-				limit = { has_variable = arable_land_added }
-				add = var:arable_land_added
-			}
+	if = {
+		limit = { has_variable = te_arable_land_added }
+		add = var:te_arable_land_added
+	}
+	else = {
+		every_scope_state = { # REVIEWED 2026-12-25: one state region's states, a handful
+			limit = { has_variable = arable_land_added }
+			add = var:arable_land_added
 		}
 	}
 }
 
-# Land this system should add to the state THIS tick:
-#   (arable_land - already_added) * mult - already_added
-# Both `subtract` lines are load-bearing and are NOT a duplicate: the first
-# recovers the geographic base so the mult applies to base land only, the second
-# removes what earlier ticks already granted so re-running is idempotent.
+# State region scope. All the region's arable land, whoever holds it.
+te_region_arable_land_total = {
+	value = 0
+	every_scope_state = { # REVIEWED 2026-12-25: one state region's states, a handful
+		add = arable_land
+	}
+}
+
+# State region scope. The land the region has without this system's additions.
+te_region_arable_land_base = {
+	value = te_region_arable_land_total
+	subtract = te_region_arable_land_added
+	min = 0
+}
+
+# State region scope. How many states share the region.
+te_region_arable_land_parts = {
+	value = 0
+	every_scope_state = { # REVIEWED 2026-12-25: one state region's states, a handful
+		add = 1
+	}
+}
+
+# State scope. This state's share of the land added to its region: the added
+# land over all of the region's land is the same in every part.
+te_state_arable_land_added = {
+	value = 0
+	state_region = {
+		add = te_region_arable_land_added
+	}
+	multiply = arable_land
+	divide = {
+		value = 0
+		state_region = {
+			add = te_region_arable_land_total
+		}
+		min = 1
+	}
+}
+
+# State scope. Land this system should add to the state's REGION now: each
+# part's own base land times its own owner's multiplier, summed over the parts,
+# less what is already added. The same answer from every state of the region, so
+# it adds nothing when the next owner asks. In a region one country holds this
+# is base * mult - already added. The 0.01 keeps a whole number whole through
+# the division.
 state_arable_land_add_script_value = {
-	value = arable_land
-	subtract = same_owner_state_region_arable_land_added  # isolate the geographic base first
-	multiply = modifier:state_arable_land_mult  # apply mult only to base
-	subtract = same_owner_state_region_arable_land_added  # subtract what we've already added
-	# min = 0  # never remove land
+	value = 0
+	state_region = {
+		every_scope_state = { # REVIEWED 2026-12-25: one state region's states, a handful
+			add = {
+				value = arable_land
+				multiply = modifier:state_arable_land_mult
+			}
+		}
+		multiply = te_region_arable_land_base
+		divide = {
+			value = te_region_arable_land_total
+			min = 1
+		}
+		subtract = te_region_arable_land_added
+	}
+	add = 0.01
 	floor = yes
+}
+
+# State scope. The amount the refresh is adding, for add_arable_land.
+te_arable_land_due_value = {
+	value = var:te_arable_land_due
+}
+
+# State scope, a negative number. In a shared region, land is taken back only
+# past this: the parts' land may be rounded, so the amount due can move by a few
+# units with nothing changed, and would otherwise be added and removed in turn.
+te_arable_land_removal_slack = {
+	value = 0
+	state_region = {
+		if = {
+			limit = { te_region_arable_land_parts > 1 }
+			subtract = {
+				value = te_region_arable_land_total
+				divide = 10
+			}
+			subtract = {
+				value = te_region_arable_land_parts
+				multiply = 2
+			}
+		}
+	}
 }
 
 extra_construction_sectors = {
@@ -3302,7 +3378,7 @@ construction_cost_scaling_direct_adjusted_mult = {
 # - Compute `state_population_density` = state_population /
 #   (`migration_crowding_effective_land` × (1 + state_migration_crowding_density_mult)),
 #   where the effective land is base arable land (arable_land -
-#   same_owner_state_region_arable_land_added) plus Urban Engineering's land
+#   te_state_arable_land_added) plus Urban Engineering's land
 #   equivalent (below).
 # - Normalize: r = (density - floor) / (ceiling - floor). r = 0 at floor, r = 1 at ceiling.
 # - Multiplier M (continuous piecewise):
@@ -3313,8 +3389,8 @@ construction_cost_scaling_direct_adjusted_mult = {
 #   (since modifier base is -0.1, M=4.5 → 45% reduction; M=14.5 → 145% reduction).
 #
 # Notes:
-# - Uses `same_owner_state_region_arable_land_added` to isolate base arable land
-#   so split states don't undercount geographic base.
+# - Uses `te_state_arable_land_added` to isolate base arable land:
+#   the state's own share of what was added to its region.
 # - Ratio capping is intentionally removed to allow linear scaling above the ceiling.
 # ====================================================================================
 migration_crowding_density_reference = 10000
@@ -3359,7 +3435,7 @@ migration_crowding_effective_land = {
 }
 
 # State population density calculation.
-# Use the same-owner regional arable-land cache so split states don't undercount base land.
+# Base land leaves out this state's share of the land added to its region.
 state_population_density = {
 	value = state_population
 	divide = {
@@ -4041,12 +4117,12 @@ arable_land_total = {
 # State scope. Base arable land before modifiers.
 arable_land_base = {
 	value = arable_land
-	subtract = same_owner_state_region_arable_land_added
+	subtract = te_state_arable_land_added
 }
 
-# State scope. Arable land added from regional effects/techs owned by this country.
+# State scope. This state's share of the arable land technologies and other effects added to its region.
 arable_land_from_modifiers = {
-	value = same_owner_state_region_arable_land_added
+	value = te_state_arable_land_added
 }
 
 # State scope. Arable land multiplier as percentage (e.g. 1.4 modifier → 140).
