@@ -48292,8 +48292,8 @@
   "ja": "個人支配"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "ja": "指導者への警察の支持は、10高い水準に向けて変化します。70歳以降、指導者の年齢による支持の低下は2倍になります。指導者が死ぬと、次の指導者は各支持を最大30まで引き継ぎ、我が国は[concept_legitimacy]を15失います（2年で薄れます）。個人支配を放棄すると[concept_legitimacy]を10失います（これも2年で薄れます）。体制は5年間、再び変更できません。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "ja": "指導者への警察の支持は、10高い水準に向けて変化します。70歳以降、指導者の年齢による支持の低下は2倍になります。指導者が死ぬと、次の指導者は各支持を最大30まで引き継ぎ、我が国は[concept_legitimacy]を15失います（2年で薄れます）。個人支配を放棄すると[concept_legitimacy]を10失います（これも2年で薄れます）。$law_direct_democracy$を制定すると、同じ代償で個人支配が終わります。体制は5年間、再び変更できません。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",

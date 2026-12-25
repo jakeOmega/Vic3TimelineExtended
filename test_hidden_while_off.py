@@ -15,6 +15,7 @@ SYSTEMS = {
     "te_reb_on": ("te_rebellion_triggers.txt", r"rebellion\w*|reb_\w+"),
     "te_prc_on": ("te_price_controls_triggers.txt", r"price_controls|pent_up_prices|prc_\w+"),
     "te_cease_fire_on": ("te_cease_fire_triggers.txt", r"cease_fire\w*|cfl_\w+"),
+    "te_occ_on": ("te_occupation_triggers.txt", r"occupation\w*|occ_\w+"),
 }
 # Behind game rules, off by default. A concept can't read a rule, so these systems have none.
 RULE_GATED = r"concept_te_(?:nz|io)_\w+"
@@ -36,7 +37,7 @@ class HiddenWhileOffTests(unittest.TestCase):
         for switch, (rel, names) in SYSTEMS.items():
             off = "always = no" in _block(_read(f"common/scripted_triggers/{rel}"), switch)
             mine = {n: b for n, b in concepts.items() if re.fullmatch(f"concept_te_(?:{names})", n)}
-            if switch != "te_cease_fire_on":
+            if switch not in ("te_cease_fire_on", "te_occ_on"):  # they have none so far
                 self.assertTrue(mine, f"{switch}: no concept found, so the names above are out of date")
             for name, body in mine.items():
                 with self.subTest(switch=switch, concept=name):
