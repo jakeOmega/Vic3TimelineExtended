@@ -94,11 +94,13 @@ Russia's alliance is treaties and not a bloc because a country can be in only on
 A market without a port or a neighbor's leave to use one trades nothing with the world. In the fourth test game (January 2027 save) 38
 countries were in that state, and the larger economies among them had 0.62 of February's output left in April (the median). `data/systems/transit.csv` gives
 each landlocked country outside the EU a transit rights treaty with the country its goods really pass through, as vanilla gives
-Switzerland in 1836. It joins no market and costs no independence. The table has the sources; rows marked "Unchecked" are
-from memory.
+Switzerland in 1836. It joins no market and costs no independence. The table has a source for
+each route.
 
 - Behind two or three countries, there is a treaty with each. The game wants a border with the other country, or with one that
   already lets the goods through.
+- Goods can take several ways out, and a country gets one: the main one by its source. Tajikistan's rail freight goes north through
+  Uzbekistan and Kazakhstan, though its neighbors' goods go south to Bandar Abbas.
 - The game refuses transit through a junior member of a customs union, so of the EU only Germany can give it. North
   Macedonia, Bosnia and Moldova use a neighbor outside the EU instead of the port they really use.
 - Not played yet. `te_modern_start_is_cut_off` counts those still without a way out: `modern_start_transit` checks in February and
