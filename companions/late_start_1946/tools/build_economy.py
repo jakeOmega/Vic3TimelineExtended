@@ -98,6 +98,8 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
 # it would make for itself to its real part of the world's. The most that keeps prices, profits and incomes near what they were
 MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 0.3}
 UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they made no returns: left as they are
+YARD = 1.4e5                # the industrial workers from which a market with a port has a shipyard of its own, with 5,000 jobs
+APART = {"BUR", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
 FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
 FILLED = {"oil": 1, "grain": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
 OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base
@@ -692,7 +694,7 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
             if own and few:
                 floors.append((own, min(few, sum(members[j].cap(building) for j in ours if lists[j]))))
             for j in ours:                      # and those known to have stood in its states
-                if known := sum(works().get((tag, building, s), 0) for s in members[j].people):
+                if known := sum(standing().get((tag, building, s), 0) for s in members[j].people):
                     floors.append((lists[j], min(known, members[j].cap(building))))
     kept = lil_matrix((len(floors), n))
     for k, (own, _) in enumerate(floors):
@@ -770,6 +772,41 @@ def works() -> dict[tuple[str, str, str], int]:
     """{(country, building, state): levels}: works known to have run in 1946 that no sum over a market would build, such as
     a mine that sold all it dug abroad, from data/works.csv."""
     return {(r["tag"], f"building_{r['building']}", r["state"]): int(r["levels"]) for r in build_map.read_table(DATA / "works.csv")}
+
+
+@cache
+def yards() -> dict[str, str]:
+    """{country: the state of its shipyard}, one for each market (and each of APART) with a port that can build them and has YARD industrial workers.
+    A port without any steamers gives a quarter of its ships, loses money and hires nobody. In the twenty-fourth test game
+    that stopped every port of Norway, Greece and ten more countries: a port that stands idle buys no steamers, so nobody
+    brought them any. Yards that repaired ships stood nearly everywhere."""
+    found = {}
+    places = zones()
+    for tag in sorted(markets(places).keys() | APART):
+        own = [t for t in places if t.owner == tag]
+        docks = {s: n * t.industry for t in own for s, n in t.people.items() if regions()[s]["port"]}
+        builds = any("steamers" in r.goods for t in own for r in t.recipes if r.building == "building_shipyard")
+        if docks and builds and sum(t.workforce * t.industry for t in own) >= YARD:
+            found[tag] = max(docks, key=docks.__getitem__)
+    return found
+
+
+@cache
+def yard_makes(tag: str) -> float:
+    """The steamers a week from one level of its shipyard."""
+    return max(r.goods["steamers"] for t in zones() if t.owner == tag for r in t.recipes if "steamers" in r.goods)
+
+
+def freight(books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
+    """The ships that the ports in data/works.csv sail for others, as sold abroad, so that there are trade centers for them."""
+    fleets = {tag for tag, building, _ in works() if building == "building_port"}
+    return {tag: {"merchant_marine": min(0.0, used - made)} for tag in fleets for made, used in [books[tag]["merchant_marine"]]}
+
+
+@cache
+def standing() -> dict[tuple[str, str, str], int]:
+    """{(country, building, state): levels}: what is built whatever the balance says, the works and the yards."""
+    return {(tag, "building_shipyard", s): 1 for tag, s in yards().items()} | works()
 
 
 @cache
@@ -869,11 +906,14 @@ def real_output() -> dict[str, dict[str, float]]:
 
 def factories_abroad(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
     """What each country buys abroad (positive) and sells there of MEASURED goods, if its part of what the world makes moves
-    as far towards the real one as MEASURED says. Countries the table doesn't name share what is left as they do now."""
+    as far towards the real one as MEASURED says. Countries the table doesn't name share what is left as they do now. A
+    country with a single yard buys only the steamers it can't make, and the sellers sell that much less."""
     flows: dict[str, dict[str, float]] = defaultdict(dict)
     for good, closer in MEASURED.items():
         made = {tag: books[tag].get(good, (0.0, 0.0))[0] for tag in found}
         used = {tag: books[tag].get(good, (0.0, 0.0))[1] for tag in found}
+        repairs = {tag for tag in yards() if made[tag] < 1.1 * yard_makes(tag)} if good == "steamers" else set()
+        made.update({tag: min(made[tag], used[tag]) for tag in repairs})     # a small market's yard stands partly idle
         whole, real = sum(made.values()), {}
         for tags, part in real_output()[good].items():
             own = [t for t in build_map.tags(tags) if t in found]
@@ -885,8 +925,16 @@ def factories_abroad(found: dict[str, list[Territory]], books: dict[str, dict[st
         for tag in found:
             goal = made[tag] + closer * (real[tag] - made[tag])
             flow = used[tag] * whole / sum(used.values()) - goal
+            if flow > 0 and tag in repairs:
+                flow = max(0.0, min(flow, used[tag] - yard_makes(tag)))
             if abs(flow) > 1 and tag not in UNKNOWN.get(good, ()):
                 flows[tag][good] = flow
+        if repairs:
+            sold = sum(-f[good] for f in flows.values() if f.get(good, 0) < 0)
+            bought = sum(f[good] for f in flows.values() if f.get(good, 0) > 0)
+            for f in flows.values():
+                if f.get(good, 0) < 0:
+                    f[good] *= min(1.0, bought / sold)
     return flows
 
 
@@ -980,6 +1028,8 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
             at_scale(t)
         books = balance({})
         abroad = factories_abroad(found, books)
+        for tag, flow in freight(books).items():
+            abroad[tag] |= flow
 
         def settled(raw: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
             """What crosses borders: raw materials by who has too many, and factories' goods by who made them."""
@@ -1155,7 +1205,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
                 caps[s] = math.inf
                 if building in ("building_port", "building_shipyard") and not land[s]["port"]:
                     weights[s] = caps[s] = 0
-        known = {s: min(caps[s], works().get((zone.owner, building, s), 0)) for s in states}
+        known = {s: min(caps[s], standing().get((zone.owner, building, s), 0)) for s in states}
         rest = spread(sum(x for _, x in options) - sum(known.values()), weights, {s: caps[s] - known[s] for s in states})
         levels = {s: known[s] + rest[s] for s in states}
         remaining, by_methods = {r.methods: x for r, x in options}, {r.methods: r for r, _ in options}
