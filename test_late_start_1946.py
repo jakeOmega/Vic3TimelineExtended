@@ -433,6 +433,16 @@ class EconomyTest(unittest.TestCase):
                 for year in full:
                     self.assertLessEqual(sum(float(r[year]) for r in named), float(world[year]) * 1.001)
 
+    def test_cars_are_made_where_they_were(self):
+        """Balanced country by country, the plan gave America 39% of the world's car factories, and it made half the cars
+        instead of four fifths."""
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if '"building_automotive_industry"' in part:
+                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        self.assertGreater(levels["USA"], 0.55 * sum(levels.values()))
+
     @unittest.skipUnless(importlib.util.find_spec("scipy"), "build_economy.py needs SciPy, which CI does not have")
     def test_shares_of_output_are_set_beside_the_real_ones(self):
         tool = load_tool("estimate_economy")
