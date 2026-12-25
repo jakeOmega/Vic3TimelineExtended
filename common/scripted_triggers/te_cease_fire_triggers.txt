@@ -359,8 +359,13 @@ te_cfl_ai_would_break = {
 	te_cfl_stronger_across = yes
 }
 
+# Scope: country with a line. The other side sits in an organization for defense.
+te_cfl_other_has_allies = {
+	var:te_cfl_other ?= { has_variable = te_io_o_def }
+}
+
 # Scope: country with a line. It would win: the other side's army is weaker by half,
-# its protector's included, and no truce binds us to that protector.
+# its protector's included and half its organization's, and no truce binds us to that protector.
 te_cfl_stronger_across = {
 	army_power_projection > te_cfl_ai_army_needed
 	save_temporary_scope_as = te_cfl_t_strong

@@ -259,6 +259,10 @@ te_cfl.3 = {
 				te_cfl_near_war = yes
 			}
 			custom_tooltip = te_cfl_demand_tt
+			if = {
+				limit = { te_cfl_other_has_allies = yes }
+				custom_tooltip = te_cfl_break_allies_tt
+			}
 			hidden_effect = { te_cfl_break = yes }
 		}
 		else = {
