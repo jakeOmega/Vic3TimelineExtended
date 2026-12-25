@@ -34,6 +34,18 @@ were staged by script in 1946, past the offer.
 - The window, opened on that game's save of April 1954 (Syria): it works, and the buttons read well. Fixed since and not seen again: the
   Tension terms didn't add up, because a figure on screen is cut off and not rounded; what raises Tension was green; the bar had no number.
   Ask for the Other Half shows only while the other half is a subject, so its protector exists.
+
+**The same start again, December 25, 2026**, with the rules on world wars and allies. Three armistices were staged through `te_cfl.89`,
+which skips the offer.
+
+- All three were signed the next day, and their lines lasted to the switch-off in 1955. Turkey set up a government in Syria's land.
+- Afghanistan broke its line in January 1947 and no war followed. That is meant: a play that is given up leaves the line without a truce, at
+  a high Tension, and Persia had the truce extended later.
+- The AI offered none again. Neither game had more than one or two wars that lasted two years between the countries that began them, so
+  a game from 1836 will say more about `te_cfl_w_base` than a third from 1946.
+
+In both games:
+
 - **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
 
 ## To look at
