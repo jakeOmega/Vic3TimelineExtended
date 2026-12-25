@@ -229,9 +229,12 @@ class GoalShapeTests(unittest.TestCase):
         self.assertNotIn("annexes_entire_state", settings)
         self.assertNotIn("skip_build_list", settings, "the goal must be addable to a play")
 
-    def test_enforced_only_by_peace(self):
-        # A territorial mirror needs an annexation the custom kind doesn't declare.
-        self.assertNotIn("mirrored_wargoal", _def(GOAL, "te_seize_strait"))
+    def test_holding_the_state_enforces_the_goal(self):
+        # Without a mirrored_wargoal block, or with assent_required, the engine never enforces a
+        # goal by occupation. A territorial mirror needs an annexation the custom kind doesn't declare.
+        goal = _def(GOAL, "te_seize_strait")
+        self.assertRegex(_block(goal, "mirrored_wargoal"), r"^\s*method\s*=\s*no_mirror\s*$")
+        self.assertNotIn("assent_required", _block(goal, "settings"))
 
     def test_valid_and_enforcement(self):
         goal = _def(GOAL, "te_seize_strait")
