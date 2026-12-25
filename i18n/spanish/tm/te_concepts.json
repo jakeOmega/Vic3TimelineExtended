@@ -14404,8 +14404,8 @@
   "es": "Nuestro ejército estaba aquí cuando cesaron los combates. Ningún tratado nos ha dado esta tierra."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "es": "Lo cerca que está la línea del combate abierto"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\\nHow close the line is to open fighting",
+  "es": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, se desplaza hacia #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\\nLo cerca que está la línea del combate abierto"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

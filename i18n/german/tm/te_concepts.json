@@ -14404,8 +14404,8 @@
   "de": "Unsere Armee stand hier, als die Kämpfe endeten. Kein Vertrag hat uns dieses Land zugesprochen."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "de": "Wie nahe die Linie an offenen Kämpfen ist"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\\nHow close the line is to open fighting",
+  "de": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, bewegt sich auf #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#! zu\\nWie nahe die Linie an offenen Kämpfen ist"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

@@ -31,6 +31,9 @@ were staged by script in 1946, past the offer.
   Syria's at -10). Few wars between two countries that began them outlasted a year, so this says little about `te_cfl_w_base` yet.
 - The wish was already -20 a month into a war: the engine calls a war goal stalled from the start if nobody has marched on it. An ally
   that is asked would have agreed at once, so for allies it now counts only from the war's twelfth month.
+- The window, opened on that game's save of April 1954 (Syria): it works, and the buttons read well. Fixed since and not seen again: the
+  Tension terms didn't add up, because a figure on screen is cut off and not rounded; what raises Tension was green; the bar had no number.
+  Ask for the Other Half shows only while the other half is a subject, so its protector exists.
 - **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
 
 ## To look at

@@ -67452,8 +67452,8 @@
   "zh": "外国援助，其中部分来源不明"
  },
  "te_reb_anger_tt": {
-  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
-  "zh": "该运动的[Concept('concept_activism','活跃度')]。达到100%时它将发动[concept_civil_war]，叛军会带着所控制的地盘投入内战。\\n\\n这场[concept_te_rebellion]以及我们的应对使其变化#v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!。"
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!.",
+  "zh": "该运动的[Concept('concept_activism','活跃度')]。达到100%时它将发动[concept_civil_war]，叛军会带着所控制的地盘投入内战。\\n\\n这场[concept_te_rebellion]以及我们的应对使其变化#v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!。"
  },
  "te_reb_anger_value": {
   "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",

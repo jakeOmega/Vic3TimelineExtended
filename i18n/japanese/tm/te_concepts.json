@@ -14400,8 +14400,8 @@
   "ja": "戦闘が止まった時、我が軍はここにいました。この土地を我が国に与える条約はありません。"
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "ja": "停戦ラインがどれだけ戦闘再開に近いか"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\\nHow close the line is to open fighting",
+  "ja": "$te_cfl_tension_bar_name$：#v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!に向けて変化中\\n停戦ラインがどれだけ戦闘再開に近いか"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

@@ -201,7 +201,8 @@ te_cfl_ally_wish = {
 }
 
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
-# ---- reads the same from both sides.
+# ---- reads the same from both sides, and is a whole number: a figure on screen is cut off,
+# ---- not rounded, so -2.25 and -15.83 read -2 and -15 and the list didn't add up.
 te_cfl_start_tension = 50
 te_cfl_t_base = 40
 te_cfl_t_relations = {
@@ -212,6 +213,7 @@ te_cfl_t_relations = {
 		add = "relations(scope:te_cfl_v_other)"
 	}
 	divide = -4
+	round = yes
 	min = -25
 	max = 25
 }
@@ -279,6 +281,7 @@ te_cfl_t_peacekeepers = {
 te_cfl_t_years = {
 	value = te_cfl_months_now
 	divide = -6
+	round = yes
 	min = -20
 }
 te_cfl_target = {

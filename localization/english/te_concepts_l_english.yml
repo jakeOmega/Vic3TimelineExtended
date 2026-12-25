@@ -3765,7 +3765,7 @@
  te_cfl_armistice_action_effect_desc_third:0 "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice"
  te_cfl_fortified_modifier_desc:0 "Our army is dug in along the cease-fire line."
  te_cfl_held_land_modifier_desc:0 "Our army was here when the fighting stopped. No treaty has given us this land."
- te_cfl_tension_bar_desc:0 "How close the line is to open fighting"
+ te_cfl_tension_bar_desc:0 "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\nHow close the line is to open fighting"
  te_chart_gone:0 "This chart's system is no longer running."
  te_cit_caste_by_investment_desc:0 "Our citizenship law counts property, and Hindu owners are included."
  te_cit_caste_proprietary_desc:0 "Under $law_proprietary_citizenship$, a Hindu's standing depends on what their profession owns."

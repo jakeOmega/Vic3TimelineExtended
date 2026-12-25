@@ -88,6 +88,11 @@ class RecordTests(unittest.TestCase):
         self.assertIn("te_reb_gate_wing = yes", militant)
         self.assertIn("te_reb_gate_anger = yes", militant)
 
+    def test_the_ground_s_terms_add_up_on_screen(self):
+        """A figure on screen is cut off, not rounded, so each term of where it is heading is a whole number."""
+        for name in ("te_reb_h_anger", "te_reb_arms_now", "te_reb_h_abroad", "te_reb_h_answer", "te_reb_h_tired"):
+            self.assertRegex(_block(VALUES, name), r"round = yes\s*\}$", name)
+
     def test_a_seat_leaves_whole(self):
         """Everything the start and the month write on a seat goes with te_reb_leave."""
         seat = set()

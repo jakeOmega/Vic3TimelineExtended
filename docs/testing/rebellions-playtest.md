@@ -18,6 +18,7 @@
 - The census of January 1951: 25 organizations Armed, one movement ready. At the half-yearly counts one to five countries had one ready. So the chance is not what holds them back, and raising `te_reb_start_chance` alone would not bring a handful. Which condition does was not logged; `census_stopped` now does. Loosen the gate whose second figure is largest (`te_reb_gate_wing`, `te_reb_gate_anger`), then look at the chance.
 - The AI answered both in the third month with Columns, as meant for a weak rebellion that the army can reach (fighters 7.5). Guarded Villages and Relief were never called for, so they are untested.
 - Both began at 25 and never passed 28, so the spread at 40 is untested too. The Long Campaign and the bill faded within a year of the end, and nothing was left after the switch-off.
+- The window, opened on that game's save of April 1954 (Bolivia): it works, and all four answers read well. Fixed since and not seen again: the movement's icon stood there twice, the tooltip of the answer in force lacked its bullet point, a rise in activism was green, and the entry's text was cut after two lines in the journal list.
 - `reb_civil_war_handover` never logged: neither movement went to war.
 
 ## To look at
