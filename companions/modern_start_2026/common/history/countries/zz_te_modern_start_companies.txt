@@ -122,6 +122,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1904.4.16
 			set_company_state_region = s:STATE_ZEALAND
 		}
+		add_company = company_type:company_novo_nordisk
+		company:company_novo_nordisk = {
+			set_company_establishment_date = 1923.12.21
+			set_company_state_region = s:STATE_ZEALAND
+		}
 	}
 	c:EGY ?= {
 		add_company = company_type:company_suez_company

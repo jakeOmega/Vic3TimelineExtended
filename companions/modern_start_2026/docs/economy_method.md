@@ -47,6 +47,11 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
+- **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share of the plan's, in
+  February and July of the thirteenth test game. China stood at 1.3, Brazil at 1.4 and India at 1.1, the United States at 0.8 to 0.95,
+  and Germany, France, Britain and Italy at 0.6 to 0.7. `measured` turns that into more or fewer buildings, part of the way. Seventeen small
+  countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries are also planned for people who
+  buy 15% more than incomes suggest (`WANTING`), since what people buy, not the number of workers, held their plans back.
 - **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every
   job was taken its one state's trade centers, which carry all its chips, lost their clerks to better pay.
 - **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple

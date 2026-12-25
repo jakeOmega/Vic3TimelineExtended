@@ -98,6 +98,10 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: DEN company_ap_moller"
 		}
 		if = {
+			limit = { NOT = { c:DEN ?= { has_company = company_type:company_novo_nordisk } } }
+			debug_log = "TE_MODERN_START company gone: DEN company_novo_nordisk"
+		}
+		if = {
 			limit = { NOT = { c:EGY ?= { has_company = company_type:company_suez_company } } }
 			debug_log = "TE_MODERN_START company gone: EGY company_suez_company"
 		}
@@ -355,7 +359,7 @@ te_modern_start_selfcheck_companies = {
 				c:BRZ ?= { has_company = company_type:company_kablin has_company = company_type:company_petrobras has_company = company_type:company_vale }
 				c:CAN ?= { has_company = company_type:company_shopify }
 				c:CHI ?= { has_company = company_type:company_alibaba has_company = company_type:company_bytedance has_company = company_type:company_catl has_company = company_type:company_hanyang_arsenal has_company = company_type:company_huawei has_company = company_type:company_tencent }
-				c:DEN ?= { has_company = company_type:company_ap_moller }
+				c:DEN ?= { has_company = company_type:company_ap_moller has_company = company_type:company_novo_nordisk }
 				c:EGY ?= { has_company = company_type:company_suez_company }
 				c:FIN ?= { has_company = company_type:company_nokia }
 				c:FRA ?= { has_company = company_type:company_airbus has_company = company_type:company_dassault_aviation has_company = company_type:company_michelin has_company = company_type:company_renault }
