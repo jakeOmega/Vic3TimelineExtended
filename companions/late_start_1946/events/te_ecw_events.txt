@@ -1830,6 +1830,7 @@ te_ecw.26 = {
 	option = {
 		name = te_ecw.26.b
 		trigger = {
+			te_has_renounced_plays = no
 			c:RUS ?= { is_subject = no }
 			is_diplomatic_play_initiator = no
 			is_diplomatic_play_target = no

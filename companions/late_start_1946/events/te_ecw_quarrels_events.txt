@@ -519,6 +519,7 @@ te_ecw.33 = {
 	option = {
 		name = te_ecw.33.c
 		trigger = {
+			te_has_renounced_plays = no
 			NOT = { has_truce_with = c:CZH }
 			is_diplomatic_play_committed_participant = no
 			is_at_war = no

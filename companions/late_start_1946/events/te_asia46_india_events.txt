@@ -54,6 +54,7 @@ te_asia46.20 = {
 
 	option = {
 		name = te_asia46.20.c
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_asia46_tt_kashmir_war
 			te_asia46_kashmir_open_war = { ATTACKER = PAK DEFENDER = HND }
@@ -115,6 +116,7 @@ te_asia46.21 = {
 
 	option = {
 		name = te_asia46.21.c
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_asia46_tt_kashmir_war
 			te_asia46_kashmir_open_war = { ATTACKER = HND DEFENDER = PAK }
@@ -718,6 +720,7 @@ te_asia46.31 = {
 
 	option = {
 		name = te_asia46.31.b
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_asia46_tt_kashmir_war
 			te_asia46_kashmir_open_war = { ATTACKER = HND DEFENDER = PAK }
@@ -859,6 +862,7 @@ te_asia46.33 = {
 
 	option = {
 		name = te_asia46.33.c
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_asia46_tt_kashmir_war
 			te_asia46_kashmir_open_war = { ATTACKER = PAK DEFENDER = HND }

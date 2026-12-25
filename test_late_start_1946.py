@@ -1106,6 +1106,19 @@ class SystemsTest(unittest.TestCase):
         for tag, year in {"RUS": 1954, "MGL": 1954, "CHI": 1954, "YUG": 1953, "DOM": 1952, "TUR": 1950}.items():
             self.assertGreaterEqual(int(self.rows[tag]["election"].split(".")[0]), year, tag)
 
+    def test_wars_our_events_offer_respect_a_renunciation(self):
+        """create_diplomatic_play asks no rule, so a country bound by Renunciation of War must not see the option. China's and
+        Vietnam's wars are over their own country, so they don't ask."""
+        for file, options in {
+            "te_ecw_events": ["te_ecw.26.b"], "te_ecw_quarrels_events": ["te_ecw.33.c"], "te_ecw_korea_events": ["te_ecw.53.a"],
+            "te_meaf46_palestine_events": ["te_meaf46.1.a"],
+            "te_asia46_india_events": ["te_asia46.20.c", "te_asia46.21.c", "te_asia46.31.b", "te_asia46.33.c"],
+        }.items():
+            text = (MOD / f"events/{file}.txt").read_text(encoding="utf-8-sig")
+            for option in options:
+                body = text.split(f"\t\tname = {option}\n")[1].split("\n\t}")[0]
+                self.assertRegex(body, r"^\t\ttrigger = \{\s+te_has_renounced_plays = no", option)
+
     def test_superpowers_go_home_from_other_peoples_civil_wars(self):
         """America and the Soviet Union fought over Yugoslavia's civil war from July 1949 to May 1950."""
         text = (MOD / "common/scripted_effects/te_late_start_conquest.txt").read_text(encoding="utf-8-sig")

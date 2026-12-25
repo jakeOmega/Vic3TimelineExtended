@@ -24,6 +24,7 @@ te_meaf46.1 = {
 
 	option = {
 		name = te_meaf46.1.a
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_meaf46_tt_invade
 			te_meaf46_open_play = yes

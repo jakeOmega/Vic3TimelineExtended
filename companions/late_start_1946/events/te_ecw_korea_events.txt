@@ -507,6 +507,7 @@ te_ecw.53 = {
 
 	option = {
 		name = te_ecw.53.a
+		trigger = { te_has_renounced_plays = no }
 		custom_tooltip = {
 			text = te_ecw_tt_north_attacks
 			set_global_variable = { name = te_ecw_korea value = 3 }

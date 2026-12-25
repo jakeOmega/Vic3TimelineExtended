@@ -26,6 +26,9 @@ the side ahead gets some prestige.
 
 ## What each chain checks
 
+A country bound by the main mod's Renunciation of War isn't offered a war by our events: `create_diplomatic_play` skips the rule, so each such
+option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being over their own country. The ban can take two weeks to bite after signing.
+
 | Chain | Starts only if | Ends by itself if |
 |---|---|---|
 | Greece (`.3` to `.11`) | October 1946 to 1947, Greece independent and not Communist | Greece is a subject, gone or Communist by another road |
