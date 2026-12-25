@@ -289,8 +289,8 @@ enough to close the strait, bar warships or charge tolls; you need both.
 The goal costs a quarter of the infamy of conquering the whole state, or the
 share of the state's provinces it takes if that is more. A state that is only
 the shore, such as Britain's Gibraltar at the start, costs as much as conquering
-it. It can't be held mid-war to enforce itself; it is settled when the enemy
-capitulates or agrees to peace.
+it. Occupy the state for long enough and the goal enforces itself mid-war, as
+conquering a state does, but the loser gets no war goal to take the shore back.
 
 ## International relations events
 
