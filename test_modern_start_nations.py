@@ -45,6 +45,32 @@ class ModernStartNations(unittest.TestCase):
         for tag, row in self.nations.items():
             self.assertLessEqual({key for key in row["sources"].split(";") if key}, self.sources, tag)
 
+    def test_state_religions(self):
+        """Every country names one, save where state atheism does. The third test game had Saudi Arabia Shiite and Kenya animist."""
+        script = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
+        blocks = dict(re.findall(r"^\tc:(\w+) \?= {\n(.*?)^\t}", script, re.S | re.M))
+        self.assertEqual(set(self.nations), set(blocks))
+        faiths = {tag: re.findall(r"set_state_religion = rel:(\w+)", block) for tag, block in blocks.items()}
+        for tag, block in blocks.items():
+            self.assertEqual(0 if "law_state_atheism" in block else 1, len(faiths[tag]), tag)
+        expected = {"ARA": "sunni", "KEN": "protestant", "SAF": "protestant", "IRN": "shiite", "PER": "shiite", "ISR": "jewish",
+                    "PAK": "sunni", "OMA": "ibadi", "GEO": "orthodox", "BHT": "hindu"}
+        for tag, faith in expected.items():
+            if tag in faiths:
+                self.assertEqual([faith], faiths[tag], tag)
+        for row in csv.DictReader((DATA / "state_religions.csv").read_text(encoding="utf-8").splitlines()):
+            self.assertEqual([row["religion"]], faiths[row["tag"]])
+            self.assertIn(row["sources"], self.sources)
+
+    def test_fleets_have_a_coast(self):
+        """Azerbaijan's, on the Caspian, had no naval base to belong to in the third test game."""
+        coasts = {m[1] for p in (REPO / "map_data/state_regions").glob("*.txt")
+                  for m in re.finditer(r"^STATE_(\w+)\s*=\s*\{(.*?)^\}", p.read_text(encoding="utf-8-sig"), re.M | re.S)
+                  if "naval_exit_id" in m[2]}
+        for row in table("forces"):
+            if row["kind"] == "fleet":
+                self.assertIn(row["base"], coasts, row["tag"])
+
     def test_elections_come_after_the_start(self):
         for tag, row in self.nations.items():
             if row["election"]:

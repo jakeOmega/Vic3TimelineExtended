@@ -87,6 +87,17 @@ def regions() -> dict[str, str]:
 
 
 @cache
+def coasts() -> set[str]:
+    """The states with a sea to put a naval base on. The Caspian is none."""
+    found = set()
+    for path in sorted((REPO / "map_data" / "state_regions").glob("*.txt")):
+        for block in re.finditer(r"^STATE_(\w+)\s*=\s*\{(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S):
+            if "naval_exit_id" in block[2]:
+                found.add(block[1])
+    return found
+
+
+@cache
 def nations() -> dict[str, tuple[str, frozenset[str], frozenset[str]]]:
     """{country: (group, technologies, laws)}"""
     return {row["tag"]: (g, frozenset(build_nations.nation_techs(row)), frozenset(build_nations.nation_laws(row).values()))
@@ -349,6 +360,8 @@ def force_problems(row: dict[str, str]) -> list[str]:
             found += [f"its technology allows no ship of kind {k!r}" for k in amounts(row["ships"]) if not ship_type(row, k)]
         if not row["ships"]:
             found.append("no ships")
+        if row["base"] not in coasts():
+            found.append(f"{row['base']} has no coast")
     else:
         found.append(f"kind {row['kind']!r} is not army or fleet")
     return found
