@@ -47,6 +47,7 @@ te_occ.1 = {
 			hidden_effect = {
 				save_scope_as = te_occ_p
 				te_occ_open = { LAND = scope:te_occ_l POWER = scope:te_occ_p }
+				debug_log = "TE_OCC: [THIS.GetCountry.GetNameNoFormatting] stays date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		else = {
@@ -61,6 +62,7 @@ te_occ.1 = {
 		}
 		custom_tooltip = te_occ.1.b_tt
 		hidden_effect = {
+			debug_log = "TE_OCC: [THIS.GetCountry.GetNameNoFormatting] goes home date=[TimeKeeper.GetCurrentDate.GetString]"
 			scope:te_occ_l = { remove_variable = te_occ_new_bitter }
 		}
 	}
