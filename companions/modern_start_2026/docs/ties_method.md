@@ -21,7 +21,7 @@ months of war, and Israel and the Palestinians at +23.
 ## Embargoes
 
 `data/ties/embargoes.csv` lists the 14 embargoes in force on January 1, 2026, each with a source, and the same tool writes them to
-`common/history/diplomacy/te_modern_start_ties_embargoes.txt`. Not played yet.
+`common/history/diplomacy/te_modern_start_ties_embargoes.txt`.
 
 - **On Russia:** the United States, the EU, Britain, Canada, Japan, Australia and Norway. **On Iran:** the United States, and since the
   UN's sanctions came back in September 2025 the EU and Britain. **On North Korea:** the United States, South Korea and Japan.
@@ -39,7 +39,11 @@ months of war, and Israel and the Palestinians at +23.
   did far more: Russia's share of the EU's imports fell from 9.2% to 1.0%
   ([Eurostat's figures](https://sofiaglobe.com/2026/02/24/eurostat-90-drop-in-eu-imports-from-russia-between-q1-2022-and-q4-2025/)).
 - **Influence:** each embargo costs its maker 100. The Standing Sanctions modifier gives it back for five years.
-- **How long they last:** none can be broken for 12 months. After that the AI drops one unless relations are hostile (-80 or less),
-  and an embargo itself worsens relations every day.
+- **How long they last:** an embargo made in play can't be broken for 12 months, but one made by script can, at once. The game's AI
+  may end any of its own where relations aren't hostile (-80 or less) or its attitude is conciliatory, and only the American one on
+  Iran begins that low. In the eighth test game six of the 14 were gone by March 1, 2026.
+  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with one condition added: the AI keeps the
+  table's 14 while Standing Sanctions lasts, five years. A player may end theirs at any time. An embargo still ends by itself if
+  relations rise above -20 or one side loses its interest in the other. Not played yet.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
-  self-check `modern_start_embargoes` in March 2026 names any that didn't last, for instance for want of an interest in the region.
+  self-check `modern_start_embargoes` in March and September 2026 names any that didn't last, for instance for want of an interest in the region.

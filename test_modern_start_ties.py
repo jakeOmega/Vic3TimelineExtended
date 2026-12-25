@@ -1,10 +1,12 @@
 """companions/modern_start_2026: the table of relations is sound and its game file is up to date."""
+import json
 import re
 import unittest
 from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 import test_modern_start_2026 as shared
+from paradox_file_parser import ParadoxFileParser
 from test_modern_start_2026 import MOD
 
 
@@ -19,7 +21,7 @@ class ModernStartTiesTest(unittest.TestCase):
         self.assertEqual(self.tool.script(), self.tool.RELATIONS.read_text(encoding="utf-8-sig"), "run tools/build_ties.py")
 
     def test_embargo_files_are_up_to_date_and_every_embargo_has_a_source(self):
-        for path, text in ((self.tool.EMBARGOES, self.tool.embargo_script()), (self.tool.EMBARGO_CHECK, self.tool.embargo_check())):
+        for path, text in self.tool.outputs():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), "run tools/build_ties.py")
         for row in self.tool.build_map.read_table(self.tool.EMBARGO_TABLE):
             self.assertRegex(row["source"], r"^https://", f"{row['maker']} on {row['target']}")
@@ -28,6 +30,22 @@ class ModernStartTiesTest(unittest.TestCase):
         for maker, target in (("FRA", "RUS"), ("USA", "GBR")):
             with mock.patch.object(self.tool, "embargoes", lambda pair=(maker, target): {pair[0]: [pair[1]]}):
                 self.assertTrue(self.tool.embargo_problems(), f"{maker} on {target}")
+
+    def test_embargo_action_is_the_games_own_but_for_the_one_condition(self):
+        parsed = ParadoxFileParser()
+        parsed.parse_file(str(self.tool.EMBARGO_ACTION))
+        ours = json.loads(json.dumps(parsed.data))["embargo"]
+        self.assertIn("\nREPLACE:embargo = {\n", self.tool.embargo_action())
+        added = ours[1]["ai"][1]["will_break"][1].pop("NOT")
+        self.assertEqual(["=", {"te_modern_start_embargo_stands": ["=", "yes"]}], added)
+        self.assertEqual(json.loads(self.tool.VANILLA_ACTIONS.read_text(encoding="utf-8"))["embargo"], ours)
+
+    def test_ai_keeps_each_embargo_of_the_table(self):
+        text = self.tool.EMBARGO_TRIGGER.read_text(encoding="utf-8-sig")
+        kept = {}
+        for maker, body in re.findall(r"c:(\w+) \?= this\n(.*?)^\t\t\}", text, re.M | re.S):
+            kept[maker] = re.findall(r"c:(\w+) \?= scope:target_country", body)
+        self.assertEqual(self.tool.embargoes(), kept)
 
     def test_no_pair_is_set_twice(self):
         pairs = []
