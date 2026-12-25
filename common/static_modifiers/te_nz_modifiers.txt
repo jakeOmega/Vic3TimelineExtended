@@ -1,0 +1,26 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md). The entry declares the first two as
+# scaling modifiers (je_te_foreign_property), so they go when it does. Each at full strength:
+
+# Nobody will finance or buy from what they say was stolen (te_nz_boycott_now).
+te_nz_boycott = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_advantage_mult = -0.25
+}
+
+# Lenders ask more of a country that takes property (te_nz_distrust_now).
+te_nz_investor_distrust = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_loan_interest_rate_mult = 0.2
+}
+
+# On the claimant for five years, from te_nationalization.10: a boycott has to be kept together.
+te_nz_boycott_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_add = -50
+}
+
+# For five years, on a government that took property unpaid, or for a third, against its own law (te_nz_may_seize).
+te_nz_law_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+}

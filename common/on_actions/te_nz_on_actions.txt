@@ -1,0 +1,29 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): the month (the entry, payments,
+# the quarrel) and the year (the survey, the AI's takeovers). Nothing runs while the game rule is off.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_nz_monthly_country
+	}
+}
+te_nz_monthly_country = {
+	trigger = {
+		te_nz_on = yes
+	}
+	effect = {
+		te_nz_month = yes
+	}
+}
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_nz_yearly_country
+	}
+}
+te_nz_yearly_country = {
+	trigger = {
+		te_nz_is_host = yes
+	}
+	effect = {
+		te_nz_year = yes
+	}
+}

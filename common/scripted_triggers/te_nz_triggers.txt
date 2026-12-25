@@ -1,0 +1,233 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md). Values: te_nz_values.txt; effects: te_nz_effects.txt.
+
+# THE SWITCH for the whole system, the Nationalization game rule (te_nationalization_rule), off by default. Written
+# against the enabled setting, so that a game begun before the rule existed plays as it did. While it is off no entry
+# opens, no pulse computes and no event of the system fires: vanilla's Nationalize button, its war goal and the
+# Nationalization Question (decolonization_events.15) are all there is.
+te_nz_on = {
+	has_game_rule = te_nationalization_enabled
+}
+
+# Country scope: a government that can take property in its own name.
+te_nz_is_host = {
+	te_nz_on = yes
+	is_subject = no
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Country scope: the entry stands. It opens once foreigners own te_nz_share_open of the economy and stays while they
+# own te_nz_share_keep, and while a claim, a debt, a notice or an agreement is left, for a country that has become a
+# subject too: neither a claim nor a debt goes with its independence. The monthly pulse adds the entry on this and the
+# entry's invalid outcome ends it on this, so the two never disagree.
+te_nz_stands = {
+	te_nz_on = yes
+	NOT = { is_country_type = decentralized }
+	OR = {
+		te_nz_disputed = yes
+		te_nz_owes = yes
+		has_variable = te_nz_who
+		has_variable = te_nz_deal
+		AND = {
+			te_nz_is_host = yes
+			te_nz_v_share >= te_nz_share_open
+		}
+		AND = {
+			te_nz_is_host = yes
+			has_journal_entry = je_te_foreign_property
+			te_nz_v_share >= te_nz_share_keep
+		}
+	}
+}
+
+# Country scope: a claim against us is open.
+te_nz_disputed = {
+	has_variable = te_nz_claimant
+}
+# Country scope: compensation is still being paid.
+te_nz_owes = {
+	has_variable = te_nz_due
+	te_nz_v_due > 0
+}
+
+# Country scope: OWNER's property here is what we are quarreling over: notice given, a takeover under way or a claim
+# open. The mod's other answers to a nationalization stand back for it (decolonization_events.19, Private Actors'
+# petition and pledge). False while the rule is off, since nothing sets the variables.
+te_nz_quarrel_with = {
+	OR = {
+		var:te_nz_who ?= $OWNER$
+		var:te_nz_claimant ?= $OWNER$
+		var:te_nz_last ?= $OWNER$
+	}
+}
+
+# Country scope: what the law must allow before foreign property is taken, however it is ordered.
+te_nz_may_take = {
+	NOT = { modifier:country_disable_nationalization_bool = yes }
+}
+# Country scope: the law lets a government take property without paying its full value. One that does so anyway pays for it
+# in infamy (te_nz_inf_none) and legitimacy (te_nz_law_broken).
+te_nz_may_seize = {
+	NOT = { modifier:country_disable_nationalization_without_compensation_bool = yes }
+}
+
+# Country scope: notice may be given to an owner. One matter at a time. Each line says why not.
+te_nz_can_give_notice = {
+	custom_tooltip = {
+		text = te_nz_need_law_tt
+		te_nz_may_take = yes
+	}
+	custom_tooltip = {
+		text = te_nz_need_independence_tt
+		is_subject = no
+	}
+	custom_tooltip = {
+		text = te_nz_need_no_order_tt
+		NOT = { has_variable = te_nz_who }
+	}
+	custom_tooltip = {
+		text = te_nz_need_no_claim_tt
+		te_nz_disputed = no
+	}
+	custom_tooltip = {
+		text = te_nz_need_paid_tt
+		te_nz_owes = no
+	}
+	custom_tooltip = {
+		text = te_nz_need_no_deal_tt
+		NOT = { has_variable = te_nz_deal }
+	}
+	custom_tooltip = {
+		text = te_nz_need_rest_tt
+		NOT = { has_variable = te_nz_rest }
+	}
+}
+
+# Country scope: the owner in place N (1 to 3) of the last survey can be given notice.
+te_nz_has_owner = {
+	has_variable = te_nz_o$N$
+	has_variable = te_nz_g$N$
+	var:te_nz_g$N$ >= te_nz_owner_min
+	var:te_nz_o$N$ ?= { te_nz_owner_reachable = { HOST = prev } }
+}
+te_nz_has_any_owner = {
+	OR = {
+		te_nz_has_owner = { N = 1 }
+		te_nz_has_owner = { N = 2 }
+		te_nz_has_owner = { N = 3 }
+	}
+}
+# Country scope, an owner: it speaks for itself, and the rights its investors hold in HOST are HOST's to end. A power
+# bloc whose principle lets its members invest in lower ones gives them rights no treaty of HOST's can take back.
+te_nz_owner_reachable = {
+	is_country_alive = yes
+	is_subject = no
+	# The takeover could not go ahead (te_nz_play_ok).
+	NOT = { has_truce_with = $HOST$ }
+	NOT = {
+		AND = {
+			is_in_same_power_bloc = $HOST$
+			power_bloc ?= { modifier:power_bloc_allow_foreign_investment_lower_rank_bool = yes }
+		}
+	}
+}
+
+# Country scope, decolonization_events.15 (scope:biggest_foreign_owner): the Question's first two options can act on the
+# largest owner's property.
+te_nz_question_open = {
+	te_nz_is_host = yes
+	scope:biggest_foreign_owner ?= { te_nz_owner_reachable = { HOST = root } }
+	te_nz_can_give_notice = yes
+}
+
+# Country scope (scope:te_nz_who the owner): the engine's own nationalization can run, a play opened and won at once
+# (te_nz_run_play). A country bound up in another play opens none, and a truce stops it. A signed decree waits for this.
+te_nz_play_ok = {
+	aggressive_diplomatic_plays_permitted = yes
+	is_diplomatic_play_committed_participant = no
+	is_at_war = no
+	NOT = { has_truce_with = scope:te_nz_who }
+	scope:te_nz_who = {
+		is_diplomatic_play_committed_participant = no
+		is_subject = no
+	}
+}
+
+# Country scope (scope:te_nz_who the owner): a treaty of ours gives the owner's investors rights here (vanilla's
+# foreign_investment_rights article, which bars vanilla's Nationalize button and its war goal alike).
+te_nz_rights_stand = {
+	any_scope_treaty = {
+		binds = scope:te_nz_who
+		any_scope_article = {
+			has_type = foreign_investment_rights
+			source_country = scope:te_nz_host
+		}
+	}
+}
+
+# Country scope: the takeover ordered is the sale the owner agreed to.
+te_nz_agreed = {
+	var:te_nz_reply ?= 1
+	var:te_nz_terms ?= 1
+}
+
+# Country scope, a player's with nothing under way: te_nz_watch looks for property taken by vanilla's button.
+te_nz_watched = {
+	is_ai = no
+	has_journal_entry = je_te_foreign_property
+	te_nz_disputed = no
+	NOT = { has_variable = te_nz_who }
+}
+
+# Country scope, a claimant in te_nationalization.10 (ROOT; scope:te_nz_host the country it claims from): its claim has not
+# been settled while it thought.
+te_nz_claim_stands = {
+	scope:te_nz_host = { var:te_nz_claimant ?= root }
+}
+
+# Country scope, a claimant (scope:te_nz_host the country it claims from): it can answer with an ultimatum. Mirrors
+# dp_humiliation's own needs, so that the play opens where the option is offered.
+te_nz_can_threaten = {
+	te_nz_claim_stands = yes
+	is_subject = no
+	aggressive_diplomatic_plays_permitted = yes
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	NOT = { has_truce_with = scope:te_nz_host }
+	scope:te_nz_host.relations:this < relations_threshold:cordial
+	scope:te_nz_host = {
+		is_subject = no
+		is_diplomatic_play_committed_participant = no
+		is_at_war = no
+		NOT = { has_modifier = country_humiliated }
+	}
+}
+
+# Country scope, a country with a claim against it: the claimant's play or war against it is under way.
+te_nz_threat_runs = {
+	var:te_nz_claimant ?= {
+		OR = {
+			is_diplomatic_play_enemy_of = prev
+			has_war_with = prev
+		}
+	}
+}
+
+# Country scope, a country with a claim against it: at war with the claimant, so there is no bargaining.
+te_nz_at_blows = {
+	var:te_nz_claimant ?= { has_war_with = prev }
+}
+
+# Country scope, the AI's: a government that would seize outright where the law lets it.
+te_nz_ai_radical = {
+	OR = {
+		has_law_or_variant = law_type:law_command_economy
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_cooperative_ownership
+	}
+}
+# Country scope, the AI's: MONTH, a month of paying over five years, takes at most 15% of its income.
+te_nz_can_afford = {
+	in_default = no
+	$MONTH$ <= te_nz_afford_month
+}
