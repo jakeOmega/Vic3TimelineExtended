@@ -160,7 +160,7 @@ class ScriptTest(unittest.TestCase):
     def test_it_is_off_and_so_is_its_rule(self):
         """Off since 2026-12-25. On again, the switch reads the rule against its disabled setting, for older saves."""
         self.assertRegex(block(code(TRIGGERS), "te_fai_on"), r"^\s*always = no\s*$")
-        self.assertNotIn("te_frontier_ai", code("common/game_rules/extra_game_rules.txt"))
+        self.assertNotIn("te_frontier_ai", code(ROOT / "common/game_rules/extra_game_rules.txt"))
 
     def test_off_means_off(self):
         """The count, the entry and its end all read the switch, and cleaning up happens outside its gate."""

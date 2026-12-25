@@ -198,9 +198,9 @@ class MapLayoutTest(unittest.TestCase):
                 listed = (f"Or( GetVariableSystem.HasValue('sr_ss_loc', '{site.location}'), And( Not( "
                           f"GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists("
                           f"'sr_panel_solar_system_all_open'), {usual} ) ) )")
-                if gss.in_expansion(site):  # one of the solar expansion's: only while it is on
+                if gss.in_expansion(site):  # one of the solar expansion's: while it is on, or once settled
                     listed = ("And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
-                              f"'sr_disp_expansion_on'), '(CFixedPoint)1' ), {listed} )")
+                              f"'sr_disp_drawn_{site.key}'), '(CFixedPoint)1' ), {listed} )")
                 self.assertIn(f'visible = "[{listed}]"', by_key[site.key])
         self.assertEqual(system.count("GetVariableSystem.HasValue('sr_ss_loc', "), len(gss.SITES) + len(gss.LOCATIONS))
         self.assertNotIn("sr_ss_loc", _type_body(self.rows, "te_sr_target_picker_rows"))
