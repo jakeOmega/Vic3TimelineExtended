@@ -61,6 +61,7 @@ class ScriptedPlaysTest(unittest.TestCase):
         for path, name in (("common/scripted_triggers/te_cease_fire_triggers.txt", "te_cfl_can_demand"),
                            ("common/scripted_triggers/te_pa_protect_triggers.txt", "te_pa_gp_can_press"),
                            ("common/scripted_triggers/te_pa_pledge_je_triggers.txt", "te_pa_pje_can_demand"),
+                           ("common/scripted_triggers/te_nz_triggers.txt", "te_nz_can_threaten"),
                            ("common/scripted_triggers/world_war_triggers.txt", "world_war_conditions_met")):
             with self.subTest(name=name):
                 self.assertIn(FREE, block(text(path), name))
@@ -72,6 +73,8 @@ class ScriptedPlaysTest(unittest.TestCase):
         """Every file that starts a play by script. A new one reads te_has_renounced_plays, or is listed with why not."""
         known = {
             "common/scripted_effects/te_cease_fire_effects.txt",  # te_cfl_can_demand
+            # te_nz_can_threaten; te_nz_run_play is only how a country takes over buildings on its own soil
+            "common/scripted_effects/te_nz_effects.txt",
             "common/scripted_effects/te_pa_protect_effects.txt",  # te_pa_gp_can_press
             "events/irredentism_events.txt",  # irredentism.1's Option C
             "events/world_war_events.txt",  # world_war_conditions_met

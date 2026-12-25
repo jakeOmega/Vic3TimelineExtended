@@ -2,6 +2,7 @@
 # started a play. The article rests on the engine asking can_start_diplomatic_plays_against for every type of play,
 # which nobody has seen. Only a failure is logged, once a game: a bound country that starts nothing may not have
 # wanted to. Independence from an overlord is allowed, and dp_nuclear_exchange is a war a launch opens by script.
+# So is the play te_nz_run_play opens and wins at once, which only moves a country's own buildings to it.
 # Root = the play; scope:initiator and scope:target are the hook's own (vanilla's comment on the on-action).
 on_diplomatic_play_started = {
 	on_actions = {
@@ -16,6 +17,12 @@ te_renounced_plays_on_started = {
 		exists = scope:target
 		scope:initiator = { NOT = { is_direct_subject_of = scope:target } }
 		NOT = { is_diplomatic_play_type = dp_nuclear_exchange }
+		NOT = {
+			AND = {
+				is_diplomatic_play_type = dp_force_nationalization
+				scope:initiator = { has_variable = te_nz_got }
+			}
+		}
 	}
 	effect = {
 		set_global_variable = { name = te_renounced_plays_sc_done value = yes }
