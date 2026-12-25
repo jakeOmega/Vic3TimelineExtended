@@ -921,7 +921,8 @@ the People view sums it up for all of them.
 The Focus button sets the goal: Self-Sufficiency (100%), Balanced (70%) or Export
 (40%). The People view sets every colony at once. On chemical rockets Export pays on
 Mercury, Venus and Mars, and from Jupiter out a colony costs less looking after
-itself. The AI chooses the same way.
+itself. The AI sets a colony to Self-Sufficiency where freight takes more than 30%
+of the price, to Balanced everywhere else, and never to Export.
 
 **Cut off.** A colony neither exports nor imports while it is blockaded or
 occupied, or while you can't launch. The less it makes for itself, the more its
