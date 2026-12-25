@@ -151,7 +151,7 @@ class TestFigures(unittest.TestCase):
     def test_bars_start_where_the_targets_do(self):
         for pillar in ("party", "police"):
             base = re.search(r"value = (\d+)", VALUES[f"te_ops_{pillar}_target"]).group(1)
-            self.assertIn(f"starts from {base} ", self.loc[f"te_ops_{pillar}_bar_desc"])
+            self.assertIn(f"starts from {base} ", self.loc[f"concept_te_backing_{pillar}_desc"])
         self.assertIn("value = te_ops_t_loyalty", VALUES["te_ops_army_target"])
 
     def test_the_caps_are_the_ones_the_texts_give(self):

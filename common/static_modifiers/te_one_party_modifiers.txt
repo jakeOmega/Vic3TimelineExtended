@@ -41,6 +41,7 @@ te_ops_army_risk = {
 te_ops_generals_paid = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+	country_te_budget_expense_covert_add = 1
 }
 
 # On each commander meanwhile.

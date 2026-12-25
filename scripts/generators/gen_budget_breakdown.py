@@ -52,7 +52,9 @@ SOURCES = {
         # (society_technology_events.11) is the intelligence ministry's work.
         "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost",
                                        # The security doctrine's bill (counterterrorism.md).
-                                       "te_ct_doctrine_cost")),
+                                       "te_ct_doctrine_cost",
+                                       # What a one-party state's leader pays the generals (one_party_leadership.md).
+                                       "te_ops_generals_paid")),
         # A world event's host pays while it builds (ch_world_event_modifiers.txt).
         "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost", "ch_sponsor_orgs_cost",
                                           "ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building")),

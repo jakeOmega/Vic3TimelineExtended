@@ -55,8 +55,23 @@ te_one_party.1 = {
 			te_ops_plot_ends = yes
 		}
 		ai_chance = {
-			base = 0
-			modifier = { add = te_ops_odds_party }
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_party >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 70 }
+				add = 30
+			}
 		}
 	}
 
@@ -76,8 +91,23 @@ te_one_party.1 = {
 			te_ops_plot_ends = yes
 		}
 		ai_chance = {
-			base = 0
-			modifier = { add = te_ops_odds_army }
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_army >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 70 }
+				add = 30
+			}
 		}
 	}
 
@@ -93,8 +123,23 @@ te_one_party.1 = {
 		}
 		add_radicals = { value = 0.02 }
 		ai_chance = {
-			base = 0
-			modifier = { add = te_ops_odds_police }
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_police >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 70 }
+				add = 30
+			}
 		}
 	}
 }
@@ -296,8 +341,23 @@ te_one_party.4 = {
 			}
 		}
 		ai_chance = {
-			base = 0
-			modifier = { add = te_ops_odds_police }
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_police >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 70 }
+				add = 30
+			}
 		}
 	}
 
@@ -478,8 +538,23 @@ te_one_party.6 = {
 			te_ops_show_bars = yes
 		}
 		ai_chance = {
-			base = 0
-			modifier = { add = te_ops_odds_hold }
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_hold >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 70 }
+				add = 30
+			}
 		}
 	}
 }
@@ -557,9 +632,6 @@ te_one_party.7 = {
 			set_variable = { name = te_ops_style value = 1 }
 			set_variable = { name = te_ops_style_lock days = 1825 }
 			te_ops_show_bars = yes
-		}
-		show_as_tooltip = {
-			add_modifier = { name = te_ops_shared_leadership }
 		}
 		ai_chance = {
 			base = 1
