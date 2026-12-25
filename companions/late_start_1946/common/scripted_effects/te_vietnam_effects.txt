@@ -461,6 +461,8 @@ te_vietnam_open_play = {
 			te_vietnam_fighting = no
 		}
 		c:VNM = {
+			# This war has its own ending: the main mod's cease-fire lines draw no line in it
+			set_variable = { name = te_cfl_own_script value = 1 days = 5475 }
 			end_truce = c:FRA
 			create_diplomatic_play = {
 				name = te_vietnam_war_name

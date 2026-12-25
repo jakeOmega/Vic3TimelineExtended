@@ -40,6 +40,14 @@ is_weak_power_bloc = {
 # scope:stakeholder = the stakeholder of the initial war goal, in case it's not the target country
 # scope:state = if the war goal is targeting a state, that. otherwise, empty
 can_start_diplomatic_plays_against = {
+	# TE: bound by Renunciation of War (128_renunciation_of_war.txt). A subject may still seek independence
+	custom_tooltip = {
+		text = te_renounced_plays_start_tt
+		OR = {
+			te_has_renounced_plays = no
+			is_direct_subject_of = scope:target_country
+		}
+	}
 	# Not allowed to attack subjects of play participants
 	# Exception: a direct subject is always allowed to backstab their overlord (subject-targeting and occupation checks are handled in C++)
 	trigger_if = {
@@ -98,6 +106,17 @@ can_start_diplomatic_plays_against = {
 # scope:initiator = country that started the play (i.e the attacker)
 # scope:region = strategic region of the initial war goal
 can_join_side_in_diplomatic_play = {
+	# TE: a country bound by Renunciation of War joins no one who started a play, except its own overlord
+	custom_tooltip = {
+		text = te_renounced_plays_join_tt
+		OR = {
+			te_has_renounced_plays = no
+			scope:target_country = {
+				scope:initiator != this
+			}
+			is_subject_of = scope:target_country
+		}
+	}
 	# Might be disallowed by power bloc
 	NOT = {
 		custom_tooltip = {

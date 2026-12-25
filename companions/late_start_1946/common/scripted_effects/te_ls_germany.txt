@@ -1,7 +1,8 @@
 ﻿# Germany and Austria. In November 1943 the Allies declared the union of 1938 null and void (the Moscow Declaration), and the
 # State Treaty of 1955 forbade another. In the twenty-fourth test game West Germany took Austria in, and none of the four
 # powers said a word. A German state that has Austrian land now hears from each of them, whoever plays it.
-# te_ls_germany_seen, on the German state: it has been asked. te_ls_germany_objections, on it: how many powers want Austria free.
+# te_ls_germany_seen, on the German state: the powers have been told. te_ls_germany_asked, on it: one of them wants Austria
+# free, and the demand is on its way or has been answered.
 
 # Any scope, monthly
 te_ls_germany_month = {
@@ -44,7 +45,6 @@ te_ls_germany_look = {
 				NOT = { has_variable = te_ls_germany_seen }
 			}
 			set_variable = te_ls_germany_seen
-			set_variable = { name = te_ls_germany_objections value = 0 }
 			save_scope_as = te_ls_germany
 			debug_log = "TE_LATE_START [SCOPE.sCountry('te_ls_germany').GetNameNoFormatting] holds Austria date=[TimeKeeper.GetCurrentDate.GetString]"
 			every_country = {
@@ -54,7 +54,6 @@ te_ls_germany_look = {
 				}
 				trigger_event = { id = te_ls_germany.1 days = 5 popup = yes }
 			}
-			trigger_event = { id = te_ls_germany.2 days = 30 popup = yes }
 		}
 		else_if = {
 			limit = {
@@ -62,15 +61,24 @@ te_ls_germany_look = {
 				te_ls_holds_austria = no
 			}
 			remove_variable = te_ls_germany_seen
+			if = {
+				limit = { has_variable = te_ls_germany_asked }
+				remove_variable = te_ls_germany_asked
+			}
 		}
 	}
 }
 
-# Country scope, a victor: it wants Austria freed
+# Country scope, a victor: it wants Austria freed. The first to say so sends the demand (te_ls_germany.4), 25 days ahead, so that
+# the others can join it. A demand queued with the question itself would be dropped, since nobody has objected yet that day
 te_ls_object_to_germany = {
-	set_variable = { name = te_ls_objected value = 1 days = 90 }
+	set_variable = { name = te_ls_objected value = 1 days = 180 }
 	scope:te_ls_germany ?= {
-		change_variable = { name = te_ls_germany_objections add = 1 }
+		if = {
+			limit = { NOT = { has_variable = te_ls_germany_asked } }
+			set_variable = te_ls_germany_asked
+			trigger_event = { id = te_ls_germany.4 days = 25 }
+		}
 	}
 }
 
@@ -95,6 +103,7 @@ te_ls_free_austria = {
 				}
 			}
 			order_by = state_population
+			max = 1
 			save_scope_as = te_ls_austrian_land
 		}
 		create_country = {
@@ -102,6 +111,14 @@ te_ls_free_austria = {
 			origin = ROOT
 			state = scope:te_ls_austrian_land
 			on_created = { set_country_type = recognized }
+		}
+		c:AUS ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			# Its share of Germany's debt
+			trigger_event = { id = te_late_start.34 days = 1 }
 		}
 	}
 	every_scope_state = {
@@ -176,7 +193,15 @@ te_ls_bonn_votes = {
 	}
 	# He led his party in the British zone, whose people don't come over when the zones join
 	else = {
-		te_ecw_seat_heir = { WHO = te_late_start_GUK_konrad_adenauer }
+		create_character = {
+			template = te_late_start_GUK_konrad_adenauer
+			on_created = {
+				set_as_interest_group_leader = yes
+				set_character_as_ruler = yes
+				# Made anew at 73, he would die within a few years. From May 1949 to April 19, 1967
+				te_late_start_lives_on = { DAYS = 6540 }
+			}
+		}
 	}
 }
 
@@ -236,9 +261,10 @@ te_ls_leave_treaties = {
 	}
 }
 
-# Any of the three western zones: no army of its own, as long as the AI plays it. It wanted 159 battalions in 1953
+# Any of the three western zones: no army of its own, as long as the AI plays it. It wanted 159 battalions in 1953. Twenty years,
+# as the statute has, unless te_ls_may_have_army ends it
 te_ls_no_army = {
-	set_variable = { name = te_ai_army_ceiling value = 5 }
+	set_variable = { name = te_ai_army_ceiling value = 5 years = 20 }
 }
 
 te_ls_may_have_army = {

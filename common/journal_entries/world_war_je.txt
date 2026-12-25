@@ -266,6 +266,16 @@ je_world_war = {
 				trigger = { ww_brink_list_shown = yes }
 			}
 		}
+		# Only while a Renunciation of War binds us.
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_renounced_unmet
+				trigger = {
+					ww_brink_list_shown = yes
+					te_has_renounced_plays = yes
+				}
+			}
+		}
 		# The event's cooldown (cooldown = long_modifier_time), which only the
 		# marker the event sets shows (ww_brink_recent).
 		first_valid = {

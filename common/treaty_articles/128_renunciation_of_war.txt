@@ -1,0 +1,262 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_renunciation_of_war (treaties.md)
+# The source starts no diplomatic play, and joins no one else's on the
+# side that started it, while the article stands. It may still defend
+# itself, join a defender, and seek independence from its overlord.
+# Historical: the Kellogg-Briand Pact (Paris, 1928), article 9 of
+# Japan's constitution (1947).
+#
+# The marker below is the mod's own, read by can_start_diplomatic_plays_against
+# and can_join_side_in_diplomatic_play (common/scripted_rules/). Not
+# vanilla's country_disallow_aggressive_plays_bool: that one also ends the
+# country's alliances, defensive pacts, investment rights, rivalries and
+# embargoes, whose requirement_to_maintain reads it.
+# =================================================================
+te_renunciation_of_war = {  # REVIEWED 2026-12-25 (involvement): an imposed restriction, like forced_disarmament and vanilla's law commitment, which build none
+	# Borrowed until its own is rendered (icon_prompts.py).
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/non_colonization_agreement_treaties.dds"
+	kind = directed
+	cost = 150
+
+	relations_progress_per_day = -0.25
+	relations_improvement_min = 0
+
+	flags = {
+		show_in_lens
+		can_be_enforced
+		can_be_renegotiated
+		giftable
+		hostile
+	}
+
+	usage_limit = once_per_side
+
+	maintenance_paid_by = target_country
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	source_modifier = {
+		country_te_renounced_plays_bool = yes
+	}
+
+	visible = {
+		always = yes
+	}
+
+	# ROOT is the source. A puppet, or a country under Sakoku, starts no plays
+	# as it is, so there is nothing for it to renounce.
+	possible = {
+		has_diplomatic_relevance = scope:other_country
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+		aggressive_diplomatic_plays_permitted = yes
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_renunciation_of_war }
+		}
+	}
+
+	# Broken inside the binding period by the country that made the promise:
+	# vanilla's law commitment's price (20_law_commitment.txt), 10 relations and
+	# 2 infamy a year left, 10 to 50 and 5 to 20.
+	on_break = {
+		if = {
+			limit = { scope:withdrawing_country = scope:article_options.source_country }
+			scope:withdrawing_country = {
+				change_relations = {
+					country = scope:non_withdrawing_country
+					value = {
+						add = -10
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = -10
+						min = -50
+					}
+				}
+				change_infamy = {
+					value = {
+						add = 2
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0.05
+			if = {
+				limit = {
+					country_rank >= rank_value:major_power
+				}
+				add = 0.05
+			}
+		}
+
+		# Asked for in a treaty, or pressed as a war goal, only of a country that
+		# threatens the demander.
+		proposal_weight = { value = te_renunciation_of_war_ai_demand_weight }
+		wargoal_score_multiplier = { value = te_renunciation_of_war_ai_demand_weight }
+
+		inherent_accept_score = {
+			value = 0
+
+			# Source (gives up starting plays)
+			if = {
+				limit = {
+					scope:source_country = this
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -60
+				}
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RANK"
+					if = {
+						limit = { country_rank >= rank_value:great_power }
+						value = -150
+					}
+					else_if = {
+						limit = { country_rank >= rank_value:major_power }
+						value = -60
+					}
+					else_if = {
+						limit = { country_rank <= rank_value:insignificant_power }
+						value = 20
+					}
+				}
+				# Land it still means to take
+				if = {
+					limit = { number_of_claims > 0 }
+					add = {
+						desc = "te_renunciation_ai_claims"
+						value = -60
+					}
+				}
+				if = {
+					limit = {
+						ig:ig_armed_forces ?= {
+							is_in_government = yes
+						}
+					}
+					add = {
+						desc = "AI_ARMED_FORCES_IN_GOVERNMENT"
+						value = -30
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_attitude = { who = scope:target_country attitude = domineering }
+							has_attitude = { who = scope:target_country attitude = belligerent }
+							has_attitude = { who = scope:target_country attitude = antagonistic }
+						}
+					}
+					add = {
+						desc = "AI_HOSTILE_ATTITUDE"
+						value = -50
+					}
+				}
+				# Beaten lately, and in no state to start anything
+				if = {
+					limit = {
+						OR = {
+							has_modifier = country_humiliated
+							has_modifier = country_cut_down_to_size
+						}
+					}
+					add = {
+						desc = "te_renunciation_ai_beaten"
+						value = 40
+					}
+				}
+			}
+			# Target (safe from the source)
+			else = {
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -10
+				}
+				if = {
+					limit = { te_renunciation_source_threatens = yes }
+					add = {
+						desc = "te_renunciation_ai_threat"
+						value = 40
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the conceding source is bound, as in vanilla's law commitment.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+
+	# Forced Disarmament's price
+	wargoal = {
+		execution_priority = 80
+		contestion_type = control_target_country_capital
+
+		maneuvers = {
+			value = 0
+
+			add = {
+				desc = "MANEUVERS_BASE_VALUE"
+				value = 2.5
+			}
+
+			scope:target_country = {
+				multiply = {
+					desc = "MANEUVERS_TARGET_COUNTRY_POPULATION_FACTOR"
+					value = total_population
+					divide = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR
+					multiply = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER
+					max = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL
+				}
+			}
+		}
+
+		infamy = {
+			value = 0
+
+			add = {
+				desc = "INFAMY_BASE_VALUE"
+				value = 15
+			}
+			scope:target_country = {
+				multiply = {
+					value = gdp
+					divide = 10000000
+					add = 1
+					max = 2.5
+				}
+			}
+		}
+	}
+}
