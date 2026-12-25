@@ -12,7 +12,8 @@ What is flattened: an effect whose name appears exactly once in the mod's script
 call (`name = yes`, or `name = { K = v ... }` with only plain `K = v` pairs that pass every `$PARAM$` the body uses).
 What is kept: a name vanilla also defines, one a name built from a parameter could spell (`te_x_$KEY$ = yes`), one
 passed by name as a value, a recursive one, one whose body has `[[PARAM]` blocks or any `$` that is not a plain
-`$PARAM$` or `$PARAM|default$`, and the names in `KEEP` (the QA harness, the console or a companion mod uses them by name).
+`$PARAM$` or `$PARAM|default$`, one that a companion mod's script (`companions/*/`) names or could build, since it loads beside
+the deployed copy and calls it by name, and the names in `KEEP`.
 
 Line numbers are kept: the body goes on the line of the call, comments dropped and whitespace folded, followed by as
 many blank lines as the call spanned, and a definition is replaced by as many blank lines as it had. So a line the
@@ -44,9 +45,8 @@ SCRIPT_DIRS = ("common", "events")
 EFFECTS_DIR = Path("common") / "scripted_effects"
 OUT_DIR = REPO_ROOT / "build" / "flat"
 
-# Names a session outside the mod's own script calls (the QA harness's setups and the console), and names a companion mod
-# replaces by a file of the same path (companions/late_start_1946), and te_demog_rf_move, which its transfers of Germans
-# call. Kept as effects.
+# Names a session outside the mod's own script calls (the QA harness's setups and the console). The names the companion
+# mods in this repo use are found by reading them (`companion_script`); the two here are also kept without them.
 KEEP: frozenset[str] = frozenset({"te_demog_start_ring", "te_demog_rf_move"})
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
@@ -152,6 +152,12 @@ class Flattener:
         self.gui_words: set[str] = set()
         for path in (root / "gui").rglob("*.gui"):
             self.gui_words.update(_IDENT.findall(mask(path.read_text(encoding="utf-8-sig", errors="replace"))))
+        # The companion mods' script, read and never rewritten: it calls the main mod's effects by name in the game.
+        self.companion_script = [mask(path.read_text(encoding="utf-8-sig", errors="replace"))
+                                 for path in sorted((root / "companions").glob("*/*/**/*"))
+                                 if path.suffix in (".txt", ".gui")
+                                 and path.relative_to(root).parts[2] in (*SCRIPT_DIRS, "gui")]
+        self.companion_words = {word for text in self.companion_script for word in _IDENT.findall(text)}
 
     def masked(self, rel: str) -> str:
         if rel not in self.masks:
@@ -193,8 +199,8 @@ class Flattener:
 
     def built_patterns(self) -> list[re.Pattern]:
         out, seen = [], set()
-        for rel in self.files:
-            for m in _BUILT.finditer(self.masked(rel)):
+        for text in [*map(self.masked, self.files), *self.companion_script]:
+            for m in _BUILT.finditer(text):
                 token = m.group(1)
                 if token in seen or not re.sub(r"\$[A-Za-z0-9_|]+\$", "", token).strip("_"):
                     continue
@@ -234,6 +240,8 @@ class Flattener:
                 reason = "kept by name"
             elif name in self.gui_words:
                 reason = "named in a gui file"
+            elif name in self.companion_words:
+                reason = "a companion mod names it"
             elif counts.get(name, 0) - 1 < 1:
                 reason = "not called"
             elif counts.get(name, 0) - 1 > max_calls:

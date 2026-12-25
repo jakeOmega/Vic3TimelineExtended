@@ -123,6 +123,23 @@ class Small(unittest.TestCase):
         self.assertEqual(done, ["inner"])
         self.assertIn("not another effect", skipped["outer"])
 
+    def test_what_a_companion_mod_calls_keeps_its_name(self):
+        """In a laptop game of the 2026 start an effect it called was gone from the deployed main mod (2026-12-24)."""
+        helpers = ("called", "called_with", "built_a", "noted", "free")
+        _, done, skipped = self.run_tree({
+            "common/scripted_effects/a.txt": (
+                "".join(f"{name} = {{ add_x = 1 }}\n" for name in helpers)
+                + "outer = { " + " ".join(f"{name} = yes" for name in helpers) + " }\n"),
+            "companions/later/common/scripted_effects/b.txt":
+                "b = { called = yes built_$K$ = yes } # noted = yes\n",
+            "companions/later/events/b.txt": "b.1 = { immediate = { called_with = { K = 1 } } }\n",
+            "companions/later/docs/b.txt": "free = yes\n",
+        })
+        self.assertEqual(["free", "noted"], done)
+        self.assertIn("companion", skipped["called"])
+        self.assertIn("companion", skipped["called_with"])
+        self.assertIn("built name", skipped["built_a"])
+
     def test_a_long_body_keeps_its_lines(self):
         long_body = "\n".join(f"\tset_variable = {{ name = v{i} value = {i} }}" for i in range(60))
         f, done, _ = self.run_tree({
@@ -250,6 +267,16 @@ class WholeMod(unittest.TestCase):
             for number, line in enumerate(self.f.files[rel].split("\n"), 1):
                 if len(line) > flat.LONG_LINE:
                     self.assertLessEqual(len(line), longest, f"{rel}:{number}")
+
+    def test_no_flattened_name_is_called_by_a_companion_mod(self):
+        """Read here with a plain pattern, not the tool's own reading of the companions."""
+        gone, mods = set(self.done), 0
+        for mod in sorted(p for p in (REPO / "companions").glob("*") if (p / "common").is_dir()):
+            mods += 1
+            for path in sorted(p for top in ("common", "events") for p in (mod / top).rglob("*.txt")):
+                called = set(re.findall(r"\b(\w+)\s*=\s*(?:yes\b|\{)", re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))))
+                self.assertEqual(set(), gone & called, path)
+        self.assertGreater(mods, 0)
 
     def test_no_flattened_name_is_left_in_the_deployed_script(self):
         for rel in self.f.changed():
