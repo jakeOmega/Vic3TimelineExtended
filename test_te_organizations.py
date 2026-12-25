@@ -1,6 +1,7 @@
 """International organizations (docs/systems/mod_systems/organizations.md): off unless switched on, the window's figures are
 the modifiers', every code a script writes has its words, every button's number means the same on both sides, and what
 the system puts on a country comes off again."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -26,7 +27,8 @@ ON_ACTIONS = code("common/on_actions/te_io_on_actions.txt")
 MESSAGES = code("common/messages/te_io_messages.txt")
 EVENTS = code("events/te_io_events.txt")
 GUI = read("gui/te_organizations.gui")
-UNIFY = re.findall(r"^(dp_\w+) = \{", read("common/diplomatic_plays/te_unification_plays.txt"), re.M)
+PLAYS = re.findall(r"^(?:\w+:)?(dp_\w+) = \{(.*?)^\}", read("common/diplomatic_plays/te_unification_plays.txt"), re.M | re.S)
+VANILLA_PLAYS = json.loads(read("vanilla_parsed/common/diplomatic_plays.json"))
 
 
 def loc():
@@ -38,6 +40,19 @@ def loc():
 
 
 LOC = loc()
+
+
+def vanilla_plays(node):
+    """Each vanilla play and its war goal, wherever the snapshot nests them."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key.startswith("dp_") and isinstance(value, list) and len(value) == 2 and isinstance(value[1], dict):
+                yield key, value[1].get("war_goal", [None, None])[1]
+            else:
+                yield from vanilla_plays(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from vanilla_plays(value)
 
 
 def block(text, name):
@@ -161,6 +176,14 @@ class ModifierTest(unittest.TestCase):
         self.assertIn("te_io_refresh = yes", block(EFFECTS, "te_io_teardown"))
         self.assertIn("te_io_on = yes", block(EFFECTS, "te_io_refresh"))
 
+    def test_the_teardown_takes_off_the_timed_modifier_too(self):
+        self.assertIn("remove_modifier = te_io_forsaken", block(EFFECTS, "te_io_teardown"))
+
+    def test_a_stale_draft_seats_nobody_who_is_gone(self):
+        joined = block(EFFECTS, "te_io_activate").split("te_io_join = yes")[0]
+        self.assertIn("is_country_alive = yes", joined)
+        self.assertIn("te_io_can_act = yes", joined)
+
 
 class WordsTest(unittest.TestCase):
     def codes(self, name, var):
@@ -266,12 +289,48 @@ class TiesTest(unittest.TestCase):
             self.assertTrue(reads and set(reads) == {"?="}, name)
 
     def test_a_unification_play_attacks_nobody(self):
+        unify = {name for name, _ in PLAYS} | {"dp_unify_russia"}  # the last a civil war between Russian factions
+        found = dict(vanilla_plays(VANILLA_PLAYS))
+        self.assertIn("dp_unify_arabia", found)  # annexes one country, for infamy: an attack
+        unify |= {name for name, goal in found.items() if goal in ("unification", "unification_leadership")}
         self.assertEqual(sorted(re.findall(r"is_diplomatic_play_type = (\w+)", block(TRIGGERS, "te_io_play_unifies"))),
-                         sorted(UNIFY))
+                         sorted(unify))
+
+    def test_a_mandate_and_a_decree_attack_nobody(self):
+        no_attack = block(TRIGGERS, "te_io_play_no_attack")
+        for line in ("te_io_play_unifies = yes", "is_diplomatic_play_type = dp_te_un_mandate_restore_state",
+                     "te_nz_is_decree_play = yes"):
+            self.assertIn(line, no_attack)
+        for name in ("te_io_play_opened", "te_io_war_opened"):
+            self.assertIn("te_io_play_no_attack = no", block(ON_ACTIONS, name))
 
     def test_who_attacks_a_fellow_member_is_out_before_the_call(self):
         body = block(ON_ACTIONS, "te_io_play_opened")
         self.assertLess(body.index("te_io_attacked_fellow = yes"), body.index("te_io_call = yes"))
+
+
+    def test_who_already_fights_either_side_is_not_called(self):
+        """te_io_call_stands spares a player that; the AI must not lose prestige for it either."""
+        for name in ("te_io_callable", "te_io_call_stands"):
+            for who in ("te_io_target", "te_io_att"):
+                self.assertIn(f"NOT = {{ has_war_with = scope:{who} }}", block(TRIGGERS, name), name)
+
+
+class SeatsTest(unittest.TestCase):
+    def test_who_may_join_is_the_uns_test_without_recognition(self):
+        un = block(code("common/scripted_triggers/un_membership_triggers.txt"), "un_membership_eligible")
+        ours = block(TRIGGERS, "te_io_can_act")
+        self.assertEqual(ours.split()[:-6], un.replace("NOT = { un_government_unrecognized = yes }", "").split())
+
+    def test_a_rival_of_its_own_alone_is_shared_with_nobody(self):
+        values = code("common/script_values/te_io_values.txt")
+        self.assertIn("te_io_threat_to_others = yes", block(values, "te_io_st_need"))
+        self.assertIn("NOT = { this = scope:te_io_c }", block(TRIGGERS, "te_io_threat_to_others"))
+
+    def test_one_seats_influence_does_not_buy_two(self):
+        """The figure lags the seat by a day, so on a paused game it would pay for each seat in turn."""
+        self.assertIn("NOT = { has_variable = te_io_jn }", block(TRIGGERS, "te_io_btn_influence"))
+        self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
 
 
 class EventsTest(unittest.TestCase):

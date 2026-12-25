@@ -49,6 +49,15 @@ at filing only, so leaning on the judges can't end the case it was meant to sway
 | 10 | warrant | The Warrant Case (Katz, 1967; Carpenter, 2018) | cellular networks; Minimal Privacy or Intrusive Surveillance | Intelligentsia / Armed Forces; state, rights | suppression cost +10%, legitimacy +3 | suppression cost −10%, Judicial Independence growth −1 |
 | 11 | formula | The Sealed Formula (Loomis, 2016) | Algorithmic Jurisprudence | Intelligentsia / Industrialists; state | independence ceiling +10, population bureaucracy cost +3% | population bureaucracy cost −3%, legitimacy −3 |
 | 12 | shift | The Last Shift (no real case yet) | Unrestricted Automation; Displaced Workers above zero | Trade Unions / Industrialists | lower strata standard of living +1, investment pool contribution −2 points | labor movement support +20%, Trade Unions approval −1, investment pool contribution +2 points |
+| 13 | smoke | The Smoke Case (Georgia v. Tennessee Copper, 1907): a works must stop smoke that ruins its neighbors' land | an incorporated state with pollution over 100 and a level-3 heavy industry building | Rural Folk / Industrialists | pollution −10%, heavy industry throughput −2% | heavy industry throughput +2%, Rural Folk approval −1 |
+| 14 | capture | The Capture Order Case (West Virginia v. EPA, 2022): plants ordered to capture carbon without a law that says so | any Capture Standard | Industrialists / Intelligentsia; state | heavy industry throughput +3%, greenhouse gas emissions +3%, environmental movement support +20% | greenhouse gas emissions −3%, Industrialists approval −1 |
+| 15 | damages | The Climate Damages Case (Lliuya v. RWE, 2015–2025): oil companies must pay for what a warmer climate costs | Global Warming rule; environmental movement technology; 1.0 °C or more; an Oil Rig | Rural Folk / Industrialists | Industrialists strength −5%, investment pool contribution −2 points, greenhouse gas emissions −3% | Industrialists strength +5%, environmental movement support +20% |
+| 16 | driver | The Driverless Car Case (no ruling yet; a death in Arizona in 2018 was settled): the maker answers for a death | Autonomous Vehicles | Petty Bourgeoisie / Industrialists | legitimacy +3, infrastructure −2% | infrastructure +2%, Petty Bourgeoisie approval −1 |
+| 17 | robot | The Robot Tax Case (no real case yet): a machine can't be taxed for doing a worker's job | Robot Tax; an automated share of 5% or more | Industrialists / Trade Unions; state | investment pool contribution +2 points, tax collection −3%, Trade Unions approval −1 | tax collection +3%, investment pool contribution −2 points |
+
+Cases 13 to 17 were added on 2026-12-25 for climate and automation, also without the owner. Every figure in them is a guess,
+sized to the first twelve. They are events `.13`–`.17`, after which `.20` and `.21` are the rulings: a case past the
+nineteenth needs an event number of its own.
 
 A case is **moot** when its subject is gone before the ruling (Segregation repealed, the trust-busting law replaced) or the
 court no longer hears such cases. It leaves the docket and may be filed again. The war ending doesn't moot The Seized Mills.
@@ -61,17 +70,17 @@ tab's tooltip. The bar stops at −50 and +50; the figure is the true sum.
 
 | Term | Points |
 |---|---|
-| Settled law | trust +10, seizure +5, strike 0, dossier, gold, archive and formula −5, warrant and shift −10, schools, title and climate −15 |
+| Settled law | trust +10, seizure +5, strike and driver 0, dossier, gold, archive, formula, smoke and capture −5, warrant, shift and robot −10, schools, title, climate and damages −15 |
 | Judicial Independence (state cases) | (score − 50) × 0.2: −4 at 30, +10 at 100 |
 | Judiciary law (rights cases) | Judicial Supremacy +10, Constitutional Review +5, otherwise −5 |
 | Interest Groups | (clout for − clout against) × 50, at most ±15 |
-| Movement support | the linked movement's support × 100, at most ±15 (labor against in 1, for in 12; civil rights 6; anti-war 7; cultural minority 8; environmental 9) |
+| Movement support | the linked movement's support × 100, at most ±15 (labor against in 1 and 17, for in 12; civil rights 6; anti-war 7; cultural minority 8; environmental for in 9, 13 and 15, against in 14) |
 | War (state cases) | −10 while at war |
 | Government's brief | ±10, or −25 for leaning on the judges |
 
 ## 5. The two decisions
 
-**Filing** (`te_jud_docket_events.1`–`.12`, one an event, each with its own text and picture):
+**Filing** (`te_jud_docket_events.1`–`.17`, one an event, each with its own text and picture):
 
 - Leave it to the judges (the default): Judicial Independence +3.
 - Argue against the claim: −10. The group behind it disapproves.
@@ -91,11 +100,11 @@ tab's tooltip. The bar stops at −50 and +50; the figure is the true sum.
 
 ## 6. State, and a revolution's winner
 
-All state is in country variables, so the winner continues the nation: the case (`te_jud_lc_case` 1–12, `_brief`, `_due`
+All state is in country variables, so the winner continues the nation: the case (`te_jud_lc_case` 1–17, `_brief`, `_due`
 as a month index), a ruling waiting for its answer (`te_jud_lc_ruled`) and, per case, `te_jud_lc_side_<key>` and
 `te_jud_lc_until_<key>`, kept for good. The monthly pulse rules by the month index, not a delayed event, and puts a ruling
 again after five months without an answer, so nothing is lost with the loser. `te_jud_lc_refresh_side` is the only writer of
-the 24 precedent modifiers: it adds or removes each to match the variables.
+the 34 precedent modifiers: it adds or removes each to match the variables.
 
 ## 7. The interface
 

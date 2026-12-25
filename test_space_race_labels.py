@@ -1088,7 +1088,7 @@ class LabelBudgetTest(unittest.TestCase):
                          "Ambitious\\n−360 a week")
         self.assertEqual(_render(_loc("je_space_race_widget_ov_safe_orbital")), "Safe\\n−22.5 a week")
         self.assertEqual(_render(_loc("je_space_race_widget_progress_solar_colonization")), "99999 / 800 (+99.9/mo)")
-        self.assertEqual(_render(_loc("je_space_race_widget_eta_solar_colonization")), "1600 months")
+        self.assertEqual(_render(_loc("je_space_race_widget_eta_solar_colonization")), "3200 months")
         self.assertEqual(_render(_loc("je_space_race_widget_funding_past_cap_suborbital")), "99 / 99 (+1.6)")
         self.assertEqual(_render(_loc("je_space_race_widget_progress_interstellar_results")), "132 / 132 months")
         self.assertEqual(_render(_loc("je_space_race_widget_risk_mars_landing")), "Risk: 50%/mo")

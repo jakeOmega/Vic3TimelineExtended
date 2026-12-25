@@ -361,6 +361,10 @@ The solar colony life events were drafted at 2% and 1% a month with no cooldown 
 - **`ai_chance` blocks in events use MTTH (Mean Time To Happen) syntax**, NOT script value syntax.
 - **Correct:** `ai_chance = { base = 5 modifier = { trigger = { <condition> } add = 3 } }`
 - **WRONG:** `ai_chance = { base = 5 if = { limit = { <condition> } add = 3 } }` — causes silent failures.
+- **An option that costs 15% of a year's income or more, starts a war or orders a strike gives the AI the test its
+  sister options have** (2026-12-25 review: some twenty had none). For money: `in_default = yes` factor 0 and
+  `scaled_debt > 0.5` factor 0.2, leaving another option above 0. `gold_reserves` is an amount of money; a share of
+  the reserve limit is `scaled_gold_reserves`. `test_ai_choice_guards.py` checks both.
 - **`add` and `factor` take numbers only.** `add = <script value>` is a `Malformed token` at load, so
   don't count on the term; ladder it with one `modifier = { trigger = { <script value> >= N } add = 1 }` per
   step (`scripting_best_practices.md` § Event `ai_chance` Uses MTTH Syntax).

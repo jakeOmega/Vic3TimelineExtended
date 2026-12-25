@@ -1,0 +1,33 @@
+# Occupation play-test checklist
+
+`docs/systems/mod_systems/occupation.md`. **Off** (`te_occ_on = always = no`): set it to `yes` in the test copy only.
+In-game checks do not gate a merge. `grep TE_OCC debug.log` lists each enforced Regime Change and each end, with its
+months, Rooted and Consent.
+
+## What only the game can settle
+
+| Question | How to see it | If not |
+|---|---|---|
+| Does our `on_enforced` run? | one `TE_OCC: Regime Change enforced` line for each goal enforced | `on_wargoal_enforced` runs too, but nothing we have read tells it which goal: compare the loser's laws before and after |
+| Does it run when the target backs down in the play, and more than once for allies with the same goal? | the same line, with its date | nothing to do: the last winner to be noted is asked |
+| Does it run in mid-war, when a goal is taken by its timer, and is the goal then reversed? | a line dated before the peace, for a loser whose laws were given back | clear `te_occ_due` where the laws are not the winner's |
+| Is Resistance still there when the goal is enforced? | after a resisted war, Bitterness in the entry is below 0 | keep the level in the war's own monthly step |
+| What are relations after enforcement? | the diplomacy window on the first day of peace | tune the end's relations |
+| Does an occupied country keep its pacts and guarantees? | an occupied ally of a third country | the marker must be replaced |
+
+## To look at
+
+1. **The question.** `te_occ.1` comes within a month of the peace, and not during the war. "Bring them home" leaves everything as it is
+   without the system.
+2. **The two entries.** Each has a bar, the six terms add up to the number Consent moves toward, and no line shows a raw key.
+3. **The occupied country can't start a play**, and a subject still can for independence.
+4. **The money.** The garrison, the levy and the aid show in both treasuries, and none is above 1% of the occupier's GDP a
+   year, the levy apart.
+5. **The laws.** Change the occupied country's Distribution of Power to one that is neither the first day's nor the occupier's: Rooted falls
+   by 4 a month.
+6. **The ends.** Leave Now at 0, 45 and 80 Rooted (`set_variable = { name = te_occ_rooted value = 80 }`); a subject freed and
+   kept.
+7. **The breaks.** War between the two, a revolution on each side, the switch turned off mid-game: both entries and all five modifiers are
+   gone within a month.
+8. **The AI.** In an unattended run, count the occupations each decade, the courses and the endings. Regime Change is rare, so none in
+   thirty years is possible. All endings the same means the base in `te_occ_t_base` needs tuning.

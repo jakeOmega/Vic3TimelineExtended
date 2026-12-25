@@ -446,6 +446,31 @@ types te_national_politics_widget_types
 					text = "te_np_lc_row_shift"
 					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_np_lc_row_up_shift_tt', 'te_np_lc_row_no_shift_tt' )]"
 				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)0' )]"
+					text = "te_np_lc_row_smoke"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_np_lc_row_up_smoke_tt', 'te_np_lc_row_no_smoke_tt' )]"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)0' )]"
+					text = "te_np_lc_row_capture"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_np_lc_row_up_capture_tt', 'te_np_lc_row_no_capture_tt' )]"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)0' )]"
+					text = "te_np_lc_row_damages"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_np_lc_row_up_damages_tt', 'te_np_lc_row_no_damages_tt' )]"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)0' )]"
+					text = "te_np_lc_row_driver"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_np_lc_row_up_driver_tt', 'te_np_lc_row_no_driver_tt' )]"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)0' )]"
+					text = "te_np_lc_row_robot"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_np_lc_row_up_robot_tt', 'te_np_lc_row_no_robot_tt' )]"
+				}
 			}
 
 			widget = {
@@ -533,6 +558,31 @@ types te_national_politics_widget_types
 						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_shift'), '(CFixedPoint)0' )]"
 						text = "te_np_lc_past_row_shift"
 						tooltip = "te_np_lc_ask_shift"
+					}
+					te_nation_row = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_smoke'), '(CFixedPoint)0' )]"
+						text = "te_np_lc_past_row_smoke"
+						tooltip = "te_np_lc_ask_smoke"
+					}
+					te_nation_row = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_capture'), '(CFixedPoint)0' )]"
+						text = "te_np_lc_past_row_capture"
+						tooltip = "te_np_lc_ask_capture"
+					}
+					te_nation_row = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_damages'), '(CFixedPoint)0' )]"
+						text = "te_np_lc_past_row_damages"
+						tooltip = "te_np_lc_ask_damages"
+					}
+					te_nation_row = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_driver'), '(CFixedPoint)0' )]"
+						text = "te_np_lc_past_row_driver"
+						tooltip = "te_np_lc_ask_driver"
+					}
+					te_nation_row = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_past_robot'), '(CFixedPoint)0' )]"
+						text = "te_np_lc_past_row_robot"
+						tooltip = "te_np_lc_ask_robot"
 					}
 			}
 		}

@@ -48,6 +48,13 @@ class TeardownTests(unittest.TestCase):
         rules = _read("common/game_rules/extra_game_rules.txt")
         self.assertIn("default = te_air_war_disabled", _block(rules, "te_air_war_rule"))
 
+    def test_the_concepts_stay_out_of_the_encyclopedia_with_it(self):
+        off = "default = te_air_war_disabled" in _read("common/game_rules/extra_game_rules.txt")
+        concepts = _read("common/game_concepts/extra_concepts.txt")
+        for name in ("concept_te_aw_campaign", "concept_te_aw_strength"):
+            with self.subTest(concept=name):
+                self.assertEqual("shown_in_encyclopedia = no" in _block(concepts, name), off)
+
     def test_the_entry_ends_with_the_record(self):
         outcome = _block(ENTRY, "je_te_air_war").split("outcome = {")[1]
         self.assertIn("te_aw_stands = no", outcome)

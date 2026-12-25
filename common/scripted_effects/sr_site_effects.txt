@@ -237,6 +237,15 @@ sr_sites_global_monthly = {
 		sr_expansion_sites_begin = yes
 	}
 	sr_sites_monthly = yes
+	# A holder that lost an occupied world (a peace treaty, a break-away) has no
+	# mirror of it left to unmirror, so nothing above counted it down.
+	every_country = {
+		limit = {
+			has_variable = sr_colony_count
+			NOT = { var:sr_colony_count = sr_sites_held_count }
+		}
+		set_variable = { name = sr_colony_count value = sr_sites_held_count }
+	}
 	# From here a new colony starts with no industry of its own (sr_site_econ_step).
 	if = {
 		limit = {

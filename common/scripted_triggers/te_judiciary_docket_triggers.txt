@@ -106,6 +106,30 @@ te_jud_lc_subject_shift = {
 	has_law = law_type:law_unrestricted_automation
 }
 
+te_jud_lc_subject_smoke = {
+	always = yes
+}
+
+te_jud_lc_subject_capture = {
+	OR = {
+		has_law = law_type:law_capture_standard_1
+		has_law = law_type:law_capture_standard_2
+		has_law = law_type:law_capture_standard_3
+	}
+}
+
+te_jud_lc_subject_damages = {
+	has_game_rule = global_warming_enabled
+}
+
+te_jud_lc_subject_driver = {
+	always = yes
+}
+
+te_jud_lc_subject_robot = {
+	has_law = law_type:law_robot_tax
+}
+
 # The case before the court is moot (te_jud_lc_monthly, until the court rules).
 te_jud_lc_moot = {
 	OR = {
@@ -146,6 +170,18 @@ te_jud_lc_moot = {
 			var:te_jud_lc_case ?= 12
 			NOT = { te_jud_lc_subject_shift = yes }
 		}
+		AND = {
+			var:te_jud_lc_case ?= 14
+			NOT = { te_jud_lc_subject_capture = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 15
+			NOT = { te_jud_lc_subject_damages = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 17
+			NOT = { te_jud_lc_subject_robot = yes }
+		}
 	}
 }
 
@@ -162,6 +198,8 @@ te_jud_lc_state_case = {
 		var:te_jud_lc_case ?= 9 # climate
 		var:te_jud_lc_case ?= 10 # warrant
 		var:te_jud_lc_case ?= 11 # formula
+		var:te_jud_lc_case ?= 14 # capture
+		var:te_jud_lc_case ?= 17 # robot
 	}
 }
 

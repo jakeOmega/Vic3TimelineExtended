@@ -1130,6 +1130,20 @@ banking_cycle_events.10 = {
 		ai_chance = {
 			base = 20
 			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
 		}
 	}
 
@@ -1183,7 +1197,24 @@ banking_cycle_events.110 = {
 		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
 		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals pop_type = bureaucrats }
-		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
+		}
 	}
 
 	after = {
@@ -1235,7 +1266,24 @@ banking_cycle_events.160 = {
 		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
 		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals strata = upper }
-		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
+		}
 	}
 
 	after = {
@@ -4244,6 +4292,16 @@ banking_cycle_events.45 = {
 		}
 		ai_chance = {
 			base = 40
+			# The full package is about 5% of our GDP: not on borrowed money.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.5
+					}
+				}
+				factor = 0
+			}
 		}
 	}
 
@@ -4320,6 +4378,16 @@ banking_cycle_events.45 = {
 			modifier = {
 				trigger = { scope:bailout_country ?= { taking_loans = yes } }
 				add = 15
+			}
+			# The full package is about 5% of our GDP: not on borrowed money.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.5
+					}
+				}
+				factor = 0
 			}
 		}
 	}
