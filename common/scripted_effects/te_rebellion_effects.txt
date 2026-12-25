@@ -683,7 +683,7 @@ te_reb_ai_month = {
 		}
 		else_if = {
 			limit = {
-				te_reb_ai_can_pay = yes
+				te_reb_ai_can_relieve = yes
 				te_reb_base_anger <= 0.65
 			}
 			te_reb_set_answer = { N = 3 }
@@ -691,7 +691,7 @@ te_reb_ai_month = {
 		else_if = {
 			# an organization holds its movement's activism up
 			limit = {
-				te_reb_ai_can_pay = yes
+				te_reb_ai_can_relieve = yes
 				te_reb_base_anger <= 0.72
 				scope:te_reb_mv = { te_reb_has_org = yes }
 			}
