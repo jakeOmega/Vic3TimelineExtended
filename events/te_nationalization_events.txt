@@ -326,6 +326,11 @@ te_nationalization.3 = {
 				}
 				add = 25
 			}
+			# A country that wants it back this badly seldom gave notice for nothing.
+			modifier = {
+				trigger = { te_nz_pressure_value >= 65 }
+				factor = 0.4
+			}
 		}
 	}
 }

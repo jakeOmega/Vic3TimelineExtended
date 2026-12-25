@@ -1,0 +1,166 @@
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md). A player's orders; the
+# AI's are given in its month (te_aw_ai_choose), so it never presses these. The
+# order in force is named in the status, so its button is hidden.
+
+te_aw_home_button = {
+	name = "TE_AW_HOME_BUTTON"
+	desc = "TE_AW_HOME_BUTTON_DESC"
+
+	visible = {
+		te_aw_is_bombing = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_home_button_tt
+		hidden_effect = { te_aw_order = { KIND = 0 } }
+	}
+}
+
+te_aw_industry_button = {
+	name = "TE_AW_INDUSTRY_BUTTON"
+	desc = "TE_AW_INDUSTRY_BUTTON_DESC"
+
+	visible = {
+		te_aw_can_bomb = yes
+		NOT = { te_aw_aims_at = { KIND = 1 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_industry_button_tt
+		hidden_effect = { te_aw_order = { KIND = 1 } }
+	}
+}
+
+te_aw_rail_button = {
+	name = "TE_AW_RAIL_BUTTON"
+	desc = "TE_AW_RAIL_BUTTON_DESC"
+
+	visible = {
+		te_aw_can_bomb = yes
+		NOT = { te_aw_aims_at = { KIND = 2 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_rail_button_tt
+		hidden_effect = { te_aw_order = { KIND = 2 } }
+	}
+}
+
+te_aw_cities_button = {
+	name = "TE_AW_CITIES_BUTTON"
+	desc = "TE_AW_CITIES_BUTTON_DESC"
+
+	visible = {
+		te_aw_can_bomb = yes
+		NOT = { te_aw_aims_at = { KIND = 3 } }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_aw_cities_allowed_tt
+			te_aw_cities_forbidden = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_aw_cities_button_tt
+		hidden_effect = { te_aw_order = { KIND = 3 } }
+	}
+}
+
+te_aw_more_button = {
+	name = "TE_AW_MORE_BUTTON"
+	desc = "TE_AW_MORE_BUTTON_DESC"
+
+	visible = {
+		te_aw_is_bombing = yes
+		te_aw_effort_now < te_aw_effort_max
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_more_button_tt
+		hidden_effect = { set_variable = { name = te_aw_effort value = { value = te_aw_effort_now add = 1 max = 3 } } }
+	}
+}
+
+te_aw_less_button = {
+	name = "TE_AW_LESS_BUTTON"
+	desc = "TE_AW_LESS_BUTTON_DESC"
+
+	visible = {
+		te_aw_is_bombing = yes
+		te_aw_effort_now > 1
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_less_button_tt
+		hidden_effect = { set_variable = { name = te_aw_effort value = { value = te_aw_effort_now subtract = 1 min = 1 } } }
+	}
+}
+
+te_aw_next_enemy_button = {
+	name = "TE_AW_NEXT_ENEMY_BUTTON"
+	desc = "TE_AW_NEXT_ENEMY_BUTTON_DESC"
+
+	visible = {
+		te_aw_can_bomb = yes
+		te_aw_has_other_enemy = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_aw_next_enemy_button_tt
+		hidden_effect = { te_aw_next_enemy = yes }
+	}
+}

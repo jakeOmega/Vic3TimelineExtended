@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "ja": "援助レベル、#v [ArticleDraft.GetMinValidQuantity]#!から#v [ArticleDraft.GetMaxValidQuantity]#!まで"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ja": "受益国のGDPに対する1年あたりの援助額（ベーシスポイント）、#v [ArticleDraft.GetMinValidQuantity]#!から#v [ArticleDraft.GetMaxValidQuantity]#!まで（100は1%）"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ja": "借り手のGDPに対する貸付額（ベーシスポイント）、#v [ArticleDraft.GetMinValidQuantity]#!から#v [ArticleDraft.GetMaxValidQuantity]#!まで（100は1%）"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "ja": "完全な保証のうちカバーする割合、#v [ArticleDraft.GetMinValidQuantity]#!から#v [ArticleDraft.GetMaxValidQuantity]#!パーセントまで"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "ja": "この修正は国の他の法律や指導者に従うもので、それらが必要とする間は撤回できません"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "ja": "完済する"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "ja": "残っている借款を一括で返済します。"
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "ja": "債務を踏み倒す"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "ja": "これ以上の支払いを拒否します。他の貸し手は債務不履行と同じように扱います。"
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "ja": "条件の改善を求める"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "ja": "貸し手に返済しやすい条件への変更を求めます。借款ごとに一度だけ求められます。"
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "ja": "所有者に通告する"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "ja": "署名した接収を断念します。"
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "ja": "撤退日を求める"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "ja": "占領国にいつ撤退するのか示すよう求めます。"
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "ja": "国を維持する"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "ja": "駐留軍を置き、その他のことは現地の政府に任せます。"
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "ja": "今すぐ撤退"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "ja": "予告なしに駐留軍を帰国させます。"
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "ja": "撤退日を定める"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "ja": "いつ撤退するかをその国に伝えます。"
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "ja": "別の国を見る"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "ja": "占領している次の国を表示します。"
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "ja": "国を懲罰する"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "ja": "戦争の代償として工場と資金を取り立てます。"
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "ja": "国を復興する"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "ja": "道路、住宅、発電所の費用を出します。"
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ja": "警察を通常の規模と権限に戻します。"
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "ja": "恩義は手に入れる価値がある"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "ja": "相手の政府は対立陣営に属する"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "ja": "相手に敵対的である"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "ja": "相手の人々のもう一方の側を支持している"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "ja": "我が国の投資家の財産を奪い、補償していない"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "ja": "関係が良好である"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "ja": "相手のクーデターが選挙を終わらせた"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "ja": "非同盟を放棄する"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "ja": "[concept_te_non_alignment]を終わらせ、自由に陣営を選べるようにします。"
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "ja": "首脳会談を提案する"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "ja": "もう一方の超大国を会談に招きます。首脳会談はどちらの側からも3年に一度提案できます。\\n\\nAIの政府は、次の合計が#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#!以上なら応じます。現在の合計は#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!です：\\n基本値：#v 10#!\\n両国の関係の半分：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\n対立の年数（最大20）：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\n50を超える対立度：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\n過去3年以内に戦争に至らず終わった両国間の核危機：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -11527,6 +11659,10 @@
   "en": "Static Estimate",
   "ja": "静的推計"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "ja": "軍のクーデター"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "ja": "軍の支持"
@@ -11610,6 +11746,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "ja": "魅力"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "ja": "新政府"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "ja": "非同盟"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12102,6 +12246,10 @@
  "concept_te_reb_reach": {
   "en": "Army's Reach",
   "ja": "軍の到達範囲"
+ },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "ja": "対立度"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -33611,6 +33759,18 @@
   "en": "What the colony is worth to us",
   "ja": "我々にとっての植民地の価値"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ja": "[THIS.GetCountry.GetName]は1か月以内に同意しなければならない：独自の戦争目標があり、そのランクは自陣営で調印する国以上である。"
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ja": "[THIS.GetCountry.GetName]の同意が必要で、現時点では#G 同意する#!：独自の戦争目標があり、そのランクは自陣営で調印する国以上である。"
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ja": "[THIS.GetCountry.GetName]の同意が必要で、現時点では#R 拒否する#!：独自の戦争目標があり、そのランクは自陣営で調印する国以上である。"
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "ja": "休戦を申し入れる"
@@ -33646,6 +33806,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "ja": "過去1年間に線を越えた申し入れがない"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "ja": "我が国とその防衛組織の加盟国との間の[concept_truce]も終了し、加盟国は自由に救援に来られるようになります。"
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33694,6 +33858,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "ja": "戦争が[GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]か月以上続いている"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "ja": "我が国または対象国の同盟国が過去6か月以内に両国間の休戦への同意を拒んでいないか、国際連合が停戦を命じている"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "ja": "これは世界大戦ではない"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -35591,6 +35763,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "ja": "太陽系の植民地化の進捗が、植民地2.5個分の目標になる"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "ja": "援助計画を発表"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "ja": "複数の貧しい国々に、新しい産業のための資金を一度に申し出ます。受け入れた各国は、我が国を4年間拘束する$te_economic_aid$の条約に調印します。"
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "ja": "計画の対象とする国々を選びます。計画全体の費用は、毎年我が国の[concept_gdp]の最大#v 1%#!です。"
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "ja": "南極観測基地を閉鎖"
@@ -35814,6 +35998,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "ja": "我々の$je_space_race_solar_colonization$計画が、まだ空いている拠点に入植するために進められます。その資金と方針には費用がかかり、計画が進行している間は、我々の他の計画が進行しているときと同じく、#b $sr_commercial_space_dividend$#!が一時停止します。該当するすべての拠点が領有された時点で、自動的に停止します。すでに完了していた計画は、#b $sr_solar_system_trade$#!を維持します。"
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "ja": "非同盟を宣言"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -42667,6 +42855,10 @@
   "en": "We are not a member",
   "ja": "加盟国ではない"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "ja": "過去3日以内に獲得した議席の[concept_influence]が反映されている"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "ja": "憲章が最高レベルより下である"
@@ -42893,7 +43085,7 @@
  },
  "te_io_voted_not": {
   "en": "Not yet",
-  "ja": "未投票"
+  "ja": "未開始"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45346,6 +45538,90 @@
  "te_leg_whip_effect_tt": {
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "ja": "政府内のすべての集団が、法案の支持へさらに#v 40#!ポイント傾きます。"
+ },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "ja": "以前の借款を踏み倒した"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "ja": "自国の資金を手放す"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "ja": "金準備が少ない"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "ja": "自国の資金を貸す"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "ja": "自国と比べた利子率"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "ja": "金額の大きさ"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "ja": "この借款についてまだ条件の改善を求めていない"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "ja": "[concept_gold_reserves]で負債を賄える"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "ja": "援助国が[concept_default]ではなく、負債が上限の#v 25%#!未満である"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "ja": "政府間援助が有効である"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "ja": "貸し手がまだ存在する"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "ja": "貸し手の他国政府への貸付（今回を含む）が、自国の[concept_gdp]の最大#v 5%#!である"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "ja": "貸し手が[concept_default]ではない"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "ja": "貸し手が借り手に$te_government_loan$を負っていない"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "ja": "貸し手と戦争中ではない"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "ja": "過去10年以内に政府への債務を踏み倒していない"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "ja": "貸し手に残りの#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!を支払い、借款は終了します。"
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "ja": "借り手が他の政府への借款を持たないか、この借款が別の貸し手への負債を完済できる額であり、両者が戦争中でない"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "ja": "過去10年以内に援助計画を発表していない"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "ja": "#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!の返済義務がなくなります。10年間、AIの国は我が国に貸付をせず、別の債務を踏み倒すこともできません。"
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "ja": "選ぶのは貸し手です。返済期間を5年延ばすか、負債の25%を帳消しにするか、拒否することができます。"
  },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
@@ -48263,6 +48539,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "ja": "布告を撤回し、何も接収しません。2年後に再び通告できます。そのためにすでに条約を終了させていた場合、#R 5#!の[concept_infamy]はそれでも加算されます。"
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]に#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!か月後の撤退を求めます。拒否された場合、同意度が#R 10#!下がり、新政府の定着は遅くなりますが、占領国にも代償があります。"
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "ja": "過去1年以内に求めていない"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "ja": "現地の同意度が#R 10#!下がる"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "ja": "方針が過去#v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#!日間変わっていない"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "ja": "占領統治"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "ja": "その国から何も取らず、何も与えません。駐留軍の費用は毎年同国の[concept_gdp]の#R 0.5%#!から#R 1.5%#!で、同意度が上がるほど下がります。"
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "ja": "同意度"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "ja": "打診を受けた時から状況が変わったため、何も起こりません。"
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "ja": "占領は本日で終わります。後に何が残るかは、新政府がどこまで定着したかによります。"
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!か月後に撤退し、撤回はできません。それまで同意度の目標値は#G 10#!高くなります。"
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!か月後に撤退します。それまで現地の同意度の目標値は#G 10#!高くなります。"
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "ja": "このジャーナル記事とボタンが、占領している別の国に切り替わります。"
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "ja": "占領下"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "ja": "新秩序の崩壊"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "ja": "新秩序の存続"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "ja": "同意度"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "ja": "同意度の目標値が#R 25#!低くなります。その国は毎年自国の[concept_gdp]の#G 3%#!を我が国に支払い、工場の稼働は#R 5%#!悪化します。"
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "ja": "工場の解体"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "ja": "同意度の目標値が#G 20#!高くなります。毎年、その国の[concept_gdp]の#R 2%#!を同国に支払います（我が国側の上限は#R 1%#!）。同国の建設効率が#G 10%#!上がり、[concept_devastation]の回復が#G 50%#!速くなります。"
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "ja": "堅固な再建"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "ja": "占領国による復興"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "ja": "占領下の不穏"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "ja": "無駄になった占領"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "ja": "士官学校の将校団"
@@ -48342,6 +48710,10 @@
  "te_ops_high_office": {
   "en": "A Rival in High Office",
   "ja": "要職にある対抗者"
+ },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "ja": "署名で手放した土地"
  },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
@@ -67215,6 +67587,90 @@
   "en": "Guarded Villages",
   "ja": "防衛村落"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "ja": "承認を求める"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "ja": "政府の承認"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "ja": "政府の承認"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "ja": "承認を求める"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "ja": "[SCOPE.sCountry('target_country').GetName]は引き続き我が国の政府を認めません。1年後に再び求めることができます。"
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "ja": "[SCOPE.sCountry('target_country').GetName]は我が国の政府を認め、以後は不承認にできません。"
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "ja": "この政府を認め、以後は不承認にできません。"
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が少なくとも1年間、我が国の政府を認めていない"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "ja": "[SCOPE.sCountry('target_country').GetName]の政府が[concept_te_new_government]であるか、停戦ラインが同国の人々を分断している"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が我が国に[concept_obligation]を負っていない"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "ja": "この政府をまだ認めておらず、政権を生んだクーデターに資金を出していない"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が過去1年以内に我が国の要請を断っていない"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "ja": "新政府を認めない"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "ja": "政府を認める"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "ja": "我が国の政府が承認された"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "ja": "我が国の政府が不承認"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "ja": "新政府の承認"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "ja": "新政府の不承認"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "ja": "新政府を認めない"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "ja": "来月から、[SCOPE.sCountry('target_country').GetName]の政府は[concept_legitimacy]を失います。失う量は、我が国が列強なら#v 3#!、大国なら#v 2#!、それ以外なら#v 1#!です。"
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "ja": "不承認は、我が国がその政府を認めるか、同政府が我が国に[concept_obligation]を負うか、同政府が政権に就いて5年が経つと終わります。分断された人々の片側の場合は、停戦ラインが存続する限り続きます。その後、この政府を再び不承認にすることはできません。"
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "ja": "受入国が国立銀行を持ち、債務国よりランクが上か経済規模が大きく、かつ債務国が#R デフォルト#!状態にある。これを要求できる根拠は、政府の支払い不能のみである。"
@@ -68299,6 +68755,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "ja": "両国について、[concept_te_ct_network]による[concept_te_ct_threat]を#G 25%#!減らし、[concept_te_ct_foil]を#G 3%#!高めます。数えられる相手国は最大3か国です"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "ja": "破られた独立の約束"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "ja": "約束は撤回されます。\\n• [concept_colonial_stability]が#R 10#!下がります。\\n• #v 5#!年間はどこにも独立の日を約束できず、この領土や従属国には#v 10#!年間約束できません。\\n• 領土では多くの人々が急進派になり、その[concept_political_movement]は#v 5#!年間、[concept_activism]が#R 15%#!増加します。\\n• 従属国は[concept_liberty_desire]が#R 30#!増加します。"
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "ja": "国際連合に加盟し、有効な議席を持っている必要があります"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "ja": "本日独立します。道のりが長いほど、その政府は高い[concept_legitimacy]で始まります。"
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "ja": "過去#v 10#!年以内にここで約束を破っていない"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "ja": "独立を約束していない"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "ja": "以前に日取りを延期していない"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "ja": "国際連合の信託統治下にない"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "ja": "自治への備え"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ja": "#v 10#!年後に独立します。最後の5年間、領土はその土地の大臣が統治し、人々の低い[concept_acceptance]は[concept_colonial_stability]に影響しなくなります。\\n約束がある間、独立を宣言せず、その人々の[concept_political_movement]は[concept_activism]が#G 10%#!減少します。\\n約束を受けた従属国は、毎週[concept_liberty_desire]が減少します。\\n\\n新しい国は[concept_legitimacy]が#G +10#!された状態で始まり、この効果は10年かけて薄れます。"
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "ja": "#v 15#!年後に独立します。最後の5年間、領土はその土地の大臣が統治し、人々の低い[concept_acceptance]は[concept_colonial_stability]に影響しなくなります。\\n約束がある間、独立を宣言せず、その人々の[concept_political_movement]は[concept_activism]が#G 10%#!減少します。\\n約束を受けた従属国は、毎週[concept_liberty_desire]が減少します。\\n\\n新しい国は[concept_legitimacy]が#G +15#!された状態で始まり、この効果は10年かけて薄れます。"
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "ja": "#v 5#!年後に独立します。領土は今後、その土地の大臣が統治し、人々の低い[concept_acceptance]は[concept_colonial_stability]に影響しなくなります。\\n約束がある間、独立を宣言せず、その人々の[concept_political_movement]は[concept_activism]が#G 10%#!減少します。\\n約束を受けた従属国は、毎週[concept_liberty_desire]が減少します。\\n\\n新しい国は[concept_legitimacy]が#G +5#!された状態で始まり、この効果は10年かけて薄れます。"
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ja": "領土は国際連合の信託統治下に置かれ、#v 10#!年後に独立します。今後はその土地の大臣が統治し、人々の低い[concept_acceptance]は[concept_colonial_stability]に影響しなくなります。\\nより早く独立させることはできます。日取りの延期や約束の撤回はできません。\\n約束がある間、独立を宣言せず、その人々の[concept_political_movement]は[concept_activism]が#G 10%#!減少します。\\n\\n新しい国は[concept_legitimacy]が#G +10#!された状態で始まり、この効果は10年かけて薄れます。"
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "ja": "独立の約束"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "ja": "日取りが#v 2#!年延びます。約束の延期は一度だけです。\\n[concept_colonial_stability]が#R 5#!下がります。従属国は[concept_liberty_desire]が#R 10#!増加します。"
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "ja": "[SCOPE.sState('te_sg_shown').GetName]と共に、#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!か月後の独立を約束済み。立法評議会が置かれている。"
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "ja": "[SCOPE.sState('te_sg_shown').GetName]と共に、#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!か月後の独立を約束済み。その土地の大臣が統治している。"
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "ja": "過去#v 5#!年以内に独立の約束を破っていない"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "ja": "制定が停滞しない最初の次の節目で、[concept_government]内の他の政党から選ぶ。"
@@ -68742,6 +69270,78 @@
  "te_spacers_class_edo": {
   "en": "Space Forces",
   "ja": "宇宙軍"
+ },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "ja": "[GetGlobalVariable('te_spr_a').GetCountry.GetName]と[GetGlobalVariable('te_spr_b').GetCountry.GetName]の間で[concept_te_non_alignment]を掲げます。その恩恵は2つの立場の低い方に応じて大きくなります。恩恵は$je_te_superpowers$の[concept_journal_entry]に表示されます。"
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "ja": "我が国はもはや2つの超大国の一方ではありません。"
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "ja": "我が国は非同盟ではなくなります。#R 10#!年間は再びこの立場を取れません。"
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "ja": "我が国と敵対する別の列強が、世界の[Concept('concept_power_bloc','勢力ブロック')]を率いる二大国である場合、両国間の$je_te_superpowers$は1年後ではなく数か月以内に始まります。"
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "ja": "[SCOPE.sCountry('te_spr_n').GetName]が資金を受け取ります。"
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "ja": "[SCOPE.sCountry('te_spr_n').GetName]の政府は選択を迫られます。屈した場合、[SCOPE.sCountry('te_spr_ahead').GetName]との関係が#G 20#!悪化し、我が国との関係が#G 15#!改善します。拒んだ場合、我が国との関係が#R 25#!悪化します。"
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "ja": "何も変わりません。"
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "ja": "我が国が独立国であり、蜂起勢力でない"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "ja": "[concept_power_bloc]に属していない"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "ja": "2つの超大国の間に核危機がない"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "ja": "過去10年以内に非同盟を放棄していない"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "ja": "2つの超大国が互いに戦争中でない"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "ja": "$je_te_superpowers$の[concept_journal_entry]を得ます。2つの超大国の一方として、[concept_te_spr_strain]に応じた利益と代償を受けます。"
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]を招きます。同国政府が応じれば、対立度が最大#G 10#!下がり、関係が#G 10#!改善します。拒否されれば、関係が#R 5#!悪化します。"
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "ja": "超大国に屈せず"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "ja": "対立度"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "ja": "[concept_te_spr_strain]が最大#G 10#!下がります。"
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "ja": "反故にされた約束"
  },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
@@ -70426,6 +71026,14 @@
  "treaty_name_strategic_arms_limitation_treaty": {
   "en": "Strategic Arms Limitation Treaty",
   "ja": "戦略兵器制限条約"
+ },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "ja": "$SIGNING_LOCATION$援助協定"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "ja": "$SIGNING_LOCATION$借款協定"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

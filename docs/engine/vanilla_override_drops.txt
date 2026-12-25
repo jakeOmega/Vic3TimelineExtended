@@ -227,6 +227,7 @@ power_bloc_principles/principle_sacred_civics_1: visible > has_dlc_feature = pow
 power_bloc_principles/principle_sacred_civics_2: member_modifier (2 lines)
 power_bloc_principles/principle_sacred_civics_3: leader_modifier (1 line)
 power_bloc_principles/principle_sacred_civics_3: member_modifier (2 lines)
+production_method_groups/pmg_base_building_construction_sector: ai_selection = most_productive
 production_methods/pm_aeroplane_production: building_modifiers > workforce_scaled > goods_output_automobiles_add = -10
 production_methods/pm_aeroplane_production: unlocking_technologies = military_aviation
 production_methods/pm_arc_welded_buildings: country_modifiers (1 line)

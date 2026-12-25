@@ -567,6 +567,84 @@
   "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
   "de": "Die Olympischen Spiele der Antike für eine neue Ära wiederbeleben.\\n\\nIst die Spielregel „Kulturelle Hegemonie“ aktiv, richten wir zwei Jahre später auch die ersten Spiele der Neuzeit aus, ohne Kosten. Werden die Spiele bereits ausgetragen, sind wir Gastgeber der nächsten, für die noch kein Land feststeht."
  },
+ "rus_warlord_komi_peasant_republic": {
+  "en": "Komi Peasant Republic",
+  "de": "Komi-Bauernrepublik"
+ },
+ "rus_warlord_komi_peasant_republic_AKK": {
+  "en": "Komi Peasant Republic",
+  "de": "die Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_DAT": {
+  "en": "Komi Peasant Republic",
+  "de": "der Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_GEN": {
+  "en": "Komi Peasant Republic",
+  "de": "der Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_IN": {
+  "en": "Komi Peasant Republic",
+  "de": "in der Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_NACH": {
+  "en": "Komi Peasant Republic",
+  "de": "in die Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_NOM": {
+  "en": "Komi Peasant Republic",
+  "de": "die Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_komi_peasant_republic_VON": {
+  "en": "Komi Peasant Republic",
+  "de": "von der Komi-Bauernrepublik",
+  "base": "rus_warlord_komi_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic": {
+  "en": "Orenburg Peasant Republic",
+  "de": "Orenburgische Bauernrepublik"
+ },
+ "rus_warlord_orenburg_peasant_republic_AKK": {
+  "en": "Orenburg Peasant Republic",
+  "de": "die Orenburgische Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_DAT": {
+  "en": "Orenburg Peasant Republic",
+  "de": "der Orenburgischen Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_GEN": {
+  "en": "Orenburg Peasant Republic",
+  "de": "der Orenburgischen Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_IN": {
+  "en": "Orenburg Peasant Republic",
+  "de": "in der Orenburgischen Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_NACH": {
+  "en": "Orenburg Peasant Republic",
+  "de": "in die Orenburgische Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_NOM": {
+  "en": "Orenburg Peasant Republic",
+  "de": "die Orenburgische Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
+ "rus_warlord_orenburg_peasant_republic_VON": {
+  "en": "Orenburg Peasant Republic",
+  "de": "von der Orenburgischen Bauernrepublik",
+  "base": "rus_warlord_orenburg_peasant_republic"
+ },
  "second_rate_citizen": {
   "en": "Provisional Acceptance",
   "de": "Vorläufige Akzeptanz"

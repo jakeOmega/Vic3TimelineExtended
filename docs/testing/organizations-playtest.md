@@ -4,6 +4,22 @@ What only the game can show of international organizations (2026-12-25,
 [`organizations.md`](../systems/mod_systems/organizations.md)). None of it gates a merge: the game rule is off by default.
 Switch **International Organizations** on in the game rules first. Search `debug.log` for `te_io`.
 
+## Played so far
+
+Two games of the six new systems from the 1946 start, 2026-12-25: a staged one to April 1948 and an AI one to January 1956.
+
+- **Works:** America founded a trade organization in August 1946 with 21 members. It went on after America left in
+  December 1949. The staged defense pact let Bolivia in. No `te_io` error, and nothing left after the switch-off.
+- **Fixed since:** every relations figure read 0, since `scope:X.relations:this` compares X with itself. So no consultation
+  could reach the 30 a country needs to join, and a call to defend a member stood near its 10% base: when Argentina
+  attacked Paraguay in March 1947, Brazil, Uruguay and Chile all stayed out. `te_io_backers` has no verdict yet.
+- **To watch in the next game:** no AI founded another in ten years, and no charter went past its first level. With
+  relations counted there will be more of both, at most four organizations for each purpose (`te_io_max`), and members
+  should answer a call about one time in three at the first level, two in three at the second. Each founding that comes to
+  nothing now writes `TE_ORGANIZATIONS not_founded country= purpose= basis= willing= influence= price=`: read whether the
+  willing (two are needed) or the influence was wanting before changing `te_io_found_chance`, `te_io_price` or
+  `te_io_join_at`.
+
 ## Self-checks
 
 | Name | What it checks | If BROKEN |

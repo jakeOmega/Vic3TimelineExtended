@@ -381,7 +381,7 @@ te_io_activate = {
 				te_io_can_act = yes
 				te_io_fits = yes
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-				scope:te_io_o.var:te_io_f.relations:this >= 0
+				"relations(scope:te_io_fo)" >= 0
 			}
 			trigger_event = { id = te_io_events.1 }
 		}
@@ -946,6 +946,14 @@ te_io_ai_found = {
 		}
 		else_if = {
 			limit = { exists = scope:te_io_o }
+			# Several lines a year: whether the willing or the influence were wanting (docs/testing/organizations-playtest.md).
+			set_variable = { name = te_io_lw value = scope:te_io_o.var:te_io_wn }
+			set_variable = { name = te_io_li value = influence }
+			set_variable = { name = te_io_lp value = te_io_price }
+			debug_log = "TE_ORGANIZATIONS not_founded country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] basis=[THIS.Var('te_io_pb').GetValue|0] willing=[THIS.Var('te_io_lw').GetValue|0] influence=[THIS.Var('te_io_li').GetValue|0] price=[THIS.Var('te_io_lp').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			remove_variable = te_io_lw
+			remove_variable = te_io_li
+			remove_variable = te_io_lp
 			scope:te_io_o = { destroy_container = yes }
 		}
 	}
@@ -971,7 +979,7 @@ te_io_calm = {
 							variable = te_io_m
 							limit = {
 								NOT = { this = scope:te_io_c }
-								scope:te_io_c.relations:this < te_io_calm_to
+								"relations(scope:te_io_c)" < te_io_calm_to
 							}
 							change_relations = { country = scope:te_io_c value = 1 }
 						}

@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "es": "Nivel de ayuda, de #v [ArticleDraft.GetMinValidQuantity]#! a #v [ArticleDraft.GetMaxValidQuantity]#!"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "es": "Ayuda anual en puntos básicos del PIB del receptor, de #v [ArticleDraft.GetMinValidQuantity]#! a #v [ArticleDraft.GetMaxValidQuantity]#! (100 es el 1%)"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "es": "Suma prestada en puntos básicos del PIB del prestatario, de #v [ArticleDraft.GetMinValidQuantity]#! a #v [ArticleDraft.GetMaxValidQuantity]#! (100 es el 1%)"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "es": "Parte cubierta de la garantía completa, de #v [ArticleDraft.GetMinValidQuantity]#! a #v [ArticleDraft.GetMaxValidQuantity]#! por ciento"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "es": "Esta enmienda depende de las demás leyes y de los líderes del país, y no puede derogarse mientras estos la requieran"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "es": "Liquidar"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "es": "Devolver de una vez todo lo que aún debemos."
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "es": "Repudiar la deuda"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "es": "Negarse a seguir pagando. Otros prestamistas lo tratarán como un impago."
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "es": "Pedir mejores condiciones"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "es": "Pedir al prestamista que facilite la devolución del préstamo. Podemos pedirlo una vez por cada préstamo."
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "es": "Notificar a un propietario"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "es": "Renunciar a la expropiación que hemos firmado."
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "es": "Pedir una fecha"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "es": "Pedir al ocupante que diga cuándo se irá."
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "es": "Mantener el país"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "es": "Mantener allí la guarnición y dejar lo demás a su propio gobierno."
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "es": "Retirarse ya"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "es": "Traer la guarnición a casa sin previo aviso."
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "es": "Fijar el día"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "es": "Decir al país cuándo nos iremos."
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "es": "Ver otro país"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "es": "Mostrar el siguiente país que ocupamos."
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "es": "Castigar al país"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "es": "Llevarse fábricas y dinero como pago por la guerra."
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "es": "Reconstruir el país"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "es": "Pagar carreteras, viviendas y centrales eléctricas."
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "es": "Devolver a la policía su tamaño y sus poderes ordinarios."
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "es": "Merece la pena tener una obligación"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "es": "Su gobierno es del bando contrario"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "es": "Somos hostiles hacia ellos"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "es": "Respaldamos a la otra mitad de su pueblo"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "es": "Se apoderaron de bienes de nuestros inversores y no han pagado"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "es": "Nuestras relaciones son buenas"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "es": "Su golpe de Estado puso fin al voto"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "es": "Abandonar el no alineamiento"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "es": "Poner fin a nuestro [concept_te_non_alignment|l], para quedar libres de elegir bando."
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "es": "Proponer una cumbre"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "es": "Invitar a la otra superpotencia a dialogar. Se puede proponer una cumbre una vez cada 3 años, por cualquiera de las dos partes.\\n\\nUn gobierno controlado por la IA acude cuando lo siguiente suma #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! o más. Ahora suma #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!:\\nBase: #v 10#!\\nLa mitad de las relaciones entre nosotros: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nAños de rivalidad, hasta 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nTirantez por encima de 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nUna crisis nuclear entre nosotros terminada sin guerra en los últimos 3 años: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -11551,6 +11683,10 @@
   "en": "Static Estimate",
   "es": "Estimación estática"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "es": "Golpe del ejército"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "es": "Apoyo en el ejército"
@@ -11634,6 +11770,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "es": "Atractivo"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "es": "Nuevo gobierno"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "es": "No alineamiento"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12126,6 +12270,10 @@
  "concept_te_reb_reach": {
   "en": "Army's Reach",
   "es": "Alcance del ejército"
+ },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "es": "Tirantez"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -33727,6 +33875,18 @@
   "en": "What the colony is worth to us",
   "es": "Lo que vale la colonia para nosotros"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "es": "[THIS.GetCountry.GetName] debe dar su acuerdo en el plazo de un mes: tiene un objetivo de guerra propio, y su rango es al menos el del país que firma por su bando."
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "es": "[THIS.GetCountry.GetName] debe dar su acuerdo, y hoy #G lo daría#!: tiene un objetivo de guerra propio, y su rango es al menos el del país que firma por su bando."
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "es": "[THIS.GetCountry.GetName] debe dar su acuerdo, y hoy #R se negaría#!: tiene un objetivo de guerra propio, y su rango es al menos el del país que firma por su bando."
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "es": "Ofrecer un armisticio"
@@ -33762,6 +33922,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "es": "Ninguna oferta ha cruzado la línea en el último año"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "es": "También termina cualquier [concept_truce|l] entre nosotros y los miembros de su organización de defensa, que quedan así libres para acudir en su ayuda."
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33810,6 +33974,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "es": "La guerra ha durado al menos [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] meses"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "es": "Ningún aliado nuestro ni del objetivo se ha negado a aceptar un armisticio entre nosotros en los últimos seis meses, o las Naciones Unidas han ordenado un alto el fuego"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "es": "Esta no es una guerra mundial"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -35707,6 +35879,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "es": "El progreso de la Colonización del sistema solar pasa a equivaler a los objetivos de dos colonias y media"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "es": "Anunciar un programa de ayuda"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "es": "Ofrecer a la vez dinero para nueva industria a varios países más pobres. Cada país que acepta firma un tratado con «$te_economic_aid$» que nos obliga durante cuatro años."
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "es": "Elegimos a qué países va destinado el programa. El programa entero nos cuesta como máximo el #v 1%#! de nuestro [concept_gdp|l] al año."
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "es": "Cerrar la Estación de investigación antártica"
@@ -35930,6 +36114,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "es": "Nuestro programa de $je_space_race_solar_colonization$ se ejecuta para asentar los emplazamientos que siguen libres. Se facturan su financiación y su enfoque, y #b $sr_commercial_space_dividend$#! se pausa mientras se ejecuta, como ocurre siempre que uno de nuestros programas se ejecuta. Se detiene por sí solo en cuanto todos esos emplazamientos están reclamados. Un programa que hubiera terminado conserva #b $sr_solar_system_trade$#!."
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "es": "Declarar el no alineamiento"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -42799,6 +42987,10 @@
   "en": "We are not a member",
   "es": "No somos miembros"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "es": "Ya se ha contado la [concept_influence|l] de cualquier puesto que hayamos ocupado en los últimos tres días"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "es": "La carta está por debajo de su nivel más alto"
@@ -45478,6 +45670,90 @@
  "te_leg_whip_effect_tt": {
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "es": "Todos los grupos del gobierno se inclinan #v 40#! puntos más a favor de la ley."
+ },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "es": "Repudió un préstamo anterior"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "es": "Regalar nuestro dinero"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "es": "Pocas reservas de oro"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "es": "Prestar nuestro dinero"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "es": "Tipo de interés frente al nuestro"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "es": "Tamaño de la suma"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "es": "No hemos pedido mejores condiciones para este préstamo"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "es": "Nuestras [concept_gold_reserves|l] cubren lo que debemos"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "es": "El donante no está en [concept_default|l], y su deuda es inferior al #v 25%#! de su límite"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "es": "La ayuda entre gobiernos está habilitada"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "es": "El prestamista aún existe"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "es": "Los préstamos del prestamista a otros gobiernos, este incluido, suponen como máximo el #v 5%#! de su [concept_gdp|l]"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "es": "El prestamista no está en [concept_default|l]"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "es": "El prestamista no debe un $te_government_loan$ al prestatario"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "es": "No estamos en guerra con el prestamista"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "es": "No hemos repudiado una deuda con un gobierno en los últimos diez años"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "es": "Pagamos al prestamista los #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! que aún debemos, y el préstamo se acaba."
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "es": "El prestatario no debe nada a otro gobierno, o este préstamo es lo bastante grande para liquidar su deuda con otro prestamista, y ambos no están en guerra"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "es": "No hemos anunciado un programa de ayuda en los últimos diez años"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "es": "Ya no debemos los #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Durante diez años, los países controlados por la IA no nos prestarán dinero y no podremos repudiar otra deuda."
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "es": "El prestamista elige. Puede darnos cinco años más para pagar, condonar el 25% de la deuda o negarse."
  },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
@@ -48399,6 +48675,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "es": "Retiramos el decreto y no se toma nada. Podremos volver a notificar dentro de dos años. Si ya hemos puesto fin a un tratado por ello, igualmente ganamos #R 5#! de [concept_infamy|l]."
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "es": "Pedimos a [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] que se vaya dentro de #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! meses. Si se niega, el Consentimiento baja #R 10#!, lo que frena a nuestro nuevo gobierno pero también le cuesta al ocupante."
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "es": "No lo hemos pedido en el último año"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "es": "El Consentimiento allí baja #R 10#!"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "es": "El rumbo no ha cambiado en los últimos #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! días"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "es": "Gobierno de ocupación"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "es": "Ni quitamos nada al país ni le damos nada. La guarnición nos cuesta entre el #R 0,5%#! y el #R 1,5%#! de su [concept_gdp|l] al año, menos a medida que sube el Consentimiento."
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "es": "Consentimiento"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "es": "Las cosas han cambiado desde que se nos planteó la cuestión, así que esto queda en nada."
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "es": "La ocupación termina hoy. Lo que deje tras de sí depende de hasta qué punto haya arraigado el nuevo gobierno."
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "es": "Nos vamos dentro de #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! meses, y no podemos echarnos atrás. Hasta entonces el Consentimiento avanza hacia un nivel #G 10#! puntos más alto."
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "es": "Nos vamos dentro de #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! meses. Hasta entonces el Consentimiento allí avanza hacia un nivel #G 10#! puntos más alto."
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "es": "Esta anotación y sus botones pasan a otro país que ocupamos."
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "es": "Bajo ocupación"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "es": "Cae el nuevo orden"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "es": "El nuevo orden se mantiene"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "es": "Consentimiento"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "es": "El Consentimiento avanza hacia un nivel #R 25#! puntos más bajo. El país nos paga el #G 3%#! de su [concept_gdp|l] al año, y sus fábricas rinden un #R 5%#! menos."
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "es": "Fábricas desmanteladas"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "es": "El Consentimiento avanza hacia un nivel #G 20#! puntos más alto. Pagamos al país el #R 2%#! de su [concept_gdp|l] al año, como máximo el #R 1%#! del nuestro. Construye con un #G 10%#! más de eficiencia, y su [concept_devastation|l] se recupera un #G 50%#! más deprisa."
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "es": "Hecho para durar"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "es": "Reconstruido por el ocupante"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "es": "Malestar por la ocupación"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "es": "Una ocupación malograda"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "es": "Cuerpo de oficiales de academia"
@@ -48478,6 +48846,10 @@
  "te_ops_high_office": {
   "en": "A Rival in High Office",
   "es": "Un rival en un alto cargo"
+ },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "es": "Tierras cedidas"
  },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
@@ -67495,6 +67867,90 @@
   "en": "Guarded Villages",
   "es": "Aldeas vigiladas"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "es": "Pedir ser aceptados"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "es": "Gobierno aceptado"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "es": "Gobierno aceptado"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "es": "Pedir ser aceptados"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "es": "[SCOPE.sCountry('target_country').GetName] sigue rechazando nuestro gobierno. Podemos volver a pedirlo dentro de un año."
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "es": "[SCOPE.sCountry('target_country').GetName] deja de rechazar nuestro gobierno y no puede volver a rechazarlo."
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "es": "Aceptamos este gobierno y no podemos volver a rechazarlo."
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "es": "[SCOPE.sCountry('target_country').GetName] lleva al menos un año rechazando nuestro gobierno"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "es": "El gobierno de [SCOPE.sCountry('target_country').GetName] es un [concept_te_new_government|l], o una línea de alto el fuego divide a su pueblo"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "es": "[SCOPE.sCountry('target_country').GetName] no nos debe una [concept_obligation|l]"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "es": "No hemos aceptado ya este gobierno, y no pagamos el golpe de Estado que lo creó"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "es": "[SCOPE.sCountry('target_country').GetName] no ha rechazado nuestra petición en el último año"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "es": "Rechazar el nuevo gobierno"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "es": "Aceptar el gobierno"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "es": "Aceptan nuestro gobierno"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "es": "Rechazan nuestro gobierno"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "es": "Nuevo gobierno aceptado"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "es": "Nuevo gobierno rechazado"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "es": "Rechazar el nuevo gobierno"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "es": "A partir del mes que viene, el gobierno de [SCOPE.sCountry('target_country').GetName] pierde [concept_legitimacy|l]. Pierde #v 3#! si somos una gran potencia, #v 2#! si somos una potencia importante y #v 1#! en los demás casos."
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "es": "El rechazo termina cuando aceptamos el gobierno, cuando este nos debe una [concept_obligation|l] o cuando el gobierno lleva 5 años en el poder. Para la mitad de un pueblo dividido dura tanto como la línea de alto el fuego. Después no podremos volver a rechazar a este gobierno."
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "es": "El país receptor mantiene un banco nacional y supera en rango al deudor o tiene la economía mayor, y el deudor está #R en impago#!. Un gobierno insolvente es el único motivo para exigir esto."
@@ -68587,6 +69043,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "es": "Para ambos países, quita un #G 25%#! de la [concept_te_ct_threat|l] procedente de [concept_te_ct_network|l] y añade un #G 3%#! a la [concept_te_ct_foil|l]. Cuentan como máximo tres socios"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "es": "Promesa de independencia rota"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "es": "Se retira la promesa.\\n• Perdemos #R 10#! de [concept_colonial_stability|l].\\n• No podemos prometer a nadie una fecha durante #v 5#! años, ni a este territorio o súbdito durante #v 10#! años.\\n• En un territorio, muchas personas se vuelven radicales, y su [concept_political_movement|l] gana un #R 15%#! de [concept_activism|l] durante #v 5#! años.\\n• Un súbdito gana #R 30#! de [concept_liberty_desire|l]."
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "es": "Debemos ser miembros de las Naciones Unidas con un puesto activo"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "es": "Se independiza hoy. Cuanto más largo haya sido su camino, con más [concept_legitimacy|l] empieza su gobierno."
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "es": "No debemos haber roto una promesa aquí en los últimos #v 10#! años"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "es": "No debemos haberle prometido la independencia"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "es": "El día no debe haberse aplazado antes"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "es": "No debe estar bajo la administración fiduciaria de las Naciones Unidas"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "es": "Preparado para el autogobierno"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "es": "Independencia dentro de #v 10#! años. En los últimos cinco años gobiernan en el territorio sus propios ministros, y la baja [concept_acceptance|l] de su pueblo ya no pesa sobre la [concept_colonial_stability|l].\\nMientras la promesa siga en pie, no declara la independencia y el [concept_political_movement|l] de su pueblo tiene un #G 10%#! menos de [concept_activism|l].\\nUn súbdito con una promesa pierde [concept_liberty_desire|l] cada semana.\\n\\nEl nuevo país empieza con #G +10#! de [concept_legitimacy|l], que desaparece a lo largo de diez años."
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "es": "Independencia dentro de #v 15#! años. En los últimos cinco años gobiernan en el territorio sus propios ministros, y la baja [concept_acceptance|l] de su pueblo ya no pesa sobre la [concept_colonial_stability|l].\\nMientras la promesa siga en pie, no declara la independencia y el [concept_political_movement|l] de su pueblo tiene un #G 10%#! menos de [concept_activism|l].\\nUn súbdito con una promesa pierde [concept_liberty_desire|l] cada semana.\\n\\nEl nuevo país empieza con #G +15#! de [concept_legitimacy|l], que desaparece a lo largo de diez años."
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "es": "Independencia dentro de #v 5#! años. En el territorio gobiernan desde ahora sus propios ministros, y la baja [concept_acceptance|l] de su pueblo ya no pesa sobre la [concept_colonial_stability|l].\\nMientras la promesa siga en pie, no declara la independencia y el [concept_political_movement|l] de su pueblo tiene un #G 10%#! menos de [concept_activism|l].\\nUn súbdito con una promesa pierde [concept_liberty_desire|l] cada semana.\\n\\nEl nuevo país empieza con #G +5#! de [concept_legitimacy|l], que desaparece a lo largo de diez años."
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "es": "El territorio pasa a la administración fiduciaria de las Naciones Unidas, con la independencia dentro de #v 10#! años. Desde ahora gobiernan sus propios ministros, y la baja [concept_acceptance|l] de su pueblo ya no pesa sobre la [concept_colonial_stability|l].\\nPodemos liberarlo antes. No podemos aplazar el día ni retirar la promesa.\\nMientras la promesa siga en pie, no declara la independencia y el [concept_political_movement|l] de su pueblo tiene un #G 10%#! menos de [concept_activism|l].\\n\\nEl nuevo país empieza con #G +10#! de [concept_legitimacy|l], que desaparece a lo largo de diez años."
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "es": "Promesa de independencia"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "es": "El día se retrasa #v 2#! años. Una promesa puede aplazarse una vez.\\nPerdemos #R 5#! de [concept_colonial_stability|l]. Un súbdito gana #R 10#! de [concept_liberty_desire|l]."
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "es": "Independencia prometida dentro de #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! meses, junto con [SCOPE.sState('te_sg_shown').GetName]. Hay allí un consejo legislativo."
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "es": "Independencia prometida dentro de #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! meses, junto con [SCOPE.sState('te_sg_shown').GetName]. Lo gobiernan sus propios ministros."
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "es": "No debemos haber roto una promesa de independencia en los últimos #v 5#! años"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "es": "Elegiremos entre los demás partidos del [concept_government|l] en el primer punto de control posterior de la promulgación que no se detenga."
@@ -69030,6 +69558,78 @@
  "te_spacers_class_edo": {
   "en": "Space Forces",
   "es": "Fuerzas Espaciales"
+ },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "es": "Adoptamos el [concept_te_non_alignment|l] entre [GetGlobalVariable('te_spr_a').GetCountry.GetName] y [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Sus beneficios crecen con la más débil de nuestras dos posiciones. Se muestran en la [concept_journal_entry|l] $je_te_superpowers$."
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "es": "Ya no somos una de las dos superpotencias."
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "es": "Dejamos de ser un país no alineado. No podremos volver a adoptar esa postura durante #R 10#! años."
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "es": "Si nosotros y otra gran potencia hostil somos los dos principales líderes de [Concept('concept_power_bloc','bloques de poder')] del mundo, la $je_te_superpowers$ entre nosotros comienza en cuestión de meses, no al cabo de un año."
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "es": "[SCOPE.sCountry('te_spr_n').GetName] recibe el dinero."
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "es": "El gobierno de [SCOPE.sCountry('te_spr_n').GetName] debe elegir. Si cede, sus relaciones con [SCOPE.sCountry('te_spr_ahead').GetName] bajan #G 20#! y con nosotros suben #G 15#!. Si se mantiene firme, sus relaciones con nosotros bajan #R 25#!."
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "es": "No cambia nada."
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "es": "Somos un país independiente y no un alzamiento"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "es": "No estamos en un [concept_power_bloc|l]"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "es": "No hay ninguna crisis nuclear entre las dos superpotencias"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "es": "No hemos abandonado el no alineamiento en los últimos 10 años"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "es": "Las dos superpotencias no están en guerra entre sí"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "es": "Obtenemos la [concept_journal_entry|l] $je_te_superpowers$. Como una de las dos superpotencias, ganamos y pagamos según la [concept_te_spr_strain|l]."
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "es": "Invitamos a [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. Si su gobierno acude, la Tirantez baja hasta #G 10#! y las relaciones suben #G 10#!. Si rehúsa, las relaciones bajan #R 5#!."
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "es": "Firmeza ante una superpotencia"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "es": "Tirantez"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "es": "La [concept_te_spr_strain|l] baja hasta #G 10#!."
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "es": "Una promesa abandonada"
  },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
@@ -70714,6 +71314,14 @@
  "treaty_name_strategic_arms_limitation_treaty": {
   "en": "Strategic Arms Limitation Treaty",
   "es": "Tratado de limitación de armas estratégicas"
+ },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "es": "Acuerdo de ayuda de $SIGNING_LOCATION$"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "es": "Acuerdo de préstamo de $SIGNING_LOCATION$"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

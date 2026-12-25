@@ -1,0 +1,25 @@
+﻿# The Air Base's one method (docs/systems/mod_systems/air_war.md). state_te_aw_base_add is script-only and read by
+# te_aw_base_capacity over every state the country owns. Never grant it from a
+# country-level source: a state's modifier: read includes the country's, so it
+# would count once a state. No goods: the raids pay for their own fuel and bombs
+# (te_aw_sortie_cost), so a base costs its wages and people.
+pm_air_base = {
+	texture = "gfx/interface/icons/production_method_icons/pm_airport.dds"
+
+	unlocking_technologies = {
+		bombing_aircraft
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_soldiers_add = 800
+			building_employment_officers_add = 200
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_te_aw_base_add = 5
+		}
+	}
+}
