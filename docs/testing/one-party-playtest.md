@@ -1,8 +1,20 @@
 # One-Party Leadership: play-test
 
-The leader's backing, rivals and plots in a Single-Party State (`docs/systems/mod_systems/one_party_leadership.md`). Ships off: set `te_ops_on` to `always = yes` in the test copy first. Nothing here has been seen in game.
+The leader's backing, rivals and plots in a Single-Party State (`docs/systems/mod_systems/one_party_leadership.md`). Ships off: set `te_ops_on` to `always = yes` in the test copy first. Two test games of the 1946 start ran it on December 25, 2026, with nobody at the screen.
 
 An observed game of about ten years with several Single-Party States covers the self-checks: the elections come every four years. The 1946 start has such states from its first day.
+
+## Seen so far
+
+A is a staged game to April 1948, B an unstaged one to January 1956; both switched the system off near the end. Neither had the fixes of #3112.
+
+- **Self-checks.** `one_party_congress` said OK in both games, and `one_party_takeover` in A, for China. Until #3112 both could say OK when the change had failed, but in A the log names the rival, Fu Zuoyi, as the new leader, so that one holds.
+- **The staged pieces of A** ran: a rival's strike, a purge, a plot that won, and a leader's death.
+- **B was quiet.** In about 100 years of Single-Party States, 16 rivals appeared, one was removed and two were placated, with no plot, strike, purge or coup. Hold on Power stayed over 45 (`te_ops_plot_below`) nearly everywhere, and there the chance of a plot is 0. The rough simulation had led us to expect about four.
+- **Leaders changed about 13 times by other roads** (elections, deaths, civil wars). Turkey's İnönü and Mongolia's Choibalsan went within six months of the 1946 start; whether they also go with the system off isn't known yet.
+- **Elections.** In April 1946 the party put Mao back, and Kurdistan's accepted the vote against Qazi Muhammad.
+- **Stalin** gave way to Khrushchev in April 1953, by the 1946 start's own script.
+- **The switch off** closed every entry within a week but left six kinds of timed modifier behind. #3112 removes them with the entry. Not seen again in a game.
 
 ## Self-checks
 
@@ -21,4 +33,4 @@ No congress line after two elections means that the strongest group's leader was
 - **What the AI does.** After ten years, count the plots, purges and changes of leader in all Single-Party States. More than one fall in ten years for a typical country is too many; `te_ops_plot_below` is the dial.
 - **An army rival's coup.** The base game's Coup! entry opens with its text filled in ("personal ambitions"), and no plot or purge of ours is offered until it ends. If the coup wins, the entry shows the new ruler with no bar above 45.
 - **A civil war's winner.** Its entry stays open, a rebel winner holds none of `te_ops_awaiting`, `te_ops_quiet` and `coup_event_active` a day later, no bar is above 45, and the rival isn't somebody from the losing side.
-- **The switch off again.** Load a save after setting `te_ops_on` back to `no`: a month later the entry is closed and no `te_ops_` modifier with a running cost is left.
+- **The switch off again.** Load a save after setting `te_ops_on` back to `no`: a month later the entry is closed and no `te_ops_` modifier is left.
