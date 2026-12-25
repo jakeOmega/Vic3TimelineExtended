@@ -107,13 +107,15 @@ class ModernStartNations(unittest.TestCase):
             parser.parse_file(str(copy))
         self.assertEqual(vanilla["abdicate_monarch"], json.loads(json.dumps(parser.data["abdicate_monarch"])))
 
-    def test_parliamentary_governments_are_settled_to_their_election(self):
+    def test_governments_are_settled_to_their_election(self):
         text = (MOD / "common/scripted_effects/te_modern_start_checks.txt").read_text(encoding="utf-8-sig")
         block = text.split("te_modern_start_settle_governments = {")[1].split("\n}\n")[0]
         days = {tag: int(n) for tag, n in re.findall(r"c:(\w+) \?=.*?days = (\d+)", block, re.S)}
         self.assertEqual(730, days["BHT"])      # votes in 2029
         self.assertEqual(90, days["HUN"])       # April 12, 2026, counted from January 12
-        self.assertNotIn("USA", days)
+        self.assertEqual(730, days["RUS"])      # votes in 2030
+        self.assertEqual(730, days["ARA"])      # never votes
+        self.assertEqual(len(days), block.count("add_modifier"))
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
 
     def test_history_notes_every_government_for_the_opening(self):
@@ -136,10 +138,24 @@ class ModernStartNations(unittest.TestCase):
         """The game seats others as it forms the parties: put back in the opening, before the rulers, and forgotten only at the end."""
         opening = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
         opening = opening.split("te_modern_start_nations_opening = {")[1].split("\n}\n")[0]
+        self.assertLess(opening.index("te_modern_start_hold_felipe = yes"), opening.index("te_modern_start_seat_governments = yes"))
         self.assertLess(opening.index("te_modern_start_seat_governments = yes"), opening.index("te_modern_start_restore_rulers = yes"))
         self.assertLess(opening.index("te_modern_start_restore_rulers = yes"), opening.index("te_modern_start_nations_opened"))
         order = (MOD / "common/on_actions/zz_te_modern_start_on_actions.txt").read_text(encoding="utf-8-sig")
         self.assertLess(order.index("te_modern_start_join_parties = yes"), order.index("te_modern_start_nations_opening = yes"))
+
+    def test_players_get_the_first_days_repair_too(self):
+        """The first tick breaks governments again: seat them a day in before players are left alone, and check them only after that."""
+        events = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+        first_day = events.split("te_modern_start_nations.3 = {")[1].split("\n}\n")[0]
+        steps = ["te_modern_start_seat_governments = yes", "te_modern_start_find_felipe = yes", "te_modern_start_restore_rulers = yes",
+                 "set_global_variable = te_modern_start_first_day_over"]
+        places = [first_day.index(step) for step in steps]
+        self.assertEqual(places, sorted(places))
+        self.assertNotIn("te_modern_start_check_governments", first_day)
+        triggers = (MOD / "common/scripted_triggers/te_modern_start_nations_triggers.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("has_global_variable = te_modern_start_first_day_over", triggers)
+        self.assertIn("has_variable = te_modern_start_own_government", triggers)
 
     def vanilla_copy(self, kind, name, path):
         """(vanilla's entry, ours without the lines marked MOD)."""

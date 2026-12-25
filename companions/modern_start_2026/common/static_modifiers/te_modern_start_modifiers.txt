@@ -17,7 +17,7 @@ te_modern_start_eu_leader = {
 	country_prestige_add = 2000
 }
 
-# On the AI's parliamentary governments until their election, at most two years (te_modern_start_settle_governments).
+# On the AI's governments until their election, at most two years (te_modern_start_settle_governments).
 # A new coalition brings its own prime minister. The parties here follow clout, not the last real vote, so many of these governments
 # have little of it: the legitimacy is what vanilla gives a government that a coup has just seated (modifier_government_recently_couped)
 te_modern_start_settled_government = {
