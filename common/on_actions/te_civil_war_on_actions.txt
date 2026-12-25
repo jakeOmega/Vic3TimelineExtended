@@ -300,6 +300,7 @@ te_civil_war_on_won = {
 		}
 		un_hq_adopt_as_successor = yes			# #461
 		te_monetary_repair_after_civil_war = yes	# #462
+		te_prc_repair_after_civil_war = yes		# Price controls: the inherited timers
 		cr_repair_after_civil_war = yes			# #463
 		sr_repair_after_civil_war = yes			# #464
 		decol_repair_after_civil_war = yes		# PR #508

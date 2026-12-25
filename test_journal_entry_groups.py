@@ -68,7 +68,6 @@ SYSTEM_ENTRIES = frozenset({
     "je_frontier_ai",
     "je_te_resistance",
     "je_te_occupation",
-    "je_te_price_controls",
 })
 RIGHTS_ENTRIES = frozenset({
     "je_civil_rights",
@@ -184,7 +183,7 @@ class JournalEntryGroupTest(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(len(SYSTEM_ENTRIES | merge_entries()), len(SYSTEM_ENTRIES) + len(cfg.MERGES))
-        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (26, 6, 4 + PLEDGE_JE_SLOTS))
+        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (25, 6, 4 + PLEDGE_JE_SLOTS))
 
 
 if __name__ == "__main__":

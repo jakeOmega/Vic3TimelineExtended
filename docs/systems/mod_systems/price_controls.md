@@ -4,47 +4,74 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Price Controls and Rationing
 
-A country with high inflation, or at war with a great power, can hold prices down by law. **Controls buy time**: what they hold back is stored as Pent-up Prices, and comes out when they end. Built on December 25, 2026, from the 1946 start's list of missing systems (candidate 11), and **switched off**: `te_prc_on` in `common/scripted_triggers/te_price_controls_triggers.txt` is `always = no`. Not yet played.
+A country with inflation can hold prices down by law. **Controls buy time**: what they hold back is stored as Pent-up Prices, and comes out later, all of it. It is one row of the banking dashboard's Monetary Policy block, under Monetize Deficit, with no journal entry of its own. Built on December 25, 2026, from the 1946 start's list of missing systems (candidate 11), and **switched off**: `te_prc_on` in `common/scripted_triggers/te_price_controls_triggers.txt` is `always = no`. Not yet played.
 
-Files, all `te_price_controls_*`: triggers, values (every figure), effects, on-actions, progress bars, static modifiers, buttons, concepts and `events/te_price_controls_events.txt`. The entry is `je_te_price_controls`. The variables are listed in the effects file's header.
+Files, all `te_price_controls_*`: triggers, values (every figure), effects, static modifiers, concepts, customizable localization and `events/te_price_controls_events.txt`. The variables are listed in the effects file's header. The row's two buttons are ops 15 and 16 of `banking_mon_control_sgui`.
 
-**Two monthly steps.**
-
-- `te_prc_settle_inflation` is called by step 6b of the [monetary update](monetary_policy.md), after the headline and before expectations. It is the only thing the system adds to inflation: `headline = core + cost-push − held + out`. Core is untouched, so a delegated bank goes on steering by the inflation underneath. Expectations follow the headline, which is the real gain from controls and the real cost of ending them.
-- `te_prc_month`, from this system's own pulse, opens and closes the record, moves the Black Market, chooses for the AI, and refreshes the modifiers and bars.
+**Controls move the price band and nothing else.** `te_inflation` is never written. `te_prc_month`, called by step 6b of the [monetary update](monetary_policy.md) just before the price band, works out what people pay (`te_prc_paid = inflation − held + out`), and only the band's ladder reads it. Expectations, the rate the government pays, a delegated bank, wage bargaining and the hyperinflation crisis read inflation itself. The first version took what was held back off the headline instead. That made controls a free gift, because expectations followed the lower figure and never came back up, and it also raised the interest on debt.
 
 **The arithmetic.**
 
 | Quantity | Rule |
 |---|---|
-| Held back | inflation over the country's own target, up to 4, 8 or 15 points by stage, × (1 − Black Market / 100) |
-| Let out | Pent-up Prices × 1 with no controls, × Black Market / 100 under them |
-| Pent-up Prices | each month + (held − out) / 12, then × 0.98 without a great war; 0 to 25 |
-| Black Market's target | 30, 20 or 30 by stage, + 1.5 × Pent-up Prices, + 15 without a great war, − 4 for each level of the police institution; 5 to 90; 2 a month |
+| Held back, a year | inflation above 2%, up to 5 points under Price Ceilings and 10 under Rationing, × (1 − Evasion). Nothing from 50% inflation |
+| Let out, a year | Pent-up Prices × 1 with no controls, × Evasion under them. They wait from 50% inflation |
+| Pent-up Prices | each month + (held − out) / 12, and nothing else, so nothing is ever forgiven |
+| Evasion | 40% under Price Ceilings, 25% under Rationing, + 15% without a war against a great power, − 3% for each level of the police institution, ± 15% from an event for two years; 20% to 80%. Worked out when read; there is no stock of it |
 
-Held for good, controls stop working: Pent-up Prices grow until as much leaks out as is held back. That is meant. The way to win is to end the cause of the inflation (the deficit, the printing, loose money) while controls last. In a scratch model of step 6b with a standing pressure of 6 points for 54 months of war and 1 after it, inflation at month 54 was 14% with no controls and 8% under Rationing. Lifting Rationing at once took it to 16% six months later. Stepping down to Price Ceilings for 30 months first kept it near 10%.
+**Letting prices out has its own cost** (`te_prc_release_modifier`): for each point a year that comes out beyond what is held back, up to 10, the tax waste and investment losses of the High band at the same rate a point. A price band is wide, so a release that stays inside one would otherwise be free, and switching controls off and on would beat holding them. For the same reason controls can't return for a year after they end. In a scratch model of a country with a steady 9% inflation and the best police, switching off and on for thirty years still gains a little (3.2% of taxes wasted against 5%, for 2.8% of bureaucracy and the approval); at 12% and 24% it gains nothing.
 
-**No gain from switching off and on.** The Black Market fades by 2 a month after controls end and new controls start from what is left. The record stays until both it and Pent-up Prices are nearly gone (`te_prc_keeps`). A stage lasts at least 90 days.
+Held for good, controls stop working: Pent-up Prices grow until as much leaks out as is held back, and the costs go on. In a scratch model of step 6b, with 6 points of pressure through 54 months of war:
 
-**Who can use it.** Any country that has inflation: not a command economy, and only under the full Banking System rule (`te_prc_runs`). No technology or date gates it. Where it runs, the World War entry's "Impose Rationing" button is hidden. Under the simplified rule that button stays.
+| | Months of war at High or worse | Months at High or worse in the ten and a half years after, Very High in brackets |
+|---|---|---|
+| No controls | 36 | 52 (0) |
+| Rationing, lifted at the peace | 7 | 55 (9) |
+| Rationing, then Price Ceilings for three years | 7 | 64 (0) |
+| Rationing for good | 7 | 73 (0) |
 
-**The AI** chooses in `te_prc_ai_choose`, not through the buttons, whose `ai_chance` is 0. In a great war it wants Price Ceilings, Rationing from 6% underlying inflation and Full Controls from 12%. In peace it steps down to Price Ceilings and lets go once underlying inflation is under 6% and Pent-up Prices are under 4, or after 60 months. It sets ceilings in peacetime from 12%, once in ten years.
+**A stage is worth its cost only where it takes the country out of a price band**, so each button previews what people would pay and the band that gives (`te_prc_paid_at_0` to `_2`, `te_prc_band_at_0` to `_2`). For a fresh country at war with a great power that is about 8 to 11% and 20 to 23% inflation for Price Ceilings, and up to about 15% and 27% for Rationing. Controls can't be brought in at 2% inflation or less, or at hyperinflation (`te_prc_worth_holding`).
 
-**Civil wars.** Rebels keep no record (`is_revolutionary = no` in `te_prc_runs`), so a rebel winner inherits the old government's variables, and the next pulse rebuilds the entry and the modifiers.
+**Each stage's cost** is in its modifier: bureaucracy, approval, and under Rationing the living standards of the middle and upper strata. Under either stage no real-wage dividend is paid (`te_monetary_apply_wage_dividend`): the comfortable band is not real then.
 
-**The modifiers** run two months at a time and are added again each month from one site, `te_prc_refresh`, so nothing outlives the system by more than that.
+**Who can use it** (`te_prc_runs`). Any country with its own money and inflation: not a command economy, not a dollarized one, and only under the full Banking System rule. No technology or date gates it. A stage lasts at least 90 days, and controls can't return for a year after they end.
+
+**The World War entry's Impose Rationing** sets the second stage where this system runs, and End Rationing goes back to the first. Its own modifier is only for games without this system.
+
+**Organized crime.** Each stage adds 10 to the Opportunity a country has from banned goods (`te_prc_crime` in `te_crim_o_ban_now`, under that part's own limit of 40). There is no black market of this system's own.
+
+**The AI** (`te_prc_ai_choose`) starts controls only in a war with a great power, with 12% of its bureaucracy spare and nothing left pent up. It takes the lowest stage that would bring it out of the High or the Very High band by half a point (`te_prc_ai_worth`), and none if neither would. When a stage stops being worth it, the AI keeps it for the war if Pent-up Prices are at 8 or more. In peace it goes back to Price Ceilings while Pent-up Prices are at 8 or more and still falling by a point a year, then lets go. Pent-up Prices can only fall while it waits, so it always gets out. It gives a stage back when bureaucracy runs out.
+
+**Ends.** The record goes when nothing is pent up and no controls are left, and at once with a new currency, a command economy, dollarization, or the Banking rule leaving Full (`te_monetary_leave_full_system`). The lock and the event timers are left to run out, so a new record can't get round them.
+
+**Civil wars.** Rebels keep no record (`is_revolutionary = no`), so a rebel winner inherits the old government's variables, and the next pulse puts the modifier back. `te_prc_repair_after_civil_war` drops the timed ones for them, since nothing shows that an inherited timed variable still runs out.
+
+**The modifiers** run two months at a time and are added again each month, the stage's from `te_prc_refresh` and the release's from `te_prc_refresh_release`.
+
+### What was considered and left out
+
+- **A journal entry with its own bars and a Black Market** (the first version). It ran beside Monetary Policy, the World War entry's rationing and Organized Crime and repeated a part of each.
+- **A third stage with a wage freeze.** The largest cap at the largest cost, and nobody would have needed it.
+- **Cheaper military goods under Rationing.** At low inflation, where nothing is held back, it was a standing discount.
+- **An AI that sets ceilings in peacetime.** It would pay the costs for months and get the same price rises later.
 
 ### Moving the 1946 start over
 
 The companion (`companions/late_start_1946`) has a "Price and Credit Controls" modifier that lasts until a date, an effect that holds AI banks' rates and settles inflation at the end, and British bread rationing as a penalty. They stay as they are until this system is on and played. Then:
 
-1. As the campaign opens, after `te_inflation` is seeded, run `te_prc_begin` for each country of `data/money.csv` with controls, and set `te_prc_stage`, `te_prc_pent` and `te_prc_black`. Pent-up Prices of about 15 for the United States would give the jump of 1946 and 1947, which isn't scripted today.
+1. As the campaign opens, after `te_inflation` is seeded, run `te_prc_choose_stage` for each country of `data/money.csv` with controls and set `te_prc_pent`. Pent-up Prices of about 15 for the United States would give the jump of 1946 and 1947, which isn't scripted today.
 2. Drop the end dates and `te_late_start_end_controls`. The AI's own rule lets go.
 3. Keep `te_late_start_hold_money`, with `te_prc_controlled = yes` in place of its modifier test. This system doesn't hold a bank's rate, and AI banks would answer French inflation with a rate near 50%.
-4. Britain's rationing events read or move the stage instead of adding `te_amer46_bread_rationed` and `te_amer46_last_coupon`. Britain kept rationing to 1954, longer than the AI's 60 months, so its events would have to hold the stage.
+4. Britain's rationing events read or move the stage instead of adding `te_amer46_bread_rationed` and `te_amer46_last_coupon`. Britain kept rationing to 1954, longer than the AI would, so its events would have to hold the stage.
 
 ### Switching it on
 
-Set `te_prc_on` to `always = yes`. In the same change: a section in the player guide's banking chapter after "Inflation and price bands", a journal icon (`scripts/image_pipeline/icon_prompts.py`; `test_icon_pipeline.py` lists the stand-in), translations, and a game with `docs/testing/price-controls-playtest.md`. Consider a game rule. Draft for the guide:
+Set `te_prc_on` to `always = yes`. In the same change:
 
-> **Price controls and rationing.** When inflation reaches 8%, or you are at war with a great power, the Price Controls and Rationing entry opens. Price Ceilings hold back up to 4 points of inflation, Rationing 8 and Full Controls 15. Each stage costs more bureaucracy and approval, and the last two lower living standards, but military goods get cheaper. What controls hold back becomes Pent-up Prices, which raise inflation when controls end. The Black Market weakens controls and wastes taxes. It grows with Pent-up Prices and in peacetime, and Law Enforcement holds it down. Use the time to fix the deficit or raise the policy rate, then step down a stage at a time.
+- a paragraph in the player guide's banking chapter after "Inflation and price bands" (draft below);
+- the text of `banking_dash_mon_band_tt` and `concept_banking_inflation`, which say that inflation sets the price band; the text of Organized Crime's "Banned goods", which then counts controls; and `WW_WARTIME_RATIONING_BUTTON_DESC` and `WW_STOP_WARTIME_RATIONING_BUTTON_DESC`, since ending it leaves Price Ceilings. They were left alone because editing an English line drops its translations;
+- translations, and a game with `docs/testing/price-controls-playtest.md`. Consider a game rule.
+
+Draft for the guide:
+
+> **Price controls.** Under Monetize Deficit you can set Price Ceilings or Rationing. They hold back up to 5 or 10 points of the inflation above 2%, so your country sits in a lower price band. They don't lower inflation itself, and they cost bureaucracy, approval and, under Rationing, the living standards of the better off. The buttons show the price band you would get. If it is the band you have, don't bother. What they hold back becomes Pent-up Prices, which come out when controls end, or slowly while they last, and waste taxes and investment as they do. Use them to carry a country through a war, fix the deficit or raise the policy rate in the meantime, and go down a stage at a time.

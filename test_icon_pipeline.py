@@ -242,8 +242,6 @@ class RegistryTests(unittest.TestCase):
         switched off.
         The Private Actors' law pledges (je_te_pa_pledges.txt) use vanilla's promise icon, event_scales.dds.
         Resistance's two (je_te_resistance.txt) use vanilla's event_military.dds until an icon pass, while switched off.
-        Price Controls and Rationing (je_te_price_controls.txt) uses vanilla's event_trade.dds until an icon pass, while
-        switched off.
         The culture merge entries (te_culture_merges_generated.txt, one per merge) share one picture, the
         journal_entry_shared entry the generator points them all at (#1508): checked here by its path, since the
         registry does not wire a generated file.
@@ -266,8 +264,7 @@ class RegistryTests(unittest.TestCase):
         # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
                          {"je_nuclear_program", "je_te_map_room", "je_world_climate",
-                          "je_te_resistance", "je_te_occupation", "je_frontier_ai",
-                          "je_te_price_controls"}
+                          "je_te_resistance", "je_te_occupation", "je_frontier_ai"}
                          | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
         self.assertEqual(registered - defined, set())
 

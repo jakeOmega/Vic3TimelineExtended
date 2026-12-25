@@ -459,12 +459,13 @@ ww_wartime_rationing_button = {
 
 	visible = {
 		NOT = { je:je_world_war = { has_modifier = ww_wartime_rationing_modifier } }
+		NOT = { te_prc_at_stage = { N = 2 } }
 		has_variable = ww_active_phase
 		is_at_war = yes
-		# where price controls run, rationing is theirs (je_te_price_controls)
-		te_prc_runs = no
 	}
 
+	# Where price controls run, rationing is their second stage, which an AI
+	# government chooses in te_prc_ai_choose.
 	ai_chance = {
 		value = 30
 		if = {
@@ -474,6 +475,10 @@ ww_wartime_rationing_button = {
 			}
 			add = 50
 		}
+		if = {
+			limit = { te_prc_runs = yes }
+			multiply = 0
+		}
 	}
 
 	possible = {
@@ -482,13 +487,27 @@ ww_wartime_rationing_button = {
 			has_variable = ww_active_phase
 			is_at_war = yes
 		}
+		trigger_if = {
+			limit = { te_prc_runs = yes }
+			te_prc_worth_holding = yes
+			te_prc_unlocked = yes
+		}
 	}
 
 	effect = {
-		je:je_world_war = { add_modifier = { name = ww_wartime_rationing_modifier } }
-		add_radicals = {
-			value = small_radicals
-			strata = lower
+		if = {
+			limit = { te_prc_runs = yes }
+			custom_tooltip = {
+				text = te_prc_to_rationing_tt
+				te_prc_choose_stage = { N = 2 }
+			}
+		}
+		else = {
+			je:je_world_war = { add_modifier = { name = ww_wartime_rationing_modifier } }
+			add_radicals = {
+				value = small_radicals
+				strata = lower
+			}
 		}
 	}
 }
@@ -498,23 +517,45 @@ ww_stop_wartime_rationing_button = {
 	desc = "WW_STOP_WARTIME_RATIONING_BUTTON_DESC"
 
 	visible = {
-		je:je_world_war = { has_modifier = ww_wartime_rationing_modifier }
+		OR = {
+			je:je_world_war = { has_modifier = ww_wartime_rationing_modifier }
+			te_prc_at_stage = { N = 2 }
+		}
 	}
 
 	ai_chance = {
 		value = 0
 		if = {
-			limit = { is_at_war = no }
+			limit = {
+				is_at_war = no
+				NOT = { te_prc_at_stage = { N = 2 } }
+			}
 			add = 100
 		}
 	}
 
 	possible = {
-		je:je_world_war = { has_modifier = ww_wartime_rationing_modifier }
+		trigger_if = {
+			limit = { te_prc_at_stage = { N = 2 } }
+			te_prc_unlocked = yes
+		}
+		trigger_else = {
+			je:je_world_war = { has_modifier = ww_wartime_rationing_modifier }
+		}
 	}
 
 	effect = {
-		je:je_world_war = { remove_modifier = ww_wartime_rationing_modifier }
+		if = {
+			limit = { je:je_world_war = { has_modifier = ww_wartime_rationing_modifier } }
+			je:je_world_war = { remove_modifier = ww_wartime_rationing_modifier }
+		}
+		if = {
+			limit = { te_prc_at_stage = { N = 2 } }
+			custom_tooltip = {
+				text = te_prc_to_ceilings_tt
+				te_prc_choose_stage = { N = 1 }
+			}
+		}
 	}
 }
 

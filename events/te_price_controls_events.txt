@@ -1,11 +1,11 @@
 ﻿# ============================================================================
 # PRICE CONTROLS AND RATIONING - events (docs/systems/mod_systems/price_controls.md)
-# Each is sent by one effect in te_price_controls_effects.txt, which holds its
-# conditions: .1 and .2 by te_prc_events the day before, .3 by te_prc_after_step.
+# te_prc_events (te_price_controls_effects.txt) sends both, and holds their
+# conditions, the day before they open.
 # ============================================================================
 namespace = te_prc
 
-# The Black Market has reached 45.
+# Controls with Evasion at 30% or more.
 te_prc.1 = {
 	type = country_event
 	placement = ROOT
@@ -24,8 +24,8 @@ te_prc.1 = {
 		name = te_prc.1.a
 		default_option = yes
 		custom_tooltip = {
-			text = te_prc_black_down_15_tt
-			te_prc_move_black = { BY = -15 }
+			text = te_prc_leak_down_tt
+			set_variable = { name = te_prc_leak_event value = -0.15 days = 730 }
 		}
 		add_modifier = { name = te_prc_raids_modifier months = 24 }
 		ai_chance = { base = 40 }
@@ -34,25 +34,16 @@ te_prc.1 = {
 	option = {
 		name = te_prc.1.b
 		custom_tooltip = {
-			text = te_prc_black_down_10_tt
-			te_prc_move_black = { BY = -10 }
+			text = te_prc_leak_up_tt
+			set_variable = { name = te_prc_leak_event value = 0.15 days = 730 }
 		}
-		add_modifier = { name = te_prc_dearer_goods_modifier months = 24 }
+		add_modifier = { name = te_prc_left_alone_modifier months = 24 }
 		ai_chance = { base = 30 }
-	}
-
-	option = {
-		name = te_prc.1.c
-		custom_tooltip = {
-			text = te_prc_black_up_10_tt
-			te_prc_move_black = { BY = 10 }
-		}
-		ai_chance = { base = 10 }
 	}
 }
 
-# Rationing or more, and six months of controls without a great war: producers keep
-# goods back. There may have been no war at all.
+# Controls without a war against a great power, and 5% or more in Pent-up Prices.
+# There may have been no war at all.
 te_prc.2 = {
 	type = country_event
 	placement = ROOT
@@ -73,11 +64,12 @@ te_prc.2 = {
 		custom_tooltip = {
 			text = te_prc_loosen_event_tt
 			if = {
-				limit = {
-					has_variable = te_prc_stage
-					var:te_prc_stage > 0
-				}
-				te_prc_step = { BY = -1 }
+				limit = { te_prc_at_stage = { N = 2 } }
+				te_prc_choose_stage = { N = 1 }
+			}
+			else_if = {
+				limit = { te_prc_at_stage = { N = 1 } }
+				te_prc_choose_stage = { N = 0 }
 			}
 		}
 		ai_chance = { base = 40 }
@@ -91,40 +83,7 @@ te_prc.2 = {
 
 	option = {
 		name = te_prc.2.c
-		custom_tooltip = {
-			text = te_prc_black_up_10_tt
-			te_prc_move_black = { BY = 10 }
-		}
 		add_modifier = { name = te_prc_requisition_modifier months = 12 }
 		ai_chance = { base = 10 }
-	}
-}
-
-# Controls end after a year of rationing or more, with little left to come out.
-te_prc.3 = {
-	type = country_event
-	placement = ROOT
-
-	title = te_prc.3.t
-	desc = te_prc.3.d
-	flavor = te_prc.3.f
-
-	event_image = { video = "unspecific_signed_contract" }
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-
-	duration = 3
-
-	option = {
-		name = te_prc.3.a
-		default_option = yes
-		add_modifier = { name = te_prc_books_closed_modifier months = 24 }
-		ai_chance = { base = 50 }
-	}
-
-	option = {
-		name = te_prc.3.b
-		add_modifier = { name = te_prc_offices_kept_modifier months = 60 }
-		ai_chance = { base = 30 }
 	}
 }
