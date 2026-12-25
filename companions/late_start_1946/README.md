@@ -146,8 +146,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
   event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland, French
   Indochina and the four of `te_ls_indep`. And
-  it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
-  colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
+  it keeps the AI from uniting India, Indonesia, China or Germany and from taking in a country of its own nation (Austria,
+  say) before 1966 (`te_ai_may_found_unions`), and from freeing all its colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
   Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
   the blocs of the first day carry the years of their real founding.
 - `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
