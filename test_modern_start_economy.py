@@ -323,6 +323,19 @@ class ModernEconomyTest(EconomyTest):
             if "te_modern_start_budget_credit = {" not in (text := path.read_text(encoding="utf-8-sig")):
                 self.assertNotRegex(text, r"(?m)^[^#\n]*(= credit\b|\bcredit [<>])", path.name)
 
+    def test_credit_is_put_right_at_the_opening_and_later(self):
+        """Millions, from the fifth test game's logs and saves: GDP, what the trigger read, and the real credit (the opening's by the
+        months after). GDP reads low on January 1, and counting by GDP alone took a whole 2^32 off China's."""
+        text = (MOD / "common/script_values/te_modern_start_values.txt").read_text(encoding="utf-8-sig")
+        body = text.split("te_modern_start_budget_credit = {")[1].split("\n}")[0]
+        opening, later = (float(n) for n in re.findall(r"multiply = ([\d.]+)", body)[:2])
+        self.assertIn("limit = { game_date < 2026.1.15 }", body)
+        turn = 2**32 / 1e6
+        for factor, gdp, read, real in ((opening, 3117, 1700, 5995), (opening, 1192, -2075, 2220), (opening, 1355, -1463, 2832),
+                                        (opening, 231, 497, 497), (later, 4422, -2007, 6583), (later, 2101, -1651, 2644),
+                                        (later, 1842, -1456, 2839), (later, 5687, -2093, 6497), (later, 1083, 1031, 1031)):
+            self.assertAlmostEqual(real, read + round((gdp * factor - read) / turn) * turn, delta=2)
+
 
 if __name__ == "__main__":
     unittest.main()

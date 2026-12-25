@@ -57,6 +57,12 @@ class ModernStartDisputesTest(unittest.TestCase):
         self.assertIn("target_state = s:STATE_YEMEN.region_state:SYE", effect)
         self.assertEqual(self.all.count("te_dispute_yemen_war = yes"), 1)
 
+    def test_yemen_marches_in_january(self):
+        """The first monthly pulse comes on February 1, and the event speaks of last month's fighting in December."""
+        opening, month = self.pulse.split("te_modern_start_disputes_opening = {")[1].split("te_modern_start_disputes_month = {")
+        self.assertIn("id = te_dispute.30 days = 1", opening)
+        self.assertNotIn("te_dispute.30 ", month)
+
     def test_the_country_an_event_founds_has_a_definition_and_a_flag(self):
         for path in ("country_definitions/zz_te_modern_start_disputes.txt",
                      "coat_of_arms/coat_of_arms/zz_te_modern_start_dispute_flags.txt"):

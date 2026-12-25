@@ -6313,7 +6313,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ABU law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost ABU law_people_of_the_book"
 		}
 	}
@@ -6445,7 +6445,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost ARA law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost ARA law_people_of_the_book"
 		}
 	}
@@ -6709,7 +6709,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost BHN law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost BHN law_people_of_the_book"
 		}
 	}
@@ -6885,7 +6885,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost BRU law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost BRU law_people_of_the_book"
 		}
 	}
@@ -7563,7 +7563,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost EOT law_national_supremacy"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost EOT law_people_of_the_book"
 		}
 		if = {
@@ -8377,7 +8377,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost KUW law_national_supremacy"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost KUW law_people_of_the_book"
 		}
 		if = {
@@ -8813,7 +8813,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost MLY law_monarchy"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost MLY law_people_of_the_book"
 		}
 		if = {
@@ -8883,7 +8883,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost MOR law_national_supremacy"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost MOR law_people_of_the_book"
 		}
 		if = {
@@ -9239,7 +9239,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost OMA law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost OMA law_people_of_the_book"
 		}
 	}
@@ -9481,7 +9481,7 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost QTR law_outlawed_dissent"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_people_of_the_book } }
+			limit = { NOT = { has_law = law_type:law_people_of_the_book } }
 			debug_log = "TE_LATE_START law lost QTR law_people_of_the_book"
 		}
 	}

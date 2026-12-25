@@ -474,7 +474,9 @@ def checks(rulers: dict[str, str]) -> str:
     for tag, laws in kept.items():
         lines.append(f"\tc:{tag} ?= {{")
         for law in sorted(laws):
-            lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
+            # has_law_or_variant takes a parent law only: for a variant it logs an error and answers no
+            trigger = "has_law" if "parent" in entries("Laws", "laws")[law] else "has_law_or_variant"
+            lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ {trigger} = law_type:{law} }} }}",
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
     lines.append(f'\tdebug_log = "TE_LATE_START laws checked: {sum(map(len, kept.values()))} in {len(kept)} countries"')

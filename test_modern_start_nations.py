@@ -118,6 +118,25 @@ class ModernStartNations(unittest.TestCase):
         self.assertEqual(len(days), block.count("add_modifier"))
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
 
+    def test_a_variant_of_a_law_is_asked_for_by_name(self):
+        """has_law_or_variant takes a parent law only: ten checks for the People of the Book failed with an error in the fifth test game."""
+        laws = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
+        variants = {name for name, (_, law) in laws.items() if "parent" in law}
+        self.assertIn("law_people_of_the_book", variants)
+        for path in (MOD / "common").rglob("*.txt"):
+            asked = set(re.findall(r"has_law_or_variant = law_type:(\w+)", path.read_text(encoding="utf-8-sig")))
+            self.assertEqual(set(), asked & variants, path.name)
+
+    def test_an_election_ends_the_lock_on_a_government(self):
+        text = (MOD / "common/on_actions/zz_te_modern_start_nations_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"on_election_campaign_end = \{\s+on_actions = \{\s+te_modern_start_election_held")
+        self.assertIn("remove_modifier = te_modern_start_settled_government", text)
+
+    def test_rulers_are_counted_before_they_are_put_back(self):
+        text = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        month = text.split("te_modern_start_nations_month = {")[1].split("\n}\n")[0]
+        self.assertLess(month.index("te_modern_start_log_rulers = yes"), month.index("te_modern_start_restore_rulers = yes"))
+
     def test_history_notes_every_government_for_the_opening(self):
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
         wanted = sum(len([g for g in row["ruling"].split(";") if g]) for row in self.nations.values())

@@ -47,6 +47,15 @@ te_dispute_sign_nile_rule = {
 			trigger_event = { id = te_dispute.12 days = 6 popup = yes }
 		}
 	}
+	# The answer of 2026 no longer holds: a dam run as we please, or figures without a promise
+	if = {
+		limit = { has_modifier = te_dispute_dam_unbound }
+		remove_modifier = te_dispute_dam_unbound
+	}
+	if = {
+		limit = { has_modifier = te_dispute_flow_data }
+		remove_modifier = te_dispute_flow_data
+	}
 	add_modifier = { name = te_dispute_nile_rule months = 120 }
 	if = {
 		limit = { exists = c:EGY }

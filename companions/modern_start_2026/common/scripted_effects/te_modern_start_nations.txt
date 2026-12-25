@@ -263,13 +263,6 @@ te_modern_start_nations_month = {
 	}
 	if = {
 		limit = {
-			has_global_variable = te_modern_start_governments_settled
-			game_date < 2028.2.1
-		}
-		te_modern_start_restore_rulers = yes
-	}
-	if = {
-		limit = {
 			NOT = { has_global_variable = te_modern_start_nations_month_done }
 			game_date >= 2026.1.15
 		}
@@ -286,6 +279,14 @@ te_modern_start_nations_month = {
 		}
 		te_modern_start_log_laws = yes
 		te_modern_start_check_parties = yes
+	}
+	# After the check, which would otherwise count nobody who has just been put back
+	if = {
+		limit = {
+			has_global_variable = te_modern_start_governments_settled
+			game_date < 2028.2.1
+		}
+		te_modern_start_restore_rulers = yes
 	}
 	if = {
 		limit = {
