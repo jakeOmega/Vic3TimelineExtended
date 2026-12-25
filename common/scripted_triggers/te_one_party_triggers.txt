@@ -90,6 +90,28 @@ te_ops_votes = {
 	}
 }
 
+# Scope: country. The game seated somebody else while the leader is still here, and
+# none of the ways that may do so is open: a coup, an election or a death being
+# settled, or a script that seats somebody on purpose and says so with
+# keep_current_ruler_var or te_ops_own_succession.
+te_ops_leader_passed_over = {
+	te_ops_runs = yes
+	te_ops_votes = yes
+	te_ops_coup_on = no
+	var:te_ops_months >= 1 # not on the day the entry opened: a start date may still be seating its rulers
+	exists = ruler
+	ruler = { NOT = { has_variable = te_ops_leads } }
+	NOT = { has_variable = te_ops_awaiting }
+	NOT = { has_variable = keep_current_ruler_var }
+	NOT = { has_variable = te_ops_own_succession } # REVIEWED 2026-12-25: a companion mod's start date sets it; docs/systems/mod_systems/one_party_leadership.md
+	any_scope_character = {
+		has_variable = te_ops_leads
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+	}
+}
+
 # Scope: country. The base game's coup is running or being announced. It has its
 # own fight and its own way of dealing with the plotter, so ours keeps out. Our
 # own open plot or purge sets coup_event_active too (te_ops_plot_opens).

@@ -12,6 +12,7 @@
 #    te_ops_plot_open     a plot or a purge is on the player's desk (timed)
 #    te_ops_quiet         no new rival and no plot (timed)
 #    te_ops_awaiting      a change of leader is being settled (timed)
+#    te_ops_reseating     the game just seated somebody; .13 looks who should rule (timed)
 #    te_ops_style_lock, te_ops_purge_lock   button cooldowns (timed)
 #    te_ops_check         what te_one_party.11 looks at: 1 a congress, 2 a takeover
 #    te_ops_check_who     the character it expects to find in office
@@ -92,6 +93,10 @@ te_ops_drop_timers = {
 		remove_variable = te_ops_awaiting
 	}
 	if = {
+		limit = { has_variable = te_ops_reseating }
+		remove_variable = te_ops_reseating
+	}
+	if = {
 		limit = { has_variable = te_ops_style_lock }
 		remove_variable = te_ops_style_lock
 	}
@@ -152,6 +157,7 @@ te_ops_month = {
 		limit = {
 			exists = ruler
 			NOT = { has_variable = te_ops_awaiting }
+			NOT = { has_variable = te_ops_reseating }
 		}
 		if = {
 			limit = { ruler = { has_variable = te_ops_leads } }

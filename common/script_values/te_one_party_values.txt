@@ -5,7 +5,7 @@
 # ======================================================================
 
 te_ops_step_max = 2			# points a pillar moves in a month
-te_ops_congress_keeps = 40	# Hold on Power that keeps the office at a congress, before clout
+te_ops_congress_keeps = 40	# Hold on Power that keeps the office at a congress
 te_ops_personal_needs = 60	# Hold on Power that Personal Rule asks for
 te_ops_plot_below = 50		# Hold on Power under which plots begin
 
@@ -500,29 +500,6 @@ te_ops_plot_chance = {
 		if = {
 			limit = { var:te_ops_style ?= 1 }
 			multiply = 0.5
-		}
-	}
-}
-
-# The Hold on Power a leader needs at an election the game gave to someone else:
-# 40, and a point for each 1% of clout by which the winner's group is ahead of the
-# leader's, up to 75. ROOT's ruler is the winner; the leader still has the mark.
-te_ops_vote_needs = {
-	value = te_ops_congress_keeps
-	if = {
-		limit = { exists = ruler.interest_group }
-		add = {
-			value = ruler.interest_group.ig_clout
-			every_scope_character = {
-				limit = {
-					has_variable = te_ops_leads
-					exists = interest_group
-				}
-				subtract = interest_group.ig_clout
-			}
-			multiply = 100
-			min = 0
-			max = 35
 		}
 	}
 }
