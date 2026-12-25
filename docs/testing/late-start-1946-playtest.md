@@ -94,10 +94,23 @@ Game C, the same six systems with those fixes (build b5202a54, to January 1956, 
   `TE_LATE_START China month=` lines now give the land each side has lost and its army: read them before changing the balance again.
 - **`late_start_superpowers_apart`** said nothing: no civil war had both powers in it.
 
-**Methods given twice** (from the 2026 start's save of its first month; to be measured in ours). A building that is given a method it already
-runs lists it twice, and works and employs double. Nearly every town center did, and some factories. Since then switches ask first. In
-the first game without the doubles, look in a save for a method named twice in one building's `production_methods`, expect more
-people without work and fewer town services, and measure `data/measured.csv` again.
+Game D, all eleven new systems with game C's fixes (build d95d9c4f, to January 1956, no crash, 277 self-checks OK) showed:
+
+- **Seen to work:** Greece's war ended on May 1, 1949, after 30 months, for the government. No line names Hawaii or Alaska, and there was no Soviet
+  civil war. Hoxha ruled to 1955, and Malenkov followed Stalin in April 1953.
+- **Trieste**, free since early 1947, had an uprising on July 25, 1951 that still stood in January 1956, each side with half the city. Britain's
+  garrison now stays until October 1954, as it did, and `te_late_start.35` asks again. Unplayed.
+- **China:** the Nationalists won in January 1948, after 18 months, in a peace on their terms. They had lost no land, the Communists a fifth of
+  theirs, and Communist regulars had fallen from 207 battalions to 106 with money in the bank and 207 levels of barracks. The Communists now regain 20 war
+  support a month instead of 10, and from the tenth month Peasants at the Front adds 6% a month to their attack. Expect a war of two years or
+  more that either may win. If the Communists win every time, halve `te_china_1946_peasants_join`.
+- **One-party rulers** still go with a campaign: Choibalsan in January 1947, İnönü in May 1950, which is about when he lost the vote.
+
+**Methods given twice.** A building that is given a method it already runs lists it twice, and works and employs double. By game D's saves,
+662 of 663 town centers and 67 synthetic rubber plants did in February 1946, with 9,998 workers a staffed level instead of about 5,150. 47.5 million
+jobs existed only because of it, 6.7% of the world's workforce: 20% in America, 9% in France, 7% in Britain, 6% in the Soviet Union. Since then
+switches ask first. In the first game without the doubles, look in a save for a method named twice in one building's `production_methods`, expect more
+people without work and fewer town services, and measure `data/measured.csv` again: every column of it was measured with the doubles in.
 
 Still open after the twenty-fourth:
 

@@ -302,9 +302,11 @@ story with nothing settled.
 
 Most campaigns see a war. It favors the Communists the longer it runs: the
 Nationalists' overstretch grows every four months, and each step costs their army
-4% of its strength and their government legitimacy. The Communists win back war
-support every month while less than two fifths of their land is occupied. As the
-Nationalists, win early or settle. As the Communists, hold your ground.
+4% of its strength and their government legitimacy. The Communists win back 20
+war support every month while less than two fifths of their land is occupied.
+From the tenth month Peasants at the Front adds 6% a month to their attack, up to
+90%. As the Nationalists, win early or settle. As the Communists, hold your ground
+for the first year.
 
 The United States can ship arms to the Nationalists and the Soviet Union to the
 Communists. Either side can offer a line once every ten months. The war ends with
@@ -717,7 +719,7 @@ Meanwhile the empire asks its questions one after another.
 | October 1946 | The Citadel Above Cairo | Pull back to the canal, leave Egypt, or stay in Cairo |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | January 1947 | A Visitor from Rangoon | Independence for Burma |
-| February 1947 | Whose City Is Trieste? | A free territory, Italy or Yugoslavia |
+| February 1947 | Whose City Is Trieste? | A free territory under your troops, Italy or Yugoslavia |
 | February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
 | June 1947 | A Date for India | Two countries, one dominion, or not yet |
@@ -741,6 +743,7 @@ Meanwhile the empire asks its questions one after another.
 | October 1952 | The Oath | How to meet the Mau Mau in Kenya |
 | February 1953 | The Governor's Successor | A date for the Sudan, freedom now, or neither |
 | October 1954 | The Largest Base in the World | Whether to leave the Suez Canal |
+| October 1954 | The Memorandum of London | Italy, independence or your troops for Trieste, if it is still yours |
 | Late 1954 | Four Divisions on the Rhine | Whether your army stays in Germany, if France asks for it |
 | July 1955 | Fifty-One Seats of Fifty-Two | When Malaya goes free |
 | March 1957 | A Name from an Older Empire | Whether the Gold Coast becomes Ghana |
@@ -1089,19 +1092,19 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played four test games to January 1956 without a crash. In the newest one no great
-power fought another, prices in Britain rose 1% to 2% a year, and South Korea won the Korean
-War. These things were off in that game:
+The AI has played five test games to January 1956 without a crash. In the two newest no great
+power fought another, and South Korea won the Korean War. These things were off in one of them or both:
 
-- Greece's civil war was still going on after nine years. It should now end by 1954, but no test game
-  has shown it yet.
-- A civil war broke out in the Soviet Union in June 1948 and lasted nine months. The government won.
-- Hawaii declared its independence in 1953 and was retaken within a year. It no longer can while the
-  United States owns it.
-- Turkey, Mongolia and the Soviet Union changed rulers too early or without a clear reason. Turkey's case is
-  fixed.
+- Towns employed twice the people they should have, because their buildings ran some methods twice. That
+  took workers from everything else, a fifth of them in the United States in 1946. It's fixed, but no test game
+  has shown it yet, and more people may now be out of work than should be.
+- The Communists gave in after 18 and 25 months of China's civil war with a fifth of their land lost. They have
+  won it in no test game so far. They are stronger now from the war's tenth month.
+- A civil war broke out in the Soviet Union in June 1948 and lasted nine months. The government won. It
+  didn't happen again in the game after that.
+- Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954.
+- Turkey and Mongolia changed rulers too early.
 - The United States spent its gold on rescuing its banks in 1952 and 1954 and went into debt.
-- The Communists have won China's civil war in no test game that ran past 1948.
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
 
 These were off in earlier games, and the newest one hasn't been checked for them yet:

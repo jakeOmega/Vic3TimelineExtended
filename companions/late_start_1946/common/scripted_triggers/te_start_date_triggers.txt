@@ -21,7 +21,13 @@ te_awaits_scripted_settlement = {
 		}
 		AND = {
 			c:TRE ?= this
-			NOT = { has_global_variable = te_late_start_sent_3 }
+			OR = {
+				NOT = { has_global_variable = te_late_start_sent_3 }
+				AND = {
+					has_global_variable = te_late_start_trieste_waits
+					NOT = { has_global_variable = te_late_start_sent_35 }
+				}
+			}
 		}
 		AND = {
 			c:DEI ?= this

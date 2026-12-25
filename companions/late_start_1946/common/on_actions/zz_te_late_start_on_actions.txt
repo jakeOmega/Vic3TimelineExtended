@@ -707,6 +707,25 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_18
 			c:NEW = { trigger_event = { id = te_late_start.18 popup = yes } }
 		}
+		# Italy, Yugoslavia, Britain and America initialed the memorandum on Trieste on October 5, 1954
+		if = {
+			limit = {
+				game_date >= 1954.10.1
+				NOT = { has_global_variable = te_late_start_sent_35 }
+				has_global_variable = te_late_start_trieste_waits
+				c:TRE ?= {
+					is_subject_of = c:GBR
+					is_at_war = no
+				}
+				exists = c:YUG
+				c:ITA ?= {
+					NOT = { has_war_with = c:YUG }
+					NOT = { has_war_with = c:GBR }
+				}
+			}
+			set_global_variable = te_late_start_sent_35
+			c:GBR ?= { trigger_event = { id = te_late_start.35 days = 4 popup = yes } }
+		}
 		# Congress passed the loan to Britain on July 13, 1946
 		if = {
 			limit = {

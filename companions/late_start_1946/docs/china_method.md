@@ -72,7 +72,11 @@ wins China for nothing: the truce comes back for a year. The same happens if the
   months at 41. They regain 10 a month while little enough of their land is occupied. In the twenty-second the
   Communists held Manchuria, and after 18 months, at 16 war support against 43, the AI made a peace that gave it back. The Nationalists won the twenty-third and the twenty-fifth (22 months), and the twenty-fourth
   ended in a line after 30 months, so the Communists had won no war at all. Since then Armed Villages gives 75% on defense and 30%
-  on attack, and they regain war support up to 40% occupied. Unplayed, and guesses. Aim:
+  on attack, and they regain war support up to 40% occupied. They still gave in after 25 months in the long game C and 18 in D,
+  with a fifth of their land lost and nobody's front moving much. In D their regulars fell from 207 battalions to 106, though
+  they had money and kept their barracks, while the Nationalists stayed at 437: by January 1948 five times the army power.
+  Since then they regain 20 a month, and from the tenth month on Peasants at the Front (`te_china_1946_peasants_join`) adds 6% on attack, 2%
+  on defense and 5% on training a month, up to fifteen times. Unplayed, and guesses. Aim:
   the Communists win about as often as not, after two years or more.
 - Both lose war support 60% more slowly to casualties and lost battles (`te_china_1946_no_terms`). In the eighteenth game it
   was gone within a year, while both also fought revolts, and the AI made a peace that settled nothing.

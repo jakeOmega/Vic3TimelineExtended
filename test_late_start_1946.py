@@ -1056,6 +1056,16 @@ class SettlementsTest(unittest.TestCase):
         called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects + self.triggers))
         self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects + self.triggers, re.M)))
 
+    def test_trieste_keeps_its_garrison_until_the_question_returns(self):
+        """Freed in 1947, the city had an uprising in 1951 that still stood in January 1956 (the long game D)."""
+        first, second = (self.events.split(f"\nte_late_start.{n} = {{")[1].split("\n}")[0] for n in (3, 35))
+        self.assertIn("set_global_variable = te_late_start_trieste_waits", first)
+        self.assertNotIn("make_independent", first)
+        self.assertIn("c:ITA = { annex = c:TRE }", second)
+        self.assertRegex(self.pulse, r"has_global_variable = te_late_start_trieste_waits[\s\S]{0,400}id = te_late_start\.35 ")
+        waits = self.triggers.split("te_awaits_scripted_settlement = {")[1]
+        self.assertRegex(waits, r"te_late_start_trieste_waits\s+NOT = { has_global_variable = te_late_start_sent_35 }")
+
     def test_provinces_moved_by_an_event_are_in_their_state(self):
         owners = load_tool().ownership()
         for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):

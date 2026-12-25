@@ -10,7 +10,7 @@
 # 21 to 25 the transfers of Germans under the Potsdam agreement (common/scripted_effects/te_late_start_transfers.txt):
 # 21 Czechoslovakia, 22 Poland and 23 Hungary decide  24 the power that holds a zone, in winter  25 the zone itself
 # 26 America votes on the loan to Britain  27 Britain takes it  28 or is refused  29 the pound becomes convertible
-# 30 a member of the Monetary Fund sets its parity
+# 30 a member of the Monetary Fund sets its parity  35 Trieste again, in 1954
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -214,8 +214,12 @@ te_late_start.3 = {
 	option = {
 		name = te_late_start.3.a
 		default_option = yes
-		custom_tooltip = te_late_start_trieste_free
-		c:TRE = { make_independent = yes }
+		# No governor was ever agreed on, so the garrison stayed until 1954 (te_late_start.35). Freed at once, as in the first
+		# test games, the city had an uprising in 1951 that neither side could win
+		custom_tooltip = {
+			text = te_late_start_trieste_free
+			set_global_variable = te_late_start_trieste_waits
+		}
 		if = {
 			limit = { exists = c:ITA }
 			change_relations = { country = c:ITA value = -10 }
@@ -1236,6 +1240,8 @@ te_late_start.20 = {
 		te_late_start_join_parties = yes
 		te_late_start_seat_cabinets = yes
 		te_late_start_drop_conquests = yes
+		# With the main mod's superpower rivalry on, it is open from the first months. In the long game D it waited until May 1947
+		c:USA ?= { te_spr_hasten = yes }
 	}
 }
 
@@ -1843,5 +1849,58 @@ te_late_start.34 = {
 			limit = { scaled_debt > 0 }
 			clear_scaled_debt = 1
 		}
+	}
+}
+
+# Britain, October 1954: the garrison leaves Trieste
+te_late_start.35 = {
+	# REVIEWED 2026-12-25 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.35.t
+	desc = te_late_start.35.d
+	flavor = te_late_start.35.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): the sender asks for all of it four days before; cancels if one of the three is gone or a war came
+		c:GBR ?= this
+		c:TRE ?= { is_subject_of = c:GBR }
+		exists = c:ITA
+		exists = c:YUG
+		NOT = { c:ITA = { has_war_with = c:YUG } }
+		NOT = { has_war_with = c:ITA }
+	}
+
+	option = {
+		name = te_late_start.35.a
+		default_option = yes
+		c:ITA = { annex = c:TRE }
+		change_relations = { country = c:ITA value = 20 }
+		change_relations = { country = c:YUG value = 10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.35.b
+		custom_tooltip = {
+			text = te_late_start_trieste_independent
+			c:TRE = { make_independent = yes }
+		}
+		change_relations = { country = c:ITA value = -20 }
+		change_relations = { country = c:YUG value = -10 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_late_start.35.c
+		custom_tooltip = te_late_start_trieste_stays
+		change_relations = { country = c:ITA value = -20 }
+		ai_chance = { base = 2 }
 	}
 }

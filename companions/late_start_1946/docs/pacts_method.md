@@ -67,7 +67,7 @@ asked once NATO stands. The Balkan pact needs a Yugoslavia outside Moscow's camp
   Washington. Rio also covered wars between members, which the game's question leaves out.
 - Italy and West Germany joined the Brussels treaty in 1954 as the Western European Union. NATO's events cover that.
 - Greece and Turkey have no pact with each other at Bled: they were NATO allies in fact, though NATO doesn't invite them here.
-- Trieste is settled by an event of 1947, so "while Trieste is open" is the quarrel over it, not a territory.
+- Trieste stays under British troops from the event of 1947 until the memorandum of October 1954 (`te_late_start.35`), so it is open in July.
 - The speakers in the flavor texts are invented. "Presidents come and presidents go" and "the richest prize" are quoted.
 
 ## Checks

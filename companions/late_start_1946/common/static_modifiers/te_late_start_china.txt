@@ -20,6 +20,16 @@ te_china_1946_villages_armed = {
 	building_training_rate_mult = 0.5
 }
 
+# PCN, at war, times te_china_1946_turn_now: once for each month after the ninth, at most 15 times. The Nationalists attacked for a
+# year and lost the war in the two after it: Communist regulars and militia grew from 1.2 million men in the summer of 1946 to 2.8
+# in the summer of 1948. Without this, Communist regulars fell from 207 battalions to 106 in the long game D
+te_china_1946_peasants_join = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.06
+	unit_army_defense_mult = 0.02
+	building_training_rate_mult = 0.05
+}
+
 # CHI and PCN, at war with each other. In the eighteenth test game both lost two thirds of their war support in seven months, and
 # the AI made a peace that settled nothing
 te_china_1946_no_terms = {
