@@ -82,6 +82,12 @@ class OrderTest(unittest.TestCase):
 		self.assertEqual(event.count("trigger = { te_nz_may_take = yes }"), 2)
 		self.assertEqual(event.count("te_nz_law_broken_tt"), 2)
 
+	def test_notice_asks_every_gate_itself(self):
+		"""Two copies of the owner's list can be open at once, and a second takeover would overwrite the first one's bill."""
+		self.assertIn("te_nz_can_give_notice = yes", body(code(EFFECTS), "te_nz_give_notice"))
+		self.assertEqual(body(code(EVENTS), "te_nationalization.1").count("te_nz_can_give_notice = yes"), 3)
+		self.assertIn("te_nz_owes = no", body(code(EFFECTS), "te_nz_watch"))
+
 	def test_only_the_plays_own_infamy_is_given_back(self):
 		"""The review of 2026-12-25: a target figure read days later also refunded whatever else had been charged."""
 		play = body(code(EFFECTS), "te_nz_run_play")
@@ -141,7 +147,7 @@ class OneQuarrelTest(unittest.TestCase):
 		self.assertIn("te_nz_quarrel_with", body(effects, "te_pa_pr_nat_petition"))
 		month = body(effects, "te_pa_gp_avenge_month")
 		self.assertLess(month.index("te_nz_squared"), month.index("te_pa_gp_break"))
-		self.assertGreater(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))
+		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
 
 
 class TeardownTest(unittest.TestCase):

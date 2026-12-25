@@ -143,6 +143,7 @@ te_nz_question_open = {
 # Country scope (scope:te_nz_who the owner): the engine's own nationalization can run, a play opened and won at once
 # (te_nz_run_play). A country bound up in another play opens none, and a truce stops it. A signed decree waits for this.
 te_nz_play_ok = {
+	aggressive_diplomatic_plays_permitted = yes
 	is_diplomatic_play_committed_participant = no
 	is_at_war = no
 	NOT = { has_truce_with = scope:te_nz_who }

@@ -33,7 +33,10 @@ te_nationalization.1 = {
 
 	option = {
 		name = te_nationalization.1.a
-		trigger = { te_nz_has_owner = { N = 1 } }
+		trigger = {
+			te_nz_can_give_notice = yes
+			te_nz_has_owner = { N = 1 }
+		}
 		custom_tooltip = {
 			text = te_nationalization.1.a_tt
 			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o1 } }
@@ -43,7 +46,10 @@ te_nationalization.1 = {
 
 	option = {
 		name = te_nationalization.1.b
-		trigger = { te_nz_has_owner = { N = 2 } }
+		trigger = {
+			te_nz_can_give_notice = yes
+			te_nz_has_owner = { N = 2 }
+		}
 		custom_tooltip = {
 			text = te_nationalization.1.b_tt
 			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o2 } }
@@ -53,7 +59,10 @@ te_nationalization.1 = {
 
 	option = {
 		name = te_nationalization.1.c
-		trigger = { te_nz_has_owner = { N = 3 } }
+		trigger = {
+			te_nz_can_give_notice = yes
+			te_nz_has_owner = { N = 3 }
+		}
 		custom_tooltip = {
 			text = te_nationalization.1.c_tt
 			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o3 } }
@@ -346,6 +355,19 @@ te_nationalization.10 = {
 
 	duration = 3
 
+	immediate = {
+		# What a boycott would take from it at first: less, the older the claim (te_nz_boycott_now)
+		if = {
+			limit = { te_nz_claim_stands = yes }
+			scope:te_nz_host = {
+				set_variable = {
+					name = te_nz_boycott_off
+					value = { value = root.te_nz_boycott_show multiply = te_nz_claim_left }
+				}
+			}
+		}
+	}
+
 	# Let it go
 	option = {
 		name = te_nationalization.10.a
@@ -395,6 +417,8 @@ te_nationalization.10 = {
 		trigger = {
 			te_nz_claim_stands = yes
 			scope:te_nz_host = { NOT = { has_variable = te_nz_boycott_str } }
+			# One at a time
+			NOT = { has_modifier = te_nz_boycott_kept }
 		}
 		custom_tooltip = {
 			text = te_nationalization.10.c_tt

@@ -271,6 +271,10 @@ te_nz_moved = {
 	else = { value = 0 }
 	min = 0
 }
+te_nz_moved_part = {
+	value = te_nz_moved
+	divide = { value = te_nz_v_levels min = 1 }
+}
 te_nz_transfer_least = {
 	value = te_nz_v_levels
 	multiply = 0.9
@@ -334,12 +338,20 @@ te_nz_boycott_now = {
 			te_nz_disputed = yes
 			has_variable = te_nz_boycott_str
 		}
-		value = 1
-		subtract = { value = var:te_nz_claim_age divide = te_nz_claim_months }
+		value = te_nz_claim_left
 		multiply = var:te_nz_boycott_str
 	}
 	min = 0
 	max = 1
+}
+# The part of the claim's ten years still to run.
+te_nz_claim_left = {
+	value = 1
+	if = {
+		limit = { has_variable = te_nz_claim_age }
+		subtract = { value = var:te_nz_claim_age divide = te_nz_claim_months }
+	}
+	min = 0
 }
 te_nz_distrust_now = {
 	value = 0
