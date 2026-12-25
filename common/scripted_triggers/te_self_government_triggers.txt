@@ -97,15 +97,25 @@ te_sg_ai_takes_road = {
 	decol_overlord_decides = no
 }
 
-# Scope: country. It makes its next promise now.
+# Scope: country. Something presses it to let its colonies go.
+te_sg_ai_pressed = {
+	OR = {
+		NOT = { colonial_stability_bar_at_least = { N = 65 } }
+		has_global_variable = un_regime_decolonization
+		colonial_gp_condemners_count >= 1
+	}
+}
+
+# Scope: country. It makes its next promise now: pressed, or already on the road, where it
+# goes on at a third of the pace (te_sg_ai_interval). Britain's stopped for six years with 45
+# colonies left once nothing pressed it (a 1946 game, 2026-12-25).
 te_sg_ai_promises_now = {
 	te_sg_ai_takes_road = yes
 	NOT = { has_variable = te_sg_distrust }
 	colonial_ai_holds_colonies_in_civil_war = no
 	OR = {
-		NOT = { colonial_stability_bar_at_least = { N = 65 } }
-		has_global_variable = un_regime_decolonization
-		colonial_gp_condemners_count >= 1
+		has_variable = te_sg_open
+		te_sg_ai_pressed = yes
 	}
 }
 

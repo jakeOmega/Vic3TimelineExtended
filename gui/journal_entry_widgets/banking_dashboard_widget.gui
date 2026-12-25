@@ -4137,15 +4137,15 @@ types banking_dashboard_widget_types
 						}
 
 						widget = {
-							size = { 130 26 }
+							size = { 66 26 }
 							textbox = {
 								parentanchor = center
 								align = center|nobaseline
 								autoresize = yes
-								max_width = 130
+								max_width = 66
 								elide = right
 								using = banking_dash_fontsize_row
-								text = "te_prc_row_value"
+								text = "te_prc_row_level"
 							}
 						}
 
@@ -4160,6 +4160,21 @@ types banking_dashboard_widget_types
 								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
 								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
 								tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ) )]"
+							}
+						}
+
+						### The stage's name, after the button so that the buttons line up
+						### with Monetize Deficit's: 312 + 6 + 130 of the block's 460.
+						widget = {
+							size = { 130 26 }
+							textbox = {
+								parentanchor = left|vcenter
+								align = nobaseline
+								autoresize = yes
+								max_width = 130
+								elide = right
+								using = banking_dash_fontsize_row
+								text = "te_prc_row_value"
 							}
 						}
 					}

@@ -2,8 +2,8 @@
 # COUPS AND RECOGNITION - triggers (docs/systems/mod_systems/coups_recognition.md)
 # ============================================================================
 
-# Scope: any. The one switch for the whole system. A proposal (2026-12-25): it
-# stays off until the owner picks it.
+# Scope: any. The one switch for the whole system. Merged off
+# (2026-12-25): it goes on when the owner says so.
 te_coup_on = {
 	always = no
 }
@@ -15,6 +15,8 @@ te_coup_on = {
 # Scope: character. A commander who could carry out the base game's coup: the
 # tests of ip4_coup.1, less its list of reasons. One whose group's leader rules
 # already would win nothing, and one whose group is rising has a war coming.
+# ROOT must be the country (the base game's commander_coup_strength reads root.owner):
+# from a world pulse, ask it in an event of the country.
 te_coup_commander = {
 	OR = {
 		has_role_of_type = general
@@ -123,6 +125,15 @@ te_rec_hostile_to = {
 	}
 }
 
+# Hostile, or relations that are poor or worse. An AI's attitude alone is rarer than bad
+# blood: in the test game of 2026-12-25 one of eleven new governments was refused.
+te_rec_on_bad_terms = {
+	OR = {
+		te_rec_hostile_to = { TARGET = $TARGET$ }
+		"relations($TARGET$)" <= relations_threshold:poor
+	}
+}
+
 te_rec_other_camp = {
 	OR = {
 		AND = {
@@ -136,10 +147,13 @@ te_rec_other_camp = {
 	}
 }
 
-# We vote, and its coup ended the vote there.
+# We vote. It came by force, and nobody votes there.
 te_rec_misses_vote = {
 	country_has_voting_franchise = yes
-	$TARGET$ = { has_variable = te_rec_vote_gone }
+	$TARGET$ = {
+		has_variable = te_rec_new
+		country_has_voting_franchise = no
+	}
 }
 
 # It took our investors' property and hasn't paid (nationalization.md).

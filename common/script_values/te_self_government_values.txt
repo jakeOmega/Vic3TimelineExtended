@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# THE ROAD TO SELF-GOVERNMENT - figures (first proposals, never played)
+# THE ROAD TO SELF-GOVERNMENT - figures (first proposals)
 # ============================================================================
 
 # The last months of a road, when the territory's own ministers govern.
@@ -53,16 +53,22 @@ te_sg_left_display = {
 
 # ---- The AI ----
 
-# Months between two promises, so that an empire of any size has promised every territory
-# within about eight years. Scope: country.
+# Months to wait after a promise, so that a pressed empire of any size has promised every
+# territory within about eight years, and one that nothing presses in three times that. The
+# month of the next promise is the one taken off at the end. Scope: country.
 te_sg_ai_interval = {
 	value = 96
 	divide = {
 		value = colonial_eligible_state_count
 		min = 1
 	}
-	min = 2
+	min = 1
 	max = 12
+	if = {
+		limit = { te_sg_ai_pressed = no }
+		multiply = 3
+	}
+	subtract = 1
 }
 
 # The most literate first, and the lands our own people have settled last. Scope: state.

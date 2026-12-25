@@ -20,6 +20,9 @@ te_prc.1 = {
 
 	duration = 3
 
+	# Once controls have ended there is nothing left to answer.
+	cancellation_trigger = { te_prc_controlled = no }
+
 	option = {
 		name = te_prc.1.a
 		default_option = yes
@@ -27,7 +30,7 @@ te_prc.1 = {
 			text = te_prc_leak_down_tt
 			set_variable = { name = te_prc_leak_event value = -0.15 days = 730 }
 		}
-		add_modifier = { name = te_prc_raids_modifier months = 24 }
+		add_modifier = { name = te_prc_raids_modifier years = 2 }
 		ai_chance = {
 			base = 40
 			modifier = {
@@ -43,7 +46,7 @@ te_prc.1 = {
 			text = te_prc_leak_up_tt
 			set_variable = { name = te_prc_leak_event value = 0.15 days = 730 }
 		}
-		add_modifier = { name = te_prc_left_alone_modifier months = 24 }
+		add_modifier = { name = te_prc_left_alone_modifier years = 2 }
 		ai_chance = { base = 30 }
 	}
 }
@@ -64,6 +67,9 @@ te_prc.2 = {
 
 	duration = 3
 
+	# Once controls have ended there is nothing left to answer.
+	cancellation_trigger = { te_prc_controlled = no }
+
 	option = {
 		name = te_prc.2.a
 		default_option = yes
@@ -83,13 +89,13 @@ te_prc.2 = {
 
 	option = {
 		name = te_prc.2.b
-		add_modifier = { name = te_prc_empty_shelves_modifier months = 12 }
+		add_modifier = { name = te_prc_empty_shelves_modifier years = 1 }
 		ai_chance = { base = 30 }
 	}
 
 	option = {
 		name = te_prc.2.c
-		add_modifier = { name = te_prc_requisition_modifier months = 12 }
+		add_modifier = { name = te_prc_requisition_modifier years = 1 }
 		ai_chance = {
 			base = 10
 			modifier = {

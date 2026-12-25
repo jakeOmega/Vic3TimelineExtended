@@ -4368,8 +4368,8 @@
   "zh": "控制缺口是一国人工智能的[concept_te_fai_capability]减去其[concept_te_fai_control]。\\n\\n• 低于10，受控：没有危险\\n• 自10起，紧绷：系统可能引发事故，公众警觉下降得更慢\\n• 自30起，失控边缘：公众警觉上升，除非该国实行$te_fai_safety_button$、$te_fai_pause_button$或加入了$te_fai_safety_accord$\\n• 自45起，危急：国家可能失去对高能力系统的控制"
  },
  "concept_te_hold_on_power_desc": {
-  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
-  "zh": "权力稳固度衡量$law_single_party_state$的领导人地位有多稳。它由领导人的党内支持（40%）、军中支持（30%）和警方支持（30%）构成。\\n\\n每项支持每月至多向其各项成因合计的水平移动2点。\\n\\n权力稳固度有以下效果：\\n• 高于50的部分，每5点使[concept_legitimacy]增加1；低于50的部分，每5点使其减少1。\\n• 当权力稳固度低于45时，[concept_te_party_rival]可能密谋反对领导人。\\n• 在由选举决定统治者的国家，权力稳固度低于40的领导人可能把职位输给某个更强[concept_interest_group]的领袖。该集团的[concept_clout]每领先1%，领导人所需的稳固度就增加1，至多为75。"
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 50, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of the strongest [concept_interest_group]. With 40 or more, the party keeps its leader whoever wins. A change of government never replaces the leader.",
+  "zh": "权力稳固度衡量$law_single_party_state$的领导人地位有多稳。它由领导人的党内支持（40%）、军中支持（30%）和警方支持（30%）构成。\\n\\n每项支持每月至多向其各项成因合计的水平移动2点。\\n\\n权力稳固度有以下效果：\\n• 高于50的部分，每5点使[concept_legitimacy]增加1；低于50的部分，每5点使其减少1。\\n• 当权力稳固度低于50时，[concept_te_party_rival]可能密谋反对领导人。\\n• 在由选举决定统治者的国家，权力稳固度低于40的领导人可能把职位输给最强[concept_interest_group]的领袖。达到40或以上时，无论谁获胜，党都会保留其领导人。政府更迭绝不会更换领导人。"
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5036,8 +5036,8 @@
   "zh": "失去踪迹的持有物，指国家知道其强度、却找不到其成员的组织[Concept('concept_te_pa_cells','秘密网络')]或[Concept('concept_te_pa_armed_wing','武装派别')]。一次曝光会使其被定位#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!个月。\\n\\n组织处于地下或武装阶段时：\\n• 通过失去踪迹的持有物所做的行动无法追溯来源。若没有其他组织能以同样方式行事，情报官员会指认一名嫌疑人。\\n• 起诉需要一项已定位的持有物，或公开游行的民兵。\\n• 清剿需要同样的条件，或紧急措施。"
  },
  "concept_te_party_rival_desc": {
-  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
-  "zh": "对手是能够取代领导人执掌党的人物。对手或领导着一个执政的[concept_interest_group]，或统率着部队并属于某个这样的集团。\\n\\n对手立足于哪根支柱，领导人在该支柱中的支持就下降：指挥官对应军队，其他人对应党或警方。降幅为10，对手所在集团的[concept_clout]每有1%再增加0.5，至多35。\\n\\n当[concept_te_hold_on_power]低于45时，每月都可能出现阴谋。每低1点，几率为0.5%，至多10%：\\n• 若对手所在集团的[concept_approval]为5或以上，几率减半；为-5或以下则翻倍。\\n• 集体领导时几率减半。\\n• 对手担任高级职务期间，阴谋几率和领导人损失的支持都减半。\\n\\n统率足够兵力的对手可能发动政变，而非策划阴谋。"
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 50. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "zh": "对手是能够取代领导人执掌党的人物。对手或领导着一个执政的[concept_interest_group]，或统率着部队并属于某个这样的集团。\\n\\n对手立足于哪根支柱，领导人在该支柱中的支持就下降：指挥官对应军队，其他人对应党或警方。降幅为10，对手所在集团的[concept_clout]每有1%再增加0.5，至多35。\\n\\n当[concept_te_hold_on_power]低于50时，每月都可能出现阴谋。每低1点，几率为0.5%，至多10%：\\n• 若对手所在集团的[concept_approval]为5或以上，几率减半；为-5或以下则翻倍。\\n• 集体领导时几率减半。\\n• 对手担任高级职务期间，阴谋几率和领导人损失的支持都减半。\\n\\n统率足够兵力的对手可能发动政变，而非策划阴谋。"
  },
  "concept_te_pent_up_prices_desc": {
   "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
@@ -5068,8 +5068,8 @@
   "zh": "叛乱"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "zh": "当一个[concept_political_movement]愤怒到足以开战、但尚未强大到足以发动[concept_civil_war]时，就会发动叛乱。其成员在自己居住的地区的乡村拿起武器。叛乱绝不会在首都爆发。\\n\\n运动的[Concept('concept_activism','活跃度')]达到65%即可叛乱。若它有自己的组织，50%即可，但前提是该组织已达到武装[concept_te_pa_org_stage]。\\n\\n叛乱以[concept_te_reb_ground]衡量。它会一直持续，直到被军队击败、其成员平息下来，或演变为[concept_civil_war]。"
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "zh": "当一个[concept_political_movement]愤怒到足以开战、但尚未强大到足以发动[concept_civil_war]时，就会发动叛乱。其成员在自己居住的地区的乡村拿起武器。\\n\\n运动的[Concept('concept_activism','活跃度')]达到65%即可叛乱。若它有自己的组织，50%即可，但前提是该组织已达到武装[concept_te_pa_org_stage]。\\n\\n叛乱以[concept_te_reb_ground]衡量。它会一直持续，直到被军队击败、其成员平息下来，或演变为[concept_civil_war]。"
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
@@ -14400,8 +14400,8 @@
   "zh": "战斗停止时我军就驻扎在此。尚无任何条约把这片土地交给我们。"
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "zh": "停火线距公开交战有多近"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "zh": "$te_cfl_tension_bar_name$：#v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
@@ -15988,8 +15988,8 @@
   "zh": "军队中的军官及其家属。他们自成一个[concept_social_class]，使公民权法律可以按其服役情况来评判他们。"
  },
  "te_ops_army_bar_desc": {
-  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
-  "zh": "$te_ops_army_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!"
+  "en": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "zh": "[concept_te_backing_army]：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!"
  },
  "te_ops_army_called_desc": {
   "en": "The generals saved our leader from a plot, and they expect to be consulted.",
@@ -16048,16 +16048,16 @@
   "zh": "上一届党代表大会的每一位代表都是由领导人办公室亲自挑选的。"
  },
  "te_ops_party_bar_desc": {
-  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
-  "zh": "$te_ops_party_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!"
+  "en": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "zh": "[concept_te_backing_party]：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!"
  },
  "te_ops_personal_rule_desc": {
   "en": "The leader decides alone, and the party's committees sign what they are sent.",
   "zh": "领导人独自决断，党的各委员会对送来的文件一律照签。"
  },
  "te_ops_police_bar_desc": {
-  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
-  "zh": "$te_ops_police_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!"
+  "en": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "zh": "[concept_te_backing_police]：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!"
  },
  "te_ops_purged": {
   "en": "The Apparatus Purged",

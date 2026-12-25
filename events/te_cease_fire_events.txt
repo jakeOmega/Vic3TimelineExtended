@@ -443,11 +443,11 @@ te_cfl.10 = {
 		ai_chance = {
 			base = 1
 			modifier = {
-				trigger = { var:te_cfl_months >= 120 }
+				trigger = { te_cfl_months_now >= 120 }
 				add = 2
 			}
 			modifier = {
-				trigger = { var:te_cfl_months >= 240 }
+				trigger = { te_cfl_months_now >= 240 }
 				add = 4
 			}
 			modifier = {

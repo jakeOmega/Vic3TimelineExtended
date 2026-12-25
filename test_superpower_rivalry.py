@@ -98,6 +98,16 @@ class TestTeardown(unittest.TestCase):
         for name in names:
             self.assertRegex(self.CLEAR, rf"remove_variable = {name}\b", name)
 
+    def test_switching_off_ends_every_timed_modifier(self):
+        """The rivalry's own end leaves them to run out; the switch must not (seen in the 1946 test game)."""
+        self.assertIn("te_spr_switched_off = yes", ON_ACTIONS["te_spr_off_on_action"])
+        body = EFFECTS["te_spr_switched_off"]
+        self.assertIn("te_spr_clear = yes", body)
+        for name in set(re.findall(r"add_modifier = \{ name = (\w+)", ALL_SCRIPT)):
+            self.assertRegex(body, rf"has_modifier = {name}\b")
+            self.assertRegex(body, rf"MODIFIER = {name}\b")
+        self.assertNotIn("remove_modifier", EFFECTS["te_spr_clear"])
+
     def test_every_global_is_cleared(self):
         names = set(re.findall(r"set_global_variable = (?:\{ name = )?(te_spr_\w+)", ALL_SCRIPT))
         self.assertGreater(len(names), 10)
@@ -196,6 +206,17 @@ class TestDesign(unittest.TestCase):
         self.assertGreater(self.level(0, limits=True), calm)
         self.assertGreater(self.level(30, opposed=True, pledge=True, limits=True), calm)
         self.assertLessEqual(self.level(50), calm)
+
+    def test_a_pair_opens_well_above_where_it_ends(self):
+        """A pair that opened at once with the prestige it needs isn't already on its way out."""
+        ends = {float(n) for n in re.findall(r"multiply = (0\.\d+)", EFFECTS["te_spr_count_fit"])}
+        self.assertEqual(ends, {0.25})
+        self.assertGreater(_number("te_spr_open_share"), 0.3)
+        self.assertLess(_number("te_spr_open_share"), 0.3998)  # the Soviet Union's in the 1946 test game
+
+    def test_a_scenario_can_open_at_the_first_pulse(self):
+        wait = int(re.search(r"te_spr_wait value = (\d+)", EFFECTS["te_spr_hasten"]).group(1))
+        self.assertEqual(wait + 1, _number("te_spr_months_needed"))
 
     def test_hostile_pairs_are_courted_over(self):
         self.assertGreaterEqual(self.level(-20, opposed=True), _number("te_spr_court_line"))

@@ -31,11 +31,13 @@ the 1946 companion).
   answer, and silence is a refusal. One refusal ends it, and the two can't offer each other an armistice for six months
   (`te_cfl_vetoed`). `te_cfl.90` looks every three days whether anyone is still waited for, so an ally that made its own peace, lost
   its war goal or is gone holds nothing up, and one that has only now come to qualify is asked.
+  `TE_CFL ally` in debug.log names each ally as the offer is taken, and whether it has a say.
 - **The land is what the two agreed on**: marked as the offer is taken (`te_cfl_begin_signing`), so nothing taken while an ally thinks
   it over is in it, and a state lost again by the day of signing is dropped (`te_cfl_keep_marks`).
 - **Nobody is asked under a UN cease-fire order** between the two signers (`te_cfl_un_orders_it`), and an earlier refusal no longer
   counts, or an ally could keep the order from being obeyed.
-- **An AI ally** (`te_cfl_ally_wish`) starts at -20 and agrees at 0: +20 for a war goal that is stalled, war support of 25 or less, being 30%
+- **An AI ally** (`te_cfl_ally_wish`) starts at -20 and agrees at 0: +20 for a war goal that is stalled once the war is a
+  year old (`te_cfl_goal_months`; the engine calls a goal stalled from the first month if nobody has marched on it), war support of 25 or less, being 30%
   occupied, or a signer of its own side 40% occupied, +15 in default, +10 for an anti-war movement, -60 while the other signer is 40%
   occupied. The length of the war is no reason by itself. An AI country makes no offer that an AI ally on either side would refuse.
 - **Signing takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
@@ -53,7 +55,7 @@ the 1946 companion).
   signing is a way to comply: the UN then sends its peacekeepers as for any kept order. If nothing is left to divide, there is
   peace and no line.
 - **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -40, +20 when the war is not moving
-  (the stalemate countdown, or a war goal of its own that is stalled), +20 at war support of 25 or less, +10 for an anti-war
+  (the stalemate countdown, or a war goal of its own that is stalled, which is nearly always while its army stands still), +20 at war support of 25 or less, +10 for an anti-war
   movement, +10 for each year up to four, +25 when a UN order tells it to stop attacking this enemy, +15 in default, +20 at 30%
   occupied, -60 when it holds 40% of the enemy, -1 for each percent of its people behind the line, and -1 for each point of
   the land's infamy that would put it past 50.
@@ -165,5 +167,5 @@ What was rejected:
 3. Write the player guide's part: the war chapter gets "Ending a war with an armistice" (the offer, what each side keeps, the
    infamy, the truce and its extension, Tension 60 and 20, the endings, the rival government), and the reference its
    diplomatic action.
-4. Translate the new text (`i18n/README.md`).
+4. Translate what has changed since #3122 (`i18n/README.md`).
 5. Give the journal entry an icon of its own; it borrows vanilla's `event_map.dds`.

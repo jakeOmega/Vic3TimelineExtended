@@ -77,11 +77,14 @@ te_reb_start_chance = {
 }
 
 # ---- Ground Held (seat) ----
+# Each term is a whole number: a figure on screen is cut off, not rounded, and the tooltip's
+# list has to add up to where it is heading.
 # The month writes te_reb_anger, te_reb_arms, te_reb_abroad and te_reb_reach first
 # (te_reb_read_movement).
 te_reb_h_anger = {
 	value = var:te_reb_anger
 	multiply = 20
+	round = yes
 }
 # Scope: political movement; scope:te_reb_seat. The armed wing; without an organization,
 # how many of the seat's people stand behind it, at most 25.
@@ -108,6 +111,7 @@ te_reb_arms_now = {
 		multiply = 150
 		max = 25
 	}
+	round = yes
 }
 # Half of what comes from abroad stays out once the villages stand.
 te_reb_h_abroad = {
@@ -116,6 +120,7 @@ te_reb_h_abroad = {
 		limit = { var:te_reb_built >= 10 }
 		multiply = 0.5
 	}
+	round = yes
 }
 # Arms left by an earlier war, here or in this country.
 te_reb_h_leftover = {
@@ -155,6 +160,7 @@ te_reb_h_answer = {
 		value = te_reb_off_villages
 		multiply = -1
 	}
+	round = yes
 }
 # 3 a year after its third.
 te_reb_h_tired = {
@@ -162,6 +168,7 @@ te_reb_h_tired = {
 	subtract = 36
 	min = 0
 	multiply = -0.25
+	round = yes
 }
 # Before the answer.
 te_reb_drive = {

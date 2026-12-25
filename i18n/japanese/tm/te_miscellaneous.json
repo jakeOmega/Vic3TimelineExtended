@@ -48788,8 +48788,8 @@
   "ja": "すべての指揮官の忠誠が#G 15#!上がります。指導者への軍の支持は、指揮官の忠誠の平均値に従います。費用は毎年GDPの0.4%です。"
  },
  "te_ops_rival_costs_tt": {
-  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
-  "ja": "指導者は、対抗者が基盤とする党、軍、警察のいずれかの支持を失います。対抗者の[concept_interest_group]が強いほど失う量は大きく、10から35です。陰謀は[concept_te_hold_on_power]が45未満の間だけ起こります。"
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 50.",
+  "ja": "指導者は、対抗者が基盤とする党、軍、警察のいずれかの支持を失います。対抗者の[concept_interest_group]が強いほど失う量は大きく、10から35です。陰謀は[concept_te_hold_on_power]が50未満の間だけ起こります。"
  },
  "te_ops_security_built": {
   "en": "A Stronger Security Service",
@@ -66131,6 +66131,10 @@
   "en": "Stocks Seized",
   "ja": "在庫の差し押さえ"
  },
+ "te_prc_row_level": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_prc_stage_now')|0]#! of #v 2#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_prc_stage_now')|0]#! / #v 2#!"
+ },
  "te_prc_row_state_controls": {
   "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
   "ja": "#title 年間の物価上昇：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n抑制分：#G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices]の表面化：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n人々の負担：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!（これが$banking_dash_mon_band_label$を決めます）\\n\\n統制逃れは#v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!です。[concept_te_pent_up_prices]は#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!に達しています。"
@@ -66152,16 +66156,16 @@
   "ja": "なし"
  },
  "te_prc_to_ceilings_tt": {
-  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
-  "ja": "#v $te_prc_ceilings_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 5#!ポイント抑えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ja": "#v $te_prc_ceilings_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 5#!ポイント抑えます。\\n人々の支払う物価の変動は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
  },
  "te_prc_to_none_tt": {
-  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
-  "ja": "統制が終わり、[concept_te_pent_up_prices]が表面化します。当初は[concept_tax_waste]が#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#!増えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n1年間は統制を再導入できません。"
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "ja": "統制が終わり、[concept_te_pent_up_prices]が表面化します。当初は[concept_tax_waste]が#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#!増えます。\\n人々の支払う物価の変動は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n1年間は統制を再導入できません。"
  },
  "te_prc_to_rationing_tt": {
-  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
-  "ja": "#v $te_prc_rationing_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 10#!ポイント抑えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ja": "#v $te_prc_rationing_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 10#!ポイント抑えます。\\n人々の支払う物価の変動は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
  },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
@@ -67428,8 +67432,8 @@
   "ja": "国外からの支援（一部は出所不明）"
  },
  "te_reb_anger_tt": {
-  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
-  "ja": "運動の[Concept('concept_activism','運動活動')]です。100%で[concept_civil_war]が始まり、反乱軍は支配している土地とともに内戦に加わります。\\n\\nこの[concept_te_rebellion]と政府の対応により、値は#v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!変化します。"
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!.",
+  "ja": "運動の[Concept('concept_activism','運動活動')]です。100%で[concept_civil_war]が始まり、反乱軍は支配している土地とともに内戦に加わります。\\n\\nこの[concept_te_rebellion]と政府の対応により、値は#v [State.MakeScope.ScriptValue('te_reb_act_step')|=-0]%#!変化します。"
  },
  "te_reb_anger_value": {
   "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",

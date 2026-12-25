@@ -53,7 +53,7 @@ For concrete examples and remaining candidate refactors in this repo, see `docs/
 
 When a scripted effect uses `months = $PARAM$` internally (like `ch_apply_hegemon_movement_pressure`), callers must pass **literal month counts** (e.g. `MONTHS = 60` for 5 years, `MONTHS = 30` for 2.5 years), NOT script value names. (Its `MULT` parameter is the opposite: a script value name is fine there, because `multiplier =` takes one.)
 
-**Both `days = N` and `months = N` are valid `add_modifier` / `cooldown` syntax** when N is a literal integer (vanilla uses `months = 12`, `months = 120`, etc. — see `paris_commune_pulse_events.txt`, `alaska_events.txt`, `canal_events.txt`). The bug pattern this section warns about is *only* mixing the `*_modifier_time` script values (defined in days) with the `months =` keyword. A code review that flags every `months = N` as a bug will produce false positives — verify against vanilla precedent before "fixing".
+**Both `days = N` and `months = N` are valid `add_modifier` / `cooldown` syntax** when N is a literal integer (vanilla uses `months = 12`, `months = 120`, etc. — see `paris_commune_pulse_events.txt`, `alaska_events.txt`, `canal_events.txt`). **But write whole years as `years = N`:** a modifier given `months = 60` reads "for 4 years" in the option's tooltip (seen in game on `te_ops_high_office`, 2026-12-25; most likely a month counts as 30 days there), so it contradicts a text that says five. The bug pattern this section warns about is *only* mixing the `*_modifier_time` script values (defined in days) with the `months =` keyword. A code review that flags every `months = N` as a bug will produce false positives — verify against vanilla precedent before "fixing".
 
 **`set_variable`'s lifetime field is an *optional companion* to `value`, and `months` / `years` work as well as `days`.** The canonical shape from the engine docs is `set_variable = { name = X value = Y days = Z }` with **`days` optional** (`docs/engine/effects_summary.txt`, and `set_variable` / `set_global_variable` / `set_local_variable` in `docs/engine/vic3_triggers_effects_reference.md`: "An optional days where Z is the number of days"). `Y` may be a number, a script value, a bool, an event target or a `flag:W`. Three things follow:
 
@@ -2221,15 +2221,21 @@ buys, makes and employs double for it. Seen on a Grand Monument (2026-10-08) and
 or two.
 
 `te_activate_production_method` therefore does nothing where a building of the type already runs the method. Before that
-guard the calls that could double were the ones that put a method back on a rebuilt building, since the engine starts
-it on the methods most of its owner's others run, usually the same one (the AI's Naval Administration trim, the
-tactical strike, the city strike's razing); the Overspill's Planned Towns, for a Settlement Authority already on them;
-and the AI's orbital batteries. The last shows the other half of the rule: **from country scope the effect reaches
-every building of the type**, those already on the method included, so loop over the states and call the wrapper in
-each.
+guard the calls that could double were:
 
-To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Not known:
-whether switching a doubled building to another method of the group replaces both copies or one.
+- the ones that put a method back on a rebuilt building: the AI's Naval Administration trim, the tactical strike and
+  the city strike's razing. The engine may start the new building on that same method: it did for a Naval
+  Administration trimmed in 1955, and did not for a Tooling Workshop in 1836, though most of the country's ran it;
+- the Overspill's Planned Towns, for a Settlement Authority already on them;
+- the AI's orbital batteries.
+
+The last shows the other half of the rule: **from country scope the effect reaches every building of the type**, those
+already on the method included, so loop over the states and call the wrapper in each.
+
+To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Switching
+a doubled building to another method of the group clears both copies, and switching it back leaves one, so a player can
+repair one by hand (read in game 2026-12-25, `docs/testing/probes/doubled_methods_2026_12_25/`). The wrapper's guard was
+read working on a method already running; on a building made earlier in the same effect it is unproven.
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 

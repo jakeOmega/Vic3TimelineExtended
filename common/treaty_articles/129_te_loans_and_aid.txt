@@ -180,6 +180,17 @@ te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, 
 						value = 10
 					}
 				}
+				# A subject's money is its overlord's to spend abroad (1946 test: Morocco lent to Tunisia)
+				if = {
+					limit = {
+						is_subject = yes
+						NOT = { is_subject_of = scope:target_country }
+					}
+					add = {
+						desc = "te_ln_ai_subject"
+						value = -100
+					}
+				}
 				# It lends out of a vault, not on credit
 				if = {
 					limit = { scaled_gold_reserves < 0.25 }

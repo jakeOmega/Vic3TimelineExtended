@@ -372,6 +372,24 @@ class SeatsTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
 
 
+class FoundingTest(unittest.TestCase):
+    def test_an_ai_drafts_only_what_it_may_found(self):
+        """Six of sixteen failures in the game of 2026-12-25 had the willing and the influence: five founders already
+        sat in one for the purpose, and the Soviet Union, a bloc's leader, was gathering the unaligned."""
+        found = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_ai_found")
+        self.assertLess(found.index("te_io_pick_open = yes"), found.index("te_io_draft = yes"))
+        pick = block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_pick_open")
+        self.assertIn("var:te_io_k = scope:te_io_tc.var:te_io_pk", pick)
+        self.assertIn("is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }", pick)
+        self.assertRegex(pick, r"limit = \{ var:te_io_pb = 4 \}\s*is_in_power_bloc = no")
+
+    def test_nobody_sits_down_where_it_would_want_out(self):
+        """The draft weighs the founder alone, and an AI member leaves below 0."""
+        text = code("common/scripted_effects/te_io_effects.txt")
+        self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
+        self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
+
+
 class EventsTest(unittest.TestCase):
     def test_a_players_answer_is_the_players(self):
         """Each option that acts names root as the country in hand: the effect that sent it may have gone on."""

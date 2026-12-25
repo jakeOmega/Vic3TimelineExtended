@@ -1,0 +1,7 @@
+# 2 and 3 onto Crude Tools.
+s:STATE_LANCASHIRE.region_state:GBR ?= {
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_crude_tools }
+}
+s:STATE_MIDLANDS.region_state:GBR ?= {
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_crude_tools }
+}

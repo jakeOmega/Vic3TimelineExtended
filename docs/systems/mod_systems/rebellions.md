@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 A rebellion is a stage of a **political movement**: one angry enough to fight and not strong enough for a civil war takes to the hills. The movement stays what it is and answers who the rebels are, what they want and how angry they are. This system adds one figure, the **Ground Held** (0 to 100), and what a government can do about it. It works from 1836 on and reads conditions, never a date. The design, its figures' reasons and what its reviews changed: `docs/superpowers/specs/2026-12-25-rebellions-design.md`.
 
-**The switch** is the trigger `te_reb_on` (`common/scripted_triggers/te_rebellion_triggers.txt`), `always = no` until the owner turns it on (2026-12-25). Everything starts from it. The monthly pulse also runs for a country that holds `te_reb_open`, so a save's records end when the switch goes off. **Before turning it on**: work through `docs/testing/rebellions-playtest.md`, add the player guide text kept in the design's last section, take `shown_in_encyclopedia = no` off its four concepts (`test_hidden_while_off.py`), and translate the new texts. The audits skip what stands behind `always = no`, so after an edit run them on a scratch copy with the switch at `yes` too.
+**The switch** is the trigger `te_reb_on` (`common/scripted_triggers/te_rebellion_triggers.txt`), `always = no` until the owner turns it on (2026-12-25). Everything starts from it. The monthly pulse also runs for a country that holds `te_reb_open`, so a save's records end when the switch goes off. **Before turning it on**: work through `docs/testing/rebellions-playtest.md`, add the player guide text kept in the design's last section, take `shown_in_encyclopedia = no` off its four concepts (`test_hidden_while_off.py`), and translate what has changed since #3122. The audits skip what stands behind `always = no`, so after an edit run them on a scratch copy with the switch at `yes` too.
 
 Files: `te_rebellion_*` in triggers, values (every figure), effects, modifiers, on-actions and scripted GUIs, `events/te_rebellion_events.txt`, the entry `je_te_rebellions` and its panel `gui/journal_entry_widgets/te_rebellions_widget.gui`. Tests: `test_rebellions.py`. The model: `scripts/analysis/rebellion_model.py`; try a change of balance there first, since the tests hold it to the script.
 
@@ -19,10 +19,10 @@ The movement is matched itself, never by type. A month that finds it gone closes
 Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 10% to 40% by its activism and the seat's ground (`te_reb_start_chance`). At most two in a country, one a movement.
 
 - Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right.
-- With an organization (Private Actors): it is Armed, its armed wing has 10, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
+- With an organization (Private Actors): it is Armed, its armed wing has 5, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
 - None of its own in the last five years: kept on its states, on the movement, and by kind on the country for kinds with no people or faith.
 
-The seat is never the capital. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
+The seat is the capital only in a country with no other state. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
 
 ## Ground Held
 

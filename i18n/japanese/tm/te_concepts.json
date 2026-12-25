@@ -4368,8 +4368,8 @@
   "ja": "制御ギャップとは、国のAIの[concept_te_fai_capability]から[concept_te_fai_control]を引いた値です。\\n\\n• 10未満、制御下：危険はありません\\n• 10以上、逼迫：システムが事故を起こすことがあり、世間の警戒の低下が遅くなります\\n• 30以上、制御喪失寸前：国が$te_fai_safety_button$、$te_fai_pause_button$、または$te_fai_safety_accord$の下にない限り、世間の警戒が高まります\\n• 45以上、危機的：国は高度な能力を持つシステムを制御できなくなることがあります"
  },
  "concept_te_hold_on_power_desc": {
-  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
-  "ja": "権力の掌握は、$law_single_party_state$の指導者の地位がどれだけ安泰かを表します。指導者への党内の支持（40%）、軍の支持（30%）、警察の支持（30%）で構成されます。\\n\\n各支持は、それぞれの要因を合計した水準に向けて、毎月最大2ずつ変化します。\\n\\n権力の掌握には次の効果があります：\\n• 50を上回る5ポイントごとに[concept_legitimacy]が1増加し、50を下回る5ポイントごとに1減少します。\\n• 権力の掌握が45未満の間は、[concept_te_party_rival]が指導者に対して陰謀を企てることがあります。\\n• 支配者が選挙で選ばれる国では、権力の掌握が40未満の指導者は、より強い[concept_interest_group]の指導者に地位を奪われることがあります。その集団の[concept_clout]が上回る1%ごとに、指導者に必要な値は1高くなり、最大75になります。"
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 50, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of the strongest [concept_interest_group]. With 40 or more, the party keeps its leader whoever wins. A change of government never replaces the leader.",
+  "ja": "権力の掌握は、$law_single_party_state$の指導者の地位がどれだけ安泰かを表します。指導者への党内の支持（40%）、軍の支持（30%）、警察の支持（30%）で構成されます。\\n\\n各支持は、それぞれの要因を合計した水準に向けて、毎月最大2ずつ変化します。\\n\\n権力の掌握には次の効果があります：\\n• 50を上回る5ポイントごとに[concept_legitimacy]が1増加し、50を下回る5ポイントごとに1減少します。\\n• 権力の掌握が50未満の間は、[concept_te_party_rival]が指導者に対して陰謀を企てることがあります。\\n• 支配者が選挙で選ばれる国では、権力の掌握が40未満の指導者は、最も強い[concept_interest_group]の指導者に地位を奪われることがあります。40以上であれば、誰が勝っても党は指導者を留任させます。政府の交代で指導者が替わることはありません。"
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5036,8 +5036,8 @@
   "ja": "所在不明の掌握とは、組織の[Concept('concept_te_pa_cells','ネットワーク')]または[Concept('concept_te_pa_armed_wing','武装部門')]のうち、国家がその強度を把握しているものの、構成員を見つけられない状態のものです。発覚により、#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!か月間、所在が判明します。\\n\\n組織が地下活動中または武装中の間は、次のとおりです。\\n• 所在不明の掌握を通じて行われた行為は、実行者が特定されません。他の組織が同じ方法で行えなかった場合、情報部員が容疑者を名指しします。\\n• 起訴には、所在が判明した掌握か、公然と行進する民兵が必要です。\\n• 一斉摘発にも同じものか、非常措置が必要です。"
  },
  "concept_te_party_rival_desc": {
-  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
-  "ja": "対抗者とは、指導者に代わって党を率いる可能性のある人物です。対抗者は、政府に参加している[concept_interest_group]を率いるか、部隊を指揮してそのような集団に属しています。\\n\\n対抗者が基盤とする柱で、指導者への支持が低下します。指揮官なら軍、それ以外の人物なら党または警察です。低下幅は10に、対抗者の集団の[concept_clout]1%ごとに0.5を加えた値で、最大35です。\\n\\n[concept_te_hold_on_power]が45未満の間は、毎月陰謀が起こる可能性があります。確率は45を下回る1ポイントごとに0.5%で、最大10%です：\\n• 対抗者の集団の[concept_approval]が5以上なら半減し、-5以下なら倍増します。\\n• 集団指導の下では半減します。\\n• 対抗者が要職にある間は、確率と失われる支持の両方が半減します。\\n\\n十分な数の部隊を指揮する対抗者は、陰謀ではなくクーデターを起こすことがあります。"
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 50. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ja": "対抗者とは、指導者に代わって党を率いる可能性のある人物です。対抗者は、政府に参加している[concept_interest_group]を率いるか、部隊を指揮してそのような集団に属しています。\\n\\n対抗者が基盤とする柱で、指導者への支持が低下します。指揮官なら軍、それ以外の人物なら党または警察です。低下幅は10に、対抗者の集団の[concept_clout]1%ごとに0.5を加えた値で、最大35です。\\n\\n[concept_te_hold_on_power]が50未満の間は、毎月陰謀が起こる可能性があります。確率は50を下回る1ポイントごとに0.5%で、最大10%です：\\n• 対抗者の集団の[concept_approval]が5以上なら半減し、-5以下なら倍増します。\\n• 集団指導の下では半減します。\\n• 対抗者が要職にある間は、確率と失われる支持の両方が半減します。\\n\\n十分な数の部隊を指揮する対抗者は、陰謀ではなくクーデターを起こすことがあります。"
  },
  "concept_te_pent_up_prices_desc": {
   "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
@@ -5068,8 +5068,8 @@
   "ja": "反乱"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。首都で始まることはありません。\\n\\n運動は[Concept('concept_activism','運動活動')]が65%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。\\n\\n運動は[Concept('concept_activism','運動活動')]が65%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
@@ -14400,8 +14400,8 @@
   "ja": "戦闘が止まった時、我が軍はここにいました。この土地を我が国に与える条約はありません。"
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "ja": "停戦ラインがどれだけ戦闘再開に近いか"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "ja": "$te_cfl_tension_bar_name$：#v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!に向けて変化中"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
@@ -15988,8 +15988,8 @@
   "ja": "軍の士官とその家族。市民権法が兵役によって判断できるように、独自の[concept_social_class]を成す。"
  },
  "te_ops_army_bar_desc": {
-  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
-  "ja": "$te_ops_army_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化中"
+  "en": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ja": "[concept_te_backing_army]：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化中"
  },
  "te_ops_army_called_desc": {
   "en": "The generals saved our leader from a plot, and they expect to be consulted.",
@@ -16048,16 +16048,16 @@
   "ja": "前回の党大会の代議員は、全員が指導者の執務室によって選ばれました。"
  },
  "te_ops_party_bar_desc": {
-  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
-  "ja": "$te_ops_party_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化中"
+  "en": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ja": "[concept_te_backing_party]：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化中"
  },
  "te_ops_personal_rule_desc": {
   "en": "The leader decides alone, and the party's committees sign what they are sent.",
   "ja": "指導者が一人で決定し、党の委員会は送られてきた文書に署名するだけです。"
  },
  "te_ops_police_bar_desc": {
-  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
-  "ja": "$te_ops_police_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!に向けて変化中"
+  "en": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ja": "[concept_te_backing_police]：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!に向けて変化中"
  },
  "te_ops_purged": {
   "en": "The Apparatus Purged",

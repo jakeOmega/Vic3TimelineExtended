@@ -108,6 +108,27 @@ te_io_taken = {
 	}
 }
 
+# The country may found what it has picked (te_io_pk, te_io_pb), as far as can be told
+# before a draft: it sits in none for the purpose yet, and only a country outside any
+# bloc gathers the unaligned. Scope: country.
+te_io_pick_open = {
+	save_temporary_scope_as = te_io_tc
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				var:te_io_k = scope:te_io_tc.var:te_io_pk
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
+			}
+		}
+	}
+	trigger_if = {
+		limit = { var:te_io_pb = 4 }
+		is_in_power_bloc = no
+	}
+}
+
 # The world has room for one more for the purpose var:te_io_pk, as far as the AI
 # is concerned; a player may always found one. Scope: country.
 te_io_room = {

@@ -50,7 +50,10 @@ down a month toward the sum of these:
 
 **Rooted** (0 to 100) is how far the government stands on its own. It gains Consent / 30 a month while the settlement holds: the laws on
 who governs and who votes are those of the first day, or the occupier's own. It loses 4 a month when they don't. So a
-beaten country that votes its old constitution back gets the bad ending.
+beaten country that votes its old constitution back gets the bad ending, unless its occupier takes the new laws as the
+settlement (Accept the New Laws), at 15 Rooted. An AI occupier does that once Rooted is at 0. The button came from the first
+occupation played (Haiti, in a test game on 2026-12-25): the country replaced a law in 1947, and its government stood at 0
+for six years while the occupier paid for a garrison and could only leave.
 
 At legitimacy 50, Hold needs more than eight years to reach 75 and Rebuild between four and five. Punish never gets there.
 `test_occupation.py` steps this model.
@@ -121,6 +124,12 @@ Two reviewers read the design and a third the script. What held up:
 
 What was rejected: *`has_law = var:X` is unproven.* Vanilla uses it (`peoples_springtime.txt`), and so does `te_judiciary_effects.txt`.
 
+## What a game has shown
+
+One occupation opened by script (Haiti by the Dominican Republic, March 1946) ran its course: the entry, the AI's courses, a day
+named after 84 months, the end after 96 with the bad ending, and the modifiers it leaves for five and ten years. It had no
+accepting of laws yet. No Regime Change has been enforced in a test, so how one begins is still unproven.
+
 ## Before switching it on
 
 1. Play through `docs/testing/occupation-playtest.md`.
@@ -128,7 +137,7 @@ What was rejected: *`has_law = var:X` is unproven.* Vanilla uses it (`peoples_sp
 3. Reword the refusals that Renunciation of War gives ("Not bound by a Renunciation of War"), which an occupied country will see
    too. They are translated, so change them in every language at once.
 4. Write the player guide's part: the war chapter gets "After a Regime Change".
-5. Translate the new text (`i18n/README.md`).
+5. Translate what has changed since #3122 (`i18n/README.md`).
 6. Give the two journal entries an icon of their own; they borrow vanilla's `event_military.dds`.
 7. After a game patch, compare `zz_te_regime_change.txt` with vanilla's `20_regime_change.txt` (`test_occupation.py` does it where the
    game's files are at hand).

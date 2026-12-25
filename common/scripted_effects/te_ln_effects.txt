@@ -201,6 +201,21 @@ te_ln_mark = {
 	add_modifier = { name = $NAME$ days = $DAYS$ is_decaying = yes }
 }
 
+# Country scope, with the switch off: every record goes, and no money moves. The aid treaties end by their own requirement.
+te_ln_clear = {
+	te_pa_drop = { VAR = te_ln_lender }
+	te_pa_drop = { VAR = te_ln_left }
+	te_pa_drop = { VAR = te_ln_rate }
+	te_pa_drop = { VAR = te_ln_part }
+	te_pa_drop = { VAR = te_ln_wait }
+	te_pa_drop = { VAR = te_ln_extended }
+	te_pa_drop = { VAR = te_ln_lent }
+	te_pa_drop = { VAR = te_ln_aided }
+	te_pa_drop = { VAR = te_ln_offer_bp }
+	te_pa_drop = { VAR = te_ln_program }
+	te_pa_drop = { VAR = te_ln_broke_word }
+}
+
 # ---- Aid ---------------------------------------------------------------------------------------------------------
 
 # Country scope, a recipient: a month's aid from every treaty in force, into its investment pool, or its treasury in a
