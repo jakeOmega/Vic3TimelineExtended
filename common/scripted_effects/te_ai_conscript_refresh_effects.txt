@@ -12,6 +12,12 @@
 # The country looks each month and runs the pass the first month its gate holds, then not for a year
 # (te_ai_conscript_refresh_year), so a country in a play or a war on one day does not miss the whole year.
 #
+# One state first (2026-12-25). Some countries' formation defaults are themselves out of date (a new army's, and San
+# Marco's in the owner's 1946 save), and there the pass made things worse: 6 stale battalions of 19 became 32 of 32. So
+# a country clears its smallest stale center alone (te_ai_conscript_trial, that state) and reads it 90 days on. Rebuilt
+# with nothing stale, the country is trusted for five years (te_ai_conscript_trusted) and clears the rest as soon as
+# the gate holds; otherwise it tries another center the next year.
+#
 # TEMPORARY self-check TE_SELF_CHECK ai_conscript_refresh_rule (2026-11-18, the PR's review): once a game, the first
 # time the gate holds for a country with Trench Works that has a center holding Irregular or Line Infantry, it reads
 # whether that center reads stale, before anything is cleared. OK: the gate holds and the rule's links work. BROKEN:
@@ -21,6 +27,28 @@
 #
 # Country scope, from the monthly country pulse (te_ai_conscript_refresh_on_actions.txt).
 te_ai_conscript_refresh_effect = {
+	if = {
+		limit = {
+			has_variable = te_ai_conscript_trial
+			NOT = { has_variable = te_ai_conscript_trial_wait }
+		}
+		if = {
+			limit = {
+				var:te_ai_conscript_trial ?= {
+					owner = ROOT
+					has_building = building_conscription_center
+					b:building_conscription_center = { any_combat_unit = { always = yes } }
+					te_ai_conscript_center_stale = no
+				}
+			}
+			set_variable = { name = te_ai_conscript_trusted years = 5 }
+			if = {
+				limit = { has_variable = te_ai_conscript_refresh_year }
+				remove_variable = te_ai_conscript_refresh_year
+			}
+		}
+		remove_variable = te_ai_conscript_trial
+	}
 	if = {
 		limit = {
 			NOT = { has_variable = te_ai_conscript_refresh_year }
@@ -48,10 +76,32 @@ te_ai_conscript_refresh_effect = {
 				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh_rule country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] (a country at peace with Trench Works holds Irregular or Line Infantry conscripts, and the stale rule reads their center as current: the pass clears nothing; read te_ai_conscript_unit_stale's owner and technology links)"
 			}
 		}
+		if = {
+			limit = { NOT = { has_variable = te_ai_conscript_trusted } }
+			ordered_scope_state = {
+				limit = {
+					NOT = { has_variable = te_ai_conscript_cleared }
+					te_ai_conscript_center_stale = yes
+				}
+				order_by = te_ai_conscript_center_order
+				max = 1
+				check_range_bounds = no
+				set_variable = { name = te_ai_conscript_pick days = 1 }
+				save_scope_as = te_ai_conscript_pick_state
+				owner = {
+					set_variable = { name = te_ai_conscript_trial value = scope:te_ai_conscript_pick_state }
+					set_variable = { name = te_ai_conscript_trial_wait days = 90 }
+				}
+			}
+		}
 		every_scope_state = {
 			limit = {
 				NOT = { has_variable = te_ai_conscript_cleared }
 				te_ai_conscript_center_stale = yes
+				OR = {
+					has_variable = te_ai_conscript_pick
+					owner = { has_variable = te_ai_conscript_trusted }
+				}
 			}
 			# TEMPORARY self-check (2026-11-18, #1877): does an AI rebuild a removed conscription center, and in current types?
 			# Measured once (two countries in one save, at peace); this reads it in every game. The first center the pass clears
@@ -62,8 +112,7 @@ te_ai_conscript_refresh_effect = {
 			#   BROKEN no_center  no center or no battalion there: the AI does not rebuild a removed center. Fallback: take the
 			#               pass's on_action line out and take this to the owner.
 			#   BROKEN stale      the rebuilt battalions are stale again: the country's formation defaults are themselves out of
-			#               date. Fallback: skip a country whose conscripts the AI rebuilds stale (the five-year mark already
-			#               stops the churn).
+			#               date. The country then clears one center a year, as a trial, until one comes back current.
 			#   NO_VERDICT  the state changed owner, it or its country is gone, or the country is at war, before the verdict:
 			#               re-armed for the next clear.
 			# Play-test row: docs/testing/ai-economy-playtest.md § The AI conscript refresh. Delete the sample's call, the
@@ -131,7 +180,7 @@ te_ai_conscript_refresh_verdict = {
 				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh no_center country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=0 date=[TimeKeeper.GetCurrentDate.GetString] (three months after its conscription center was removed, the state holds no conscripts: the AI did not rebuild; fallback in te_ai_conscript_refresh_effects.txt)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh stale country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=[THIS.ScriptValue('te_ai_conscript_sc_after_stale_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the rebuilt conscripts are stale again: the country's formation defaults are out of date; fallback in te_ai_conscript_refresh_effects.txt)"
+				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh stale country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=[THIS.ScriptValue('te_ai_conscript_sc_after_stale_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the rebuilt conscripts are stale again: the country's formation defaults are out of date; it clears no other center this year)"
 			}
 		}
 	}
