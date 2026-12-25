@@ -264,6 +264,8 @@ no_duplicate_treaty_article = {
 # branch. Used by joint_military_exercises and nuclear_guarantee.
 te_treaty_parties_have_military_ties = {
 	OR = {
+		# Or both sit in one international organization for defense.
+		te_io_defends_with = { TARGET = $OTHER$ }
 		any_scope_treaty = {
 			binds = $OTHER$
 			hidden_trigger = {

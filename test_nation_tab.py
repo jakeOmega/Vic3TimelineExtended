@@ -1181,13 +1181,14 @@ class TabLayoutTest(unittest.TestCase):
         exists. They read the UN's own display codes, the overview's
         (common/script_values/un_overview_display_values.txt), which ask the
         entry's modifiers through je: in script and so read any country, and
-        they say what the overview says. The section shows while they do, or
-        while its type rows do."""
+        they say what the overview says. The section shows while they do, while
+        the organizations' line does (te_io_shown), or while its type rows do."""
         un_on = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('un_disp_member_code'), '(CFixedPoint)0' )"
         types_on = ("GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_international_count'), "
                     "'(CFixedPoint)0' )")
         body = self._type("te_nation_section_international")
-        self.assertEqual(body.split("\n")[1].strip(), f'visible = "[Or( {un_on}, {types_on} )]"')
+        io_on = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_io_shown'), '(CFixedPoint)0' )"
+        self.assertEqual(body.split("\n")[1].strip(), f'visible = "[Or( {un_on}, Or( {io_on}, {types_on} ) )]"')
         at = body.index('text = "te_nation_un_member_row"')
         block = body[body.rindex("flowcontainer = {", 0, at):body.index("te_nation_types_international = {}")]
         self.assertEqual(block.split("\n")[1].strip(), f'visible = "[{un_on}]"')
@@ -1399,12 +1400,13 @@ class ForeignViewTest(unittest.TestCase):
     """Another country's Nation tab, in National Info (spec
     2026-11-02-charts-help-national-info § 6.4: Nation shows another country
     everything; its Hidden column is empty), except Luminaries' controls and
-    its advice on keeping one, which are the player's (GUARDED). test_te_system_tab_bodies.py's
+    its advice on keeping one, and the button to the Organizations window,
+    which are the player's (GUARDED). test_te_system_tab_bodies.py's
     BindingTest holds its reads to the shown Country and GuardTest its
     controls to te_own_country_only; this holds the tab to having nothing to
     hide and nothing that acts."""
 
-    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button"}
+    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button", "te_nation_organizations"}
 
     def test_nothing_is_hidden_and_nothing_acts(self):
         from gui_test_helpers import CONTROL, GUARD, mod_types, type_closure

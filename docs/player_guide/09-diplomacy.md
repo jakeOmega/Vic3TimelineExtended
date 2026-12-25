@@ -704,6 +704,71 @@ annexing the target would cost, up to 25, so the cap decides for all but small
 targets. A Sovereign Empire's figure is halved before the cap, so it reaches 25
 only against larger targets.
 
+## International organizations
+
+This system is experimental and off by default; switch on the International
+Organizations game rule to play with it. A power bloc is one leader's sphere,
+and a country can be in only one. An international organization is a standing
+group whose members each have one vote, and a country can join several, whatever
+bloc it is in.
+
+The International section of the Nation tab shows how many you belong to. Click
+it for the International Organizations window, which lists the world's
+organizations and shows the chosen one's members, its terms, the motion before
+it, the countries that could join and those its members are at odds with.
+
+| Purpose | Founding needs | A seat takes | What members get |
+|---|---|---|---|
+| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
+| Trade | International Exchange Standards | 75 influence | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
+| Consultation | Multilateral Alliances | 50 influence | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
+
+A great power pays twice the influence. If you belong to several organizations
+for the same purpose, only the best one's bonus counts, so a second one costs
+influence for nothing.
+
+**Founding.** Found an Organization asks what the body is for and whom it is
+for: your part of the world, your heritage, your former empire, the countries
+outside any bloc, or anyone. The page lists the countries that would join today,
+and you need at least two. Relations count most. For defense, a country also
+looks at its rivals: one it shares with you draws it in, and one already in the
+group keeps it out. An outsider to the circle can still apply, but the members
+are much less likely to have it.
+
+**Votes.** One motion stands at a time, for up to three months, and an alert
+tells you when your vote is awaited. Admitting a country and loosening the
+charter need more votes for than against. Deepening the charter, expelling a
+member and acting against a country need two votes for each one against.
+
+**Acting against a country** is what a group can do that you can't do alone. The
+target is an outsider that some member has as a rival or is at war with. For
+five years it loses maneuvers and faces members readier to fight it (defense),
+trade advantage (trade) or prestige (consultation), and every member's relations
+with it fall by 15. Weigh that before you vote for it against a friend, and
+expect the same if you make rivals inside a strong organization.
+
+**The charter** has three levels. Each one past the first adds the full bonus
+again and takes 25 authority from every member. The second needs Multilateral
+Alliances or International Exchange Standards, the third Intergovernmental
+Organizations. In a defense organization it also binds: a member that stays out
+of another's defense loses 5 relations with it at the first level, but 25
+relations and 10% of its prestige for five years at the second and third. You
+aren't asked to fight your own ally, bloc partner or subject, or a country you
+have a truce with.
+
+Fellow members count elsewhere too. They lean toward each other's proposals at
+the [United Nations](10-united-nations.md). Members of a defense organization can sign
+a Nuclear Guarantee or Joint Military Exercises without an alliance. A trade or
+consultation charter at the third level counts as alignment for the
+[regional unions](#formable-countries), so an economic community can become a
+union without a shared bloc.
+
+A member that opens a diplomatic play against another loses its seat in every
+organization they share before the others are called, and so does one that goes
+to war on the attacker's side. An organization with one member left ends. AI
+countries found, join, vote and leave by the same rules, and great powers found
+the most.
+
 ## Formable countries
 
 The mod adds thirty formable countries. Thirteen form the ordinary way, and are
