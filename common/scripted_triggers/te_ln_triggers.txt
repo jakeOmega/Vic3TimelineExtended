@@ -33,6 +33,20 @@ te_ln_has_business = {
 	}
 }
 
+# Country scope: the switch is off and a game with it on left a record here.
+te_ln_left_behind = {
+	te_ln_on = no
+	OR = {
+		has_variable = te_ln_left
+		has_variable = te_ln_lender
+		has_variable = te_ln_lent
+		has_variable = te_ln_aided
+		has_variable = te_ln_offer_bp
+		has_variable = te_ln_program
+		has_variable = te_ln_broke_word
+	}
+}
+
 # Country scope, a debtor: the lender is there to be paid.
 te_ln_lender_lives = {
 	te_ln_owes = yes

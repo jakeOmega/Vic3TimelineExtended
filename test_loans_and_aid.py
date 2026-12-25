@@ -56,6 +56,15 @@ class SwitchTests(unittest.TestCase):
             self.assertIn("te_ln_on = yes", _block(TRIGGERS, name))
         self.assertIn("te_ln_has_business = yes", _read("common/on_actions/te_ln_on_actions.txt"))
 
+    def test_switched_off_leaves_no_record(self):
+        """Every variable the effects, articles, events and buttons set on a country goes, but for one effect's scratch."""
+        text = EFFECTS + ARTICLES + EVENTS + BUTTONS + DECISION
+        written = set(re.findall(r"set_variable = (?:\{ name = )?(te_ln_\w+)", text))
+        scratch = {v for v in written if v.startswith("te_ln_new_")} | {"te_ln_pledged"}
+        cleared = set(re.findall(r"VAR = (te_ln_\w+)", _block(EFFECTS, "te_ln_clear")))
+        self.assertEqual(written - scratch, cleared)
+        self.assertIn("te_ln_on = no", _block(TRIGGERS, "te_ln_left_behind"))
+
     def test_nothing_lists_it_while_it_is_off(self):
         """No concept for the encyclopedia, and no unlock for a technology to show."""
         self.assertNotIn("unlocked_by_technologies", ARTICLES)

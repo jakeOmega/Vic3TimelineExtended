@@ -4,9 +4,11 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Loans and Aid Between Governments
 
-One government lends another money, to be repaid with interest, or pays for new industry in another country. Built on December 25, 2026, from the 1946 start's list of missing systems (candidate 9), as a proposal, and **switched off**: `te_ln_on` in `common/scripted_triggers/te_ln_triggers.txt` is `always = no`. Not yet played.
+One government lends another money, to be repaid with interest, or pays for new industry in another country. Built on December 25, 2026, from the 1946 start's list of missing systems (candidate 9), as a proposal, and **switched off**: `te_ln_on` in `common/scripted_triggers/te_ln_triggers.txt` is `always = no`. Played once, by the AI in a 1946 game to January 1956 (December 25, 2026).
 
 Files, all `te_ln_*`: triggers, values (every figure), effects (the variables are listed in the header), buttons, messages, on_actions, the decision and `events/te_ln_events.txt`. The two articles are in `common/treaty_articles/129_te_loans_and_aid.txt`, the entry in `je_te_government_loans.txt`.
+
+With the switch off, a monthly pulse drops the records a game with it on left behind (`te_ln_clear`); no money moves.
 
 **Every payment is one sum taken from one country and given to another.** `test_loans_and_aid.py` holds which four effects may move money.
 
@@ -36,7 +38,7 @@ Files, all `te_ln_*`: triggers, values (every figure), effects (the variables ar
 | At war with the lender | nothing is paid and no interest runs |
 | The lender is gone | the debt lapses |
 
-A country owes one government at a time. A loan from another lender must cover the old balance and pays it off at signing. There is no grace period by treaty: with one, a chain of loans, each paying off the last, would be free money.
+A country owes one government at a time. A loan from another lender must cover the old balance and pays it off at signing. An AI subject lends to nobody but its overlord. There is no grace period by treaty: with one, a chain of loans, each paying off the last, would be free money.
 
 The entry (Loans Between Governments) has three buttons. **Pay It Off** needs the reserves. **Ask for Better Terms** works once a loan, and the lender picks five more years, 25% off, or no. **Repudiate the Debt** costs 50 relations, 5 to 25 infamy and a debt restructuring's modifiers (under 2% of GDP, under 5%, more), and no AI lends to that country for ten years.
 

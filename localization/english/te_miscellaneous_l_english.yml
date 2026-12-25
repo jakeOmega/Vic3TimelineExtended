@@ -13392,6 +13392,7 @@
  te_ln_ai_empty_vault:0 "Low Gold Reserves"
  te_ln_ai_lender_base:0 "Lending Our Money"
  te_ln_ai_rate:0 "Interest Rate Against Our Own"
+ te_ln_ai_subject:0 "Subject of Another Country"
  te_ln_ai_sum:0 "Size of the Sum"
  te_ln_asked_once_tt:0 "We have not asked for better terms on this loan"
  te_ln_can_pay_off_tt:0 "Our [concept_gold_reserves] cover what we owe"
