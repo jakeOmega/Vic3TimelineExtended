@@ -55,10 +55,3 @@ NMilitary = {
 NWar = {
 	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 1	# vanilla 5
 }
-
-# For how many weeks after a trade center raises its trade in a good it may not cut it again. In the ninth test game most world prices
-# rose and fell every five or six weeks, and by July trade centers in 70 countries kept up trades that lost money. Shorter is a
-# trial: no game has shown yet that it calms the prices
-NAI = {
-	AUTONOMOUS_TRADE_WEEKS_BEFORE_TRADE_REDUCTION = 2		# vanilla 8
-}
