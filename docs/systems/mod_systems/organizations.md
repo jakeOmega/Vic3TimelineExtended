@@ -30,7 +30,7 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 
 | Purpose | Founding takes | A seat's influence | Bonus for each point of strength |
 |---|---|---|---|
-| Defense | Multilateral Alliances | 100 | +2% unit defense, +5 maneuvers; members are asked to stand with one that is attacked |
+| Defense | Multilateral Alliances | 100, and 5 for each member past the third | +2% unit defense, +5 maneuvers; members are asked to stand with one that is attacked |
 | Trade | International Exchange Standards | 75 | +10% trade advantage, +10% trade capacity |
 | Consultation | Multilateral Alliances | 50 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
 
@@ -39,7 +39,8 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 - **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one for defense adds obligations
   and no bonus.
 - **A seat's price** (`te_io_price`) is doubled for a great power, as a treaty article's is. A defensive pact costs one
-  about 200 a partner, so a common defense is cheap for its size; the charter's obligations are the rest of the price.
+  about 200 a partner, so a common defense stays cheaper for its size; the charter's obligations are the rest of the
+  price. That it costs more with each member is a soft cap on its size.
   Each charter level past the first takes 25 authority (`te_io_mod_charter`).
 - **For whom** (`te_io_fits`): a region, the founder's heritage, its former empire, countries outside any bloc, anyone.
 - **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle, with the founder's adjective where the proper
@@ -85,7 +86,7 @@ on good terms with it has a reason to vote against. One target at a time.
 `te_io_play_opened` (`on_diplomatic_play_started`) first puts the country that opened the play out of every organization it
 shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
 other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
-(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord or party to a truce, or the target's own ally,
+(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or the target's own ally,
 whom the treaty calls already. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
 charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
 another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
@@ -102,12 +103,13 @@ great powers aren't asked, since that system sorts them into sides itself.
   a circle, draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
 - **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
-  against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members,
-  so blocs of rivals form sides instead of one pact; for trade it is the members' share of world GDP, up to 25.
+  against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
+  of the two declared it, so rivals form sides instead of one pact. Founding asks each willing country again as it sits
+  down, for the same reason (`te_io_activate`); for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat,
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
-  stance of 0, and a country whose influence has run out counts 40 against each seat.
+  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first.
 - One with a single member left ends.
 
 ## State and Pulses
@@ -124,8 +126,8 @@ runs in `te_io_events.4`, a hidden event of the country's own.
   lists aren't inherited.
 - **Switched off mid-game**, the next month ends every organization and takes the modifiers off (`te_io_teardown`).
 - **A companion mod's starting organizations:** in the founder's scope set `te_io_pk` and `te_io_pb`, run
-  `te_io_store_make` and `te_io_draft`, clear and refill `te_io_w` on `scope:te_io_o` with the members wanted, and run
-  `te_io_activate`. The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
+  `te_io_store_make` and `te_io_draft`, clear `te_io_w` on `scope:te_io_o`, run `te_io_join` with each member wanted as
+  `scope:te_io_c`, and run `te_io_activate`. The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
 
 ## The Window
 

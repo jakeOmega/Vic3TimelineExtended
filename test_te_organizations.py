@@ -131,8 +131,9 @@ class ModifierTest(unittest.TestCase):
         self.assertEqual(float(LOC["te_io_join_at_n"]), number(VALUES, "te_io_join_at"))
         prices = re.findall(r"value = (\d+)", block(VALUES, "te_io_price"))
         self.assertEqual(prices, ["50", "100", "75"])  # consultation, defense, trade
+        self.assertRegex(block(VALUES, "te_io_price"), r"subtract = 3\s+multiply = 5")
         for key in ("te_io_page_gives_tt", "te_io_join_tt"):
-            self.assertRegex(LOC[key], r"100#!.* for defense, #negative_value 75#! for trade.* 50#! for consultation")
+            self.assertRegex(LOC[key], r"100#!.* for defense and 5 more for each member past the third, #negative_value 75#! for trade.* 50#! for consultation")
         self.assertIn("takes another 25 ", LOC["te_io_page_charter_tt"])
         refuse = block(EFFECTS, "te_io_refuse")
         self.assertEqual(re.findall(r"value = (-\d+)", refuse), ["-25", "-5"])

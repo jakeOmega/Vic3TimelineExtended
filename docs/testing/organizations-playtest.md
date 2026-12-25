@@ -8,7 +8,7 @@ Switch **International Organizations** on in the game rules first. Search `debug
 
 | Name | What it checks | If BROKEN |
 |---|---|---|
-| `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
+| `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 ## To look at
 

@@ -116,12 +116,19 @@ te_io_region = {
 }
 
 # Influence a seat in scope:te_io_o takes from the country in scope: the more it
-# binds, the more, and twice that from a great power, whose pacts cost more too.
+# binds, the more, and twice that from a great power, whose pacts cost more too. A
+# common defense costs more the more there are to defend.
 te_io_price = {
 	value = 50
 	if = {
 		limit = { scope:te_io_o.var:te_io_k = 1 }
 		value = 100
+		add = {
+			value = scope:te_io_o.var:te_io_n
+			subtract = 3
+			multiply = 5
+			min = 0
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_k = 2 }
@@ -186,6 +193,13 @@ te_io_st_need = {
 				add = 20
 			}
 		}
+		# A rivalry can be the other's alone.
+		every_rivaling_country = {
+			if = {
+				limit = { te_io_outsider = no }
+				add = -60
+			}
+		}
 		max = 40
 	}
 	else_if = {
@@ -203,15 +217,20 @@ te_io_st_need = {
 # with the leader of another bloc.
 te_io_st_against = {
 	value = 0
-	global_var:te_io_store = {
-		every_in_list = {
-			variable = te_io_all
-			limit = {
-				var:te_io_k = scope:te_io_o.var:te_io_k
-				NOT = { this = scope:te_io_o }
-				is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
+	if = {
+		limit = {
+			global_var:te_io_store ?= { has_variable_list = te_io_all }
+		}
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					var:te_io_k = scope:te_io_o.var:te_io_k
+					NOT = { this = scope:te_io_o }
+					is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
+				}
+				add = -40
 			}
-			add = -40
 		}
 	}
 	if = {
@@ -230,7 +249,7 @@ te_io_st_against = {
 			te_io_is_member = yes
 			influence < 0
 		}
-		add = -40
+		add = -100
 	}
 	if = {
 		limit = {
@@ -286,6 +305,10 @@ te_io_opinion = {
 		if = {
 			limit = { has_war_with = scope:te_io_subj }
 			add = -200
+		}
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
+			add = -60
 		}
 	}
 	else_if = {

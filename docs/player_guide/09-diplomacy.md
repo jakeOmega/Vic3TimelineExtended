@@ -718,7 +718,7 @@ it, the countries that could join and those its members are at odds with.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
-| Defense | Multilateral Alliances | 100 influence | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
+| Defense | Multilateral Alliances | 100 influence, and 5 for each member past the third | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
 | Trade | International Exchange Standards | 75 influence | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
 | Consultation | Multilateral Alliances | 50 influence | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise every year, up to 50 |
 

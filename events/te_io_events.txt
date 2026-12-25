@@ -118,8 +118,9 @@ te_io_events.2 = {
 }
 
 # A day after a member answered a call, reads whether add_target_backers put it on
-# the target's side. A play that is gone or has become a war in the day proves
-# nothing, so it waits for the next.
+# the target's side: once a game for a member that had no part in the play, and once
+# for one that was a party to it still undecided. A play that is gone or has become a
+# war in the day proves nothing, so it waits for the next.
 te_io_events.3 = {
 	type = country_event
 	hidden = yes
@@ -127,22 +128,41 @@ te_io_events.3 = {
 	immediate = {
 		if = {
 			limit = {
-				NOT = { has_global_variable = te_selfcheck_te_io_backers }
 				exists = scope:te_io_play
 				scope:te_io_play = { is_war = no }
 				exists = scope:te_io_target
 				scope:te_io_target = { is_diplomatic_play_committed_participant = yes }
+				OR = {
+					AND = {
+						var:te_io_und ?= 0
+						NOT = { has_global_variable = te_selfcheck_te_io_backers }
+					}
+					AND = {
+						var:te_io_und ?= 1
+						NOT = { has_global_variable = te_selfcheck_te_io_undecided }
+					}
+				}
 			}
-			set_global_variable = te_selfcheck_te_io_backers
+			if = {
+				limit = { var:te_io_und = 1 }
+				set_global_variable = te_selfcheck_te_io_undecided
+			}
+			else = {
+				set_global_variable = te_selfcheck_te_io_backers
+			}
 			if = {
 				limit = {
 					scope:te_io_play = { any_scope_target_ally = { this = root } }
 				}
-				debug_log = "TE_SELF_CHECK OK te_io_backers (a member asked to defend another stands on its side) member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK OK te_io_backers (a member asked to defend another stands on its side) member=[THIS.GetCountry.GetTagName] undecided=[THIS.Var('te_io_und').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN te_io_backers (add_target_backers did not put a member on the side of the one it answered for: docs/testing/organizations-playtest.md) member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN te_io_backers (add_target_backers did not put a member on the side of the one it answered for: docs/testing/organizations-playtest.md) member=[THIS.GetCountry.GetTagName] undecided=[THIS.Var('te_io_und').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
+		}
+		if = {
+			limit = { has_variable = te_io_und }
+			remove_variable = te_io_und
 		}
 	}
 }

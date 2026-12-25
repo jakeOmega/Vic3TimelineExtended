@@ -240,10 +240,15 @@ te_io_play_unifies = {
 	}
 }
 # The attack a player was asked about still stands: its play, or the war it became.
+# Scope: country, the player.
 te_io_call_stands = {
 	exists = scope:te_io_play
 	exists = scope:te_io_target
 	scope:te_io_target = { is_country_alive = yes }
+	# We haven't taken a side ourselves since.
+	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
+	NOT = { has_war_with = scope:te_io_target }
+	NOT = { has_war_with = scope:te_io_att }
 }
 # The member in scope can be asked to stand with scope:te_io_target against
 # scope:te_io_att. Not one that is bound to the attacker, whose answer would be no
@@ -254,10 +259,12 @@ te_io_callable = {
 	save_temporary_scope_as = te_io_tc
 	is_subject = no
 	NOT = { this = scope:te_io_target }
-	NOT = { is_diplomatic_play_involved_with = scope:te_io_target }
+	# Committed, that is: a neighbor still undecided in the play is one to ask.
+	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
 	NOT = { has_truce_with = scope:te_io_att }
 	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_att } }
 	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_att } }
+	NOT = { te_io_defends_with = { TARGET = scope:te_io_att } }
 	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_target } }
 	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_target } }
 	scope:te_io_att = {
@@ -269,7 +276,8 @@ te_io_callable = {
 	}
 	trigger_if = {
 		limit = {
-			scope:te_io_att = { has_variable = ww_brink_chk_target }
+			scope:te_io_att = { has_variable = ww_aggressor_side }
+			scope:te_io_play = { is_diplomatic_play_type = dp_contain_threat }
 		}
 		country_rank < rank_value:great_power
 	}

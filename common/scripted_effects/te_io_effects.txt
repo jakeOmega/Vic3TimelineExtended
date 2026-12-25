@@ -135,6 +135,15 @@ te_io_org_month = {
 		limit = { is_player = no }
 		save_scope_as = te_io_c
 	}
+	# One that can't pay for its seats comes first.
+	random_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			influence < 0
+		}
+		save_scope_as = te_io_c
+	}
 	if = {
 		limit = {
 			te_io_is_member = yes
@@ -219,7 +228,7 @@ te_io_count = {
 # A draft of what the country has chosen (te_io_pk, te_io_pb), with the AI
 # countries that would join. Not yet in the store: te_io_activate puts it there, and
 # whoever drops it destroys it. A companion mod that starts with an organization
-# makes a draft, fills te_io_w as it likes and activates it.
+# makes a draft, clears te_io_w, seats whom it likes with te_io_join and activates it.
 # Scope: country, the founder. Leaves scope:te_io_o.
 te_io_draft = {
 	save_scope_as = te_io_fo
@@ -327,7 +336,8 @@ te_io_name_pick = {
 	}
 }
 
-# The draft scope:te_io_o opens, its willing countries with it.
+# The draft scope:te_io_o opens, its willing countries with it. Each looks again at
+# who has sat down before it, so two that are rivals don't both join.
 te_io_activate = {
 	scope:te_io_o = {
 		if = {
@@ -335,7 +345,10 @@ te_io_activate = {
 			every_in_list = {
 				variable = te_io_w
 				save_scope_as = te_io_c
-				te_io_join = yes
+				if = {
+					limit = { te_io_stance >= te_io_join_at }
+					te_io_join = yes
+				}
 			}
 			clear_variable_list = te_io_w
 		}
@@ -1008,6 +1021,14 @@ te_io_call = {
 # scope:te_io_c stands with scope:te_io_target: in the play while it lasts, in
 # the war if it has broken out by the time a player answers.
 te_io_answer = {
+	# For the self-check: 1 where the member was a party to the play still undecided.
+	scope:te_io_c = {
+		set_variable = { name = te_io_und value = 0 }
+		if = {
+			limit = { is_diplomatic_play_involved_with = scope:te_io_target }
+			set_variable = { name = te_io_und value = 1 }
+		}
+	}
 	if = {
 		limit = { scope:te_io_play = { is_war = no } }
 		scope:te_io_play = { add_target_backers = { scope:te_io_c } }
@@ -1025,10 +1046,7 @@ te_io_answer = {
 	}
 	scope:te_io_c = {
 		change_relations = { country = scope:te_io_target value = 15 }
-		if = {
-			limit = { NOT = { has_global_variable = te_selfcheck_te_io_backers } }
-			trigger_event = { id = te_io_events.3 days = 1 }
-		}
+		trigger_event = { id = te_io_events.3 days = 1 }
 	}
 }
 
@@ -1100,6 +1118,16 @@ te_io_repair_after_civil_war = {
 					set_variable = { name = te_io_f value = scope:te_io_c }
 				}
 				if = {
+					limit = { var:te_io_ad ?= scope:te_cw_loser }
+					set_variable = { name = te_io_ad value = scope:te_io_c }
+					scope:te_io_c = {
+						if = {
+							limit = { NOT = { has_variable = te_io_v_seat } }
+							set_variable = { name = te_io_v_seat value = 0 }
+						}
+					}
+				}
+				if = {
 					limit = {
 						has_variable = te_io_mw
 						var:te_io_mw = scope:te_cw_loser
@@ -1168,7 +1196,6 @@ te_io_teardown = {
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
-	set_variable = { name = te_io_ev_k value = scope:te_io_o.var:te_io_k }
 	set_variable = { name = te_io_ev_mt value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_mw } }
