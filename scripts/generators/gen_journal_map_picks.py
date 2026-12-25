@@ -139,6 +139,16 @@ MAPS = [
     dict(key="local_stages", sel=106, gate="te_pa_on = yes"),
     # Political Violence (2026-12-25): each country by its Threat, the states attacked in the last year striped
     dict(key="political_violence", sel=107, gate="te_ct_on = yes"),
+    # Maps for new systems (2026-12-25, the owner's pick): the refugees who crossed borders, which only the Full census
+    # moves; the census's six skills; and the occupied countries' Resistance, those being sent arms striped
+    dict(key="refugees", sel=108, gate="te_demog_effects_run = yes"),
+    dict(key="skill_letters", sel=109, gate=CENSUS),
+    dict(key="skill_science", sel=110, gate=CENSUS),
+    dict(key="skill_mechanics", sel=111, gate=CENSUS),
+    dict(key="skill_crafts", sel=112, gate=CENSUS),
+    dict(key="skill_commerce", sel=113, gate=CENSUS),
+    dict(key="skill_command", sel=114, gate=CENSUS),
+    dict(key="resistance", sel=115, gate="te_proxy_war_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -156,10 +166,10 @@ GROUPS = [
     dict(key="population", name="Population",
          note="where people live and how their numbers move: the people, the people per km² and the yearly walk's "
               "urban share; the walk's growth, the census's net migration, and the crowding that cuts a state's "
-              "migration attraction; tourism's ranking of the cities",
+              "migration attraction; tourism's ranking of the cities and the refugees who crossed borders",
          rows=[["population", "population_density", "urban_share"],
                ["population_growth", "net_migration", "crowding"],
-               ["city_rank"]]),
+               ["city_rank", "refugees"]]),
     dict(key="families", name="Families and Ages",
          note="the census's, hidden while it doesn't run: a year's births and deaths, the families people have and the "
               "means to plan them, and the population's shape",
@@ -174,6 +184,10 @@ GROUPS = [
                ["sol_vs_expected", "below_expected_sol", "literacy"],
                ["life_expectancy", "infant_mortality", "leading_cause"],
                ["health_care"]]),
+    dict(key="skills", name="Skills",
+         note="the census's six skills, hidden while it doesn't run: what each state's people know how to do",
+         rows=[["skill_letters", "skill_science", "skill_mechanics"],
+               ["skill_crafts", "skill_commerce", "skill_command"]]),
     dict(key="classes", name="Classes",
          note="every pop type, the yearly walk's (whatever the Demographics rule), by its people or by its share of "
               "the people as Map Options' Count/Share switch says (the header's right names it): property, learning "
@@ -208,10 +222,10 @@ GROUPS = [
     dict(key="military", name="Military and Security",
          note="where the soldiers are, the men of fighting age and the war dead, on one row since the census shares a "
               "country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the "
-              "viewer's nuclear reach; and the viewer's agent networks",
+              "viewer's nuclear reach; and the viewer's agent networks and the occupied countries' Resistance",
          rows=[["armed_forces", "fighting_age_men", "war_dead"],
                ["devastation", "nuclear", "nuclear_reach"],
-               ["networks"]]),
+               ["networks", "resistance"]]),
     dict(key="climate", name="Climate",
          note="Local Climate's comfort before and after technology's relief and its change since 1836; what the "
               "climate costs building and farming, and the farms' change since 1836; extreme heat and the "
