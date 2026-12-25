@@ -4,13 +4,14 @@ What only the game can show of [`nationalization.md`](../systems/mod_systems/nat
 
 ## Played so far
 
-Two games of the six new systems from the 1946 start, 2026-12-25: a staged one to April 1948 and an AI one to January 1956.
+Four games of the new systems from the 1946 start, 2026-12-25: a staged one to April 1948 and three AI ones to January 1956.
 
 - **Works:** `te_nz_transfer` OK (Iraq, 2 levels to 0). The three staged takeovers from America charged what their terms say, and the bills were paid down month by month. A boycott and an ultimatum were both settled within ten weeks. After the switch-off the entries were gone and nothing was paid.
-- **Nobody took anything by itself:** four notices in ten years (three of them the Question's), one deal and three withdrawals, with five or six countries at a pressure of 53 to 80. The AI now gives notice more often, and withdraws less once it wants the property badly. Check 2 needs another game.
+- **In the second game nobody took anything by itself:** four notices in ten years (three of them the Question's), one deal and three withdrawals, with five or six countries at a pressure of 53 to 80. The AI has since given notice more often, and withdrawn less once it wants the property badly.
+- **In the third game it did:** six notices (four with no survey yet, so probably the Question's on independence), two takeovers, both from America (the Philippines, 5 levels; France, 448 levels), one deal and three withdrawals. The fourth was much the same: five notices (four at independence), one takeover (Venezuela, 30 levels, from America), one deal, three withdrawals. That is the few a decade that check 2 asks for from 1946; the game from 1836 is still to play.
 - **Fixed since:** `te_nz_pressure` unset in `te_nationalization.3` for a country asked the Question on the day of its independence; `te_nz_law_broken` left after the switch-off.
 - **Left as it is:** `te_nz_share`, a number nothing reads while the rule is off, stays on about 60 countries.
-- **Still open:** `te_nz_ultimatum` (the claims were settled before a month was out), and checks 1 and 3 to 5.
+- **Still open:** `te_nz_ultimatum` (the claims of the first game were settled before a month was out, and no claimant went that far in the later ones), and checks 1 and 3 to 5.
 
 ## Self-checks
 
