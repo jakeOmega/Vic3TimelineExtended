@@ -3791,6 +3791,110 @@
   "en": "warheads",
   "ja": "弾頭"
  },
+ "TE_CFL_ACCEPT_BASE": {
+  "en": "We have not given up on this war",
+  "ja": "この戦争を諦めていない"
+ },
+ "TE_CFL_ACCEPT_DEFAULT": {
+  "en": "We are in default",
+  "ja": "債務不履行に陥っている"
+ },
+ "TE_CFL_ACCEPT_INFAMY": {
+  "en": "The land would make us an outcast",
+  "ja": "この土地を得れば国際的に孤立する"
+ },
+ "TE_CFL_ACCEPT_LAND_LOST": {
+  "en": "Our people would be left behind the line",
+  "ja": "同胞が線の向こうに取り残される"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_1": {
+  "en": "The war has lasted a year",
+  "ja": "戦争が1年続いた"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_2": {
+  "en": "The war has lasted two years",
+  "ja": "戦争が2年続いた"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_3": {
+  "en": "The war has lasted three years",
+  "ja": "戦争が3年続いた"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_4": {
+  "en": "The war has lasted four years",
+  "ja": "戦争が4年続いた"
+ },
+ "TE_CFL_ACCEPT_MOVEMENT": {
+  "en": "Our people are demonstrating against war",
+  "ja": "国民が反戦デモを行っている"
+ },
+ "TE_CFL_ACCEPT_OCCUPIED": {
+  "en": "The enemy occupies much of our country",
+  "ja": "敵が国土の大部分を占領している"
+ },
+ "TE_CFL_ACCEPT_ORDER": {
+  "en": "The United Nations has ordered a cease-fire",
+  "ja": "国際連合が停戦を命じた"
+ },
+ "TE_CFL_ACCEPT_STALEMATE": {
+  "en": "The war is not moving",
+  "ja": "戦況が動かない"
+ },
+ "TE_CFL_ACCEPT_WEARY": {
+  "en": "Our war support is low",
+  "ja": "戦争支持率が低い"
+ },
+ "TE_CFL_ACCEPT_WINNING": {
+  "en": "We occupy much of the enemy's country",
+  "ja": "敵国の大部分を占領している"
+ },
+ "TE_CFL_ASK_BACK_BUTTON": {
+  "en": "Ask for the Other Half",
+  "ja": "残り半分の引き渡しを求める"
+ },
+ "TE_CFL_ASK_BACK_BUTTON_DESC": {
+  "en": "Ask the country that protects the other half of our people to give it up.",
+  "ja": "同胞の残り半分を保護している国に、手放すよう求めます。"
+ },
+ "TE_CFL_BREAK_BUTTON": {
+  "en": "Break the Cease-Fire",
+  "ja": "停戦を破棄"
+ },
+ "TE_CFL_BREAK_BUTTON_DESC": {
+  "en": "End the truce today and demand our land back.",
+  "ja": "本日をもって停戦を終わらせ、我が国の土地の返還を要求します。"
+ },
+ "TE_CFL_EXTEND_BUTTON": {
+  "en": "Offer to Extend the Truce",
+  "ja": "停戦の延長を申し入れる"
+ },
+ "TE_CFL_EXTEND_BUTTON_DESC": {
+  "en": "Propose that the truce start again from today.",
+  "ja": "本日から停戦を改めて始めることを提案します。"
+ },
+ "TE_CFL_FORTIFY_BUTTON": {
+  "en": "Fortify the Line",
+  "ja": "停戦ラインを要塞化"
+ },
+ "TE_CFL_FORTIFY_BUTTON_DESC": {
+  "en": "Dig in along the line and keep the army there.",
+  "ja": "線に沿って塹壕を掘り、軍を常駐させます。"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON": {
+  "en": "Offer to Recognize the Line",
+  "ja": "停戦ラインの承認を申し入れる"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON_DESC": {
+  "en": "Propose that both countries accept the line as their border.",
+  "ja": "両国がこの線を国境として認めることを提案します。"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON": {
+  "en": "Stand Down",
+  "ja": "撤収"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON_DESC": {
+  "en": "Send the garrison of the line back to its barracks.",
+  "ja": "停戦ラインの守備隊を兵営に戻します。"
+ },
  "TE_CLIMATE_HUMIDITY_0": {
   "en": "Dry",
   "ja": "乾燥"
@@ -4615,6 +4719,102 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "ja": "この修正は国の他の法律や指導者に従うもので、それらが必要とする間は撤回できません"
  },
+ "TE_NZ_NOTICE_BUTTON": {
+  "en": "Give Notice to an Owner",
+  "ja": "所有者に通告する"
+ },
+ "TE_NZ_NOTICE_BUTTON_DESC": {
+  "en": "Tell the government of one foreign owner that we mean to take its property here.",
+  "ja": "一つの外国の所有者の政府に、当地の資産を接収する意向を伝えます。"
+ },
+ "TE_NZ_SETTLE_BUTTON": {
+  "en": "Pay the Claim",
+  "ja": "請求を支払う"
+ },
+ "TE_NZ_SETTLE_BUTTON_DESC": {
+  "en": "Agree to pay the owners everything they claim.",
+  "ja": "所有者の請求の全額を支払うことに同意します。"
+ },
+ "TE_NZ_WITHDRAW_BUTTON": {
+  "en": "Withdraw the Decree",
+  "ja": "布告を撤回"
+ },
+ "TE_NZ_WITHDRAW_BUTTON_DESC": {
+  "en": "Give up the takeover we have signed.",
+  "ja": "署名した接収を断念します。"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON": {
+  "en": "Strengthen the Security Service",
+  "ja": "治安機関を強化"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON_DESC": {
+  "en": "Give the police more agents and a freer hand, for as long as we choose.",
+  "ja": "我々が望む限り、警察により多くの工作員とより大きな裁量を与えます。"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON": {
+  "en": "Give the Rival an Office",
+  "ja": "対抗者に役職を与える"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON_DESC": {
+  "en": "Offer [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] a high office for 5 years.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]に、5年間の要職を提示します。"
+ },
+ "TE_OPS_ORDINARY_BUTTON": {
+  "en": "Return to Party Rule",
+  "ja": "党による統治に戻す"
+ },
+ "TE_OPS_ORDINARY_BUTTON_DESC": {
+  "en": "End the present style of leadership and govern by the party's ordinary rules.",
+  "ja": "現在の指導体制を終わらせ、党の通常の規則に従って統治します。"
+ },
+ "TE_OPS_PERSONAL_BUTTON": {
+  "en": "Take Personal Rule",
+  "ja": "個人支配を敷く"
+ },
+ "TE_OPS_PERSONAL_BUTTON_DESC": {
+  "en": "Have the leader decide alone. The state obeys faster, and nobody is ready to follow when the leader dies.",
+  "ja": "指導者が一人で決定します。国家の動きは速くなりますが、指導者が死んだ時に後を継ぐ準備のある者はいません。"
+ },
+ "TE_OPS_PURGE_BUTTON": {
+  "en": "Open a Purge",
+  "ja": "粛清を開始"
+ },
+ "TE_OPS_PURGE_BUTTON_DESC": {
+  "en": "Move against [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]. We then choose how far the purge goes.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]の排除に動きます。その後、粛清の範囲を選びます。"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON": {
+  "en": "Reward the Generals",
+  "ja": "将軍に褒賞を与える"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON_DESC": {
+  "en": "Pay the commanders well for their loyalty, for as long as we choose.",
+  "ja": "我々が望む限り、指揮官の忠誠に手厚く報います。"
+ },
+ "TE_OPS_SHARED_BUTTON": {
+  "en": "Adopt Shared Leadership",
+  "ja": "集団指導を採用"
+ },
+ "TE_OPS_SHARED_BUTTON_DESC": {
+  "en": "Have the senior leadership decide together. The leader gives up some control over the police, and the party grows calmer.",
+  "ja": "最高幹部が合議で決定します。指導者は警察への統制を一部手放し、党内は落ち着きます。"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON": {
+  "en": "Stop Rewarding the Generals",
+  "ja": "将軍への褒賞をやめる"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON_DESC": {
+  "en": "End the payments to our commanders.",
+  "ja": "指揮官への支払いを打ち切ります。"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON": {
+  "en": "Rein In the Security Service",
+  "ja": "治安機関を抑制"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
+  "en": "Return the police to their ordinary size and powers.",
+  "ja": "警察を通常の規模と権限に戻します。"
+ },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
   "ja": "倍率"
@@ -5005,7 +5205,7 @@
  },
  "THEME_BULK_GROUP_te_midcentury_DESC": {
   "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
-  "ja": "真鍮の縁のついたホーローのパネル、地図帳の海、チーク材の机。20世紀の中頃向けです"
+  "ja": "真鍮の縁取りを施したエナメルのパネル、地図帳の海、チーク材の机。20世紀中葉向けです"
  },
  "THEME_BULK_GROUP_te_modern": {
   "en": "Modern",
@@ -5013,7 +5213,7 @@
  },
  "THEME_BULK_GROUP_te_modern_DESC": {
   "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
-  "ja": "石板色のパネル、簡素な海図、暗い色の机。20世紀後半以降向けです"
+  "ja": "スレート色のパネル、簡素な海図、暗い色の机。20世紀後半以降向けです"
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
@@ -11327,6 +11527,18 @@
   "en": "Static Estimate",
   "ja": "静的推計"
  },
+ "concept_te_backing_army": {
+  "en": "Backing in the Army",
+  "ja": "軍の支持"
+ },
+ "concept_te_backing_party": {
+  "en": "Backing in the Party",
+  "ja": "党内の支持"
+ },
+ "concept_te_backing_police": {
+  "en": "Backing in the Police",
+  "ja": "警察の支持"
+ },
  "concept_te_construction_market": {
   "en": "Construction Market",
   "ja": "建設市場"
@@ -11390,6 +11602,10 @@
  "concept_te_fai_control_gap": {
   "en": "Control Gap",
   "ja": "制御ギャップ"
+ },
+ "concept_te_hold_on_power": {
+  "en": "Hold on Power",
+  "ja": "権力の掌握"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -11859,9 +12075,33 @@
   "en": "Unlocated",
   "ja": "所在不明"
  },
+ "concept_te_party_rival": {
+  "en": "Rival",
+  "ja": "対抗者"
+ },
+ "concept_te_pent_up_prices": {
+  "en": "Pent-up Prices",
+  "ja": "抑え込まれた物価上昇"
+ },
+ "concept_te_price_controls": {
+  "en": "Price Controls",
+  "ja": "価格統制"
+ },
  "concept_te_rb_cohesion": {
   "en": "Regional Cohesion",
   "ja": "地域の結束力"
+ },
+ "concept_te_reb_campaign": {
+  "en": "Long Campaign",
+  "ja": "長期化する作戦"
+ },
+ "concept_te_reb_ground": {
+  "en": "Ground Held",
+  "ja": "支配地域"
+ },
+ "concept_te_reb_reach": {
+  "en": "Army's Reach",
+  "ja": "軍の到達範囲"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -20441,7 +20681,7 @@
  },
  "gui_skin_te_future_desc": {
   "en": "Dark glass panels with cut corners and thin cyan lines",
-  "ja": "角を切り落とした暗いガラスのパネルと、細いシアンの線"
+  "ja": "角を切り落とし、細いシアンの線を配した暗いガラスのパネル"
  },
  "gui_skin_te_midcentury": {
   "en": "Mid-Century",
@@ -20449,7 +20689,7 @@
  },
  "gui_skin_te_midcentury_desc": {
   "en": "Deep green panels, brass edges and rounded corners",
-  "ja": "深緑のパネル、真鍮の縁、丸みを帯びた角"
+  "ja": "深緑のパネル、真鍮の縁、丸い角"
  },
  "gui_skin_te_modern": {
   "en": "Modern",
@@ -20457,7 +20697,7 @@
  },
  "gui_skin_te_modern_desc": {
   "en": "Flat slate panels and plain buttons",
-  "ja": "平らな石板色のパネルと簡素なボタン"
+  "ja": "平板なスレート色のパネルと簡素なボタン"
  },
  "gw_aerosol_adopt_goal_tt": {
   "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
@@ -26909,7 +27149,7 @@
  },
  "papermap_te_future_desc": {
   "en": "A dark blue sea with a faint grid",
-  "ja": "かすかな格子のある濃紺の海"
+  "ja": "薄い格子の入った濃紺の海"
  },
  "papermap_te_midcentury": {
   "en": "Mid-Century Atlas",
@@ -26925,7 +27165,7 @@
  },
  "papermap_te_modern_desc": {
   "en": "A plain blue sea with a light grid",
-  "ja": "明るい格子のある無地の青い海"
+  "ja": "薄い格子の入った無地の青い海"
  },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
@@ -32817,7 +33057,7 @@
  },
  "table_te_future_desc": {
   "en": "A black desk with a cyan edge",
-  "ja": "シアンの縁のある黒い机"
+  "ja": "シアンの縁取りがある黒い机"
  },
  "table_te_midcentury": {
   "en": "Mid-Century Desk",
@@ -32825,7 +33065,7 @@
  },
  "table_te_midcentury_desc": {
   "en": "A teak desk with a brass edge",
-  "ja": "真鍮の縁のあるチーク材の机"
+  "ja": "真鍮の縁がついたチーク材の机"
  },
  "table_te_modern": {
   "en": "Modern Desk",
@@ -33370,6 +33610,142 @@
  "te_cede_colony_ai_worth_lost": {
   "en": "What the colony is worth to us",
   "ja": "我々にとっての植民地の価値"
+ },
+ "te_cfl_armistice_action": {
+  "en": "Offer an Armistice",
+  "ja": "休戦を申し入れる"
+ },
+ "te_cfl_armistice_action_action_notification_name": {
+  "en": "Armistice",
+  "ja": "休戦"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_name": {
+  "en": "Armistice",
+  "ja": "休戦"
+ },
+ "te_cfl_armistice_action_action_propose_name": {
+  "en": "Offer an Armistice",
+  "ja": "休戦を申し入れる"
+ },
+ "te_cfl_armistice_declined_tt": {
+  "en": "The country that made the offer can't offer this country an armistice again for six months",
+  "ja": "申し入れた国は、6か月間この国に再び休戦を申し入れることができません"
+ },
+ "te_cfl_armistice_effect_land_tt": {
+  "en": "The war ends for everyone in it, and no war goal is enforced.\\nEach of the two countries takes the states of the other that it occupies, except the capital state. States that belong to an ally, or that an ally occupies, go back to their owners. Where each country occupies the other's part of the same state, both parts go back.\\nThe country that loses a state keeps a [concept_claim] on it. Taking a state costs the full [concept_infamy] of a conquest.\\nIf the United Nations has ordered one of the two to cease its attack on the other, that country gives back what it occupies.",
+  "ja": "参加国すべてにとって戦争が終わり、戦争目標は一切適用されません。\\n両国はそれぞれ、占領している相手の州を獲得します。ただし首都は除きます。同盟国の州や同盟国が占領している州は、持ち主に返されます。両国が同じ州の相手側の部分を占領している場合、どちらの部分も返されます。\\n州を失った国は、その州への[concept_claim]を保持します。州の獲得には、征服と同じだけの[concept_infamy]がかかります。\\n国際連合が一方の国に他方への攻撃の停止を命じている場合、その国は占領地を返還します。"
+ },
+ "te_cfl_armistice_effect_line_tt": {
+  "en": "A [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins, and a cease-fire line divides the two countries.",
+  "ja": "[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]か月の[concept_truce]が始まり、停戦ラインが両国を隔てます。"
+ },
+ "te_cfl_ask_back_button_tt": {
+  "en": "The protector decides whether to accept. If it does, the other half joins us and we owe the protector an [concept_obligation].\\nWhatever the answer, neither side of the line can make another offer for a year.\\nIf the other half were independent, we could ask it for a $voluntary_union$ instead.",
+  "ja": "保護国が受け入れるかどうかを決めます。受け入れれば、残り半分が我が国に加わり、我が国は保護国に[concept_obligation]を負います。\\n回答がどうであれ、線のどちらの側も1年間は別の申し入れができません。\\n残り半分が独立国であれば、代わりに$voluntary_union$を求めることができます。"
+ },
+ "te_cfl_asked_tt": {
+  "en": "No offer has crossed the line in the last year",
+  "ja": "過去1年間に線を越えた申し入れがない"
+ },
+ "te_cfl_break_button_tt": {
+  "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
+  "ja": "$te_cfl_demand_tt$\\n停戦の破棄にはさらに[concept_infamy]がかかり、停戦ラインが平穏であるほど多くなります。"
+ },
+ "te_cfl_break_claim_tt": {
+  "en": "We have a [concept_claim] on a state across the line, we are allowed to start a [concept_diplomatic_play], neither side is in one already, and our relations with the other side are below cordial. If it has an overlord, our relations with the overlord are below cordial too, and we have no [concept_truce] with it",
+  "ja": "線の向こうの州に[concept_claim]を持ち、[concept_diplomatic_play]を開始でき、どちらの側もすでに参加しておらず、相手との関係が友好未満である。相手に宗主国がある場合は宗主国との関係も友好未満で、その国との[concept_truce]がない"
+ },
+ "te_cfl_break_wait_tt": {
+  "en": "The armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old",
+  "ja": "休戦から[GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]か月以上が経過している"
+ },
+ "te_cfl_demand_tt": {
+  "en": "The [concept_truce] ends today, and we open a [concept_diplomatic_play] against [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] for a state that we claim, at the play's usual cost in [concept_infamy]. Tension rises to #R 100#! and our relations fall by #R 30#!.",
+  "ja": "[concept_truce]は本日で終わり、我が国が請求する州をめぐって[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]に対する[concept_diplomatic_play]を開始します。通常の外交戦と同じ[concept_infamy]がかかります。緊張度は#R 100#!まで上昇し、関係は#R 30#!低下します。"
+ },
+ "te_cfl_extend_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. If it does, the [concept_truce] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months and Tension falls by #G 20#!. If it refuses, Tension rises by #R 10#!.\\nWhatever the answer, neither side can make another offer for a year.",
+  "ja": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]が受け入れるかどうかを決めます。受け入れれば、[concept_truce]が[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]か月で改めて始まり、緊張度が#G 20#!低下します。拒否すれば、緊張度が#R 10#!上昇します。\\n回答がどうであれ、どちらの側も1年間は別の申し入れができません。"
+ },
+ "te_cfl_fortified_modifier": {
+  "en": "Fortified Line",
+  "ja": "要塞化された停戦ライン"
+ },
+ "te_cfl_fortify_button_tt": {
+  "en": "Our armies gain #G +15%#! defense on our own land, and the fortifications use #R 100#! [concept_authority].\\nTension on the line moves toward a level #R 10#! points higher.\\nWe can't stand down for a year.",
+  "ja": "自国領内で軍の防御力が#G +15%#!され、要塞化に#R 100#!の[concept_authority]を使います。\\n停戦ラインの緊張度は、#R 10#!ポイント高い水準に向けて変化します。\\n1年間は部隊を引くことができません。"
+ },
+ "te_cfl_fresh_tt": {
+  "en": "Our [concept_truce] has a year or less left to run, or has run out",
+  "ja": "[concept_truce]の残りが1年以下か、すでに満了している"
+ },
+ "te_cfl_held_land_modifier": {
+  "en": "Taken at the Armistice",
+  "ja": "休戦時に獲得"
+ },
+ "te_cfl_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "ja": "打診を受けた時から状況が変わったため、何も起こりません。"
+ },
+ "te_cfl_need_land_tt": {
+  "en": "One of the two armies occupies a state of the other country that is not its capital",
+  "ja": "両軍のいずれかが、相手国の首都以外の州を占領している"
+ },
+ "te_cfl_need_months_tt": {
+  "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
+  "ja": "戦争が[GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]か月以上続いている"
+ },
+ "te_cfl_need_not_refused_tt": {
+  "en": "The target has not refused an armistice in the last six months",
+  "ja": "対象国が過去6か月間に休戦を拒否していない"
+ },
+ "te_cfl_need_war_tt": {
+  "en": "We and the target began this war, and neither of us is the other's [concept_subject] or a people rising against its rulers",
+  "ja": "我が国と対象国がこの戦争を始め、どちらも相手の[concept_subject]でも、支配者に蜂起した民でもない"
+ },
+ "te_cfl_posture_lock_tt": {
+  "en": "We have not fortified the line or stood down in the last year",
+  "ja": "過去1年間に停戦ラインの要塞化も部隊の引き揚げもしていない"
+ },
+ "te_cfl_recognize_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. Whatever the answer, neither side can make another offer for a year.",
+  "ja": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]が受け入れるかどうかを決めます。回答がどうであれ、どちらの側も1年間は別の申し入れができません。"
+ },
+ "te_cfl_recognized_effect_tt": {
+  "en": "If the line is recognized:\\n• Both countries give up every [concept_claim] on the other's states.\\n• The country that took land with more people pays the other [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1] of its [concept_gdp], and at most [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0] of the other's.\\n• The two are under a [concept_truce] for 10 years.\\n• The cease-fire line ends.",
+  "ja": "停戦ラインが承認された場合：\\n• 両国は相手の州に対するすべての[concept_claim]を放棄します。\\n• より多くの人口がいる土地を得た国は、自国の[concept_gdp]の[GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1]を相手に支払います。ただし上限は相手の経済規模の[GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0]です。\\n• 両国は10年間の[concept_truce]を結びます。\\n• 停戦ラインはなくなります。"
+ },
+ "te_cfl_sign_infamy_tt": {
+  "en": "[THIS.GetCountry.GetName] gains at most #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! [concept_infamy].",
+  "ja": "[THIS.GetCountry.GetName]の[concept_infamy]が最大#R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#!増加します。"
+ },
+ "te_cfl_stand_down_button_tt": {
+  "en": "We lose the defense bonus and get the [concept_authority] back.\\nTension on the line moves toward a level #G 10#! points lower.\\nWe can't fortify the line again for a year.",
+  "ja": "防御ボーナスを失い、[concept_authority]が戻ります。\\n停戦ラインの緊張度は、#G 10#!ポイント低い水準に向けて変化します。\\n1年間は停戦ラインを再び要塞化できません。"
+ },
+ "te_cfl_state_goes_tt": {
+  "en": "[THIS.GetState.GetName] passes from [THIS.GetState.GetOwner.GetName] to the country that occupies it.",
+  "ja": "[THIS.GetState.GetName]は[THIS.GetState.GetOwner.GetName]から、占領している国に移ります。"
+ },
+ "te_cfl_tension_add_10": {
+  "en": "Tension on the line rises by #R 10#!",
+  "ja": "停戦ラインの緊張度が#R 10#!上昇"
+ },
+ "te_cfl_tension_add_20": {
+  "en": "Tension on the line rises by #R 20#!",
+  "ja": "停戦ラインの緊張度が#R 20#!上昇"
+ },
+ "te_cfl_tension_bar_name": {
+  "en": "Tension",
+  "ja": "緊張度"
+ },
+ "te_cfl_tension_subtract_10": {
+  "en": "Tension on the line falls by #G 10#!",
+  "ja": "停戦ラインの緊張度が#G 10#!低下"
+ },
+ "te_cfl_tension_subtract_20": {
+  "en": "Tension on the line falls by #G 20#!",
+  "ja": "停戦ラインの緊張度が#G 20#!低下"
  },
  "te_chart_open_tt": {
   "en": "See this chart at full size.",
@@ -41947,6 +42323,578 @@
   "en": "Fighting the Resistance",
   "ja": "レジスタンスとの戦い"
  },
+ "te_io_acts_1": {
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "ja": "この国は[concept_diplomatic_maneuvers]が#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!となり、同国が加盟国を攻撃した場合、加盟国はより進んで応じます。"
+ },
+ "te_io_acts_2": {
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
+  "ja": "加盟国は同国の商品を締め出し、同国の[concept_trade_advantage]は#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!となります。"
+ },
+ "te_io_acts_3": {
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
+  "ja": "同国の行為は非難され、[concept_prestige]が#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!となります。"
+ },
+ "te_io_answer_tt": {
+  "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
+  "ja": "[SCOPE.sCountry('te_io_target').GetName]の側で外交戦に参加します。すでに戦争が始まっていれば戦争に参加します。同国との関係は#positive_value 15#!改善します。"
+ },
+ "te_io_binds_0": {
+  "en": "It asks nothing of its members when one of them is attacked.",
+  "ja": "加盟国が攻撃されても、他の加盟国には何も求めません。"
+ },
+ "te_io_binds_1": {
+  "en": "A member that stays out of another's defense loses a little goodwill.",
+  "ja": "他の加盟国の防衛に加わらない加盟国は、少し好意を失います。"
+ },
+ "te_io_binds_2": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
+  "ja": "他の加盟国の防衛に加わらない加盟国は、大きく好意を失い、5年間[concept_prestige]が#negative_value -10%#!となります。"
+ },
+ "te_io_btn_act": {
+  "en": "Act Against",
+  "ja": "対抗措置"
+ },
+ "te_io_btn_act_tt": {
+  "en": "Moves that the members act against this country for five years. Their relations with it fall by #negative_value 15#!. For defense, it loses [concept_diplomatic_maneuvers] and members answer more readily when it attacks; for trade, it loses [concept_trade_advantage]; for consultation, it loses [concept_prestige].",
+  "ja": "加盟国がこの国に対して5年間の対抗措置をとる動議を出します。加盟国との関係は#negative_value 15#!悪化します。防衛の機構では、同国は[concept_diplomatic_maneuvers]を失い、同国が攻撃した際に加盟国がより進んで応じます。貿易の機構では[concept_trade_advantage]を、協議の機構では[concept_prestige]を失います。"
+ },
+ "te_io_btn_admit": {
+  "en": "Propose",
+  "ja": "提案"
+ },
+ "te_io_btn_admit_tt": {
+  "en": "Moves that the members admit this country.",
+  "ja": "この国の加盟を認める動議を出します。"
+ },
+ "te_io_btn_against": {
+  "en": "Vote Against",
+  "ja": "反対票を投じる"
+ },
+ "te_io_btn_against_tt": {
+  "en": "Votes against the motion.",
+  "ja": "動議に反対票を投じます。"
+ },
+ "te_io_btn_apply": {
+  "en": "Apply",
+  "ja": "加盟申請"
+ },
+ "te_io_btn_apply_tt": {
+  "en": "Asks the members to admit us. They vote, each by its relations with us.",
+  "ja": "加盟国に我が国の加盟を求めます。各国は我が国との関係に応じて投票します。"
+ },
+ "te_io_btn_deepen": {
+  "en": "Deepen Charter",
+  "ja": "憲章を深化"
+ },
+ "te_io_btn_deepen_tt": {
+  "en": "Moves that the charter go up a level: a stronger bonus, and more asked of every member.",
+  "ja": "憲章のレベルを一つ上げる動議を出します。ボーナスが強まり、各加盟国の負担も増えます。"
+ },
+ "te_io_btn_expel": {
+  "en": "Expel",
+  "ja": "追放"
+ },
+ "te_io_btn_expel_tt": {
+  "en": "Moves that the members expel this country. It has no vote on it.",
+  "ja": "加盟国がこの国を除名する動議を出します。同国に投票権はありません。"
+ },
+ "te_io_btn_for": {
+  "en": "Vote For",
+  "ja": "賛成票を投じる"
+ },
+ "te_io_btn_for_tt": {
+  "en": "Votes for the motion.",
+  "ja": "動議に賛成票を投じます。"
+ },
+ "te_io_btn_found": {
+  "en": "Found It",
+  "ja": "設立する"
+ },
+ "te_io_btn_found_tt": {
+  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
+  "ja": "一覧にある国々を加盟国として機構を設立します。一覧の別の国と同席したくない国は参加しません。"
+ },
+ "te_io_btn_leave": {
+  "en": "Leave",
+  "ja": "脱退"
+ },
+ "te_io_btn_leave_tt": {
+  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
+  "ja": "直ちに加盟国の地位を放棄します。すべての加盟国からの評価が少し下がります（関係#negative_value -10#!）。"
+ },
+ "te_io_btn_loosen": {
+  "en": "Loosen Charter",
+  "ja": "憲章を緩める"
+ },
+ "te_io_btn_loosen_tt": {
+  "en": "Moves that the charter go down a level.",
+  "ja": "憲章のレベルを一つ下げる動議を出します。"
+ },
+ "te_io_btn_new": {
+  "en": "Found an Organization",
+  "ja": "機構を設立する"
+ },
+ "te_io_btn_new_tt": {
+  "en": "Choose a purpose and whom it is for, and see who would come.",
+  "ja": "目的と対象を選び、参加する国を確認します。"
+ },
+ "te_io_draft_gives": {
+  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
+  "ja": "[ScriptContainer.GetCustom('te_io_offers_t')]対象は[ScriptContainer.GetCustom('te_io_for_t')]です。"
+ },
+ "te_io_draft_willing": {
+  "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
+  "ja": "今なら参加する国：#v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
+ },
+ "te_io_draft_willing_tt": {
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
+  "ja": "#header 参加する国#!\\n対象となる国のうち、我が国との関係、必要性、他の加盟状況から参加に前向きな国です。少なくとも2か国の意欲が必要です。プレイヤーには設立後に打診されます。"
+ },
+ "te_io_ev_nm_110": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]条約機構"
+ },
+ "te_io_ev_nm_210": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]貿易連合"
+ },
+ "te_io_ev_nm_307": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]連邦"
+ },
+ "te_io_ev_nm_310": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]評議会"
+ },
+ "te_io_ev_what_0": {
+  "en": "on a motion",
+  "ja": "動議"
+ },
+ "te_io_ev_what_1": {
+  "en": "to admit [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]の加盟を認める動議"
+ },
+ "te_io_ev_what_2": {
+  "en": "to deepen the charter",
+  "ja": "憲章を深化させる動議"
+ },
+ "te_io_ev_what_3": {
+  "en": "to loosen the charter",
+  "ja": "憲章を緩める動議"
+ },
+ "te_io_ev_what_4": {
+  "en": "to expel [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]を除名する動議"
+ },
+ "te_io_ev_what_5": {
+  "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]への対抗措置の動議"
+ },
+ "te_io_for_any": {
+  "en": "any country",
+  "ja": "すべての国"
+ },
+ "te_io_for_empire": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName] and the countries that were once its own",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]とかつてその領土だった国々"
+ },
+ "te_io_for_heritage": {
+  "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]と系統を共有する国々"
+ },
+ "te_io_for_region_1": {
+  "en": "countries in Europe",
+  "ja": "ヨーロッパの国々"
+ },
+ "te_io_for_region_2": {
+  "en": "countries in the Americas",
+  "ja": "南北アメリカの国々"
+ },
+ "te_io_for_region_3": {
+  "en": "countries in Africa",
+  "ja": "アフリカの国々"
+ },
+ "te_io_for_region_4": {
+  "en": "countries in Asia",
+  "ja": "アジアの国々"
+ },
+ "te_io_for_region_5": {
+  "en": "countries in Oceania",
+  "ja": "オセアニアの国々"
+ },
+ "te_io_for_unaligned": {
+  "en": "countries outside any [concept_power_bloc]",
+  "ja": "どの[concept_power_bloc]にも属さない国々"
+ },
+ "te_io_found_for": {
+  "en": "Whom is it for?",
+  "ja": "誰を対象にするか"
+ },
+ "te_io_found_purpose": {
+  "en": "What is it for?",
+  "ja": "何を目的にするか"
+ },
+ "te_io_found_title": {
+  "en": "Found an Organization",
+  "ja": "機構を設立する"
+ },
+ "te_io_gives_1": {
+  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "ja": "各加盟国の部隊は防御力が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!となり、[concept_diplomatic_maneuvers]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!されます。加盟国が攻撃されると、他の加盟国は共に立つことを求められます。"
+ },
+ "te_io_gives_2": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
+  "ja": "各加盟国は[concept_trade_advantage]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!、貿易キャパシティが#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!となります。"
+ },
+ "te_io_gives_3": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
+  "ja": "各加盟国は[concept_prestige]が#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!となり、[concept_infamy]の減少が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#!速くなり、関係の改善が#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!速くなります。加盟国どうしは毎年友好を深めます。"
+ },
+ "te_io_item_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
+  "ja": "[ScriptContainer.GetCustom('te_io_kind_t')]、加盟[ScriptContainer.GetVariableValue('te_io_n')|0]か国"
+ },
+ "te_io_join_tt": {
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
+  "ja": "加盟国になります。加盟を続ける限り、議席に[concept_influence]がかかります。防衛は#negative_value 100#!（4か国目以降の加盟国1か国ごとに5追加）、貿易は#negative_value 75#!、協議は#negative_value 50#!で、列強はその2倍です。"
+ },
+ "te_io_kind_1": {
+  "en": "Defense",
+  "ja": "防衛"
+ },
+ "te_io_kind_2": {
+  "en": "Trade",
+  "ja": "取引"
+ },
+ "te_io_kind_3": {
+  "en": "Consultation",
+  "ja": "協議"
+ },
+ "te_io_mod_charter": {
+  "en": "Deeper Charters",
+  "ja": "深化した憲章"
+ },
+ "te_io_mod_con": {
+  "en": "Standing Consultation",
+  "ja": "常設の協議"
+ },
+ "te_io_mod_def": {
+  "en": "Common Defense",
+  "ja": "共同防衛"
+ },
+ "te_io_mod_inf": {
+  "en": "Seats in Organizations",
+  "ja": "国際機構の議席"
+ },
+ "te_io_mod_trd": {
+  "en": "Common Trade",
+  "ja": "共同貿易"
+ },
+ "te_io_mod_xcon": {
+  "en": "Condemned by a Council",
+  "ja": "評議会の非難"
+ },
+ "te_io_mod_xdef": {
+  "en": "Marked as a Threat",
+  "ja": "脅威認定"
+ },
+ "te_io_mod_xtrd": {
+  "en": "Shut Out of a Common Market",
+  "ja": "共同市場からの締め出し"
+ },
+ "te_io_motion_1": {
+  "en": "Motion: admit [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]の加盟"
+ },
+ "te_io_motion_2": {
+  "en": "Motion: deepen the charter",
+  "ja": "動議：憲章の深化"
+ },
+ "te_io_motion_3": {
+  "en": "Motion: loosen the charter",
+  "ja": "動議：憲章の緩和"
+ },
+ "te_io_motion_4": {
+  "en": "Motion: expel [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]の除名"
+ },
+ "te_io_motion_5": {
+  "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ja": "動議：[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]への対抗措置"
+ },
+ "te_io_nation_row_tt": {
+  "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
+  "ja": "#header $te_io_title$#!\\nこの国が加盟している機構の数です。どの勢力ブロックに属していても、加盟ごとに[concept_influence]がかかります。"
+ },
+ "te_io_need_deep": {
+  "en": "The charter is above its lowest level",
+  "ja": "憲章が最低レベルより上である"
+ },
+ "te_io_need_depth_tech": {
+  "en": "We have the technology for a closer charter: [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName] for the second level, [GetTechnology('intergovernmental_organizations').GetName] for the third",
+  "ja": "より緊密な憲章に必要な技術を持っている：第2レベルは[GetTechnology('multilateral_alliances').GetName]または[GetTechnology('international_exchange_standards').GetName]、第3レベルは[GetTechnology('intergovernmental_organizations').GetName]"
+ },
+ "te_io_need_fit": {
+  "en": "The organization would be meant for us too",
+  "ja": "機構の対象に我が国も含まれる"
+ },
+ "te_io_need_free": {
+  "en": "The members are acting against nobody yet",
+  "ja": "加盟国がまだ誰にも対抗措置をとっていない"
+ },
+ "te_io_need_idle": {
+  "en": "No motion is before the members, and the last was settled some months ago",
+  "ja": "審議中の動議がなく、直近の動議が決着して数か月が経っている"
+ },
+ "te_io_need_influence": {
+  "en": "We have the [concept_influence] for a seat",
+  "ja": "議席に必要な[concept_influence]がある"
+ },
+ "te_io_need_member": {
+  "en": "We are a member",
+  "ja": "加盟国である"
+ },
+ "te_io_need_members": {
+  "en": "At least two countries would join",
+  "ja": "少なくとも2か国が参加する"
+ },
+ "te_io_need_other": {
+  "en": "The country is not our own",
+  "ja": "自国ではない"
+ },
+ "te_io_need_outside": {
+  "en": "We are not a member",
+  "ja": "加盟国ではない"
+ },
+ "te_io_need_shallow": {
+  "en": "The charter is below its highest level",
+  "ja": "憲章が最高レベルより下である"
+ },
+ "te_io_need_sovereign": {
+  "en": "We conduct our own foreign policy",
+  "ja": "独自の外交政策を持っている"
+ },
+ "te_io_need_tech": {
+  "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
+  "ja": "この目的に必要な技術を持っている：貿易は[GetTechnology('international_exchange_standards').GetName]、防衛と協議は[GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_untaken": {
+  "en": "We are in no other organization for this purpose",
+  "ja": "この目的の他の機構に加盟していない"
+ },
+ "te_io_need_vote": {
+  "en": "A motion waits for our vote",
+  "ja": "我が国の投票を待つ動議がある"
+ },
+ "te_io_need_willing": {
+  "en": "The country wants to join",
+  "ja": "この国が参加を望んでいる"
+ },
+ "te_io_nm_101": {
+  "en": "European Defense Community",
+  "ja": "欧州防衛共同体"
+ },
+ "te_io_nm_102": {
+  "en": "Inter-American Defense Treaty",
+  "ja": "米州防衛条約"
+ },
+ "te_io_nm_103": {
+  "en": "African Defense Pact",
+  "ja": "アフリカ防衛協定"
+ },
+ "te_io_nm_104": {
+  "en": "Asian Treaty Organization",
+  "ja": "アジア条約機構"
+ },
+ "te_io_nm_105": {
+  "en": "Pacific Security Treaty",
+  "ja": "太平洋安全保障条約"
+ },
+ "te_io_nm_110": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]条約機構"
+ },
+ "te_io_nm_201": {
+  "en": "European Economic Community",
+  "ja": "欧州経済共同体"
+ },
+ "te_io_nm_202": {
+  "en": "Inter-American Trade Association",
+  "ja": "米州貿易連合"
+ },
+ "te_io_nm_203": {
+  "en": "African Economic Community",
+  "ja": "アフリカ経済共同体"
+ },
+ "te_io_nm_204": {
+  "en": "Asian Economic Community",
+  "ja": "アジア経済共同体"
+ },
+ "te_io_nm_205": {
+  "en": "Pacific Economic Community",
+  "ja": "太平洋経済共同体"
+ },
+ "te_io_nm_210": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]貿易連合"
+ },
+ "te_io_nm_301": {
+  "en": "European Congress",
+  "ja": "欧州会議"
+ },
+ "te_io_nm_302": {
+  "en": "Pan-American Union",
+  "ja": "汎米連合"
+ },
+ "te_io_nm_303": {
+  "en": "Pan-African Congress",
+  "ja": "汎アフリカ会議"
+ },
+ "te_io_nm_304": {
+  "en": "Asian Congress",
+  "ja": "アジア会議"
+ },
+ "te_io_nm_305": {
+  "en": "Pacific Council",
+  "ja": "太平洋評議会"
+ },
+ "te_io_nm_306": {
+  "en": "Arab League",
+  "ja": "アラブ連盟"
+ },
+ "te_io_nm_307": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]連邦"
+ },
+ "te_io_nm_308": {
+  "en": "Non-Aligned Movement",
+  "ja": "非同盟運動"
+ },
+ "te_io_nm_310": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]評議会"
+ },
+ "te_io_offers_1": {
+  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
+  "ja": "加盟国の部隊は防御力が高まり、一国が攻撃されると他の加盟国は共に立つことを求められます。"
+ },
+ "te_io_offers_2": {
+  "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
+  "ja": "加盟国は貿易で優位を得ます。世界経済に占める割合が大きいほど、優位も大きくなります。"
+ },
+ "te_io_offers_3": {
+  "en": "Members gain [concept_prestige], lose [concept_infamy] sooner and grow friendlier, the more so the more of them there are.",
+  "ja": "加盟国は[concept_prestige]を得て、[concept_infamy]が早く薄れ、友好を深めます。加盟国が多いほど効果は大きくなります。"
+ },
+ "te_io_open_tt": {
+  "en": "#header $te_io_title$#!\\nThe world's organizations for defense, trade and consultation: join, vote, or found one.",
+  "ja": "#header $te_io_title$#!\\n防衛、貿易、協議のための世界の機構です。加盟、投票、設立ができます。"
+ },
+ "te_io_page_acts": {
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
+  "ja": "[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]に対する対抗措置はあと#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!か月続きます。[ScriptContainer.GetCustom('te_io_acts_t')]"
+ },
+ "te_io_page_charter": {
+  "en": "Charter: level #v [ScriptContainer.GetVariableValue('te_io_d')|0]#! of 3. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "ja": "憲章：レベル#v [ScriptContainer.GetVariableValue('te_io_d')|0]#!/3。[ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_charter_tt": {
+  "en": "#header Charter#!\\nEach level strengthens the bonus and takes another 25 [concept_authority] from every member, [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0] now.",
+  "ja": "#header 憲章#!\\nレベルが上がるごとにボーナスが強まり、各加盟国からさらに25の[concept_authority]を使います。現在は[ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0]です。"
+ },
+ "te_io_page_gives_tt": {
+  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
+  "ja": "#header 得られるもの#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n同じ目的の機構に複数加盟している国は、最も良いボーナスだけを受けます。議席には[concept_influence]がかかります。防衛は#negative_value 100#!（4か国目以降の加盟国1か国ごとに5追加）、貿易は#negative_value 75#!、協議は#negative_value 50#!で、列強はその2倍です。"
+ },
+ "te_io_page_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
+  "ja": "[ScriptContainer.GetCustom('te_io_kind_t')]、対象は[ScriptContainer.GetCustom('te_io_for_t')]。[ScriptContainer.GetVariableValue('te_io_y0')|0]年に[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]が設立。加盟[ScriptContainer.GetVariableValue('te_io_n')|0]か国で世界の[concept_gdp]の[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%を占めます。"
+ },
+ "te_io_page_votes": {
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "ja": "賛成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!　反対：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!　残り月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+ },
+ "te_io_page_votes_tt": {
+  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
+  "ja": "#header 投票#!\\n各加盟国は1票を持ちます。加盟の承認と憲章の緩和には、賛成が反対を上回る必要があります。憲章の深化、加盟国の除名、国への対抗措置には、反対1票につき賛成2票が必要です。"
+ },
+ "te_io_pick_for_1": {
+  "en": "Our Part of the World",
+  "ja": "我が地域"
+ },
+ "te_io_pick_for_2": {
+  "en": "Our Heritage",
+  "ja": "我が系統"
+ },
+ "te_io_pick_for_3": {
+  "en": "Our Former Empire",
+  "ja": "旧帝国"
+ },
+ "te_io_pick_for_4": {
+  "en": "The Unaligned",
+  "ja": "非同盟国"
+ },
+ "te_io_pick_for_5": {
+  "en": "Anyone",
+  "ja": "すべての国"
+ },
+ "te_io_refuse_bound_tt": {
+  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "ja": "憲章は我が国を拘束しています。[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 25#!悪化し、5年間[concept_prestige]が#negative_value -10%#!となります。"
+ },
+ "te_io_refuse_tt": {
+  "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
+  "ja": "[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 5#!悪化します。"
+ },
+ "te_io_row_odds_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
+  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nある加盟国がこの国をライバル視しているか、交戦中です。"
+ },
+ "te_io_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nこの国の加盟意欲：[ScriptContainer.GetVariableValue('te_io_rs')|0]。$te_io_join_at_n$で参加します。\\n• 加盟国との関係：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 機構の対象かどうか：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 必要性：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 参加を妨げる要因：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+ },
+ "te_io_row_view": {
+  "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "ja": "加盟意欲：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_sec_members": {
+  "en": "Members",
+  "ja": "加盟国"
+ },
+ "te_io_sec_odds": {
+  "en": "At Odds with Members",
+  "ja": "加盟国と対立中"
+ },
+ "te_io_sec_ours": {
+  "en": "Ours",
+  "ja": "我が国"
+ },
+ "te_io_sec_outside": {
+  "en": "Could Join",
+  "ja": "加盟可能な国"
+ },
+ "te_io_sec_world": {
+  "en": "All Organizations",
+  "ja": "すべての機構"
+ },
+ "te_io_stay_tt": {
+  "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
+  "ja": "何も変わりません。後で$te_io_title$ウィンドウから加盟を申請することもできます。"
+ },
+ "te_io_voted_against": {
+  "en": "#negative_value Against#!",
+  "ja": "#negative_value 反対#!"
+ },
+ "te_io_voted_for": {
+  "en": "#positive_value For#!",
+  "ja": "#positive_value 賛成#!"
+ },
+ "te_io_voted_not": {
+  "en": "Not yet",
+  "ja": "未投票"
+ },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
   "ja": "[SCOPE.sCountry('target_country').GetName]の勢力ブロックの状況は、次のいずれかを満たす場合にこの統合を認めます。\\n• その国が[concept_power_bloc]に属していない\\n• その国自身が勢力ブロックを率いている\\n• その国の勢力ブロックが外交の枠組みである\\n• その国が我々の率いる勢力ブロックに属している\\n• その国の[Concept('concept_power_bloc_leader', 'ブロックリーダー')]が統合を承認している"
@@ -47159,9 +48107,301 @@
   "en": "Effects",
   "ja": "効果"
  },
+ "te_nz_boycott_kept": {
+  "en": "Keeping a Boycott Together",
+  "ja": "ボイコットの結束維持"
+ },
+ "te_nz_investor_distrust": {
+  "en": "Investor Distrust",
+  "ja": "投資家の不信"
+ },
+ "te_nz_law_broken": {
+  "en": "Decree Against the Law",
+  "ja": "法に反する布告"
+ },
+ "te_nz_law_broken_tt": {
+  "en": "Our laws forbid taking property without paying its full value. If we do it anyway, it costs us more [concept_infamy], which is counted above, and #R 10#! [concept_legitimacy] for five years.",
+  "ja": "我が国の法律は、全額を支払わずに資産を接収することを禁じています。それでも行う場合、上で計算した通り[concept_infamy]がより多くかかり、5年間[concept_legitimacy]が#R 10#!下がります。"
+ },
+ "te_nz_need_independence_tt": {
+  "en": "We are independent",
+  "ja": "独立国である"
+ },
+ "te_nz_need_law_tt": {
+  "en": "Our laws allow [Concept('concept_nationalize', '$concept_nationalization|q$')]",
+  "ja": "我が国の法律が[Concept('concept_nationalize', '$concept_nationalization|q$')]を認めている"
+ },
+ "te_nz_need_no_claim_tt": {
+  "en": "No claim against us is open from an earlier takeover",
+  "ja": "以前の接収による我が国への請求が残っていない"
+ },
+ "te_nz_need_no_deal_tt": {
+  "en": "No foreign owner is sharing its profits with us under an agreement",
+  "ja": "協定に基づいて利益を分け合っている外国の所有者がいない"
+ },
+ "te_nz_need_no_order_tt": {
+  "en": "We have given no other owner notice",
+  "ja": "他の所有者に通告していない"
+ },
+ "te_nz_need_owner_tt": {
+  "en": "One of the three largest owners holds at least 2% of our economy, is independent, has no [concept_truce] with us, and has no right to invest here through a shared [concept_power_bloc]",
+  "ja": "上位3位の所有者のいずれかが、我が国の経済の2%以上を保有し、独立国で、我が国との[concept_truce]がなく、共通の[concept_power_bloc]を通じた当地への投資権を持っていない"
+ },
+ "te_nz_need_paid_tt": {
+  "en": "We have paid all the compensation we owe",
+  "ja": "支払うべき補償をすべて支払った"
+ },
+ "te_nz_need_peace_tt": {
+  "en": "We are not at war with the claimant",
+  "ja": "請求国と戦争していない"
+ },
+ "te_nz_need_rest_tt": {
+  "en": "We have taken no foreign property in the last five years, and withdrawn no notice in the last two",
+  "ja": "過去5年間に外国資産を接収しておらず、過去2年間に通告を撤回していない"
+ },
+ "te_nz_notice_button_tt": {
+  "en": "We choose one of the three largest owners next. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers within a week or two. If the demand for nationalization is below #v 50#!, it may think that we are bluffing. Only then do we decide whether to take anything.",
+  "ja": "次に上位3位の所有者から一つを選びます。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。同国政府は1、2週間で回答します。国有化要求が#v 50#!未満の場合、同国はこちらがはったりをかけていると考えることがあります。何かを接収するかどうかは、その後で決めます。"
+ },
+ "te_nz_pressure_bar_name": {
+  "en": "Demand for Nationalization",
+  "ja": "国有化要求"
+ },
+ "te_nz_question_all_tt": {
+  "en": "Our government takes everything that [SCOPE.sCountry('biggest_foreign_owner').GetName] owns here and pays nothing. That country will claim the value of the property from us.",
+  "ja": "政府は[SCOPE.sCountry('biggest_foreign_owner').GetName]が当地に所有するすべてを接収し、何も支払いません。同国は資産の価値を我が国に請求してきます。"
+ },
+ "te_nz_question_some_tt": {
+  "en": "We give [SCOPE.sCountry('biggest_foreign_owner').GetName], the largest foreign owner, notice that we mean to take its property. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers before we decide.",
+  "ja": "最大の外国所有者である[SCOPE.sCountry('biggest_foreign_owner').GetName]に、資産を接収する意向を通告します。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。我が国が決定する前に、同国政府が回答します。"
+ },
+ "te_nz_settle_button_tt": {
+  "en": "We pay #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#! over the next five years. The claim ends, and so does any boycott. Our [concept_relations] with the claimant improve by #G 30#!.",
+  "ja": "今後5年かけて#R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#!を支払います。請求は終わり、ボイコットも終わります。請求国との[concept_relations]は#G 30#!改善します。"
+ },
+ "te_nz_withdraw_button_tt": {
+  "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
+  "ja": "布告を撤回し、何も接収しません。2年後に再び通告できます。そのためにすでに条約を終了させていた場合、#R 5#!の[concept_infamy]はそれでも加算されます。"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "ja": "士官学校の将校団"
+ },
+ "te_ops_army_bar_name": {
+  "en": "Backing in the Army",
+  "ja": "軍の支持"
+ },
+ "te_ops_army_called": {
+  "en": "In the Generals’ Debt",
+  "ja": "将軍たちへの借り"
+ },
+ "te_ops_army_guard": {
+  "en": "Troops Loyal to the Leader",
+  "ja": "指導者に忠実な部隊"
+ },
+ "te_ops_army_risk": {
+  "en": "Troops Cool to the Leader",
+  "ja": "指導者に冷淡な部隊"
+ },
+ "te_ops_build_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #G 15#! higher. Meanwhile we pay #R 50#! [concept_authority].",
+  "ja": "指導者への警察の支持は、#G 15#!高い水準に向けて変化します。その間、#R 50#!の[concept_authority]を支払います。"
+ },
+ "te_ops_busy_tt": {
+  "en": "No coup, plot or change of leader is being settled",
+  "ja": "クーデター、陰謀、指導者の交代が進行中でない"
+ },
+ "te_ops_call_army_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#! chance that the army defeats the plot. This is the leader's backing in the army. If the plot succeeds, the rival takes over. If the army wins, the generals expect something for 2 years:\\n[GetStaticModifier('te_ops_army_called').GetDesc]",
+  "ja": "軍が陰謀を打ち破る確率は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#!です。これは指導者への軍の支持の値です。陰謀が成功すれば、対抗者が政権を握ります。軍が勝てば、将軍たちは2年間の見返りを期待します：\\n[GetStaticModifier('te_ops_army_called').GetDesc]"
+ },
+ "te_ops_call_party_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#! chance that the Central Committee defeats the plot. This is the leader's backing in the party. If the plot succeeds, the rival takes over.",
+  "ja": "中央委員会が陰謀を打ち破る確率は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#!です。これは指導者への党内の支持の値です。陰謀が成功すれば、対抗者が政権を握ります。"
+ },
+ "te_ops_call_police_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police defeats the plot. This is the leader's backing in the police. If the plot succeeds, the rival takes over.",
+  "ja": "警察が陰謀を打ち破る確率は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!です。これは指導者への警察の支持の値です。陰謀が成功すれば、対抗者が政権を握ります。"
+ },
+ "te_ops_defied_congress": {
+  "en": "A Congress Defied",
+  "ja": "無視された党大会"
+ },
+ "te_ops_defy_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#! chance that the old leader stays. This is the old leader's [concept_te_hold_on_power]. Otherwise the old leader goes into exile, and the new one takes over at most 35 of each backing.",
+  "ja": "旧指導者が留まる確率は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#!です。これは旧指導者の[concept_te_hold_on_power]の値です。そうでなければ旧指導者は亡命し、新指導者は各支持を最大35まで引き継ぎます。"
+ },
+ "te_ops_exile_rival_tt": {
+  "en": "No new [concept_te_party_rival] appears for 2 years.",
+  "ja": "2年間は新たな[concept_te_party_rival]が現れません。"
+ },
+ "te_ops_firm_hand": {
+  "en": "Firm Hold on Power",
+  "ja": "盤石な権力の掌握"
+ },
+ "te_ops_forgive_rival_tt": {
+  "en": "The rival stays in a high office for 5 years. During that time the rival takes half as much backing from the leader. No plot can come for 2 years.",
+  "ja": "対抗者は5年間、要職にとどまります。その間、対抗者が指導者から奪う支持は半分になります。2年間は陰謀が起こりません。"
+ },
+ "te_ops_generals_paid": {
+  "en": "Rewards for the Generals",
+  "ja": "将軍への褒賞"
+ },
+ "te_ops_give_office_tt": {
+  "en": "For 5 years the rival takes half as much backing from the leader, and a plot is half as likely.",
+  "ja": "5年間、対抗者が指導者から奪う支持は半分になり、陰謀の起こる可能性も半減します。"
+ },
+ "te_ops_group_honored": {
+  "en": "A Friend in High Office",
+  "ja": "要職にある身内"
+ },
+ "te_ops_group_purged": {
+  "en": "Purged from the Leadership",
+  "ja": "指導部から粛清"
+ },
+ "te_ops_high_office": {
+  "en": "A Rival in High Office",
+  "ja": "要職にある対抗者"
+ },
+ "te_ops_office_lock_tt": {
+  "en": "The rival does not hold a high office already",
+  "ja": "対抗者がまだ要職に就いていない"
+ },
+ "te_ops_open_congress": {
+  "en": "An Open Congress",
+  "ja": "開かれた党大会"
+ },
+ "te_ops_open_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 5 lower.",
+  "ja": "4年間、指導者への党内の支持は、5低い水準に向けて変化します。"
+ },
+ "te_ops_ordinary_tt": {
+  "en": "The present style of leadership ends, with all its effects. The style can't change again for 5 years.",
+  "ja": "現在の指導体制は、そのすべての効果とともに終わります。体制は5年間、再び変更できません。"
+ },
+ "te_ops_packed_congress": {
+  "en": "A Packed Congress",
+  "ja": "仕組まれた党大会"
+ },
+ "te_ops_packed_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 10 higher.",
+  "ja": "4年間、指導者への党内の支持は、10高い水準に向けて変化します。"
+ },
+ "te_ops_party_bar_name": {
+  "en": "Backing in the Party",
+  "ja": "党内の支持"
+ },
+ "te_ops_personal_needs_tt": {
+  "en": "[concept_te_hold_on_power] is at least #v 60#!",
+  "ja": "[concept_te_hold_on_power]が#v 60#!以上"
+ },
+ "te_ops_personal_no_council_tt": {
+  "en": "We do not have $law_direct_democracy$",
+  "ja": "我が国に$law_direct_democracy$がない"
+ },
+ "te_ops_personal_rule": {
+  "en": "Personal Rule",
+  "ja": "個人支配"
+ },
+ "te_ops_personal_tt": {
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "ja": "指導者への警察の支持は、10高い水準に向けて変化します。70歳以降、指導者の年齢による支持の低下は2倍になります。指導者が死ぬと、次の指導者は各支持を最大30まで引き継ぎ、我が国は[concept_legitimacy]を15失います（2年で薄れます）。個人支配を放棄すると[concept_legitimacy]を10失います（これも2年で薄れます）。体制は5年間、再び変更できません。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+ },
+ "te_ops_police_bar_name": {
+  "en": "Backing in the Police",
+  "ja": "警察の支持"
+ },
+ "te_ops_purge_all_tt": {
+  "en": "For 5 years the leader's backing in the party, the army and the police moves toward a level 15 higher. No new [concept_te_party_rival] appears for 2 years. There can be no other purge for 5 years.",
+  "ja": "5年間、指導者への党内の支持、軍の支持、警察の支持は、15高い水準に向けて変化します。2年間は新たな[concept_te_party_rival]が現れません。5年間は別の粛清ができません。"
+ },
+ "te_ops_purge_lock_tt": {
+  "en": "The police are ready for another purge: 5 years after the last, or 2 after calling one off",
+  "ja": "警察が次の粛清を行える状態にある：前回から5年後、または中止してから2年後"
+ },
+ "te_ops_purge_off_tt": {
+  "en": "Word of the lists gets out. There can be no purge for 2 years.",
+  "ja": "名簿の噂が漏れます。2年間は粛清ができません。"
+ },
+ "te_ops_purge_one_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police arrest the rival, who goes into exile. This is the leader's backing in the police. No new [concept_te_party_rival] then appears for 2 years, and the rival's [concept_interest_group] has #R 4#! less [concept_approval], fading over 5 years.\\n\\nOtherwise the rival is warned and strikes at once, with a plot or a coup.",
+  "ja": "警察が対抗者を逮捕する確率は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!で、対抗者は亡命します。これは指導者への警察の支持の値です。その後2年間は新たな[concept_te_party_rival]が現れず、対抗者の[concept_interest_group]の[concept_approval]は#R 4#!下がります（5年で薄れます）。\\n\\n失敗すれば、警告を受けた対抗者は直ちに陰謀またはクーデターで反撃します。"
+ },
+ "te_ops_purge_tt": {
+  "en": "We choose between moving against the rival alone and purging the whole apparatus.",
+  "ja": "対抗者だけを排除するか、機構全体を粛清するかを選びます。"
+ },
+ "te_ops_reward_generals_tt": {
+  "en": "Every commander gains #G 15#! loyalty. The leader's backing in the army follows their average loyalty. This costs 0.4% of our GDP a year.",
+  "ja": "すべての指揮官の忠誠が#G 15#!上がります。指導者への軍の支持は、指揮官の忠誠の平均値に従います。費用は毎年GDPの0.4%です。"
+ },
+ "te_ops_rival_costs_tt": {
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
+  "ja": "指導者は、対抗者が基盤とする党、軍、警察のいずれかの支持を失います。対抗者の[concept_interest_group]が強いほど失う量は大きく、10から35です。陰謀は[concept_te_hold_on_power]が45未満の間だけ起こります。"
+ },
+ "te_ops_security_built": {
+  "en": "A Stronger Security Service",
+  "ja": "強化された治安機関"
+ },
+ "te_ops_shared_leadership": {
+  "en": "Shared Leadership",
+  "ja": "集団指導"
+ },
+ "te_ops_shared_succession_tt": {
+  "en": "We then adopt Shared Leadership for at least 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "ja": "その後、少なくとも5年間は集団指導を採用します。\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_shared_tt": {
+  "en": "The leader's backing moves toward a level 10 higher in the party and 10 lower in the police. The chance of a plot is halved. When the leader dies, the next leader keeps up to 55 of each backing. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "ja": "指導者への支持は、党内では10高く、警察では10低い水準に向けて変化します。陰謀の確率は半減します。指導者が死ぬと、次の指導者は各支持を最大55まで引き継ぎます。体制は5年間、再び変更できません。\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_show_trial": {
+  "en": "A Show Trial",
+  "ja": "見せしめ裁判"
+ },
+ "te_ops_start_30_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 30#! of the last one's backing.",
+  "ja": "党、軍、警察のそれぞれで、新指導者は前任者の支持を最大#v 30#!まで引き継ぎます。"
+ },
+ "te_ops_start_40_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 40#! of the last one's backing.",
+  "ja": "党、軍、警察のそれぞれで、新指導者は前任者の支持を最大#v 40#!まで引き継ぎます。"
+ },
+ "te_ops_start_45_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 45#! of the last one's backing.",
+  "ja": "党、軍、警察のそれぞれで、新指導者は前任者の支持を最大#v 45#!まで引き継ぎます。"
+ },
+ "te_ops_start_55_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 55#! of the last one's backing.",
+  "ja": "党、軍、警察のそれぞれで、新指導者は前任者の支持を最大#v 55#!まで引き継ぎます。"
+ },
+ "te_ops_stop_rewards_tt": {
+  "en": "Every commander loses the #R 15#! loyalty that the rewards gave, and we no longer pay for it.",
+  "ja": "すべての指揮官が、褒賞で得た#R 15#!の忠誠を失い、支払いはなくなります。"
+ },
+ "te_ops_stop_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #R 15#! lower. We no longer pay #G 50#! [concept_authority].",
+  "ja": "指導者への警察の支持は、#R 15#!低い水準に向けて変化します。#G 50#!の[concept_authority]の支払いはなくなります。"
+ },
+ "te_ops_style_lock_tt": {
+  "en": "The style of leadership has not changed in the last 5 years",
+  "ja": "過去5年間に指導体制が変わっていない"
+ },
+ "te_ops_takes_over_tt": {
+  "en": "The rival becomes our leader and takes over at most #v 35#! of each backing. The rival's own following adds #G 20#! to one of them. No new [concept_te_party_rival] appears for 2 years.",
+  "ja": "対抗者が指導者となり、各支持を最大#v 35#!まで引き継ぎます。対抗者自身の支持者により、そのうち一つに#G 20#!が加わります。2年間は新たな[concept_te_party_rival]が現れません。"
+ },
+ "te_ops_war_lost": {
+  "en": "Defeat Blamed on the Leader",
+  "ja": "敗戦の責任を問われる指導者"
+ },
+ "te_ops_war_won": {
+  "en": "Victory Credited to the Leader",
+  "ja": "指導者の功績とされた勝利"
+ },
+ "te_ops_weak_hand": {
+  "en": "Weak Hold on Power",
+  "ja": "脆弱な権力の掌握"
  },
  "te_orbit_moratorium_tt": {
   "en": "#header Moratorium on Destructive Anti-Satellite Tests#!\\n[Country.GetCustom('te_asat_moratorium_detail')]",
@@ -64387,6 +65627,90 @@
   "en": "Who your people are: their ages, how many children they have, how long they live, how wealth is held and where they live, from the yearly census.",
   "ja": "国民の姿：年齢、子どもの数、寿命、富の保有状況、居住地を、毎年の国勢調査から表示する。"
  },
+ "te_prc_below_rationing_tt": {
+  "en": "We are not at $te_prc_rationing_modifier$, the strictest stage",
+  "ja": "最も厳しい段階の$te_prc_rationing_modifier$ではない"
+ },
+ "te_prc_ceilings_modifier": {
+  "en": "Price Ceilings",
+  "ja": "価格の上限"
+ },
+ "te_prc_empty_shelves_modifier": {
+  "en": "Goods Held Back",
+  "ja": "出し惜しまれる商品"
+ },
+ "te_prc_have_controls_tt": {
+  "en": "We have [concept_te_price_controls]",
+  "ja": "[concept_te_price_controls]を保有している"
+ },
+ "te_prc_inflation_tt": {
+  "en": "Our inflation is above #v 2%#! and below #v 50%#!, where controls can hold it back",
+  "ja": "インフレ率が#v 2%#!超かつ#v 50%#!未満で、統制で抑えられる範囲にある"
+ },
+ "te_prc_leak_down_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #G 15%#! lower for two years.",
+  "ja": "[concept_te_price_controls]の統制逃れは、2年間、最大#G 15%#!低下します。"
+ },
+ "te_prc_leak_up_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #R 15%#! higher for two years.",
+  "ja": "[concept_te_price_controls]の統制逃れは、2年間、最大#R 15%#!上昇します。"
+ },
+ "te_prc_left_alone_modifier": {
+  "en": "Traders Left Alone",
+  "ja": "黙認される商人"
+ },
+ "te_prc_lock_tt": {
+  "en": "We have not changed the stage of controls in the last three months, or ended controls in the last year",
+  "ja": "過去3か月に統制の段階を変更しておらず、過去1年に統制を終了していない"
+ },
+ "te_prc_raids_modifier": {
+  "en": "Raids on Traders",
+  "ja": "商人の摘発"
+ },
+ "te_prc_rationing_modifier": {
+  "en": "Rationing",
+  "ja": "配給"
+ },
+ "te_prc_release_modifier": {
+  "en": "Pent-up Prices Coming Out",
+  "ja": "噴き出す抑え込まれた物価上昇"
+ },
+ "te_prc_requisition_modifier": {
+  "en": "Stocks Seized",
+  "ja": "在庫の差し押さえ"
+ },
+ "te_prc_row_state_controls": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "ja": "#title 年間の物価上昇：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n抑制分：#G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices]の表面化：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n人々の負担：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!（これが$banking_dash_mon_band_label$を決めます）\\n\\n統制逃れは#v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!です。[concept_te_pent_up_prices]は#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!に達しています。"
+ },
+ "te_prc_row_state_none": {
+  "en": "The country has no controls and no [concept_te_pent_up_prices].",
+  "ja": "この国には価格統制も[concept_te_pent_up_prices]もありません。"
+ },
+ "te_prc_row_state_release": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\n[concept_te_pent_up_prices] are down to #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "ja": "#title 年間の物価上昇：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices]の表面化：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n人々の負担：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!（これが$banking_dash_mon_band_label$を決めます）\\n\\n[concept_te_pent_up_prices]は#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!まで減りました。"
+ },
+ "te_prc_row_tt": {
+  "en": "#header Price Controls#!\\nLegal limits on prices. What they hold back comes out later.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]",
+  "ja": "#header 価格統制#!\\n価格に法的な上限を設けます。抑えた分は後で表面化します。\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]"
+ },
+ "te_prc_stage_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_prc_to_ceilings_tt": {
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ja": "#v $te_prc_ceilings_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 5#!ポイント抑えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
+ },
+ "te_prc_to_none_tt": {
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "ja": "統制が終わり、[concept_te_pent_up_prices]が表面化します。当初は[concept_tax_waste]が#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#!増えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n1年間は統制を再導入できません。"
+ },
+ "te_prc_to_rationing_tt": {
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ja": "#v $te_prc_rationing_modifier$#!に移行します。#v 2%#!を超えるインフレを、最大#v 10#!ポイント抑えます。\\n人々の負担する物価上昇は年約#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!になります（現在は#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!）。$banking_dash_mon_band_label$は#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!になります（現在は#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!）。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n3か月間は段階を再び変更できません。"
+ },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "ja": "外見で人を見分けることはできない。毎月、共通の系統特性、共通の系統特性グループ、共通の系統なしによる[concept_acceptance]は、この3つのうち最も高いものに引き上げられ、すべての[concept_pop]が同じ系統の数値を持つ。$law_clade_citizenship$とは異なり、上乗せはない。この数値は、我が国の市民権の法律と技術がすでに与えているもののうち最大である"
@@ -65642,6 +66966,174 @@
  "te_rc_technology_embargoed": {
   "en": "Technology Embargo",
   "ja": "技術禁輸"
+ },
+ "te_reb_abroad_known": {
+  "en": "Help from abroad",
+  "ja": "国外からの支援"
+ },
+ "te_reb_abroad_unknown": {
+  "en": "Help from abroad, some of it from a source we do not know",
+  "ja": "国外からの支援（一部は出所不明）"
+ },
+ "te_reb_anger_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
+  "ja": "運動の[Concept('concept_activism','運動活動')]です。100%で[concept_civil_war]が始まり、反乱軍は支配している土地とともに内戦に加わります。\\n\\nこの[concept_te_rebellion]と政府の対応により、値は#v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!変化します。"
+ },
+ "te_reb_anger_value": {
+  "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",
+  "ja": "[Concept('concept_activism','運動活動')]：#v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!、100%で[concept_civil_war]"
+ },
+ "te_reb_answer_columns": {
+  "en": "Columns",
+  "ja": "討伐隊"
+ },
+ "te_reb_answer_columns_tt": {
+  "en": "#b Columns#!\\nThe army searches the countryside. This takes #G 24#! to #G 55#! off the [concept_te_reb_ground] the rebellion is heading for, by our [concept_te_reb_reach].\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 6%#! at once and by #R 18%#! after two years. It costs up to 1% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "ja": "#b 討伐隊#!\\n軍が農村部を捜索します。[concept_te_reb_reach]に応じて、反乱が向かう[concept_te_reb_ground]の値を#G 24#!から#G 55#!引き下げます。\\n\\n運動の[Concept('concept_activism','運動活動')]は直ちに#R 6%#!、2年後には#R 18%#!上昇します。費用は年間で[concept_gdp]の最大1%で、反乱中の州に住む人口の割合によって決まります。[concept_te_reb_campaign]も始まります。"
+ },
+ "te_reb_answer_hold": {
+  "en": "Hold Towns",
+  "ja": "町の確保"
+ },
+ "te_reb_answer_hold_tt": {
+  "en": "#b Hold the Towns#!\\nSoldiers keep to the towns and the roads. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and costs nothing.",
+  "ja": "#b 町の確保#!\\n兵士は町と街道の守りに徹します。反乱が向かう[concept_te_reb_ground]の値を#G 10#!引き下げ、費用はかかりません。"
+ },
+ "te_reb_answer_relief": {
+  "en": "Relief",
+  "ja": "救済"
+ },
+ "te_reb_answer_relief_tt": {
+  "en": "#b Relief#!\\nWe take up what the movement's people complain of. Its [Concept('concept_activism','Activism')] falls by #G 5%#! at once and by #G 25%#! after two years, and the Grievance of its organization falls by #G 1#! a year. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for.\\n\\nIt costs #R 50#! [concept_authority] and up to 1.5% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion.",
+  "ja": "#b 救済#!\\n運動の支持者が訴える不満に取り組みます。運動の[Concept('concept_activism','運動活動')]は直ちに#G 5%#!、2年後には#G 25%#!低下し、その組織の不満は毎年#G 1#!減ります。反乱が向かう[concept_te_reb_ground]の値を#G 10#!引き下げます。\\n\\n費用は#R 50#!の[concept_authority]と、年間で[concept_gdp]の最大1.5%です。費用は反乱中の州に住む人口の割合によって決まります。"
+ },
+ "te_reb_answer_villages": {
+  "en": "Villages",
+  "ja": "村落"
+ },
+ "te_reb_answer_villages_tt": {
+  "en": "#b Guarded Villages#!\\nPeople move into fenced villages under guard, which takes ten months. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and then #G 28#! to #G 70#!, by our [concept_te_reb_reach]. They also halve what comes from abroad.\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 3%#! at once and by #R 10%#! after two years. Farms there produce #R 20%#! less. It costs up to 2% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "ja": "#b 防衛村落#!\\n住民を柵で囲んだ警備下の村に移します。これには10か月かかります。反乱が向かう[concept_te_reb_ground]の値をまず#G 10#!引き下げ、その後は[concept_te_reb_reach]に応じて#G 28#!から#G 70#!引き下げます。国外からの支援も半減します。\\n\\n運動の[Concept('concept_activism','運動活動')]は直ちに#R 3%#!、2年後には#R 10%#!上昇します。現地の農場の生産は#R 20%#!減ります。費用は年間で[concept_gdp]の最大2%で、反乱中の州に住む人口の割合によって決まります。[concept_te_reb_campaign]も始まります。"
+ },
+ "te_reb_bill_label": {
+  "en": "Cost per week",
+  "ja": "週あたりの費用"
+ },
+ "te_reb_bill_tt": {
+  "en": "What our answers cost. The cost grows with our [concept_gdp] and with the share of our people who live in the states in rebellion.",
+  "ja": "反乱への対応にかかる費用です。[concept_gdp]と、反乱中の州に住む人口の割合が大きいほど増えます。"
+ },
+ "te_reb_calmed_modifier": {
+  "en": "Relief in the Countryside",
+  "ja": "農村部の救済"
+ },
+ "te_reb_campaign_modifier": {
+  "en": "A Long Campaign",
+  "ja": "長期化する作戦"
+ },
+ "te_reb_campaign_tt": {
+  "en": "Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Columns and Guarded Villages raise it, and it fades by 0.6 a month once we use neither.",
+  "ja": "1ポイントごとに[concept_legitimacy]が1下がり、平和運動に加わる人が4%増えます。討伐隊と防衛村落で上昇し、どちらも使わなくなると毎月0.6ずつ薄れます。"
+ },
+ "te_reb_campaign_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, toward #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!、#v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!に向けて変化中"
+ },
+ "te_reb_cost_modifier": {
+  "en": "Answering a Rebellion",
+  "ja": "反乱への対応"
+ },
+ "te_reb_courts_modifier": {
+  "en": "Rebels on Trial",
+  "ja": "反乱兵の裁判"
+ },
+ "te_reb_escorts_modifier": {
+  "en": "Escorted Convoys",
+  "ja": "護衛付きの補給隊"
+ },
+ "te_reb_ground_tt": {
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "ja": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!に向けて変化します。上昇は毎月最大2.5、低下は毎月最大1.5です。\\n\\n[Concept('concept_activism','運動活動')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n戦闘員：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n険しい地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n以前の戦争の武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3年を超える長期化：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n政府の対応：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+ },
+ "te_reb_ground_value": {
+  "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
+  "ja": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!、#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!に向けて変化中"
+ },
+ "te_reb_home_heading": {
+  "en": "At Home",
+  "ja": "国内"
+ },
+ "te_reb_how_answers": {
+  "en": "Hold the Towns costs nothing and waits.\\n\\nColumns work at once, best with a large army, and suit a rebellion that one campaign can end.\\n\\nGuarded Villages take ten months to build and cost the most. They can end a rebellion that Columns cannot.\\n\\nRelief lowers the movement's [Concept('concept_activism','Activism')] and suits a movement that can still be calmed.\\n\\nColumns and Guarded Villages raise [Concept('concept_activism','Activism')] and start a [concept_te_reb_campaign]. When we change our answer, what the old one did to the movement fades slowly.",
+  "ja": "町の確保は費用がかからず、時を待ちます。\\n\\n討伐隊はすぐに効果が出ます。大きな軍があるほど有効で、一度の作戦で終わらせられる反乱に向いています。\\n\\n防衛村落は建設に10か月かかり、費用は最も高額です。討伐隊では終わらせられない反乱を終わらせることができます。\\n\\n救済は運動の[Concept('concept_activism','運動活動')]を下げ、まだ鎮められる運動に向いています。\\n\\n討伐隊と防衛村落は[Concept('concept_activism','運動活動')]を高め、[concept_te_reb_campaign]を始めます。対応を変えても、以前の対応が運動に与えた影響はゆっくりとしか消えません。"
+ },
+ "te_reb_how_end": {
+  "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
+  "ja": "1年以上続いた反乱は、[concept_te_reb_ground]が3か月間10以下になると、軍に鎮圧されたことになります。その後、組織は地下に潜り、5年間は武装部門を失います。\\n\\n反乱は、運動の[Concept('concept_activism','運動活動')]が6か月間40%未満になった場合や、武装していた組織が武装をやめた場合にも終わります。\\n\\n[Concept('concept_activism','運動活動')]が100%になると、運動は[concept_civil_war]を起こします。反乱軍の支配地域が広いほど、その兵士は強くなります。"
+ },
+ "te_reb_how_ground": {
+  "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
+  "ja": "反乱軍の[concept_te_reb_ground]は毎月、[Concept('concept_activism','運動活動')]、戦闘員、地形、国外からの支援が支える値から、政府の対応で差し引かれる分を引いた値に向けて変化します。戦闘員は組織の武装部門なので、一斉摘発や訴追は反乱も弱めます。\\n\\n40に達すると隣の州に広がることがあります。3年を過ぎると反乱軍は疲弊し始めます。"
+ },
+ "te_reb_how_header": {
+  "en": "How Rebellions Work",
+  "ja": "反乱の仕組み"
+ },
+ "te_reb_how_rise": {
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "ja": "[concept_political_movement]は、[Concept('concept_activism','運動活動')]が65%以上あると[concept_te_rebellion]を始められます。組織があれば50%で足りますが、その組織が武装している場合に限ります。武装していない組織は、運動の反乱を抑えます。\\n\\n民族や信仰の運動は反乱を起こせます。土地、革命、国王のために戦う運動も同様です。一つの国で同時に起こる反乱は2つまでで、反乱を起こした運動は、5年経つまで再び起こせません。"
+ },
+ "te_reb_how_sub_answers": {
+  "en": "Our Answers",
+  "ja": "政府の対応"
+ },
+ "te_reb_how_sub_end": {
+  "en": "How One Ends",
+  "ja": "反乱の終わり方"
+ },
+ "te_reb_how_sub_rise": {
+  "en": "How One Starts",
+  "ja": "反乱の始まり方"
+ },
+ "te_reb_officers_tried_modifier": {
+  "en": "Officers on Trial",
+  "ja": "士官の裁判"
+ },
+ "te_reb_other_answer_tt": {
+  "en": "Another answer is in force",
+  "ja": "別の対応が実施中"
+ },
+ "te_reb_pardons_modifier": {
+  "en": "Pardons for Rebels",
+  "ja": "反乱兵への恩赦"
+ },
+ "te_reb_reach_tt": {
+  "en": "How much of the states in rebellion our soldiers can hold. Columns and Guarded Villages work in proportion to it.",
+  "ja": "反乱中の州のうち、兵士が押さえられる範囲です。討伐隊と防衛村落はこれに比例して効果を発揮します。"
+ },
+ "te_reb_relief_modifier": {
+  "en": "Relief in Rebel States",
+  "ja": "反乱州の救済"
+ },
+ "te_reb_rising_modifier": {
+  "en": "Rebellion",
+  "ja": "反乱"
+ },
+ "te_reb_seat_tt": {
+  "en": "The [concept_te_rebellion] started here. States in rebellion: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!",
+  "ja": "[concept_te_rebellion]はここで始まりました。反乱中の州：#v [State.MakeScope.Var('te_reb_states').GetValue|0]#!"
+ },
+ "te_reb_stirred_modifier": {
+  "en": "Rebellion in the Countryside",
+  "ja": "農村部の反乱"
+ },
+ "te_reb_veterans_modifier": {
+  "en": "Fighters from the Rebellion",
+  "ja": "反乱の戦闘経験者"
+ },
+ "te_reb_villages_modifier": {
+  "en": "Guarded Villages",
+  "ja": "防衛村落"
  },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",

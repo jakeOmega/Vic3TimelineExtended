@@ -87,6 +87,14 @@
   "en": "Luminaries",
   "zh": "名家"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "zh": "外国财产国有化"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "zh": "国际组织"
+ },
  "rule_te_political_violence_rule": {
   "en": "Political Violence",
   "zh": "政治暴力"
@@ -559,21 +567,53 @@
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "zh": "有名有姓的科学家和艺术家在教育良好的国家成名，明星出现在任何放映电影的地方，伟大事迹造就先驱。他们为所在国效力，若别国更合心意，便会移居国外。"
  },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "zh": "基础国有化"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "zh": "外国财产按基础游戏的方式国有化，一次一座建筑。新近独立的国家仍会面临国有化问题。"
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "zh": "扩展国有化"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "zh": "当外国人拥有一国经济的很大部分时，该国获得一个[concept_journal_entry]。它可以向某个业主国政府发出通知、听取答复，再以全价、部分价款或分文不付收归财产。未获足额付款的业主国可能提出索赔、组织抵制或以战争相威胁。未经测试。"
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "zh": "禁用组织"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "zh": "不会创建任何组织。若在游戏中途关闭，现有组织将在一个月内解散。"
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "zh": "启用组织"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "zh": "各国可以创建并加入用于防务、贸易或协商的常设组织，可同时加入多个，且不论身处哪个集团。成员就谁能加入、约束有多紧以及对谁采取行动进行表决。这是新功能，尚未经过多少游玩测试。"
+ },
  "setting_te_political_violence_disabled": {
   "en": "Political Violence Disabled",
-  "zh": "政治暴力已禁用"
+  "zh": "禁用政治暴力"
  },
  "setting_te_political_violence_disabled_desc": {
   "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "zh": "政治暴力[concept_journal_entry]及其袭击和事件被禁用。极端组织及其自身的袭击仍然保留。若在游戏中途关闭，该条目结束，其修正也随之消失。"
+  "zh": "政治暴力[concept_journal_entry]及其袭击和事件均被禁用。极端组织及其自身的袭击保留。若在游戏中途关闭，该条目结束，其修正也随之移除。"
  },
  "setting_te_political_violence_enabled": {
   "en": "Political Violence Enabled",
-  "zh": "政治暴力已启用"
+  "zh": "启用政治暴力"
  },
  "setting_te_political_violence_enabled_desc": {
   "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "zh": "一旦某国有极端组织转入地下或拿起武器，一项[concept_journal_entry]会追踪小团体发动袭击的可能性和民众的恐惧程度，由政府选择如何应对。"
+  "zh": "一旦某国的极端团体转入地下或拿起武器，一个[concept_journal_entry]便会追踪小团体发动袭击的可能性以及民众的恐惧程度，由政府选择如何应对。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

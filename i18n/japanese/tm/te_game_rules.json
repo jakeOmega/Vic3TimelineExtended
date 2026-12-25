@@ -87,6 +87,14 @@
   "en": "Luminaries",
   "ja": "巨匠"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "ja": "外国資産の国有化"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "ja": "国際機構"
+ },
  "rule_te_political_violence_rule": {
   "en": "Political Violence",
   "ja": "政治的暴力"
@@ -559,21 +567,53 @@
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ja": "名のある科学者や芸術家が優れた学校のある国で名声を築き、映画が上映される場所にはスターが現れ、偉業は先駆者を生みます。彼らは暮らしている国を助け、他国のほうが合っていれば国外へ移ります。"
  },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "ja": "基本の国有化"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "ja": "外国資産は、基本ゲームと同じく施設一つずつ国有化します。独立したばかりの国には、引き続き国有化問題が起こります。"
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "ja": "拡張された国有化"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "ja": "経済の大部分を外国人が所有する国に[concept_journal_entry]が現れます。一つの所有者の政府に通告して回答を聞き、資産を全額、一部の代金、または無償で接収できます。全額を受け取れなかった所有者は、請求、ボイコット、戦争の威嚇に出ることがあります。未検証です。"
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "ja": "国際機構を無効化"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "ja": "国際機構は設立されません。ゲーム途中で無効にした場合、既存の機構は1か月以内に解散します。"
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "ja": "国際機構を有効化"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "ja": "各国は、防衛、貿易、協議のための常設の機構を設立して加盟できます。どの勢力ブロックに属していても、複数の機構に同時に加盟できます。新規加盟、結びつきの強さ、対抗する相手は加盟国の投票で決まります。新しい機能で、まだあまりプレイされていません。"
+ },
  "setting_te_political_violence_disabled": {
   "en": "Political Violence Disabled",
-  "ja": "政治的暴力：無効"
+  "ja": "政治的暴力を無効化"
  },
  "setting_te_political_violence_disabled_desc": {
   "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "ja": "政治的暴力の[concept_journal_entry]、その襲撃、そのイベントは無効になります。過激派組織とその独自の襲撃は残ります。ゲームの途中で無効にすると、ジャーナル記事は終了し、その補正も一緒になくなります。"
+  "ja": "政治的暴力の[concept_journal_entry]、その襲撃とイベントが無効になります。過激派組織とその独自の襲撃は残ります。ゲーム途中で無効にした場合、記事は閉じられ、その補正もなくなります。"
  },
  "setting_te_political_violence_enabled": {
   "en": "Political Violence Enabled",
-  "ja": "政治的暴力：有効"
+  "ja": "政治的暴力を有効化"
  },
  "setting_te_political_violence_enabled_desc": {
   "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "ja": "国内の過激派集団が潜伏するか武装すると、[concept_journal_entry]が小集団による襲撃の起こりやすさと人々の恐怖の度合いを追跡し、政府はそれへの対応を選びます。"
+  "ja": "国内の過激派集団が地下に潜るか武器を取ると、[concept_journal_entry]が小集団による襲撃の起こりやすさと人々の恐怖を追跡し、政府はその対応を選びます。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

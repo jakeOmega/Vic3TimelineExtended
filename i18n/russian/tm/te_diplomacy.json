@@ -491,6 +491,50 @@
   "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
   "ru": "Нанести тактический [concept_nuclear_strike|l] по военной цели."
  },
+ "te_cfl_armistice_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] приняла наше предложение о перемирии."
+ },
+ "te_cfl_armistice_action_proposal_accepted_name": {
+  "en": "Armistice Accepted",
+  "ru": "Перемирие принято"
+ },
+ "te_cfl_armistice_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our offer of an armistice. The war goes on.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] отвергла наше предложение о перемирии. Война продолжается."
+ },
+ "te_cfl_armistice_action_proposal_declined_name": {
+  "en": "Armistice Refused",
+  "ru": "Перемирие отвергнуто"
+ },
+ "te_cfl_armistice_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice, with a cease-fire line where the armies stand.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] предлагает стране [TARGET_COUNTRY.GetName] перемирие с линией прекращения огня там, где стоят армии."
+ },
+ "te_cfl_armistice_action_proposal_notification_effects_desc": {
+  "en": "If we accept, the war ends and each side takes the states it occupies.",
+  "ru": "Если мы согласимся, война закончится и каждая сторона получит занятые ею области."
+ },
+ "te_cfl_armistice_action_proposal_notification_name": {
+  "en": "Armistice Offered",
+  "ru": "Предложено перемирие"
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "ru": "Страна [TARGET_COUNTRY.GetName] приняла перемирие, предложенное страной [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_name": {
+  "en": "Armistice Signed",
+  "ru": "Перемирие подписано"
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "ru": "Страна [TARGET_COUNTRY.GetName] отвергла перемирие, предложенное страной [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_name": {
+  "en": "Armistice Refused",
+  "ru": "Перемирие отвергнуто"
+ },
  "te_diplomacy_tab_un": {
   "en": "UN",
   "ru": "ООН"

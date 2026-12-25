@@ -87,6 +87,14 @@
   "en": "Luminaries",
   "es": "Eminencias"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "es": "Nacionalización de propiedad extranjera"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "es": "Organizaciones internacionales"
+ },
  "rule_te_political_violence_rule": {
   "en": "Political Violence",
   "es": "Violencia política"
@@ -559,6 +567,38 @@
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "es": "Científicos y artistas con nombre propio se labran un renombre en países con buenas escuelas, las estrellas aparecen dondequiera que se proyecten películas y las grandes hazañas crean pioneros. Ayudan al país en el que viven y se marchan al extranjero si otro les conviene más."
  },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "es": "Nacionalización básica"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "es": "La propiedad extranjera se nacionaliza como en el juego base, edificio por edificio. Un país recién independizado sigue enfrentándose a la cuestión de la nacionalización."
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "es": "Nacionalización ampliada"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "es": "Un país en el que los extranjeros poseen buena parte de la economía recibe una [concept_journal_entry|l]. Puede notificar al gobierno de un propietario, escuchar su respuesta y quedarse con los bienes por su precio íntegro, por una parte o a cambio de nada. Un propietario al que no se pague íntegramente puede presentar una reclamación, organizar un boicot o amenazar con la guerra. Sin probar."
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "es": "Organizaciones desactivadas"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "es": "No se fundan organizaciones. Si se desactivan a mitad de partida, las que existen terminan en un mes."
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "es": "Organizaciones activadas"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "es": "Los países pueden fundar organizaciones permanentes de defensa, comercio o consulta y unirse a ellas, a varias a la vez y sea cual sea su bloque. Los miembros votan quién ingresa, cuán estrecho es su vínculo y contra quién actúan. Es algo nuevo y se ha jugado poco."
+ },
  "setting_te_political_violence_disabled": {
   "en": "Political Violence Disabled",
   "es": "Violencia política desactivada"
@@ -573,7 +613,7 @@
  },
  "setting_te_political_violence_enabled_desc": {
   "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "es": "Cuando un grupo extremista de un país pasa a la clandestinidad o toma las armas, una [concept_journal_entry|l] sigue la probabilidad de que haya atentados de grupos pequeños y el miedo de la gente, y el gobierno elige cómo responder."
+  "es": "Cuando un grupo extremista de un país pasa a la clandestinidad o toma las armas, una [concept_journal_entry|l] registra lo probables que son los atentados de grupos pequeños y lo asustada que está la gente, y el gobierno elige cómo responder."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

@@ -4287,6 +4287,18 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "zh": "静态估算是按今日经济水平作出的收入估算，不是预测。预算各项目今日的收入，按现行法律和草案在当月设定的税率，与经济快照时生效税率之比进行缩放。该估算假定人群、工资、价格和购买量保持不变。\\n\\n收入按法律征收的位置计算。税负的一部分可能通过价格和工资转嫁。\\n\\n该估算有以下局限：\\n• 它不包括被征税的商品和农业减免。\\n• 它将其他征收修正视为不变。\\n• 它会将同一预算项目中与税法典一并征收的、税法典之外的任何税，一起按比例缩放。\\n\\n农村评估税和人头税共用人头项。两者同时征收时，人头项显示两者之间任何分摊所允许的范围。出于同样的原因，引入或取消农村评估税或人头税，会使另一种税的部分纳税人发生转移。新税率生效后，收入可能滞后数天。"
  },
+ "concept_te_backing_army_desc": {
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "zh": "军中支持衡量有多少指挥官愿意为领导人出动部队。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!移动2点。该目标值以我军指挥官的平均忠诚度#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!为起点，再加上：\\n• 领导人本身是指挥官：+10\\n• 过去3年内举行过公审大会：+10\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在军中立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5\\n\\n高于50的部分，每20点使我们抵御政变的能力增加1；低于50的部分，每20点使其减少1。"
+ },
+ "concept_te_backing_party_desc": {
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "zh": "党内支持衡量在争夺最高职位的斗争中，有多少党内干部会站在领导人一边。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!移动2点。该目标值以45为起点，再加上：\\n• [concept_legitimacy]：以50为基准，增减至多10\\n• 领导人的受欢迎程度：增减至多10\\n• 在任年数：每年1，至多15\\n• 集体领导：+10\\n• 受操控的党代表大会：+10\\n• 开放的党代表大会：-5\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在党内立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
+ },
+ "concept_te_backing_police_desc": {
+  "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "zh": "警方支持衡量安全部门在多大程度上只为领导人效力。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!移动2点。该目标值以35为起点，再加上：\\n• $institution_home_affairs$每级：+5\\n• $law_secret_police$：+15\\n• 个人统治：+10\\n• 集体领导：-10\\n• 安全部门得到加强：+15\\n• 过去3年内举行过公审大会：+10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在警方立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
+ },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
   "zh": "在Timeline Extended中，[concept_construction]是一种可交易的商品，而不是固定的全国点数池。每个$building_construction_sector$购入木材、铁、钢材之类的原料，并在[concept_market]上出售建造力。\\n\\n建造市场的运作如下：\\n• 每周政府购买一部分建造力，由[concept_treasury]支付。\\n• 每周私人投资者从[concept_investment_pool]购买一部分。\\n• 建筑工地将购入的部分转化为建造点数。游戏会自动将其分配到有建造在进行的地方。\\n• 工厂和基础设施也会消耗少量建造力作为维护。\\n• 当买家需求超过供给时，价格上升。\\n\\n帮助页面#b $TE_CM_HOW_IT_WORKS$#!有详细说明。建造面板$TE_CM_SECTION_HEADER$标题右侧的“?”可以打开它。\\n\\n在游戏设置中，“自由市场建造”游戏规则可以免除重新装备成本或全部维护费用。它也可以对基础游戏的建造完全关闭这一切。在这种情况下，建筑工地成为我们的建造部门，像任何政府建筑一样建造和扩建。"
@@ -4350,6 +4362,10 @@
  "concept_te_fai_control_gap_desc": {
   "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
   "zh": "控制缺口是一国人工智能的[concept_te_fai_capability]减去其[concept_te_fai_control]。\\n\\n• 低于10，受控：没有危险\\n• 自10起，紧绷：系统可能引发事故，公众警觉下降得更慢\\n• 自30起，失控边缘：公众警觉上升，除非该国实行$te_fai_safety_button$、$te_fai_pause_button$或加入了$te_fai_safety_accord$\\n• 自45起，危急：国家可能失去对高能力系统的控制"
+ },
+ "concept_te_hold_on_power_desc": {
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "zh": "权力稳固度衡量$law_single_party_state$的领导人地位有多稳。它由领导人的党内支持（40%）、军中支持（30%）和警方支持（30%）构成。\\n\\n每项支持每月至多向其各项成因合计的水平移动2点。\\n\\n权力稳固度有以下效果：\\n• 高于50的部分，每5点使[concept_legitimacy]增加1；低于50的部分，每5点使其减少1。\\n• 当权力稳固度低于45时，[concept_te_party_rival]可能密谋反对领导人。\\n• 在由选举决定统治者的国家，权力稳固度低于40的领导人可能把职位输给某个更强[concept_interest_group]的领袖。该集团的[concept_clout]每领先1%，领导人所需的稳固度就增加1，至多为75。"
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5007,9 +5023,41 @@
   "en": "An Unlocated holding is an organization's [Concept('concept_te_pa_cells','network')] or [Concept('concept_te_pa_armed_wing','armed wing')] whose strength the state knows but whose members it cannot find. An exposure Locates it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! months.\\n\\nWhile the organization is Underground or Armed:\\n• The acts done through an Unlocated holding go unattributed. If no other organization could have done it the same way, intelligence officers name a suspect.\\n• Prosecute needs a Located holding or a militia marching openly.\\n• Sweep needs the same, or Emergency Measures.",
   "zh": "失去踪迹的持有物，指国家知道其强度、却找不到其成员的组织[Concept('concept_te_pa_cells','秘密网络')]或[Concept('concept_te_pa_armed_wing','武装派别')]。一次曝光会使其被定位#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!个月。\\n\\n组织处于地下或武装阶段时：\\n• 通过失去踪迹的持有物所做的行动无法追溯来源。若没有其他组织能以同样方式行事，情报官员会指认一名嫌疑人。\\n• 起诉需要一项已定位的持有物，或公开游行的民兵。\\n• 清剿需要同样的条件，或紧急措施。"
  },
+ "concept_te_party_rival_desc": {
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "zh": "对手是能够取代领导人执掌党的人物。对手或领导着一个执政的[concept_interest_group]，或统率着部队并属于某个这样的集团。\\n\\n对手立足于哪根支柱，领导人在该支柱中的支持就下降：指挥官对应军队，其他人对应党或警方。降幅为10，对手所在集团的[concept_clout]每有1%再增加0.5，至多35。\\n\\n当[concept_te_hold_on_power]低于45时，每月都可能出现阴谋。每低1点，几率为0.5%，至多10%：\\n• 若对手所在集团的[concept_approval]为5或以上，几率减半；为-5或以下则翻倍。\\n• 集体领导时几率减半。\\n• 对手担任高级职务期间，阴谋几率和领导人损失的支持都减半。\\n\\n统率足够兵力的对手可能发动政变，而非策划阴谋。"
+ },
+ "concept_te_pent_up_prices_desc": {
+  "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
+  "zh": "积压的涨价是被[concept_te_price_controls]压住的物价涨幅，以全部物价的百分比表示。一年中压住6点通货膨胀，就会积累6%。\\n\\n积压的涨价日后会释放出来。管制一旦停止，12%的积压的涨价起初会使物价每年多涨12点，一年后约多涨4点。管制持续期间，只有一部分会释放：规避率为40%时，释放量为上述的40%。\\n\\n当释放量超过管制压住的量时，每年每多出1点，就增加1%[concept_tax_waste]，使资本家和店主的投资效率降低3%，并使下等阶层期望过上更好的生活。至多计10点。"
+ },
+ "concept_te_price_controls_desc": {
+  "en": "Price Controls are legal limits on what goods may be sold for. They hold back price rises when a country's inflation is above 2%, which can keep the country in a lower $banking_dash_mon_band_label$:\\n• $te_prc_ceilings_modifier$: up to 5 points\\n• $te_prc_rationing_modifier$: up to 10 points\\n\\nSome goods are sold above the legal price all the same. This is Evasion, the share of price rises that controls fail to hold back:\\n• 40% under $te_prc_ceilings_modifier$, 25% under $te_prc_rationing_modifier$\\n• 15% more, unless the country is at war with a great power\\n• 3% less for each level of $institution_police$\\nEvasion is never below 20% or above 80%. Selling above the legal price also gives organized crime more to do.\\n\\nControls do not lower inflation itself, the interest on debt, or what goods cost on the market. They do nothing against hyperinflation, and the $te_mon_real_wage_dividend$ is not paid while they last. What they hold back becomes [concept_te_pent_up_prices].",
+  "zh": "价格管制是对商品售价的法定限制。当一国通货膨胀高于2%时，管制能压住物价上涨，从而使该国留在较低的$banking_dash_mon_band_label$：\\n• $te_prc_ceilings_modifier$：至多5点\\n• $te_prc_rationing_modifier$：至多10点\\n\\n仍会有部分商品以高于法定价格的价钱出售。这就是规避率，即管制未能压住的涨价所占比例：\\n• $te_prc_ceilings_modifier$下为40%，$te_prc_rationing_modifier$下为25%\\n• 除非国家正与列强交战，否则再增加15%\\n• $institution_police$每级减少3%\\n规避率不低于20%，也不高于80%。高于法定价格出售还会让有组织犯罪更有用武之地。\\n\\n管制本身不会降低通货膨胀、债务利息或商品的市场成本。它对恶性通货膨胀无能为力，管制期间也不发放$te_mon_real_wage_dividend$。被压住的部分则成为[concept_te_pent_up_prices]。"
+ },
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "zh": "当一国的地区差异低于50，即各地区相似到一套行政体系足以涵盖时，该国获得的加成。\\n\\n数值为0时，在完全采纳它的法律下：\\n- 行政力：#v +10%#!\\n- 运动激进程度：#v −10%#!\\n\\n国家权力法律会取走其中一部分，在单一制国家下取走全部，在联邦制下取走一半，因此地区相似会奖励中央集权的国家。"
+ },
+ "concept_te_reb_campaign_desc": {
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "zh": "长期作战是一个政府镇压[concept_te_rebellion]时在国内付出的代价，从0到18。每1点使[concept_legitimacy]降低1，并使和平运动多吸引4%的人。\\n\\n当我们动用机动纵队或设防村庄时，它从3开始，每持续一年增加2，至多12。若我们镇压的叛乱位于海外，它再高出50%。一旦停止，它每月消退0.6。"
+ },
+ "concept_te_reb_ground_desc": {
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "zh": "控制地盘表示[concept_te_rebellion]控制了多少乡村，从0到100。它每月至多上升2.5、下降1.5。\\n\\n运动的[Concept('concept_activism','活跃度')]、武器、险要地形和外国援助会使其上升。政府的应对措施会使其下降，第三年之后时间的流逝也会。\\n\\n叛乱地区的建设和产出减少，迁入的人也减少。达到40时，叛乱可能蔓延到邻近地区。叛军控制的地盘越大，运动的[Concept('concept_activism','活跃度')]越高，至多提高15%。\\n\\n持续一年及以上的叛乱，其控制地盘连续三个月不超过10时，即被军队击败。"
+ },
+ "concept_te_reb_reach_desc": {
+  "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
+  "zh": "军队触及范围表示我军能守住[concept_te_rebellion]多少乡村，从30%到100%。机动纵队和设防村庄的效果与之成正比。\\n\\n它比较我军规模与所有叛乱地区的人口数量。别处的战争会使其削减50%。"
+ },
+ "concept_te_rebellion": {
+  "en": "Rebellion",
+  "zh": "叛乱"
+ },
+ "concept_te_rebellion_desc": {
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "zh": "当一个[concept_political_movement]愤怒到足以开战、但尚未强大到足以发动[concept_civil_war]时，就会发动叛乱。其成员在自己居住的地区的乡村拿起武器。叛乱绝不会在首都爆发。\\n\\n运动的[Concept('concept_activism','活跃度')]达到65%即可叛乱。若它有自己的组织，50%即可，但前提是该组织已达到武装[concept_te_pa_org_stage]。\\n\\n叛乱以[concept_te_reb_ground]衡量。它会一直持续，直到被军队击败、其成员平息下来，或演变为[concept_civil_war]。"
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
@@ -14303,6 +14351,42 @@
   "en": "• The named colony passes to the receiver at once and for good, with its specialization and its discoveries.\\n• It stays the receiver's when the treaty ends.",
   "zh": "• 指定的殖民地立即永久转归接收方，其专业化和发现一并转移。\\n• 条约结束后仍归接收方所有。"
  },
+ "te_cfl_armistice_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与我国签署了停战协定。战斗今日结束。"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与[TARGET_COUNTRY.GetName]签署了停战协定。一条停火线如今将两国分隔开来。"
+ },
+ "te_cfl_armistice_action_desc": {
+  "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
+  "zh": "提议让双方军队就地停下，结束一场长期战争。我国与对方各自保有所占领的对方地区，从此以一条停火线相隔。"
+ },
+ "te_cfl_armistice_action_effect_desc_first": {
+  "en": "We offer [TARGET_COUNTRY.GetName] an armistice",
+  "zh": "我们向[TARGET_COUNTRY.GetName]提议停战"
+ },
+ "te_cfl_armistice_action_effect_desc_global": {
+  "en": "Ends a long war with a cease-fire line",
+  "zh": "以一条停火线结束长期战争"
+ },
+ "te_cfl_armistice_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice",
+  "zh": "[COUNTRY.GetName]向[TARGET_COUNTRY.GetName]提议停战"
+ },
+ "te_cfl_fortified_modifier_desc": {
+  "en": "Our army is dug in along the cease-fire line.",
+  "zh": "我军沿停火线构筑了工事。"
+ },
+ "te_cfl_held_land_modifier_desc": {
+  "en": "Our army was here when the fighting stopped. No treaty has given us this land.",
+  "zh": "战斗停止时我军就驻扎在此。尚无任何条约把这片土地交给我们。"
+ },
+ "te_cfl_tension_bar_desc": {
+  "en": "How close the line is to open fighting",
+  "zh": "停火线距公开交战有多近"
+ },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
   "zh": "该图表所属的系统已不再运行。"
@@ -14978,6 +15062,26 @@
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "zh": "在我们占领的土地上，补给车队屡遭袭击，士兵不得安宁。"
+ },
+ "te_io_about": {
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
+  "zh": "志同道合的国家无论身处哪个集团，都可以在一个常设组织中结盟共事。创建一个，或等待他国创建。"
+ },
+ "te_io_forsaken": {
+  "en": "Refused a Defense Call",
+  "zh": "拒绝防务召集"
+ },
+ "te_io_none": {
+  "en": "There are none yet.",
+  "zh": "目前还没有任何组织。"
+ },
+ "te_io_soon": {
+  "en": "The first organizations can be founded from next month.",
+  "zh": "首批组织自下个月起可以创建。"
+ },
+ "te_io_title": {
+  "en": "International Organizations",
+  "zh": "国际组织"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15703,6 +15807,30 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "zh": "居住在此的电影明星、歌手和运动员享誉海外。"
  },
+ "te_nz_boycott": {
+  "en": "Foreign Boycott",
+  "zh": "外国抵制"
+ },
+ "te_nz_boycott_desc": {
+  "en": "Merchants in the country that claims our nationalized property refuse to deal with us.",
+  "zh": "就我国国有化财产提出索赔的国家，其商人拒绝与我们做生意。"
+ },
+ "te_nz_boycott_kept_desc": {
+  "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
+  "zh": "我国外交官正在请求其他政府，不要向夺走我国投资者财产的国家采购。"
+ },
+ "te_nz_investor_distrust_desc": {
+  "en": "Lenders abroad remember that our government took foreign property.",
+  "zh": "国外的放贷人还记得我国政府夺取过外国财产。"
+ },
+ "te_nz_law_broken_desc": {
+  "en": "Our government took foreign property in a way that our own laws forbid.",
+  "zh": "我国政府以本国法律所禁止的方式夺取了外国财产。"
+ },
+ "te_nz_pressure_bar_desc": {
+  "en": "How strongly we want it back",
+  "zh": "我们有多想把它收回来"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "zh": "在国家学院受训的军官形成了自信而紧密的团体，在政治上有发言权。随你的常备营队中在$pm_officer_academies$下受训者的比例而变化。"
@@ -15722,6 +15850,114 @@
  "te_officers_class_desc": {
   "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
   "zh": "军队中的军官及其家属。他们自成一个[concept_social_class]，使公民权法律可以按其服役情况来评判他们。"
+ },
+ "te_ops_army_bar_desc": {
+  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "zh": "$te_ops_army_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!"
+ },
+ "te_ops_army_called_desc": {
+  "en": "The generals saved our leader from a plot, and they expect to be consulted.",
+  "zh": "将领们把我们的领导人从一场阴谋中救了出来，他们指望凡事都能被征询意见。"
+ },
+ "te_ops_army_guard_desc": {
+  "en": "The commanders stand behind our leader, and a plotter would find few of them willing.",
+  "zh": "指挥官们支持我们的领导人，密谋者很难从中找到同党。"
+ },
+ "te_ops_army_risk_desc": {
+  "en": "Too few of our commanders would come out to defend our leader.",
+  "zh": "肯出面保卫我们领导人的指挥官太少了。"
+ },
+ "te_ops_defied_congress_desc": {
+  "en": "The congress voted for another leader, and the vote was declared void.",
+  "zh": "党代表大会选出了另一位领导人，而该表决被宣布无效。"
+ },
+ "te_ops_firm_hand_desc": {
+  "en": "Our leader has firm backing in the party, the army and the police.",
+  "zh": "我们的领导人在党、军队和警方中都拥有坚实的支持。"
+ },
+ "te_ops_generals_paid_desc": {
+  "en": "We are paying our commanders in money, houses and decorations to stay loyal to the leader.",
+  "zh": "我们正用金钱、房产和勋章酬赏指挥官，好让他们忠于领导人。"
+ },
+ "te_ops_group_honored_desc": {
+  "en": "The leader has given one of this group's own a high office.",
+  "zh": "领导人把一个高级职务交给了该集团的自己人。"
+ },
+ "te_ops_group_purged_desc": {
+  "en": "The leader had the most prominent member of this group removed.",
+  "zh": "领导人撤掉了该集团最显赫的成员。"
+ },
+ "te_ops_high_office_desc": {
+  "en": "We have given the leader's rival a great office, with a staff and orders of its own to give.",
+  "zh": "我们给了领导人的对手一个显要职位，让其有自己的班子和发号施令的权力。"
+ },
+ "te_ops_interregnum": {
+  "en": "An Unsettled Succession",
+  "zh": "悬而未决的继承"
+ },
+ "te_ops_interregnum_desc": {
+  "en": "The leadership changed hands by a road that the party had never agreed on.",
+  "zh": "领导权的更迭走了一条党内从未认可过的路子。"
+ },
+ "te_ops_open_congress_desc": {
+  "en": "Delegates at the last party congress were allowed to speak against the leadership.",
+  "zh": "上一届党代表大会允许代表发言反对领导层。"
+ },
+ "te_ops_packed_congress_desc": {
+  "en": "Every delegate at the last party congress was picked by the leader's own office.",
+  "zh": "上一届党代表大会的每一位代表都是由领导人办公室亲自挑选的。"
+ },
+ "te_ops_party_bar_desc": {
+  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "zh": "$te_ops_party_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!"
+ },
+ "te_ops_personal_rule_desc": {
+  "en": "The leader decides alone, and the party's committees sign what they are sent.",
+  "zh": "领导人独自决断，党的各委员会对送来的文件一律照签。"
+ },
+ "te_ops_police_bar_desc": {
+  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "zh": "$te_ops_police_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!"
+ },
+ "te_ops_purged": {
+  "en": "The Apparatus Purged",
+  "zh": "党政机关遭清洗"
+ },
+ "te_ops_purged_desc": {
+  "en": "We have dismissed or arrested officers and officials by the list, and their replacements are still learning the work.",
+  "zh": "我们按名单撤换或逮捕了一批军官和官员，接替者还在熟悉业务。"
+ },
+ "te_ops_rewarded": {
+  "en": "Rewarded by the Leader",
+  "zh": "领导人的犒赏"
+ },
+ "te_ops_rewarded_desc": {
+  "en": "This commander is paid in money, houses and decorations to stay loyal.",
+  "zh": "这位指挥官领受着金钱、房产和勋章，以保持忠诚。"
+ },
+ "te_ops_security_built_desc": {
+  "en": "We have given the police more agents, more files and fewer people to answer to.",
+  "zh": "我们给了警方更多特工、更多档案，需要向其负责的人却更少了。"
+ },
+ "te_ops_shared_leadership_desc": {
+  "en": "The senior leadership of the party decides together, and the leader only chairs the meeting.",
+  "zh": "党的高层领导集体决策，领导人只负责主持会议。"
+ },
+ "te_ops_show_trial_desc": {
+  "en": "We tried and shot a leading member of the government for plotting.",
+  "zh": "我们以密谋罪审判并枪决了一名政府要员。"
+ },
+ "te_ops_war_lost_desc": {
+  "en": "We lost a war, and the party and the army want to know whose fault it was.",
+  "zh": "我们输掉了一场战争，党和军队都想知道这是谁的过错。"
+ },
+ "te_ops_war_won_desc": {
+  "en": "We won a war, and our leader's picture hangs beside the news of it.",
+  "zh": "我们打赢了一场战争，领导人的肖像就挂在捷报旁边。"
+ },
+ "te_ops_weak_hand_desc": {
+  "en": "Too few people in the party, the army and the police stand behind our leader.",
+  "zh": "党、军队和警方中支持我们领导人的人太少了。"
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -15911,6 +16147,34 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "zh": "每个单位里的党委员向部队灌输对政府的忠诚，并通过他们灌输给其家人。随你的常备营队中在$pm_political_commissars$下受训者的比例而变化。"
  },
+ "te_prc_ceilings_modifier_desc": {
+  "en": "The government has set the highest price that common goods may be sold for.",
+  "zh": "政府为日常商品规定了最高售价。"
+ },
+ "te_prc_empty_shelves_modifier_desc": {
+  "en": "Producers are waiting for controls to end, and we have refused to end them.",
+  "zh": "生产者在等待管制结束，而我们拒绝结束管制。"
+ },
+ "te_prc_left_alone_modifier_desc": {
+  "en": "Our inspectors have stopped asking what is sold at the back door.",
+  "zh": "我们的稽查员不再过问后门卖的是什么。"
+ },
+ "te_prc_raids_modifier_desc": {
+  "en": "Inspectors are searching storerooms and prosecuting traders who sell above the legal price.",
+  "zh": "稽查员正在搜查库房，并起诉高于法定价格出售商品的商贩。"
+ },
+ "te_prc_rationing_modifier_desc": {
+  "en": "Scarce goods are sold at a set price, and each household may buy only its share.",
+  "zh": "紧缺商品按规定价格出售，每户只能购买自己的份额。"
+ },
+ "te_prc_release_modifier_desc": {
+  "en": "Prices that our controls held down are catching up, and taxes are worth less by the time they are collected.",
+  "zh": "被管制压低的物价正在补涨，税款等到收上来时已经贬值。"
+ },
+ "te_prc_requisition_modifier_desc": {
+  "en": "We have seized goods that producers were keeping off the market.",
+  "zh": "我们没收了生产者囤积不售的商品。"
+ },
  "te_px_arms_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
   "zh": "[INITIATOR_COUNTRY.GetName]已停止向我们输送武器。"
@@ -16094,6 +16358,54 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "zh": "研究公地已将该国列入$te_rc_technology_embargo$。禁运持续期间，其[concept_technology_spread]被削减，集团占全球[concept_innovation]的份额越大，削减越多。"
+ },
+ "te_reb_calmed_modifier_desc": {
+  "en": "The government is putting right what the movement's people complain of.",
+  "zh": "政府正在纠正运动成员所抱怨的问题。"
+ },
+ "te_reb_campaign_modifier_desc": {
+  "en": "People are tired of sending soldiers against a rebellion in their own country.",
+  "zh": "人们厌倦了派兵镇压本国境内的叛乱。"
+ },
+ "te_reb_cost_modifier_desc": {
+  "en": "The army, the guards and the relief that answer a rebellion have to be paid for.",
+  "zh": "应对叛乱所需的军队、守卫和救济都得花钱。"
+ },
+ "te_reb_courts_modifier_desc": {
+  "en": "Men who fought in the rebellion are being tried one by one.",
+  "zh": "参加过叛乱的人正在逐一受审。"
+ },
+ "te_reb_escorts_modifier_desc": {
+  "en": "Supplies travel only under heavy guard, which slows them and uses up more of them.",
+  "zh": "补给只有在重兵护送下才能运送，既拖慢了速度，又耗费了更多物资。"
+ },
+ "te_reb_officers_tried_modifier_desc": {
+  "en": "Officers are answering in court for what their men did to a village.",
+  "zh": "军官们正在法庭上为部下对一个村庄的所作所为作出交代。"
+ },
+ "te_reb_pardons_modifier_desc": {
+  "en": "The government has pardoned people who fired on its soldiers.",
+  "zh": "政府赦免了向本国士兵开过枪的人。"
+ },
+ "te_reb_relief_modifier_desc": {
+  "en": "Officials are settling complaints in the countryside, and the government has to back them against everyone who profits from the old ways.",
+  "zh": "官员正在乡村解决民怨，政府必须为他们撑腰，对抗所有从旧秩序中获利的人。"
+ },
+ "te_reb_rising_modifier_desc": {
+  "en": "Armed rebels move about here at night, and builders and settlers stay away.",
+  "zh": "武装叛军夜间在此出没，建筑工人和移居者都避而远之。"
+ },
+ "te_reb_stirred_modifier_desc": {
+  "en": "The movement's rebels hold ground, and the way the government fights them is making new ones.",
+  "zh": "该运动的叛军控制着地盘，而政府的作战方式正在催生新的叛军。"
+ },
+ "te_reb_veterans_modifier_desc": {
+  "en": "Many of these soldiers fought in the countryside before the war began, and they know the land.",
+  "zh": "这些士兵中许多人在战前就在乡村打过仗，熟悉这片土地。"
+ },
+ "te_reb_villages_modifier_desc": {
+  "en": "People here live behind fences and walk long distances to their fields.",
+  "zh": "这里的人们住在围栏之内，要走很远的路才能到自己的田地。"
  },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",

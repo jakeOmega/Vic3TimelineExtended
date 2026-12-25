@@ -211,6 +211,22 @@
   "en": "A Rival May Lead the Race",
   "ko": "경쟁국이 앞설 수 있음"
  },
+ "alert_te_io_vote_open_action": {
+  "en": "$te_io_title$ window",
+  "ko": "$te_io_title$ 창"
+ },
+ "alert_te_io_vote_open_desc": {
+  "en": "The members of one of our organizations are voting, and we have yet to.",
+  "ko": "우리가 속한 기구의 회원국들이 표결 중이며, 우리는 아직 투표하지 않았습니다."
+ },
+ "alert_te_io_vote_open_hint": {
+  "en": "A motion is settled without us after three months.",
+  "ko": "안건은 3개월이 지나면 우리 없이 처리됩니다."
+ },
+ "alert_te_io_vote_open_name": {
+  "en": "Vote Open",
+  "ko": "표결 진행 중"
+ },
  "alert_te_lum_leaving_action": {
   "en": "$te_window_tab_nation$ tab of the $te_systems_window_title$ window",
   "ko": "$te_systems_window_title$ 창의 $te_window_tab_nation$ 탭"
@@ -2799,6 +2815,62 @@
   "en": "The Antarctic Treaty Lapses",
   "ko": "남극 조약 실효"
  },
+ "notification_te_cfl_broken_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended the truce and demands land from us.",
+  "ko": "[SCOPE.sCountry('te_cfl_x').GetName](이)가 휴전을 끝내고 우리에게 땅을 요구합니다."
+ },
+ "notification_te_cfl_broken_notice_name": {
+  "en": "The Cease-Fire Is Broken",
+  "ko": "휴전이 깨지다"
+ },
+ "notification_te_cfl_faded_notice_desc": {
+  "en": "The cease-fire line is gone. It has been quiet for long enough, or the land it was drawn over has changed hands. It also goes when one side signs an armistice with somebody else, or when a new government takes over one side of it.",
+  "ko": "휴전선이 사라졌습니다. 충분히 오래 잠잠했거나, 선이 그어진 땅의 주인이 바뀌었습니다. 한쪽이 다른 누군가와 정전 협정을 맺거나, 새 정부가 한쪽을 차지해도 사라집니다."
+ },
+ "notification_te_cfl_faded_notice_name": {
+  "en": "An Ordinary Border",
+  "ko": "보통의 국경"
+ },
+ "notification_te_cfl_government_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_patron').GetName] has set up a government in the land it took from us, under the name of [SCOPE.sCountry('te_cfl_new').GetName]. The cease-fire line now runs between that government and ours. It claims our capital, and we claim its land.",
+  "ko": "[SCOPE.sCountry('te_cfl_patron').GetName](이)가 우리에게서 차지한 땅에 [SCOPE.sCountry('te_cfl_new').GetName](이)라는 이름의 정부를 세웠습니다. 이제 휴전선은 그 정부와 우리 사이를 지납니다. 그 정부는 우리 수도를 요구하고, 우리는 그 땅을 요구합니다."
+ },
+ "notification_te_cfl_government_notice_name": {
+  "en": "A Rival Government",
+  "ko": "경쟁 정부"
+ },
+ "notification_te_cfl_recognized_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has accepted our offer. The cease-fire line is the border between us, and neither side claims anything across it.",
+  "ko": "[SCOPE.sCountry('te_cfl_us').GetName](이)가 우리의 제안을 수락했습니다. 휴전선은 양국의 국경이 되며, 어느 쪽도 선 너머를 요구하지 않습니다."
+ },
+ "notification_te_cfl_recognized_notice_name": {
+  "en": "The Line Is Recognized",
+  "ko": "휴전선이 승인되다"
+ },
+ "notification_te_cfl_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has refused our offer. The cease-fire line stays as it is, and neither side of it can make another offer for a year.",
+  "ko": "[SCOPE.sCountry('te_cfl_us').GetName](이)가 우리의 제안을 거절했습니다. 휴전선은 그대로이며, 선의 어느 쪽도 1년 동안 다른 제안을 할 수 없습니다."
+ },
+ "notification_te_cfl_refused_notice_name": {
+  "en": "Our Offer Was Refused",
+  "ko": "우리의 제안이 거절되다"
+ },
+ "notification_te_cfl_reunited_notice_desc": {
+  "en": "The two halves of our country are one again, and the cease-fire line is gone.",
+  "ko": "우리나라의 두 반쪽이 다시 하나가 되었고, 휴전선은 사라졌습니다."
+ },
+ "notification_te_cfl_reunited_notice_name": {
+  "en": "One Country Again",
+  "ko": "다시 하나의 나라"
+ },
+ "notification_te_cfl_ward_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended its truce with [SCOPE.sCountry('te_cfl_y').GetName], which is under our protection, and demands land from it.",
+  "ko": "[SCOPE.sCountry('te_cfl_x').GetName](이)가 우리의 보호 아래 있는 [SCOPE.sCountry('te_cfl_y').GetName](와)과의 휴전을 끝내고 땅을 요구합니다."
+ },
+ "notification_te_cfl_ward_notice_name": {
+  "en": "A Country We Protect Is Threatened",
+  "ko": "보호국이 위협받다"
+ },
  "notification_te_cm_merge_complete_notice_desc": {
   "en": "The merge [SCOPE.sCountry('te_cm_ev_starter').GetName] began is complete: [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_switched')] to [SCOPE.sCulture('te_cm_ev_result').GetName].",
   "ko": "[SCOPE.sCountry('te_cm_ev_starter').GetName](이)가 시작한 문화 통합이 완료되었습니다. 새 문화는 [SCOPE.sCulture('te_cm_ev_result').GetName]입니다([SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_switched')])."
@@ -2959,6 +3031,62 @@
   "en": "Sex Education Ended",
   "ko": "성교육 종료"
  },
+ "notification_te_io_msg_against_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 5년 동안 우리를 제재하기로 의결했습니다."
+ },
+ "notification_te_io_msg_against_name": {
+  "en": "Organization Against Us",
+  "ko": "우리를 향한 기구의 제재"
+ },
+ "notification_te_io_msg_called_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has asked its members to stand with us against [SCOPE.sCountry('te_io_att').GetName].",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [SCOPE.sCountry('te_io_att').GetName]에 맞서 우리와 함께해 달라고 회원국들에 요청했습니다."
+ },
+ "notification_te_io_msg_called_name": {
+  "en": "Members Called On",
+  "ko": "회원국 소집"
+ },
+ "notification_te_io_msg_carried_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted [GetPlayer.GetCustom('te_io_ev_what')].",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')] 가결했습니다."
+ },
+ "notification_te_io_msg_carried_name": {
+  "en": "Motion Carried",
+  "ko": "안건 가결"
+ },
+ "notification_te_io_msg_ended_desc": {
+  "en": "We are the last member of the [GetPlayer.GetCustom('te_io_ev_name')], and it is no more.",
+  "ko": "우리가 [GetPlayer.GetCustom('te_io_ev_name')]의 마지막 회원국이며, 기구는 사라졌습니다."
+ },
+ "notification_te_io_msg_ended_name": {
+  "en": "Organization Dissolved",
+  "ko": "기구 해체"
+ },
+ "notification_te_io_msg_expelled_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for moving against [SCOPE.sCountry('te_io_target').GetName], a fellow member.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 동료 회원국인 [SCOPE.sCountry('te_io_target').GetName]에 맞서 움직인 우리를 제명했습니다."
+ },
+ "notification_te_io_msg_expelled_name": {
+  "en": "Expelled for Aggression",
+  "ko": "침략 행위로 제명"
+ },
+ "notification_te_io_msg_failed_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')].",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')] 부결했습니다."
+ },
+ "notification_te_io_msg_failed_name": {
+  "en": "Motion Defeated",
+  "ko": "안건 부결"
+ },
+ "notification_te_io_msg_founded_desc": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')](을)를 창설했습니다."
+ },
+ "notification_te_io_msg_founded_name": {
+  "en": "Organization Founded",
+  "ko": "기구 창설"
+ },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
   "ko": "우리 법 중 하나가 다른 법이나 우리가 연구한 기술과 더는 양립할 수 없게 되었습니다. [SCOPE.sLaw('te_law_sweep_new_law').GetName](이)가 그 자리를 대신합니다."
@@ -3030,6 +3158,86 @@
  "notification_te_mon_swap_settled_notice_name": {
   "en": "Swap Line Called In",
   "ko": "통화 스와프 상환 요구"
+ },
+ "notification_te_nz_claim_dropped_desc": {
+  "en": "Nobody claims anything from us any longer for the foreign property we nationalized.",
+  "ko": "우리가 국유화한 외국인 재산에 대해 더는 아무도 청구하지 않습니다."
+ },
+ "notification_te_nz_claim_dropped_name": {
+  "en": "Claim Against Us Ended",
+  "ko": "우리에 대한 청구 종료"
+ },
+ "notification_te_nz_claim_enforced_desc": {
+  "en": "We were humiliated over the foreign property we nationalized. We must pay the whole claim over the next five years.",
+  "ko": "우리는 국유화한 외국인 재산 문제로 굴욕을 당했습니다. 앞으로 5년에 걸쳐 청구액 전부를 지급해야 합니다."
+ },
+ "notification_te_nz_claim_enforced_name": {
+  "en": "We Must Pay the Claim",
+  "ko": "청구액 지급 의무"
+ },
+ "notification_te_nz_claim_lapsed_desc": {
+  "en": "We no longer have a claim against [SCOPE.sCountry('te_nz_host').GetName] for the property it took from our investors.",
+  "ko": "[SCOPE.sCountry('te_nz_host').GetName](이)가 우리 투자자에게서 가져간 재산에 대한 청구는 더 이상 유효하지 않습니다."
+ },
+ "notification_te_nz_claim_lapsed_name": {
+  "en": "Our Claim Is Void",
+  "ko": "우리의 청구 무효"
+ },
+ "notification_te_nz_deal_made_desc": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] accepts a share in our investors' profits, and leaves them their property for ten years.",
+  "ko": "[SCOPE.sCountry('te_nz_host').GetName](이)가 우리 투자자의 이익 배분을 받아들이고, 10년 동안 재산을 그들에게 남겨 둡니다."
+ },
+ "notification_te_nz_deal_made_name": {
+  "en": "A Share in the Profits",
+  "ko": "이익 배분"
+ },
+ "notification_te_nz_decree_lapsed_desc": {
+  "en": "Two years have passed, and we were never free to carry out our decree against foreign property. We can give notice again in two years.",
+  "ko": "2년이 지나도록 외국인 재산에 대한 포고령을 집행할 여건이 되지 않았습니다. 2년 뒤에 다시 통보할 수 있습니다."
+ },
+ "notification_te_nz_decree_lapsed_name": {
+  "en": "Our Decree Has Lapsed",
+  "ko": "포고령 효력 상실"
+ },
+ "notification_te_nz_nothing_taken_desc": {
+  "en": "Our officials could not carry out the decree against foreign property. Its owners have no right to invest here any longer, so we can still nationalize their buildings one at a time.",
+  "ko": "우리 관리들이 외국인 재산에 대한 포고령을 집행하지 못했습니다. 그 소유자들은 더 이상 이곳에 투자할 권리가 없으므로, 여전히 건물을 하나씩 국유화할 수 있습니다."
+ },
+ "notification_te_nz_nothing_taken_name": {
+  "en": "Nothing Could Be Taken",
+  "ko": "가져올 수 있는 것이 없음"
+ },
+ "notification_te_nz_offer_refused_desc": {
+  "en": "The claimant refuses to settle for half. Its claim against us stands.",
+  "ko": "청구국이 절반으로 합의하기를 거부합니다. 우리에 대한 청구는 유지됩니다."
+ },
+ "notification_te_nz_offer_refused_name": {
+  "en": "Our Offer Is Refused",
+  "ko": "우리의 제안이 거절됨"
+ },
+ "notification_te_nz_offer_taken_desc": {
+  "en": "The claimant accepts half of its claim for the property we nationalized. We pay it over the next five years.",
+  "ko": "청구국이 우리가 국유화한 재산에 대한 청구액의 절반을 받아들였습니다. 5년에 걸쳐 지급합니다."
+ },
+ "notification_te_nz_offer_taken_name": {
+  "en": "Our Offer Is Accepted",
+  "ko": "우리의 제안이 수락됨"
+ },
+ "notification_te_nz_paid_in_full_desc": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has nationalized property that our investors owned there. It pays the full value over five years.",
+  "ko": "[SCOPE.sCountry('te_nz_host').GetName](이)가 우리 투자자들이 그곳에서 소유하던 재산을 국유화했습니다. 5년에 걸쳐 전액을 지급합니다."
+ },
+ "notification_te_nz_paid_in_full_name": {
+  "en": "Our Investors Are Compensated",
+  "ko": "투자자 보상"
+ },
+ "notification_te_nz_paid_off_desc": {
+  "en": "We have paid the former owners everything we owed them for the property we nationalized.",
+  "ko": "우리가 국유화한 재산에 대해 옛 소유자들에게 갚을 돈을 모두 지급했습니다."
+ },
+ "notification_te_nz_paid_off_name": {
+  "en": "Compensation Paid",
+  "ko": "보상금 지급 완료"
  },
  "notification_te_pa_bloodshed_desc": {
   "en": "Men hired by [SCOPE.sCompany('te_pa_note_firm').GetName] to break its workers' strike have killed strikers. The company loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_bloodshed_stand')|0]#! Standing, its seat gains radicals, its foundation is tainted and a harsh company town of its is halved. If we favor the company, the $ig_trade_unions$ blame us too.",
@@ -3554,6 +3762,14 @@
  "notification_te_px_enemy_armed_notice_name": {
   "en": "Our Enemy Is Being Armed",
   "ko": "적국에 대한 무기 지원"
+ },
+ "notification_te_reb_spread_notice_desc": {
+  "en": "The rebellion that began in [SCOPE.sState('te_reb_seat').GetName] has reached [SCOPE.sState('te_reb_spread_to').GetName].",
+  "ko": "[SCOPE.sState('te_reb_seat').GetName]에서 시작된 반란이 [SCOPE.sState('te_reb_spread_to').GetName]까지 번졌습니다."
+ },
+ "notification_te_reb_spread_notice_name": {
+  "en": "The Rebellion Spreads",
+  "ko": "반란 확산"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
@@ -4118,6 +4334,10 @@
  "sr_rival_may_lead_setting_name": {
   "en": "Space Race Rival May Lead",
   "ko": "우주 경쟁국의 선두 가능성"
+ },
+ "te_io_vote_open_setting_name": {
+  "en": "Vote Open",
+  "ko": "표결 진행 중"
  },
  "te_lum_leaving_setting_name": {
   "en": "Luminary Leaving",

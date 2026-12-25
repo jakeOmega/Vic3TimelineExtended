@@ -4291,6 +4291,18 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "es": "Una estimación estática es una estimación de ingresos con la economía de hoy, no una previsión. Los ingresos actuales de cada línea del Presupuesto se escalan según el tipo que fijan la ley vigente y el borrador en su mes, frente al tipo en vigor en la instantánea de la economía. La estimación supone que los colectivos, los salarios, los precios y las compras se mantienen como están.\\n\\nLos ingresos se cuentan donde la ley los recauda. Parte de un impuesto puede trasladarse a los precios y los salarios.\\n\\nLa estimación tiene estos límites:\\n• Deja fuera los bienes gravados y la desgravación agrícola.\\n• Toma otros modificadores de recaudación como inalterados.\\n• Escala con el resto del código cualquier impuesto ajeno a él que recaude la misma línea del Presupuesto.\\n\\nLa contribución rural y el impuesto de capitación comparten la línea de Capitación. Mientras se recaudan ambos, la línea de Capitación muestra el intervalo que permite cualquier reparto entre ellos. Por la misma razón, introducir o retirar la contribución rural o el impuesto de capitación traslada a algunos contribuyentes del otro. Los ingresos pueden tardar unos días en reflejar un tipo nuevo después de que entre en vigor."
  },
+ "concept_te_backing_army_desc": {
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "es": "El apoyo en el ejército mide cuántos de los comandantes sacarían sus tropas en favor del líder.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Ese nivel parte de la lealtad media de nuestros comandantes, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, y suma:\\n• Un líder que es comandante: +10\\n• Un juicio espectáculo en los últimos 3 años: +10\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5\\n\\nCada 20 puntos por encima de 50 suman 1 a nuestra resistencia a los golpes de Estado, y cada 20 puntos por debajo de 50 restan 1."
+ },
+ "concept_te_backing_party_desc": {
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "es": "El apoyo en el partido mide cuántos funcionarios del partido respaldarían al líder en una lucha por el cargo.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Ese nivel parte de 45 y suma:\\n• [concept_legitimacy]: hasta 10 en cualquier sentido, desde 50\\n• La popularidad del líder: hasta 10 en cualquier sentido\\n• Años en el cargo: 1 por año, hasta 15\\n• Dirección compartida: +10\\n• Un congreso amañado: +10\\n• Un congreso abierto: -5\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5"
+ },
+ "concept_te_backing_police_desc": {
+  "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "es": "El apoyo en la policía mide hasta qué punto el servicio de seguridad trabaja para el líder y para nadie más.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. Ese nivel parte de 35 y suma:\\n• Cada nivel de $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Gobierno personal: +10\\n• Dirección compartida: -10\\n• Un servicio de seguridad reforzado: +15\\n• Un juicio espectáculo en los últimos 3 años: +10\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en ella: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5"
+ },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
   "es": "En Timeline Extended, la [concept_construction|l] es un bien comerciable en lugar de una reserva nacional fija de puntos. Cada $building_construction_sector$ compra madera, hierro, acero y similares, y vende construcción en el [concept_market|l].\\n\\nEl mercado de la construcción funciona así:\\n• Cada semana el gobierno compra algo de construcción, con cargo al [concept_treasury|l].\\n• Cada semana los inversores privados compran algo del [concept_investment_pool|l].\\n• Las Obras de construcción convierten lo comprado en puntos de construcción. El juego las coloca automáticamente donde hay construcción en marcha.\\n• Las fábricas y las infraestructuras también usan un poco de construcción como mantenimiento.\\n• El precio sube cuando los compradores quieren más de lo que se ofrece.\\n\\nLa página de ayuda, #b $TE_CM_HOW_IT_WORKS$#!, tiene los detalles. El «?» a la derecha del encabezado $TE_CM_SECTION_HEADER$ del panel Construcción la abre.\\n\\nEn los ajustes de la partida, la regla de juego Construcción de libre mercado puede eximir del coste de reconversión o de todo el mantenimiento. También puede desactivar todo esto en favor de la construcción del juego base. En ese caso, la Obra de construcción se convierte en nuestro sector de la construcción, construido y ampliado como cualquier edificio gubernamental."
@@ -4354,6 +4366,10 @@
  "concept_te_fai_control_gap_desc": {
   "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
   "es": "La brecha de control es la [concept_te_fai_capability|l] de la IA de un país menos su [concept_te_fai_control|l].\\n\\n• Menos de 10, controlada: sin peligro\\n• A partir de 10, tensa: los sistemas pueden causar incidentes y la alarma social disminuye más despacio\\n• A partir de 30, a la deriva: crece la alarma social, salvo que el país aplique $te_fai_safety_button$, $te_fai_pause_button$ o un $te_fai_safety_accord$\\n• A partir de 45, crítica: un país puede perder el control de un sistema muy capaz"
+ },
+ "concept_te_hold_on_power_desc": {
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "es": "El control del poder mide con cuánta seguridad ocupa su cargo el líder de un $law_single_party_state$. Se compone del apoyo al líder en el partido (40%), el ejército (30%) y la policía (30%).\\n\\nCada apoyo se desplaza hasta 2 al mes hacia el nivel que suman sus causas.\\n\\nEl control del poder tiene estos efectos:\\n• Cada 5 puntos por encima de 50 dan 1 de [concept_legitimacy|l], y cada 5 puntos por debajo de 50 quitan 1.\\n• Mientras el control del poder esté por debajo de 45, un [concept_te_party_rival|l] puede conspirar contra el líder.\\n• Donde las elecciones eligen al gobernante, un líder con menos de 40 puede perder el cargo ante el líder de un [concept_interest_group|l] más fuerte. El líder necesita 1 más por cada 1% de [concept_clout|l] que ese grupo le saque de ventaja, hasta 75."
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5011,9 +5027,41 @@
   "en": "An Unlocated holding is an organization's [Concept('concept_te_pa_cells','network')] or [Concept('concept_te_pa_armed_wing','armed wing')] whose strength the state knows but whose members it cannot find. An exposure Locates it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! months.\\n\\nWhile the organization is Underground or Armed:\\n• The acts done through an Unlocated holding go unattributed. If no other organization could have done it the same way, intelligence officers name a suspect.\\n• Prosecute needs a Located holding or a militia marching openly.\\n• Sweep needs the same, or Emergency Measures.",
   "es": "Una posición sin localizar es la [Concept('concept_te_pa_cells','red secreta')] o el [Concept('concept_te_pa_armed_wing','brazo armado')] de una organización cuya fuerza conoce el Estado pero cuyos miembros no puede encontrar. Una exposición la localiza durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! meses.\\n\\nMientras la organización está en la clandestinidad o Armada:\\n• Los actos realizados mediante una posición sin localizar quedan sin atribuir. Si ninguna otra organización pudo haberlo hecho del mismo modo, los agentes de inteligencia señalan a un sospechoso.\\n• Procesar necesita una posición localizada o una milicia que marche abiertamente.\\n• Barrer necesita lo mismo, o Medidas de emergencia."
  },
+ "concept_te_party_rival_desc": {
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "es": "Un rival es alguien que podría encabezar el partido en lugar del líder. Un rival encabeza un [concept_interest_group|l] en el gobierno, o manda tropas y pertenece a uno.\\n\\nEl apoyo al líder disminuye en el pilar en el que se apoya el rival: el ejército si es un comandante, y el partido o la policía en los demás casos. Disminuye en 10, y en 0,5 más por cada 1% de [concept_clout|l] que tenga el grupo del rival, hasta 35.\\n\\nPuede surgir un complot cada mes mientras el [concept_te_hold_on_power|l] esté por debajo de 45. La probabilidad es del 0,5% por cada punto por debajo, hasta el 10%:\\n• Se reduce a la mitad si el grupo del rival tiene una [concept_approval|l] de 5 o más, y se duplica con -5 o menos.\\n• Se reduce a la mitad con Dirección compartida.\\n• Mientras el rival ocupe un alto cargo, la probabilidad y el apoyo perdido se reducen a la mitad.\\n\\nUn rival que mande suficientes tropas puede iniciar un golpe de Estado en lugar de un complot."
+ },
+ "concept_te_pent_up_prices_desc": {
+  "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
+  "es": "Los precios contenidos son las subidas de precios que el [concept_te_price_controls|l] ha frenado, como porcentaje de todos los precios. Frenar 6 puntos de inflación durante un año suma un 6%.\\n\\nLos precios contenidos afloran más tarde. Cuando cesan los controles, unos precios contenidos del 12% hacen que los precios suban al principio 12 puntos más rápido, y unos 4 puntos más rápido al cabo de un año. Mientras duran los controles, solo aflora una parte: con un 40% de evasión, el 40% de eso.\\n\\nCuando aflora más de lo que frenan los controles, cada punto al año añade un 1% de [concept_tax_waste|l], reduce un 3% la eficiencia de la inversión de capitalistas y tenderos y hace que los estratos bajos esperen una vida mejor. Esto cuenta hasta 10 puntos."
+ },
+ "concept_te_price_controls_desc": {
+  "en": "Price Controls are legal limits on what goods may be sold for. They hold back price rises when a country's inflation is above 2%, which can keep the country in a lower $banking_dash_mon_band_label$:\\n• $te_prc_ceilings_modifier$: up to 5 points\\n• $te_prc_rationing_modifier$: up to 10 points\\n\\nSome goods are sold above the legal price all the same. This is Evasion, the share of price rises that controls fail to hold back:\\n• 40% under $te_prc_ceilings_modifier$, 25% under $te_prc_rationing_modifier$\\n• 15% more, unless the country is at war with a great power\\n• 3% less for each level of $institution_police$\\nEvasion is never below 20% or above 80%. Selling above the legal price also gives organized crime more to do.\\n\\nControls do not lower inflation itself, the interest on debt, or what goods cost on the market. They do nothing against hyperinflation, and the $te_mon_real_wage_dividend$ is not paid while they last. What they hold back becomes [concept_te_pent_up_prices].",
+  "es": "El control de precios es un conjunto de límites legales al precio al que se pueden vender los bienes. Frena las subidas de precios cuando la inflación de un país supera el 2%, lo que puede mantener al país en una $banking_dash_mon_band_label$ más baja:\\n• $te_prc_ceilings_modifier$: hasta 5 puntos\\n• $te_prc_rationing_modifier$: hasta 10 puntos\\n\\nAun así, algunos bienes se venden por encima del precio legal. Esto es la evasión, la parte de las subidas de precios que los controles no logran frenar:\\n• 40% con $te_prc_ceilings_modifier$, 25% con $te_prc_rationing_modifier$\\n• Un 15% más, salvo que el país esté en guerra con una gran potencia\\n• Un 3% menos por cada nivel de $institution_police$\\nLa evasión nunca baja del 20% ni supera el 80%. La venta por encima del precio legal también da más trabajo al crimen organizado.\\n\\nLos controles no reducen la inflación en sí, ni los intereses de la deuda, ni lo que cuestan los bienes en el mercado. No sirven de nada contra la hiperinflación, y el $te_mon_real_wage_dividend$ no se paga mientras duran. Lo que frenan se convierte en [concept_te_pent_up_prices|l]."
+ },
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "es": "La bonificación que obtiene un país cuando su Diversidad regional es inferior a 50, es decir, cuando sus regiones se parecen lo bastante como para que una sola administración las abarque a todas.\\n\\nCon una cifra de 0, bajo una ley que se lleva toda la bonificación:\\n- Burocracia: #v +10%#!\\n- Radicalismo de los movimientos: #v −10%#!\\n\\nLa ley de poder estatal se lleva su parte, toda bajo Estado unitario y la mitad bajo Sistema federal, de modo que unas regiones parecidas premian a un Estado centralizado."
+ },
+ "concept_te_reb_campaign_desc": {
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "es": "Una campaña larga es lo que le cuesta en casa a un gobierno combatir una [concept_te_rebellion|l], de 0 a 18. Cada punto reduce la [concept_legitimacy|l] en 1 y atrae un 4% más de gente al movimiento pacifista.\\n\\nEmpieza en 3 cuando usamos Columnas o Aldeas vigiladas, y aumenta en 2 por cada año que sigamos, hasta 12. Es un 50% mayor cuando una rebelión que combatimos está en ultramar. Disminuye 0,6 al mes cuando paramos."
+ },
+ "concept_te_reb_ground_desc": {
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "es": "El terreno controlado es la parte del campo que domina una [concept_te_rebellion|l], de 0 a 100. Sube como máximo 2,5 al mes y baja como máximo 1,5.\\n\\nLo aumentan el [Concept('concept_activism','Activismo')|l] del movimiento, sus armas, el terreno difícil y la ayuda extranjera. La respuesta del gobierno lo reduce, y también el paso del tiempo a partir del tercer año.\\n\\nLos estados en rebelión construyen y producen menos, y se muda menos gente a ellos. Al llegar a 40 puede extenderse a un estado vecino. Cuanto más terreno controlan sus rebeldes, mayor es el [Concept('concept_activism','Activismo')|l] del movimiento, hasta un 15%.\\n\\nEl ejército habrá derrotado una rebelión de un año o más cuando su terreno controlado haya estado en 10 o menos durante tres meses."
+ },
+ "concept_te_reb_reach_desc": {
+  "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
+  "es": "El alcance del ejército es la parte del campo de una [concept_te_rebellion|l] que nuestros soldados pueden dominar, del 30% al 100%. Las Columnas y las Aldeas vigiladas funcionan en proporción a él.\\n\\nCompara el tamaño de nuestro ejército con el número de habitantes de todos los estados en rebelión. Una guerra en otro lugar lo reduce en un 50%."
+ },
+ "concept_te_rebellion": {
+  "en": "Rebellion",
+  "es": "Rebelión"
+ },
+ "concept_te_rebellion_desc": {
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive. Nunca empieza en la capital.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
@@ -14307,6 +14355,42 @@
   "en": "• The named colony passes to the receiver at once and for good, with its specialization and its discoveries.\\n• It stays the receiver's when the treaty ends.",
   "es": "• La colonia nombrada pasa al receptor de inmediato y para siempre, con su especialización y sus descubrimientos.\\n• Sigue siendo del receptor cuando el tratado termina."
  },
+ "te_cfl_armistice_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
+  "es": "[INITIATOR_COUNTRY.GetName] y nuestro país han firmado un armisticio. Los combates terminan hoy."
+ },
+ "te_cfl_armistice_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
+  "es": "[INITIATOR_COUNTRY.GetName] y [TARGET_COUNTRY.GetName] han firmado un armisticio. Ahora los separa una línea de alto el fuego."
+ },
+ "te_cfl_armistice_action_desc": {
+  "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
+  "es": "Proponer el fin de una guerra larga con los ejércitos donde están. Nosotros y el otro país conservamos cada uno los estados que ocupamos del otro, y desde entonces nos separa una línea de alto el fuego."
+ },
+ "te_cfl_armistice_action_effect_desc_first": {
+  "en": "We offer [TARGET_COUNTRY.GetName] an armistice",
+  "es": "Ofrecemos un armisticio a [TARGET_COUNTRY.GetName]"
+ },
+ "te_cfl_armistice_action_effect_desc_global": {
+  "en": "Ends a long war with a cease-fire line",
+  "es": "Pone fin a una guerra larga con una línea de alto el fuego"
+ },
+ "te_cfl_armistice_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice",
+  "es": "[COUNTRY.GetName] ofrece un armisticio a [TARGET_COUNTRY.GetName]"
+ },
+ "te_cfl_fortified_modifier_desc": {
+  "en": "Our army is dug in along the cease-fire line.",
+  "es": "Nuestro ejército está atrincherado a lo largo de la línea de alto el fuego."
+ },
+ "te_cfl_held_land_modifier_desc": {
+  "en": "Our army was here when the fighting stopped. No treaty has given us this land.",
+  "es": "Nuestro ejército estaba aquí cuando cesaron los combates. Ningún tratado nos ha dado esta tierra."
+ },
+ "te_cfl_tension_bar_desc": {
+  "en": "How close the line is to open fighting",
+  "es": "Lo cerca que está la línea del combate abierto"
+ },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
   "es": "El sistema de este gráfico ya no está en funcionamiento."
@@ -14982,6 +15066,26 @@
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "es": "En la tierra que ocupamos atacan nuestros convoyes de suministros y nuestros soldados no tienen descanso."
+ },
+ "te_io_about": {
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
+  "es": "Los países que comparten un propósito pueden comprometerse con él en una organización permanente, sea cual sea el bloque de cada uno. Funda una o espera a que lo haga otro país."
+ },
+ "te_io_forsaken": {
+  "en": "Refused a Defense Call",
+  "es": "Rechazó una llamada a la defensa"
+ },
+ "te_io_none": {
+  "en": "There are none yet.",
+  "es": "Todavía no hay ninguna."
+ },
+ "te_io_soon": {
+  "en": "The first organizations can be founded from next month.",
+  "es": "Las primeras organizaciones podrán fundarse a partir del mes que viene."
+ },
+ "te_io_title": {
+  "en": "International Organizations",
+  "es": "Organizaciones internacionales"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15707,6 +15811,30 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "es": "Las estrellas de cine, los cantantes y los atletas que viven aquí son conocidos en el extranjero."
  },
+ "te_nz_boycott": {
+  "en": "Foreign Boycott",
+  "es": "Boicot extranjero"
+ },
+ "te_nz_boycott_desc": {
+  "en": "Merchants in the country that claims our nationalized property refuse to deal with us.",
+  "es": "Los comerciantes del país que reclama nuestros bienes nacionalizados se niegan a tratar con nosotros."
+ },
+ "te_nz_boycott_kept_desc": {
+  "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
+  "es": "Nuestros diplomáticos piden a otros gobiernos que no compren a un país que se quedó con los bienes de nuestros inversores."
+ },
+ "te_nz_investor_distrust_desc": {
+  "en": "Lenders abroad remember that our government took foreign property.",
+  "es": "Los prestamistas extranjeros recuerdan que nuestro gobierno se apoderó de propiedad extranjera."
+ },
+ "te_nz_law_broken_desc": {
+  "en": "Our government took foreign property in a way that our own laws forbid.",
+  "es": "Nuestro gobierno se apoderó de propiedad extranjera de una forma que nuestras propias leyes prohíben."
+ },
+ "te_nz_pressure_bar_desc": {
+  "en": "How strongly we want it back",
+  "es": "Cuánto queremos recuperarla"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "es": "Los oficiales formados en las academias nacionales constituyen una casta segura de sí misma y muy unida, con voz en la política. Escala con la proporción de tus batallones regulares entrenados con $pm_officer_academies$."
@@ -15726,6 +15854,114 @@
  "te_officers_class_desc": {
   "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
   "es": "Los oficiales de las fuerzas armadas, con sus hogares. Una [concept_social_class|l] propia, para que una ley de ciudadanía pueda juzgarlos por su servicio."
+ },
+ "te_ops_army_bar_desc": {
+  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "es": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, se desplaza hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!"
+ },
+ "te_ops_army_called_desc": {
+  "en": "The generals saved our leader from a plot, and they expect to be consulted.",
+  "es": "Los generales salvaron a nuestro líder de un complot, y esperan que se les consulte."
+ },
+ "te_ops_army_guard_desc": {
+  "en": "The commanders stand behind our leader, and a plotter would find few of them willing.",
+  "es": "Los comandantes respaldan a nuestro líder, y un conspirador encontraría a pocos dispuestos entre ellos."
+ },
+ "te_ops_army_risk_desc": {
+  "en": "Too few of our commanders would come out to defend our leader.",
+  "es": "Muy pocos de nuestros comandantes saldrían a defender a nuestro líder."
+ },
+ "te_ops_defied_congress_desc": {
+  "en": "The congress voted for another leader, and the vote was declared void.",
+  "es": "El congreso votó por otro líder, y la votación se declaró nula."
+ },
+ "te_ops_firm_hand_desc": {
+  "en": "Our leader has firm backing in the party, the army and the police.",
+  "es": "Nuestro líder cuenta con un apoyo firme en el partido, el ejército y la policía."
+ },
+ "te_ops_generals_paid_desc": {
+  "en": "We are paying our commanders in money, houses and decorations to stay loyal to the leader.",
+  "es": "Pagamos a nuestros comandantes con dinero, casas y condecoraciones para que sigan siendo leales al líder."
+ },
+ "te_ops_group_honored_desc": {
+  "en": "The leader has given one of this group's own a high office.",
+  "es": "El líder ha dado un alto cargo a uno de los suyos de este grupo."
+ },
+ "te_ops_group_purged_desc": {
+  "en": "The leader had the most prominent member of this group removed.",
+  "es": "El líder hizo apartar al miembro más destacado de este grupo."
+ },
+ "te_ops_high_office_desc": {
+  "en": "We have given the leader's rival a great office, with a staff and orders of its own to give.",
+  "es": "Hemos dado al rival del líder un gran cargo, con personal y órdenes propias que dar."
+ },
+ "te_ops_interregnum": {
+  "en": "An Unsettled Succession",
+  "es": "Una sucesión sin resolver"
+ },
+ "te_ops_interregnum_desc": {
+  "en": "The leadership changed hands by a road that the party had never agreed on.",
+  "es": "La dirección cambió de manos por una vía que el partido nunca había acordado."
+ },
+ "te_ops_open_congress_desc": {
+  "en": "Delegates at the last party congress were allowed to speak against the leadership.",
+  "es": "En el último congreso del partido se permitió a los delegados hablar en contra de la dirección."
+ },
+ "te_ops_packed_congress_desc": {
+  "en": "Every delegate at the last party congress was picked by the leader's own office.",
+  "es": "Todos los delegados del último congreso del partido fueron elegidos por el propio despacho del líder."
+ },
+ "te_ops_party_bar_desc": {
+  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "es": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, se desplaza hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!"
+ },
+ "te_ops_personal_rule_desc": {
+  "en": "The leader decides alone, and the party's committees sign what they are sent.",
+  "es": "El líder decide solo, y los comités del partido firman lo que se les envía."
+ },
+ "te_ops_police_bar_desc": {
+  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "es": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, se desplaza hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!"
+ },
+ "te_ops_purged": {
+  "en": "The Apparatus Purged",
+  "es": "La maquinaria, purgada"
+ },
+ "te_ops_purged_desc": {
+  "en": "We have dismissed or arrested officers and officials by the list, and their replacements are still learning the work.",
+  "es": "Hemos destituido o detenido a oficiales y funcionarios según las listas, y sus sustitutos aún están aprendiendo el oficio."
+ },
+ "te_ops_rewarded": {
+  "en": "Rewarded by the Leader",
+  "es": "Recompensado por el líder"
+ },
+ "te_ops_rewarded_desc": {
+  "en": "This commander is paid in money, houses and decorations to stay loyal.",
+  "es": "A este comandante se le paga con dinero, casas y condecoraciones para que siga siendo leal."
+ },
+ "te_ops_security_built_desc": {
+  "en": "We have given the police more agents, more files and fewer people to answer to.",
+  "es": "Hemos dado a la policía más agentes, más expedientes y menos gente ante la que responder."
+ },
+ "te_ops_shared_leadership_desc": {
+  "en": "The senior leadership of the party decides together, and the leader only chairs the meeting.",
+  "es": "La cúpula del partido decide de forma conjunta, y el líder solo preside la reunión."
+ },
+ "te_ops_show_trial_desc": {
+  "en": "We tried and shot a leading member of the government for plotting.",
+  "es": "Juzgamos y fusilamos a un miembro destacado del gobierno por conspirar."
+ },
+ "te_ops_war_lost_desc": {
+  "en": "We lost a war, and the party and the army want to know whose fault it was.",
+  "es": "Perdimos una guerra, y el partido y el ejército quieren saber de quién fue la culpa."
+ },
+ "te_ops_war_won_desc": {
+  "en": "We won a war, and our leader's picture hangs beside the news of it.",
+  "es": "Ganamos una guerra, y el retrato de nuestro líder cuelga junto a la noticia."
+ },
+ "te_ops_weak_hand_desc": {
+  "en": "Too few people in the party, the army and the police stand behind our leader.",
+  "es": "Muy poca gente del partido, el ejército y la policía respalda a nuestro líder."
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -15915,6 +16151,34 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "es": "Los comisarios del partido en cada unidad adoctrinan a la tropa, y a través de ella a sus familias, en la lealtad al gobierno. Escala con la proporción de tus batallones regulares entrenados con $pm_political_commissars$."
  },
+ "te_prc_ceilings_modifier_desc": {
+  "en": "The government has set the highest price that common goods may be sold for.",
+  "es": "El gobierno ha fijado el precio máximo al que se pueden vender los bienes corrientes."
+ },
+ "te_prc_empty_shelves_modifier_desc": {
+  "en": "Producers are waiting for controls to end, and we have refused to end them.",
+  "es": "Los productores esperan a que terminen los controles, y nos hemos negado a ponerles fin."
+ },
+ "te_prc_left_alone_modifier_desc": {
+  "en": "Our inspectors have stopped asking what is sold at the back door.",
+  "es": "Nuestros inspectores han dejado de preguntar qué se vende por la puerta de atrás."
+ },
+ "te_prc_raids_modifier_desc": {
+  "en": "Inspectors are searching storerooms and prosecuting traders who sell above the legal price.",
+  "es": "Los inspectores registran almacenes y procesan a los comerciantes que venden por encima del precio legal."
+ },
+ "te_prc_rationing_modifier_desc": {
+  "en": "Scarce goods are sold at a set price, and each household may buy only its share.",
+  "es": "Los bienes escasos se venden a un precio fijo, y cada hogar solo puede comprar su parte."
+ },
+ "te_prc_release_modifier_desc": {
+  "en": "Prices that our controls held down are catching up, and taxes are worth less by the time they are collected.",
+  "es": "Los precios que nuestros controles mantenían bajos se están poniendo al día, y los impuestos valen menos para cuando se recaudan."
+ },
+ "te_prc_requisition_modifier_desc": {
+  "en": "We have seized goods that producers were keeping off the market.",
+  "es": "Hemos incautado bienes que los productores retenían fuera del mercado."
+ },
  "te_px_arms_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
   "es": "[INITIATOR_COUNTRY.GetName] ha dejado de enviarnos armas."
@@ -16098,6 +16362,54 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "es": "Una Comunidad de investigación ha sometido a este país a un $te_rc_technology_embargo$. Su [concept_technology_spread|l] se recorta mientras dure el embargo, más cuanto mayor sea la cuota del bloque en la [concept_innovation|l] mundial."
+ },
+ "te_reb_calmed_modifier_desc": {
+  "en": "The government is putting right what the movement's people complain of.",
+  "es": "El gobierno está corrigiendo aquello de lo que se queja la gente del movimiento."
+ },
+ "te_reb_campaign_modifier_desc": {
+  "en": "People are tired of sending soldiers against a rebellion in their own country.",
+  "es": "La gente está harta de enviar soldados contra una rebelión en su propio país."
+ },
+ "te_reb_cost_modifier_desc": {
+  "en": "The army, the guards and the relief that answer a rebellion have to be paid for.",
+  "es": "El ejército, los guardias y la ayuda con que se responde a una rebelión hay que pagarlos."
+ },
+ "te_reb_courts_modifier_desc": {
+  "en": "Men who fought in the rebellion are being tried one by one.",
+  "es": "Los hombres que combatieron en la rebelión están siendo juzgados uno por uno."
+ },
+ "te_reb_escorts_modifier_desc": {
+  "en": "Supplies travel only under heavy guard, which slows them and uses up more of them.",
+  "es": "Los suministros solo viajan fuertemente custodiados, lo que los retrasa y consume más."
+ },
+ "te_reb_officers_tried_modifier_desc": {
+  "en": "Officers are answering in court for what their men did to a village.",
+  "es": "Los oficiales responden ante los tribunales por lo que sus hombres hicieron en una aldea."
+ },
+ "te_reb_pardons_modifier_desc": {
+  "en": "The government has pardoned people who fired on its soldiers.",
+  "es": "El gobierno ha indultado a gente que disparó contra sus soldados."
+ },
+ "te_reb_relief_modifier_desc": {
+  "en": "Officials are settling complaints in the countryside, and the government has to back them against everyone who profits from the old ways.",
+  "es": "Los funcionarios resuelven quejas en el campo, y el gobierno tiene que respaldarlos frente a todos los que se benefician de la vieja usanza."
+ },
+ "te_reb_rising_modifier_desc": {
+  "en": "Armed rebels move about here at night, and builders and settlers stay away.",
+  "es": "Los rebeldes armados se mueven por aquí de noche, y los constructores y colonos se mantienen alejados."
+ },
+ "te_reb_stirred_modifier_desc": {
+  "en": "The movement's rebels hold ground, and the way the government fights them is making new ones.",
+  "es": "Los rebeldes del movimiento controlan terreno, y la forma en que el gobierno los combate está creando nuevos rebeldes."
+ },
+ "te_reb_veterans_modifier_desc": {
+  "en": "Many of these soldiers fought in the countryside before the war began, and they know the land.",
+  "es": "Muchos de estos soldados combatieron en el campo antes de que empezara la guerra, y conocen el terreno."
+ },
+ "te_reb_villages_modifier_desc": {
+  "en": "People here live behind fences and walk long distances to their fields.",
+  "es": "La gente de aquí vive tras vallas y camina largas distancias hasta sus campos."
  },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",

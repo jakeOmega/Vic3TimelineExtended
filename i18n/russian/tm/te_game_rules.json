@@ -87,6 +87,14 @@
   "en": "Luminaries",
   "ru": "Светила"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "ru": "Национализация иностранной собственности"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "ru": "Международные организации"
+ },
  "rule_te_political_violence_rule": {
   "en": "Political Violence",
   "ru": "Политическое насилие"
@@ -559,13 +567,45 @@
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ru": "Именитые учёные и деятели искусства делают себе имя в странах с хорошими школами, звёзды появляются везде, где показывают кино, а великие свершения рождают первопроходцев. Они помогают стране, в которой живут, и уезжают за границу, если другая подходит им больше."
  },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "ru": "Базовая национализация"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "ru": "Иностранная собственность национализируется, как в базовой игре, по одному зданию. Новая независимая страна по-прежнему сталкивается с вопросом о национализации."
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "ru": "Расширенная национализация"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "ru": "Страна, где иностранцы владеют большой частью экономики, получает [Concept('concept_journal_entry','запись в дневнике')]. Она может уведомить правительство одного из владельцев, выслушать ответ и забрать имущество за полную цену, за часть цены или даром. Владелец, не получивший всей суммы, может выдвинуть претензию, устроить бойкот или пригрозить войной. Не проверено."
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "ru": "Организации отключены"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "ru": "Организации не создаются. Если отключить это по ходу игры, существующие прекратят работу в течение месяца."
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "ru": "Организации включены"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "ru": "Страны могут основывать постоянные организации для обороны, торговли или консультаций и вступать в них, причём в несколько сразу и в каком бы блоке ни состояли. Члены голосуют о том, кто вступает, насколько тесно они связаны и против кого действуют. Это новинка, и её мало проверяли в игре."
+ },
  "setting_te_political_violence_disabled": {
   "en": "Political Violence Disabled",
   "ru": "Политическое насилие отключено"
  },
  "setting_te_political_violence_disabled_desc": {
   "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
-  "ru": "[Concept('concept_journal_entry','Запись журнала')] «Политическое насилие», нападения и события этой системы отключены. Экстремистские организации и их собственные нападения остаются. Если отключить правило посреди игры, запись закрывается, а её модификаторы исчезают вместе с ней."
+  "ru": "[Concept('concept_journal_entry','Запись в дневнике')] «Политическое насилие», связанные с ней нападения и события отключены. Экстремистские организации и их собственные нападения остаются. Если отключить это по ходу игры, запись закрывается, а её модификаторы исчезают вместе с ней."
  },
  "setting_te_political_violence_enabled": {
   "en": "Political Violence Enabled",
@@ -573,7 +613,7 @@
  },
  "setting_te_political_violence_enabled_desc": {
   "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
-  "ru": "Как только экстремистская группа в стране уходит в подполье или берётся за оружие, [Concept('concept_journal_entry','запись журнала')] начинает отслеживать, насколько вероятны нападения небольших групп и насколько напуганы люди, а правительство выбирает, как на них отвечать."
+  "ru": "Когда экстремистская группа в стране уходит в подполье или берётся за оружие, [Concept('concept_journal_entry','запись в дневнике')] отслеживает, насколько вероятны нападения малых групп и насколько напуганы люди, а правительство выбирает, как на них отвечать."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

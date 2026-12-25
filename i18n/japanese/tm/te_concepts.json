@@ -4287,6 +4287,18 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ja": "静的推計とは、予測ではなく、現在の経済を前提とした歳入の見積りです。予算の各項目の現在の収入を、既存の法律と草案がその月に定める税率を、経済の基準時点で効力のあった税率と比べた割合で増減させます。この推計は、POP、賃金、価格、購入量が現状のまま変わらないものと仮定します。\\n\\n収入は、法律が徴収する場所で数えられます。税の一部は、価格や賃金を通じて転嫁されることがあります。\\n\\nこの推計には次の限界があります。\\n• 課税対象の商品と農業への救済は含みません。\\n• その他の徴収補正は変わらないものとして扱います。\\n• 同じ予算項目で徴収される税法典の外の税は、税法典自体の税と一緒に増減させます。\\n\\n農村評価額と人頭税は、人頭項目を共有しています。両方が徴収されている間は、人頭項目には、両者の配分によって生じうる範囲が表示されます。同じ理由で、農村評価額または人頭税を導入または廃止すると、もう一方の納税者の一部が動きます。収入は、新しい税率が発効してから数日間、それに遅れることがあります。"
  },
+ "concept_te_backing_army_desc": {
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ja": "軍の支持は、指揮官のうちどれだけが指導者のために部隊を出すかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化します。この目標値は指揮官の忠誠の平均値#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!を基準とし、次の値が加わります：\\n• 指導者が指揮官である：+10\\n• 過去3年以内の見せしめ裁判：+10\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 機構全体の粛清：+15\\n• 軍に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5\\n\\n50を上回る20ポイントごとにクーデターへの抵抗力が1増加し、50を下回る20ポイントごとに1減少します。"
+ },
+ "concept_te_backing_party_desc": {
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ja": "党内の支持は、指導者の座をめぐる争いで、党の幹部のうちどれだけが指導者の側に立つかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化します。この目標値は45を基準とし、次の値が加わります：\\n• [concept_legitimacy]：50を基準に上下最大10\\n• 指導者の人気：上下最大10\\n• 在任年数：1年ごとに1、最大15\\n• 集団指導：+10\\n• 仕組まれた党大会：+10\\n• 開かれた党大会：-5\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 機構全体の粛清：+15\\n• 党に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5"
+ },
+ "concept_te_backing_police_desc": {
+  "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ja": "警察の支持は、治安機関がどこまで指導者のためだけに動くかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!に向けて変化します。この目標値は35を基準とし、次の値が加わります：\\n• $institution_home_affairs$の1レベルあたり：+5\\n• $law_secret_police$：+15\\n• 個人支配：+10\\n• 集団指導：-10\\n• 強化された治安機関：+15\\n• 過去3年以内の見せしめ裁判：+10\\n• 機構全体の粛清：+15\\n• 警察に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5"
+ },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
   "ja": "Timeline Extendedでは、[concept_construction]は固定された国全体のポイントのプールではなく、取引可能な商品です。各$building_construction_sector$は、木材、鉄鋼などを買い入れ、[concept_market]で建設力を売ります。\\n\\n建設市場の仕組みは次のとおりです。\\n• 毎週、政府が[concept_treasury]から支払って、一定量の建設力を購入します。\\n• 毎週、民間投資家が[concept_investment_pool]から、一定量の建設力を購入します。\\n• 建設現場は、購入された分を建設ポイントに変えます。ゲームは、建設が進行中の場所に自動的にこれを配置します。\\n• 工場とインフラも、維持費として少量の建設力を使います。\\n• 買い手の需要が供給を上回ると、価格が上昇します。\\n\\nヘルプページ「#b $TE_CM_HOW_IT_WORKS$#!」に詳細があります。建設パネルの$TE_CM_SECTION_HEADER$見出しの右にある「？」で開きます。\\n\\nゲームセットアップでは、自由市場建設のゲームルールにより、設備更新の費用や維持費のすべてを免除できます。また、これらすべてを無効にして、基本ゲームの建設方式にすることもできます。その場合、建設現場は我々の建設局となり、政府施設と同じように建設・拡張されます。"
@@ -4350,6 +4362,10 @@
  "concept_te_fai_control_gap_desc": {
   "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
   "ja": "制御ギャップとは、国のAIの[concept_te_fai_capability]から[concept_te_fai_control]を引いた値です。\\n\\n• 10未満、制御下：危険はありません\\n• 10以上、逼迫：システムが事故を起こすことがあり、世間の警戒の低下が遅くなります\\n• 30以上、制御喪失寸前：国が$te_fai_safety_button$、$te_fai_pause_button$、または$te_fai_safety_accord$の下にない限り、世間の警戒が高まります\\n• 45以上、危機的：国は高度な能力を持つシステムを制御できなくなることがあります"
+ },
+ "concept_te_hold_on_power_desc": {
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "ja": "権力の掌握は、$law_single_party_state$の指導者の地位がどれだけ安泰かを表します。指導者への党内の支持（40%）、軍の支持（30%）、警察の支持（30%）で構成されます。\\n\\n各支持は、それぞれの要因を合計した水準に向けて、毎月最大2ずつ変化します。\\n\\n権力の掌握には次の効果があります：\\n• 50を上回る5ポイントごとに[concept_legitimacy]が1増加し、50を下回る5ポイントごとに1減少します。\\n• 権力の掌握が45未満の間は、[concept_te_party_rival]が指導者に対して陰謀を企てることがあります。\\n• 支配者が選挙で選ばれる国では、権力の掌握が40未満の指導者は、より強い[concept_interest_group]の指導者に地位を奪われることがあります。その集団の[concept_clout]が上回る1%ごとに、指導者に必要な値は1高くなり、最大75になります。"
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5007,9 +5023,41 @@
   "en": "An Unlocated holding is an organization's [Concept('concept_te_pa_cells','network')] or [Concept('concept_te_pa_armed_wing','armed wing')] whose strength the state knows but whose members it cannot find. An exposure Locates it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! months.\\n\\nWhile the organization is Underground or Armed:\\n• The acts done through an Unlocated holding go unattributed. If no other organization could have done it the same way, intelligence officers name a suspect.\\n• Prosecute needs a Located holding or a militia marching openly.\\n• Sweep needs the same, or Emergency Measures.",
   "ja": "所在不明の掌握とは、組織の[Concept('concept_te_pa_cells','ネットワーク')]または[Concept('concept_te_pa_armed_wing','武装部門')]のうち、国家がその強度を把握しているものの、構成員を見つけられない状態のものです。発覚により、#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!か月間、所在が判明します。\\n\\n組織が地下活動中または武装中の間は、次のとおりです。\\n• 所在不明の掌握を通じて行われた行為は、実行者が特定されません。他の組織が同じ方法で行えなかった場合、情報部員が容疑者を名指しします。\\n• 起訴には、所在が判明した掌握か、公然と行進する民兵が必要です。\\n• 一斉摘発にも同じものか、非常措置が必要です。"
  },
+ "concept_te_party_rival_desc": {
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ja": "対抗者とは、指導者に代わって党を率いる可能性のある人物です。対抗者は、政府に参加している[concept_interest_group]を率いるか、部隊を指揮してそのような集団に属しています。\\n\\n対抗者が基盤とする柱で、指導者への支持が低下します。指揮官なら軍、それ以外の人物なら党または警察です。低下幅は10に、対抗者の集団の[concept_clout]1%ごとに0.5を加えた値で、最大35です。\\n\\n[concept_te_hold_on_power]が45未満の間は、毎月陰謀が起こる可能性があります。確率は45を下回る1ポイントごとに0.5%で、最大10%です：\\n• 対抗者の集団の[concept_approval]が5以上なら半減し、-5以下なら倍増します。\\n• 集団指導の下では半減します。\\n• 対抗者が要職にある間は、確率と失われる支持の両方が半減します。\\n\\n十分な数の部隊を指揮する対抗者は、陰謀ではなくクーデターを起こすことがあります。"
+ },
+ "concept_te_pent_up_prices_desc": {
+  "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
+  "ja": "抑え込まれた物価上昇とは、[concept_te_price_controls]が抑えてきた値上がりを、全物価に対する割合で表したものです。6ポイントのインフレを1年間抑えると6%増えます。\\n\\n抑え込まれた物価上昇は、後から表面化します。統制をやめた時に抑え込まれた物価上昇が12%あると、当初は物価の上昇が12ポイント速くなり、1年後でも約4ポイント速いままです。統制が続く間は一部だけが表面化し、統制逃れが40%なら、そのうちの40%です。\\n\\n表面化する量が統制で抑える量を上回ると、年1ポイントごとに[concept_tax_waste]が1%増え、資本家と商店主の投資の効率が3%下がり、下層階級はより良い生活を期待するようになります。これは最大10ポイントまで数えます。"
+ },
+ "concept_te_price_controls_desc": {
+  "en": "Price Controls are legal limits on what goods may be sold for. They hold back price rises when a country's inflation is above 2%, which can keep the country in a lower $banking_dash_mon_band_label$:\\n• $te_prc_ceilings_modifier$: up to 5 points\\n• $te_prc_rationing_modifier$: up to 10 points\\n\\nSome goods are sold above the legal price all the same. This is Evasion, the share of price rises that controls fail to hold back:\\n• 40% under $te_prc_ceilings_modifier$, 25% under $te_prc_rationing_modifier$\\n• 15% more, unless the country is at war with a great power\\n• 3% less for each level of $institution_police$\\nEvasion is never below 20% or above 80%. Selling above the legal price also gives organized crime more to do.\\n\\nControls do not lower inflation itself, the interest on debt, or what goods cost on the market. They do nothing against hyperinflation, and the $te_mon_real_wage_dividend$ is not paid while they last. What they hold back becomes [concept_te_pent_up_prices].",
+  "ja": "価格統制は、商品を販売できる価格に法的な上限を設けるものです。国のインフレ率が2%を超えている時に値上がりを抑え、より低い$banking_dash_mon_band_label$にとどめることができます：\\n• $te_prc_ceilings_modifier$：最大5ポイント\\n• $te_prc_rationing_modifier$：最大10ポイント\\n\\nそれでも一部の商品は、法定価格を超えて売られます。これが統制逃れで、値上がりのうち統制で抑えられない割合です：\\n• $te_prc_ceilings_modifier$では40%、$te_prc_rationing_modifier$では25%\\n• 列強との戦争中でなければ、さらに15%\\n• $institution_police$の1レベルあたり3%減少\\n統制逃れは20%未満にも80%超にもなりません。法定価格を超える販売は、組織犯罪の稼ぎ場も増やします。\\n\\n統制は、インフレそのもの、債務の利子、市場での商品の価格を下げるものではありません。ハイパーインフレには効果がなく、統制が続く間は$te_mon_real_wage_dividend$も支払われません。抑えた分は[concept_te_pent_up_prices]になります。"
+ },
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "ja": "国の地域の多様性が50未満で、地域どうしが似通っていて1つの行政がそのすべてに適合できる場合に、その国が得るボーナスです。\\n\\n数値が0で、そのすべてを受け取る法律の下では次のとおりです。\\n- 行政力：#v +10%#!\\n- 運動の急進性：#v −10%#!\\n\\n州権力の法律がその取り分を受け取ります。単一国家ではそのすべてを、連邦制ではその半分を受け取るため、地域が似通っていると中央集権国家が報われます。"
+ },
+ "concept_te_reb_campaign_desc": {
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "ja": "長期化する作戦は、[concept_te_rebellion]との戦いが国内で政府に強いる代償で、0から18までの値です。1ポイントごとに[concept_legitimacy]が1下がり、平和運動に加わる人が4%増えます。\\n\\n討伐隊か防衛村落を使うと3から始まり、続ける年数1年ごとに2ずつ、最大12まで上がります。戦っている反乱が海外のものなら50%高くなります。やめると毎月0.6ずつ薄れます。"
+ },
+ "concept_te_reb_ground_desc": {
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ja": "支配地域は、[concept_te_rebellion]が農村部のどれだけを支配しているかを示し、0から100までの値です。上昇は毎月最大2.5、低下は毎月最大1.5です。\\n\\n運動の[Concept('concept_activism','運動活動')]、武器、険しい地形、国外からの支援が上昇させます。政府の対応と、3年目以降の時間の経過は低下させます。\\n\\n反乱中の州では建設と生産が減り、移り住む人も少なくなります。40に達すると隣の州に広がることがあります。反乱軍の支配地域が広いほど、運動の[Concept('concept_activism','運動活動')]は高くなります（最大15%）。\\n\\n1年以上続いた反乱は、支配地域が3か月間10以下になると、軍に鎮圧されたことになります。"
+ },
+ "concept_te_reb_reach_desc": {
+  "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
+  "ja": "軍の到達範囲は、[concept_te_rebellion]が起きている農村部のうち、兵士が押さえられる割合で、30%から100%までです。討伐隊と防衛村落は、これに比例して効果を発揮します。\\n\\n軍の規模を、反乱中の全州の人口と比べて決まります。他の場所で戦争をしていると50%減ります。"
+ },
+ "concept_te_rebellion": {
+  "en": "Rebellion",
+  "ja": "反乱"
+ },
+ "concept_te_rebellion_desc": {
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。首都で始まることはありません。\\n\\n運動は[Concept('concept_activism','運動活動')]が65%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
@@ -14303,6 +14351,42 @@
   "en": "• The named colony passes to the receiver at once and for good, with its specialization and its discoveries.\\n• It stays the receiver's when the treaty ends.",
   "ja": "• 指定された植民地は、その専門分野と発見物ごと、ただちに永久に受け取る側のものとなります。\\n• 条約が終了しても、受け取る側のものであり続けます。"
  },
+ "te_cfl_armistice_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
+  "ja": "[INITIATOR_COUNTRY.GetName]と我が国は休戦協定を結びました。戦闘は本日で終わります。"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
+  "ja": "[INITIATOR_COUNTRY.GetName]と[TARGET_COUNTRY.GetName]が休戦協定を結びました。両国は今後、停戦ラインで隔てられます。"
+ },
+ "te_cfl_armistice_action_desc": {
+  "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
+  "ja": "軍が現在の位置にとどまったまま、長引く戦争を終わらせることを提案します。我が国と相手国はそれぞれ、占領している相手の州を保持し、以後は停戦ラインが両国を隔てます。"
+ },
+ "te_cfl_armistice_action_effect_desc_first": {
+  "en": "We offer [TARGET_COUNTRY.GetName] an armistice",
+  "ja": "[TARGET_COUNTRY.GetName]に休戦を申し入れる"
+ },
+ "te_cfl_armistice_action_effect_desc_global": {
+  "en": "Ends a long war with a cease-fire line",
+  "ja": "停戦ラインを設けて長引く戦争を終わらせる"
+ },
+ "te_cfl_armistice_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に休戦を申し入れる"
+ },
+ "te_cfl_fortified_modifier_desc": {
+  "en": "Our army is dug in along the cease-fire line.",
+  "ja": "我が軍は停戦ラインに沿って塹壕を構えています。"
+ },
+ "te_cfl_held_land_modifier_desc": {
+  "en": "Our army was here when the fighting stopped. No treaty has given us this land.",
+  "ja": "戦闘が止まった時、我が軍はここにいました。この土地を我が国に与える条約はありません。"
+ },
+ "te_cfl_tension_bar_desc": {
+  "en": "How close the line is to open fighting",
+  "ja": "停戦ラインがどれだけ戦闘再開に近いか"
+ },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
   "ja": "このチャートのシステムは、もう稼働していません。"
@@ -14978,6 +15062,26 @@
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ja": "占領地では補給列車が襲われ、兵士は休む間もありません。"
+ },
+ "te_io_about": {
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
+  "ja": "目的を同じくする国々は、どの勢力ブロックに属していても、常設の機構を作って結びつくことができます。自ら設立するか、他国が設立するのを待ちましょう。"
+ },
+ "te_io_forsaken": {
+  "en": "Refused a Defense Call",
+  "ja": "防衛の要請を拒否"
+ },
+ "te_io_none": {
+  "en": "There are none yet.",
+  "ja": "まだ一つもありません。"
+ },
+ "te_io_soon": {
+  "en": "The first organizations can be founded from next month.",
+  "ja": "最初の機構は来月以降に設立できます。"
+ },
+ "te_io_title": {
+  "en": "International Organizations",
+  "ja": "国際機構"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15703,6 +15807,30 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "ja": "ここに暮らす映画スター、歌手、アスリートは、国外にも名が知られている。"
  },
+ "te_nz_boycott": {
+  "en": "Foreign Boycott",
+  "ja": "外国によるボイコット"
+ },
+ "te_nz_boycott_desc": {
+  "en": "Merchants in the country that claims our nationalized property refuse to deal with us.",
+  "ja": "国有化された資産の請求を掲げる国の商人たちが、我が国との取引を拒んでいます。"
+ },
+ "te_nz_boycott_kept_desc": {
+  "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
+  "ja": "我が国の外交官は、我が国の投資家の資産を奪った国から買わないよう、他国政府に求めています。"
+ },
+ "te_nz_investor_distrust_desc": {
+  "en": "Lenders abroad remember that our government took foreign property.",
+  "ja": "国外の貸し手は、我が政府が外国資産を奪ったことを忘れていません。"
+ },
+ "te_nz_law_broken_desc": {
+  "en": "Our government took foreign property in a way that our own laws forbid.",
+  "ja": "我が政府は、自国の法律が禁じる方法で外国資産を奪いました。"
+ },
+ "te_nz_pressure_bar_desc": {
+  "en": "How strongly we want it back",
+  "ja": "資産の奪還をどれだけ強く望んでいるか"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ja": "国立の士官学校で教育を受けた士官は、政治に発言力を持つ、自信に満ちた結束の固い階層を形成します。$pm_officer_academies$の下で訓練された常設大隊の割合に応じて増減します。"
@@ -15722,6 +15850,114 @@
  "te_officers_class_desc": {
   "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
   "ja": "軍の士官とその家族。市民権法が兵役によって判断できるように、独自の[concept_social_class]を成す。"
+ },
+ "te_ops_army_bar_desc": {
+  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ja": "$te_ops_army_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化中"
+ },
+ "te_ops_army_called_desc": {
+  "en": "The generals saved our leader from a plot, and they expect to be consulted.",
+  "ja": "将軍たちは陰謀から指導者を救い、相談を受けるのが当然と考えています。"
+ },
+ "te_ops_army_guard_desc": {
+  "en": "The commanders stand behind our leader, and a plotter would find few of them willing.",
+  "ja": "指揮官たちは指導者を支持しており、陰謀を企てる者に味方する者はほとんどいないでしょう。"
+ },
+ "te_ops_army_risk_desc": {
+  "en": "Too few of our commanders would come out to defend our leader.",
+  "ja": "指導者を守るために部隊を出す指揮官が少なすぎます。"
+ },
+ "te_ops_defied_congress_desc": {
+  "en": "The congress voted for another leader, and the vote was declared void.",
+  "ja": "党大会は別の指導者を選びましたが、その投票は無効とされました。"
+ },
+ "te_ops_firm_hand_desc": {
+  "en": "Our leader has firm backing in the party, the army and the police.",
+  "ja": "指導者は党、軍、警察の確かな支持を得ています。"
+ },
+ "te_ops_generals_paid_desc": {
+  "en": "We are paying our commanders in money, houses and decorations to stay loyal to the leader.",
+  "ja": "指揮官たちの忠誠をつなぎとめるため、金銭や住宅、勲章を与えています。"
+ },
+ "te_ops_group_honored_desc": {
+  "en": "The leader has given one of this group's own a high office.",
+  "ja": "指導者はこの集団の一員を要職に就けました。"
+ },
+ "te_ops_group_purged_desc": {
+  "en": "The leader had the most prominent member of this group removed.",
+  "ja": "指導者はこの集団の最も有力な人物を排除しました。"
+ },
+ "te_ops_high_office_desc": {
+  "en": "We have given the leader's rival a great office, with a staff and orders of its own to give.",
+  "ja": "指導者の対抗者に、自らの部下と命令権を持つ要職を与えました。"
+ },
+ "te_ops_interregnum": {
+  "en": "An Unsettled Succession",
+  "ja": "定まらない後継"
+ },
+ "te_ops_interregnum_desc": {
+  "en": "The leadership changed hands by a road that the party had never agreed on.",
+  "ja": "指導部は、党が一度も同意したことのない道筋で交代しました。"
+ },
+ "te_ops_open_congress_desc": {
+  "en": "Delegates at the last party congress were allowed to speak against the leadership.",
+  "ja": "前回の党大会では、代議員が指導部に反対する発言を許されました。"
+ },
+ "te_ops_packed_congress_desc": {
+  "en": "Every delegate at the last party congress was picked by the leader's own office.",
+  "ja": "前回の党大会の代議員は、全員が指導者の執務室によって選ばれました。"
+ },
+ "te_ops_party_bar_desc": {
+  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ja": "$te_ops_party_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化中"
+ },
+ "te_ops_personal_rule_desc": {
+  "en": "The leader decides alone, and the party's committees sign what they are sent.",
+  "ja": "指導者が一人で決定し、党の委員会は送られてきた文書に署名するだけです。"
+ },
+ "te_ops_police_bar_desc": {
+  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ja": "$te_ops_police_bar_name$：#v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!に向けて変化中"
+ },
+ "te_ops_purged": {
+  "en": "The Apparatus Purged",
+  "ja": "機構の粛清"
+ },
+ "te_ops_purged_desc": {
+  "en": "We have dismissed or arrested officers and officials by the list, and their replacements are still learning the work.",
+  "ja": "士官や官僚を名簿に従って解任または逮捕しました。後任はまだ仕事を覚えている最中です。"
+ },
+ "te_ops_rewarded": {
+  "en": "Rewarded by the Leader",
+  "ja": "指導者からの褒賞"
+ },
+ "te_ops_rewarded_desc": {
+  "en": "This commander is paid in money, houses and decorations to stay loyal.",
+  "ja": "この指揮官は、忠誠を保つために金銭や住宅、勲章を与えられています。"
+ },
+ "te_ops_security_built_desc": {
+  "en": "We have given the police more agents, more files and fewer people to answer to.",
+  "ja": "警察により多くの工作員と資料を与え、報告先を減らしました。"
+ },
+ "te_ops_shared_leadership_desc": {
+  "en": "The senior leadership of the party decides together, and the leader only chairs the meeting.",
+  "ja": "党の最高幹部が合議で決定し、指導者は会議の議長を務めるだけです。"
+ },
+ "te_ops_show_trial_desc": {
+  "en": "We tried and shot a leading member of the government for plotting.",
+  "ja": "政府の有力者を陰謀の罪で裁判にかけ、銃殺しました。"
+ },
+ "te_ops_war_lost_desc": {
+  "en": "We lost a war, and the party and the army want to know whose fault it was.",
+  "ja": "戦争に敗れ、党と軍はそれが誰の責任だったのかを知りたがっています。"
+ },
+ "te_ops_war_won_desc": {
+  "en": "We won a war, and our leader's picture hangs beside the news of it.",
+  "ja": "戦争に勝利し、勝利の知らせの横には指導者の肖像が掲げられています。"
+ },
+ "te_ops_weak_hand_desc": {
+  "en": "Too few people in the party, the army and the police stand behind our leader.",
+  "ja": "党、軍、警察の中で指導者を支持する者が少なすぎます。"
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -15911,6 +16147,34 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ja": "すべての部隊の党委員が、兵士たち、そして彼らを通じてその家族に、政府への忠誠を教え込みます。$pm_political_commissars$の下で訓練された常設大隊の割合に応じて増減します。"
  },
+ "te_prc_ceilings_modifier_desc": {
+  "en": "The government has set the highest price that common goods may be sold for.",
+  "ja": "政府は、日用品を販売できる最高価格を定めています。"
+ },
+ "te_prc_empty_shelves_modifier_desc": {
+  "en": "Producers are waiting for controls to end, and we have refused to end them.",
+  "ja": "生産者は統制の終了を待っていますが、政府は終了を拒んでいます。"
+ },
+ "te_prc_left_alone_modifier_desc": {
+  "en": "Our inspectors have stopped asking what is sold at the back door.",
+  "ja": "検査官は、裏口で何が売られているかを尋ねるのをやめました。"
+ },
+ "te_prc_raids_modifier_desc": {
+  "en": "Inspectors are searching storerooms and prosecuting traders who sell above the legal price.",
+  "ja": "検査官が倉庫を捜索し、法定価格を超えて売る商人を訴追しています。"
+ },
+ "te_prc_rationing_modifier_desc": {
+  "en": "Scarce goods are sold at a set price, and each household may buy only its share.",
+  "ja": "不足する商品は定められた価格で売られ、各世帯は割り当て分しか買えません。"
+ },
+ "te_prc_release_modifier_desc": {
+  "en": "Prices that our controls held down are catching up, and taxes are worth less by the time they are collected.",
+  "ja": "統制で抑えていた物価が追いつきつつあり、税金は徴収される頃には目減りしています。"
+ },
+ "te_prc_requisition_modifier_desc": {
+  "en": "We have seized goods that producers were keeping off the market.",
+  "ja": "生産者が市場に出さずにいた商品を差し押さえました。"
+ },
  "te_px_arms_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
   "ja": "[INITIATOR_COUNTRY.GetName]が我が国への武器供与を停止しました。"
@@ -16094,6 +16358,54 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "ja": "共同研究所がこの国に$te_rc_technology_embargo$を課しています。禁輸が続く間、[concept_technology_spread]は削減され、ブロックが世界の[concept_innovation]に占める割合が大きいほど、削減は大きくなります。"
+ },
+ "te_reb_calmed_modifier_desc": {
+  "en": "The government is putting right what the movement's people complain of.",
+  "ja": "政府は、運動の支持者が訴える不満を正しつつあります。"
+ },
+ "te_reb_campaign_modifier_desc": {
+  "en": "People are tired of sending soldiers against a rebellion in their own country.",
+  "ja": "人々は、自国内の反乱に兵士を送り続けることに疲れています。"
+ },
+ "te_reb_cost_modifier_desc": {
+  "en": "The army, the guards and the relief that answer a rebellion have to be paid for.",
+  "ja": "反乱に対応する軍、警備隊、救済には費用がかかります。"
+ },
+ "te_reb_courts_modifier_desc": {
+  "en": "Men who fought in the rebellion are being tried one by one.",
+  "ja": "反乱で戦った者たちが、一人ずつ裁判にかけられています。"
+ },
+ "te_reb_escorts_modifier_desc": {
+  "en": "Supplies travel only under heavy guard, which slows them and uses up more of them.",
+  "ja": "補給物資は厳重な護衛の下でしか運べず、そのために遅れ、消費も増えます。"
+ },
+ "te_reb_officers_tried_modifier_desc": {
+  "en": "Officers are answering in court for what their men did to a village.",
+  "ja": "部下が村にしたことについて、士官たちが法廷で責任を問われています。"
+ },
+ "te_reb_pardons_modifier_desc": {
+  "en": "The government has pardoned people who fired on its soldiers.",
+  "ja": "政府は、自国の兵士に発砲した人々を恩赦しました。"
+ },
+ "te_reb_relief_modifier_desc": {
+  "en": "Officials are settling complaints in the countryside, and the government has to back them against everyone who profits from the old ways.",
+  "ja": "役人が農村部の苦情を解決しており、政府は旧来のやり方で利益を得る者すべてを敵に回して役人を支えなければなりません。"
+ },
+ "te_reb_rising_modifier_desc": {
+  "en": "Armed rebels move about here at night, and builders and settlers stay away.",
+  "ja": "武装した反乱軍が夜に出没し、建設者も入植者も寄りつきません。"
+ },
+ "te_reb_stirred_modifier_desc": {
+  "en": "The movement's rebels hold ground, and the way the government fights them is making new ones.",
+  "ja": "運動の反乱軍が土地を支配し、政府の戦い方が新たな反乱兵を生んでいます。"
+ },
+ "te_reb_veterans_modifier_desc": {
+  "en": "Many of these soldiers fought in the countryside before the war began, and they know the land.",
+  "ja": "この兵士たちの多くは戦争前に農村部で戦った経験があり、土地を熟知しています。"
+ },
+ "te_reb_villages_modifier_desc": {
+  "en": "People here live behind fences and walk long distances to their fields.",
+  "ja": "ここの人々は柵の内側で暮らし、遠い道のりを歩いて畑に通っています。"
  },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",

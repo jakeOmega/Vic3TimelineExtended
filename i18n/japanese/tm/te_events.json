@@ -23731,6 +23731,170 @@
   "en": "Our Bloc Leaves Us to Our Creditors",
   "ja": "ブロックは我々を債権者の手に委ねた"
  },
+ "te_cfl.1.a": {
+  "en": "Send them home. They have done enough.",
+  "ja": "兵士たちを家に帰そう。もう十分に尽くしてくれた。"
+ },
+ "te_cfl.1.b": {
+  "en": "Not yet. Tell them to dig in where they stand.",
+  "ja": "まだだ。今いる場所に塹壕を掘れと伝えよ。"
+ },
+ "te_cfl.1.d": {
+  "en": "We have signed an armistice with [SCOPE.sCountry('te_cfl_them').GetName]. Each army keeps the land it stood on when the firing stopped, and a capital that was taken goes back to its owner. No peace treaty has been signed. Officers from both sides are walking the line together, and the army asks whether the soldiers who fought for it may go home.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]との間で休戦協定を結びました。両軍は砲火がやんだ時点で立っていた土地を保持し、占領されていた首都は持ち主に返されます。講和条約は結ばれていません。双方の士官が共に停戦ラインを歩いて確認しており、軍は、戦った兵士たちを帰郷させてもよいかと尋ねています。"
+ },
+ "te_cfl.1.f": {
+  "en": "The two parties met at the marker stone. Each had brought a map, a bag of stakes and a man with a mallet.\\n\\nThey laid the maps side by side on the ground and found that they disagreed by the width of a field. The officers paced the field from one end to the other. The older of the two drew a line down the middle with the heel of his boot, and the other nodded, and both corrected their maps.\\n\\nThe men with the mallets drove a stake every fifty paces. A farmer stood at the edge of the field with a hoe on her shoulder and watched them work. When the last stake was in, she walked along the row, counting how many of her furrows were on each side.",
+  "ja": "両者は境界石の前で落ち合った。それぞれが地図と杭の入った袋、そして木槌を持つ男を一人連れていた。\\n\\n地図を地面に並べてみると、畑一枚分の幅で食い違っていた。士官たちは畑を端から端まで歩いて測った。年長の方が長靴のかかとで真ん中に線を引くと、もう一方はうなずき、二人とも自分の地図を直した。\\n\\n木槌の男たちは五十歩ごとに杭を打った。一人の農婦が鍬を肩に畑の端に立ち、その作業を見ていた。最後の杭が打たれると、彼女は杭の列に沿って歩き、自分の畝がそれぞれの側に何本あるかを数えた。"
+ },
+ "te_cfl.1.t": {
+  "en": "The Guns Fall Silent",
+  "ja": "砲声がやむ"
+ },
+ "te_cfl.10.a": {
+  "en": "Sign it. We can live with this border.",
+  "ja": "署名せよ。この国境なら受け入れられる。"
+ },
+ "te_cfl.10.b": {
+  "en": "No. We have given up nothing.",
+  "ja": "断る。我々は何も諦めていない。"
+ },
+ "te_cfl.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to recognize the cease-fire line as the border between our two countries. Each side would give up its claims to the land across it for good. Our own ministers disagree over whether to sign.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]政府が、停戦ラインを両国の国境として認めようと申し入れてきました。双方は線の向こうの土地に対する請求を永久に放棄することになります。署名すべきかどうかで、閣僚の意見は割れています。"
+ },
+ "te_cfl.10.f": {
+  "en": "\\\"You have written border,\\\" the older clerk said. \\\"The word is line. It has been line in every paper since the armistice.\\\"\\n\\n\\\"The draft says border. That is the whole point of the draft.\\\"\\n\\n\\\"Then it will need a new map. The one we print now has their land in our color, with a dotted line through it.\\\"\\n\\n\\\"I have asked for one.\\\"\\n\\n\\\"And what do I tell the people who write to us about their houses over there? I have a cabinet full of deeds. We told them to keep the deeds safe.\\\"\\n\\n\\\"There is money in the draft for claims of that kind. It is in the fourth article.\\\"\\n\\nThe older clerk turned the pages until she found it, and read it through twice with her finger under the words.",
+  "ja": "「国境とお書きになりましたね」と年長の書記官が言った。「正しい言葉はラインです。休戦以来、どの文書でもラインでした」\\n\\n「草案には国境とある。それこそが草案の眼目だ」\\n\\n「それなら新しい地図が必要になります。今刷っている地図では、向こうの土地が我が国の色で塗られ、その中を点線が通っています」\\n\\n「もう依頼してある」\\n\\n「では、向こうに残した家のことで手紙を寄こす人々には何と言えばいいのですか。戸棚は権利書でいっぱいです。大切に保管しておくようにと伝えてきたのですよ」\\n\\n「そういう請求に充てる金は草案にある。第四条だ」\\n\\n年長の書記官はページをめくって該当の条を見つけ、文字を指でたどりながら二度読み返した。"
+ },
+ "te_cfl.10.t": {
+  "en": "A Border Like Any Other",
+  "ja": "どこにでもある国境"
+ },
+ "te_cfl.12.a": {
+  "en": "Let them have it. We will hold them to the debt.",
+  "ja": "くれてやろう。この借りは必ず返してもらう。"
+ },
+ "te_cfl.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_cfl_half').GetName] is no longer our [concept_subject] and becomes part of [SCOPE.sCountry('te_cfl_them').GetName], which owes us an [concept_obligation].",
+  "ja": "[SCOPE.sCountry('te_cfl_half').GetName]は我が国の[concept_subject]ではなくなり、[SCOPE.sCountry('te_cfl_them').GetName]の一部になります。同国は我が国に[concept_obligation]を負います。"
+ },
+ "te_cfl.12.b": {
+  "en": "No. That government is under our protection.",
+  "ja": "断る。あの政府は我々の保護下にある。"
+ },
+ "te_cfl.12.d": {
+  "en": "Envoys from [SCOPE.sCountry('te_cfl_them').GetName] have come to ask about [SCOPE.sCountry('te_cfl_half').GetName], whose government lives under our protection. They say that the two are one people and should be one country. They ask us to withdraw our protection and let the two join. In return, [SCOPE.sCountry('te_cfl_them').GetName] would be in our debt.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]の使節が、我が国の保護下にある[SCOPE.sCountry('te_cfl_half').GetName]の政府について話し合いに来ました。使節は、両者は一つの民であり、一つの国になるべきだと言います。保護を解き、両者の合流を認めてほしいとのことです。その見返りに、[SCOPE.sCountry('te_cfl_them').GetName]は我が国に借りを作ります。"
+ },
+ "te_cfl.12.f": {
+  "en": "Before the envoys arrived, two men from the museum carried an old map up from the cellar and hung it in the conference room. It showed the country in one color. It had hung in a school until the war, and children's fingers had worn the paper thin around the capital.\\n\\nThe envoys came in and stopped in front of it. One of them looked for a town, found it, and showed it to the others. Then they took their places along the window side of the table. An usher filled the glasses. A secretary went round with two sets of papers and laid one at each seat, and when she came to the last chair she was a set short and went out to have it copied.",
+  "ja": "使節の到着前、博物館の二人の男が地下室から古い地図を運び出し、会議室に掛けた。そこでは国全体が一色に塗られていた。戦争まで学校に掛かっていたもので、首都のあたりは子供たちの指で紙が薄くすり減っていた。\\n\\n入ってきた使節たちは、その前で足を止めた。一人が町を探し当て、ほかの者に見せた。それから彼らは窓側の席に着いた。案内係がグラスを満たした。秘書が二組の書類を持って回り、席ごとに一部ずつ置いたが、最後の席で一部足りなくなり、写しを取りに出て行った。"
+ },
+ "te_cfl.12.t": {
+  "en": "One Country Again",
+  "ja": "再び一つの国へ"
+ },
+ "te_cfl.2.a": {
+  "en": "No. We took it and we will govern it.",
+  "ja": "断る。我々が奪った土地は我々が治める。"
+ },
+ "te_cfl.2.a_tt": {
+  "en": "We keep the land. As long as the line lasts, the states we took pay #R 20%#! less tax and the effects of [concept_turmoil] there are #R 20%#! worse.",
+  "ja": "土地を保持します。停戦ラインが存続する限り、奪った州の税収は#R 20%#!減り、そこでの[concept_turmoil]の影響は#R 20%#!悪化します。"
+ },
+ "te_cfl.2.b": {
+  "en": "Give them their offices, their seal and our protection.",
+  "ja": "彼らに官庁と国璽、そして我々の保護を与えよう。"
+ },
+ "te_cfl.2.b_tt": {
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ja": "奪った州のうち、[SCOPE.sCountry('te_cfl_them').GetName]の人々の[Concept('concept_homeland','$concept_homelands|q$')]である州は、独立した国として我が国の[concept_puppet]になります。それ以外の土地は保持します。休戦で生じた[concept_infamy]の半分が戻ります。\\nその後、停戦ラインは新国家と[SCOPE.sCountry('te_cfl_them').GetName]の間に引かれ、同国は傀儡国を手放すよう我が国に求めることができます。"
+ },
+ "te_cfl.2.d": {
+  "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
+  "ja": "我が軍は、[SCOPE.sCountry('te_cfl_them').GetName]から奪った土地を統治しています。その土地の政治家の一団が訪ねてきました。彼らは自分たちの政府を樹立し、全国民の代表を名乗って、我が国の保護を仰ぎたいと申し出ています。[SCOPE.sCountry('te_cfl_them').GetName]は彼らを裏切り者と呼んでいます。"
+ },
+ "te_cfl.2.f": {
+  "en": "To the commander of the army, from the committee of citizens in the occupied land. You have asked us in writing what we want, and we answer in writing. We want a government with offices, a seal and a budget. We want our own police at the crossroads, because people will not bring a complaint to a foreign soldier. We can name candidates for every ministry within the week, and a list is attached with what each of them did before the war. In return we will sign whatever treaty of protection your government thinks fit. We ask that your answer be public, since some of us can't go back to our homes across the line now that our names are known.",
+  "ja": "占領地の市民委員会より、軍司令官閣下へ。我々の望みを文書で尋ねられたので、文書でお答えします。我々が望むのは、官庁と国璽と予算を持つ政府です。交差点には我々自身の警察を置きたいと考えます。人々は外国の兵士に訴えを持ち込まないからです。一週間以内に全省の候補者を挙げることができます。それぞれが戦前に何をしていたかを記した名簿を添えます。見返りに、貴国政府がふさわしいと考える保護条約にはいかなるものでも署名します。回答は公にしていただきたい。名が知られた今、線の向こうの故郷に帰れない者がいるのです。"
+ },
+ "te_cfl.2.t": {
+  "en": "Who Governs Here?",
+  "ja": "ここを治めるのは誰か"
+ },
+ "te_cfl.3.a": {
+  "en": "They may fire back, and they need not count the rounds.",
+  "ja": "撃ち返してよい。弾を数える必要はない。"
+ },
+ "te_cfl.3.b": {
+  "en": "Hold fire. Send a protest and keep the patrols back.",
+  "ja": "発砲を控えよ。抗議を送り、巡回隊は下がらせる。"
+ },
+ "te_cfl.3.c": {
+  "en": "They broke the cease-fire. We will take our land back.",
+  "ja": "奴らは停戦を破った。我々の土地を取り戻す。"
+ },
+ "te_cfl.3.d": {
+  "en": "One of our patrols came under fire at the cease-fire line and shot back. The firing spread to the posts on either side and went on until dark. The government of [SCOPE.sCountry('te_cfl_them').GetName] says that our soldiers fired first. The army is waiting for orders.",
+  "ja": "我が軍の巡回隊が停戦ラインで銃撃を受け、撃ち返しました。銃撃は両隣の哨所に広がり、日が暮れるまで続きました。[SCOPE.sCountry('te_cfl_them').GetName]政府は、我が軍の兵士が先に撃ったと主張しています。軍は命令を待っています。"
+ },
+ "te_cfl.3.f": {
+  "en": "From the logbook of a post on the cease-fire line, in the hand of the officer on watch:\\n\\nThe patrol left by the east gate, because the west path had been reported soft after the rain.\\nThree shots were heard from the far side. I had them counted, since the last report was sent back to us for giving no number.\\nThe patrol lay down in the ditch and fired. The sergeant says that he gave the order, and I have written down his name at his own request.\\nThe post to our left opened fire without being asked. I sent a runner to find out what they were shooting at, and they did not know.\\nFiring stopped when neither side could see. One man is hurt in the hand and has been sent to the rear, as the wound needs a surgeon.\\nThe far side has lit its fires in the usual places, so I have let the men light theirs.",
+  "ja": "停戦ラインの哨所の日誌より、当直士官の筆跡：\\n\\n雨で西の道がぬかるんでいるとの報告があり、巡回隊は東の門から出た。\\n向こう側から銃声が三発聞こえた。前回の報告が数の記載なしとして差し戻されたので、数えさせた。\\n巡回隊は溝に伏せて発砲した。軍曹は自分が命令を出したと言い、本人の求めに応じて名を書き留めた。\\n左の哨所が指示もなく発砲を始めた。何を撃っているのか伝令に確かめさせたが、彼らにもわからなかった。\\n両者とも見えなくなると銃撃はやんだ。一名が手を負傷し、軍医の処置が必要なため後方へ送った。\\n向こう側はいつもの場所に火を焚いたので、部下にも火を焚くことを許した。"
+ },
+ "te_cfl.3.t": {
+  "en": "Shots Across the Line",
+  "ja": "線を越える銃声"
+ },
+ "te_cfl.5.a": {
+  "en": "Open a crossing, and let them see each other.",
+  "ja": "通行所を開き、互いに会わせよう。"
+ },
+ "te_cfl.5.a_tt": {
+  "en": "People in [SCOPE.sCountry('te_cfl_them').GetName] live better than ours do, and our visitors will see it.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]の人々は我が国の人々より良い暮らしをしており、訪問者はそれを目にすることになります。"
+ },
+ "te_cfl.5.b": {
+  "en": "Not yet. We can't know who would come across with them.",
+  "ja": "まだだ。誰が一緒に渡ってくるかわからない。"
+ },
+ "te_cfl.5.d": {
+  "en": "The line runs between parents and children, and between brothers and sisters. Families on our side have petitioned the government to open one crossing for visits. [SCOPE.sCountry('te_cfl_them').GetName] says that it will open its side if we open ours.",
+  "ja": "停戦ラインは、親と子、兄弟姉妹の間を引き裂いています。我が国側の家族が、訪問のための通行所を一つ開くよう政府に請願しました。[SCOPE.sCountry('te_cfl_them').GetName]は、我が国が開くなら自国側も開くと言っています。"
+ },
+ "te_cfl.5.f": {
+  "en": "To my sister, by the hand of a friend who knows a way across. We are all well here. Your letter took so long that the baby you asked about is walking. I have put my name on the petition for the visits, and so has everyone in our street who has somebody on your side. They asked us to write down who we would go to see and how we are related. I wrote your name and then I did not know what to put for the address, because they have changed the names of the streets where you are. Tell me the new one. Tell me also whether you need shoes, and what size the boys are now, and I will bring them myself when the crossing opens. Your loving brother.",
+  "ja": "道を知る友に託して、妹へ。こちらはみな元気だ。おまえの手紙は届くのに時間がかかりすぎて、おまえが尋ねていた赤ん坊はもう歩いている。私は訪問の請願に名を連ねた。通りでそちらに身内のいる者はみなそうした。誰に会いに行き、どういう間柄かを書けと言われた。おまえの名を書いたところで、住所に何と書けばいいかわからなくなった。そちらの通りの名が変わったからだ。新しい名を教えてくれ。靴が必要かどうか、子供たちの今の寸法も教えてくれ。通行所が開いたら自分で持っていく。おまえを愛する兄より。"
+ },
+ "te_cfl.5.t": {
+  "en": "Families on Both Sides",
+  "ja": "両側に暮らす家族"
+ },
+ "te_cfl.7.a": {
+  "en": "Sign it. The line can wait.",
+  "ja": "署名せよ。線の問題は後回しでいい。"
+ },
+ "te_cfl.7.a_tt": {
+  "en": "Our [concept_truce] with [SCOPE.sCountry('te_cfl_them').GetName] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]との[concept_truce]が、[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]か月で改めて始まります。"
+ },
+ "te_cfl.7.b": {
+  "en": "No. We will not bind our hands again.",
+  "ja": "断る。二度と自らの手を縛りはしない。"
+ },
+ "te_cfl.7.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to extend the truce. It would start again from the day we sign, with the same line and the same rules for the soldiers who guard it. Nothing in the paper says whose land it is. The army points out that the truce would bind us as well as them.",
+  "ja": "[SCOPE.sCountry('te_cfl_them').GetName]政府が停戦協定の延長を申し入れてきました。署名した日から改めて始まり、停戦ラインも、それを守る兵士の規則も変わりません。文書には、土地が誰のものかは一切書かれていません。軍は、この協定が相手だけでなく我々も縛ると指摘しています。"
+ },
+ "te_cfl.7.f": {
+  "en": "Remarks heard on the day the offer became known.\\n\\n\\\"My son is at the line. Let them sign it.\\\"\\n\\n\\\"I would rather have a bad paper than another year of lists on the wall of the town hall.\\\"\\n\\n\\\"We signed once, and they have used the time to dig. I have seen what they built, because I sell them eggs.\\\"\\n\\n\\\"It is the same paper with a new date on it. I read them side by side.\\\"\\n\\n\\\"I left a house over there with the table laid. Every time they sign, it is somebody else's for longer.\\\"",
+  "ja": "申し入れが知れ渡った日に聞かれた声。\\n\\n「息子は線の前にいます。署名してください」\\n\\n「町役場の壁に名簿が貼られる年がもう一年続くより、まずい紙切れの方がましだ」\\n\\n「一度署名して、奴らはその間に塹壕を掘った。何を作ったかこの目で見たよ。卵を売りに行っているからな」\\n\\n「日付が新しいだけの同じ紙だ。並べて読んだんだ」\\n\\n「向こうに食卓の支度をしたまま家を置いてきた。署名されるたびに、あの家が他人のものである時間が長くなる」"
+ },
+ "te_cfl.7.t": {
+  "en": "Five More Years",
+  "ja": "さらに五年"
+ },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
   "ja": "街頭の警官を増やす。"
@@ -27583,6 +27747,54 @@
   "en": "A Currency of Our Own",
   "ja": "我々自身の通貨"
  },
+ "te_io_events.1.a": {
+  "en": "Sign the charter.",
+  "ja": "憲章に署名する。"
+ },
+ "te_io_events.1.b": {
+  "en": "We will watch from outside.",
+  "ja": "外から見守ろう。"
+ },
+ "te_io_events.1.d_con": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it.",
+  "ja": "[SCOPE.sCountry('te_io_fo').GetName]が、加盟国が互いに協議する評議会を設立し、我が国にも参加を求めています。"
+ },
+ "te_io_events.1.d_def": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
+  "ja": "[SCOPE.sCountry('te_io_fo').GetName]が共同防衛のための機構を設立し、我が国にも参加を求めています。"
+ },
+ "te_io_events.1.d_trd": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
+  "ja": "[SCOPE.sCountry('te_io_fo').GetName]が加盟国間の貿易のための機構を設立し、我が国にも参加を求めています。"
+ },
+ "te_io_events.1.f": {
+  "en": "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry.",
+  "ja": "使節は憲章の草案を卓上に置き、原加盟国はすでにインクの乾いた二つの署名の間に、我が国のための欄を空けておいたと述べた。"
+ },
+ "te_io_events.1.t": {
+  "en": "An Invitation to Join",
+  "ja": "加盟への招待"
+ },
+ "te_io_events.2.a": {
+  "en": "We stand with them.",
+  "ja": "彼らと共に立つ。"
+ },
+ "te_io_events.2.b": {
+  "en": "This is not our quarrel.",
+  "ja": "これは我々の争いではない。"
+ },
+ "te_io_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked.",
+  "ja": "[SCOPE.sCountry('te_io_att').GetName]が、我が国と共同防衛の機構に加盟する[SCOPE.sCountry('te_io_target').GetName]に対して動き出しました。加盟国は、攻撃を受けた国と共に立つことを求められています。"
+ },
+ "te_io_events.2.f": {
+  "en": "The telegram quoted the charter's fifth article in full, then asked for an answer by morning.",
+  "ja": "電報は憲章の第五条を全文引用したうえで、朝までに回答するよう求めていた。"
+ },
+ "te_io_events.2.t": {
+  "en": "An Ally Calls",
+  "ja": "同盟国の呼びかけ"
+ },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
   "ja": "裁判官に判断させよ。"
@@ -28762,6 +28974,502 @@
  "te_mandate.1.t": {
   "en": "What the Bank Is For",
   "ja": "銀行は何のためにあるのか"
+ },
+ "te_nationalization.1.a": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]に通告する。"
+ },
+ "te_nationalization.1.a_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]は我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を所有しています。そのすべてを接収する意向を同国政府に伝えると、1、2週間で回答があります。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。"
+ },
+ "te_nationalization.1.b": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]に通告する。"
+ },
+ "te_nationalization.1.b_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]は我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!を所有しています。そのすべてを接収する意向を同国政府に伝えると、1、2週間で回答があります。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。"
+ },
+ "te_nationalization.1.c": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]に通告する。"
+ },
+ "te_nationalization.1.c_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]は我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!を所有しています。そのすべてを接収する意向を同国政府に伝えると、1、2週間で回答があります。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。"
+ },
+ "te_nationalization.1.d": {
+  "en": "A few foreign countries hold most of the foreign property here. If we mean to take any of it, one of their governments must be told first. What it answers will show us what the property is worth to it.",
+  "ja": "我が国にある外国資産の大半は、少数の外国が保有しています。そのいずれかを接収するつもりなら、まず相手国政府の一つに伝えなければなりません。その回答によって、相手にとって資産がどれほどの価値を持つかがわかるでしょう。"
+ },
+ "te_nationalization.1.e": {
+  "en": "Leave them all as they are.",
+  "ja": "すべて現状のままにする。"
+ },
+ "te_nationalization.1.e_tt": {
+  "en": "Nobody is told anything.",
+  "ja": "誰にも何も通告しません。"
+ },
+ "te_nationalization.1.f": {
+  "en": "From the instructions to the surveyors:\\n\\nList every building in which foreigners hold shares.\\nWrite down who holds them, and ask to see the deed.\\nWhere two firms claim the same shares, write down both.\\nDo not discuss prices with the managers. They will ask.\\nCount the storerooms last, when the clerks have gone home and the doors can be sealed behind you.",
+  "ja": "調査官への指示より：\\n\\n外国人が持ち分を有する建物をすべて書き出すこと。\\n誰が保有しているかを記し、権利書の提示を求めること。\\n二つの会社が同じ持ち分を主張する場合は、両方を記すこと。\\n経営者と価格の話をしないこと。向こうは必ず尋ねてくる。\\n倉庫の確認は最後にすること。事務員が帰り、背後の扉を封印できるようになってからだ。"
+ },
+ "te_nationalization.1.t": {
+  "en": "A Name on the Deeds",
+  "ja": "権利書に記された名"
+ },
+ "te_nationalization.10.a": {
+  "en": "They took a risk abroad, and they lost.",
+  "ja": "国外で危険を冒し、そして負けたのだ。"
+ },
+ "te_nationalization.10.a_tt": {
+  "en": "We give up the claim against [SCOPE.sCountry('te_nz_host').GetName].",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]に対する請求を放棄します。"
+ },
+ "te_nationalization.10.b": {
+  "en": "Send them the bill, and keep sending it.",
+  "ja": "請求書を送れ。何度でも送り続けろ。"
+ },
+ "te_nationalization.10.b_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName]. If it never pays, the claim lapses after ten years.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]に#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!を請求します。支払われなければ、請求は10年後に失効します。"
+ },
+ "te_nationalization.10.c": {
+  "en": "Nobody here will buy from them, or sell to them.",
+  "ja": "我が国の誰も、彼らから買わず、彼らに売らない。"
+ },
+ "te_nationalization.10.c_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName], and organize a boycott. Its [concept_trade_advantage] falls by #v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#! at first. The higher our rank, the more countries follow us. The boycott weakens each month, and ends when the claim does. We can keep up only one boycott at a time.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]に#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!を請求し、ボイコットを組織します。同国の[concept_trade_advantage]は当初#v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#!低下します。我が国のランクが高いほど、多くの国が追随します。ボイコットは毎月弱まり、請求がなくなると終わります。同時に維持できるボイコットは一つだけです。"
+ },
+ "te_nationalization.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has nationalized property that our investors owned there. By its own valuation, #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! of what it took has not been paid for. The owners have come to our government with their deeds and their accounts, and ask what it will do for them.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]政府が、我が国の投資家が同国に所有していた資産を国有化しました。同国自身の評価でも、接収したもののうち#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!が未払いです。所有者たちは権利書と帳簿を携えて政府を訪れ、何をしてくれるのかと尋ねています。"
+ },
+ "te_nationalization.10.d_again": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has still not paid #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! for the property it took from our investors. The owners have come back to our government. They say that they have been patient, and ask whether it means to do anything more.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]は、我が国の投資家から接収した資産の代金#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!をいまだに支払っていません。所有者たちが再び政府を訪れました。彼らは辛抱して待ってきたと言い、政府はこれ以上何かするつもりがあるのかと尋ねています。"
+ },
+ "te_nationalization.10.e": {
+  "en": "Then we will collect it ourselves.",
+  "ja": "ならば我々自身の手で取り立てる。"
+ },
+ "te_nationalization.10.e_tt": {
+  "en": "We open a [concept_diplomatic_play] to humiliate [SCOPE.sCountry('te_nz_host').GetName]. If we succeed, it owes our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!. If we back down or fail, the claim is void.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]に屈辱を与えるための[concept_diplomatic_play]を始めます。成功すれば、同国は我が国の投資家に#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!を支払う義務を負います。撤回するか失敗すれば、請求は無効になります。"
+ },
+ "te_nationalization.10.f": {
+  "en": "To the government, from the shareholders.\\n\\nWe enclose the deeds, the accounts and the letter in which we were told that our buildings are no longer ours. Our managers were given until the evening to leave. The staff were told to stay and to take their orders from an official. We are owed more than we have been offered, and we have no court to bring this to. We ask the government to act for us, and to tell us how.",
+  "ja": "政府御中、株主一同より。\\n\\n権利書と帳簿、そして当社の建物はもはや当社のものではないと告げる書状を同封いたします。経営者は夕方までに退去するよう命じられました。従業員は残って役人の指示に従うように言われました。提示された額では足りず、これを訴え出る法廷もありません。政府が我々に代わって行動し、その方法をお示しくださるようお願いいたします。"
+ },
+ "te_nationalization.10.g": {
+  "en": "The money is on its way. File the deeds.",
+  "ja": "支払いはもうすぐ届く。権利書はしまっておけ。"
+ },
+ "te_nationalization.10.g_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has settled the claim since we were asked.",
+  "ja": "お尋ねの後、[SCOPE.sCountry('te_nz_host').GetName]は請求を清算しました。"
+ },
+ "te_nationalization.10.t": {
+  "en": "Our Investors Want an Answer",
+  "ja": "投資家が回答を求めている"
+ },
+ "te_nationalization.11.a": {
+  "en": "Pay them, and be done with it.",
+  "ja": "支払って、終わりにしよう。"
+ },
+ "te_nationalization.11.b": {
+  "en": "Half. That is more than they expected.",
+  "ja": "半額だ。向こうの期待以上だろう。"
+ },
+ "te_nationalization.11.b_tt": {
+  "en": "The claimant answers within a few days. If it accepts, we pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#! over five years, and the claim ends.",
+  "ja": "請求国は数日以内に回答します。受け入れれば、我が国は5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#!を支払い、請求は終わります。"
+ },
+ "te_nationalization.11.c": {
+  "en": "We owe them nothing.",
+  "ja": "彼らには何の借りもない。"
+ },
+ "te_nationalization.11.c_tt": {
+  "en": "The claim stays open, and lenders stay wary of us. The claimant thinks again every three years. We can still pay from the journal entry.",
+  "ja": "請求は未解決のままとなり、貸し手は我が国を警戒し続けます。請求国は3年ごとに考え直します。ジャーナル記事からはいつでも支払えます。"
+ },
+ "te_nationalization.11.d_boycott": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us. Until we pay, its merchants will not trade with us, and it is asking other countries to follow.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府が、我が国が資産を接収した所有者たちの件を取り上げました。同国は我が国に#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!を請求しています。支払うまで同国の商人は我が国と取引せず、他国にも追随を呼びかけています。"
+ },
+ "te_nationalization.11.d_claim": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and says that it will ask again until it is paid.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府が、我が国が資産を接収した所有者たちの件を取り上げました。同国は我が国に#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!を請求し、支払われるまで何度でも求めると言っています。"
+ },
+ "te_nationalization.11.d_ultimatum": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and it has begun to prepare its armed forces in case we refuse.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府が、我が国が資産を接収した所有者たちの件を取り上げました。同国は我が国に#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!を請求し、拒否された場合に備えて軍の準備を始めています。"
+ },
+ "te_nationalization.11.f": {
+  "en": "Heard on the day the reply came:\\n\\n\\\"My wages come on the same day as before. I could not tell you who signs for them.\\\"\\n\\n\\\"They took money out of here every year. Now they want paying for leaving.\\\"\\n\\n\\\"We should have paid. Who will lend to us now?\\\"\\n\\n\\\"The new manager asked us how the pumps work. We showed him.\\\"",
+  "ja": "回答が届いた日に聞かれた声：\\n\\n「給料は前と同じ日に出る。誰が署名しているのかは知らないがね」\\n\\n「あいつらは毎年ここから金を持ち出していた。今度は出て行く代金を払えだとさ」\\n\\n「払うべきだった。これから誰が我々に金を貸してくれる？」\\n\\n「新しい支配人にポンプの動かし方を聞かれた。教えてやったよ」"
+ },
+ "te_nationalization.11.t": {
+  "en": "The Owners' Government Replies",
+  "ja": "所有者の政府からの返答"
+ },
+ "te_nationalization.12.a": {
+  "en": "Accept it, and close the file.",
+  "ja": "受け入れて、この件を終わりにする。"
+ },
+ "te_nationalization.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] pays our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! over five years. Our claim ends, and so does any boycott.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]は5年かけて我が国の投資家に#v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#!を支払います。我が国の請求は終わり、ボイコットも終わります。"
+ },
+ "te_nationalization.12.b": {
+  "en": "All of it, or nothing.",
+  "ja": "全額でなければ、何もいらない。"
+ },
+ "te_nationalization.12.b_tt": {
+  "en": "Our claim stands.",
+  "ja": "請求は維持されます。"
+ },
+ "te_nationalization.12.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] offers #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! to settle our claim for the property it took. It asks for a signed statement that nothing more is owed.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]政府は、接収した資産をめぐる我が国の請求を清算するため、#v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#!を提示しています。これ以上の債務はないとする署名入りの声明を求めています。"
+ },
+ "te_nationalization.12.f": {
+  "en": "\\\"Take it,\\\" said the older partner. \\\"Half of something.\\\"\\n\\n\\\"Half of what is ours.\\\"\\n\\n\\\"It was ours. Now it is a file. Every year the file gets thicker, and we pay the people who keep it.\\\"\\n\\n\\\"If we sign this, the next government that wants our property will know the price.\\\"\\n\\n\\\"Then write that down, and send it to the government with my note. Let them weigh the two.\\\"",
+  "ja": "「受け取ろう」と年長の共同経営者が言った。「半分でも、ないよりはいい」\\n\\n「我々のものの半分だ」\\n\\n「我々のものだった。今では一冊の書類綴じだ。毎年その綴じ込みは厚くなり、我々は管理する連中に金を払っている」\\n\\n「これに署名すれば、次に我々の資産を欲しがる政府は値段を知ることになる」\\n\\n「ならそれを書いて、私の添え状と一緒に政府に送るといい。二つを天秤にかけてもらおう」"
+ },
+ "te_nationalization.12.t": {
+  "en": "Half a Loaf",
+  "ja": "半分のパン"
+ },
+ "te_nationalization.2.a": {
+  "en": "Everything has a price. Name ours.",
+  "ja": "何にでも値段はある。こちらの値を言おう。"
+ },
+ "te_nationalization.2.a_tt": {
+  "en": "We agree to sell for the full value, with interest, over five years. [SCOPE.sCountry('te_nz_host').GetName] can still take the property for less, or drop the matter.",
+  "ja": "利子を含む全額で、5年払いの売却に同意します。[SCOPE.sCountry('te_nz_host').GetName]は、より安い額で資産を接収するか、この件を取り下げることもできます。"
+ },
+ "te_nationalization.2.b": {
+  "en": "Offer them a share in the profits.",
+  "ja": "利益の分け前を提示する。"
+ },
+ "te_nationalization.2.b_tt": {
+  "en": "If [SCOPE.sCountry('te_nz_host').GetName] accepts, our investors keep their property, and we pay #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what they earn there. During that time, [SCOPE.sCountry('te_nz_host').GetName] can't give notice again.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]が受け入れれば、我が国の投資家は資産を維持し、我が国は10年間、毎月#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#!を支払います。金額は投資家が同国で得る利益に応じて変わります。その間、[SCOPE.sCountry('te_nz_host').GetName]は再び通告することができません。"
+ },
+ "te_nationalization.2.c": {
+  "en": "Tell them to keep their hands off it.",
+  "ja": "手を出すなと伝えよ。"
+ },
+ "te_nationalization.2.c_tt": {
+  "en": "We refuse. [SCOPE.sCountry('te_nz_host').GetName] must now take the property against our will, or drop the matter.",
+  "ja": "拒否します。[SCOPE.sCountry('te_nz_host').GetName]は、我が国の意に反して資産を接収するか、この件を取り下げるしかありません。"
+ },
+ "te_nationalization.2.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has told us that it means to take over everything our investors own there. The property is worth #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!. It is waiting for our answer before it decides.",
+  "ja": "[SCOPE.sCountry('te_nz_host').GetName]政府が、我が国の投資家が同国に持つ資産をすべて接収する意向を伝えてきました。資産の価値は#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!です。同国は決定を下す前に、我が国の回答を待っています。"
+ },
+ "te_nationalization.2.f": {
+  "en": "\\\"I have managed this company's affairs there for as long as I have worked, and I will tell you what I told the official who came. We bought the land. We built what stands on it. We pay the taxes we are asked to pay, and we employ their people. If their government wants us gone, let it say so in writing and name a sum, and I will send it to the directors. I will not hand over the keys because someone has asked me politely.\\\"",
+  "ja": "「私は働き始めてからずっと、あちらでこの会社の業務を取り仕切ってきました。訪ねてきた役人に言ったのと同じことを申し上げます。土地は我々が買いました。その上の建物は我々が建てました。求められる税金は払い、現地の人々を雇っています。あちらの政府が我々に出て行ってほしいのなら、書面でそう述べて金額を示せばいい。取締役会に送ります。丁寧に頼まれたからといって、鍵を渡すつもりはありません」"
+ },
+ "te_nationalization.2.t": {
+  "en": "A Letter About Our Property",
+  "ja": "我が国の資産に関する書簡"
+ },
+ "te_nationalization.20.a": {
+  "en": "They are right. Bring us the list.",
+  "ja": "彼らの言う通りだ。名簿を持ってこい。"
+ },
+ "te_nationalization.20.a_tt": {
+  "en": "We choose an owner to give notice to. If we then give notice to none, #v lower strata#! turn against us.",
+  "ja": "通告する所有者を選びます。その後、誰にも通告しなければ、#v 下層階級#!が政府に反発します。"
+ },
+ "te_nationalization.20.b": {
+  "en": "A deed is a deed, whoever holds it.",
+  "ja": "誰が持っていようと、権利書は権利書だ。"
+ },
+ "te_nationalization.20.b_tt": {
+  "en": "Nothing is taken. Nobody asks again for eight years.",
+  "ja": "何も接収しません。8年間はこの問題が持ち出されません。"
+ },
+ "te_nationalization.20.d": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy, and people have begun to ask why. Speakers read out lists of foreign firms and what they earn here. Some of the government's own supporters have signed a petition that asks it to take over an industry.",
+  "ja": "外国人が我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!を所有しており、人々はその理由を問い始めています。演説者たちは外国の会社とその当地での利益の一覧を読み上げています。政府支持者の一部は、ある産業の接収を政府に求める請願書に署名しました。"
+ },
+ "te_nationalization.20.f": {
+  "en": "A foreman stood on a crate at the gate and read from a sheet of paper. He read the name of the company, then the name of the city where its owners live, then a sum. He waited while the people at the back asked those in front what he had said. Then he read the next name. When he had finished the sheet he folded it, got down, and carried the crate back inside, because the shift was starting.",
+  "ja": "職長が門の前で木箱の上に立ち、紙を読み上げた。会社の名、次にその持ち主が住む都市の名、そして金額。後ろの人々が前の人々に今何と言ったのかと尋ねる間、彼は待った。それから次の名を読んだ。紙を読み終えると折りたたみ、箱を降りて中へ運び戻した。交代の時間が始まるからだった。"
+ },
+ "te_nationalization.20.t": {
+  "en": "Whose Country Is It?",
+  "ja": "この国は誰のものか"
+ },
+ "te_nationalization.3.a": {
+  "en": "Take the share, and leave them the keys.",
+  "ja": "分け前を受け取り、鍵は彼らに残しておく。"
+ },
+ "te_nationalization.3.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_who').GetName] pays us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what its investors earn here. During that time, we can't give any owner notice.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]は10年間、毎月#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#!を我が国に支払います。金額は同国の投資家が当地で得る利益に応じて変わります。その間、我が国はどの所有者にも通告できません。"
+ },
+ "te_nationalization.3.b": {
+  "en": "Pay them what it is worth.",
+  "ja": "相応の代金を支払う。"
+ },
+ "te_nationalization.3.b_agreed_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います。[SCOPE.sCountry('te_nz_who').GetName]はこれに同意しているため、[concept_infamy]も[concept_relations]も失わず、同国の投資家に[concept_foreign_investment_rights]を与える条約は合意により終了します。"
+ },
+ "te_nationalization.3.b_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!を支払います。[concept_relations]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!低下します。我が国に対する請求は生じません。\\n同国の投資家に[concept_foreign_investment_rights]を与える条約は、他の条項ごとすべて終了します。条約一つを終了させるごとに、さらに#R 5#!の[concept_infamy]が生じます。"
+ },
+ "te_nationalization.3.c": {
+  "en": "A third is fair, after all they have taken out.",
+  "ja": "これまで吸い上げた分を考えれば、三分の一が妥当だ。"
+ },
+ "te_nationalization.3.c_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#! over five years. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the rest, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n5年かけて#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#!を支払います。[concept_infamy]が#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#!増加し、[concept_relations]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!低下します。[SCOPE.sCountry('te_nz_who').GetName]は残りの#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!を請求してきます。\\n同国の投資家に[concept_foreign_investment_rights]を与える条約は、他の条項ごとすべて終了します。条約一つを終了させるごとに、さらに#R 5#!の[concept_infamy]が生じます。"
+ },
+ "te_nationalization.3.d_price": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] answers that its investors will sell. They want the full value of the property, #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!, with interest. The decree that takes it over is drafted, except for the paragraph that says how much we pay.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府は、自国の投資家は売却に応じると回答しました。資産の全額#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!に利子を加えて支払うよう求めています。接収の布告は起草済みですが、支払額を記す段落だけが空いています。"
+ },
+ "te_nationalization.3.d_refusal": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] refuses to discuss the matter. Its investors will not sell, and it warns us not to touch what they own, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree is drafted, except for the paragraph that says how much we pay.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府は、この件の話し合いを拒否しました。同国の投資家は売却に応じず、同国は彼らの所有物に手を出さないよう警告しています。その価値は#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!です。布告は起草済みですが、支払額を記す段落だけが空いています。"
+ },
+ "te_nationalization.3.d_share": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] offers us a share in the profits if its investors may keep their property, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree that takes it over is drafted too, except for the paragraph that says how much we pay.",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]政府は、投資家が資産を維持できるなら利益の分け前を支払うと申し出ています。資産の価値は#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!です。接収の布告も起草済みですが、支払額を記す段落だけが空いています。"
+ },
+ "te_nationalization.3.e": {
+  "en": "They have been paid many times over. Give them nothing.",
+  "ja": "彼らはもう何倍も受け取っている。何も払うな。"
+ },
+ "te_nationalization.3.e_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay nothing. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the whole value, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ja": "[SCOPE.sCountry('te_nz_who').GetName]が当地に所有する#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!レベルをすべて接収します。他の[concept_nationally_owned]レベルと同様に[concept_bureaucracy]がかかります。\\n何も支払いません。[concept_infamy]が#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#!増加し、[concept_relations]は#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!低下します。[SCOPE.sCountry('te_nz_who').GetName]は全額の#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!を請求してきます。\\n同国の投資家に[concept_foreign_investment_rights]を与える条約は、他の条項ごとすべて終了します。条約一つを終了させるごとに、さらに#R 5#!の[concept_infamy]が生じます。"
+ },
+ "te_nationalization.3.f": {
+  "en": "The clerk had written the decree out three times, once for each sum, so that no time would be lost. The three copies lay side by side on the long table. Each had the same heading, the same list of buildings and the same space at the foot for a signature. The clerk filled the inkwell, squared the edges of the paper and went to stand by the door.",
+  "ja": "時間を無駄にしないように、書記官は金額ごとに布告を三通清書していた。三通は長机に並べて置かれた。どれも同じ表題、同じ建物の一覧、そして下部には同じ署名欄があった。書記官はインク壺を満たし、紙の端をそろえると、扉のそばに控えた。"
+ },
+ "te_nationalization.3.g": {
+  "en": "Think better of it, and burn the drafts.",
+  "ja": "考え直せ。草案は燃やすのだ。"
+ },
+ "te_nationalization.3.g_tt": {
+  "en": "We withdraw the notice, and nothing is taken. We can give notice again in two years.",
+  "ja": "通告を撤回し、何も接収しません。2年後に再び通告できます。"
+ },
+ "te_nationalization.3.t": {
+  "en": "The Price of It",
+  "ja": "その代価"
+ },
+ "te_one_party.1.a": {
+  "en": "Call the Central Committee together tonight, all of it.",
+  "ja": "今夜、中央委員会を全員招集せよ。"
+ },
+ "te_one_party.1.b": {
+  "en": "Send for the generals, and have them bring their troops.",
+  "ja": "将軍たちを呼び、部隊を連れて来させよ。"
+ },
+ "te_one_party.1.c": {
+  "en": "Have the police arrest them before the meeting opens.",
+  "ja": "会議が始まる前に、警察に逮捕させよ。"
+ },
+ "te_one_party.1.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has been counting votes among the leadership. The matter of [ROOT.GetCountry.GetRuler.GetFullName] is down for tomorrow's meeting, and several of those who will attend have already been promised something. We heard of it tonight from one of them, who has since stopped answering the door. There is time to call on one part of the state for help before the meeting opens.",
+  "ja": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName]が指導部内の票を数えています。明日の会議には[ROOT.GetCountry.GetRuler.GetFullName]の問題が議題に上っており、出席者の何人かはすでに何かを約束されています。今夜、そのうちの一人から知らせがありましたが、その者はそれきり戸口に応じません。会議が始まる前に、国家の一機関に助けを求める時間はあります。"
+ },
+ "te_one_party.1.f": {
+  "en": "The list had been folded so many times that it was coming apart. She laid it on the desk and held the corners down.\\n\\n\\\"These nine have promised their votes. These four want to be asked first. These two said yes to both sides.\\\"\\n\\n\\\"And you?\\\"\\n\\n\\\"I brought you the list.\\\"\\n\\nI read the names again, slowly, and put a small mark beside each one I had promoted myself. There were seven marks by the time I reached the bottom. I asked her to keep the others waiting downstairs, and then I asked who else had seen the paper.",
+  "ja": "その名簿は何度も折りたたまれて、ちぎれかけていた。彼女はそれを机に広げ、四隅を押さえた。\\n\\n「この九人は票を約束しました。この四人はまず打診を待っています。この二人は両方に承知と答えました」\\n\\n「それで、君は？」\\n\\n「名簿をお持ちしました」\\n\\n私は名前をもう一度ゆっくりと読み、自分の手で昇進させた者の横に一つずつ小さな印をつけた。一番下まで来ると、印は七つになっていた。私はほかの者を下で待たせておくよう彼女に頼み、それから、この紙を見た者はほかに誰かと尋ねた。"
+ },
+ "te_one_party.1.t": {
+  "en": "A Plot Against the Leader",
+  "ja": "指導者への陰謀"
+ },
+ "te_one_party.10.a": {
+  "en": "Ambition is no crime. Keep an eye on the visitors.",
+  "ja": "野心は罪ではない。来客には目を光らせておけ。"
+ },
+ "te_one_party.10.b": {
+  "en": "Offer our friend a great office, and plenty of paperwork.",
+  "ja": "我らが友には要職と、山ほどの書類仕事を与えよう。"
+ },
+ "te_one_party.10.d": {
+  "en": "People have begun to take their problems to [SCOPE.sCharacter('te_ops_rival_now').GetFullName] instead of [ROOT.GetCountry.GetRuler.GetFullName]. The visitors are officials with posts to fill and officers with complaints, and most of them leave satisfied. Nothing disloyal has been said, at least not where our own people could hear it.",
+  "ja": "人々は[ROOT.GetCountry.GetRuler.GetFullName]ではなく[SCOPE.sCharacter('te_ops_rival_now').GetFullName]に相談を持ち込むようになりました。訪れるのは、埋めるべき役職を抱えた役人や不満を持つ士官で、ほとんどが満足して帰っていきます。少なくとも我々の手の者に聞こえる範囲では、不忠な言葉は一つも出ていません。"
+ },
+ "te_one_party.10.f": {
+  "en": "From the porter's book, visitors to the lower office:\\n\\nA works manager came about a post for a nephew. The visit took ten minutes.\\nTwo officers came about their quarters. They had been to the upper office first and were told to write a letter.\\nA district secretary came to pay respects and brought pears.\\nAn official from the upper office came to ask how many visitors there had been. The book was shown.\\nA widow came about a pension. She was given a chair and a paper to take to the cashier.",
+  "ja": "守衛の帳面より、下階の執務室への来客：\\n\\n工場の支配人が甥の就職の件で来訪。所要十分。\\n士官二名が宿舎の件で来訪。先に上階の執務室へ行き、書面を出すように言われたとのこと。\\n地区書記が挨拶に来て、梨を持参。\\n上階の執務室の職員が、来客は何人あったかと尋ねに来た。帳面を見せた。\\n未亡人が年金の件で来訪。椅子を勧められ、会計係に持っていく書類を受け取った。"
+ },
+ "te_one_party.10.t": {
+  "en": "A Rival in the Party",
+  "ja": "党内の対抗者"
+ },
+ "te_one_party.12.a": {
+  "en": "Hold the ministries and call up everyone who will come.",
+  "ja": "省庁を固め、来る者は誰でも呼び集めろ。"
+ },
+ "te_one_party.12.b": {
+  "en": "Let them through. I won't have soldiers shooting soldiers.",
+  "ja": "通してやれ。兵士に兵士を撃たせはしない。"
+ },
+ "te_one_party.12.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has stopped asking the party for anything. Troops under the rival's command have left their barracks without orders from us, and their officers say that they answer to nobody else now. [ROOT.GetCountry.GetRuler.GetFullName] still has the seat of government and whatever units choose to come. Every commander in the country is being asked today which side they are on.",
+  "ja": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName]は、もはや党に何も求めなくなりました。対抗者の指揮下にある部隊が命令なしに兵営を出て、士官たちはもう他の誰にも従わないと言っています。[ROOT.GetCountry.GetRuler.GetFullName]は今も政府の所在地と、自ら駆けつけた部隊を押さえています。今日、国中の指揮官がどちらの側につくのかを問われています。"
+ },
+ "te_one_party.12.f": {
+  "en": "\\\"You are the duty officer, so take this down as I say it. My company was woken in the dark and told it was an exercise. We marched for two hours and were stopped beside a bridge, and a major I had never seen before handed out live ammunition. I asked him whose exercise it was. He told me to look after my men and wait for the order. I have thirty of them outside your gate and they have had nothing to eat. I would like somebody to tell me what I am part of.\\\"",
+  "ja": "「当直士官でしょう。私の言う通りに書き留めてください。私の中隊は暗いうちに起こされ、演習だと言われました。二時間行軍して橋のたもとで止められ、見たこともない少佐が実弾を配りました。誰の演習かと尋ねると、部下の面倒を見て命令を待てと言われました。三十人を門の外に待たせていて、何も食べていません。自分が何に加わっているのか、誰か教えてください」"
+ },
+ "te_one_party.12.t": {
+  "en": "The Troops Are Out",
+  "ja": "部隊の出動"
+ },
+ "te_one_party.2.a": {
+  "en": "Put the traitor over the border and close the matter.",
+  "ja": "裏切り者を国外に追い出し、この件を片づけろ。"
+ },
+ "te_one_party.2.b": {
+  "en": "There will be a trial in the morning and a sentence by noon.",
+  "ja": "朝には裁判を開き、昼までに判決を下す。"
+ },
+ "te_one_party.2.c": {
+  "en": "Find our comrade a post, and let everyone see how it was done.",
+  "ja": "同志には役職を与えよ。どう扱われたかを皆に見せるのだ。"
+ },
+ "te_one_party.2.d": {
+  "en": "The meeting was held, and it went the other way. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is under guard in a side room, and the others who were in on it have been explaining themselves since morning. [ROOT.GetCountry.GetRuler.GetFullName] still leads the party. What becomes of the prisoner has to be settled before the news is given out.",
+  "ja": "会議は開かれ、相手の思惑とは逆の結果になりました。[SCOPE.sCharacter('te_ops_rival_now').GetFullName]は別室で監視下に置かれ、加担した者たちは朝から弁明に追われています。[ROOT.GetCountry.GetRuler.GetFullName]は引き続き党を率いています。知らせを公表する前に、拘束した者の処遇を決めなければなりません。"
+ },
+ "te_one_party.2.f": {
+  "en": "\\\"You are the officer of the watch, so I will give you my report as it was. I had the door of the side room. My orders were that nobody went in and nobody came out, and nobody told me who was inside, though I had saluted that face at every parade since I joined. Toward morning there was a knock from the other side. The voice asked whether the meeting had finished, and I said I couldn't say. It asked for something to eat. I passed in my own bread, and I know that was against orders.\\\"",
+  "ja": "「当直の士官殿ですから、ありのままを報告します。私は別室の扉の番でした。命令は、誰も入れず誰も出すなというもので、中に誰がいるかは聞かされませんでした。入隊以来、閲兵のたびに敬礼してきた顔だったのに、です。明け方近く、内側から扉が叩かれました。会議は終わったかと聞かれ、わかりませんと答えました。何か食べるものをと頼まれ、自分のパンを差し入れました。命令違反であることは承知しています」"
+ },
+ "te_one_party.2.t": {
+  "en": "The Plot Fails",
+  "ja": "陰謀の失敗"
+ },
+ "te_one_party.3.a": {
+  "en": "A house in the country, a pension, and no visitors.",
+  "ja": "田舎の家と年金を与え、面会は許さない。"
+ },
+ "te_one_party.3.b": {
+  "en": "Exile, for the old leader and every friend who asks why.",
+  "ja": "旧指導者も、理由を問う仲間も、全員追放だ。"
+ },
+ "te_one_party.3.d": {
+  "en": "[ROOT.GetCountry.GetRuler.GetFullName] spoke for an hour and nobody took the leader's side. The vote was not close. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is already sitting at the head of the table, and the guards at the door have been changed. The papers for the handover are drawn up, except for the paragraph on what is to happen to the old leader.",
+  "ja": "[ROOT.GetCountry.GetRuler.GetFullName]は一時間演説しましたが、指導者の側に立つ者はいませんでした。採決は接戦にはなりませんでした。[SCOPE.sCharacter('te_ops_rival_now').GetFullName]はすでに卓の上座に着き、扉の衛兵も交代しました。引き継ぎの書類は整っていますが、旧指導者の処遇を定める段落だけが空いています。"
+ },
+ "te_one_party.3.f": {
+  "en": "The portraits came down between midnight and four. The caretaker did the offices on the upper floors himself, because the ladder was his and he did not like other people using it.\\n\\nEach frame left a pale square on the wall. He was told that new pictures were being printed and would be the same size. He measured one of the squares anyway and wrote the figure on his cuff.\\n\\nIn the last office a secretary was packing, so he sat down on the ladder and waited until the box was tied and carried out. Then he took that one down too.",
+  "ja": "肖像画は深夜零時から四時の間に下ろされた。上の階の執務室は管理人が自分で回った。脚立は彼のもので、他人に使われるのを嫌ったからだ。\\n\\nどの額の跡も、壁に白っぽい四角を残した。新しい肖像は印刷中で、大きさは同じだと聞かされていた。それでも彼は四角の一つを測り、数字を袖口に書いた。\\n\\n最後の執務室では秘書が荷造りをしていたので、彼は脚立に腰かけ、箱が紐で縛られて運び出されるまで待った。それからその一枚も下ろした。"
+ },
+ "te_one_party.3.t": {
+  "en": "The Leader Falls",
+  "ja": "指導者の失脚"
+ },
+ "te_one_party.4.a": {
+  "en": "The short list. Send the police for that one tonight.",
+  "ja": "短い方の名簿だ。今夜、警察を差し向けろ。"
+ },
+ "te_one_party.4.b": {
+  "en": "The long list. We will clean the house from top to bottom.",
+  "ja": "長い方の名簿だ。家の隅々まで掃除する。"
+ },
+ "te_one_party.4.c": {
+  "en": "Lock both lists away. This is not the time.",
+  "ja": "両方とも鍵をかけてしまっておけ。今はその時ではない。"
+ },
+ "te_one_party.4.d": {
+  "en": "The security service has drawn up two lists. The short one has a single name on it, [SCOPE.sCharacter('te_ops_rival_now').GetFullName]. The long one goes on through the party offices, the general staff and the service itself, and most of those on it are there because somebody else on it named them. Both lists need a signature from [ROOT.GetCountry.GetRuler.GetFullName].",
+  "ja": "治安機関が二つの名簿を作成しました。短い方に記された名は一つだけ、[SCOPE.sCharacter('te_ops_rival_now').GetFullName]です。長い方は党の部局、幕僚、治安機関そのものにまで及び、そのほとんどは名簿の別の誰かが名を挙げたために載っています。どちらの名簿にも[ROOT.GetCountry.GetRuler.GetFullName]の署名が必要です。"
+ },
+ "te_one_party.4.f": {
+  "en": "\\\"This one was my instructor,\\\" the younger officer said.\\n\\n\\\"Then you can confirm the spelling.\\\"\\n\\nThey worked down the page. Where two people had the same name, the older officer put both. Where a name had already been arrested in another matter, he drew a line through it and moved everyone below up by one, so the total would have to be made good at the end.\\n\\n\\\"How many do they want?\\\"\\n\\n\\\"They haven't said.\\\"\\n\\n\\\"So how do we know when to stop?\\\"\\n\\nThe older officer turned the sheet over. The back was ruled as well.",
+  "ja": "「この人は私の教官でした」と若い士官が言った。\\n\\n「なら綴りを確認できるな」\\n\\n二人はページを順に下へとたどった。同じ名の者が二人いると、年長の士官は両方を載せた。別の事件ですでに逮捕された名があると、線を引いて消し、その下を一つずつ繰り上げた。合計は最後に帳尻を合わせなければならない。\\n\\n「何人必要なんですか」\\n\\n「まだ言ってきていない」\\n\\n「では、いつやめればいいかどうやってわかるんです」\\n\\n年長の士官は紙を裏返した。裏にも罫線が引かれていた。"
+ },
+ "te_one_party.4.t": {
+  "en": "The Lists",
+  "ja": "名簿"
+ },
+ "te_one_party.5.a": {
+  "en": "Every delegate is to be somebody we have picked ourselves.",
+  "ja": "代議員は一人残らず、我々が選んだ者にする。"
+ },
+ "te_one_party.5.b": {
+  "en": "Give [SCOPE.sCharacter('te_ops_rival_now').GetFullName] and a few friends their seats.",
+  "ja": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName]とその仲間数人にも席を与えよ。"
+ },
+ "te_one_party.5.c": {
+  "en": "Let them speak. I would rather hear it in the hall.",
+  "ja": "話させておけ。聞くなら大会の場の方がいい。"
+ },
+ "te_one_party.5.d": {
+  "en": "The party has kept [ROOT.GetCountry.GetRuler.GetFullName] as its leader, and the congress now meets to say so. The delegates are still being chosen in the districts. Whoever settles that list decides what the congress will hear, and who among the delegates will go home with a seat on the Central Committee.",
+  "ja": "党は[ROOT.GetCountry.GetRuler.GetFullName]を指導者に据え続け、党大会はそれを確認するために開かれます。代議員は現在、各地区で選ばれている最中です。その名簿を決める者が、大会で何が聞かれるか、そして代議員の誰が中央委員の席を得て帰るかを決めることになります。"
+ },
+ "te_one_party.5.f": {
+  "en": "To the district committee, from its delegate to the congress. The sittings lasted four days. We heard the reports on the first two and stood to applaud when the platform did. On the third day a delegate from the mines went past the agreed time and spoke about housing. The chair let it run on for a while before ringing the bell. On the last day the names of the new Central Committee were read out and approved. I enclose the printed resolutions, my notes on the housing speech, and the receipt for my lodging.",
+  "ja": "地区委員会へ、党大会への代議員より。会議は四日間続きました。最初の二日は報告を聞き、壇上が拍手すれば立って拍手しました。三日目に鉱山の代議員が持ち時間を超えて住宅問題を訴えました。議長はしばらく続けさせてから鐘を鳴らしました。最終日には新しい中央委員の名が読み上げられ、承認されました。印刷された決議、住宅問題の演説の覚え書き、宿泊費の領収書を同封します。"
+ },
+ "te_one_party.5.t": {
+  "en": "The Party Congress",
+  "ja": "党大会"
+ },
+ "te_one_party.6.a": {
+  "en": "The congress has voted. Hand over the keys.",
+  "ja": "党大会の投票で決まった。鍵を引き渡せ。"
+ },
+ "te_one_party.6.b": {
+  "en": "The vote was a mistake. Clear the hall and call it void.",
+  "ja": "あの投票は誤りだ。会場を空にし、無効を宣言せよ。"
+ },
+ "te_one_party.6.d": {
+  "en": "The congress has passed over [SCOPE.sCharacter('te_ops_old').GetFullName] and named [SCOPE.sCharacter('te_ops_new').GetFullName] to lead. The old leader has not left the building, and the office staff are still taking orders from both. If the vote is to be set aside, it has to be done before the delegates go home.",
+  "ja": "党大会は[SCOPE.sCharacter('te_ops_old').GetFullName]を外し、[SCOPE.sCharacter('te_ops_new').GetFullName]を指導者に指名しました。旧指導者はまだ建物を出ておらず、事務局の職員は両者の指示を受け続けています。投票を覆すなら、代議員が帰郷する前に行わなければなりません。"
+ },
+ "te_one_party.6.f": {
+  "en": "Heard in the building on the last evening of the congress:\\n\\n\\\"I typed the result twice, once for each of them. Both copies say the same thing.\\\"\\n\\n\\\"The guards on the stairs asked me whose guards they were. I told them to stay on the stairs.\\\"\\n\\n\\\"My delegation voted for the change. We would like that to be kept in the minutes, and we would like to go home.\\\"\\n\\n\\\"They both asked me for the seal. I said it was locked up, which is true.\\\"",
+  "ja": "党大会の最終日の晩、建物内で聞かれた声：\\n\\n「結果は二度、それぞれのためにタイプしました。どちらも同じ内容です」\\n\\n「階段の衛兵に、我々はどちらの衛兵なのかと聞かれた。階段にいろと答えたよ」\\n\\n「我々の代表団は交代に賛成しました。そのことを議事録に残してほしい。それから家に帰りたい」\\n\\n「二人とも国璽を渡せと言ってきた。鍵をかけてしまってあると答えた。本当のことだからね」"
+ },
+ "te_one_party.6.t": {
+  "en": "The Party Chooses Another",
+  "ja": "党が選んだ別の指導者"
+ },
+ "te_one_party.7.a": {
+  "en": "The party has made its choice. We will stand behind it.",
+  "ja": "党は選択した。我々はそれを支える。"
+ },
+ "te_one_party.7.b": {
+  "en": "The strongest should lead. That means [SCOPE.sCharacter('te_ops_rival_now').GetFullName].",
+  "ja": "最も強い者が率いるべきだ。つまり[SCOPE.sCharacter('te_ops_rival_now').GetFullName]だ。"
+ },
+ "te_one_party.7.c": {
+  "en": "No more single leaders. We will decide everything together.",
+  "ja": "指導者一人の体制は終わりだ。何事も合議で決める。"
+ },
+ "te_one_party.7.d": {
+  "en": "The leader is dead, and [ROOT.GetCountry.GetRuler.GetFullName] has taken over the office for now. The party has no rule for what comes next that everyone accepts. The senior leadership has been shut in one room since the funeral arrangements were settled, and the officials outside need to know whose name goes on the orders.",
+  "ja": "指導者が亡くなり、当面は[ROOT.GetCountry.GetRuler.GetFullName]がその職を引き継いでいます。党には、この先どうするかについて誰もが認める規則がありません。葬儀の段取りが決まって以来、最高幹部は一室にこもったままで、外の役人たちは命令書に誰の名を記すのかを知る必要があります。"
+ },
+ "te_one_party.7.f": {
+  "en": "The protocol clerk drew up three plans for the funeral. One placed the mourners by rank, and two people claimed the same place. Another went by length of service, but the oldest member could not stand for that long. The plan that was used put them all in a half circle around the coffin, an arm's length apart.\\n\\nOn the morning itself the clerk came early to chalk the floor. Four of them were there already, in their coats, standing where the marks would go. The clerk chalked around their boots.",
+  "ja": "儀典係は葬儀の案を三つ作った。一つは参列者を序列順に並べるものだったが、二人が同じ位置を主張した。もう一つは勤続年数順だったが、最年長の者はそれほど長く立っていられなかった。採用されたのは、全員を棺の周りに腕一本分の間隔で半円に並べる案だった。\\n\\n当日の朝、儀典係は床に白墨で印をつけるために早く来た。すでに四人がそこにいて、外套を着たまま、印がつくはずの場所に立っていた。儀典係はその長靴の周りに白墨で線を引いた。"
+ },
+ "te_one_party.7.t": {
+  "en": "The Empty Chair",
+  "ja": "空席の椅子"
  },
  "te_orbital_debris.1.a": {
   "en": "Keep the climbers running",
@@ -30055,6 +30763,54 @@
   "en": "The Suspension Lapses",
   "ja": "停止の失効"
  },
+ "te_prc.1.a": {
+  "en": "Search the storerooms, and take the worst of them to court.",
+  "ja": "倉庫を捜索し、最も悪質な者を裁判にかけろ。"
+ },
+ "te_prc.1.b": {
+  "en": "Leave them be. People have to eat.",
+  "ja": "放っておけ。人は食べねばならない。"
+ },
+ "te_prc.1.d": {
+  "en": "Goods that shops say they do not have can be bought at the back door for more than the legal price. Some traders keep two sets of books. The price inspectors have brought us a list of names and asked for more men. The traders on the list say that at the legal price they lose money on every sale.",
+  "ja": "店が在庫がないと言う商品も、裏口では法定価格より高い値で買えます。帳簿を二重につける商人もいます。物価検査官は名簿を提出し、人員の増強を求めています。名簿に載った商人は、法定価格で売れば毎回赤字になると言っています。"
+ },
+ "te_prc.1.f": {
+  "en": "The inspector bought a pound of sugar at the front counter, and the shopkeeper weighed it and took the legal price. Then she walked around to the yard. Six people were waiting there with bags. A boy was handing out parcels from a cart and taking the money in his cap. He asked her how many she wanted. She bought one, wrote the price on the wrapping, and put it in her case beside the first.",
+  "ja": "検査官が表の勘定台で砂糖を一ポンド買うと、店主は量って法定価格を受け取った。検査官はそれから裏庭へ回った。そこでは六人が袋を手に待っていた。少年が荷車から包みを配り、代金を帽子に受けていた。少年は何個欲しいかと尋ねた。検査官は一つ買い、包み紙に値段を書いて、最初の一つと並べて鞄に入れた。"
+ },
+ "te_prc.1.t": {
+  "en": "Under the Counter",
+  "ja": "勘定台の下で"
+ },
+ "te_prc.2.a": {
+  "en": "They have made their point. Loosen the controls.",
+  "ja": "言い分はわかった。統制を緩めよう。"
+ },
+ "te_prc.2.b": {
+  "en": "We will not be hurried. The controls stay as they are.",
+  "ja": "急かされはしない。統制はこのままだ。"
+ },
+ "te_prc.2.c": {
+  "en": "Then we will come and collect the goods ourselves.",
+  "ja": "ならばこちらから商品を取り立てに行く。"
+ },
+ "te_prc.2.d": {
+  "en": "Producers have decided that our price controls can't last much longer. Until they end, many producers are keeping their goods. Herds stay on the farms, and finished cloth stays in the warehouses. Shops open in the morning with little to sell. Producers say that they will send everything they have on the day the controls are lifted.",
+  "ja": "生産者は、価格統制はもう長くは続かないと見ています。統制が終わるまで、多くの生産者が商品を手元に抱え込んでいます。家畜は農場にとどめられ、仕上がった布は倉庫に積まれたままです。店は朝に開いても、売る物がほとんどありません。生産者は、統制が解かれた日にあるだけ全部出荷すると言っています。"
+ },
+ "te_prc.2.f": {
+  "en": "To the office of prices, from the owner of a cloth mill.\\n\\nYou ask why I have shipped nothing this month. My warehouse is full, as your inspector saw. The legal price is below what I paid for the yarn. My competitors are holding their stock until the price is free, and if I sell now I will have nothing left when they begin. I am breaking no law by keeping my own cloth dry. When the order on cloth is withdrawn, I can load the first wagons the same afternoon.",
+  "ja": "物価局へ、織物工場の所有者より。\\n\\n今月なぜ何も出荷していないのかとのお尋ねです。検査官がご覧の通り、倉庫は満杯です。法定価格は私が糸を仕入れた値段を下回っています。同業者は価格が自由になるまで在庫を抱えており、今売れば、彼らが売り始める頃に私には何も残りません。自分の布を濡れないようにしまっておくことは、何の法律にも反しません。布に関する命令が撤回されれば、その日の午後には最初の荷車に積み込めます。"
+ },
+ "te_prc.2.t": {
+  "en": "Nothing to Sell",
+  "ja": "売る物がない"
+ },
+ "te_prc_loosen_event_tt": {
+  "en": "Our [concept_te_price_controls] become one stage looser. We can't change the stage again for three months, or for a year if they end.",
+  "ja": "[concept_te_price_controls]が1段階緩くなります。その後3か月は段階を再び変更できません。統制が終了する場合は1年間です。"
+ },
  "te_px.1.a": {
   "en": "Arm the government. We know who we are dealing with.",
   "ja": "政府に武器を与える。相手の素性は分かっている。"
@@ -30142,6 +30898,258 @@
  "te_px.3.t": {
   "en": "Told to Stop",
   "ja": "やめろと言われて"
+ },
+ "te_reb.1.a": {
+  "en": "Hold the towns and wait.",
+  "ja": "町を守って待つ。"
+ },
+ "te_reb.1.b": {
+  "en": "Send columns into the countryside.",
+  "ja": "農村部に討伐隊を送る。"
+ },
+ "te_reb.1.c": {
+  "en": "Find out what they complain of, and start there.",
+  "ja": "不満の中身を調べ、そこから手をつける。"
+ },
+ "te_reb.1.d": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. Its fighters have driven the government's officials out of the outlying villages and collect money there themselves. They hold no town, but few people will tell the soldiers where they are.",
+  "ja": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName]が[SCOPE.sState('te_reb_seat').GetName]で武器を取りました。その戦闘員は周辺の村々から政府の役人を追い出し、自分たちで金を集めています。町は一つも占拠していませんが、兵士に彼らの居場所を教える者はほとんどいません。"
+ },
+ "te_reb.1.f": {
+  "en": "To the government, from the collector of taxes for the upper districts. I have been unable to complete this quarter's rounds. In four villages the elders told me, politely, that the tax had already been paid. When I asked to whom, they showed me receipts. The receipts are numbered and signed, and the sums are lower than ours. I have copied two of them and attach the copies. My guide has asked to be released from his duties, and I have let him go. I ask for an escort, or for other work.",
+  "ja": "政府御中、高地地区の徴税官より。今期の巡回を終えることができませんでした。四つの村で、長老たちは丁重に、税はすでに支払ったと申しました。誰に払ったのかと尋ねると、領収書を見せられました。番号と署名があり、金額は当方より低いものでした。二通を書き写し、写しを添付します。案内人が辞めたいと申し出たので、許可しました。護衛をつけるか、別の仕事をお与えくださるようお願いします。"
+ },
+ "te_reb.1.t": {
+  "en": "The Rising",
+  "ja": "蜂起"
+ },
+ "te_reb.2.a": {
+  "en": "Put the officers on trial.",
+  "ja": "士官たちを裁判にかけよ。"
+ },
+ "te_reb.2.a_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 4%#!",
+  "ja": "運動の[Concept('concept_activism','運動活動')]が#G 4%#!低下"
+ },
+ "te_reb.2.b": {
+  "en": "Pay to rebuild every house.",
+  "ja": "すべての家の再建費用を払う。"
+ },
+ "te_reb.2.b_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\nThe movement's [Concept('concept_activism','Activism')] falls by #G 2%#!",
+  "ja": "#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!を支払う\\n運動の[Concept('concept_activism','運動活動')]が#G 2%#!低下"
+ },
+ "te_reb.2.c": {
+  "en": "The army did what it was sent to do.",
+  "ja": "軍は命じられた任務を果たしただけだ。"
+ },
+ "te_reb.2.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 2#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "ja": "[concept_te_reb_ground]が#G 2#!低下\\n運動の[Concept('concept_activism','運動活動')]が#R 4%#!上昇"
+ },
+ "te_reb.2.d": {
+  "en": "Soldiers searching for rebels in [SCOPE.sState('te_reb_seat').GetName] burned a village and killed people who had carried no weapons. The officers say that they were fired on from the houses. The survivors have walked to the nearest town, and what they say about that day is spreading from there.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]で反乱兵を捜索していた兵士が村を焼き、武器を持っていなかった人々を殺しました。士官たちは、家々から銃撃を受けたと言っています。生き残った人々は最寄りの町まで歩いて行き、あの日の話はそこから広まっています。"
+ },
+ "te_reb.2.f": {
+  "en": "An old woman was sweeping the step of a house that had no walls. She swept the ash into a pan, carried it to the edge of the field, tipped it out and came back. The officer who had been sent to count the houses waited until she had finished a trip and asked how many people had lived there. She told him the names, the youngest first. He wrote them down. When his page was full he turned it over, and she waited for him to be ready.",
+  "ja": "老婆が、壁のない家の上がり段を掃いていた。灰をちり取りに掃き入れ、畑の端まで運んで捨て、また戻ってきた。家の数を数えに来た士官は、彼女が一往復を終えるのを待って、何人住んでいたのかと尋ねた。彼女は一番年下の者から順に名前を言った。士官はそれを書き留めた。ページがいっぱいになると紙を裏返し、彼女は彼の用意ができるのを待った。"
+ },
+ "te_reb.2.t": {
+  "en": "The Burned Village",
+  "ja": "焼かれた村"
+ },
+ "te_reb.3.a": {
+  "en": "Double the escorts.",
+  "ja": "護衛を倍にせよ。"
+ },
+ "te_reb.3.b": {
+  "en": "Close that road.",
+  "ja": "その道を閉鎖せよ。"
+ },
+ "te_reb.3.b_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 4#!",
+  "ja": "[concept_te_reb_ground]が#R 4#!上昇"
+ },
+ "te_reb.3.c": {
+  "en": "Arm the villages along the road.",
+  "ja": "街道沿いの村を武装させよ。"
+ },
+ "te_reb.3.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 3#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ja": "[concept_te_reb_ground]が#G 3#!低下\\n運動の[Concept('concept_activism','運動活動')]が#R 2%#!上昇"
+ },
+ "te_reb.3.d": {
+  "en": "Rebels in [SCOPE.sState('te_reb_seat').GetName] stopped one of our supply convoys on the road and emptied it. They had known the day and the route. The garrisons beyond that road have food for a few weeks, and the army asks how the next convoy should travel.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の反乱軍が街道で我が軍の補給隊を止め、積荷を奪いました。彼らは日取りと経路を知っていました。その道の先の守備隊の食料は数週間分しかなく、軍は次の補給隊をどう送るべきかと尋ねています。"
+ },
+ "te_reb.3.f": {
+  "en": "Losses on the road, as reported by the officer in command:\\n\\nEleven wagons. The first and the last were stopped, and the rest could not turn.\\nAll of the ammunition. It was carried off by hand, so there were many of them.\\nThe flour, except six sacks. Those had split, and we found women from the village scooping up what had spilled.\\nThe pay chest. The key was in the paymaster's pocket, and the lock had not been forced.\\nNineteen men. Seven were released the next morning without their boots.",
+  "ja": "街道での損失、指揮官の報告：\\n\\n荷車十一台。先頭と最後尾が止められ、残りは方向を変えられなかった。\\n弾薬のすべて。手で運び去られたので、敵は大人数だったことになる。\\n小麦粉、ただし六袋を除く。その袋は破れており、こぼれた分を村の女たちがすくい集めているのを見つけた。\\n給与の金庫。鍵は主計官のポケットにあり、錠はこじ開けられていなかった。\\n兵十九名。七名は翌朝、長靴を奪われた姿で解放された。"
+ },
+ "te_reb.3.t": {
+  "en": "The Convoy",
+  "ja": "補給隊"
+ },
+ "te_reb.4.a": {
+  "en": "Write the paper.",
+  "ja": "証書を書こう。"
+ },
+ "te_reb.4.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 8#!",
+  "ja": "[concept_te_reb_ground]が#G 8#!低下"
+ },
+ "te_reb.4.b": {
+  "en": "They can surrender like anyone else.",
+  "ja": "投降するなら、ほかの者と同じ扱いだ。"
+ },
+ "te_reb.4.b_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ja": "運動の[Concept('concept_activism','運動活動')]が#R 2%#!上昇"
+ },
+ "te_reb.4.d": {
+  "en": "A teacher from [SCOPE.sState('te_reb_seat').GetName] has come to the government on behalf of some of the rebels. Relief has reached their villages, and they are ready to give up their weapons if they are pardoned. The army objects to pardoning men who have shot at soldiers.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の教師が、一部の反乱兵に代わって政府を訪ねてきました。彼らの村にはすでに救済が届いており、恩赦されるなら武器を捨てる用意があるとのことです。軍は、兵士に発砲した者を恩赦することに反対しています。"
+ },
+ "te_reb.4.f": {
+  "en": "\\\"I am a schoolteacher, and I have come to you because both sides have had children in my classroom. I do not speak for all of them. I speak for some forty men in two valleys who are cold and would like to go home. They have seen your officials write down what people complain of. They have seen some of it put right. They will bring their rifles. What they want from you is a paper with each man's name on it that says he will not be arrested, and they want to see the paper first.\\\"",
+  "ja": "「私は学校の教師です。どちらの側の子供も私の教室にいたので、こうして参りました。全員の代弁をするわけではありません。二つの谷にいる四十人ほど、寒さに震えて家に帰りたがっている者たちの話です。彼らは、役人が人々の不満を書き留めるのを見ました。その一部が正されるのも見ました。銃は持ってきます。彼らが求めるのは、一人ひとりの名を記し、逮捕しないと約束する証書です。そして先にその証書を見たがっています」"
+ },
+ "te_reb.4.t": {
+  "en": "The Go-Between",
+  "ja": "仲介者"
+ },
+ "te_reb.5.a": {
+  "en": "Watch the border more closely.",
+  "ja": "国境の監視を強化する。"
+ },
+ "te_reb.5.a_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[concept_te_reb_ground] falls by #G 3#!",
+  "ja": "#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!を支払う\\n[concept_te_reb_ground]が#G 3#!低下"
+ },
+ "te_reb.5.b": {
+  "en": "Go across and burn them.",
+  "ja": "国境を越えて焼き払え。"
+ },
+ "te_reb.5.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 12#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ja": "[concept_te_reb_ground]が#G 12#!低下\\n運動の[Concept('concept_activism','運動活動')]が#R 2%#!上昇"
+ },
+ "te_reb.5.c": {
+  "en": "Leave the border alone.",
+  "ja": "国境はそのままにしておく。"
+ },
+ "te_reb.5.c_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 3#!",
+  "ja": "[concept_te_reb_ground]が#R 3#!上昇"
+ },
+ "te_reb.5.d": {
+  "en": "The rebels of [SCOPE.sState('te_reb_seat').GetName] rest, train and collect supplies in camps on the other side of the border, in [SCOPE.sCountry('te_reb_host').GetName]. Our soldiers have orders not to cross. Each time they come close to a rebel band, it slips over the line and returns some days later.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の反乱軍は、国境の向こう側、[SCOPE.sCountry('te_reb_host').GetName]にある野営地で休息し、訓練し、物資を集めています。我が軍の兵士は国境を越えないよう命じられています。反乱兵の一団に迫るたびに、彼らは国境の向こうへ逃れ、数日後に戻ってきます。"
+ },
+ "te_reb.5.f": {
+  "en": "To the government, from the commander of the border posts. We followed the tracks of about sixty men to the boundary and stopped there, as ordered. On the far side we could see tents, cooking fires and a rifle range. Their wounded are treated there, and new men are trained there. The guards on that side waved to us. I have forty men for a stretch of border that takes three days to walk. I ask for either more men or new orders.",
+  "ja": "政府御中、国境哨所の指揮官より。約六十名の足跡を国境まで追い、命令通りそこで停止しました。向こう側には天幕、炊事の火、射撃場が見えました。負傷者はそこで手当てを受け、新兵はそこで訓練されています。向こうの衛兵は我々に手を振りました。歩けば三日かかる国境線に、私の兵は四十名です。増員か、新しい命令をお願いします。"
+ },
+ "te_reb.5.t": {
+  "en": "Camps Across the Border",
+  "ja": "国境の向こうの野営地"
+ },
+ "te_reb.6.a": {
+  "en": "Hold a public trial.",
+  "ja": "公開裁判を開く。"
+ },
+ "te_reb.6.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 10#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "ja": "[concept_te_reb_ground]が#G 10#!低下\\n運動の[Concept('concept_activism','運動活動')]が#R 4%#!上昇"
+ },
+ "te_reb.6.b": {
+  "en": "Send the prisoner far away.",
+  "ja": "囚人を遠くへ送る。"
+ },
+ "te_reb.6.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 6#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 1%#!",
+  "ja": "[concept_te_reb_ground]が#G 6#!低下\\n運動の[Concept('concept_activism','運動活動')]が#R 1%#!上昇"
+ },
+ "te_reb.6.c": {
+  "en": "Let the prisoner go home, and say so.",
+  "ja": "囚人を家に帰し、そう公表する。"
+ },
+ "te_reb.6.c_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 5%#!",
+  "ja": "運動の[Concept('concept_activism','運動活動')]が#G 5%#!低下"
+ },
+ "te_reb.6.d": {
+  "en": "A patrol in [SCOPE.sState('te_reb_seat').GetName] has captured the person who commands the rebels there. The news reached the villages before the prisoner reached our garrison. The rebels have no agreed successor, and the government has to decide what to do with the one it holds.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の巡回隊が、当地の反乱軍の指揮官を捕らえました。知らせは、囚人が我が軍の駐屯地に着くより早く村々に届きました。反乱軍には合意された後継者がおらず、政府は捕らえた者をどうするか決めなければなりません。"
+ },
+ "te_reb.6.f": {
+  "en": "The soldiers had expected someone taller. The prisoner sat on a crate in the yard with both hands tied in front and asked for water. A corporal brought a cup and then did not know how to give it, so he held it, and the prisoner drank. People had begun to gather outside the gate. None of them shouted. A boy had climbed the wall to see, and the sentry told him to get down, and he did not get down.",
+  "ja": "兵士たちは、もっと背の高い人物を想像していた。囚人は両手を前で縛られ、中庭の木箱に座って水を求めた。伍長がコップを持ってきたが、どう渡せばいいかわからず、自分で持ったまま、囚人はそれを飲んだ。門の外には人が集まり始めていた。誰も叫ばなかった。少年が見ようと塀によじ登り、歩哨が降りろと言ったが、少年は降りなかった。"
+ },
+ "te_reb.6.t": {
+  "en": "The Leader Is Taken",
+  "ja": "指導者の捕縛"
+ },
+ "te_reb.7.a": {
+  "en": "Bring the soldiers back to the towns.",
+  "ja": "兵士を町に引き揚げさせる。"
+ },
+ "te_reb.7.a_tt": {
+  "en": "Our answer in [SCOPE.sState('te_reb_seat').GetName] becomes #b Hold the Towns#!\\nThe [concept_te_reb_campaign] falls by #G 4#!",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]での対応が#b 町の確保#!になります\\n[concept_te_reb_campaign]が#G 4#!低下"
+ },
+ "te_reb.7.b": {
+  "en": "Bring half of them home.",
+  "ja": "半数を帰還させる。"
+ },
+ "te_reb.7.b_tt": {
+  "en": "The [concept_te_reb_campaign] we are heading for falls by #G 2#!\\n[concept_te_reb_ground] rises by #R 5#!",
+  "ja": "向かっている[concept_te_reb_campaign]の値が#G 2#!低下\\n[concept_te_reb_ground]が#R 5#!上昇"
+ },
+ "te_reb.7.c": {
+  "en": "We will not leave before it is won.",
+  "ja": "勝つまで撤退はしない。"
+ },
+ "te_reb.7.d": {
+  "en": "Soldiers' letters from [SCOPE.sState('te_reb_seat').GetName] are being passed from hand to hand at home. They describe a fight in which the same ground is taken again and again. Families are asking the government how long this will last, and people who used to support the campaign have stopped saying so.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]から届く兵士の手紙が、国内で手から手へと回されています。そこには、同じ土地を何度も奪い合う戦いが描かれています。家族たちはいつまで続くのかと政府に問いかけ、かつて作戦を支持していた人々もそう口にしなくなりました。"
+ },
+ "te_reb.7.f": {
+  "en": "Remarks heard in different parts of the capital.\\n\\n\\\"My son writes that they took the same hill three times. He does not say why they keep leaving it.\\\"\\n\\n\\\"If they want to go their own way up there, I would not send my brother to stop them.\\\"\\n\\n\\\"We cannot walk away now. What would I say to the family next door?\\\"\\n\\n\\\"The recruiter came to our street again. Every door was shut.\\\"",
+  "ja": "首都の各所で聞かれた声。\\n\\n「息子は同じ丘を三度奪ったと書いてきた。なぜ何度も手放すのかは書いていない」\\n\\n「あの山の連中が自分の道を行きたいというなら、止めるために弟を送ろうとは思わないね」\\n\\n「今さら引けない。隣の家族に何と言えばいいんだ」\\n\\n「徴兵官がまたうちの通りに来た。どの家も戸を閉めたままだった」"
+ },
+ "te_reb.7.t": {
+  "en": "Letters Home",
+  "ja": "故郷への手紙"
+ },
+ "te_reb.8.a": {
+  "en": "Pardon those who come home.",
+  "ja": "帰郷する者は恩赦する。"
+ },
+ "te_reb.8.b": {
+  "en": "Leave them to the courts.",
+  "ja": "裁きは法廷に任せる。"
+ },
+ "te_reb.8.d": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended. The movement it fought for no longer exists, and nobody is left to give its fighters orders. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の反乱は終わりました。反乱が掲げた運動はもはや存在せず、戦闘員に命令を下す者はいません。戦った男たちは三々五々村へ戻っていますが、彼らが何をしたかは誰もが知っています。"
+ },
+ "te_reb.8.d_1": {
+  "en": "The army has beaten the rebellion in [SCOPE.sState('te_reb_seat').GetName]. The last bands have broken up, and patrols walk roads that they had not used since it began. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ja": "軍は[SCOPE.sState('te_reb_seat').GetName]の反乱を鎮圧しました。最後の一団も散り散りになり、巡回隊は反乱以来通れなかった道を歩いています。戦った男たちは三々五々村へ戻っていますが、彼らが何をしたかは誰もが知っています。"
+ },
+ "te_reb.8.d_2": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended without a last battle. The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] is calmer than it was, and its fighters have buried their weapons or handed them in. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ja": "[SCOPE.sState('te_reb_seat').GetName]の反乱は、決戦のないまま終わりました。[SCOPE.sPoliticalMovement('te_reb_mv').GetName]は以前より落ち着き、戦闘員は武器を埋めるか引き渡しました。戦った男たちは三々五々村へ戻っていますが、彼らが何をしたかは誰もが知っています。"
+ },
+ "te_reb.8.f": {
+  "en": "Statements taken from people in the countryside.\\n\\n\\\"They stopped coming to us for food. Some time later we saw one of them at the market, buying nails.\\\"\\n\\n\\\"I kept two lists of who had paid, one for each side. I have burned one, and I will not tell you which.\\\"\\n\\n\\\"The soldiers are friendlier now. They ask the way.\\\"\\n\\n\\\"My daughter's husband is not back yet. Some of the others are.\\\"",
+  "ja": "農村部の人々から聞き取った証言。\\n\\n「食べ物をもらいに来なくなった。しばらくして、一人が市場で釘を買っているのを見たよ」\\n\\n「誰が払ったかの帳面を、両方の側の分、二つつけていた。一つは燃やした。どちらかは言わないよ」\\n\\n「兵隊さんは前より愛想がよくなった。道を尋ねてくるんだ」\\n\\n「娘の亭主はまだ帰らない。帰ってきた者もいるのに」"
+ },
+ "te_reb.8.t": {
+  "en": "It Is Over",
+  "ja": "戦いの終わり"
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

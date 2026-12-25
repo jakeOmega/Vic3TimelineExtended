@@ -491,6 +491,50 @@
   "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
   "ko": "군사 목표에 전술 [concept_nuclear_strike]을 가합니다."
  },
+ "te_cfl_armistice_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 정전 협정 제안을 수락했습니다."
+ },
+ "te_cfl_armistice_action_proposal_accepted_name": {
+  "en": "Armistice Accepted",
+  "ko": "정전 협정 수락"
+ },
+ "te_cfl_armistice_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our offer of an armistice. The war goes on.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 정전 협정 제안을 거절했습니다. 전쟁은 계속됩니다."
+ },
+ "te_cfl_armistice_action_proposal_declined_name": {
+  "en": "Armistice Refused",
+  "ko": "정전 협정 거절"
+ },
+ "te_cfl_armistice_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice, with a cease-fire line where the armies stand.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 정전 협정을 제안합니다. 휴전선은 군대가 서 있는 자리입니다."
+ },
+ "te_cfl_armistice_action_proposal_notification_effects_desc": {
+  "en": "If we accept, the war ends and each side takes the states it occupies.",
+  "ko": "수락하면 전쟁이 끝나고, 양측은 각자 점령한 주를 가집니다."
+ },
+ "te_cfl_armistice_action_proposal_notification_name": {
+  "en": "Armistice Offered",
+  "ko": "정전 협정 제안"
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 [INITIATOR_COUNTRY.GetName]의 정전 협정 제안을 수락했습니다."
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_name": {
+  "en": "Armistice Signed",
+  "ko": "정전 협정 체결"
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 [INITIATOR_COUNTRY.GetName]의 정전 협정 제안을 거절했습니다."
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_name": {
+  "en": "Armistice Refused",
+  "ko": "정전 협정 거절"
+ },
  "te_diplomacy_tab_un": {
   "en": "UN",
   "ko": "유엔"
