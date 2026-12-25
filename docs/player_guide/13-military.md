@@ -330,8 +330,8 @@ one country at a time.
 - **After the war.** A country that is still independent of its enemy is
   grateful. Two full years of arms are worth +40 relations, or +15 if your
   politics are opposed, and from one year on it owes you an obligation. The
-  weapons stay whoever wins: its capital state and the states beside it have more
-  crime and unrest for ten years.
+  weapons stay whoever wins: its capital state and the states beside it collect up
+  to 10% less tax and suffer up to 10% more from turmoil, fading over ten years.
 
 A month into another country's civil war, great powers that are its rival, its
 friend or its political opposite are asked whom to arm. The AI arms the enemies

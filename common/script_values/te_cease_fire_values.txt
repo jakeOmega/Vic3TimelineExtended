@@ -158,6 +158,43 @@ te_cfl_ai_wish = {
 	add = te_cfl_w_infamy
 }
 
+# SCOPE: an ally that must agree; scope:te_cfl_us signs for its side, scope:te_cfl_enemy for
+# the other. It agrees at 0 or more: one sign that its side is worn out, or that its goal
+# is out of reach, is enough, unless its side holds much of the enemy. How long the war has
+# lasted is no such sign.
+te_cfl_w_ally = -20
+te_cfl_ally_wish = {
+	value = te_cfl_w_ally
+	if = {
+		limit = { te_cfl_war_stalled = { OTHER = scope:te_cfl_enemy } }
+		add = te_cfl_w_stalemate
+	}
+	if = {
+		limit = { te_cfl_war_weary = { OTHER = scope:te_cfl_enemy } }
+		add = te_cfl_w_weary
+	}
+	if = {
+		limit = { te_cfl_anti_war_movement = yes }
+		add = te_cfl_w_movement
+	}
+	if = {
+		limit = { in_default = yes }
+		add = te_cfl_w_default
+	}
+	if = {
+		limit = { enemy_occupation >= 0.3 }
+		add = te_cfl_w_beaten
+	}
+	if = {
+		limit = { scope:te_cfl_us = { enemy_occupation >= 0.4 } }
+		add = te_cfl_w_beaten
+	}
+	if = {
+		limit = { scope:te_cfl_enemy = { enemy_occupation >= 0.4 } }
+		add = te_cfl_w_winning
+	}
+}
+
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
 # ---- reads the same from both sides.
 te_cfl_start_tension = 50
