@@ -13,7 +13,7 @@ The system is off (`te_sg_on`, `common/scripted_triggers/te_self_government_trig
 | `TE_SG broken` | rare | the AI's weights in `te_self_government.2` |
 | Rebellions, with `te_reb_on` too | fewer in promised lands, not none | `te_sg_calm_step` and `te_sg_promised_modifier`, one figure in two places |
 
-**Played once,** from 1946 to January 1956 (2026-12-25): 39 promises, 12 independences, no crash. Britain promised nothing from September 1948 to February 1955, with 45 colonies left, and France, on five-year roads, freed twelve colonies from 1951 to 1955. Both rules changed since and are unplayed: Britain should go on promising about twice a year, and France's colonies should leave from 1956.
+**Played twice** from 1946 to January 1956 (2026-12-25), no crash. The first game showed Britain promising nothing for six years and France freeing twelve colonies by 1955; both rules were changed. In the second, with the changes, 62 promises (Britain 36, France 16), no gap over eight months until May 1953, and no colony free before 1956. By September 1955 Britain had 10 of 49 colonies left without a date and France 7 of 34. Outposts got dates too (the Canal Zone, Gibraltar, Hong Kong, a base in Tokyo), which the AI no longer gives: unplayed. No game has yet reached the days the promises fall due on ten-year roads.
 
 **At the screen, as Britain, fifteen minutes:** promise one territory and one subject, look at the row's hover, put one day off, refuse another, and load the save with the switch off.
 

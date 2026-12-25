@@ -138,6 +138,12 @@ class AiPace(unittest.TestCase):
         )
         self.assertEqual(month.count("MONTHS = 60"), 1)
 
+    def test_the_ai_promises_no_outpost(self):
+        self.assertIn("te_sg_is_outpost = no", _block(TRIGGERS, "te_sg_ai_state_next"))
+        month = _block(EFFECTS, "te_sg_ai_month")
+        self.assertEqual(month.count("te_sg_ai_state_next = yes"), 2)
+        self.assertNotIn("te_sg_state_can_be_promised", month)
+
     def test_log_lines_name_only_their_own_scope(self):
         for line in re.findall(r'debug_log = "TE_SG[^"]*"', _read(EFFECTS)):
             self.assertNotIn("[SCOPE.", line)

@@ -119,6 +119,29 @@ te_sg_ai_promises_now = {
 	}
 }
 
+# Scope: state. An outpost and no country in the making: one province of a region that a
+# country outside our empire holds nearly all of (Gibraltar, Hong Kong, the Canal Zone).
+# Belize, Swaziland and Aden are larger and may be promised.
+te_sg_is_outpost = {
+	te_sg_provinces <= 1
+	owner = { save_temporary_scope_as = te_sg_outpost_owner }
+	state_region = {
+		any_scope_state = {
+			te_sg_provinces >= te_sg_outpost_neighbor
+			owner ?= {
+				NOT = { this = scope:te_sg_outpost_owner }
+				NOT = { is_subject_of = scope:te_sg_outpost_owner }
+			}
+		}
+	}
+}
+
+# Scope: state. A territory the AI may promise next. A player may promise an outpost too.
+te_sg_ai_state_next = {
+	te_sg_state_can_be_promised = yes
+	te_sg_is_outpost = no
+}
+
 # Scope: a direct subject the AI promises a date: restless, and with no dominion open to it
 # (decol_ai_subject_to_raise comes first, at 50).
 te_sg_ai_subject_next = {
