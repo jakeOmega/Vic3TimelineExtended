@@ -20,8 +20,8 @@ build_economy.py wrote rather than what it meant. For each market:
 With --no-power it takes the methods that need electricity out of use, as the game did on the first day of the fifth test
 game. With --apart the subjects in LEAVING have left their overlord's market, with the trade centers
 te_late_start_settlements gives them then. With TAGs it lists their goods and buildings. With --game it sets the prices, the GDP and the staffing beside those a test
-game logged on its first day. It leaves out throughput bonuses, qualifications and
-monopolies.
+game logged on its first day. It counts the throughput that laws give, and
+leaves out other throughput bonuses, qualifications and monopolies.
 
 With --real it sets each country's part of what the world makes beside its real part in 1946 and 1947
 (data/real_output.csv), for the goods named or for all in the table, and lists the widest gaps. The game's units are not
@@ -69,7 +69,7 @@ class Group:
     goods: dict[str, float] = field(default_factory=dict)       # a level's, fully staffed
     jobs: float = 0.0
     pay: float = 0.0            # its jobs, each counted by what it earns next to a laborer
-    bonus: float = 0.0          # the levels' worth of output that economies of scale add and war damage takes
+    bonus: float = 0.0          # the levels' worth of output that economies of scale and laws add and war damage takes
 
 
 @cache
@@ -117,6 +117,11 @@ def without_power(building: str, methods: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(found)
 
 
+@cache
+def laws(tag: str) -> frozenset[str]:
+    return frozenset(model.build_nations.nation_laws(model.build_services.nations()[tag]).values())
+
+
 def read_buildings(power: bool) -> dict[str, list[Group]]:
     """{country: its buildings}, with the town centers and owners' offices the game adds."""
     found: dict[tuple, Group] = {}
@@ -126,7 +131,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].bonus += levels * (model.scale(tag, building, levels) - lost)
+        found[key].bonus += levels * (model.scale(tag, building, levels) - lost + model.by_law(building, laws(tag)))
 
     urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     losses: dict[str, float] = {}

@@ -44,13 +44,32 @@ What the twenty-fifth plays first:
 | No treaty of 1947 to 1954 but NATO existed (24th) | Dunkirk, Rio, Brussels, ANZUS and the Balkan pact (`te_pact46`). `TE_LATE_START ... signed` lines give the dates; `is asked about an attack on` and `joins a friend's war` lines name every use of them. Watch for a power that joins a small war more than once in a game |
 | Moscow was bound to defend Yugoslavia after their break (24th) | It renounces the pact in te_ecw.42, with a truce of six years |
 
+After the twenty-fifth, for the next long game:
+
+| Seen before | Changed |
+|---|---|
+| Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
+| The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
   to 0.46 in Finland between 1948 and 1955. Finland's trade centers are 18% staffed and Switzerland's 33%, and fruit, tobacco,
   copper, rubber and coffee cost far too much there.
 - Both Chinas stand still from 1948: the Communists' GDP falls by a quarter.
-- Algeria chose home rule in the first month, a less likely answer, so its war is still unplayed.
+- Algeria chose home rule in the 24th, which comes in 18% of games. Its war ran in the 25th, at a strength of 45 and a patience
+  of 84 on January 1, 1956.
+
+From the balance pass, unplayed (the first game after the twenty-fifth):
+
+- **China's builders.** In the twenty-fifth China's income a head was 0.054 of America's in 1955 (about 0.053 really, Maddison, from
+  memory), so watch for one too high.
+  117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
+  state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should also grow where the war
+  drags on. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
+- **America's workers.** 7% more of them in 1954 than before. Expect 5% to 8% as peasants or out of work together from 1951, not 1% to 3%.
+  Over 12%, bring `te_late_start_home_and_college` back toward 240 months.
+- **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
 
 ## How to run
 
@@ -101,9 +120,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
 | `late_start_aid` | Two months into the Marshall Plan, money has been paid and a member has the entry | Nothing spent: `te_ecw_pay_aid`. No entry: event `te_ecw.16` didn't reach the members |
 | `late_start_berlin` | The airlift has begun, the US has its entry and the USSR the blockade's | `te_ecw_add_entry` |
-| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, which is about half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so. The fallback is a truce and `end=7` |
+| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, a third to a half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so and `te_late_start.32` did nothing. The fallback is a truce and `end=7` |
 | `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
-| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Removed goals and exhausted war support don't end a war. The map changes anyway after nine months; end the war with a capitulation instead |
+| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Neither `end_play` nor, from the month after, removed goals and exhausted war support ended the war. The map changes anyway after nine months; end the war with a capitulation instead |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
@@ -149,6 +168,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
   year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
   The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
+  In the twenty-fifth they were: Finland kept 12 of 19 in 1955 and Switzerland, with its French ships, 14 of 15. Denmark fell from 22 of 26
+  to 14, and America from 206 of 229 in 1948 to 252 of 304. Neither had a peasant or an idle worker left, so that is a shortage of
+  workers, not of pay. China's 160 and India's 87 are half empty because more were built than there is trade.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began

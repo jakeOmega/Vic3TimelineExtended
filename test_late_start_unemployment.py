@@ -3,6 +3,7 @@
 import csv
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 MOD = Path(__file__).resolve().parent / "companions" / "late_start_1946"
@@ -46,6 +47,35 @@ class TestTable(unittest.TestCase):
         for zone, total in re.findall(r"^\| \w+ to the (\w+) zone \|[^|]*\|[^|]*\| ([\d,]+) \|", table, re.M):
             found[zones[zone]] += int(total.replace(",", "")) // 1000
         self.assertEqual(found, {r["tag"]: int(r["newcomers"]) for r in self.rows if r["tag"] in found})
+
+
+class TestBuilders(unittest.TestCase):
+    def test_every_big_country_can_build(self):
+        """Both Chinas had three fifths of the builders their growth asks for until the balance pass. The poorest method, iron
+        frames, makes about 2 of construction a level."""
+        people, asked = Counter(), Counter()
+        for path in (MOD / "data" / "economy").glob("*.csv"):
+            for r in rows(path):
+                people[r["owner"]] += float(r["population"]) / 1000
+                asked[r["owner"]] += float(r["population"]) / 1000 * 1.2 * float(r["gdp"]) / 1000
+        levels = Counter()
+        for path in (COMMON / "history" / "buildings").glob("*.txt"):
+            tag = ""
+            for part in re.split(r"(?=region_state:\w+ = \{|create_building = \{)", text(path)):
+                if found := re.match(r"region_state:(\w+)", part):
+                    tag = found[1]
+                elif re.match(r'create_building = \{\s*building = "building_construction_sector"', part):
+                    levels[tag] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        for tag in ("CHI", "PCN", "HND", "IDN"):
+            self.assertGreater(people[tag], 30, tag)
+            self.assertGreater(levels[tag], 0.45 * asked[tag], tag)
+
+
+class TestAmericanWorkforce(unittest.TestCase):
+    def test_it_fades_before_jobs_outrun_people(self):
+        """Over twenty years, America had run out of workers by 1954 in two test games."""
+        effect = text(COMMON / "scripted_effects" / "te_late_start_land.txt")
+        self.assertIn("name = te_late_start_home_and_college months = 96 is_decaying = yes", effect)
 
 
 class TestSharedLand(unittest.TestCase):
