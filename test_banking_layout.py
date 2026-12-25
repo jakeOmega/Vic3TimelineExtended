@@ -2036,7 +2036,8 @@ class ScriptedTooltipTest(unittest.TestCase):
     PRINT = re.compile(r"(?:GetScriptedGui\(\s*'(\w+)'\s*\)|ScriptedGui)\.(?:ExecuteTooltip|IsValidTooltip|IsShownTooltip)\b")
     KEY = re.compile(r"\b(?:custom_tooltip|text|desc|tooltip)\s*=\s*\"?([\w.\-]+)\"?")
     PLAYER_KEYS = ("banking_mon_recapitalise_tt", "banking_mon_tt_can_monetise", "banking_mon_tt_mandate_unlocked",
-                   "banking_mon_tt_mandate_locked")
+                   "banking_mon_tt_mandate_locked", "te_prc_to_ceilings_tt", "te_prc_to_rationing_tt",
+                   "te_prc_to_none_tt")
 
     @classmethod
     def setUpClass(cls):

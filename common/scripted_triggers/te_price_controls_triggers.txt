@@ -1,0 +1,116 @@
+﻿# ============================================================================
+# PRICE CONTROLS AND RATIONING - triggers (docs/systems/mod_systems/price_controls.md)
+# ============================================================================
+
+# THE SWITCH. always = no leaves the system out: the banking dashboard has no
+# Price Controls row, the price band follows inflation, the World War entry keeps
+# its own rationing, and the monthly update takes away what a save holds.
+# always = yes turns it on.
+te_prc_on = {
+	always = no
+}
+
+# Scope: country. One that can control its prices: it has inflation to hold down
+# (not a command economy, whose prices are set already), its own money, and the
+# Banking rule that works inflation out. A rising's rebels keep no record, so if
+# they win they take over the old government's.
+te_prc_runs = {
+	te_prc_on = yes
+	te_mon_full_system = yes
+	te_mon_has_inflation = yes
+	te_mon_is_dollarised = no
+	has_variable = te_inflation
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. At war with a great power, when people put up with controls.
+te_prc_great_war = {
+	is_at_war = yes
+	any_enemy_in_war = {
+		country_rank >= rank_value:great_power
+	}
+}
+
+# Scope: country. Under any stage of controls; under one stage exactly.
+te_prc_controlled = {
+	has_variable = te_prc_stage
+	var:te_prc_stage > 0
+}
+te_prc_at_stage = {
+	has_variable = te_prc_stage
+	var:te_prc_stage = $N$
+}
+
+# Scope: country. A condition with its line, for the buttons.
+te_prc_unlocked = {
+	custom_tooltip = {
+		text = te_prc_lock_tt
+		NOT = { has_variable = te_prc_lock }
+	}
+}
+
+# Scope: country. Controls hold back nothing at te_prc_floor or below, or at
+# hyperinflation, so none can be brought in there.
+te_prc_worth_holding = {
+	custom_tooltip = {
+		text = te_prc_inflation_tt
+		var:te_inflation > te_prc_floor
+		var:te_inflation < te_mon_band_edge_hyper
+	}
+}
+
+# Scope: AI country. Has it the bureaucracy for stage $N$, or the stage already?
+te_prc_ai_affords = {
+	OR = {
+		te_prc_at_stage = { N = $N$ }
+		te_prc_at_stage = { N = 2 }
+		relative_bureaucracy >= te_prc_ai_spare
+	}
+	OR = {
+		te_prc_controlled = yes
+		NOT = { has_variable = te_prc_stage }
+	}
+}
+
+# Scope: AI country. Would stage $N$ take it out of the High or the Very High price
+# band, with room to spare? Leaving the lowest of the costly bands, Elevated, isn't
+# worth a stage.
+te_prc_ai_worth = {
+	OR = {
+		AND = {
+			var:te_inflation >= {
+				value = te_mon_band_edge_high
+				add = te_prc_ai_margin
+			}
+			te_prc_paid_at_$N$ < {
+				value = te_mon_band_edge_high
+				subtract = te_prc_ai_clearance
+			}
+		}
+		AND = {
+			var:te_inflation >= {
+				value = te_mon_band_edge_very_high
+				add = te_prc_ai_margin
+			}
+			te_prc_paid_at_$N$ < {
+				value = te_mon_band_edge_very_high
+				subtract = te_prc_ai_clearance
+			}
+		}
+	}
+}
+
+# Scope: AI country. Is it out of one of them now thanks to stage $N$?
+te_prc_ai_helps = {
+	OR = {
+		AND = {
+			var:te_inflation >= te_mon_band_edge_high
+			te_prc_paid_at_$N$ < te_mon_band_edge_high
+		}
+		AND = {
+			var:te_inflation >= te_mon_band_edge_very_high
+			te_prc_paid_at_$N$ < te_mon_band_edge_very_high
+		}
+	}
+}

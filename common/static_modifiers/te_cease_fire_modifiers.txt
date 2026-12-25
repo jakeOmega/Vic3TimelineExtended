@@ -1,0 +1,16 @@
+﻿# Cease-fire lines (docs/systems/mod_systems/cease_fire_lines.md). The first two
+# run two months at a time and are added again each month (te_cfl_refresh).
+
+# On a country that fortified its line.
+te_cfl_fortified_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	battle_defense_owned_province_mult = 0.15
+	country_authority_cost_add = 100
+}
+
+# On each state a country holds behind the line.
+te_cfl_held_land_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_tax_collection_mult = -0.2
+	state_turmoil_effects_mult = 0.2
+}
