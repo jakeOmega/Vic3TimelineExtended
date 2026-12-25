@@ -6320,6 +6320,11 @@ and treat a pact that vanished as broken **by choice** only when it could stand 
 (`un_teeth_embargo_busted`). The phase-5 review caught UN embargoes that would all have broken
 by themselves and been booked as sanctions busting.
 
+**A pact made by script has no `forced_duration`, so the AI may end it at once** (2026 start, eighth test game: six of 14 scripted
+embargoes gone in two months; the saves show `forced_duration=12` only on embargoes made in play). Vanilla's embargo `will_break` is
+true whenever relations are above hostile (-80), so an AI holder keeps a scripted one only if the pair is hostile or the action's
+`will_break` is told to spare it (`companions/modern_start_2026/common/diplomatic_actions/te_modern_start_embargo.txt`).
+
 ## To Stop a Country Starting Plays Without Ending Its Pacts, Use the Scripted Rules
 
 `country_disallow_aggressive_plays_bool` does more than its name. Vanilla's alliance, defensive pact, investment rights,
