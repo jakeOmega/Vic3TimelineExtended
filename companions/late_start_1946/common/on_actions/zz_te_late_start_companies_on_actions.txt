@@ -38,6 +38,10 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: BEL company_john_cockerill"
 		}
 		if = {
+			limit = { NOT = { c:BOL ?= { has_company = company_type:company_estanifera_llallagua } } }
+			debug_log = "TE_LATE_START company gone: BOL company_estanifera_llallagua"
+		}
+		if = {
 			limit = { NOT = { c:BRZ ?= { has_company = company_type:company_estaleiro_maua } } }
 			debug_log = "TE_LATE_START company gone: BRZ company_estaleiro_maua"
 		}
@@ -356,6 +360,7 @@ te_late_start_selfcheck_companies = {
 				c:AST ?= { has_company = company_type:company_bhp_group }
 				c:AUS ?= { has_company = company_type:company_oesterreichisch_alpine_montangesellschaft }
 				c:BEL ?= { has_company = company_type:company_john_cockerill }
+				c:BOL ?= { has_company = company_type:company_estanifera_llallagua }
 				c:BRZ ?= { has_company = company_type:company_estaleiro_maua has_company = company_type:company_kablin has_company = company_type:company_vale }
 				c:CAN ?= { has_company = company_type:company_hbc has_company = company_type:company_massey_harris }
 				c:CHI ?= { has_company = company_type:company_basic_textiles has_company = company_type:company_kaiping_mining }
@@ -417,6 +422,13 @@ te_late_start_selfcheck_companies = {
 		}
 		else = {
 			debug_log = "TE_LATE_START company abroad: GBR owns NO oil_rig of IRQ"
+		}
+		if = {
+			limit = { c:KUW ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:GBR value >= 1 } } } }
+			debug_log = "TE_LATE_START company abroad: GBR owns oil_rig of KUW (subject)"
+		}
+		else = {
+			debug_log = "TE_LATE_START company abroad: GBR owns NO oil_rig of KUW (subject)"
 		}
 		if = {
 			limit = { c:PER ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:GBR value >= 1 } } } }
