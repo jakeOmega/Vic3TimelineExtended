@@ -541,10 +541,18 @@ te_lum_stand_events.8 = {
 	}
 
 	option = {
-		# REVIEWED 2026-12-23 (no_effect_option): declining is the choice; the tooltip says nothing changes
 		name = te_lum_stand_events.8.b
 		default_option = yes
-		custom_tooltip = te_lum_stand_thanks_tt
+		custom_tooltip = {
+			text = te_lum_stand_thanks_tt
+			# May ask again: this one doesn't count toward the two stands
+			scope:te_lum_c ?= {
+				if = {
+					limit = { has_variable = te_lum_st_n }
+					change_variable = { name = te_lum_st_n add = -1 }
+				}
+			}
+		}
 		ai_chance = {
 			base = 1
 		}

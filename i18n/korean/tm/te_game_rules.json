@@ -87,6 +87,10 @@
   "en": "Luminaries",
   "ko": "거장"
  },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "ko": "정치 폭력"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ko": "세력 블록 원칙 칸"
@@ -554,6 +558,22 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ko": "이름난 과학자와 예술가가 좋은 학교를 갖춘 국가에서 명성을 얻고, 영화가 상영되는 곳에는 스타가 나타나며, 위업이 선구자를 낳습니다. 이들은 사는 나라에 도움을 주며, 다른 나라가 더 잘 맞으면 해외로 이주합니다."
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "ko": "정치 폭력 비활성화"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "ko": "정치 폭력 [concept_journal_entry]과 그 공격 및 이벤트가 비활성화됩니다. 극단주의 조직과 그 조직 자체의 공격은 유지됩니다. 게임 도중에 끄면 항목이 닫히고 그에 따른 변화 요인도 함께 사라집니다."
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "ko": "정치 폭력 활성화"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "ko": "국내의 극단주의 집단이 은신하거나 무장하면, [concept_journal_entry]이 소규모 집단의 공격 가능성과 사람들의 공포 정도를 추적하며, 정부는 대응 방식을 선택합니다."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

@@ -87,6 +87,10 @@
   "en": "Luminaries",
   "ja": "巨匠"
  },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "ja": "政治的暴力"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ja": "勢力ブロック原則の枠数"
@@ -554,6 +558,22 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ja": "名のある科学者や芸術家が優れた学校のある国で名声を築き、映画が上映される場所にはスターが現れ、偉業は先駆者を生みます。彼らは暮らしている国を助け、他国のほうが合っていれば国外へ移ります。"
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "ja": "政治的暴力：無効"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "ja": "政治的暴力の[concept_journal_entry]、その襲撃、そのイベントは無効になります。過激派組織とその独自の襲撃は残ります。ゲームの途中で無効にすると、ジャーナル記事は終了し、その補正も一緒になくなります。"
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "ja": "政治的暴力：有効"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "ja": "国内の過激派集団が潜伏するか武装すると、[concept_journal_entry]が小集団による襲撃の起こりやすさと人々の恐怖の度合いを追跡し、政府はそれへの対応を選びます。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

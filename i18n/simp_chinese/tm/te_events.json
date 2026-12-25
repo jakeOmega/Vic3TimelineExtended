@@ -3956,8 +3956,8 @@
   "zh": "世界事件"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
-  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。世界事件窗口显示每项事件的预定时间，并接受我们的出价。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约八年内逐渐消退。"
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
+  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。世界事件窗口显示每项事件的预定时间，并接受我们的出价。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约四年内逐渐消退。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -5832,8 +5832,8 @@
   "zh": "加上我们的，他们的外国军火提供#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!的攻击和防御，高于现在的#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!。列强的军火按其经济与[SCOPE.sCountry('decol_iw_gp_metropole').GetName]之比计算，从×0.25到×4，而我们的计为#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!。每一份军火的增益都比上一份更少，且没有上限。"
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "zh": "如果他们获胜，会亏欠我们一份人情，并记得是谁武装了他们，若其政治立场与我们相近，这份感念会更深。如果他们的政治转而与我们对立，有朝一日可能反过来对付我们。无论谁获胜，我们送去的武器都会比战争持续更久：他们的国土及其周边国家的犯罪和动荡会在数年内上升，我们送得越多，上升越多。"
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "zh": "如果他们获胜，会亏欠我们一份人情，并记得是谁武装了他们，若其政治立场与我们相近，这份感念会更深。如果他们的政治转而与我们对立，有朝一日可能反过来对付我们。无论谁获胜，我们送去的武器都会比战争持续更久：数年内，他们的国土及其周边国家征收的赋税会减少，动乱造成的损害也会加重，我们送得越多，影响越大。"
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6064,8 @@
   "zh": "拿他们杀一儆百。其他人正看着呢。"
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "zh": "[SCOPE.sCountry('decol_backstab_subject').GetName]曾在我国与另一强国的争端中与我们并肩而立。它已离开我方，反过来对付我们。其人民早已在问，为什么要为他们的[concept_overlord]而战，我国的其他附属国也会留意我们如何应对。"
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "zh": "[SCOPE.sCountry('decol_backstab_subject').GetName]曾在我国与另一强国的争端中与我们并肩而立。它已离开我方，反过来对付我们。其人民早已在问，为什么要为他们的[concept_overlord]而战，我国若还有其他附属国，它们也会留意我们如何应对。"
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20168,8 @@
   "zh": "用云中的硫制造化学品。"
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "zh": "玛阿特山是金星上最高的火山，高出周围平原约八公里。轨道器的雷达图像曾显示，其山坡上的一个喷口在几个月内改变了形状，说明金星仍在喷发。我们的观测站漂浮在约50公里高处温和的大气中，螺旋桨顶着风将它保持在火山附近。从这里可以向山顶放下仪器，观测站周围的云层富含硫。"
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "zh": "玛阿特山是金星上最高的火山，高出行星平均地表约八公里。轨道器的雷达图像曾显示，其山坡上的一个喷口在几个月内改变了形状，说明金星仍在喷发。我们的观测站漂浮在约50公里高处温和的大气中，螺旋桨顶着风将它保持在火山附近。从这里可以向山顶放下仪器，观测站周围的云层富含硫。"
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -24228,8 +24228,8 @@
   "zh": "告诉他们，那一天近了。"
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "zh": "现在我们可以通过#b $je_create_new_religion$#!日志条目中的#b 筹备决裂#!宣告信仰，而不会使旧信仰信徒变为[Concept('concept_radical', '激进派')]"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "zh": "在我们宣告信仰时，准备度偏低不再使旧信仰信徒变为[Concept('concept_radical', '激进派')]，但如何处置其财产的选择仍会造成这一后果。通过#b $je_create_new_religion$#!日志条目中的#b 筹备决裂#!宣告信仰"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",

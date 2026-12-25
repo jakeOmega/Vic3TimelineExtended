@@ -1720,8 +1720,8 @@
   "ja": "成層圏エアロゾル散布の終了"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "ja": "政策と、年にGDPの1%の維持費を終了します：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n他のどの国も航空機を飛ばし続けなければ、煙霧が隠していた温暖化が戻ります。1年以内に63%、3年以内に95%が戻ります。$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "ja": "政策と、年に最大でGDPの1%の維持費を終了します：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n他のどの国も航空機を飛ばし続けなければ、煙霧が隠していた温暖化が戻ります。1年以内に63%、3年以内に95%が戻ります。$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -4991,6 +4991,30 @@
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "ja": "世界の文化における$ch_model_technocratic$モデルの割合"
  },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "ja": "未来"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "ja": "暗いガラスのパネル、夜の海、黒い机。21世紀以降向けです"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "ja": "20世紀中葉"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "ja": "真鍮の縁のついたホーローのパネル、地図帳の海、チーク材の机。20世紀の中頃向けです"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "ja": "現代"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "ja": "石板色のパネル、簡素な海図、暗い色の机。20世紀後半以降向けです"
+ },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
   "ja": "国連の軍備管理協定に加わります。協定を守っている間、我が国の[concept_un_weight]に応じて、国連の#bold 資金#!の柱に算入されます。"
@@ -7188,8 +7212,8 @@
   "ja": "停止：残り#v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#!か月。"
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "ja": "#header ペッグへの信認#!\\n#v $banking_dash_mon_bankgold_label$#!が上限の10%を下回っている間、ペッグへの信認は下がり、金利が世界金利を下回るほど速く下がります。また、深刻な不況でも下がります。それ以外の場合は回復します。国庫が関与できるのは、#v $banking_dash_mon_btn_recapitalise$#!を通じてだけです。\\n$TOOLTIP_DELIMITER$\\n#v 20#!以下になると、政府は決断を迫られます。ペッグを守るか、兌換を停止するか、切り下げるかです。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')]ペッグの防衛：残り#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!か月。#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always drains it. Otherwise it recovers, unless the rate is under the world's.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, we must defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "ja": "#header ペッグへの信認#!\\n#v $banking_dash_mon_bankgold_label$#!が上限の10%を下回っている間、金利が世界金利を下回る1ポイントごと、景気後退かパニックの間、そして債務が信用枠上限の半分を超えている間に、ペッグへの信認は下がります。深刻な不況や通貨の過大評価は、常に信認を低下させます。それ以外の場合は、金利が世界金利を下回っていない限り回復します。\\n$TOOLTIP_DELIMITER$\\n#v 20#!以下になると、我々はペッグを守るか、兌換を停止するか、切り下げなければなりません。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')]ペッグの防衛：残り#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!か月。#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -12222,6 +12246,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "ja": "戦術核攻撃の禁止"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "ja": "外交戦を開始しない"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20407,9 +20435,33 @@
   "en": "Green Technology Stimulus",
   "ja": "グリーンテクノロジー振興策"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "ja": "未来"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "ja": "角を切り落とした暗いガラスのパネルと、細いシアンの線"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "ja": "20世紀中葉"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "ja": "深緑のパネル、真鍮の縁、丸みを帯びた角"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "ja": "現代"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "ja": "平らな石板色のパネルと簡素なボタン"
+ },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "ja": "抑える温暖化の水準を選び、今日の水準を下回るもののうち最も高い目標から始めます。上記の運用費は全力で稼働した場合のもので、実際に支払うのは飛行する航空隊の割合分だけです。煙霧により自国に適した気候より#v 0.5 °C#!以上寒くされた国々との関係は、毎年1月に悪化します。"
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "ja": "抑える温暖化の水準を選び、煙霧がまったくない場合の温暖化を下回るもののうち最も高い目標から始めます。上記の運用費は全力で稼働した場合のもので、実際に支払うのは飛行する航空隊の割合分だけです。煙霧により自国に適した気候より#v 0.5 °C#!以上寒くされた国々との関係は、毎年1月に悪化します。"
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20468,8 +20520,8 @@
   "ja": "煙霧により、世界の温暖化は1、2年かけて#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!へと向かっています。我々の稼働率は、この目的で飛行する航空隊の割合で、#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!です。全力稼働の場合、煙霧の費用は年間GDPの1%です。現在の稼働率では毎週@money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!かかります。\\n\\n自国に適した気候より#v 0.5 °C#!以上寒い間、その国は抗議します。毎年1月、飛行したすべての国との関係が悪化し、1度につき最大#R 6#!下がります。低い稼働率で飛行すれば、悪化は小さくなります。"
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
-  "ja": "段階的縮小中：残り#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!年"
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
+  "ja": "段階的縮小中、残り年数：#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
@@ -20700,8 +20752,8 @@
   "ja": "[GetTechnology('geoengineering').GetName]により、成層圏エアロゾル散布が解禁されます。これには、すでに散布されている煙霧を除いた温暖化が#v 1.0 °C#!必要です。散布する国々は、エアロゾルの遮蔽を維持します。それらの国で世界のGDPの5分の1を占めるごとに1度、最大で#v 2 °C#!です。遮蔽は1、2年かけて積み上がり、気温、温暖化ペナルティ、段階、温暖化イベントは、遮蔽分を差し引いた温暖化を基準とします。排出はその下で蓄積し続け、寒冷化イベントはその温暖化が下がるまで待機します。"
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "ja": "どの国もエアロゾル散布を行わなくなると、遮蔽されていた温暖化は、隠されたときと同じ速さで戻ります。1年以内にその63%が戻ります。その後、すべての国が終端ショックに見舞われ、5年間収穫が悪化します。また煙霧は、南アジア、東南アジア、中国南部、西アフリカのモンスーンを弱めます。これらの地域の国々は散布に反対し、自ら散布しない国々も反対します。反対国は、散布を始めた国との関係が低下し、毎年1月にさらに低下します。"
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "ja": "どの国もエアロゾル散布を行わなくなると、遮蔽されていた温暖化は、隠されたときと同じ速さで戻ります。1年以内にその63%が戻ります。その後、冷えた気候に適応していたすべての国が$gw_climate_dislocation$に見舞われます。また煙霧は、南アジア、東南アジア、中国南部、西アフリカのモンスーンを弱めます。自国の気候が適した水準より#v 0.5 °C#!以上寒い間、その国は反対します。反対国は、飛行を行ったすべての国との関係が毎年1月に低下します。"
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -26851,6 +26903,30 @@
   "en": "One-Party Consolidation",
   "ja": "一党体制の固め"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "ja": "夜の海図"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "ja": "かすかな格子のある濃紺の海"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "ja": "20世紀中葉の地図帳"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "ja": "印刷された学校用地図帳の淡い海"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "ja": "現代の海図"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "ja": "明るい格子のある無地の青い海"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "ja": "受け入れられた国境"
@@ -32735,6 +32811,30 @@
   "en": "Massive Surveillance Expansion",
   "ja": "大規模な監視の拡大"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "ja": "ガラスの机"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "ja": "シアンの縁のある黒い机"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "ja": "20世紀中葉の机"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "ja": "真鍮の縁のあるチーク材の机"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "ja": "現代の机"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "ja": "木目のない暗い色の机"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "ja": "両国の[concept_rivalry]から"
@@ -33624,8 +33724,8 @@
   "ja": "\\n• [GetInterestGroupVariant('ig_devout',GetPlayer).GetName]が不満を抱え、政権外にある：#R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "ja": "\\n• 起源に好まれる、または相性の悪い教義：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "ja": "\\n• 起源に好まれる、または相性の悪い教義と、イベントでの我々の選択：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -38064,7 +38164,7 @@
   "ja": "#b 機械#!\\n6つの[concept_skills]の1つ。\\n 機械と工学の実務。\\n 現在：#v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!、目標 #v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 世界の移住者がもたらす値：#v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]：最大値（製造業の生産量#G +7.5%#!）のうち#v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#!\\n 上昇要因：識字率\\n 使う職業：[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ja": "#b 科学#!\\n6つの[concept_skills]の1つ。\\n 計算能力、理論、研究。\\n 現在：#v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!、目標 #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 世界の移住者がもたらす値：#v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]：最大値（慢性疾患による死亡#G -10%#!）のうち#v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#!\\n 上昇要因：識字率（特に受容されている文化で）、$institution_schools$、$institution_ministry_of_science$\\n 使う職業：[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
@@ -39036,7 +39136,7 @@
   "ja": "#b 機械#!\\n6つの[concept_skills]の1つ。\\n 機械と工学の実務。\\n 現在：#v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!、目標 #v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 国全体の人材プールによる直近の変動：#v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n 上昇要因：識字率\\n 使う職業：[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ja": "#b 科学#!\\n6つの[concept_skills]の1つ。\\n 計算能力、理論、研究。\\n 現在：#v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!、目標 #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 国全体の人材プールによる直近の変動：#v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 上昇要因：識字率（特に受容されている文化で）、$institution_schools$、$institution_ministry_of_science$\\n 使う職業：[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
@@ -40516,8 +40616,8 @@
   "ja": "我々の対応は変わりません。拡散を0にするまで、システムは我々の政府機関に残り続けます。"
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "ja": "我々のAIシステムの制御は最大#v 10#!上昇し、世間の警戒は最大#v 20#!高まりました。\\n現地の危機が拡大すると、我々の制御が#v 60#!に達するまで、自動化された産業の生産量が低下するおそれがあります。"
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "ja": "我々のAIシステムの制御は最大#v 10#!上昇し、世間の警戒は最大#v 20#!高まりました。\\n現地の危機が拡大すると、我々の制御が#v 60#!に達するまで、すべての施設の生産量が低下するおそれがあります。産業の自動化が進んでいるほど、低下は大きくなります。"
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -41816,8 +41916,8 @@
   "ja": "宣撫"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "ja": "レジスタンスはより高まります。レジスタンスが100の場合、敗北時に失うプロヴィンスが#G 40%#!減り、自国領土での陸軍の防御が#G +20%#!され、占領による[concept_war_support]の負担が軽くなります。レジスタンスが50の場合、これらはそれぞれ半分になります。\\n継続中は、税収が#R 10%#!減少し、すべての州で[concept_turmoil]の影響が#R 20%#!悪化します。\\n戦後、武器は残ります。首都とその隣接する州で、10年間犯罪と騒乱が増加します。人民戦争が長引くほど、増加は大きくなります。\\nこの選択は1年間変更できません。"
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "ja": "レジスタンスはより高まります。レジスタンスが100の場合、敗北時に失うプロヴィンスが#G 40%#!減り、自国領土での陸軍の防御が#G +20%#!され、占領による[concept_war_support]の負担が軽くなります。レジスタンスが50の場合、これらはそれぞれ半分になります。\\n継続中は、税収が#R 10%#!減少し、すべての州で[concept_turmoil]の影響が#R 20%#!悪化します。\\n戦後、武器は残ります。首都とその隣接する州では、10年間、税収が最大#R 10%#!減少し、[concept_turmoil]の影響が最大#R 10%#!悪化します。どちらも時間とともに薄れます。これらはすべて、人民戦争が長引くほど大きくなります。\\nこの選択は1年間変更できません。"
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -43888,16 +43988,16 @@
   "ja": "金約款の尊重"
  },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "ja": "分離学校の容認"
+  "en": "Separate Schools Allowed",
+  "ja": "分離学校の許容"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "ja": "分離学校は違法"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "ja": "戦時接収の容認"
+  "en": "Wartime Seizure Allowed",
+  "ja": "戦時接収の許容"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -44216,8 +44316,8 @@
   "ja": "[concept_te_legislature]：#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!議席"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "ja": "議席算定：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!か月前\\n\\n議席は次の選挙まで変わりません。"
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "ja": "議席算定：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!か月前\\n\\n議員の鞍替えがない限り、議席は次の選挙まで変わりません。"
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -44280,8 +44380,8 @@
   "ja": "彼らの分野を育てれば引き留められます。必要なレベル数はタブで確認できます。"
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "ja": "彼らの分野を得意分野に選ぶだけで、引き留められます。タブにその名が表示されます。"
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "ja": "彼らの分野の得意分野で[concept_ch_fit]が最大であれば、引き留められます。タブにその名が表示されます。"
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -44319,6 +44419,10 @@
   "en": "we are at war",
   "ja": "我が国が戦争中である"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "ja": "世界賞"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "ja": "彼らが声を上げた際の我々の対応"
@@ -44336,7 +44440,7 @@
   "ja": "[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName]は#v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#!か月後に[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName]へ去ります。\\n最大の理由：[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]。"
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "ja": "我が国を去ろうとしている巨匠はもういません。"
  },
  "te_lum_all_btn": {
@@ -45332,8 +45436,8 @@
   "ja": "最大の理由：$te_lum_term_free$（#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!の差）\\n[Character.GetCountry.GetName]には$te_lum_law_home$があります。[Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName]には$te_lum_law_best$があります。"
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "ja": "つながり以外のすべての点で本国が上回っています。"
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "ja": "本国が劣っている点はありません。あるとすれば、共通の言語くらいです。"
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -45342,6 +45446,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "ja": "最大の理由：$te_lum_term_peace$（#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!の差）\\n[Character.GetCountry.GetName]は戦争中です。"
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "ja": "最大の理由：$te_lum_term_prize$（#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!の差）\\n彼らが受賞した、あるいはある国が受け取りを認めなかった世界賞は、本国よりも国外で高く評価されます。"
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -46644,12 +46752,12 @@
   "ja": "国内政治の仕組み"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "ja": "時折、一世代にわたる法を定めることになる請求が最高裁判所に持ち込まれます。政府は意見書の内容を選びます：どちらかの側を主張するか、静観するか、国家を相手取った請求では判事に圧力をかけることができます。裁判所は1年後に判決を下します。判決は裁判所の傾きによって決まり、運の要素はありません。\\n\\n判決は20年間、または対象がなくなるまで判例となります。判決を好まない政府は、立法で対抗できます。また、法律を無効にする裁判所を無視したり、増員したりすることもできます。各事件は一度だけ起こります。"
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "ja": "時折、一世代にわたる法を定めることになる請求が最高裁判所に持ち込まれます。政府は意見書の内容を選びます：どちらかの側を主張するか、静観するか、国家を相手取った請求では判事に圧力をかけることができます。裁判所は1年後に判決を下します。判決は裁判所の傾きによって決まり、運の要素はありません。\\n\\n判決は20年間、または対象がなくなるまで判例となります。判決を好まない政府は、立法で対抗できます。例外は、法律を無効にする裁判所が国家に不利な形で請求を認めた場合です。政府にできるのは、従うか、裁判所を無視するか、増員することだけです。各事件は一度だけ起こります。"
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "ja": "[concept_te_legislature]にカーソルを合わせると、議席の算定方法と、集団が傾く要因が分かります。議席は選挙の間は変わらないため、前回の算定以降に[concept_clout]を増やした政府は、議会よりも国内で多くの力を握っていることがあります。\\n\\n法律の制定実行中、政府は議員に党議拘束をかけたり、態度未定や反対の集団と取引したり、その法案に政権の存続を賭けたりできます。議会を解散することもでき、算定が古いほど失う[concept_legitimacy]は少なくなります。選挙のない国には議会がありません。"
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "ja": "[concept_te_legislature]にカーソルを合わせると、議席の算定方法と、集団が傾く要因が分かります。議員の鞍替えがない限り、議席は選挙の間は変わりません。前回の算定以降に[concept_clout]を増やした政府は、議会よりも国内で多くの力を握っていることがあります。\\n\\n法律の制定実行中、政府は議員に党議拘束をかけたり、態度未定や反対の集団と取引したり、その法案に政権の存続を賭けたりできます。議会を解散することもでき、算定が古いほど失う[concept_legitimacy]は少なくなります。選挙のない国には議会がありません。"
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -64312,8 +64420,8 @@
   "ja": "武器供与"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "ja": "戦争終結時、敵から独立を保っている支援先は我々を忘れません。関係の改善は、最大[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]か月まで、武器を供与した月数に応じて大きくなります。[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月以上の場合、支援先は我々に[concept_obligation]も負います。\\n誰が勝っても、武器は残ります。支援先の首都とその隣接する州で、10年間犯罪と騒乱が増加します。"
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "ja": "戦争終結時、敵から独立を保っている支援先は我々を忘れません。関係の改善は、最大[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]か月まで、武器を供与した月数に応じて大きくなります。[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月以上の場合、支援先は我々に[concept_obligation]も負います。\\n誰が勝っても、武器は残ります。支援先の首都とその隣接する州では、10年間、税収が最大#R 10%#!減少し、[concept_turmoil]の影響が最大#R 10%#!悪化します。どちらも時間とともに薄れます。"
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -65550,6 +65658,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "ja": "部隊の従軍聖職者"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "ja": "$te_renunciation_of_war$に拘束されていない（拘束されると、防衛側か[concept_overlord]にしか参加できません）"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "ja": "$te_renunciation_of_war$に拘束されていない（拘束されると、[concept_overlord]からの独立を除き、外交戦を開始できません）"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "ja": "我々は$te_renunciation_of_war$に拘束されていない"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "ja": "最近の敗北による"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "ja": "今も請求している土地による"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "ja": "相手国がもたらす脅威による"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -67396,8 +67528,8 @@
   "ja": "陸軍の制限による"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "ja": "この相手国がもたらすもの"
+  "en": "from what this partner brings",
+  "ja": "この相手国がもたらすものによる"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -67524,8 +67656,8 @@
   "ja": "ミッションの必要性と受入国との関係による"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "ja": "拠出国は国際連合の加盟国であり、独自の外交政策を行い、[concept_un_dues]を支払い、国連制裁下になく、デフォルト状態になく、受入国と戦争していない"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "ja": "拠出国は国際連合の加盟国であり、独自の外交政策を行い、[concept_un_dues]を支払い、国連の信任状を停止されておらず、国連制裁下になく、デフォルト状態になく、受入国と戦争していない"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -67768,8 +67900,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -67824,8 +67956,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_filter_all": {
   "en": "All",
@@ -67908,8 +68040,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -68016,16 +68148,16 @@
   "ja": "常設指示"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "ja": "このイベントの入札が呼びかけられたときの対応です。現在受付中の入札にも適用されます。"
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "ja": "このイベントの入札が次に呼びかけられたときの対応です。現在入札を受付中の場合は、上部のバーで知らせるかどうかを設定するだけです。"
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
   "ja": "保有：#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#!の[concept_ch_soft_power]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
-  "ja": "[concept_prestige]が#P +5%#!\\n観光産出量が#P +25%#!\\n[concept_ch_soft_power]が毎月#P +2#!\\n素点の[concept_cultural_pull]（約8年かけて薄れる）"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
+  "ja": "[concept_prestige]が#P +5%#!\\n観光産出量が#P +25%#!\\n[concept_ch_soft_power]が毎月#P +2#!\\n素点の[concept_cultural_pull]（約4年かけて薄れる）"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",
@@ -69250,6 +69382,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "ja": "総会決議への参加国"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "ja": "国連加盟国の大半がこの政府を承認している"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",

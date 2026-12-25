@@ -1720,8 +1720,8 @@
   "ru": "Прекратить стратосферную закачку аэрозолей"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "ru": "Прекращает политику и её постоянные расходы в 1% ВВП в год:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nЕсли ни одна другая страна не продолжает полёты самолётов, потепление, скрываемое дымкой, возвращается. 63% его возвращается в течение одного года и 95% — в течение трёх.$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "ru": "Прекращает политику и её постоянные расходы до 1% ВВП в год:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nЕсли ни одна другая страна не продолжает полёты самолётов, потепление, скрываемое дымкой, возвращается. 63% его возвращается в течение одного года и 95% — в течение трёх.$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -4991,6 +4991,30 @@
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "ru": "$ch_model_technocratic$ модель: доля в мировой культуре"
  },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "ru": "Будущее"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "ru": "Панели из тёмного стекла, ночное море и чёрный стол — с двадцать первого века"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "ru": "Середина века"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "ru": "Эмалевые панели с латунной окантовкой, море из атласа и тиковый стол — для середины двадцатого века"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "ru": "Современность"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "ru": "Шиферные панели, простая морская карта и тёмный стол — с конца двадцатого века"
+ },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
   "ru": "Присоединиться к соглашениям ООН по контролю над вооружениями. Пока мы их соблюдаем, они засчитываются в опору ООН #bold Финансирование#! пропорционально нашему [Concept('concept_un_weight', 'весу')]."
@@ -7192,8 +7216,8 @@
   "ru": "Приостановка: осталось #v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#! мес."
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "ru": "#header Доверие к привязке#!\\nДоверие к привязке падает, пока #v $banking_dash_mon_bankgold_label$#! меньше 10% лимита, тем быстрее, чем ниже ставка мировой. Оно также падает в глубоком спаде. В остальное время оно восстанавливается. Казна влияет на него только через #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nПри #v 20#! или ниже перед правительством встаёт вопрос: защищать привязку, приостановить конвертируемость или провести девальвацию.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Защита привязки: осталось #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! мес.#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always drains it. Otherwise it recovers, unless the rate is under the world's.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, we must defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "ru": "#header Доверие к привязке#!\\nПока #v $banking_dash_mon_bankgold_label$#! меньше 10% лимита, доверие падает за каждый пункт, на который ставка ниже мировой, при спаде или панике, а также при долге свыше половины кредитного лимита. Глубокий спад или переоценённая валюта всегда подтачивают его. В остальное время оно восстанавливается, если только ставка не ниже мировой.\\n$TOOLTIP_DELIMITER$\\nПри #v 20#! или ниже мы должны защищать привязку, приостановить конвертируемость или провести девальвацию.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Защита привязки: осталось #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! мес.#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -12226,6 +12250,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "ru": "Тактические ядерные удары запрещены"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "ru": "Не начинает дипломатических игр"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20479,9 +20507,33 @@
   "en": "Green Technology Stimulus",
   "ru": "Стимулирование зелёных технологий"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "ru": "Будущее"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "ru": "Панели из тёмного стекла со срезанными углами и тонкими голубыми линиями"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "ru": "Середина века"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "ru": "Тёмно-зелёные панели, латунная окантовка и скруглённые углы"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "ru": "Современность"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "ru": "Плоские шиферные панели и простые кнопки"
+ },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "ru": "Мы выбираем уровень потепления, который нужно удержать, и начинаем с самой тёплой цели ниже нынешнего. Указанные выше расходы рассчитаны на полные усилия: мы платим только за ту долю флота, что летает. Страны, климат которых дымка делает холоднее подходящего им не менее чем на #v 0,5 °C#!, каждый январь ухудшают отношения с нами."
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "ru": "Мы выбираем уровень потепления, который нужно удержать, и начинаем с самой тёплой цели ниже того потепления, что было бы без всякой дымки. Указанные выше расходы рассчитаны на полные усилия: мы платим только за ту долю флота, что летает. Страны, климат которых дымка делает холоднее подходящего им не менее чем на #v 0,5 °C#!, каждый январь ухудшают отношения с нами."
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20540,7 +20592,7 @@
   "ru": "За год-два дымка приведёт мир к потеплению на #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!. Наши усилия — это доля нашего флота, летающая ради этого: #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!. При полных усилиях дымка обходится в 1% ВВП в год. При нынешних она стоит @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#! в неделю.\\n\\nСтрана возражает, пока её климат холоднее подходящего ей не менее чем на #v 0,5 °C#!. Каждый январь она ухудшает отношения со всеми странами, чьи самолёты летали: до #R 6#! за каждый градус. Флот, летающий с малыми усилиями, обходится дешевле."
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "ru": "Сворачивание, осталось лет: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
@@ -20772,8 +20824,8 @@
   "ru": "Технология «[GetTechnology('geoengineering').GetName]» открывает стратосферную закачку аэрозолей, для которой нужно #v 1,0 °C#! потепления под любой уже существующей дымкой. Страны, которые её проводят, поддерживают аэрозольную завесу: градус на каждую пятую часть мирового ВВП среди них, не более #v 2 °C#!. Завеса нарастает за год-два, а температура, штраф от потепления, ступени и события потепления учитывают потепление за вычетом завесы. Выбросы продолжают накапливаться под ней, а события охлаждения ждут, пока это потепление спадёт."
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "ru": "Когда ни одна страна больше не проводит закачку аэрозолей, скрытое потепление возвращается так же быстро, как было скрыто: 63% его за год. Затем каждая страна страдает от шока прекращения: пять лет худших урожаев. Дымка также ослабляет муссоны Южной и Юго-Восточной Азии, южного Китая и Западной Африки. Страны этих регионов возражают против закачки, как и страны, которые сами не стали бы её проводить. Каждая возражающая страна теряет отношения со страной, которая начинает закачку, и теряет их снова каждый январь."
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "ru": "Когда ни одна страна больше не проводит закачку аэрозолей, скрытое потепление возвращается так же быстро, как было скрыто: 63% его за год. Затем каждая страна, приспособившаяся к более прохладному климату, страдает от эффекта «$gw_climate_dislocation$». Дымка также ослабляет муссоны Южной и Юго-Восточной Азии, южного Китая и Западной Африки. Страна возражает, пока её климат холоднее подходящего ей не менее чем на #v 0,5 °C#!. Каждый январь она теряет отношения со всеми странами, чьи самолёты летали."
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -26923,6 +26975,30 @@
   "en": "One-Party Consolidation",
   "ru": "Укрепление однопартийности"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "ru": "Ночная карта"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "ru": "Тёмно-синее море с бледной сеткой"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "ru": "Атлас середины века"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "ru": "Бледное море печатного школьного атласа"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "ru": "Современная морская карта"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "ru": "Простое синее море с лёгкой сеткой"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "ru": "Признанные границы"
@@ -32807,6 +32883,30 @@
   "en": "Massive Surveillance Expansion",
   "ru": "Массовое расширение слежки"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "ru": "Стеклянный стол"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "ru": "Чёрный стол с голубой кромкой"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "ru": "Стол середины века"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "ru": "Тиковый стол с латунной кромкой"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "ru": "Современный стол"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "ru": "Тёмный стол без древесного узора"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "ru": "из-за их [Concept('concept_rivalry','соперничества')]"
@@ -33696,8 +33796,8 @@
   "ru": "\\n• Группа интересов [GetInterestGroupVariant('ig_devout',GetPlayer).GetName] недовольна и не входит в правительство: #R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "ru": "\\n• Доктрины, подходящие или неудобные для происхождения: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "ru": "\\n• Доктрины, подходящие или неудобные для происхождения, и наш выбор в событиях: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -38136,7 +38236,7 @@
   "ru": "#b Механика#!\\nОдин из шести [Concept('concept_skills','навыков')].\\n Машины и инженерная практика.\\n Сейчас: #v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, стремится к #v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n Мигранты со всего мира приносят: #v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#! из полных #G +7,5%#! пропускной способности промышленности\\n Растёт с грамотностью\\n Используют: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ru": "#b Наука#!\\nОдин из шести [Concept('concept_skills','навыков')].\\n Счёт, теория и исследования.\\n Сейчас: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, стремится к #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Мигранты со всего мира приносят: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! из полных #G -10%#! смертности от хронических болезней\\n Растёт с грамотностью, особенно у приемлемых культур, а также благодаря институтам «$institution_schools$» и «$institution_ministry_of_science$»\\n Используют: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
@@ -39108,7 +39208,7 @@
   "ru": "#b Механика#!\\nОдин из шести [Concept('concept_skills','навыков')].\\n Машины и инженерная практика.\\n Сейчас: #v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, стремится к #v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n Последний сдвиг за счёт общенационального запаса: #v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n Растёт с грамотностью\\n Используют: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ru": "#b Наука#!\\nОдин из шести [Concept('concept_skills','навыков')].\\n Счёт, теория и исследования.\\n Сейчас: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, стремится к #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Последний сдвиг за счёт общенационального запаса: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Растёт с грамотностью, особенно у приемлемых культур, а также благодаря институтам «$institution_schools$» и «$institution_ministry_of_science$»\\n Используют: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
@@ -40588,8 +40688,8 @@
   "ru": "Наши ответные меры не меняются. Система остаётся в наших учреждениях, пока мы не сведём распространение к 0."
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "ru": "Контроль над нашими системами ИИ вырос не более чем на #v 10#!, а общественная тревога — на #v 20#!.\\nЕсли кризис там разрастётся, он может снижать пропускную способность нашей автоматизированной промышленности, пока наш контроль не достигнет #v 60#!."
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "ru": "Контроль над нашими системами ИИ вырос не более чем на #v 10#!, а общественная тревога — на #v 20#!.\\nЕсли кризис там разрастётся, он может снижать пропускную способность всех наших зданий, тем сильнее, чем больше автоматизирована наша промышленность, пока наш контроль не достигнет #v 60#!."
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -41904,8 +42004,8 @@
   "ru": "Умиротворение"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "ru": "Сопротивление растёт выше. При сопротивлении 100 мы теряем при поражении на #G 40%#! меньше провинций, наши армии получают #G +20%#! к обороне на своей земле, а оккупация отнимает у нас меньше [Concept('concept_war_support','воинственности')]. При сопротивлении 50 всё это вдвое меньше.\\nПока война длится, мы собираем на #R 10%#! меньше налогов, а эффекты [Concept('concept_turmoil','беспорядков')] во всех наших областях на #R 20%#! хуже.\\nПосле войны оружие остаётся. Преступность и волнения растут в области нашей столицы и соседних с ней в течение десяти лет. Чем дольше длилась народная война, тем сильнее рост.\\nМы не сможем изменить этот выбор в течение года."
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "ru": "Сопротивление растёт выше. При сопротивлении 100 мы теряем при поражении на #G 40%#! меньше провинций, наши армии получают #G +20%#! к обороне на своей земле, а оккупация отнимает у нас меньше [Concept('concept_war_support','воинственности')]. При сопротивлении 50 всё это вдвое меньше.\\nПока война длится, мы собираем на #R 10%#! меньше налогов, а эффекты [Concept('concept_turmoil','беспорядков')] во всех наших областях на #R 20%#! хуже.\\nПосле войны оружие остаётся. В течение десяти лет область нашей столицы и соседние с ней собирают до #R 10%#! меньше налогов, а эффекты [Concept('concept_turmoil','беспорядков')] там до #R 10%#! хуже. И то и другое со временем ослабевает. Всё это тем сильнее, чем дольше длилась народная война.\\nМы не сможем изменить этот выбор в течение года."
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -43976,16 +44076,16 @@
   "ru": "Золотые оговорки соблюдаются"
  },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "ru": "Раздельные школы законны"
+  "en": "Separate Schools Allowed",
+  "ru": "Раздельные школы разрешены"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "ru": "Раздельные школы незаконны"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "ru": "Военное изъятие законно"
+  "en": "Wartime Seizure Allowed",
+  "ru": "Военное изъятие разрешено"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -44304,8 +44404,8 @@
   "ru": "[concept_te_legislature]: мандатов #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "ru": "Месяцев с подсчёта мандатов: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!\\n\\nМандаты остаются такими до следующих выборов."
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "ru": "Месяцев с подсчёта мандатов: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!\\n\\nМандаты остаются такими до следующих выборов, если только депутаты не перейдут в другую партию."
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -44368,8 +44468,8 @@
   "ru": "Чтобы удержать светило, достаточно развить его область. Число уровней указано на вкладке."
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "ru": "Чтобы удержать светило, достаточно выбрать его область профилем страны. Он назван на вкладке."
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "ru": "Чтобы удержать светило, достаточно полного [Concept('concept_ch_fit','соответствия')] профилю его области. Он назван на вкладке."
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -44407,6 +44507,10 @@
   "en": "we are at war",
   "ru": "мы воюем"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "ru": "Всемирная премия"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "ru": "наш ответ на его публичные выступления"
@@ -44424,7 +44528,7 @@
   "ru": "Светило [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName] уезжает в страну [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName]; месяцев до отъезда: #v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#!.\\nГлавная причина: [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]."
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "ru": "Ни одно светило больше не собирается нас покинуть."
  },
  "te_lum_all_btn": {
@@ -45420,8 +45524,8 @@
   "ru": "Главная причина: $te_lum_term_free$ (отставание: #N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!)\\nСтрана [Character.GetCountry.GetName] имеет закон «$te_lum_law_home$». Страна [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName] имеет закон «$te_lum_law_best$»."
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "ru": "Родина впереди по всем пунктам, кроме связей."
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "ru": "Родина не отстаёт ни по одному пункту, кроме разве что общего языка."
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -45430,6 +45534,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "ru": "Главная причина: $te_lum_term_peace$ (отставание: #N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!)\\nСтрана [Character.GetCountry.GetName] ведёт войну."
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "ru": "Главная причина: $te_lum_term_prize$ (отставание: #N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!)\\nПолученная светилом Всемирная премия или та, которую какая-то страна не позволила ему принять, за границей значит больше, чем дома."
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -46732,12 +46840,12 @@
   "ru": "Как работает национальная политика"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "ru": "Время от времени до высшего суда доходит иск, решение по которому определит закон на целое поколение. Правительство выбирает позицию: оно может поддержать любую сторону, остаться в стороне или надавить на судей в деле против государства. Суд выносит решение через год. Его исход определяет склонность суда, без всякой случайности.\\n\\nРешение служит прецедентом 20 лет или пока не исчезнет его предмет. Правительство, которому решение не нравится, может ответить на него законом. Оно также может пренебречь судом, отменяющим законы, или пополнить его своими людьми. Каждое дело возникает один раз."
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "ru": "Время от времени до высшего суда доходит иск, решение по которому определит закон на целое поколение. Правительство выбирает позицию: оно может поддержать любую сторону, остаться в стороне или надавить на судей в деле против государства. Суд выносит решение через год. Его исход определяет склонность суда, без всякой случайности.\\n\\nРешение служит прецедентом 20 лет или пока не исчезнет его предмет. Правительство, которому решение не нравится, может ответить на него законом. Исключение — иск против государства, удовлетворённый судом, отменяющим законы: тогда правительство может только подчиниться, пренебречь судом или пополнить его своими людьми. Каждое дело возникает один раз."
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "ru": "Наведите курсор на [Concept('concept_te_legislature','парламент')], чтобы узнать, как считаются мандаты и что определяет склонность группы. Мандаты остаются неизменными между выборами, поэтому правительство, чей [concept_clout|l] вырос после последнего подсчёта, может иметь за собой большую долю страны, чем палаты.\\n\\nПока принимается закон, правительство может надавить на депутатов, заключить сделку с колеблющейся или противящейся группой или поставить на закон своё существование. Оно может и распустить палату, что стоит тем меньше [Concept('concept_legitimacy','легитимности')], чем старее подсчёт. В стране без выборов палаты нет."
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "ru": "Наведите курсор на [Concept('concept_te_legislature','парламент')], чтобы узнать, как считаются мандаты и что определяет склонность группы. Мандаты остаются неизменными между выборами, если только депутаты не перейдут в другую партию. Правительство, чей [concept_clout|l] вырос после последнего подсчёта, может иметь за собой большую долю страны, чем палаты.\\n\\nПока принимается закон, правительство может надавить на депутатов, заключить сделку с колеблющейся или противящейся группой или поставить на закон своё существование. Оно может и распустить палату, что стоит тем меньше [Concept('concept_legitimacy','легитимности')], чем старее подсчёт. В стране без выборов палаты нет."
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -64508,8 +64616,8 @@
   "ru": "Поставлять оружие"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "ru": "Когда война окончится, получатель оружия, сохранивший независимость от врага, будет помнить о нас. Улучшение отношений растёт с числом месяцев, что мы его вооружали, до [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] мес. Начиная с [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] мес. получатель также берёт перед нами [Concept('concept_obligation','обязательство')].\\nКто бы ни победил, оружие остаётся. Преступность и волнения растут в области столицы получателя и соседних с ней в течение десяти лет."
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "ru": "Когда война окончится, получатель оружия, сохранивший независимость от врага, будет помнить о нас. Улучшение отношений растёт с числом месяцев, что мы его вооружали, до [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] мес. Начиная с [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] мес. получатель также берёт перед нами [Concept('concept_obligation','обязательство')].\\nКто бы ни победил, оружие остаётся. В течение десяти лет область столицы получателя и соседние с ней собирают до #R 10%#! меньше налогов, а эффекты [Concept('concept_turmoil','беспорядков')] там до #R 10%#! хуже. И то и другое со временем ослабевает."
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -65782,6 +65890,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "ru": "Капелланы в строю"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "ru": "Не связаны обязательством «$te_renunciation_of_war$», позволяющим присоединяться только к защищающейся стороне или к [Concept('concept_overlord','сюзерену')]"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "ru": "Не связаны обязательством «$te_renunciation_of_war$», запрещающим любые игры, кроме как за независимость от [Concept('concept_overlord','сюзерена')]"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "ru": "Мы не связаны обязательством «$te_renunciation_of_war$»"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "ru": "из-за недавнего поражения"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "ru": "из-за земель, на которые она всё ещё претендует"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "ru": "из-за угрозы, исходящей от другой страны"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -67628,8 +67760,8 @@
   "ru": "из-за ограничения армии"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "ru": "Что приносит этот партнёр"
+  "en": "from what this partner brings",
+  "ru": "из-за того, что приносит этот партнёр"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -67756,8 +67888,8 @@
   "ru": "из-за нужд миссии и наших связей с принимающей страной"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "ru": "Донор — член Организации Объединённых Наций, который сам ведёт внешнюю политику, платит [Concept('concept_un_dues','взносы в ООН')], не под санкциями ООН, не в дефолте и не воюет с принимающей страной"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "ru": "Донор — член Организации Объединённых Наций, который сам ведёт внешнюю политику, платит [Concept('concept_un_dues','взносы в ООН')], не имеет приостановленных полномочий в ООН, не под санкциями ООН, не в дефолте и не воюет с принимающей страной"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -68000,8 +68132,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -68056,8 +68188,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_filter_all": {
   "en": "All",
@@ -68140,8 +68272,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -68248,16 +68380,16 @@
   "ru": "Постоянное указание"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "ru": "Что мы делаем, когда объявляют приём ставок на это событие. Действует и на уже открытый приём."
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "ru": "Что мы делаем, когда в следующий раз объявят приём ставок на это событие. Если приём открыт сейчас, этот выбор определяет лишь, сообщит ли нам об этом верхняя панель."
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
   "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! ед. [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
-  "ru": "#P +5%#! [Concept('concept_prestige','престижа')]\\n#P +25%#! к туристическому продукту\\n#P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
+  "ru": "#P +5%#! [Concept('concept_prestige','престижа')]\\n#P +25%#! к туристическому продукту\\n#P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",
@@ -69482,6 +69614,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "ru": "Участник резолюции Генеральной Ассамблеи"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "ru": "Большинство членов ООН признаёт это правительство"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",

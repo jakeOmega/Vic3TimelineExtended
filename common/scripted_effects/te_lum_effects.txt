@@ -17,7 +17,7 @@
 #   te_lum_h_<term>, te_lum_b_<term>   what home and that country come to on
 #                      field, accept, free, pay, tax, lang, peace, ties, prize, stand, and all
 #   te_lum_why         the biggest reason abroad leads (1 free, 2 accept,
-#                      3 field, 4 pay, 5 peace, 6 stand, 7 tax)
+#                      3 field, 4 pay, 5 peace, 6 stand, 7 tax, 8 prize)
 #   te_lum_fx_<fix>    what would keep them, in points: free, accept, field
 #                      (te_lum_fx_levels of buildings), peace, tax, and fit (a star's
 #                      specialty); unset when none
@@ -203,6 +203,25 @@ te_lum_world_month = {
 			add_to_temporary_list = te_lum_done
 		}
 		clear_global_variable_list = te_lum_all
+	}
+	# Counted afresh, so that a luminary who died with an offer open gives the
+	# bidder its slot back.
+	every_country = {
+		limit = { has_variable = te_lum_ofr_n }
+		set_variable = { name = te_lum_ofr_n value = 0 }
+	}
+	every_in_list = {
+		list = te_lum_alive
+		limit = { exists = var:te_lum_ofr_by }
+		var:te_lum_ofr_by = {
+			set_variable = {
+				name = te_lum_ofr_n
+				value = {
+					value = te_lum_offers_open
+					add = 1
+				}
+			}
+		}
 	}
 	set_global_variable = { name = te_lum_world value = 0 }
 	every_in_list = {
@@ -450,6 +469,7 @@ te_lum_weigh = {
 	te_lum_why_try = { TERM = peace CODE = 5 }
 	te_lum_why_try = { TERM = stand CODE = 6 }
 	te_lum_why_try = { TERM = tax CODE = 7 }
+	te_lum_why_try = { TERM = prize CODE = 8 }
 	if = {
 		limit = { te_lum_gap <= 0 }
 		if = {

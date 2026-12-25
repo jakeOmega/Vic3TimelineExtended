@@ -587,6 +587,10 @@
   "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
   "de": "Wir haben uns für Diplomatie statt Sanktionen entschieden, was die Handelsströme aufrechterhält, uns aber als zögerlich im Umgang mit unserem Rivalen erscheinen lässt."
  },
+ "treaty_name_city_renunciation_pact": {
+  "en": "$SIGNING_LOCATION$ Pact",
+  "de": "Pakt von $SIGNING_LOCATION$"
+ },
  "treaty_name_education_and_training_pact": {
   "en": "Education and Training Pact",
   "de": "Bildungs- und Ausbildungspakt"

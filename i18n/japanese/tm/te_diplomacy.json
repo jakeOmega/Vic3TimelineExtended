@@ -587,6 +587,10 @@
   "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
   "ja": "我が国は制裁ではなく外交を選び、貿易の流れを保ったが、ライバルと対決する意思がないように見えた。"
  },
+ "treaty_name_city_renunciation_pact": {
+  "en": "$SIGNING_LOCATION$ Pact",
+  "ja": "$SIGNING_LOCATION$協定"
+ },
  "treaty_name_education_and_training_pact": {
   "en": "Education and Training Pact",
   "ja": "教育訓練協定"

@@ -914,7 +914,11 @@ gw_aerosol_events_year_effect = {
 			gw_policy_aerosol_injection_active = yes
 			gw_aerosol_own_effort > 0
 		}
-		order_by = gdp
+		# What it flies: capacity follows GDP, and the effort is the share aloft
+		order_by = {
+			value = gdp
+			multiply = gw_aerosol_own_effort
+		}
 		max = 1
 		save_scope_as = gw_haze_flier
 	}

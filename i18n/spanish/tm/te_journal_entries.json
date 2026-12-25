@@ -436,8 +436,8 @@
   "es": "#title $ch_we_fair_name$#!\\nUn [concept_ch_world_event|l], convocado cada 5 años. La [concept_ch_fit|l] en Industria, Ciencia y Arte refuerza una puja.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
-  "es": "#title $ch_we_games_name$#!\\nUn [concept_ch_world_event|l], celebrado cada 4 años cuando Grecia recupera los Juegos o algún país conoce los Medios de comunicación de masas. Hasta que se abran las pujas, el anfitrión se sortea sin ellas. La [concept_ch_fit|l] en Deporte y Prosperidad refuerza una puja.\\nTodo país que envía un equipo gana un poco de [concept_prestige|l] durante cuatro años.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "es": "#title $ch_we_games_name$#!\\nUn [concept_ch_world_event|l], celebrado cada 4 años cuando Grecia recupera los Juegos o algún país conoce los Medios de comunicación de masas. Hasta que se abran las pujas, el anfitrión se sortea sin ninguna puja. La [concept_ch_fit|l] en Deporte y Prosperidad refuerza una puja.\\nTodo país que envía un equipo gana un poco de [concept_prestige|l] durante cuatro años.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
   "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
@@ -2192,8 +2192,8 @@
   "es": "#bold Origen:#! elige de dónde viene la nueva fe."
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "es": "#bold Predicación:#! la preparación es de #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! y crece #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! al mes. La preparación mide lo dispuestos que están el gobierno y sus instituciones a oficializar la nueva fe. No cuenta los creyentes. El crecimiento parte de #v 3#! y nunca es inferior a #v 1#! ni superior a #v 8#!. Podemos romper con la antigua fe a partir de #v 50#! de preparación, y sin generar [Concept('concept_radical', 'radicales')] con #v 100#!."
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "es": "#bold Predicación:#! la preparación es de #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! y crece #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! al mes. La preparación mide lo dispuestos que están el gobierno y sus instituciones a oficializar la nueva fe. No cuenta los creyentes. El crecimiento parte de #v 3#! y nunca es inferior a #v 1#! ni superior a #v 8#!. Podemos romper con la antigua fe a partir de #v 50#! de preparación. Cualquier preparación inferior a #v 100#! convierte a algunos fieles de la antigua fe en [Concept('concept_radical', 'radicales')], y lo mismo ocurre con lo que hagamos con los bienes de la antigua fe."
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -10960,8 +10960,8 @@
   "es": "Violencia política"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "es": "La $concept_journal_entry$ terminó al desactivarse el sistema de Violencia política"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "es": "La $concept_journal_entry$ terminó al desactivarse la regla de Violencia política"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -15978,6 +15978,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "es": "#v No es miembro.#! Unirse da acceso a los programas de la ONU y:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nDesde el nivel [concept_un_tier_contested], además, con una [concept_un_authority|l] de 50 y en proporción a ella:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "es": "#v No somos miembros ni podemos serlo.#! La mayoría de los miembros no reconoce a nuestro gobierno, así que no podemos ingresar."
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",

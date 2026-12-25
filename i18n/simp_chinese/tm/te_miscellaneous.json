@@ -1720,8 +1720,8 @@
   "zh": "终止平流层气溶胶注入"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "zh": "终止该政策及其每年GDP的1%的运行成本：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n如果没有其他国家继续出动飞机，薄雾所掩盖的变暖就会卷土重来。其中63%会在一年内回归，95%会在三年内回归。$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "zh": "终止该政策及其每年至多占GDP的1%的运行成本：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n如果没有其他国家继续出动飞机，薄雾所掩盖的变暖就会卷土重来。其中63%会在一年内回归，95%会在三年内回归。$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -4991,6 +4991,30 @@
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "zh": "$ch_model_technocratic$模式在世界文化中的份额"
  },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "zh": "未来"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "zh": "深色玻璃面板、夜色海洋和黑色桌面，适用于二十一世纪起"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "zh": "世纪中叶"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "zh": "黄铜镶边的珐琅面板、地图集海洋和柚木桌面，适用于二十世纪中叶"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "zh": "现代"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "zh": "石板灰面板、简洁的海图和深色桌面，适用于二十世纪后期起"
+ },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
   "zh": "加入联合国的军备控制协议。只要我们遵守这些协议，它们就按我们的[concept_un_weight]比例计入联合国的#bold 资金#!支柱。"
@@ -7188,8 +7212,8 @@
   "zh": "暂停期：还剩#v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#!个月。"
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "zh": "#header 挂钩信心#!\\n当#v $banking_dash_mon_bankgold_label$#!低于其上限的10%时，挂钩信心下降，利率比世界利率低得越多，下降越快。在深度衰退中它也会下降。其他情况下它会恢复。国库只能通过#v $banking_dash_mon_btn_recapitalise$#!介入其中。\\n$TOOLTIP_DELIMITER$\\n降至#v 20#!或以下时，政府将面临抉择：捍卫挂钩、暂停可兑换，或贬值。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 捍卫挂钩：还剩#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!个月。#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always drains it. Otherwise it recovers, unless the rate is under the world's.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, we must defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "zh": "#header 挂钩信心#!\\n当#v $banking_dash_mon_bankgold_label$#!低于其上限的10%时，在衰退或恐慌中利率每低于世界利率一点，以及债务超过信贷上限的一半时，挂钩信心都会下降。深度衰退或货币高估总会使其流失。其他情况下它会恢复，除非利率低于世界利率。\\n$TOOLTIP_DELIMITER$\\n降至#v 20#!或以下时，我们必须捍卫挂钩、暂停可兑换，或贬值。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 捍卫挂钩：还剩#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!个月。#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -12222,6 +12246,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "zh": "禁止战术核打击"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "zh": "不发起外交博弈"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20407,9 +20435,33 @@
   "en": "Green Technology Stimulus",
   "zh": "绿色科技刺激"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "zh": "未来"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "zh": "切角深色玻璃面板，配以青色细线"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "zh": "世纪中叶"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "zh": "深绿色面板、黄铜镶边和圆角"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "zh": "现代"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "zh": "扁平的石板灰面板和简洁的按钮"
+ },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "zh": "我们选择要守住的升温幅度，起始值为低于当前水平的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "zh": "我们选择要守住的升温幅度，起始值为低于毫无雾霾时应有升温幅度的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20468,8 +20520,8 @@
   "zh": "雾霾正在一两年内将全球升温带向#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!。我方投入力度即为此出动的机队比例，为#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!。全力投入时，雾霾每年花费GDP的1%。按当前力度，每周花费@money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!。\\n\\n当一国气候比其适宜状态至少冷#v 0.5 °C#!时，该国就会提出反对。每年一月，它与每个出动过飞机的国家的关系都会恶化，每冷一度最多恶化#R 6#!。以低力度出动的机队付出的代价较小。"
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
-  "zh": "正在逐步停止：剩余#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!年"
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
+  "zh": "正在逐步停止，剩余年数：#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
@@ -20700,8 +20752,8 @@
   "zh": "[GetTechnology('geoengineering').GetName]解锁平流层气溶胶注入，需要在已有雾霾之下仍有#v 1.0 °C#!的变暖。实施该措施的国家共同维持一层气溶胶遮蔽：它们合计每占世界GDP的五分之一，遮蔽一度，至多#v 2 °C#!。遮蔽需一两年逐渐形成，温度、变暖惩罚、各档位和变暖事件都按变暖减去遮蔽后的数值计算。排放在其下继续累积，而降温事件要等该变暖下降后才会出现。"
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "zh": "当不再有国家实施气溶胶注入时，被遮蔽的变暖会以其被掩盖时同样的速度回归：一年内回归63%。届时每个国家都将遭受终止冲击，连续五年收成变差。雾霾还会削弱南亚、东南亚、华南和西非的季风。这些地区的国家会反对它，自己不会实施的国家也会反对。每个反对者都会对启动它的国家失去关系，且每年一月失去更多。"
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "zh": "当不再有国家实施气溶胶注入时，被遮蔽的变暖会以其被掩盖时同样的速度回归：一年内回归63%。届时每个已适应较凉气候的国家都将遭受$gw_climate_dislocation$。雾霾还会削弱南亚、东南亚、华南和西非的季风。当一国气候比其适宜气候至少冷#v 0.5 °C#!时，它就会反对。每年一月，它与每个出动过飞机的国家的关系都会恶化。"
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -26851,6 +26903,30 @@
   "en": "One-Party Consolidation",
   "zh": "一党巩固"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "zh": "夜间海图"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "zh": "带淡淡网格的深蓝色海洋"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "zh": "世纪中叶地图集"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "zh": "印刷版学校地图集中的浅色海洋"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "zh": "现代海图"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "zh": "带浅色网格的纯蓝色海洋"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "zh": "接受边界"
@@ -32735,6 +32811,30 @@
   "en": "Massive Surveillance Expansion",
   "zh": "监控大规模扩张"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "zh": "玻璃桌面"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "zh": "青色镶边的黑色桌面"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "zh": "世纪中叶桌面"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "zh": "黄铜镶边的柚木桌面"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "zh": "现代桌面"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "zh": "无木纹的深色桌面"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "zh": "源于他们的[concept_rivalry]"
@@ -33624,8 +33724,8 @@
   "zh": "\\n• [GetInterestGroupVariant('ig_devout',GetPlayer).GetName]心怀不满且未参政：#R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "zh": "\\n• 受起源青睐或与之不合的教义：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "zh": "\\n• 受起源青睐或与之不合的教义，以及我们在事件中的选择：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -38064,7 +38164,7 @@
   "zh": "#b 机械#!\\n六项[concept_skills]之一。\\n 机器与工程实务。\\n 当前：#v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!，正趋向#v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 世界移民带来：#v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]：已达到#v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#!（满值为制造业吞吐量#G +7.5%#!）\\n 受识字率提升\\n 用于[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 世界移民带来：#v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]：已达到#v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#!（满值为慢性病死亡#G -10%#!）\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 用于[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
@@ -39036,8 +39136,8 @@
   "zh": "#b 机械#!\\n六项[concept_skills]之一。\\n 机器与工程实务。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n 受识字率提升\\n 使用者：[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
-  "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 使用者：[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 用于[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
   "en": "#v [State.MakeScope.Var('te_dg_sk_academics').GetValue|%1]#! trained",
@@ -40516,8 +40616,8 @@
   "zh": "我们的应对措施不变。在我们将扩散降到0之前，该系统仍将留在我们的机关中。"
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "zh": "对我们人工智能系统的控制力最多提高了#v 10#!，公众警觉提高了#v 20#!。\\n若那里的危机扩大，它可能降低我们自动化产业的吞吐量，直到我们的控制力达到#v 60#!。"
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "zh": "对我们人工智能系统的控制力最多提高了#v 10#!，公众警觉提高了#v 20#!。\\n若那里的危机扩大，它可能降低我们所有建筑的吞吐量，我们产业的自动化程度越高，降幅越大，直到我们的控制力达到#v 60#!。"
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -41816,8 +41916,8 @@
   "zh": "绥靖"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "zh": "抵抗运动进一步高涨。抵抗运动达到100时，我们战败时丢失的省份减少#G 40%#!，我们的军队在本国领土上防御力提高#G +20%#!，占领使我们损失的[concept_war_support]减少。抵抗运动为50时，上述各项效果减半。\\n持续期间，我们的税收减少#R 10%#!，且[concept_turmoil]在我们所有地区的影响加重#R 20%#!。\\n战后武器仍会留存。首都地区及相邻地区的犯罪与动荡在十年内上升。人民战争持续越久，上升幅度越大。\\n一年内我们无法改变这一选择。"
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "zh": "抵抗运动进一步高涨。抵抗运动达到100时，我们战败时丢失的省份减少#G 40%#!，我们的军队在本国领土上防御力提高#G +20%#!，占领使我们损失的[concept_war_support]减少。抵抗运动为50时，上述各项效果减半。\\n持续期间，我们的税收减少#R 10%#!，且[concept_turmoil]在我们所有地区的影响加重#R 20%#!。\\n战后武器仍会留存。十年内，首都地区及相邻地区征收的赋税最多减少#R 10%#!，当地[concept_turmoil]的影响最多加重#R 10%#!。两者都会随时间消退。人民战争持续越久，以上各项越严重。\\n一年内我们无法改变这一选择。"
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -43888,16 +43988,16 @@
   "zh": "黄金条款须履行"
  },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "zh": "维持分校制度"
+  "en": "Separate Schools Allowed",
+  "zh": "准许分校"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "zh": "分校制度违法"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "zh": "维持战时征收"
+  "en": "Wartime Seizure Allowed",
+  "zh": "准许战时征收"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -44216,8 +44316,8 @@
   "zh": "[concept_te_legislature]：#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!个议席"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "zh": "议席清点于：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!个月前\\n\\n议席在下次选举前保持不变。"
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "zh": "议席清点于：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!个月前\\n\\n议席在下次选举前保持不变，除非有成员倒戈。"
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -44280,8 +44380,8 @@
   "zh": "扶植其领域就足以留住他们。标签页给出所需等级数。"
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "zh": "把其领域选为专长就足以留住他们。标签页会指明该领域。"
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "zh": "其领域专长上的完全[concept_ch_fit]就足以留住他们。标签页会指明该领域。"
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -44319,6 +44419,10 @@
   "en": "we are at war",
   "zh": "我们正处于战争之中"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "zh": "世界奖"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "zh": "当他们公开发声时，我们的回应方式"
@@ -44336,7 +44440,7 @@
   "zh": "[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName]将在#v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#!个月后前往[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName]。\\n最主要原因：[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]。"
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "zh": "已没有名家即将离开我们。"
  },
  "te_lum_all_btn": {
@@ -45332,8 +45436,8 @@
   "zh": "最主要原因：$te_lum_term_free$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n[Character.GetCountry.GetName]实行$te_lum_law_home$。[Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName]实行$te_lum_law_best$。"
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "zh": "除故土纽带外，本国在各项上均领先。"
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "zh": "本国在任何一项上都不落后，或许共同语言除外。"
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -45342,6 +45446,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "zh": "最主要原因：$te_lum_term_peace$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n[Character.GetCountry.GetName]正处于战争之中。"
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "zh": "最主要原因：$te_lum_term_prize$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n他们赢得的世界奖，或某国拒绝让他们领取的世界奖，在国外的分量比在国内更重。"
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -46644,12 +46752,12 @@
   "zh": "国家政治如何运转"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "zh": "不时会有一项将为一代人确立法律的诉求提交到最高法院。政府选择其立场：可以支持任一方、置身事外，或在针对国家的诉求中向法官施压。法院一年后作出裁决，裁决由其倾向决定，不掺杂运气。\\n\\n裁决作为判例有效20年，或直至其所涉事项消失。对裁决不满的政府可以用成文法回应。对于推翻法律的法院，政府还可以无视其裁决或安插法官。每个案件只出现一次。"
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "zh": "不时会有一项将为一代人确立法律的诉求提交到最高法院。政府选择其立场：可以支持任一方、置身事外，或在针对国家的诉求中向法官施压。法院一年后作出裁决，裁决由其倾向决定，不掺杂运气。\\n\\n裁决作为判例有效20年，或直至其所涉事项消失。对裁决不满的政府可以用成文法回应。例外情况是，能推翻法律的法院支持了针对国家的诉求：此时政府只能服从、无视法院或安插法官。每个案件只出现一次。"
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "zh": "将鼠标悬停在[concept_te_legislature]上，可查看议席如何清点以及团体倾向由何决定。两次选举之间议席保持不变，因此自上次清点以来[concept_clout]上升的政府，在全国所占的分量可能大于在议院中所占的分量。\\n\\n在制定法律期间，政府可以督促其议员、与尚未表态或持反对态度的团体达成交易，或把自身存续押在这项法律上。它还可以解散议院，清点越久远，为此损失的[concept_legitimacy]越少。没有选举的国家没有议院。"
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "zh": "将鼠标悬停在[concept_te_legislature]上，可查看议席如何清点以及团体倾向由何决定。两次选举之间议席保持不变，除非有成员倒戈。自上次清点以来[concept_clout]上升的政府，在全国所占的分量可能大于在议院中所占的分量。\\n\\n在制定法律期间，政府可以督促其议员、与尚未表态或持反对态度的团体达成交易，或把自身存续押在这项法律上。它还可以解散议院，清点越久远，为此损失的[concept_legitimacy]越少。没有选举的国家没有议院。"
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -64336,8 +64444,8 @@
   "zh": "输送武器"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "zh": "战争结束时，仍对敌国保持独立的扶持对象会记得我们。关系的增进随我们为其提供武器的月数而增加，最多计[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]个月。自[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月起，扶持对象还会欠我们一项[concept_obligation]。\\n无论谁获胜，武器都会留存。扶持对象首都地区及相邻地区的犯罪与动荡在十年内上升。"
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "zh": "战争结束时，仍对敌国保持独立的扶持对象会记得我们。关系的增进随我们为其提供武器的月数而增加，最多计[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]个月。自[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月起，扶持对象还会欠我们一项[concept_obligation]。\\n无论谁获胜，武器都会留存。十年内，扶持对象首都地区及相邻地区征收的赋税最多减少#R 10%#!，当地[concept_turmoil]的影响最多加重#R 10%#!。两者都会随时间消退。"
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -65574,6 +65682,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "zh": "军中牧师"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "zh": "不受$te_renunciation_of_war$约束，该条款只允许加入防御方或[concept_overlord]一方"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "zh": "不受$te_renunciation_of_war$约束，该条款只允许为脱离[concept_overlord]争取独立而发起博弈"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "zh": "我们不受$te_renunciation_of_war$约束"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "zh": "来自其近期的战败"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "zh": "来自其仍然宣称的土地"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "zh": "来自对方国家构成的威胁"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -67420,8 +67552,8 @@
   "zh": "出于对陆军的限制"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "zh": "该伙伴带来的价值"
+  "en": "from what this partner brings",
+  "zh": "来自该伙伴带来的价值"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -67548,8 +67680,8 @@
   "zh": "出于特派团的需要以及我们与其东道国的关系"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "zh": "捐助国须为联合国成员、自主执行外交政策、缴纳其[concept_un_dues]、未受联合国制裁、未违约，且没有与东道国交战"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "zh": "捐助国须为联合国成员、自主执行外交政策、缴纳其[concept_un_dues]、联合国全权证书未被中止、未受联合国制裁、未违约，且没有与东道国交战"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -67792,8 +67924,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -67848,8 +67980,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_filter_all": {
   "en": "All",
@@ -67932,8 +68064,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -68040,16 +68172,16 @@
   "zh": "常设指令"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "zh": "当该活动征集出价时我们如何应对。它也适用于目前正在开放的征集。"
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "zh": "当该活动下次征集出价时我们如何应对。若征集目前正在开放，它只决定顶栏是否通知我们。"
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
   "zh": "我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#![concept_ch_soft_power]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
-  "zh": "#P +5%#![concept_prestige]\\n#P +25%#!旅游产出\\n每月#P +2#![concept_ch_soft_power]\\n原始[concept_cultural_pull]，约八年间逐渐消退"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
+  "zh": "#P +5%#![concept_prestige]\\n#P +25%#!旅游产出\\n每月#P +2#![concept_ch_soft_power]\\n原始[concept_cultural_pull]，约四年间逐渐消退"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",
@@ -69274,6 +69406,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "zh": "联合国大会决议参与国"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "zh": "联合国多数成员国承认该政府"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",

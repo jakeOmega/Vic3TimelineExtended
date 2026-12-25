@@ -87,6 +87,10 @@
   "en": "Luminaries",
   "zh": "名家"
  },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "zh": "政治暴力"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "zh": "国家集团原则栏位"
@@ -554,6 +558,22 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "zh": "有名有姓的科学家和艺术家在教育良好的国家成名，明星出现在任何放映电影的地方，伟大事迹造就先驱。他们为所在国效力，若别国更合心意，便会移居国外。"
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "zh": "政治暴力已禁用"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "zh": "政治暴力[concept_journal_entry]及其袭击和事件被禁用。极端组织及其自身的袭击仍然保留。若在游戏中途关闭，该条目结束，其修正也随之消失。"
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "zh": "政治暴力已启用"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "zh": "一旦某国有极端组织转入地下或拿起武器，一项[concept_journal_entry]会追踪小团体发动袭击的可能性和民众的恐惧程度，由政府选择如何应对。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

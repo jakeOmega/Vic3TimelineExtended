@@ -944,8 +944,8 @@
   "ru": "Колониальная держава держится в стороне"
  },
  "notification_gw_aerosol_flying_again_notice_desc": {
-  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
-  "ru": "В мире теплее, чем допускает наша цель, и страны, скрывавшие это потепление, больше не скрывают его в достаточной мере. Наши самолёты снова поднялись в воздух, и мы за них платим."
+  "en": "The world is warmer than the goal we hold, and no other haze hides enough of that warming. Our aircraft have taken off again, and we are paying for them.",
+  "ru": "В мире теплее, чем допускает наша цель, и никакая другая дымка не скрывает это потепление в достаточной мере. Наши самолёты снова поднялись в воздух, и мы за них платим."
  },
  "notification_gw_aerosol_flying_again_notice_name": {
   "en": "Our Aerosol Fleet Is Flying Again",

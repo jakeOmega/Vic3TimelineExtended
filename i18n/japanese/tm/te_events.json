@@ -3956,8 +3956,8 @@
   "ja": "世界的イベント"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
-  "ja": "世界的イベントとは、万国博覧会、五輪競技、ワールドカップを指します。各イベントは、[concept_ch_soft_power]を入札した国々の中から抽選で開催国が決まり、約4年後に開催されます。世界的イベントのウィンドウでは、各イベントの時期が確認でき、入札もできます。\\n\\n入札額が大きいほど、世界の[concept_cultural_pull]に占めるシェアが大きいほど、そしてイベントの得意分野における[concept_ch_fit]が高いほど、入札国の当選確率は上がります。悪名は確率を下げ、過去20年以内に同じイベントを開催していた場合も下がります。落選した国には入札額の半分が戻ります。\\n\\n当選国はすぐに一定額を支払い、建設期間中は毎週の費用を負担します。その年は素点の文化的引力が15加わりますが、ボイコットや失敗があるとその分減り、約8年かけて薄れていきます。"
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
+  "ja": "世界的イベントとは、万国博覧会、五輪競技、ワールドカップを指します。各イベントは、[concept_ch_soft_power]を入札した国々の中から抽選で開催国が決まり、約4年後に開催されます。世界的イベントのウィンドウでは、各イベントの時期が確認でき、入札もできます。\\n\\n入札額が大きいほど、世界の[concept_cultural_pull]に占めるシェアが大きいほど、そしてイベントの得意分野における[concept_ch_fit]が高いほど、入札国の当選確率は上がります。悪名は確率を下げ、過去20年以内に同じイベントを開催していた場合も下がります。落選した国には入札額の半分が戻ります。\\n\\n当選国はすぐに一定額を支払い、建設期間中は毎週の費用を負担します。その年は素点の文化的引力が15加わりますが、ボイコットや失敗があるとその分減り、約4年かけて薄れていきます。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -5832,8 +5832,8 @@
   "ja": "我々の分が加わると、彼らの外国からの武器は攻撃と防御に#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!を与える（現在は#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!）。列強の武器は、[SCOPE.sCountry('decol_iw_gp_metropole').GetName]の経済との比較で、×0.25から×4まで数えられ、我々の分は#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!として数えられる。加えるごとに効果は小さくなるが、上限はない。"
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "ja": "彼らが勝てば、我が国に恩義を負い、誰が武器を与えたかを覚えている。政治的に我が国に近いほど、その思いは強い。政治的に我が国と対立するようになれば、いつか我が国に牙をむくかもしれない。誰が勝つにせよ、送った武器は戦争より長く残る。送る量が多いほど、その国とその周辺の国で、犯罪と不安が何年も高まる。"
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "ja": "彼らが勝てば、我が国に恩義を負い、誰が武器を与えたかを覚えている。政治的に我が国に近いほど、その思いは強い。政治的に我が国と対立するようになれば、いつか我が国に牙をむくかもしれない。誰が勝つにせよ、送った武器は戦争より長く残る。その国とその周辺の国では何年もの間、税収が減り、社会不安の影響が大きくなる。送る量が多いほど、その度合いは大きい。"
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6064,8 @@
   "ja": "見せしめにする。他の者たちが見ている。"
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "ja": "[SCOPE.sCountry('decol_backstab_subject').GetName]は、他国との争いで我々の側に立っていました。それが我々の側を離れ、今度は我々に刃を向けています。同国の人々はすでに、なぜ[concept_overlord]のために戦わねばならないのかと問うていました。我々がどう応じるかを、他の従属国は注視するでしょう。"
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "ja": "[SCOPE.sCountry('decol_backstab_subject').GetName]は、他国との争いで我々の側に立っていました。それが我々の側を離れ、今度は我々に刃を向けています。同国の人々はすでに、なぜ[concept_overlord]のために戦わねばならないのかと問うていました。我々に他の従属国があれば、我々がどう応じるかを注視するでしょう。"
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20168,8 @@
   "ja": "雲の硫黄から化学製品を作る。"
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "ja": "マアト山は金星で最も高い火山で、周囲の平原から約8キロそびえています。かつて周回機のレーダー画像で、斜面の噴火口が数か月のうちに形を変えたことが確認されました。金星が今も噴火している兆しです。我々の基地は約50キロ上空の穏やかな大気に浮かび、プロペラが風に逆らって火山の近くに保っています。ここから観測機器を山頂へ下ろせます。基地の周りの雲は硫黄に富んでいます。"
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "ja": "マアト山は金星で最も高い火山で、この惑星の平均地表面から約8キロそびえています。かつて周回機のレーダー画像で、斜面の噴火口が数か月のうちに形を変えたことが確認されました。金星が今も噴火している兆しです。我々の基地は約50キロ上空の穏やかな大気に浮かび、プロペラが風に逆らって火山の近くに保っています。ここから観測機器を山頂へ下ろせます。基地の周りの雲は硫黄に富んでいます。"
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -24228,8 +24228,8 @@
   "ja": "その日は近いと伝えよ。"
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "ja": "#b $je_create_new_religion$#!のジャーナル記事の#b 決別の準備をする#!を通じて、古い信仰の信徒を[Concept('concept_radical', '急進派')]にすることなく信仰を宣言できるようになります"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "ja": "信仰を宣言するとき、準備度の低さによって古い信仰の信徒が[Concept('concept_radical', '急進派')]になることはなくなります。ただし、彼らの財産についての選択による影響は残ります。#b $je_create_new_religion$#!のジャーナル記事の#b 決別の準備をする#!を通じて宣言してください"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",

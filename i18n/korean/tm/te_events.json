@@ -3956,8 +3956,8 @@
   "ko": "세계 행사"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
-  "ko": "세계 행사는 세계 박람회, 올림픽 경기, 월드컵입니다. 각 행사는 [concept_ch_soft_power]를 걸고 유치 신청한 국가 사이의 추첨으로 개최국이 정해지며, 약 4년 뒤에 열립니다. '세계 행사' 창에서 각 행사의 예정 시기를 확인하고 유치 신청을 할 수 있습니다.\\n\\n신청액이 클수록, 세계 [concept_cultural_pull] 점유율이 높을수록, 행사의 전문 분야에 대한 [concept_ch_fit]가 높을수록 당첨 확률이 올라갑니다. 악명은 확률을 낮추며, 최근 20년 안에 해당 행사를 개최한 적이 있어도 낮아집니다. 탈락한 국가는 신청액의 절반을 돌려받습니다.\\n\\n개최국은 일시금을 지불하고 준비하는 동안 매주 비용을 부담합니다. 개최한 해에는 문화적 흡인력 원점수 15가 추가되며, 보이콧과 차질이 있으면 그보다 적어지고, 약 8년에 걸쳐 사라집니다."
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
+  "ko": "세계 행사는 세계 박람회, 올림픽 경기, 월드컵입니다. 각 행사는 [concept_ch_soft_power]를 걸고 유치 신청한 국가 사이의 추첨으로 개최국이 정해지며, 약 4년 뒤에 열립니다. '세계 행사' 창에서 각 행사의 예정 시기를 확인하고 유치 신청을 할 수 있습니다.\\n\\n신청액이 클수록, 세계 [concept_cultural_pull] 점유율이 높을수록, 행사의 전문 분야에 대한 [concept_ch_fit]가 높을수록 당첨 확률이 올라갑니다. 악명은 확률을 낮추며, 최근 20년 안에 해당 행사를 개최한 적이 있어도 낮아집니다. 탈락한 국가는 신청액의 절반을 돌려받습니다.\\n\\n개최국은 일시금을 지불하고 준비하는 동안 매주 비용을 부담합니다. 개최한 해에는 문화적 흡인력 원점수 15가 추가되며, 보이콧과 차질이 있으면 그보다 적어지고, 약 4년에 걸쳐 사라집니다."
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -5832,8 +5832,8 @@
   "ko": "우리가 더해지면 그들의 외국 무기는 공격력과 방어력을 #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! 높입니다. 현재는 #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!입니다. 열강의 무기는 [SCOPE.sCountry('decol_iw_gp_metropole').GetName] 대비 경제력에 따라 ×0.25에서 ×4까지 계산되며, 우리 무기는 #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!로 계산됩니다. 추가될수록 효과는 줄지만 상한은 없습니다."
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "ko": "그들이 이기면 우리에게 신세를 지고 누가 무장시켜 주었는지 기억하며, 정치 성향이 우리와 가까울수록 더 따뜻하게 대합니다. 그 정치가 우리에게 등을 돌리면 언젠가 우리에게 맞설 수도 있습니다. 누가 이기든 우리가 보낸 무기는 전쟁보다 오래 남습니다. 그 땅과 인접 지역에서 범죄와 불안이 몇 년간 늘며, 많이 보낼수록 더 심해집니다."
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "ko": "그들이 이기면 우리에게 신세를 지고 누가 무장시켜 주었는지 기억하며, 정치 성향이 우리와 가까울수록 더 따뜻하게 대합니다. 그 정치가 우리에게 등을 돌리면 언젠가 우리에게 맞설 수도 있습니다. 누가 이기든 우리가 보낸 무기는 전쟁보다 오래 남습니다. 몇 년 동안 그 땅과 인접 지역은 세금이 덜 걷히고 갈등에 더 시달리며, 많이 보낼수록 더 심해집니다."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6064,8 @@
   "ko": "본보기로 삼아라. 다른 이들이 지켜보고 있다."
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "ko": "다른 강국과 벌이는 분쟁에서 [SCOPE.sCountry('decol_backstab_subject').GetName](은)는 우리 곁에 서 있었다. 이제 그들은 우리 편을 떠나 도리어 우리에게 맞서고 있다. 그 국민은 왜 [concept_overlord]을 위해 싸워야 하느냐고 이미 묻고 있었으며, 우리의 다른 종속국들은 우리가 어떻게 답하는지 눈여겨볼 것이다."
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "ko": "다른 강국과 벌이는 분쟁에서 [SCOPE.sCountry('decol_backstab_subject').GetName](은)는 우리 곁에 서 있었다. 이제 그들은 우리 편을 떠나 도리어 우리에게 맞서고 있다. 그 국민은 왜 [concept_overlord]을 위해 싸워야 하느냐고 이미 묻고 있었으며, 우리에게 다른 종속국이 있다면 그들은 우리가 어떻게 답하는지 눈여겨볼 것이다."
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20168,8 @@
   "ko": "구름 속 황으로 화학 물질을 만든다."
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "ko": "마아트 산은 금성에서 가장 높은 화산으로, 주변 평원 위로 약 8킬로미터 솟아 있다. 궤도선이 보낸 레이더 영상에서 산비탈의 분화구 하나가 몇 달 사이 모양이 바뀐 적이 있는데, 금성이 여전히 분출한다는 표시다. 우리 기지는 상공 50킬로미터쯤의 온화한 대기에 떠 있으며, 프로펠러가 바람에 맞서 화산 근처에 붙들어 둔다. 여기서 정상 쪽으로 관측 기기를 내려보낼 수 있고, 기지 주변의 구름에는 황이 풍부하다."
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "ko": "마아트 산은 금성에서 가장 높은 화산으로, 행성의 평균 지표면 위로 약 8킬로미터 솟아 있다. 궤도선이 보낸 레이더 영상에서 산비탈의 분화구 하나가 몇 달 사이 모양이 바뀐 적이 있는데, 금성이 여전히 분출한다는 표시다. 우리 기지는 상공 50킬로미터쯤의 온화한 대기에 떠 있으며, 프로펠러가 바람에 맞서 화산 근처에 붙들어 둔다. 여기서 정상 쪽으로 관측 기기를 내려보낼 수 있고, 기지 주변의 구름에는 황이 풍부하다."
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -24228,8 +24228,8 @@
   "ko": "그날이 가깝다고 전하라."
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "ko": "이제 #b $je_create_new_religion$#! 일지 항목의 #b 결별 준비#!를 통해 옛 신앙 신자를 [Concept('concept_radical', '급진파')]로 만들지 않고 신앙을 선포할 수 있습니다"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "ko": "이제 신앙을 선포할 때 낮은 준비도 때문에 옛 신앙 신자가 [Concept('concept_radical', '급진파')]가 되지는 않지만, 그들의 재산에 관한 선택은 여전히 영향을 줍니다. #b $je_create_new_religion$#! 일지 항목의 #b 결별 준비#!를 통해 선포하십시오"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",

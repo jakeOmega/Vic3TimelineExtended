@@ -436,8 +436,8 @@
   "ru": "#title $ch_we_fair_name$#!\\n[concept_ch_world_event], объявляемое каждые 5 лет. [concept_ch_fit] в промышленности, науке и искусстве повышает шансы заявки.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
-  "ru": "#title $ch_we_games_name$#!\\n[concept_ch_world_event], проводимое каждые 4 года с того момента, как Греция возродит Игры или любая страна изучит «Массмедиа». Пока ставки не принимаются, хозяина определяет жребий. [concept_ch_fit] в спорте и благосостоянии повышает шансы заявки.\\nКаждая страна, отправившая команду, получает немного [Concept('concept_prestige','престижа')] на четыре года.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "ru": "#title $ch_we_games_name$#!\\n[concept_ch_world_event], проводимое каждые 4 года с того момента, как Греция возродит Игры или любая страна изучит «Массмедиа». Пока ставки не принимаются, хозяина определяет жребий без ставок. [concept_ch_fit] в спорте и благосостоянии повышает шансы заявки.\\nКаждая страна, отправившая команду, получает немного [Concept('concept_prestige','престижа')] на четыре года.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
   "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",
@@ -2112,8 +2112,8 @@
   "ru": "#bold Происхождение:#! выберите, откуда берётся новая вера."
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "ru": "#bold Проповедь:#! готовность равна #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! и растёт на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! в месяц. Готовность показывает, насколько правительство и его институты готовы сделать новую веру официальной. Она не учитывает число верующих. Рост начинается с #v 3#! и никогда не бывает ниже #v 1#! или выше #v 8#!. Порвать со старой верой можно при готовности от #v 50#!, а при #v 100#! — без появления [Concept('concept_radical', 'радикалов')]."
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "ru": "#bold Проповедь:#! готовность равна #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! и растёт на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! в месяц. Готовность показывает, насколько правительство и его институты готовы сделать новую веру официальной. Она не учитывает число верующих. Рост начинается с #v 3#! и никогда не бывает ниже #v 1#! или выше #v 8#!. Порвать со старой верой можно при готовности от #v 50#!, Любая готовность ниже #v 100#! превращает часть приверженцев старой веры в [Concept('concept_radical', 'радикалов')], как и всё, что мы сделаем с имуществом старой веры."
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -10872,8 +10872,8 @@
   "ru": "Политическое насилие"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "ru": "$concept_journal_entry$ закрыта, поскольку система «Политическое насилие» отключена"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "ru": "$concept_journal_entry$ закрыта, поскольку игровое правило «Политическое насилие» отключено"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -15878,6 +15878,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "ru": "#v Не член.#! Вступление открывает доступ к программам ООН и даёт:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nНачиная с уровня [concept_un_tier_contested], при [Concept('concept_un_authority','авторитете ООН')] 50 и пропорционально ему, также:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "ru": "#v Не член и не может им стать.#! Большинство членов не признаёт наше правительство, поэтому вступить мы не можем."
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",

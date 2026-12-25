@@ -87,6 +87,10 @@
   "en": "Luminaries",
   "ru": "Светила"
  },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "ru": "Политическое насилие"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ru": "Ячейки принципов силового блока"
@@ -554,6 +558,22 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ru": "Именитые учёные и деятели искусства делают себе имя в странах с хорошими школами, звёзды появляются везде, где показывают кино, а великие свершения рождают первопроходцев. Они помогают стране, в которой живут, и уезжают за границу, если другая подходит им больше."
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "ru": "Политическое насилие отключено"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "ru": "[Concept('concept_journal_entry','Запись журнала')] «Политическое насилие», нападения и события этой системы отключены. Экстремистские организации и их собственные нападения остаются. Если отключить правило посреди игры, запись закрывается, а её модификаторы исчезают вместе с ней."
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "ru": "Политическое насилие включено"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "ru": "Как только экстремистская группа в стране уходит в подполье или берётся за оружие, [Concept('concept_journal_entry','запись журнала')] начинает отслеживать, насколько вероятны нападения небольших групп и насколько напуганы люди, а правительство выбирает, как на них отвечать."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

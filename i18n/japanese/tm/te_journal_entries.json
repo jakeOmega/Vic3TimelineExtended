@@ -436,7 +436,7 @@
   "ja": "#title $ch_we_fair_name$#!\\n5年ごとに呼びかけられる[concept_ch_world_event]です。工業、科学、芸術における[concept_ch_fit]が入札を有利にします。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "ja": "#title $ch_we_games_name$#!\\nギリシャが五輪を復活させるか、いずれかの国がマスメディアを知った後、4年ごとに開かれる[concept_ch_world_event]です。入札が始まるまでは、開催国は入札なしの抽選で決まります。スポーツと繁栄における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2112,8 +2112,8 @@
   "ja": "#bold 起源：#!新しい信仰の出どころを選びます。"
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "ja": "#bold 布教：#!準備度は#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!ずつ高まります。準備度は、政府と制度が新しい信仰を公のものとする用意がどれだけできているかを表し、信者の数は数えません。伸びは#v 3#!から始まり、#v 1#!を下回ることも#v 8#!を超えることもありません。準備度#v 50#!から古い信仰と決別でき、#v 100#!なら[Concept('concept_radical', '急進派')]を生まずに済みます。"
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "ja": "#bold 布教：#!準備度は#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!ずつ高まります。準備度は、政府と制度が新しい信仰を公のものとする用意がどれだけできているかを表し、信者の数は数えません。伸びは#v 3#!から始まり、#v 1#!を下回ることも#v 8#!を超えることもありません。準備度#v 50#!から古い信仰と決別できます。準備度が#v 100#!に満たないと、古い信仰の信徒の一部が[Concept('concept_radical', '急進派')]になります。古い信仰の財産をどう扱っても同様です。"
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -10848,8 +10848,8 @@
   "ja": "政治的暴力"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "ja": "政治的暴力システムが無効にされたため、$concept_journal_entry$は終了しました"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "ja": "政治的暴力のゲームルールが無効にされたため、$concept_journal_entry$は終了しました"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -15854,6 +15854,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "ja": "#v 加盟国ではありません。#! 加盟すると国連のプログラムを利用できるほか、以下を得られます。\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\n[concept_un_tier_contested]の段階からは、[concept_un_authority]50で、その割合に応じて以下も得られます。\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "ja": "#v 非加盟で、加盟資格もありません。#!加盟国の大半が我々の政府を承認していないため、加盟できません。"
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",

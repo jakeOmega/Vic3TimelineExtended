@@ -840,16 +840,16 @@
   "ru": "Передовые материалы"
  },
  "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year, paid for as long as the policy is in force.",
-  "ru": "Еженедельные расходы на стратосферную закачку аэрозолей: один процент ВВП в год, выплачивается, пока действует эта политика."
+  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
+  "ru": "Еженедельные расходы на стратосферную закачку аэрозолей: один процент ВВП в год за весь флот, выплачивается только за ту его долю, что летает."
  },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "ru": "Стратосферная закачка аэрозолей"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of one percent of GDP a year.",
-  "ru": "Самолёты распыляют в стратосфере сульфатные аэрозоли, которые отражают в космос немного солнечного света. Влияние на климат видно в мировой [Concept('concept_temperature_anomaly', 'температурной аномалии')], сдерживаемой аэрозольной завесой, а не здесь. Оплачивается постоянным расходом правительства в размере одного процента ВВП в год."
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
+  "ru": "Самолёты распыляют в стратосфере сульфатные аэрозоли, которые отражают в космос немного солнечного света. Влияние на климат видно в мировой [Concept('concept_temperature_anomaly', 'температурной аномалии')], сдерживаемой аэрозольной завесой, а не здесь. Оплачивается постоянным расходом правительства в размере до одного процента ВВП в год."
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -3524,8 +3524,8 @@
   "ru": "Девальвация — это падение стоимости национальной валюты за рубежом.\\n\\nПри плавающем курсе девальвация — не решение, а результат. Она возникает из-за ключевой ставки ниже мировой, инфляции выше мировой или бегства кредиторов от проблемной казны. Она удешевляет экспорт, удорожает импорт и поднимает цены.\\n\\nПри золотом стандарте девальвация — выбор. Она предлагается, когда вспыхивает кризис конвертируемости. Мы можем зафиксировать курс ниже и пользоваться торговым преимуществом, пока оно держится. Тогда мы должны принять [Concept('concept_infamy', 'дурную славу')] и негодование великих держав, которые влечёт за собой подрыв их позиций."
  },
  "concept_custom_treaty_articles_desc": {
-  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
-  "ru": "Timeline Extended добавляет сверх ванильных множество статей договоров. Они охватывают такие области:\\n• Экономика: денежные переводы, захват и роспуск компаний, принудительная приватизация и уступки по свободным портам.\\n• Общество и культура: защита меньшинств, религиозные миссии, культурный обмен и переселение населения.\\n• Армия и безопасность: демилитаризованные зоны, принудительное разоружение, ядерное разоружение и контроль над программами, обмен разведданными и совместные военные учения.\\n• Помощь: помощь в сфере образования, здравоохранения, безопасности и науки.\\n• Дипломатия: запросы о влиянии и членство в ООН.\\n• Климат: сокращение выбросов."
+  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, renunciations of war, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
+  "ru": "Timeline Extended добавляет сверх ванильных множество статей договоров. Они охватывают такие области:\\n• Экономика: денежные переводы, захват и роспуск компаний, принудительная приватизация и уступки по свободным портам.\\n• Общество и культура: защита меньшинств, религиозные миссии, культурный обмен и переселение населения.\\n• Армия и безопасность: демилитаризованные зоны, принудительное разоружение, отказ от войны, ядерное разоружение и контроль над программами, обмен разведданными и совместные военные учения.\\n• Помощь: помощь в сфере образования, здравоохранения, безопасности и науки.\\n• Дипломатия: запросы о влиянии и членство в ООН.\\n• Климат: сокращение выбросов."
  },
  "concept_decolonization_system": {
   "en": "Decolonization",
@@ -4068,8 +4068,8 @@
   "ru": "Блокада отрезает наши колонии в какой-либо точке. Враждебный флот блокирует наши колонии в точке, пока он стоит там, а ни один наш флот не удерживает орбиту. Страна, с которой мы в мире, может блокировать их так же путём перехвата. Перехват даёт нам повод к войне против этой страны.\\n\\nБлокированная колония страдает от следующих последствий:\\n• До неё не доходят ни поселенцы, ни модули.\\n• Её добыча и перевозки прекращаются.\\n• Каждый месяц блокады считается месяцем без связи с домом.\\n\\nУ Земли воюющий с нами флот блокирует нас, пока он находится на орбите, а нашего там нет. Тогда ничто наше не может покинуть Землю. Наши колонии на Луне блокированы, а каждая колония теряет связь с домом."
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "ru": "Насколько самостоятельно колония ведёт свои дела, от #v 0#! до #v 100#!. Каждый месяц автономия колонии меняется на такие слагаемые:\\n• #v +0,05#! за каждые 10 000 её жителей и до #v +0,15#! сверх того по мере роста доли родившихся там.\\n• До #v -0,15#! за уровень жизни выше #v 15#! и до #v +0,15#! за уровень ниже этого.\\n• #v +0,01#! за каждый месяц перелёта от Земли на нашем двигателе, не более #v +0,5#!.\\n• #v +0,25#! после года без поселенцев и модулей.\\n• #v +0,25#!, пока мы воюем.\\n• #v +0,2#!, пока в колонии есть гарнизон.\\n• #v -0,25#! за притяжение дома.\\n• #v -0,4#!, пока у колонии есть хартия.\\nТайные операции против нас могут добавить ещё два слагаемых: агитацию из-за рубежа во всех колониях и саботаж в колонии, по которой наносится удар. Подсказка колонии показывает оба, но не показывает, кто за ними стоит.\\nАвтономия также затухает: #v 1%#! её снимается каждый месяц. Поэтому она выравнивается на уровне #v 100#!, умноженном на сумму слагаемых. У колонии с населением менее #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! человек этих слагаемых нет. Её автономия лишь затухает, и она ничего не требует. У автономии есть польза: колония строит собственные модули тем быстрее, чем больше у неё автономии и людей. При автономии #v 50#! колония требует самоуправления: хартии, гарнизона или свободы. Хартию можно отозвать на странице колонии. Тогда эта колония переходит на #v 99#!, а каждая другая получает #v 10#!. При автономии #v 100#! колония объявляет себя [Concept('concept_sr_free_colony','свободной колонией')]. При полноценных колониях наши морпехи могут вместо этого удерживать её. Для удержания колонии нужен батальон на каждые #v 100 000#! её жителей. На Луне, Меркурии, Венере, Марсе и Титане наши морпехи во всех наших колониях на этом мире вместе удерживают все наши тамошние колонии на уровне #v 100#!. Каждый месяц морпехи теряют #v 0,5#! батальона за каждый пункт, на который слагаемые колонии превышают #v 1#!, то есть то, что затухание снимает на уровне #v 100#!. Например, колония, которая затухала бы на уровне #v 120#!, обходится примерно в один батальон каждые десять месяцев. Если морпехов не хватает, колония объявляет себя свободной вместе со всеми колониями, удерживаемыми рядом с ней. Пока мы удерживаем колонию таким образом, группы интересов, выступающие против колониальной эксплуатации, теряют одобрение. Каждый потерянный батальон добавляет среди них радикалов."
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.12#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\n• #v -0.15#! for each staffed level of its Administration.\\n• #v +0.2#! for ten years after we destroy a colony.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "ru": "Насколько самостоятельно колония ведёт свои дела, от #v 0#! до #v 100#!. Каждый месяц автономия колонии меняется на такие слагаемые:\\n• #v +0,05#! за каждые 10 000 её жителей и до #v +0,15#! сверх того по мере роста доли родившихся там.\\n• До #v -0,12#! за уровень жизни выше #v 15#! и до #v +0,15#! за уровень ниже этого.\\n• #v +0,01#! за каждый месяц перелёта от Земли на нашем двигателе, не более #v +0,5#!.\\n• #v +0,25#! после года без поселенцев и модулей.\\n• #v +0,25#!, пока мы воюем.\\n• #v +0,2#!, пока в колонии есть гарнизон.\\n• #v -0,25#! за притяжение дома.\\n• #v -0,4#!, пока у колонии есть хартия.\\n• #v -0,15#! за каждый укомплектованный уровень её администрации.\\n• #v +0,2#! в течение десяти лет после того, как мы уничтожим колонию.\\nТайные операции против нас могут добавить ещё два слагаемых: агитацию из-за рубежа во всех колониях и саботаж в колонии, по которой наносится удар. Подсказка колонии показывает оба, но не показывает, кто за ними стоит.\\nАвтономия также затухает: #v 1%#! её снимается каждый месяц. Поэтому она выравнивается на уровне #v 100#!, умноженном на сумму слагаемых. У колонии с населением менее #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! человек этих слагаемых нет. Её автономия лишь затухает, и она ничего не требует. У автономии есть польза: колония строит собственные модули тем быстрее, чем больше у неё автономии и людей. При автономии #v 50#! колония требует самоуправления: хартии, гарнизона или свободы. Хартию можно отозвать на странице колонии. Тогда эта колония переходит на #v 99#!, а каждая другая получает #v 10#!. При автономии #v 100#! колония объявляет себя [Concept('concept_sr_free_colony','свободной колонией')]. При полноценных колониях наши морпехи могут вместо этого удерживать её. Для удержания колонии нужен батальон на каждые #v 100 000#! её жителей. На Луне, Меркурии, Венере, Марсе и Титане наши морпехи во всех наших колониях на этом мире вместе удерживают все наши тамошние колонии на уровне #v 100#!. Каждый месяц морпехи теряют #v 0,5#! батальона за каждый пункт, на который слагаемые колонии превышают #v 1#!, то есть то, что затухание снимает на уровне #v 100#!. Например, колония, которая затухала бы на уровне #v 120#!, обходится примерно в один батальон каждые десять месяцев. Если морпехов не хватает, колония объявляет себя свободной вместе со всеми колониями, удерживаемыми рядом с ней. Пока мы удерживаем колонию таким образом, группы интересов, выступающие против колониальной эксплуатации, теряют одобрение. Каждый потерянный батальон добавляет среди них радикалов."
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4208,8 +4208,8 @@
   "ru": "Население типа «$spacers_no_icon$» составляет экипажи наших [Concept('concept_sr_space_fleet','космических флотов')], воюет как наши [Concept('concept_sr_marines','морпехи')] и укомплектовывает военные и тайные модули наших колоний при полноценных колониях. Каждый укомплектованный уровень «$building_space_forces_base$» ($cislunar_infrastructure$ — технология, которая изготавливает первые модули) готовит #v 1 000#!. На службе:\\n• Пункт силы флота: #v 100#!, а с технологией $artificial_intelligence$ — #v 50#!\\n• Батальон морпехов на борту или в гарнизоне: #v 1 000#!\\n• Уровень «Космодрома», «Оборонительных сооружений», «Секретного объекта», «Учебного полигона» или «Ядерного командного центра» в колонии, которую мы удерживаем: #v 1 000#! помимо его экипажа\\nПри нехватке личного состава всё, что на службе, работает в той доле, которую мы можем укомплектовать. Наземный резерв не нуждается в нём до запуска, а запуск берёт только лишних."
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "ru": "Колонии, для которых «Орбитальная верфь» строит [Concept('concept_sr_module','колониальные модули')]: каждая наша колония в том же месте, что и верфь. Такой модуль стоит столько же очков, как на Земле, но не требует места для отправки, стартового окна и запуска. Места с несколькими участками:\\n#bold Луна:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ и $sr_site_name_imbrium$\\n#bold Марс:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ и $sr_site_name_arcadia_planitia$\\n#bold Меркурий:#! $sr_site_name_mercury$, $sr_site_name_caloris$ и $sr_site_name_rachmaninoff$\\n#bold Венера:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ и $sr_site_name_maxwell_montes$\\n#bold Спутники Юпитера:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ и $sr_site_name_amalthea$\\n#bold Спутники Сатурна:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ и $sr_site_name_kraken_mare$\\n#bold Спутники Урана:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ и $sr_site_name_ariel$\\n#bold Спутники Нептуна:#! $sr_site_name_triton$ и $sr_site_name_proteus$\\nКаждый остальной участок — отдельное место: каждый астероид и каждый мир пояса Койпера. И верфь, и колония должны быть нашими, и ни та ни другая не должна быть блокирована или оккупирована.\\n\\nМежду спутниками планеты действует только верфь. «Оборонительные сооружения» и [Concept('concept_sr_marines','морпехи')] в одной из наших колоний на Луне, Меркурии, Венере, Марсе или Титане защищают все наши тамошние колонии, а каждый спутник Юпитера, Сатурна, Урана и Нептуна защищается только своими."
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan defend every colony of ours there, but every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "ru": "Колонии, для которых «Орбитальная верфь» строит [Concept('concept_sr_module','колониальные модули')]: каждая наша колония в том же месте, что и верфь. Такой модуль стоит столько же очков, как на Земле, но не требует места для отправки, стартового окна и запуска. Места с несколькими участками:\\n#bold Луна:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ и $sr_site_name_imbrium$\\n#bold Марс:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ и $sr_site_name_arcadia_planitia$\\n#bold Меркурий:#! $sr_site_name_mercury$, $sr_site_name_caloris$ и $sr_site_name_rachmaninoff$\\n#bold Венера:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ и $sr_site_name_maxwell_montes$\\n#bold Спутники Юпитера:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ и $sr_site_name_amalthea$\\n#bold Спутники Сатурна:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ и $sr_site_name_kraken_mare$\\n#bold Спутники Урана:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ и $sr_site_name_ariel$\\n#bold Спутники Нептуна:#! $sr_site_name_triton$ и $sr_site_name_proteus$\\nКаждый остальной участок — отдельное место: каждый астероид и каждый мир пояса Койпера. И верфь, и колония должны быть нашими, и ни та ни другая не должна быть блокирована или оккупирована.\\n\\nМежду спутниками планеты действует только верфь. «Оборонительные сооружения» и [Concept('concept_sr_marines','морпехи')] в одной из наших колоний на Луне, Меркурии, Венере, Марсе или Титане защищают все наши тамошние колонии, а все прочие спутники Юпитера, Сатурна, Урана и Нептуна защищаются только своими."
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4296,8 +4296,8 @@
   "ru": "Каждую неделю очередь строительства может использовать не более максимального недельного прогресса на каждый поставленный в неё уровень. Покупки правительства и частных инвесторов ограничиваются каждая показателем своей очереди, поэтому покупка сверх этого не влечёт лишних расходов, а пока строительство приостановлено, ничего не покупается."
  },
  "concept_te_ct_cause_desc": {
-  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
-  "ru": "Дело — это тот род политики, за который борется экстремистская группа: революционные левые, радикальные правые, национализм, воинствующая религия или один-единственный вопрос. [Concept('concept_te_ct_cell','Ячейка')] борется за одно из тех дел, за которые в стране есть подпольная или вооружённая организация."
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country, or a militant one with [concept_te_ct_network].",
+  "ru": "Дело — это тот род политики, за который борется экстремистская группа: революционные левые, радикальные правые, национализм, воинствующая религия или один-единственный вопрос. [Concept('concept_te_ct_cell','Ячейка')] борется за одно из тех дел, за которые в стране есть подпольная или вооружённая организация, либо воинствующая организация, у которой есть [Concept('concept_te_ct_network','зарубежные сети')]."
  },
  "concept_te_ct_cell_desc": {
   "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
@@ -4344,20 +4344,20 @@
   "ru": "Возможности показывают, на что способна самая передовая система ИИ в стране, от 0 до 100.\\n\\nВозможности растут каждый месяц. Быстрее они растут при:\\n• позиции, отдающей предпочтение скорости\\n• большем числе уровней зданий «$building_software_industry$» по сравнению со страной, где их больше всего\\n• наличии страны-лидера, у которой можно учиться\\n• промышленном шпионаже против более сильной в этом страны\\n\\nПредел равен 40, пока в стране не изучена технология $artificial_intelligence$."
  },
  "concept_te_fai_control_desc": {
-  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
-  "ru": "Контроль показывает, насколько хорошо страна понимает свою самую передовую систему ИИ и способна её остановить, от 0 до 100.\\n\\nКонтроль растёт каждый месяц, и быстрее, когда система становится способнее. Он может превышать [Concept('concept_te_fai_capability','возможности')] не более чем на 5, потому что никто не научится управлять ещё не созданной системой."
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It stops rising once it is 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "ru": "Контроль показывает, насколько хорошо страна понимает свою самую передовую систему ИИ и способна её остановить, от 0 до 100.\\n\\nКонтроль растёт каждый месяц, и быстрее, когда система становится способнее. Он перестаёт расти, когда превышает [Concept('concept_te_fai_capability','возможности')] на 5, потому что никто не научится управлять ещё не созданной системой."
  },
  "concept_te_fai_control_gap_desc": {
-  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
-  "ru": "Разрыв контроля — это [Concept('concept_te_fai_capability','возможности')] ИИ страны за вычетом показателя «[concept_te_fai_control]».\\n\\n• Меньше 10, под контролем: опасности нет\\n• От 10, напряжённый: растёт общественная тревога\\n• От 30, ускользающий: общественная тревога растёт быстро\\n• От 45, критический: страна может потерять контроль над весьма способной системой"
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
+  "ru": "Разрыв контроля — это [Concept('concept_te_fai_capability','возможности')] ИИ страны за вычетом показателя «[concept_te_fai_control]».\\n\\n• Меньше 10, под контролем: опасности нет\\n• От 10, напряжённый: системы могут вызывать инциденты, а общественная тревога спадает медленнее\\n• От 30, ускользающий: общественная тревога растёт, если только у страны не действует «$te_fai_safety_button$», «$te_fai_pause_button$» или «$te_fai_safety_accord$»\\n• От 45, критический: страна может потерять контроль над весьма способной системой"
  },
  "concept_te_legislature": {
   "en": "Legislature",
   "ru": "Парламент"
  },
  "concept_te_legislature_desc": {
-  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
-  "ru": "Парламент — это выборная палата страны, где проводятся [Concept('concept_election','выборы')]. Места в нём распределяются между [Concept('concept_interest_group','заинтересованными группами')] через 10 дней после каждых выборов, по их [Concept('concept_clout','уровню влияния')], и остаются такими до следующих. Число мест равно кубическому корню из населения, от 40 до 750.\\n\\nПри распределении мест:\\n• Группа, не входящая ни в одну партию, получает вдвое меньше мест.\\n• При мажоритарной системе группы крупнейшей партии получают на 25% больше.\\n\\nПока принимается закон, каждая группа склоняется за него или против. Этот уклон зависит от следующего:\\n• Её отношения к закону.\\n• Входит ли она в правительство.\\n• Её [Concept('concept_approval','одобрения')].\\n• Позиции её партии.\\n\\nУклон палаты — это среднее по местам, а уклон страны — среднее по уровню влияния. Каждый пункт, на который палата опережает страну, добавляет 0,4 процентного пункта к шансу принятия закона, но не более 15. Каждый пункт отставания отнимает столько же."
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one, unless members cross the floor. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "ru": "Парламент — это выборная палата страны, где проводятся [Concept('concept_election','выборы')]. Места в нём распределяются между [Concept('concept_interest_group','заинтересованными группами')] через 10 дней после каждых выборов, по их [Concept('concept_clout','уровню влияния')], и остаются такими до следующих, если только депутаты не перейдут в другую партию. Число мест равно кубическому корню из населения, от 40 до 750.\\n\\nПри распределении мест:\\n• Группа, не входящая ни в одну партию, получает вдвое меньше мест.\\n• При мажоритарной системе группы крупнейшей партии получают на 25% больше.\\n\\nПока принимается закон, каждая группа склоняется за него или против. Этот уклон зависит от следующего:\\n• Её отношения к закону.\\n• Входит ли она в правительство.\\n• Её [Concept('concept_approval','одобрения')].\\n• Позиции её партии.\\n\\nУклон палаты — это среднее по местам, а уклон страны — среднее по уровню влияния. Каждый пункт, на который палата опережает страну, добавляет 0,4 процентного пункта к шансу принятия закона, но не более 15. Каждый пункт отставания отнимает столько же."
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -4764,7 +4764,7 @@
   "ru": "Оговорка о политическом нейтралитете не пускает организацию в политику. Она не подаёт петиций о своём требовании или признании и не даёт денег на кампании. Её [concept_te_pa_standing|l] оседает на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! ниже, если оговорка навязана. Совмещать её с [Concept('concept_te_pa_pv_rsv','гарантированным представительством')] нельзя.\\n\\nОговорка — это [concept_te_pa_pv_liability|l] весом 1, согласованное или навязанное. Её содержание — #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#! бюрократии для организации среднего размера и ещё #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#! авторитета, если она навязана. В игре она называется «Оговорка о нейтралитете»."
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for a mid-sized actor and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep oversight of an organization covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
   "ru": "Особый надзор ставит актора под наблюдение государства:\\n• Каждый год вероятность того, что секреты актора, [Concept('concept_te_pa_cells','тайная сеть')] или [Concept('concept_te_pa_armed_wing','вооружённое крыло')] будут раскрыты, выше не более чем на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!.\\n• У [Concept('concept_te_pa_regulator','захваченного регулятора')] компании потолок ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!.\\n• У тайной сети организации потолок ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!.\\n\\nНадзор — это [concept_te_pa_pv_liability|l] весом 1. Его содержание — #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! бюрократии для актора среднего размера, а если государство навязывает его, то ещё #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! авторитета. При законах, защищающих частную жизнь, надзор над организацией остаётся скрытым. На плитке компании написано «Назначенный наблюдатель», на плитке организации — «Полицейская слежка»."
  },
  "concept_te_pa_pv_pat_desc": {
@@ -5810,6 +5810,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "ru": "Мы не можем приказать тактический ядерный удар, если по нам или по защищаемой нами стране не был нанесён удар или нам не грозит аннексия или подчинение в войне, которую мы ведём."
+ },
+ "country_te_renounced_plays_bool_desc": {
+  "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
+  "ru": "Нельзя начать [Concept('concept_diplomatic_play','дипломатическую игру')], кроме как за независимость от [Concept('concept_overlord','сюзерена')], или присоединиться к начавшей её стороне, если только это не сделал сюзерен."
  },
  "country_un_membership_obligation_bool_desc": {
   "en": "This country is treaty-bound to maintain membership in the United Nations.",
@@ -14692,8 +14696,8 @@
   "ru": "Мы внедряем в группы осведомителей. Каждый уровень показателя «[concept_te_ct_effort]» после достижения готовности даёт #v +12%#! к показателю «[concept_te_ct_foil]», 4% к шансу разоблачения организации и #v 0,3#! к показателю «[concept_te_ct_resentment]» в месяц. Озлобление удваивается при законе «$law_guaranteed_liberties$» или «$law_strong_privacy_rights$» и уменьшается вдвое при законе «$law_intrusive_surveillance$»."
  },
  "te_ct_doctrine_powers_desc": {
-  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
-  "ru": "Мы задерживаем подозреваемых, проводим обыски в домах и судим в особых судах. Каждый уровень показателя «[concept_te_ct_effort]» после достижения готовности снимает #v 10#! с показателя «[concept_te_ct_threat]», добавляет #v 6%#! к показателю «[concept_te_ct_foil]» и ускоряет спад показателя «[concept_te_ct_fear]». Он также добавляет до #v 1#! к показателю «[concept_te_ct_resentment]» в месяц, и меньше, пока люди напуганы. Эти полномочия приводятся в готовность быстрее любой другой доктрины."
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. Under $law_right_of_assembly$ or $law_protected_speech$, each level also costs #R 3#! [concept_legitimacy]. These powers are ready sooner than any other doctrine.",
+  "ru": "Мы задерживаем подозреваемых, проводим обыски в домах и судим в особых судах. Каждый уровень показателя «[concept_te_ct_effort]» после достижения готовности снимает #v 10#! с показателя «[concept_te_ct_threat]», добавляет #v 6%#! к показателю «[concept_te_ct_foil]» и ускоряет спад показателя «[concept_te_ct_fear]». Он также добавляет до #v 1#! к показателю «[concept_te_ct_resentment]» в месяц, и меньше, пока люди напуганы. При законе «$law_right_of_assembly$» или «$law_protected_speech$» каждый уровень также стоит #R 3#! [Concept('concept_legitimacy','легитимности')]. Эти полномочия приводятся в готовность быстрее любой другой доктрины."
  },
  "te_ct_doctrine_protection_desc": {
   "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
@@ -15352,104 +15356,104 @@
   "ru": "Мы потолковали с судьями о деле, они вынесли решение против нас, а газеты об этом узнали."
  },
  "te_jud_lc_p_archive_no_desc": {
-  "en": "The highest court let the government stop a newspaper from printing a secret history.",
-  "ru": "Высший суд позволил правительству запретить газете напечатать тайную историю."
+  "en": "The government may stop a newspaper from printing a secret history.",
+  "ru": "Правительство вправе запретить газете напечатать тайную историю."
  },
  "te_jud_lc_p_archive_up_desc": {
-  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
-  "ru": "Высший суд постановил, что правительство не вправе запретить газете напечатать тайную историю."
+  "en": "The government may not stop a newspaper from printing a secret history.",
+  "ru": "Правительство не вправе запретить газете напечатать тайную историю."
  },
  "te_jud_lc_p_climate_no_desc": {
-  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
-  "ru": "Высший суд постановил, что решать, как противостоять угрозе потепления климата, должно правительство."
+  "en": "How to meet the danger of a warming climate is for the government to decide.",
+  "ru": "Решать, как противостоять угрозе потепления климата, должно правительство."
  },
  "te_jud_lc_p_climate_up_desc": {
-  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
-  "ru": "Высший суд обязал правительство сократить выбросы, угрожающие его гражданам."
+  "en": "The government must cut the emissions that endanger its citizens.",
+  "ru": "Правительство обязано сократить выбросы, угрожающие его гражданам."
  },
  "te_jud_lc_p_dossier_no_desc": {
-  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
-  "ru": "Высший суд позволил военному трибуналу осудить офицера по доказательствам, которых защита не видела."
+  "en": "A court-martial may convict an officer on evidence the defense never saw.",
+  "ru": "Военный трибунал вправе осудить офицера по доказательствам, которых защита не видела."
  },
  "te_jud_lc_p_dossier_up_desc": {
-  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
-  "ru": "Высший суд отменил приговор, вынесенный на основании доказательств, которых защита не видела."
+  "en": "No conviction may rest on evidence the defense never saw.",
+  "ru": "Ни один приговор не может основываться на доказательствах, которых защита не видела."
  },
  "te_jud_lc_p_formula_no_desc": {
-  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
-  "ru": "Высший суд постановил, что компания вправе хранить в тайне, как её модель оценивает подсудимого."
+  "en": "A company may keep secret how its model scores a defendant.",
+  "ru": "Компания вправе хранить в тайне, как её модель оценивает подсудимого."
  },
  "te_jud_lc_p_formula_up_desc": {
-  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
-  "ru": "Высший суд постановил, что подсудимый вправе изучить модель, помогавшую вынести приговор."
+  "en": "A defendant may examine the model that helped to pass sentence.",
+  "ru": "Подсудимый вправе изучить модель, помогавшую вынести приговор."
  },
  "te_jud_lc_p_gold_no_desc": {
-  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
-  "ru": "Высший суд постановил, что облигации, обещавшие золото, можно оплачивать бумажными деньгами."
+  "en": "Bonds that promised gold may be paid in paper.",
+  "ru": "Облигации, обещавшие золото, можно оплачивать бумажными деньгами."
  },
  "te_jud_lc_p_gold_up_desc": {
-  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
-  "ru": "Высший суд постановил, что облигации, обещавшие золото, должны оплачиваться по стоимости золота."
+  "en": "Bonds that promised gold must be paid at the value of gold.",
+  "ru": "Облигации, обещавшие золото, должны оплачиваться по стоимости золота."
  },
  "te_jud_lc_p_schools_no_desc": {
-  "en": "The highest court ruled that the state may send children to separate schools by descent.",
-  "ru": "Высший суд постановил, что государство вправе направлять детей в раздельные школы по происхождению."
+  "en": "The state may send children to separate schools by descent.",
+  "ru": "Государство вправе направлять детей в раздельные школы по происхождению."
  },
  "te_jud_lc_p_schools_up_desc": {
-  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
-  "ru": "Высший суд постановил, что государство не вправе направлять детей в раздельные школы по происхождению."
+  "en": "The state may not send children to separate schools by descent.",
+  "ru": "Государство не вправе направлять детей в раздельные школы по происхождению."
  },
  "te_jud_lc_p_seizure_no_desc": {
-  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
-  "ru": "Высший суд постановил, что правительство вправе изъять завод, от которого зависят его армии."
+  "en": "The government may seize a works that its armies depend on.",
+  "ru": "Правительство вправе изъять завод, от которого зависят его армии."
  },
  "te_jud_lc_p_seizure_up_desc": {
-  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
-  "ru": "Высший суд постановил, что правительство не может изъять завод без закона, который это позволяет."
+  "en": "The government cannot seize a works without a law that allows it.",
+  "ru": "Правительство не может изъять завод без закона, который это позволяет."
  },
  "te_jud_lc_p_shift_no_desc": {
-  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
-  "ru": "Высший суд постановил, что фирма ничего больше не должна рабочим, которых заменяют её машины."
+  "en": "A firm owes nothing more to the workers its machines replace.",
+  "ru": "Фирма ничего больше не должна рабочим, которых заменяют её машины."
  },
  "te_jud_lc_p_shift_up_desc": {
-  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
-  "ru": "Высший суд постановил, что фирма должна долю рабочим, чьи навыки переняли её машины."
+  "en": "A firm owes a share to the workers whose skills its machines learned.",
+  "ru": "Фирма должна долю рабочим, чьи навыки переняли её машины."
  },
  "te_jud_lc_p_strike_no_desc": {
-  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
-  "ru": "Высший суд постановил, что профсоюз нельзя заставить платить за убытки, причинённые его забастовкой."
+  "en": "A union cannot be made to pay for the losses its strike causes.",
+  "ru": "Профсоюз нельзя заставить платить за убытки, причинённые его забастовкой."
  },
  "te_jud_lc_p_strike_up_desc": {
-  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
-  "ru": "Высший суд постановил, что профсоюз обязан возместить убытки, причинённые его забастовкой."
+  "en": "A union must pay for the losses its strike causes.",
+  "ru": "Профсоюз обязан возместить убытки, причинённые его забастовкой."
  },
  "te_jud_lc_p_title_no_desc": {
-  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
-  "ru": "Высший суд постановил, что никакое право на землю не пережило прихода государственного закона."
+  "en": "No title to land survived the arrival of the state's law.",
+  "ru": "Никакое право на землю не пережило прихода государственного закона."
  },
  "te_jud_lc_p_title_up_desc": {
-  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
-  "ru": "Высший суд постановил, что народ сохранил право на землю и с приходом государственного закона."
+  "en": "A people kept its title to the land when the state's law arrived.",
+  "ru": "Народ сохранил право на землю и с приходом государственного закона."
  },
  "te_jud_lc_p_trust_no_desc": {
-  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
-  "ru": "Высший суд постановил, что компания не нарушает закон, разрастаясь до господства в своей отрасли."
+  "en": "A company breaks no law by growing to dominate its trade.",
+  "ru": "Компания не нарушает закон, разрастаясь до господства в своей отрасли."
  },
  "te_jud_lc_p_trust_up_desc": {
-  "en": "The highest court ordered a trust divided into separate companies.",
-  "ru": "Высший суд постановил разделить трест на отдельные компании."
+  "en": "A trust that dominates its trade may be divided into separate companies.",
+  "ru": "Трест, господствующий в своей отрасли, может быть разделён на отдельные компании."
  },
  "te_jud_lc_p_warrant_no_desc": {
-  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
-  "ru": "Высший суд постановил, что полиции не нужен ордер на сведения о клиентах, которые хранит компания."
+  "en": "The police need no warrant for the records a company holds on its customers.",
+  "ru": "Полиции не нужен ордер на сведения о клиентах, которые хранит компания."
  },
  "te_jud_lc_p_warrant_up_desc": {
-  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
-  "ru": "Высший суд постановил, что полиции нужен ордер, чтобы читать сведения о том, где бывал человек."
+  "en": "The police need a warrant to read the records of where a person has been.",
+  "ru": "Полиции нужен ордер, чтобы читать сведения о том, где бывал человек."
  },
  "te_jud_lc_statute_desc": {
-  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
-  "ru": "Мы приняли закон, отменяющий постановление высшего суда, и истратили на это немалую часть своего веса в парламенте."
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our authority on it.",
+  "ru": "Мы приняли закон, отменяющий постановление высшего суда, и истратили на это немалую часть своего авторитета."
  },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
@@ -15664,8 +15668,8 @@
   "ru": "Учёный, говорящий от имени этого движения, занимает официальный пост."
  },
  "te_lum_stand_excused_desc": {
-  "en": "A star was excused from the draft.",
-  "ru": "Звезду освободили от призыва."
+  "en": "A star was excused from the draft. This ends with the war.",
+  "ru": "Звезду освободили от призыва. Действует до конца войны."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -15688,8 +15692,8 @@
   "ru": "За это движение говорит человек, которым восхищаются за его труды."
  },
  "te_lum_stand_tour_desc": {
-  "en": "A star performs for the troops.",
-  "ru": "Звезда выступает перед войсками."
+  "en": "A star performs for the troops. This ends with the war.",
+  "ru": "Звезда выступает перед войсками. Действует до конца войны."
  },
  "te_lum_stars": {
   "en": "Resident Stars",
@@ -16099,6 +16103,22 @@
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
   "ru": "$concept_journal_entry$ завершилась, не оставив ни одной исторической родины своей культуры"
  },
+ "te_renunciation_of_war": {
+  "en": "Renunciation of War",
+  "ru": "Отказ от войны"
+ },
+ "te_renunciation_of_war_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will start no diplomatic plays",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] не будет начинать дипломатические игры"
+ },
+ "te_renunciation_of_war_desc": {
+  "en": "A promise to give up war as an instrument of policy. The country that makes it keeps its army, its allies and the right to defend itself.",
+  "ru": "Обещание отказаться от войны как орудия политики. Давшая его страна сохраняет армию, союзников и право на самозащиту."
+ },
+ "te_renunciation_of_war_effects_desc": {
+  "en": "• The source country can't start a [concept_diplomatic_play], except for independence from its [concept_overlord].\\n• It can't join the side that started a play, unless its overlord did. It can still defend itself and join a defender.\\n• Its alliances and pacts stand.\\n• Breaking the treaty within its [concept_binding_period] costs it 10 to 50 relations and 5 to 20 [concept_infamy].",
+  "ru": "• Страна-источник не может начать [Concept('concept_diplomatic_play','дипломатическую игру')], кроме как за независимость от своего [Concept('concept_overlord','сюзерена')].\\n• Она не может присоединиться к стороне, начавшей игру, если только этого не сделал её сюзерен. Она по-прежнему может защищаться и присоединяться к защищающейся стороне.\\n• Её союзы и пакты сохраняются.\\n• Нарушение договора в течение [Concept('concept_binding_period','срока исполнения обязательств')] стоит ей от 10 до 50 ед. отношений и от 5 до 20 ед. [Concept('concept_infamy','дурной славы')]."
+ },
  "te_reparations": {
   "en": "Reparations",
   "ru": "Репарации"
@@ -16488,8 +16508,8 @@
   "ru": "Одно из наших светил приняло Всемирную премию."
  },
  "te_wp_nobody": {
-  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
-  "ru": "Пока никто в мире не подходит. Светило рассматривается после пяти лет работы."
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work, and a ruler after a deed for peace.",
+  "ru": "Пока никто в мире не подходит. Светило рассматривается после пяти лет работы, а правитель — после деяния во имя мира."
  },
  "te_wp_peace_broken_desc": {
   "en": "We started a war while our prize for peace was still fresh.",
