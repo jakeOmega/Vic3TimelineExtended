@@ -71,6 +71,10 @@ un_chamber_status_sgui = {
 			custom_tooltip_no_bullet = je_un_ov_status_no_un
 		}
 		else_if = {
+			limit = { un_government_unrecognized = yes }
+			custom_tooltip_no_bullet = je_un_status_unrecognized
+		}
+		else_if = {
 			limit = { NOT = { un_membership_eligible = yes } }
 			custom_tooltip_no_bullet = je_un_status_not_eligible
 		}

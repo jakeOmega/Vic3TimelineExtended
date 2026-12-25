@@ -38,6 +38,7 @@ society_technology_events.1 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = second_wave_feminism
 		NOT = { has_modifier = ste_women_workforce }
 		NOT = { has_modifier = ste_women_workforce_blocked }
@@ -140,6 +141,7 @@ society_technology_events.2 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = second_wave_feminism
 		NOT = { has_modifier = ste_equal_pay_reform }
 		NOT = { has_modifier = ste_equal_pay_rejected }
@@ -210,6 +212,7 @@ society_technology_events.3 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = contraceptive_pill
 		NOT = { has_modifier = ste_pill_available }
 		NOT = { has_modifier = ste_pill_restricted }
@@ -311,6 +314,7 @@ society_technology_events.4 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = sexual_revolution
 		NOT = { has_modifier = ste_sexual_revolution_embraced }
 		NOT = { has_modifier = ste_sexual_revolution_backlash }
@@ -379,6 +383,7 @@ society_technology_events.5 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = sexual_revolution
 		NOT = { has_modifier = ste_divorce_reform }
 		NOT = { has_modifier = ste_divorce_tradition }
@@ -899,6 +904,7 @@ society_technology_events.9 = {
 	fire_only_once = yes
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = globalization
 		NOT = { has_modifier = ste_outsourcing_embrace }
 		NOT = { has_modifier = ste_outsourcing_protect }
@@ -963,6 +969,7 @@ society_technology_events.10 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
+		te_society_changes_are_news = yes
 		has_technology_researched = globalization
 		NOT = { has_modifier = ste_antiglobal_concession }
 		NOT = { has_modifier = ste_antiglobal_crackdown }

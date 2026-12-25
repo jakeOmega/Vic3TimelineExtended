@@ -26,5 +26,23 @@ class PowerBlocFounding(unittest.TestCase):
                                "trigger_if = { limit = { is_ai = yes } te_ai_may_found_power_blocs = yes }")
 
 
+class SocietyEvents(unittest.TestCase):
+    EVENTS = (1, 2, 3, 4, 5, 9, 10)
+
+    def test_the_changes_are_news_in_this_mods_own_start(self):
+        body = block("common/scripted_triggers/te_start_date_triggers.txt", "te_society_changes_are_news")
+        self.assertEqual(body, "always = yes")
+
+    def test_each_event_and_its_pool_entry_ask(self):
+        pool = block("common/on_actions/extra_on_actions.txt", "society_technology_events_on_action")
+        for number in self.EVENTS:
+            name = f"society_technology_events.{number}"
+            with self.subTest(event=name):
+                event = block("events/society_technology_events.txt", re.escape(name))
+                self.assertIn(" trigger = { te_society_changes_are_news = yes ", event)
+                entry = pool[:pool.index(f"trigger_event = {{ id = {name} }}")].rsplit(" 5 = {", 1)[1]
+                self.assertIn("te_society_changes_are_news = yes", entry)
+
+
 if __name__ == "__main__":
     unittest.main()

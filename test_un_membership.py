@@ -56,6 +56,19 @@ class EligibilityTests(unittest.TestCase):
         self.assertIn("is_subject = no", body)
         self.assertIn("is_country_type = decentralized", body)
 
+    def test_a_marked_government_is_not_eligible(self):
+        # The mark is a companion mod's (a 2026 start's Taiwan). Nothing here
+        # may set it, or ordinary games would change; and a member keeps its
+        # seat, or it would read as suspended for want of an overlord.
+        text = _read(TRIGGERS)
+        self.assertIn("NOT = { un_government_unrecognized = yes }", _block(text, "un_membership_eligible"))
+        mark = _block(text, "un_government_unrecognized")
+        self.assertIn("has_variable = un_unrecognized_government", mark)
+        self.assertIn("NOT = { has_variable = un_member_modifier_on }", mark)
+        setters = [p for p in _script_files()
+                   if re.search(r"set_variable\s*=\s*(\{\s*name\s*=\s*)?un_unrecognized_government\b", _read(p))]
+        self.assertEqual(setters, [])
+
     def test_billing_needs_a_represented_overlord(self):
         body = _block(_read(TRIGGERS), "un_dues_billed_to_overlord")
         self.assertIn("un_representation_suspended = yes", body)
