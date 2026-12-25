@@ -16,3 +16,4 @@ months of war, and Israel and the Palestinians at +23.
 - **Thailand and Cambodia** have a truce for a year, for the ceasefire of December 27, 2025
   ([NPR](https://www.npr.org/2025/12/27/g-s1-103785/thailand-cambodia-new-ceasefire-agreement)).
 - **To watch:** bad relations may make an AI with a claim likelier to go to war. No new war began in the fifth game, without them.
+- **Morocco and Western Sahara** have a truce for ten years: [forces_method.md](forces_method.md).

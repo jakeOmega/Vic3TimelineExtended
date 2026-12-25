@@ -1,5 +1,5 @@
 ﻿# The 2026 start: the checks of the nuclear arsenals in April 2026 and of the two wars in September, once each, and the hold on
-# first use each month
+# first use and the will to fight on each month
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_forces_month
@@ -8,6 +8,11 @@ on_monthly_pulse = {
 
 te_modern_start_forces_month = {
 	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_modern_start_fronts_noted } }
+			set_global_variable = te_modern_start_fronts_noted
+			te_modern_start_fronts_note = yes
+		}
 		if = {
 			limit = {
 				NOT = { has_global_variable = te_modern_start_forces_checked }
@@ -23,6 +28,10 @@ te_modern_start_forces_month = {
 			}
 			set_global_variable = te_modern_start_fronts_checked
 			te_modern_start_fronts_check = yes
+		}
+		if = {
+			limit = { game_date < 2028.1.1 }
+			te_modern_start_fronts_resolve = yes
 		}
 		# After the check, which looks for a lost hold. A year at a time, so the last one runs out as 2036 begins
 		if = {

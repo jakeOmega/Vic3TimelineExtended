@@ -40,3 +40,18 @@ NEconomy = {
 NCharacters = {
 	CHARACTER_LIFE_EXPECTANCY_BASE_YEARS = 84	# vanilla 75
 }
+
+# A battalion here stands for 5,000 men, and the game fights with thousands at a time: in the fifth test game one battle for
+# Taurida, 54 days long, cost Ukraine all 133,000 men in it. In the sixth Ukraine had 13,400 left by September 2026, of 173,000 in April.
+# Real losses in Ukraine have been a few percent of an army a month. A fifth of vanilla's
+NMilitary = {
+	BATTLE_LETHALITY_MIN = 0.0002		# vanilla 0.001
+	BATTLE_LETHALITY_MAX = 0.001		# vanilla 0.005
+	MIN_MANPOWER_CASUALTY_PER_ROUND = 1	# vanilla 5: four rounds a day, for each battalion, whatever the lethality
+}
+
+# Vanilla enforces a goal by itself after 20 weeks of holding what it asks for: half of one state, or of a country's states. In the
+# sixth test game the RSF was at 90 of 100 when Sudan's government gave in, and Russia at 20 in September. Two years instead
+NWar = {
+	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 1	# vanilla 5
+}

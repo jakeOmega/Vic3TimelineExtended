@@ -82,9 +82,13 @@ te_modern_start_forces_setup = {
 
 	# The armies at war hold the men drafted for it already
 	c:RUS ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:RUS ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
 	c:UKR ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:UKR ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
 	c:SUD ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:SUD ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
 	c:RSF ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:RSF ?= { add_modifier = { name = te_modern_start_static_front days = 730 } }
 }
 
 te_modern_start_arsenal = {
@@ -284,7 +288,51 @@ te_modern_start_forces_check = {
 	}
 }
 
-# No scope. Once, in September 2026: are the opening wars still wars, with armies near the size they had and Ukraine's goal in place?
+# No scope. Once, on the first monthly pulse: the strength of the four armies at war, for te_modern_start_fronts_check. Power
+# projection counts the men in a battalion, which the number of battalions does not
+te_modern_start_fronts_note = {
+	c:RUS ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:UKR ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:SUD ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+	c:RSF ?= { set_variable = { name = te_modern_start_strength value = army_power_projection } }
+}
+
+# No scope, each month until 2028: neither side of the two opening wars is worn down into giving up. In the sixth test game
+# Ukraine gave up in September 2026 from a war support of 42. Below 75, where the game stops counting it toward giving up, the AI gets 20 back.
+# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none
+te_modern_start_fronts_resolve = {
+	te_modern_start_front_resolve = { TAG = RUS ENEMY = UKR }
+	te_modern_start_front_resolve = { TAG = UKR ENEMY = RUS }
+	te_modern_start_front_resolve = { TAG = SUD ENEMY = RSF }
+	te_modern_start_front_resolve = { TAG = RSF ENEMY = SUD }
+}
+
+te_modern_start_front_resolve = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				is_ai = yes
+				has_war_with = c:$ENEMY$
+			}
+		}
+		c:$TAG$ = {
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:$ENEMY$
+					has_war_support = { target = c:$TAG$ value < 75 }
+				}
+				add_war_war_support = {
+					target = c:$TAG$
+					value = 20
+				}
+			}
+		}
+	}
+}
+
+# No scope. Once, in September 2026: are the opening wars still wars, with armies near the size and strength they had and Ukraine's
+# goal in place? The log gives battalions, then strength in percent of the first monthly pulse
 te_modern_start_fronts_check = {
 	if = {
 		limit = {
@@ -292,13 +340,21 @@ te_modern_start_fronts_check = {
 				has_war_with = c:RUS
 				war_participant_has_war_goal_of_type_against = { type = return_state target = c:RUS }
 				army_size_including_raised_conscripts >= 90
+				te_modern_start_strength_now >= 50
 			}
-			c:RUS ?= { army_size_including_raised_conscripts < 800 }
-			c:SUD ?= { has_war_with = c:RSF }
+			c:RUS ?= {
+				army_size_including_raised_conscripts < 800
+				te_modern_start_strength_now >= 50
+			}
+			c:SUD ?= {
+				has_war_with = c:RSF
+				te_modern_start_strength_now >= 50
+			}
+			c:RSF ?= { te_modern_start_strength_now >= 50 }
 		}
-		debug_log = "TE_SELF_CHECK OK modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0] ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0] sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0] rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]"
+		debug_log = "TE_SELF_CHECK OK modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rus')|0]% ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0]/[SCOPE.ScriptValue('te_modern_start_strength_ukr')|0]% sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0]/[SCOPE.ScriptValue('te_modern_start_strength_sud')|0]% rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rsf')|0]%"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0] ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0] sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0] rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0] (battalions: a war is over, Ukraine gave up its goal, or conscripts swamped the front: is te_modern_start_men_already_called on the four?)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rus')|0]% ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0]/[SCOPE.ScriptValue('te_modern_start_strength_ukr')|0]% sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0]/[SCOPE.ScriptValue('te_modern_start_strength_sud')|0]% rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]/[SCOPE.ScriptValue('te_modern_start_strength_rsf')|0]% (battalions and strength: a war is over, Ukraine gave up its goal, conscripts swamped the front, or an army melted away: do the defines for lethality load, and is te_modern_start_men_already_called on the four?)"
 	}
 }
