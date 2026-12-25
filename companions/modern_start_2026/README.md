@@ -21,7 +21,8 @@ What is in it:
   cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
   census ([docs/ages_method.md](docs/ages_method.md)).
 - **Buildings:** `data/economy/`, from those people and the IMF's incomes. Oil, gold and other minerals are those of 2025
-  ([docs/resources_method.md](docs/resources_method.md)).
+  ([docs/resources_method.md](docs/resources_method.md)). What each country makes, from power to phones, is in
+  `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for tuning them.
 - **Money and debt:** inflation, interest rates and currency pegs ([docs/money_method.md](docs/money_method.md)), and treasuries by
   public debt ([docs/budgets_method.md](docs/budgets_method.md)).
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
