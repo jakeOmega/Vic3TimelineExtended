@@ -1,0 +1,37 @@
+﻿# VANILLA FIX: docs/vanilla/vanilla_known_bugs.md § "Vanilla bugs the mod fixes".
+#
+# What a debt costs in war support. Vanilla divides `principal` by `credit`, the
+# debt ceiling, which wraps past 2,147,483,647
+# (docs/guides/scripting_best_practices.md): a very large economy at war reads a
+# negative ceiling and pays nothing for its debt, or a far too small one and pays
+# too much. scaled_debt is the same ratio and doesn't wrap.
+#
+# Bare copies, in a file that sorts after vanilla's war_support_values.txt: the
+# one read last wins. Remove them once vanilla no longer divides by `credit`
+# (test_credit_reads.py fails then).
+
+war_support_from_taking_loans = {
+	if = {
+		limit = {
+			taking_loans = yes
+			scaled_debt > 0
+		}
+		add = scaled_debt
+		max = 1
+		multiply = define:NWar|WAR_SUPPORT_CHANGE_TAKING_LOANS_EFFECT
+	}
+}
+
+war_support_from_servicing_debt = {
+	if = {
+		limit = {
+			taking_loans = no
+			principal > 0
+			scaled_debt > 0
+		}
+		add = scaled_debt
+		max = 1
+		multiply = define:NWar|WAR_SUPPORT_CHANGE_TAKING_LOANS_EFFECT
+		multiply = define:NWar|WAR_SUPPORT_CHANGE_SERVICING_DEBT_MULT
+	}
+}

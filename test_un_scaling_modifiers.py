@@ -237,8 +237,8 @@ class UprisingTests(unittest.TestCase):
                 self.assertIn("text = un_join_not_revolutionary_tt\n\t\t\tis_revolutionary = no", gate)
         self.assertIn("un_membership_eligible = yes\n\t\t\t\t\t\tis_revolutionary = no",
                       _read(JE))
-        self.assertIn("global_var:un_conference_top_power = { is_revolutionary = no }",
-                      _block(_read(UN_ON_ACTIONS), "un_global_authority_on_action"))
+        self.assertRegex(_block(_read(UN_ON_ACTIONS), "un_global_authority_on_action"),
+                         r"global_var:un_conference_top_power = \{\s*un_membership_eligible = yes\s*is_revolutionary = no")
         events = _read(_path("events", "un_events.txt"))
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\tis_revolutionary = no"), 1)
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\t\tis_revolutionary = no"), 1)

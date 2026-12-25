@@ -20782,6 +20782,7 @@
  un_food_reserve_withdraw_effect_tt:0 "We withdraw our grain pledge: the [concept_un_food_reserve] draws nothing more from our Strategic Reserve."
  un_found_influence_tt:0 "We have #bold 500#! [concept_influence] available"
  un_found_tech_early_tt:0 "You have researched $multilateral_alliances$ or $intergovernmental_organizations$"
+ un_founder_recognized_tt:0 "Most countries recognize this government"
  un_founding_cost_modifier:0 "UN Founding Costs"
  un_founding_member_modifier:0 "UN Founding Member"
  un_fund_development_effect_tt:0 "Starts a #bold Token#! contribution: @money!#v [THIS.ScriptValue('un_disp_dev_fund_cost_token')|D]#! a week (0.0625% of GDP a year), for #G +2%#! [concept_infamy] decay and #G +1%#! [concept_prestige]."

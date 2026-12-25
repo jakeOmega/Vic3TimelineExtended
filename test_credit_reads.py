@@ -44,6 +44,20 @@ class CreditReadsTest(unittest.TestCase):
                     found[str(path.relative_to(ROOT))] = n
         self.assertEqual(found, ALLOWED)
 
+    def test_war_support_reads_the_debt_as_a_ratio(self):
+        """Vanilla's two values divide by credit; ours are its steps with scaled_debt."""
+        vanilla = json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8"))
+        parser = ParadoxFileParser()
+        parser.parse_file(str(ROOT / "common/script_values/zz_te_war_support_debt.txt"), apply_directives=False)
+        for name in ("war_support_from_taking_loans", "war_support_from_servicing_debt"):
+            with self.subTest(name):
+                steps = vanilla[name][1]["if"][1]
+                self.assertEqual((steps["add"], steps.pop("divide", None)), (["=", "principal"], ["=", "credit"]),
+                                 "vanilla changed this value: review the mod's fix")
+                steps["add"] = ["=", "scaled_debt"]
+                steps["limit"][1]["scaled_debt"] = steps["limit"][1].pop("credit")
+                self.assertEqual(json.loads(json.dumps(parser.data[name]))[1]["if"][1], steps)
+
     def test_the_floor_is_the_engines(self):
         parser = ParadoxFileParser()
         parser.parse_file(str(ROOT / "common/script_values/te_construction_market_ai_values.txt"), apply_directives=False)
