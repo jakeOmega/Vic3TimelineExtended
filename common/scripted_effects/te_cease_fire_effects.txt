@@ -79,7 +79,7 @@ te_cfl_log_allies = {
 te_cfl_ask_side = {
 	$SIGNER$ = {
 		save_scope_as = te_cfl_us
-		every_country = {
+		every_cobelligerent_in_war = {
 			limit = {
 				te_cfl_holds_out = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
 				save_temporary_scope_as = te_cfl_t_new
@@ -292,7 +292,7 @@ te_cfl_show_allies = {
 	$ENEMY$ = { save_scope_as = te_cfl_enemy }
 	$SIGNER$ = {
 		save_scope_as = te_cfl_us
-		every_country = {
+		every_cobelligerent_in_war = {
 			limit = {
 				te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
 			}

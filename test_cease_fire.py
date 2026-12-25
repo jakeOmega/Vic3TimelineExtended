@@ -154,11 +154,6 @@ class ArmisticeTests(unittest.TestCase):
             self.assertIn("{ SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }", block)
         self.assertIn("te_cfl.13 popup = yes", _block(EFFECTS, "te_cfl_ask_side"))
 
-    def test_allies_are_looked_for_among_all_countries(self):
-        """In a test game the engine's list of cobelligerents was empty beside a country that had been given an ally."""
-        for text in (TRIGGERS, EFFECTS):
-            self.assertNotRegex(text, r"(any|every)_cobelligerent_in_war\s*=")
-
     def test_no_veto_against_a_un_order(self):
         """Also one that comes while an ally thinks it over, or after an ally refused."""
         for name in ("te_cfl_waits_for_ally", "te_cfl_still_asked", "te_cfl_ally_in_the_way"):

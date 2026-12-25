@@ -49,10 +49,9 @@ which skips the offer.
 - All three were signed the next day. Turkey and Bolivia had their truces extended in 1950 and 1951, and Syria's line was at Tension 84 after
   112 months. The AI offered none.
 - Afghanistan's early break is the test script's own doing: it orders the break two months in. This time war followed by July 1947.
-- Chile had been put into the war on Bolivia's side with a war goal of its own, and wasn't asked. A day earlier the test script's own
-  `every_cobelligerent_in_war` found nobody beside Bolivia, so either Chile had made its own peace or that iterator misses a war that
-  script began. Allies are now looked for among all countries at war with the other signer, and each is logged as the offer is taken
-  (`TE_CFL ally`, with `must_agree` and why not).
+- Chile, put into the war on Bolivia's side with a war goal of its own, wasn't asked, and rightly: it had made its own peace by March 1,
+  1947, a month before the armistice. So an ally's consent is still untested. Whoever fights beside a signer is now logged as the offer is
+  taken (`TE_CFL ally`, with `must_agree` and why not).
 
 In all three games:
 

@@ -31,8 +31,7 @@ the 1946 companion).
   answer, and silence is a refusal. One refusal ends it, and the two can't offer each other an armistice for six months
   (`te_cfl_vetoed`). `te_cfl.90` looks every three days whether anyone is still waited for, so an ally that made its own peace, lost
   its war goal or is gone holds nothing up, and one that has only now come to qualify is asked.
-  Allies are looked for among all countries at war with the other signer, not with `any_cobelligerent_in_war`, which found nobody in a
-  test game. `TE_CFL ally` in debug.log names each as the offer is taken, and whether it has a say.
+  `TE_CFL ally` in debug.log names each ally as the offer is taken, and whether it has a say.
 - **The land is what the two agreed on**: marked as the offer is taken (`te_cfl_begin_signing`), so nothing taken while an ally thinks
   it over is in it, and a state lost again by the day of signing is dropped (`te_cfl_keep_marks`).
 - **Nobody is asked under a UN cease-fire order** between the two signers (`te_cfl_un_orders_it`), and an earlier refusal no longer

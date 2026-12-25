@@ -85,8 +85,6 @@ te_cfl_world_war_pair = {
 # Scope: country. An armistice between $SIGNER$, which it fights beside, and $ENEMY$
 # needs its consent: it has a war goal of its own there, and is no lesser a power than the
 # one that signs for its side.
-# Looked for among all countries: in a test game any_cobelligerent_in_war found nobody
-# beside a country whose ally had been in the war (it may have made its own peace).
 te_cfl_must_agree = {
 	NOT = { this = $SIGNER$ }
 	has_war_with = $ENEMY$
@@ -136,8 +134,12 @@ te_cfl_holds_out = {
 te_cfl_waits_for_ally = {
 	NOT = { te_cfl_un_orders_it = { A = scope:te_cfl_a B = scope:te_cfl_b } }
 	OR = {
-		any_country = { te_cfl_holds_out = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b } }
-		any_country = { te_cfl_holds_out = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a } }
+		scope:te_cfl_a = {
+			any_cobelligerent_in_war = { te_cfl_holds_out = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b } }
+		}
+		scope:te_cfl_b = {
+			any_cobelligerent_in_war = { te_cfl_holds_out = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a } }
+		}
 	}
 }
 
@@ -164,7 +166,7 @@ te_cfl_side_would_refuse = {
 	$ENEMY$ = { save_temporary_scope_as = te_cfl_enemy }
 	$SIGNER$ = {
 		save_temporary_scope_as = te_cfl_us
-		any_country = {
+		any_cobelligerent_in_war = {
 			is_ai = yes
 			te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
 			te_cfl_ally_wish < 0
