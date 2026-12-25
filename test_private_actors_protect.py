@@ -685,7 +685,8 @@ class ReviewDTest(unittest.TestCase):
         failed = block(EFFECTS, "te_pa_gp_press_failed")
         self.assertIn("te_pa_drop = { VAR = te_pa_pr_play_until }", failed)
         # an AI home that would press does so when it can
-        self.assertRegex(monthly, r"te_pa_gp_ai_presses = yes\s*\}\s*\}\s*save_scope_as = te_pa_gp_firm_now\s*"
+        self.assertRegex(monthly, r"te_pa_gp_ai_presses = yes\s*te_pa_gp_ai_free_to_press = yes\s*\}\s*\}\s*"
+                                  r"save_scope_as = te_pa_gp_firm_now\s*"
                                   r"if = \{\s*limit = \{ scope:te_pa_home = \{ te_pa_gp_can_press = yes \} \}\s*"
                                   r"te_pa_gp_press = yes")
         # the player's option is greyed with its reasons while either side is committed

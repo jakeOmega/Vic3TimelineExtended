@@ -289,3 +289,7 @@ irr_refuse_overlord_liberty_desire = 10
 irr_compel_cession_liberty_desire = 25
 irr_compel_cession_relations = -20
 irr_compel_cession_infamy = 2
+
+# irredentism.1.c: the AI demands a state only of a country whose army is at most
+# our own divided by this. A refusal opens a play. Owner-tunable.
+irr_ai_demand_min_army_ratio = 1

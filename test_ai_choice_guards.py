@@ -96,6 +96,31 @@ class AiChoiceGuards(unittest.TestCase):
         self.assertIn(led + " add = 45", button("ch_disable_cultural_protectionism_button"))
         self.assertIn("in_default = yes net_fixed_income <= ch_program_funding_cost_mult", button("ch_world_exposition_button"))
 
+    def test_rescues_and_climate_bills_read_the_debt(self):
+        for option in ("4.b", "104.b", "154.b", "58.b", "15.a", "115.a", "165.a", "18.b", "32.b", "47.c"):
+            self.assertIn("trigger = { banking_ai_rescue_too_dear = yes } factor = 0.25",
+                          ai_chance("events/banking_cycle_events.txt", f"banking_cycle_events.{option}"))
+        climate = read("common/scripted_buttons/global_warming_buttons.txt")
+        for policy in ("renewable_investment", "carbon_removal"):
+            adopt = block(climate, climate.index(f"gw_{policy}_button = "))
+            drop = block(climate, climate.index(f"gw_remove_{policy}_button = "))
+            self.assertIn("gw_ai_can_take_on_renewable_investment = yes", adopt)
+            self.assertIn("limit = { gw_ai_can_keep_renewable_investment = no }", drop)
+
+    def test_demands(self):
+        events = "events/irredentism_events.txt"
+        self.assertIn("irr_demander_army_ratio < irr_ai_demand_min_army_ratio", ai_chance(events, "irredentism.1.c"))
+        self.assertIn("num_states < 2 } factor = 0", ai_chance(events, "irredentism.2.b"))
+        effects = " ".join(read("common/scripted_effects/te_pa_protect_effects.txt").split())
+        self.assertEqual(effects.count("te_pa_gp_ai_presses = yes te_pa_gp_ai_free_to_press = yes"), 2)
+        self.assertEqual(effects.count("te_pa_gp_ai_presses = yes"), 2)
+
+    def test_a_postponed_struggle_comes_once_within_two_years(self):
+        actions = " ".join(read("common/on_actions/extra_on_actions.txt").split())
+        self.assertIn("limit = { NOT = { has_variable = decol_struggle_postponed } } set_variable = { "
+                      "name = decol_struggle_postponed value = yes days = decol_struggle_postpone_days } "
+                      "trigger_event = { id = decolonization_events.3 days = decol_struggle_postpone_days }", actions)
+
     def test_nuclear_aid_donor_reads_the_recipients_pacts(self):
         text = read("common/treaty_articles/extra_treaty_articles.txt")
         body = block(text, re.search(r"^nuclear_program_aid = \{", text, re.M).start())

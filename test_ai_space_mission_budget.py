@@ -304,6 +304,8 @@ class Script:
             return c.lunar_open == yes
         if key == "sr_colonization_inner_open":
             return c.inner_open == yes
+        if key == "te_debris_removal_on":                # no program here cleans up orbit
+            return yes is False
         if key == "sr_any_site_unclaimed":               # the sites' own, generated
             return c.world_left == yes
         if key == "sr_space_race_on":                    # the game rules

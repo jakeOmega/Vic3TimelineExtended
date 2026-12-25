@@ -84,3 +84,12 @@ banking_rescue_donor_outcome_is = {
 	has_variable = banking_rescue_donor_outcome
 	var:banking_rescue_donor_outcome = $OUTCOME$
 }
+
+# The AI's budget can't carry one of a banking crisis's dearest answers.
+# Scope: country
+banking_ai_rescue_too_dear = {
+	OR = {
+		in_default = yes
+		scaled_debt >= banking_ai_rescue_debt_line
+	}
+}
