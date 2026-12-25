@@ -1,9 +1,14 @@
 """companions/modern_start_2026: every country has a ruler, a flag and a sourced government."""
 import csv
+import json
 import re
 import struct
+import tempfile
 import unittest
 from pathlib import Path
+
+import conftest  # noqa: F401  (stands in for the game's paths)
+from paradox_file_parser import ParadoxFileParser
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "modern_start_2026"
@@ -89,6 +94,44 @@ class ModernStartNations(unittest.TestCase):
             self.assertEqual((data[:4], data[84:88], len(data)), (b"DDS ", b"DXT5", size), name)
             self.assertEqual(struct.unpack("<2I", data[12:20]), (256, 384), name)
 
+    def test_only_the_ai_line_differs_from_vanillas_abdication(self):
+        """The copy must follow vanilla's interaction: after a patch, bring it up to date and keep the MOD lines."""
+        vanilla = json.loads((REPO / "vanilla_parsed/common/character_interactions.json").read_text(encoding="utf-8"))
+        text = (MOD / "common/character_interactions/zz_te_modern_start_abdication.txt").read_text(encoding="utf-8-sig")
+        added = re.compile(r"\t\tif = \{\t# MOD.*?\n\t\t\}\n", re.S)
+        self.assertEqual(1, len(added.findall(text)))
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder) / "abdication.txt"
+            copy.write_text(added.sub("", text).replace("REPLACE:", ""), encoding="utf-8")
+            parser = ParadoxFileParser()
+            parser.parse_file(str(copy))
+        self.assertEqual(vanilla["abdicate_monarch"], json.loads(json.dumps(parser.data["abdicate_monarch"])))
+
+    def test_parliamentary_governments_are_settled_to_their_election(self):
+        text = (MOD / "common/scripted_effects/te_modern_start_checks.txt").read_text(encoding="utf-8-sig")
+        block = text.split("te_modern_start_settle_governments = {")[1].split("\n}\n")[0]
+        days = {tag: int(n) for tag, n in re.findall(r"c:(\w+) \?=.*?days = (\d+)", block, re.S)}
+        self.assertEqual(730, days["BHT"])      # votes in 2029
+        self.assertEqual(90, days["HUN"])       # April 12, 2026, counted from January 12
+        self.assertNotIn("USA", days)
+        self.assertTrue(all(0 < n <= 730 for n in days.values()))
+
+    def test_history_notes_every_government_for_the_tenth_day(self):
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
+        wanted = sum(len([g for g in row["ruling"].split(";") if g]) for row in self.nations.values())
+        self.assertEqual(wanted, text.count("name = te_modern_start_government target = ig:"))
+
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_everyone_has_a_faith_of_today(self):
+        """Left out, it would be the culture's of 1836: Kenya's and Zambia's presidents were animists."""
+        faith = {}
+        for path in (MOD / "common/character_templates").glob("te_modern_start_*.txt"):
+            for name, body in re.findall(r"^(te_modern_start_\w+) = \{\n(.*?)\n\}", path.read_text(encoding="utf-8-sig"), re.S | re.M):
+                faith[name] = re.findall(r"\treligion = rel:(\w+)", body)
+        self.assertEqual([], [name for name, found in faith.items() if len(found) != 1])
+        for name, wanted in (("KEN_william_ruto", "protestant"), ("ZMB_hakainde_hichilema", "protestant"),
+                             ("NIG_bola_tinubu", "sunni"), ("TTO_kamla_persad_bissessar", "hindu")):
+            self.assertEqual([wanted], faith[f"te_modern_start_{name}"])

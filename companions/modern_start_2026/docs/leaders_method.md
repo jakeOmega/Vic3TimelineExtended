@@ -45,8 +45,11 @@ Only facts of a career, never character, health or conduct.
 ## Culture, religion, birth
 
 - Culture is the country's largest where the person was born, unless the office is reserved for a community (Bosnia, Lebanon, Iraq,
-  Northern Cyprus) or a published biography names their group. Religion follows the culture. Both are guesses by rule, not claims
-  about the person.
+  Northern Cyprus) or a published biography names their group. It is a guess by rule, not a claim about the person.
+- Religion is what Wikidata states with a reference, where that differs from the rule below (32 people; Guyana's president from
+  Wikipedia). The game has one entry for having no religion, "atheist", so it also stands for agnostics and the non-religious.
+  Everyone else has the largest faith of their culture's people in the country, or of the whole country where the population table
+  has none of that culture. That is a guess by rule too. The game's own default would be the faith of 1836, animist for most of Africa.
 - Birth dates are Wikidata's. A year alone becomes July 1 and a month alone the 15th. Five people with no published date are
   60 years old; their notes say so.
 
@@ -63,6 +66,24 @@ the Rapid Support Forces, there is no one else.
   out of date. Birth dates are Wikidata's. For 70, mostly in small countries, none is published: they are 60 years old, and their
   notes say so.
 - Not checked beyond those pages: smaller countries' pages can lag behind a change of command. Kyrgyzstan's is the least certain.
+
+## Keeping them in office
+
+In the third test game 15 rulers were gone by February 1, because the game's AI works by its own rules:
+
+- **Monarchs.** The AI has a monarch of 75 or more abdicate once their interest group is weak. For the monarchs of January 2026
+  it no longer does (`common/character_interactions/zz_te_modern_start_abdication.txt`). A player still can.
+- **Prime ministers.** As parties form on the first day, the game drops their members from the governments of `data/nations/`. What was
+  left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. Ten days in, each AI
+  country gets its government back (`te_modern_start_seat_governments`, as in the 1946 start) and its ruler, and any law begun by
+  the other government is dropped. Parliamentary governments then stay until the country's election, or for two years where that is
+  further off, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
+- **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once.
+- **Votes and deaths** still change rulers. Portugal votes on January 18 and Costa Rica on February 1, so theirs may go in the first month.
+
+The log for February 1 has a `TE_LATE_START ruler lost` or `ruler voted out` line for each one gone, a `law lost` line for each
+country's law on government, power, citizenship, church or speech that is gone, and
+`TE_SELF_CHECK OK|BROKEN modern_start_rulers_kept` with the count.
 
 ## Scientists, artists, stars and astronauts
 
@@ -91,4 +112,4 @@ not a claim about their views. A country can still offer one a chair, and the an
 
 Laureates date from the month of their prize, astronauts from the launch, and everyone else from the month they turned 30. The home
 state is the birthplace if the country holds it, and otherwise the capital. Culture follows the rule above or a published biography;
-religion is the culture's own.
+religion is the culture's own, except that two Nigerians have their people's largest faith of today.

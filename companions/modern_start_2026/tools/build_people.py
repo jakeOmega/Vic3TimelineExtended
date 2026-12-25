@@ -11,6 +11,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from datetime import date
 from functools import cache
 from math import ceil
 from pathlib import Path
@@ -56,6 +57,12 @@ SHIPS = {
     "submarine": (("submarine",), 4),
 }
 SAILORS = 1.25          # berths for each man the ships need: what the AI wants (MONEY_SPENDING_NAVY_MIN_NEEDED_SAILORS_FACTOR)
+START = date(2026, 1, 1)
+CHECK_DAY = 31          # the ruler and law log runs with February's monthly pulse
+SETTLED_FROM = 11       # days in, when te_modern_start_nations.2 settles the governments
+SETTLED_DAYS = 730
+STATE_LAWS = ("lawgroup_governance_principles", "lawgroup_distribution_of_power", "lawgroup_citizenship",
+              "lawgroup_church_and_state", "lawgroup_free_speech")
 
 
 @cache
@@ -258,6 +265,25 @@ def people_of(culture: str, religion: str) -> tuple[str, str]:
     return result, religion
 
 
+@cache
+def faith_counts() -> dict[tuple[str, str], dict[str, float]]:
+    """People of each faith by (country, culture), and by (country, "") for everyone in it. Those without a faith don't count."""
+    import build_population     # it imports this module
+    counts: dict[tuple[str, str], dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for (state, tag), mix in build_population.mixes().items():
+        for (culture, religion), share in mix.items():
+            if religion != "atheist":
+                for group in (culture, ""):
+                    counts[tag, group][religion] += build_population.people()[state, tag] * share
+    return counts
+
+
+def usual_faith(tag: str, culture: str) -> str:
+    """The largest faith of the culture's people in the country, or of the whole country where none of them live."""
+    faiths = faith_counts().get((tag, culture)) or faith_counts()[tag, ""]
+    return max(sorted(faiths), key=faiths.__getitem__)
+
+
 def key(text: str) -> str:
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"\W+", "_", plain.lower()).strip("_")
@@ -398,36 +424,62 @@ def early_laws() -> list[tuple[str, str]]:
             if not set(entries("Laws", "laws")[law].get("unlocking_technologies", ("", []))[1]) <= techs]
 
 
+def days_to_election(tag: str) -> int | None:
+    """Days from the start to the election data/nations gives, or None where it gives none."""
+    row = next(r for group in GROUPS for r in build_nations.read_rows("nations", group) if r["tag"] == tag)
+    return (date(*map(int, row["election"].split("."))) - START).days if row["election"] else None
+
+
+def settled_days(tag: str) -> int:
+    """How long the AI leaves a parliamentary government alone: to the election, but never over two years."""
+    until = days_to_election(tag)
+    return SETTLED_DAYS if until is None else max(1, min(until - SETTLED_FROM, SETTLED_DAYS))
+
+
 def checks(rulers: dict[str, str]) -> str:
     """Scripted effects that put back the rulers the game replaced, and that log rulers and laws it did not keep."""
-    lines = [STAMP, "", "# As the campaign opens: the table's rulers, wherever the game has put another person in the post",
+    lines = [STAMP, "", "# As the campaign opens, and in AI countries ten days in: the table's rulers, wherever another person is in the post",
              "te_modern_start_restore_rulers = {"]
     for tag, template in sorted(rulers.items()):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = {",
                   f"\t\t\t\tNOT = {{ ruler ?= {{ has_template = {template} }} }}",
-                  f"\t\t\t\tany_scope_character = {{ has_template = {template} }}", "\t\t\t}",
+                  f"\t\t\t\tany_scope_character = {{ has_template = {template} }}",
+                  "\t\t\t\tte_modern_start_may_restore = yes", "\t\t\t}",
                   "\t\t\trandom_scope_character = {", f"\t\t\t\tlimit = {{ has_template = {template} }}",
                   "\t\t\t\tset_character_as_ruler = yes", "\t\t\t}",
                   f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag}"', "\t\t}", "\t}"]
-    lines += ["}", "", "# A month in: who is not in the post. A death or a vote can be the reason",
+    lines += ["}", "", "# Ten days in: a parliamentary government the AI may not reshuffle before its election, or for two years",
+              "te_modern_start_settle_governments = {"]
+    for tag in sorted(rulers):
+        if "law_parliamentary_republic" in nations()[tag][2]:
+            lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
+                      "\t\t\tlimit = { is_player = no government_transfer_of_power = parliamentary_elective }",
+                      f"\t\t\tadd_modifier = {{ name = te_modern_start_settled_government days = {settled_days(tag)} }}",
+                      "\t\t}", "\t}"]
+    lines += ["}", "", "# A month in: who is not in the post, counted in te_modern_start_rulers_lost unless the country has voted since",
               "te_modern_start_log_rulers = {"]
     for tag, template in sorted(rulers.items()):
+        voted = days_to_election(tag) is not None and days_to_election(tag) <= CHECK_DAY
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
                   f"\t\t\tlimit = {{ NOT = {{ ruler ?= {{ has_template = {template} }} }} }}",
-                  f'\t\t\tdebug_log = "TE_LATE_START ruler lost {tag} now=[THIS.GetCountry.GetRuler.GetFullName]"',
+                  f'\t\t\tdebug_log = "TE_LATE_START ruler {"voted out" if voted else "lost"} {tag} now=[THIS.GetCountry.GetRuler.GetFullName]"',
+                  *([] if voted else ["\t\t\tchange_global_variable = { name = te_modern_start_rulers_lost add = 1 }"]),
                   "\t\t\tif = {", f"\t\t\t\tlimit = {{ any_scope_character = {{ has_template = {template} }} }}",
                   f'\t\t\t\tdebug_log = "TE_LATE_START ruler still alive {tag}"', "\t\t\t}", "\t\t}", "\t}"]
-    lines += ["}", "", "# A month in: the laws given before their technology, which the game warns of and should keep",
+    lines += ["}", "", "# A month in: the laws that say what kind of state it is, and any given before their technology, where they are gone",
               "te_modern_start_log_laws = {"]
-    early: dict[str, list[str]] = defaultdict(list)
+    kept: dict[str, set[str]] = defaultdict(set)
+    for tag, (_, _, laws) in sorted(nations().items()):
+        kept[tag] = {law for law in laws if entries("Laws", "laws")[law]["group"][1] in STATE_LAWS}
     for tag, law in early_laws():
-        early[tag].append(law)
-    for tag, laws in early.items():
+        kept[tag].add(law)
+    for tag, laws in kept.items():
         lines.append(f"\tc:{tag} ?= {{")
-        for law in laws:
+        for law in sorted(laws):
             lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
+    lines.append(f'\tdebug_log = "TE_LATE_START laws checked: {sum(map(len, kept.values()))} in {len(kept)} countries"')
     lines += ["}", "", "# At the start and a month in: whether the largest garrisons have a level of barracks for each battalion",
               "te_modern_start_log_barracks = {"]
     for (tag, state), n in sorted(wanted_barracks().items(), key=lambda entry: (-entry[1], entry[0]))[:10]:
@@ -483,9 +535,7 @@ def outputs() -> dict[Path, str]:
                 home = bases.get(leads) or build_nations.capitals()[tag]
                 lines += [f"\tcommander_rank = commander_rank_{ranks.get(leads, 2)}", f"\thq = {regions()[home]}"]
             culture, religion = people_of(row["culture"], row["religion"])
-            lines.append(f"\tculture = cu:{culture}")
-            if religion:
-                lines.append(f"\treligion = rel:{religion}")
+            lines += [f"\tculture = cu:{culture}", f"\treligion = rel:{religion or usual_faith(tag, culture)}"]
             lines += [f"\tinterest_group = ig_{row['interest_group']}", f"\tideology = ideology_{row['ideology'] or 'moderate'}"]
             if row["home"]:
                 lines.append(f"\thome_region = STATE_{row['home']}")

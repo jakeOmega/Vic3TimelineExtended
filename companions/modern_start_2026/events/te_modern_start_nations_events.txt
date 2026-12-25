@@ -1,0 +1,24 @@
+﻿# The 2026 start: the governments and rulers of January 1, put back once the parties have formed. Hidden
+namespace = te_modern_start_nations
+
+# Ten days in
+te_modern_start_nations.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_seat_governments = yes
+		te_modern_start_restore_rulers = yes
+	}
+}
+
+# Two days later, in case the new governments brought rulers of their own
+te_modern_start_nations.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_restore_rulers = yes
+		te_modern_start_settle_governments = yes
+	}
+}

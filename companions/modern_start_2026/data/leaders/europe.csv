@@ -1,9 +1,9 @@
 tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
-ALB,Edi,Rama,ruler;ig_leader,1964.7.4,,albanian,,trade_unions,reformer,experienced_political_operator;experienced_diplomat,ALBANIA,rulers_org;wp_state_leaders;wikidata,Head of government. Socialist Party of Albania. Wikidata Q316901
+ALB,Edi,Rama,ruler;ig_leader,1964.7.4,,albanian,catholic,trade_unions,reformer,experienced_political_operator;experienced_diplomat,ALBANIA,rulers_org;wp_state_leaders;wikidata,Head of government. Socialist Party of Albania. Wikidata Q316901. Religion: Wikidata
 ALB,Bajram,Begaj,ig_leader,1967.3.20,,albanian,,intelligentsia,moderate,basic_political_operator,ALBANIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2022. Wikidata Q107422711
 ALB,Arben,Kingji,general,1970.12.22,,albanian,,armed_forces,moderate,,ALBANIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q113394271
 AUS,Christian,Stocker,ruler;ig_leader,1960.3.20,,south_german,catholic,industrialists,market_liberal,experienced_political_operator,AUSTRIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Austrian People's Party. Wikidata Q64576653
-AUS,Alexander,Van der Bellen,ig_leader,1944.1.18,,south_german,catholic,intelligentsia,humanitarian,expert_political_operator;erudite,AUSTRIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2017. The Greens – The Green Alternative. Wikidata Q78869
+AUS,Alexander,Van der Bellen,ig_leader,1944.1.18,,south_german,protestant,intelligentsia,humanitarian,expert_political_operator;erudite,AUSTRIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2017. The Greens – The Green Alternative. Wikidata Q78869. Religion: Wikidata
 AUS,Rudolf,Striedinger,general,1961.9.26,,south_german,catholic,armed_forces,moderate,,AUSTRIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q1745035
 BEL,King,Philippe,ruler,1960.4.15,,flemish,,landowners,royalist,experienced_political_operator,FLANDERS,rulers_org;wp_state_leaders;wikidata,Monarch since 2013. Wikidata Q155004
 BEL,Bart,De Wever,ig_leader,1970.12.21,,flemish,,industrialists,market_liberal,experienced_political_operator,FLANDERS,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. New Flemish Alliance. Wikidata Q336599
@@ -15,7 +15,7 @@ BOS,Gojko,Knežević,general,1965.7.1,,serb,,armed_forces,moderate,,,wp_chiefs,H
 BUL,Rosen,Zhelyazkov,ruler;ig_leader,1968.4.5,,bulgarian,,industrialists,market_liberal,basic_political_operator,BULGARIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Citizens for European Development of Bulgaria. Wikidata Q59978016
 BUL,Rumen,Radev,ig_leader,1963.6.18,,bulgarian,,intelligentsia,moderate,basic_political_operator,NORTHERN_THRACE,rulers_org;wp_state_leaders;wikidata,"President until January 23, 2026. Wikidata Q26257557"
 BUL,Emil,Eftimov,admiral,1961.8.16,,bulgarian,,armed_forces,moderate,,BULGARIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q28038967
-BYE,Alexander,Lukashenko,ruler;ig_leader,1954.8.30,,byelorussian,,industrialists,authoritarian,expert_political_operator,MOGILEV,rulers_org;wp_state_leaders;wikidata,President since 1994. Wikidata Q2866
+BYE,Alexander,Lukashenko,ruler;ig_leader,1954.8.30,,byelorussian,atheist,industrialists,authoritarian,expert_political_operator,MOGILEV,rulers_org;wp_state_leaders;wikidata,President since 1994. Wikidata Q2866. Religion: Wikidata
 BYE,Alexander,Turchin,ig_leader,1975.7.2,,byelorussian,,intelligentsia,moderate,experienced_political_operator,BREST,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q56235580
 BYE,Pavel,Muraveiko,general,1971.9.26,,byelorussian,,armed_forces,moderate,,MINSK,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q110879391
 CPV,José Maria,Neves,ruler;ig_leader,1960.3.28,,afro_brazilian,,trade_unions,reformer,experienced_political_operator,CAPE_VERDE,rulers_org;wp_state_leaders;wikidata,President since 2021. African Party for the Independence of Cape Verde. Wikidata Q57649
@@ -25,7 +25,7 @@ CRO,Andrej,Plenković,ruler;ig_leader,1970.4.8,,croat,,industrialists,market_lib
 CRO,Zoran,Milanović,ig_leader,1966.10.30,,croat,,trade_unions,reformer,experienced_political_operator,CROATIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2020. Social Democratic Party of Croatia. Wikidata Q57687
 CRO,Tihomir,Kundid,general,1969.2.2,,croat,,armed_forces,moderate,,TRANSDANUBIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q131372812
 CZE,Andrej,Babiš,ruler;ig_leader,1954.9.2,,czech,,intelligentsia,liberal_leader,experienced_political_operator;engineer,,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. ANO 2011. Wikidata Q10819807
-CZE,Petr,Pavel,ig_leader,1961.11.1,,czech,,petty_bourgeoisie,moderate,experienced_political_operator;basic_diplomat,BOHEMIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. Wikidata Q2080040
+CZE,Petr,Pavel,ig_leader,1961.11.1,,czech,atheist,petty_bourgeoisie,moderate,experienced_political_operator;basic_diplomat,BOHEMIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. Wikidata Q2080040. Religion: Wikidata
 CZE,Karel,Řehka,general,1975.2.1,,czech,,armed_forces,moderate,,MORAVIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q88069486
 DEN,King,Frederik X,ruler,1968.5.26,,danish,,landowners,royalist,basic_political_operator,ZEALAND,rulers_org;wp_state_leaders;wikidata,Monarch since 2024. Wikidata Q1004037
 DEN,Mette,Frederiksen,ig_leader,1977.11.19,yes,danish,,trade_unions,reformer,experienced_political_operator,JUTLAND,rulers_org;wp_state_leaders;wikidata,Head of government since 2019. Social Democrats. Wikidata Q5015
@@ -37,7 +37,7 @@ EST,Andrus,Merilo,general,1973.6.2,,estonian,,armed_forces,moderate,,TALINN,wp_c
 FIN,Petteri,Orpo,ruler;ig_leader,1969.11.3,,finnish,,industrialists,market_liberal,experienced_political_operator,UUSIMAA,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. National Coalition Party. Wikidata Q6029546
 FIN,Alexander,Stubb,ig_leader,1968.4.1,,finnish,,petty_bourgeoisie,market_liberal,experienced_political_operator;experienced_diplomat,UUSIMAA,rulers_org;wp_state_leaders;wikidata,Head of state since 2024. National Coalition Party. Wikidata Q503143
 FIN,Janne,Jaakkola,general,1967.7.17,,finnish,,armed_forces,moderate,,UUSIMAA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q99267693
-FRA,Emmanuel,Macron,ruler;ig_leader,1977.12.21,,french,,intelligentsia,liberal_leader,experienced_political_operator;basic_entrepreneur,PICARDY,rulers_org;wp_state_leaders;wikidata,President since 2017. Renaissance. Wikidata Q3052772
+FRA,Emmanuel,Macron,ruler;ig_leader,1977.12.21,,french,atheist,intelligentsia,liberal_leader,experienced_political_operator;basic_entrepreneur,PICARDY,rulers_org;wp_state_leaders;wikidata,President since 2017. Renaissance. Wikidata Q3052772. Religion: Wikidata
 FRA,Sébastien,Lecornu,ig_leader,1986.6.11,,french,,petty_bourgeoisie,liberal_leader,experienced_political_operator,ILE_DE_FRANCE,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Renaissance. Wikidata Q20089181
 FRA,Fabien,Mandon,general,1969.10.19,,french,,armed_forces,moderate,,ILE_DE_FRANCE,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q97966824
 GBR,King,Charles III,ruler,1948.11.14,,british,,landowners,royalist,basic_political_operator,HOME_COUNTIES,rulers_org;wp_state_leaders;wikidata,Monarch since 2022. Wikidata Q43274
@@ -45,12 +45,12 @@ GBR,Keir,Starmer,ig_leader,1962.9.2,,british,,trade_unions,reformer,experienced_
 GBR,Prince,William,heir,1982.6.21,,british,,landowners,moderate,,HOME_COUNTIES,wp_heirs;wikidata,Heir to the throne. Wikidata Q36812
 GBR,Sir Rich,Knighton,general,1969.7.1,,british,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q20022456. Only the year of birth is known
 GER,Friedrich,Merz,ruler;ig_leader,1955.11.11,,cm_german,,intelligentsia,liberal_leader,expert_political_operator,WESTPHALIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Christian Democratic Union. Wikidata Q566257
-GER,Frank-Walter,Steinmeier,ig_leader,1956.1.5,,cm_german,,trade_unions,reformer,expert_political_operator;experienced_diplomat,WESTPHALIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2017. Social Democratic Party of Germany. Wikidata Q76658
+GER,Frank-Walter,Steinmeier,ig_leader,1956.1.5,,cm_german,protestant,trade_unions,reformer,expert_political_operator;experienced_diplomat,WESTPHALIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2017. Social Democratic Party of Germany. Wikidata Q76658. Religion: Wikidata
 GER,Carsten,Breuer,general,1964.12.1,,cm_german,,armed_forces,moderate,,WESTPHALIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q28005502
 GRE,Kyriakos,Mitsotakis,ruler;ig_leader,1968.3.4,,greek,,industrialists,market_liberal,experienced_political_operator;erudite,ATTICA,rulers_org;wp_state_leaders;wikidata,Head of government since 2019. New Democracy. Wikidata Q552751
 GRE,Konstantinos,Tasoulas,ig_leader,1959.7.17,,greek,,petty_bourgeoisie,market_liberal,experienced_political_operator,THESSALIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2025. New Democracy. Wikidata Q20995518
 GRE,Dimitrios,Choupis,general,1965.7.1,,greek,,armed_forces,moderate,,MACEDONIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q124257341. Only the year of birth is known
-HUN,Viktor,Orbán,ruler;ig_leader,1963.5.31,,hungarian,,petty_bourgeoisie,traditionalist,expert_political_operator;erudite,TRANSDANUBIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2010. Fidesz. Wikidata Q57641
+HUN,Viktor,Orbán,ruler;ig_leader,1963.5.31,,hungarian,protestant,petty_bourgeoisie,traditionalist,expert_political_operator;erudite,TRANSDANUBIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2010. Fidesz. Wikidata Q57641. Religion: Wikidata
 HUN,Tamás,Sulyok,ig_leader,1956.3.24,,hungarian,,intelligentsia,moderate,basic_political_operator;erudite,CENTRAL_HUNGARY,rulers_org;wp_state_leaders;wikidata,Head of state since 2024. Wikidata Q28599854
 HUN,Gábor,Böröndi,general,1971.4.6,,hungarian,,armed_forces,moderate,,TRANSDANUBIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q106328692
 ICL,Kristrún,Frostadóttir,ruler;ig_leader,1988.5.12,yes,icelandic,,trade_unions,reformer,basic_political_operator,ICELAND,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Social Democratic Alliance. Wikidata Q108856371
@@ -91,9 +91,9 @@ MOL,Vitalie,Micov,general,1981.5.26,,romanian,,armed_forces,moderate,,,wp_chiefs
 MON,Milojko,Spajić,ruler;ig_leader,1987.9.24,,serb,,intelligentsia,liberal_leader,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. Europe Now. Wikidata Q101225458
 MON,Jakov,Milatović,ig_leader,1986.12.7,,serb,,petty_bourgeoisie,moderate,basic_political_operator;master_bureaucrat,MONTENEGRO,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. Wikidata Q104417661
 MON,Zoran,Lazarević,general,1967.12.4,,serb,,armed_forces,moderate,,MONTENEGRO,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q114958129
-NET,King,Willem-Alexander,ruler,1967.4.27,,dutch,,landowners,royalist,experienced_political_operator,HOLLAND,rulers_org;wp_state_leaders;wikidata,Monarch since 2013. Wikidata Q154952
+NET,King,Willem-Alexander,ruler,1967.4.27,,dutch,protestant,landowners,royalist,experienced_political_operator,HOLLAND,rulers_org;wp_state_leaders;wikidata,Monarch since 2013. Wikidata Q154952. Religion: Wikidata
 NET,Dick,Schoof,ig_leader,1957.3.8,,dutch,,intelligentsia,moderate,basic_political_operator;master_bureaucrat,HOLLAND,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q22338116
-NET,Princess,Catharina-Amalia,heir,2003.12.7,yes,dutch,,landowners,moderate,,HOLLAND,wp_heirs;wikidata,Heir to the throne. Wikidata Q855749
+NET,Princess,Catharina-Amalia,heir,2003.12.7,yes,dutch,protestant,landowners,moderate,,HOLLAND,wp_heirs;wikidata,Heir to the throne. Wikidata Q855749. Religion: Wikidata
 NET,Onno,Eichelsheim,general,1966.7.1,,dutch,,armed_forces,moderate,,HOLLAND,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q94429161. Only the year of birth is known
 NOR,King,Harald V,ruler,1937.2.21,,norwegian,,landowners,royalist,expert_political_operator,WESTERN_NORWAY,rulers_org;wp_state_leaders;wikidata,Monarch since 1991. Wikidata Q57287
 NOR,Jonas,Gahr Støre,ig_leader,1960.8.25,,norwegian,,trade_unions,reformer,experienced_political_operator;experienced_diplomat,EASTERN_NORWAY,rulers_org;wp_state_leaders;wikidata,Head of government since 2021. Norwegian Labour Party. Wikidata Q467948
@@ -121,14 +121,14 @@ SLO,Robert,Golob,ruler;ig_leader,1967.1.23,,slovene,,trade_unions,reformer,basic
 SLO,Nataša,Pirc Musar,ig_leader,1968.5.9,yes,slovene,,intelligentsia,moderate,basic_political_operator,SLOVENIA,rulers_org;wp_state_leaders;wikidata,Head of state since 2022. Wikidata Q12797332
 SLO,Robert,Glavaš,general,1962.8.9,,slovene,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q18645044
 SPA,King,Felipe VI,ruler,1968.1.30,,spanish,,landowners,royalist,experienced_political_operator,NEW_CASTILE,rulers_org;wp_state_leaders;wikidata,Monarch since 2014. Wikidata Q191045
-SPA,Pedro,Sánchez,ig_leader,1972.2.29,,spanish,,trade_unions,reformer,experienced_political_operator;erudite,NEW_CASTILE,rulers_org;wp_state_leaders;wikidata,Head of government since 2018. Spanish Socialist Workers' Party. Wikidata Q6070218
+SPA,Pedro,Sánchez,ig_leader,1972.2.29,,spanish,atheist,trade_unions,reformer,experienced_political_operator;erudite,NEW_CASTILE,rulers_org;wp_state_leaders;wikidata,Head of government since 2018. Spanish Socialist Workers' Party. Wikidata Q6070218. Religion: Wikidata
 SPA,Princess,Leonor,heir,2005.10.31,yes,spanish,,landowners,moderate,,NEW_CASTILE,wp_heirs;wikidata,Heir to the throne. Wikidata Q214369
 SPA,Teodoro Esteban,López Calderón,admiral,1954.5.3,,spanish,,armed_forces,moderate,,MURCIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q29063103
 SWE,King,Carl XVI Gustaf,ruler,1946.4.30,,swedish,,landowners,royalist,expert_political_operator,SVEALAND,rulers_org;wp_state_leaders;wikidata,Monarch since 1973. Wikidata Q45068
 SWE,Ulf,Kristersson,ig_leader,1963.12.29,,swedish,,industrialists,market_liberal,expert_political_operator,SCANIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2022. Moderate Party. Wikidata Q1780398
 SWE,Crown Princess,Victoria,heir,1977.7.14,yes,swedish,,landowners,moderate,,SVEALAND,wp_heirs;wikidata,Heir to the throne. Wikidata Q156390
 SWE,Michael,Claesson,general,1965.3.1,,swedish,,armed_forces,moderate,,GOTALAND,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q15695236
-SWI,Guy,Parmelin,ruler;ig_leader,1959.11.9,,alemannic,,petty_bourgeoisie,traditionalist,experienced_political_operator,WEST_SWITZERLAND,rulers_org;wp_state_leaders;wikidata,"President of the Confederation for 2026, one of seven federal councillors. Swiss People's Party. Wikidata Q121160"
+SWI,Guy,Parmelin,ruler;ig_leader,1959.11.9,,alemannic,protestant,petty_bourgeoisie,traditionalist,experienced_political_operator,WEST_SWITZERLAND,rulers_org;wp_state_leaders;wikidata,"President of the Confederation for 2026, one of seven federal councillors. Swiss People's Party. Wikidata Q121160. Religion: Wikidata"
 SWI,Benedikt,Roos,general,1965.7.1,,alemannic,,armed_forces,moderate,,WEST_SWITZERLAND,swiss_roos_2026;wikidata,"Took office on January 1, 2026. Wikidata Q136231647. Only the year of birth is known"
 TJI,Emomali,Rahmon,ruler;ig_leader,1952.10.5,,tajik,,trade_unions,authoritarian,expert_political_operator,TAJIKISTAN,rulers_org;wp_state_leaders;wikidata,President. People's Democratic Party of Tajikistan. Wikidata Q57366
 TJI,Kokhir,Rasulzoda,ig_leader,1961.3.8,,tajik,,intelligentsia,reformer,experienced_political_operator,FERGANA,rulers_org;wp_state_leaders;wikidata,Head of government since 2013. People's Democratic Party of Tajikistan. Wikidata Q15222839

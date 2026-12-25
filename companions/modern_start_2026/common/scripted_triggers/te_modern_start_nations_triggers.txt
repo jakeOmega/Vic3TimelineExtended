@@ -1,0 +1,28 @@
+﻿# The 2026 start: governments and leaders
+
+# Country scope: may the script put its ruler of January 1 back? After the first day only in the AI's countries
+te_modern_start_may_restore = {
+	OR = {
+		is_player = no
+		NOT = { has_global_variable = te_modern_start_nations_opened }
+	}
+}
+
+# Interest group scope: does it belong in its country's government of January 1 (the ruling column of data/nations)?
+te_modern_start_is_minister = {
+	save_temporary_scope_as = te_modern_start_minister
+	owner = {
+		is_target_in_variable_list = {
+			name = te_modern_start_government
+			target = scope:te_modern_start_minister
+		}
+	}
+}
+
+# Interest group scope: a marginal group governs only if it is the ruler's
+te_modern_start_can_be_seated = {
+	OR = {
+		is_marginal = no
+		leader ?= { has_variable = te_modern_start_ruler }
+	}
+}
