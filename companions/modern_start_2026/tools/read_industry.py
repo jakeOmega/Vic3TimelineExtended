@@ -69,13 +69,13 @@ def people() -> dict[str, float]:
 
 def share_out(product: str, unit: str, source: str, smallest: float, figures: dict[str, tuple[int, float]]) -> list[dict[str, str]]:
     """Rows from {country code: (year, amount)}."""
-    tag_of, held = owners(), people()
+    tag_of, held = owners(), people()       # Palau and Kiribati aren't on the map, so nobody lives there
     amounts: dict[str, float] = defaultdict(float)
     biggest: dict[str, tuple[float, int, str]] = {}
     parts: dict[str, set[str]] = defaultdict(set)
     notes: dict[str, str] = {}
     for code, (year, amount) in figures.items():
-        if code not in tag_of or (tag_of[code], product) in SKIP or not amount:
+        if tag_of.get(code) not in held or (tag_of[code], product) in SKIP or not amount:
             continue
         sides = DIVIDED.get(code, (tag_of[code],))
         for tag in sides:

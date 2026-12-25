@@ -8,8 +8,8 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
 
 | Products | Year | Rows | World total here, and the published one |
 |---|---|---|---|
-| `electricity_*` *: coal, gas, oil, nuclear, hydro, wind, solar, biomass_other (with geothermal), TWh | 2025, or 2024 where that isn't out | nearly all countries | 31,630 of 31,770 |
-| `steel_oxygen`, `steel_electric`, `steel_open_hearth`, million tonnes | 2025 | 55 countries | 1,830 of 1,849 |
+| `electricity_*` *: coal, gas, oil, nuclear, hydro, wind, solar, biomass_other (with geothermal), TWh | 2025, or 2024 where that isn't out | nearly all countries | 31,720 of 31,770 |
+| `steel_oxygen`, `steel_electric`, `steel_open_hearth`, million tonnes | 2025 | 56 countries | 1,830 of 1,849 |
 | `semiconductor_capacity`, thousand 200 mm wafers a month | 2025 | 14 | 33,690 of 33,700 |
 | `chip_exports`, `electronics_exports` (all of HS 85), billion dollars | 2024 | 39, 101 | electronics 3,230 of 3,150 without Hong Kong |
 | `motor_vehicles`, thousand | 2025 | 41 | 94,300 of 96,400 |
@@ -42,8 +42,9 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
 ## Weak spots
 
 - **Steel by process** is published for 39 countries. Thirteen more have a published total and a split worked out from the
-  source's rows for groups of smaller countries, or from a roadmap of Southeast Asia's industry. For four more in the Middle
-  East the source gives the whole group as electric.
+  source's rows for groups of smaller countries or a roadmap of Southeast Asia's industry. Of these, Kenya, Morocco, Peru,
+  Bangladesh and Pakistan are only assumed to be all electric. For four more in the Middle East the source gives the whole
+  group as electric.
 - **Chips:** SEMI publishes regions, as a forecast for 2025 made in June 2024. Inside Europe the split follows the turnover of
   makers of electronic components, which counts more than chips. Singapore, Malaysia and Israel are what is left over.
 - **Aircraft revenue isn't one measure.** Europe's is the turnover of aircraft makers, America's all of aerospace and defense,
@@ -54,4 +55,4 @@ worked out says "Estimate" in its note. A country the sources leave out has no r
   notes: it has China at 5,490 megawatts, not 31,900.
 - **Phones and appliances:** only China publishes units. Exports show who else makes appliances, but miss what is sold at home,
   above all in India and the United States.
-- **Arrivals** for about 50 smaller countries are from 2022, still low after the pandemic. Dollars are at each year's average rate.
+- **Arrivals** for 43 smaller countries are from 2022, still low after the pandemic. Dollars are at each year's average rate.
