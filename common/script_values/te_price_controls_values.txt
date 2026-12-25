@@ -1,0 +1,352 @@
+﻿# ============================================================================
+# PRICE CONTROLS AND RATIONING - figures (docs/systems/mod_systems/price_controls.md)
+# Points are percentage points of yearly inflation. Pent-up Prices are percent of
+# the price level. Evasion is 0 to 1.
+# ============================================================================
+
+# The inflation controls never touch, and the most each stage can hold back.
+te_prc_floor = 2
+te_prc_cap_1 = 5
+te_prc_cap_2 = 10
+
+# Months in a year: held-back inflation is a yearly rate.
+te_prc_year = 12
+# The highest inflation Pent-up Prices can take the price band to: a point under
+# the hyperinflation band, which only the country's own inflation reaches.
+te_prc_paid_max = 49
+
+# Evasion under each stage, and what moves it.
+te_prc_leak_1 = 0.4
+te_prc_leak_2 = 0.25
+te_prc_leak_peace = 0.15
+te_prc_leak_per_police = 0.03
+te_prc_leak_least = 0.2
+te_prc_leak_most = 0.8
+
+# Days between two changes of stage, before controls can return once ended (or
+# switching them off and on would beat holding them), and between two events of a
+# kind.
+te_prc_lock_days = 90
+te_prc_return_days = 365
+te_prc_event_days = 1460
+
+# Each point a year of Pent-up Prices coming out, over what is held back, adds one
+# of te_prc_release_modifier, up to this many.
+te_prc_release_max = 10
+
+# The AI: the share of its bureaucracy that must be spare before it adds a stage;
+# how far over the edge of a price band its inflation must be, and how far under it
+# a stage must bring what people pay, for it to change stage and to start controls
+# at all (they weaken as Pent-up Prices grow, so a start needs room); and the
+# Pent-up Prices it keeps ceilings for in peacetime, while they still fall by
+# te_prc_ai_falling a year.
+te_prc_ai_spare = 0.12
+te_prc_ai_margin = 0.5
+te_prc_ai_start_margin = 2
+te_prc_ai_pent = 8
+te_prc_ai_falling = 1
+
+# What each stage adds to the Opportunity of organized crime, beside banned goods
+# and under their limit (te_crim_o_ban_now).
+te_prc_crime_per_stage = 10
+
+# Scope: country. Evasion: the share of what a stage could hold back that is sold
+# over the legal price all the same, under each stage and now. Worked out afresh
+# each time it is read.
+te_prc_leak_moved = {
+	value = 0
+	if = {
+		limit = { te_prc_great_war = no }
+		add = te_prc_leak_peace
+	}
+	subtract = {
+		value = "institution_investment_level(institution_police)"
+		multiply = te_prc_leak_per_police
+	}
+	if = {
+		limit = { has_variable = te_prc_leak_event }
+		add = var:te_prc_leak_event
+	}
+}
+te_prc_leak_at_1 = {
+	value = te_prc_leak_1
+	add = te_prc_leak_moved
+	min = te_prc_leak_least
+	max = te_prc_leak_most
+}
+te_prc_leak_at_2 = {
+	value = te_prc_leak_2
+	add = te_prc_leak_moved
+	min = te_prc_leak_least
+	max = te_prc_leak_most
+}
+te_prc_leak_now = {
+	value = 0
+	if = {
+		limit = { te_prc_at_stage = { N = 2 } }
+		add = te_prc_leak_at_2
+	}
+	else_if = {
+		limit = { te_prc_at_stage = { N = 1 } }
+		add = te_prc_leak_at_1
+	}
+}
+te_prc_leak_pct = {
+	value = te_prc_leak_now
+	multiply = 100
+}
+
+# Scope: country, from the monetary update, after the headline, and for the
+# buttons' previews. Inflation held back, at a yearly rate: what is over
+# te_prc_floor, up to the stage's cap, less Evasion. Nothing at hyperinflation.
+te_prc_held_at_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_inflation
+			var:te_inflation < te_mon_band_edge_hyper
+		}
+		add = var:te_inflation
+		subtract = te_prc_floor
+		min = 0
+		max = te_prc_cap_1
+		multiply = {
+			value = 1
+			subtract = te_prc_leak_at_1
+		}
+	}
+}
+te_prc_held_at_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_inflation
+			var:te_inflation < te_mon_band_edge_hyper
+		}
+		add = var:te_inflation
+		subtract = te_prc_floor
+		min = 0
+		max = te_prc_cap_2
+		multiply = {
+			value = 1
+			subtract = te_prc_leak_at_2
+		}
+	}
+}
+te_prc_held_now = {
+	value = 0
+	if = {
+		limit = { te_prc_at_stage = { N = 2 } }
+		add = te_prc_held_at_2
+	}
+	else_if = {
+		limit = { te_prc_at_stage = { N = 1 } }
+		add = te_prc_held_at_1
+	}
+}
+
+# Pent-up Prices that come out, at a yearly rate: all of them within about a year
+# of lifting controls, and Evasion's share under controls. At hyperinflation they
+# wait.
+te_prc_out_at_0 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_prc_pent
+			var:te_inflation < te_mon_band_edge_hyper
+		}
+		add = var:te_prc_pent
+	}
+}
+te_prc_out_at_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_prc_pent
+			var:te_inflation < te_mon_band_edge_hyper
+		}
+		add = var:te_prc_pent
+		multiply = te_prc_leak_at_1
+	}
+}
+te_prc_out_at_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_prc_pent
+			var:te_inflation < te_mon_band_edge_hyper
+		}
+		add = var:te_prc_pent
+		multiply = te_prc_leak_at_2
+	}
+}
+te_prc_out_now = {
+	value = 0
+	if = {
+		limit = { te_prc_at_stage = { N = 2 } }
+		add = te_prc_out_at_2
+	}
+	else_if = {
+		limit = { te_prc_at_stage = { N = 1 } }
+		add = te_prc_out_at_1
+	}
+	else = {
+		add = te_prc_out_at_0
+	}
+}
+
+# The taxes lost to them at first if controls end now, percent (one point of
+# te_prc_release_modifier is 1%).
+te_prc_waste_at_0 = {
+	value = te_prc_out_at_0
+	max = te_prc_release_max
+}
+
+# Scope: country. How fast the prices people pay would rise under each stage.
+te_prc_paid_at_0 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+		if = {
+			limit = { var:te_inflation < te_mon_band_edge_hyper }
+			add = te_prc_out_at_0
+			max = te_prc_paid_max
+		}
+	}
+}
+te_prc_paid_at_1 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+		if = {
+			limit = { var:te_inflation < te_mon_band_edge_hyper }
+			subtract = te_prc_held_at_1
+			add = te_prc_out_at_1
+			max = te_prc_paid_max
+		}
+	}
+}
+te_prc_paid_at_2 = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+		if = {
+			limit = { var:te_inflation < te_mon_band_edge_hyper }
+			subtract = te_prc_held_at_2
+			add = te_prc_out_at_2
+			max = te_prc_paid_max
+		}
+	}
+}
+
+# The same as the last month left it: inflation, less what controls hold back,
+# plus the Pent-up Prices coming out. Only the price band reads it. A country
+# without a record pays plain inflation, and so does one at hyperinflation.
+te_prc_paid = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+		if = {
+			limit = {
+				has_variable = te_prc_stage
+				var:te_inflation < te_mon_band_edge_hyper
+			}
+			subtract = var:te_prc_held
+			add = var:te_prc_out
+			max = te_prc_paid_max
+		}
+	}
+}
+
+# Scope: country with a record. Units of te_prc_release_modifier.
+te_prc_release = {
+	value = var:te_prc_out
+	subtract = var:te_prc_held
+	min = 0
+	max = te_prc_release_max
+}
+
+# Scope: country. Added to the Opportunity from banned goods.
+te_prc_crime = {
+	value = 0
+	if = {
+		limit = {
+			te_prc_on = yes
+			te_prc_controlled = yes
+		}
+		add = var:te_prc_stage
+		multiply = te_prc_crime_per_stage
+	}
+}
+
+# Scope: AI country. How far under a band's edge a stage must bring it.
+te_prc_ai_clearance = {
+	value = te_prc_ai_start_margin
+	if = {
+		limit = { te_prc_controlled = yes }
+		value = te_prc_ai_margin
+	}
+}
+
+# Scope: AI country. The stage its government wants: none, unless the war with a
+# great power makes one worth its cost, or there are Pent-up Prices to let down
+# slowly. It keeps the stage it has while that still puts it in a lower price band.
+# Controls start only with nothing pent up. A stage goes when bureaucracy runs out.
+te_prc_ai_stage = {
+	value = 0
+	if = {
+		limit = {
+			te_prc_controlled = yes
+			bureaucracy < 0
+		}
+		add = var:te_prc_stage
+		subtract = 1
+	}
+	else_if = {
+		limit = {
+			te_prc_great_war = yes
+			te_prc_ai_affords = { N = 1 }
+			te_prc_ai_worth = { N = 1 }
+		}
+		add = 1
+	}
+	else_if = {
+		limit = {
+			te_prc_great_war = yes
+			te_prc_ai_affords = { N = 2 }
+			te_prc_ai_worth = { N = 2 }
+		}
+		add = 2
+	}
+	else_if = {
+		limit = {
+			te_prc_great_war = yes
+			OR = {
+				AND = {
+					te_prc_at_stage = { N = 1 }
+					te_prc_ai_helps = { N = 1 }
+				}
+				AND = {
+					te_prc_at_stage = { N = 2 }
+					te_prc_ai_helps = { N = 2 }
+				}
+			}
+		}
+		add = var:te_prc_stage
+	}
+	else_if = {
+		limit = {
+			te_prc_controlled = yes
+			var:te_prc_pent >= te_prc_ai_pent
+			te_prc_paid_at_1 >= {
+				value = var:te_inflation
+				add = te_prc_ai_falling
+			}
+		}
+		add = 1
+	}
+}
