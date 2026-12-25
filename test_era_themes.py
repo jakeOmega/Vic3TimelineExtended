@@ -112,6 +112,7 @@ class WiringTest(unittest.TestCase):
         picked = {f"te_load_{name}.dds" for name, scene in screens.SCENES.items() if scene[2] is not None}
         self.assertEqual({p.name for p in (REPO / "gfx/loadingscreens").glob("*")}, picked)
 
+    @unittest.skipUnless((REPO / "gfx/skins").is_dir(), "checkout has no gfx/")
     def test_files_named_by_the_script_exist(self):
         for skin in re.findall(r'ui_skin = "(\w+)"', SCRIPT):
             text = (REPO / f"gfx/skins/{skin}.skin").read_text(encoding="utf-8-sig")
