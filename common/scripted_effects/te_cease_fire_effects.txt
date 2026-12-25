@@ -587,6 +587,11 @@ te_cfl_set_up_government = {
 				post_notification = te_cfl_government_notice
 			}
 			trigger_event = { id = te_cfl.93 days = 3 }
+			# Occupation (off): its patron is asked whether to stay and build it up.
+			if = {
+				limit = { te_occ_on = yes }
+				scope:te_cfl_new = { set_variable = { name = te_occ_due value = scope:te_cfl_patron days = 365 } }
+			}
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN cfl_rival_government patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] (create_dynamic_country made nothing, so the land stays ours) date=[TimeKeeper.GetCurrentDate.GetString]"
