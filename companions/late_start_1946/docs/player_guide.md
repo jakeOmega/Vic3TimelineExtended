@@ -1089,9 +1089,9 @@ Germany kept its treaties with the three powers and became sovereign in May 1955
 in NATO was attacked. These things were off in that game:
 
 - The Soviet Union attacked neutral Sweden in April 1952 to make it a protectorate, and the
-  war went on for years.
-- There are about twice as many ports as trade needs, so half of them stand empty.
-- Britain's pact with Egypt was gone within a year.
+  war went on for years. The AI now drops such plans too, but no test game has shown it yet.
+- Many ports stand empty, because every coastal state has one and trade needs fewer. The largest
+  surpluses have been cut since.
 
 These were off in the game before it, and the newest one hasn't been checked for them yet:
 
@@ -1101,5 +1101,5 @@ These were off in the game before it, and the newest one hasn't been checked for
   United States and Italy that is fewer than there should be.
 - The economies of both Chinas stood still after 1948.
 
-No test game has shown the war in Algeria, the demand that Germany give up Austria, or
+The war in Algeria was still going on when that game ended. No test game has shown the demand that Germany give up Austria, or
 anything after January 1956.

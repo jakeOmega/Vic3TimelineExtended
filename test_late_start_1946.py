@@ -559,7 +559,9 @@ class EconomyTest(unittest.TestCase):
         for tag in ("NOR", "GRE", "BUL", "CLM", "CUB", "IRE", "POL", "POR", "SIA", "SKO", "GUK", "PHI", "JAP"):
             self.assertGreater(levels[tag, "port"], 0, tag)
             self.assertGreater(levels[tag, "shipyard"], 0, tag)
-        self.assertGreaterEqual(levels["NOR", "port"], 12)
+        # Half of 720 ports stood idle in the twenty-fifth game, 13 of Norway's 15 among them
+        self.assertGreaterEqual(levels["NOR", "port"], 5)
+        self.assertLess(sum(n for (_, name), n in levels.items() if name == "port"), 620)
 
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
@@ -1083,6 +1085,12 @@ class SystemsTest(unittest.TestCase):
         names = re.findall(r"^(\w+) = \{", main, re.M)
         self.assertIn("te_awaits_scripted_settlement", names)
         self.assertEqual(names, re.findall(r"^(\w+) = \{", ours, re.M))
+
+    def test_plans_to_dominate_are_dropped_too(self):
+        """The Soviet Union attacked Sweden in April 1952 to make it a protectorate."""
+        text = (MOD / "common/scripted_effects/te_late_start_conquest.txt").read_text(encoding="utf-8-sig")
+        for goal in ("conquer", "dominate"):
+            self.assertIn(f"has_secret_goal = {{ who = scope:te_late_start_prey secret_goal = {goal} }}", text)
 
     def test_wars_of_this_mod_are_not_among_the_conquests_dropped(self):
         def read(path):
