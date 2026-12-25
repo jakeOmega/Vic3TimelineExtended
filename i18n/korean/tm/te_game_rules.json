@@ -75,6 +75,10 @@
   "en": "Space Race",
   "ko": "우주 경쟁"
  },
+ "rule_te_air_war_rule": {
+  "en": "Strategic Air War",
+  "ko": "전략 항공전"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "ko": "민간 투자 일괄 처리"
@@ -502,6 +506,22 @@
  "setting_space_race_enabled_desc": {
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "ko": "[concept_space_race] 일지 항목이 활성화됩니다. [Concept('concept_great_power', '열강')]과 [Concept('concept_major_power', '강대국')]은 자금 지원이 정하는 속도로 준궤도 비행부터 성간 탐사선까지의 이정표를 두고 경쟁합니다. 식민지는 건설한 국가에 남습니다."
+ },
+ "setting_te_air_war_disabled": {
+  "en": "Air War Disabled",
+  "ko": "항공전 비활성화"
+ },
+ "setting_te_air_war_disabled_desc": {
+  "en": "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover.",
+  "ko": "항공기는 전투에서만 싸웁니다. 게임 도중에 끄면 모든 작전이 한 달 안에 끝나고 폭격당한 주가 회복됩니다."
+ },
+ "setting_te_air_war_enabled": {
+  "en": "Air War Enabled",
+  "ko": "항공전 활성화"
+ },
+ "setting_te_air_war_enabled_desc": {
+  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
+  "ko": "전쟁 중인 국가는 적의 공업, 철도, 도시에 폭격기를 보낼 수 있으며, 적의 폭격기도 막아야 합니다. 공습은 주에 피해를 주고, 사람을 죽이며, 국가가 싸우려는 의지가 지속되는 기간을 바꿉니다. 새로 추가된 기능이라 아직 많이 플레이해 보지 못했습니다."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

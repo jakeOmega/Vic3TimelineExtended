@@ -10675,6 +10675,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "es": "Construye un $building_strategic_reserve_hub$ en tu capital o toma la decisión #b $te_decision_establish_strategic_reserve$#!."
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "es": "La guerra aérea"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "es": "Los niveles de nuestra $building_air_base$ son demasiado pocos, o les falta personal. Nuestras incursiones vuelan al #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! de su fuerza plena."
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "es": "Estamos bombardeando las #v ciudades#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "es": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! de los nuestros han muerto en incursiones durante esta guerra."
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "es": "Nuestra [concept_te_aw_strength|l] es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. El enemigo nos hizo frente con una defensa de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, y el #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! de nuestros bombarderos logró pasar."
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! y #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!."
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "es": "Las incursiones del mes pasado golpearon #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! y #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!."
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "es": "Nuestros aviones se reservan para la #v Defensa nacional#!. Nuestros bombarderos podrían alcanzar [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]."
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "es": "Estamos bombardeando la #v industria#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "es": "Los bombarderos han dejado de volar."
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "es": "Tenemos demasiado pocos aviones para bombardear a nadie. Las bases militares, el radar y los aviones que tengamos defienden nuestros estados."
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "es": "Nuestros bombarderos no pueden alcanzar a ningún enemigo, así que nuestros aviones se reservan para la #v Defensa nacional#!."
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "es": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] nos está bombardeando. Las incursiones de esta guerra han matado a #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! de los nuestros."
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "es": "Estamos bombardeando los #v ferrocarriles#! de [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] con un nivel de esfuerzo de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! sobre 3."
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "es": "El frente ya no es el único lugar donde se libra esta guerra. Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles y las ciudades que hay detrás. Cada gobierno debe decidir si inicia una [concept_te_aw_campaign|l] o reserva sus aviones para la defensa nacional."
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "es": "Nuestra [concept_te_aw_strength|l] es de #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!."
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "es": "Los daños en nuestras ciudades están reduciendo nuestro [concept_war_support|l]."
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "es": "Nuestro pueblo se ha acostumbrado a las incursiones y está furioso con el enemigo. Los daños en nuestras ciudades ahora aumentan nuestro [concept_war_support|l]."
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "es": "Los bombarderos de [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] pueden alcanzarnos."
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "es": "La línea de alto el fuego"
@@ -10727,6 +10807,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "es": "Las empresas de [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] comparten sus beneficios con nosotros. El mes pasado, su gobierno nos pagó #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. Mientras dure el acuerdo, diez años en total, no podemos notificar a ningún propietario."
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "es": "La exigencia popular de recuperarlo está en #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! sobre 100."
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "es": "Aún debemos a los antiguos propietarios #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! de indemnización. Pagamos #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! al mes, salvo mientras estemos en [concept_default|l]."
@@ -10754,6 +10838,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "es": "Los extranjeros poseen el #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! de nuestra economía. El mayor propietario es [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!."
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "es": "Los extranjeros poseen el #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! de nuestra economía. El mayor propietario es [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Le sigue [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!."
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "es": "Los extranjeros poseen el #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! de nuestra economía. El mayor propietario es [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Le siguen [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, y [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], con el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!."
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",

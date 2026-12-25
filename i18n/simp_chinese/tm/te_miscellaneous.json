@@ -3799,6 +3799,62 @@
   "en": "warheads",
   "zh": "枚弹头"
  },
+ "TE_AW_CITIES_BUTTON": {
+  "en": "Bomb Cities",
+  "zh": "轰炸城市"
+ },
+ "TE_AW_CITIES_BUTTON_DESC": {
+  "en": "Send the bombers against the people who live in the enemy's cities.",
+  "zh": "派轰炸机打击居住在敌方城市里的人民。"
+ },
+ "TE_AW_HOME_BUTTON": {
+  "en": "Home Defense",
+  "zh": "本土防御"
+ },
+ "TE_AW_HOME_BUTTON_DESC": {
+  "en": "Bring the bombers home and keep every aircraft for our own skies.",
+  "zh": "召回轰炸机，把所有飞机留下守卫我们自己的天空。"
+ },
+ "TE_AW_INDUSTRY_BUTTON": {
+  "en": "Bomb Industry",
+  "zh": "轰炸工业"
+ },
+ "TE_AW_INDUSTRY_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's factories.",
+  "zh": "派轰炸机打击敌方的工厂。"
+ },
+ "TE_AW_LESS_BUTTON": {
+  "en": "Lower the Effort",
+  "zh": "降低投入力度"
+ },
+ "TE_AW_LESS_BUTTON_DESC": {
+  "en": "Keep more of our aircraft at home.",
+  "zh": "把更多飞机留在国内。"
+ },
+ "TE_AW_MORE_BUTTON": {
+  "en": "Raise the Effort",
+  "zh": "提高投入力度"
+ },
+ "TE_AW_MORE_BUTTON_DESC": {
+  "en": "Send more of our aircraft on each raid.",
+  "zh": "每次空袭派出更多飞机。"
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON": {
+  "en": "Choose Another Enemy",
+  "zh": "选择另一个敌人"
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON_DESC": {
+  "en": "Send the bombers against another of the enemies they can reach.",
+  "zh": "派轰炸机打击它们能到达的另一个敌人。"
+ },
+ "TE_AW_RAIL_BUTTON": {
+  "en": "Bomb Railways",
+  "zh": "轰炸铁路"
+ },
+ "TE_AW_RAIL_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's bridges, yards and lines.",
+  "zh": "派轰炸机打击敌方的桥梁、货场和线路。"
+ },
  "TE_CFL_ACCEPT_BASE": {
   "en": "We have not given up on this war",
   "zh": "我们对这场战争尚未死心"
@@ -4775,6 +4831,14 @@
   "en": "Give up the takeover we have signed.",
   "zh": "放弃我们已签署的接管。"
  },
+ "TE_OCC_ACCEPT_LAWS_BUTTON": {
+  "en": "Accept the New Laws",
+  "zh": "接受新法律"
+ },
+ "TE_OCC_ACCEPT_LAWS_BUTTON_DESC": {
+  "en": "Build on the laws that the country has now.",
+  "zh": "在该国现行法律的基础上继续建设。"
+ },
  "TE_OCC_ASK_BUTTON": {
   "en": "Ask for a Day",
   "zh": "索要撤离日期"
@@ -4912,8 +4976,8 @@
   "zh": "其政府属于对立阵营"
  },
  "TE_REC_ACCEPT_HOSTILE": {
-  "en": "We are hostile to them",
-  "zh": "我们对他们抱有敌意"
+  "en": "We are on bad terms with them",
+  "zh": "我们与他们关系不佳"
  },
  "TE_REC_ACCEPT_OTHER_HALF": {
   "en": "We stand by the other half of their people",
@@ -4928,8 +4992,8 @@
   "zh": "我们关系良好"
  },
  "TE_REC_ACCEPT_VOTE": {
-  "en": "Their coup ended the vote",
-  "zh": "他们的政变终止了选举"
+  "en": "They took power by force, and nobody votes there",
+  "zh": "他们以武力夺取政权，那里无人投票"
  },
  "TE_SPR_LEAVE_BUTTON": {
   "en": "Give Up Non-Alignment",
@@ -5810,6 +5874,14 @@
  "VOLUNTARY_UNION_PROPOSE_TILT_WARLIKE": {
   "en": "Our government heavily prefers conquest to merger",
   "zh": "我国政府极力主张征服而非合并"
+ },
+ "WAR_SUPPORT_TE_AW_CITIES_BOMBED": {
+  "en": "Our cities are bombed",
+  "zh": "我方城市遭到轰炸"
+ },
+ "WAR_SUPPORT_TE_AW_HARDENED": {
+  "en": "Hardened by the bombing",
+  "zh": "在轰炸中愈发坚韧"
  },
  "WAR_SUPPORT_TE_CIVIL_DEFENCE": {
   "en": "Shelters and civil defense",
@@ -11662,6 +11734,14 @@
  "concept_te_army_coup": {
   "en": "Army Coup",
   "zh": "军队政变"
+ },
+ "concept_te_aw_campaign": {
+  "en": "Bombing Campaign",
+  "zh": "轰炸行动"
+ },
+ "concept_te_aw_strength": {
+  "en": "Air Strength",
+  "zh": "空中力量"
  },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
@@ -33499,6 +33579,78 @@
   "en": "Robot Tax",
   "zh": "机器人税"
  },
+ "te_aw_ai_base_cap_tt": {
+  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
+  "zh": "AI国家仅在其飞机需要更多空军基地时才建造，且仅在未陷入债务违约时建造。"
+ },
+ "te_aw_away_modifier": {
+  "en": "Bombers Away",
+  "zh": "轰炸机出征"
+ },
+ "te_aw_cities_allowed_tt": {
+  "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
+  "zh": "$law_limited_war$、$law_humanitarian_regulations$和$law_war_crimes_forbidden$均未生效"
+ },
+ "te_aw_cities_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n空袭城市会造成平民死亡，并降低地区的[concept_sol]和赋税。起初会削弱敌方的[concept_war_support]，八个月后反而会使其增强。\\n我们每月获得#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy]。$united_nations$可以就这些空袭追究我们。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+ },
+ "te_aw_city_damage_modifier": {
+  "en": "Bombed Cities",
+  "zh": "城市遭轰炸"
+ },
+ "te_aw_control_bar_name": {
+  "en": "Control of the Air",
+  "zh": "制空权"
+ },
+ "te_aw_home_button_tt": {
+  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
+  "zh": "空袭停止。我们的全部飞机守卫我方地区，且每架的作用提高#G 25%#!。\\n我们的飞机在战斗中恢复全部实力。"
+ },
+ "te_aw_industry_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n受损的工业会降低地区制造业的[concept_throughput]，至多#G 50%#!。部分炸弹会落在其周围的城区。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+ },
+ "te_aw_industry_damage_modifier": {
+  "en": "Bombed Industry",
+  "zh": "工业遭轰炸"
+ },
+ "te_aw_less_button_tt": {
+  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
+  "zh": "我们每月少空袭一个地区，派出的[concept_te_aw_strength]减少#v 33%#!。更多飞机留下守卫我方地区，战斗中的飞机恢复#G 20%#!的[concept_offense]和[concept_defense]。"
+ },
+ "te_aw_losses_modifier": {
+  "en": "Aircraft Lost on Raids",
+  "zh": "空袭中损失的飞机"
+ },
+ "te_aw_map_none_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNot damaged by bombing",
+  "zh": "#b [THIS.GetState.GetName]#!\\n未受轰炸破坏"
+ },
+ "te_aw_map_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIndustry damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n工业破坏：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\n铁路破坏：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\n城市破坏：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!"
+ },
+ "te_aw_more_button_tt": {
+  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
+  "zh": "我们每月多空袭一个地区，再派出#v 33%#!的[concept_te_aw_strength]。留下守卫我方地区的飞机减少，战斗中的飞机再损失#R 20%#!的[concept_offense]和[concept_defense]。"
+ },
+ "te_aw_next_enemy_button_tt": {
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
+  "zh": "我们按[concept_gdp]顺序瞄准航程内的下一个敌人。轮过最小的之后，又回到最大的。"
+ },
+ "te_aw_rail_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "zh": "我方轰炸机每月空袭与投入力度相等数量的地区，至多三个。\\n受损的铁路会降低地区的[concept_infrastructure]，至多#G 60%#!。部分炸弹会落在铁路沿线的城镇。\\n按目前的投入力度，每月花费#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!。我们的军营还会购买更多$aeroplanes$以弥补损失，部分士兵和军官会丧生。"
+ },
+ "te_aw_rail_damage_modifier": {
+  "en": "Bombed Railways",
+  "zh": "铁路遭轰炸"
+ },
+ "te_aw_retaliate_tt": {
+  "en": "Our bombers begin raiding the enemy's cities each month",
+  "zh": "我方轰炸机开始每月空袭敌方城市"
+ },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
   "zh": "提供方设有国家银行，且不是计划经济"
@@ -43015,21 +43167,53 @@
   "en": "Our Part of the World",
   "zh": "我们所在的地区"
  },
+ "te_io_pick_for_1_tt": {
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
+  "zh": "#header 我们所在的地区#!\\n首都与我国首都位于同一大洲的国家。南北美洲算作一个大洲。"
+ },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
   "zh": "我们的传承"
+ },
+ "te_io_pick_for_2_tt": {
+  "en": "#header Our Heritage#!\\nCountries with a primary culture that shares a heritage with one of ours.",
+  "zh": "#header 我们的传承#!\\n主流文化与我国某一主流文化拥有共同传承的国家。"
  },
  "te_io_pick_for_3": {
   "en": "Our Former Empire",
   "zh": "我们昔日的帝国"
  },
+ "te_io_pick_for_3_tt": {
+  "en": "#header Our Former Empire#!\\nOur subjects, and the countries that used to be.",
+  "zh": "#header 我们昔日的帝国#!\\n我们的附属国，以及曾经是我们附属国的国家。"
+ },
  "te_io_pick_for_4": {
   "en": "The Unaligned",
   "zh": "不结盟国家"
  },
+ "te_io_pick_for_4_tt": {
+  "en": "#header The Unaligned#!\\nCountries outside any [concept_power_bloc].",
+  "zh": "#header 不结盟国家#!\\n不属于任何[concept_power_bloc]的国家。"
+ },
  "te_io_pick_for_5": {
   "en": "Anyone",
   "zh": "任何国家"
+ },
+ "te_io_pick_for_5_tt": {
+  "en": "#header Anyone#!\\nEvery country, whatever its place, heritage or bloc.",
+  "zh": "#header 任何国家#!\\n所有国家，不论其位置、传承或集团。"
+ },
+ "te_io_pick_kind_1_tt": {
+  "en": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\nA seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third, and twice that from a great power.",
+  "zh": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\n一个席位需要#negative_value 100#! [concept_influence]，成员超过三个后每多一个另加5点，列强则需双倍。"
+ },
+ "te_io_pick_kind_2_tt": {
+  "en": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\nA seat takes #negative_value 75#! [concept_influence], and twice that from a great power.",
+  "zh": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\n一个席位需要#negative_value 75#! [concept_influence]，列强则需双倍。"
+ },
+ "te_io_pick_kind_3_tt": {
+  "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
+  "zh": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\n一个席位需要#negative_value 50#! [concept_influence]，列强则需双倍。"
  },
  "te_io_refuse_bound_tt": {
   "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
@@ -43038,6 +43222,10 @@
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "zh": "我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 5#!。"
+ },
+ "te_io_row_member_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n它有多想留下：[ScriptContainer.GetVariableValue('te_io_rs')|0]。低于0时它可能退出。\\n• 与成员的关系：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 组织是否面向它：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 它的需求：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 使它却步的因素：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
@@ -43050,6 +43238,10 @@
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "zh": "加入意愿：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_view_member": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "zh": "留下意愿：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
  "te_io_sec_members": {
   "en": "Members",
@@ -43207,6 +43399,10 @@
   "en": "Population",
   "zh": "人口"
  },
+ "te_jmap_cat_skills": {
+  "en": "Skills",
+  "zh": "技能"
+ },
  "te_jmap_ce_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the colonies, each colored by its empire's colonial stability. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开殖民地地图，每块殖民地按其帝国的殖民地稳定度着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
@@ -43350,6 +43546,10 @@
  "te_jmap_crim_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on Illicit Activity, every state your criminal network works colored by its rackets, striped where a task force has located it. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开非法活动地图，你的犯罪网络活动的每个地区按其非法产业着色，被专案组定位的地区显示条纹。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
+ },
+ "te_jmap_ct_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Political Violence: every country by its [concept_te_ct_threat], with stripes where an attack struck in the last year. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开政治暴力地图：每个国家按其[concept_te_ct_threat]着色，过去一年内发生过袭击之处显示条纹。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
  },
  "te_jmap_curve_doubling": {
   "en": "$te_jmap_scale_text_own$ Each doubling of the figure takes the same share of the color, from the range's low to its high.",
@@ -43807,6 +44007,10 @@
   "en": "Political Models",
   "zh": "政治模式"
  },
+ "te_jmap_pick_political_violence": {
+  "en": "Political Violence",
+  "zh": "政治暴力"
+ },
  "te_jmap_pick_pollution": {
   "en": "Pollution",
   "zh": "污染"
@@ -43851,6 +44055,14 @@
   "en": "$te_jmap_color_text_own$ Red where radicals outnumber loyalists, cream where they balance, blue where loyalists do.",
   "zh": "$te_jmap_color_text_own$激进派多于效忠派之处为红色，两者持平之处为米色，效忠派占多数之处为蓝色。"
  },
+ "te_jmap_pick_refugees": {
+  "en": "Refugees",
+  "zh": "难民"
+ },
+ "te_jmap_pick_refugees_colors": {
+  "en": "$te_jmap_color_text_own$ Rust where people fled, cream where as many came as went, blue where refugees arrived.",
+  "zh": "$te_jmap_color_text_own$人口外逃之处为铁锈色，迁入与离开相当之处为米色，难民抵达之处为蓝色。"
+ },
  "te_jmap_pick_regional_blocs": {
   "en": "Regional Blocs",
   "zh": "地区集团"
@@ -43859,6 +44071,10 @@
   "en": "Regional Diversity",
   "zh": "地区多样性"
  },
+ "te_jmap_pick_resistance": {
+  "en": "Resistance",
+  "zh": "抵抗"
+ },
  "te_jmap_pick_sex_balance": {
   "en": "Sex Balance",
   "zh": "性别比例"
@@ -43866,6 +44082,54 @@
  "te_jmap_pick_sex_balance_colors": {
   "en": "$te_jmap_color_text_own$ Rose with fewer men, cream at even, blue with more.",
   "zh": "$te_jmap_color_text_own$男性较少为玫瑰色，持平为米色，男性较多为蓝色。"
+ },
+ "te_jmap_pick_skill_command": {
+  "en": "Command",
+  "zh": "指挥"
+ },
+ "te_jmap_pick_skill_command_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
+ },
+ "te_jmap_pick_skill_commerce": {
+  "en": "Commerce",
+  "zh": "商业"
+ },
+ "te_jmap_pick_skill_commerce_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
+ },
+ "te_jmap_pick_skill_crafts": {
+  "en": "Crafts",
+  "zh": "手工艺"
+ },
+ "te_jmap_pick_skill_crafts_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
+ },
+ "te_jmap_pick_skill_letters": {
+  "en": "Letters",
+  "zh": "人文"
+ },
+ "te_jmap_pick_skill_letters_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
+ },
+ "te_jmap_pick_skill_mechanics": {
+  "en": "Mechanics",
+  "zh": "机械"
+ },
+ "te_jmap_pick_skill_mechanics_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
+ },
+ "te_jmap_pick_skill_science": {
+  "en": "Science",
+  "zh": "科学"
+ },
+ "te_jmap_pick_skill_science_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "zh": "$te_jmap_color_text_own$低端为浅稻草色，高端为深青色。"
  },
  "te_jmap_pick_sol_vs_expected": {
   "en": "SoL vs Expected",
@@ -43963,6 +44227,10 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on your regional blocs, every state in its bloc's color and each bloc's anchor striped. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开你的地区集团地图，每个地区按其集团的颜色着色，每个集团的核心地区显示条纹。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
  },
+ "te_jmap_refugees_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Refugees: the states people fled abroad from and the states that took them in. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开难民地图：人们逃往国外的地区，以及接纳他们的地区。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
+ },
  "te_jmap_room_pick_heading": {
   "en": "#b Show on the map#!",
   "zh": "#b 在地图上显示#!"
@@ -44046,6 +44314,10 @@
  "te_jmap_seabed_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开海洋盆地地图，每个沿海地区按其所在盆地的颜色着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
+ },
+ "te_jmap_skill_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on this skill, every state colored by its level. The other skills are a click away. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开此技能的地图，每个地区按其水平着色。其他技能只需点击一下即可查看。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
  },
  "te_jmap_tile_crowding_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
@@ -44270,6 +44542,30 @@
  "te_jmap_tt_crowding_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nNot crowded: #v [THIS.GetState.GetPopulationSize|K]#! people, under its threshold of #v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!",
   "zh": "#b [THIS.GetState.GetName]#!\\n不拥挤：人口#v [THIS.GetState.GetPopulationSize|K]#!，低于其阈值#v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!"
+ },
+ "te_jmap_tt_ct": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[concept_te_ct_threat] in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#! of 100\\n[concept_te_ct_fear]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#! of 100",
+  "zh": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]的[concept_te_ct_threat]：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#!（满分100）\\n[concept_te_ct_fear]：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#!（满分100）"
+ },
+ "te_jmap_tt_ct_major": {
+  "en": "A [concept_te_ct_cell] carried out a major attack here in the last year",
+  "zh": "过去一年内，一个[concept_te_ct_cell]在此发动了一次重大袭击"
+ },
+ "te_jmap_tt_ct_minor": {
+  "en": "A [concept_te_ct_cell] carried out a minor attack here in the last year",
+  "zh": "过去一年内，一个[concept_te_ct_cell]在此发动了一次小型袭击"
+ },
+ "te_jmap_tt_ct_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo extremist organization in this country has gone into hiding or taken up arms.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n该国没有任何极端组织转入地下或拿起武器。"
+ },
+ "te_jmap_tt_ct_org": {
+  "en": "An organization attacked this state in the last year",
+  "zh": "过去一年内，一个组织袭击了该地区"
+ },
+ "te_jmap_tt_ct_serious": {
+  "en": "A [concept_te_ct_cell] carried out a serious attack here in the last year",
+  "zh": "过去一年内，一个[concept_te_ct_cell]在此发动了一次严重袭击"
  },
  "te_jmap_tt_current_comfort": {
   "en": "#b [THIS.GetState.GetName]#!\\n$concept_local_climate$ with its owner's technologies: [THIS.GetState.MakeScope.ScriptValue('te_climate_effect_now')|+=0]% migration attraction\\nBefore any technology: [THIS.GetState.MakeScope.ScriptValue('te_jmap_comfort_base_effect')|+=0]%",
@@ -44554,6 +44850,22 @@
  "te_jmap_tt_infra": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_infrastructure] less its usage: #v [THIS.GetState.GetInfrastructureBalance|+0]#!",
   "zh": "#b [THIS.GetState.GetName]#!\\n[concept_infrastructure]减去其用量：#v [THIS.GetState.GetInfrastructureBalance|+0]#!"
+ },
+ "te_jmap_tt_ins": {
+  "en": "#b [THIS.GetState.GetName]#!\\nResistance in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#! of 100",
+  "zh": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]的抵抗：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#!（满分100）"
+ },
+ "te_jmap_tt_ins_armed": {
+  "en": "Countries sending it arms: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!",
+  "zh": "向其输送武器的国家数：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!"
+ },
+ "te_jmap_tt_ins_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName] isn't resisting an occupier.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]没有抵抗任何占领国。"
+ },
+ "te_jmap_tt_ins_occupier": {
+  "en": "Main occupier: [THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]",
+  "zh": "主要占领国：[THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]"
  },
  "te_jmap_tt_invest": {
   "en": "#b [THIS.GetState.GetName]#!\\nPaid into the [concept_investment_pool] each week, estimated: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_value')|K]#!\\nFrom financial districts and company headquarters: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_cap')|K]#!\\nFrom manor houses: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_ari')|K]#!",
@@ -44847,6 +45159,14 @@
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "zh": "#b [THIS.GetState.GetName]#!\\n你自己的地区。"
  },
+ "te_jmap_tt_refugees": {
+  "en": "#b [THIS.GetState.GetName]#!\\nFled abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#! people\\nCame from abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#! people\\nThat is #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#! per 1,000 people at the last yearly census",
+  "zh": "#b [THIS.GetState.GetName]#!\\n逃往国外：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#!人\\n从国外来到：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#!人\\n即按上次年度人口普查时每1,000人计#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#!"
+ },
+ "te_jmap_tt_refugees_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo refugees crossed a border from here or to here in the last yearly census.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n在上次年度人口普查中，没有难民从这里越境外出或越境来到这里。"
+ },
  "te_jmap_tt_seabed_arctic": {
   "en": "#b [THIS.GetState.GetName]#!\\nOcean basin: #v $te_seabed_basin_arctic$#!",
   "zh": "#b [THIS.GetState.GetName]#!\\n海洋盆地：#v $te_seabed_basin_arctic$#!"
@@ -44878,6 +45198,30 @@
  "te_jmap_tt_sex_balance": {
   "en": "#b [THIS.GetState.GetName]#!\\nSex balance: #v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#! men per 100 women aged 20 to 59\\nAll ages: #v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#! men per 100 women",
   "zh": "#b [THIS.GetState.GetName]#!\\n性别比例：20至59岁每100名女性对应#v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#!名男性\\n所有年龄：每100名女性对应#v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#!名男性"
+ },
+ "te_jmap_tt_skill_command": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommand: #v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n指挥：#v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_commerce": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommerce: #v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n商业：#v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_crafts": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCrafts: #v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n手工艺：#v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_letters": {
+  "en": "#b [THIS.GetState.GetName]#!\\nLetters: #v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n人文：#v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_mechanics": {
+  "en": "#b [THIS.GetState.GetName]#!\\nMechanics: #v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n机械：#v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_science": {
+  "en": "#b [THIS.GetState.GetName]#!\\nScience: #v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!",
+  "zh": "#b [THIS.GetState.GetName]#!\\n科学：#v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!"
  },
  "te_jmap_tt_sol": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_sol]: #v [THIS.GetState.MakeScope.Var('te_dg_sol').GetValue|1]#!, its people's mean at the last yearly count (#v [THIS.GetState.GetAverageStandardOfLivingAll|1]#! now)",
@@ -45558,6 +45902,10 @@
  "te_ln_ai_rate": {
   "en": "Interest Rate Against Our Own",
   "zh": "与本国利率相比的利率"
+ },
+ "te_ln_ai_subject": {
+  "en": "Subject of Another Country",
+  "zh": "他国的附属国"
  },
  "te_ln_ai_sum": {
   "en": "Size of the Sum",
@@ -48538,6 +48886,10 @@
  "te_nz_withdraw_button_tt": {
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "zh": "我们撤回法令，什么都不收归。两年后可以再次发出通知。若我们已为此终止过某项条约，仍会增加#R 5#![concept_infamy]。"
+ },
+ "te_occ_accept_laws_button_tt": {
+  "en": "The country's present laws on who governs and who votes become the settlement. Its government is #R 15#! points less rooted, and gains ground again each month.",
+  "zh": "该国现行的关于由谁执政、谁可投票的法律成为战后安排。其政府的扎根程度降低#R 15#!点，此后每月重新增长。"
  },
  "te_occ_ask_button_tt": {
   "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",

@@ -23603,6 +23603,62 @@
   "en": "Inside Our Networks",
   "es": "En el interior de nuestras redes"
  },
+ "te_aw.1.a": {
+  "en": "Dig shelters in every city.",
+  "es": "Que se excaven refugios en todas las ciudades."
+ },
+ "te_aw.1.a_tt": {
+  "en": "For two years, raids kill #G 50%#! fewer of our people",
+  "es": "Durante dos años, las incursiones matan un #G 50%#! menos de nuestra población"
+ },
+ "te_aw.1.b": {
+  "en": "Call our own bombers home.",
+  "es": "Que vuelvan nuestros propios bombarderos."
+ },
+ "te_aw.1.b_tt": {
+  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
+  "es": "Nuestras incursiones cesan, y todos nuestros aviones pasan a $TE_AW_HOME_BUTTON$"
+ },
+ "te_aw.1.c": {
+  "en": "Ask the people to carry on.",
+  "es": "Pidamos al pueblo que siga adelante."
+ },
+ "te_aw.1.d": {
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "es": "Los bombarderos de [SCOPE.sCountry('te_aw_a').GetName] han pasado por encima de nuestros ejércitos y han golpeado muy por detrás de ellos. Algunos de nuestros aviones y cañones respondieron, demasiado tarde para detener la incursión. Vendrán más, y la gente pregunta al gobierno adónde debe ir cuando suenen las sirenas."
+ },
+ "te_aw.1.f": {
+  "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
+  "es": "El informe del jefe de defensa antiaérea ocupaba cuatro páginas. Enumeraba las calles cerradas, los pozos seguros y la escuela donde las familias podían dormir hasta que se encontrara algo mejor. Al final, en el apartado de Observaciones, el jefe había escrito que las sirenas empezaron después de que cayeran las primeras bombas. Nadie había dicho al hombre que las accionaba que la línea telefónica pasaba junto a la estación de mercancías. Se ha solicitado una bicicleta, con un muchacho que la monte, y una segunda línea que dé el rodeo largo."
+ },
+ "te_aw.1.t": {
+  "en": "The First Air Raid",
+  "es": "La primera incursión aérea"
+ },
+ "te_aw.2.a": {
+  "en": "Aim at their factories instead.",
+  "es": "Apuntemos mejor a sus fábricas."
+ },
+ "te_aw.2.a_tt": {
+  "en": "Our bombers turn from the enemy's cities to its industry",
+  "es": "Nuestros bombarderos dejan las ciudades del enemigo y pasan a atacar su industria"
+ },
+ "te_aw.2.b": {
+  "en": "Keep going until they give in.",
+  "es": "Sigamos hasta que se rindan."
+ },
+ "te_aw.2.d": {
+  "en": "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war.",
+  "es": "Desde hace seis meses nuestros bombarderos golpean las ciudades de [SCOPE.sCountry('te_aw_e').GetName]. Las fotografías de las calles quemadas han llegado a nuestros propios periódicos, y catedráticos y clérigos han firmado una carta en la que preguntan para qué sirven estas incursiones. El estado mayor del aire responde que unos meses más pondrán fin a la guerra."
+ },
+ "te_aw.2.f": {
+  "en": "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find.",
+  "es": "Las fotografías se habían tomado desde una gran altura, y al principio mostraban muy poco. Un oficial tuvo que explicárselas a la comisión. Esos cuadrados pálidos eran casas sin tejado. Esa línea oscura era el río. Un miembro preguntó dónde estaban las fábricas de armas, y el oficial puso el dedo en un punto cerca del borde, bien lejos de los cuadrados pálidos. El miembro preguntó si las habían alcanzado. El oficial dijo que las habían alcanzado dos veces en primavera, y que la ciudad había sido más fácil de encontrar."
+ },
+ "te_aw.2.t": {
+  "en": "What the Photographs Show",
+  "es": "Lo que muestran las fotografías"
+ },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
   "es": "Pagaremos a sus acreedores."
@@ -29320,24 +29376,24 @@
   "es": "Para qué sirve el banco"
  },
  "te_nationalization.1.a": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
-  "es": "Notificar a [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "es": "Notificar al gobierno [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting]."
  },
  "te_nationalization.1.a_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "es": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] posee el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! de nuestra economía. Se comunica a su gobierno que pretendemos quedarnos con todo ello, y responde en una o dos semanas. Nuestras [concept_relations|l] con ese país bajan #R 10#!, y los prestamistas desconfiarán de nosotros durante un año."
  },
  "te_nationalization.1.b": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
-  "es": "Notificar a [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "es": "Notificar al gobierno [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting]."
  },
  "te_nationalization.1.b_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "es": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] posee el #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! de nuestra economía. Se comunica a su gobierno que pretendemos quedarnos con todo ello, y responde en una o dos semanas. Nuestras [concept_relations|l] con ese país bajan #R 10#!, y los prestamistas desconfiarán de nosotros durante un año."
  },
  "te_nationalization.1.c": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
-  "es": "Notificar a [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "es": "Notificar al gobierno [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting]."
  },
  "te_nationalization.1.c_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",

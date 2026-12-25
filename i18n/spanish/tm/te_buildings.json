@@ -19,6 +19,14 @@
   "en": "Afghan Nassaji Kabul Mills",
   "es": "Fábricas textiles Afghan Nassaji Kabul"
  },
+ "building_air_base": {
+  "en": "Air Base",
+  "es": "Base aérea"
+ },
+ "building_air_base_desc": {
+  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
+  "es": "Pistas, hangares y alojamientos para las tripulaciones que vuelan en nuestras incursiones y para quienes mantienen sus aviones en el aire. Cada nivel con personal atiende a #v 5#! batallones de aviones en una [concept_te_aw_campaign|l]. Los aviones sin base hacen sus incursiones con la mitad de su fuerza."
+ },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "es": "Planta Jean-Luc Lagardère"

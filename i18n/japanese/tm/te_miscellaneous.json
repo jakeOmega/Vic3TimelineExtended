@@ -3799,6 +3799,62 @@
   "en": "warheads",
   "ja": "弾頭"
  },
+ "TE_AW_CITIES_BUTTON": {
+  "en": "Bomb Cities",
+  "ja": "都市を爆撃"
+ },
+ "TE_AW_CITIES_BUTTON_DESC": {
+  "en": "Send the bombers against the people who live in the enemy's cities.",
+  "ja": "敵の都市に住む人々に爆撃機を差し向けます。"
+ },
+ "TE_AW_HOME_BUTTON": {
+  "en": "Home Defense",
+  "ja": "本土防空"
+ },
+ "TE_AW_HOME_BUTTON_DESC": {
+  "en": "Bring the bombers home and keep every aircraft for our own skies.",
+  "ja": "爆撃機を呼び戻し、すべての航空機を自国の空の守りに充てます。"
+ },
+ "TE_AW_INDUSTRY_BUTTON": {
+  "en": "Bomb Industry",
+  "ja": "工業を爆撃"
+ },
+ "TE_AW_INDUSTRY_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's factories.",
+  "ja": "敵の工場に爆撃機を差し向けます。"
+ },
+ "TE_AW_LESS_BUTTON": {
+  "en": "Lower the Effort",
+  "ja": "注力度を下げる"
+ },
+ "TE_AW_LESS_BUTTON_DESC": {
+  "en": "Keep more of our aircraft at home.",
+  "ja": "より多くの航空機を本土に残します。"
+ },
+ "TE_AW_MORE_BUTTON": {
+  "en": "Raise the Effort",
+  "ja": "注力度を上げる"
+ },
+ "TE_AW_MORE_BUTTON_DESC": {
+  "en": "Send more of our aircraft on each raid.",
+  "ja": "各空襲により多くの航空機を送ります。"
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON": {
+  "en": "Choose Another Enemy",
+  "ja": "別の敵を選ぶ"
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON_DESC": {
+  "en": "Send the bombers against another of the enemies they can reach.",
+  "ja": "到達できる別の敵に爆撃機を差し向けます。"
+ },
+ "TE_AW_RAIL_BUTTON": {
+  "en": "Bomb Railways",
+  "ja": "鉄道を爆撃"
+ },
+ "TE_AW_RAIL_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's bridges, yards and lines.",
+  "ja": "敵の橋、操車場、線路に爆撃機を差し向けます。"
+ },
  "TE_CFL_ACCEPT_BASE": {
   "en": "We have not given up on this war",
   "ja": "この戦争を諦めていない"
@@ -4775,6 +4831,14 @@
   "en": "Give up the takeover we have signed.",
   "ja": "署名した接収を断念します。"
  },
+ "TE_OCC_ACCEPT_LAWS_BUTTON": {
+  "en": "Accept the New Laws",
+  "ja": "新しい法律を受け入れる"
+ },
+ "TE_OCC_ACCEPT_LAWS_BUTTON_DESC": {
+  "en": "Build on the laws that the country has now.",
+  "ja": "その国の現在の法律を基礎にします。"
+ },
  "TE_OCC_ASK_BUTTON": {
   "en": "Ask for a Day",
   "ja": "撤退日を求める"
@@ -4912,8 +4976,8 @@
   "ja": "相手の政府は対立陣営に属する"
  },
  "TE_REC_ACCEPT_HOSTILE": {
-  "en": "We are hostile to them",
-  "ja": "相手に敵対的である"
+  "en": "We are on bad terms with them",
+  "ja": "相手との関係が悪い"
  },
  "TE_REC_ACCEPT_OTHER_HALF": {
   "en": "We stand by the other half of their people",
@@ -4928,8 +4992,8 @@
   "ja": "関係が良好である"
  },
  "TE_REC_ACCEPT_VOTE": {
-  "en": "Their coup ended the vote",
-  "ja": "相手のクーデターが選挙を終わらせた"
+  "en": "They took power by force, and nobody votes there",
+  "ja": "相手は武力で権力を握り、その国では誰も投票できない"
  },
  "TE_SPR_LEAVE_BUTTON": {
   "en": "Give Up Non-Alignment",
@@ -5810,6 +5874,14 @@
  "VOLUNTARY_UNION_PROPOSE_TILT_WARLIKE": {
   "en": "Our government heavily prefers conquest to merger",
   "ja": "我が国の政府は合併より征服を強く望んでいる"
+ },
+ "WAR_SUPPORT_TE_AW_CITIES_BOMBED": {
+  "en": "Our cities are bombed",
+  "ja": "都市が爆撃されている"
+ },
+ "WAR_SUPPORT_TE_AW_HARDENED": {
+  "en": "Hardened by the bombing",
+  "ja": "爆撃で鍛えられた"
  },
  "WAR_SUPPORT_TE_CIVIL_DEFENCE": {
   "en": "Shelters and civil defense",
@@ -11662,6 +11734,14 @@
  "concept_te_army_coup": {
   "en": "Army Coup",
   "ja": "軍のクーデター"
+ },
+ "concept_te_aw_campaign": {
+  "en": "Bombing Campaign",
+  "ja": "爆撃作戦"
+ },
+ "concept_te_aw_strength": {
+  "en": "Air Strength",
+  "ja": "航空戦力"
  },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
@@ -33499,6 +33579,78 @@
   "en": "Robot Tax",
   "ja": "ロボット税"
  },
+ "te_aw_ai_base_cap_tt": {
+  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
+  "ja": "AI国家は、航空機にさらに空軍基地が必要な間に限り、かつ債務不履行でない場合にのみ、空軍基地を建設します。"
+ },
+ "te_aw_away_modifier": {
+  "en": "Bombers Away",
+  "ja": "爆撃機が出撃中"
+ },
+ "te_aw_cities_allowed_tt": {
+  "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
+  "ja": "$law_limited_war$、$law_humanitarian_regulations$、$law_war_crimes_forbidden$のいずれも効力を持たない"
+ },
+ "te_aw_cities_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n都市への空襲は民間人を殺し、州の[concept_sol]と税収を下げます。当初は敵の[concept_war_support]を削りますが、8か月を過ぎると逆に高めます。\\n我が国は毎月#R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#!の[concept_infamy]を得ます。$united_nations$が空襲を非難することがあります。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+ },
+ "te_aw_city_damage_modifier": {
+  "en": "Bombed Cities",
+  "ja": "爆撃された都市"
+ },
+ "te_aw_control_bar_name": {
+  "en": "Control of the Air",
+  "ja": "制空権"
+ },
+ "te_aw_home_button_tt": {
+  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
+  "ja": "空襲は中止されます。すべての航空機が我が国の州を守り、それぞれの戦力は#G 25%#!増しで数えられます。\\n航空機は会戦で再び全戦力で戦います。"
+ },
+ "te_aw_industry_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n工業への被害は州の製造業の[concept_throughput]を最大#G 50%#!下げます。一部の爆弾は周囲の市街に落ちます。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+ },
+ "te_aw_industry_damage_modifier": {
+  "en": "Bombed Industry",
+  "ja": "爆撃された工業"
+ },
+ "te_aw_less_button_tt": {
+  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
+  "ja": "毎月空襲する州が1つ減り、送り出す[concept_te_aw_strength]が#v 33%#!分少なくなります。より多くの航空機が自国の州の防衛に残り、会戦中の航空機は[concept_offense]と[concept_defense]の#G 20%#!を取り戻します。"
+ },
+ "te_aw_losses_modifier": {
+  "en": "Aircraft Lost on Raids",
+  "ja": "空襲で失われた航空機"
+ },
+ "te_aw_map_none_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNot damaged by bombing",
+  "ja": "#b [THIS.GetState.GetName]#!\\n爆撃による被害なし"
+ },
+ "te_aw_map_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIndustry damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n工業の被害：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\n鉄道の被害：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\n都市の被害：#R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!"
+ },
+ "te_aw_more_button_tt": {
+  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
+  "ja": "毎月空襲する州が1つ増え、[concept_te_aw_strength]をさらに#v 33%#!分送り出します。自国の州の防衛に残る航空機は減り、会戦中の航空機は[concept_offense]と[concept_defense]をさらに#R 20%#!失います。"
+ },
+ "te_aw_next_enemy_button_tt": {
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
+  "ja": "到達できる次の敵を[concept_gdp]の順に狙います。最も小さい敵の次は、再び最も大きい敵になります。"
+ },
+ "te_aw_rail_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "ja": "毎月、爆撃機が注力度と同じ数（最大3）の州を空襲します。\\n鉄道への被害は州の[concept_infrastructure]を最大#G 60%#!下げます。一部の爆弾は沿線の町に落ちます。\\n現在の注力度では、毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#!の費用がかかります。兵舎は損失を補うためにより多くの$aeroplanes$も購入し、兵士と士官の一部が死亡します。"
+ },
+ "te_aw_rail_damage_modifier": {
+  "en": "Bombed Railways",
+  "ja": "爆撃された鉄道"
+ },
+ "te_aw_retaliate_tt": {
+  "en": "Our bombers begin raiding the enemy's cities each month",
+  "ja": "我が軍の爆撃機が毎月、敵の都市への空襲を開始する"
+ },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
   "ja": "提供国は国立銀行を持ち、指令経済ではない"
@@ -43015,21 +43167,53 @@
   "en": "Our Part of the World",
   "ja": "我が地域"
  },
+ "te_io_pick_for_1_tt": {
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
+  "ja": "#header 我が地域#!\\n首都が我が国と同じ大陸にある国々。南北アメリカは1つの大陸とみなします。"
+ },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
   "ja": "我が系統"
+ },
+ "te_io_pick_for_2_tt": {
+  "en": "#header Our Heritage#!\\nCountries with a primary culture that shares a heritage with one of ours.",
+  "ja": "#header 我が系統#!\\n主要文化が、我が国の主要文化のいずれかと系統を共有する国々。"
  },
  "te_io_pick_for_3": {
   "en": "Our Former Empire",
   "ja": "旧帝国"
  },
+ "te_io_pick_for_3_tt": {
+  "en": "#header Our Former Empire#!\\nOur subjects, and the countries that used to be.",
+  "ja": "#header 旧帝国#!\\n我が国の従属国と、かつて従属国だった国々。"
+ },
  "te_io_pick_for_4": {
   "en": "The Unaligned",
   "ja": "非同盟国"
  },
+ "te_io_pick_for_4_tt": {
+  "en": "#header The Unaligned#!\\nCountries outside any [concept_power_bloc].",
+  "ja": "#header 非同盟国#!\\nどの[concept_power_bloc]にも属さない国々。"
+ },
  "te_io_pick_for_5": {
   "en": "Anyone",
   "ja": "すべての国"
+ },
+ "te_io_pick_for_5_tt": {
+  "en": "#header Anyone#!\\nEvery country, whatever its place, heritage or bloc.",
+  "ja": "#header すべての国#!\\n地域、系統、ブロックを問わず、すべての国。"
+ },
+ "te_io_pick_kind_1_tt": {
+  "en": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\nA seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third, and twice that from a great power.",
+  "ja": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\n議席には#negative_value 100#!の[concept_influence]が必要で、3か国目を超える加盟国ごとに5増え、列強からはその2倍が必要です。"
+ },
+ "te_io_pick_kind_2_tt": {
+  "en": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\nA seat takes #negative_value 75#! [concept_influence], and twice that from a great power.",
+  "ja": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\n議席には#negative_value 75#!の[concept_influence]が必要で、列強からはその2倍が必要です。"
+ },
+ "te_io_pick_kind_3_tt": {
+  "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
+  "ja": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\n議席には#negative_value 50#!の[concept_influence]が必要で、列強からはその2倍が必要です。"
  },
  "te_io_refuse_bound_tt": {
   "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
@@ -43038,6 +43222,10 @@
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "ja": "[SCOPE.sCountry('te_io_target').GetName]との関係が#negative_value 5#!悪化します。"
+ },
+ "te_io_row_member_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "ja": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nこの国の残留意欲：[ScriptContainer.GetVariableValue('te_io_rs')|0]。0を下回ると脱退する可能性があります。\\n• 加盟国との関係：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 機構がこの国向けのものか：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• この国が必要とするもの：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• この国を遠ざけるもの：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
@@ -43050,6 +43238,10 @@
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "ja": "加盟意欲：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_view_member": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "ja": "残留意欲：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
  "te_io_sec_members": {
   "en": "Members",
@@ -43207,6 +43399,10 @@
   "en": "Population",
   "ja": "人口"
  },
+ "te_jmap_cat_skills": {
+  "en": "Skills",
+  "ja": "技能"
+ },
  "te_jmap_ce_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the colonies, each colored by its empire's colonial stability. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ja": "#b マップに表示#!\\n地図室で植民地を開き、各植民地を所属する帝国の植民地の安定で色分けします。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
@@ -43350,6 +43546,10 @@
  "te_jmap_crim_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on Illicit Activity, every state your criminal network works colored by its rackets, striped where a task force has located it. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "ja": "#b マップに表示#!\\n地図室で不正活動を開き、あなたの犯罪ネットワークが活動するすべての州を恐喝事業の規模で色分けし、特別捜査班が突き止めた州は縞模様にします。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
+ },
+ "te_jmap_ct_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Political Violence: every country by its [concept_te_ct_threat], with stripes where an attack struck in the last year. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ja": "#b マップに表示#!\\n地図室で政治的暴力を開き、各国を[concept_te_ct_threat]で色分けして、過去1年に攻撃があった場所は縞模様にします。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
  },
  "te_jmap_curve_doubling": {
   "en": "$te_jmap_scale_text_own$ Each doubling of the figure takes the same share of the color, from the range's low to its high.",
@@ -43807,6 +44007,10 @@
   "en": "Political Models",
   "ja": "政治モデル"
  },
+ "te_jmap_pick_political_violence": {
+  "en": "Political Violence",
+  "ja": "政治的暴力"
+ },
  "te_jmap_pick_pollution": {
   "en": "Pollution",
   "ja": "汚染"
@@ -43851,6 +44055,14 @@
   "en": "$te_jmap_color_text_own$ Red where radicals outnumber loyalists, cream where they balance, blue where loyalists do.",
   "ja": "$te_jmap_color_text_own$急進派が体制派を上回る州は赤、拮抗する州はクリーム色、体制派が上回る州は青です。"
  },
+ "te_jmap_pick_refugees": {
+  "en": "Refugees",
+  "ja": "難民"
+ },
+ "te_jmap_pick_refugees_colors": {
+  "en": "$te_jmap_color_text_own$ Rust where people fled, cream where as many came as went, blue where refugees arrived.",
+  "ja": "$te_jmap_color_text_own$人々が逃れ出た地は錆色、流入と流出が同じ地はクリーム色、難民が到着した地は青。"
+ },
  "te_jmap_pick_regional_blocs": {
   "en": "Regional Blocs",
   "ja": "地域ブロック"
@@ -43859,6 +44071,10 @@
   "en": "Regional Diversity",
   "ja": "地域の多様性"
  },
+ "te_jmap_pick_resistance": {
+  "en": "Resistance",
+  "ja": "抵抗"
+ },
  "te_jmap_pick_sex_balance": {
   "en": "Sex Balance",
   "ja": "男女比"
@@ -43866,6 +44082,54 @@
  "te_jmap_pick_sex_balance_colors": {
   "en": "$te_jmap_color_text_own$ Rose with fewer men, cream at even, blue with more.",
   "ja": "$te_jmap_color_text_own$男性が少ない州はバラ色、均衡はクリーム色、男性が多い州は青です。"
+ },
+ "te_jmap_pick_skill_command": {
+  "en": "Command",
+  "ja": "指揮"
+ },
+ "te_jmap_pick_skill_command_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
+ },
+ "te_jmap_pick_skill_commerce": {
+  "en": "Commerce",
+  "ja": "商業"
+ },
+ "te_jmap_pick_skill_commerce_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
+ },
+ "te_jmap_pick_skill_crafts": {
+  "en": "Crafts",
+  "ja": "手工芸"
+ },
+ "te_jmap_pick_skill_crafts_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
+ },
+ "te_jmap_pick_skill_letters": {
+  "en": "Letters",
+  "ja": "人文"
+ },
+ "te_jmap_pick_skill_letters_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
+ },
+ "te_jmap_pick_skill_mechanics": {
+  "en": "Mechanics",
+  "ja": "機械"
+ },
+ "te_jmap_pick_skill_mechanics_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
+ },
+ "te_jmap_pick_skill_science": {
+  "en": "Science",
+  "ja": "科学"
+ },
+ "te_jmap_pick_skill_science_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "ja": "$te_jmap_color_text_own$低い側の淡い麦わら色から高い側の深い青緑色まで。"
  },
  "te_jmap_pick_sol_vs_expected": {
   "en": "SoL vs Expected",
@@ -43963,6 +44227,10 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on your regional blocs, every state in its bloc's color and each bloc's anchor striped. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "ja": "#b マップに表示#!\\n地図室で地域ブロックを開き、すべての州を所属ブロックの色で、各ブロックの中核州を縞模様で表示します。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
  },
+ "te_jmap_refugees_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Refugees: the states people fled abroad from and the states that took them in. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ja": "#b マップに表示#!\\n地図室で難民を開き、人々が国外へ逃れ出た州と、受け入れた州を表示します。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
+ },
  "te_jmap_room_pick_heading": {
   "en": "#b Show on the map#!",
   "ja": "#b マップに表示#!"
@@ -44046,6 +44314,10 @@
  "te_jmap_seabed_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ja": "#b マップに表示#!\\n地図室で海盆を開き、各沿岸州をその海盆の色で表示します。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
+ },
+ "te_jmap_skill_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on this skill, every state colored by its level. The other skills are a click away. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ja": "#b マップに表示#!\\n地図室でこの技能を開き、すべての州を水準に応じて色分けします。他の技能もワンクリックで開けます。マップはそのページを開いている間だけ表示されます。ページ左上の目のアイコンでページが薄くなり、マップ全体が見えます。"
  },
  "te_jmap_tile_crowding_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
@@ -44270,6 +44542,30 @@
  "te_jmap_tt_crowding_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nNot crowded: #v [THIS.GetState.GetPopulationSize|K]#! people, under its threshold of #v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!",
   "ja": "#b [THIS.GetState.GetName]#!\\n過密ではありません：人口#v [THIS.GetState.GetPopulationSize|K]#!、閾値の#v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!未満"
+ },
+ "te_jmap_tt_ct": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[concept_te_ct_threat] in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#! of 100\\n[concept_te_ct_fear]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#! of 100",
+  "ja": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]の[concept_te_ct_threat]：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#!\\n[concept_te_ct_fear]：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#!"
+ },
+ "te_jmap_tt_ct_major": {
+  "en": "A [concept_te_ct_cell] carried out a major attack here in the last year",
+  "ja": "過去1年に、[concept_te_ct_cell]がここで大規模な攻撃を実行した"
+ },
+ "te_jmap_tt_ct_minor": {
+  "en": "A [concept_te_ct_cell] carried out a minor attack here in the last year",
+  "ja": "過去1年に、[concept_te_ct_cell]がここで小規模な攻撃を実行した"
+ },
+ "te_jmap_tt_ct_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo extremist organization in this country has gone into hiding or taken up arms.",
+  "ja": "#b [THIS.GetState.GetName]#!\\nこの国には、地下に潜ったり武器を取ったりした過激派組織はありません。"
+ },
+ "te_jmap_tt_ct_org": {
+  "en": "An organization attacked this state in the last year",
+  "ja": "過去1年に、組織がこの州を攻撃した"
+ },
+ "te_jmap_tt_ct_serious": {
+  "en": "A [concept_te_ct_cell] carried out a serious attack here in the last year",
+  "ja": "過去1年に、[concept_te_ct_cell]がここで深刻な攻撃を実行した"
  },
  "te_jmap_tt_current_comfort": {
   "en": "#b [THIS.GetState.GetName]#!\\n$concept_local_climate$ with its owner's technologies: [THIS.GetState.MakeScope.ScriptValue('te_climate_effect_now')|+=0]% migration attraction\\nBefore any technology: [THIS.GetState.MakeScope.ScriptValue('te_jmap_comfort_base_effect')|+=0]%",
@@ -44554,6 +44850,22 @@
  "te_jmap_tt_infra": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_infrastructure] less its usage: #v [THIS.GetState.GetInfrastructureBalance|+0]#!",
   "ja": "#b [THIS.GetState.GetName]#!\\n使用量を差し引いた[concept_infrastructure]：#v [THIS.GetState.GetInfrastructureBalance|+0]#!"
+ },
+ "te_jmap_tt_ins": {
+  "en": "#b [THIS.GetState.GetName]#!\\nResistance in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#! of 100",
+  "ja": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]の抵抗：100のうち#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#!"
+ },
+ "te_jmap_tt_ins_armed": {
+  "en": "Countries sending it arms: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!",
+  "ja": "武器を送っている国の数：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!"
+ },
+ "te_jmap_tt_ins_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName] isn't resisting an occupier.",
+  "ja": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName]は占領国に抵抗していません。"
+ },
+ "te_jmap_tt_ins_occupier": {
+  "en": "Main occupier: [THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]",
+  "ja": "主な占領国：[THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]"
  },
  "te_jmap_tt_invest": {
   "en": "#b [THIS.GetState.GetName]#!\\nPaid into the [concept_investment_pool] each week, estimated: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_value')|K]#!\\nFrom financial districts and company headquarters: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_cap')|K]#!\\nFrom manor houses: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_ari')|K]#!",
@@ -44847,6 +45159,14 @@
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなた自身の州です。"
  },
+ "te_jmap_tt_refugees": {
+  "en": "#b [THIS.GetState.GetName]#!\\nFled abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#! people\\nCame from abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#! people\\nThat is #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#! per 1,000 people at the last yearly census",
+  "ja": "#b [THIS.GetState.GetName]#!\\n国外へ逃れた人：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#!人\\n国外から来た人：#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#!人\\n直近の年次国勢調査の時点で、人口1,000人あたり#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#!人"
+ },
+ "te_jmap_tt_refugees_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo refugees crossed a border from here or to here in the last yearly census.",
+  "ja": "#b [THIS.GetState.GetName]#!\\n直近の年次国勢調査では、ここから、またはここへ国境を越えた難民はいません。"
+ },
  "te_jmap_tt_seabed_arctic": {
   "en": "#b [THIS.GetState.GetName]#!\\nOcean basin: #v $te_seabed_basin_arctic$#!",
   "ja": "#b [THIS.GetState.GetName]#!\\n海盆：#v $te_seabed_basin_arctic$#!"
@@ -44878,6 +45198,30 @@
  "te_jmap_tt_sex_balance": {
   "en": "#b [THIS.GetState.GetName]#!\\nSex balance: #v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#! men per 100 women aged 20 to 59\\nAll ages: #v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#! men per 100 women",
   "ja": "#b [THIS.GetState.GetName]#!\\n男女比：20歳から59歳の女性100人あたり男性#v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#!人\\n全年齢：女性100人あたり男性#v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#!人"
+ },
+ "te_jmap_tt_skill_command": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommand: #v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n指揮：#v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!に向けて変化中"
+ },
+ "te_jmap_tt_skill_commerce": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommerce: #v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n商業：#v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!に向けて変化中"
+ },
+ "te_jmap_tt_skill_crafts": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCrafts: #v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n手工芸：#v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!に向けて変化中"
+ },
+ "te_jmap_tt_skill_letters": {
+  "en": "#b [THIS.GetState.GetName]#!\\nLetters: #v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n人文：#v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!に向けて変化中"
+ },
+ "te_jmap_tt_skill_mechanics": {
+  "en": "#b [THIS.GetState.GetName]#!\\nMechanics: #v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n機械：#v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!に向けて変化中"
+ },
+ "te_jmap_tt_skill_science": {
+  "en": "#b [THIS.GetState.GetName]#!\\nScience: #v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!",
+  "ja": "#b [THIS.GetState.GetName]#!\\n科学：#v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!、#v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!に向けて変化中"
  },
  "te_jmap_tt_sol": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_sol]: #v [THIS.GetState.MakeScope.Var('te_dg_sol').GetValue|1]#!, its people's mean at the last yearly count (#v [THIS.GetState.GetAverageStandardOfLivingAll|1]#! now)",
@@ -45558,6 +45902,10 @@
  "te_ln_ai_rate": {
   "en": "Interest Rate Against Our Own",
   "ja": "自国と比べた利子率"
+ },
+ "te_ln_ai_subject": {
+  "en": "Subject of Another Country",
+  "ja": "他国の従属国"
  },
  "te_ln_ai_sum": {
   "en": "Size of the Sum",
@@ -48538,6 +48886,10 @@
  "te_nz_withdraw_button_tt": {
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "ja": "布告を撤回し、何も接収しません。2年後に再び通告できます。そのためにすでに条約を終了させていた場合、#R 5#!の[concept_infamy]はそれでも加算されます。"
+ },
+ "te_occ_accept_laws_button_tt": {
+  "en": "The country's present laws on who governs and who votes become the settlement. Its government is #R 15#! points less rooted, and gains ground again each month.",
+  "ja": "誰が統治し、誰が投票するかを定めるこの国の現行法が、戦後体制となります。この国の政府の定着度は#R 15#!ポイント下がり、その後毎月再び高まります。"
  },
  "te_occ_ask_button_tt": {
   "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",

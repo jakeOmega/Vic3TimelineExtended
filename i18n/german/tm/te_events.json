@@ -23603,6 +23603,62 @@
   "en": "Inside Our Networks",
   "de": "In unseren Netzen"
  },
+ "te_aw.1.a": {
+  "en": "Dig shelters in every city.",
+  "de": "In jeder Stadt Schutzräume graben."
+ },
+ "te_aw.1.a_tt": {
+  "en": "For two years, raids kill #G 50%#! fewer of our people",
+  "de": "Zwei Jahre lang töten Luftangriffe #G 50%#! weniger unserer Leute"
+ },
+ "te_aw.1.b": {
+  "en": "Call our own bombers home.",
+  "de": "Unsere eigenen Bomber zurückrufen."
+ },
+ "te_aw.1.b_tt": {
+  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
+  "de": "Unsere Angriffe werden eingestellt, und alle unsere Flugzeuge wechseln zur $TE_AW_HOME_BUTTON$"
+ },
+ "te_aw.1.c": {
+  "en": "Ask the people to carry on.",
+  "de": "Das Volk bitten, durchzuhalten."
+ },
+ "te_aw.1.d": {
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "de": "Bomber [SCOPE.sCountry('te_aw_a').GetAltName('GEN')] sind über unsere Armeen hinweggeflogen und haben weit hinter ihnen zugeschlagen. Einige unserer Flugzeuge und Geschütze haben geantwortet, zu spät, um den Angriff aufzuhalten. Weitere werden kommen, und die Menschen fragen die Regierung, wohin sie gehen sollen, wenn die Sirenen heulen."
+ },
+ "te_aw.1.f": {
+  "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
+  "de": "Der Bericht des Luftschutzwarts umfasste vier Seiten. Er führte die gesperrten Straßen auf, die unbedenklichen Brunnen und die Schule, in der Familien schlafen konnten, bis sich etwas Besseres fand. Ganz unten, unter Bemerkungen, hatte der Wart geschrieben, dass die Sirenen erst nach dem Einschlag der ersten Bomben losgingen. Niemand hatte dem Mann, der sie bediente, gesagt, dass die Telefonleitung am Rangierbahnhof vorbeiführte. Beantragt wurden ein Fahrrad samt einem Jungen, der es fährt, und eine zweite Leitung, die den langen Weg außen herum nimmt."
+ },
+ "te_aw.1.t": {
+  "en": "The First Air Raid",
+  "de": "Der erste Luftangriff"
+ },
+ "te_aw.2.a": {
+  "en": "Aim at their factories instead.",
+  "de": "Stattdessen auf ihre Fabriken zielen."
+ },
+ "te_aw.2.a_tt": {
+  "en": "Our bombers turn from the enemy's cities to its industry",
+  "de": "Unsere Bomber wenden sich von den feindlichen Städten ab und der feindlichen Industrie zu"
+ },
+ "te_aw.2.b": {
+  "en": "Keep going until they give in.",
+  "de": "Weitermachen, bis sie aufgeben."
+ },
+ "te_aw.2.d": {
+  "en": "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war.",
+  "de": "Seit sechs Monaten greifen unsere Bomber die Städte [SCOPE.sCountry('te_aw_e').GetAltName('GEN')] an. Fotografien der ausgebrannten Straßen haben unsere eigenen Zeitungen erreicht, und Professoren und Geistliche haben einen Brief unterzeichnet, in dem sie fragen, wozu diese Angriffe dienen. Der Luftwaffenstab antwortet, dass noch ein paar Monate den Krieg beenden werden."
+ },
+ "te_aw.2.f": {
+  "en": "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find.",
+  "de": "Die Fotografien waren aus großer Höhe aufgenommen, und zunächst zeigten sie sehr wenig. Ein Offizier musste sie dem Ausschuss erklären. Diese blassen Vierecke waren Häuser ohne Dächer. Diese dunkle Linie war der Fluss. Ein Mitglied fragte, wo die Waffenwerke stünden, und der Offizier legte den Finger auf eine Stelle nahe am Rand, weit weg von den blassen Vierecken. Das Mitglied fragte, ob sie getroffen worden seien. Der Offizier sagte, sie seien im Frühjahr zweimal getroffen worden, und die Stadt sei leichter zu finden gewesen."
+ },
+ "te_aw.2.t": {
+  "en": "What the Photographs Show",
+  "de": "Was die Fotografien zeigen"
+ },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
   "de": "Seine Gläubiger bezahlen."
@@ -29320,24 +29376,24 @@
   "de": "Wofür die Bank da ist"
  },
  "te_nationalization.1.a": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
-  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAltNameNoFormatting('DAT')|U] die Verstaatlichung ankündigen."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "de": "Der [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting|l]en Regierung die Verstaatlichung ankündigen."
  },
  "te_nationalization.1.a_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAltName('DAT')|U] gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! unserer Wirtschaft. Die dortige Regierung erfährt, dass wir alles davon übernehmen wollen, und antwortet binnen ein bis zwei Wochen. Unsere [concept_relations] zu diesem Land sinken um #R 10#!, und Geldgeber sind ein Jahr lang misstrauisch gegen uns."
  },
  "te_nationalization.1.b": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
-  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAltNameNoFormatting('DAT')|U] die Verstaatlichung ankündigen."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "de": "Der [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting|l]en Regierung die Verstaatlichung ankündigen."
  },
  "te_nationalization.1.b_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAltName('DAT')|U] gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! unserer Wirtschaft. Die dortige Regierung erfährt, dass wir alles davon übernehmen wollen, und antwortet binnen ein bis zwei Wochen. Unsere [concept_relations] zu diesem Land sinken um #R 10#!, und Geldgeber sind ein Jahr lang misstrauisch gegen uns."
  },
  "te_nationalization.1.c": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
-  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAltNameNoFormatting('DAT')|U] die Verstaatlichung ankündigen."
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "de": "Der [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting|l]en Regierung die Verstaatlichung ankündigen."
  },
  "te_nationalization.1.c_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",

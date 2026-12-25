@@ -10571,6 +10571,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "ko": "수도에 $building_strategic_reserve_hub$를 짓거나 #b $te_decision_establish_strategic_reserve$#! 결정을 내리십시오."
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "ko": "항공전"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "ko": "우리의 $building_air_base$ 단계가 너무 적거나 인력이 부족합니다. 우리의 공습은 최대 전력의 #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#!로 이루어집니다."
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]의 #v 도시#!를 폭격하고 있으며, 투입 강도는 3 중 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!입니다."
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "ko": "이 전쟁의 공습에서 우리 국민 #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!명이 목숨을 잃었습니다."
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "ko": "우리의 [concept_te_aw_strength]은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!입니다. 적은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!의 방어력으로 맞섰고, 우리 폭격기의 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#!가 방어를 뚫었습니다."
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "ko": "지난달 공습은 #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!(을)를 타격했습니다."
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "ko": "지난달 공습은 #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!(을)를 타격했습니다."
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "ko": "지난달 공습은 #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!(을)를 타격했습니다."
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ko": "우리 항공기는 #v 본토 방위#!에 묶어 두고 있습니다. 우리 폭격기는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]에 도달할 수 있습니다."
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]의 #v 공업#!을 폭격하고 있으며, 투입 강도는 3 중 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!입니다."
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "ko": "폭격기의 비행이 멈췄습니다."
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "ko": "누군가를 폭격하기에는 항공기가 너무 적습니다. 군사 기지, 레이더, 보유한 항공기가 우리 주를 지킵니다."
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "ko": "우리 폭격기가 어느 적에게도 도달할 수 없어, 항공기는 #v 본토 방위#!에 묶어 둡니다."
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName](이)가 우리를 폭격하고 있습니다. 이 전쟁의 공습으로 우리 국민 #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!명이 목숨을 잃었습니다."
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]의 #v 철도#!를 폭격하고 있으며, 투입 강도는 3 중 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!입니다."
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "ko": "이 전쟁이 벌어지는 곳은 이제 전선만이 아니다. 폭격기는 군대 위를 지나 그 뒤의 공장, 철도, 도시를 타격할 수 있다. 각국 정부는 [concept_te_aw_campaign]을 시작할지, 항공기를 본토 방위에 남겨 둘지 결정해야 한다."
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "ko": "우리의 [concept_te_aw_strength]은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!입니다."
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "ko": "우리 도시의 피해가 우리의 [concept_war_support]를 낮추고 있습니다."
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "ko": "우리 국민은 공습에 익숙해졌고 적에게 분노하고 있습니다. 이제 도시의 피해는 우리의 [concept_war_support]를 높입니다."
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName]의 폭격기가 우리에게 도달할 수 있습니다."
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "ko": "휴전선"
@@ -10623,6 +10703,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "ko": "[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]의 회사들이 이익을 우리와 나눕니다. 지난달 해당 정부가 #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!를 우리에게 지급했습니다. 협정이 이어지는 총 10년 동안에는 어떤 소유자에게도 통보할 수 없습니다."
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "ko": "되찾으라는 국민의 요구는 100 중 #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#!입니다."
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "ko": "옛 소유자들에게 갚을 보상금이 아직 #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! 남아 있습니다. [concept_default] 상태인 동안을 제외하고 매달 #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!를 지급합니다."
@@ -10650,6 +10734,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 가장 큰 소유국은 [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!를 가지고 있습니다."
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 가장 큰 소유국은 [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!를 가지고 있습니다. 그다음은 [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!를 가지고 있습니다."
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 가장 큰 소유국은 [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!를 가지고 있습니다. 그다음은 #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!를 가진 [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!를 가진 [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]입니다."
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",

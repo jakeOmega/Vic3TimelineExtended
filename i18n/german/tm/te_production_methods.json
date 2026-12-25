@@ -167,6 +167,10 @@
   "en": "AI-Optimized Operations",
   "de": "KI-optimierte Abläufe"
  },
+ "pm_air_base": {
+  "en": "Air Base Operations",
+  "de": "Luftstützpunktbetrieb"
+ },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "de": "Jean-Luc-Lagardère-Werk"
@@ -10034,6 +10038,10 @@
  "pmg_base_building_aerospace_industry": {
   "en": "Aerospace Industry",
   "de": "Luft- und Raumfahrtindustrie"
+ },
+ "pmg_base_building_air_base": {
+  "en": "Base",
+  "de": "Stützpunkt"
  },
  "pmg_base_building_airport": {
   "en": "Airport",

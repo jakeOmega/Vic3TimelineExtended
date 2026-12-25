@@ -19,6 +19,14 @@
   "en": "Afghan Nassaji Kabul Mills",
   "ko": "아프간 나사지 카불 방직 공장"
  },
+ "building_air_base": {
+  "en": "Air Base",
+  "ko": "공군 기지"
+ },
+ "building_air_base_desc": {
+  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
+  "ko": "우리 공습에 나서는 승무원과 그들의 항공기를 띄우는 인력을 위한 활주로, 격납고, 숙소입니다. 인력이 배치된 단계 하나마다 [concept_te_aw_campaign]에서 항공기 대대 #v 5#!개를 지원합니다. 기지가 없는 항공기는 절반의 전력으로 공습합니다."
+ },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "ko": "장뤼크 라가르데르 공장"
