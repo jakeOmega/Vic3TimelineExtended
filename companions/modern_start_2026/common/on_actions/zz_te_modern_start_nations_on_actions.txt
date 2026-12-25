@@ -18,6 +18,22 @@ on_government_reformed = {
 	}
 }
 
+# Root = Country. The lock on an AI's government ends with the election of data/nations, but the Legislature may call one earlier (Botswana's
+# in the fifth test game). Whoever wins it governs
+on_election_campaign_end = {
+	on_actions = {
+		te_modern_start_election_held
+	}
+}
+
+te_modern_start_election_held = {
+	trigger = { has_modifier = te_modern_start_settled_government }
+	effect = {
+		remove_modifier = te_modern_start_settled_government
+		debug_log = "TE_MODERN_START early election, government unlocked: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
 # A government the player chose before the first day is over stays (te_modern_start_may_restore)
 te_modern_start_player_reformed = {
 	trigger = {

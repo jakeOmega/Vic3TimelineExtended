@@ -18,6 +18,7 @@ class ModernStartDisputesTest(unittest.TestCase):
         cls.pulse = script("common/on_actions/zz_te_modern_start_disputes_on_actions.txt")
         cls.effects = script("common/scripted_effects/te_modern_start_disputes.txt")
         cls.modifiers = set(re.findall(r"^(\w+) = \{", script("common/static_modifiers/te_modern_start_dispute_modifiers.txt"), re.M))
+        cls.messages = set(re.findall(r"^(\w+) = \{", script("common/messages/te_modern_start_messages.txt"), re.M))
         cls.all = cls.events_text + cls.pulse + cls.effects
         cls.events = dict(re.findall(r"^(te_dispute\.\d+) = \{(.*?)^\}", cls.events_text, re.M | re.S))
         loc = (MOD / "localization/english/te_modern_start_disputes_l_english.yml").read_text(encoding="utf-8-sig")
@@ -42,7 +43,11 @@ class ModernStartDisputesTest(unittest.TestCase):
         used = set(re.findall(r"\b(?:title|desc|flavor|name|text) = (te_dispute[\w.]+)", self.events_text + self.effects))
         used -= set(re.findall(r"variable = \{ name = (\w+)", self.all))
         used |= self.modifiers | {f"{name}_desc" for name in self.modifiers} | {"BGV", "BGV_ADJ"}
+        used |= {f"notification_{name}_{part}" for name in self.messages for part in ("name", "desc", "tooltip")}
         self.assertEqual(used, set(self.loc))
+
+    def test_every_message_is_sent(self):
+        self.assertEqual(self.messages, set(re.findall(r"post_notification = (\w+)", self.all)))
 
     def test_the_claim_can_be_dropped(self):
         """The chain rests on the map's claim: Venezuela's on the state that Guyana holds."""
@@ -56,6 +61,12 @@ class ModernStartDisputesTest(unittest.TestCase):
         effect = self.all.split("te_dispute_yemen_war = {", 1)[1].split("\n}", 1)[0]
         self.assertIn("target_state = s:STATE_YEMEN.region_state:SYE", effect)
         self.assertEqual(self.all.count("te_dispute_yemen_war = yes"), 1)
+
+    def test_yemen_marches_in_january(self):
+        """The first monthly pulse comes on February 1, and the event speaks of last month's fighting in December."""
+        opening, month = self.pulse.split("te_modern_start_disputes_opening = {")[1].split("te_modern_start_disputes_month = {")
+        self.assertIn("id = te_dispute.30 days = 1", opening)
+        self.assertNotIn("te_dispute.30 ", month)
 
     def test_the_country_an_event_founds_has_a_definition_and_a_flag(self):
         for path in ("country_definitions/zz_te_modern_start_disputes.txt",

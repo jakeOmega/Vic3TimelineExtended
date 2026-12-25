@@ -87,6 +87,14 @@ class ModernStartForcesTest(unittest.TestCase):
         held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
         self.assertEqual(AT_WAR, set(held))
 
+    def test_the_hold_on_first_use_is_kept_up(self):
+        keep = self.script.split("te_modern_start_keep_nuclear_hold = {")[1].split("\n}")[0]
+        self.assertIn("is_ai = yes", keep)
+        for name in ("nd_monopoly_window_months", "nd_first_use_cooldown"):
+            self.assertIn(f"set_variable = {{ name = {name} value = 12 }}", keep)
+        pulse = "".join(read(p) for p in (MOD / "common/on_actions").glob("zz_te_modern_start_forces*.txt"))
+        self.assertLess(pulse.index("te_modern_start_forces_check = yes"), pulse.index("te_modern_start_keep_nuclear_hold = yes"))
+
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
         for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):

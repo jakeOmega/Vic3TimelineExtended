@@ -6,6 +6,32 @@ on_monthly_pulse = {
 	}
 }
 
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_disputes_opening
+	}
+}
+
+te_modern_start_disputes_opening = {
+	effect = {
+		# Yemen's government marched on the south on January 2, 2026. The first monthly pulse comes on February 1
+		if = {
+			limit = {
+				c:YEM ?= {
+					is_subject = no
+					is_revolutionary = no
+					NOT = { has_war_with = c:SYE }
+				}
+				c:SYE ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+			}
+			c:YEM = { trigger_event = { id = te_dispute.30 days = 1 popup = yes } }
+		}
+	}
+}
+
 te_modern_start_disputes_month = {
 	trigger = {
 		game_date >= 2026.1.1
@@ -85,11 +111,14 @@ te_modern_start_disputes_month = {
 			c:ETH = { trigger_event = { id = te_dispute.10 days = 9 popup = yes } }
 		}
 
-		# A dry year, unless the rule for one is signed: about one chance in three each year from 2028
+		# A dry year, unless the rule for one is signed: about one chance in three each year from 2028. The summer rains have failed
+		# by August, September or October (month counts from 0)
 		if = {
 			limit = {
 				game_date >= 2028.6.1
 				game_date < 2036.1.1
+				month >= 7
+				month <= 9
 				c:ETH ?= {
 					is_subject = no
 					is_revolutionary = no
@@ -104,7 +133,7 @@ te_modern_start_disputes_month = {
 				NOT = { has_global_variable = te_dispute_sent_13 }
 			}
 			random = {
-				chance = 3
+				chance = 12
 				set_global_variable = te_dispute_sent_13
 				c:ETH = { trigger_event = { id = te_dispute.13 days = 9 popup = yes } }
 			}
@@ -128,26 +157,6 @@ te_modern_start_disputes_month = {
 			}
 			set_global_variable = te_dispute_sent_20
 			c:ARM = { trigger_event = { id = te_dispute.20 days = 11 popup = yes } }
-		}
-
-		# Yemen's government marched on the south on January 2, 2026
-		if = {
-			limit = {
-				game_date >= 2026.1.1
-				game_date < 2026.6.1
-				c:YEM ?= {
-					is_subject = no
-					is_revolutionary = no
-					NOT = { has_war_with = c:SYE }
-				}
-				c:SYE ?= {
-					is_subject = no
-					is_revolutionary = no
-				}
-				NOT = { has_global_variable = te_dispute_sent_30 }
-			}
-			set_global_variable = te_dispute_sent_30
-			c:YEM = { trigger_event = { id = te_dispute.30 days = 1 popup = yes } }
 		}
 
 		# Artemis II flew around the Moon in April 2026. China's date for its own landing is 2030

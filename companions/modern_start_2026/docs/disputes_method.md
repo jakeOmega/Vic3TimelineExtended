@@ -30,8 +30,8 @@ stands, 20% that it is void and the two must agree on a border.
 ## The Nile dam
 
 Ethiopia opened the dam in September 2025 [3]. Egypt wants a binding agreement on how it is run [4]. Ethiopia can refuse,
-send daily figures or sign a rule for dry years, which costs it some power for ten years. Without a rule, each month from
-June 2028 has a 3% chance of a dry year, about 31% a year. It comes once.
+send daily figures or sign a rule for dry years, which costs it some power for ten years. Without a rule, each August,
+September and October from 2028 has a 12% chance of a dry year, about 32% a year. It comes once.
 
 ## Armenia and Azerbaijan
 

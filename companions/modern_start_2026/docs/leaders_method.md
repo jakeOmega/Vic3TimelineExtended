@@ -79,8 +79,8 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
   ruler. The first tick disbands and forms parties again, which cost 22 countries their government in the fifth test game, so on January 2
   each gets it back once more. A player's own change on the first day is left alone. The AI's get a last look nine days in,
   and any law begun by the other government is dropped. `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 4 says whether
-  they lasted. Every AI government then stays until the country's election, or for two years where that is
-  further off or there is none, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
+  they lasted. Every AI government then stays until the country's election, or where that is more than
+  two years off or there is none, for one to two years, spread out so that they do not all end on one day, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
   At first only parliamentary ones did: by September of the fifth test game 9 of those 50 had changed, all but one of them (Togo) in
   countries with an election in 2026, against 64 of the 143 others, where the AI had seated the trade unions alone in Russia and Saudi Arabia.
 - **Reshuffles inside a party.** A group that joins the ruling party can hand the post to another leader, as in Israel in April of that
