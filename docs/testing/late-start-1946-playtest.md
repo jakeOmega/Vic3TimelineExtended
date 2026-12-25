@@ -71,6 +71,25 @@ organization were staged in it) showed:
 - **No Korean War.** The North asks each spring from 1950 to 1953, and Moscow may refuse, so about one game in four should have none.
   The `TE_LATE_START Korea:` lines now give each answer.
 
+Game C, the same six systems with those fixes (build b5202a54, to January 1956, no crash, 279 self-checks OK) showed:
+
+- **Seen to work:** Britain's prices rose 0.7% to 2.3% a year from 1947 to 1955, and Australia's, New Zealand's and South Africa's between
+  -0.1% and 3.8%. China's builders: 98 of 128 levels staffed in January 1950. No great-power war. Trujillo ruled to the vote of 1952.
+- **İnönü** was gone by June 1, 1946: a cabinet reform replaced him, not a campaign. Turkey is now a presidential republic and Albania a
+  council republic, unplayed. The rulers should stand until their first vote.
+- **Other one-party rulers:** Choibalsan went by July 1947 after a campaign nobody can explain yet, and Andreyev followed Khrushchev the
+  day after the Soviet campaign of March 1954. Tito lost office in October 1949 after his AI passed Labour Suffrage, and Chiang to a rival
+  that October, which are the game's own turns.
+- **Greece's civil war** still ran after 110 months, at a hold between 0 and 23, with one neighbor sending arms. The partisans now lose 4 a
+  month more after five years, and 2 more once no neighbor arms them, so it should end by 1954 at the latest.
+- **Hawaii** declared its independence in July 1953 and was retaken in January 1954. It and Alaska are now left out of the main mod's
+  wars of independence while America owns them.
+- **A Soviet civil war** ran from June 30, 1948 to March 2, 1949, 8.7 million people in 11 states, and the government won. The log doesn't
+  give a cause. One in a game may be chance; if the next game has one too, find out why.
+- **America's gold** fell in 1952 and it owed 113 to 162 million by 1955, where the game before stayed in gold. The logs don't show why.
+- **China:** the Nationalists won again, in August 1948. The Communists have won none of the wars played.
+- **`late_start_superpowers_apart`** said nothing: no civil war had both powers in it.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72

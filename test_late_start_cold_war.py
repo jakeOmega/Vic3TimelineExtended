@@ -121,6 +121,20 @@ class ColdWarTest(unittest.TestCase):
         self.assertEqual("lost", result)
         self.assertTrue(12 <= month <= 24, month)
 
+    def test_the_war_in_greece_always_ends(self):
+        """In a test game it ran from 1946 to 1956 with the hold between 0 and 23: Greece paid alone and one neighbor sent arms."""
+        body = re.search(r"^te_ecw_front_change = \{(.*?)^\}", self.text["values"], re.M | re.S)[1]
+        closed = float(re.search(r"NOR = \{.*?\badd = ([\d.]+)", body, re.S)[1])
+        late = self.rate("te_ecw_front_change", "te_ecw_greek_months >= 60")
+        for payer in (["te_ecw_greece_british"], ["te_ecw_greece_american"], ["te_ecw_greece_alone"], []):
+            for arms in ([], ["c:YUG"], ["c:ALB"], ["c:ALB", "c:BUL"], ["c:YUG", "c:ALB"], ["c:YUG", "c:ALB", "c:BUL"]):
+                hold, month = 50.0, 0
+                while 0 < hold < 100 and month < 120:
+                    month += 1
+                    hold += (-1 + sum(self.rate("te_ecw_front_change", name) for name in payer + arms)
+                             + (0 if arms else closed) + (late if month >= 60 else 0))
+                self.assertLess(month, 90, (payer, arms))
+
     def berlin(self, effort) -> dict[str, int]:
         """`effort(month)` is the American step; month 0 is July 1948."""
         stocks, seen = 45.0, {}

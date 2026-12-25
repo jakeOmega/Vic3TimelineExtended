@@ -74,6 +74,26 @@ te_ecw_front_change = {
 		limit = { c:BUL ?= { te_ecw_arms_the_partisans = yes } }
 		subtract = 0.5
 	}
+	# Nothing comes over the border, so the partisans run out. Without this a Greece that paid alone stood still for good
+	if = {
+		limit = {
+			NOR = {
+				c:YUG ?= { te_ecw_arms_the_partisans = yes }
+				c:ALB ?= { te_ecw_arms_the_partisans = yes }
+				c:BUL ?= { te_ecw_arms_the_partisans = yes }
+			}
+		}
+		add = 2
+	}
+	# After five years the mountain villages stand empty and send no recruits. In a test game the war ran from 1946 to 1956 with
+	# the hold between 0 and 23
+	if = {
+		limit = {
+			has_global_variable = te_ecw_greek_months
+			global_var:te_ecw_greek_months >= 60
+		}
+		add = 4
+	}
 }
 
 # Any scope. How many points West Berlin's stocks change this month. With a British airlift and an American effort that grows

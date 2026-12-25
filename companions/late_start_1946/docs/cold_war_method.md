@@ -64,8 +64,9 @@ them and have no event of their own.
 ## The figures
 
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
-year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian. An offensive adds 6, once a
-year. With the real course and one offensive a year the government wins 32 months in (June 1949. The real war ended in
+year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
+three sends any, so that a cut-off war runs down. After
+five years it adds 4, so that every war ends: one ran from 1946 to 1956 in a test game. An offensive adds 6, once a year. With the real course and one offensive a year the government wins 32 months in (June 1949. The real war ended in
 October). With nobody's help after March 1947 it falls in early 1948.
 
 **Aid.** 0.22% of a member's GDP a month, 2.6% a year, for 46 months. The real program was about 3% of its members' income a

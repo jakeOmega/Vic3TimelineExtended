@@ -35,6 +35,9 @@ no row here.
    So give a one-party state the first vote that changed its ruler, or the first after 1952, and leave out those before it that
    kept him. In the long test games Choibalsan was gone in April 1946, Inonu in May 1946, Trujillo in May 1947, Chiang in
    November 1947 and Tito in March 1950, each in a campaign or as one ended.
+   A parliamentary republic under one party has a second trap: each cabinet reform there seats a new ruler. İnönü went that way within
+   five months in game C, with his election still four years off. So Turkey is a presidential republic, and Albania, like Yugoslavia, a
+   council republic.
    Some laws belong to a part of the world or a way to power, and the tool refuses them elsewhere: `homesteading` in the
    Americas and Australasia and `peasant_proprietorship` in the rest, `latifundias` outside Latin America only for Spain,
    Portugal and Italy, `manorialism`, `chiefdom`, `elder_council` and `factory_councils` for nobody here.
