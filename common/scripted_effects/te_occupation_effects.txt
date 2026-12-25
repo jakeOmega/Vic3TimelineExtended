@@ -127,7 +127,10 @@ te_occ_open = {
 
 te_occ_add_entry = {
 	if = {
-		limit = { NOT = { has_journal_entry = $JE$ } }
+		limit = {
+			NOT = { has_journal_entry = $JE$ }
+			NOT = { has_inactive_journal_entry = $JE$ }
+		}
 		add_journal_entry = { type = $JE$ }
 	}
 }
