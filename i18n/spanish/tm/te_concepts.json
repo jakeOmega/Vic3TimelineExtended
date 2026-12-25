@@ -5072,8 +5072,8 @@
   "es": "Rebelión"
  },
  "concept_te_rebellion_desc": {
-  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
-  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive. Nunca empieza en la capital.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
@@ -14404,8 +14404,8 @@
   "es": "Nuestro ejército estaba aquí cuando cesaron los combates. Ningún tratado nos ha dado esta tierra."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "es": "Lo cerca que está la línea del combate abierto"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "es": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, se desplaza hacia #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

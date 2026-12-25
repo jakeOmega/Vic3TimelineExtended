@@ -16,6 +16,47 @@ The first logs once a game, the others at each armistice, to `debug.log`.
 | `cfl_demand_opened` | a play stands two days after a cease-fire was broken | the truce ended for nothing | test what the play refused in `te_cfl_can_demand` |
 | `cfl_entry_back` | (never logged OK) | `add_journal_entry` didn't bring the entry back for a later line, or for a revolution's winner | a second entry of the same shape, used in turn |
 
+## Played so far
+
+**A 1946 game to January 1956, December 25, 2026** (the review's fixes in; without the rules on world wars and allies). Five armistices
+were staged by script in 1946, past the offer.
+
+- Worked: `cfl_land_moved` OK three times, `cfl_rival_government` OK twice, no `cfl_war_stopped`, `cfl_demand_opened` or `cfl_entry_back`
+  BROKEN. Six incidents, one truce extended, one line recognized after three months (Colombia and Venezuela), one broken (Afghanistan's
+  demand on Persia, at Tension 100). Syria's line stood nine years, its Tension going from 50 to about 30. Nothing was left after the
+  switch-off.
+- `cfl_controller_read` BROKEN in February 1947 was a false alarm: Indochina, two states. The check now asks for five states.
+- Two errors, fixed: `te_cfl_months` read by the entry's buttons just after a line had ended.
+- **The AI offered no armistice.** The wish stood at -20 to -40 in most wars. Only Israel's against Syria got above 0 (+5 in July 1955,
+  Syria's at -10). Few wars between two countries that began them outlasted a year, so this says little about `te_cfl_w_base` yet.
+- The wish was already -20 a month into a war: the engine calls a war goal stalled from the start if nobody has marched on it. An ally
+  that is asked would have agreed at once, so for allies it now counts only from the war's twelfth month.
+- The window, opened on that game's save of April 1954 (Syria): it works, and the buttons read well. Fixed since and not seen again: the
+  Tension terms didn't add up, because a figure on screen is cut off and not rounded; what raises Tension was green; the bar had no number.
+  Ask for the Other Half shows only while the other half is a subject, so its protector exists.
+
+**The same start again, December 25, 2026**, with the rules on world wars and allies. Three armistices were staged through `te_cfl.89`,
+which skips the offer.
+
+- All three were signed the next day, and their lines lasted to the switch-off in 1955. Turkey set up a government in Syria's land.
+- Afghanistan broke its line in January 1947 and no war followed. That is meant: a play that is given up leaves the line without a truce, at
+  a high Tension, and Persia had the truce extended later.
+- The AI offered none again. Neither game had more than one or two wars that lasted two years between the countries that began them, so
+  a game from 1836 will say more about `te_cfl_w_base` than a third from 1946.
+
+**A third time, December 25, 2026.** Three armistices were staged again.
+
+- All three were signed the next day. Turkey and Bolivia had their truces extended in 1950 and 1951, and Syria's line was at Tension 84 after
+  112 months. The AI offered none.
+- Afghanistan's early break is the test script's own doing: it orders the break two months in. This time war followed by July 1947.
+- Chile, put into the war on Bolivia's side with a war goal of its own, wasn't asked, and rightly: it had made its own peace by March 1,
+  1947, a month before the armistice. So an ally's consent is still untested. Whoever fights beside a signer is now logged as the offer is
+  taken (`TE_CFL ally`, with `must_agree` and why not).
+
+In all three games:
+
+- **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
+
 ## To look at
 
 1. **An armistice between two countries with allies.** The offer lists the states and the infamy, and just those change hands. No

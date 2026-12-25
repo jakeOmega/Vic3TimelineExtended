@@ -76,6 +76,37 @@ class RecordTests(unittest.TestCase):
                                              # read and dropped by te_pa_org_month
                                              "te_reb_org_beaten"})
 
+    def test_the_census_counts_the_gates_the_start_reads(self):
+        """The census says which gate stops an Armed organization, so it must read the start's own."""
+        gates = set(re.findall(r"(?m)^te_reb_gate_(\w+) = \{", TRIGGERS))
+        census = _block(EFFECTS, "te_reb_census")
+        calls = re.findall(r"te_reb_census_gate = \{ GATE = (\w+) A = (\w+) B = (\w+) C = (\w+) \}", census)
+        self.assertEqual({call[0] for call in calls}, gates)
+        for call in calls:
+            self.assertEqual(set(call), gates)
+        militant = _block(TRIGGERS, "te_reb_militant")
+        self.assertIn("te_reb_gate_wing = yes", militant)
+        self.assertIn("te_reb_gate_anger = yes", militant)
+
+    def test_the_ground_s_terms_add_up_on_screen(self):
+        """A figure on screen is cut off, not rounded, so each term of where it is heading is a whole number."""
+        for name in ("te_reb_h_anger", "te_reb_arms_now", "te_reb_h_abroad", "te_reb_h_answer", "te_reb_h_tired"):
+            self.assertRegex(_block(VALUES, name), r"round = yes\s*\}$", name)
+
+    def test_the_switch_takes_what_events_left(self):
+        placed = set(re.findall(r"add_modifier = \{ name = (te_reb_\w+)", EVENTS))
+        gone = set(re.findall(r"MODIFIER = (te_reb_\w+)", _block(EFFECTS, "te_reb_drop_event_modifiers")))
+        self.assertEqual(placed, gone)
+
+    def test_a_country_with_one_state_can_have_one(self):
+        """Its only state is its capital, and most countries with a movement ready to rise had just that."""
+        body = " ".join(_block(TRIGGERS, "te_reb_can_reach").split())
+        self.assertIn("OR = { is_capital = no owner ?= { NOT = { any_scope_state = { is_capital = no } } } }", body)
+        ground = " ".join(_block(TRIGGERS, "te_reb_has_ground").split())
+        for name in ("te_reb_can_reach", "te_reb_its_land"):
+            self.assertIn(f"{name} = yes", ground)
+            self.assertIn(f"{name} = yes", _block(EFFECTS, "te_reb_consider"))
+
     def test_a_seat_leaves_whole(self):
         """Everything the start and the month write on a seat goes with te_reb_leave."""
         seat = set()

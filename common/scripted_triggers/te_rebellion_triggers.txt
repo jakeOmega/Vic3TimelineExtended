@@ -98,12 +98,23 @@ te_reb_militant = {
 	trigger_if = {
 		limit = { te_reb_has_org = yes }
 		te_pa_v_stage >= 4
-		te_pa_v_arm >= 10
-		political_movement_radicalism >= 0.5
+		te_reb_gate_wing = yes
+		te_reb_gate_anger = yes
 	}
 	trigger_else = {
 		political_movement_radicalism >= 0.65
 	}
+}
+
+# Scope: political movement with an Armed organization. What else it needs before it may
+# rise, one by one: te_reb_census counts how many each stops.
+te_reb_gate_kind = { te_reb_kind_fights = yes }
+# 5, not the 10 a wing opens with: 11 of 16 Armed organizations stood below 10, and that alone
+# held back five of them (test game, 2026-12-25).
+te_reb_gate_wing = { te_pa_v_arm >= 5 }
+te_reb_gate_anger = { political_movement_radicalism >= 0.5 }
+te_reb_gate_rest = {
+	NOT = { has_variable = te_reb_quiet }
 }
 
 # Scope: political movement. It could take to the hills now.
@@ -144,9 +155,18 @@ te_reb_is_relieved = {
 
 # ---- The land ----
 
-# Scope: state. A rising could start or arrive here.
+# Scope: state. A rising could start or arrive here. The capital only in a country with no
+# other state: in the third test game most of the countries with a movement ready to rise
+# had just the one (Panama, El Salvador), and none of them ever could.
 te_reb_can_reach = {
-	is_capital = no
+	OR = {
+		is_capital = no
+		owner ?= {
+			NOT = {
+				any_scope_state = { is_capital = no }
+			}
+		}
+	}
 	is_under_colonization = no
 	state_population >= 50000
 	NOT = { has_variable = te_reb_in }
@@ -168,6 +188,16 @@ te_reb_its_land = {
 	}
 	trigger_else = {
 		te_reb_rural_share >= 0.4
+	}
+}
+
+# Scope: political movement, saved as te_reb_mv. Its country has a state it could rise in.
+te_reb_has_ground = {
+	owner ?= {
+		any_scope_state = {
+			te_reb_can_reach = yes
+			te_reb_its_land = yes
+		}
 	}
 }
 

@@ -19,10 +19,10 @@ The movement is matched itself, never by type. A month that finds it gone closes
 Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 10% to 40% by its activism and the seat's ground (`te_reb_start_chance`). At most two in a country, one a movement.
 
 - Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right.
-- With an organization (Private Actors): it is Armed, its armed wing has 10, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
+- With an organization (Private Actors): it is Armed, its armed wing has 5, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
 - None of its own in the last five years: kept on its states, on the movement, and by kind on the country for kinds with no people or faith.
 
-The seat is never the capital. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
+The seat is the capital only in a country with no other state. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
 
 ## Ground Held
 
