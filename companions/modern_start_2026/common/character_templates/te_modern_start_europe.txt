@@ -24,6 +24,19 @@ te_modern_start_ALB_bajram_begaj = {
 	home_region = STATE_ALBANIA
 	traits = { basic_political_operator }
 }
+te_modern_start_ALB_arben_kingji = {
+	first_name = te_modern_start_arben
+	last_name = te_modern_start_kingji
+	historical = yes
+	birth_date = 1970.12.22
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:albanian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ALBANIA
+}
 te_modern_start_AUS_christian_stocker = {
 	first_name = te_modern_start_christian
 	last_name = te_modern_start_stocker
@@ -50,6 +63,20 @@ te_modern_start_AUS_alexander_van_der_bellen = {
 	ideology = ideology_humanitarian
 	home_region = STATE_AUSTRIA
 	traits = { expert_political_operator erudite }
+}
+te_modern_start_AUS_rudolf_striedinger = {
+	first_name = te_modern_start_rudolf
+	last_name = te_modern_start_striedinger
+	historical = yes
+	birth_date = 1961.9.26
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_europe
+	culture = cu:cm_german
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_AUSTRIA
 }
 te_modern_start_BEL_king_philippe = {
 	first_name = te_modern_start_king
@@ -89,6 +116,18 @@ te_modern_start_BEL_princess_elisabeth = {
 	ideology = ideology_moderate
 	home_region = STATE_FLANDERS
 }
+te_modern_start_BEL_frederik_vansina = {
+	first_name = te_modern_start_frederik
+	last_name = te_modern_start_vansina
+	historical = yes
+	birth_date = 1964.7.3
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:flemish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BOS_borjana_kristo = {
 	first_name = te_modern_start_borjana
 	last_name = te_modern_start_kristo
@@ -115,6 +154,18 @@ te_modern_start_BOS_zeljko_komsic = {
 	home_region = STATE_BOSNIA
 	traits = { experienced_political_operator basic_diplomat }
 }
+te_modern_start_BOS_gojko_knezevic = {
+	first_name = te_modern_start_gojko
+	last_name = te_modern_start_knezevic
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:serb
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BUL_rosen_zhelyazkov = {
 	first_name = te_modern_start_rosen
 	last_name = te_modern_start_zhelyazkov
@@ -139,6 +190,19 @@ te_modern_start_BUL_rumen_radev = {
 	ideology = ideology_moderate
 	home_region = STATE_NORTHERN_THRACE
 	traits = { basic_political_operator }
+}
+te_modern_start_BUL_emil_eftimov = {
+	first_name = te_modern_start_emil
+	last_name = te_modern_start_eftimov
+	historical = yes
+	birth_date = 1961.8.16
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:bulgarian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_BULGARIA
 }
 te_modern_start_BYE_alexander_lukashenko = {
 	first_name = te_modern_start_alexander
@@ -165,6 +229,19 @@ te_modern_start_BYE_alexander_turchin = {
 	home_region = STATE_BREST
 	traits = { experienced_political_operator }
 }
+te_modern_start_BYE_pavel_muraveiko = {
+	first_name = te_modern_start_pavel
+	last_name = te_modern_start_muraveiko
+	historical = yes
+	birth_date = 1971.9.26
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:byelorussian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MINSK
+}
 te_modern_start_CPV_jose_maria_neves = {
 	first_name = te_modern_start_jose_maria
 	last_name = te_modern_start_neves
@@ -189,6 +266,18 @@ te_modern_start_CPV_ulisses_correia_e_silva = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_CAPE_VERDE
 	traits = { expert_political_operator }
+}
+te_modern_start_CPV_antonio_duarte_monteiro = {
+	first_name = te_modern_start_antonio_duarte
+	last_name = te_modern_start_monteiro
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_europe
+	culture = cu:afro_brazilian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_CRO_andrej_plenkovic = {
 	first_name = te_modern_start_andrej
@@ -215,6 +304,19 @@ te_modern_start_CRO_zoran_milanovic = {
 	home_region = STATE_CROATIA
 	traits = { experienced_political_operator }
 }
+te_modern_start_CRO_tihomir_kundid = {
+	first_name = te_modern_start_tihomir
+	last_name = te_modern_start_kundid
+	historical = yes
+	birth_date = 1969.2.2
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:croat
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_TRANSDANUBIA
+}
 te_modern_start_CZE_andrej_babis = {
 	first_name = te_modern_start_andrej
 	last_name = te_modern_start_babis
@@ -238,6 +340,19 @@ te_modern_start_CZE_petr_pavel = {
 	ideology = ideology_moderate
 	home_region = STATE_BOHEMIA
 	traits = { experienced_political_operator basic_diplomat }
+}
+te_modern_start_CZE_karel_rehka = {
+	first_name = te_modern_start_karel
+	last_name = te_modern_start_rehka
+	historical = yes
+	birth_date = 1975.2.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_europe
+	culture = cu:czech
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MORAVIA
 }
 te_modern_start_DEN_king_frederik_x = {
 	first_name = te_modern_start_king
@@ -277,6 +392,19 @@ te_modern_start_DEN_crown_prince_christian = {
 	ideology = ideology_moderate
 	home_region = STATE_ZEALAND
 }
+te_modern_start_DEN_michael_hyldgaard = {
+	first_name = te_modern_start_michael
+	last_name = te_modern_start_hyldgaard
+	historical = yes
+	birth_date = 1964.7.18
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_northern_europe
+	culture = cu:danish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ZEALAND
+}
 te_modern_start_EST_kristen_michal = {
 	first_name = te_modern_start_kristen
 	last_name = te_modern_start_michal
@@ -301,6 +429,19 @@ te_modern_start_EST_alar_karis = {
 	ideology = ideology_moderate
 	home_region = STATE_TARTU
 	traits = { basic_political_operator erudite }
+}
+te_modern_start_EST_andrus_merilo = {
+	first_name = te_modern_start_andrus
+	last_name = te_modern_start_merilo
+	historical = yes
+	birth_date = 1973.6.2
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:estonian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_TALINN
 }
 te_modern_start_FIN_petteri_orpo = {
 	first_name = te_modern_start_petteri
@@ -327,6 +468,19 @@ te_modern_start_FIN_alexander_stubb = {
 	home_region = STATE_UUSIMAA
 	traits = { experienced_political_operator experienced_diplomat }
 }
+te_modern_start_FIN_janne_jaakkola = {
+	first_name = te_modern_start_janne
+	last_name = te_modern_start_jaakkola
+	historical = yes
+	birth_date = 1967.7.17
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_northern_europe
+	culture = cu:finnish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_UUSIMAA
+}
 te_modern_start_FRA_emmanuel_macron = {
 	first_name = te_modern_start_emmanuel
 	last_name = te_modern_start_macron
@@ -351,6 +505,19 @@ te_modern_start_FRA_sebastien_lecornu = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_ILE_DE_FRANCE
 	traits = { experienced_political_operator }
+}
+te_modern_start_FRA_fabien_mandon = {
+	first_name = te_modern_start_fabien
+	last_name = te_modern_start_mandon
+	historical = yes
+	birth_date = 1969.10.19
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:french
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ILE_DE_FRANCE
 }
 te_modern_start_GBR_king_charles_iii = {
 	first_name = te_modern_start_king
@@ -389,6 +556,18 @@ te_modern_start_GBR_prince_william = {
 	ideology = ideology_moderate
 	home_region = STATE_HOME_COUNTIES
 }
+te_modern_start_GBR_sir_rich_knighton = {
+	first_name = te_modern_start_sir_rich
+	last_name = te_modern_start_knighton
+	historical = yes
+	birth_date = 1969.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:british
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_GER_friedrich_merz = {
 	first_name = te_modern_start_friedrich
 	last_name = te_modern_start_merz
@@ -413,6 +592,19 @@ te_modern_start_GER_frank_walter_steinmeier = {
 	ideology = ideology_reformer
 	home_region = STATE_WESTPHALIA
 	traits = { expert_political_operator experienced_diplomat }
+}
+te_modern_start_GER_carsten_breuer = {
+	first_name = te_modern_start_carsten
+	last_name = te_modern_start_breuer
+	historical = yes
+	birth_date = 1964.12.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_europe
+	culture = cu:cm_german
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_WESTPHALIA
 }
 te_modern_start_GRE_kyriakos_mitsotakis = {
 	first_name = te_modern_start_kyriakos
@@ -439,6 +631,19 @@ te_modern_start_GRE_konstantinos_tasoulas = {
 	home_region = STATE_THESSALIA
 	traits = { experienced_political_operator }
 }
+te_modern_start_GRE_dimitrios_choupis = {
+	first_name = te_modern_start_dimitrios
+	last_name = te_modern_start_choupis
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:greek
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MACEDONIA
+}
 te_modern_start_HUN_viktor_orban = {
 	first_name = te_modern_start_viktor
 	last_name = te_modern_start_orban
@@ -463,6 +668,19 @@ te_modern_start_HUN_tamas_sulyok = {
 	ideology = ideology_moderate
 	home_region = STATE_CENTRAL_HUNGARY
 	traits = { basic_political_operator erudite }
+}
+te_modern_start_HUN_gabor_borondi = {
+	first_name = te_modern_start_gabor
+	last_name = te_modern_start_borondi
+	historical = yes
+	birth_date = 1971.4.6
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:hungarian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_TRANSDANUBIA
 }
 te_modern_start_ICL_kristrun_frostadottir = {
 	first_name = te_modern_start_kristrun
@@ -517,6 +735,19 @@ te_modern_start_IRE_catherine_connolly = {
 	home_region = STATE_CONNAUGHT
 	traits = { experienced_political_operator }
 }
+te_modern_start_IRE_rossa_mulcahy = {
+	first_name = te_modern_start_rossa
+	last_name = te_modern_start_mulcahy
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:irish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_LEINSTER
+}
 te_modern_start_ITA_giorgia_meloni = {
 	first_name = te_modern_start_giorgia
 	last_name = te_modern_start_meloni
@@ -543,6 +774,19 @@ te_modern_start_ITA_sergio_mattarella = {
 	home_region = STATE_SICILY
 	traits = { expert_political_operator erudite }
 }
+te_modern_start_ITA_luciano_portolano = {
+	first_name = te_modern_start_luciano
+	last_name = te_modern_start_portolano
+	historical = yes
+	birth_date = 1960.9.18
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_europe
+	culture = cu:cm_italian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SICILY
+}
 te_modern_start_KAZ_kassym_jomart_tokayev = {
 	first_name = te_modern_start_kassym_jomart
 	last_name = te_modern_start_tokayev
@@ -567,6 +811,18 @@ te_modern_start_KAZ_olzhas_bektenov = {
 	ideology = ideology_market_liberal
 	home_region = STATE_JETISY
 	traits = { basic_political_operator master_bureaucrat }
+}
+te_modern_start_KAZ_sultan_kamaletdinov = {
+	first_name = te_modern_start_sultan
+	last_name = te_modern_start_kamaletdinov
+	historical = yes
+	birth_date = 1965.2.12
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_asia
+	culture = cu:kazak
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_KOS_albin_kurti = {
 	first_name = te_modern_start_albin
@@ -594,6 +850,19 @@ te_modern_start_KOS_vjosa_osmani = {
 	home_region = STATE_KOSOVO
 	traits = { experienced_political_operator erudite }
 }
+te_modern_start_KOS_bashkim_jashari = {
+	first_name = te_modern_start_bashkim
+	last_name = te_modern_start_jashari
+	historical = yes
+	birth_date = 1977.11.15
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:albanian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_KOSOVO
+}
 te_modern_start_KYR_sadyr_japarov = {
 	first_name = te_modern_start_sadyr
 	last_name = te_modern_start_japarov
@@ -617,6 +886,18 @@ te_modern_start_KYR_adylbek_kasymaliyev = {
 	ideology = ideology_moderate
 	home_region = STATE_KIRGHIZIA
 	traits = { experienced_political_operator }
+}
+te_modern_start_KYR_kumarbek_kalmataev = {
+	first_name = te_modern_start_kumarbek
+	last_name = te_modern_start_kalmataev
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_asia
+	culture = cu:kirgiz
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_LAT_evika_silina = {
 	first_name = te_modern_start_evika
@@ -644,6 +925,19 @@ te_modern_start_LAT_edgars_rinkevics = {
 	home_region = STATE_RIGA
 	traits = { experienced_political_operator experienced_diplomat }
 }
+te_modern_start_LAT_kaspars_pudans = {
+	first_name = te_modern_start_kaspars
+	last_name = te_modern_start_pudans
+	historical = yes
+	birth_date = 1976.3.23
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:latvian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_RIGA
+}
 te_modern_start_LIT_gitanas_nauseda = {
 	first_name = te_modern_start_gitanas
 	last_name = te_modern_start_nauseda
@@ -670,6 +964,19 @@ te_modern_start_LIT_inga_ruginiene = {
 	home_region = STATE_LITHUANIA
 	traits = { basic_political_operator }
 }
+te_modern_start_LIT_raimundas_vaiksnoras = {
+	first_name = te_modern_start_raimundas
+	last_name = te_modern_start_vaiksnoras
+	historical = yes
+	birth_date = 1970.7.12
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:lithuanian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_LITHUANIA
+}
 te_modern_start_LUX_grand_duke_guillaume_v = {
 	first_name = te_modern_start_grand_duke
 	last_name = te_modern_start_guillaume_v
@@ -693,6 +1000,18 @@ te_modern_start_LUX_luc_frieden = {
 	interest_group = ig_industrialists
 	ideology = ideology_market_liberal
 	traits = { expert_political_operator erudite }
+}
+te_modern_start_LUX_steve_thull = {
+	first_name = te_modern_start_steve
+	last_name = te_modern_start_thull
+	historical = yes
+	birth_date = 1967.4.23
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:wallonian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_MKD_hristijan_mickoski = {
 	first_name = te_modern_start_hristijan
@@ -718,6 +1037,19 @@ te_modern_start_MKD_gordana_siljanovska_davkova = {
 	ideology = ideology_market_liberal
 	home_region = STATE_SKOPIA
 	traits = { basic_political_operator erudite }
+}
+te_modern_start_MKD_sasko_lafciski = {
+	first_name = te_modern_start_sasko
+	last_name = te_modern_start_lafciski
+	historical = yes
+	birth_date = 1977.2.11
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:bulgarian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SKOPIA
 }
 te_modern_start_MLT_robert_abela = {
 	first_name = te_modern_start_robert
@@ -745,6 +1077,18 @@ te_modern_start_MLT_myriam_spiteri_debono = {
 	home_region = STATE_MALTA
 	traits = { expert_political_operator }
 }
+te_modern_start_MLT_clinton_j_o_neill = {
+	first_name = te_modern_start_clinton_j
+	last_name = te_modern_start_o_neill
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_europe
+	culture = cu:maltese
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_MOL_alexandru_munteanu = {
 	first_name = te_modern_start_alexandru
 	last_name = te_modern_start_munteanu
@@ -770,6 +1114,18 @@ te_modern_start_MOL_maia_sandu = {
 	ideology = ideology_liberal_leader
 	traits = { basic_political_operator }
 }
+te_modern_start_MOL_vitalie_micov = {
+	first_name = te_modern_start_vitalie
+	last_name = te_modern_start_micov
+	historical = yes
+	birth_date = 1981.5.26
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:romanian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_MON_milojko_spajic = {
 	first_name = te_modern_start_milojko
 	last_name = te_modern_start_spajic
@@ -793,6 +1149,19 @@ te_modern_start_MON_jakov_milatovic = {
 	ideology = ideology_moderate
 	home_region = STATE_MONTENEGRO
 	traits = { basic_political_operator master_bureaucrat }
+}
+te_modern_start_MON_zoran_lazarevic = {
+	first_name = te_modern_start_zoran
+	last_name = te_modern_start_lazarevic
+	historical = yes
+	birth_date = 1967.12.4
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:serb
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MONTENEGRO
 }
 te_modern_start_NET_king_willem_alexander = {
 	first_name = te_modern_start_king
@@ -829,6 +1198,19 @@ te_modern_start_NET_princess_catharina_amalia = {
 	heir = yes
 	culture = cu:dutch
 	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_HOLLAND
+}
+te_modern_start_NET_onno_eichelsheim = {
+	first_name = te_modern_start_onno
+	last_name = te_modern_start_eichelsheim
+	historical = yes
+	birth_date = 1966.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_western_europe
+	culture = cu:dutch
+	interest_group = ig_armed_forces
 	ideology = ideology_moderate
 	home_region = STATE_HOLLAND
 }
@@ -869,6 +1251,19 @@ te_modern_start_NOR_crown_prince_haakon = {
 	ideology = ideology_moderate
 	home_region = STATE_EASTERN_NORWAY
 }
+te_modern_start_NOR_eirik_kristoffersen = {
+	first_name = te_modern_start_eirik
+	last_name = te_modern_start_kristoffersen
+	historical = yes
+	birth_date = 1969.4.3
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_northern_europe
+	culture = cu:norwegian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_NORTHERN_NORWAY
+}
 te_modern_start_POL_donald_tusk = {
 	first_name = te_modern_start_donald
 	last_name = te_modern_start_tusk
@@ -893,6 +1288,19 @@ te_modern_start_POL_karol_nawrocki = {
 	ideology = ideology_moderate
 	home_region = STATE_WEST_PRUSSIA
 	traits = { basic_political_operator }
+}
+te_modern_start_POL_wiesaw_kukua = {
+	first_name = te_modern_start_wiesaw
+	last_name = te_modern_start_kukua
+	historical = yes
+	birth_date = 1972.3.16
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:polish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_GREATER_POLAND
 }
 te_modern_start_POR_marcelo_rebelo_de_sousa = {
 	first_name = te_modern_start_marcelo
@@ -919,6 +1327,19 @@ te_modern_start_POR_luis_montenegro = {
 	home_region = STATE_ENTRE_DOURO_E_MINHO
 	traits = { experienced_political_operator }
 }
+te_modern_start_POR_jose_nunes_da_fonseca = {
+	first_name = te_modern_start_jose_nunes
+	last_name = te_modern_start_da_fonseca
+	historical = yes
+	birth_date = 1961.3.19
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_europe
+	culture = cu:portuguese
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ESTREMADURA
+}
 te_modern_start_ROM_nicusor_dan = {
 	first_name = te_modern_start_nicusor
 	last_name = te_modern_start_dan
@@ -944,6 +1365,19 @@ te_modern_start_ROM_ilie_bolojan = {
 	home_region = STATE_BEKES
 	traits = { experienced_political_operator }
 }
+te_modern_start_ROM_gheorghita_vlad = {
+	first_name = te_modern_start_gheorghita
+	last_name = te_modern_start_vlad
+	historical = yes
+	birth_date = 1969.9.7
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:romanian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_WALLACHIA
+}
 te_modern_start_RUS_vladimir_putin = {
 	first_name = te_modern_start_vladimir
 	last_name = te_modern_start_putin
@@ -967,6 +1401,19 @@ te_modern_start_RUS_mikhail_mishustin = {
 	ideology = ideology_moderate
 	home_region = STATE_MOSCOW
 	traits = { basic_political_operator engineer }
+}
+te_modern_start_RUS_valery_gerasimov = {
+	first_name = te_modern_start_valery
+	last_name = te_modern_start_gerasimov
+	historical = yes
+	birth_date = 1955.9.8
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_russia
+	culture = cu:russian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_KAZAN
 }
 te_modern_start_SER_uro_macut = {
 	first_name = te_modern_start_uro
@@ -993,6 +1440,18 @@ te_modern_start_SER_aleksandar_vucic = {
 	home_region = STATE_DELVIDEK
 	traits = { expert_political_operator }
 }
+te_modern_start_SER_milan_mojsilovic = {
+	first_name = te_modern_start_milan
+	last_name = te_modern_start_mojsilovic
+	historical = yes
+	birth_date = 1967.8.3
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:serb
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SLV_robert_fico = {
 	first_name = te_modern_start_robert
 	last_name = te_modern_start_fico
@@ -1017,6 +1476,19 @@ te_modern_start_SLV_peter_pellegrini = {
 	ideology = ideology_reformer
 	home_region = STATE_SLOVAKIA
 	traits = { experienced_political_operator }
+}
+te_modern_start_SLV_daniel_zmeko = {
+	first_name = te_modern_start_daniel
+	last_name = te_modern_start_zmeko
+	historical = yes
+	birth_date = 1967.11.24
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:slovak
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SLOVAKIA
 }
 te_modern_start_SLO_robert_golob = {
 	first_name = te_modern_start_robert
@@ -1043,6 +1515,18 @@ te_modern_start_SLO_natasa_pirc_musar = {
 	ideology = ideology_moderate
 	home_region = STATE_SLOVENIA
 	traits = { basic_political_operator }
+}
+te_modern_start_SLO_robert_glavas = {
+	first_name = te_modern_start_robert
+	last_name = te_modern_start_glavas
+	historical = yes
+	birth_date = 1962.8.9
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_balkans
+	culture = cu:slovene
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_SPA_king_felipe_vi = {
 	first_name = te_modern_start_king
@@ -1082,6 +1566,19 @@ te_modern_start_SPA_princess_leonor = {
 	ideology = ideology_moderate
 	home_region = STATE_NEW_CASTILE
 }
+te_modern_start_SPA_teodoro_esteban_lopez_calderon = {
+	first_name = te_modern_start_teodoro_esteban
+	last_name = te_modern_start_lopez_calderon
+	historical = yes
+	birth_date = 1954.5.3
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_europe
+	culture = cu:spanish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MURCIA
+}
 te_modern_start_SWE_king_carl_xvi_gustaf = {
 	first_name = te_modern_start_king
 	last_name = te_modern_start_carl_xvi_gustaf
@@ -1120,6 +1617,19 @@ te_modern_start_SWE_crown_princess_victoria = {
 	ideology = ideology_moderate
 	home_region = STATE_SVEALAND
 }
+te_modern_start_SWE_michael_claesson = {
+	first_name = te_modern_start_michael
+	last_name = te_modern_start_claesson
+	historical = yes
+	birth_date = 1965.3.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_northern_europe
+	culture = cu:swedish
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_GOTALAND
+}
 te_modern_start_SWI_guy_parmelin = {
 	first_name = te_modern_start_guy
 	last_name = te_modern_start_parmelin
@@ -1132,6 +1642,19 @@ te_modern_start_SWI_guy_parmelin = {
 	ideology = ideology_traditionalist
 	home_region = STATE_WEST_SWITZERLAND
 	traits = { experienced_political_operator }
+}
+te_modern_start_SWI_benedikt_roos = {
+	first_name = te_modern_start_benedikt
+	last_name = te_modern_start_roos
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_europe
+	culture = cu:alemannic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_WEST_SWITZERLAND
 }
 te_modern_start_TJI_emomali_rahmon = {
 	first_name = te_modern_start_emomali
@@ -1158,6 +1681,18 @@ te_modern_start_TJI_kokhir_rasulzoda = {
 	home_region = STATE_FERGANA
 	traits = { experienced_political_operator }
 }
+te_modern_start_TJI_bobojon_saidzoda = {
+	first_name = te_modern_start_bobojon
+	last_name = te_modern_start_saidzoda
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_asia
+	culture = cu:tajik
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_TRC_serdar_berdimuhamedow = {
 	first_name = te_modern_start_serdar
 	last_name = te_modern_start_berdimuhamedow
@@ -1170,6 +1705,18 @@ te_modern_start_TRC_serdar_berdimuhamedow = {
 	ideology = ideology_authoritarian
 	home_region = STATE_TURKMENIA
 	traits = { basic_political_operator basic_diplomat }
+}
+te_modern_start_TRC_akmurad_anamedov = {
+	first_name = te_modern_start_akmurad
+	last_name = te_modern_start_anamedov
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_asia
+	culture = cu:turkmen
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_UKR_volodymyr_zelenskyy = {
 	first_name = te_modern_start_volodymyr
@@ -1197,6 +1744,18 @@ te_modern_start_UKR_yulia_svyrydenko = {
 	home_region = STATE_CHERNIHIV
 	traits = { basic_political_operator master_bureaucrat }
 }
+te_modern_start_UKR_oleksandr_syrskyi = {
+	first_name = te_modern_start_oleksandr
+	last_name = te_modern_start_syrskyi
+	historical = yes
+	birth_date = 1965.7.26
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_eastern_europe
+	culture = cu:ukrainian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_UZB_shavkat_mirziyoyev = {
 	first_name = te_modern_start_shavkat
 	last_name = te_modern_start_mirziyoyev
@@ -1221,4 +1780,16 @@ te_modern_start_UZB_abdulla_aripov = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_FERGANA
 	traits = { experienced_political_operator }
+}
+te_modern_start_UZB_zainobiddin_iminov = {
+	first_name = te_modern_start_zainobiddin
+	last_name = te_modern_start_iminov
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_asia
+	culture = cu:uzbek
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }

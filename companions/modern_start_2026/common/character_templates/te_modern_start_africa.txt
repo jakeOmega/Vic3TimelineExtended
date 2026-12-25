@@ -22,6 +22,19 @@ te_modern_start_AFC_bertrand_bisimwa = {
 	home_region = STATE_CONGO_ORIENTALE
 	traits = { basic_political_operator }
 }
+te_modern_start_AFC_sultani_makenga = {
+	first_name = te_modern_start_sultani
+	last_name = te_modern_start_makenga
+	historical = yes
+	birth_date = 1973.12.25
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:ruanda
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_CONGO_ORIENTALE
+}
 te_modern_start_AGO_joao_lourenco = {
 	first_name = te_modern_start_joao
 	last_name = te_modern_start_lourenco
@@ -35,6 +48,18 @@ te_modern_start_AGO_joao_lourenco = {
 	home_region = STATE_SOUTH_ANGOLA
 	traits = { experienced_political_operator }
 }
+te_modern_start_AGO_altino_carlos_jose_dos_santos = {
+	first_name = te_modern_start_altino_carlos_jose
+	last_name = te_modern_start_dos_santos
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:ovimbundu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BEN_patrice_talon = {
 	first_name = te_modern_start_patrice
 	last_name = te_modern_start_talon
@@ -47,6 +72,18 @@ te_modern_start_BEN_patrice_talon = {
 	ideology = ideology_moderate
 	home_region = STATE_DAHOMEY
 	traits = { basic_political_operator basic_entrepreneur }
+}
+te_modern_start_BEN_fructueux_gbaguidi = {
+	first_name = te_modern_start_fructueux
+	last_name = te_modern_start_gbaguidi
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:fon
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_BRD_evariste_ndayishimiye = {
 	first_name = te_modern_start_evariste
@@ -71,6 +108,18 @@ te_modern_start_BRD_nestor_ntahontuye = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_moderate
 	traits = { basic_political_operator }
+}
+te_modern_start_BRD_prime_niyongabo = {
+	first_name = te_modern_start_prime
+	last_name = te_modern_start_niyongabo
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:rundi
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_BST_king_letsie_iii = {
 	first_name = te_modern_start_king
@@ -109,6 +158,18 @@ te_modern_start_BST_prince_lerotholi_seeiso = {
 	ideology = ideology_moderate
 	home_region = STATE_ZULULAND
 }
+te_modern_start_BST_mojalefa_letsoela = {
+	first_name = te_modern_start_mojalefa
+	last_name = te_modern_start_letsoela
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_africa
+	culture = cu:sotho
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BUG_yoweri_museveni = {
 	first_name = te_modern_start_yoweri
 	last_name = te_modern_start_museveni
@@ -135,6 +196,18 @@ te_modern_start_BUG_robinah_nabbanja = {
 	home_region = STATE_UGANDA
 	traits = { experienced_political_operator }
 }
+te_modern_start_BUG_muhoozi_kainerugaba = {
+	first_name = te_modern_start_muhoozi
+	last_name = te_modern_start_kainerugaba
+	historical = yes
+	birth_date = 1974.4.24
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:baganda
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_CAF_faustin_archange_touadera = {
 	first_name = te_modern_start_faustin_archange
 	last_name = te_modern_start_touadera
@@ -160,6 +233,18 @@ te_modern_start_CAF_felix_moloua = {
 	home_region = STATE_UBANGI_SHARI
 	traits = { basic_political_operator }
 }
+te_modern_start_CAF_zephirin_mamadou = {
+	first_name = te_modern_start_zephirin
+	last_name = te_modern_start_mamadou
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:equatorial_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_CIV_alassane_ouattara = {
 	first_name = te_modern_start_alassane
 	last_name = te_modern_start_ouattara
@@ -184,6 +269,18 @@ te_modern_start_CIV_robert_beugre_mambe = {
 	ideology = ideology_moderate
 	home_region = STATE_IVORY_COAST
 	traits = { basic_political_operator }
+}
+te_modern_start_CIV_lassina_doumbia = {
+	first_name = te_modern_start_lassina
+	last_name = te_modern_start_doumbia
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:akan
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_CMO_azali_assoumani = {
 	first_name = te_modern_start_azali
@@ -222,6 +319,19 @@ te_modern_start_CMR_joseph_dion_ngute = {
 	ideology = ideology_moderate
 	traits = { experienced_political_operator }
 }
+te_modern_start_CMR_rene_claude_meka = {
+	first_name = te_modern_start_rene_claude
+	last_name = te_modern_start_meka
+	historical = yes
+	birth_date = 1939.2.2
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:equatorial_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SOUTH_CAMEROON
+}
 te_modern_start_COG_denis_sassou_nguesso = {
 	first_name = te_modern_start_denis
 	last_name = te_modern_start_sassou_nguesso
@@ -246,6 +356,19 @@ te_modern_start_COG_anatole_collinet_makosso = {
 	ideology = ideology_reformer
 	home_region = STATE_CONGO
 	traits = { experienced_political_operator }
+}
+te_modern_start_COG_guy_blanchard_okoi = {
+	first_name = te_modern_start_guy_blanchard
+	last_name = te_modern_start_okoi
+	historical = yes
+	birth_date = 1961.3.20
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:bakongo
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_CONGO
 }
 te_modern_start_ETH_abiy_ahmed = {
 	first_name = te_modern_start_abiy
@@ -273,6 +396,20 @@ te_modern_start_ETH_taye_atske_selassie = {
 	home_region = STATE_GONDER
 	traits = { basic_political_operator experienced_diplomat }
 }
+te_modern_start_ETH_birhanu_jula = {
+	first_name = te_modern_start_birhanu
+	last_name = te_modern_start_jula
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:oromo
+	religion = rel:oriental_orthodox
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_OROMIA
+}
 te_modern_start_GAB_brice_oligui_nguema = {
 	first_name = te_modern_start_brice
 	last_name = te_modern_start_oligui_nguema
@@ -286,6 +423,18 @@ te_modern_start_GAB_brice_oligui_nguema = {
 	home_region = STATE_GABON
 	traits = { basic_political_operator }
 }
+te_modern_start_GAB_aime_vivian_oyini = {
+	first_name = te_modern_start_aime_vivian
+	last_name = te_modern_start_oyini
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:equatorial_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_GHA_john_mahama = {
 	first_name = te_modern_start_john
 	last_name = te_modern_start_mahama
@@ -298,6 +447,18 @@ te_modern_start_GHA_john_mahama = {
 	ideology = ideology_reformer
 	home_region = STATE_GOLD_COAST
 	traits = { expert_political_operator }
+}
+te_modern_start_GHA_william_agyapong = {
+	first_name = te_modern_start_william
+	last_name = te_modern_start_agyapong
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:akan
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_GIN_mamadi_doumbouya = {
 	first_name = te_modern_start_mamadi
@@ -323,6 +484,18 @@ te_modern_start_GIN_bah_oury = {
 	home_region = STATE_GUINEA
 	traits = { expert_political_operator }
 }
+te_modern_start_GIN_ibrahima_sory_bangoura = {
+	first_name = te_modern_start_ibrahima_sory
+	last_name = te_modern_start_bangoura
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:mande
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_GMB_adama_barrow = {
 	first_name = te_modern_start_adama
 	last_name = te_modern_start_barrow
@@ -335,6 +508,18 @@ te_modern_start_GMB_adama_barrow = {
 	ideology = ideology_moderate
 	home_region = STATE_SENEGAL
 	traits = { basic_political_operator basic_entrepreneur }
+}
+te_modern_start_GMB_yankuba_drammeh = {
+	first_name = te_modern_start_yankuba
+	last_name = te_modern_start_drammeh
+	historical = yes
+	birth_date = 1963.8.29
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:wolof
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_GNB_horta_inta_a_na_man = {
 	first_name = te_modern_start_horta
@@ -359,6 +544,18 @@ te_modern_start_GNB_ilidio_vieira_te = {
 	ideology = ideology_moderate
 	home_region = STATE_GUINEA
 	traits = { basic_political_operator }
+}
+te_modern_start_GNB_tomas_djassi = {
+	first_name = te_modern_start_tomas
+	last_name = te_modern_start_djassi
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:mande
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_GNQ_teodoro_obiang_nguema_mbasogo = {
 	first_name = te_modern_start_teodoro
@@ -396,6 +593,18 @@ te_modern_start_KEN_william_ruto = {
 	ideology = ideology_market_liberal
 	traits = { experienced_political_operator basic_entrepreneur }
 }
+te_modern_start_KEN_charles_muriu_kahariri = {
+	first_name = te_modern_start_charles_muriu
+	last_name = te_modern_start_kahariri
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:kikuyu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_KON_felix_tshisekedi = {
 	first_name = te_modern_start_felix
 	last_name = te_modern_start_tshisekedi
@@ -421,6 +630,18 @@ te_modern_start_KON_judith_suminwa_tuluka = {
 	home_region = STATE_BAS_CONGO
 	traits = { basic_political_operator }
 }
+te_modern_start_KON_jules_banza_mwilambwe = {
+	first_name = te_modern_start_jules
+	last_name = te_modern_start_banza_mwilambwe
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:bakongo
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_LIB_joseph_boakai = {
 	first_name = te_modern_start_joseph
 	last_name = te_modern_start_boakai
@@ -432,6 +653,18 @@ te_modern_start_LIB_joseph_boakai = {
 	interest_group = ig_industrialists
 	ideology = ideology_market_liberal
 	traits = { experienced_political_operator }
+}
+te_modern_start_LIB_davidson_f_forleh = {
+	first_name = te_modern_start_davidson_f
+	last_name = te_modern_start_forleh
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:afro_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_MAD_michael_randrianirina = {
 	first_name = te_modern_start_michael
@@ -456,6 +689,18 @@ te_modern_start_MAD_herintsalama_rajaonarivelo = {
 	ideology = ideology_moderate
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_MAD_demosthene_pikulas = {
+	first_name = te_modern_start_demosthene
+	last_name = te_modern_start_pikulas
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:malagasy
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_MOS_ibrahim_traore = {
 	first_name = te_modern_start_ibrahim
 	last_name = te_modern_start_traore
@@ -479,6 +724,18 @@ te_modern_start_MOS_jean_emmanuel_ouedraogo = {
 	ideology = ideology_moderate
 	home_region = STATE_VOLTA
 	traits = { basic_political_operator }
+}
+te_modern_start_MOS_moussa_diallo = {
+	first_name = te_modern_start_moussa
+	last_name = te_modern_start_diallo
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:mossi
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_MOZ_daniel_chapo = {
 	first_name = te_modern_start_daniel
@@ -506,6 +763,18 @@ te_modern_start_MOZ_maria_benvinda_levy = {
 	home_region = STATE_LOURENCO_MARQUES
 	traits = { experienced_political_operator erudite }
 }
+te_modern_start_MOZ_julio_dos_santos_jane = {
+	first_name = te_modern_start_julio
+	last_name = te_modern_start_dos_santos_jane
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:shona
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_MWI_peter_mutharika = {
 	first_name = te_modern_start_peter
 	last_name = te_modern_start_mutharika
@@ -519,6 +788,18 @@ te_modern_start_MWI_peter_mutharika = {
 	home_region = STATE_MOCAMBIQUE
 	traits = { experienced_political_operator experienced_diplomat }
 }
+te_modern_start_MWI_george_jafu = {
+	first_name = te_modern_start_george
+	last_name = te_modern_start_jafu
+	historical = yes
+	birth_date = 1962.11.19
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:lacustrine_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_NIG_bola_tinubu = {
 	first_name = te_modern_start_bola
 	last_name = te_modern_start_tinubu
@@ -531,6 +812,19 @@ te_modern_start_NIG_bola_tinubu = {
 	ideology = ideology_reformer
 	home_region = STATE_YORUBA_STATES
 	traits = { expert_political_operator basic_entrepreneur }
+}
+te_modern_start_NIG_olufemi_oluyede = {
+	first_name = te_modern_start_olufemi
+	last_name = te_modern_start_oluyede
+	historical = yes
+	birth_date = 1968.2.28
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:yoruba
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_BENIN
 }
 te_modern_start_NMB_netumbo_nandi_ndaitwah = {
 	first_name = te_modern_start_netumbo
@@ -558,6 +852,19 @@ te_modern_start_NMB_elijah_ngurare = {
 	home_region = STATE_HEREROLAND
 	traits = { basic_political_operator }
 }
+te_modern_start_NMB_martin_pinehas = {
+	first_name = te_modern_start_martin
+	last_name = te_modern_start_pinehas
+	historical = yes
+	birth_date = 1962.11.11
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_africa
+	culture = cu:kavango_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_HEREROLAND
+}
 te_modern_start_RWD_paul_kagame = {
 	first_name = te_modern_start_paul
 	last_name = te_modern_start_kagame
@@ -582,6 +889,18 @@ te_modern_start_RWD_justin_nsengiyumva = {
 	ideology = ideology_moderate
 	traits = { basic_political_operator }
 }
+te_modern_start_RWD_mubarak_muganga = {
+	first_name = te_modern_start_mubarak
+	last_name = te_modern_start_muganga
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:ruanda
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SAF_cyril_ramaphosa = {
 	first_name = te_modern_start_cyril
 	last_name = te_modern_start_ramaphosa
@@ -594,6 +913,18 @@ te_modern_start_SAF_cyril_ramaphosa = {
 	ideology = ideology_reformer
 	home_region = STATE_TRANSVAAL
 	traits = { experienced_political_operator basic_entrepreneur }
+}
+te_modern_start_SAF_rudzani_maphwanya = {
+	first_name = te_modern_start_rudzani
+	last_name = te_modern_start_maphwanya
+	historical = yes
+	birth_date = 1960.11.23
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_africa
+	culture = cu:sotho
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_SEN_bassirou_diomaye_faye = {
 	first_name = te_modern_start_bassirou
@@ -620,6 +951,18 @@ te_modern_start_SEN_ousmane_sonko = {
 	home_region = STATE_SENEGAL
 	traits = { basic_political_operator }
 }
+te_modern_start_SEN_mbaye_cisse = {
+	first_name = te_modern_start_mbaye
+	last_name = te_modern_start_cisse
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:wolof
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SIL_julius_maada_bio = {
 	first_name = te_modern_start_julius
 	last_name = te_modern_start_maada_bio
@@ -633,6 +976,18 @@ te_modern_start_SIL_julius_maada_bio = {
 	home_region = STATE_SIERRA_LEONE
 	traits = { expert_political_operator }
 }
+te_modern_start_SIL_sullay_ibrahim_sesay = {
+	first_name = te_modern_start_sullay_ibrahim
+	last_name = te_modern_start_sesay
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:kissi
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SOL_abdirahman_mohamed_abdullahi = {
 	first_name = te_modern_start_abdirahman_mohamed
 	last_name = te_modern_start_abdullahi
@@ -645,6 +1000,19 @@ te_modern_start_SOL_abdirahman_mohamed_abdullahi = {
 	ideology = ideology_moderate
 	home_region = STATE_SOMALILAND
 	traits = { experienced_political_operator basic_diplomat }
+}
+te_modern_start_SOL_nimcaan_yusuf_osman = {
+	first_name = te_modern_start_nimcaan_yusuf
+	last_name = te_modern_start_osman
+	historical = yes
+	birth_date = 1985.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:somali
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SOMALILAND
 }
 te_modern_start_SOM_hassan_sheikh_mohamud = {
 	first_name = te_modern_start_hassan_sheikh
@@ -669,6 +1037,19 @@ te_modern_start_SOM_hamza_abdi_barre = {
 	ideology = ideology_market_liberal
 	home_region = STATE_SOMALILAND
 	traits = { basic_political_operator }
+}
+te_modern_start_SOM_odowaa_yusuf_rageh = {
+	first_name = te_modern_start_odowaa_yusuf
+	last_name = te_modern_start_rageh
+	historical = yes
+	birth_date = 1987.4.14
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:somali
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SOMALILAND
 }
 te_modern_start_STP_carlos_vila_nova = {
 	first_name = te_modern_start_carlos
@@ -695,6 +1076,18 @@ te_modern_start_STP_americo_ramos = {
 	home_region = STATE_SOUTH_CAMEROON
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_STP_idalecio_pachire = {
+	first_name = te_modern_start_idalecio
+	last_name = te_modern_start_pachire
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_equatorial_africa
+	culture = cu:equatorial_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SWZ_king_mswati_iii = {
 	first_name = te_modern_start_king
 	last_name = te_modern_start_mswati_iii
@@ -719,6 +1112,18 @@ te_modern_start_SWZ_russell_dlamini = {
 	ideology = ideology_moderate
 	home_region = STATE_TRANSVAAL
 	traits = { basic_political_operator }
+}
+te_modern_start_SWZ_mashikilisane_fakudze = {
+	first_name = te_modern_start_mashikilisane
+	last_name = te_modern_start_fakudze
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_africa
+	culture = cu:nguni
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_TGO_faure_gnassingbe = {
 	first_name = te_modern_start_faure
@@ -745,6 +1150,18 @@ te_modern_start_TGO_jean_lucien_savi_de_tove = {
 	home_region = STATE_TOGO
 	traits = { basic_political_operator }
 }
+te_modern_start_TGO_dimini_allahare = {
+	first_name = te_modern_start_dimini
+	last_name = te_modern_start_allahare
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_west_africa
+	culture = cu:akan
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_TSW_duma_boko = {
 	first_name = te_modern_start_duma
 	last_name = te_modern_start_boko
@@ -757,6 +1174,18 @@ te_modern_start_TSW_duma_boko = {
 	ideology = ideology_moderate
 	home_region = STATE_BOTSWANA
 	traits = { basic_political_operator }
+}
+te_modern_start_TSW_mpho_churchill_orebotse_mophuting = {
+	first_name = te_modern_start_mpho_churchill_orebotse
+	last_name = te_modern_start_mophuting
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_southern_africa
+	culture = cu:tswana
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_TZA_samia_suluhu_hassan = {
 	first_name = te_modern_start_samia_suluhu
@@ -783,6 +1212,18 @@ te_modern_start_TZA_mwigulu_nchemba = {
 	ideology = ideology_reformer
 	traits = { experienced_political_operator }
 }
+te_modern_start_TZA_jacob_john_mkunda = {
+	first_name = te_modern_start_jacob_john
+	last_name = te_modern_start_mkunda
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:lacustrine_bantu
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_ZIM_emmerson_mnangagwa = {
 	first_name = te_modern_start_emmerson
 	last_name = te_modern_start_mnangagwa
@@ -796,6 +1237,19 @@ te_modern_start_ZIM_emmerson_mnangagwa = {
 	home_region = STATE_ZAMBEZI
 	traits = { expert_political_operator }
 }
+te_modern_start_ZIM_emmanuel_matatu = {
+	first_name = te_modern_start_emmanuel
+	last_name = te_modern_start_matatu
+	historical = yes
+	birth_date = 1952.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:shona
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ZAMBEZI
+}
 te_modern_start_ZMB_hakainde_hichilema = {
 	first_name = te_modern_start_hakainde
 	last_name = te_modern_start_hichilema
@@ -808,4 +1262,17 @@ te_modern_start_ZMB_hakainde_hichilema = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_ZAMBIA
 	traits = { basic_political_operator basic_entrepreneur }
+}
+te_modern_start_ZMB_geoffrey_choongo_zyeele = {
+	first_name = te_modern_start_geoffrey_choongo
+	last_name = te_modern_start_zyeele
+	historical = yes
+	birth_date = 1970.12.18
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_east_africa
+	culture = cu:lunda
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_ZAMBIA
 }
