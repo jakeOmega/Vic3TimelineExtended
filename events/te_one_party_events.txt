@@ -683,7 +683,7 @@ te_one_party.8 = {
 					}
 				}
 				if = {
-					limit = { te_ops_hold >= te_ops_vote_needs }
+					limit = { te_ops_hold >= te_ops_congress_keeps }
 					random_scope_character = {
 						limit = { has_variable = te_ops_leads }
 						save_scope_as = te_ops_old
@@ -714,6 +714,29 @@ te_one_party.9 = {
 				ruler = { NOT = { has_variable = te_ops_leads } }
 			}
 			trigger_event = { id = te_one_party.7 popup = yes }
+		}
+	}
+}
+
+# Two days after the game seated somebody outside an election: the party's leader comes
+# back, whatever the Hold on Power, since nobody has moved against them. The player
+# was told of the new ruler, so the return is not hidden either.
+te_one_party.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_ops_leader_passed_over = yes }
+			set_variable = { name = keep_current_ruler_var days = 7 }
+			random_scope_character = {
+				limit = { has_variable = te_ops_leads }
+				set_character_as_ruler = yes
+			}
+		}
+		if = {
+			limit = { has_variable = te_ops_reseating }
+			remove_variable = te_ops_reseating
 		}
 	}
 }

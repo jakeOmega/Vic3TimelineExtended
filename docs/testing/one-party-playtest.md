@@ -30,6 +30,8 @@ No congress line after two elections means that the strongest group's leader was
 
 - **One leader, not two.** After a plot succeeds, the old leader is gone and nobody else was seated for a day in between.
 - **A death.** Kill a one-party ruler: The Empty Chair comes three days later, once, and names the ruler the game chose.
+- **Only the system changes the leader.** In game C elections turned out Khrushchev (1954) and two leaders of China, with a Hold on Power of 44 to 61, and Choibalsan (1947) went without a vote. Now a leader with 40 or more rules again two days after a campaign ends, and any living leader does two days after the game seats somebody else outside an election. Not seen in a game yet.
+- **A script that seats a ruler** in a party-state, such as a companion's, isn't undone two days later.
 - **What the AI does.** After ten years, count the plots, purges and changes of leader in all Single-Party States. More than one fall in ten years for a typical country is too many; `te_ops_plot_below` is the dial. About two plots in 100 state-years are expected; still none in twice that would be too few.
 - **An army rival's coup.** The base game's Coup! entry opens with its text filled in ("personal ambitions"), and no plot or purge of ours is offered until it ends. If the coup wins, the entry shows the new ruler with no bar above 45.
 - **A civil war's winner.** Its entry stays open, a rebel winner holds none of `te_ops_awaiting`, `te_ops_quiet` and `coup_event_active` a day later, no bar is above 45, and the rival isn't somebody from the losing side.
