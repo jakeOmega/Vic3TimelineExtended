@@ -142,6 +142,7 @@ STATES = {
 		add_homeland = cu:visayan
 		add_homeland = cu:lumad
 		add_homeland = cu:moro
+		add_homeland = cu:filipino
 	}
 	s:STATE_LUZON = {
 		create_state = {
@@ -151,6 +152,7 @@ STATES = {
 		add_homeland = cu:filipino_mestizo
 		add_homeland = cu:tagalog
 		add_homeland = cu:ilocano
+		add_homeland = cu:filipino
 	}
 	s:STATE_VISAYAS = {
 		create_state = {
@@ -159,6 +161,7 @@ STATES = {
 		}
 		add_homeland = cu:filipino_mestizo
 		add_homeland = cu:visayan
+		add_homeland = cu:filipino
 	}
 	s:STATE_WEST_MICRONESIA = {
 		create_state = {

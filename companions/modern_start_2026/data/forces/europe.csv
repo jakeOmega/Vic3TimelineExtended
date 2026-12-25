@@ -1,41 +1,62 @@
-tag,name,kind,base,men,mix,ships,raised,commander,sources,note
-RUS,Armed Forces,army,MOSCOW,1300,armor=12;artillery=18;aircraft=8,,MOSCOW=10;KURSK=7;SAMARA=5;NIZHNY_NOVGOROD=5;ROSTOV=5;TOMSK=5;TAMBOV=5;ALTAI=5;SARATOV=4;VYATKA=4;KUBAN=4;YAROSLAVL=4;UFA=4;URAL=4;TOBOLSK=4;KAZAN=4;ORYOL=3,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-UKR,Armed Forces,army,KIEV,850,armor=12;artillery=18;aircraft=8,,KIEV=10;CHERSON=6;EAST_GALICIA=5;KHARKOV=5;VOLHYNIA=2;TAURIDA=2;CHERNIHIV=2;RUTHENIA=1;BESSARABIA=1;BUKOVINA=1;BREST=1,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-FRA,Armed Forces,army,ILE_DE_FRANCE,200,armor=12;artillery=18;aircraft=8,,ILE_DE_FRANCE=10;FRENCH_LOW_COUNTRIES=5;BRITTANY=5;RHONE=4;LANGUEDOC=4;NORMANDY=3,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-GER,Armed Forces,army,BRANDENBURG,180,armor=12;artillery=18;aircraft=8,,SAXONY=10;BAVARIA=7;RUHR=7;HANNOVER=5;HESSE=5,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-GBR,Armed Forces,army,HOME_COUNTIES,140,armor=12;artillery=18;aircraft=8,,HOME_COUNTIES=10;MIDLANDS=6;YORKSHIRE=5;LANCASHIRE=4;LOWLANDS=3,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-ITA,Armed Forces,army,LAZIO,160,armor=12;artillery=18;aircraft=8,,LOMBARDY=10;PIEDMONT=8;VENETIA=8;SICILY=7;CAMPANIA=7,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SPA,Armed Forces,army,NEW_CASTILE,120,armor=12;artillery=18;aircraft=8,,NEW_CASTILE=10;CATALONIA=9;LOWER_ANDALUSIA=9;UPPER_ANDALUSIA=8;GALICIA=8,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-POL,Armed Forces,army,MAZOVIA,200,armor=12;artillery=18;aircraft=8,,MAZOVIA=10;WEST_GALICIA=10;LESSER_POLAND=10;UPPER_SILESIA=8;GREATER_POLAND=7;POSEN=6,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-GRE,Armed Forces,army,ATTICA,130,armor=12;artillery=18;aircraft=8,,ATTICA=10;MACEDONIA=9;PELOPONNESE=6;THESSALIA=5;CRETE=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-ROM,Armed Forces,army,WALLACHIA,70,armor=12;artillery=18;aircraft=8,,WALLACHIA=10;MOLDAVIA=4;NORTHERN_TRANSYLVANIA=4;SOUTHERN_TRANSYLVANIA=4,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-HUN,Armed Forces,army,CENTRAL_HUNGARY,30,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-BUL,Armed Forces,army,BULGARIA,35,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-CZE,Armed Forces,army,BOHEMIA,27,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-FIN,Armed Forces,army,UUSIMAA,24,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SWE,Armed Forces,army,SVEALAND,25,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-NOR,Armed Forces,army,EASTERN_NORWAY,20,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-DEN,Armed Forces,army,ZEALAND,17,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-NET,Armed Forces,army,HOLLAND,35,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-BEL,Armed Forces,army,FLANDERS,23,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-POR,Armed Forces,army,ESTREMADURA,25,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-AUS,Armed Forces,army,AUSTRIA,16,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SWI,Armed Forces,army,WEST_SWITZERLAND,20,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-BYE,Armed Forces,army,MINSK,48,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-KAZ,Armed Forces,army,AKMOLINSK,39,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-UZB,Armed Forces,army,UZBEKIA,48,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-TRC,Armed Forces,army,TURKMENIA,36,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-KYR,Armed Forces,army,KIRGHIZIA,11,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-TJI,Armed Forces,army,TAJIKISTAN,9,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SER,Armed Forces,army,WESTERN_SERBIA,28,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-CRO,Armed Forces,army,CROATIA,15,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-BOS,Armed Forces,army,BOSNIA,10,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-ALB,Armed Forces,army,ALBANIA,7,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-MKD,Armed Forces,army,SKOPIA,6,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-MOL,Armed Forces,army,BESSARABIA,6,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SLO,Armed Forces,army,SLOVENIA,7,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-SLV,Armed Forces,army,SLOVAKIA,13,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-LIT,Armed Forces,army,LITHUANIA,16,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-LAT,Armed Forces,army,RIGA,7,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-EST,Armed Forces,army,TALINN,4,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-IRE,Armed Forces,army,LEINSTER,8,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+tag,name,kind,base,men,mix,ships,raised,front,commander,sources,note
+RUS,Joint Group of Forces,army,ROSTOV,710,armor=4;artillery=5;aircraft=2,,ROSTOV=8;KURSK=8;KUBAN=7;SARATOV=6;TAMBOV=5;SAMARA=5;TAURIDA=4;KHARKOV=3;CRIMEA=3;NORTH_CAUCASUS=4;STAVROPOL=3;ORYOL=3,yes,,pravda_syrskyi_2025_12;wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;simpleflying_stealth_2026,The men Ukraine's commander in chief counted in and around Ukraine in December 2025. Where they were raised is a guess: the south and west
+RUS,Home Forces,army,MOSCOW,554,armor=4;artillery=5;aircraft=2,,MOSCOW=10;INGRIA=5;NIZHNY_NOVGOROD=5;YAROSLAVL=4;KAZAN=4;URAL=5;UFA=4;TOMSK=5;ALTAI=4;TRANS_BAIKAL=3;OUTER_MANCHURIA=4;KOLA=2,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;simpleflying_stealth_2026,"What is left of the 1,264,000 men under arms once the men in and around Ukraine are taken off"
+UKR,Armed Forces,army,KIEV,900,armor=1;artillery=5,,KIEV=10;CHERSON=6;EAST_GALICIA=5;KHARKOV=5;VOLHYNIA=2;TAURIDA=2;CHERNIHIV=2;RUTHENIA=1;BESSARABIA=1;BUKOVINA=1;BREST=1,yes,,wp_ukraine_forces;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,"Men under arms in 2025, as Wikipedia gives them. The Military Balance has fewer, 677,000"
+FRA,Armed Forces,army,ILE_DE_FRANCE,204,armor=2;artillery=5;aircraft=2,,ILE_DE_FRANCE=10;FRENCH_LOW_COUNTRIES=5;BRITTANY=5;RHONE=4;LANGUEDOC=4;NORMANDY=3,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+GER,Armed Forces,army,BRANDENBURG,180,armor=2;artillery=5;aircraft=2,,SAXONY=10;BAVARIA=7;RUHR=7;HANNOVER=5;HESSE=5,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+GBR,Armed Forces,army,HOME_COUNTIES,141,armor=2;artillery=5;aircraft=1;stealth=1,,HOME_COUNTIES=10;MIDLANDS=6;YORKSHIRE=5;LANCASHIRE=4;LOWLANDS=3,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+ITA,Armed Forces,army,LAZIO,160,armor=1;artillery=5;aircraft=1;stealth=1,,LOMBARDY=10;PIEDMONT=8;VENETIA=8;SICILY=7;CAMPANIA=7,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+SPA,Armed Forces,army,NEW_CASTILE,122,armor=2;artillery=5;aircraft=2,,NEW_CASTILE=10;CATALONIA=9;LOWER_ANDALUSIA=9;UPPER_ANDALUSIA=8;GALICIA=8,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+POL,Armed Forces,army,MAZOVIA,173,armor=5;artillery=5;aircraft=1,,MAZOVIA=10;WEST_GALICIA=10;LESSER_POLAND=10;UPPER_SILESIA=8;GREATER_POLAND=7;POSEN=6,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+GRE,Armed Forces,army,ATTICA,132,armor=6;artillery=5;aircraft=3,,ATTICA=10;MACEDONIA=9;PELOPONNESE=6;THESSALIA=5;CRETE=2,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+ROM,Armed Forces,army,WALLACHIA,70,armor=6;artillery=5;aircraft=1,,WALLACHIA=10;MOLDAVIA=4;NORTHERN_TRANSYLVANIA=4;SOUTHERN_TRANSYLVANIA=4,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+HUN,Armed Forces,army,CENTRAL_HUNGARY,32,armor=6;artillery=5;aircraft=1,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+BUL,Armed Forces,army,BULGARIA,37,armor=6;artillery=5;aircraft=1,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+CZE,Armed Forces,army,BOHEMIA,27,armor=1;artillery=5;aircraft=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+FIN,Armed Forces,army,UUSIMAA,24,armor=6;artillery=5;aircraft=4,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+SWE,Armed Forces,army,SVEALAND,15,armor=6;artillery=5;aircraft=6,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+NOR,Armed Forces,army,EASTERN_NORWAY,25,armor=1;artillery=5;stealth=3,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_attack;wp_f35_operators,
+DEN,Armed Forces,army,ZEALAND,13,armor=3;artillery=5;aircraft=4;stealth=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+NET,Armed Forces,army,HOLLAND,34,armor=1;artillery=5;stealth=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_attack;wp_f35_operators,
+BEL,Armed Forces,army,FLANDERS,24,artillery=5;aircraft=5,,,,,wp_military_personnel;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+POR,Armed Forces,army,ESTREMADURA,26,armor=1;artillery=5;aircraft=3,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+AUS,Armed Forces,army,AUSTRIA,22,armor=3;artillery=5;aircraft=1,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+SWI,Armed Forces,army,WEST_SWITZERLAND,21,armor=6;artillery=5;aircraft=4,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+BYE,Armed Forces,army,MINSK,49,armor=6;artillery=5;aircraft=4,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+KAZ,Armed Forces,army,AKMOLINSK,39,armor=6;artillery=5;aircraft=3,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+UZB,Armed Forces,army,UZBEKIA,48,armor=6;artillery=5;aircraft=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+TRC,Armed Forces,army,TURKMENIA,36,armor=6;artillery=5;aircraft=3,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+KYR,Armed Forces,army,KIRGHIZIA,11,armor=6;artillery=5,,,,,wp_military_personnel;gfp_2026_tanks,
+TJI,Armed Forces,army,TAJIKISTAN,8.8,armor=4;artillery=5,,,,,wp_military_personnel;gfp_2026_tanks,
+SER,Armed Forces,army,WESTERN_SERBIA,28,armor=6;artillery=5;aircraft=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+CRO,Armed Forces,army,CROATIA,17,armor=3;artillery=5;aircraft=1,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+BOS,Armed Forces,army,BOSNIA,11,armor=4;artillery=5,,,,,wp_military_personnel;gfp_2026_tanks,
+ALB,Armed Forces,army,ALBANIA,7.5,artillery=5,,,,,wp_military_personnel,
+MKD,Armed Forces,army,SKOPIA,8,artillery=5,,,,,wp_military_personnel,
+MOL,Armed Forces,army,BESSARABIA,5.2,artillery=5,,,,,wp_military_personnel,
+SLO,Armed Forces,army,SLOVENIA,6.2,armor=6;artillery=5,,,,,wp_military_personnel;gfp_2026_tanks,
+SLV,Armed Forces,army,SLOVAKIA,16,armor=3;artillery=5;aircraft=1,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+LIT,Armed Forces,army,LITHUANIA,16,artillery=5,,,,,wp_military_personnel,
+LAT,Armed Forces,army,RIGA,6.6,artillery=5,,,,,wp_military_personnel,
+EST,Armed Forces,army,TALINN,7.1,artillery=5,,,,,wp_military_personnel,
+IRE,Armed Forces,army,LEINSTER,9.5,artillery=5,,,,,wp_military_personnel,
+KOS,Armed Forces,army,KOSOVO,3,artillery=5,,,,,wp_military_personnel,
+MON,Armed Forces,army,MONTENEGRO,2.9,artillery=5,,,,,wp_military_personnel,
+RUS,Northern Fleet,fleet,KOLA,,,guided_missile_destroyer=6;escort=18;submarine=5;nuclear_submarine=23,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,"Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess. The carrier Admiral Kuznetsov, out of service since 2017, is left out"
+RUS,Pacific Fleet,fleet,OUTER_MANCHURIA,,,guided_missile_destroyer=5;escort=23;submarine=7;nuclear_submarine=13,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess
+RUS,Baltic Fleet,fleet,EAST_PRUSSIA,,,guided_missile_destroyer=2;escort=22;submarine=2,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess
+RUS,Black Sea Fleet,fleet,KUBAN,,,escort=23;submarine=7,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026;wp_black_sea_fleet,"The warships likely operational in 2025, most of them at Novorossiysk"
+BUL,Navy,fleet,BULGARIA,,,escort=9,,,,gfp_2026_frigates;gfp_2026_corvettes,
+DEN,Navy,fleet,JUTLAND,,,escort=9,,,,gfp_2026_frigates,
+FRA,Navy,fleet,PROVENCE,,,carrier=1;assault_ship=3;guided_missile_destroyer=11;escort=5;nuclear_submarine=9,,,,gfp_2026_carriers;gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_carriers;aerocorner_nuclear_submarines,
+GBR,Navy,fleet,WEST_COUNTRY,,,carrier=2;guided_missile_destroyer=6;escort=7;nuclear_submarine=10,,,,gfp_2026_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_carriers;aerocorner_nuclear_submarines,
+GER,Navy,fleet,SCHLESWIG_HOLSTEIN,,,escort=17;submarine=6,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+GRE,Navy,fleet,ATTICA,,,escort=14;submarine=9,,,,gfp_2026_frigates;gfp_2026_submarines,
+ITA,Navy,fleet,APULIA,,,light_carrier=2;guided_missile_destroyer=3;escort=14;submarine=8,,,,gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_submarines;gfp_2026_carriers,"Cavour and Trieste, which both fly the F-35B, count as light carriers"
+NET,Navy,fleet,HOLLAND,,,escort=6;submarine=3,,,,gfp_2026_frigates;gfp_2026_submarines,
+NOR,Navy,fleet,WESTERN_NORWAY,,,escort=10;submarine=6,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+POL,Navy,fleet,WEST_PRUSSIA,,,escort=4,,,,gfp_2026_frigates;gfp_2026_corvettes,
+POR,Navy,fleet,ESTREMADURA,,,escort=7;submarine=2,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+ROM,Navy,fleet,DOBRUDJA,,,escort=10,,,,gfp_2026_frigates;gfp_2026_corvettes,
+SPA,Navy,fleet,LOWER_ANDALUSIA,,,assault_ship=1;escort=11;submarine=2,,,,gfp_2026_helicopter_carriers;gfp_2026_frigates;gfp_2026_submarines,
+SWE,Navy,fleet,GOTALAND,,,escort=7;submarine=4,,,,gfp_2026_corvettes;gfp_2026_submarines,

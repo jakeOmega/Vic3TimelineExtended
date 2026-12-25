@@ -37,6 +37,7 @@ import build_companies  # noqa: E402
 import build_map  # noqa: E402
 import build_nations  # noqa: E402
 import build_people  # noqa: E402
+import build_population  # noqa: E402
 import build_services  # noqa: E402
 import build_war_damage  # noqa: E402
 import read_census  # noqa: E402
@@ -1153,14 +1154,14 @@ def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: 
 
 
 def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
-    """{(owner, state): [(culture, religion, share)]}, from each territory's row or vanilla's 1836 mix, with the cultures
-    that had merged by 1946 as one."""
+    """{(owner, state): [(culture, religion, share)]}, from data/people (build_population.py) or the territory's own row,
+    with the merged cultures as one."""
     found = {}
     rows = {(g, r["territory"]): r["cultures"] for g in GROUPS for r in build_nations.read_rows("economy", g)}
     for t in territories():
         given = [c.split("=") for c in build_map.tags(rows[t.group, t.name])]
         for s in t.people:
-            mix = [(c, "", float(n)) for c, n in given] or [(c, r, n) for (c, r), n in pops_1836().get(s, {}).items()]
+            mix = [(c, "", float(n)) for c, n in given] or [(c, r, n) for (c, r), n in build_population.mixes()[s, t.owner].items()]
             total = sum(n for _, _, n in mix)
             joined: dict[tuple[str, str], float] = defaultdict(float)
             for c, r, n in mix:

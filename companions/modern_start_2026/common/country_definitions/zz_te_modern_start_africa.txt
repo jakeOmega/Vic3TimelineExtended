@@ -4,7 +4,7 @@ SDS = { # South Sudan
 	color = { 72 101 170 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { dinka nuba nuer }
+	cultures = { nilotic dinka nuer azande luo }
 	capital = STATE_EQUATORIA
 }
 
@@ -28,7 +28,7 @@ KEN = { # Kenya
 	color = { 60 140 127 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { kikuyu maasai somali }
+	cultures = { kikuyu lacustrine_bantu maasai luo swahili somali }
 	capital = STATE_KENYA
 }
 
@@ -36,7 +36,7 @@ MWI = { # Malawi
 	color = { 170 115 51 }
 	country_type = recognized
 	tier = principality
-	cultures = { chewa lacustrine_bantu lunda }
+	cultures = { chewa lomwe yao nguni tonga }
 	capital = STATE_KAZEMBE
 }
 
@@ -44,7 +44,7 @@ TZA = { # Tanzania
 	color = { 132 110 200 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { lacustrine_bantu nyamwezi sukuma }
+	cultures = { swahili lacustrine_bantu sukuma nyamwezi maasai }
 	capital = STATE_ZANZIBAR
 }
 
@@ -52,7 +52,7 @@ COG = { # Republic of the Congo
 	color = { 94 142 170 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { bakongo fluvian_bantu }
+	cultures = { bakongo equatorial_bantu mongo }
 	capital = STATE_CONGO
 }
 
@@ -68,7 +68,7 @@ ZMB = { # Zambia
 	color = { 60 72 200 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { lunda chewa kavango_bantu }
+	cultures = { luba tonga chewa lunda nguni }
 	capital = STATE_KAZEMBE
 }
 
@@ -76,7 +76,7 @@ GIN = { # Guinea
 	color = { 165 229 126 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { fulbe mande dyula }
+	cultures = { mande fulbe kissi }
 	capital = STATE_GUINEA
 }
 
@@ -84,7 +84,7 @@ CAF = { # Central African Republic
 	color = { 140 60 114 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { azande sara equatorial_bantu }
+	cultures = { sara fluvian_bantu azande fulbe }
 	capital = STATE_UBANGI_SHARI
 }
 
@@ -92,7 +92,7 @@ ERI = { # Eritrea
 	color = { 51 166 170 }
 	country_type = recognized
 	tier = principality
-	cultures = { tigray afar }
+	cultures = { tigray afar beja }
 	capital = STATE_ERITREA
 }
 
@@ -100,7 +100,7 @@ CIV = { # Ivory Coast
 	color = { 200 177 110 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { akan dyula kru }
+	cultures = { akan senufo dyula mossi mande kru }
 	capital = STATE_IVORY_COAST
 }
 
@@ -108,7 +108,7 @@ SEN = { # Senegal
 	color = { 157 98 229 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { fulbe wolof mande }
+	cultures = { wolof fulbe senufo mande bassa }
 	capital = STATE_SENEGAL
 }
 
@@ -116,7 +116,7 @@ NIG = { # Nigeria
 	color = { 42 140 58 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { fulbe hausa equatorial_bantu }
+	cultures = { hausa yoruba ibo tiv ibibio fulbe kanuri }
 	capital = STATE_HAUSALAND
 }
 
@@ -124,7 +124,7 @@ AGO = { # Angola
 	color = { 170 94 104 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { kavango_bantu ovimbundu lunda }
+	cultures = { bakongo ovimbundu kavango_bantu lunda }
 	capital = STATE_NORTH_ANGOLA
 }
 
@@ -132,7 +132,7 @@ TCD = { # Chad
 	color = { 85 134 200 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { fur equatorial_bantu teda }
+	cultures = { sara sudanese fur teda kanuri }
 	capital = STATE_WADDAI
 }
 
@@ -140,7 +140,7 @@ MOZ = { # Mozambique
 	color = { 140 77 140 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { sena lacustrine_bantu shona }
+	cultures = { makua tonga sena lomwe shona chewa }
 	capital = STATE_MOCAMBIQUE
 }
 
@@ -148,7 +148,7 @@ CMR = { # Cameroon
 	color = { 200 117 60 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { equatorial_bantu fulbe fang }
+	cultures = { tiv fang bassa fulbe sara kanuri }
 	capital = STATE_SOUTH_CAMEROON
 }
 
@@ -156,7 +156,7 @@ GAB = { # Gabon
 	color = { 138 126 229 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { fang equatorial_bantu bakongo }
+	cultures = { fang bakongo equatorial_bantu }
 	capital = STATE_GABON
 }
 
@@ -164,7 +164,7 @@ NER = { # Niger
 	color = { 74 140 60 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { hausa fulbe tuareg }
+	cultures = { hausa songhai tuareg fulbe kanuri }
 	capital = STATE_NIGER
 }
 
@@ -172,7 +172,7 @@ TGO = { # Togo
 	color = { 170 51 107 }
 	country_type = recognized
 	tier = principality
-	cultures = { ewe akan fon }
+	cultures = { mossi ewe akan }
 	capital = STATE_TOGO
 }
 
@@ -188,7 +188,7 @@ GNB = { # Guinea-Bissau
 	color = { 229 223 98 }
 	country_type = recognized
 	tier = principality
-	cultures = { fulbe mande dyula }
+	cultures = { bassa mande fulbe }
 	capital = STATE_GUINEA
 }
 
@@ -196,7 +196,7 @@ MRT = { # Mauritania
 	color = { 94 170 121 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { bidan haratin mande }
+	cultures = { haratin bidan fulbe }
 	capital = STATE_MAURITANIA
 }
 
@@ -204,7 +204,7 @@ GNQ = { # Equatorial Guinea
 	color = { 200 93 85 }
 	country_type = recognized
 	tier = principality
-	cultures = { fang equatorial_bantu bakongo }
+	cultures = { fang equatorial_bantu }
 	capital = STATE_GABON
 }
 
@@ -212,7 +212,7 @@ GMB = { # Gambia
 	color = { 69 104 229 }
 	country_type = recognized
 	tier = city_state
-	cultures = { fulbe wolof mande }
+	cultures = { mande fulbe wolof bassa }
 	capital = STATE_SENEGAL
 }
 
@@ -220,7 +220,7 @@ MUS = { # Mauritius
 	color = { 170 72 151 }
 	country_type = recognized
 	tier = city_state
-	cultures = { bihari afro_antillean }
+	cultures = { bihari afro_antillean tamil }
 	capital = STATE_INDIAN_OCEAN_TERRITORY
 }
 
@@ -236,7 +236,7 @@ CMO = { # Comoros
 	color = { 85 60 140 }
 	country_type = recognized
 	tier = city_state
-	cultures = { malagasy }
+	cultures = { swahili }
 	capital = STATE_SOUTH_MADAGASCAR
 }
 
@@ -252,7 +252,7 @@ STP = { # São Tomé and Príncipe
 	color = { 200 110 134 }
 	country_type = recognized
 	tier = city_state
-	cultures = { fang equatorial_bantu }
+	cultures = { afro_brazilian bakongo }
 	capital = STATE_SOUTH_CAMEROON
 }
 
@@ -260,6 +260,6 @@ AFC = { # Congo River Alliance
 	color = { 229 126 167 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { azande luba fluvian_bantu }
+	cultures = { lacustrine_bantu equatorial_bantu ruanda }
 	capital = STATE_CONGO_ORIENTALE
 }

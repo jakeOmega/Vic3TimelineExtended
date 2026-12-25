@@ -2,571 +2,620 @@
 POPS = {
 	s:STATE_ALXA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 9623 }
-			create_pop = { culture = manchu size = 1180 }
-			create_pop = { culture = mongol size = 258597 }
+			create_pop = { culture = han religion = atheist size = 674654 }
+			create_pop = { culture = han religion = confucian size = 265356 }
+			create_pop = { culture = han religion = sunni size = 188602 }
+			create_pop = { culture = han religion = mahayana size = 157155 }
+			create_pop = { culture = mongol religion = gelugpa size = 105322 }
+			create_pop = { culture = mongol religion = atheist size = 52612 }
 		}
 	}
 	s:STATE_ANNAM = {
 		region_state:VNM = {
-			create_pop = { culture = miao size = 938805 }
-			create_pop = { culture = vietnamese size = 17840484 }
-			create_pop = { culture = vietnamese religion = catholic size = 2306967 }
-			create_pop = { culture = vietnamese religion = confucian size = 4275714 }
-			create_pop = { culture = yue size = 341731 }
+			create_pop = { culture = vietnamese religion = atheist size = 9371857 }
+			create_pop = { culture = vietnamese religion = mahayana size = 2360320 }
+			create_pop = { culture = vietnamese religion = confucian size = 1110739 }
+			create_pop = { culture = vietnamese religion = catholic size = 1041317 }
+			create_pop = { culture = khmu religion = atheist size = 445483 }
+			create_pop = { culture = zhuang religion = atheist size = 445483 }
 		}
 	}
 	s:STATE_BANGKOK = {
 		region_state:SIA = {
-			create_pop = { culture = thai size = 14392482 }
-			create_pop = { culture = min size = 3111888 }
-			create_pop = { culture = hakka size = 583479 }
-			create_pop = { culture = lao size = 583479 }
-			create_pop = { culture = mon size = 388986 }
-			create_pop = { culture = khmer size = 194493 }
-			create_pop = { culture = malay size = 194493 }
+			create_pop = { culture = thai religion = theravada size = 17365016 }
+			create_pop = { culture = han religion = theravada size = 3117427 }
+			create_pop = { culture = lao religion = theravada size = 1199010 }
+			create_pop = { culture = burmese religion = theravada size = 839307 }
+			create_pop = { culture = thai religion = sunni size = 620140 }
 		}
 	}
 	s:STATE_BEIJING = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 33261133 }
-			create_pop = { culture = han religion = mahayana size = 8606725 }
-			create_pop = { culture = han religion = sunni size = 999187 }
-			create_pop = { culture = manchu size = 235155 }
+			create_pop = { culture = han religion = atheist size = 35589193 }
+			create_pop = { culture = han religion = confucian size = 16642501 }
+			create_pop = { culture = han religion = mahayana size = 10126713 }
+			create_pop = { culture = han religion = protestant size = 1526669 }
+			create_pop = { culture = manchu religion = atheist size = 1479944 }
+			create_pop = { culture = han religion = sunni size = 785448 }
+			create_pop = { culture = mongol religion = gelugpa size = 636364 }
+			create_pop = { culture = han religion = catholic size = 585657 }
+			create_pop = { culture = manchu religion = confucian size = 496688 }
+			create_pop = { culture = mongol religion = atheist size = 420722 }
 		}
 	}
 	s:STATE_BUSAN = {
 		region_state:SKO = {
-			create_pop = { culture = japanese size = 5619 }
-			create_pop = { culture = korean size = 11190264 }
-			create_pop = { culture = korean religion = mahayana size = 5511617 }
+			create_pop = { culture = korean religion = atheist size = 7957327 }
+			create_pop = { culture = korean religion = protestant size = 2179963 }
+			create_pop = { culture = korean religion = mahayana size = 1261451 }
+			create_pop = { culture = korean religion = catholic size = 820903 }
+			create_pop = { culture = han religion = atheist size = 257256 }
 		}
 	}
 	s:STATE_CAMBODIA = {
 		region_state:CAM = {
-			create_pop = { culture = champa religion = animist size = 93424 }
-			create_pop = { culture = champa religion = sunni size = 335486 }
-			create_pop = { culture = khmer size = 15785056 }
-			create_pop = { culture = khmer religion = animist size = 616600 }
-			create_pop = { culture = lao religion = animist size = 130794 }
-			create_pop = { culture = thai size = 74591 }
-			create_pop = { culture = vietnamese size = 242944 }
-			create_pop = { culture = yue size = 672505 }
+			create_pop = { culture = khmer religion = theravada size = 17510875 }
+			create_pop = { culture = champa religion = sunni size = 440525 }
 		}
 	}
 	s:STATE_CHIANG_MAI = {
 		region_state:SIA = {
-			create_pop = { culture = lao size = 1366776 }
-			create_pop = { culture = shan size = 4602818 }
-			create_pop = { culture = thai size = 8134109 }
-			create_pop = { culture = yue size = 185598 }
+			create_pop = { culture = thai religion = theravada size = 8152926 }
+			create_pop = { culture = karen religion = theravada size = 313574 }
 		}
 	}
 	s:STATE_CHONGQING = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 53024203 }
-			create_pop = { culture = han religion = mahayana size = 47996497 }
+			create_pop = { culture = han religion = atheist size = 34852095 }
+			create_pop = { culture = han religion = confucian size = 15299889 }
+			create_pop = { culture = han religion = mahayana size = 11156250 }
+			create_pop = { culture = yi religion = animist size = 1363092 }
+			create_pop = { culture = yi religion = atheist size = 1211637 }
+			create_pop = { culture = tibetan religion = gelugpa size = 856048 }
+			create_pop = { culture = han religion = protestant size = 590625 }
+			create_pop = { culture = yi religion = confucian size = 454364 }
 		}
 	}
 	s:STATE_CHUGOKU = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 10378945 }
-			create_pop = { culture = korean size = 136981 }
-			create_pop = { culture = ainu size = 21074 }
+			create_pop = { culture = japanese religion = mahayana size = 3259589 }
+			create_pop = { culture = japanese religion = shinto size = 2672140 }
+			create_pop = { culture = japanese religion = atheist size = 961971 }
 		}
 	}
 	s:STATE_DZUNGARIA = {
 		region_state:CHI = {
-			create_pop = { culture = uighur size = 1783373 }
-			create_pop = { culture = han size = 156247 }
-			create_pop = { culture = kazak size = 1061403 }
-			create_pop = { culture = kirgiz size = 78124 }
-			create_pop = { culture = mongol size = 102369 }
-			create_pop = { culture = tajik size = 13470 }
-			create_pop = { culture = russian size = 37715 }
+			create_pop = { culture = uighur religion = sunni size = 7165248 }
+			create_pop = { culture = han religion = atheist size = 3767328 }
+			create_pop = { culture = han religion = confucian size = 1738767 }
+			create_pop = { culture = han religion = mahayana size = 1086729 }
+			create_pop = { culture = kazak religion = sunni size = 971289 }
+			create_pop = { culture = han religion = sunni size = 652038 }
 		}
 	}
 	s:STATE_EASTERN_HUBEI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 19622436 }
-			create_pop = { culture = han religion = mahayana size = 8365752 }
-			create_pop = { culture = han religion = sunni size = 284420 }
-			create_pop = { culture = manchu size = 13192 }
+			create_pop = { culture = han religion = atheist size = 18515382 }
+			create_pop = { culture = han religion = confucian size = 7344945 }
+			create_pop = { culture = han religion = mahayana size = 4284551 }
+			create_pop = { culture = yi religion = atheist size = 1184462 }
+			create_pop = { culture = han religion = protestant size = 459059 }
 		}
 	}
 	s:STATE_FORMOSA = {
 		region_state:TWN = {
-			create_pop = { culture = min size = 16604640 }
-			create_pop = { culture = hakka size = 3228680 }
-			create_pop = { culture = han size = 2767440 }
-			create_pop = { culture = yuanzhumin size = 461240 }
+			create_pop = { culture = han religion = confucian size = 9043706 }
+			create_pop = { culture = han religion = mahayana size = 6505135 }
+			create_pop = { culture = han religion = atheist size = 6275985 }
+			create_pop = { culture = han religion = protestant size = 645841 }
+			create_pop = { culture = yuanzhumin religion = protestant size = 591333 }
 		}
 	}
 	s:STATE_FUJIAN = {
 		region_state:CHI = {
-			create_pop = { culture = hakka size = 2134136 }
-			create_pop = { culture = hakka religion = mahayana size = 1958888 }
-			create_pop = { culture = han size = 7185584 }
-			create_pop = { culture = han religion = mahayana size = 2122851 }
-			create_pop = { culture = manchu size = 4690 }
-			create_pop = { culture = miao size = 233673 }
-			create_pop = { culture = miao religion = mahayana size = 194727 }
-			create_pop = { culture = min size = 6250538 }
-			create_pop = { culture = min religion = mahayana size = 11702712 }
+			create_pop = { culture = han religion = confucian size = 16065671 }
+			create_pop = { culture = han religion = atheist size = 14987606 }
+			create_pop = { culture = han religion = mahayana size = 8634495 }
+			create_pop = { culture = han religion = protestant size = 1442030 }
+			create_pop = { culture = miao religion = confucian size = 548397 }
 		}
 	}
 	s:STATE_GANSU = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 1522406 }
-			create_pop = { culture = han religion = mahayana size = 253938 }
-			create_pop = { culture = han religion = sunni size = 168288 }
-			create_pop = { culture = kazak size = 20110 }
-			create_pop = { culture = manchu size = 1848 }
-			create_pop = { culture = mongol size = 727310 }
+			create_pop = { culture = han religion = atheist size = 2650425 }
+			create_pop = { culture = han religion = confucian size = 960416 }
+			create_pop = { culture = han religion = mahayana size = 503075 }
+			create_pop = { culture = han religion = sunni size = 342467 }
+			create_pop = { culture = tibetan religion = gelugpa size = 94817 }
 		}
 	}
 	s:STATE_GUANGDONG = {
 		region_state:CHI = {
-			create_pop = { culture = yue size = 17313523 }
-			create_pop = { culture = min size = 1970344 }
-			create_pop = { culture = portuguese size = 12104 }
-			create_pop = { culture = hakka size = 314934 }
-			create_pop = { culture = hakka religion = mahayana size = 282631 }
-			create_pop = { culture = han size = 3128298 }
-			create_pop = { culture = han religion = animist size = 825284 }
-			create_pop = { culture = manchu size = 20996 }
-			create_pop = { culture = miao size = 1437402 }
-			create_pop = { culture = miao religion = mahayana size = 1235522 }
-			create_pop = { culture = min religion = mahayana size = 1631173 }
-			create_pop = { culture = yue religion = catholic size = 20188 }
-			create_pop = { culture = yue religion = mahayana size = 23837978 }
-			create_pop = { culture = zhuang size = 432023 }
-			create_pop = { culture = zhuang religion = mahayana size = 472399 }
+			create_pop = { culture = han religion = atheist size = 30052061 }
+			create_pop = { culture = han religion = confucian size = 23502148 }
+			create_pop = { culture = han religion = mahayana size = 10295437 }
+			create_pop = { culture = zhuang religion = atheist size = 2354454 }
+			create_pop = { culture = zhuang religion = confucian size = 1451956 }
+			create_pop = { culture = zhuang religion = animist size = 1340490 }
+			create_pop = { culture = han religion = protestant size = 1130781 }
+			create_pop = { culture = miao religion = atheist size = 937537 }
+			create_pop = { culture = han religion = animist size = 775168 }
+			create_pop = { culture = han religion = catholic size = 529368 }
 		}
 	}
 	s:STATE_GUANGXI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 17224275 }
-			create_pop = { culture = han religion = mahayana size = 6512870 }
-			create_pop = { culture = manchu size = 4895 }
-			create_pop = { culture = miao size = 172681 }
-			create_pop = { culture = miao religion = mahayana size = 821858 }
-			create_pop = { culture = yue size = 1791713 }
-			create_pop = { culture = yue religion = mahayana size = 8283473 }
-			create_pop = { culture = zhuang size = 3252371 }
-			create_pop = { culture = zhuang religion = mahayana size = 10425765 }
+			create_pop = { culture = han religion = atheist size = 23423886 }
+			create_pop = { culture = han religion = confucian size = 12332577 }
+			create_pop = { culture = zhuang religion = animist size = 6576867 }
+			create_pop = { culture = han religion = mahayana size = 5804514 }
+			create_pop = { culture = zhuang religion = atheist size = 4460552 }
+			create_pop = { culture = zhuang religion = confucian size = 2770484 }
+			create_pop = { culture = miao religion = atheist size = 1766589 }
+			create_pop = { culture = miao religion = animist size = 1381175 }
+			create_pop = { culture = han religion = animist size = 1085598 }
+			create_pop = { culture = yi religion = atheist size = 712258 }
 		}
 	}
 	s:STATE_GUIZHOU = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 13533309 }
-			create_pop = { culture = han religion = mahayana size = 12022824 }
-			create_pop = { culture = han religion = sunni size = 128242 }
-			create_pop = { culture = manchu size = 10002 }
-			create_pop = { culture = miao size = 1894862 }
-			create_pop = { culture = yue size = 2436626 }
-			create_pop = { culture = zhuang size = 7149733 }
+			create_pop = { culture = han religion = atheist size = 14475109 }
+			create_pop = { culture = han religion = confucian size = 9290918 }
+			create_pop = { culture = han religion = mahayana size = 3860213 }
+			create_pop = { culture = miao religion = animist size = 3031694 }
+			create_pop = { culture = zhuang religion = animist size = 2847784 }
+			create_pop = { culture = zhuang religion = atheist size = 2595612 }
+			create_pop = { culture = miao religion = atheist size = 2421462 }
+			create_pop = { culture = yi religion = atheist size = 2060259 }
+			create_pop = { culture = han religion = animist size = 1342621 }
+			create_pop = { culture = yi religion = confucian size = 1037192 }
+			create_pop = { culture = zhuang religion = confucian size = 986295 }
+			create_pop = { culture = yi religion = animist size = 827658 }
+			create_pop = { culture = yi religion = mahayana size = 530581 }
 		}
 	}
 	s:STATE_HENAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 80917292 }
-			create_pop = { culture = han religion = jewish size = 10530 }
-			create_pop = { culture = han religion = mahayana size = 26379467 }
-			create_pop = { culture = han religion = sunni size = 3110398 }
-			create_pop = { culture = manchu size = 31613 }
+			create_pop = { culture = han religion = atheist size = 40005292 }
+			create_pop = { culture = han religion = confucian size = 20596784 }
+			create_pop = { culture = han religion = mahayana size = 13467128 }
+			create_pop = { culture = han religion = protestant size = 3960920 }
+			create_pop = { culture = han religion = sunni size = 633747 }
+			create_pop = { culture = han religion = catholic size = 554529 }
 		}
 	}
 	s:STATE_HINGGAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 6982043 }
-			create_pop = { culture = han religion = mahayana size = 454148 }
-			create_pop = { culture = han religion = sunni size = 24978 }
-			create_pop = { culture = manchu size = 139325 }
-			create_pop = { culture = mongol size = 3713807 }
+			create_pop = { culture = han religion = atheist size = 9798560 }
+			create_pop = { culture = han religion = confucian size = 4176628 }
+			create_pop = { culture = han religion = mahayana size = 2509674 }
+			create_pop = { culture = mongol religion = gelugpa size = 2046083 }
+			create_pop = { culture = mongol religion = atheist size = 1011990 }
+			create_pop = { culture = han religion = protestant size = 460964 }
 		}
 	}
 	s:STATE_HOKKAIDO = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 5860848 }
-			create_pop = { culture = korean size = 77351 }
-			create_pop = { culture = ainu size = 11900 }
+			create_pop = { culture = japanese religion = mahayana size = 2351981 }
+			create_pop = { culture = japanese religion = shinto size = 1928102 }
+			create_pop = { culture = japanese religion = atheist size = 694117 }
 		}
 	}
 	s:STATE_HOKUSHINETSU = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 11791632 }
-			create_pop = { culture = korean size = 155626 }
-			create_pop = { culture = ainu size = 23942 }
+			create_pop = { culture = japanese religion = mahayana size = 3220628 }
+			create_pop = { culture = japanese religion = shinto size = 2640200 }
+			create_pop = { culture = japanese religion = atheist size = 950472 }
 		}
 	}
 	s:STATE_HUNAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 45034399 }
-			create_pop = { culture = han religion = mahayana size = 25406012 }
-			create_pop = { culture = manchu size = 23642 }
-			create_pop = { culture = miao size = 1035740 }
-			create_pop = { culture = miao religion = mahayana size = 1148320 }
-			create_pop = { culture = yue size = 1643650 }
-			create_pop = { culture = yue religion = mahayana size = 1137038 }
+			create_pop = { culture = han religion = atheist size = 24493217 }
+			create_pop = { culture = han religion = confucian size = 10993365 }
+			create_pop = { culture = han religion = mahayana size = 6596019 }
+			create_pop = { culture = miao religion = atheist size = 1832228 }
+			create_pop = { culture = yi religion = atheist size = 1465782 }
+			create_pop = { culture = han religion = animist size = 1319204 }
+			create_pop = { culture = miao religion = confucian size = 610742 }
+			create_pop = { culture = han religion = protestant size = 571655 }
+			create_pop = { culture = yi religion = confucian size = 488594 }
+			create_pop = { culture = zhuang religion = atheist size = 488594 }
 		}
 	}
 	s:STATE_JIANGSU = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 41094369 }
-			create_pop = { culture = han religion = mahayana size = 15442240 }
-			create_pop = { culture = manchu size = 34991 }
+			create_pop = { culture = han religion = atheist size = 15891044 }
+			create_pop = { culture = han religion = confucian size = 7945522 }
+			create_pop = { culture = han religion = mahayana size = 5195149 }
+			create_pop = { culture = han religion = protestant size = 1527985 }
 		}
 	}
 	s:STATE_JIANGXI = {
 		region_state:CHI = {
-			create_pop = { culture = hakka size = 3115155 }
-			create_pop = { culture = hakka religion = mahayana size = 4602019 }
-			create_pop = { culture = han size = 22993733 }
-			create_pop = { culture = han religion = mahayana size = 6231712 }
-			create_pop = { culture = han religion = sunni size = 367589 }
-			create_pop = { culture = manchu size = 5452 }
-			create_pop = { culture = miao size = 398741 }
+			create_pop = { culture = han religion = atheist size = 24346989 }
+			create_pop = { culture = han religion = confucian size = 12694892 }
+			create_pop = { culture = han religion = mahayana size = 7254224 }
+			create_pop = { culture = han religion = protestant size = 1042795 }
 		}
 	}
 	s:STATE_KANSAI = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 12226510 }
-			create_pop = { culture = korean size = 161365 }
-			create_pop = { culture = ainu size = 24825 }
+			create_pop = { culture = japanese religion = mahayana size = 7711340 }
+			create_pop = { culture = japanese religion = shinto size = 6321588 }
+			create_pop = { culture = japanese religion = atheist size = 2275772 }
 		}
 	}
 	s:STATE_KANTO = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 23997833 }
-			create_pop = { culture = cm_american size = 338 }
-			create_pop = { culture = korean size = 316705 }
-			create_pop = { culture = ainu size = 48724 }
+			create_pop = { culture = japanese religion = mahayana size = 20526329 }
+			create_pop = { culture = japanese religion = shinto size = 16827038 }
+			create_pop = { culture = japanese religion = atheist size = 6057734 }
 		}
 	}
 	s:STATE_KYOTO = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 4106564 }
-			create_pop = { culture = korean size = 54198 }
-			create_pop = { culture = ainu size = 8338 }
+			create_pop = { culture = japanese religion = mahayana size = 1880090 }
+			create_pop = { culture = japanese religion = shinto size = 1541257 }
+			create_pop = { culture = japanese religion = atheist size = 554853 }
 		}
 	}
 	s:STATE_KYUSHU = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 16707964 }
-			create_pop = { culture = korean size = 220511 }
-			create_pop = { culture = ainu size = 33925 }
+			create_pop = { culture = japanese religion = mahayana size = 5841510 }
+			create_pop = { culture = japanese religion = shinto size = 4788743 }
+			create_pop = { culture = japanese religion = atheist size = 1723947 }
 		}
 	}
 	s:STATE_LAOS = {
 		region_state:LAO = {
-			create_pop = { culture = khmu size = 812062 }
-			create_pop = { culture = lao size = 5356264 }
-			create_pop = { culture = lao religion = animist size = 122362 }
-			create_pop = { culture = miao size = 672921 }
-			create_pop = { culture = shan size = 355971 }
-			create_pop = { culture = thai size = 604519 }
+			create_pop = { culture = lao religion = theravada size = 4571241 }
+			create_pop = { culture = khmu religion = animist size = 1536795 }
+			create_pop = { culture = miao religion = animist size = 880456 }
+			create_pop = { culture = lao religion = animist size = 391327 }
+			create_pop = { culture = khmu religion = theravada size = 384199 }
+			create_pop = { culture = yi religion = theravada size = 160083 }
 		}
 	}
 	s:STATE_MEKONG = {
 		region_state:VNM = {
-			create_pop = { culture = champa religion = animist size = 924482 }
-			create_pop = { culture = champa religion = hindu size = 147916 }
-			create_pop = { culture = champa religion = sunni size = 1516151 }
-			create_pop = { culture = khmer size = 3328133 }
-			create_pop = { culture = khmer religion = animist size = 92446 }
-			create_pop = { culture = min size = 221801 }
-			create_pop = { culture = vietnamese size = 19643317 }
-			create_pop = { culture = vietnamese religion = animist size = 2366675 }
-			create_pop = { culture = vietnamese religion = catholic size = 2152195 }
-			create_pop = { culture = vietnamese religion = confucian size = 2817748 }
-			create_pop = { culture = yue size = 295837 }
+			create_pop = { culture = vietnamese religion = atheist size = 21435314 }
+			create_pop = { culture = vietnamese religion = mahayana size = 16811512 }
+			create_pop = { culture = vietnamese religion = catholic size = 4684291 }
+			create_pop = { culture = vietnamese religion = confucian size = 3309044 }
+			create_pop = { culture = khmer religion = theravada size = 1580320 }
+			create_pop = { culture = champa religion = protestant size = 995602 }
+			create_pop = { culture = han religion = mahayana size = 842837 }
+			create_pop = { culture = zhuang religion = atheist size = 842837 }
+			create_pop = { culture = vietnamese religion = protestant size = 642664 }
+			create_pop = { culture = khmu religion = atheist size = 526773 }
+			create_pop = { culture = champa religion = animist size = 442490 }
+			create_pop = { culture = champa religion = catholic size = 405615 }
 		}
 	}
 	s:STATE_NAKHON_RATCHASIMA = {
 		region_state:SIA = {
-			create_pop = { culture = khmer size = 1152188 }
-			create_pop = { culture = lao size = 13028570 }
-			create_pop = { culture = thai size = 10952684 }
-			create_pop = { culture = yue size = 1063559 }
+			create_pop = { culture = lao religion = theravada size = 20720071 }
+			create_pop = { culture = thai religion = theravada size = 4440015 }
+			create_pop = { culture = khmer religion = theravada size = 3256011 }
+			create_pop = { culture = han religion = theravada size = 740003 }
 		}
 	}
 	s:STATE_NANJING = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 12709501 }
-			create_pop = { culture = han religion = mahayana size = 4718907 }
-			create_pop = { culture = manchu size = 81791 }
+			create_pop = { culture = han religion = atheist size = 12271740 }
+			create_pop = { culture = han religion = confucian size = 6135870 }
+			create_pop = { culture = han religion = mahayana size = 4011915 }
+			create_pop = { culture = han religion = protestant size = 1179975 }
 		}
 	}
 	s:STATE_NINGXIA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 19897840 }
-			create_pop = { culture = han religion = mahayana size = 6292651 }
-			create_pop = { culture = han religion = sunni size = 1548318 }
-			create_pop = { culture = manchu size = 8192 }
+			create_pop = { culture = han religion = atheist size = 14586334 }
+			create_pop = { culture = han religion = confucian size = 5319967 }
+			create_pop = { culture = han religion = sunni size = 3984053 }
+			create_pop = { culture = han religion = mahayana size = 2864467 }
+			create_pop = { culture = tibetan religion = gelugpa size = 424379 }
 		}
 	}
 	s:STATE_NORTHERN_ANHUI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 35101853 }
-			create_pop = { culture = han religion = mahayana size = 14411346 }
-			create_pop = { culture = han religion = sunni size = 1670602 }
+			create_pop = { culture = han religion = atheist size = 28251238 }
+			create_pop = { culture = han religion = confucian size = 14346332 }
+			create_pop = { culture = han religion = mahayana size = 9380294 }
+			create_pop = { culture = han religion = protestant size = 2758910 }
+			create_pop = { culture = han religion = sunni size = 441426 }
 		}
 	}
 	s:STATE_NORTHERN_MANCHURIA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 18560885 }
-			create_pop = { culture = manchu size = 1266127 }
-			create_pop = { culture = japanese size = 484900 }
-			create_pop = { culture = korean size = 835105 }
-			create_pop = { culture = mongol size = 404083 }
+			create_pop = { culture = han religion = atheist size = 12070914 }
+			create_pop = { culture = han religion = confucian size = 4821891 }
+			create_pop = { culture = han religion = mahayana size = 2463645 }
+			create_pop = { culture = mongol religion = gelugpa size = 571586 }
+			create_pop = { culture = han religion = protestant size = 489498 }
+			create_pop = { culture = manchu religion = atheist size = 485765 }
 		}
 	}
 	s:STATE_OUTER_MANCHURIA = {
 		region_state:RUS = {
-			create_pop = { culture = russian size = 2110011 }
-			create_pop = { culture = ukrainian size = 400635 }
-			create_pop = { culture = byelorussian size = 53418 }
-			create_pop = { culture = tatar size = 26709 }
-			create_pop = { culture = ashkenazi size = 53418 }
-			create_pop = { culture = evenki size = 26709 }
+			create_pop = { culture = russian religion = atheist size = 1451905 }
+			create_pop = { culture = russian religion = orthodox size = 589497 }
+			create_pop = { culture = russian religion = protestant size = 50699 }
 		}
 		region_state:CHI = {
-			create_pop = { culture = russian size = 38157 }
-			create_pop = { culture = ukrainian size = 7245 }
-			create_pop = { culture = byelorussian size = 966 }
-			create_pop = { culture = tatar size = 483 }
-			create_pop = { culture = ashkenazi size = 966 }
-			create_pop = { culture = evenki size = 483 }
+			create_pop = { culture = han religion = atheist size = 9564 }
+			create_pop = { culture = han religion = confucian size = 3792 }
+			create_pop = { culture = han religion = mahayana size = 1896 }
+			create_pop = { culture = han religion = protestant size = 408 }
+			create_pop = { culture = manchu religion = atheist size = 341 }
 		}
 	}
 	s:STATE_PYONGYANG = {
 		region_state:NKO = {
-			create_pop = { culture = korean size = 11193633 }
-			create_pop = { culture = korean religion = mahayana size = 4797267 }
+			create_pop = { culture = korean religion = atheist size = 13464604 }
+			create_pop = { culture = korean religion = confucian size = 2334871 }
+			create_pop = { culture = korean religion = animist size = 2156925 }
 		}
 	}
 	s:STATE_QINGHAI = {
 		region_state:CHI = {
-			create_pop = { culture = han religion = sunni size = 25915 }
-			create_pop = { culture = kazak size = 181316 }
-			create_pop = { culture = kazak religion = animist size = 323781 }
-			create_pop = { culture = manchu size = 1929 }
-			create_pop = { culture = mongol size = 854783 }
-			create_pop = { culture = tibetan size = 2653075 }
+			create_pop = { culture = han religion = atheist size = 2039976 }
+			create_pop = { culture = tibetan religion = gelugpa size = 1380860 }
+			create_pop = { culture = han religion = sunni size = 918004 }
+			create_pop = { culture = han religion = confucian size = 770944 }
+			create_pop = { culture = han religion = mahayana size = 533730 }
+			create_pop = { culture = mongol religion = gelugpa size = 180112 }
+			create_pop = { culture = turkmen religion = sunni size = 120075 }
 		}
 	}
 	s:STATE_RYUKYU_ISLANDS = {
 		region_state:JAP = {
-			create_pop = { culture = ryukyuan size = 987921 }
-			create_pop = { culture = japanese size = 9979 }
+			create_pop = { culture = ryukyuan religion = animist size = 470156 }
+			create_pop = { culture = ryukyuan religion = atheist size = 340040 }
+			create_pop = { culture = ryukyuan religion = mahayana size = 339864 }
+			create_pop = { culture = ryukyuan religion = shinto size = 133113 }
+			create_pop = { culture = japanese religion = atheist size = 96972 }
+			create_pop = { culture = ryukyuan religion = protestant size = 43196 }
+			create_pop = { culture = japanese religion = mahayana size = 41560 }
 		}
 	}
 	s:STATE_SAKHALIN = {
 		region_state:RUS = {
-			create_pop = { culture = russian size = 631500 }
+			create_pop = { culture = russian religion = atheist size = 317016 }
+			create_pop = { culture = russian religion = orthodox size = 128714 }
+			create_pop = { culture = russian religion = protestant size = 11070 }
 		}
 	}
 	s:STATE_SARIWON = {
 		region_state:NKO = {
-			create_pop = { culture = korean size = 5288208 }
-			create_pop = { culture = korean religion = mahayana size = 2847492 }
+			create_pop = { culture = korean religion = atheist size = 5945859 }
+			create_pop = { culture = korean religion = confucian size = 1031060 }
+			create_pop = { culture = korean religion = animist size = 952480 }
 		}
 	}
 	s:STATE_SEOUL = {
 		region_state:SKO = {
-			create_pop = { culture = korean size = 8414835 }
-			create_pop = { culture = korean religion = mahayana size = 4531065 }
+			create_pop = { culture = korean religion = atheist size = 17507280 }
+			create_pop = { culture = korean religion = protestant size = 4796236 }
+			create_pop = { culture = korean religion = mahayana size = 2775377 }
+			create_pop = { culture = korean religion = catholic size = 1806106 }
+			create_pop = { culture = han religion = atheist size = 566000 }
 		}
 		region_state:NKO = {
-			create_pop = { culture = korean size = 1610765 }
-			create_pop = { culture = korean religion = mahayana size = 867335 }
+			create_pop = { culture = korean religion = atheist size = 539067 }
+			create_pop = { culture = korean religion = confucian size = 93479 }
+			create_pop = { culture = korean religion = animist size = 86354 }
 		}
 	}
 	s:STATE_SHANDONG = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 80582222 }
-			create_pop = { culture = han religion = mahayana size = 40642578 }
+			create_pop = { culture = han religion = atheist size = 48921218 }
+			create_pop = { culture = han religion = confucian size = 25187162 }
+			create_pop = { culture = han religion = mahayana size = 16468529 }
+			create_pop = { culture = han religion = protestant size = 4843685 }
+			create_pop = { culture = han religion = sunni size = 774990 }
+			create_pop = { culture = han religion = catholic size = 678116 }
 		}
 	}
 	s:STATE_SHANXI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 27262596 }
-			create_pop = { culture = han religion = mahayana size = 7907567 }
-			create_pop = { culture = han religion = sunni size = 383389 }
-			create_pop = { culture = manchu size = 5749 }
+			create_pop = { culture = han religion = atheist size = 18216484 }
+			create_pop = { culture = han religion = confucian size = 9108242 }
+			create_pop = { culture = han religion = mahayana size = 5955389 }
+			create_pop = { culture = han religion = protestant size = 1751585 }
 		}
 	}
 	s:STATE_SHAOZHOU = {
 		region_state:CHI = {
-			create_pop = { culture = yue size = 18783586 }
-			create_pop = { culture = hakka size = 4486303 }
-			create_pop = { culture = min size = 94369 }
-			create_pop = { culture = british size = 31456 }
-			create_pop = { culture = hakka religion = mahayana size = 2388345 }
-			create_pop = { culture = han size = 8757262 }
-			create_pop = { culture = han religion = mahayana size = 2117326 }
-			create_pop = { culture = yue religion = mahayana size = 4234652 }
+			create_pop = { culture = han religion = atheist size = 36194802 }
+			create_pop = { culture = han religion = confucian size = 26831088 }
+			create_pop = { culture = han religion = mahayana size = 12404146 }
+			create_pop = { culture = han religion = protestant size = 1810230 }
+			create_pop = { culture = han religion = catholic size = 931823 }
+			create_pop = { culture = zhuang religion = atheist size = 823772 }
+			create_pop = { culture = miao religion = atheist size = 587326 }
+			create_pop = { culture = zhuang religion = confucian size = 497712 }
 		}
 	}
 	s:STATE_SHENGJING = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 41093894 }
-			create_pop = { culture = japanese size = 2008293 }
-			create_pop = { culture = manchu size = 2370620 }
-			create_pop = { culture = korean size = 1481638 }
-			create_pop = { culture = mongol size = 592655 }
+			create_pop = { culture = han religion = atheist size = 19937523 }
+			create_pop = { culture = han religion = confucian size = 7815642 }
+			create_pop = { culture = han religion = mahayana size = 3907821 }
+			create_pop = { culture = manchu religion = atheist size = 3179911 }
+			create_pop = { culture = manchu religion = confucian size = 1202407 }
+			create_pop = { culture = han religion = protestant size = 731901 }
+			create_pop = { culture = mongol religion = atheist size = 651691 }
+			create_pop = { culture = manchu religion = mahayana size = 601203 }
 		}
 	}
 	s:STATE_SHIKOKU = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 6392256 }
-			create_pop = { culture = korean size = 84365 }
-			create_pop = { culture = ainu size = 12979 }
+			create_pop = { culture = japanese religion = mahayana size = 1644949 }
+			create_pop = { culture = japanese religion = shinto size = 1348493 }
+			create_pop = { culture = japanese religion = atheist size = 485458 }
 		}
 	}
 	s:STATE_SICHUAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 19390284 }
-			create_pop = { culture = han religion = animist size = 5782605 }
-			create_pop = { culture = han religion = mahayana size = 21641424 }
-			create_pop = { culture = manchu size = 17728 }
-			create_pop = { culture = tibetan size = 7778596 }
-			create_pop = { culture = yi size = 6405862 }
+			create_pop = { culture = han religion = atheist size = 26664576 }
+			create_pop = { culture = han religion = confucian size = 11705610 }
+			create_pop = { culture = han religion = mahayana size = 8535403 }
+			create_pop = { culture = yi religion = animist size = 1390496 }
+			create_pop = { culture = yi religion = atheist size = 926997 }
+			create_pop = { culture = tibetan religion = gelugpa size = 654944 }
+			create_pop = { culture = han religion = protestant size = 451874 }
 		}
 	}
 	s:STATE_SOUTHERN_ANHUI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 19671531 }
-			create_pop = { culture = han religion = mahayana size = 4247904 }
-			create_pop = { culture = han religion = sunni size = 322811 }
-			create_pop = { culture = manchu size = 2753 }
+			create_pop = { culture = han religion = atheist size = 12904632 }
+			create_pop = { culture = han religion = confucian size = 6452316 }
+			create_pop = { culture = han religion = mahayana size = 4218822 }
+			create_pop = { culture = han religion = protestant size = 1240830 }
 		}
 	}
 	s:STATE_SOUTHERN_MANCHURIA = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 29067052 }
-			create_pop = { culture = manchu size = 1912660 }
-			create_pop = { culture = japanese size = 888983 }
-			create_pop = { culture = korean size = 1239188 }
-			create_pop = { culture = mongol size = 565716 }
+			create_pop = { culture = han religion = atheist size = 21106720 }
+			create_pop = { culture = han religion = confucian size = 8471980 }
+			create_pop = { culture = han religion = mahayana size = 4235990 }
+			create_pop = { culture = manchu religion = atheist size = 1171887 }
+			create_pop = { culture = han religion = protestant size = 669831 }
+			create_pop = { culture = korean religion = atheist size = 565727 }
+			create_pop = { culture = korean religion = protestant size = 409665 }
 		}
 	}
 	s:STATE_SUZHOU = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 23951347 }
-			create_pop = { culture = han religion = mahayana size = 15109953 }
+			create_pop = { culture = han religion = atheist size = 29273611 }
+			create_pop = { culture = han religion = confucian size = 14471487 }
+			create_pop = { culture = han religion = mahayana size = 10527880 }
+			create_pop = { culture = han religion = protestant size = 2369973 }
+			create_pop = { culture = han religion = catholic size = 474771 }
+			create_pop = { culture = han religion = sunni size = 410778 }
 		}
 	}
 	s:STATE_TIANSHAN = {
 		region_state:CHI = {
-			create_pop = { culture = uighur size = 6185178 }
-			create_pop = { culture = han size = 452574 }
-			create_pop = { culture = kazak size = 452574 }
-			create_pop = { culture = kirgiz size = 226287 }
-			create_pop = { culture = mongol size = 150858 }
-			create_pop = { culture = tajik size = 75429 }
+			create_pop = { culture = uighur religion = sunni size = 4911755 }
+			create_pop = { culture = han religion = atheist size = 2582491 }
+			create_pop = { culture = han religion = confucian size = 1191919 }
+			create_pop = { culture = han religion = mahayana size = 744949 }
+			create_pop = { culture = kazak religion = sunni size = 665816 }
+			create_pop = { culture = han religion = sunni size = 446970 }
 		}
 	}
 	s:STATE_TOHOKU = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 13774142 }
-			create_pop = { culture = korean size = 181791 }
-			create_pop = { culture = ainu size = 27968 }
+			create_pop = { culture = japanese religion = mahayana size = 3812051 }
+			create_pop = { culture = japanese religion = shinto size = 3125036 }
+			create_pop = { culture = japanese religion = atheist size = 1125013 }
 		}
 	}
 	s:STATE_TOKAI = {
 		region_state:JAP = {
-			create_pop = { culture = japanese size = 14710482 }
-			create_pop = { culture = korean size = 194148 }
-			create_pop = { culture = ainu size = 29869 }
+			create_pop = { culture = japanese religion = mahayana size = 7109940 }
+			create_pop = { culture = japanese religion = shinto size = 5828574 }
+			create_pop = { culture = japanese religion = atheist size = 2098287 }
 		}
 	}
 	s:STATE_TONKIN = {
 		region_state:VNM = {
-			create_pop = { culture = lao religion = animist size = 528221 }
-			create_pop = { culture = miao size = 1748668 }
-			create_pop = { culture = min size = 291435 }
-			create_pop = { culture = vietnamese size = 22974373 }
-			create_pop = { culture = vietnamese religion = catholic size = 4152919 }
-			create_pop = { culture = vietnamese religion = confucian size = 11679533 }
-			create_pop = { culture = yue size = 510008 }
-			create_pop = { culture = zhuang size = 601082 }
-			create_pop = { culture = zhuang religion = mahayana size = 200361 }
+			create_pop = { culture = vietnamese religion = atheist size = 19546377 }
+			create_pop = { culture = vietnamese religion = mahayana size = 3950942 }
+			create_pop = { culture = zhuang religion = atheist size = 3163456 }
+			create_pop = { culture = vietnamese religion = confucian size = 2735267 }
+			create_pop = { culture = vietnamese religion = catholic size = 1519593 }
+			create_pop = { culture = miao religion = animist size = 1405174 }
+			create_pop = { culture = khmu religion = animist size = 878234 }
+			create_pop = { culture = khmu religion = atheist size = 878234 }
+			create_pop = { culture = zhuang religion = mahayana size = 525125 }
 		}
 	}
 	s:STATE_ULIASTAI = {
 		region_state:MGL = {
-			create_pop = { culture = mongol size = 1419236 }
-			create_pop = { culture = kazak size = 77980 }
-			create_pop = { culture = russian size = 31192 }
-			create_pop = { culture = han size = 31192 }
+			create_pop = { culture = mongol religion = gelugpa size = 502974 }
+			create_pop = { culture = mongol religion = atheist size = 378236 }
+			create_pop = { culture = kazak religion = sunni size = 35970 }
+			create_pop = { culture = mongol religion = animist size = 23720 }
 		}
 	}
 	s:STATE_URGA = {
 		region_state:RUS = {
-			create_pop = { culture = mongol size = 8554 }
-			create_pop = { culture = kazak size = 470 }
-			create_pop = { culture = russian size = 188 }
-			create_pop = { culture = han size = 188 }
+			create_pop = { culture = russian religion = atheist size = 22989 }
+			create_pop = { culture = russian religion = orthodox size = 15594 }
+			create_pop = { culture = buryat religion = gelugpa size = 10857 }
+			create_pop = { culture = buryat religion = atheist size = 4830 }
+			create_pop = { culture = buryat religion = animist size = 1531 }
 		}
 		region_state:MGL = {
-			create_pop = { culture = mongol size = 1806168 }
-			create_pop = { culture = kazak size = 99240 }
-			create_pop = { culture = russian size = 39696 }
-			create_pop = { culture = han size = 39696 }
+			create_pop = { culture = mongol religion = gelugpa size = 1388002 }
+			create_pop = { culture = mongol religion = atheist size = 1043777 }
+			create_pop = { culture = kazak religion = sunni size = 99263 }
+			create_pop = { culture = mongol religion = animist size = 65458 }
 		}
 	}
 	s:STATE_WESTERN_HUBEI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 24890235 }
-			create_pop = { culture = han religion = mahayana size = 11078921 }
-			create_pop = { culture = han religion = sunni size = 398245 }
+			create_pop = { culture = han religion = atheist size = 15612591 }
+			create_pop = { culture = han religion = confucian size = 6043584 }
+			create_pop = { culture = han religion = mahayana size = 3525424 }
+			create_pop = { culture = yi religion = atheist size = 974602 }
 		}
 	}
 	s:STATE_XIAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 25762647 }
-			create_pop = { culture = han religion = mahayana size = 8112942 }
-			create_pop = { culture = han religion = sunni size = 877430 }
-			create_pop = { culture = manchu size = 24339 }
-			create_pop = { culture = mongol size = 4553342 }
+			create_pop = { culture = han religion = atheist size = 19441708 }
+			create_pop = { culture = han religion = confucian size = 9720854 }
+			create_pop = { culture = han religion = mahayana size = 6355943 }
+			create_pop = { culture = han religion = protestant size = 1869395 }
 		}
 	}
 	s:STATE_YANGHO = {
 		region_state:SKO = {
-			create_pop = { culture = korean size = 12970327 }
-			create_pop = { culture = korean religion = mahayana size = 9013273 }
+			create_pop = { culture = korean religion = atheist size = 7467715 }
+			create_pop = { culture = korean religion = protestant size = 2045830 }
+			create_pop = { culture = korean religion = mahayana size = 1183835 }
+			create_pop = { culture = korean religion = catholic size = 770393 }
+			create_pop = { culture = han religion = atheist size = 241427 }
 		}
 	}
 	s:STATE_YUNNAN = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 13818377 }
-			create_pop = { culture = han religion = animist size = 9783410 }
-			create_pop = { culture = han religion = mahayana size = 12285172 }
-			create_pop = { culture = han religion = sunni size = 276369 }
-			create_pop = { culture = manchu size = 13154 }
-			create_pop = { culture = miao size = 829103 }
-			create_pop = { culture = yi size = 4204905 }
-			create_pop = { culture = yue size = 1298928 }
-			create_pop = { culture = zhuang size = 592782 }
+			create_pop = { culture = han religion = atheist size = 14466747 }
+			create_pop = { culture = han religion = confucian size = 6955325 }
+			create_pop = { culture = han religion = mahayana size = 4625911 }
+			create_pop = { culture = yi religion = animist size = 4187996 }
+			create_pop = { culture = yi religion = atheist size = 3350397 }
+			create_pop = { culture = zhuang religion = atheist size = 1382039 }
+			create_pop = { culture = miao religion = animist size = 1340159 }
+			create_pop = { culture = shan religion = theravada size = 1172639 }
+			create_pop = { culture = han religion = animist size = 928788 }
+			create_pop = { culture = yi religion = mahayana size = 837599 }
+			create_pop = { culture = han religion = sunni size = 579610 }
+			create_pop = { culture = han religion = theravada size = 503191 }
+			create_pop = { culture = kachin religion = protestant size = 418800 }
 		}
 	}
 	s:STATE_ZHEJIANG = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 40563573 }
-			create_pop = { culture = han religion = mahayana size = 11685019 }
-			create_pop = { culture = manchu size = 14528 }
-			create_pop = { culture = miao size = 909431 }
-			create_pop = { culture = min religion = animist size = 2052049 }
+			create_pop = { culture = han religion = atheist size = 27922493 }
+			create_pop = { culture = han religion = confucian size = 17768859 }
+			create_pop = { culture = han religion = mahayana size = 15230451 }
+			create_pop = { culture = han religion = protestant size = 2538408 }
+			create_pop = { culture = miao religion = atheist size = 1322088 }
 		}
 	}
 	s:STATE_ZHILI = {
 		region_state:CHI = {
-			create_pop = { culture = han size = 58768793 }
-			create_pop = { culture = han religion = mahayana size = 12147775 }
-			create_pop = { culture = han religion = sunni size = 457790 }
-			create_pop = { culture = manchu size = 13542 }
+			create_pop = { culture = han religion = atheist size = 28691773 }
+			create_pop = { culture = han religion = confucian size = 14234053 }
+			create_pop = { culture = han religion = mahayana size = 9306881 }
+			create_pop = { culture = manchu religion = atheist size = 1508042 }
+			create_pop = { culture = han religion = protestant size = 1244658 }
+			create_pop = { culture = han religion = catholic size = 831022 }
+			create_pop = { culture = han religion = sunni size = 437971 }
 		}
 	}
 }

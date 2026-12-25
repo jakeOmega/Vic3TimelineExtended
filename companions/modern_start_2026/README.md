@@ -1,18 +1,33 @@
 # 2026 start (companion mod): phase 2, a rough world
 
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. It opens the campaign on January 1, 2026. This is
-a skeleton to load and test, not yet a start to play: nobody holds office by name, most laws and technology are first drafts,
-and the economy has not been tuned in the game.
+a skeleton to load and test, not yet a start to play: technology is a first draft and the economy has not been tuned in the game.
 
 What is in it:
 
 - **Map:** 202 countries by who controlled the land that day, with claims ([docs/map_method.md](docs/map_method.md)).
-- **Governments, laws, technology:** `data/nations/`, drafted from nine kinds of government in `data/law_profiles.csv`, with
-  technology by income. From memory, to be checked country by country. The game's "unrecognized" type goes to eleven governments
-  that few others recognize or that fight for the capital; every other country is recognized.
-- **People and buildings:** `data/economy/`. Country totals are the UN's for 2026 and incomes the IMF's; how people spread
-  within a country follows the 1946 start. Oil and gold are from memory.
-- **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.
+- **Governments, laws, technology:** `data/nations/`, from nine kinds of government in `data/law_profiles.csv` and published
+  ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
+  The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
+  country is recognized.
+- **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
+  ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
+- **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
+- **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
+  cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
+  census ([docs/ages_method.md](docs/ages_method.md)).
+- **Buildings:** `data/economy/`, from those people and the IMF's incomes. Oil, gold and other minerals are those of 2025
+  ([docs/resources_method.md](docs/resources_method.md)).
+- **Money and debt:** inflation, interest rates and currency pegs ([docs/money_method.md](docs/money_method.md)), and treasuries by
+  public debt ([docs/budgets_method.md](docs/budgets_method.md)).
+- **Government services:** health, pensions, police, ministries and the rest, from published figures
+  ([docs/services_method.md](docs/services_method.md)).
+- **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
+- **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
+  ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front.
+- **Nuclear weapons:** the nine arsenals as SIPRI counts them, with missile fields and submarines
+  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, and no other AI country builds a bomb before 2036
+  (`common/script_values/zz_te_modern_start_forces_values.txt`).
 - **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
   whose euro members adopt the shared currency in February, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
@@ -32,12 +47,13 @@ What is in it:
 
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (seven
 as the campaign opens, one in February, three in April 2026) and a census of every country each month of the first year
-(`TE_MODERN_START census`).
+(`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
+(the armies at the front) and three in April (arsenals kept, no new nuclear countries, missile fields).
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
-`build_map.py`, `build_nations.py`, `build_people.py`, `build_economy.py` (about four minutes, on eight processes).
-`tools/build_systems.py` writes script from `data/systems/` and needs no game. `VIC3_BASE_GAME` names the game's folder. The tools for companies, services, money, ages and war damage are still copies of the
-1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
+`build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
+`build_economy.py` (about four minutes, on eight processes). `build_systems.py` and `build_flags.py` can run at any time.
+`VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
 
