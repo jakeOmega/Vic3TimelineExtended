@@ -49,7 +49,7 @@ At 40 it has a 10% chance a month to reach a neighboring state where its people 
 
 **The Army's Reach** (30% to 100%) sets half the army against 20 soldiers for every 1,000 people in all our rebel states, and a war elsewhere halves it. The share of our people is held to 5% to 50%.
 
-The AI waits until the third month and then keeps an answer three years (`te_reb_ai_month`). It judges by the activism there would be without the rebellion, or its own answer would talk it out of itself: Columns if they would bring the heading to 5, Relief at 65% or less (72% with an organization), Guarded Villages if the movement would stay under 97%, else Hold the Towns.
+The AI waits until the third month and then keeps an answer three years (`te_reb_ai_month`). It judges by the activism there would be without the rebellion, or its own answer would talk it out of itself: Columns if they would bring the heading to 5, Relief at 65% or less (72% with an organization) and only with 50 authority to spare (`te_reb_ai_can_relieve`), Guarded Villages if the movement would stay under 97%, else Hold the Towns.
 
 ## How One Ends
 
