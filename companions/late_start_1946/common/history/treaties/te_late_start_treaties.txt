@@ -359,6 +359,29 @@ TREATIES = {
 			{ article = transit_rights source_country = c:FRA target_country = c:SWI }
 		}
 	}
+	# Switzerland's own merchant fleet sailed the high seas from April 9, 1941. The game makes ships only in ports, so
+	# they come from France, a neighbor with a coast. In the twenty-fourth test game Switzerland bought 16 of the 57 its
+	# trade center needed, at 1.8 times the base price, and the freight left too little to pay the clerks: 6 of 15 levels
+	# had staff in 1951. A treaty of its own, so that ending it leaves the transit rights alone
+	create_treaty = {
+		name = te_late_start_treaty_swiss_fleet
+		first_country = c:FRA
+		second_country = c:SWI
+		is_draft = no
+		entered_into_force_on = 1941.4.9
+		binding_period = { years = 25 }
+		articles_to_create = {
+			{
+				article = goods_transfer
+				source_country = c:FRA
+				target_country = c:SWI
+				inputs = {
+					{ goods = g:merchant_marine }
+					{ quantity = 60 }
+				}
+			}
+		}
+	}
 	create_treaty = {
 		name = te_late_start_treaty_austrian_transit
 		first_country = c:ITA
