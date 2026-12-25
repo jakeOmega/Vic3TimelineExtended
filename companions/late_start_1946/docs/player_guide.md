@@ -43,7 +43,9 @@ The dated events run whatever the rules say. NATO and the other power blocs need
 the expansion that adds power blocs, Sphere of Influence. Without it, NATO is
 never offered.
 
-The text is in English in every language for now.
+The text is written in English and machine-translated into German, Spanish, Russian,
+Simplified Chinese, Japanese and Korean. In any other language it appears in English,
+and so does a line that has changed since it was translated.
 
 ## What is different
 
@@ -107,12 +109,17 @@ penalty at some point between 1947 and 1951, Austria's from May 1955, and the So
 Union's others between 1955 and 1968. Nobody guarantees Belgium, the Netherlands,
 Luxembourg, Finland or China.
 
+A guarantee costs its giver 50 influence. For its first ten years the United States has
+250 more influence than usual to pay for the promises it makes, and other countries pay
+from their own.
+
 #### The pacts that come later
 
 Five more treaties are put to the countries that signed them in fact. Most of them ask
 for help and don't demand it. If somebody attacks a country that signed, its partners
 get An Attack on a Friend, and choose between weapons, war and a note. The AI mostly
-sends weapons. A revolt never raises the question.
+sends weapons. The question comes at most once in three years for the same country, and
+never for a revolt or where a pact, a guarantee or NATO already calls the partner in.
 
 | Treaty | Asked in | What it does |
 |---|---|---|
@@ -177,6 +184,10 @@ party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
 countries.
+
+The older leaders of 1946 don't die of old age before they did in fact, whoever plays
+their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
+can still end a career, or a life, sooner.
 
 ### Systems already running
 
@@ -506,7 +517,8 @@ country to the Communists.
 
 You can change your effort every eight months, Offer an Amnesty after the first year, and
 Promise Independence at any time. After the election of 1955 Britain chooses when
-Malaya goes free, with Singapore in it. A free Malaya takes over the fight if it isn't won.
+Malaya goes free, with Singapore in it. If you make it wait for the end of the fighting, you
+are asked again once it's over. A free Malaya takes over a fight that is still going on.
 
 ### The War for Palestine
 
@@ -683,7 +695,9 @@ First Lightning follows your nuclear program, not the calendar, so more funding
 brings it sooner. Doctors save Stalin three times in ten, and the question comes
 back each March while he lives. Until March 1953 he returns to office if an election
 unseats him, as long as you keep the council republic and single-party rule. The
-quarrel with Tito needs both men in power and Yugoslavia in your bloc.
+quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he defies you and
+you cut off his trade, you also renounce your pact with Yugoslavia, and the two of you
+have a truce of six years.
 
 ### Britain
 
@@ -1070,11 +1084,17 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The build has been played by the AI to January 1954 without a crash, but much of it
-is new. A few things are known to be off:
+The AI has played the build to January 1956 without a crash, but parts of it are newer than
+that test game. These were off in that game:
 
-- Many small countries are poorer than they were.
-- Unemployment is high in India, China and western Germany.
-- The events of Japan, India and Pakistan, Malaya, the Middle East, Africa and Latin America, and those at home in
-  the United States, Britain and France, are new and haven't been seen in a test game.
-- What follows 1954 hasn't been seen in a test game yet, the 1955 events included.
+- Small rich countries, such as Denmark, Finland and Switzerland, fell behind the United States
+  by the 1950s. A first fix is in, but hasn't been played.
+- Many people were out of work in the first weeks of 1946, and hardly anybody from 1948 on. In the
+  United States and Italy that is fewer than there should be.
+- The economies of both Chinas stood still after 1948.
+
+These haven't been seen in a test game yet:
+
+- the guarantees of 1946 and the [pacts that come later](#the-pacts-that-come-later)
+- West Germany as its own country under the Occupation Statute, and the demand for Austria
+- the war in Algeria, and anything else after January 1956
