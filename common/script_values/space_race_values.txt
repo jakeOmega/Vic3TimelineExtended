@@ -911,33 +911,34 @@ sr_current_colonization_stage = {
 # The monthly rate the panel quotes, and the rate its estimate divides by: the
 # rate the pulse adds, whatever the approach. Kept per milestone so the panel's
 # keys stay per milestone.
+# The floor is sr_progress's own at the lowest rank (0.5 x sr_rank_pace_factor).
 sr_pace_rate_suborbital = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_orbital = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_moon_landing = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_probe = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_mars_landing = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_interstellar_probe = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 sr_pace_rate_solar_colonization = {
 	value = sr_progress
-	min = 0.5
+	min = 0.25
 }
 
 # The setback risk the panel shows: sr_risk_pct_<m>, the value the roll uses.
@@ -1007,7 +1008,7 @@ sr_colony_count_value = {
 # Rough months left on a milestone at the CURRENT monthly progress rate, for the
 # widget's "Estimate" row. Ignores setbacks entirely (a failure multiplies
 # progress down, which is exactly what makes the estimate rough), so the row's
-# tooltip says so. Divides by sr_pace_rate_<m>, which is floored at 0.5, so the
+# tooltip says so. Divides by sr_pace_rate_<m>, which is floored at 0.25, so the
 # divide is always safe.
 sr_eta_months_suborbital = {
 	value = sr_suborbital_goal

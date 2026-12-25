@@ -120,6 +120,14 @@ class RecordTests(unittest.TestCase):
             self.assertIn("months = ", line)
 
 
+class AuthorityTests(unittest.TestCase):
+    def test_the_ai_takes_no_authority_it_lacks(self):
+        for name in ("te_prc_raids_modifier", "te_prc_requisition_modifier"):
+            cost = re.search(rf"{name} = \{{[^}}]*country_authority_cost_add = (\d+)", MODIFIERS).group(1)
+            option = EVENTS[EVENTS.index(f"name = {name} "):].split("option = {")[0]
+            self.assertRegex(option, rf"trigger = \{{ authority < {cost} \}}\s*factor = 0\s")
+
+
 class TextTests(unittest.TestCase):
     def test_figures_in_the_text(self):
         controls = _text("concept_te_price_controls_desc")

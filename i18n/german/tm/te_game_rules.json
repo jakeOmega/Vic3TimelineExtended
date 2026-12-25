@@ -87,6 +87,18 @@
   "en": "Luminaries",
   "de": "Koryphäen"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "de": "Verstaatlichung ausländischen Eigentums"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "de": "Internationale Organisationen"
+ },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "de": "Politische Gewalt"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "de": "Prinzipienplätze des Machtblocks"
@@ -554,6 +566,54 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "de": "Namhafte Wissenschaftler und Künstler machen sich in Ländern mit guten Schulen einen Namen, Stars erscheinen überall, wo Filme gezeigt werden, und große Taten machen Pioniere. Sie helfen dem Land, in dem sie leben, und ziehen ins Ausland, wenn ihnen ein anderes besser zusagt."
+ },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "de": "Einfache Verstaatlichung"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "de": "Ausländisches Eigentum wird wie im Grundspiel verstaatlicht, Gebäude für Gebäude. Ein neu unabhängiges Land steht weiterhin vor der Verstaatlichungsfrage."
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "de": "Erweiterte Verstaatlichung"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "de": "Ein Land, in dem Ausländern ein großer Teil der Wirtschaft gehört, erhält einen [concept_journal_entry]. Es kann der Regierung eines Eigentümers die Verstaatlichung ankündigen, ihre Antwort anhören und das Eigentum zum vollen Preis, zu einem Teil davon oder umsonst übernehmen. Ein nicht voll bezahlter Eigentümer kann eine Forderung geltend machen, einen Boykott organisieren oder mit Krieg drohen. Ungetestet."
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "de": "Organisationen deaktiviert"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "de": "Es werden keine Organisationen gegründet. Wird dies im laufenden Spiel abgeschaltet, enden bestehende binnen eines Monats."
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "de": "Organisationen aktiviert"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "de": "Länder können ständige Organisationen für Verteidigung, Handel oder Beratung gründen und ihnen beitreten, mehreren zugleich und gleich welchem Block sie angehören. Die Mitglieder stimmen darüber ab, wer beitritt, wie eng sie gebunden sind und gegen wen sie vorgehen. Dies ist neu und wurde noch wenig gespielt."
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "de": "Politische Gewalt deaktiviert"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "de": "Der [concept_journal_entry] Politische Gewalt, seine Anschläge und seine Ereignisse sind deaktiviert. Extremistische Organisationen und ihre eigenen Anschläge bleiben. Wird dies im laufenden Spiel abgeschaltet, schließt sich der Eintrag, und seine Modifikatoren verschwinden mit ihm."
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "de": "Politische Gewalt aktiviert"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "de": "Sobald eine extremistische Gruppe in einem Land untertaucht oder zu den Waffen greift, verfolgt ein [concept_journal_entry], wie wahrscheinlich Anschläge kleiner Gruppen sind und wie verängstigt die Menschen sind, und die Regierung wählt, wie sie darauf antwortet."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
