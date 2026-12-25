@@ -323,9 +323,13 @@ and buttons, the paper map's sea and the table:
 Pick all three parts together or each one alone. A theme changes nothing but
 looks, and you can switch back at any time.
 
+The mod also adds loading screens from later times, from a 1950s car factory to
+a shipyard in orbit. They come up at random among the game's own, whatever the
+theme or the year.
+
 ### Game rules
 
-The mod adds thirty game rules to the game setup screen. Each one turns a
+The mod adds thirty-one game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 
@@ -390,6 +394,7 @@ turn a default system off.
 | Heir Education | Disabled | Educating your heir, and administrative, diplomatic and military aptitude traits for rulers and heirs. | [Government, laws and characters](06-politics.md) |
 | Universal Aptitude Traits | Disabled | Gives aptitude traits to every adult character, with or without Heir Education. | [Government, laws and characters](06-politics.md) |
 | Legislated Tax Code | Tax Code Disabled | Experimental. *Tax Code Enabled*: the five taxation laws can't be enacted; every country holds the Legislated Tax Code instead, and each tax rate changes only through a bill that enough interest groups commit to, taking effect on the 1st of its month. AI countries legislate their taxes the same way. *Tax Code and Customs Enabled*: as Enabled, and a country that owns its market sets its tariffs and subsidies by bill too. *Light Tax Code*: the taxation laws stay and set each tax's range; within it you set each tax directly from the Tax Code tab, your heaviest tax sets the tax level, and interest groups react to each change. AI countries keep choosing their tax level. *Tax Code Disabled*: base-game taxes. | [Taxation (experimental)](05-tax-code.md) |
+| Nationalization of Foreign Property | Basic Nationalization | Untested. *Expanded Nationalization*: a country where foreigners own much of the economy can give one owner notice, hear its answer, and take its property at a price it chooses; an owner who isn't paid in full may press a claim, organize a boycott or threaten war. *Basic Nationalization*: nationalization as in the base game. | [Economy and construction](03-economy.md#foreign-property) |
 | Custom Religion Allowed | Not allowed | A journal entry that lets you design a religion of your own. | [Government, laws and characters](06-politics.md) |
 
 The base game's Base Construction Capacity rule shows one setting, No Effect.
