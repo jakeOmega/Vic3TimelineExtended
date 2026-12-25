@@ -17231,6 +17231,2091 @@ te_jmap_ct_factor = {
 	max = 1
 }
 
+# Refugees: those taken in from abroad less those who fled abroad, per 1,000 people at the state's last census step, split at none (a year's flight is at most about 20 per 1,000: te_demog_k_flight_rate).
+# Fitted to the world on each side of 0; before the first measure, -10 to 10.
+te_jmap_refugees_input = {
+	value = te_jmap_rf_net
+}
+te_jmap_refugees_input_neg = {
+	value = te_jmap_refugees_input
+	multiply = -1
+}
+te_jmap_refugees_lo = {
+	value = -10
+	if = {
+		limit = { has_global_variable = te_jmap_rng_refugees_lo }
+		value = global_var:te_jmap_rng_refugees_lo
+	}
+}
+te_jmap_refugees_hi = {
+	value = 10
+	if = {
+		limit = { has_global_variable = te_jmap_rng_refugees_hi }
+		value = global_var:te_jmap_rng_refugees_hi
+	}
+	min = te_jmap_refugees_hi_floor
+}
+te_jmap_refugees_hi_floor = {
+	value = te_jmap_refugees_lo
+	add = 1
+}
+te_jmap_refugees_b = {
+	value = te_jmap_refugees_hi
+	max = 0
+}
+te_jmap_refugees_a = {
+	value = te_jmap_refugees_lo
+	min = 0
+}
+te_jmap_refugees_span_low = {
+	value = te_jmap_refugees_b
+	subtract = te_jmap_refugees_lo
+	min = 1
+}
+te_jmap_refugees_span_up = {
+	value = te_jmap_refugees_hi
+	subtract = te_jmap_refugees_a
+	min = 1
+}
+te_jmap_refugees_l_d0 = {
+	value = te_jmap_refugees_span_low
+	multiply = 2
+}
+te_jmap_refugees_u_d0 = {
+	value = te_jmap_refugees_span_up
+	multiply = 2
+}
+te_jmap_refugees_sl_low_r = {
+	value = te_jmap_refugees_b
+	subtract = te_jmap_rf_net
+	divide = 0.5
+}
+te_jmap_refugees_sl_low_t = {
+	if = {
+		limit = { te_jmap_refugees_sl_low_r < 2 }
+		value = te_jmap_refugees_sl_low_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 4 }
+		value = te_jmap_refugees_sl_low_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 8 }
+		value = te_jmap_refugees_sl_low_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 16 }
+		value = te_jmap_refugees_sl_low_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 32 }
+		value = te_jmap_refugees_sl_low_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 64 }
+		value = te_jmap_refugees_sl_low_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 128 }
+		value = te_jmap_refugees_sl_low_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 256 }
+		value = te_jmap_refugees_sl_low_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 512 }
+		value = te_jmap_refugees_sl_low_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 1024 }
+		value = te_jmap_refugees_sl_low_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 2048 }
+		value = te_jmap_refugees_sl_low_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 4096 }
+		value = te_jmap_refugees_sl_low_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 8192 }
+		value = te_jmap_refugees_sl_low_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 16384 }
+		value = te_jmap_refugees_sl_low_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 32768 }
+		value = te_jmap_refugees_sl_low_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 65536 }
+		value = te_jmap_refugees_sl_low_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 131072 }
+		value = te_jmap_refugees_sl_low_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 262144 }
+		value = te_jmap_refugees_sl_low_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 524288 }
+		value = te_jmap_refugees_sl_low_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_r < 1048576 }
+		value = te_jmap_refugees_sl_low_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_refugees_sl_low_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_refugees_sl_low_span_r = {
+	value = te_jmap_refugees_span_low
+	divide = 0.5
+}
+te_jmap_refugees_sl_low_top = {
+	if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 2 }
+		value = te_jmap_refugees_sl_low_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 4 }
+		value = te_jmap_refugees_sl_low_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 8 }
+		value = te_jmap_refugees_sl_low_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 16 }
+		value = te_jmap_refugees_sl_low_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 32 }
+		value = te_jmap_refugees_sl_low_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 64 }
+		value = te_jmap_refugees_sl_low_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 128 }
+		value = te_jmap_refugees_sl_low_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 256 }
+		value = te_jmap_refugees_sl_low_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 512 }
+		value = te_jmap_refugees_sl_low_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 1024 }
+		value = te_jmap_refugees_sl_low_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 2048 }
+		value = te_jmap_refugees_sl_low_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 4096 }
+		value = te_jmap_refugees_sl_low_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 8192 }
+		value = te_jmap_refugees_sl_low_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 16384 }
+		value = te_jmap_refugees_sl_low_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 32768 }
+		value = te_jmap_refugees_sl_low_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 65536 }
+		value = te_jmap_refugees_sl_low_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 131072 }
+		value = te_jmap_refugees_sl_low_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 262144 }
+		value = te_jmap_refugees_sl_low_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 524288 }
+		value = te_jmap_refugees_sl_low_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_low_span_r < 1048576 }
+		value = te_jmap_refugees_sl_low_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_refugees_sl_low_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_refugees_sl_up_r = {
+	value = te_jmap_rf_net
+	subtract = te_jmap_refugees_a
+	divide = 0.5
+}
+te_jmap_refugees_sl_up_t = {
+	if = {
+		limit = { te_jmap_refugees_sl_up_r < 2 }
+		value = te_jmap_refugees_sl_up_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 4 }
+		value = te_jmap_refugees_sl_up_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 8 }
+		value = te_jmap_refugees_sl_up_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 16 }
+		value = te_jmap_refugees_sl_up_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 32 }
+		value = te_jmap_refugees_sl_up_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 64 }
+		value = te_jmap_refugees_sl_up_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 128 }
+		value = te_jmap_refugees_sl_up_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 256 }
+		value = te_jmap_refugees_sl_up_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 512 }
+		value = te_jmap_refugees_sl_up_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 1024 }
+		value = te_jmap_refugees_sl_up_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 2048 }
+		value = te_jmap_refugees_sl_up_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 4096 }
+		value = te_jmap_refugees_sl_up_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 8192 }
+		value = te_jmap_refugees_sl_up_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 16384 }
+		value = te_jmap_refugees_sl_up_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 32768 }
+		value = te_jmap_refugees_sl_up_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 65536 }
+		value = te_jmap_refugees_sl_up_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 131072 }
+		value = te_jmap_refugees_sl_up_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 262144 }
+		value = te_jmap_refugees_sl_up_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 524288 }
+		value = te_jmap_refugees_sl_up_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_r < 1048576 }
+		value = te_jmap_refugees_sl_up_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_refugees_sl_up_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_refugees_sl_up_span_r = {
+	value = te_jmap_refugees_span_up
+	divide = 0.5
+}
+te_jmap_refugees_sl_up_top = {
+	if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 2 }
+		value = te_jmap_refugees_sl_up_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 4 }
+		value = te_jmap_refugees_sl_up_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 8 }
+		value = te_jmap_refugees_sl_up_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 16 }
+		value = te_jmap_refugees_sl_up_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 32 }
+		value = te_jmap_refugees_sl_up_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 64 }
+		value = te_jmap_refugees_sl_up_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 128 }
+		value = te_jmap_refugees_sl_up_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 256 }
+		value = te_jmap_refugees_sl_up_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 512 }
+		value = te_jmap_refugees_sl_up_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 1024 }
+		value = te_jmap_refugees_sl_up_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 2048 }
+		value = te_jmap_refugees_sl_up_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 4096 }
+		value = te_jmap_refugees_sl_up_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 8192 }
+		value = te_jmap_refugees_sl_up_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 16384 }
+		value = te_jmap_refugees_sl_up_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 32768 }
+		value = te_jmap_refugees_sl_up_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 65536 }
+		value = te_jmap_refugees_sl_up_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 131072 }
+		value = te_jmap_refugees_sl_up_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 262144 }
+		value = te_jmap_refugees_sl_up_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 524288 }
+		value = te_jmap_refugees_sl_up_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_refugees_sl_up_span_r < 1048576 }
+		value = te_jmap_refugees_sl_up_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_refugees_sl_up_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_refugees_factor = {
+	if = {
+		limit = { te_jmap_scale = 0 }
+		if = {
+			limit = { te_jmap_rf_net < 0 }
+			value = te_jmap_rf_net subtract = te_jmap_refugees_b divide = te_jmap_refugees_l_d0 add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_rf_net subtract = te_jmap_refugees_a divide = te_jmap_refugees_u_d0 add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 1 }
+		if = {
+			limit = { te_jmap_rf_net < 0 }
+			value = te_jmap_refugees_b
+			subtract = te_jmap_rf_net
+			divide = te_jmap_refugees_span_low
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_rf_net
+			subtract = te_jmap_refugees_a
+			divide = te_jmap_refugees_span_up
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 2 }
+		if = {
+			limit = { te_jmap_rf_net < 0 }
+			value = te_jmap_refugees_sl_low_t
+			divide = te_jmap_refugees_sl_low_top
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_refugees_sl_up_t
+			divide = te_jmap_refugees_sl_up_top
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else = {
+		value = 0.5
+		if = {
+			limit = { has_variable = te_jmap_rank }
+			value = var:te_jmap_rank
+		}
+	}
+	min = 0
+	max = 1
+}
+te_jmap_refugees_factor_lower = {
+	value = te_jmap_refugees_factor
+	multiply = 2
+	min = 0
+	max = 1
+}
+te_jmap_refugees_factor_upper = {
+	value = te_jmap_refugees_factor
+	multiply = 2
+	subtract = 1
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Letters (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_letters_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_letters }
+		value = var:te_dg_sk_letters
+	}
+}
+te_jmap_sk_letters_input_neg = {
+	value = te_jmap_sk_letters_input
+	multiply = -1
+}
+te_jmap_sk_letters_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_letters_lo }
+		value = global_var:te_jmap_rng_sk_letters_lo
+	}
+}
+te_jmap_sk_letters_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_letters_hi }
+		value = global_var:te_jmap_rng_sk_letters_hi
+	}
+	min = te_jmap_sk_letters_hi_floor
+}
+te_jmap_sk_letters_hi_floor = {
+	value = te_jmap_sk_letters_lo
+	add = 0.1
+}
+te_jmap_sk_letters_span = {
+	value = te_jmap_sk_letters_hi
+	subtract = te_jmap_sk_letters_lo
+}
+te_jmap_sk_letters_d0 = {
+	value = te_jmap_sk_letters_span
+	multiply = 1
+}
+te_jmap_sk_letters_lg_min = {
+	value = te_jmap_sk_letters_hi
+	divide = 64
+}
+te_jmap_sk_letters_lg_r = {
+	value = var:te_dg_sk_letters
+	multiply = 64
+	divide = te_jmap_sk_letters_hi
+	if = {
+		limit = { te_jmap_sk_letters_lo > te_jmap_sk_letters_lg_min }
+		value = var:te_dg_sk_letters
+		divide = te_jmap_sk_letters_lo
+	}
+}
+te_jmap_sk_letters_lg_t = {
+	if = {
+		limit = { te_jmap_sk_letters_lg_r < 2 }
+		value = te_jmap_sk_letters_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 4 }
+		value = te_jmap_sk_letters_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 8 }
+		value = te_jmap_sk_letters_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 16 }
+		value = te_jmap_sk_letters_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 32 }
+		value = te_jmap_sk_letters_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 64 }
+		value = te_jmap_sk_letters_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 128 }
+		value = te_jmap_sk_letters_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 256 }
+		value = te_jmap_sk_letters_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 512 }
+		value = te_jmap_sk_letters_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 1024 }
+		value = te_jmap_sk_letters_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 2048 }
+		value = te_jmap_sk_letters_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 4096 }
+		value = te_jmap_sk_letters_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 8192 }
+		value = te_jmap_sk_letters_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 16384 }
+		value = te_jmap_sk_letters_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 32768 }
+		value = te_jmap_sk_letters_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 65536 }
+		value = te_jmap_sk_letters_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 131072 }
+		value = te_jmap_sk_letters_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 262144 }
+		value = te_jmap_sk_letters_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 524288 }
+		value = te_jmap_sk_letters_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_r < 1048576 }
+		value = te_jmap_sk_letters_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_letters_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_letters_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_letters_lo > te_jmap_sk_letters_lg_min }
+		value = te_jmap_sk_letters_hi
+		divide = te_jmap_sk_letters_lo
+	}
+}
+te_jmap_sk_letters_lg_top = {
+	if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 2 }
+		value = te_jmap_sk_letters_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 4 }
+		value = te_jmap_sk_letters_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 8 }
+		value = te_jmap_sk_letters_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 16 }
+		value = te_jmap_sk_letters_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 32 }
+		value = te_jmap_sk_letters_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 64 }
+		value = te_jmap_sk_letters_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 128 }
+		value = te_jmap_sk_letters_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 256 }
+		value = te_jmap_sk_letters_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 512 }
+		value = te_jmap_sk_letters_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 1024 }
+		value = te_jmap_sk_letters_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 2048 }
+		value = te_jmap_sk_letters_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 4096 }
+		value = te_jmap_sk_letters_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 8192 }
+		value = te_jmap_sk_letters_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 16384 }
+		value = te_jmap_sk_letters_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 32768 }
+		value = te_jmap_sk_letters_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 65536 }
+		value = te_jmap_sk_letters_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 131072 }
+		value = te_jmap_sk_letters_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 262144 }
+		value = te_jmap_sk_letters_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 524288 }
+		value = te_jmap_sk_letters_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_letters_lg_span_r < 1048576 }
+		value = te_jmap_sk_letters_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_letters_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_letters_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_letters }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_letters subtract = te_jmap_sk_letters_lo divide = te_jmap_sk_letters_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_letters
+			subtract = te_jmap_sk_letters_lo
+			divide = te_jmap_sk_letters_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_letters_lg_t
+			divide = te_jmap_sk_letters_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Science (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_science_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_science }
+		value = var:te_dg_sk_science
+	}
+}
+te_jmap_sk_science_input_neg = {
+	value = te_jmap_sk_science_input
+	multiply = -1
+}
+te_jmap_sk_science_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_science_lo }
+		value = global_var:te_jmap_rng_sk_science_lo
+	}
+}
+te_jmap_sk_science_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_science_hi }
+		value = global_var:te_jmap_rng_sk_science_hi
+	}
+	min = te_jmap_sk_science_hi_floor
+}
+te_jmap_sk_science_hi_floor = {
+	value = te_jmap_sk_science_lo
+	add = 0.1
+}
+te_jmap_sk_science_span = {
+	value = te_jmap_sk_science_hi
+	subtract = te_jmap_sk_science_lo
+}
+te_jmap_sk_science_d0 = {
+	value = te_jmap_sk_science_span
+	multiply = 1
+}
+te_jmap_sk_science_lg_min = {
+	value = te_jmap_sk_science_hi
+	divide = 64
+}
+te_jmap_sk_science_lg_r = {
+	value = var:te_dg_sk_science
+	multiply = 64
+	divide = te_jmap_sk_science_hi
+	if = {
+		limit = { te_jmap_sk_science_lo > te_jmap_sk_science_lg_min }
+		value = var:te_dg_sk_science
+		divide = te_jmap_sk_science_lo
+	}
+}
+te_jmap_sk_science_lg_t = {
+	if = {
+		limit = { te_jmap_sk_science_lg_r < 2 }
+		value = te_jmap_sk_science_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 4 }
+		value = te_jmap_sk_science_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 8 }
+		value = te_jmap_sk_science_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 16 }
+		value = te_jmap_sk_science_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 32 }
+		value = te_jmap_sk_science_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 64 }
+		value = te_jmap_sk_science_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 128 }
+		value = te_jmap_sk_science_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 256 }
+		value = te_jmap_sk_science_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 512 }
+		value = te_jmap_sk_science_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 1024 }
+		value = te_jmap_sk_science_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 2048 }
+		value = te_jmap_sk_science_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 4096 }
+		value = te_jmap_sk_science_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 8192 }
+		value = te_jmap_sk_science_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 16384 }
+		value = te_jmap_sk_science_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 32768 }
+		value = te_jmap_sk_science_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 65536 }
+		value = te_jmap_sk_science_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 131072 }
+		value = te_jmap_sk_science_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 262144 }
+		value = te_jmap_sk_science_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 524288 }
+		value = te_jmap_sk_science_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_r < 1048576 }
+		value = te_jmap_sk_science_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_science_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_science_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_science_lo > te_jmap_sk_science_lg_min }
+		value = te_jmap_sk_science_hi
+		divide = te_jmap_sk_science_lo
+	}
+}
+te_jmap_sk_science_lg_top = {
+	if = {
+		limit = { te_jmap_sk_science_lg_span_r < 2 }
+		value = te_jmap_sk_science_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 4 }
+		value = te_jmap_sk_science_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 8 }
+		value = te_jmap_sk_science_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 16 }
+		value = te_jmap_sk_science_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 32 }
+		value = te_jmap_sk_science_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 64 }
+		value = te_jmap_sk_science_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 128 }
+		value = te_jmap_sk_science_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 256 }
+		value = te_jmap_sk_science_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 512 }
+		value = te_jmap_sk_science_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 1024 }
+		value = te_jmap_sk_science_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 2048 }
+		value = te_jmap_sk_science_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 4096 }
+		value = te_jmap_sk_science_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 8192 }
+		value = te_jmap_sk_science_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 16384 }
+		value = te_jmap_sk_science_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 32768 }
+		value = te_jmap_sk_science_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 65536 }
+		value = te_jmap_sk_science_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 131072 }
+		value = te_jmap_sk_science_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 262144 }
+		value = te_jmap_sk_science_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 524288 }
+		value = te_jmap_sk_science_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_science_lg_span_r < 1048576 }
+		value = te_jmap_sk_science_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_science_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_science_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_science }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_science subtract = te_jmap_sk_science_lo divide = te_jmap_sk_science_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_science
+			subtract = te_jmap_sk_science_lo
+			divide = te_jmap_sk_science_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_science_lg_t
+			divide = te_jmap_sk_science_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Mechanics (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_mechanics_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_mechanics }
+		value = var:te_dg_sk_mechanics
+	}
+}
+te_jmap_sk_mechanics_input_neg = {
+	value = te_jmap_sk_mechanics_input
+	multiply = -1
+}
+te_jmap_sk_mechanics_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_mechanics_lo }
+		value = global_var:te_jmap_rng_sk_mechanics_lo
+	}
+}
+te_jmap_sk_mechanics_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_mechanics_hi }
+		value = global_var:te_jmap_rng_sk_mechanics_hi
+	}
+	min = te_jmap_sk_mechanics_hi_floor
+}
+te_jmap_sk_mechanics_hi_floor = {
+	value = te_jmap_sk_mechanics_lo
+	add = 0.1
+}
+te_jmap_sk_mechanics_span = {
+	value = te_jmap_sk_mechanics_hi
+	subtract = te_jmap_sk_mechanics_lo
+}
+te_jmap_sk_mechanics_d0 = {
+	value = te_jmap_sk_mechanics_span
+	multiply = 1
+}
+te_jmap_sk_mechanics_lg_min = {
+	value = te_jmap_sk_mechanics_hi
+	divide = 64
+}
+te_jmap_sk_mechanics_lg_r = {
+	value = var:te_dg_sk_mechanics
+	multiply = 64
+	divide = te_jmap_sk_mechanics_hi
+	if = {
+		limit = { te_jmap_sk_mechanics_lo > te_jmap_sk_mechanics_lg_min }
+		value = var:te_dg_sk_mechanics
+		divide = te_jmap_sk_mechanics_lo
+	}
+}
+te_jmap_sk_mechanics_lg_t = {
+	if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 2 }
+		value = te_jmap_sk_mechanics_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 4 }
+		value = te_jmap_sk_mechanics_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 8 }
+		value = te_jmap_sk_mechanics_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 16 }
+		value = te_jmap_sk_mechanics_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 32 }
+		value = te_jmap_sk_mechanics_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 64 }
+		value = te_jmap_sk_mechanics_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 128 }
+		value = te_jmap_sk_mechanics_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 256 }
+		value = te_jmap_sk_mechanics_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 512 }
+		value = te_jmap_sk_mechanics_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 1024 }
+		value = te_jmap_sk_mechanics_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 2048 }
+		value = te_jmap_sk_mechanics_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 4096 }
+		value = te_jmap_sk_mechanics_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 8192 }
+		value = te_jmap_sk_mechanics_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 16384 }
+		value = te_jmap_sk_mechanics_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 32768 }
+		value = te_jmap_sk_mechanics_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 65536 }
+		value = te_jmap_sk_mechanics_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 131072 }
+		value = te_jmap_sk_mechanics_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 262144 }
+		value = te_jmap_sk_mechanics_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 524288 }
+		value = te_jmap_sk_mechanics_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_r < 1048576 }
+		value = te_jmap_sk_mechanics_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_mechanics_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_mechanics_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_mechanics_lo > te_jmap_sk_mechanics_lg_min }
+		value = te_jmap_sk_mechanics_hi
+		divide = te_jmap_sk_mechanics_lo
+	}
+}
+te_jmap_sk_mechanics_lg_top = {
+	if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 2 }
+		value = te_jmap_sk_mechanics_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 4 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 8 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 16 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 32 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 64 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 128 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 256 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 512 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 1024 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 2048 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 4096 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 8192 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 16384 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 32768 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 65536 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 131072 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 262144 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 524288 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_mechanics_lg_span_r < 1048576 }
+		value = te_jmap_sk_mechanics_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_mechanics_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_mechanics_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_mechanics }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_mechanics subtract = te_jmap_sk_mechanics_lo divide = te_jmap_sk_mechanics_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_mechanics
+			subtract = te_jmap_sk_mechanics_lo
+			divide = te_jmap_sk_mechanics_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_mechanics_lg_t
+			divide = te_jmap_sk_mechanics_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Crafts (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_crafts_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_crafts }
+		value = var:te_dg_sk_crafts
+	}
+}
+te_jmap_sk_crafts_input_neg = {
+	value = te_jmap_sk_crafts_input
+	multiply = -1
+}
+te_jmap_sk_crafts_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_crafts_lo }
+		value = global_var:te_jmap_rng_sk_crafts_lo
+	}
+}
+te_jmap_sk_crafts_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_crafts_hi }
+		value = global_var:te_jmap_rng_sk_crafts_hi
+	}
+	min = te_jmap_sk_crafts_hi_floor
+}
+te_jmap_sk_crafts_hi_floor = {
+	value = te_jmap_sk_crafts_lo
+	add = 0.1
+}
+te_jmap_sk_crafts_span = {
+	value = te_jmap_sk_crafts_hi
+	subtract = te_jmap_sk_crafts_lo
+}
+te_jmap_sk_crafts_d0 = {
+	value = te_jmap_sk_crafts_span
+	multiply = 1
+}
+te_jmap_sk_crafts_lg_min = {
+	value = te_jmap_sk_crafts_hi
+	divide = 64
+}
+te_jmap_sk_crafts_lg_r = {
+	value = var:te_dg_sk_crafts
+	multiply = 64
+	divide = te_jmap_sk_crafts_hi
+	if = {
+		limit = { te_jmap_sk_crafts_lo > te_jmap_sk_crafts_lg_min }
+		value = var:te_dg_sk_crafts
+		divide = te_jmap_sk_crafts_lo
+	}
+}
+te_jmap_sk_crafts_lg_t = {
+	if = {
+		limit = { te_jmap_sk_crafts_lg_r < 2 }
+		value = te_jmap_sk_crafts_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 4 }
+		value = te_jmap_sk_crafts_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 8 }
+		value = te_jmap_sk_crafts_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 16 }
+		value = te_jmap_sk_crafts_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 32 }
+		value = te_jmap_sk_crafts_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 64 }
+		value = te_jmap_sk_crafts_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 128 }
+		value = te_jmap_sk_crafts_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 256 }
+		value = te_jmap_sk_crafts_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 512 }
+		value = te_jmap_sk_crafts_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 1024 }
+		value = te_jmap_sk_crafts_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 2048 }
+		value = te_jmap_sk_crafts_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 4096 }
+		value = te_jmap_sk_crafts_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 8192 }
+		value = te_jmap_sk_crafts_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 16384 }
+		value = te_jmap_sk_crafts_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 32768 }
+		value = te_jmap_sk_crafts_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 65536 }
+		value = te_jmap_sk_crafts_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 131072 }
+		value = te_jmap_sk_crafts_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 262144 }
+		value = te_jmap_sk_crafts_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 524288 }
+		value = te_jmap_sk_crafts_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_r < 1048576 }
+		value = te_jmap_sk_crafts_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_crafts_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_crafts_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_crafts_lo > te_jmap_sk_crafts_lg_min }
+		value = te_jmap_sk_crafts_hi
+		divide = te_jmap_sk_crafts_lo
+	}
+}
+te_jmap_sk_crafts_lg_top = {
+	if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 2 }
+		value = te_jmap_sk_crafts_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 4 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 8 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 16 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 32 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 64 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 128 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 256 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 512 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 1024 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 2048 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 4096 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 8192 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 16384 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 32768 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 65536 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 131072 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 262144 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 524288 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_crafts_lg_span_r < 1048576 }
+		value = te_jmap_sk_crafts_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_crafts_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_crafts_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_crafts }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_crafts subtract = te_jmap_sk_crafts_lo divide = te_jmap_sk_crafts_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_crafts
+			subtract = te_jmap_sk_crafts_lo
+			divide = te_jmap_sk_crafts_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_crafts_lg_t
+			divide = te_jmap_sk_crafts_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Commerce (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_commerce_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_commerce }
+		value = var:te_dg_sk_commerce
+	}
+}
+te_jmap_sk_commerce_input_neg = {
+	value = te_jmap_sk_commerce_input
+	multiply = -1
+}
+te_jmap_sk_commerce_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_commerce_lo }
+		value = global_var:te_jmap_rng_sk_commerce_lo
+	}
+}
+te_jmap_sk_commerce_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_commerce_hi }
+		value = global_var:te_jmap_rng_sk_commerce_hi
+	}
+	min = te_jmap_sk_commerce_hi_floor
+}
+te_jmap_sk_commerce_hi_floor = {
+	value = te_jmap_sk_commerce_lo
+	add = 0.1
+}
+te_jmap_sk_commerce_span = {
+	value = te_jmap_sk_commerce_hi
+	subtract = te_jmap_sk_commerce_lo
+}
+te_jmap_sk_commerce_d0 = {
+	value = te_jmap_sk_commerce_span
+	multiply = 1
+}
+te_jmap_sk_commerce_lg_min = {
+	value = te_jmap_sk_commerce_hi
+	divide = 64
+}
+te_jmap_sk_commerce_lg_r = {
+	value = var:te_dg_sk_commerce
+	multiply = 64
+	divide = te_jmap_sk_commerce_hi
+	if = {
+		limit = { te_jmap_sk_commerce_lo > te_jmap_sk_commerce_lg_min }
+		value = var:te_dg_sk_commerce
+		divide = te_jmap_sk_commerce_lo
+	}
+}
+te_jmap_sk_commerce_lg_t = {
+	if = {
+		limit = { te_jmap_sk_commerce_lg_r < 2 }
+		value = te_jmap_sk_commerce_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 4 }
+		value = te_jmap_sk_commerce_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 8 }
+		value = te_jmap_sk_commerce_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 16 }
+		value = te_jmap_sk_commerce_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 32 }
+		value = te_jmap_sk_commerce_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 64 }
+		value = te_jmap_sk_commerce_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 128 }
+		value = te_jmap_sk_commerce_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 256 }
+		value = te_jmap_sk_commerce_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 512 }
+		value = te_jmap_sk_commerce_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 1024 }
+		value = te_jmap_sk_commerce_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 2048 }
+		value = te_jmap_sk_commerce_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 4096 }
+		value = te_jmap_sk_commerce_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 8192 }
+		value = te_jmap_sk_commerce_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 16384 }
+		value = te_jmap_sk_commerce_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 32768 }
+		value = te_jmap_sk_commerce_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 65536 }
+		value = te_jmap_sk_commerce_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 131072 }
+		value = te_jmap_sk_commerce_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 262144 }
+		value = te_jmap_sk_commerce_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 524288 }
+		value = te_jmap_sk_commerce_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_r < 1048576 }
+		value = te_jmap_sk_commerce_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_commerce_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_commerce_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_commerce_lo > te_jmap_sk_commerce_lg_min }
+		value = te_jmap_sk_commerce_hi
+		divide = te_jmap_sk_commerce_lo
+	}
+}
+te_jmap_sk_commerce_lg_top = {
+	if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 2 }
+		value = te_jmap_sk_commerce_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 4 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 8 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 16 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 32 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 64 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 128 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 256 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 512 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 1024 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 2048 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 4096 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 8192 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 16384 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 32768 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 65536 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 131072 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 262144 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 524288 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_commerce_lg_span_r < 1048576 }
+		value = te_jmap_sk_commerce_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_commerce_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_commerce_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_commerce }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_commerce subtract = te_jmap_sk_commerce_lo divide = te_jmap_sk_commerce_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_commerce
+			subtract = te_jmap_sk_commerce_lo
+			divide = te_jmap_sk_commerce_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_commerce_lg_t
+			divide = te_jmap_sk_commerce_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Skills: the state's Command (the census's, about 1 for accepted, literate, comfortable people).
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_sk_command_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_command }
+		value = var:te_dg_sk_command
+	}
+}
+te_jmap_sk_command_input_neg = {
+	value = te_jmap_sk_command_input
+	multiply = -1
+}
+te_jmap_sk_command_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_command_lo }
+		value = global_var:te_jmap_rng_sk_command_lo
+	}
+}
+te_jmap_sk_command_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_sk_command_hi }
+		value = global_var:te_jmap_rng_sk_command_hi
+	}
+	min = te_jmap_sk_command_hi_floor
+}
+te_jmap_sk_command_hi_floor = {
+	value = te_jmap_sk_command_lo
+	add = 0.1
+}
+te_jmap_sk_command_span = {
+	value = te_jmap_sk_command_hi
+	subtract = te_jmap_sk_command_lo
+}
+te_jmap_sk_command_d0 = {
+	value = te_jmap_sk_command_span
+	multiply = 1
+}
+te_jmap_sk_command_lg_min = {
+	value = te_jmap_sk_command_hi
+	divide = 64
+}
+te_jmap_sk_command_lg_r = {
+	value = var:te_dg_sk_command
+	multiply = 64
+	divide = te_jmap_sk_command_hi
+	if = {
+		limit = { te_jmap_sk_command_lo > te_jmap_sk_command_lg_min }
+		value = var:te_dg_sk_command
+		divide = te_jmap_sk_command_lo
+	}
+}
+te_jmap_sk_command_lg_t = {
+	if = {
+		limit = { te_jmap_sk_command_lg_r < 2 }
+		value = te_jmap_sk_command_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 4 }
+		value = te_jmap_sk_command_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 8 }
+		value = te_jmap_sk_command_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 16 }
+		value = te_jmap_sk_command_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 32 }
+		value = te_jmap_sk_command_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 64 }
+		value = te_jmap_sk_command_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 128 }
+		value = te_jmap_sk_command_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 256 }
+		value = te_jmap_sk_command_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 512 }
+		value = te_jmap_sk_command_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 1024 }
+		value = te_jmap_sk_command_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 2048 }
+		value = te_jmap_sk_command_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 4096 }
+		value = te_jmap_sk_command_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 8192 }
+		value = te_jmap_sk_command_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 16384 }
+		value = te_jmap_sk_command_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 32768 }
+		value = te_jmap_sk_command_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 65536 }
+		value = te_jmap_sk_command_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 131072 }
+		value = te_jmap_sk_command_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 262144 }
+		value = te_jmap_sk_command_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 524288 }
+		value = te_jmap_sk_command_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_r < 1048576 }
+		value = te_jmap_sk_command_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_command_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_sk_command_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_sk_command_lo > te_jmap_sk_command_lg_min }
+		value = te_jmap_sk_command_hi
+		divide = te_jmap_sk_command_lo
+	}
+}
+te_jmap_sk_command_lg_top = {
+	if = {
+		limit = { te_jmap_sk_command_lg_span_r < 2 }
+		value = te_jmap_sk_command_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 4 }
+		value = te_jmap_sk_command_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 8 }
+		value = te_jmap_sk_command_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 16 }
+		value = te_jmap_sk_command_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 32 }
+		value = te_jmap_sk_command_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 64 }
+		value = te_jmap_sk_command_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 128 }
+		value = te_jmap_sk_command_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 256 }
+		value = te_jmap_sk_command_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 512 }
+		value = te_jmap_sk_command_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 1024 }
+		value = te_jmap_sk_command_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 2048 }
+		value = te_jmap_sk_command_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 4096 }
+		value = te_jmap_sk_command_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 8192 }
+		value = te_jmap_sk_command_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 16384 }
+		value = te_jmap_sk_command_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 32768 }
+		value = te_jmap_sk_command_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 65536 }
+		value = te_jmap_sk_command_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 131072 }
+		value = te_jmap_sk_command_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 262144 }
+		value = te_jmap_sk_command_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 524288 }
+		value = te_jmap_sk_command_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_sk_command_lg_span_r < 1048576 }
+		value = te_jmap_sk_command_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_sk_command_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_sk_command_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_sk_command }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_dg_sk_command subtract = te_jmap_sk_command_lo divide = te_jmap_sk_command_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_dg_sk_command
+			subtract = te_jmap_sk_command_lo
+			divide = te_jmap_sk_command_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_sk_command_lg_t
+			divide = te_jmap_sk_command_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Resistance: the Resistance of the state's country, 0 to 100. Fixed: 20 and 40 are where it starts to cost the occupier and to leave Bitter Peace.
+# Fixed. Knots: 0 -> 0, 100 -> 1.
+te_jmap_ins_factor = {
+	value = te_jmap_ins_level divide = 100
+	min = 0
+	max = 1
+}
+
 # Aristocrats, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 250 to 32000.
 te_jmap_class_aristocrats_input = {
@@ -25573,6 +27658,13 @@ te_jmap_pick_fitted = {
 				te_jmap_selector = 98
 				te_jmap_selector = 99
 				te_jmap_selector = 101
+				te_jmap_selector = 108
+				te_jmap_selector = 109
+				te_jmap_selector = 110
+				te_jmap_selector = 111
+				te_jmap_selector = 112
+				te_jmap_selector = 113
+				te_jmap_selector = 114
 			}
 		}
 		value = 1
@@ -26108,6 +28200,37 @@ te_jmap_pick_ramp = {
 			value = 1
 		}
 	}
+	else_if = {
+		limit = { te_jmap_selector = 108 }
+		if = {
+			limit = { te_jmap_rf_moved > 0 }
+			value = 2
+		}
+	}
+	else_if = {
+		limit = { te_jmap_selector = 109 has_variable = te_dg_sk_letters }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jmap_selector = 110 has_variable = te_dg_sk_science }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jmap_selector = 111 has_variable = te_dg_sk_mechanics }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jmap_selector = 112 has_variable = te_dg_sk_crafts }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jmap_selector = 113 has_variable = te_dg_sk_commerce }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jmap_selector = 114 has_variable = te_dg_sk_command }
+		value = 1
+	}
 }
 # The picked map's factor, 0-1, under the Scale option as every factor is (each tree guards its own read).
 te_jmap_pick_factor = {
@@ -26447,6 +28570,34 @@ te_jmap_pick_factor = {
 	else_if = {
 		limit = { te_jmap_selector = 101 }
 		value = te_jmap_fric_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 108 }
+		value = te_jmap_refugees_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 109 }
+		value = te_jmap_sk_letters_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 110 }
+		value = te_jmap_sk_science_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 111 }
+		value = te_jmap_sk_mechanics_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 112 }
+		value = te_jmap_sk_crafts_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 113 }
+		value = te_jmap_sk_commerce_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 114 }
+		value = te_jmap_sk_command_factor
 	}
 }
 # The factor along each of a shared ramp's 4 lerps: the paint takes the first whose end the factor is

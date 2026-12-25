@@ -491,4 +491,20 @@ colors = {
 	te_jmap_ct_serious = hsv360 { 215 82 70 }
 	te_jmap_ct_major = hsv360 { 235 72 24 }
 	te_jmap_ct_org = hsv360 { 168 76 44 }
+
+	# je_te_map_room, Demographics: refugees across borders per 1,000 people, diverging at none (2026-12-25): fleeing
+	# rust, even cream, taken in blue. A state nobody fled from or to te_jmap_none.
+	te_jmap_refugees_low = hsv360 { 12 84 62 }
+	te_jmap_refugees_mid = hsv360 { 50 6 92 }
+	te_jmap_refugees_high = hsv360 { 222 66 58 }
+
+	# je_te_map_room, Demographics: the six skills (2026-12-25), one ramp for all, pale straw to deep green-blue.
+	te_jmap_skill_low = hsv360 { 52 26 96 }
+	te_jmap_skill_high = hsv360 { 194 84 36 }
+
+	# je_te_map_room, je_te_resistance and je_te_occupation: Resistance (2026-12-25), each occupied country pale violet to
+	# deep violet; any other te_jmap_none. A country being sent arms is striped amber (map_color_second).
+	te_jmap_ins_low = hsv360 { 275 16 97 }
+	te_jmap_ins_high = hsv360 { 275 76 42 }
+	te_jmap_ins_arms = hsv360 { 40 96 92 }
 }

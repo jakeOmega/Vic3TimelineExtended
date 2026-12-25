@@ -272,6 +272,123 @@ types te_map_widgets
 		}
 	}
 
+	### Refugees (108, 2026-12-25), on the Net Migration cell of the Demographics overview, bottom right, beside its short
+	### third line. The player's own panel only, as every control is; and hidden with the pick, which waits for the Full
+	### census (nobody is moved abroad without it).
+	type te_jmap_refugees_map_button = widget {
+		size = { 29 29 }
+		parentanchor = bottom|right
+		position = { -5 -4 }
+		using = te_own_country_only
+
+		te_map_button = {
+			visible = "[GetScriptedGui('te_jmap_pick_refugees_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_refugees_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_refugees_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
+	### The six skills (109-114, 2026-12-25), one on each skill's cell (te_demog_sk_cell), top right beside the icon. Each
+	### skill's own type gives its pick ("skill_pick"). Two types, since the state panel has no Country: the Demographics
+	### tab's, on the player's own panel only, and the state panel's, on any state, as its tiles' map buttons are.
+	type te_jmap_skill_map_button = widget {
+		size = { 29 29 }
+		parentanchor = top|right
+		position = { -5 5 }
+		using = te_own_country_only
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_skill_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			block "skill_pick" {}
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
+	type te_jmap_state_skill_map_button = widget {
+		size = { 29 29 }
+		parentanchor = top|right
+		position = { -5 5 }
+		visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_skill_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			block "skill_pick" {}
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
+	### Each skill's two, which the cells mount: the picks sit here, since the census's own sections read no player.
+	type te_jmap_skill_letters_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_letters_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_skill_science_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_science_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_skill_mechanics_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_mechanics_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_skill_crafts_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_crafts_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_skill_commerce_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_commerce_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_skill_command_map_button = te_jmap_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_command_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_letters_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_letters_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_science_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_science_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_mechanics_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_mechanics_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_crafts_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_crafts_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_commerce_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_commerce_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+	type te_jmap_state_skill_command_map_button = te_jmap_state_skill_map_button {
+		blockoverride "skill_pick" {
+			onclick = "[GetScriptedGui('te_jmap_pick_skill_command_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		}
+	}
+
 	### One Firm (93; 2026-12-07, idea 2 of F5): a firm's page in the Private Actors window (te_pa_page_header, at the
 	### right of the firm's name). One click makes the page's firm the map's, picks the map and opens the Map Room on it
 	### (te_jmap_fp_choose_sgui, rooted on the player with the page's row as te_pa_row, as the page's other buttons are),
