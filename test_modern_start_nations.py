@@ -48,14 +48,14 @@ class ModernStartNations(unittest.TestCase):
     def test_flags_script_matches_the_table(self):
         path = MOD / "common/coat_of_arms/coat_of_arms/zz_te_modern_start_flags_2026.txt"
         found = dict(re.findall(r'^(\w+) = \{.*?texture = "([^"]+)"', path.read_text(encoding="utf-8-sig"), re.S | re.M))
-        wanted = {key: f"te_modern_start_flag_{row['picture'].removesuffix('.svg')}.dds"
+        wanted = {key: f"te_modern_start_flag_{row['picture'].removesuffix('.svg').replace('+', '_')}.dds"
                   for row in self.flags for key in row["coats_of_arms"].split()}
         self.assertEqual(found, wanted, "run tools/build_flags.py")
         self.assertLessEqual({row["tag"] for row in self.flags}, set(self.nations))
 
     def test_flag_textures_are_whole(self):
         folder = MOD / "gfx/coat_of_arms/textured_emblems"
-        wanted = {f"te_modern_start_flag_{row['picture'].removesuffix('.svg')}.dds" for row in self.flags}
+        wanted = {f"te_modern_start_flag_{row['picture'].removesuffix('.svg').replace('+', '_')}.dds" for row in self.flags}
         self.assertEqual({path.name for path in folder.iterdir()}, wanted)
         size = 128 + sum(((max(1, 384 >> n) + 3) // 4) * ((max(1, 256 >> n) + 3) // 4) * 16 for n in range(9))
         for name in wanted:

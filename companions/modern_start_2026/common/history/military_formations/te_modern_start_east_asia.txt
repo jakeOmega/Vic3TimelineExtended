@@ -65,6 +65,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_ZHILI count = 2 }
 			save_scope_as = te_modern_start_CHI_0
 		}
+		create_character = { template = te_modern_start_CHI_zhenli_liu save_scope_as = te_modern_start_CHI_0_commander }
+		scope:te_modern_start_CHI_0_commander = { transfer_to_formation = scope:te_modern_start_CHI_0 }
 	}
 	c:NKO ?= {
 		create_military_formation = {
@@ -85,6 +87,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SEOUL count = 27 }
 			save_scope_as = te_modern_start_NKO_1
 		}
+		create_character = { template = te_modern_start_NKO_yong_gil_ri save_scope_as = te_modern_start_NKO_1_commander }
+		scope:te_modern_start_NKO_1_commander = { transfer_to_formation = scope:te_modern_start_NKO_1 }
 	}
 	c:SKO ?= {
 		create_military_formation = {
@@ -103,6 +107,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_YANGHO count = 1 }
 			save_scope_as = te_modern_start_SKO_2
 		}
+		create_character = { template = te_modern_start_SKO_young_seung_jin save_scope_as = te_modern_start_SKO_2_commander }
+		scope:te_modern_start_SKO_2_commander = { transfer_to_formation = scope:te_modern_start_SKO_2 }
 	}
 	c:VNM ?= {
 		create_military_formation = {
@@ -118,6 +124,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_TONKIN count = 2 }
 			save_scope_as = te_modern_start_VNM_3
 		}
+		create_character = { template = te_modern_start_VNM_tan_cuong_nguyen save_scope_as = te_modern_start_VNM_3_commander }
+		scope:te_modern_start_VNM_3_commander = { transfer_to_formation = scope:te_modern_start_VNM_3 }
 	}
 	c:JAP ?= {
 		create_military_formation = {
@@ -137,6 +145,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_TOKAI count = 1 }
 			save_scope_as = te_modern_start_JAP_4
 		}
+		create_character = { template = te_modern_start_JAP_hiroaki_uchikura save_scope_as = te_modern_start_JAP_4_commander }
+		scope:te_modern_start_JAP_4_commander = { transfer_to_formation = scope:te_modern_start_JAP_4 }
 	}
 	c:TWN ?= {
 		create_military_formation = {
@@ -166,6 +176,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TENASSERIM count = 13 }
 			save_scope_as = te_modern_start_SIA_6
 		}
+		create_character = { template = te_modern_start_SIA_ukris_boontanondha save_scope_as = te_modern_start_SIA_6_commander }
+		scope:te_modern_start_SIA_6_commander = { transfer_to_formation = scope:te_modern_start_SIA_6 }
 	}
 	c:CAM ?= {
 		create_military_formation = {
@@ -177,6 +189,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_CAMBODIA count = 1 }
 			save_scope_as = te_modern_start_CAM_7
 		}
+		create_character = { template = te_modern_start_CAM_pisen_vong save_scope_as = te_modern_start_CAM_7_commander }
+		scope:te_modern_start_CAM_7_commander = { transfer_to_formation = scope:te_modern_start_CAM_7 }
 	}
 	c:LAO ?= {
 		create_military_formation = {
@@ -186,6 +200,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LAOS count = 6 }
 			save_scope_as = te_modern_start_LAO_8
 		}
+		create_character = { template = te_modern_start_LAO_saichay_kommasith save_scope_as = te_modern_start_LAO_8_commander }
+		scope:te_modern_start_LAO_8_commander = { transfer_to_formation = scope:te_modern_start_LAO_8 }
 	}
 	c:MGL ?= {
 		create_military_formation = {
@@ -195,6 +211,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URGA count = 2 }
 			save_scope_as = te_modern_start_MGL_9
 		}
+		create_character = { template = te_modern_start_MGL_sunreviin_ganbyamba save_scope_as = te_modern_start_MGL_9_commander }
+		scope:te_modern_start_MGL_9_commander = { transfer_to_formation = scope:te_modern_start_MGL_9 }
 	}
 	c:CHI ?= {
 		create_military_formation = {

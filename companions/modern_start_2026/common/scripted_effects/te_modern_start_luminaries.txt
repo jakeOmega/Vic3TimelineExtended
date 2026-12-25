@@ -1,0 +1,68 @@
+﻿# The scientists, artists, stars and astronauts of January 1, 2026: how the list of te_modern_start_luminaries_table.txt
+# (written by tools/build_luminaries.py) is laid down. Called from common/on_actions/zz_te_modern_start_luminaries_on_actions.txt,
+# and only while the main mod's Luminaries rule is on. They are living people, so they count for their country and do nothing
+# of their own: no public stand, no prize ceremony, no leaving for another country.
+
+# No scope. te_lum_started keeps the main mod from drawing its own people in the first month
+te_modern_start_place_luminaries = {
+	set_global_variable = { name = te_lum_started value = yes }
+	te_lum_world_year = yes
+	te_modern_start_luminaries = yes
+}
+
+# After a te_lum_real: they take no public stand (te_lum_would_stand), and the World Prize never asks them
+te_modern_start_luminary_left_alone = {
+	scope:te_lum_new ?= {
+		set_variable = { name = te_lum_st_n value = te_lum_stand_most }
+		set_variable = { name = te_wp_done value = yes }
+		set_variable = { name = te_modern_start_real value = yes }
+	}
+}
+
+# After a te_lum_real: they hold a Nobel Prize already
+te_modern_start_laureate = {
+	scope:te_lum_new ?= {
+		set_variable = { name = te_wp_won value = yes }
+	}
+}
+
+# After a te_lum_real: a pioneer's fame, fading since the month of the launch
+te_modern_start_fame = {
+	scope:te_lum_new ?= {
+		set_variable = { name = te_lum_fame value = $MONTH$ }
+	}
+}
+
+# No scope. Monthly: none of them leaves of their own accord. The main mod lets nobody go who came within
+# te_lum_stay_months (te_lum_new_since), so each month they came this month. An Offer a Chair can still move one.
+te_modern_start_luminaries_stay = {
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = {
+				is_character_alive = yes
+				has_variable = te_modern_start_real
+			}
+			set_variable = { name = te_lum_here value = te_history_month_index }
+		}
+	}
+}
+
+te_modern_start_selfcheck_luminaries = {
+	if = {
+		limit = {
+			any_in_global_list = {
+				variable = te_lum_all
+				count >= 75
+				is_character_alive = yes
+				exists = home_state
+				has_variable = te_modern_start_real
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_luminaries date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_luminaries (81 real people should be placed, each with a home state: te_modern_start_place_luminaries, or their templates, failed)"
+	}
+}

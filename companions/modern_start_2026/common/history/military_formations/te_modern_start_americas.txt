@@ -66,6 +66,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WISCONSIN count = 6 }
 			save_scope_as = te_modern_start_USA_0
 		}
+		create_character = { template = te_modern_start_USA_dan_caine save_scope_as = te_modern_start_USA_0_commander }
+		scope:te_modern_start_USA_0_commander = { transfer_to_formation = scope:te_modern_start_USA_0 }
 	}
 	c:BRZ ?= {
 		create_military_formation = {
@@ -86,6 +88,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_SAO_PAULO count = 1 }
 			save_scope_as = te_modern_start_BRZ_1
 		}
+		create_character = { template = te_modern_start_BRZ_renato_freire save_scope_as = te_modern_start_BRZ_1_commander }
+		scope:te_modern_start_BRZ_1_commander = { transfer_to_formation = scope:te_modern_start_BRZ_1 }
 	}
 	c:CAN ?= {
 		create_military_formation = {
@@ -99,6 +103,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_QUEBEC count = 1 }
 			save_scope_as = te_modern_start_CAN_2
 		}
+		create_character = { template = te_modern_start_CAN_jennie_carignan save_scope_as = te_modern_start_CAN_2_commander }
+		scope:te_modern_start_CAN_2_commander = { transfer_to_formation = scope:te_modern_start_CAN_2 }
 	}
 	c:MEX ?= {
 		create_military_formation = {
@@ -116,6 +122,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VERACRUZ count = 6 }
 			save_scope_as = te_modern_start_MEX_3
 		}
+		create_character = { template = te_modern_start_MEX_ricardo_trevilla_trejo save_scope_as = te_modern_start_MEX_3_commander }
+		scope:te_modern_start_MEX_3_commander = { transfer_to_formation = scope:te_modern_start_MEX_3 }
 	}
 	c:CUB ?= {
 		create_military_formation = {
@@ -126,6 +134,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WESTERN_CUBA count = 1 }
 			save_scope_as = te_modern_start_CUB_4
 		}
+		create_character = { template = te_modern_start_CUB_roberto_legra_sotolongo save_scope_as = te_modern_start_CUB_4_commander }
+		scope:te_modern_start_CUB_4_commander = { transfer_to_formation = scope:te_modern_start_CUB_4 }
 	}
 	c:CLM ?= {
 		create_military_formation = {
@@ -140,6 +150,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GUAVIARE count = 2 }
 			save_scope_as = te_modern_start_CLM_5
 		}
+		create_character = { template = te_modern_start_CLM_hugo_alejandro_lopez_barreto save_scope_as = te_modern_start_CLM_5_commander }
+		scope:te_modern_start_CLM_5_commander = { transfer_to_formation = scope:te_modern_start_CLM_5 }
 	}
 	c:VNZ ?= {
 		create_military_formation = {
@@ -154,6 +166,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZULIA count = 10 }
 			save_scope_as = te_modern_start_VNZ_6
 		}
+		create_character = { template = te_modern_start_VNZ_domingo_hernandez_larez save_scope_as = te_modern_start_VNZ_6_commander }
+		scope:te_modern_start_VNZ_6_commander = { transfer_to_formation = scope:te_modern_start_VNZ_6 }
 	}
 	c:PEU ?= {
 		create_military_formation = {
@@ -168,6 +182,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LIMA count = 6 }
 			save_scope_as = te_modern_start_PEU_7
 		}
+		create_character = { template = te_modern_start_PEU_david_ojeda_parra save_scope_as = te_modern_start_PEU_7_commander }
+		scope:te_modern_start_PEU_7_commander = { transfer_to_formation = scope:te_modern_start_PEU_7 }
 	}
 	c:CHL ?= {
 		create_military_formation = {
@@ -182,6 +198,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTIAGO count = 5 }
 			save_scope_as = te_modern_start_CHL_8
 		}
+		create_character = { template = te_modern_start_CHL_pablo_niemann_figari save_scope_as = te_modern_start_CHL_8_commander }
+		scope:te_modern_start_CHL_8_commander = { transfer_to_formation = scope:te_modern_start_CHL_8 }
 	}
 	c:ARG ?= {
 		create_military_formation = {
@@ -196,6 +214,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUCUMAN count = 2 }
 			save_scope_as = te_modern_start_ARG_9
 		}
+		create_character = { template = te_modern_start_ARG_xavier_isaac save_scope_as = te_modern_start_ARG_9_commander }
+		scope:te_modern_start_ARG_9_commander = { transfer_to_formation = scope:te_modern_start_ARG_9 }
 	}
 	c:ECU ?= {
 		create_military_formation = {
@@ -206,6 +226,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ECUADOR count = 7 }
 			save_scope_as = te_modern_start_ECU_10
 		}
+		create_character = { template = te_modern_start_ECU_henry_santiago_delgado_salvador save_scope_as = te_modern_start_ECU_10_commander }
+		scope:te_modern_start_ECU_10_commander = { transfer_to_formation = scope:te_modern_start_ECU_10 }
 	}
 	c:BOL ?= {
 		create_military_formation = {
@@ -215,6 +237,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LA_PAZ count = 7 }
 			save_scope_as = te_modern_start_BOL_11
 		}
+		create_character = { template = te_modern_start_BOL_cesar_moises_vallejos_rocha save_scope_as = te_modern_start_BOL_11_commander }
+		scope:te_modern_start_BOL_11_commander = { transfer_to_formation = scope:te_modern_start_BOL_11 }
 	}
 	c:PRG ?= {
 		create_military_formation = {
@@ -224,6 +248,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAJO_PARAGUAY count = 3 }
 			save_scope_as = te_modern_start_PRG_12
 		}
+		create_character = { template = te_modern_start_PRG_oscar_arnaldo_cardozo save_scope_as = te_modern_start_PRG_12_commander }
+		scope:te_modern_start_PRG_12_commander = { transfer_to_formation = scope:te_modern_start_PRG_12 }
 	}
 	c:URU ?= {
 		create_military_formation = {
@@ -233,6 +259,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URUGUAY count = 4 }
 			save_scope_as = te_modern_start_URU_13
 		}
+		create_character = { template = te_modern_start_URU_rodolfo_pereyra_martinez save_scope_as = te_modern_start_URU_13_commander }
+		scope:te_modern_start_URU_13_commander = { transfer_to_formation = scope:te_modern_start_URU_13 }
 	}
 	c:GUA ?= {
 		create_military_formation = {
@@ -242,6 +270,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GUATEMALA count = 4 }
 			save_scope_as = te_modern_start_GUA_14
 		}
+		create_character = { template = te_modern_start_GUA_jose_giovani_martinez_milian save_scope_as = te_modern_start_GUA_14_commander }
+		scope:te_modern_start_GUA_14_commander = { transfer_to_formation = scope:te_modern_start_GUA_14 }
 	}
 	c:HON ?= {
 		create_military_formation = {
@@ -251,6 +281,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HONDURAS count = 3 }
 			save_scope_as = te_modern_start_HON_15
 		}
+		create_character = { template = te_modern_start_HON_roosevelt_leonel_hernandez_aguilar save_scope_as = te_modern_start_HON_15_commander }
+		scope:te_modern_start_HON_15_commander = { transfer_to_formation = scope:te_modern_start_HON_15 }
 	}
 	c:ELS ?= {
 		create_military_formation = {
@@ -260,6 +292,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAN_SALVADOR count = 5 }
 			save_scope_as = te_modern_start_ELS_16
 		}
+		create_character = { template = te_modern_start_ELS_carlos_alberto_tejada_murcia save_scope_as = te_modern_start_ELS_16_commander }
+		scope:te_modern_start_ELS_16_commander = { transfer_to_formation = scope:te_modern_start_ELS_16 }
 	}
 	c:NIC ?= {
 		create_military_formation = {
@@ -269,6 +303,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NICARAGUA count = 2 }
 			save_scope_as = te_modern_start_NIC_17
 		}
+		create_character = { template = te_modern_start_NIC_julio_cesar_aviles_castillo save_scope_as = te_modern_start_NIC_17_commander }
+		scope:te_modern_start_NIC_17_commander = { transfer_to_formation = scope:te_modern_start_NIC_17 }
 	}
 	c:DOM ?= {
 		create_military_formation = {
@@ -279,6 +315,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTO_DOMINGO count = 10 }
 			save_scope_as = te_modern_start_DOM_18
 		}
+		create_character = { template = te_modern_start_DOM_carlos_antonio_fernandez_onofre save_scope_as = te_modern_start_DOM_18_commander }
+		scope:te_modern_start_DOM_18_commander = { transfer_to_formation = scope:te_modern_start_DOM_18 }
 	}
 	c:GUY ?= {
 		create_military_formation = {
@@ -288,6 +326,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GUAYANA count = 1 }
 			save_scope_as = te_modern_start_GUY_19
 		}
+		create_character = { template = te_modern_start_GUY_omar_khan save_scope_as = te_modern_start_GUY_19_commander }
+		scope:te_modern_start_GUY_19_commander = { transfer_to_formation = scope:te_modern_start_GUY_19 }
 	}
 	c:JAM ?= {
 		create_military_formation = {

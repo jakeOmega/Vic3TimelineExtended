@@ -37,6 +37,18 @@ te_modern_start_AST_anthony_albanese = {
 	home_region = STATE_NEW_SOUTH_WALES
 	traits = { expert_political_operator }
 }
+te_modern_start_AST_david_johnston = {
+	first_name = te_modern_start_david
+	last_name = te_modern_start_johnston
+	historical = yes
+	birth_date = 1962.7.1
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_oceania
+	culture = cu:australian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BGD_muhammad_yunus = {
 	first_name = te_modern_start_muhammad
 	last_name = te_modern_start_yunus
@@ -61,6 +73,18 @@ te_modern_start_BGD_mohammed_shahabuddin = {
 	ideology = ideology_moderate
 	home_region = STATE_EAST_BENGAL
 	traits = { basic_political_operator master_bureaucrat }
+}
+te_modern_start_BGD_waker_uz_zaman = {
+	first_name = te_modern_start_waker
+	last_name = te_modern_start_uz_zaman
+	historical = yes
+	birth_date = 1966.9.16
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_north_india
+	culture = cu:bengali
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_BHT_narendra_modi = {
 	first_name = te_modern_start_narendra
@@ -89,6 +113,18 @@ te_modern_start_BHT_droupadi_murmu = {
 	home_region = STATE_ORISSA
 	traits = { experienced_political_operator }
 }
+te_modern_start_BHT_anil_chauhan = {
+	first_name = te_modern_start_anil
+	last_name = te_modern_start_chauhan
+	historical = yes
+	birth_date = 1961.5.18
+	is_general = yes
+	commander_rank = commander_rank_5
+	hq = region_north_india
+	culture = cu:hindustani
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BRU_sultan_hassanal_bolkiah = {
 	first_name = te_modern_start_sultan
 	last_name = te_modern_start_hassanal_bolkiah
@@ -113,6 +149,18 @@ te_modern_start_BRU_crown_prince_al_muhtadee_billah = {
 	interest_group = ig_landowners
 	ideology = ideology_moderate
 	home_region = STATE_NORTH_BORNEO
+}
+te_modern_start_BRU_haszaimi_bol_hassan = {
+	first_name = te_modern_start_haszaimi
+	last_name = te_modern_start_bol_hassan
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_indonesia
+	culture = cu:malay
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_BUR_min_aung_hlaing = {
 	first_name = te_modern_start_min_aung
@@ -163,6 +211,18 @@ te_modern_start_CEY_harini_amarasuriya = {
 	home_region = STATE_CEYLON
 	traits = { basic_political_operator erudite }
 }
+te_modern_start_CEY_lasantha_rodrigo = {
+	first_name = te_modern_start_lasantha
+	last_name = te_modern_start_rodrigo
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_south_india
+	culture = cu:sinhala
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_FJI_sitiveni_rabuka = {
 	first_name = te_modern_start_sitiveni
 	last_name = te_modern_start_rabuka
@@ -187,6 +247,18 @@ te_modern_start_FJI_ratu_naiqama_lalabalavu = {
 	ideology = ideology_traditionalist
 	traits = { basic_political_operator }
 }
+te_modern_start_FJI_jone_kalouniwai = {
+	first_name = te_modern_start_jone
+	last_name = te_modern_start_kalouniwai
+	historical = yes
+	birth_date = 1968.7.7
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_oceania
+	culture = cu:melanesian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_IDN_prabowo_subianto = {
 	first_name = te_modern_start_prabowo
 	last_name = te_modern_start_subianto
@@ -199,6 +271,19 @@ te_modern_start_IDN_prabowo_subianto = {
 	ideology = ideology_traditionalist
 	home_region = STATE_WEST_JAVA
 	traits = { basic_political_operator basic_entrepreneur }
+}
+te_modern_start_IDN_agus_subiyanto = {
+	first_name = te_modern_start_agus
+	last_name = te_modern_start_subiyanto
+	historical = yes
+	birth_date = 1967.8.5
+	is_general = yes
+	commander_rank = commander_rank_4
+	hq = region_indonesia
+	culture = cu:javan
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_WEST_JAVA
 }
 te_modern_start_MCR_wesley_simina = {
 	first_name = te_modern_start_wesley
@@ -239,6 +324,19 @@ te_modern_start_MLD_mohamed_muizzu = {
 	home_region = STATE_CEYLON
 	traits = { experienced_political_operator engineer }
 }
+te_modern_start_MLD_ibrahim_hilmy = {
+	first_name = te_modern_start_ibrahim
+	last_name = te_modern_start_hilmy
+	historical = yes
+	birth_date = 1969.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_south_india
+	culture = cu:sinhala
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_CEYLON
+}
 te_modern_start_MLY_sultan_ibrahim_iskandar = {
 	first_name = te_modern_start_sultan
 	last_name = te_modern_start_ibrahim_iskandar
@@ -263,6 +361,19 @@ te_modern_start_MLY_anwar_ibrahim = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_MALAYA
 	traits = { expert_political_operator }
+}
+te_modern_start_MLY_zulhelmy_ithnain = {
+	first_name = te_modern_start_zulhelmy
+	last_name = te_modern_start_ithnain
+	historical = yes
+	birth_date = 1968.1.2
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_indochina
+	culture = cu:malay
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MALAYA
 }
 te_modern_start_MUS_navin_ramgoolam = {
 	first_name = te_modern_start_navin
@@ -328,6 +439,18 @@ te_modern_start_NZL_christopher_luxon = {
 	home_region = STATE_SOUTH_ISLAND
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_NZL_tony_davies = {
+	first_name = te_modern_start_tony
+	last_name = te_modern_start_davies
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_oceania
+	culture = cu:australian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_PHI_ferdinand_marcos_jr = {
 	first_name = te_modern_start_ferdinand
 	last_name = te_modern_start_marcos_jr
@@ -340,6 +463,18 @@ te_modern_start_PHI_ferdinand_marcos_jr = {
 	ideology = ideology_market_liberal
 	home_region = STATE_LUZON
 	traits = { expert_political_operator }
+}
+te_modern_start_PHI_romeo_brawner = {
+	first_name = te_modern_start_romeo
+	last_name = te_modern_start_brawner
+	historical = yes
+	birth_date = 1968.3.18
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_indonesia
+	culture = cu:filipino
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_PPU_sir_bob_dadae = {
 	first_name = te_modern_start_sir_bob
@@ -366,6 +501,18 @@ te_modern_start_PPU_james_marape = {
 	home_region = STATE_EASTERN_NEW_GUINEA
 	traits = { experienced_political_operator }
 }
+te_modern_start_PPU_gilbert_toropo = {
+	first_name = te_modern_start_gilbert
+	last_name = te_modern_start_toropo
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_indonesia
+	culture = cu:melanesian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SGP_wong_lawrence = {
 	first_name = te_modern_start_wong
 	last_name = te_modern_start_lawrence
@@ -390,6 +537,19 @@ te_modern_start_SGP_tharman_shanmugaratnam = {
 	ideology = ideology_market_liberal
 	home_region = STATE_MALAYA
 	traits = { experienced_political_operator }
+}
+te_modern_start_SGP_aaron_beng = {
+	first_name = te_modern_start_aaron
+	last_name = te_modern_start_beng
+	historical = yes
+	birth_date = 1981.7.1
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_indochina
+	culture = cu:han
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MALAYA
 }
 te_modern_start_SLB_sir_david_tiva_kapu = {
 	first_name = te_modern_start_sir_david
@@ -453,6 +613,19 @@ te_modern_start_TLS_xanana_gusmao = {
 	home_region = STATE_SUNDA_ISLANDS
 	traits = { experienced_political_operator }
 }
+te_modern_start_TLS_falur_rate_laek = {
+	first_name = te_modern_start_falur_rate
+	last_name = te_modern_start_laek
+	historical = yes
+	birth_date = 1955.7.9
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_indonesia
+	culture = cu:moluccan
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SUNDA_ISLANDS
+}
 te_modern_start_TNG_king_tupou_vi = {
 	first_name = te_modern_start_king
 	last_name = te_modern_start_tupou_vi
@@ -485,6 +658,18 @@ te_modern_start_TNG_crown_prince_tupoutoa_ulukalala = {
 	heir = yes
 	culture = cu:polynesian
 	interest_group = ig_landowners
+	ideology = ideology_moderate
+}
+te_modern_start_TNG_tupou_tongapouli_aleamotua = {
+	first_name = te_modern_start_tupou_tongapouli
+	last_name = te_modern_start_aleamotua
+	historical = yes
+	birth_date = 1966.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_oceania
+	culture = cu:polynesian
+	interest_group = ig_armed_forces
 	ideology = ideology_moderate
 }
 te_modern_start_TVL_sir_tofiga_vaevalu_falani = {

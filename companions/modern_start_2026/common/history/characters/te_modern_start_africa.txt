@@ -18,6 +18,7 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_BST_king_letsie_iii }
 		create_character = { template = te_modern_start_BST_sam_matekane }
 		create_character = { template = te_modern_start_BST_prince_lerotholi_seeiso }
+		create_character = { template = te_modern_start_BST_mojalefa_letsoela }
 	}
 	c:BUG ?= {
 		create_character = { template = te_modern_start_BUG_yoweri_museveni }
@@ -76,6 +77,7 @@ CHARACTERS = {
 	}
 	c:LIB ?= {
 		create_character = { template = te_modern_start_LIB_joseph_boakai }
+		create_character = { template = te_modern_start_LIB_davidson_f_forleh }
 	}
 	c:MAD ?= {
 		create_character = { template = te_modern_start_MAD_michael_randrianirina }
@@ -123,6 +125,7 @@ CHARACTERS = {
 	c:STP ?= {
 		create_character = { template = te_modern_start_STP_carlos_vila_nova }
 		create_character = { template = te_modern_start_STP_americo_ramos }
+		create_character = { template = te_modern_start_STP_idalecio_pachire }
 	}
 	c:SWZ ?= {
 		create_character = { template = te_modern_start_SWZ_king_mswati_iii }

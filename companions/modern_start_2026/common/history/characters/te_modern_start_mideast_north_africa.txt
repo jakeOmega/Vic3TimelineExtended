@@ -112,6 +112,7 @@ CHARACTERS = {
 	c:OMA ?= {
 		create_character = { template = te_modern_start_OMA_haitham_bin_tariq_al_said }
 		create_character = { template = te_modern_start_OMA_theyazin_bin_haitham_al_said }
+		create_character = { template = te_modern_start_OMA_abdullah_bin_khamis_bin_abdullah_al_raisi }
 	}
 	c:PAK ?= {
 		create_character = { template = te_modern_start_PAK_shehbaz_sharif }

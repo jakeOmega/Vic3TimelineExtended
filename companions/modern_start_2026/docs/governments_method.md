@@ -38,11 +38,12 @@ wait for the main mod's new party setup.
 
 `data/flags/flags.csv` lists the 135 countries whose flag vanilla lacks (74 of them) or has in another or older version.
 `tools/build_flags.py` draws them. Most come from [flag-icons](https://github.com/lipis/flag-icons) 7.9.0, under the MIT license
-(`data/flags/LICENSE-flag-icons`), stretched slightly to the shape of the game's flags. Five are drawn for this mod.
+(`data/flags/LICENSE-flag-icons`), stretched slightly to the shape of the game's flags. Six are drawn for this mod.
 
-- **The flag is the one the government flew that day.** Governments that claim a whole country fly its flag, so Yemen, Libya,
-  Sudan, Syria and the Democratic Republic of the Congo each share theirs with a rival. Wa State has Myanmar's, because no description of its own flag was
-  found.
+- **The flag is the one the government flew that day**, with one exception, so that rivals can be told apart on the map (Jake,
+  2026-12-24). Where two governments fly the same flag, the one with the UN seat keeps it plain. The other gets its own
+  documented flag if it has one, as North and East Syria does. If not, it gets the same flag inside a purple border, a color no flag of 2026
+  uses: the governments in Sanaa, Benghazi and Nyala, the Congo River Alliance, and Wa State beside Myanmar.
 - **A change of law keeps today's flag** for a republic, a dictatorship or an oligarchy. A communist, fascist or restored royal
   government still gets vanilla's flag.
 - Names that vanilla ties to a form of government read as the country is called today (`te_modern_start_nations_names_l_english.yml`).

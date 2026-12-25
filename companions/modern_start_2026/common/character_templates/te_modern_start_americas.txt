@@ -12,6 +12,19 @@ te_modern_start_ARG_javier_milei = {
 	home_region = STATE_BUENOS_AIRES
 	traits = { basic_political_operator erudite }
 }
+te_modern_start_ARG_xavier_isaac = {
+	first_name = te_modern_start_xavier
+	last_name = te_modern_start_isaac
+	historical = yes
+	birth_date = 1962.12.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_la_plata
+	culture = cu:platinean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_BUENOS_AIRES
+}
 te_modern_start_ATG_sir_rodney_williams = {
 	first_name = te_modern_start_sir_rodney
 	last_name = te_modern_start_williams
@@ -36,6 +49,19 @@ te_modern_start_ATG_gaston_browne = {
 	ideology = ideology_reformer
 	home_region = STATE_WEST_INDIES
 	traits = { experienced_political_operator }
+}
+te_modern_start_ATG_telbert_benjamin = {
+	first_name = te_modern_start_telbert
+	last_name = te_modern_start_benjamin
+	historical = yes
+	birth_date = 1974.12.18
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_WEST_INDIES
 }
 te_modern_start_BAH_dame_cynthia_pratt = {
 	first_name = te_modern_start_dame_cynthia
@@ -63,6 +89,18 @@ te_modern_start_BAH_philip_davis = {
 	home_region = STATE_BAHAMAS
 	traits = { experienced_political_operator }
 }
+te_modern_start_BAH_raymond_king = {
+	first_name = te_modern_start_raymond
+	last_name = te_modern_start_king
+	historical = yes
+	birth_date = 1965.7.1
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BLZ_froyla_tzalam = {
 	first_name = te_modern_start_froyla
 	last_name = te_modern_start_tzalam
@@ -88,6 +126,18 @@ te_modern_start_BLZ_johnny_briceno = {
 	ideology = ideology_reformer
 	traits = { expert_political_operator }
 }
+te_modern_start_BLZ_azariel_loria = {
+	first_name = te_modern_start_azariel
+	last_name = te_modern_start_loria
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BOL_rodrigo_paz = {
 	first_name = te_modern_start_rodrigo
 	last_name = te_modern_start_paz
@@ -99,6 +149,18 @@ te_modern_start_BOL_rodrigo_paz = {
 	interest_group = ig_industrialists
 	ideology = ideology_market_liberal
 	traits = { basic_political_operator }
+}
+te_modern_start_BOL_cesar_moises_vallejos_rocha = {
+	first_name = te_modern_start_cesar_moises
+	last_name = te_modern_start_vallejos_rocha
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_andes
+	culture = cu:south_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_BRB_mia_mottley = {
 	first_name = te_modern_start_mia
@@ -126,6 +188,18 @@ te_modern_start_BRB_jeffrey_bostic = {
 	home_region = STATE_WEST_INDIES
 	traits = { basic_political_operator master_bureaucrat }
 }
+te_modern_start_BRB_carlos_lovell = {
+	first_name = te_modern_start_carlos
+	last_name = te_modern_start_lovell
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_BRZ_luiz_inacio_lula_da_silva = {
 	first_name = te_modern_start_luiz_inacio
 	last_name = te_modern_start_lula_da_silva
@@ -138,6 +212,19 @@ te_modern_start_BRZ_luiz_inacio_lula_da_silva = {
 	ideology = ideology_reformer
 	home_region = STATE_PERNAMBUCO
 	traits = { expert_political_operator }
+}
+te_modern_start_BRZ_renato_freire = {
+	first_name = te_modern_start_renato
+	last_name = te_modern_start_freire
+	historical = yes
+	birth_date = 1960.9.3
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_brazil
+	culture = cu:brazilian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_RIO_GRANDE_DO_NORTE
 }
 te_modern_start_CAN_mary_simon = {
 	first_name = te_modern_start_mary
@@ -165,6 +252,20 @@ te_modern_start_CAN_mark_carney = {
 	home_region = STATE_NORTHWEST_TERRITORIES
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_CAN_jennie_carignan = {
+	first_name = te_modern_start_jennie
+	last_name = te_modern_start_carignan
+	historical = yes
+	birth_date = 1968.7.1
+	female = yes
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_canada
+	culture = cu:franco_canadian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_QUEBEC
+}
 te_modern_start_CHL_gabriel_boric = {
 	first_name = te_modern_start_gabriel
 	last_name = te_modern_start_boric
@@ -178,6 +279,18 @@ te_modern_start_CHL_gabriel_boric = {
 	home_region = STATE_ARAUCANIA
 	traits = { experienced_political_operator }
 }
+te_modern_start_CHL_pablo_niemann_figari = {
+	first_name = te_modern_start_pablo
+	last_name = te_modern_start_niemann_figari
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_la_plata
+	culture = cu:south_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_CLM_gustavo_petro = {
 	first_name = te_modern_start_gustavo
 	last_name = te_modern_start_petro
@@ -190,6 +303,18 @@ te_modern_start_CLM_gustavo_petro = {
 	ideology = ideology_reformer
 	home_region = STATE_ANTIOQUIA
 	traits = { expert_political_operator basic_diplomat }
+}
+te_modern_start_CLM_hugo_alejandro_lopez_barreto = {
+	first_name = te_modern_start_hugo_alejandro
+	last_name = te_modern_start_lopez_barreto
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_gran_colombia
+	culture = cu:north_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_COS_rodrigo_chaves = {
 	first_name = te_modern_start_rodrigo
@@ -228,6 +353,19 @@ te_modern_start_CUB_manuel_marrero_cruz = {
 	ideology = ideology_communist_leader
 	home_region = STATE_EASTERN_CUBA
 	traits = { experienced_political_operator }
+}
+te_modern_start_CUB_roberto_legra_sotolongo = {
+	first_name = te_modern_start_roberto
+	last_name = te_modern_start_legra_sotolongo
+	historical = yes
+	birth_date = 1954.6.5
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:caribeno
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_EASTERN_CUBA
 }
 te_modern_start_DMA_roosevelt_skerrit = {
 	first_name = te_modern_start_roosevelt
@@ -268,6 +406,19 @@ te_modern_start_DOM_luis_abinader = {
 	home_region = STATE_SANTO_DOMINGO
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_DOM_carlos_antonio_fernandez_onofre = {
+	first_name = te_modern_start_carlos_antonio
+	last_name = te_modern_start_fernandez_onofre
+	historical = yes
+	birth_date = 1962.11.22
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:caribeno
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_SANTO_DOMINGO
+}
 te_modern_start_ECU_daniel_noboa = {
 	first_name = te_modern_start_daniel
 	last_name = te_modern_start_noboa
@@ -281,6 +432,18 @@ te_modern_start_ECU_daniel_noboa = {
 	home_region = STATE_ECUADOR
 	traits = { basic_political_operator basic_entrepreneur }
 }
+te_modern_start_ECU_henry_santiago_delgado_salvador = {
+	first_name = te_modern_start_henry_santiago
+	last_name = te_modern_start_delgado_salvador
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_andes
+	culture = cu:north_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_ELS_nayib_bukele = {
 	first_name = te_modern_start_nayib
 	last_name = te_modern_start_bukele
@@ -293,6 +456,18 @@ te_modern_start_ELS_nayib_bukele = {
 	ideology = ideology_market_liberal
 	home_region = STATE_SAN_SALVADOR
 	traits = { experienced_political_operator basic_entrepreneur }
+}
+te_modern_start_ELS_carlos_alberto_tejada_murcia = {
+	first_name = te_modern_start_carlos_alberto
+	last_name = te_modern_start_tejada_murcia
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_GRD_dame_cecile_la_grenade = {
 	first_name = te_modern_start_dame_cecile
@@ -332,6 +507,18 @@ te_modern_start_GUA_bernardo_arevalo = {
 	ideology = ideology_reformer
 	traits = { basic_political_operator basic_diplomat }
 }
+te_modern_start_GUA_jose_giovani_martinez_milian = {
+	first_name = te_modern_start_jose_giovani
+	last_name = te_modern_start_martinez_milian
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_GUY_irfaan_ali = {
 	first_name = te_modern_start_irfaan
 	last_name = te_modern_start_ali
@@ -355,6 +542,18 @@ te_modern_start_GUY_mark_phillips = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_moderate
 	traits = { basic_political_operator }
+}
+te_modern_start_GUY_omar_khan = {
+	first_name = te_modern_start_omar
+	last_name = te_modern_start_khan
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_gran_colombia
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_HAI_laurent_saint_cyr = {
 	first_name = te_modern_start_laurent
@@ -393,6 +592,18 @@ te_modern_start_HON_xiomara_castro = {
 	home_region = STATE_HONDURAS
 	traits = { basic_political_operator }
 }
+te_modern_start_HON_roosevelt_leonel_hernandez_aguilar = {
+	first_name = te_modern_start_roosevelt_leonel
+	last_name = te_modern_start_hernandez_aguilar
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_JAM_sir_patrick_allen = {
 	first_name = te_modern_start_sir_patrick
 	last_name = te_modern_start_allen
@@ -417,6 +628,20 @@ te_modern_start_JAM_andrew_holness = {
 	ideology = ideology_market_liberal
 	home_region = STATE_JAMAICA
 	traits = { expert_political_operator }
+}
+te_modern_start_JAM_antonette_wemyss_gorman = {
+	first_name = te_modern_start_antonette
+	last_name = te_modern_start_wemyss_gorman
+	historical = yes
+	birth_date = 1972.7.1
+	female = yes
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_JAMAICA
 }
 te_modern_start_KNA_dame_marcella_liburd = {
 	first_name = te_modern_start_dame_marcella
@@ -483,6 +708,19 @@ te_modern_start_MEX_claudia_sheinbaum = {
 	home_region = STATE_MEXICO
 	traits = { experienced_political_operator engineer }
 }
+te_modern_start_MEX_ricardo_trevilla_trejo = {
+	first_name = te_modern_start_ricardo
+	last_name = te_modern_start_trevilla_trejo
+	historical = yes
+	birth_date = 1961.1.8
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_central_america
+	culture = cu:mexican
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_YUCATAN
+}
 te_modern_start_NIC_daniel_ortega = {
 	first_name = te_modern_start_daniel
 	last_name = te_modern_start_ortega
@@ -509,6 +747,18 @@ te_modern_start_NIC_rosario_murillo = {
 	home_region = STATE_NICARAGUA
 	traits = { expert_political_operator }
 }
+te_modern_start_NIC_julio_cesar_aviles_castillo = {
+	first_name = te_modern_start_julio_cesar
+	last_name = te_modern_start_aviles_castillo
+	historical = yes
+	birth_date = 1956.8.11
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_PEU_jose_jeri = {
 	first_name = te_modern_start_jose
 	last_name = te_modern_start_jeri
@@ -533,6 +783,18 @@ te_modern_start_PEU_ernesto_alvarez_miranda = {
 	ideology = ideology_market_liberal
 	home_region = STATE_LIMA
 	traits = { basic_political_operator }
+}
+te_modern_start_PEU_david_ojeda_parra = {
+	first_name = te_modern_start_david
+	last_name = te_modern_start_ojeda_parra
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_andes
+	culture = cu:peruvian
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_PNM_jose_raul_mulino = {
 	first_name = te_modern_start_jose_raul
@@ -560,6 +822,18 @@ te_modern_start_PRG_santiago_pena = {
 	home_region = STATE_ALTO_PARAGUAY
 	traits = { experienced_political_operator erudite }
 }
+te_modern_start_PRG_oscar_arnaldo_cardozo = {
+	first_name = te_modern_start_oscar_arnaldo
+	last_name = te_modern_start_cardozo
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_la_plata
+	culture = cu:guarani
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_SRN_jennifer_geerlings_simons = {
 	first_name = te_modern_start_jennifer
 	last_name = te_modern_start_geerlings_simons
@@ -573,6 +847,18 @@ te_modern_start_SRN_jennifer_geerlings_simons = {
 	ideology = ideology_reformer
 	home_region = STATE_GUAYANA
 	traits = { experienced_political_operator }
+}
+te_modern_start_SRN_werner_kioe_a_sen = {
+	first_name = te_modern_start_werner
+	last_name = te_modern_start_kioe_a_sen
+	historical = yes
+	birth_date = 1965.7.1
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_gran_colombia
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
 }
 te_modern_start_TTO_kamla_persad_bissessar = {
 	first_name = te_modern_start_kamla
@@ -601,6 +887,18 @@ te_modern_start_TTO_christine_kangaloo = {
 	home_region = STATE_WEST_INDIES
 	traits = { experienced_political_operator }
 }
+te_modern_start_TTO_dan_polo = {
+	first_name = te_modern_start_dan
+	last_name = te_modern_start_polo
+	historical = yes
+	birth_date = 1965.7.1
+	is_admiral = yes
+	commander_rank = commander_rank_2
+	hq = region_central_america
+	culture = cu:afro_caribbean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+}
 te_modern_start_URU_yamandu_orsi = {
 	first_name = te_modern_start_yamandu
 	last_name = te_modern_start_orsi
@@ -614,6 +912,19 @@ te_modern_start_URU_yamandu_orsi = {
 	home_region = STATE_URUGUAY
 	traits = { basic_political_operator erudite }
 }
+te_modern_start_URU_rodolfo_pereyra_martinez = {
+	first_name = te_modern_start_rodolfo
+	last_name = te_modern_start_pereyra_martinez
+	historical = yes
+	birth_date = 1966.4.26
+	is_general = yes
+	commander_rank = commander_rank_2
+	hq = region_brazil
+	culture = cu:platinean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_URUGUAY
+}
 te_modern_start_USA_donald_trump = {
 	first_name = te_modern_start_donald
 	last_name = te_modern_start_trump
@@ -626,6 +937,19 @@ te_modern_start_USA_donald_trump = {
 	ideology = ideology_traditionalist
 	home_region = STATE_NEW_YORK
 	traits = { expert_political_operator basic_entrepreneur }
+}
+te_modern_start_USA_dan_caine = {
+	first_name = te_modern_start_dan
+	last_name = te_modern_start_caine
+	historical = yes
+	birth_date = 1968.8.10
+	is_general = yes
+	commander_rank = commander_rank_5
+	hq = region_atlantic_coast
+	culture = cu:cm_american
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_NEW_YORK
 }
 te_modern_start_VCT_dame_susan_dougan = {
 	first_name = te_modern_start_dame_susan
@@ -665,4 +989,17 @@ te_modern_start_VNZ_nicolas_maduro = {
 	ideology = ideology_authoritarian
 	home_region = STATE_MIRANDA
 	traits = { expert_political_operator experienced_diplomat }
+}
+te_modern_start_VNZ_domingo_hernandez_larez = {
+	first_name = te_modern_start_domingo
+	last_name = te_modern_start_hernandez_larez
+	historical = yes
+	birth_date = 1965.3.9
+	is_general = yes
+	commander_rank = commander_rank_3
+	hq = region_gran_colombia
+	culture = cu:north_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_MIRANDA
 }

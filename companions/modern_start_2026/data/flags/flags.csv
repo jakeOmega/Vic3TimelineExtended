@@ -1,7 +1,7 @@
 tag,coats_of_arms,picture,note
 ABK,ABK,abkhazia.svg,Drawn from the description on Wikipedia (Flag of Abkhazia); the hand is simplified
 ABU,ABU,ae,Vanilla's is another or an older flag
-AFC,AFC,cd,No flag of its own found; it claims to act for the Democratic Republic of the Congo
+AFC,AFC,cd+marked,"No documented flag of its own found; the flag of DR Congo, marked"
 AFG,AFG_theocracy AFG_republic AFG_dictatorship,taliban.svg,"White with the shahada in black, flown by the Taliban government since 2021"
 AGO,AGO,ao,Vanilla has none
 ARA,ARA ARA_republic,sa,Vanilla's is another or an older flag
@@ -53,7 +53,7 @@ GRD,GRD,gd,Vanilla has none
 GUA,GUA_republic,gt,Vanilla's is another or an older flag
 GUY,GUY,gy,Vanilla has none
 HAI,HAI_republic,ht,Vanilla's is another or an older flag
-HOU,HOU,ye,Claims to be the government of Yemen and flies its flag
+HOU,HOU,ye+marked,"Flies Yemen's flag, marked to tell it from the recognized government. The movement's own banner is a slogan against other countries and Jews, so it isn't used"
 IRQ,IRQ_republic,iq,Vanilla's is another or an older flag
 KAZ,KAZ_republic,kz,Vanilla's is another or an older flag
 KEN,KEN,ke,Vanilla has none
@@ -61,7 +61,7 @@ KNA,KNA,kn,Vanilla has none
 KON,KON,cd,Vanilla has none
 KOS,KOS,xk,Vanilla has none
 KYR,KYR_republic,kg,Vanilla's is another or an older flag
-LBE,LBE,ly,Claims to be the government of Libya and flies its flag
+LBE,LBE,ly+marked,"Flies Libya's flag, marked to tell it from the recognized government"
 LCA,LCA,lc,Vanilla has none
 MAL,MAL,ml,Vanilla's is another or an older flag
 MCR,MCR,fm,Vanilla has none
@@ -90,11 +90,11 @@ PEU,PEU_republic,pe,Vanilla's is another or an older flag
 PPU,PPU,pg,Vanilla's is another or an older flag
 PRG,PRG PRG_dictatorship PRG_oligarchy,py,Vanilla's is another or an older flag
 QTR,QTR,qa,Vanilla has none
-RSF,RSF,sd,Claims to be the government of Sudan and flies its flag
+RSF,RSF,sd+marked,"Flies Sudan's flag, marked to tell it from the recognized government"
 RWD,RWD,rw,Vanilla has none
 SAF,SAF,za,Vanilla's is another or an older flag
 SAH,SAH,eh,Vanilla has none
-SDF,SDF,sy,"Flew Syria's flag from December 12, 2024 to August 20, 2026 (Wikipedia, symbols of the administration)"
+SDF,SDF,north_east_syria.svg,"The administration's own flag since 2018, simplified from the description on Wikipedia; it flew Syria's from December 12, 2024 to August 20, 2026"
 SDS,SDS,ss,Vanilla has none
 SEN,SEN,sn,Vanilla has none
 SER,SER,rs,Vanilla's is another or an older flag
@@ -125,7 +125,7 @@ TUR,TUR_dictatorship TUR_republic,tr,Vanilla's is another or an older flag
 TVL,TVL,tv,Vanilla has none
 TWN,TWN,tw,Vanilla has none
 TZA,TZA,tz,Vanilla has none
-UWS,UWS,mm,No description of a flag of its own found; Wikipedia's list of Burmese flags says the Wa division flies Myanmar's
+UWS,UWS,mm+marked,"No description of its own flag found; Myanmar's flag, marked"
 VCT,VCT,vc,Vanilla has none
 VNM,VNM,vn,Vanilla has none
 VNT,VNT,vu,Vanilla's is another or an older flag

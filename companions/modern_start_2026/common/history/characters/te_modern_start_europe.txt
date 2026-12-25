@@ -20,6 +20,7 @@ CHARACTERS = {
 	c:BUL ?= {
 		create_character = { template = te_modern_start_BUL_rosen_zhelyazkov }
 		create_character = { template = te_modern_start_BUL_rumen_radev }
+		create_character = { template = te_modern_start_BUL_emil_eftimov }
 	}
 	c:BYE ?= {
 		create_character = { template = te_modern_start_BYE_alexander_lukashenko }
@@ -28,6 +29,7 @@ CHARACTERS = {
 	c:CPV ?= {
 		create_character = { template = te_modern_start_CPV_jose_maria_neves }
 		create_character = { template = te_modern_start_CPV_ulisses_correia_e_silva }
+		create_character = { template = te_modern_start_CPV_antonio_duarte_monteiro }
 	}
 	c:CRO ?= {
 		create_character = { template = te_modern_start_CRO_andrej_plenkovic }
@@ -106,6 +108,7 @@ CHARACTERS = {
 	c:LUX ?= {
 		create_character = { template = te_modern_start_LUX_grand_duke_guillaume_v }
 		create_character = { template = te_modern_start_LUX_luc_frieden }
+		create_character = { template = te_modern_start_LUX_steve_thull }
 	}
 	c:MKD ?= {
 		create_character = { template = te_modern_start_MKD_hristijan_mickoski }
@@ -114,6 +117,7 @@ CHARACTERS = {
 	c:MLT ?= {
 		create_character = { template = te_modern_start_MLT_robert_abela }
 		create_character = { template = te_modern_start_MLT_myriam_spiteri_debono }
+		create_character = { template = te_modern_start_MLT_clinton_j_o_neill }
 	}
 	c:MOL ?= {
 		create_character = { template = te_modern_start_MOL_alexandru_munteanu }
@@ -165,6 +169,7 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_SPA_king_felipe_vi }
 		create_character = { template = te_modern_start_SPA_pedro_sanchez }
 		create_character = { template = te_modern_start_SPA_princess_leonor }
+		create_character = { template = te_modern_start_SPA_teodoro_esteban_lopez_calderon }
 	}
 	c:SWE ?= {
 		create_character = { template = te_modern_start_SWE_king_carl_xvi_gustaf }

@@ -37,6 +37,7 @@ CHARACTERS = {
 	c:TWN ?= {
 		create_character = { template = te_modern_start_TWN_ching_te_lai }
 		create_character = { template = te_modern_start_TWN_jung_tai_cho }
+		create_character = { template = te_modern_start_TWN_chia_shu_mei }
 	}
 	c:VNM ?= {
 		create_character = { template = te_modern_start_VNM_lam_to }

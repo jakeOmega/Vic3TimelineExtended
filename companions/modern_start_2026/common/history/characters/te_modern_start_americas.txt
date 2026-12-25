@@ -6,14 +6,17 @@ CHARACTERS = {
 	c:ATG ?= {
 		create_character = { template = te_modern_start_ATG_sir_rodney_williams }
 		create_character = { template = te_modern_start_ATG_gaston_browne }
+		create_character = { template = te_modern_start_ATG_telbert_benjamin }
 	}
 	c:BAH ?= {
 		create_character = { template = te_modern_start_BAH_dame_cynthia_pratt }
 		create_character = { template = te_modern_start_BAH_philip_davis }
+		create_character = { template = te_modern_start_BAH_raymond_king }
 	}
 	c:BLZ ?= {
 		create_character = { template = te_modern_start_BLZ_froyla_tzalam }
 		create_character = { template = te_modern_start_BLZ_johnny_briceno }
+		create_character = { template = te_modern_start_BLZ_azariel_loria }
 	}
 	c:BOL ?= {
 		create_character = { template = te_modern_start_BOL_rodrigo_paz }
@@ -21,6 +24,7 @@ CHARACTERS = {
 	c:BRB ?= {
 		create_character = { template = te_modern_start_BRB_mia_mottley }
 		create_character = { template = te_modern_start_BRB_jeffrey_bostic }
+		create_character = { template = te_modern_start_BRB_carlos_lovell }
 	}
 	c:BRZ ?= {
 		create_character = { template = te_modern_start_BRZ_luiz_inacio_lula_da_silva }
@@ -76,6 +80,7 @@ CHARACTERS = {
 	c:JAM ?= {
 		create_character = { template = te_modern_start_JAM_sir_patrick_allen }
 		create_character = { template = te_modern_start_JAM_andrew_holness }
+		create_character = { template = te_modern_start_JAM_antonette_wemyss_gorman }
 	}
 	c:KNA ?= {
 		create_character = { template = te_modern_start_KNA_dame_marcella_liburd }
@@ -104,10 +109,12 @@ CHARACTERS = {
 	}
 	c:SRN ?= {
 		create_character = { template = te_modern_start_SRN_jennifer_geerlings_simons }
+		create_character = { template = te_modern_start_SRN_werner_kioe_a_sen }
 	}
 	c:TTO ?= {
 		create_character = { template = te_modern_start_TTO_kamla_persad_bissessar }
 		create_character = { template = te_modern_start_TTO_christine_kangaloo }
+		create_character = { template = te_modern_start_TTO_dan_polo }
 	}
 	c:URU ?= {
 		create_character = { template = te_modern_start_URU_yamandu_orsi }

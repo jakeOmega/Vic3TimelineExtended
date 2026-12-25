@@ -49,3 +49,46 @@ Only facts of a career, never character, health or conduct.
   about the person.
 - Birth dates are Wikidata's. A year alone becomes July 1 and a month alone the 15th. Five people with no published date are
   60 years old; their notes say so.
+
+## Heads of the armed forces
+
+The highest-ranking serving officer of every country with an armed force, on January 1, 2026: 174 people. In five countries that
+publish no single chief, the officer in charge of the army stands in (Bangladesh, Sri Lanka, Zambia), or a serving general who is
+the minister (Mexico, the Dominican Republic). Where the ruler commands the forces in person, as in Myanmar or the areas held by
+the Rapid Support Forces, there is no one else.
+
+- All belong to the armed forces, are moderates and have no traits. Officers of a navy are admirals. The others lead their country's
+  largest army, and rank follows its size.
+- Names come from Wikipedia's page on each post as it stood that day (`wp_chiefs`), corrected from the source in the row where it was
+  out of date. Birth dates are Wikidata's. For 70, mostly in small countries, none is published: they are 60 years old, and their
+  notes say so.
+- Not checked beyond those pages: smaller countries' pages can lag behind a change of command. Kyrgyzstan's is the least certain.
+
+## Scientists, artists, stars and astronauts
+
+`data/luminaries.csv`, 81 people. They use the main mod's Luminaries, and follow its game rule. The same rule picks them in each of
+the 26 countries the plan covers in most detail, and nobody was added or left out by judgment, except as listed.
+
+1. **Scientist.** Every country, detailed or not, with a living Nobel laureate in science or Abel laureate of 2021 to 2025 working there has
+   the latest one; between several of one year, the one below decides. The others have the living scientist with the most Wikipedia
+   editions among members of the Royal Society, the US National Academy, the World Academy of Sciences or Academia Europaea and
+   people awarded a Nobel, Abel or Fields prize.
+2. **Artist.** The living writer, composer, painter or filmmaker with the most Wikipedia editions.
+3. **Star.** The living actor or singer with the most Wikipedia editions. No athletes, because the mod announces their retirement.
+4. **Astronaut.** One for each country with people in orbit that day (the United States, Russia, Japan, China): the one with the most
+   Wikipedia editions.
+
+- For 1 to 3, Wikidata's description must name the country first and that work first. Residence doesn't count.
+- Left out: politicians, political activists and diplomats, anyone with a criminal conviction or a prison term, and people already in
+  `data/leaders/`. If two tie, the younger one.
+- One exception: Corbin Bleu, whose number of editions is known to be inflated. The next in line is there instead.
+- Editions were counted in December 2026, so the count is not the one of the start date.
+- No scientist fits for Indonesia, Iran, Mexico, Pakistan or Saudi Arabia, and no star for Saudi Arabia.
+
+In the game they count for their country, and nothing more. The script keeps the main mod's public-stand events, prize ceremonies and
+departures from using them, and all are humanitarians, so that none is named as the head of a weapons program. That is a setting,
+not a claim about their views. A country can still offer one a chair, and the answer is a roll of the dice.
+
+Laureates date from the month of their prize, astronauts from the launch, and everyone else from the month they turned 30. The home
+state is the birthplace if the country holds it, and otherwise the capital. Culture follows the rule above or a published biography;
+religion is the culture's own.
