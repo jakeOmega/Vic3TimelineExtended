@@ -1,0 +1,140 @@
+﻿# ============================================================================
+# OCCUPATION OF DEFEATED COUNTRIES (docs/systems/mod_systems/occupation.md)
+# The occupied country's entry and the occupier's. The two monthly pulses
+# (te_occupation_effects.txt) step everything and carry every modifier; the entries
+# show it and hold the choices. No activation triggers: the pulses add them.
+# Not to be confused with je_te_occupation, Resistance's, which lasts as long as a war.
+# ============================================================================
+je_te_occ_land = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_land_status_day
+				trigger = { te_occ_day_named = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_status
+				trigger = { has_variable = te_occ_power }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_land_broken
+				trigger = { te_occ_settlement_holds = no }
+			}
+			triggered_desc = {
+				desc = je_te_occ_land_holds
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_land_terms
+				trigger = { has_variable = te_occ_power }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_occ_land_bar
+
+	scripted_button = te_occ_ask_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_occ_land_invalid_conclusion_desc
+		trigger = {
+			te_occ_stands = no
+		}
+		effect = {
+			te_occ_break = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_occ_power = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_status_punish
+				trigger = { var:te_occ_focus ?= { te_occ_punished = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_status_rebuild
+				trigger = { var:te_occ_focus ?= { te_occ_is_paid = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_status_unpaid
+				trigger = { var:te_occ_focus ?= { te_occ_rebuilt = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_status_hold
+				trigger = { has_variable = te_occ_focus }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_day
+				trigger = { var:te_occ_focus ?= { te_occ_day_named = yes } }
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_no_day
+				trigger = { has_variable = te_occ_focus }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occ_power_broken
+				trigger = {
+					te_occ_focus_stands = yes
+					var:te_occ_focus ?= { te_occ_settlement_holds = no }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_occ_power_terms
+				trigger = { has_variable = te_occ_focus }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_occ_power_bar
+
+	scripted_button = te_occ_hold_button
+	scripted_button = te_occ_punish_button
+	scripted_button = te_occ_rebuild_button
+	scripted_button = te_occ_name_day_button
+	scripted_button = te_occ_leave_button
+	scripted_button = te_occ_next_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_occ_power_invalid_conclusion_desc
+		trigger = {
+			te_occ_is_occupier = no
+		}
+		effect = {
+			te_occ_clear_power = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

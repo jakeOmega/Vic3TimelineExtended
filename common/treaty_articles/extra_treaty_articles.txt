@@ -2226,22 +2226,22 @@ nuclear_program_aid = {
 				}
 				if = {
 					limit = {
-						"num_alliances_and_defensive_pacts_with_rivals(scope:source_country)" > 0
+						"num_alliances_and_defensive_pacts_with_rivals(scope:target_country)" > 0
 					}
 					add = {
 						desc = "DIPLOMATIC_ACCEPTANCE_ALLIED_TO_RIVALS"
-						value = "num_alliances_and_defensive_pacts_with_rivals(scope:source_country)"
+						value = "num_alliances_and_defensive_pacts_with_rivals(scope:target_country)"
 						multiply = -15
 					}
 				}
 
 				if = {
 					limit = {
-						"num_alliances_and_defensive_pacts_with_allies(scope:source_country)" > 0
+						"num_alliances_and_defensive_pacts_with_allies(scope:target_country)" > 0
 					}
 					add = {
 						desc = "DIPLOMATIC_ACCEPTANCE_ALLIED_TO_ALLIES"
-						value = "num_alliances_and_defensive_pacts_with_allies(scope:source_country)"
+						value = "num_alliances_and_defensive_pacts_with_allies(scope:target_country)"
 						multiply = 10
 					}
 				}

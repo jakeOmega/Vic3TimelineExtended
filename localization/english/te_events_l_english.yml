@@ -7572,6 +7572,36 @@
  te_nationalization.3.t:0 "The Price of It"
 
 #
+# TE_OCC
+#
+ te_occ.1.a:0 "The army stays until the work is done."
+ te_occ.1.a_tt:0 "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. A journal entry holds our choices."
+ te_occ.1.b:0 "We have done what we came for. Bring them home."
+ te_occ.1.b_tt:0 "The new government is left to itself."
+ te_occ.1.d:0 "The war has given [SCOPE.sCountry('te_occ_l').GetName] a government that we chose, and the peace has been made. Our officers there report that the new ministers have few friends and are asking whether our army will stay. If we go home now, they will have to manage alone. If we stay, we can hold the country, punish it or rebuild it, until the new government can stand without us."
+ te_occ.1.f:0 "From the report of an officer in the capital:\n\nThe new minister received me in his predecessor's office. The clerks were still carrying the old files down to the yard. He asked how many of my men would be here in the spring, and I told him that I had not been told.\n\nHe asked me to write to you and find out. He has a budget to draw up and says that he can't do it without knowing."
+ te_occ.1.t:0 "Who Governs the Beaten?"
+ te_occ.3.a:0 "Give them the date, and put our name to it."
+ te_occ.3.b:0 "It is too soon to say."
+ te_occ.3.d:0 "The government of [SCOPE.sCountry('te_occ_l').GetName] asks when our army will leave. Its ministers say that they are taken for our servants as long as nobody can name the day. They propose that we go in a year, and want the date in writing so that they can show it to their people."
+ te_occ.3.f:0 "Heard in the corridor outside the meeting:\n\n\"They want a date.\"\n\n\"They want it in writing.\"\n\n\"They have brought a calendar with them. The holidays are marked on it, and the weeks when the roads are bad.\""
+ te_occ.3.t:0 "They Ask for a Day"
+ te_occ.4.a:0 "We govern ourselves again."
+ te_occ.4.d_falls:0 "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned."
+ te_occ.4.d_open:0 "The last soldiers of the occupation have left our country. The government that was made under them is in office, and the opposition has let it stay there for now. Both sides say that the laws of the settlement will have to be argued over again."
+ te_occ.4.d_stands:0 "The last soldiers of the occupation have left our country. The government that was made under them is still at its desks, and the laws of the settlement are in force. Many people who fought against the foreign army now call that government their own."
+ te_occ.4.f:0 "From a letter by a householder near the barracks:\n\nThey swept the yard before they went. The keys were left on a nail inside the gate, each with a label, and the boy next door has been trying them in the doors all morning.\n\nThe officer who was quartered with us left the rent on the kitchen table and a note about the stove. Your aunt has put the money in the tin and says that the room needs airing."
+ te_occ.4.t:0 "The Garrison Goes Home"
+ te_occ.5.a:0 "Welcome the garrison home."
+ te_occ.5.b:0 "Let the country go its own way."
+ te_occ.5.c:0 "The garrison goes, but the country stays under our protection."
+ te_occ.5.d_falls:0 "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has little support, and people jeered at our garrison as it left."
+ te_occ.5.d_open:0 "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there is still in office. Our officials don't agree on how long it will last without us."
+ te_occ.5.d_stands:0 "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has its own people behind it now, and its ministers saw our garrison off with a parade."
+ te_occ.5.f:0 "From the quartermaster's last return:\n\nBlankets and stoves were handed to the town hospital against a receipt. The horses that were hired have gone back to their owners, and two claims for lameness are enclosed. The barracks was found to be short of eleven window panes, which have been paid for.\n\nThe garrison band asks whether it may keep the piano."
+ te_occ.5.t:0 "Our Army Comes Home"
+
+#
 # TE_ONE_PARTY
 #
  te_one_party.1.a:0 "Call the Central Committee together tonight, all of it."
