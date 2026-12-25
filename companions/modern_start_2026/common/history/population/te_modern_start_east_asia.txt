@@ -34,7 +34,7 @@ POPULATION = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.97 } }
 	}
 	s:STATE_FORMOSA = {
-		region_state:TWN = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
+		region_state:TWN = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
 	}
 	s:STATE_FUJIAN = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.97 } }

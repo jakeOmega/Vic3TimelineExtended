@@ -118,7 +118,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].bonus += levels * (model.scale(tag, building, levels) - lost)
+        found[key].bonus += levels * (model.scale(tag, building, levels) + model.extra(tag, building) - lost)
 
     urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     losses: dict[str, float] = {}
