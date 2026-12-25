@@ -43,9 +43,9 @@
 ###
 ### The Monetary Policy section's dial block is answered by a second file,
 ### common/scripted_guis/te_monetary_sguis.txt — one op-parameterised handler
-### (banking_mon_control_sgui, ops 0-14: 0/1 target stepper, 2/3 delegation,
+### (banking_mon_control_sgui, ops 0-16: 0/1 target stepper, 2/3 delegation,
 ### 4/5/6/14 mandate, 7/8 monetisation stepper, 9-12 the fine and far steps,
-### 13 recapitalise) plus scope-free display handlers. That op table is an
+### 13 recapitalise, 15/16 price controls) plus scope-free display handlers. That op table is an
 ### implicit contract between this file and that one; keep both headers in
 ### step.
 
@@ -4101,6 +4101,65 @@ types banking_dashboard_widget_types
 								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 								tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
+							}
+						}
+					}
+
+					### Price controls (te_price_controls_*) — ops 15 (looser) and 16
+					### (stricter), the same shape. Hidden while te_prc_on is off.
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 6
+						parentanchor = left
+						visible = "[GetScriptedGui('banking_mon_shows_price_controls').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "te_prc_row_tt"
+						datacontext = "[GetScriptedGui('banking_mon_control_sgui')]"
+
+						banking_dash_mon_label = {
+							blockoverride "mon_label_text" {
+								text = "te_prc_row_label"
+							}
+						}
+
+						widget = {
+							size = { 26 26 }
+							parentanchor = vcenter
+
+							button_icon_minus_action = {
+								using = te_own_country_only
+								size = { 26 26 }
+								parentanchor = vcenter
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+								tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ) )]"
+							}
+						}
+
+						widget = {
+							size = { 130 26 }
+							textbox = {
+								parentanchor = center
+								align = center|nobaseline
+								autoresize = yes
+								max_width = 130
+								elide = right
+								using = banking_dash_fontsize_row
+								text = "te_prc_row_value"
+							}
+						}
+
+						widget = {
+							size = { 26 26 }
+							parentanchor = vcenter
+
+							button_icon_plus_action = {
+								using = te_own_country_only
+								size = { 26 26 }
+								parentanchor = vcenter
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
+								tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ) )]"
 							}
 						}
 					}
