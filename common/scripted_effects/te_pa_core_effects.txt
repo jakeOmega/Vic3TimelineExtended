@@ -4968,6 +4968,7 @@ te_pa_gen_ver_check = {
 					te_pa_drop = { VAR = te_pa_side_of }
 					te_pa_drop = { VAR = te_pa_side_sign }
 					te_pa_drop = { VAR = te_pa_side_spent }
+					te_pa_drop = { VAR = te_pa_side_hidden }
 				}
 				te_pa_sides_clear = yes
 				remove_variable = te_pa_side_law
