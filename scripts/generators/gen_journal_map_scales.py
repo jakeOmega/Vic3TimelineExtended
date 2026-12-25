@@ -563,6 +563,32 @@ TABLE = [
     dict(name="ct", input="te_jmap_ct_threat", guards=[], three=False, knots=soft_cap(0, 40, 100),
          note="Political Violence: the Threat of the state's country, 0 to 100, 73% of the color by 40. Fixed: early "
               "trouble should read as mild"),
+    # Refugees and the six skills (2026-12-25, the owner's pick from the list of maps for new systems).
+    dict(name="refugees", input="te_jmap_rf_net", guards=[], three=True, sel=108, where=["te_jmap_rf_moved > 0"],
+         world=rel_mid(diverging(-10, 0, 10), 0, 1), min_span=1,
+         note="Refugees: those taken in from abroad less those who fled abroad, per 1,000 people at the state's last "
+              "census step, split at none (a year's flight is at most about 20 per 1,000: te_demog_k_flight_rate)"),
+    dict(name="sk_letters", input="var:te_dg_sk_letters", guards=["te_dg_sk_letters"], three=False, sel=109,
+         where=["has_variable = te_dg_sk_letters"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Letters (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="sk_science", input="var:te_dg_sk_science", guards=["te_dg_sk_science"], three=False, sel=110,
+         where=["has_variable = te_dg_sk_science"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Science (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="sk_mechanics", input="var:te_dg_sk_mechanics", guards=["te_dg_sk_mechanics"], three=False, sel=111,
+         where=["has_variable = te_dg_sk_mechanics"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Mechanics (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="sk_crafts", input="var:te_dg_sk_crafts", guards=["te_dg_sk_crafts"], three=False, sel=112,
+         where=["has_variable = te_dg_sk_crafts"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Crafts (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="sk_commerce", input="var:te_dg_sk_commerce", guards=["te_dg_sk_commerce"], three=False, sel=113,
+         where=["has_variable = te_dg_sk_commerce"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Commerce (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="sk_command", input="var:te_dg_sk_command", guards=["te_dg_sk_command"], three=False, sel=114,
+         where=["has_variable = te_dg_sk_command"], world=rel(linear(0, 1)), min_span=0.1,
+         note="Skills: the state's Command (the census's, about 1 for accepted, literate, comfortable people)"),
+    dict(name="ins", input="te_jmap_ins_level", guards=[], three=False, knots=linear(0, 100),
+         note="Resistance: the Resistance of the state's country, 0 to 100. Fixed: 20 and 40 are where it starts to cost "
+              "the occupier and to leave Bitter Peace"),
 ]
 
 

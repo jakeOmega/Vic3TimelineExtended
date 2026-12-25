@@ -34,7 +34,7 @@ ON_ACTIONS = os.path.join(REPO, "common", "on_actions", "te_journal_map_on_actio
 # The systems' entries draw the Map Room's maps of their systems too (test_journal_map_modes.SYSTEM_MAPS).
 ENTRIES = [os.path.join(REPO, "common", "journal_entries", f"{name}.txt") for name in (
     "je_global_warming", "je_nuclear_program", "je_covert_warfare", "je_united_nations", "je_cultural_hegemony",
-    "je_grand_monuments", "je_colonial_empire")]
+    "je_grand_monuments", "je_colonial_empire", "je_te_political_violence", "je_te_resistance")]
 
 _spec = importlib.util.spec_from_file_location(
     "gen_journal_map_scales", os.path.join(REPO, "scripts", "generators", "gen_journal_map_scales.py"))
@@ -228,7 +228,7 @@ class ScalesTest(unittest.TestCase):
         # 2026-12-25: Political Violence's Threat (ct), a point of which is the same chance of an attack anywhere.
         self.assertEqual({s["name"] for s in FIXED},
                          {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp", "heat", "div",
-                          "lc", "crim", "ct"})
+                          "lc", "crim", "ct", "ins"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:
@@ -299,7 +299,8 @@ class ScalesTest(unittest.TestCase):
         # and the first tier's four (#1976)
         # and the climate's two changes since 1836 (2026-12-11)
         self.assertEqual(mids, {"wc", "tfr", "natural", "sex", "mig", "comfort_base", "comfort", "growth",
-                                "sol_wealth", "sol_expected", "infra", "loyal", "farm_change", "comfort_change"})
+                                "sol_wealth", "sol_expected", "infra", "loyal", "farm_change", "comfort_change",
+                                "refugees"})
 
     def test_a_figure_is_read_only_once_it_exists(self):
         # issue #1418: a has_variable in the same AND doesn't stop the read, so the read sits inside the guard's if
@@ -638,8 +639,8 @@ class OptionsTest(unittest.TestCase):
         # 36 until the class maps (#1975): every pop type's people and share, 30 maps where four shares were; and the
         # first tier's ten (#1976) and the second tier's five (#1977)
         # and five of 2026-12-11's: the two Harshness maps, the two changes since 1836 and Cultural Distance
-        self.assertEqual(len(fitted), 36 - 4 + 2 * len(gen.classes.CLASSES) + 10 + 5 + 5)
-        for sel in range(0, 100):
+        self.assertEqual(len(fitted), 36 - 4 + 2 * len(gen.classes.CLASSES) + 10 + 5 + 5 + 7)  # Refugees, the skills
+        for sel in range(0, 116):
             self.assertEqual(self.value("te_jmap_pick_fitted", sel=sel), 1 if sel in fitted else 0, sel)
         # the categorical maps and the fixed scales: nothing to trim
         for sel in (0, 11, 19, 20, 21, 22, 23, 25, 31, 32, 36):
@@ -1000,7 +1001,7 @@ class ScaleTest(unittest.TestCase):
         # exactly 0.5, which map_color's split and the neutral color rest on
         self.assertEqual(sorted(s["name"] for s in MIDS),
                          ["comfort", "comfort_base", "comfort_change", "farm_change", "growth", "infra", "loyal", "mig",
-                          "natural", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
+                          "natural", "refugees", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
         for scale in MIDS:
             w = scale["world"]
             mid, h = w["mid"], w["min_half"]
@@ -1096,7 +1097,7 @@ class ScaleTest(unittest.TestCase):
                                      "mig": (3.6, 3.6), "comfort_base": (1.7, 4.7), "comfort": (1.7, 4.7),
                                      "growth": (4.0, 4.3), "sol_wealth": (2.3, 2.3), "sol_expected": (2.3, 2.3),
                                      "infra": (2.6, 3.6), "loyal": (3.3, 3.3), "farm_change": (3.6, 3.6),
-                                     "comfort_change": (3.3, 3.3)})
+                                     "comfort_change": (3.3, 3.3), "refugees": (3.3, 3.3)})
         self.assertGreaterEqual(min(min(pair) for pair in doublings.values()), 1)
 
 
