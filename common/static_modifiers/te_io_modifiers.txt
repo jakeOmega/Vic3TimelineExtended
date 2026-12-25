@@ -1,0 +1,61 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: modifiers
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# te_io_apply sets each te_io_mod_<x> with the multiplier te_io_mult_<x>, so a line
+# here is what one point is worth.
+
+# The best organization for defense we sit in, times its strength (1 to 3).
+te_io_mod_def = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_defense_mult = 0.02
+	country_diplomatic_play_maneuvers_add = 5
+}
+
+# The best for trade, times its strength (0 to 3, more in a richer market).
+te_io_mod_trd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_advantage_mult = 0.1
+	state_trade_capacity_mult = 0.1
+}
+
+# The best for consultation, times its strength (0 to 3, more with more members).
+te_io_mod_con = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.03
+	country_infamy_decay_mult = 0.05
+	country_improve_relations_speed_mult = 0.1
+}
+
+# Every seat's influence (te_io_price), so 1 a point.
+te_io_mod_inf = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_cost_add = 1
+}
+
+# Each level of a charter past the first, over every seat.
+te_io_mod_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_cost_add = 25
+}
+
+# An organization acts against us (te_io_act_start), times its strength: one for
+# defense, for trade, for consultation.
+te_io_mod_xdef = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_diplomatic_play_maneuvers_add = -5
+}
+te_io_mod_xtrd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_trade_advantage_mult = -0.1
+}
+te_io_mod_xcon = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
+# Stayed out when a charter past the first bound us to defend a member.
+te_io_forsaken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+}

@@ -1,0 +1,327 @@
+﻿# ============================================================================
+# THE ORGANIZATIONS WINDOW: buttons
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# scope = the player's country. The window passes te_io_c, the player again,
+# te_io_o, the organization shown or the founding page's draft, and op, which
+# button. Every block tests `exists = scope:op` before it reads op (#2735).
+
+# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 deepen, 6 loosen. The effect
+# asks again what it needs, since two players may press at once.
+te_io_act_sgui = {
+	scope = country
+	saved_scopes = { op te_io_o te_io_c }
+
+	# A button stands only where it could ever be pressed.
+	is_shown = {
+		exists = scope:op
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		trigger_if = {
+			limit = { scope:op = 3 }
+			te_io_outsider = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op >= 4 }
+			te_io_is_member = yes
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:op
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		trigger_if = {
+			limit = { scope:op <= 2 }
+			custom_tooltip = {
+				text = te_io_need_vote
+				scope:te_io_o = { te_io_waits = { C = te_io_c } }
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:op = 3 }
+			custom_tooltip = {
+				text = te_io_need_outside
+				te_io_outsider = yes
+			}
+			custom_tooltip = {
+				text = te_io_need_sovereign
+				te_io_can_act = yes
+			}
+			te_io_btn_influence = yes
+			te_io_btn_idle = yes
+		}
+		trigger_else = {
+			te_io_btn_member = yes
+			trigger_if = {
+				limit = { scope:op > 4 }
+				te_io_btn_idle = yes
+			}
+			trigger_if = {
+				limit = { scope:op = 5 }
+				custom_tooltip = {
+					text = te_io_need_shallow
+					scope:te_io_o.var:te_io_d < 3
+				}
+				custom_tooltip = {
+					text = te_io_need_depth_tech
+					te_io_depth_open = yes
+				}
+			}
+			trigger_else_if = {
+				limit = { scope:op = 6 }
+				custom_tooltip = {
+					text = te_io_need_deep
+					scope:te_io_o.var:te_io_d > 1
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:op
+				exists = scope:te_io_o
+			}
+			save_scope_as = te_io_c
+			save_scope_as = te_io_mover
+			save_scope_as = te_io_subj
+			if = {
+				limit = { scope:op <= 2 }
+				if = {
+					limit = {
+						scope:te_io_o = { te_io_waits = { C = te_io_c } }
+					}
+					if = {
+						limit = { scope:op = 1 }
+						te_io_vote = { L = te_io_vy N = te_io_y }
+					}
+					else = {
+						te_io_vote = { L = te_io_vn N = te_io_x }
+					}
+					scope:te_io_o = { te_io_motion_check = yes }
+				}
+			}
+			else_if = {
+				limit = { scope:op = 4 }
+				te_io_part = yes
+			}
+			else_if = {
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				if = {
+					limit = { scope:op = 3 }
+					te_io_motion = { M = 1 }
+				}
+				else_if = {
+					limit = { scope:op = 5 }
+					te_io_motion = { M = 2 }
+				}
+				else_if = {
+					limit = { scope:op = 6 }
+					te_io_motion = { M = 3 }
+				}
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}
+
+# A row's button, about the country of te_io_rw, the row, in the organization the
+# row was drawn for (its te_io_ro). op: 1 propose to admit, 2 propose to expel, 3
+# propose to act against.
+te_io_row_sgui = {
+	scope = country
+	saved_scopes = { op te_io_c te_io_rw }
+
+	is_shown = {
+		exists = scope:te_io_c
+		exists = scope:te_io_rw
+		scope:te_io_rw.var:te_io_ro ?= {
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:op
+		exists = scope:te_io_c
+		exists = scope:te_io_rw
+		custom_tooltip = {
+			text = te_io_need_idle
+			scope:te_io_rw.var:te_io_ro ?= { te_io_idle = yes }
+		}
+		trigger_if = {
+			limit = { scope:op = 1 }
+			custom_tooltip = {
+				text = te_io_need_willing
+				scope:te_io_rw.var:te_io_rs >= te_io_join_at
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:op = 3 }
+			custom_tooltip = {
+				text = te_io_need_free
+				scope:te_io_rw.var:te_io_ro ?= { var:te_io_am <= 0 }
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_other
+				NOT = { this = scope:te_io_rw.var:te_io_rx }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:op
+				exists = scope:te_io_rw
+			}
+			save_scope_as = te_io_c
+			save_scope_as = te_io_mover
+			scope:te_io_rw.var:te_io_rx = { save_scope_as = te_io_subj }
+			scope:te_io_rw.var:te_io_ro = { save_scope_as = te_io_o }
+			if = {
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				if = {
+					limit = { scope:op = 1 }
+					te_io_motion = { M = 1 }
+				}
+				else_if = {
+					limit = { scope:op = 3 }
+					te_io_motion = { M = 5 }
+				}
+				else = {
+					te_io_motion = { M = 4 }
+				}
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}
+
+# Shows te_io_o in the window.
+te_io_view_sgui = {
+	scope = country
+	saved_scopes = { te_io_o }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = { exists = scope:te_io_o }
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_io_o }
+			set_variable = { name = te_io_vo value = scope:te_io_o }
+			te_io_show = yes
+		}
+	}
+}
+
+# The founding page's choices. op: 1 opens the page; 11 to 13 the purpose, 21 to
+# 25 who it is for.
+te_io_pick_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = { exists = scope:op }
+
+	effect = {
+		if = {
+			limit = { exists = scope:op }
+			if = {
+				limit = { NOT = { has_variable = te_io_pk } }
+				set_variable = { name = te_io_pk value = 3 }
+				set_variable = { name = te_io_pb value = 1 }
+			}
+			if = {
+				limit = { scope:op > 20 }
+				set_variable = {
+					name = te_io_pb
+					value = {
+						value = scope:op
+						subtract = 20
+					}
+				}
+			}
+			else_if = {
+				limit = { scope:op > 10 }
+				set_variable = {
+					name = te_io_pk
+					value = {
+						value = scope:op
+						subtract = 10
+					}
+				}
+			}
+			te_io_draft_show = yes
+		}
+	}
+}
+
+# Founds the draft on the page.
+te_io_found_sgui = {
+	scope = country
+	saved_scopes = { te_io_o te_io_c }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		custom_tooltip = {
+			text = te_io_need_sovereign
+			te_io_can_act = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_tech
+			te_io_kind_open = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_fit
+			te_io_fits = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_untaken
+			NOT = { te_io_taken = yes }
+		}
+		te_io_btn_influence = yes
+		custom_tooltip = {
+			text = te_io_need_members
+			scope:te_io_o.var:te_io_wn >= te_io_found_min
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_io_o }
+			te_io_store_make = yes
+			# It is no longer the page's to destroy.
+			if = {
+				limit = { has_variable_list = te_io_dl }
+				clear_variable_list = te_io_dl
+			}
+			remove_variable = te_io_dr
+			set_variable = { name = te_io_vo value = scope:te_io_o }
+			te_io_activate = yes
+			root = { te_io_window = yes }
+		}
+	}
+}

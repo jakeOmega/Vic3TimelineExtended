@@ -160,10 +160,12 @@ te_pa_orgv_can_disobey_rl = {
 	te_pa_gen_org_arch = 4
 	te_pa_orgv_can_disobey = yes
 }
-# Parallel Administration: one at a time (te_pa_orgv_c_parallel_on), a quarter's dues, one of its states not under one.
+# Parallel Administration: one at a time (te_pa_orgv_c_parallel_on), a quarter's dues, one of its states not under one, and no
+# rebellion of its movement, which governs its ground itself (te_reb_fights_now).
 te_pa_orgv_can_parallel = {
 	te_pa_orgv_kit_parallel = yes
 	te_pa_orgv_c_parallel_on = no
+	te_reb_fights_now = no
 	# A Direct-Action Injunction (2026-12-09)
 	NOT = { has_variable = te_pa_pv_inj }
 	te_pa_orgv_affordable = yes

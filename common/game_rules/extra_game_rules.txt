@@ -849,3 +849,21 @@ te_nationalization_rule = {
 		flag = te_nationalization_enabled
 	}
 }
+
+# International organizations (docs/systems/mod_systems/organizations.md):
+# standing bodies beside the power blocs, of which a country can join several.
+# Off by default until it has been played: read only through te_io_on
+# (te_io_triggers.txt), written against the enabled setting, so no game runs it
+# unasked. Switched off mid-game, the next monthly pulse ends every
+# organization and takes its modifiers off (te_io_teardown).
+te_organizations_rule = {
+	default = te_organizations_disabled
+
+	te_organizations_enabled = {
+		flag = te_organizations_enabled
+	}
+
+	te_organizations_disabled = {
+		flag = te_organizations_disabled
+	}
+}

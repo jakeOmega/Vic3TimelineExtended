@@ -124,6 +124,8 @@ def _holds(key, op, value, world, side):
             return world["alliance"]
         if key == "has_treaty_defensive_pact_with" and value == [("TARGET", "=", "T")]:
             return world["defensive_pact"]
+        if key == "te_io_defends_with" and value == [("TARGET", "=", "T")]:
+            return world["organization"]
         if (key, value) == ("is_in_power_bloc", "yes"):
             return world["in_bloc"]
         if (key, value) == ("is_in_same_power_bloc", "T"):
@@ -161,14 +163,14 @@ class FriendTrigger(unittest.TestCase):
             self.assertIn("%s = { TARGET = $TARGET$ }" % name, body)
 
     def test_friend_is_cordial_with_a_tie_or_amicable_alone(self):
-        flags = ("alliance", "defensive_pact", "in_bloc", "same_bloc", "we_are_subject", "they_are_subject")
+        flags = ("alliance", "defensive_pact", "organization", "in_bloc", "same_bloc", "we_are_subject", "they_are_subject")
         for relations in (-100, 0, 19, 20, 49, 50, 100):
             for bits in range(1 << len(flags)):
                 world = {f: bool(bits >> i & 1) for i, f in enumerate(flags)}
                 world["relations"] = relations
                 # Two countries in no bloc can read as "the same bloc", so a
                 # bloc tie needs the country in scope to be in one.
-                tie = (world["alliance"] or world["defensive_pact"]
+                tie = (world["alliance"] or world["defensive_pact"] or world["organization"]
                        or (world["in_bloc"] and world["same_bloc"])
                        or world["we_are_subject"] or world["they_are_subject"])
                 expected = relations >= 50 or (relations >= 20 and tie)

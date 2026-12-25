@@ -78,15 +78,11 @@ te_tax_ai_ratio = {
 	divide = { value = total_expenses min = 1 }
 }
 
-# D: debt principal over the credit limit, vanilla's "debt to max credit
-# ratio" (war_support_from_taking_loans, war_support_values.txt); 0 without credit.
+# D: debt principal over the credit limit, the engine's own ratio. Not
+# principal / credit: `credit` wraps past 2,147,483,647
+# (scripting_best_practices.md § `credit` Wraps).
 te_tax_ai_debt = {
-	value = 0
-	if = {
-		limit = { credit > 0 }
-		value = principal
-		divide = credit
-	}
+	value = scaled_debt
 }
 
 # G: the gold reserves relative to their limit.
