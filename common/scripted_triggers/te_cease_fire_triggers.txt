@@ -1,0 +1,372 @@
+﻿# ============================================================================
+# CEASE-FIRE LINES AND DIVIDED COUNTRIES - triggers
+# docs/systems/mod_systems/cease_fire_lines.md
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. always = yes turns it on.
+# A save that ran with it on and is loaded with it off ends every line at the
+# next monthly pulse and leaves the borders where they are.
+te_cease_fire_on = {
+	always = no
+}
+
+# ---------------------------------------------------------------------------
+# The armistice
+# ---------------------------------------------------------------------------
+
+# Scope: diplomatic play. A war that $A$ and $B$ began against each other. Never a
+# people's rising against its own rulers: those have endings of their own, and
+# vanilla's Russian Civil War ends its factions' truces.
+te_cfl_is_war_of = {
+	is_war = yes
+	te_cfl_is_rising = no
+	OR = {
+		AND = {
+			initiator_is = $A$
+			target_is = $B$
+		}
+		AND = {
+			initiator_is = $B$
+			target_is = $A$
+		}
+	}
+}
+
+# Scope: diplomatic play.
+te_cfl_is_rising = {
+	OR = {
+		is_diplomatic_play_type = dp_revolution
+		is_diplomatic_play_type = dp_secession
+		is_diplomatic_play_type = dp_independence
+		is_diplomatic_play_type = dp_sepoy_mutiny
+		is_diplomatic_play_type = dp_hungarian_revolution
+		is_diplomatic_play_type = dp_polish_uprising
+		is_diplomatic_play_type = dp_native_uprising
+		is_diplomatic_play_type = dp_taiping_rebellion
+		is_diplomatic_play_type = dp_unify_russia
+		is_diplomatic_play_type = dp_te_independence_war
+		is_diplomatic_play_type = dp_te_colonial_war
+		is_diplomatic_play_type = dp_te_colonial_uprising
+	}
+}
+
+# Scope: country. It may sign an armistice at all. A colony's war of
+# independence has its own endings (decol_iw_metropole). te_cfl_own_script is
+# for a scripted conflict of another mod that draws its own line.
+te_cfl_may_sign = {
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = decol_iw_metropole }
+	NOT = { has_variable = rcw_russian_faction }
+	NOT = { has_variable = te_cfl_pending }
+	NOT = { has_variable = te_cfl_own_script } # REVIEWED 2026-12-25: set by another mod whose script draws its own line (the 1946 companion); nothing here sets it
+}
+
+# Scope: country. $OWNER$ has a state, not its capital, that $HOLDER$ holds.
+te_cfl_holds_land_of = {
+	$OWNER$ = {
+		any_scope_state = {
+			is_capital = no
+			controller ?= $HOLDER$
+		}
+	}
+}
+
+# Scope: country at war. An armistice between it and $OTHER$ would be possible in
+# principle: the two began a war against each other.
+te_cfl_began_war_with = {
+	has_war_with = $OTHER$
+	save_temporary_scope_as = te_cfl_t_beginner
+	any_diplomatic_play = {
+		te_cfl_is_war_of = { A = scope:te_cfl_t_beginner B = $OTHER$ }
+	}
+}
+
+# Scope: state. The next armistice of $OWNER$, its owner, would leave it with the
+# country that holds it. What marks the land (te_cfl_mark_land), what the offer
+# lists and what the AI weighs all read this. In a region where each side holds the
+# other's part, both parts go back: the first to change hands would merge with the other.
+te_cfl_state_would_go = {
+	is_capital = no
+	controller ?= {
+		te_cfl_began_war_with = { OTHER = $OWNER$ }
+		NOT = { te_cfl_ordered_out_of = { VICTIM = $OWNER$ } }
+		save_temporary_scope_as = te_cfl_t_taker
+	}
+	state_region = {
+		NOT = {
+			any_scope_state = {
+				owner ?= scope:te_cfl_t_taker
+				controller ?= $OWNER$
+			}
+		}
+	}
+}
+
+# Scope: country. Where the armistice action weighs an offer, one of its two sides, so
+# that a second war of either isn't counted. Elsewhere (the offer's text), anyone.
+te_cfl_on_the_table = {
+	OR = {
+		NOT = { exists = scope:target_country }
+		this = scope:target_country
+		AND = {
+			exists = scope:actor
+			this = scope:actor
+		}
+	}
+}
+
+# Scope: country, at war with $OTHER$ for $MONTHS$ or more.
+te_cfl_war_lasts = {
+	any_scope_war = {
+		is_war_participant = $OTHER$
+		war_duration_months >= $MONTHS$
+	}
+}
+
+te_cfl_war_stalled = {
+	save_temporary_scope_as = te_cfl_t_side
+	any_scope_war = {
+		is_war_participant = $OTHER$
+		OR = {
+			war_is_in_stalemate = yes
+			has_stalled_wargoal_held_by = scope:te_cfl_t_side
+		}
+	}
+}
+
+te_cfl_war_weary = {
+	save_temporary_scope_as = te_cfl_t_side
+	any_scope_war = {
+		is_war_participant = $OTHER$
+		has_war_support = {
+			target = scope:te_cfl_t_side
+			value <= 25
+		}
+	}
+}
+
+# Scope: country.
+te_cfl_anti_war_movement = {
+	any_political_movement = { is_political_movement_type = movement_anti_war }
+}
+
+# Scope: country. A UN cease-fire order names it as the attacker of $VICTIM$, so an
+# armistice gives back what it holds there (un_order_effects.txt counts any gain as
+# defiance).
+te_cfl_ordered_out_of = {
+	has_variable = un_cf_order_months
+	var:un_cf_victim ?= $VICTIM$
+}
+
+# ---------------------------------------------------------------------------
+# The line
+# ---------------------------------------------------------------------------
+
+# Scope: country. Its line still runs: both countries live, name each other, are
+# at peace with each other, and neither rules the other.
+te_cfl_stands = {
+	te_cease_fire_on = yes
+	has_variable = te_cfl_other
+	has_variable = te_cfl_tension
+	save_temporary_scope_as = te_cfl_t_us
+	var:te_cfl_other ?= {
+		is_country_alive = yes
+		has_variable = te_cfl_tension
+		var:te_cfl_other ?= scope:te_cfl_t_us
+		NOT = { has_war_with = scope:te_cfl_t_us }
+		NOT = { is_subject_of = scope:te_cfl_t_us }
+		save_temporary_scope_as = te_cfl_t_them
+		scope:te_cfl_t_us = {
+			NOT = { is_subject_of = scope:te_cfl_t_them }
+		}
+	}
+}
+
+# Scope: country. Its line stands, and is still the one with $THEM$: a popup can be
+# answered three months after it opened.
+te_cfl_line_with = {
+	te_cfl_stands = yes
+	var:te_cfl_other ?= $THEM$
+}
+
+# Scope: state. Land its owner took at the armistice and still holds.
+te_cfl_state_is_held = {
+	has_variable = te_cfl_held
+	var:te_cfl_held ?= {
+		save_temporary_scope_as = te_cfl_t_holder
+		exists = scope:te_cfl_t_holder
+	}
+	owner ?= scope:te_cfl_t_holder
+}
+
+te_cfl_holds_land = {
+	any_scope_state = { te_cfl_state_is_held = yes }
+}
+
+# Scope: country. The two share a primary culture, so the line divides a people.
+te_cfl_same_people = {
+	any_primary_culture = { is_primary_culture_of = $OTHER$ }
+}
+te_cfl_divided = {
+	has_variable = te_cfl_other
+	exists = var:te_cfl_other
+	# a saved scope: inside the culture iterator, var: would read the culture
+	var:te_cfl_other = {
+		is_country_alive = yes
+		save_temporary_scope_as = te_cfl_t_other
+	}
+	te_cfl_same_people = { OTHER = scope:te_cfl_t_other }
+}
+
+# Scope: country with a line. Is there anything left to quarrel over?
+te_cfl_something_left = {
+	OR = {
+		te_cfl_holds_land = yes
+		var:te_cfl_other ?= { te_cfl_holds_land = yes }
+		te_cfl_divided = yes
+	}
+}
+
+# Scope: country. UN peacekeepers stand somewhere in it.
+te_cfl_has_peacekeepers = {
+	any_scope_state = {
+		var:un_msn_here ?= {
+			has_tag = un_msn_active
+			has_tag = un_msn_peacekeeping
+		}
+	}
+}
+
+te_cfl_is_fortified = {
+	has_variable = te_cfl_fortified
+}
+
+# Scope: country with a line. It claims a state the other side owns.
+te_cfl_has_claim_across = {
+	save_temporary_scope_as = te_cfl_t_claimer
+	var:te_cfl_other ?= {
+		any_scope_state = { has_claim_by = scope:te_cfl_t_claimer }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The holder's choice, and the AI
+# ---------------------------------------------------------------------------
+
+# Scope: the holder. It can set up a government for $LOSER$'s people: enough of them
+# in the land it took, in a country that is not of that people and that vanilla lets
+# have a puppet (subject_type_puppet).
+te_cfl_can_set_up_government = {
+	is_subject = no
+	can_have_subjects = yes
+	country_rank >= rank_value:minor_power
+	OR = {
+		is_country_type = recognized
+		is_country_type = colonial
+		is_country_type = company
+	}
+	NOT = { te_cfl_same_people = { OTHER = $LOSER$ } }
+	$LOSER$ = { save_temporary_scope_as = te_cfl_t_kin }
+	te_cfl_kin_held >= te_cfl_government_min_people
+}
+
+# Scope: state. The holder took all of it and it is a homeland of
+# scope:te_cfl_t_kin's people, so it can go to a government of theirs. A state that
+# merged with land the holder had before (te_cfl_mixed) can't.
+te_cfl_state_of_kin = {
+	te_cfl_state_is_held = yes
+	is_capital = no
+	NOT = { has_variable = te_cfl_mixed }
+	is_homeland_of_country_cultures = scope:te_cfl_t_kin
+}
+
+# Scope: country with a line. The other half is a government that a foreign power set
+# up (te_cfl_set_up, te_cfl.2) and still protects, so its protector could give it up.
+# Any other half is a matter for Irredentism and Reunification (voluntary_union,
+# te_reunify_country).
+te_cfl_half_has_protector = {
+	te_cfl_divided = yes
+	is_subject = no
+	var:te_cfl_other ?= {
+		has_variable = te_cfl_set_up
+		is_subject = yes
+		is_player = no
+	}
+}
+
+# Scope: country, the protector. scope:te_cfl_them may still ask it for
+# scope:te_cfl_half: an answer can come three months after the question.
+te_cfl_may_give_up_half = {
+	exists = scope:te_cfl_them
+	exists = scope:te_cfl_half
+	save_temporary_scope_as = te_cfl_t_protector
+	scope:te_cfl_them = {
+		te_cfl_stands = yes
+		te_cfl_half_has_protector = yes
+		var:te_cfl_other ?= scope:te_cfl_half
+		NOT = { has_war_with = scope:te_cfl_t_protector }
+	}
+	scope:te_cfl_half = { is_subject_of = scope:te_cfl_t_protector }
+}
+
+# Scope: country with a line. Some of the land it took is its own people's.
+te_cfl_has_homeland_there = {
+	save_temporary_scope_as = te_cfl_t_home
+	any_scope_state = {
+		te_cfl_state_is_held = yes
+		is_homeland_of_country_cultures = scope:te_cfl_t_home
+	}
+}
+
+# Scope: country with a line. An incident now could be the start of a war.
+te_cfl_near_war = {
+	var:te_cfl_months >= te_cfl_break_wait
+	te_cfl_tension_now >= te_cfl_flash_tension
+	te_cfl_can_demand = yes
+}
+
+# Scope: country with a line, ROOT. It may open dp_return_state across it: the tests are
+# vanilla's for that play, and a truce with the other side's protector binds it too. A
+# puppet may not.
+te_cfl_can_demand = {
+	te_cfl_has_claim_across = yes
+	aggressive_diplomatic_plays_permitted = yes
+	var:te_cfl_other ?= {
+		relations:root < relations_threshold:cordial
+		trigger_if = {
+			limit = {
+				is_subject = yes
+				exists = overlord
+			}
+			overlord = {
+				relations:root < relations_threshold:cordial
+				NOT = { has_truce_with = root }
+			}
+		}
+	}
+	is_diplomatic_play_committed_participant = no
+	var:te_cfl_other ?= { is_diplomatic_play_committed_participant = no }
+}
+
+# Scope: an AI country with a line. It would rather fight than wait.
+te_cfl_ai_would_break = {
+	te_cfl_near_war = yes
+	in_default = no
+	infamy < 25
+	te_cfl_stronger_across = yes
+}
+
+# Scope: country with a line. It would win: the other side's army is weaker by half,
+# its protector's included, and no truce binds us to that protector.
+te_cfl_stronger_across = {
+	army_power_projection > te_cfl_ai_army_needed
+	save_temporary_scope_as = te_cfl_t_strong
+	NOT = {
+		var:te_cfl_other ?= {
+			is_subject = yes
+			overlord ?= { has_truce_with = scope:te_cfl_t_strong }
+		}
+	}
+}

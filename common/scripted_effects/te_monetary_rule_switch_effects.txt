@@ -166,6 +166,7 @@ te_monetary_leave_full_system = {
 	te_mon_forget_variable = { VAR = te_peg_suspended_months }
 	te_mon_forget_variable = { VAR = te_peg_defend_months }
 	te_mon_forget_variable = { VAR = te_mon_anchor_kind }
+	te_prc_end = yes
 
 	# 3. The External & Currency tools. Each Disable effect works on the entry,
 	# so only where there is one (under Disabled it has gone, and its

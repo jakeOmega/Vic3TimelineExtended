@@ -7,10 +7,20 @@ te_modern_start_nations.3 = {
 	hidden = yes
 
 	immediate = {
-		te_modern_start_check_governments = yes
+		te_modern_start_count_governments = { WHEN = first_day }
 		te_modern_start_seat_governments = yes
+		te_modern_start_find_felipe = yes
 		te_modern_start_restore_rulers = yes
+		set_global_variable = te_modern_start_first_day_over
 	}
+}
+
+# Three days in
+te_modern_start_nations.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_modern_start_check_governments = yes }
 }
 
 # Nine days in
@@ -33,6 +43,8 @@ te_modern_start_nations.2 = {
 
 	immediate = {
 		te_modern_start_restore_rulers = yes
+		te_modern_start_release_felipe = yes
 		te_modern_start_settle_governments = yes
+		set_global_variable = te_modern_start_governments_settled
 	}
 }

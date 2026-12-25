@@ -1,0 +1,65 @@
+﻿# ============================================================================
+# REBELLIONS (docs/systems/mod_systems/rebellions.md)
+# One entry for every rebellion a country has and the Long Campaign they leave. The
+# monthly pulse (te_rebellion_effects.txt) adds it and does the work; the entry holds
+# the country's modifiers and shows the panel, where a player's choices are
+# (te_rebellion_sguis.txt).
+#
+# No activation triggers: no country holds an inactive copy, and add_journal_entry
+# brings a concluded entry back for a later rebellion. The invalid outcome reads the
+# variable the pulse clears and the switch, so the entry never outlives either.
+# ============================================================================
+je_te_rebellions = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/te_rebellions_widget.gui"
+		name = "widget_je_te_rebellions"
+		container = "custom_widget_container_1"
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = te_reb_cost_modifier
+		value = { value = te_reb_bill_week }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_reb_relief_modifier
+		value = { value = te_reb_relief_count }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_reb_campaign_modifier
+		value = { value = te_reb_v_campaign }
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_rebellions_status_after
+				trigger = {
+					NOT = { any_scope_state = { te_reb_is_seat = yes } }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_rebellions_status
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_rebellions_invalid_conclusion_desc
+		trigger = {
+			te_reb_stands = no
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

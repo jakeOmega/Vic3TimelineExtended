@@ -1,0 +1,376 @@
+﻿# Nationalization of foreign property: its numbers (docs/systems/mod_systems/nationalization.md). Every figure is a first guess, unplayed.
+
+# --- the entry -----------------------------------------------------------------------------------------------------
+# The share of a country's GDP foreigners must own for the entry to open, and to stay.
+te_nz_share_open = 0.05
+te_nz_share_keep = 0.03
+# The share one owner must hold to be given notice.
+te_nz_owner_min = 0.02
+# The share of a country's GDP below which an owner is not counted.
+te_nz_owner_seen = 0.005
+# Country scope. The share foreigners own, 0 to 1, from the last survey; 0 before the first.
+te_nz_v_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_share }
+		value = var:te_nz_share
+	}
+}
+te_nz_v_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_due }
+		value = var:te_nz_due
+	}
+}
+# Country scope (scope:te_nz_e an owner). The share of our GDP it owns.
+te_nz_owner_share = {
+	value = "gdp_owned_by(scope:te_nz_e)"
+	divide = { value = gdp min = 1 }
+	min = 0
+	max = 1
+}
+# Country scope (scope:te_nz_who an owner): the levels it owns here.
+te_nz_who_levels = {
+	value = 0
+	every_scope_state = {
+		every_scope_building = {
+			limit = { level >= 1 }
+			add = "levels_owned_by_country(scope:te_nz_who)"
+		}
+	}
+}
+
+# --- the wish to take it back --------------------------------------------------------------------------------------
+# Country scope, 0 to 100: how strongly the country wants foreign property in its own hands. A player reads it on the
+# entry's bar; an AI acts on it.
+te_nz_pressure_value = {
+	value = te_nz_v_share
+	multiply = 150
+	max = 45
+	if = {
+		limit = { has_law_or_variant = law_type:law_command_economy }
+		add = 30
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_cooperative_ownership }
+		add = 25
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_interventionism }
+		add = 5
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_laissez_faire }
+		subtract = 25
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_traditionalism }
+		subtract = 15
+	}
+	if = {
+		limit = { ig:ig_trade_unions ?= { is_in_government = yes } }
+		add = 10
+	}
+	if = {
+		limit = { ig:ig_industrialists ?= { is_in_government = yes } }
+		subtract = 10
+	}
+	add = { value = radical_fraction multiply = 40 max = 15 }
+	if = {
+		limit = { has_technology_researched = nationalism }
+		add = 5
+	}
+	if = {
+		limit = { has_technology_researched = socialism }
+		add = 5
+	}
+	# Once empires are breaking up, foreign ownership reads as the last of them.
+	if = {
+		limit = { decol_era_begun = yes }
+		add = 10
+	}
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_nz_rest
+				has_variable = te_nz_deal
+			}
+		}
+		subtract = 25
+	}
+	min = 0
+	max = 100
+}
+# At this pressure a player's country demands it of the government (te_nationalization.20), at most every eight years.
+te_nz_demand_from = 60
+# The AI considers it from this pressure up, once a year, and the chance in that year.
+te_nz_ai_from = 50
+te_nz_ai_chance = {
+	value = var:te_nz_pressure
+	subtract = 40
+	divide = 4
+	# Taking on a great power the country is close to is not worth it.
+	if = {
+		limit = { var:te_nz_o1 ?= { relations:root >= relations_threshold:friendly } }
+		multiply = 0.25
+	}
+	min = 0
+	max = 15
+}
+
+# --- the terms -----------------------------------------------------------------------------------------------------
+# Country scope. What the owner holds is worth var:te_nz_cost, vanilla's own price for nationalizing it with
+# compensation. Paid over five years, the full value carries 15% interest.
+te_nz_v_cost = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_cost }
+		value = var:te_nz_cost
+	}
+}
+te_nz_pay_months = 60
+te_nz_full = {
+	value = te_nz_v_cost
+	multiply = 1.15
+}
+te_nz_third = {
+	value = te_nz_v_cost
+	divide = 3
+}
+te_nz_rest_claim = {
+	value = te_nz_v_cost
+	subtract = te_nz_third
+}
+te_nz_month_full = {
+	value = te_nz_full
+	divide = te_nz_pay_months
+}
+te_nz_month_third = {
+	value = te_nz_third
+	divide = te_nz_pay_months
+}
+te_nz_month_half = {
+	value = te_nz_half
+	divide = te_nz_pay_months
+}
+te_nz_month_claim = {
+	value = te_nz_month_half
+	multiply = 2
+}
+# 15% of a month's income (`income` is a week's).
+te_nz_afford_month = {
+	value = income
+	multiply = 0.65
+	min = 0
+}
+te_nz_pay_new = {
+	value = te_nz_v_due
+	divide = te_nz_pay_months
+}
+# A month's payment: the rate set when the debt was, and no more than is left.
+te_nz_pay_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_nz_due
+			has_variable = te_nz_pay
+		}
+		value = var:te_nz_pay
+		max = var:te_nz_due
+	}
+}
+# Country scope (scope:te_nz_who the owner): a month of the share in the profits, 4% a year of the GDP the owner owns.
+te_nz_deal_month = {
+	value = "gdp_owned_by(scope:te_nz_who)"
+	multiply = 0.04
+	divide = 12
+	min = 0
+}
+
+# Infamy, by the share of the economy taken (var:te_nz_sh0): 5 to 15 for paying nothing, half that for a third, none for
+# the full value. A law that forbids taking property unpaid makes it 5 more, half that for a third. Ending investment
+# rights without the owner's consent adds 5.
+te_nz_inf_none = {
+	value = 5
+	if = {
+		limit = { has_variable = te_nz_sh0 }
+		add = { value = var:te_nz_sh0 multiply = 40 }
+	}
+	max = 15
+	if = {
+		limit = { te_nz_may_seize = no }
+		add = 5
+	}
+}
+te_nz_inf_third = {
+	value = te_nz_inf_none
+	multiply = 0.5
+}
+# What the takeover now carried out costs in all. A caller with its own (te_nz_quiet) adds none.
+te_nz_infamy_due = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = te_nz_quiet } }
+		if = {
+			limit = { var:te_nz_terms ?= 2 }
+			value = te_nz_inf_third
+		}
+		else_if = {
+			limit = { var:te_nz_terms ?= 3 }
+			value = te_nz_inf_none
+		}
+		if = {
+			limit = { has_variable = te_nz_broke }
+			add = 5
+		}
+	}
+}
+# The play that carries it out charged infamy of its own (var:te_nz_inf1): added to, or taken back, to the sum due.
+te_nz_infamy_fix = {
+	value = te_nz_infamy_due
+	if = {
+		limit = { has_variable = te_nz_inf1 }
+		subtract = var:te_nz_inf1
+	}
+}
+
+# Relations, by the levels taken: vanilla's -1 a level, three times that unpaid, within bounds.
+te_nz_rel_full = {
+	value = te_nz_v_levels
+	multiply = -1
+	min = -25
+	max = -5
+}
+te_nz_rel_third = {
+	value = te_nz_v_levels
+	multiply = -2
+	min = -50
+	max = -15
+}
+te_nz_rel_none = {
+	value = te_nz_v_levels
+	multiply = -3
+	min = -80
+	max = -30
+}
+te_nz_v_levels = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_lv0 }
+		value = var:te_nz_lv0
+	}
+}
+# The levels the play moved, and the fewest it must have moved to have worked.
+te_nz_moved = {
+	value = te_nz_v_levels
+	if = {
+		limit = { has_variable = te_nz_lv1 }
+		subtract = var:te_nz_lv1
+	}
+	else = { value = 0 }
+	min = 0
+}
+te_nz_moved_part = {
+	value = te_nz_moved
+	divide = { value = te_nz_v_levels min = 1 }
+}
+te_nz_transfer_least = {
+	value = te_nz_v_levels
+	multiply = 0.9
+}
+# Vanilla's play needs relations below Cordial. A closer friend's are lowered to 15 for the moment it takes, and put
+# back at once (te_nz_run_play).
+te_nz_rel_down = {
+	value = 15
+	subtract = var:te_nz_rel0
+}
+te_nz_rel_back = {
+	value = var:te_nz_rel0
+	subtract = 15
+}
+
+# --- the quarrel ---------------------------------------------------------------------------------------------------
+# A claim nobody settles is given up after ten years; the claimant thinks again after three and after six. A boycott
+# wears off over the same ten years, as buyers and sellers find each other again.
+te_nz_claim_months = 120
+# Country scope, a claimant: what a boycott it organizes is worth at first.
+te_nz_boycott_from = {
+	value = 0.3
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = 1
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = 0.6
+	}
+}
+te_nz_boycott_show = {
+	value = te_nz_boycott_from
+	multiply = 0.25
+}
+# Investors' distrust, 0 to 1, is gone five years after a seizure. It doesn't fade while a claim is open.
+te_nz_distrust_step = -0.0167
+te_nz_half = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_claim }
+		value = var:te_nz_claim
+	}
+	multiply = 0.5
+}
+# What we owe once a claim is settled: what is still owed for the takeover, and the claim or half of it.
+te_nz_settle_all = {
+	value = te_nz_v_due
+	add = te_nz_half
+	add = te_nz_half
+}
+te_nz_settle_half = {
+	value = te_nz_v_due
+	add = te_nz_half
+}
+# The entry's scaled modifiers (je_te_foreign_property), each at a variable's strength.
+te_nz_boycott_now = {
+	value = 0
+	if = {
+		limit = {
+			te_nz_disputed = yes
+			has_variable = te_nz_boycott_str
+		}
+		value = te_nz_claim_left
+		multiply = var:te_nz_boycott_str
+	}
+	min = 0
+	max = 1
+}
+# The part of the claim's ten years still to run.
+te_nz_claim_left = {
+	value = 1
+	if = {
+		limit = { has_variable = te_nz_claim_age }
+		subtract = { value = var:te_nz_claim_age divide = te_nz_claim_months }
+	}
+	min = 0
+}
+te_nz_distrust_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_distrust }
+		value = var:te_nz_distrust
+	}
+}
+
+# --- vanilla's Nationalize button ----------------------------------------------------------------------------------
+# Country scope (a player's; scope:te_nz_who one of its three largest owners, slot N in te_nz_watch): what the owner
+# lost since last month, and how far relations fell with it. The button costs 1 or 2 a level with compensation,
+# 3 or 6 without.
+te_nz_seen_lost = {
+	value = var:te_nz_wl
+	subtract = te_nz_who_levels
+}
+te_nz_seen_unpaid = {
+	value = te_nz_seen_lost
+	multiply = 2.5
+	max = 40
+}

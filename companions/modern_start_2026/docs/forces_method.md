@@ -54,6 +54,12 @@ The main mod's AI wants a few dozen warheads and would dismantle the rest. Five 
 country never cuts below its start arsenal, the nine do not disarm before 2046, and other AI countries build nothing before 2036.
 Players are not held back.
 
+**No first strike by the AI before 2036.** In the fifth test game Russia fired a warhead on February 1, 2026. The main mod lets an AI
+draw a new doctrine in the first month, and at war with a country that can't answer, the two boldest doctrines open an event
+(`nuclear_incident.50`, 8 percent a month) in which the AI may strike. The opening script sets the main mod's own waiting times for
+that event and for first use to ten years, and has the AI keep its doctrine of January 1 for two. The AI may still answer a strike,
+and a launch by mistake in a crisis stays possible. A country a player starts with has none of these limits.
+
 ## Known limits
 
 - China's build-up will not happen by itself, because AI arsenals above the main mod's cap do not grow.

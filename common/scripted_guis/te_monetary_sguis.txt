@@ -52,6 +52,8 @@
 #   9-12 policy rate target  the fine and the far steps (ctrl- and shift-click)
 #   13  recapitalise         treasury -> the bank's vault
 #   14  mandate              inflation targeting (#799)
+#   15  price controls       one stage looser
+#   16  price controls       one stage stricter
 # ============================================================================
 
 banking_mon_control_sgui = {
@@ -305,6 +307,26 @@ banking_mon_control_sgui = {
 			# hidden, since they say each of its parts (button_reason_audit).
 			hidden_trigger = { te_mon_bank_can_recapitalise = yes }
 		}
+		# --- 15 / 16: price controls (te_price_controls_effects.txt) ---
+		trigger_else_if = {
+			limit = { scope:op = 15 }
+			custom_tooltip = {
+				text = te_prc_have_controls_tt
+				te_prc_controlled = yes
+			}
+			te_prc_unlocked = yes
+			hidden_trigger = { te_prc_runs = yes }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 16 }
+			custom_tooltip = {
+				text = te_prc_below_rationing_tt
+				NOT = { te_prc_at_stage = { N = 2 } }
+			}
+			te_prc_worth_holding = yes
+			te_prc_unlocked = yes
+			hidden_trigger = { te_prc_runs = yes }
+		}
 		trigger_else = {
 			always = no
 		}
@@ -461,6 +483,40 @@ banking_mon_control_sgui = {
 			limit = { scope:op = 13 }
 			te_mon_effect_recapitalise_bank = yes
 		}
+		else_if = {
+			limit = { scope:op = 15 }
+			if = {
+				limit = { te_prc_at_stage = { N = 2 } }
+				custom_tooltip = {
+					text = te_prc_to_ceilings_tt
+					te_prc_choose_stage = { N = 1 }
+				}
+			}
+			else_if = {
+				limit = { te_prc_at_stage = { N = 1 } }
+				custom_tooltip = {
+					text = te_prc_to_none_tt
+					te_prc_choose_stage = { N = 0 }
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:op = 16 }
+			if = {
+				limit = { te_prc_controlled = no }
+				custom_tooltip = {
+					text = te_prc_to_ceilings_tt
+					te_prc_choose_stage = { N = 1 }
+				}
+			}
+			else_if = {
+				limit = { te_prc_at_stage = { N = 1 } }
+				custom_tooltip = {
+					text = te_prc_to_rationing_tt
+					te_prc_choose_stage = { N = 2 }
+				}
+			}
+		}
 	}
 }
 
@@ -570,6 +626,15 @@ banking_mon_can_delegate = {
 		te_mon_has_dial = yes
 		te_mon_is_cbi = no
 	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+# The Price Controls row, under Monetize Deficit. No row while te_prc_on is off.
+banking_mon_shows_price_controls = {
+	scope = country
+	is_shown = { te_prc_runs = yes }
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
 	effect = { }

@@ -626,3 +626,23 @@ te_pa_orgv_c_iw_join = {
 	}
 }
 
+# Political movement scope, an organization. Its Parallel Administration is broken up: the modifier off its state, the
+# state's mark and the record's fields gone. A Sweep does it (te_pa_osa_sweep, which writes the line 443), and so does
+# the start of its movement's rebellion (te_reb_start). Safe with none.
+te_pa_orgv_c_parallel_break = {
+	if = {
+		limit = { has_variable = te_pa_org_parallel_at }
+		if = {
+			limit = {
+				exists = var:te_pa_org_parallel_at
+				var:te_pa_org_parallel_at = { has_variable = te_pa_st_parallel_by }
+			}
+			var:te_pa_org_parallel_at = {
+				remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_parallel }
+				te_pa_drop = { VAR = te_pa_st_parallel_by }
+			}
+		}
+		remove_variable = te_pa_org_parallel_at
+		te_pa_drop = { VAR = te_pa_org_parallel_until }
+	}
+}

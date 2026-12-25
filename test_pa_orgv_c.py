@@ -324,10 +324,10 @@ class FormTest(unittest.TestCase):
     def test_the_sweep_and_the_teardown_end_it(self):
         self.assertIn("exists = var:te_pa_org_parallel_at", block("common/scripted_effects/te_pa_osa_effects.txt",
                                                                "te_pa_osa_sweep"))
-        # the break (te_pa_orgv_c_parallel_break's body, written into the sweep)
         end = flat("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_sweep")
         self.assertIn("te_pa_ledger_firm = { VERB = 443 }", end)
-        self.assertIn("remove_variable = te_pa_org_parallel_at", end)
+        self.assertIn("te_pa_orgv_c_parallel_break = yes", end)
+        self.assertIn("remove_variable = te_pa_org_parallel_at", block(C_EFFECTS, "te_pa_orgv_c_parallel_break"))
         self.assertIn("has_variable = te_pa_st_disobey_by", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown"))
         # te_pa_orgv_c_teardown's body, written into the organizations' teardown
         teardown = flat("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown")

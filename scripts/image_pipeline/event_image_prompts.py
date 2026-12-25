@@ -405,7 +405,7 @@ IMAGES = {
     "partition_border_drawing": {
         "prompt": "At the left of the frame, a white-painted stone boundary marker stands on a dry hillside, and a surveyor in a sun hat stands a few paces behind it, looking down the slope along a line of identical markers that runs away into the valley. The right of the frame is a wide valley of terraced fields and distant hills under a hazy sky.",
         "style": "oil painting, social realism, warm golden light",
-        "events": ["decolonization_events.16", "decolonization_events.4", "decolonization_events.63"],
+        "events": ["decolonization_events.16", "decolonization_events.4", "decolonization_events.63", "te_cfl.1"],
     },
     "post_colonial_strongman": {
         "prompt": "A military leader addressing a crowd from a balcony.",
@@ -2496,7 +2496,7 @@ IMAGES = {
     "border_skirmish_troops": {
         "prompt": "Infantry trading fire across trenches and barbed wire in cold dawn haze.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.2", "world_war_events.31"],
+        "events": ["world_war_events.2", "world_war_events.31", "te_cfl.3"],
     },
     "diplomatic_crisis_ultimatum": {
         "prompt": "A diplomatic crisis: an ambassador delivering an ultimatum document to a foreign minister. Both men's hands tremble. Behind them, military aides flip through contingency plans. The last moment before the point of no return.",
@@ -2539,7 +2539,7 @@ IMAGES = {
     "peace_conference_grand": {
         "prompt": "A grand peace conference ending a world war: delegations from exhausted nations gathered in an ornate palace. Maps of redrawn borders, terms of surrender, the exhausted relief of peace mixed with the anxiety of what comes next.",
         "style": "oil painting, academic art, grand diplomatic interior",
-        "events": ["decolonization_events.62", "world_war_events.100"],
+        "events": ["decolonization_events.62", "te_cfl.12", "world_war_events.100"],
     },
     "regime_change_occupation": {
         "prompt": "Occupation forces overseeing regime change in a defeated nation: new flags being raised, old symbols pulled down, former officials arrested. Citizens watch — some liberated, some defeated. The bitter transformation of a conquered country.",
@@ -2639,7 +2639,7 @@ IMAGES = {
     "diplomatic_meeting": {
         "prompt": "At the left of the frame, a trade adviser in a dark suit stands at the end of a long polished mahogany council table, holding up a document bound in plain dark leather as he speaks; ministers in dark suits sit along both sides of the table listening, small down its length. The room has a parquet floor and tall windows hung with heavy cream curtains; the right of the frame is the far end of the table and the curtained windows.",
         "style": "oil painting, academic art, soft afternoon light",
-        "events": ["decolonization_events.60"],
+        "events": ["decolonization_events.60", "te_cfl.10"],
     },
     "genetic_engineering": {
         "prompt": "At the left of the frame, a plant scientist in a white coat and rubber gloves kneels in a long glass greenhouse, lifting a young cotton plant from a tray of seedlings to look at its roots. Rows of potted maize and soybean plants on steel benches run into the distance; the right of the frame is the sunlit glass roof and the green rows.",
