@@ -28,6 +28,7 @@
 # Country scope. The entry's immediate; it runs again on a revolution's winner,
 # who keeps the nation's record.
 te_ops_open = {
+	debug_log = "TE_SIX ops entry_opens [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { NOT = { has_variable = te_ops_party } }
 		set_variable = { name = te_ops_party value = 50 }
@@ -53,6 +54,7 @@ te_ops_open = {
 
 # Country scope. The entry's end: the country is no longer a party-state, or the switch is off.
 te_ops_close = {
+	debug_log = "TE_SIX ops entry_closes [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_ops_clear_rival = yes
 	te_ops_clear_leader_marks = yes
 	remove_variable = te_ops_party
@@ -236,6 +238,7 @@ te_ops_month_rival = {
 # Country scope. The rival moves. A commander with the troops for it starts the
 # base game's coup, which its own entry then plays out. Anyone else plots.
 te_ops_rival_strikes = {
+	debug_log = "TE_SIX ops rival_strikes [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	set_variable = { name = te_ops_quiet days = 730 }
 	if = {
 		limit = {
@@ -243,6 +246,7 @@ te_ops_rival_strikes = {
 			var:te_ops_rival ?= { te_ops_may_coup = yes }
 		}
 		create_coup_from_character = { CHARACTER = var:te_ops_rival }
+		debug_log = "TE_SIX ops coup [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		# 4 is "personal ambitions", for the entry's text; 0 is its "something is broken".
 		if = {
 			limit = { var:coup_reason_var ?= 0 }
@@ -319,6 +323,7 @@ te_ops_pick_rival = {
 		limit = { exists = scope:te_ops_pick }
 		set_variable = { name = te_ops_rival value = scope:te_ops_pick }
 		set_variable = { name = te_ops_rival_base value = 1 }
+		debug_log = "TE_SIX ops rival_appears [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		if = {
 			limit = {
 				scope:te_ops_pick = {
@@ -382,6 +387,7 @@ te_ops_cap = {
 # the last one had, $START$ at most in each pillar, so losing the office never
 # leaves the country with a stronger leader. Personal Rule ends with the person.
 te_ops_new_leader = {
+	debug_log = "TE_SIX ops new_leader [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_ops_clear_leader_marks = yes
 	scope:te_ops_new = { set_variable = te_ops_leads }
 	set_variable = { name = te_ops_months value = 0 }
@@ -407,6 +413,7 @@ te_ops_new_leader = {
 
 # Country scope, the new leader in scope:te_ops_new, the last one dead. The style decides how orderly it is.
 te_ops_succeed = {
+	debug_log = "TE_SIX ops succession [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { var:te_ops_style ?= 2 }
 		add_modifier = { name = te_ops_interregnum multiplier = 15 years = 2 is_decaying = yes }
@@ -433,6 +440,7 @@ te_ops_succeed = {
 
 # Country scope. The rival takes the office, as scope:te_ops_new. The caller sends the old leader away.
 te_ops_rival_takes_over = {
+	debug_log = "TE_SIX ops rival_takes_over [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	var:te_ops_rival = { save_scope_as = te_ops_new }
 	set_variable = { name = hide_ruler_change_notification days = 3 }
 	set_variable = { name = keep_current_ruler_var days = 7 }
@@ -458,6 +466,7 @@ te_ops_rival_takes_over = {
 
 # Country scope. Puts the last leader, scope:te_ops_old, back after an election.
 te_ops_keep_leader = {
+	debug_log = "TE_SIX ops congress_keeps_leader [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	set_variable = { name = hide_ruler_change_notification days = 3 }
 	set_variable = { name = keep_current_ruler_var days = 7 }
 	scope:te_ops_old = { set_character_as_ruler = yes }
@@ -470,6 +479,7 @@ te_ops_keep_leader = {
 # Country scope. The party kept its leader. The delegates only have something to
 # settle when there is a rival or the leader is not secure.
 te_ops_call_congress = {
+	debug_log = "TE_SIX ops congress [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = {
 			OR = {
@@ -524,6 +534,7 @@ te_ops_leave_personal_rule = {
 
 # Country scope. The rival is gone.
 te_ops_rival_removed = {
+	debug_log = "TE_SIX ops rival_removed [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_ops_clear_rival = yes
 	set_variable = { name = te_ops_quiet days = 730 }
 }
@@ -531,6 +542,7 @@ te_ops_rival_removed = {
 # Country scope. The rival gets a high office for five years, anew if they hold one:
 # the old one goes unseen, or the tooltip would list everything twice.
 te_ops_placate_rival = {
+	debug_log = "TE_SIX ops rival_placated [THIS.GetCountry.GetTagName] ruler=[THIS.GetCountry.GetRuler.GetFullName] party=[THIS.ScriptValue('te_six_v_te_ops_party')|0] army=[THIS.ScriptValue('te_six_v_te_ops_army')|0] police=[THIS.ScriptValue('te_six_v_te_ops_police')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	hidden_effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_high_office }
 	}

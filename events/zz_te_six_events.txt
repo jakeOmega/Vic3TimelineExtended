@@ -1,0 +1,133 @@
+﻿# Test script of the six new systems: test copy only (six_test.py)
+namespace = te_six
+
+# The day after a staged play opens, it is a war
+te_six.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		every_diplomatic_play = {
+			limit = {
+				initiator ?= ROOT
+				is_diplomatic_play_type = dp_humiliation
+				is_war = no
+			}
+			set_war = yes
+		}
+	}
+}
+
+# A month after a staged armistice: 1 is left alone, 2 gets a rival government, 3 is broken, 4 is recognized
+te_six.2 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { te_cfl_stands = yes }
+			var:te_cfl_other = {
+				save_scope_as = te_six_them
+				debug_log = "TE_SIX line_with [THIS.GetCountry.GetTagName]"
+			}
+			debug_log = "TE_SIX line [THIS.GetCountry.GetTagName] way=[THIS.ScriptValue('te_six_v_te_six_way')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			if = {
+				limit = { var:te_six_way = 2 }
+				if = {
+					limit = { te_cfl_holds_land = yes }
+					trigger_event = { id = te_six.3 }
+				}
+				else = {
+					scope:te_six_them = { trigger_event = { id = te_six.3 } }
+				}
+			}
+			else_if = {
+				limit = { var:te_six_way = 3 }
+				scope:te_six_them = { trigger_event = { id = te_six.4 days = 60 } }
+			}
+			else_if = {
+				limit = { var:te_six_way = 4 }
+				trigger_event = { id = te_six.5 days = 60 }
+			}
+		}
+		else = {
+			debug_log = "TE_SIX line NONE [THIS.GetCountry.GetTagName] a month after a staged armistice date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+te_six.3 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		var:te_cfl_other ?= { save_scope_as = te_cfl_them }
+		if = {
+			limit = {
+				te_cfl_stands = yes
+				te_cfl_can_set_up_government = { LOSER = scope:te_cfl_them }
+			}
+			te_cfl_set_up_government = yes
+		}
+		else = {
+			debug_log = "TE_SIX rival_government not possible for [THIS.GetCountry.GetTagName]"
+		}
+	}
+}
+te_six.4 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { te_cfl_stands = yes }
+			if = {
+				limit = { te_cfl_can_demand = no }
+				debug_log = "TE_SIX break: [THIS.GetCountry.GetTagName] could not demand anything by the button's own test"
+			}
+			te_cfl_break = yes
+		}
+	}
+}
+te_six.5 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { te_cfl_stands = yes }
+			var:te_cfl_other = { save_scope_as = te_cfl_them }
+			te_cfl_recognize = yes
+		}
+	}
+}
+
+# ROOT began a war: how far each side is from offering an armistice (over 0 it may)
+te_six.12 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		random_diplomatic_play = {
+			limit = {
+				initiator ?= ROOT
+				is_war = yes
+			}
+			target = { save_scope_as = target_country }
+		}
+		if = {
+			limit = {
+				exists = scope:target_country
+				has_war_with = scope:target_country
+			}
+			save_scope_as = te_six_i
+			trigger_event = { id = te_six.13 }
+			scope:target_country = {
+				scope:te_six_i = { save_scope_as = target_country }
+				trigger_event = { id = te_six.13 }
+			}
+		}
+	}
+}
+te_six.13 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_variable = { name = te_six_wish value = te_cfl_ai_wish }
+		set_variable = { name = te_six_lost value = te_cfl_people_lost }
+		debug_log = "TE_SIX wish_of [THIS.GetCountry.GetTagName] toward [SCOPE.sCountry('target_country').GetTagName] wish=[THIS.ScriptValue('te_six_v_te_six_wish')|0] people_lost=[THIS.ScriptValue('te_six_v_te_six_lost')|1] infamy=[THIS.GetCountry.GetInfamy|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}

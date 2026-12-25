@@ -1,0 +1,8 @@
+﻿# Test script of the six new systems: test copy only (six_test.py)
+te_six_may_control = {
+	is_ai = yes
+	te_prc_runs = yes
+	te_prc_worth_holding = yes
+	NOT = { has_variable = te_prc_stage }
+	NOT = { has_variable = te_six_watch }
+}
