@@ -108,7 +108,7 @@ DUG = {"coal": {"building_coal_mine": 1.0}, "iron": {"building_iron_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
 # is made at home whatever the table says)}, so that no industry leans on trade alone
-MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.4),
+MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.2),
         "automobiles": ("building_automotive_industry", ("motor_vehicles",), 0.4),
         "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth"), 0.5),
         "motor_ships": ("building_shipyard", ("ships",), 0.25),
@@ -123,9 +123,11 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below
 SCARCE = {"motor_ships": 1.4, "coal": 1.25, "lead": 1.2, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8}
-TOGETHER = 4                # the levels of a factory a country puts in a state before it opens one in another
+TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of its income, that such mines may take
+# The same for each industry of MADE: half as much, but for chips, which Taiwan and South Korea really do live on
+LIMITS = defaultdict(lambda: (DIGGERS / 2, DIGGING / 2), {"electronic_components": (0.25, 0.45)})
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
@@ -952,8 +954,9 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
             r = max(known, key=lambda r: r.goods[good])
             worth = sum(a * price(g) for g, a in r.goods.items())
             wish = at_home * home[tag] + (1 - at_home) * sum(home.values()) * real.get(tag, 0) / sum(real.values())
-            levels = min(wish / r.goods[good], DIGGERS / 2 * sum(t.workforce for t in members) / r.jobs,
-                         DIGGING / 2 * sum(t.output for t in members) / max(worth, 1.0),
+            workers, income = LIMITS[good]
+            levels = min(wish / r.goods[good], workers * sum(t.workforce for t in members) / r.jobs,
+                         income * sum(t.output for t in members) / max(worth, 1.0),
                          sum(t.cap(factory) for t in members))
             members[0].mined[factory] = levels
             made[good][tag] = levels * r.goods[good]

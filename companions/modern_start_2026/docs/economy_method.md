@@ -17,8 +17,8 @@ What differs in 2026 is below. None of it has been played: the first game with i
 
 The shares are goals. Land, workers (`DIGGERS`) and income (`DIGGING`) stop a country short of them, and what one can't dig goes to
 the others. Where the plan has no answer at all, the country holds 60%, 30% or none of its goals, and the tool says so. By the
-tool's own count, a sixth of the world's steel stands in the wrong country, a fifth of its cars, a quarter of its ships and two
-fifths of its chips. Taiwan's chips fall furthest short: 3% of the world's instead of 17%.
+tool's own count, a sixth of the world's steel stands in the wrong country, a fifth of its cars, and a quarter of its ships and
+chips. Taiwan's chips fall furthest short: 6% of the world's instead of 17%, though chips may take 45% of a country's income (`LIMITS`).
 
 **Not by real shares yet:** bauxite, manganese and graphite, which go where the balance finds them cheapest, so Guinea and Australia
 have too little bauxite and Gabon no manganese. The Congo digs far too little cobalt, for want of workers and income in the plan.
@@ -36,8 +36,8 @@ have too little bauxite and Gabon no manganese. The Congo digs far too little co
 - **Trade.** Every country of 30,000 people has a trade center, one more level than the plan's goods fill. The smallest buy most of
   what they use, and food cost double there. Nauru and Tuvalu are too small for one.
 - **Small states** (under 500,000 people) get no power grid, and no data network or power plant unless it would be used.
-- **Memory.** A country opens a factory in a second state only past four levels (`TOGETHER`). The files hold 9% more buildings than
-  those of the fifth test game.
+- **Memory.** A country opens a factory in a second state only past ten levels (`TOGETHER`). The files hold about as many buildings
+  as those of the fifth test game, which ran at the test laptop's limit.
 
 ## Checking it without the game
 
