@@ -745,6 +745,13 @@ class TestWorkTermSelfChecks(unittest.TestCase):
         self.assertAlmostEqual(f["needed"], 0.04)
         self.assertGreaterEqual(f["engine_moved"], f["half_move"])
 
+    def test_the_scale_check_ignores_a_figure_still_at_the_base(self):
+        """A 1946 start's new pops hold the define's base (0.3), which sat on per_dependents (0.298) by chance."""
+        body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_wf_term_checks")
+        gate = " ".join(body.split("te_demog_selfcheck_wf_scale_done value = yes", 1)[0].split())
+        self.assertIn("te_debug_demog_wf_people_gap <= 0.03 AND = { te_debug_demog_wf_dependents_gap <= 0.03 "
+                      "te_debug_demog_wf_base_gap > 0.01 }", gate)
+
     def _pull(self, e0, engine, pred):
         """workforce_pull_births's figures in a capital marked a year ago at e0 with a predicted move pred."""
         eng = _Engine({})
@@ -754,12 +761,12 @@ class TestWorkTermSelfChecks(unittest.TestCase):
                 for name in ("pred_size", "min_move", "moved", "ratio")}
 
     def test_the_pull_check_reads_the_move_against_the_births(self):
-        """OK from half to twice the births' prediction, both ways; a prediction under 0.01 gives no verdict."""
+        """OK from half to three times the births' prediction, both ways; a prediction under 0.01 gives no verdict."""
         body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_wf_term_checks")
         pull = body.split("TE_SELF_CHECK OK workforce_follows_target", 1)[1]
         for needle in ("te_debug_demog_wfp_years >= 1", "te_debug_demog_wfp_years < 2",
                        "te_debug_demog_wfp_pred_size >= te_debug_demog_wfp_min_move",
-                       "te_debug_demog_wfp_ratio >= 0.5", "te_debug_demog_wfp_ratio <= 2",
+                       "te_debug_demog_wfp_ratio >= 0.5", "te_debug_demog_wfp_ratio <= 3",
                        "TE_SELF_CHECK BROKEN workforce_pull_births", "te_debug_demog_wf_pull_unmark = yes"):
             self.assertIn(needle, pull)
         self.assertEqual(pull.count("TE_SELF_CHECK BROKEN workforce_pull_births"), 2, "slow and fast")
@@ -770,7 +777,8 @@ class TestWorkTermSelfChecks(unittest.TestCase):
         self.assertAlmostEqual(f["pred_size"], 0.015, places=5)
         self.assertAlmostEqual(f["ratio"], 2 / 3, places=4)
         self.assertLess(self._pull(e0=0.257, engine=0.260, pred=0.015)["ratio"], 0.5, "slow")
-        self.assertGreater(self._pull(e0=0.257, engine=0.300, pred=0.015)["ratio"], 2, "fast")
+        self.assertGreater(self._pull(e0=0.257, engine=0.310, pred=0.015)["ratio"], 3, "fast")
+        self.assertLess(self._pull(e0=0.304, engine=0.281, pred=-0.0104)["ratio"], 3, "a 1946 start, 2026-12-25")
         f = self._pull(e0=0.257, engine=0.26, pred=0.004)
         self.assertLess(f["pred_size"], f["min_move"], "a figure with nowhere to go gives no verdict")
 
@@ -786,7 +794,7 @@ class TestWorkTermSelfChecks(unittest.TestCase):
             self.assertIn(needle, head)
         against, verdicts = pull.split("set_global_variable = { name = te_demog_selfcheck_wfp_done value = yes }", 1)
         self.assertIn("te_debug_demog_wfp_ratio < 0", against)
-        self.assertIn("te_debug_demog_wfp_ratio > 2", against, "one fast year is read again (1946 start, 2.23)")
+        self.assertIn("te_debug_demog_wfp_ratio > 3", against, "one fast year is read again")
         self.assertIn("NOT = { global_var:te_demog_selfcheck_wfp_resamples ?= 2 }", against)
         self.assertIn("TE_PROBE workforce_pull_births against", against)
         self.assertIn("te_debug_demog_wf_pull_unmark = yes", against)

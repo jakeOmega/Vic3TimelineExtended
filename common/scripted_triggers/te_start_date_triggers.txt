@@ -1,0 +1,16 @@
+﻿# What depends on the start date, in one place, so that a companion mod with another start date can replace this file (same
+# path, every trigger here defined) and leave the rules that read it alone.
+
+# Any scope. May the AI found power blocs (can_form_power_bloc, common/scripted_rules/00_scripted_rules.txt)? A campaign
+# that begins late, when many countries qualify at once, says no for its first years: game_date >= <the day it may>. Blocs
+# that already stand are untouched, and players may found one at any time.
+te_ai_may_found_power_blocs = {
+	always = yes
+}
+
+# Any scope. Are the pill, second-wave feminism, the sexual revolution and globalization still news? The events that greet
+# them (society_technology_events.1 to .5, .9 and .10) have no other guard than their technologies, which every country
+# of a late start holds from its first day. A campaign that begins after them says no, and none of the seven ever fires.
+te_society_changes_are_news = {
+	always = yes
+}

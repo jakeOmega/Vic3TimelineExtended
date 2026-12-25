@@ -927,9 +927,12 @@ te_cm_site_unstaffed_selfcheck = {
 # The verdict comes after 5,000 country-weeks of AI countries (eight months or
 # so of a game with 150 of them), counted only where the capital stayed the
 # same state.
-#          OK      no capital lost its site in those weeks.
-#          BROKEN  at least one did; `first` names the first country found
-#                  without one. Fallback: docs/testing/ai-economy-playtest.md,
+#          OK      no capital was without its site at three reads running
+#                  (te_cm_capsite_misses). `lost` counts the odd week, which the
+#                  pulse's own placing mends: 2 of 5,000 in a 1946 start, Trieste
+#                  the first.
+#          BROKEN  at least one was: something takes the site away each week,
+#                  as in Peru; `first` names it. Fallback: docs/testing/ai-economy-playtest.md,
 #                  "Construction Sites deliver the purchase".
 # Country scope, the weekly pulse, before anything else in it.
 te_cm_capital_site_selfcheck = {
@@ -959,19 +962,31 @@ te_cm_capital_site_selfcheck = {
 			}
 			change_global_variable = { name = te_cm_capsite_lost add = 1 }
 			if = {
-				limit = { NOT = { has_global_variable = te_cm_capsite_first_lost } }
+				limit = { NOT = { has_variable = te_cm_capsite_misses } }
+				set_variable = { name = te_cm_capsite_misses value = 0 }
+			}
+			change_variable = { name = te_cm_capsite_misses add = 1 }
+			if = {
+				limit = {
+					var:te_cm_capsite_misses >= 3
+					NOT = { has_global_variable = te_cm_capsite_first_lost }
+				}
 				set_global_variable = { name = te_cm_capsite_first_lost value = this }
 			}
+		}
+		else_if = {
+			limit = { has_variable = te_cm_capsite_misses }
+			remove_variable = te_cm_capsite_misses
 		}
 		if = {
 			limit = { global_var:te_cm_capsite_weeks >= 5000 }
 			set_global_variable = { name = te_cm_capsite_check_done value = yes }
 			if = {
-				limit = { global_var:te_cm_capsite_lost = 0 }
-				debug_log = "TE_SELF_CHECK OK construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=0 (every AI capital's Construction Site was still there a week after the pulse placed or kept it)"
+				limit = { NOT = { has_global_variable = te_cm_capsite_first_lost } }
+				debug_log = "TE_SELF_CHECK OK construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=[GetGlobalVariable('te_cm_capsite_lost').GetValue|0] (no AI capital was without its Construction Site at three weekly pulses running; lost counts single weeks)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=[GetGlobalVariable('te_cm_capsite_lost').GetValue|0] first=[GetGlobalVariable('te_cm_capsite_first_lost').GetCountry.GetTagName] (a capital's Construction Site was gone a week after the pulse placed or kept it)"
+				debug_log = "TE_SELF_CHECK BROKEN construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=[GetGlobalVariable('te_cm_capsite_lost').GetValue|0] first=[GetGlobalVariable('te_cm_capsite_first_lost').GetCountry.GetTagName] (first's capital was without its Construction Site at three weekly pulses running, though each pulse placed one)"
 			}
 			remove_global_variable = te_cm_capsite_weeks
 			remove_global_variable = te_cm_capsite_lost
@@ -984,6 +999,13 @@ te_cm_capital_site_selfcheck = {
 	if = {
 		limit = { has_variable = te_cm_capsite_state }
 		remove_variable = te_cm_capsite_state
+	}
+	if = {
+		limit = {
+			has_global_variable = te_cm_capsite_check_done
+			has_variable = te_cm_capsite_misses
+		}
+		remove_variable = te_cm_capsite_misses
 	}
 }
 

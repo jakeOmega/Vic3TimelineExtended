@@ -47,7 +47,7 @@ urban terrain, so two states with similar cities can show a street and a farm.
 | Tile | Shown | What it tells you |
 |---|---|---|
 | Homeland Dynamics | Where a culture could gain or lose a homeland, even while changes are paused | Which cultures are gaining or losing homeland status here, with a progress bar for each, or why progress is paused. |
-| Arable Land | Always | Total arable land, how much technologies and other regional effects add to the geographic base, and the arable-land multiplier. |
+| Arable Land | Always | Total arable land, how much technologies and other regional effects add to the geographic base, and the arable-land multiplier. In a region several countries share, the land each one's technology adds goes to the whole region, and every part gets a share. |
 | Migration Crowding | While the state is over its crowding threshold | Population, crowding threshold, crowding ratio with a bar, and the migration pull penalty. |
 | Local Climate | Always | The climate where most of the region's people live: its hottest days, summer humidity, winter temperature, winter sunshine, water and malaria, and Comfort, what the climate costs or adds to the state's migration pull. A cost the climate doesn't impose here is left off the tile and listed as None in its tooltip. |
 | Dynastic Wealth | While the state carries a modifier from its Dynastic Wealth or the inheritance law | The state's score heading for its target, and the modifiers it carries from them (Concentrated or Dispersed Property, Land Hunger, and the inheritance law's farming effect), which the state's modifier icons leave out; see [Who inherits](06-politics.md#who-inherits). |

@@ -1,0 +1,3 @@
+# The stand-in rule on again.
+remove_global_variable = te_qa_ct_off
+debug_log = "TE_QA_CT on"
