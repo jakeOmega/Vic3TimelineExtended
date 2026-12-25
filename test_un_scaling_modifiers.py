@@ -176,6 +176,10 @@ REGIME_MULTIPLIERS = {
 }
 for _term, _mult in REGIME_MULTIPLIERS.items():
     EXPECTED[f"un_regime_{_term}_modifier"] = _gated(f"has_variable = un_regime_{_term}_modifier_on", _mult)
+# Colonial pressure weighs less by the share of the colonies with a promised date
+# (te_self_government_values.txt; 1 while that system is off).
+EXPECTED["un_regime_colonial_pressure_modifier"] = _gated(
+    "has_variable = un_regime_colonial_pressure_modifier_on", "un_enforcement multiply = te_sg_un_share")
 
 # What the Assembly imposed on us: an arms embargo while its months run, full
 # or voluntary by its form, and a sanctions regime while its variable is set.

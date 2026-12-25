@@ -79,6 +79,14 @@ annex_subject_peaceful = {
 		scope:target_country = {
 			NOT = { has_truce_with = ROOT }
 		}
+		# Not a subject we have promised independence (te_self_government_triggers.txt)
+		trigger_if = {
+			limit = { te_sg_runs = yes }
+			custom_tooltip = {
+				text = te_sg_not_promised_tt
+				scope:target_country = { te_sg_subject_kept = no }
+			}
+		}
 		custom_tooltip = {
 			text = DIPLO_ACTION_GDP_REQUIREMENT
 			scope:target_country = {
