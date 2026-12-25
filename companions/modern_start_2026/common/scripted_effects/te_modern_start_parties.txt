@@ -62,3 +62,52 @@ te_modern_start_log_stray = {
 		}
 	}
 }
+
+# No scope. Once a game, on February 1, after te_modern_start_only_party: a one-party state whose ruler's group is too small to be in
+# a party (the soldiers of Egypt, Chad and Burundi) gets the party of the largest group in its government, or, if none of them has
+# one, of its largest group. Without this its other parties stay legal. Prints the self-check modern_start_one_party
+te_modern_start_only_party_left = {
+	every_country = {
+		limit = {
+			has_law = law_type:law_single_party_state
+			NOT = { has_variable = te_modern_start_party_named }
+			any_interest_group = { has_party = yes }
+		}
+		if = {
+			limit = { any_interest_group = { is_in_government = yes has_party = yes } }
+			ordered_interest_group = {
+				limit = { is_in_government = yes has_party = yes }
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_modern_start_party_group
+			}
+		}
+		else = {
+			ordered_interest_group = {
+				limit = { has_party = yes }
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_modern_start_party_group
+			}
+		}
+		set_only_legal_party_from_ig = scope:te_modern_start_party_group
+		set_variable = te_modern_start_party_named
+		scope:te_modern_start_party_group = {
+			debug_log = "TE_MODERN_START only party taken from: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+		}
+	}
+	if = {
+		limit = {
+			any_country = {
+				has_law = law_type:law_single_party_state
+				NOT = { has_variable = te_modern_start_party_named }
+			}
+		}
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_one_party a one-party state has no only legal party: none of its groups is in a party"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK modern_start_one_party every one-party state has named its party"
+	}
+}

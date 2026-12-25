@@ -124,6 +124,7 @@ te_modern_start_month = {
 			set_global_variable = { name = te_modern_start_adopted value = 1 }
 			te_modern_start_power_on = yes
 			te_modern_start_only_party = yes
+			te_modern_start_only_party_left = yes
 			c:AUS ?= { te_mon_effect_union_adopt = yes }
 			c:BEL ?= { te_mon_effect_union_adopt = yes }
 			c:BUL ?= { te_mon_effect_union_adopt = yes }
