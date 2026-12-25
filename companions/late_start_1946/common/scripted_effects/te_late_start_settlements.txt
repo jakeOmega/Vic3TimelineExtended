@@ -174,12 +174,14 @@ te_late_start_trading_houses = {
 	s:$STATE$.region_state:$TAG$ ?= {
 		if = {
 			limit = { NOT = { has_building = building_trade_center } }
+			te_mark_script_pm_switch = yes
+			# Its method is part of the order: in game D a switch right after the building was made left Sudan's with the method twice
 			create_building = {
 				building = building_trade_center
 				add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
 				reserves = 1
+				activate_production_methods = { pm_trade_center_trade_quantity_very_high } # REVIEWED 2026-12-25: a create_building parameter, as gm_effects.txt uses it
 			}
-			te_late_start_run_on_here = { BUILDING = building_trade_center PM = pm_trade_center_trade_quantity_very_high }
 		}
 	}
 }
