@@ -6306,6 +6306,17 @@ and treat a pact that vanished as broken **by choice** only when it could stand 
 (`un_teeth_embargo_busted`). The phase-5 review caught UN embargoes that would all have broken
 by themselves and been booked as sanctions busting.
 
+## To Stop a Country Starting Plays Without Ending Its Pacts, Use the Scripted Rules
+
+`country_disallow_aggressive_plays_bool` does more than its name. Vanilla's alliance, defensive pact, investment rights,
+rivalry and embargo all need both sides to be allowed aggressive plays, so the modifier ends every one its carrier has.
+Its trigger, `aggressive_diplomatic_plays_permitted`, is also missing from the `possible` of the unification and
+leadership plays and of `dp_default_treaty_article`; whether the engine blocks those by itself is unknown. For the ban
+alone, put a script-only marker on the country and test it in `can_start_diplomatic_plays_against` and
+`can_join_side_in_diplomatic_play` (`common/scripted_rules/00_scripted_rules.txt`, the mod's full copy of vanilla's file).
+Renunciation of War does this (`te_has_renounced_plays`). `create_diplomatic_play` isn't known to ask the rules, so script
+that starts a play reads the marker itself. Not yet seen in game: `docs/testing/treaty-war-goal-playtest.md`.
+
 ## A Loc Key Built From a Parameter Is Invisible to `organize_loc.py`
 
 `custom_tooltip_no_bullet = je_un_chamber_$MODIFIER$` renders correctly, but `organize_loc.py`

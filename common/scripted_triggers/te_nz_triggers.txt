@@ -188,6 +188,8 @@ te_nz_claim_stands = {
 # Country scope, a claimant (scope:te_nz_host the country it claims from): it can answer with an ultimatum. Mirrors
 # dp_humiliation's own needs, so that the play opens where the option is offered.
 te_nz_can_threaten = {
+	# Bound by Renunciation of War, it opens no play.
+	te_has_renounced_plays = no
 	te_nz_claim_stands = yes
 	is_subject = no
 	aggressive_diplomatic_plays_permitted = yes

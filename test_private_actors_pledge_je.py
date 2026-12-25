@@ -218,7 +218,7 @@ class EntryTest(unittest.TestCase):
         self.assertNotIn("scope:", can)
         gate = block(text(ROOT / "common/scripted_triggers/te_pa_protect_triggers.txt"), "te_pa_gp_can_press")
         for test in ("is_country_alive = yes", "has_war_with", "has_variable = te_pa_gp_pressed",
-                     "is_diplomatic_play_committed_participant = no"):
+                     "is_diplomatic_play_committed_participant = no", "te_has_renounced_plays = no"):
             self.assertIn(test, gate, test)
             self.assertIn(test, can, test)
         self.assertEqual(can.count("is_diplomatic_play_committed_participant = no"), 2)

@@ -317,6 +317,10 @@ te_pa_gp_can_press = {
 	NOT = { has_war_with = scope:te_pa_gp_other_now }
 	NOT = { scope:te_pa_gp_firm_now ?= { has_variable = te_pa_gp_pressed } }
 	custom_tooltip = {
+		text = te_renounced_plays_tt
+		te_has_renounced_plays = no
+	}
+	custom_tooltip = {
 		text = te_pa_gp_free_tt
 		is_diplomatic_play_committed_participant = no
 	}
