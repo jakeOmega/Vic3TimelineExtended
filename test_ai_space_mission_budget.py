@@ -413,7 +413,7 @@ class Script:
 def valid(c):
     """The program's mission is one its active Mission Limit method allows (the missions'
     unlocking_production_methods, as test_each_mission_lists_the_ceilings_that_allow_it holds them)."""
-    return c.mission == 1 or c.pms["ceiling"] == NONE or c.ceiling >= c.mission
+    return c.pms["ceiling"] == NONE or c.ceiling == c.mission
 
 
 def income_for(share, units, price=BASE_PRICE, throughput=1.0):
@@ -461,21 +461,19 @@ class StructureTest(unittest.TestCase):
             with self.subTest(pm=pm):
                 body = parse(self.pms[pm])
                 unlocking = field(body, "unlocking_production_methods")
-                if tier == 1:
-                    # A group's first method needs no gate: Earth Orbit is always there.
-                    self.assertIsNone(unlocking)
-                    continue
-                self.assertEqual({k for k, _, _ in unlocking}, {NONE} | {CEILING[t] for t in CEILING if t >= tier})
+                # Its own alone: a limit that allowed the cheaper missions let the engine's AI step down
+                # (China and Indonesia, a 2026 start), and a step down fails the milestone.
+                self.assertEqual({k for k, _, _ in unlocking}, {NONE, CEILING[tier]})
                 self.assertIsNone(field(body, "replacement_if_valid"))
 
-    def test_under_each_ceiling_the_dearest_valid_mission_is_the_ceilings_own(self):
-        # What the engine's most_productive AI can climb to, with every technology.
+    def test_under_each_ceiling_the_only_valid_mission_is_the_ceilings_own(self):
+        # What the engine's AI can move to, with every technology.
         for ceiling in [NONE, *CEILING.values()]:
             active = {ceiling}
             valid = [t for t, pm in MISSION.items()
-                     if t == 1 or active & {k for k, _, _ in field(parse(self.pms[pm]), "unlocking_production_methods")}]
+                     if active & {k for k, _, _ in field(parse(self.pms[pm]), "unlocking_production_methods")}]
             with self.subTest(ceiling=ceiling):
-                self.assertEqual(max(valid), 6 if ceiling == NONE else next(t for t, p in CEILING.items() if p == ceiling))
+                self.assertEqual(valid, list(TIERS) if ceiling == NONE else [t for t, p in CEILING.items() if p == ceiling])
 
     def test_the_mission_group_still_climbs(self):
         # most_profitable would pull every AI program down to Earth Orbit, which no ceiling gates.
@@ -650,7 +648,7 @@ class PassTest(unittest.TestCase):
     def test_technology_bounds_the_climb_not_the_ceiling(self):
         c = Country(income_for(0.001, self.units(6)), mission=1, techs={"space_exploration", "knowledge_economy"})
         self.script.month(c)
-        self.assertEqual((c.mission, c.ceiling), (3, 6))
+        self.assertEqual((c.mission, c.ceiling, c.vars["sr_ai_mission_ceiling"]), (3, 3, 6))
 
     def test_the_colonies_costs_are_billed_beside_every_mission(self):
         """The colonies' costs (sr_colony_cost_values.txt) are a flat Launch Capacity a
@@ -773,14 +771,15 @@ class PassTest(unittest.TestCase):
         self.assertEqual(self.script.switches, [("ceiling", NONE), ("mission", MISSION[3])])
         self.assertTrue(valid(c), "the engine would switch the program off a mission past its ceiling")
 
-    def test_an_ai_begin_decision_leaves_its_ceiling(self):
+    def test_an_ai_climbs_by_the_pass_and_not_by_a_begin_decision(self):
         c = Country(income_for(0.001, self.units(6)), mission=1, techs={"space_exploration"})
         self.script.month(c)
-        self.assertEqual((c.mission, c.ceiling), (2, 6))
+        self.assertEqual((c.mission, c.ceiling, c.vars["sr_ai_mission_ceiling"]), (2, 2, 6))
         c.techs.add("knowledge_economy")
+        self.assertFalse(self.script.holds("sr_ai_mission_ceiling_allows_mars", c), "its weight is 0")
         self.script.switches.clear()
-        self.script.take_decision(DECISION[3], c)
-        self.assertEqual(self.script.switches, [("mission", MISSION[3])])
+        self.script.month(c)
+        self.assertEqual(self.script.switches, [("ceiling", CEILING[3]), ("mission", MISSION[3])])
         self.assertTrue(valid(c))
 
     def test_a_climb_past_the_ceiling_is_stepped_back_at_the_next_review(self):
@@ -1075,16 +1074,16 @@ class PassTest(unittest.TestCase):
         self.assertTrue(self.script.log[0].startswith("TE_SELF_CHECK BROKEN sr_ai_mission_ceiling "))
 
     def test_a_climb_within_the_ceiling_after_a_new_technology_is_not_broken(self):
-        # Rich, with the technology to Mars: ceiling 6, mission 3. Cislunar Infrastructure arrives
-        # between reviews and the engine's AI (or Begin Solar Colonization) climbs within the ceiling.
+        # Rich, with the technology to Mars: budget ceiling 6, mission 3. Cislunar Infrastructure arrives
+        # between reviews and something climbs within the budget: the pass takes it over.
         c = Country(income_for(0.001, self.units(6)), mission=1, techs={"space_exploration", "knowledge_economy"})
         self.script.month(c)
-        self.assertEqual((c.mission, c.ceiling), (3, 6))
+        self.assertEqual((c.mission, c.ceiling), (3, 3))
         c.techs.add("cislunar_infrastructure")
         c.pms["mission"] = MISSION[4]
         self.script.month(c, 3)
         self.assertEqual(self.script.log, [])
-        self.assertEqual((c.mission, c.ceiling, c.vars["sr_ai_mission_target"]), (4, 6, 4))
+        self.assertEqual((c.mission, c.ceiling, c.vars["sr_ai_mission_target"]), (4, 4, 4))
 
     def test_the_self_check_reads_broken_when_the_mission_falls_below_the_pass(self):
         c = Country(income_for(0.06, self.units(3)), mission=1)   # Solar would be 12%
