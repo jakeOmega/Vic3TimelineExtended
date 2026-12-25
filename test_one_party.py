@@ -81,7 +81,8 @@ class TestSwitch(unittest.TestCase):
 class TestState(unittest.TestCase):
     def test_the_end_clears_what_was_set(self):
         cleared = "".join(EFFECTS[n] for n in ("te_ops_close", "te_ops_clear_rival", "te_ops_clear_leader_marks",
-                                               "te_ops_plot_ends")) + EVENTS["te_one_party.11"]
+                                               "te_ops_plot_ends", "te_ops_plot_done",
+                                               "te_ops_stop_rewards")) + EVENTS["te_one_party.11"]
         written = set(re.findall(r"set_variable = (?:\{ name = )?(te_ops_\w+)", ALL_SCRIPT))
         self.assertGreater(len(written), 10)
         for name in sorted(written):
@@ -91,7 +92,7 @@ class TestState(unittest.TestCase):
         for name, body in MODIFIERS.items():
             timed = re.search(rf"name = {name} (multiplier|months)", ALL_SCRIPT)
             if timed and re.search(r"country_(expenses|authority_cost)_add", body):
-                self.assertIn(f"MODIFIER = {name} ", EFFECTS["te_ops_close"], name)
+                self.assertIn(f"MODIFIER = {name} ", EFFECTS["te_ops_close"] + EFFECTS["te_ops_clear_rival"], name)
 
     def test_authority_is_taken_as_a_cost(self):
         for name, body in MODIFIERS.items():
@@ -112,6 +113,23 @@ class TestState(unittest.TestCase):
             self.assertNotRegex(EVENTS[f"te_one_party.{number}"], r"(?m)^\ttrigger = ")
 
 
+class TestVanillaCoup(unittest.TestCase):
+    """The army side runs through the base game's coup, never beside it."""
+
+    def test_nothing_starts_while_a_coup_is_open(self):
+        self.assertIn("te_ops_coup_on = yes", TRIGGERS["te_ops_busy"])
+        self.assertRegex(EFFECTS["te_ops_month_rival"], r"limit = \{ te_ops_busy = yes \}")
+        for button in ("te_ops_purge_button", "te_ops_give_office_button"):
+            self.assertIn("te_ops_busy = no", BUTTONS[button])
+
+    def test_an_army_rival_starts_vanillas_coup(self):
+        self.assertIn("create_coup_from_character", EFFECTS["te_ops_rival_strikes"])
+
+    def test_a_new_leader_only_loses_backing(self):
+        self.assertNotRegex(EFFECTS["te_ops_new_leader"], r"name = te_ops_(party|army|police) value")
+        self.assertIn("clamp_variable", EFFECTS["te_ops_cap"])
+
+
 class TestFigures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -127,14 +145,20 @@ class TestFigures(unittest.TestCase):
         for value, key in (("te_ops_plot_below", "concept_te_hold_on_power_desc"),
                            ("te_ops_congress_keeps", "concept_te_hold_on_power_desc"),
                            ("te_ops_plot_below", "concept_te_party_rival_desc"),
-                           ("te_ops_personal_needs", "te_ops_personal_needs_tt"),
-                           ("te_ops_purge_needs", "te_ops_purge_police_tt")):
+                           ("te_ops_personal_needs", "te_ops_personal_needs_tt")):
             self.assertRegex(self.loc[key], rf"\b{VALUES[value]}\b", key)
 
     def test_bars_start_where_the_targets_do(self):
-        for pillar in ("party", "army", "police"):
+        for pillar in ("party", "police"):
             base = re.search(r"value = (\d+)", VALUES[f"te_ops_{pillar}_target"]).group(1)
             self.assertIn(f"starts from {base} ", self.loc[f"te_ops_{pillar}_bar_desc"])
+        self.assertIn("value = te_ops_t_loyalty", VALUES["te_ops_army_target"])
+
+    def test_the_caps_are_the_ones_the_texts_give(self):
+        caps = set(re.findall(r"START = (\d+)", ALL_SCRIPT))
+        for cap in caps - {"35", "45"}:
+            self.assertIn(f"te_ops_start_{cap}_tt", self.loc)
+        self.assertIn("#v 35#!", self.loc["te_ops_takes_over_tt"])
 
     def test_every_tooltip_and_modifier_has_text(self):
         keys = set(re.findall(r"text = (te_ops_\w+)", ALL_SCRIPT)) | set(re.findall(r'(?:name|desc) = "(\w+)"', ALL_SCRIPT))
@@ -144,9 +168,9 @@ class TestFigures(unittest.TestCase):
 
     def test_a_quiet_leader_is_safe(self):
         """A new, ordinary leader with no rival should not sit under the plot line."""
-        bases = [int(re.search(r"value = (\d+)", VALUES[f"te_ops_{p}_target"]).group(1)) for p in ("party", "army", "police")]
-        home_affairs = 5
-        hold = 0.4 * (bases[0] + 10) + 0.3 * bases[1] + 0.3 * (bases[2] + 2 * home_affairs)
+        party, police = (int(re.search(r"value = (\d+)", VALUES[f"te_ops_{p}_target"]).group(1)) for p in ("party", "police"))
+        loyalty, home_affairs = 50, 5
+        hold = 0.4 * (party + 10) + 0.3 * loyalty + 0.3 * (police + 2 * home_affairs)
         self.assertGreater(hold, float(VALUES["te_ops_plot_below"]))
 
 

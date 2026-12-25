@@ -26,15 +26,60 @@ te_ops_personal_rule = {
 	interest_group_in_government_approval_add = -1
 }
 
-# £1 a week, times te_ops_generals_cost.
+# Declared by the entry from the army's backing: te_ops_army_guard_now / te_ops_army_risk_now.
+te_ops_army_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_coup_resistance_add = 1
+}
+
+te_ops_army_risk = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_coup_resistance_add = -1
+}
+
+# Declared while the generals are rewarded: £1 a week, times te_ops_rewards_now.
 te_ops_generals_paid = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
 }
 
+# On each commander meanwhile.
+te_ops_rewarded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	character_loyalty_add = 15
+}
+
+# Declared while the security service is strengthened.
 te_ops_security_built = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_authority_cost_add = 50
+}
+
+# The rival's high office: it halves what they take from the leader.
+te_ops_high_office = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 50
+}
+
+# What it costs to have called on the army against a plot.
+te_ops_army_called = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 75
+}
+
+te_ops_show_trial = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_in_government_approval_add = -2
+}
+
+te_ops_war_won = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_coup_resistance_add = 0.5
+}
+
+te_ops_war_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_coup_resistance_add = -0.5
 }
 
 te_ops_purged = {

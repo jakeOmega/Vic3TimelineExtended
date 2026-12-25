@@ -3220,7 +3220,7 @@
  je_te_one_party_rival_police:0 "\n\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v police#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|0]%#! a month."
  je_te_one_party_status:0 "The leader rules through the party, as its rules lay down."
  je_te_one_party_status_inactive:0 "We are a $law_single_party_state$. Soon our leader's standing in the party, the army and the police will be shown here."
- je_te_one_party_status_personal:0 "We are under #v Personal Rule#!. The leader's backing in the police is 10 higher. When the leader dies, the succession will be hard."
+ je_te_one_party_status_personal:0 "We are under #v Personal Rule#!. The leader's backing in the police is 10 higher. The leader's age costs twice as much backing, and the succession will be hard."
  je_te_one_party_status_shared:0 "We are under #v Shared Leadership#!. The leader's backing in the party is 10 higher and in the police 10 lower. Plots are half as likely."
  je_te_pa_pledge_1:0 "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  je_te_pa_pledge_1_firm:0 "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken."

@@ -5,9 +5,8 @@
 # ======================================================================
 
 te_ops_step_max = 2			# points a pillar moves in a month
-te_ops_congress_keeps = 40	# Hold on Power that keeps the office at a congress
+te_ops_congress_keeps = 40	# Hold on Power that keeps the office at a congress, before clout
 te_ops_personal_needs = 60	# Hold on Power that Personal Rule asks for
-te_ops_purge_needs = 40		# police backing that a purge asks for
 te_ops_plot_below = 45		# Hold on Power under which plots begin
 
 # ---- Hold on Power: party 40%, army 30%, police 30% ----
@@ -65,7 +64,7 @@ te_ops_t_tenure = {
 	max = 15
 }
 
-# A point and a half for each year past 70, up to 20.
+# A point and a half for each year past 70, up to 20. Twice that under Personal Rule, where nobody else can do the work.
 te_ops_t_age = {
 	value = 0
 	if = {
@@ -73,18 +72,55 @@ te_ops_t_age = {
 		add = ruler.age
 		subtract = 70
 		multiply = -1.5
+		if = {
+			limit = { var:te_ops_style ?= 2 }
+			multiply = 2
+		}
 	}
-	min = -20
+	min = -40
 }
 
-te_ops_t_army_approval = {
-	value = 0
+# The average loyalty of our commanders, the same figure the base game's coups
+# read (50 plus their group's approval and their view of our laws).
+te_ops_t_loyalty = {
+	value = 50
 	if = {
-		limit = { exists = ig:ig_armed_forces }
-		add = ig:ig_armed_forces.ig_approval
+		limit = {
+			any_scope_character = {
+				OR = {
+					has_role_of_type = general
+					has_role_of_type = admiral
+				}
+			}
+		}
+		value = 0
+		every_scope_character = {
+			limit = {
+				OR = {
+					has_role_of_type = general
+					has_role_of_type = admiral
+				}
+			}
+			add = this.loyalty
+		}
+		divide = te_ops_commanders
 	}
-	min = -15
-	max = 15
+	min = 0
+	max = 100
+}
+
+te_ops_commanders = {
+	value = 0
+	every_scope_character = {
+		limit = {
+			OR = {
+				has_role_of_type = general
+				has_role_of_type = admiral
+			}
+		}
+		add = 1
+	}
+	min = 1
 }
 
 te_ops_t_soldier = {
@@ -95,7 +131,6 @@ te_ops_t_soldier = {
 				OR = {
 					has_role_of_type = general
 					has_role_of_type = admiral
-					is_interest_group_type = ig_armed_forces
 				}
 			}
 		}
@@ -122,16 +157,26 @@ te_ops_t_secret_police = {
 	}
 }
 
-# What a rival takes from the pillar they stand on; 40% of it while they hold a high office.
+# What a rival takes from the pillar they stand on: 10 and half a point for each
+# 1% of clout their group has, up to 35. Half while they hold a high office.
 te_ops_rival_pull = {
 	value = 0
 	if = {
 		limit = { te_ops_rival_stands = yes }
-		subtract = 25
+		add = 10
 		if = {
-			limit = { has_variable = te_ops_placated }
-			multiply = 0.4
+			limit = { exists = var:te_ops_rival.interest_group }
+			add = {
+				value = var:te_ops_rival.interest_group.ig_clout
+				multiply = 50
+				max = 25
+			}
 		}
+		if = {
+			limit = { has_modifier = te_ops_high_office }
+			multiply = 0.5
+		}
+		multiply = -1
 	}
 }
 
@@ -178,17 +223,33 @@ te_ops_t_measures_party = {
 		limit = { has_modifier = te_ops_purged }
 		add = 15
 	}
+	if = {
+		limit = { has_modifier = te_ops_war_won }
+		add = 10
+	}
+	if = {
+		limit = { has_modifier = te_ops_war_lost }
+		subtract = 20
+	}
 }
 
 te_ops_t_measures_army = {
 	value = 0
 	if = {
-		limit = { has_modifier = te_ops_generals_paid }
-		add = 15
+		limit = { has_modifier = te_ops_show_trial }
+		add = 10
 	}
 	if = {
 		limit = { has_modifier = te_ops_purged }
 		add = 15
+	}
+	if = {
+		limit = { has_modifier = te_ops_war_won }
+		add = 10
+	}
+	if = {
+		limit = { has_modifier = te_ops_war_lost }
+		subtract = 20
 	}
 }
 
@@ -203,8 +264,12 @@ te_ops_t_measures_police = {
 		add = 10
 	}
 	if = {
-		limit = { has_modifier = te_ops_security_built }
+		limit = { has_variable = te_ops_policing }
 		add = 15
+	}
+	if = {
+		limit = { has_modifier = te_ops_show_trial }
+		add = 10
 	}
 	if = {
 		limit = { has_modifier = te_ops_purged }
@@ -226,8 +291,7 @@ te_ops_party_target = {
 }
 
 te_ops_army_target = {
-	value = 45
-	add = te_ops_t_army_approval
+	value = te_ops_t_loyalty
 	add = te_ops_t_soldier
 	add = te_ops_t_age
 	add = te_ops_t_rival_army
@@ -301,13 +365,61 @@ te_ops_personal_now = {
 	}
 }
 
+te_ops_policing_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_policing }
+		add = 1
+	}
+}
+
+# A week of the generals' rewards: 0.2% of GDP a year.
+te_ops_rewards_cost = {
+	value = gdp
+	multiply = 0.002
+	divide = 52
+}
+
+te_ops_rewards_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_rewarding }
+		add = te_ops_rewards_cost
+	}
+}
+
+# The army's part in the base game's coups: 1 resistance for every 20 points of
+# its backing from 50. A coup needs a commander of about 90% of our resistance,
+# which is 1, a tenth of our legitimacy and this.
+te_ops_army_guard_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_army }
+		add = var:te_ops_army
+		subtract = 50
+		divide = 20
+	}
+	min = 0
+}
+
+te_ops_army_risk_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_army }
+		add = 50
+		subtract = var:te_ops_army
+		divide = 20
+	}
+	min = 0
+}
+
 # ---- Rivals and plots ----
 # Percent a month that a rival appears while there is none.
 te_ops_rival_chance = {
-	value = 4
+	value = 3
 	if = {
 		limit = { te_ops_hold < 50 }
-		add = 4
+		add = 3
 	}
 }
 
@@ -321,6 +433,14 @@ te_ops_rival_weight = {
 		add = {
 			value = interest_group.ig_clout
 			multiply = 100
+		}
+	}
+	# An angry group puts someone forward, a contented one doesn't: 4 a point.
+	if = {
+		limit = { exists = interest_group }
+		subtract = {
+			value = interest_group.ig_approval
+			multiply = 4
 		}
 	}
 	if = {
@@ -338,19 +458,30 @@ te_ops_rival_weight = {
 	min = 1
 }
 
-# Percent a month that a plot comes: half a point for each point of Hold on Power below 45, up to 10.
+# Percent a month that a plot comes: half a point for each point of Hold on Power
+# below 45, up to 10. Half as likely from a contented group, twice from an angry one.
 te_ops_plot_chance = {
 	value = 0
 	if = {
 		limit = {
 			te_ops_rival_stands = yes
+			te_ops_busy = no
 			NOT = { has_variable = te_ops_quiet }
 		}
 		add = te_ops_plot_below
 		subtract = te_ops_hold
 		divide = 2
+		min = 0
 		if = {
-			limit = { has_variable = te_ops_placated }
+			limit = { var:te_ops_rival.interest_group ?= { ig_approval >= 5 } }
+			multiply = 0.5
+		}
+		else_if = {
+			limit = { var:te_ops_rival.interest_group ?= { ig_approval <= -5 } }
+			multiply = 2
+		}
+		if = {
+			limit = { has_modifier = te_ops_high_office }
 			multiply = 0.5
 		}
 		if = {
@@ -358,8 +489,30 @@ te_ops_plot_chance = {
 			multiply = 0.5
 		}
 	}
-	min = 0
 	max = 10
+}
+
+# The Hold on Power a leader needs at an election the game gave to someone else:
+# 40, and a point for each 1% of clout by which the winner's group is ahead of the
+# leader's, up to 75. ROOT's ruler is the winner; the leader still has the mark.
+te_ops_vote_needs = {
+	value = te_ops_congress_keeps
+	if = {
+		limit = { exists = ruler.interest_group }
+		add = {
+			value = ruler.interest_group.ig_clout
+			every_scope_character = {
+				limit = {
+					has_variable = te_ops_leads
+					exists = interest_group
+				}
+				subtract = interest_group.ig_clout
+			}
+			multiply = 100
+			min = 0
+			max = 35
+		}
+	}
 }
 
 # The odds of facing a plot down with a pillar: its backing, from 5 to 95.
@@ -397,11 +550,4 @@ te_ops_odds_hold = {
 	value = te_ops_hold
 	min = 5
 	max = 95
-}
-
-# A week of the generals' rewards: 0.2% of GDP a year.
-te_ops_generals_cost = {
-	value = gdp
-	multiply = 0.002
-	divide = 52
 }

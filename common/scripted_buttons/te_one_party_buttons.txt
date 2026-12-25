@@ -6,13 +6,14 @@ te_ops_reward_generals_button = {
 
 	visible = {
 		has_variable = te_ops_army
+		NOT = { has_variable = te_ops_rewarding }
 	}
 
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
-				te_ops_odds_army < 40
+				te_ops_odds_army < 38
 				in_default = no
 				gold_reserves > 0
 			}
@@ -21,18 +22,47 @@ te_ops_reward_generals_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ops_generals_lock_tt
-			NOT = { has_modifier = te_ops_generals_paid }
-		}
+		in_default = no
 	}
 
 	effect = {
-		add_modifier = { name = te_ops_generals_paid multiplier = te_ops_generals_cost months = 24 }
 		custom_tooltip = {
 			text = te_ops_reward_generals_tt
-			te_ops_shift = { PILLAR = army BY = 10 }
-			te_ops_show_bars = yes
+			set_variable = te_ops_rewarding
+			te_ops_reward_commanders = yes
+		}
+	}
+}
+
+te_ops_stop_rewards_button = {
+	name = "TE_OPS_STOP_REWARDS_BUTTON"
+	desc = "TE_OPS_STOP_REWARDS_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_rewarding
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					te_ops_odds_army > 70
+					in_default = yes
+				}
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_stop_rewards_tt
+			te_ops_stop_rewards = yes
 		}
 	}
 }
@@ -43,13 +73,14 @@ te_ops_build_security_button = {
 
 	visible = {
 		has_variable = te_ops_police
+		NOT = { has_variable = te_ops_policing }
 	}
 
 	ai_chance = {
 		value = 0
 		if = {
 			limit = {
-				te_ops_odds_police < 40
+				te_ops_odds_police < 38
 				authority > 75
 			}
 			add = 40
@@ -57,18 +88,41 @@ te_ops_build_security_button = {
 	}
 
 	possible = {
-		custom_tooltip = {
-			text = te_ops_security_lock_tt
-			NOT = { has_modifier = te_ops_security_built }
-		}
+		always = yes
 	}
 
 	effect = {
-		add_modifier = { name = te_ops_security_built months = 36 }
 		custom_tooltip = {
 			text = te_ops_build_security_tt
-			te_ops_shift = { PILLAR = police BY = 10 }
-			te_ops_show_bars = yes
+			set_variable = te_ops_policing
+		}
+	}
+}
+
+te_ops_stop_security_button = {
+	name = "TE_OPS_STOP_SECURITY_BUTTON"
+	desc = "TE_OPS_STOP_SECURITY_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_policing
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { authority < 0 }
+			add = 40
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_stop_security_tt
+			remove_variable = te_ops_policing
 		}
 	}
 }
@@ -85,8 +139,8 @@ te_ops_give_office_button = {
 		value = 0
 		if = {
 			limit = {
-				te_ops_hold < 50
-				te_ops_odds_party > 25
+				te_ops_hold < 38
+				authority > 75
 			}
 			add = 30
 		}
@@ -95,20 +149,17 @@ te_ops_give_office_button = {
 	possible = {
 		custom_tooltip = {
 			text = te_ops_office_lock_tt
-			NOT = { has_variable = te_ops_placated }
+			NOT = { has_modifier = te_ops_high_office }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
 		}
 	}
 
 	effect = {
-		custom_tooltip = {
-			text = te_ops_give_office_tt
-			te_ops_placate_rival = yes
-		}
-		var:te_ops_rival ?= {
-			interest_group ?= {
-				add_modifier = { name = te_ops_group_honored months = 60 }
-			}
-		}
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
 	}
 }
 
@@ -125,6 +176,7 @@ te_ops_purge_button = {
 		if = {
 			limit = {
 				te_ops_hold < 45
+				te_ops_odds_police > 45
 				is_at_war = no
 			}
 			add = 15
@@ -149,8 +201,8 @@ te_ops_purge_button = {
 
 	possible = {
 		custom_tooltip = {
-			text = te_ops_purge_police_tt
-			te_ops_odds_police >= te_ops_purge_needs
+			text = te_ops_busy_tt
+			te_ops_busy = no
 		}
 		custom_tooltip = {
 			text = te_ops_purge_lock_tt
@@ -159,6 +211,10 @@ te_ops_purge_button = {
 	}
 
 	effect = {
+		custom_tooltip = {
+			text = te_ops_purge_tt
+			set_variable = { name = te_ops_plot_open days = 100 }
+		}
 		trigger_event = { id = te_one_party.4 popup = yes }
 	}
 }
@@ -193,11 +249,11 @@ te_ops_shared_button = {
 	}
 
 	effect = {
+		te_ops_leave_personal_rule = yes
 		custom_tooltip = {
 			text = te_ops_shared_tt
 			set_variable = { name = te_ops_style value = 1 }
 			set_variable = { name = te_ops_style_lock days = 1825 }
-			te_ops_show_bars = yes
 		}
 		show_as_tooltip = {
 			add_modifier = { name = te_ops_shared_leadership }
@@ -248,8 +304,6 @@ te_ops_personal_button = {
 			text = te_ops_personal_tt
 			set_variable = { name = te_ops_style value = 2 }
 			set_variable = { name = te_ops_style_lock days = 1825 }
-			te_ops_shift = { PILLAR = party BY = -10 }
-			te_ops_show_bars = yes
 		}
 		show_as_tooltip = {
 			add_modifier = { name = te_ops_personal_rule }
@@ -285,11 +339,11 @@ te_ops_ordinary_button = {
 	}
 
 	effect = {
+		te_ops_leave_personal_rule = yes
 		custom_tooltip = {
 			text = te_ops_ordinary_tt
 			set_variable = { name = te_ops_style value = 0 }
 			set_variable = { name = te_ops_style_lock days = 1825 }
-			te_ops_show_bars = yes
 		}
 	}
 }

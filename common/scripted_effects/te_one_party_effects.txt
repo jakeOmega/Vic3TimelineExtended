@@ -7,7 +7,9 @@
 #    te_ops_months        months the leader has held the office
 #    te_ops_rival         the rival (a character)
 #    te_ops_rival_base    the pillar the rival stands on: 1 party, 2 army, 3 police
-#    te_ops_placated      the rival holds a high office (timed)
+#    te_ops_rewarding, te_ops_policing   the generals are rewarded, the security
+#                         service is strengthened: toggles, paid through the entry
+#    te_ops_plot_open     a plot or a purge is on the player's desk (timed)
 #    te_ops_quiet         no new rival and no plot (timed)
 #    te_ops_awaiting      a change of leader is being settled (timed)
 #    te_ops_style_lock, te_ops_purge_lock   button cooldowns (timed)
@@ -73,8 +75,13 @@ te_ops_close = {
 		limit = { has_variable = te_ops_purge_lock }
 		remove_variable = te_ops_purge_lock
 	}
-	remove_modifier_if_exists_effect = { MODIFIER = te_ops_generals_paid }
-	remove_modifier_if_exists_effect = { MODIFIER = te_ops_security_built }
+	te_ops_plot_done = yes
+	te_ops_stop_rewards = yes
+	if = {
+		limit = { has_variable = te_ops_policing }
+		remove_variable = te_ops_policing
+	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
 }
 
 te_ops_clear_leader_marks = {
@@ -93,10 +100,7 @@ te_ops_clear_rival = {
 		limit = { has_variable = te_ops_rival_base }
 		remove_variable = te_ops_rival_base
 	}
-	if = {
-		limit = { has_variable = te_ops_placated }
-		remove_variable = te_ops_placated
-	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_high_office }
 }
 
 # Country scope. The pulse.
@@ -117,19 +121,26 @@ te_ops_month = {
 		# Someone else rules, by a road that is not ours: a resignation, a coup, a revolution, another event.
 		else = {
 			ruler = { save_scope_as = te_ops_new }
-			te_ops_new_leader = { START = 50 }
+			te_ops_new_leader = { START = 45 }
 		}
+	}
+	if = {
+		limit = { has_variable = te_ops_rewarding }
+		te_ops_reward_commanders = yes
 	}
 	te_ops_show_bars = yes
 }
 
 te_ops_month_rival = {
 	if = {
+		# Nothing new while a plot, a coup or a change of leader is open.
+		limit = { te_ops_busy = yes }
+	}
+	else_if = {
 		limit = { te_ops_rival_stands = yes }
 		random = {
 			chance = te_ops_plot_chance
-			set_variable = { name = te_ops_quiet days = 730 }
-			trigger_event = { id = te_one_party.1 popup = yes }
+			te_ops_rival_strikes = yes
 		}
 	}
 	else = {
@@ -141,6 +152,60 @@ te_ops_month_rival = {
 				te_ops_pick_rival = yes
 			}
 		}
+	}
+}
+
+# Country scope. The rival moves. A commander with the troops for it starts the
+# base game's coup, which its own entry then plays out. Anyone else plots.
+te_ops_rival_strikes = {
+	set_variable = { name = te_ops_quiet days = 730 }
+	if = {
+		limit = {
+			var:te_ops_rival_base ?= 2
+			var:te_ops_rival ?= { te_ops_may_coup = yes }
+		}
+		create_coup_from_character = { CHARACTER = var:te_ops_rival }
+		# 4 is "personal ambitions", for the entry's text; 0 is its "something is broken".
+		if = {
+			limit = { var:coup_reason_var ?= 0 }
+			set_variable = { name = coup_reason_var value = 4 }
+		}
+	}
+	else = {
+		set_variable = { name = te_ops_plot_open days = 100 }
+		trigger_event = { id = te_one_party.1 popup = yes }
+	}
+}
+
+te_ops_plot_done = {
+	if = {
+		limit = { has_variable = te_ops_plot_open }
+		remove_variable = te_ops_plot_open
+	}
+}
+
+# Country scope. Every commander gets the modifier once; new ones the next month.
+te_ops_reward_commanders = {
+	every_scope_character = {
+		limit = {
+			OR = {
+				has_role_of_type = general
+				has_role_of_type = admiral
+			}
+			NOT = { has_modifier = te_ops_rewarded }
+		}
+		add_modifier = { name = te_ops_rewarded }
+	}
+}
+
+te_ops_stop_rewards = {
+	if = {
+		limit = { has_variable = te_ops_rewarding }
+		remove_variable = te_ops_rewarding
+	}
+	every_scope_character = {
+		limit = { has_modifier = te_ops_rewarded }
+		remove_modifier = te_ops_rewarded
 	}
 }
 
@@ -162,7 +227,6 @@ te_ops_pick_rival = {
 					OR = {
 						has_role_of_type = general
 						has_role_of_type = admiral
-						is_interest_group_type = ig_armed_forces
 					}
 				}
 			}
@@ -211,14 +275,21 @@ te_ops_show_bars = {
 	}
 }
 
-# Country scope, the new leader in scope:te_ops_new. Personal Rule ends with the person.
+# Country scope. No higher than $CAP$.
+te_ops_cap = {
+	clamp_variable = { name = te_ops_$PILLAR$ min = 0 max = $CAP$ }
+}
+
+# Country scope, the new leader in scope:te_ops_new. They take over what backing
+# the last one had, $START$ at most in each pillar, so losing the office never
+# leaves the country with a stronger leader. Personal Rule ends with the person.
 te_ops_new_leader = {
 	te_ops_clear_leader_marks = yes
 	scope:te_ops_new = { set_variable = te_ops_leads }
 	set_variable = { name = te_ops_months value = 0 }
-	set_variable = { name = te_ops_party value = $START$ }
-	set_variable = { name = te_ops_army value = $START$ }
-	set_variable = { name = te_ops_police value = $START$ }
+	te_ops_cap = { PILLAR = party CAP = $START$ }
+	te_ops_cap = { PILLAR = army CAP = $START$ }
+	te_ops_cap = { PILLAR = police CAP = $START$ }
 	if = {
 		limit = { var:te_ops_style ?= 2 }
 		set_variable = { name = te_ops_style value = 0 }
@@ -268,7 +339,21 @@ te_ops_rival_takes_over = {
 	set_variable = { name = hide_ruler_change_notification days = 3 }
 	set_variable = { name = keep_current_ruler_var days = 7 }
 	scope:te_ops_new = { set_character_as_ruler = yes }
-	te_ops_new_leader = { START = 45 }
+	# Their own following comes with them.
+	if = {
+		limit = { var:te_ops_rival_base ?= 1 }
+		te_ops_new_leader = { START = 35 }
+		te_ops_shift = { PILLAR = party BY = 20 }
+	}
+	else_if = {
+		limit = { var:te_ops_rival_base ?= 2 }
+		te_ops_new_leader = { START = 35 }
+		te_ops_shift = { PILLAR = army BY = 20 }
+	}
+	else = {
+		te_ops_new_leader = { START = 35 }
+		te_ops_shift = { PILLAR = police BY = 20 }
+	}
 	set_variable = { name = te_ops_quiet days = 730 }
 	te_ops_look_later = { WHAT = 2 }
 }
@@ -281,6 +366,20 @@ te_ops_keep_leader = {
 	if = {
 		limit = { has_variable = te_ops_awaiting }
 		remove_variable = te_ops_awaiting
+	}
+}
+
+# Country scope. The party kept its leader. The delegates only have something to
+# settle when there is a rival or the leader is not secure.
+te_ops_call_congress = {
+	if = {
+		limit = {
+			OR = {
+				te_ops_rival_stands = yes
+				te_ops_hold < 55
+			}
+		}
+		trigger_event = { id = te_one_party.5 days = 5 }
 	}
 }
 
@@ -309,7 +408,16 @@ te_ops_plot_ends = {
 # Country scope. The rival's group remembers what was done.
 te_ops_punish_group = {
 	scope:te_ops_rival_now.interest_group ?= {
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
 		add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+	}
+}
+
+# Country scope. Out of Personal Rule by choice: the committees have to learn to decide again.
+te_ops_leave_personal_rule = {
+	if = {
+		limit = { var:te_ops_style ?= 2 }
+		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
 	}
 }
 
@@ -317,12 +425,16 @@ te_ops_punish_group = {
 te_ops_rival_removed = {
 	te_ops_clear_rival = yes
 	set_variable = { name = te_ops_quiet days = 730 }
-	te_ops_show_bars = yes
 }
 
 # Country scope. The rival gets a high office for five years.
 te_ops_placate_rival = {
-	set_variable = { name = te_ops_placated days = 1825 }
-	te_ops_shift = { PILLAR = party BY = -5 }
-	te_ops_show_bars = yes
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_high_office }
+	add_modifier = { name = te_ops_high_office months = 60 }
+	var:te_ops_rival ?= {
+		interest_group ?= {
+			remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_honored }
+			add_modifier = { name = te_ops_group_honored months = 60 }
+		}
+	}
 }

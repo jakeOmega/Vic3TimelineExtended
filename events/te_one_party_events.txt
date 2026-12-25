@@ -27,12 +27,18 @@ te_one_party.1 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_stands = yes
+		te_ops_rival_here = yes
 		exists = ruler
 	}
 
+	cancellation_trigger = {
+		OR = {
+			te_ops_rival_here = no
+			te_ops_coup_on = yes
+		}
+	}
+
 	immediate = {
-		ruler = { save_scope_as = te_ops_fallen }
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 	}
 
@@ -63,6 +69,7 @@ te_one_party.1 = {
 			}
 			te_ops_plot_ends = yes
 		}
+		add_modifier = { name = te_ops_army_called months = 24 }
 		ai_chance = {
 			base = 0
 			modifier = { add = te_ops_odds_army }
@@ -79,26 +86,10 @@ te_one_party.1 = {
 			}
 			te_ops_plot_ends = yes
 		}
+		add_radicals = { value = 0.02 }
 		ai_chance = {
 			base = 0
 			modifier = { add = te_ops_odds_police }
-		}
-	}
-
-	option = { # Step down
-		name = te_one_party.1.e
-		custom_tooltip = {
-			text = te_ops_takes_over_tt
-			te_ops_rival_takes_over = yes
-		}
-		scope:te_ops_fallen ?= { retire_character = yes }
-		add_modifier = { name = te_ops_interregnum multiplier = 5 months = 24 is_decaying = yes }
-		ai_chance = {
-			base = 0
-			modifier = {
-				trigger = { ruler ?= { age > 75 } }
-				add = 10
-			}
 		}
 	}
 }
@@ -118,7 +109,9 @@ te_one_party.2 = {
 
 	duration = 3
 
-	trigger = { te_ops_rival_stands = yes }
+	trigger = { te_ops_rival_here = yes }
+
+	cancellation_trigger = { te_ops_rival_here = no }
 
 	immediate = {
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
@@ -131,7 +124,6 @@ te_one_party.2 = {
 		scope:te_ops_rival_now = { exile_character_with_martyrdom = yes }
 		custom_tooltip = {
 			text = te_ops_exile_rival_tt
-			te_ops_shift = { PILLAR = party BY = 10 }
 			te_ops_rival_removed = yes
 		}
 		ai_chance = { base = 4 }
@@ -142,11 +134,10 @@ te_one_party.2 = {
 		trigger = { te_ops_may_execute = yes }
 		te_ops_punish_group = yes
 		add_radicals = { value = 0.02 }
+		add_modifier = { name = te_ops_show_trial months = 36 }
 		scope:te_ops_rival_now = { kill_character = yes } # REVIEWED 2026-12-25: this event's immediate saves the rival, and its trigger tests that they live
 		custom_tooltip = {
-			text = te_ops_execute_rival_tt
-			te_ops_shift = { PILLAR = army BY = 10 }
-			te_ops_shift = { PILLAR = police BY = 10 }
+			text = te_ops_exile_rival_tt
 			te_ops_rival_removed = yes
 		}
 		ai_chance = {
@@ -168,11 +159,13 @@ te_one_party.2 = {
 
 	option = { # Forgive
 		name = te_one_party.2.c
-		custom_tooltip = {
-			text = te_ops_forgive_rival_tt
-			te_ops_placate_rival = yes
-		}
+		te_ops_placate_rival = yes
+		custom_tooltip = te_ops_forgive_rival_tt
 		ai_chance = { base = 2 }
+	}
+
+	after = {
+		te_ops_plot_done = yes
 	}
 }
 
@@ -192,9 +185,11 @@ te_one_party.3 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_stands = yes
+		te_ops_rival_here = yes
 		exists = ruler
 	}
+
+	cancellation_trigger = { te_ops_rival_here = no }
 
 	immediate = {
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
@@ -209,7 +204,7 @@ te_one_party.3 = {
 			te_ops_rival_takes_over = yes
 		}
 		scope:te_ops_fallen ?= { retire_character = yes }
-		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
 		ai_chance = { base = 3 }
 	}
 
@@ -219,33 +214,19 @@ te_one_party.3 = {
 			text = te_ops_takes_over_tt
 			te_ops_rival_takes_over = yes
 		}
-		scope:te_ops_fallen ?= { exile_character_with_martyrdom = yes }
-		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
-		custom_tooltip = {
-			text = te_ops_new_police_tt
-			te_ops_shift = { PILLAR = police BY = 10 }
-			te_ops_show_bars = yes
+		scope:te_ops_fallen ?= {
+			interest_group ?= {
+				remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
+				add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+			}
+			exile_character_with_martyrdom = yes
 		}
+		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
 		ai_chance = { base = 2 }
 	}
 
-	option = { # Dead: only where the laws allow it
-		name = te_one_party.3.c
-		trigger = { te_ops_may_execute = yes }
-		custom_tooltip = {
-			text = te_ops_takes_over_tt
-			te_ops_rival_takes_over = yes
-		}
-		scope:te_ops_fallen ?= { kill_character = yes } # REVIEWED 2026-12-25: this event's immediate saves the leader, and ?= skips one who is gone
-		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
-		add_radicals = { value = 0.02 }
-		custom_tooltip = {
-			text = te_ops_new_army_police_tt
-			te_ops_shift = { PILLAR = army BY = 10 }
-			te_ops_shift = { PILLAR = police BY = 10 }
-			te_ops_show_bars = yes
-		}
-		ai_chance = { base = 1 }
+	after = {
+		te_ops_plot_done = yes
 	}
 }
 
@@ -268,8 +249,15 @@ te_one_party.4 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_stands = yes
+		te_ops_rival_here = yes
 		exists = ruler
+	}
+
+	cancellation_trigger = {
+		OR = {
+			te_ops_rival_here = no
+			te_ops_coup_on = yes
+		}
 	}
 
 	immediate = {
@@ -279,18 +267,34 @@ te_one_party.4 = {
 	option = { # The rival alone
 		name = te_one_party.4.a
 		default_option = yes
-		te_ops_punish_group = yes
-		scope:te_ops_rival_now = { exile_character_with_martyrdom = yes }
+		te_ops_plot_done = yes
 		custom_tooltip = {
 			text = te_ops_purge_one_tt
 			set_variable = { name = te_ops_purge_lock days = 1825 }
-			te_ops_rival_removed = yes
+			random = {
+				chance = te_ops_odds_police
+				set_variable = te_ops_won
+			}
+			if = {
+				limit = { has_variable = te_ops_won }
+				remove_variable = te_ops_won
+				te_ops_punish_group = yes
+				scope:te_ops_rival_now = { exile_character_with_martyrdom = yes }
+				te_ops_rival_removed = yes
+			}
+			else = {
+				te_ops_rival_strikes = yes
+			}
 		}
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 0
+			modifier = { add = te_ops_odds_police }
+		}
 	}
 
 	option = { # The whole apparatus
 		name = te_one_party.4.b
+		te_ops_plot_done = yes
 		te_ops_punish_group = yes
 		scope:te_ops_rival_now = {
 			if = {
@@ -306,22 +310,20 @@ te_one_party.4 = {
 		custom_tooltip = {
 			text = te_ops_purge_all_tt
 			set_variable = { name = te_ops_purge_lock days = 1825 }
-			te_ops_shift = { PILLAR = party BY = 15 }
-			te_ops_shift = { PILLAR = army BY = 15 }
-			te_ops_shift = { PILLAR = police BY = 15 }
 			te_ops_rival_removed = yes
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 			modifier = {
 				trigger = { ruler ?= { has_trait = cruel } }
-				add = 4
+				add = 60
 			}
 		}
 	}
 
 	option = { # Not now
 		name = te_one_party.4.c # REVIEWED 2026-12-25 (no_effect_option): calling the purge off is the choice; the button stays
+		te_ops_plot_done = yes
 		ai_chance = { base = 0 }
 	}
 }
@@ -356,11 +358,7 @@ te_one_party.5 = {
 	option = { # Packed
 		name = te_one_party.5.a
 		add_modifier = { name = te_ops_packed_congress months = 48 }
-		custom_tooltip = {
-			text = te_ops_packed_tt
-			te_ops_shift = { PILLAR = party BY = 5 }
-			te_ops_show_bars = yes
-		}
+		custom_tooltip = te_ops_packed_tt
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -374,12 +372,10 @@ te_one_party.5 = {
 		name = te_one_party.5.b
 		trigger = {
 			te_ops_rival_stands = yes
-			NOT = { has_variable = te_ops_placated }
+			NOT = { has_modifier = te_ops_high_office }
 		}
-		custom_tooltip = {
-			text = te_ops_give_office_tt
-			te_ops_placate_rival = yes
-		}
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
 		ai_chance = { base = 2 }
 	}
 
@@ -387,11 +383,7 @@ te_one_party.5 = {
 		name = te_one_party.5.c
 		default_option = yes
 		add_modifier = { name = te_ops_open_congress months = 48 }
-		custom_tooltip = {
-			text = te_ops_open_tt
-			te_ops_shift = { PILLAR = party BY = -5 }
-			te_ops_show_bars = yes
-		}
+		custom_tooltip = te_ops_open_tt
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -426,6 +418,10 @@ te_one_party.6 = {
 		any_scope_character = { has_variable = te_ops_leads }
 	}
 
+	cancellation_trigger = {
+		NOT = { any_scope_character = { has_variable = te_ops_leads } }
+	}
+
 	immediate = {
 		ruler = { save_scope_as = te_ops_new }
 		random_scope_character = {
@@ -438,10 +434,11 @@ te_one_party.6 = {
 		name = te_one_party.6.a
 		default_option = yes
 		custom_tooltip = {
-			text = te_ops_start_50_tt
-			te_ops_new_leader = { START = 50 }
+			text = te_ops_start_40_tt
+			te_ops_new_leader = { START = 40 }
 			te_ops_show_bars = yes
 		}
+		add_modifier = { name = te_ops_interregnum multiplier = 7 months = 24 is_decaying = yes }
 		ai_chance = { base = 60 }
 	}
 
@@ -460,7 +457,7 @@ te_one_party.6 = {
 				te_ops_keep_leader = yes
 			}
 			else = {
-				te_ops_new_leader = { START = 45 }
+				te_ops_new_leader = { START = 35 }
 				scope:te_ops_old = { exile_character_with_martyrdom = yes }
 			}
 			te_ops_show_bars = yes
@@ -564,7 +561,7 @@ te_one_party.8 = {
 			if = {
 				limit = { ruler = { has_variable = te_ops_leads } }
 				remove_variable = te_ops_awaiting
-				trigger_event = { id = te_one_party.5 days = 5 }
+				te_ops_call_congress = yes
 			}
 			else_if = {
 				limit = {
@@ -576,14 +573,14 @@ te_one_party.8 = {
 					}
 				}
 				if = {
-					limit = { te_ops_hold >= te_ops_congress_keeps }
+					limit = { te_ops_hold >= te_ops_vote_needs }
 					random_scope_character = {
 						limit = { has_variable = te_ops_leads }
 						save_scope_as = te_ops_old
 					}
 					te_ops_keep_leader = yes
 					te_ops_look_later = { WHAT = 1 }
-					trigger_event = { id = te_one_party.5 days = 5 }
+					te_ops_call_congress = yes
 				}
 				else = {
 					trigger_event = { id = te_one_party.6 popup = yes }
@@ -634,6 +631,8 @@ te_one_party.10 = {
 		exists = ruler
 	}
 
+	cancellation_trigger = { te_ops_rival_here = no }
+
 	immediate = {
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
 	}
@@ -649,21 +648,8 @@ te_one_party.10 = {
 
 	option = { # A high office
 		name = te_one_party.10.b
-		custom_tooltip = {
-			text = te_ops_give_office_tt
-			te_ops_placate_rival = yes
-		}
-		ai_chance = { base = 1 }
-	}
-
-	option = { # A file
-		name = te_one_party.10.c
-		custom_tooltip = {
-			text = te_ops_file_tt
-			te_ops_shift = { PILLAR = police BY = 10 }
-			te_ops_shift = { PILLAR = party BY = -10 }
-			te_ops_show_bars = yes
-		}
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
 		ai_chance = { base = 1 }
 	}
 }

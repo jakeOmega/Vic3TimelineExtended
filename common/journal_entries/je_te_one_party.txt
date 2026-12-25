@@ -28,7 +28,9 @@ je_te_one_party = {
 	scripted_progress_bar = te_ops_police_bar
 
 	scripted_button = te_ops_reward_generals_button
+	scripted_button = te_ops_stop_rewards_button
 	scripted_button = te_ops_build_security_button
+	scripted_button = te_ops_stop_security_button
 	scripted_button = te_ops_give_office_button
 	scripted_button = te_ops_purge_button
 	scripted_button = te_ops_shared_button
@@ -50,6 +52,22 @@ je_te_one_party = {
 	scaling_modifiers_while_active = {
 		modifier = te_ops_personal_rule
 		value = { value = te_ops_personal_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_army_guard
+		value = { value = te_ops_army_guard_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_army_risk
+		value = { value = te_ops_army_risk_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_generals_paid
+		value = { value = te_ops_rewards_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_security_built
+		value = { value = te_ops_policing_now }
 	}
 
 	immediate = {

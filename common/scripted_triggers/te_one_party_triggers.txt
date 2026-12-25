@@ -51,10 +51,70 @@ te_ops_rival_stands = {
 	}
 }
 
+# Scope: country. The rival is alive and here, in favor or not: what an open event needs.
+te_ops_rival_here = {
+	has_variable = te_ops_rival
+	save_temporary_scope_as = te_ops_here
+	var:te_ops_rival ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		is_ruler_of_own_country = no
+		owner ?= scope:te_ops_here
+	}
+}
+
 # Scope: country. The laws let the state execute its own.
 te_ops_may_execute = {
 	OR = {
 		has_law_or_variant = law_type:law_secret_police
 		has_law_or_variant = law_type:law_outlawed_dissent
+	}
+}
+
+# Scope: country. Elections pick its ruler. The fascist and theocratic
+# party-states are dictatorships, whose rulers stay for life.
+te_ops_votes = {
+	OR = {
+		government_transfer_of_power = presidential_elective
+		government_transfer_of_power = parliamentary_elective
+	}
+}
+
+# Scope: country. The base game's coup is running or being announced. It has its
+# own fight and its own way of dealing with the plotter, so ours keeps out.
+te_ops_coup_on = {
+	OR = {
+		has_journal_entry = je_ip4_coup
+		has_variable = coup_event_active
+	}
+}
+
+# Scope: country. Something about the leadership is being settled.
+te_ops_busy = {
+	OR = {
+		te_ops_coup_on = yes
+		has_variable = te_ops_awaiting
+		has_variable = te_ops_plot_open
+	}
+}
+
+# Scope: character. A commander who could start the base game's coup: the same
+# strength ip4_coup.1 asks for, and no great loyalty.
+te_ops_may_coup = {
+	OR = {
+		has_role_of_type = general
+		has_role_of_type = admiral
+	}
+	is_busy = no
+	loyalty < define:NCharacters|LOYALTY_NEUTRAL_THRESHOLD
+	commander_coup_strength >= {
+		value = owner.country_coup_resistance
+		multiply = 0.9
+	}
+	owner = {
+		te_ops_coup_on = no
+		NOT = { has_variable = coup_cooldown_var }
+		NOT = { has_variable = coup_immunity }
 	}
 }

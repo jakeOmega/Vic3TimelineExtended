@@ -3,22 +3,24 @@
 #  The monthly work is je_te_one_party's own pulse.
 # ======================================================================
 
-# ROOT = the country. Under a presidential transfer of power, which every uncrowned
-# Single-Party State has, the engine then seats the leader of the interest group
-# with the most clout (transfer_of_power_presidential_elective_desc). The
-# congress decides two days later whether that stands.
+# ROOT = the country. Where elections pick the ruler (te_ops_votes), the engine then
+# seats the leader of the interest group with the most clout
+# (transfer_of_power_presidential_elective_desc). Two days later
+# te_one_party.8 asks whether the party lets that stand. A dictatorship's
+# campaign changes nothing at the top.
 on_election_campaign_end = {
 	on_actions = { te_ops_election_on_action }
 }
 
 te_ops_election_on_action = {
-	trigger = { te_ops_runs = yes }
+	trigger = {
+		te_ops_runs = yes
+		te_ops_votes = yes
+		te_ops_coup_on = no
+	}
 	effect = {
-		set_variable = { name = te_ops_awaiting days = 30 }
-		if = {
-			limit = { te_ops_hold >= te_ops_congress_keeps }
-			set_variable = { name = hide_ruler_change_notification days = 3 }
-		}
+		set_variable = { name = te_ops_awaiting days = 100 }
+		set_variable = { name = hide_ruler_change_notification days = 3 }
 		trigger_event = { id = te_one_party.8 days = 2 }
 	}
 }
@@ -36,7 +38,7 @@ te_ops_death_on_action = {
 	}
 	effect = {
 		owner = {
-			set_variable = { name = te_ops_awaiting days = 30 }
+			set_variable = { name = te_ops_awaiting days = 100 }
 			trigger_event = { id = te_one_party.9 days = 3 }
 		}
 	}
@@ -50,8 +52,8 @@ on_won_war = {
 te_ops_won_war_on_action = {
 	trigger = { te_ops_runs = yes }
 	effect = {
-		te_ops_shift = { PILLAR = party BY = 5 }
-		te_ops_shift = { PILLAR = army BY = 10 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
+		add_modifier = { name = te_ops_war_won months = 36 }
 	}
 }
 
@@ -62,7 +64,7 @@ on_lost_war = {
 te_ops_lost_war_on_action = {
 	trigger = { te_ops_runs = yes }
 	effect = {
-		te_ops_shift = { PILLAR = party BY = -10 }
-		te_ops_shift = { PILLAR = army BY = -15 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
+		add_modifier = { name = te_ops_war_lost months = 36 }
 	}
 }
