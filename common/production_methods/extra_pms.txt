@@ -26034,7 +26034,7 @@ pm_consciousness_network_social_control = {
 
 # Communion mode: a state's faith joins the minds instead of its police or its public.
 pm_consciousness_network_communion = {
-	texture = "gfx/interface/icons/production_method_icons/pm_consciousness_network_open.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_consciousness_network_communion.dds"
 
 	unlocking_laws = {
 		law_state_religion
