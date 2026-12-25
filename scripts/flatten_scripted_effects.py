@@ -12,7 +12,8 @@ What is flattened: an effect whose name appears exactly once in the mod's script
 call (`name = yes`, or `name = { K = v ... }` with only plain `K = v` pairs that pass every `$PARAM$` the body uses).
 What is kept: a name vanilla also defines, one a name built from a parameter could spell (`te_x_$KEY$ = yes`), one
 passed by name as a value, a recursive one, one whose body has `[[PARAM]` blocks or any `$` that is not a plain
-`$PARAM$` or `$PARAM|default$`, and the names in `KEEP` (the QA harness and the console call them by name).
+`$PARAM$` or `$PARAM|default$`, one that a companion mod's script (`companions/*/`) names or could build, since it
+loads beside the deployed copy, and the names in `KEEP` (the QA harness, the console and the companions use them by name).
 
 Line numbers are kept: the body goes on the line of the call, comments dropped and whitespace folded, followed by as
 many blank lines as the call spanned, and a definition is replaced by as many blank lines as it had. So a line the
@@ -44,8 +45,11 @@ SCRIPT_DIRS = ("common", "events")
 EFFECTS_DIR = Path("common") / "scripted_effects"
 OUT_DIR = REPO_ROOT / "build" / "flat"
 
-# Names a session outside the mod's own script calls: the QA harness's setups and the console. Kept as effects.
-KEEP: frozenset[str] = frozenset()
+# Names used from outside the mod's own script, kept as effects: the QA harness's setups, the console and the companion
+# mods. A companion in this checkout is read as well (`companion_uses`), but its players' main mod is built from `main`,
+# which may not hold the companion yet, so what it uses stands here too: the first is called by
+# companions/late_start_1946, the second by companions/modern_start_2026.
+KEEP: frozenset[str] = frozenset({"te_demog_rf_move", "sr_restore_milestone_rewards"})
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
 _PARAM = re.compile(r"\$([A-Za-z0-9_]+)(?:\|([^$]*))?\$")
@@ -54,6 +58,9 @@ _TOP = re.compile(r"^[A-Za-z_][A-Za-z0-9_.:]*\s*=\s*\{", re.M)
 _OPENS = re.compile(r"\s*=\s*\{")
 _CALLED = re.compile(r"\s*=\s*(yes\b|\{)")
 _BUILT = re.compile(r"([A-Za-z0-9_]*\$[A-Za-z0-9_|]+\$[A-Za-z0-9_$|]*)\s*=\s*(?:yes\b|\{)")
+
+
+COMPANION = "a companion mod uses it"
 
 
 class Skip(Exception):
@@ -150,6 +157,17 @@ class Flattener:
         self.gui_words: set[str] = set()
         for path in (root / "gui").rglob("*.gui"):
             self.gui_words.update(_IDENT.findall(mask(path.read_text(encoding="utf-8-sig", errors="replace"))))
+        # The companion mods' script, read and never rewritten: it calls the main mod's effects by name in the game.
+        self.companion_script = [mask(path.read_text(encoding="utf-8-sig", errors="replace"))
+                                 for path in sorted((root / "companions").glob("*/*/**/*"))
+                                 if path.suffix in (".txt", ".gui")
+                                 and path.relative_to(root).parts[2] in (*SCRIPT_DIRS, "gui")]
+        self.companion_words = {word for text in self.companion_script for word in _IDENT.findall(text)}
+        self.companion_built = self.built_patterns(self.companion_script)
+
+    def companion_uses(self, name: str) -> bool:
+        """Whether a companion mod names the effect, to call or to redefine it, or could build its name."""
+        return name in self.companion_words or any(rx.match(name) for rx in self.companion_built)
 
     def masked(self, rel: str) -> str:
         if rel not in self.masks:
@@ -189,10 +207,10 @@ class Flattener:
                     depth += 1
         return defs
 
-    def built_patterns(self) -> list[re.Pattern]:
+    def built_patterns(self, texts) -> list[re.Pattern]:
         out, seen = [], set()
-        for rel in self.files:
-            for m in _BUILT.finditer(self.masked(rel)):
+        for text in texts:
+            for m in _BUILT.finditer(text):
                 token = m.group(1)
                 if token in seen or not re.sub(r"\$[A-Za-z0-9_|]+\$", "", token).strip("_"):
                     continue
@@ -204,7 +222,7 @@ class Flattener:
     def run(self, max_calls: int = 1) -> tuple[list[str], dict[str, str]]:
         defs = self.definitions()
         vanilla = vanilla_effect_names()
-        built = self.built_patterns()
+        built = self.built_patterns(map(self.masked, self.files))
         # name -> files whose text holds the word; kept current as bodies move.
         where: dict[str, set[str]] = {}
         counts: dict[str, int] = {}
@@ -304,6 +322,8 @@ class Flattener:
         indent_start = ctext.rfind("\n", 0, at) + 1
         indent = re.match(r"[ \t]*", ctext[indent_start:at]).group(0)
         text, fits = rendered(_PARAM.sub(sub, without_comments(body)), indent, name)
+        if self.companion_uses(name):   # after every other refusal: with this reason, it would otherwise have gone
+            raise Skip(COMPANION)
         # Drop the definition, keeping its lines, then put the body where the call stood: an effect block is a list
         # of statements, so this is what the engine's own expansion runs. Last position first, so the other holds.
         cut_def = (dstart, dclose + 1, "\n" * dtext.count("\n", dstart, dclose + 1))

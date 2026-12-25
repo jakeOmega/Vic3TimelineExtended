@@ -3058,6 +3058,7 @@ society_technology_events_on_action = {
 			# === SECOND WAVE FEMINISM ===
 			5 = {
 				trigger = {
+					te_society_changes_are_news = yes
 					has_technology_researched = second_wave_feminism
 					OR = {
 						has_law = law_type:law_women_own_property
@@ -3069,6 +3070,7 @@ society_technology_events_on_action = {
 			}
 			5 = {
 				trigger = {
+					te_society_changes_are_news = yes
 					has_technology_researched = second_wave_feminism
 					OR = {
 						has_law = law_type:law_women_in_the_workplace
@@ -3080,17 +3082,26 @@ society_technology_events_on_action = {
 
 			# === CONTRACEPTIVE PILLS ===
 			5 = {
-				trigger = { has_technology_researched = contraceptive_pill }
+				trigger = {
+					te_society_changes_are_news = yes
+					has_technology_researched = contraceptive_pill
+				}
 				trigger_event = { id = society_technology_events.3 }
 			}
 
 			# === SEXUAL REVOLUTION ===
 			5 = {
-				trigger = { has_technology_researched = sexual_revolution }
+				trigger = {
+					te_society_changes_are_news = yes
+					has_technology_researched = sexual_revolution
+				}
 				trigger_event = { id = society_technology_events.4 }
 			}
 			5 = {
-				trigger = { has_technology_researched = sexual_revolution }
+				trigger = {
+					te_society_changes_are_news = yes
+					has_technology_researched = sexual_revolution
+				}
 				trigger_event = { id = society_technology_events.5 }
 			}
 
@@ -3133,6 +3144,7 @@ society_technology_events_on_action = {
 			# === GLOBALIZATION ===
 			5 = {
 				trigger = {
+					te_society_changes_are_news = yes
 					has_technology_researched = globalization
 					country_rank >= rank_value:major_power
 				}
@@ -3140,6 +3152,7 @@ society_technology_events_on_action = {
 			}
 			5 = {
 				trigger = {
+					te_society_changes_are_news = yes
 					has_technology_researched = globalization
 					country_rank >= rank_value:major_power
 				}
