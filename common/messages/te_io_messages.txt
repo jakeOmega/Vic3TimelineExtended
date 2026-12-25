@@ -1,0 +1,51 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: feed messages
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# Each reads the player's te_io_ev_* (te_io_ev_set).
+
+# Another country has founded one we were not asked to join.
+te_io_msg_founded = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# One of ours has settled a motion.
+te_io_msg_carried = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+te_io_msg_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# We were attacked, and one of ours has asked its members to stand with us.
+te_io_msg_called = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# One of ours is down to a single member.
+te_io_msg_ended = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# We went to war with a fellow member.
+te_io_msg_expelled = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

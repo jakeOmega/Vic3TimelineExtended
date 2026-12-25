@@ -62,6 +62,7 @@ CLICKS = {
     "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
     "te_alert_click_nation_tab": {"te_lum_leaving"},
     "te_alert_click_world_events": {"te_we_bids_open"},
+    "te_alert_click_organizations": {"te_io_vote_open"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
 ORG = "GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement"
@@ -389,7 +390,8 @@ class ClickTest(unittest.TestCase):
     def test_each_tab_click_sets_its_views_then_the_tab_then_the_window(self):
         """As the state view's links open a tab (the tab, then the window), after the keys of the part it lands on."""
         self.assertEqual(set(TAB_CLICKS) | {"te_alert_click_pa_firm", "te_alert_click_pa_org",
-                                            "te_alert_click_world_events"}, set(CLICKS))
+                                            "te_alert_click_world_events", "te_alert_click_organizations"},
+                         set(CLICKS))
         tabs = {tab.key for tab in window_gen.TABS}
         for click, (tab, views) in TAB_CLICKS.items():
             with self.subTest(click=click):
@@ -403,6 +405,11 @@ class ClickTest(unittest.TestCase):
         got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_world_events"], "onclick")]
         self.assertEqual(got, ["[GetVariableSystem.Clear('te_we_page')]",
                                "[GetVariableSystem.Set('te_popup','world_events')]"])
+
+    def test_the_organizations_click_opens_a_page_and_not_the_founding_one(self):
+        got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_organizations"], "onclick")]
+        self.assertEqual(got, ["[GetVariableSystem.Clear('te_io_page')]",
+                               "[GetVariableSystem.Set('te_popup','organizations')]"])
 
     def test_the_space_race_views_are_set_as_the_frames_own_buttons_set_them(self):
         """sr_tab and sr_colony_view as the tab buttons and the Colonies view switch set them, and a folded section

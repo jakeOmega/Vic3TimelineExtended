@@ -388,6 +388,7 @@ te_civil_war_on_won = {
 			limit = { has_variable = te_cr_origin }
 			te_cr_refresh_standing = yes
 		}	# Custom religion: the founding's lasting modifiers
+		te_io_repair_after_civil_war = yes		# Organizations: the old government's seats
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes
 	}

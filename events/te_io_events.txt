@@ -1,0 +1,124 @@
+﻿namespace = te_io_events
+
+# ============================================================================
+# INTERNATIONAL ORGANIZATIONS (docs/systems/mod_systems/organizations.md)
+# .1  another country founds one that is for countries like ours: join or not
+# .2  a fellow member of an organization for defense is attacked: stand with
+#     it or stay out
+# .3  hidden: the self-check of add_target_backers, once a game
+# Sent to players alone, by te_io_activate, te_io_call and te_io_answer
+# (common/scripted_effects/te_io_effects.txt). The AI decides in the effect.
+# ============================================================================
+
+# scope:te_io_o is the organization, whose first members are in it already.
+te_io_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_io_events.1.t
+	desc = te_io_events.1.d
+	flavor = te_io_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_io_events.1.a
+		trigger = { influence >= te_io_seat_influence }
+		custom_tooltip = te_io_join_tt
+		hidden_effect = {
+			if = {
+				limit = { scope:te_io_o ?= { has_tag = te_io_org } }
+				root = { save_scope_as = te_io_c }
+				te_io_join = yes
+				scope:te_io_o = { te_io_count = yes }
+				te_io_members_refresh = yes
+				root = { te_io_window = yes }
+			}
+		}
+	}
+
+	option = {
+		# REVIEWED 2026-12-25 (no_effect_option): staying outside is the choice; the tooltip says we can apply later
+		name = te_io_events.1.b
+		default_option = yes
+		custom_tooltip = te_io_stay_tt
+	}
+}
+
+# scope:te_io_target is attacked by scope:te_io_att in scope:te_io_play;
+# scope:te_io_o is the organization that asks.
+te_io_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_io_events.2.t
+	desc = te_io_events.2.d
+	flavor = te_io_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 1
+	is_popup = yes
+
+	option = {
+		name = te_io_events.2.a
+		custom_tooltip = te_io_answer_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:te_io_play
+					exists = scope:te_io_target
+				}
+				root = { save_scope_as = te_io_c }
+				te_io_answer = yes
+			}
+		}
+	}
+
+	option = {
+		name = te_io_events.2.b
+		default_option = yes
+		custom_tooltip = te_io_refuse_tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:te_io_target }
+				root = { save_scope_as = te_io_c }
+				te_io_refuse = yes
+			}
+		}
+	}
+}
+
+# A day after a member answered a call, reads whether add_target_backers put it on
+# the target's side. A play that is gone or has become a war in the day proves
+# nothing, so it waits for the next.
+te_io_events.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_te_io_backers }
+				exists = scope:te_io_play
+				scope:te_io_play = { is_war = no }
+				exists = scope:te_io_target
+				scope:te_io_target = { is_diplomatic_play_committed_participant = yes }
+			}
+			set_global_variable = te_selfcheck_te_io_backers
+			if = {
+				limit = {
+					scope:te_io_play = { any_scope_target_ally = { this = root } }
+				}
+				debug_log = "TE_SELF_CHECK OK te_io_backers (a member asked to defend another stands on its side) member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN te_io_backers (add_target_backers did not put a member on the side of the one it answered for: docs/testing/organizations-playtest.md) member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}

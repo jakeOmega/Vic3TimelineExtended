@@ -703,6 +703,57 @@ annexing the target would cost, up to 25, so the cap decides for all but small
 targets. A Sovereign Empire's figure is halved before the cap, so it reaches 25
 only against larger targets.
 
+## International organizations
+
+This system is experimental and off by default; switch on the International
+Organizations game rule to play with it. A power bloc is one leader's sphere,
+and a country can be in only one. An international organization is a standing
+body with a purpose, a charter and members who each have one vote, and a country
+can join several, whatever bloc it is in.
+
+The International section of the Nation tab shows how many you belong to. Click
+it for the International Organizations window, which lists the world's
+organizations and shows the chosen one's members, its terms, the motion before
+it and the countries that could join.
+
+| Purpose | Founding needs | What members get |
+|---|---|---|
+| Consultation | Pan-nationalism | Prestige, faster infamy decay and faster improvement of relations, growing with the number of members. Members' relations rise a little every year |
+| Defense | Multilateral Alliances | Better unit defense and more maneuvers. When a member is the target of a diplomatic play, the others are asked to stand with it |
+| Trade | International Exchange Standards | Trade advantage and trade capacity, growing with the members' share of the world's GDP |
+| Producers of oil, rubber, coffee, tea, sugar or copper | International Exchange Standards | A trade advantage when exporting the good, and a higher limit on the export tariff they may charge for it, for each step of an agreed duty |
+
+Each membership takes 50 influence for as long as you stay. If you belong to
+several organizations for the same purpose, only the best one's bonus counts, so
+a second one costs influence for nothing. Producers' organizations count for
+each good.
+
+**Founding.** Found an Organization asks what the body is for and whom it is
+for: your part of the world, your heritage, your former empire, the countries
+outside any bloc, or anyone. A producers' organization is for the ten largest
+makers of its good. The page lists the countries that would join today, and you
+need at least two. Relations count most, then need: a country with rivals wants
+a defense organization, one beside rich markets a trade one. An outsider to the
+circle can still apply, but the members are much less likely to have it.
+
+**Votes.** One motion stands at a time, for up to three months, and an alert
+tells you when your vote is awaited. Admitting a country, loosening the charter
+and changing the duty need more votes for than against. Deepening the charter
+and expelling a member need two votes for each one against, and the member
+concerned has no vote on its own expulsion.
+
+**The charter** has three levels. Each one past the first adds the full bonus
+again and takes 25 authority from every member. The second needs Multilateral
+Alliances or International Exchange Standards, the third Intergovernmental
+Organizations. In a defense organization it also binds: a member that stays out
+of another's defense loses 5 relations with it at the first level, but 25
+relations and 10% of its prestige for five years at the second and third.
+
+A member that goes to war with another loses its seat in every organization they
+share, except a producers' one. An organization with one member left ends. AI
+countries found, join, vote and leave by the same rules; great powers found the
+most, and there are never more than fourteen organizations in the world.
+
 ## Formable countries
 
 The mod adds thirty formable countries. Thirteen form the ordinary way, and are

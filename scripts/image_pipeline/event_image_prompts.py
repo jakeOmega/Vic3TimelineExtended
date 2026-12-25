@@ -2503,7 +2503,7 @@ IMAGES = {
         "style": "oil painting, dramatic shadows, military painting",
         "events": [
             "irredentism.2", "nuclear_crisis.1", "nuclear_loose.6",
-            "world_war_events.3", "nuclear_crisis.23",
+            "world_war_events.3", "nuclear_crisis.23", "te_io_events.2",
         ],
     },
     "world_war_declaration": {
@@ -2639,7 +2639,7 @@ IMAGES = {
     "diplomatic_meeting": {
         "prompt": "At the left of the frame, a trade adviser in a dark suit stands at the end of a long polished mahogany council table, holding up a document bound in plain dark leather as he speaks; ministers in dark suits sit along both sides of the table listening, small down its length. The room has a parquet floor and tall windows hung with heavy cream curtains; the right of the frame is the far end of the table and the curtained windows.",
         "style": "oil painting, academic art, soft afternoon light",
-        "events": ["decolonization_events.60"],
+        "events": ["decolonization_events.60", "te_io_events.1"],
     },
     "genetic_engineering": {
         "prompt": "At the left of the frame, a plant scientist in a white coat and rubber gloves kneels in a long glass greenhouse, lifting a young cotton plant from a tray of seedlings to look at its roots. Rows of potted maize and soybean plants on steel benches run into the distance; the right of the frame is the sunlit glass roof and the green rows.",

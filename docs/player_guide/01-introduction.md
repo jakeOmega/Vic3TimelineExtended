@@ -390,6 +390,7 @@ turn a default system off.
 | Heir Education | Disabled | Educating your heir, and administrative, diplomatic and military aptitude traits for rulers and heirs. | [Government, laws and characters](06-politics.md) |
 | Universal Aptitude Traits | Disabled | Gives aptitude traits to every adult character, with or without Heir Education. | [Government, laws and characters](06-politics.md) |
 | Legislated Tax Code | Tax Code Disabled | Experimental. *Tax Code Enabled*: the five taxation laws can't be enacted; every country holds the Legislated Tax Code instead, and each tax rate changes only through a bill that enough interest groups commit to, taking effect on the 1st of its month. AI countries legislate their taxes the same way. *Tax Code and Customs Enabled*: as Enabled, and a country that owns its market sets its tariffs and subsidies by bill too. *Light Tax Code*: the taxation laws stay and set each tax's range; within it you set each tax directly from the Tax Code tab, your heaviest tax sets the tax level, and interest groups react to each change. AI countries keep choosing their tax level. *Tax Code Disabled*: base-game taxes. | [Taxation (experimental)](05-tax-code.md) |
+| International Organizations | Organizations Disabled | Experimental. *Organizations Enabled*: countries found and join standing organizations for defense, trade, consultation or the price of a good, several at once and beside any power bloc. | [Diplomacy](09-diplomacy.md#international-organizations) |
 | Custom Religion Allowed | Not allowed | A journal entry that lets you design a religion of your own. | [Government, laws and characters](06-politics.md) |
 
 The base game's Base Construction Capacity rule shows one setting, No Effect.
@@ -459,7 +460,8 @@ mark where Forceful Legislation's options open, at 0, 2 and 4. Once a United
 Nations exists, International starts with your place in it: a member, a
 permanent member, suspended, or outside. Once you have joined it adds your
 International Standing, kept if you leave, and while you are a member your UN
-Dues, with any months in arrears.
+Dues, with any months in arrears. With the International Organizations rule on,
+it also counts the organizations you belong to; click the line to open them.
 
 Under the scores, each section has a row for each kind of effect the mod's
 permanent effects give your country, grouped under small headings: "Arable

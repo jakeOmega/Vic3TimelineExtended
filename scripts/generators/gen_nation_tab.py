@@ -189,6 +189,9 @@ SECTIONS = {
         "te_wp_seat_here",
     ),
     "international": (
+        # A country's seats in international organizations (te_io_apply)
+        "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_seat", "te_io_mod_charter", "te_io_mod_oil",
+        "te_io_mod_rubber", "te_io_mod_coffee", "te_io_mod_tea", "te_io_mod_sugar", "te_io_mod_copper",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -530,6 +533,8 @@ SOURCE_GROUPS = {
     # Inflation and exchange-rate bands
     "inflation": ("te_inflation_band_*", "te_fx_*"),
     "sanctions": ("un_sanctions_enforcer_modifier",),
+    # Seats in international organizations (te_io_apply)
+    "organizations": ("te_io_mod_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     # A founded religion's founder and settlement
@@ -717,6 +722,13 @@ NOT_A_ROW = {
     "unit_morale_loss_mult": "Chaplains in the Ranks' own line",
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
+    # A seat in an international organization (te_io_mod_*)
+    "unit_defense_mult": "Common Defense's own line, and the Organizations window",
+    "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
+    "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
+    "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
+    "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    "country_*_export_tariffs_rate_add": "the agreed duties' own lines, and the Organizations window",
     # A broadly skilled public (te_demog_sk_public_*)
     "building_group_bg_manufacturing_throughput_add": "the skilled public's own lines, and the Skills section's hovers",
     "building_training_rate_mult": "the skilled public's own lines, and the Skills section's hovers",

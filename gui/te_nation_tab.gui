@@ -830,12 +830,13 @@ types te_nation_widget_types
 	}
 
 	### ----------------------------------------------------------------------
-	### INTERNATIONAL: the United Nations once one exists, then the type rows
+	### INTERNATIONAL: the United Nations once one exists, the organizations it
+	### sits in while their game rule is on, then the type rows
 	### (standing abroad, covert defence, war support, nuclear, commitments).
 	### Drawn only with something to show (rule 8).
 	### ----------------------------------------------------------------------
 	type te_nation_section_international = flowcontainer {
-		visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('un_disp_member_code'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_international_count'), '(CFixedPoint)0' ) )]"
+		visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('un_disp_member_code'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_io_shown'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_international_count'), '(CFixedPoint)0' ) ) )]"
 		direction = vertical
 		minimumsize = { 520 -1 }
 		ignoreinvisible = yes
@@ -877,6 +878,9 @@ types te_nation_widget_types
 					tooltip = "te_nation_un_dues_row_tt"
 				}
 			}
+			### How many organizations it sits in, and on our own tab the way to
+			### their window (gui/te_organizations.gui).
+			te_nation_organizations = {}
 			te_nation_types_international = {}
 		}
 	}
@@ -1250,14 +1254,14 @@ types te_nation_widget_types
 
 		### Every section here has a gate of its own (Science and Space while
 		### technology spreads or a modifier of its kind is held, International
-		### for a UN member or one of its modifiers, Where These Come From once
+		### for a UN member, a seat in an organization or one of its modifiers, Where These Come From once
 		### a permanent effect is listed, All Modifiers while the country holds
 		### one), so the column takes their four gates, joined
 		### (column_3_visible), and closes up only when all four hide, early in
 		### a game, rather than leave an empty 520 band (test_nation_tab.py
 		### holds it to their own gates).
 		blockoverride "column_3_visible" {
-			visible = "[Or( Or( Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_tech_spread'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_science_and_space_count'), '(CFixedPoint)0' ) ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('un_disp_member_code'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_international_count'), '(CFixedPoint)0' ) ) ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_lists_count'), '(CFixedPoint)0' ), Not(IsDataModelEmpty(Country.GetTimedModifiers)) ) )]"
+			visible = "[Or( Or( Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_tech_spread'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_science_and_space_count'), '(CFixedPoint)0' ) ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('un_disp_member_code'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_io_shown'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_types_international_count'), '(CFixedPoint)0' ) ) ) ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_lists_count'), '(CFixedPoint)0' ), Not(IsDataModelEmpty(Country.GetTimedModifiers)) ) )]"
 		}
 
 		blockoverride "column_3" {

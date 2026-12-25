@@ -1,0 +1,79 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: modifiers
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# te_io_apply sets each te_io_mod_<x> with the multiplier te_io_mult_<x>, so a line
+# here is what one point is worth.
+
+# The best organization for defense we sit in, times its strength (1 to 3).
+te_io_mod_def = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	unit_defense_mult = 0.02
+	country_diplomatic_play_maneuvers_add = 5
+}
+
+# The best for trade, times its strength (0 to 3, more in a richer market).
+te_io_mod_trd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_advantage_mult = 0.05
+	state_trade_capacity_mult = 0.05
+}
+
+# The best for consultation, times its strength (0 to 3, more with more members).
+te_io_mod_con = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.03
+	country_infamy_decay_mult = 0.05
+	country_improve_relations_speed_mult = 0.1
+}
+
+# Each seat, whatever it gives (te_io_seat_influence restates it).
+te_io_mod_seat = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_cost_add = 50
+}
+
+# Each level of a charter past the first, over every seat.
+te_io_mod_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_cost_add = 25
+}
+
+# The export duty a producers' organization has agreed, times its step: members may
+# tax the good's exports higher, and trade from strength.
+te_io_mod_oil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_oil_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+te_io_mod_rubber = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_rubber_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+te_io_mod_coffee = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_coffee_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+te_io_mod_tea = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tea_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+te_io_mod_sugar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_sugar_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+te_io_mod_copper = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_copper_export_tariffs_rate_add = 0.1
+	state_export_advantage_mult = 0.05
+}
+
+# Stayed out when a charter past the first bound us to defend a member.
+te_io_forsaken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+}

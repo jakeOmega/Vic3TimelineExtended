@@ -1,0 +1,478 @@
+﻿# ============================================================================
+# INTERNATIONAL ORGANIZATIONS: words
+# (docs/systems/mod_systems/organizations.md)
+# ============================================================================
+# te_io_name reads the organization in the window. A notice or an event can't
+# reach a container, so te_io_ev_name says the same of the player's te_io_ev_nm. The
+# codes are te_io_name_pick's; the four that carry the founder's adjective have a
+# key of their own on each side.
+te_io_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_nm = 101 }
+		localization_key = te_io_nm_101
+	}
+	text = {
+		trigger = { var:te_io_nm = 102 }
+		localization_key = te_io_nm_102
+	}
+	text = {
+		trigger = { var:te_io_nm = 103 }
+		localization_key = te_io_nm_103
+	}
+	text = {
+		trigger = { var:te_io_nm = 104 }
+		localization_key = te_io_nm_104
+	}
+	text = {
+		trigger = { var:te_io_nm = 105 }
+		localization_key = te_io_nm_105
+	}
+	text = {
+		trigger = { var:te_io_nm = 110 }
+		localization_key = te_io_nm_110
+	}
+	text = {
+		trigger = { var:te_io_nm = 201 }
+		localization_key = te_io_nm_201
+	}
+	text = {
+		trigger = { var:te_io_nm = 202 }
+		localization_key = te_io_nm_202
+	}
+	text = {
+		trigger = { var:te_io_nm = 203 }
+		localization_key = te_io_nm_203
+	}
+	text = {
+		trigger = { var:te_io_nm = 204 }
+		localization_key = te_io_nm_204
+	}
+	text = {
+		trigger = { var:te_io_nm = 205 }
+		localization_key = te_io_nm_205
+	}
+	text = {
+		trigger = { var:te_io_nm = 210 }
+		localization_key = te_io_nm_210
+	}
+	text = {
+		trigger = { var:te_io_nm = 301 }
+		localization_key = te_io_nm_301
+	}
+	text = {
+		trigger = { var:te_io_nm = 302 }
+		localization_key = te_io_nm_302
+	}
+	text = {
+		trigger = { var:te_io_nm = 303 }
+		localization_key = te_io_nm_303
+	}
+	text = {
+		trigger = { var:te_io_nm = 304 }
+		localization_key = te_io_nm_304
+	}
+	text = {
+		trigger = { var:te_io_nm = 305 }
+		localization_key = te_io_nm_305
+	}
+	text = {
+		trigger = { var:te_io_nm = 306 }
+		localization_key = te_io_nm_306
+	}
+	text = {
+		trigger = { var:te_io_nm = 307 }
+		localization_key = te_io_nm_307
+	}
+	text = {
+		trigger = { var:te_io_nm = 308 }
+		localization_key = te_io_nm_308
+	}
+	text = {
+		trigger = { var:te_io_nm = 310 }
+		localization_key = te_io_nm_310
+	}
+	text = {
+		trigger = { var:te_io_nm = 401 }
+		localization_key = te_io_nm_401
+	}
+	text = {
+		trigger = { var:te_io_nm = 402 }
+		localization_key = te_io_nm_402
+	}
+	text = {
+		trigger = { var:te_io_nm = 403 }
+		localization_key = te_io_nm_403
+	}
+	text = {
+		trigger = { var:te_io_nm = 404 }
+		localization_key = te_io_nm_404
+	}
+	text = {
+		trigger = { var:te_io_nm = 405 }
+		localization_key = te_io_nm_405
+	}
+	text = {
+		trigger = { var:te_io_nm = 406 }
+		localization_key = te_io_nm_406
+	}
+}
+
+te_io_ev_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_nm ?= 101 }
+		localization_key = te_io_nm_101
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 102 }
+		localization_key = te_io_nm_102
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 103 }
+		localization_key = te_io_nm_103
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 104 }
+		localization_key = te_io_nm_104
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 105 }
+		localization_key = te_io_nm_105
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 110 }
+		localization_key = te_io_ev_nm_110
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 201 }
+		localization_key = te_io_nm_201
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 202 }
+		localization_key = te_io_nm_202
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 203 }
+		localization_key = te_io_nm_203
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 204 }
+		localization_key = te_io_nm_204
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 205 }
+		localization_key = te_io_nm_205
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 210 }
+		localization_key = te_io_ev_nm_210
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 301 }
+		localization_key = te_io_nm_301
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 302 }
+		localization_key = te_io_nm_302
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 303 }
+		localization_key = te_io_nm_303
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 304 }
+		localization_key = te_io_nm_304
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 305 }
+		localization_key = te_io_nm_305
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 306 }
+		localization_key = te_io_nm_306
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 307 }
+		localization_key = te_io_ev_nm_307
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 308 }
+		localization_key = te_io_nm_308
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 310 }
+		localization_key = te_io_ev_nm_310
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 401 }
+		localization_key = te_io_nm_401
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 402 }
+		localization_key = te_io_nm_402
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 403 }
+		localization_key = te_io_nm_403
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 404 }
+		localization_key = te_io_nm_404
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 405 }
+		localization_key = te_io_nm_405
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 406 }
+		localization_key = te_io_nm_406
+	}
+}
+
+# ---- the window: scope is the organization ----------------------------------
+te_io_kind_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_k = 1 }
+		localization_key = te_io_kind_1
+	}
+	text = {
+		trigger = { var:te_io_k = 2 }
+		localization_key = te_io_kind_2
+	}
+	text = {
+		trigger = { var:te_io_k = 3 }
+		localization_key = te_io_kind_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_kind_4
+	}
+}
+
+te_io_for_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_g > 0 }
+		localization_key = te_io_for_producers
+	}
+	text = {
+		trigger = { var:te_io_b = 1 var:te_io_rg = 1 }
+		localization_key = te_io_for_region_1
+	}
+	text = {
+		trigger = { var:te_io_b = 1 var:te_io_rg = 2 }
+		localization_key = te_io_for_region_2
+	}
+	text = {
+		trigger = { var:te_io_b = 1 var:te_io_rg = 3 }
+		localization_key = te_io_for_region_3
+	}
+	text = {
+		trigger = { var:te_io_b = 1 var:te_io_rg = 4 }
+		localization_key = te_io_for_region_4
+	}
+	text = {
+		trigger = { var:te_io_b = 1 var:te_io_rg = 5 }
+		localization_key = te_io_for_region_5
+	}
+	text = {
+		trigger = { var:te_io_b = 2 }
+		localization_key = te_io_for_heritage
+	}
+	text = {
+		trigger = { var:te_io_b = 3 }
+		localization_key = te_io_for_empire
+	}
+	text = {
+		trigger = { var:te_io_b = 4 }
+		localization_key = te_io_for_unaligned
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_for_any
+	}
+}
+
+te_io_gives_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_k = 1 }
+		localization_key = te_io_gives_1
+	}
+	text = {
+		trigger = { var:te_io_k = 2 }
+		localization_key = te_io_gives_2
+	}
+	text = {
+		trigger = { var:te_io_k = 3 }
+		localization_key = te_io_gives_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_gives_4
+	}
+}
+
+te_io_offers_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_k = 1 }
+		localization_key = te_io_offers_1
+	}
+	text = {
+		trigger = { var:te_io_k = 2 }
+		localization_key = te_io_offers_2
+	}
+	text = {
+		trigger = { var:te_io_k = 3 }
+		localization_key = te_io_offers_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_offers_4
+	}
+}
+
+te_io_binds_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_k = 1 var:te_io_d = 1 }
+		localization_key = te_io_binds_1
+	}
+	text = {
+		trigger = { var:te_io_k = 1 }
+		localization_key = te_io_binds_2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_binds_0
+	}
+}
+
+te_io_motion_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_mt = 1 }
+		localization_key = te_io_motion_1
+	}
+	text = {
+		trigger = { var:te_io_mt = 2 }
+		localization_key = te_io_motion_2
+	}
+	text = {
+		trigger = { var:te_io_mt = 3 }
+		localization_key = te_io_motion_3
+	}
+	text = {
+		trigger = { var:te_io_mt = 4 }
+		localization_key = te_io_motion_4
+	}
+	text = {
+		trigger = { var:te_io_mt = 5 }
+		localization_key = te_io_motion_5
+	}
+	text = {
+		trigger = { var:te_io_mt = 6 }
+		localization_key = te_io_motion_6
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+
+# A row's country: how it voted on the motion.
+te_io_vote_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_rv = 1 }
+		localization_key = te_io_voted_for
+	}
+	text = {
+		trigger = { var:te_io_rv = 2 }
+		localization_key = te_io_voted_against
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_voted_not
+	}
+}
+
+# ---- notices and events: scope is the player --------------------------------
+te_io_ev_what = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_mt ?= 1 }
+		localization_key = te_io_ev_what_1
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 2 }
+		localization_key = te_io_ev_what_2
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 3 }
+		localization_key = te_io_ev_what_3
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 4 }
+		localization_key = te_io_ev_what_4
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 5 }
+		localization_key = te_io_ev_what_5
+	}
+	text = {
+		trigger = { var:te_io_ev_mt ?= 6 }
+		localization_key = te_io_ev_what_6
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ev_what_6
+	}
+}
+
+te_io_ev_kind = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_k ?= 1 }
+		localization_key = te_io_ev_kind_1
+	}
+	text = {
+		trigger = { var:te_io_ev_k ?= 2 }
+		localization_key = te_io_ev_kind_2
+	}
+	text = {
+		trigger = { var:te_io_ev_k ?= 3 }
+		localization_key = te_io_ev_kind_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ev_kind_4
+	}
+}
+
+te_io_ev_bound = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_d ?= 1 }
+		localization_key = te_io_ev_bound_no
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ev_bound_yes
+	}
+}
