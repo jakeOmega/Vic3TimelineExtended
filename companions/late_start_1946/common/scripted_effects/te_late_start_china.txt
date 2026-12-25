@@ -252,6 +252,8 @@ te_china_1946_attack = {
 # war = yes here. If that fails, escalation 80 brings the war in about three weeks, unless a side gives way. Each side claims
 # all of China, so neither can give way for nothing
 te_china_1946_open_play = {
+	# This war has its own ending: the main mod's cease-fire lines draw no line in it
+	c:PCN ?= { set_variable = { name = te_cfl_own_script value = 1 days = 5475 } }
 	c:$ATTACKER$ = {
 		if = {
 			limit = { has_truce_with = c:$DEFENDER$ }
@@ -602,6 +604,8 @@ te_china_1946_take_held = {
 	c:$TAG$ ?= {
 		every_scope_state = {
 			limit = { has_variable = te_china_1946_held }
+			# First: the call for the other side comes next, and would give a state still marked back
+			remove_variable = te_china_1946_held
 			set_state_owner = c:$OTHER$
 		}
 	}
