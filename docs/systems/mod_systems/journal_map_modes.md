@@ -953,7 +953,8 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
 - `te_jmap_demog_map_button`, in the Demographics tab's header (`te_demog_window_body`, so the Population panel's tab and
   the Timeline Extended window's), left of the "?": one click picks life expectancy and opens the Map Room.
 - `te_jmap_banking_map_button`, in the Banking tab's header (`te_banking_tab_body`): opens `je_banking_cycle`.
-- `te_jmap_ct_map_button`, in the header of the Political Violence card on the National Politics tab, on any country's.
+- `te_jmap_ct_map_button`, in the header of the Political Violence card on the National Politics tab, the player's own only (`te_own_country_only`: another
+  country's panel draws no control).
 - `te_jmap_<system>_map_button` (gw, nuclear, covert, un, ch, seabed, gm, ce, grid), in each system's tab
   headers (the Power Grids tab's since 2026-11-07): one click picks the system's map and opens the Map Room, as the Demographics button does. The Map Room, not
   the system's entry: several entries are held by only some countries or not yet (the nuclear program before its

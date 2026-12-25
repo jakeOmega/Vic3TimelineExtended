@@ -258,9 +258,10 @@ types te_map_widgets
 		size = { 29 29 }
 		parentanchor = right|vcenter
 		position = { -45 0 }
-		visible = "[Not( GetMetaPlayer.IsObserver )]"
+		using = te_own_country_only
 
-		### The Political Violence card on the National Politics tab (te_np_card_violence), any country's.
+		### The Political Violence card on the National Politics tab (te_np_card_violence), the player's own: another country's
+		### card draws no control (test_te_system_tab_bodies.py).
 		te_map_button = {
 			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
 			tooltip = "te_jmap_ct_button_tt"
