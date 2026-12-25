@@ -87,6 +87,18 @@
   "en": "Luminaries",
   "ko": "거장"
  },
+ "rule_te_nationalization_rule": {
+  "en": "Nationalization of Foreign Property",
+  "ko": "외국인 재산의 국유화"
+ },
+ "rule_te_organizations_rule": {
+  "en": "International Organizations",
+  "ko": "국제 기구"
+ },
+ "rule_te_political_violence_rule": {
+  "en": "Political Violence",
+  "ko": "정치 폭력"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ko": "세력 블록 원칙 칸"
@@ -554,6 +566,54 @@
  "setting_te_luminaries_enabled_desc": {
   "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
   "ko": "이름난 과학자와 예술가가 좋은 학교를 갖춘 국가에서 명성을 얻고, 영화가 상영되는 곳에는 스타가 나타나며, 위업이 선구자를 낳습니다. 이들은 사는 나라에 도움을 주며, 다른 나라가 더 잘 맞으면 해외로 이주합니다."
+ },
+ "setting_te_nationalization_basic": {
+  "en": "Basic Nationalization",
+  "ko": "기본 국유화"
+ },
+ "setting_te_nationalization_basic_desc": {
+  "en": "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question.",
+  "ko": "기본 게임처럼 외국인 재산을 건물 하나씩 국유화합니다. 새로 독립한 국가는 여전히 국유화 문제를 마주합니다."
+ },
+ "setting_te_nationalization_enabled": {
+  "en": "Expanded Nationalization",
+  "ko": "확장 국유화"
+ },
+ "setting_te_nationalization_enabled_desc": {
+  "en": "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested.",
+  "ko": "외국인이 경제의 큰 부분을 소유한 국가에 [concept_journal_entry]이 생깁니다. 한 소유자의 정부에 통보하고, 그 답을 들은 뒤, 재산을 전액이나 일부를 치르고, 또는 아무것도 치르지 않고 가져올 수 있습니다. 전액을 받지 못한 소유자는 청구를 제기하거나, 불매 운동을 조직하거나, 전쟁으로 위협할 수 있습니다. 시험되지 않았습니다."
+ },
+ "setting_te_organizations_disabled": {
+  "en": "Organizations Disabled",
+  "ko": "기구 비활성화"
+ },
+ "setting_te_organizations_disabled_desc": {
+  "en": "No organizations are founded. Turned off mid-game, those that exist end within a month.",
+  "ko": "기구가 창설되지 않습니다. 게임 도중에 끄면 기존 기구는 한 달 안에 해체됩니다."
+ },
+ "setting_te_organizations_enabled": {
+  "en": "Organizations Enabled",
+  "ko": "기구 활성화"
+ },
+ "setting_te_organizations_enabled_desc": {
+  "en": "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much.",
+  "ko": "국가들이 방위, 무역, 협의를 위한 상설 기구를 창설하고 가입할 수 있습니다. 어느 블록에 있든 여러 기구에 동시에 들 수 있습니다. 회원국은 누가 가입할지, 얼마나 긴밀히 묶일지, 누구에게 대응할지를 표결합니다. 새 기능이며 많이 시험되지 않았습니다."
+ },
+ "setting_te_political_violence_disabled": {
+  "en": "Political Violence Disabled",
+  "ko": "정치 폭력 비활성화"
+ },
+ "setting_te_political_violence_disabled_desc": {
+  "en": "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it.",
+  "ko": "정치 폭력 [concept_journal_entry]과 그 공격, 이벤트를 비활성화합니다. 극단주의 조직과 조직 자체의 공격은 남습니다. 게임 도중에 끄면 항목이 닫히고 그 변화 요인도 함께 사라집니다."
+ },
+ "setting_te_political_violence_enabled": {
+  "en": "Political Violence Enabled",
+  "ko": "정치 폭력 활성화"
+ },
+ "setting_te_political_violence_enabled_desc": {
+  "en": "Once an extremist group in a country hides or takes up arms, a [concept_journal_entry] tracks how likely attacks by small groups are and how frightened people are, and the government chooses how to answer them.",
+  "ko": "한 나라의 극단주의 집단이 지하로 숨거나 무기를 들면, [concept_journal_entry]이 소규모 집단의 공격 가능성과 사람들의 두려움을 추적하고, 정부가 대응 방식을 고릅니다."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

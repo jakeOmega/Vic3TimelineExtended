@@ -10703,6 +10703,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "de": "Errichten Sie einen $building_strategic_reserve_hub$ in Ihrer Hauptstadt oder fassen Sie den Beschluss #b $te_decision_establish_strategic_reserve$#!."
  },
+ "je_te_cease_fire_line": {
+  "en": "The Cease-Fire Line",
+  "de": "Die Waffenstillstandslinie"
+ },
+ "je_te_cease_fire_line_invalid_conclusion_desc": {
+  "en": "The cease-fire line is gone.",
+  "de": "Die Waffenstillstandslinie besteht nicht mehr."
+ },
+ "je_te_cease_fire_line_reason": {
+  "en": "An armistice stopped a war without settling it. Soldiers of both countries still stand on either side of the line, and neither government has said that the line is its border.",
+  "de": "Ein Waffenstillstand hat einen Krieg angehalten, ohne ihn beizulegen. Soldaten beider Länder stehen noch immer auf beiden Seiten der Linie, und keine der Regierungen hat erklärt, dass die Linie ihre Grenze sei."
+ },
+ "je_te_cease_fire_line_status": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName].",
+  "de": "Die Linie verläuft zwischen uns und [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetAltName('DAT')]."
+ },
+ "je_te_cease_fire_line_status_divided": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]. One people lives on both sides of it, under two governments.",
+  "de": "Die Linie verläuft zwischen uns und [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetAltName('DAT')]. Ein Volk lebt auf beiden Seiten, unter zwei Regierungen."
+ },
+ "je_te_cease_fire_line_terms": {
+  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
+  "de": "Die Spannung bewegt sich um bis zu [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] pro Monat auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! zu.\\n• Waffenstillstand: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Beziehungen: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalität: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Gegensätzliche Regierungen: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Geteiltes Volk: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Befestigungen: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN-Friedenstruppen: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Jahre seit dem Waffenstillstand: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nDie Wahrscheinlichkeit eines Zwischenfalls beträgt [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% pro Monat. Liegt die Spannung bei [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] oder höher und ist der Waffenstillstand mindestens [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] Monate alt, kann eine Seite, die Land jenseits der Linie beansprucht und ein [concept_diplomatic_play] beginnen darf, einen Zwischenfall nutzen, um die Waffenruhe zu beenden und dieses Land zu fordern. Die Waffenruhe so zu beenden, kostet für sich keine [concept_infamy].\\n\\nLag die Spannung insgesamt [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] Monate lang bei [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] oder niedriger, wird die Linie eine gewöhnliche Grenze. Bisher waren es [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]."
+ },
+ "je_te_cease_fire_line_truce_holds": {
+  "en": "Our [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] holds.",
+  "de": "Unser [concept_truce] mit [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetAltName('DAT')] hält."
+ },
+ "je_te_cease_fire_line_truce_open": {
+  "en": "We have no [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName], so either side can start a war.",
+  "de": "Wir haben keinen [concept_truce] mit [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetAltName('DAT')], also kann jede Seite einen Krieg beginnen."
+ },
+ "je_te_foreign_property": {
+  "en": "Foreign Property",
+  "de": "Ausländisches Eigentum"
+ },
+ "je_te_foreign_property_claim": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and lenders stay wary of us while the claim is open. If nobody settles it, the claim lapses ten years after the takeover.",
+  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetAltName('NOM')|U] fordert #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! von uns für das Eigentum, das wir genommen haben, und Geldgeber bleiben uns gegenüber misstrauisch, solange die Forderung offen ist. Regelt sie niemand, verfällt sie zehn Jahre nach der Übernahme."
+ },
+ "je_te_foreign_property_claim_boycott": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and has organized a boycott of our trade. The boycott, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#! as strong as it could be, weakens each month. If nobody settles the claim, it lapses ten years after the takeover.",
+  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetAltName('NOM')|U] fordert #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! von uns für das Eigentum, das wir genommen haben, und hat einen Boykott unseres Handels organisiert. Der Boykott, derzeit #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#! so stark, wie er sein könnte, wird jeden Monat schwächer. Regelt niemand die Forderung, verfällt sie zehn Jahre nach der Übernahme."
+ },
+ "je_te_foreign_property_claim_ultimatum": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and is ready to use force. If it humiliates us, we owe the whole claim. If it fails, the claim is void.",
+  "de": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetAltName('NOM')|U] fordert #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! von uns für das Eigentum, das wir genommen haben, und ist bereit, Gewalt anzuwenden. Werden wir gedemütigt, schulden wir die ganze Forderung. Scheitert das Vorhaben, ist die Forderung nichtig."
+ },
+ "je_te_foreign_property_deal": {
+  "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
+  "de": "Unternehmen [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetAltName('VON')] teilen ihre Gewinne mit uns. Im letzten Monat hat die dortige Regierung uns #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#! gezahlt. Solange das Abkommen läuft, insgesamt zehn Jahre, können wir keinem Eigentümer die Verstaatlichung ankündigen."
+ },
+ "je_te_foreign_property_due": {
+  "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
+  "de": "Wir schulden den früheren Eigentümern noch #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! an Entschädigung. Wir zahlen #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! pro Monat, außer während wir [concept_default] sind."
+ },
+ "je_te_foreign_property_invalid_conclusion_desc": {
+  "en": "Foreign property is no longer a question for our government.",
+  "de": "Ausländisches Eigentum ist für unsere Regierung keine Frage mehr."
+ },
+ "je_te_foreign_property_reason": {
+  "en": "Foreigners own a large part of our economy, and their profits leave the country. We can give one owner's government notice that we mean to take its property. It answers with a price, a share in the profits or a refusal, and then we decide.",
+  "de": "Ausländern gehört ein großer Teil unserer Wirtschaft, und ihre Gewinne verlassen das Land. Wir können der Regierung eines Eigentümers ankündigen, dass wir sein Eigentum übernehmen wollen. Sie antwortet mit einem Preis, einem Gewinnanteil oder einer Weigerung, und dann entscheiden wir."
+ },
+ "je_te_foreign_property_status": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy.",
+  "de": "Ausländern gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! unserer Wirtschaft."
+ },
+ "je_te_foreign_property_status_notice": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have given [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName] notice that we mean to take its property here, and the talks are under way.",
+  "de": "Ausländern gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! unserer Wirtschaft. Wir haben [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetAltName('DAT')] angekündigt, dass wir das Eigentum dieses Landes hier übernehmen wollen, und die Gespräche laufen."
+ },
+ "je_te_foreign_property_status_order": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have signed the decree that takes the property of [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]. It takes effect once we are at peace, neither of us is in a [concept_diplomatic_play], and we have no [concept_truce] with it. If that takes more than two years, it lapses.",
+  "de": "Ausländern gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! unserer Wirtschaft. Wir haben das Dekret unterzeichnet, das das Eigentum [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetAltName('GEN')] übernimmt. Es tritt in Kraft, sobald wir Frieden haben, keiner von uns in einem [concept_diplomatic_play] ist und wir keinen [concept_truce] mit diesem Land haben. Dauert das länger als zwei Jahre, verfällt es."
+ },
+ "je_te_foreign_property_status_owners": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
+  "de": "Ausländern gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! unserer Wirtschaft. Der größte Eigentümer ist [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAltName('NOM')] mit #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!."
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "de": "Kartenraum"
@@ -10738,6 +10818,50 @@
  "je_te_occupation_status_reprisals": {
   "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
   "de": "Unsere Haltung ist #v Vergeltung#!. Wir bestrafen für jeden Anschlag ganze Bezirke, was uns #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] pro Monat kostet."
+ },
+ "je_te_one_party": {
+  "en": "The Party Leadership",
+  "de": "Die Parteiführung"
+ },
+ "je_te_one_party_invalid_conclusion_desc": {
+  "en": "The country is no longer ruled by a single party without a monarch.",
+  "de": "Das Land wird nicht mehr von einer einzigen Partei ohne Monarchen regiert."
+ },
+ "je_te_one_party_no_rival": {
+  "en": "\\n\\nNobody is challenging the leader at present.",
+  "de": "\\n\\nDerzeit fordert niemand den Anführer heraus."
+ },
+ "je_te_one_party_reason": {
+  "en": "One party rules, and its leader depends on the people around the table. The leader needs [concept_te_backing_party], [concept_te_backing_army] and [concept_te_backing_police]. Together they make up [concept_te_hold_on_power]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#! of 100.\\n\\nThis entry lasts for as long as the country is a $law_single_party_state$ without a monarch.",
+  "de": "Eine Partei regiert, und ihr Anführer hängt von den Menschen am Tisch ab. Der Anführer braucht [concept_te_backing_party], [concept_te_backing_army] und [concept_te_backing_police]. Zusammen ergeben sie die [concept_te_hold_on_power]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#! von 100.\\n\\nDieser Eintrag besteht, solange das Land ein $law_single_party_state$ ohne Monarchen ist."
+ },
+ "je_te_one_party_rival_army": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v army#!. The chance of a plot or a coup is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "de": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] ist ein [concept_te_party_rival] mit Anhang in der #v Armee#!. Die Wahrscheinlichkeit eines Komplotts oder Putsches beträgt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! pro Monat."
+ },
+ "je_te_one_party_rival_party": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v party#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "de": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] ist ein [concept_te_party_rival] mit Anhang in der #v Partei#!. Die Wahrscheinlichkeit eines Komplotts beträgt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! pro Monat."
+ },
+ "je_te_one_party_rival_police": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v police#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "de": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] ist ein [concept_te_party_rival] mit Anhang in der #v Polizei#!. Die Wahrscheinlichkeit eines Komplotts beträgt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! pro Monat."
+ },
+ "je_te_one_party_status": {
+  "en": "The leader rules through the party, as its rules lay down.",
+  "de": "Der Anführer regiert durch die Partei, wie es ihre Regeln vorsehen."
+ },
+ "je_te_one_party_status_inactive": {
+  "en": "We are a $law_single_party_state$. Soon our leader's standing in the party, the army and the police will be shown here.",
+  "de": "Wir sind ein $law_single_party_state$. Bald wird hier angezeigt, wie unser Anführer in der Partei, der Armee und der Polizei dasteht."
+ },
+ "je_te_one_party_status_personal": {
+  "en": "We are under #v Personal Rule#!. The leader's backing in the police is 10 higher. The leader's age costs twice as much backing, and the succession will be hard.",
+  "de": "Bei uns gilt #v Persönliche Herrschaft#!. Der Rückhalt des Anführers in der Polizei ist um 10 höher. Das Alter des Anführers kostet doppelt so viel Rückhalt, und die Nachfolge wird schwierig."
+ },
+ "je_te_one_party_status_shared": {
+  "en": "We are under #v Shared Leadership#!. The leader's backing in the party is 10 higher and in the police 10 lower. Plots are half as likely.",
+  "de": "Bei uns gilt #v Gemeinsame Führung#!. Der Rückhalt des Anführers in der Partei ist um 10 höher und in der Polizei um 10 niedriger. Komplotte sind halb so wahrscheinlich."
  },
  "je_te_pa_pledge_1": {
   "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
@@ -10988,8 +11112,8 @@
   "de": "Politische Gewalt"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "de": "Der $concept_journal_entry$ endete, weil das System Politische Gewalt abgeschaltet wurde"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "de": "Der $concept_journal_entry$ endete, weil die Spielregel Politische Gewalt abgeschaltet wurde"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -10998,6 +11122,26 @@
  "je_te_political_violence_status_inactive": {
   "en": "This opens once an extremist group in our country is in hiding or armed.",
   "de": "Dies wird freigeschaltet, sobald eine extremistische Gruppe in unserem Land im Untergrund oder bewaffnet ist."
+ },
+ "je_te_rebellions": {
+  "en": "Rebellion",
+  "de": "Rebellion"
+ },
+ "je_te_rebellions_invalid_conclusion_desc": {
+  "en": "There is no rebellion in the country.",
+  "de": "Im Land gibt es keine Rebellion."
+ },
+ "je_te_rebellions_reason": {
+  "en": "A [concept_political_movement] has taken up arms in part of our country. Choose how we answer each [concept_te_rebellion]. Force takes back ground and raises the movement's [Concept('concept_activism','Activism')]. At 100% [Concept('concept_activism','Activism')] it starts a [concept_civil_war].",
+  "de": "Eine [concept_political_movement] hat in einem Teil unseres Landes zu den Waffen gegriffen. Wählen Sie, wie wir jeder [concept_te_rebellion] begegnen. Gewalt gewinnt Gebiet zurück und erhöht den [Concept('concept_activism','Bewegungsaktivismus')] der Bewegung. Bei 100% [Concept('concept_activism','Bewegungsaktivismus')] beginnt sie einen [concept_civil_war]."
+ },
+ "je_te_rebellions_status": {
+  "en": "The rebels gain or lose ground each month. A [concept_te_rebellion] ends when the army has beaten it, or when its movement's [Concept('concept_activism','Activism')] stays under 40% for six months. An organization that was Armed ends it too if it gives up its weapons, for which we can offer it terms.",
+  "de": "Die Rebellen gewinnen oder verlieren jeden Monat Gebiet. Eine [concept_te_rebellion] endet, wenn die Armee sie geschlagen hat oder wenn der [Concept('concept_activism','Bewegungsaktivismus')] ihrer Bewegung sechs Monate lang unter 40% bleibt. Eine Organisation, die bewaffnet war, beendet sie auch, wenn sie die Waffen niederlegt, wofür wir ihr Bedingungen anbieten können."
+ },
+ "je_te_rebellions_status_after": {
+  "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
+  "de": "Die Kämpfe sind vorbei. Der [concept_te_reb_campaign] klingt jeden Monat ab, und dieser Eintrag schließt sich, wenn er bei null ist."
  },
  "je_te_resistance": {
   "en": "The Resistance",
@@ -16070,6 +16214,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "de": "#v Kein Mitglied.#! Der Beitritt bringt Zugang zu UN-Programmen und:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nAb der Stufe [concept_un_tier_contested] zusätzlich, bei [concept_un_authority] 50 und im Verhältnis dazu:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "de": "#v Kein Mitglied und nicht aufnahmefähig.#! Die meisten Mitglieder erkennen unsere Regierung nicht an, daher können wir nicht beitreten."
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",

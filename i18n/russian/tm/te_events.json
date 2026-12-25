@@ -23731,6 +23731,170 @@
   "en": "Our Bloc Leaves Us to Our Creditors",
   "ru": "Наш блок бросил нас на кредиторов"
  },
+ "te_cfl.1.a": {
+  "en": "Send them home. They have done enough.",
+  "ru": "Отправьте их по домам. Они сделали достаточно."
+ },
+ "te_cfl.1.b": {
+  "en": "Not yet. Tell them to dig in where they stand.",
+  "ru": "Ещё рано. Пусть окапываются там, где стоят."
+ },
+ "te_cfl.1.d": {
+  "en": "We have signed an armistice with [SCOPE.sCountry('te_cfl_them').GetName]. Each army keeps the land it stood on when the firing stopped, and a capital that was taken goes back to its owner. No peace treaty has been signed. Officers from both sides are walking the line together, and the army asks whether the soldiers who fought for it may go home.",
+  "ru": "Мы подписали перемирие со страной [SCOPE.sCountry('te_cfl_them').GetName]. Каждая армия сохраняет за собой землю, на которой стояла, когда смолкла стрельба, а захваченная столица возвращается владельцу. Мирный договор не подписан. Офицеры обеих сторон вместе обходят линию, а армия спрашивает, могут ли солдаты, воевавшие за неё, вернуться домой."
+ },
+ "te_cfl.1.f": {
+  "en": "The two parties met at the marker stone. Each had brought a map, a bag of stakes and a man with a mallet.\\n\\nThey laid the maps side by side on the ground and found that they disagreed by the width of a field. The officers paced the field from one end to the other. The older of the two drew a line down the middle with the heel of his boot, and the other nodded, and both corrected their maps.\\n\\nThe men with the mallets drove a stake every fifty paces. A farmer stood at the edge of the field with a hoe on her shoulder and watched them work. When the last stake was in, she walked along the row, counting how many of her furrows were on each side.",
+  "ru": "Обе группы встретились у межевого камня. Каждая принесла карту, мешок с кольями и человека с киянкой.\\n\\nОни разложили карты рядом на земле и обнаружили, что расходятся на ширину целого поля. Офицеры прошли это поле из конца в конец. Старший из двоих прочертил каблуком сапога черту посередине, другой кивнул, и оба исправили свои карты.\\n\\nЛюди с киянками вбивали по колышку через каждые пятьдесят шагов. Крестьянка с мотыгой на плече стояла на краю поля и смотрела, как они работают. Когда последний кол был вбит, она пошла вдоль ряда, считая, сколько её борозд осталось по каждую сторону."
+ },
+ "te_cfl.1.t": {
+  "en": "The Guns Fall Silent",
+  "ru": "Орудия смолкли"
+ },
+ "te_cfl.10.a": {
+  "en": "Sign it. We can live with this border.",
+  "ru": "Подписываем. С такой границей можно жить."
+ },
+ "te_cfl.10.b": {
+  "en": "No. We have given up nothing.",
+  "ru": "Нет. Мы ни от чего не отказывались."
+ },
+ "te_cfl.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to recognize the cease-fire line as the border between our two countries. Each side would give up its claims to the land across it for good. Our own ministers disagree over whether to sign.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_cfl_them').GetName] предлагает признать линию прекращения огня границей между нашими странами. Каждая сторона навсегда откажется от претензий на земли по ту сторону линии. Наши собственные министры спорят, стоит ли это подписывать."
+ },
+ "te_cfl.10.f": {
+  "en": "\\\"You have written border,\\\" the older clerk said. \\\"The word is line. It has been line in every paper since the armistice.\\\"\\n\\n\\\"The draft says border. That is the whole point of the draft.\\\"\\n\\n\\\"Then it will need a new map. The one we print now has their land in our color, with a dotted line through it.\\\"\\n\\n\\\"I have asked for one.\\\"\\n\\n\\\"And what do I tell the people who write to us about their houses over there? I have a cabinet full of deeds. We told them to keep the deeds safe.\\\"\\n\\n\\\"There is money in the draft for claims of that kind. It is in the fourth article.\\\"\\n\\nThe older clerk turned the pages until she found it, and read it through twice with her finger under the words.",
+  "ru": "«Вы написали „граница“, — сказал старший делопроизводитель. — А положено „линия“. Во всех бумагах со дня перемирия значится линия».\\n\\n«В проекте написано „граница“. В этом весь смысл проекта».\\n\\n«Тогда понадобится новая карта. На той, что мы печатаем сейчас, их земля закрашена нашим цветом, а по ней идёт пунктир».\\n\\n«Я уже заказала новую».\\n\\n«А что мне отвечать людям, которые пишут нам о своих домах по ту сторону? У меня целый шкаф купчих. Мы велели им беречь документы».\\n\\n«В проекте есть деньги на такие претензии. Это в четвёртой статье».\\n\\nСтарший делопроизводитель листала страницы, пока не нашла это место, и дважды перечитала его, водя пальцем под строками."
+ },
+ "te_cfl.10.t": {
+  "en": "A Border Like Any Other",
+  "ru": "Обычная граница"
+ },
+ "te_cfl.12.a": {
+  "en": "Let them have it. We will hold them to the debt.",
+  "ru": "Пусть забирают. Мы припомним им долг."
+ },
+ "te_cfl.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_cfl_half').GetName] is no longer our [concept_subject] and becomes part of [SCOPE.sCountry('te_cfl_them').GetName], which owes us an [concept_obligation].",
+  "ru": "Страна [SCOPE.sCountry('te_cfl_half').GetName] больше не наш [concept_subject|l] и входит в состав страны [SCOPE.sCountry('te_cfl_them').GetName], которая берёт перед нами [concept_obligation|l]."
+ },
+ "te_cfl.12.b": {
+  "en": "No. That government is under our protection.",
+  "ru": "Нет. То правительство находится под нашей защитой."
+ },
+ "te_cfl.12.d": {
+  "en": "Envoys from [SCOPE.sCountry('te_cfl_them').GetName] have come to ask about [SCOPE.sCountry('te_cfl_half').GetName], whose government lives under our protection. They say that the two are one people and should be one country. They ask us to withdraw our protection and let the two join. In return, [SCOPE.sCountry('te_cfl_them').GetName] would be in our debt.",
+  "ru": "Посланники страны [SCOPE.sCountry('te_cfl_them').GetName] прибыли спросить о стране [SCOPE.sCountry('te_cfl_half').GetName], чьё правительство живёт под нашей защитой. Они говорят, что это один народ и он должен жить в одной стране. Они просят нас снять защиту и позволить двум частям соединиться. Взамен страна [SCOPE.sCountry('te_cfl_them').GetName] окажется у нас в долгу."
+ },
+ "te_cfl.12.f": {
+  "en": "Before the envoys arrived, two men from the museum carried an old map up from the cellar and hung it in the conference room. It showed the country in one color. It had hung in a school until the war, and children's fingers had worn the paper thin around the capital.\\n\\nThe envoys came in and stopped in front of it. One of them looked for a town, found it, and showed it to the others. Then they took their places along the window side of the table. An usher filled the glasses. A secretary went round with two sets of papers and laid one at each seat, and when she came to the last chair she was a set short and went out to have it copied.",
+  "ru": "Перед прибытием посланников два сотрудника музея принесли из подвала старую карту и повесили её в зале переговоров. Страна на ней была одного цвета. До войны она висела в школе, и детские пальцы до дыр протёрли бумагу вокруг столицы.\\n\\nПосланники вошли и остановились перед ней. Один из них поискал какой-то городок, нашёл и показал остальным. Потом они заняли свои места вдоль стола со стороны окон. Служитель наполнил стаканы. Секретарша обошла стол с двумя комплектами бумаг, кладя по одному к каждому месту, а дойдя до последнего стула, обнаружила, что одного не хватает, и вышла сделать копию."
+ },
+ "te_cfl.12.t": {
+  "en": "One Country Again",
+  "ru": "Снова одна страна"
+ },
+ "te_cfl.2.a": {
+  "en": "No. We took it and we will govern it.",
+  "ru": "Нет. Мы взяли эту землю, нам ею и править."
+ },
+ "te_cfl.2.a_tt": {
+  "en": "We keep the land. As long as the line lasts, the states we took pay #R 20%#! less tax and the effects of [concept_turmoil] there are #R 20%#! worse.",
+  "ru": "Мы оставляем землю за собой. Пока держится линия, занятые нами области платят на #R 20%#! меньше налогов, а последствия [Concept('concept_turmoil','беспорядков')] в них на #R 20%#! тяжелее."
+ },
+ "te_cfl.2.b": {
+  "en": "Give them their offices, their seal and our protection.",
+  "ru": "Дадим им учреждения, печать и нашу защиту."
+ },
+ "te_cfl.2.b_tt": {
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ru": "Занятые нами области, которые являются [Concept('concept_homeland','$concept_homelands|q$')] народа страны [SCOPE.sCountry('te_cfl_them').GetName], образуют отдельную страну — нашу [Concept('concept_puppet','марионетку')]. Прочие занятые земли остаются за нами. Мы возвращаем половину [Concept('concept_infamy','дурной славы')], которой нам стоило перемирие.\\nТогда линия прекращения огня проходит между новой страной и страной [SCOPE.sCountry('te_cfl_them').GetName], которая может потребовать, чтобы мы отказались от марионетки."
+ },
+ "te_cfl.2.d": {
+  "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
+  "ru": "Наша армия управляет землёй, отнятой у страны [SCOPE.sCountry('te_cfl_them').GetName]. К нам явилась группа политиков из этих мест. Они предлагают образовать собственное правительство, которое будет говорить от имени всего своего народа и искать у нас защиты. В стране [SCOPE.sCountry('te_cfl_them').GetName] их называют предателями."
+ },
+ "te_cfl.2.f": {
+  "en": "To the commander of the army, from the committee of citizens in the occupied land. You have asked us in writing what we want, and we answer in writing. We want a government with offices, a seal and a budget. We want our own police at the crossroads, because people will not bring a complaint to a foreign soldier. We can name candidates for every ministry within the week, and a list is attached with what each of them did before the war. In return we will sign whatever treaty of protection your government thinks fit. We ask that your answer be public, since some of us can't go back to our homes across the line now that our names are known.",
+  "ru": "Командующему армией от комитета граждан занятых земель. Вы письменно спросили, чего мы хотим, и мы отвечаем письменно. Мы хотим правительства с учреждениями, печатью и бюджетом. Мы хотим собственную полицию на перекрёстках, потому что люди не пойдут с жалобой к чужому солдату. Мы можем в течение недели назвать кандидатов на каждый министерский пост; прилагаем список с указанием, чем каждый занимался до войны. Взамен мы подпишем любой договор о покровительстве, какой сочтёт нужным ваше правительство. Просим дать ответ открыто, ибо некоторые из нас теперь, когда их имена известны, не могут вернуться домой за линию."
+ },
+ "te_cfl.2.t": {
+  "en": "Who Governs Here?",
+  "ru": "Кто здесь правит?"
+ },
+ "te_cfl.3.a": {
+  "en": "They may fire back, and they need not count the rounds.",
+  "ru": "Пусть отвечают огнём и не считают патронов."
+ },
+ "te_cfl.3.b": {
+  "en": "Hold fire. Send a protest and keep the patrols back.",
+  "ru": "Не стрелять. Заявить протест и отвести патрули."
+ },
+ "te_cfl.3.c": {
+  "en": "They broke the cease-fire. We will take our land back.",
+  "ru": "Они нарушили перемирие. Мы вернём нашу землю."
+ },
+ "te_cfl.3.d": {
+  "en": "One of our patrols came under fire at the cease-fire line and shot back. The firing spread to the posts on either side and went on until dark. The government of [SCOPE.sCountry('te_cfl_them').GetName] says that our soldiers fired first. The army is waiting for orders.",
+  "ru": "Один из наших патрулей попал под обстрел на линии прекращения огня и открыл ответный огонь. Стрельба перекинулась на соседние посты и продолжалась до темноты. Правительство страны [SCOPE.sCountry('te_cfl_them').GetName] утверждает, что первыми стреляли наши солдаты. Армия ждёт приказа."
+ },
+ "te_cfl.3.f": {
+  "en": "From the logbook of a post on the cease-fire line, in the hand of the officer on watch:\\n\\nThe patrol left by the east gate, because the west path had been reported soft after the rain.\\nThree shots were heard from the far side. I had them counted, since the last report was sent back to us for giving no number.\\nThe patrol lay down in the ditch and fired. The sergeant says that he gave the order, and I have written down his name at his own request.\\nThe post to our left opened fire without being asked. I sent a runner to find out what they were shooting at, and they did not know.\\nFiring stopped when neither side could see. One man is hurt in the hand and has been sent to the rear, as the wound needs a surgeon.\\nThe far side has lit its fires in the usual places, so I have let the men light theirs.",
+  "ru": "Из журнала поста на линии прекращения огня, рукой вахтенного офицера:\\n\\nПатруль вышел через восточные ворота, так как поступило донесение, что западную тропу развезло после дождя.\\nС той стороны раздались три выстрела. Я велел их сосчитать, поскольку прошлое донесение вернули за отсутствием числа.\\nПатруль залёг в канаве и открыл огонь. Сержант говорит, что приказ отдал он, и по его собственной просьбе я записываю его фамилию.\\nПост слева открыл огонь без всякой просьбы. Я послал вестового узнать, по чему они стреляют, — они не знали.\\nОгонь прекратился, когда обе стороны перестали что-либо видеть. Один человек ранен в руку и отправлен в тыл, так как рана требует хирурга.\\nНа той стороне разожгли костры в обычных местах, поэтому я разрешил людям разжечь свои."
+ },
+ "te_cfl.3.t": {
+  "en": "Shots Across the Line",
+  "ru": "Выстрелы через линию"
+ },
+ "te_cfl.5.a": {
+  "en": "Open a crossing, and let them see each other.",
+  "ru": "Открыть переход, и пусть увидятся."
+ },
+ "te_cfl.5.a_tt": {
+  "en": "People in [SCOPE.sCountry('te_cfl_them').GetName] live better than ours do, and our visitors will see it.",
+  "ru": "Люди в стране [SCOPE.sCountry('te_cfl_them').GetName] живут лучше наших, и наши гости это увидят."
+ },
+ "te_cfl.5.b": {
+  "en": "Not yet. We can't know who would come across with them.",
+  "ru": "Ещё рано. Мы не знаем, кто придёт вместе с ними."
+ },
+ "te_cfl.5.d": {
+  "en": "The line runs between parents and children, and between brothers and sisters. Families on our side have petitioned the government to open one crossing for visits. [SCOPE.sCountry('te_cfl_them').GetName] says that it will open its side if we open ours.",
+  "ru": "Линия разделяет родителей и детей, братьев и сестёр. Семьи по нашу сторону просят правительство открыть хотя бы один переход для свиданий. Страна [SCOPE.sCountry('te_cfl_them').GetName] заявляет, что откроет свою сторону, если мы откроем нашу."
+ },
+ "te_cfl.5.f": {
+  "en": "To my sister, by the hand of a friend who knows a way across. We are all well here. Your letter took so long that the baby you asked about is walking. I have put my name on the petition for the visits, and so has everyone in our street who has somebody on your side. They asked us to write down who we would go to see and how we are related. I wrote your name and then I did not know what to put for the address, because they have changed the names of the streets where you are. Tell me the new one. Tell me also whether you need shoes, and what size the boys are now, and I will bring them myself when the crossing opens. Your loving brother.",
+  "ru": "Моей сестре, с оказией, через друга, знающего дорогу на ту сторону. У нас здесь все здоровы. Твоё письмо шло так долго, что малыш, о котором ты спрашиваешь, уже ходит. Я внёс своё имя в прошение о свиданиях, и так сделал каждый на нашей улице, у кого есть кто-то на вашей стороне. Нас просили написать, к кому мы пойдём и кем он нам приходится. Я написал твоё имя, а потом не знал, что указать в адресе, ведь у вас переименовали улицы. Сообщи мне новое название. Напиши ещё, нужна ли тебе обувь и какой теперь размер у мальчиков, — я сам всё принесу, когда откроют переход. Твой любящий брат."
+ },
+ "te_cfl.5.t": {
+  "en": "Families on Both Sides",
+  "ru": "Семьи по обе стороны"
+ },
+ "te_cfl.7.a": {
+  "en": "Sign it. The line can wait.",
+  "ru": "Подписываем. Линия подождёт."
+ },
+ "te_cfl.7.a_tt": {
+  "en": "Our [concept_truce] with [SCOPE.sCountry('te_cfl_them').GetName] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months.",
+  "ru": "Наше [concept_truce|l] со страной [SCOPE.sCountry('te_cfl_them').GetName] начинается заново на [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] мес."
+ },
+ "te_cfl.7.b": {
+  "en": "No. We will not bind our hands again.",
+  "ru": "Нет. Мы не станем снова связывать себе руки."
+ },
+ "te_cfl.7.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to extend the truce. It would start again from the day we sign, with the same line and the same rules for the soldiers who guard it. Nothing in the paper says whose land it is. The army points out that the truce would bind us as well as them.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_cfl_them').GetName] предлагает продлить перемирие. Оно начнётся заново со дня подписания, с той же линией и теми же правилами для солдат, которые её охраняют. В бумаге ни слова о том, чья это земля. Армия напоминает, что перемирие свяжет нас так же, как и их."
+ },
+ "te_cfl.7.f": {
+  "en": "Remarks heard on the day the offer became known.\\n\\n\\\"My son is at the line. Let them sign it.\\\"\\n\\n\\\"I would rather have a bad paper than another year of lists on the wall of the town hall.\\\"\\n\\n\\\"We signed once, and they have used the time to dig. I have seen what they built, because I sell them eggs.\\\"\\n\\n\\\"It is the same paper with a new date on it. I read them side by side.\\\"\\n\\n\\\"I left a house over there with the table laid. Every time they sign, it is somebody else's for longer.\\\"",
+  "ru": "Разговоры в день, когда стало известно о предложении.\\n\\n«Мой сын на линии. Пусть подписывают».\\n\\n«По мне, лучше плохая бумага, чем ещё год списков на стене ратуши».\\n\\n«Мы уже подписывали, а они всё это время рыли. Я видел, что они построили, я им яйца продаю».\\n\\n«Та же бумага, только дата новая. Я читал обе рядом».\\n\\n«Я оставил там дом с накрытым столом. С каждой их подписью он всё дольше принадлежит кому-то другому»."
+ },
+ "te_cfl.7.t": {
+  "en": "Five More Years",
+  "ru": "Ещё пять лет"
+ },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
   "ru": "Выставить на улицы больше полиции."
@@ -27583,6 +27747,54 @@
   "en": "A Currency of Our Own",
   "ru": "Валюта, которая наша"
  },
+ "te_io_events.1.a": {
+  "en": "Sign the charter.",
+  "ru": "Подписать устав."
+ },
+ "te_io_events.1.b": {
+  "en": "We will watch from outside.",
+  "ru": "Мы понаблюдаем со стороны."
+ },
+ "te_io_events.1.d_con": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала совет, члены которого консультируются друг с другом, и предлагает нам занять в нём место."
+ },
+ "te_io_events.1.d_def": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала организацию для совместной обороны и предлагает нам занять в ней место."
+ },
+ "te_io_events.1.d_trd": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала организацию для торговли между её членами и предлагает нам занять в ней место."
+ },
+ "te_io_events.1.f": {
+  "en": "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry.",
+  "ru": "Посланник положил на стол проект устава и сказал, что основатели оставили для нас пустую строку между двумя уже высохшими подписями."
+ },
+ "te_io_events.1.t": {
+  "en": "An Invitation to Join",
+  "ru": "Приглашение вступить"
+ },
+ "te_io_events.2.a": {
+  "en": "We stand with them.",
+  "ru": "Мы с ними."
+ },
+ "te_io_events.2.b": {
+  "en": "This is not our quarrel.",
+  "ru": "Это не наша ссора."
+ },
+ "te_io_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked.",
+  "ru": "Страна [SCOPE.sCountry('te_io_att').GetName] выступила против страны [SCOPE.sCountry('te_io_target').GetName], с которой мы состоим в общей оборонной организации. Её членов просят встать на сторону подвергшегося нападению."
+ },
+ "te_io_events.2.f": {
+  "en": "The telegram quoted the charter's fifth article in full, then asked for an answer by morning.",
+  "ru": "Телеграмма полностью цитировала пятую статью устава, а затем требовала ответа к утру."
+ },
+ "te_io_events.2.t": {
+  "en": "An Ally Calls",
+  "ru": "Зов союзника"
+ },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
   "ru": "Пусть решают судьи."
@@ -28762,6 +28974,502 @@
  "te_mandate.1.t": {
   "en": "What the Bank Is For",
   "ru": "Для чего нужен банк"
+ },
+ "te_nationalization.1.a": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
+  "ru": "Уведомить страну [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]."
+ },
+ "te_nationalization.1.a_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] владеет #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! нашей экономики. Её правительству сообщают, что мы намерены забрать всё это, и оно отвечает через неделю-другую. Наши [concept_relations|l] с ней ухудшаются на #R 10#!, а кредиторы целый год относятся к нам настороженно."
+ },
+ "te_nationalization.1.b": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
+  "ru": "Уведомить страну [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]."
+ },
+ "te_nationalization.1.b_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] владеет #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! нашей экономики. Её правительству сообщают, что мы намерены забрать всё это, и оно отвечает через неделю-другую. Наши [concept_relations|l] с ней ухудшаются на #R 10#!, а кредиторы целый год относятся к нам настороженно."
+ },
+ "te_nationalization.1.c": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
+  "ru": "Уведомить страну [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]."
+ },
+ "te_nationalization.1.c_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "ru": "Страна [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] владеет #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! нашей экономики. Её правительству сообщают, что мы намерены забрать всё это, и оно отвечает через неделю-другую. Наши [concept_relations|l] с ней ухудшаются на #R 10#!, а кредиторы целый год относятся к нам настороженно."
+ },
+ "te_nationalization.1.d": {
+  "en": "A few foreign countries hold most of the foreign property here. If we mean to take any of it, one of their governments must be told first. What it answers will show us what the property is worth to it.",
+  "ru": "Большая часть иностранного имущества у нас принадлежит нескольким странам. Если мы намерены что-то забрать, сначала нужно уведомить правительство одной из них. Его ответ покажет нам, насколько дорого ему это имущество."
+ },
+ "te_nationalization.1.e": {
+  "en": "Leave them all as they are.",
+  "ru": "Оставить всё как есть."
+ },
+ "te_nationalization.1.e_tt": {
+  "en": "Nobody is told anything.",
+  "ru": "Никого ни о чём не уведомляют."
+ },
+ "te_nationalization.1.f": {
+  "en": "From the instructions to the surveyors:\\n\\nList every building in which foreigners hold shares.\\nWrite down who holds them, and ask to see the deed.\\nWhere two firms claim the same shares, write down both.\\nDo not discuss prices with the managers. They will ask.\\nCount the storerooms last, when the clerks have gone home and the doors can be sealed behind you.",
+  "ru": "Из инструкции оценщикам:\\n\\nСоставьте список всех зданий, в которых есть доли иностранцев.\\nЗапишите, кто ими владеет, и требуйте предъявить документ.\\nЕсли на одни и те же доли претендуют две фирмы, запишите обе.\\nЦены с управляющими не обсуждать. Они спросят.\\nСклады пересчитывать в последнюю очередь, когда служащие разойдутся и двери за вами можно будет опечатать."
+ },
+ "te_nationalization.1.t": {
+  "en": "A Name on the Deeds",
+  "ru": "Имя в купчей"
+ },
+ "te_nationalization.10.a": {
+  "en": "They took a risk abroad, and they lost.",
+  "ru": "Они рискнули за границей и проиграли."
+ },
+ "te_nationalization.10.a_tt": {
+  "en": "We give up the claim against [SCOPE.sCountry('te_nz_host').GetName].",
+  "ru": "Мы отказываемся от претензии к стране [SCOPE.sCountry('te_nz_host').GetName]."
+ },
+ "te_nationalization.10.b": {
+  "en": "Send them the bill, and keep sending it.",
+  "ru": "Пошлите им счёт и присылайте снова и снова."
+ },
+ "te_nationalization.10.b_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName]. If it never pays, the claim lapses after ten years.",
+  "ru": "Мы требуем #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! со страны [SCOPE.sCountry('te_nz_host').GetName]. Если она так и не заплатит, претензия истечёт через десять лет."
+ },
+ "te_nationalization.10.c": {
+  "en": "Nobody here will buy from them, or sell to them.",
+  "ru": "Никто у нас не станет ни покупать у них, ни продавать им."
+ },
+ "te_nationalization.10.c_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName], and organize a boycott. Its [concept_trade_advantage] falls by #v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#! at first. The higher our rank, the more countries follow us. The boycott weakens each month, and ends when the claim does. We can keep up only one boycott at a time.",
+  "ru": "Мы требуем #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! со страны [SCOPE.sCountry('te_nz_host').GetName] и устраиваем бойкот. Её [concept_trade_advantage|l] поначалу падает на #v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#!. Чем выше наш ранг, тем больше стран следуют за нами. Бойкот слабеет с каждым месяцем и заканчивается вместе с претензией. Одновременно мы можем поддерживать только один бойкот."
+ },
+ "te_nationalization.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has nationalized property that our investors owned there. By its own valuation, #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! of what it took has not been paid for. The owners have come to our government with their deeds and their accounts, and ask what it will do for them.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_host').GetName] национализировало имущество, которым там владели наши инвесторы. По его собственной оценке, за отнятое не выплачено #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!. Владельцы явились в наше правительство со своими купчими и счетами и спрашивают, что оно для них сделает."
+ },
+ "te_nationalization.10.d_again": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has still not paid #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! for the property it took from our investors. The owners have come back to our government. They say that they have been patient, and ask whether it means to do anything more.",
+  "ru": "Страна [SCOPE.sCountry('te_nz_host').GetName] так и не выплатила #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! за имущество, отнятое у наших инвесторов. Владельцы снова пришли в наше правительство. Они говорят, что долго терпели, и спрашивают, намерено ли оно сделать что-то ещё."
+ },
+ "te_nationalization.10.e": {
+  "en": "Then we will collect it ourselves.",
+  "ru": "Тогда мы взыщем это сами."
+ },
+ "te_nationalization.10.e_tt": {
+  "en": "We open a [concept_diplomatic_play] to humiliate [SCOPE.sCountry('te_nz_host').GetName]. If we succeed, it owes our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!. If we back down or fail, the claim is void.",
+  "ru": "Мы начинаем [Concept('concept_diplomatic_play','дипломатическую игру')], чтобы унизить страну [SCOPE.sCountry('te_nz_host').GetName]. В случае успеха она будет должна нашим инвесторам #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!. Если мы отступим или потерпим неудачу, претензия аннулируется."
+ },
+ "te_nationalization.10.f": {
+  "en": "To the government, from the shareholders.\\n\\nWe enclose the deeds, the accounts and the letter in which we were told that our buildings are no longer ours. Our managers were given until the evening to leave. The staff were told to stay and to take their orders from an official. We are owed more than we have been offered, and we have no court to bring this to. We ask the government to act for us, and to tell us how.",
+  "ru": "Правительству от акционеров.\\n\\nПрилагаем купчие, счета и письмо, в котором нас известили, что наши здания больше нам не принадлежат. Нашим управляющим дали время до вечера, чтобы уехать. Персоналу велели остаться и выполнять приказы чиновника. Нам должны больше, чем предложили, и у нас нет суда, куда с этим обратиться. Просим правительство действовать от нашего имени и сообщить, каким образом."
+ },
+ "te_nationalization.10.g": {
+  "en": "The money is on its way. File the deeds.",
+  "ru": "Деньги уже в пути. Купчие — в архив."
+ },
+ "te_nationalization.10.g_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has settled the claim since we were asked.",
+  "ru": "Страна [SCOPE.sCountry('te_nz_host').GetName] урегулировала претензию уже после того, как к нам обратились."
+ },
+ "te_nationalization.10.t": {
+  "en": "Our Investors Want an Answer",
+  "ru": "Наши инвесторы ждут ответа"
+ },
+ "te_nationalization.11.a": {
+  "en": "Pay them, and be done with it.",
+  "ru": "Заплатить им и покончить с этим."
+ },
+ "te_nationalization.11.b": {
+  "en": "Half. That is more than they expected.",
+  "ru": "Половину. Это больше, чем они ждали."
+ },
+ "te_nationalization.11.b_tt": {
+  "en": "The claimant answers within a few days. If it accepts, we pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#! over five years, and the claim ends.",
+  "ru": "Истец отвечает через несколько дней. Если он согласится, мы выплатим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#! за пять лет, и претензия будет закрыта."
+ },
+ "te_nationalization.11.c": {
+  "en": "We owe them nothing.",
+  "ru": "Мы им ничего не должны."
+ },
+ "te_nationalization.11.c_tt": {
+  "en": "The claim stays open, and lenders stay wary of us. The claimant thinks again every three years. We can still pay from the journal entry.",
+  "ru": "Претензия остаётся открытой, а кредиторы относятся к нам настороженно. Истец пересматривает своё решение каждые три года. Заплатить всё ещё можно из записи в дневнике."
+ },
+ "te_nationalization.11.d_boycott": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us. Until we pay, its merchants will not trade with us, and it is asking other countries to follow.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] вступилось за владельцев, которых мы экспроприировали. Оно требует с нас #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!. Пока мы не заплатим, его торговцы не будут вести с нами дела, и оно призывает другие страны поступать так же."
+ },
+ "te_nationalization.11.d_claim": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and says that it will ask again until it is paid.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] вступилось за владельцев, которых мы экспроприировали. Оно требует с нас #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! и говорит, что будет повторять требование, пока не получит деньги."
+ },
+ "te_nationalization.11.d_ultimatum": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and it has begun to prepare its armed forces in case we refuse.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] вступилось за владельцев, которых мы экспроприировали. Оно требует с нас #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! и уже начало готовить вооружённые силы на случай нашего отказа."
+ },
+ "te_nationalization.11.f": {
+  "en": "Heard on the day the reply came:\\n\\n\\\"My wages come on the same day as before. I could not tell you who signs for them.\\\"\\n\\n\\\"They took money out of here every year. Now they want paying for leaving.\\\"\\n\\n\\\"We should have paid. Who will lend to us now?\\\"\\n\\n\\\"The new manager asked us how the pumps work. We showed him.\\\"",
+  "ru": "Слышно в день, когда пришёл ответ:\\n\\n«Жалованье приходит в тот же день, что и раньше. Кто его теперь подписывает, я и не скажу».\\n\\n«Они каждый год вывозили отсюда деньги. А теперь хотят, чтобы им заплатили за уход».\\n\\n«Надо было заплатить. Кто теперь даст нам в долг?»\\n\\n«Новый управляющий спросил нас, как работают насосы. Мы ему показали»."
+ },
+ "te_nationalization.11.t": {
+  "en": "The Owners' Government Replies",
+  "ru": "Ответ правительства владельцев"
+ },
+ "te_nationalization.12.a": {
+  "en": "Accept it, and close the file.",
+  "ru": "Принять и закрыть дело."
+ },
+ "te_nationalization.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] pays our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! over five years. Our claim ends, and so does any boycott.",
+  "ru": "Страна [SCOPE.sCountry('te_nz_host').GetName] выплатит нашим инвесторам #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! за пять лет. Наша претензия будет закрыта, равно как и любой бойкот."
+ },
+ "te_nationalization.12.b": {
+  "en": "All of it, or nothing.",
+  "ru": "Всё или ничего."
+ },
+ "te_nationalization.12.b_tt": {
+  "en": "Our claim stands.",
+  "ru": "Наша претензия остаётся в силе."
+ },
+ "te_nationalization.12.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] offers #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! to settle our claim for the property it took. It asks for a signed statement that nothing more is owed.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_host').GetName] предлагает #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#!, чтобы урегулировать нашу претензию за отнятое имущество. Оно просит подписать заявление о том, что больше ничего не должно."
+ },
+ "te_nationalization.12.f": {
+  "en": "\\\"Take it,\\\" said the older partner. \\\"Half of something.\\\"\\n\\n\\\"Half of what is ours.\\\"\\n\\n\\\"It was ours. Now it is a file. Every year the file gets thicker, and we pay the people who keep it.\\\"\\n\\n\\\"If we sign this, the next government that wants our property will know the price.\\\"\\n\\n\\\"Then write that down, and send it to the government with my note. Let them weigh the two.\\\"",
+  "ru": "«Берите, — сказал старший партнёр. — Половина чего-то».\\n\\n«Половина того, что принадлежит нам».\\n\\n«Принадлежало. Теперь это папка с делом. С каждым годом она всё толще, а мы платим тем, кто её хранит».\\n\\n«Если мы это подпишем, следующее правительство, которое захочет наше имущество, будет знать цену».\\n\\n«Так напишите это и отправьте правительству вместе с моей запиской. Пусть взвесят и то и другое»."
+ },
+ "te_nationalization.12.t": {
+  "en": "Half a Loaf",
+  "ru": "С паршивой овцы хоть шерсти клок"
+ },
+ "te_nationalization.2.a": {
+  "en": "Everything has a price. Name ours.",
+  "ru": "Всему есть цена. Назовём свою."
+ },
+ "te_nationalization.2.a_tt": {
+  "en": "We agree to sell for the full value, with interest, over five years. [SCOPE.sCountry('te_nz_host').GetName] can still take the property for less, or drop the matter.",
+  "ru": "Мы соглашаемся продать за полную стоимость, с процентами, в течение пяти лет. Страна [SCOPE.sCountry('te_nz_host').GetName] всё ещё может забрать имущество за меньшую сумму или оставить эту затею."
+ },
+ "te_nationalization.2.b": {
+  "en": "Offer them a share in the profits.",
+  "ru": "Предложить им долю в прибыли."
+ },
+ "te_nationalization.2.b_tt": {
+  "en": "If [SCOPE.sCountry('te_nz_host').GetName] accepts, our investors keep their property, and we pay #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what they earn there. During that time, [SCOPE.sCountry('te_nz_host').GetName] can't give notice again.",
+  "ru": "Если страна [SCOPE.sCountry('te_nz_host').GetName] согласится, наши инвесторы сохранят имущество, а мы будем платить #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#! в месяц в течение десяти лет. Сумма зависит от того, сколько они там зарабатывают. Всё это время страна [SCOPE.sCountry('te_nz_host').GetName] не сможет уведомить нас снова."
+ },
+ "te_nationalization.2.c": {
+  "en": "Tell them to keep their hands off it.",
+  "ru": "Скажите им, чтобы не тянули к этому руки."
+ },
+ "te_nationalization.2.c_tt": {
+  "en": "We refuse. [SCOPE.sCountry('te_nz_host').GetName] must now take the property against our will, or drop the matter.",
+  "ru": "Мы отказываемся. Теперь страна [SCOPE.sCountry('te_nz_host').GetName] должна либо забрать имущество против нашей воли, либо оставить эту затею."
+ },
+ "te_nationalization.2.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has told us that it means to take over everything our investors own there. The property is worth #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!. It is waiting for our answer before it decides.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_host').GetName] сообщило нам, что намерено забрать всё, чем там владеют наши инвесторы. Это имущество стоит #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!. Прежде чем принять решение, оно ждёт нашего ответа."
+ },
+ "te_nationalization.2.f": {
+  "en": "\\\"I have managed this company's affairs there for as long as I have worked, and I will tell you what I told the official who came. We bought the land. We built what stands on it. We pay the taxes we are asked to pay, and we employ their people. If their government wants us gone, let it say so in writing and name a sum, and I will send it to the directors. I will not hand over the keys because someone has asked me politely.\\\"",
+  "ru": "«Я веду там дела этой компании столько, сколько работаю, и скажу вам то же, что сказал явившемуся чиновнику. Мы купили землю. Мы построили то, что на ней стоит. Мы платим все налоги, какие с нас требуют, и нанимаем их людей. Если их правительство хочет, чтобы мы ушли, пусть так и напишет и назовёт сумму, а я отправлю это директорам. Я не отдам ключи только потому, что меня вежливо попросили»."
+ },
+ "te_nationalization.2.t": {
+  "en": "A Letter About Our Property",
+  "ru": "Письмо о нашем имуществе"
+ },
+ "te_nationalization.20.a": {
+  "en": "They are right. Bring us the list.",
+  "ru": "Они правы. Принесите нам список."
+ },
+ "te_nationalization.20.a_tt": {
+  "en": "We choose an owner to give notice to. If we then give notice to none, #v lower strata#! turn against us.",
+  "ru": "Мы выбираем владельца, которого уведомим. Если после этого мы никого не уведомим, #v низший класс#! обернётся против нас."
+ },
+ "te_nationalization.20.b": {
+  "en": "A deed is a deed, whoever holds it.",
+  "ru": "Купчая есть купчая, в чьих бы руках она ни была."
+ },
+ "te_nationalization.20.b_tt": {
+  "en": "Nothing is taken. Nobody asks again for eight years.",
+  "ru": "Ничего не забирают. Восемь лет об этом никто не спросит."
+ },
+ "te_nationalization.20.d": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy, and people have begun to ask why. Speakers read out lists of foreign firms and what they earn here. Some of the government's own supporters have signed a petition that asks it to take over an industry.",
+  "ru": "Иностранцы владеют #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! нашей экономики, и люди начали спрашивать почему. Ораторы зачитывают списки иностранных фирм и суммы, которые те здесь зарабатывают. Кое-кто из сторонников самого правительства подписал петицию с требованием взять в свои руки целую отрасль."
+ },
+ "te_nationalization.20.f": {
+  "en": "A foreman stood on a crate at the gate and read from a sheet of paper. He read the name of the company, then the name of the city where its owners live, then a sum. He waited while the people at the back asked those in front what he had said. Then he read the next name. When he had finished the sheet he folded it, got down, and carried the crate back inside, because the shift was starting.",
+  "ru": "Мастер встал на ящик у проходной и читал с листа бумаги. Он прочёл название компании, потом название города, где живут её владельцы, потом сумму. Он подождал, пока стоявшие сзади переспрашивали у передних, что он сказал. Затем прочёл следующее название. Дочитав лист, он сложил его, слез и унёс ящик обратно внутрь, потому что начиналась смена."
+ },
+ "te_nationalization.20.t": {
+  "en": "Whose Country Is It?",
+  "ru": "Чья это страна?"
+ },
+ "te_nationalization.3.a": {
+  "en": "Take the share, and leave them the keys.",
+  "ru": "Берём долю, а ключи оставим им."
+ },
+ "te_nationalization.3.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_who').GetName] pays us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what its investors earn here. During that time, we can't give any owner notice.",
+  "ru": "Страна [SCOPE.sCountry('te_nz_who').GetName] платит нам #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#! в месяц в течение десяти лет. Сумма зависит от того, сколько здесь зарабатывают её инвесторы. Всё это время мы не можем уведомить ни одного владельца."
+ },
+ "te_nationalization.3.b": {
+  "en": "Pay them what it is worth.",
+  "ru": "Заплатим, сколько это стоит."
+ },
+ "te_nationalization.3.b_agreed_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет. Страна [SCOPE.sCountry('te_nz_who').GetName] на это согласилась, поэтому это не стоит нам ни [Concept('concept_infamy','дурной славы')], ни ухудшения [Concept('concept_relations','отношений')], а любой договор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается по согласию."
+ },
+ "te_nationalization.3.b_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! за пять лет. Наши [concept_relations|l] ухудшаются на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Никто не имеет к нам претензий.\\nДоговор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается целиком, вместе с остальными статьями. Расторжение каждого стоит нам ещё #R 5#! [Concept('concept_infamy','дурной славы')]."
+ },
+ "te_nationalization.3.c": {
+  "en": "A third is fair, after all they have taken out.",
+  "ru": "Треть — это честно, после всего, что они вывезли."
+ },
+ "te_nationalization.3.c_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#! over five years. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the rest, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы выплачиваем #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#! за пять лет. Наш [Concept('concept_infamy','уровень дурной славы')] растёт на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#!, а [concept_relations|l] ухудшаются на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!. Страна [SCOPE.sCountry('te_nz_who').GetName] потребует остаток: #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!.\\nДоговор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается целиком, вместе с остальными статьями. Расторжение каждого стоит нам ещё #R 5#! [Concept('concept_infamy','дурной славы')]."
+ },
+ "te_nationalization.3.d_price": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] answers that its investors will sell. They want the full value of the property, #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!, with interest. The decree that takes it over is drafted, except for the paragraph that says how much we pay.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] отвечает, что его инвесторы готовы продать. Они хотят полную стоимость имущества, #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!, с процентами. Декрет об изъятии составлен, за исключением пункта о том, сколько мы платим."
+ },
+ "te_nationalization.3.d_refusal": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] refuses to discuss the matter. Its investors will not sell, and it warns us not to touch what they own, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree is drafted, except for the paragraph that says how much we pay.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] отказывается обсуждать этот вопрос. Его инвесторы не станут продавать, и оно предостерегает нас от посягательств на их собственность стоимостью #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. Декрет составлен, за исключением пункта о том, сколько мы платим."
+ },
+ "te_nationalization.3.d_share": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] offers us a share in the profits if its investors may keep their property, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree that takes it over is drafted too, except for the paragraph that says how much we pay.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_nz_who').GetName] предлагает нам долю в прибыли, если его инвесторы сохранят своё имущество стоимостью #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. Декрет об изъятии тоже составлен, за исключением пункта о том, сколько мы платим."
+ },
+ "te_nationalization.3.e": {
+  "en": "They have been paid many times over. Give them nothing.",
+  "ru": "Им уже заплачено с лихвой. Не давать ничего."
+ },
+ "te_nationalization.3.e_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay nothing. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the whole value, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "ru": "Мы забираем все уровни (#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!), которыми здесь владеет страна [SCOPE.sCountry('te_nz_who').GetName]. Они требуют от нас [Concept('concept_bureaucracy','бюрократии')], как и все уровни в категории «[concept_nationally_owned]».\\nМы не платим ничего. Наш [Concept('concept_infamy','уровень дурной славы')] растёт на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#!, а [concept_relations|l] ухудшаются на #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!. Страна [SCOPE.sCountry('te_nz_who').GetName] потребует всю стоимость: #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!.\\nДоговор, дающий её инвесторам [Concept('concept_foreign_investment_rights','права на зарубежные инвестиции')], прекращается целиком, вместе с остальными статьями. Расторжение каждого стоит нам ещё #R 5#! [Concept('concept_infamy','дурной славы')]."
+ },
+ "te_nationalization.3.f": {
+  "en": "The clerk had written the decree out three times, once for each sum, so that no time would be lost. The three copies lay side by side on the long table. Each had the same heading, the same list of buildings and the same space at the foot for a signature. The clerk filled the inkwell, squared the edges of the paper and went to stand by the door.",
+  "ru": "Писарь переписал декрет трижды, по разу для каждой суммы, чтобы не терять времени. Три экземпляра лежали бок о бок на длинном столе. У каждого был тот же заголовок, тот же перечень зданий и то же место внизу для подписи. Писарь наполнил чернильницу, подровнял края бумаг и встал у двери."
+ },
+ "te_nationalization.3.g": {
+  "en": "Think better of it, and burn the drafts.",
+  "ru": "Передумать и сжечь черновики."
+ },
+ "te_nationalization.3.g_tt": {
+  "en": "We withdraw the notice, and nothing is taken. We can give notice again in two years.",
+  "ru": "Мы отзываем уведомление, и ничего не забирают. Снова уведомить можно через два года."
+ },
+ "te_nationalization.3.t": {
+  "en": "The Price of It",
+  "ru": "Цена вопроса"
+ },
+ "te_one_party.1.a": {
+  "en": "Call the Central Committee together tonight, all of it.",
+  "ru": "Созвать сегодня же ночью Центральный комитет в полном составе."
+ },
+ "te_one_party.1.b": {
+  "en": "Send for the generals, and have them bring their troops.",
+  "ru": "Послать за генералами, и пусть приведут войска."
+ },
+ "te_one_party.1.c": {
+  "en": "Have the police arrest them before the meeting opens.",
+  "ru": "Пусть полиция арестует их до начала заседания."
+ },
+ "te_one_party.1.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has been counting votes among the leadership. The matter of [ROOT.GetCountry.GetRuler.GetFullName] is down for tomorrow's meeting, and several of those who will attend have already been promised something. We heard of it tonight from one of them, who has since stopped answering the door. There is time to call on one part of the state for help before the meeting opens.",
+  "ru": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] подсчитывает голоса среди руководства. Вопрос, где фигурирует [ROOT.GetCountry.GetRuler.GetFullName], вынесен на завтрашнее заседание, и нескольким из его участников уже кое-что пообещано. Мы узнали об этом сегодня вечером от одного из них, который с тех пор перестал открывать дверь. До начала заседания ещё есть время позвать на помощь какую-то одну часть государства."
+ },
+ "te_one_party.1.f": {
+  "en": "The list had been folded so many times that it was coming apart. She laid it on the desk and held the corners down.\\n\\n\\\"These nine have promised their votes. These four want to be asked first. These two said yes to both sides.\\\"\\n\\n\\\"And you?\\\"\\n\\n\\\"I brought you the list.\\\"\\n\\nI read the names again, slowly, and put a small mark beside each one I had promoted myself. There were seven marks by the time I reached the bottom. I asked her to keep the others waiting downstairs, and then I asked who else had seen the paper.",
+  "ru": "Список складывали столько раз, что он разваливался на части. Она положила его на стол и придержала уголки.\\n\\n«Эти девять обещали свои голоса. Эти четверо хотят, чтобы их сначала спросили. Эти двое сказали „да“ обеим сторонам».\\n\\n«А вы?»\\n\\n«Я принесла вам список».\\n\\nЯ вновь медленно перечитываю фамилии и ставлю маленькую пометку возле каждого, кого сам продвигал. К концу списка пометок набирается семь. Я прошу её, чтобы остальных пока подержали внизу, а потом спрашиваю, кто ещё видел эту бумагу."
+ },
+ "te_one_party.1.t": {
+  "en": "A Plot Against the Leader",
+  "ru": "Заговор против лидера"
+ },
+ "te_one_party.10.a": {
+  "en": "Ambition is no crime. Keep an eye on the visitors.",
+  "ru": "Честолюбие не преступление. Присматривайте за посетителями."
+ },
+ "te_one_party.10.b": {
+  "en": "Offer our friend a great office, and plenty of paperwork.",
+  "ru": "Предложим нашему другу высокий пост и побольше бумажной работы."
+ },
+ "te_one_party.10.d": {
+  "en": "People have begun to take their problems to [SCOPE.sCharacter('te_ops_rival_now').GetFullName] instead of [ROOT.GetCountry.GetRuler.GetFullName]. The visitors are officials with posts to fill and officers with complaints, and most of them leave satisfied. Nothing disloyal has been said, at least not where our own people could hear it.",
+  "ru": "Люди стали идти со своими заботами не туда, где сидит [ROOT.GetCountry.GetRuler.GetFullName], а туда, где принимает [SCOPE.sCharacter('te_ops_rival_now').GetFullName]. Это чиновники с вакансиями и офицеры с жалобами, и большинство из них уходят довольными. Ничего нелояльного сказано не было — по крайней мере там, где это могли бы услышать наши люди."
+ },
+ "te_one_party.10.f": {
+  "en": "From the porter's book, visitors to the lower office:\\n\\nA works manager came about a post for a nephew. The visit took ten minutes.\\nTwo officers came about their quarters. They had been to the upper office first and were told to write a letter.\\nA district secretary came to pay respects and brought pears.\\nAn official from the upper office came to ask how many visitors there had been. The book was shown.\\nA widow came about a pension. She was given a chair and a paper to take to the cashier.",
+  "ru": "Из книги вахтёра, посетители нижней канцелярии:\\n\\nДиректор завода приходил насчёт места для племянника. Визит занял десять минут.\\nДва офицера приходили насчёт квартир. Сначала они были в верхней канцелярии, и там им велели написать письмо.\\nСекретарь райкома заходил засвидетельствовать почтение и принёс груши.\\nЧиновник из верхней канцелярии приходил узнать, сколько было посетителей. Книгу ему показали.\\nЗаходила вдова насчёт пенсии. Ей предложили стул и дали бумагу для кассира."
+ },
+ "te_one_party.10.t": {
+  "en": "A Rival in the Party",
+  "ru": "Соперник в партии"
+ },
+ "te_one_party.12.a": {
+  "en": "Hold the ministries and call up everyone who will come.",
+  "ru": "Удержать министерства и призвать всех, кто придёт."
+ },
+ "te_one_party.12.b": {
+  "en": "Let them through. I won't have soldiers shooting soldiers.",
+  "ru": "Пропустите их. Я не допущу, чтобы солдаты стреляли в солдат."
+ },
+ "te_one_party.12.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has stopped asking the party for anything. Troops under the rival's command have left their barracks without orders from us, and their officers say that they answer to nobody else now. [ROOT.GetCountry.GetRuler.GetFullName] still has the seat of government and whatever units choose to come. Every commander in the country is being asked today which side they are on.",
+  "ru": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] больше ничего не просит у партии. Войска под командованием соперника покинули казармы без нашего приказа, и их офицеры говорят, что больше никому не подчиняются. [ROOT.GetCountry.GetRuler.GetFullName] всё ещё держит резиденцию правительства и те части, которые пожелают прийти. Каждого командира в стране сегодня спрашивают, на чьей он стороне."
+ },
+ "te_one_party.12.f": {
+  "en": "\\\"You are the duty officer, so take this down as I say it. My company was woken in the dark and told it was an exercise. We marched for two hours and were stopped beside a bridge, and a major I had never seen before handed out live ammunition. I asked him whose exercise it was. He told me to look after my men and wait for the order. I have thirty of them outside your gate and they have had nothing to eat. I would like somebody to tell me what I am part of.\\\"",
+  "ru": "«Вы дежурный офицер, так запишите с моих слов. Мою роту подняли в темноте и сказали, что это учения. Мы шли два часа, нас остановили у моста, и какой-то майор, которого я раньше не видел, раздал боевые патроны. Я спросил, чьи это учения. Он велел мне присматривать за своими людьми и ждать приказа. У ваших ворот их тридцать, и они ничего не ели. Мне бы хотелось, чтобы кто-нибудь объяснил, в чём я участвую»."
+ },
+ "te_one_party.12.t": {
+  "en": "The Troops Are Out",
+  "ru": "Войска вышли из казарм"
+ },
+ "te_one_party.2.a": {
+  "en": "Put the traitor over the border and close the matter.",
+  "ru": "Выслать предателя за границу и закрыть вопрос."
+ },
+ "te_one_party.2.b": {
+  "en": "There will be a trial in the morning and a sentence by noon.",
+  "ru": "Утром суд, к полудню приговор."
+ },
+ "te_one_party.2.c": {
+  "en": "Find our comrade a post, and let everyone see how it was done.",
+  "ru": "Найти товарищу должность, и пусть все видят, как это делается."
+ },
+ "te_one_party.2.d": {
+  "en": "The meeting was held, and it went the other way. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is under guard in a side room, and the others who were in on it have been explaining themselves since morning. [ROOT.GetCountry.GetRuler.GetFullName] still leads the party. What becomes of the prisoner has to be settled before the news is given out.",
+  "ru": "Заседание состоялось, и всё пошло по-другому. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] под охраной в боковой комнате, а остальные участники с самого утра дают объяснения. [ROOT.GetCountry.GetRuler.GetFullName] по-прежнему во главе партии. Прежде чем обнародовать новость, нужно решить, что станет с арестованным."
+ },
+ "te_one_party.2.f": {
+  "en": "\\\"You are the officer of the watch, so I will give you my report as it was. I had the door of the side room. My orders were that nobody went in and nobody came out, and nobody told me who was inside, though I had saluted that face at every parade since I joined. Toward morning there was a knock from the other side. The voice asked whether the meeting had finished, and I said I couldn't say. It asked for something to eat. I passed in my own bread, and I know that was against orders.\\\"",
+  "ru": "«Вы вахтенный офицер, так что доложу всё как было. Я стоял у двери боковой комнаты. Приказ был никого не впускать и не выпускать, и никто не сказал мне, кто внутри, хотя этому лицу я отдавал честь на каждом параде с самого поступления на службу. Под утро с той стороны постучали. Голос спросил, кончилось ли заседание, и я ответил, что не могу сказать. Он попросил чего-нибудь поесть. Я передал свой хлеб, и я знаю, что это было против приказа»."
+ },
+ "te_one_party.2.t": {
+  "en": "The Plot Fails",
+  "ru": "Заговор провалился"
+ },
+ "te_one_party.3.a": {
+  "en": "A house in the country, a pension, and no visitors.",
+  "ru": "Дом в деревне, пенсия и никаких посетителей."
+ },
+ "te_one_party.3.b": {
+  "en": "Exile, for the old leader and every friend who asks why.",
+  "ru": "Изгнание — старому лидеру и всякому другу, который спросит почему."
+ },
+ "te_one_party.3.d": {
+  "en": "[ROOT.GetCountry.GetRuler.GetFullName] spoke for an hour and nobody took the leader's side. The vote was not close. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is already sitting at the head of the table, and the guards at the door have been changed. The papers for the handover are drawn up, except for the paragraph on what is to happen to the old leader.",
+  "ru": "[ROOT.GetCountry.GetRuler.GetFullName] держит речь целый час, и никто не встаёт на сторону лидера. Голосование не было упорным. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] уже сидит во главе стола, а охрану у дверей сменили. Бумаги о передаче власти составлены, за исключением пункта о том, что будет со старым лидером."
+ },
+ "te_one_party.3.f": {
+  "en": "The portraits came down between midnight and four. The caretaker did the offices on the upper floors himself, because the ladder was his and he did not like other people using it.\\n\\nEach frame left a pale square on the wall. He was told that new pictures were being printed and would be the same size. He measured one of the squares anyway and wrote the figure on his cuff.\\n\\nIn the last office a secretary was packing, so he sat down on the ladder and waited until the box was tied and carried out. Then he took that one down too.",
+  "ru": "Портреты сняли между полуночью и четырьмя часами. Кабинеты на верхних этажах комендант обошёл сам, потому что стремянка была его и он не любил, когда ею пользовались другие.\\n\\nОт каждой рамы на стене оставался светлый прямоугольник. Ему сказали, что новые портреты уже печатают и они будут того же размера. Он всё равно измерил один прямоугольник и записал цифру на манжете.\\n\\nВ последнем кабинете секретарша собирала вещи, поэтому он присел на стремянку и подождал, пока коробку перевяжут и вынесут. Потом снял и этот портрет."
+ },
+ "te_one_party.3.t": {
+  "en": "The Leader Falls",
+  "ru": "Падение лидера"
+ },
+ "te_one_party.4.a": {
+  "en": "The short list. Send the police for that one tonight.",
+  "ru": "Короткий список. Послать полицию за этим сегодня же ночью."
+ },
+ "te_one_party.4.b": {
+  "en": "The long list. We will clean the house from top to bottom.",
+  "ru": "Длинный список. Вычистим дом сверху донизу."
+ },
+ "te_one_party.4.c": {
+  "en": "Lock both lists away. This is not the time.",
+  "ru": "Запереть оба списка. Сейчас не время."
+ },
+ "te_one_party.4.d": {
+  "en": "The security service has drawn up two lists. The short one has a single name on it, [SCOPE.sCharacter('te_ops_rival_now').GetFullName]. The long one goes on through the party offices, the general staff and the service itself, and most of those on it are there because somebody else on it named them. Both lists need a signature from [ROOT.GetCountry.GetRuler.GetFullName].",
+  "ru": "Служба безопасности составила два списка. В коротком одно имя — [SCOPE.sCharacter('te_ops_rival_now').GetFullName]. Длинный тянется через партийные учреждения, генеральный штаб и саму службу, и большинство попали в него потому, что их назвал кто-то из того же списка. На обоих нужна подпись: [ROOT.GetCountry.GetRuler.GetFullName]."
+ },
+ "te_one_party.4.f": {
+  "en": "\\\"This one was my instructor,\\\" the younger officer said.\\n\\n\\\"Then you can confirm the spelling.\\\"\\n\\nThey worked down the page. Where two people had the same name, the older officer put both. Where a name had already been arrested in another matter, he drew a line through it and moved everyone below up by one, so the total would have to be made good at the end.\\n\\n\\\"How many do they want?\\\"\\n\\n\\\"They haven't said.\\\"\\n\\n\\\"So how do we know when to stop?\\\"\\n\\nThe older officer turned the sheet over. The back was ruled as well.",
+  "ru": "«Этот был моим наставником», — сказал младший офицер.\\n\\n«Тогда вы можете проверить написание».\\n\\nОни спускались по странице. Если у двоих оказывалась одна фамилия, старший офицер вписывал обоих. Если кого-то уже арестовали по другому делу, он вычёркивал фамилию и сдвигал всех ниже на строку, так что в конце пришлось бы добирать до общего числа.\\n\\n«Сколько им нужно?»\\n\\n«Они не сказали».\\n\\n«Тогда откуда нам знать, когда остановиться?»\\n\\nСтарший офицер перевернул лист. Оборот тоже был разлинован."
+ },
+ "te_one_party.4.t": {
+  "en": "The Lists",
+  "ru": "Списки"
+ },
+ "te_one_party.5.a": {
+  "en": "Every delegate is to be somebody we have picked ourselves.",
+  "ru": "Каждый делегат должен быть отобран нами лично."
+ },
+ "te_one_party.5.b": {
+  "en": "Give [SCOPE.sCharacter('te_ops_rival_now').GetFullName] and a few friends their seats.",
+  "ru": "Дайте места: [SCOPE.sCharacter('te_ops_rival_now').GetFullName] и ещё несколько друзей."
+ },
+ "te_one_party.5.c": {
+  "en": "Let them speak. I would rather hear it in the hall.",
+  "ru": "Пусть говорят. Лучше я услышу это в зале."
+ },
+ "te_one_party.5.d": {
+  "en": "The party has kept [ROOT.GetCountry.GetRuler.GetFullName] as its leader, and the congress now meets to say so. The delegates are still being chosen in the districts. Whoever settles that list decides what the congress will hear, and who among the delegates will go home with a seat on the Central Committee.",
+  "ru": "Партия сохранила лидера — это [ROOT.GetCountry.GetRuler.GetFullName], — и теперь съезд собирается, чтобы это подтвердить. Делегатов ещё выбирают в округах. Кто утвердит этот список, тот и решит, что услышит съезд и кто из делегатов вернётся домой членом Центрального комитета."
+ },
+ "te_one_party.5.f": {
+  "en": "To the district committee, from its delegate to the congress. The sittings lasted four days. We heard the reports on the first two and stood to applaud when the platform did. On the third day a delegate from the mines went past the agreed time and spoke about housing. The chair let it run on for a while before ringing the bell. On the last day the names of the new Central Committee were read out and approved. I enclose the printed resolutions, my notes on the housing speech, and the receipt for my lodging.",
+  "ru": "Окружному комитету от его делегата на съезде. Заседания длились четыре дня. Первые два мы слушали доклады и вставали аплодировать, когда вставал президиум. На третий день делегат от шахт превысил регламент и говорил о жилье. Председатель дал ему поговорить ещё немного, прежде чем позвонить в колокольчик. В последний день зачитали и утвердили имена нового Центрального комитета. Прилагаю отпечатанные резолюции, мои заметки о речи про жильё и квитанцию за проживание."
+ },
+ "te_one_party.5.t": {
+  "en": "The Party Congress",
+  "ru": "Партийный съезд"
+ },
+ "te_one_party.6.a": {
+  "en": "The congress has voted. Hand over the keys.",
+  "ru": "Съезд проголосовал. Передайте ключи."
+ },
+ "te_one_party.6.b": {
+  "en": "The vote was a mistake. Clear the hall and call it void.",
+  "ru": "Голосование было ошибкой. Очистить зал и объявить его недействительным."
+ },
+ "te_one_party.6.d": {
+  "en": "The congress has passed over [SCOPE.sCharacter('te_ops_old').GetFullName] and named [SCOPE.sCharacter('te_ops_new').GetFullName] to lead. The old leader has not left the building, and the office staff are still taking orders from both. If the vote is to be set aside, it has to be done before the delegates go home.",
+  "ru": "Съезд обошёл прежнего лидера — это [SCOPE.sCharacter('te_ops_old').GetFullName] — и назвал нового: [SCOPE.sCharacter('te_ops_new').GetFullName]. Прежний лидер не покинул здание, и сотрудники аппарата всё ещё выполняют приказы обоих. Если отменять голосование, то до того, как делегаты разъедутся по домам."
+ },
+ "te_one_party.6.f": {
+  "en": "Heard in the building on the last evening of the congress:\\n\\n\\\"I typed the result twice, once for each of them. Both copies say the same thing.\\\"\\n\\n\\\"The guards on the stairs asked me whose guards they were. I told them to stay on the stairs.\\\"\\n\\n\\\"My delegation voted for the change. We would like that to be kept in the minutes, and we would like to go home.\\\"\\n\\n\\\"They both asked me for the seal. I said it was locked up, which is true.\\\"",
+  "ru": "Слышно в здании в последний вечер съезда:\\n\\n«Я дважды перепечатала результат, по разу для каждого. В обоих экземплярах написано одно и то же».\\n\\n«Караульные на лестнице спросили меня, чьи они караульные. Я велел им оставаться на лестнице».\\n\\n«Наша делегация голосовала за перемены. Мы хотели бы, чтобы это осталось в протоколе, и хотели бы уехать домой».\\n\\n«Они оба просили у меня печать. Я сказал, что она заперта, и это правда»."
+ },
+ "te_one_party.6.t": {
+  "en": "The Party Chooses Another",
+  "ru": "Партия выбирает другого"
+ },
+ "te_one_party.7.a": {
+  "en": "The party has made its choice. We will stand behind it.",
+  "ru": "Партия сделала выбор. Мы его поддержим."
+ },
+ "te_one_party.7.b": {
+  "en": "The strongest should lead. That means [SCOPE.sCharacter('te_ops_rival_now').GetFullName].",
+  "ru": "Вести должен сильнейший. А это [SCOPE.sCharacter('te_ops_rival_now').GetFullName]."
+ },
+ "te_one_party.7.c": {
+  "en": "No more single leaders. We will decide everything together.",
+  "ru": "Хватит единоличных лидеров. Будем всё решать вместе."
+ },
+ "te_one_party.7.d": {
+  "en": "The leader is dead, and [ROOT.GetCountry.GetRuler.GetFullName] has taken over the office for now. The party has no rule for what comes next that everyone accepts. The senior leadership has been shut in one room since the funeral arrangements were settled, and the officials outside need to know whose name goes on the orders.",
+  "ru": "Лидер мёртв, и пост пока занимает [ROOT.GetCountry.GetRuler.GetFullName]. У партии нет признанного всеми правила на то, что будет дальше. С тех пор как уладили вопросы похорон, высшее руководство сидит взаперти в одной комнате, а чиновникам снаружи нужно знать, чьё имя ставить на приказах."
+ },
+ "te_one_party.7.f": {
+  "en": "The protocol clerk drew up three plans for the funeral. One placed the mourners by rank, and two people claimed the same place. Another went by length of service, but the oldest member could not stand for that long. The plan that was used put them all in a half circle around the coffin, an arm's length apart.\\n\\nOn the morning itself the clerk came early to chalk the floor. Four of them were there already, in their coats, standing where the marks would go. The clerk chalked around their boots.",
+  "ru": "Протокольный служащий составил три плана похорон. В одном скорбящих расставили по рангу, и двое претендовали на одно и то же место. Другой строился по стажу, но старейший член партии не смог бы простоять так долго. Принятый план ставил всех полукругом у гроба, на расстоянии вытянутой руки друг от друга.\\n\\nВ то утро служащий пришёл пораньше разметить пол мелом. Четверо уже были там, в пальто, и стояли там, где должны были быть метки. Служащий обвёл мелом их ботинки."
+ },
+ "te_one_party.7.t": {
+  "en": "The Empty Chair",
+  "ru": "Пустое кресло"
  },
  "te_orbital_debris.1.a": {
   "en": "Keep the climbers running",
@@ -30055,6 +30763,54 @@
   "en": "The Suspension Lapses",
   "ru": "Приостановка истекает"
  },
+ "te_prc.1.a": {
+  "en": "Search the storerooms, and take the worst of them to court.",
+  "ru": "Обыскать склады и отдать злостных нарушителей под суд."
+ },
+ "te_prc.1.b": {
+  "en": "Leave them be. People have to eat.",
+  "ru": "Оставить их в покое. Людям надо что-то есть."
+ },
+ "te_prc.1.d": {
+  "en": "Goods that shops say they do not have can be bought at the back door for more than the legal price. Some traders keep two sets of books. The price inspectors have brought us a list of names and asked for more men. The traders on the list say that at the legal price they lose money on every sale.",
+  "ru": "Товары, которых, по словам лавочников, у них нет, можно купить с чёрного хода дороже законной цены. Некоторые торговцы ведут двойную бухгалтерию. Инспекторы по ценам принесли нам список имён и просят дать им больше людей. Торговцы из списка говорят, что по законной цене каждая продажа идёт им в убыток."
+ },
+ "te_prc.1.f": {
+  "en": "The inspector bought a pound of sugar at the front counter, and the shopkeeper weighed it and took the legal price. Then she walked around to the yard. Six people were waiting there with bags. A boy was handing out parcels from a cart and taking the money in his cap. He asked her how many she wanted. She bought one, wrote the price on the wrapping, and put it in her case beside the first.",
+  "ru": "Инспектор купил у прилавка фунт сахара, лавочница взвесила его и взяла законную цену. Потом она вышла на задний двор. Там ждали шестеро с сумками. Мальчишка раздавал с тележки свёртки и собирал деньги в кепку. Он спросил, сколько ей нужно. Она купила один, записала цену на обёртке и положила его в портфель рядом с первым."
+ },
+ "te_prc.1.t": {
+  "en": "Under the Counter",
+  "ru": "Из-под полы"
+ },
+ "te_prc.2.a": {
+  "en": "They have made their point. Loosen the controls.",
+  "ru": "Они своё доказали. Ослабить контроль."
+ },
+ "te_prc.2.b": {
+  "en": "We will not be hurried. The controls stay as they are.",
+  "ru": "Нас не поторопить. Контроль остаётся как есть."
+ },
+ "te_prc.2.c": {
+  "en": "Then we will come and collect the goods ourselves.",
+  "ru": "Тогда мы сами придём за товарами."
+ },
+ "te_prc.2.d": {
+  "en": "Producers have decided that our price controls can't last much longer. Until they end, many producers are keeping their goods. Herds stay on the farms, and finished cloth stays in the warehouses. Shops open in the morning with little to sell. Producers say that they will send everything they have on the day the controls are lifted.",
+  "ru": "Производители решили, что наш контроль цен долго не продержится. Пока он не отменён, многие придерживают товар. Стада остаются на фермах, а готовое сукно — на складах. Лавки открываются по утрам, а продавать почти нечего. Производители говорят, что отправят всё, что у них есть, в тот день, когда контроль снимут."
+ },
+ "te_prc.2.f": {
+  "en": "To the office of prices, from the owner of a cloth mill.\\n\\nYou ask why I have shipped nothing this month. My warehouse is full, as your inspector saw. The legal price is below what I paid for the yarn. My competitors are holding their stock until the price is free, and if I sell now I will have nothing left when they begin. I am breaking no law by keeping my own cloth dry. When the order on cloth is withdrawn, I can load the first wagons the same afternoon.",
+  "ru": "В управление цен от владельца суконной фабрики.\\n\\nВы спрашиваете, почему я за этот месяц ничего не отгрузил. Мой склад полон, как видел ваш инспектор. Законная цена ниже той, что я заплатил за пряжу. Конкуренты придерживают запасы, пока цену не освободят, и если я продам сейчас, то останусь ни с чем, когда они начнут торговать. Я не нарушаю никаких законов, держа собственное сукно в сухости. Как только приказ о сукне отменят, я смогу загрузить первые подводы в тот же день."
+ },
+ "te_prc.2.t": {
+  "en": "Nothing to Sell",
+  "ru": "Нечего продавать"
+ },
+ "te_prc_loosen_event_tt": {
+  "en": "Our [concept_te_price_controls] become one stage looser. We can't change the stage again for three months, or for a year if they end.",
+  "ru": "Наш [concept_te_price_controls|l] смягчается на одну ступень. Мы не сможем снова сменить ступень три месяца, а если контроль прекратится — год."
+ },
  "te_px.1.a": {
   "en": "Arm the government. We know who we are dealing with.",
   "ru": "Вооружить правительство. Мы знаем, с кем имеем дело."
@@ -30142,6 +30898,258 @@
  "te_px.3.t": {
   "en": "Told to Stop",
   "ru": "Велено прекратить"
+ },
+ "te_reb.1.a": {
+  "en": "Hold the towns and wait.",
+  "ru": "Удерживать города и ждать."
+ },
+ "te_reb.1.b": {
+  "en": "Send columns into the countryside.",
+  "ru": "Отправить колонны в деревню."
+ },
+ "te_reb.1.c": {
+  "en": "Find out what they complain of, and start there.",
+  "ru": "Выяснить, на что они жалуются, и начать с этого."
+ },
+ "te_reb.1.d": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. Its fighters have driven the government's officials out of the outlying villages and collect money there themselves. They hold no town, but few people will tell the soldiers where they are.",
+  "ru": "Движение «[SCOPE.sPoliticalMovement('te_reb_mv').GetName]» взялось за оружие в области [SCOPE.sState('te_reb_seat').GetName]. Его бойцы выгнали чиновников из отдалённых деревень и сами собирают там деньги. Ни одного города они не держат, но мало кто скажет солдатам, где они."
+ },
+ "te_reb.1.f": {
+  "en": "To the government, from the collector of taxes for the upper districts. I have been unable to complete this quarter's rounds. In four villages the elders told me, politely, that the tax had already been paid. When I asked to whom, they showed me receipts. The receipts are numbered and signed, and the sums are lower than ours. I have copied two of them and attach the copies. My guide has asked to be released from his duties, and I have let him go. I ask for an escort, or for other work.",
+  "ru": "Правительству от сборщика налогов верхних округов. Я не смог закончить объезд за этот квартал. В четырёх деревнях старосты вежливо сказали мне, что налог уже уплачен. Когда я спросил, кому, они показали квитанции. Квитанции пронумерованы и подписаны, а суммы в них меньше наших. Две из них я переписал и прилагаю копии. Мой проводник попросил освободить его от обязанностей, и я его отпустил. Прошу дать мне охрану или другую работу."
+ },
+ "te_reb.1.t": {
+  "en": "The Rising",
+  "ru": "Восстание"
+ },
+ "te_reb.2.a": {
+  "en": "Put the officers on trial.",
+  "ru": "Отдать офицеров под суд."
+ },
+ "te_reb.2.a_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 4%#!",
+  "ru": "[Concept('concept_activism','Активизм')] движения падает на #G 4%#!"
+ },
+ "te_reb.2.b": {
+  "en": "Pay to rebuild every house.",
+  "ru": "Оплатить восстановление каждого дома."
+ },
+ "te_reb.2.b_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\nThe movement's [Concept('concept_activism','Activism')] falls by #G 2%#!",
+  "ru": "Мы платим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[Concept('concept_activism','Активизм')] движения падает на #G 2%#!"
+ },
+ "te_reb.2.c": {
+  "en": "The army did what it was sent to do.",
+  "ru": "Армия сделала то, для чего её послали."
+ },
+ "te_reb.2.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 2#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "ru": "[concept_te_reb_ground] падает на #G 2#!\\n[Concept('concept_activism','Активизм')] движения растёт на #R 4%#!"
+ },
+ "te_reb.2.d": {
+  "en": "Soldiers searching for rebels in [SCOPE.sState('te_reb_seat').GetName] burned a village and killed people who had carried no weapons. The officers say that they were fired on from the houses. The survivors have walked to the nearest town, and what they say about that day is spreading from there.",
+  "ru": "Солдаты, искавшие мятежников в области [SCOPE.sState('te_reb_seat').GetName], сожгли деревню и убили людей, у которых не было оружия. Офицеры говорят, что по ним стреляли из домов. Уцелевшие дошли пешком до ближайшего города, и оттуда расходятся их рассказы об этом дне."
+ },
+ "te_reb.2.f": {
+  "en": "An old woman was sweeping the step of a house that had no walls. She swept the ash into a pan, carried it to the edge of the field, tipped it out and came back. The officer who had been sent to count the houses waited until she had finished a trip and asked how many people had lived there. She told him the names, the youngest first. He wrote them down. When his page was full he turned it over, and she waited for him to be ready.",
+  "ru": "Старуха подметала порог дома, у которого не осталось стен. Она смела золу в совок, отнесла на край поля, высыпала и вернулась. Офицер, посланный пересчитать дома, дождался конца очередной ходки и спросил, сколько людей там жило. Она назвала ему имена, начиная с младших. Он записал. Когда страница кончилась, он перевернул её, и она подождала, пока он будет готов."
+ },
+ "te_reb.2.t": {
+  "en": "The Burned Village",
+  "ru": "Сожжённая деревня"
+ },
+ "te_reb.3.a": {
+  "en": "Double the escorts.",
+  "ru": "Удвоить охрану обозов."
+ },
+ "te_reb.3.b": {
+  "en": "Close that road.",
+  "ru": "Закрыть эту дорогу."
+ },
+ "te_reb.3.b_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 4#!",
+  "ru": "[concept_te_reb_ground] растёт на #R 4#!"
+ },
+ "te_reb.3.c": {
+  "en": "Arm the villages along the road.",
+  "ru": "Вооружить деревни вдоль дороги."
+ },
+ "te_reb.3.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 3#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ru": "[concept_te_reb_ground] падает на #G 3#!\\n[Concept('concept_activism','Активизм')] движения растёт на #R 2%#!"
+ },
+ "te_reb.3.d": {
+  "en": "Rebels in [SCOPE.sState('te_reb_seat').GetName] stopped one of our supply convoys on the road and emptied it. They had known the day and the route. The garrisons beyond that road have food for a few weeks, and the army asks how the next convoy should travel.",
+  "ru": "Мятежники в области [SCOPE.sState('te_reb_seat').GetName] остановили на дороге один из наших обозов и опустошили его. Они знали и день, и маршрут. У гарнизонов за этой дорогой продовольствия на несколько недель, и армия спрашивает, как должен идти следующий обоз."
+ },
+ "te_reb.3.f": {
+  "en": "Losses on the road, as reported by the officer in command:\\n\\nEleven wagons. The first and the last were stopped, and the rest could not turn.\\nAll of the ammunition. It was carried off by hand, so there were many of them.\\nThe flour, except six sacks. Those had split, and we found women from the village scooping up what had spilled.\\nThe pay chest. The key was in the paymaster's pocket, and the lock had not been forced.\\nNineteen men. Seven were released the next morning without their boots.",
+  "ru": "Потери на дороге, по донесению командира:\\n\\nОдиннадцать подвод. Первую и последнюю остановили, а остальные не смогли развернуться.\\nВсе боеприпасы. Их унесли на руках, значит, людей было много.\\nМука, кроме шести мешков. Эти порвались, и мы застали деревенских женщин, которые сгребали просыпанное.\\nДенежный ящик. Ключ был в кармане казначея, а замок не взломан.\\nДевятнадцать человек. Семерых отпустили на следующее утро без сапог."
+ },
+ "te_reb.3.t": {
+  "en": "The Convoy",
+  "ru": "Обоз"
+ },
+ "te_reb.4.a": {
+  "en": "Write the paper.",
+  "ru": "Написать бумагу."
+ },
+ "te_reb.4.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 8#!",
+  "ru": "[concept_te_reb_ground] падает на #G 8#!"
+ },
+ "te_reb.4.b": {
+  "en": "They can surrender like anyone else.",
+  "ru": "Пусть сдаются, как все."
+ },
+ "te_reb.4.b_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ru": "[Concept('concept_activism','Активизм')] движения растёт на #R 2%#!"
+ },
+ "te_reb.4.d": {
+  "en": "A teacher from [SCOPE.sState('te_reb_seat').GetName] has come to the government on behalf of some of the rebels. Relief has reached their villages, and they are ready to give up their weapons if they are pardoned. The army objects to pardoning men who have shot at soldiers.",
+  "ru": "Учитель из области [SCOPE.sState('te_reb_seat').GetName] пришёл в правительство от имени части мятежников. Помощь дошла до их деревень, и они готовы сложить оружие, если их помилуют. Армия возражает против помилования людей, стрелявших в солдат."
+ },
+ "te_reb.4.f": {
+  "en": "\\\"I am a schoolteacher, and I have come to you because both sides have had children in my classroom. I do not speak for all of them. I speak for some forty men in two valleys who are cold and would like to go home. They have seen your officials write down what people complain of. They have seen some of it put right. They will bring their rifles. What they want from you is a paper with each man's name on it that says he will not be arrested, and they want to see the paper first.\\\"",
+  "ru": "«Я школьный учитель и пришёл к вам, потому что в моём классе учились дети с обеих сторон. Я говорю не от всех. Я говорю от каких-то сорока человек в двух долинах, которые мёрзнут и хотели бы вернуться домой. Они видели, как ваши чиновники записывают жалобы людей. Они видели, как кое-что из этого исправляют. Они принесут свои винтовки. А от вас им нужна бумага с именем каждого, где сказано, что его не арестуют, и они хотят сначала увидеть эту бумагу»."
+ },
+ "te_reb.4.t": {
+  "en": "The Go-Between",
+  "ru": "Посредник"
+ },
+ "te_reb.5.a": {
+  "en": "Watch the border more closely.",
+  "ru": "Усилить наблюдение за границей."
+ },
+ "te_reb.5.a_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[concept_te_reb_ground] falls by #G 3#!",
+  "ru": "Мы платим #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[concept_te_reb_ground] падает на #G 3#!"
+ },
+ "te_reb.5.b": {
+  "en": "Go across and burn them.",
+  "ru": "Перейти границу и сжечь их."
+ },
+ "te_reb.5.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 12#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "ru": "[concept_te_reb_ground] падает на #G 12#!\\n[Concept('concept_activism','Активизм')] движения растёт на #R 2%#!"
+ },
+ "te_reb.5.c": {
+  "en": "Leave the border alone.",
+  "ru": "Не трогать границу."
+ },
+ "te_reb.5.c_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 3#!",
+  "ru": "[concept_te_reb_ground] растёт на #R 3#!"
+ },
+ "te_reb.5.d": {
+  "en": "The rebels of [SCOPE.sState('te_reb_seat').GetName] rest, train and collect supplies in camps on the other side of the border, in [SCOPE.sCountry('te_reb_host').GetName]. Our soldiers have orders not to cross. Each time they come close to a rebel band, it slips over the line and returns some days later.",
+  "ru": "Мятежники из области [SCOPE.sState('te_reb_seat').GetName] отдыхают, обучаются и запасаются в лагерях по ту сторону границы, в стране [SCOPE.sCountry('te_reb_host').GetName]. Нашим солдатам приказано границу не переходить. Всякий раз, когда они подбираются к отряду мятежников, тот ускользает за линию и через несколько дней возвращается."
+ },
+ "te_reb.5.f": {
+  "en": "To the government, from the commander of the border posts. We followed the tracks of about sixty men to the boundary and stopped there, as ordered. On the far side we could see tents, cooking fires and a rifle range. Their wounded are treated there, and new men are trained there. The guards on that side waved to us. I have forty men for a stretch of border that takes three days to walk. I ask for either more men or new orders.",
+  "ru": "Правительству от командира пограничных постов. Мы прошли по следам около шестидесяти человек до рубежа и, как приказано, остановились. На той стороне видны палатки, костры и стрельбище. Там лечат их раненых и обучают новичков. Тамошние караульные помахали нам. У меня сорок человек на участок границы, который обходить три дня. Прошу либо больше людей, либо новые приказы."
+ },
+ "te_reb.5.t": {
+  "en": "Camps Across the Border",
+  "ru": "Лагеря за границей"
+ },
+ "te_reb.6.a": {
+  "en": "Hold a public trial.",
+  "ru": "Устроить открытый суд."
+ },
+ "te_reb.6.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 10#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "ru": "[concept_te_reb_ground] падает на #G 10#!\\n[Concept('concept_activism','Активизм')] движения растёт на #R 4%#!"
+ },
+ "te_reb.6.b": {
+  "en": "Send the prisoner far away.",
+  "ru": "Отправить пленника подальше."
+ },
+ "te_reb.6.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 6#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 1%#!",
+  "ru": "[concept_te_reb_ground] падает на #G 6#!\\n[Concept('concept_activism','Активизм')] движения растёт на #R 1%#!"
+ },
+ "te_reb.6.c": {
+  "en": "Let the prisoner go home, and say so.",
+  "ru": "Отпустить пленника домой и объявить об этом."
+ },
+ "te_reb.6.c_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 5%#!",
+  "ru": "[Concept('concept_activism','Активизм')] движения падает на #G 5%#!"
+ },
+ "te_reb.6.d": {
+  "en": "A patrol in [SCOPE.sState('te_reb_seat').GetName] has captured the person who commands the rebels there. The news reached the villages before the prisoner reached our garrison. The rebels have no agreed successor, and the government has to decide what to do with the one it holds.",
+  "ru": "Патруль в области [SCOPE.sState('te_reb_seat').GetName] захватил человека, командующего тамошними мятежниками. Весть дошла до деревень раньше, чем пленника довели до нашего гарнизона. У мятежников нет согласованного преемника, и правительству предстоит решить, что делать с тем, кто у него в руках."
+ },
+ "te_reb.6.f": {
+  "en": "The soldiers had expected someone taller. The prisoner sat on a crate in the yard with both hands tied in front and asked for water. A corporal brought a cup and then did not know how to give it, so he held it, and the prisoner drank. People had begun to gather outside the gate. None of them shouted. A boy had climbed the wall to see, and the sentry told him to get down, and he did not get down.",
+  "ru": "Солдаты ожидали увидеть кого-то повыше ростом. Пленник сидел на ящике во дворе, со связанными спереди руками, и просил воды. Капрал принёс кружку, но не знал, как её отдать, так что сам держал её, пока пленник пил. За воротами начали собираться люди. Никто не кричал. Мальчишка залез на стену посмотреть, часовой велел ему слезть, а он не слез."
+ },
+ "te_reb.6.t": {
+  "en": "The Leader Is Taken",
+  "ru": "Вожак схвачен"
+ },
+ "te_reb.7.a": {
+  "en": "Bring the soldiers back to the towns.",
+  "ru": "Вернуть солдат в города."
+ },
+ "te_reb.7.a_tt": {
+  "en": "Our answer in [SCOPE.sState('te_reb_seat').GetName] becomes #b Hold the Towns#!\\nThe [concept_te_reb_campaign] falls by #G 4#!",
+  "ru": "Наш ответ в области [SCOPE.sState('te_reb_seat').GetName] меняется на #b «Удержание городов»#!\\n[concept_te_reb_campaign] падает на #G 4#!"
+ },
+ "te_reb.7.b": {
+  "en": "Bring half of them home.",
+  "ru": "Вернуть половину домой."
+ },
+ "te_reb.7.b_tt": {
+  "en": "The [concept_te_reb_campaign] we are heading for falls by #G 2#!\\n[concept_te_reb_ground] rises by #R 5#!",
+  "ru": "[concept_te_reb_campaign], к уровню которой мы идём, падает на #G 2#!\\n[concept_te_reb_ground] растёт на #R 5#!"
+ },
+ "te_reb.7.c": {
+  "en": "We will not leave before it is won.",
+  "ru": "Мы не уйдём, пока не победим."
+ },
+ "te_reb.7.d": {
+  "en": "Soldiers' letters from [SCOPE.sState('te_reb_seat').GetName] are being passed from hand to hand at home. They describe a fight in which the same ground is taken again and again. Families are asking the government how long this will last, and people who used to support the campaign have stopped saying so.",
+  "ru": "Письма солдат из области [SCOPE.sState('te_reb_seat').GetName] ходят дома по рукам. В них описывается борьба, в которой одну и ту же землю берут снова и снова. Семьи спрашивают правительство, сколько это будет длиться, а те, кто поддерживал кампанию, перестали об этом говорить."
+ },
+ "te_reb.7.f": {
+  "en": "Remarks heard in different parts of the capital.\\n\\n\\\"My son writes that they took the same hill three times. He does not say why they keep leaving it.\\\"\\n\\n\\\"If they want to go their own way up there, I would not send my brother to stop them.\\\"\\n\\n\\\"We cannot walk away now. What would I say to the family next door?\\\"\\n\\n\\\"The recruiter came to our street again. Every door was shut.\\\"",
+  "ru": "Разговоры в разных частях столицы.\\n\\n«Сын пишет, что они три раза брали один и тот же холм. Почему его всё время оставляют, он не говорит».\\n\\n«Если они там, наверху, хотят жить по-своему, я бы не послал брата им мешать».\\n\\n«Теперь нельзя уходить. Что я скажу соседям?»\\n\\n«Вербовщик опять был на нашей улице. Все двери были закрыты»."
+ },
+ "te_reb.7.t": {
+  "en": "Letters Home",
+  "ru": "Письма домой"
+ },
+ "te_reb.8.a": {
+  "en": "Pardon those who come home.",
+  "ru": "Помиловать тех, кто вернётся домой."
+ },
+ "te_reb.8.b": {
+  "en": "Leave them to the courts.",
+  "ru": "Пусть с ними разбирается суд."
+ },
+ "te_reb.8.d": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended. The movement it fought for no longer exists, and nobody is left to give its fighters orders. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ru": "Мятеж в области [SCOPE.sState('te_reb_seat').GetName] окончен. Движения, за которое он сражался, больше нет, и отдавать его бойцам приказы некому. Воевавшие понемногу возвращаются в свои деревни, где все знают, что они делали."
+ },
+ "te_reb.8.d_1": {
+  "en": "The army has beaten the rebellion in [SCOPE.sState('te_reb_seat').GetName]. The last bands have broken up, and patrols walk roads that they had not used since it began. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ru": "Армия разбила мятеж в области [SCOPE.sState('te_reb_seat').GetName]. Последние отряды распались, и патрули ходят по дорогам, на которые не выезжали с самого его начала. Воевавшие понемногу возвращаются в свои деревни, где все знают, что они делали."
+ },
+ "te_reb.8.d_2": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended without a last battle. The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] is calmer than it was, and its fighters have buried their weapons or handed them in. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "ru": "Мятеж в области [SCOPE.sState('te_reb_seat').GetName] закончился без последнего боя. Движение «[SCOPE.sPoliticalMovement('te_reb_mv').GetName]» стало спокойнее, а его бойцы закопали оружие или сдали его. Воевавшие понемногу возвращаются в свои деревни, где все знают, что они делали."
+ },
+ "te_reb.8.f": {
+  "en": "Statements taken from people in the countryside.\\n\\n\\\"They stopped coming to us for food. Some time later we saw one of them at the market, buying nails.\\\"\\n\\n\\\"I kept two lists of who had paid, one for each side. I have burned one, and I will not tell you which.\\\"\\n\\n\\\"The soldiers are friendlier now. They ask the way.\\\"\\n\\n\\\"My daughter's husband is not back yet. Some of the others are.\\\"",
+  "ru": "Показания, записанные у жителей деревень.\\n\\n«Они перестали приходить к нам за едой. Через какое-то время мы увидели одного из них на рынке — гвозди покупал».\\n\\n«Я вёл два списка, кто заплатил, — по одному для каждой стороны. Один я сжёг, а какой — не скажу».\\n\\n«Солдаты теперь приветливее. Дорогу спрашивают».\\n\\n«Муж моей дочери ещё не вернулся. Некоторые другие вернулись»."
+ },
+ "te_reb.8.t": {
+  "en": "It Is Over",
+  "ru": "Всё кончено"
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

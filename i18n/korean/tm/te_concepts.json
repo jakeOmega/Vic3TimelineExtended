@@ -4287,6 +4287,18 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ko": "정적 추계는 예측이 아니라 현재 경제를 기준으로 한 세수 추정치입니다. 예산의 각 항목에 대한 현재 수입에, 기존 법과 초안이 해당 월에 정한 세율과 경제 현황 시점에 적용되던 세율의 비를 곱합니다. 이 추계는 인구층, 임금, 가격, 구매량이 그대로라고 가정합니다.\\n\\n수입은 법이 세금을 걷는 곳에서 계산합니다. 세금의 일부는 가격과 임금을 통해 전가될 수 있습니다.\\n\\n추계에는 다음과 같은 한계가 있습니다:\\n• 과세 상품과 농업 감면은 제외합니다.\\n• 그 밖의 징수 변화 요인은 변하지 않는다고 봅니다.\\n• 같은 예산 항목이 세법 밖의 세금도 걷으면, 세법의 세금과 함께 비례 조정합니다.\\n\\n농촌 과세 평가와 인두세는 인두세 항목을 함께 씁니다. 둘 다 걷는 동안 인두세 항목은 둘 사이의 어떤 배분으로도 가능한 범위를 보여 줍니다. 같은 이유로, 농촌 과세 평가나 인두세를 도입하거나 폐지하면 다른 쪽의 납세자 일부가 옮겨갑니다. 새 세율이 발효된 뒤 며칠간은 수입에 반영이 늦을 수 있습니다."
  },
+ "concept_te_backing_army_desc": {
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
+ },
+ "concept_te_backing_party_desc": {
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ko": "당내 지지는 지도자 자리를 둘러싼 싸움에서 얼마나 많은 당 간부가 지도자의 편에 설지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!를 향해 움직입니다. 이 수치는 45에서 시작해 다음을 더합니다:\\n• [concept_legitimacy]: 50을 기준으로 최대 ±10\\n• 지도자의 인기: 최대 ±10\\n• 재임 기간: 1년마다 1, 최대 15\\n• 집단 지도: +10\\n• 동원된 당 대회: +10\\n• 개방된 당 대회: -5\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 당을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
+ },
+ "concept_te_backing_police_desc": {
+  "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ko": "경찰의 지지는 보안 기구가 다른 누구도 아닌 지도자를 위해 얼마나 일하는지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!를 향해 움직입니다. 이 수치는 35에서 시작해 다음을 더합니다:\\n• $institution_home_affairs$ 레벨당: +5\\n• $law_secret_police$: +15\\n• 개인 통치: +10\\n• 집단 지도: -10\\n• 강화된 보안 기구: +15\\n• 최근 3년 이내의 공개 재판: +10\\n• 기관 전체 숙청: +15\\n• 경찰을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
+ },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
   "ko": "타임라인 확장에서 [concept_construction]은 국가의 고정된 포인트가 아니라 거래 가능한 상품입니다. 각 $building_construction_sector$(은)는 목재, 철, 강철 등을 사들여 [concept_market]에 건설을 판매합니다.\\n\\n건설 시장은 다음과 같이 작동합니다:\\n• 매주 정부가 [concept_treasury]에서 돈을 내고 건설을 일부 구매합니다.\\n• 매주 민간 투자자가 [concept_investment_pool]에서 일부를 구매합니다.\\n• 건설 현장은 구매한 건설을 건설 포인트로 바꿉니다. 게임은 건설이 진행 중인 곳에 건설 현장을 자동으로 배치합니다.\\n• 공장과 기반 시설도 유지비로 약간의 건설을 사용합니다.\\n• 구매자가 판매량보다 많이 원하면 가격이 오릅니다.\\n\\n자세한 내용은 도움말 페이지 #b $TE_CM_HOW_IT_WORKS$#!에 있습니다. 건설 패널의 $TE_CM_SECTION_HEADER$ 머리글 오른쪽에 있는 \\\"?\\\"를 누르면 열립니다.\\n\\n게임 설정에서 자유 시장 건설 게임 규칙으로 설비 전환 비용이나 모든 유지비를 면제할 수 있습니다. 또는 이 모든 것을 끄고 기본 게임의 건설로 되돌릴 수도 있습니다. 이 경우 건설 현장은 다른 정부 건물처럼 건설하고 확장하는 건설 부문이 됩니다."
@@ -4350,6 +4362,10 @@
  "concept_te_fai_control_gap_desc": {
   "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
   "ko": "통제 격차는 국가의 AI [concept_te_fai_capability]에서 [concept_te_fai_control]를 뺀 값입니다.\\n\\n• 10 미만, 통제됨: 위험 없음\\n• 10부터, 긴장: 대중의 경계심 증가\\n• 30부터, 통제 이탈: 대중의 경계심 급증\\n• 45부터, 위급: 국가가 고도 능력 시스템의 통제권을 잃을 수 있음"
+ },
+ "concept_te_hold_on_power_desc": {
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "ko": "권력 장악은 $law_single_party_state$ 국가의 지도자가 얼마나 안전하게 자리를 지키는지를 나타냅니다. 당내 지지(40%), 군부의 지지(30%), 경찰의 지지(30%)로 이루어집니다.\\n\\n각 지지는 매달 최대 2씩, 원인들을 합산한 수치를 향해 움직입니다.\\n\\n권력 장악의 효과는 다음과 같습니다:\\n• 50을 넘는 5포인트마다 [concept_legitimacy]이 1 증가하고, 50에 못 미치는 5포인트마다 1 감소합니다.\\n• 권력 장악이 45 미만이면 [concept_te_party_rival]가 지도자에 맞서 음모를 꾸밀 수 있습니다.\\n• 선거로 통치자를 뽑는 곳에서는, 40 미만인 지도자가 더 강한 [concept_interest_group]의 지도자에게 자리를 빼앗길 수 있습니다. 해당 집단의 [concept_clout]이 1% 앞설 때마다 지도자에게 필요한 수치가 1씩 늘어나며, 최대 75까지입니다."
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5007,9 +5023,41 @@
   "en": "An Unlocated holding is an organization's [Concept('concept_te_pa_cells','network')] or [Concept('concept_te_pa_armed_wing','armed wing')] whose strength the state knows but whose members it cannot find. An exposure Locates it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! months.\\n\\nWhile the organization is Underground or Armed:\\n• The acts done through an Unlocated holding go unattributed. If no other organization could have done it the same way, intelligence officers name a suspect.\\n• Prosecute needs a Located holding or a militia marching openly.\\n• Sweep needs the same, or Emergency Measures.",
   "ko": "소재 불명 보유 자산은 국가가 장악력은 알지만 구성원을 찾지 못하는 조직의 [Concept('concept_te_pa_cells','비밀 조직망')] 또는 [Concept('concept_te_pa_armed_wing','무장 조직')]입니다. 폭로되면 #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!개월 동안 소재가 파악됩니다.\\n\\n조직이 지하에 있거나 무장한 동안:\\n• 소재 불명 보유 자산을 통해 벌인 행동은 배후가 밝혀지지 않습니다. 같은 방식으로 할 수 있었던 다른 조직이 없으면 정보 요원이 용의자를 지목합니다.\\n• 기소에는 소재가 파악된 보유 자산이나 공개적으로 행진하는 민병대가 필요합니다.\\n• 일제 단속에도 같은 조건 또는 비상 조치가 필요합니다."
  },
+ "concept_te_party_rival_desc": {
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ko": "경쟁자는 지도자를 대신해 당을 이끌 수 있는 인물입니다. 경쟁자는 여권의 [concept_interest_group]을 이끌거나, 병력을 지휘하면서 여권의 이해 집단에 속해 있습니다.\\n\\n지도자의 지지는 경쟁자가 기반으로 하는 축에서 떨어집니다. 지휘관이면 군부, 그 밖의 인물이면 당 또는 경찰입니다. 10만큼 떨어지고, 경쟁자가 속한 집단의 [concept_clout] 1%마다 0.5가 더 떨어지며, 최대 35까지입니다.\\n\\n[concept_te_hold_on_power]이 45 미만이면 매달 음모가 일어날 수 있습니다. 확률은 모자라는 1포인트마다 0.5%이며, 최대 10%입니다:\\n• 경쟁자가 속한 집단의 [concept_approval]이 5 이상이면 절반이 되고, -5 이하이면 두 배가 됩니다.\\n• 집단 지도에서는 절반이 됩니다.\\n• 경쟁자가 고위직에 있는 동안에는 확률과 지지 감소가 모두 절반이 됩니다.\\n\\n충분한 병력을 지휘하는 경쟁자는 음모 대신 쿠데타를 일으킬 수 있습니다."
+ },
+ "concept_te_pent_up_prices_desc": {
+  "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
+  "ko": "억눌린 물가는 [concept_te_price_controls]가 억제해 온 물가 상승분을 전체 물가에 대한 백분율로 나타낸 것입니다. 6포인트의 인플레이션을 1년 동안 억제하면 6%가 쌓입니다.\\n\\n억눌린 물가는 나중에 터져 나옵니다. 통제를 멈추면, 억눌린 물가가 12%일 때 처음에는 물가가 12포인트 더 빠르게 오르고, 1년 뒤에는 약 4포인트 더 빠르게 오릅니다. 통제가 이어지는 동안에는 일부만 터져 나옵니다. 회피율이 40%라면 그중 40%입니다.\\n\\n통제가 억제하는 것보다 많이 터져 나오면, 연간 1포인트마다 [concept_tax_waste]가 1% 증가하고, 자본가와 자영업자의 투자 효율이 3% 감소하며, 하위 계층이 더 나은 삶을 기대하게 됩니다. 이 효과는 최대 10포인트까지 계산됩니다."
+ },
+ "concept_te_price_controls_desc": {
+  "en": "Price Controls are legal limits on what goods may be sold for. They hold back price rises when a country's inflation is above 2%, which can keep the country in a lower $banking_dash_mon_band_label$:\\n• $te_prc_ceilings_modifier$: up to 5 points\\n• $te_prc_rationing_modifier$: up to 10 points\\n\\nSome goods are sold above the legal price all the same. This is Evasion, the share of price rises that controls fail to hold back:\\n• 40% under $te_prc_ceilings_modifier$, 25% under $te_prc_rationing_modifier$\\n• 15% more, unless the country is at war with a great power\\n• 3% less for each level of $institution_police$\\nEvasion is never below 20% or above 80%. Selling above the legal price also gives organized crime more to do.\\n\\nControls do not lower inflation itself, the interest on debt, or what goods cost on the market. They do nothing against hyperinflation, and the $te_mon_real_wage_dividend$ is not paid while they last. What they hold back becomes [concept_te_pent_up_prices].",
+  "ko": "가격 통제는 상품을 팔 수 있는 가격에 두는 법적 제한입니다. 국가의 인플레이션이 2%를 넘을 때 물가 상승을 억제하며, 국가를 더 낮은 $banking_dash_mon_band_label$에 머물게 할 수 있습니다:\\n• $te_prc_ceilings_modifier$: 최대 5포인트\\n• $te_prc_rationing_modifier$: 최대 10포인트\\n\\n그래도 일부 상품은 법정 가격보다 비싸게 팔립니다. 이것이 회피율이며, 통제가 억제하지 못하는 물가 상승분의 비율입니다:\\n• $te_prc_ceilings_modifier$에서 40%, $te_prc_rationing_modifier$에서 25%\\n• 열강과 전쟁 중이 아니면 15% 추가\\n• $institution_police$ 레벨당 3% 감소\\n회피율은 20% 아래로 내려가거나 80%를 넘지 않습니다. 법정 가격보다 비싼 거래는 조직 범죄에도 더 많은 일거리를 줍니다.\\n\\n통제는 인플레이션 자체, 부채 이자, 시장의 상품 가격을 낮추지 않습니다. 초인플레이션에는 아무 효과가 없으며, 통제가 이어지는 동안 $te_mon_real_wage_dividend$은 지급되지 않습니다. 억제된 상승분은 [concept_te_pent_up_prices]가 됩니다."
+ },
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "ko": "지역 다양성이 50 미만이어서 한 행정 체제가 모든 지역에 맞을 만큼 지역이 비슷할 때 국가가 얻는 보너스입니다.\\n\\n수치가 0이고 효과를 모두 가져가는 법 하에서:\\n- 행정력: #v +10%#!\\n- 운동 급진성: #v −10%#!\\n\\n국가 권력 법이 몫을 가져가며, 단일 국가에서는 전부, 연방제에서는 절반이므로, 지역이 비슷하면 중앙집권 국가에 유리합니다."
+ },
+ "concept_te_reb_campaign_desc": {
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "ko": "장기 작전은 [concept_te_rebellion]과의 싸움이 국내에서 정부에 치르게 하는 대가이며, 0에서 18까지입니다. 1포인트마다 [concept_legitimacy]이 1 감소하고 평화 운동에 끌리는 사람이 4% 늘어납니다.\\n\\n토벌대나 경비 마을을 쓰면 3에서 시작하며, 계속하는 해마다 2씩 올라 12까지 오릅니다. 우리가 싸우는 반란이 해외에 있으면 50% 더 높습니다. 그만두면 매달 0.6씩 사그라듭니다."
+ },
+ "concept_te_reb_ground_desc": {
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ko": "장악 지역은 [concept_te_rebellion]이 농촌 지역을 얼마나 장악했는지를 나타내며, 0에서 100까지입니다. 매달 최대 2.5씩 오르고 최대 1.5씩 내립니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')], 무기, 험한 지형, 해외의 지원이 이를 높입니다. 정부의 대응은 이를 낮추며, 3년째 이후에는 시간도 이를 낮춥니다.\\n\\n반란이 일어난 주는 건설과 생산이 줄고, 이주해 오는 사람도 줄어듭니다. 40이 되면 이웃 주로 번질 수 있습니다. 반군이 장악한 지역이 넓을수록 운동의 [Concept('concept_activism','운동 참여 활동')]이 최대 15%까지 높아집니다.\\n\\n1년 이상 이어진 반란은 장악 지역이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다."
+ },
+ "concept_te_reb_reach_desc": {
+  "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
+  "ko": "군대의 활동 범위는 우리 병사들이 [concept_te_rebellion]의 농촌 지역을 얼마나 지킬 수 있는지를 나타내며, 30%에서 100%까지입니다. 토벌대와 경비 마을의 효과는 이에 비례합니다.\\n\\n우리 군대의 규모를 반란이 일어난 모든 주의 인구와 비교합니다. 다른 곳의 전쟁은 이를 50% 줄입니다."
+ },
+ "concept_te_rebellion": {
+  "en": "Rebellion",
+  "ko": "반란"
+ },
+ "concept_te_rebellion_desc": {
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다. 반란은 수도에서는 시작되지 않습니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
@@ -14299,6 +14347,42 @@
   "en": "• The named colony passes to the receiver at once and for good, with its specialization and its discoveries.\\n• It stays the receiver's when the treaty ends.",
   "ko": "• 명시한 식민지는 특화 분야와 발견물과 함께 즉시 영구히 받는 국가에 넘어갑니다.\\n• 조약이 끝나도 받는 국가의 소유로 남습니다."
  },
+ "te_cfl_armistice_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 우리나라가 정전 협정을 맺었습니다. 오늘로 전투가 끝납니다."
+ },
+ "te_cfl_armistice_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 [TARGET_COUNTRY.GetName](이)가 정전 협정을 맺었습니다. 이제 휴전선이 두 나라를 가릅니다."
+ },
+ "te_cfl_armistice_action_desc": {
+  "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
+  "ko": "군대가 서 있는 그 자리에서 긴 전쟁을 끝내자고 제안합니다. 우리와 상대국은 서로 점령한 상대의 주를 그대로 가지며, 그 뒤로는 휴전선이 두 나라를 가릅니다."
+ },
+ "te_cfl_armistice_action_effect_desc_first": {
+  "en": "We offer [TARGET_COUNTRY.GetName] an armistice",
+  "ko": "[TARGET_COUNTRY.GetName]에 정전 협정 제안"
+ },
+ "te_cfl_armistice_action_effect_desc_global": {
+  "en": "Ends a long war with a cease-fire line",
+  "ko": "휴전선을 두고 긴 전쟁 종결"
+ },
+ "te_cfl_armistice_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 정전 협정 제안"
+ },
+ "te_cfl_fortified_modifier_desc": {
+  "en": "Our army is dug in along the cease-fire line.",
+  "ko": "우리 군대가 휴전선을 따라 참호를 파고 있습니다."
+ },
+ "te_cfl_held_land_modifier_desc": {
+  "en": "Our army was here when the fighting stopped. No treaty has given us this land.",
+  "ko": "전투가 멈췄을 때 우리 군대가 이곳에 있었습니다. 이 땅을 우리에게 준 조약은 없습니다."
+ },
+ "te_cfl_tension_bar_desc": {
+  "en": "How close the line is to open fighting",
+  "ko": "휴전선에서 전투가 벌어지기까지 얼마나 가까운지"
+ },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
   "ko": "이 도표의 시스템은 더 이상 작동하지 않습니다."
@@ -14974,6 +15058,26 @@
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ko": "점령지에서 우리 보급 열차가 공격받고 병사들이 쉴 틈이 없습니다."
+ },
+ "te_io_about": {
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
+  "ko": "목적을 같이하는 국가들은 각자가 어느 블록에 있든 상설 기구로 서로를 묶을 수 있습니다. 직접 창설하거나 다른 국가가 창설하기를 기다리십시오."
+ },
+ "te_io_forsaken": {
+  "en": "Refused a Defense Call",
+  "ko": "방위 요청 거부"
+ },
+ "te_io_none": {
+  "en": "There are none yet.",
+  "ko": "아직 없습니다."
+ },
+ "te_io_soon": {
+  "en": "The first organizations can be founded from next month.",
+  "ko": "첫 기구는 다음 달부터 창설할 수 있습니다."
+ },
+ "te_io_title": {
+  "en": "International Organizations",
+  "ko": "국제 기구"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15699,6 +15803,30 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "ko": "이곳에 사는 영화 스타, 가수, 운동선수는 해외에도 이름이 알려져 있습니다."
  },
+ "te_nz_boycott": {
+  "en": "Foreign Boycott",
+  "ko": "외국의 불매 운동"
+ },
+ "te_nz_boycott_desc": {
+  "en": "Merchants in the country that claims our nationalized property refuse to deal with us.",
+  "ko": "우리가 국유화한 재산에 대해 청구를 제기한 나라의 상인들이 우리와의 거래를 거부합니다."
+ },
+ "te_nz_boycott_kept_desc": {
+  "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
+  "ko": "우리 외교관들이 우리 투자자의 재산을 빼앗은 나라에서 물건을 사지 말라고 다른 정부들에 요청하고 있습니다."
+ },
+ "te_nz_investor_distrust_desc": {
+  "en": "Lenders abroad remember that our government took foreign property.",
+  "ko": "해외의 대부업자들은 우리 정부가 외국인 재산을 빼앗았던 것을 기억합니다."
+ },
+ "te_nz_law_broken_desc": {
+  "en": "Our government took foreign property in a way that our own laws forbid.",
+  "ko": "우리 정부가 자국의 법이 금지하는 방식으로 외국인 재산을 빼앗았습니다."
+ },
+ "te_nz_pressure_bar_desc": {
+  "en": "How strongly we want it back",
+  "ko": "우리가 그것을 되찾기를 얼마나 강하게 원하는지"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ko": "국립 사관학교에서 교육받은 장교들은 정치에 발언권을 가진 자신감 있고 결속력 강한 계급을 이룹니다. $pm_officer_academies$에서 훈련한 정규군 대대의 비율에 비례합니다."
@@ -15718,6 +15846,114 @@
  "te_officers_class_desc": {
   "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
   "ko": "군부의 장교와 그 가족입니다. 시민권법이 복무를 기준으로 판단할 수 있도록 별도의 [concept_social_class]을 이룹니다."
+ },
+ "te_ops_army_bar_desc": {
+  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ko": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!(으)로 이동 중"
+ },
+ "te_ops_army_called_desc": {
+  "en": "The generals saved our leader from a plot, and they expect to be consulted.",
+  "ko": "장군들이 음모로부터 지도자를 구했으며, 이제 의견을 물어 주기를 기대합니다."
+ },
+ "te_ops_army_guard_desc": {
+  "en": "The commanders stand behind our leader, and a plotter would find few of them willing.",
+  "ko": "지휘관들이 지도자의 뒤를 지키고 있어, 음모를 꾸미는 자가 동조할 사람을 찾기 어렵습니다."
+ },
+ "te_ops_army_risk_desc": {
+  "en": "Too few of our commanders would come out to defend our leader.",
+  "ko": "지도자를 지키러 나설 지휘관이 너무 적습니다."
+ },
+ "te_ops_defied_congress_desc": {
+  "en": "The congress voted for another leader, and the vote was declared void.",
+  "ko": "당 대회가 다른 지도자를 선출했으나, 그 표결은 무효로 선언되었습니다."
+ },
+ "te_ops_firm_hand_desc": {
+  "en": "Our leader has firm backing in the party, the army and the police.",
+  "ko": "지도자가 당, 군부, 경찰의 확고한 지지를 받고 있습니다."
+ },
+ "te_ops_generals_paid_desc": {
+  "en": "We are paying our commanders in money, houses and decorations to stay loyal to the leader.",
+  "ko": "지휘관들이 지도자에게 충성하도록 돈과 주택, 훈장을 주고 있습니다."
+ },
+ "te_ops_group_honored_desc": {
+  "en": "The leader has given one of this group's own a high office.",
+  "ko": "지도자가 이 집단의 인물에게 고위직을 주었습니다."
+ },
+ "te_ops_group_purged_desc": {
+  "en": "The leader had the most prominent member of this group removed.",
+  "ko": "지도자가 이 집단에서 가장 저명한 인물을 제거했습니다."
+ },
+ "te_ops_high_office_desc": {
+  "en": "We have given the leader's rival a great office, with a staff and orders of its own to give.",
+  "ko": "지도자의 경쟁자에게 참모진과 독자적인 명령권을 갖춘 큰 직책을 주었습니다."
+ },
+ "te_ops_interregnum": {
+  "en": "An Unsettled Succession",
+  "ko": "불안정한 승계"
+ },
+ "te_ops_interregnum_desc": {
+  "en": "The leadership changed hands by a road that the party had never agreed on.",
+  "ko": "당이 합의한 적 없는 방식으로 지도부가 바뀌었습니다."
+ },
+ "te_ops_open_congress_desc": {
+  "en": "Delegates at the last party congress were allowed to speak against the leadership.",
+  "ko": "지난 당 대회에서는 대의원들이 지도부에 반대하는 발언을 할 수 있었습니다."
+ },
+ "te_ops_packed_congress_desc": {
+  "en": "Every delegate at the last party congress was picked by the leader's own office.",
+  "ko": "지난 당 대회의 모든 대의원은 지도자의 집무실에서 직접 골랐습니다."
+ },
+ "te_ops_party_bar_desc": {
+  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ko": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!(으)로 이동 중"
+ },
+ "te_ops_personal_rule_desc": {
+  "en": "The leader decides alone, and the party's committees sign what they are sent.",
+  "ko": "지도자가 혼자 결정하고, 당의 위원회는 내려온 것에 서명합니다."
+ },
+ "te_ops_police_bar_desc": {
+  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ko": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!(으)로 이동 중"
+ },
+ "te_ops_purged": {
+  "en": "The Apparatus Purged",
+  "ko": "숙청된 기관"
+ },
+ "te_ops_purged_desc": {
+  "en": "We have dismissed or arrested officers and officials by the list, and their replacements are still learning the work.",
+  "ko": "장교와 관리들을 명단에 따라 해임하거나 체포했으며, 후임자들은 아직 업무를 익히는 중입니다."
+ },
+ "te_ops_rewarded": {
+  "en": "Rewarded by the Leader",
+  "ko": "지도자의 포상"
+ },
+ "te_ops_rewarded_desc": {
+  "en": "This commander is paid in money, houses and decorations to stay loyal.",
+  "ko": "이 지휘관은 충성의 대가로 돈과 주택, 훈장을 받습니다."
+ },
+ "te_ops_security_built_desc": {
+  "en": "We have given the police more agents, more files and fewer people to answer to.",
+  "ko": "경찰에 더 많은 요원과 더 많은 서류철을 주었고, 보고해야 할 사람은 줄였습니다."
+ },
+ "te_ops_shared_leadership_desc": {
+  "en": "The senior leadership of the party decides together, and the leader only chairs the meeting.",
+  "ko": "당의 고위 지도부가 함께 결정하며, 지도자는 회의를 주재할 뿐입니다."
+ },
+ "te_ops_show_trial_desc": {
+  "en": "We tried and shot a leading member of the government for plotting.",
+  "ko": "음모를 꾸민 정부 고위 인사를 재판에 부쳐 총살했습니다."
+ },
+ "te_ops_war_lost_desc": {
+  "en": "We lost a war, and the party and the army want to know whose fault it was.",
+  "ko": "우리는 전쟁에서 졌고, 당과 군부는 누구의 잘못인지 알고 싶어 합니다."
+ },
+ "te_ops_war_won_desc": {
+  "en": "We won a war, and our leader's picture hangs beside the news of it.",
+  "ko": "우리는 전쟁에서 이겼고, 승전보 옆에는 지도자의 초상이 걸립니다."
+ },
+ "te_ops_weak_hand_desc": {
+  "en": "Too few people in the party, the army and the police stand behind our leader.",
+  "ko": "당, 군부, 경찰에서 지도자의 편에 서는 사람이 너무 적습니다."
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -15907,6 +16143,34 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ko": "모든 부대의 당 위원들이 병사와, 병사를 통해 그 가족에게 정부에 대한 충성을 가르칩니다. $pm_political_commissars$에서 훈련한 정규군 대대의 비율에 비례합니다."
  },
+ "te_prc_ceilings_modifier_desc": {
+  "en": "The government has set the highest price that common goods may be sold for.",
+  "ko": "정부가 생활필수품을 팔 수 있는 최고 가격을 정했습니다."
+ },
+ "te_prc_empty_shelves_modifier_desc": {
+  "en": "Producers are waiting for controls to end, and we have refused to end them.",
+  "ko": "생산자들은 통제가 끝나기를 기다리고 있고, 우리는 끝내기를 거부했습니다."
+ },
+ "te_prc_left_alone_modifier_desc": {
+  "en": "Our inspectors have stopped asking what is sold at the back door.",
+  "ko": "단속원들이 뒷문에서 무엇이 팔리는지 더는 묻지 않습니다."
+ },
+ "te_prc_raids_modifier_desc": {
+  "en": "Inspectors are searching storerooms and prosecuting traders who sell above the legal price.",
+  "ko": "단속원들이 창고를 수색하고 법정 가격보다 비싸게 파는 상인들을 기소하고 있습니다."
+ },
+ "te_prc_rationing_modifier_desc": {
+  "en": "Scarce goods are sold at a set price, and each household may buy only its share.",
+  "ko": "귀한 상품은 정해진 가격에 팔리며, 각 가구는 자기 몫만 살 수 있습니다."
+ },
+ "te_prc_release_modifier_desc": {
+  "en": "Prices that our controls held down are catching up, and taxes are worth less by the time they are collected.",
+  "ko": "통제로 억눌렸던 가격이 따라잡고 있으며, 세금은 걷힐 때쯤이면 가치가 떨어집니다."
+ },
+ "te_prc_requisition_modifier_desc": {
+  "en": "We have seized goods that producers were keeping off the market.",
+  "ko": "생산자들이 시장에 내놓지 않던 상품을 압수했습니다."
+ },
  "te_px_arms_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리에게 무기를 보내는 것을 중단했습니다."
@@ -16090,6 +16354,54 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "ko": "어느 연구 공유재가 이 국가에 $te_rc_technology_embargo$를 부과했습니다. 금수가 지속되는 동안 [concept_technology_spread]가 감소하며, 세계 [concept_innovation]에서 블록이 차지하는 비중이 클수록 더 크게 감소합니다."
+ },
+ "te_reb_calmed_modifier_desc": {
+  "en": "The government is putting right what the movement's people complain of.",
+  "ko": "정부가 운동에 속한 사람들의 불만거리를 바로잡고 있습니다."
+ },
+ "te_reb_campaign_modifier_desc": {
+  "en": "People are tired of sending soldiers against a rebellion in their own country.",
+  "ko": "사람들은 자국의 반란에 맞서 병사를 보내는 데 지쳤습니다."
+ },
+ "te_reb_cost_modifier_desc": {
+  "en": "The army, the guards and the relief that answer a rebellion have to be paid for.",
+  "ko": "반란에 대응하는 군대, 경비대, 구호에는 비용이 듭니다."
+ },
+ "te_reb_courts_modifier_desc": {
+  "en": "Men who fought in the rebellion are being tried one by one.",
+  "ko": "반란에 가담해 싸운 사람들이 한 명씩 재판을 받고 있습니다."
+ },
+ "te_reb_escorts_modifier_desc": {
+  "en": "Supplies travel only under heavy guard, which slows them and uses up more of them.",
+  "ko": "보급품은 삼엄한 호위 아래에서만 이동하며, 그만큼 느려지고 소모도 커집니다."
+ },
+ "te_reb_officers_tried_modifier_desc": {
+  "en": "Officers are answering in court for what their men did to a village.",
+  "ko": "장교들이 부하들이 마을에 저지른 일에 대해 법정에서 해명하고 있습니다."
+ },
+ "te_reb_pardons_modifier_desc": {
+  "en": "The government has pardoned people who fired on its soldiers.",
+  "ko": "정부가 자국 병사들에게 총을 쏜 사람들을 사면했습니다."
+ },
+ "te_reb_relief_modifier_desc": {
+  "en": "Officials are settling complaints in the countryside, and the government has to back them against everyone who profits from the old ways.",
+  "ko": "관리들이 농촌의 민원을 해결하고 있으며, 정부는 옛 방식으로 이득을 보는 모든 이에 맞서 관리들을 뒷받침해야 합니다."
+ },
+ "te_reb_rising_modifier_desc": {
+  "en": "Armed rebels move about here at night, and builders and settlers stay away.",
+  "ko": "밤이면 무장한 반군이 돌아다녀, 건설업자와 정착민이 발길을 끊었습니다."
+ },
+ "te_reb_stirred_modifier_desc": {
+  "en": "The movement's rebels hold ground, and the way the government fights them is making new ones.",
+  "ko": "운동의 반군이 지역을 장악하고 있으며, 정부의 싸우는 방식이 새로운 반군을 만들어 내고 있습니다."
+ },
+ "te_reb_veterans_modifier_desc": {
+  "en": "Many of these soldiers fought in the countryside before the war began, and they know the land.",
+  "ko": "이 병사들 중 다수는 전쟁 전에 농촌에서 싸운 적이 있어 지리를 압니다."
+ },
+ "te_reb_villages_modifier_desc": {
+  "en": "People here live behind fences and walk long distances to their fields.",
+  "ko": "이곳 사람들은 울타리 안에서 살며 밭까지 먼 길을 걸어갑니다."
  },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
