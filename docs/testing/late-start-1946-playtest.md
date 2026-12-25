@@ -1,8 +1,8 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Twenty-two test games had run by December 24, 2026, none
+What only the game can show about `companions/late_start_1946`. Twenty-three test games had run by December 24, 2026, none
 with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth and
-the twenty-second to January 1954, and the twenty-first to January 1948.
+the twenty-second and twenty-third to January 1954, and the twenty-first to January 1948.
 
 Holding since the fourteenth: no empire freed whole before 1951. India divided on June 1, 1947 in all but two games since the
 tenth; in those Britain's AI chose a dominion (21st) or refused (20th), and three such answers in 23 are the odds it is
@@ -17,22 +17,21 @@ Seen to work in the twenty-first and twenty-second: American peasants steady to 
 or a dominion, Israel alive in 1954, no `TE_CM_PRIVATE_CAP` line outside India. NATO was founded with ten members in April
 1949 and all stayed until 1953. By January 1954, 13 of the 16 biggest economies were larger than in the twentieth.
 
-What the twenty-third plays first:
+Seen to work in the twenty-third: nobody united Germany, Italy, Yugoslavia or the Balkans; Afghanistan stayed free; no Dominion
+became a colony; the 1946 parties took (`late_start_parties`), ten groups moved into theirs; NATO in May 1949 with nine
+members. By the logs: China's war ended in April 1949 with a Nationalist victory, Vietnam settled without a war or a
+treaty, Palestine became one state, and 237 self-checks were OK.
+
+What the twenty-fourth plays first:
 
 | Seen before | Changed |
 |---|---|
-| West Germany took Austria, tried to annex East Germany in July 1953 and from November 30 fought France, Britain and Italy, with the United States beside it, to unite Germany. France and Britain left NATO over it (22nd) | The AI doesn't unite Germany, Italy or Yugoslavia before 1966 (`te_ai_may_found_unions`). Expect Austria on the map in 1954 |
-| Yugoslavia fought for a Balkan Federation in 1947 and took Trieste, Macedonia and Western Thrace (22nd) | The same, in the main mod's formation |
-| China's war ended after 18 months with nothing settled, though the Communists held Manchuria (22nd) | A war without a winner leaves the line where the armies stand. An AI side that is losing gives out below 25 war support. "China", below |
-| Stalin lost office on April 1, 1950, after an election campaign, alive and well (22nd) | He is put back the same month while the party rules alone: `TE_LATE_START Stalin put back` |
-| Romania, Hungary and North Korea left the Eastern bloc between April and June 1949 (22nd) | The AI leaves a bloc at -600, not -400: the bloc's own modifier took 100 from its members' view |
-| Britain's AI made colonies of South Africa (1948) and Australia (1949) (22nd) | Dominions have the Statute of Westminster for 20 years |
-| The USSR made Afghanistan a protectorate in April 1950 (20th) and February 1947 (22nd) | A truce of ten years, for their treaty of 1931 |
-| Israel's 12 battalions fell to 3 in its first month with or without debt, and its debt grew again after the gifts ended (21st, 22nd) | The gifts last ten years, and three battalions are enough for the self-check |
-| Britain voted between Whigs and Tories (22nd, seen by the owner) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
-| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | From the twenty-fourth game: the census no longer raises the share of Americans who work from 30 to 34 in 100 so soon. Expect some 17% in 1954 |
-| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
-| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st, by a log that read a fifth too high) | From the twenty-fourth game: states shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
+| The Soviet AI opened a play to make Denmark a protectorate in June 1949, a month after it joined NATO. America came in, the war ran past 1953, and each used atomic bombs in 1950 (23rd) | NATO's AI members and Moscow's AI camp in Europe have a truce of six years from the day each joined (`te_late_start_nato_deters`). Look for any play across the line, and any before NATO |
+| Stalin lost office after the election of March 1950 (22nd, 23rd), and in the 23rd he could not be found to be put back | The Soviet Union's first election is on March 14, 1954. Expect Stalin until March 1953. If the engine holds an election sooner, `TE_LATE_START Stalin` lines say so |
+| Peasants in Britain and France rose from 25% and 35% in January 1946 to half in 1947 and stayed there, their colonies counted in; unemployed: 11% in India, 14% in China, 13% to 16% in Germany's western zones in January 1948 (23rd) | States shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
+| American peasants rose from 18.5% in 1948 to 23.5% in 1954 with few out of work (22nd), but fell from 13% to 3% (23rd) | The census no longer raises the share of Americans who work from 30 to 34 in 100 so soon |
+| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | America opens with 214, for 75% of the world's cars (really 82%), and 27 countries make cars instead of 50. They still earn well as the game opens, so look for the price again: investors may go on building |
+| Denmark, Finland and Ireland opened with 16, 13 and 12 goods more than 40% over their base price, and with services 52% to 99% under it; two years later 6, 11 and 7 goods still were (23rd) | They sell what they really sold (`data/exports.csv`) |
 
 ## How to run
 
@@ -67,6 +66,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
 | `late_start_israel` | A month after it is founded Israel has three battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
@@ -245,6 +245,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
   Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
   `te_asia46_free_japan`.
+  If America's subject was called into the war in Korea, does peace with it in 1952 leave it out of that war or in it?
+- **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
+  whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
+  named, or did the group's party come and go with it?
 - **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
   and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the
   Valley, Jammu and Ladakh. As India, `event te_asia46.21`, third option, tries the open war.

@@ -46,6 +46,7 @@ te_amer46.70 = {
 			text = te_amer46_tt_dg_stays
 			set_global_variable = { name = te_amer46_degaulle value = 2 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_general_stays }
 		add_modifier = { name = te_amer46_general_stays months = 36 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -189,7 +190,15 @@ te_amer46.73 = {
 	placement = ROOT
 
 	title = te_amer46.73.t
-	desc = te_amer46.73.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.73.d_one_chamber
+				trigger = { global_var:te_amer46_constitution ?= 1 }
+			}
+			desc = te_amer46.73.d
+		}
+	}
 	flavor = te_amer46.73.f
 
 	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
@@ -209,6 +218,7 @@ te_amer46.73 = {
 		name = te_amer46.73.a
 		default_option = yes
 		te_amer46_begin_fourth = { START = 55 }
+		te_ecw_drop_modifier = { NAME = te_amer46_one_chamber }
 		add_modifier = { name = te_amer46_new_constitution months = 36 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 20 }
@@ -217,6 +227,7 @@ te_amer46.73 = {
 	option = {
 		name = te_amer46.73.b
 		te_amer46_begin_fourth = { START = 70 }
+		te_ecw_drop_modifier = { NAME = te_amer46_one_chamber }
 		add_modifier = { name = te_amer46_new_constitution months = 36 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -340,6 +351,7 @@ te_amer46.75 = {
 	option = {
 		name = te_amer46.75.b
 		set_global_variable = { name = te_amer46_pcf value = 2 }
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 24 }
 		te_amer46_majority_rises = { BY = 5 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
@@ -397,6 +409,7 @@ te_amer46.76 = {
 
 	option = {
 		name = te_amer46.76.b
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 24 }
 		add_treasury = {
 			value = gdp
@@ -475,6 +488,7 @@ te_amer46.77 = {
 			te_amer46_leaves = { IG = ig_landowners }
 			te_amer46_new_cabinet = { START = 55 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 12 }
 		ai_chance = { base = 12 }
 	}
@@ -525,6 +539,7 @@ te_amer46.77 = {
 		}
 		custom_tooltip = {
 			text = te_amer46_tt_cab_general
+			te_amer46_mendes_falls = yes
 			te_amer46_joins = { IG = ig_armed_forces }
 			te_ecw_seat_ruler = { WHO = te_late_start_FRA_charles_de_gaulle }
 			set_global_variable = { name = te_amer46_degaulle value = 3 }
@@ -543,7 +558,15 @@ te_amer46.78 = {
 	placement = ROOT
 
 	title = te_amer46.78.t
-	desc = te_amer46.78.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.78.d_no_rally
+				trigger = { NOT = { has_modifier = te_amer46_the_rally } }
+			}
+			desc = te_amer46.78.d
+		}
+	}
 	flavor = te_amer46.78.f
 
 	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
@@ -734,6 +757,7 @@ te_amer46.81 = {
 			value = gdp
 			multiply = -0.003
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
 		add_modifier = { name = te_amer46_houses_first months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }

@@ -244,6 +244,7 @@ te_meaf46_war_month = {
 			limit = {
 				NOT = { has_global_variable = te_meaf46_sent_6 }
 				te_meaf46_months_now >= 2
+				c:ISR ?= { enemy_occupation < 0.25 }
 			}
 			te_meaf46_send = { N = 6 EVENT = te_meaf46.6 TAG = ISR DAYS = 10 }
 		}
@@ -631,6 +632,7 @@ te_meaf46_aftermath_month = {
 			game_date < 1953.1.1
 			NOT = { has_global_variable = te_meaf46_sent_15 }
 			NOT = { has_global_variable = te_meaf46_palestine_runs }
+			exists = c:ISR
 			c:EOT ?= {
 				te_meaf46_holds = { STATE = STATE_PALESTINE }
 				is_subject = no
@@ -687,6 +689,7 @@ te_meaf46_aftermath_month = {
 			game_date >= 1951.6.20
 			game_date < 1954.1.1
 			NOT = { has_global_variable = te_meaf46_sent_20 }
+			exists = c:ISR
 			c:EOT ?= {
 				ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
 				te_meaf46_holds = { STATE = STATE_PALESTINE }
@@ -703,8 +706,8 @@ te_meaf46_aftermath_month = {
 			c:ISR ?= {
 				is_subject = no
 				OR = {
-					exists = c:GUS
-					exists = c:GER
+					c:GER ?= { te_ecw_is_west_german = yes }
+					c:GUS ?= { te_ecw_is_west_german = yes }
 				}
 			}
 		}
@@ -715,6 +718,8 @@ te_meaf46_aftermath_month = {
 			game_date >= 1948.5.20
 			game_date < 1951.1.1
 			NOT = { has_global_variable = te_meaf46_sent_23 }
+			# A Palestine that Egypt founded after a won war is another story
+			NOT = { has_global_variable = te_meaf46_palestine_result }
 			c:PAL ?= {
 				is_subject = no
 				is_revolutionary = no
@@ -766,7 +771,7 @@ te_meaf46_shoot_king = {
 te_meaf46_germany_pays = {
 	add_treasury = { value = gdp multiply = $SHARE$ }
 	if = {
-		limit = { exists = c:GER }
+		limit = { c:GER ?= { te_ecw_is_west_german = yes } }
 		c:GER = { add_treasury = { value = c:ISR.gdp multiply = $SHARE$ multiply = -1 } }
 		te_meaf46_relations = { TAG = GER VALUE = 30 }
 	}
@@ -803,6 +808,8 @@ te_meaf46_egypt_month = {
 				is_subject = no
 				is_revolutionary = no
 				is_at_war = no
+				has_law = law_type:law_monarchy
+				te_meaf46_officers_govern = no
 			}
 		}
 		te_meaf46_send = { N = 31 EVENT = te_meaf46.31 TAG = EGY DAYS = 7 }
@@ -881,6 +888,8 @@ te_meaf46_egypt_month = {
 					ruler ?= { has_template = te_meaf46_EGY_gamal_abdel_nasser }
 					ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
 				}
+				# Naguib sent the officers back: Nasser has no crowd to speak to
+				NOT = { has_modifier = te_meaf46_back_to_barracks }
 			}
 		}
 		te_meaf46_send = { N = 38 EVENT = te_meaf46.38 TAG = EGY DAYS = 25 }
@@ -890,6 +899,7 @@ te_meaf46_egypt_month = {
 			game_date >= 1954.9.20
 			game_date < 1957.1.1
 			NOT = { has_global_variable = te_meaf46_sent_39 }
+			NOT = { has_global_variable = te_late_start_later_canal_base }
 			NOT = { has_global_variable = te_meaf46_base_ends }
 			c:GBR ?= {
 				te_meaf46_british_in_egypt = yes
@@ -905,6 +915,7 @@ te_meaf46_egypt_month = {
 			NOT = { has_global_variable = te_meaf46_sent_40 }
 			c:GBR ?= {
 				is_revolutionary = no
+				exists = c:EGY
 				c:SUD ?= { is_subject_of = c:GBR }
 			}
 		}
@@ -925,7 +936,7 @@ te_meaf46_egypt_month = {
 	if = {
 		limit = {
 			game_date >= 1955.8.20
-			game_date < 1957.1.1
+			game_date < 1956.1.1
 			NOT = { has_global_variable = te_meaf46_sent_42 }
 			c:EGY ?= {
 				is_subject = no
@@ -1101,7 +1112,7 @@ te_meaf46_libya_month = {
 	if = {
 		limit = {
 			game_date >= 1953.6.20
-			game_date < 1957.1.1
+			game_date < 1956.1.1
 			NOT = { has_global_variable = te_meaf46_sent_55 }
 			c:LBY ?= {
 				is_subject = no
@@ -1257,7 +1268,7 @@ te_meaf46_south_africa_month = {
 	if = {
 		limit = {
 			game_date >= 1955.5.20
-			game_date < 1957.1.1
+			game_date < 1956.1.1
 			NOT = { has_global_variable = te_meaf46_sent_66 }
 			c:SAF ?= {
 				te_meaf46_nationalists_rule = yes
@@ -1385,8 +1396,9 @@ te_meaf46_gold_coast_month = {
 	if = {
 		limit = {
 			game_date >= 1951.2.1
-			game_date < 1954.1.1
+			game_date < 1956.1.1
 			NOT = { has_global_variable = te_meaf46_sent_72 }
+			NOT = { has_global_variable = te_late_start_later_gold }
 			NOT = { exists = c:GHA }
 			c:GBR ?= {
 				te_meaf46_holds = { STATE = STATE_GOLD_COAST }

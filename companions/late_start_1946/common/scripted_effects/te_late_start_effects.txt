@@ -331,3 +331,34 @@ te_late_start_check_war_damage_fades = {
 		}
 	}
 }
+
+# Scope: a country that has just entered NATO. The AI weighs neither the alliance nor the bomb before it opens a play: in the
+# twenty-third test game Moscow's tried to make Denmark a protectorate a month after NATO was founded, America came in, and
+# the two dropped atomic bombs on each other from 1950. So no AI in NATO and none in Moscow's camp in Europe opens a play
+# against the other for six years. Players on either side may do as they like, and Korea is left out
+te_late_start_nato_deters = {
+	if = {
+		limit = {
+			is_ai = yes
+			exists = c:RUS
+		}
+		save_scope_as = te_late_start_ally
+		every_country = {
+			limit = {
+				is_ai = yes
+				capital = { is_in_geographic_region = geographic_region_europe }
+				OR = {
+					this = c:RUS
+					is_subject_of = c:RUS
+					is_in_same_power_bloc = c:RUS
+				}
+				NOR = {
+					this = scope:te_late_start_ally
+					is_in_same_power_bloc = scope:te_late_start_ally
+					has_war_with = scope:te_late_start_ally
+				}
+			}
+			create_bidirectional_truce = { country = scope:te_late_start_ally months = 72 }
+		}
+	}
+}

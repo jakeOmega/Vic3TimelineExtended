@@ -17,7 +17,7 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 | `.3` Transjordan's Legion | The same | Hold the hills 14; go to the sea 3; stay out 4 |
 | `.4` Israel's arms | A week in | Czech rifles 14; volunteers from overseas 4; everyone called up 3 |
 | `.5` The truce of four weeks | A month in | Accept 14; fight on 5 |
-| `.6` Lydda and Ramle | Month 2 | No order given 10; drive them out 6; forbid it 3 |
+| `.6` Lydda and Ramle | Month 2, unless a quarter of Israel is occupied | No order given 10; drive them out 6; forbid it 3 |
 | `.7` Count Bernadotte | Month 4 | Disband the Stern Gang 14; a slow inquiry 3; his plan, and an offer of armistice 2 |
 | `.8`, `.9` Rhodes | Month 8, then every four months | The side that lost more ground offers 14 or fights on 4; the other accepts 15 or refuses 3 (+7 if it is winning) |
 | `.10`, `.11`, `.12` What the war decides | The day after | See below |
@@ -64,7 +64,7 @@ a year.
 | `.36` The child king | June 1953 | A republic 14; the officers go back to barracks 4 |
 | `.37` Naguib or Nasser | March 1954 | Nasser 14; Naguib and parliament 4; both 2 |
 | `.38` Eight shots | October 1954 | The Brotherhood broken 12; one man tried 4; a pardon 1 |
-| `.39` The canal base | October 1954, or after two raids, or when Britain likes | Out in twenty months 14; out now 2; stay 3 (+4 while Egypt is at war) |
+| `.39` The canal base | October 1954, or after two raids, or when Britain likes | Out in twenty months 14; out now 2; stay 3 (+4 while Egypt is at war). A refusal is asked about once more after two years, or after two more raids |
 | `.40`, `.41` The Sudan | February 1953, December 1955 | Three years, then a choice 14; free now 3; no 2. Then independence 15, union with Egypt 3, a dominion 1 |
 | `.42` Arms | September 1955 | Czech arms 13 (+3 with the British still there); American rifles 3; a dam first 3 |
 
@@ -84,7 +84,7 @@ them station troops ends with them.
 | `.64` Apartheid | 1950, with the National Party in office | All of it 14; pass books only 3; shelved 1 |
 | `.65`, `.66` Defiance, Kliptown | June 1952, June 1955 | Arrests 12, emergency powers 6, the signs come down 1; names taken 13, left alone 4, answered 1 |
 | `.67` Seretse Khama | March 1950, Britain | Kept in London 13; recognized 4 |
-| `.70`, `.71`, `.72` Gold Coast | March 1948, January 1950, February 1951 | The six arrested and a commission 12, fair prices 4, neither 2; Nkrumah jailed 13, heard 4; he governs 15, Danquah 3, suspended 2 |
+| `.70`, `.71`, `.72` Gold Coast | March 1948, January 1950, February 1951 | The six arrested and a commission 12, fair prices 4, neither 2; Nkrumah jailed 13, heard 4; he governs 15, Danquah 3, suspended 2 (asked once more after two years) |
 | `.73`, `.74` | August 1954, March 1957 | A cocoa fund 13, federal 3, farmers paid 4; independence 15, a dominion 3, no 1 |
 | `.80` Kenya | October 1952 | Emergency 14 (strength 60); a land commission 4 (40); the police 3 (70) |
 | `.81`, `.82`, `.83` | March 1953 to December 1954 | The home guard 13 or courts-martial 4; Anvil 13, General China 5, hold 2; villages 12, the Highlands opened 3, more money 3 |
@@ -108,7 +108,7 @@ them station troops ends with them.
 | `.95` Carthage | July 1954, after a refusal | Home rule 9 (+8 once the war in Vietnam is over); troops 5; free now 1 |
 | `.96` Home rule | June 1955 | Bourguiba 13; Ben Youssef 4 |
 | `.97` The Sultan's return | November 1955 | He returns 14; a throne council 3; troops 3 |
-| `.98` Both protectorates | March 1956, or by the button | Both free 15; put off for 400 days 4 (+3 while Vietnam's war goes on); never 1 |
+| `.98` Both protectorates | March 1956, or by the button | Both free 15, and the Sultan comes home if still in exile; put off for 400 days 4 (+3 while Vietnam's war goes on); never 1 |
 
 ## Algeria
 
@@ -116,7 +116,7 @@ them station troops ends with them.
 |---|---|---|
 | `.110` The statute | September 1947 | Two colleges 14; one person, one vote 2; no assembly 3 |
 | `.111` The Assembly's election | April 1948, after two colleges | Rigged 13; an honest count 4 |
-| `.112` All Saints' Day | November 1954, if the election was rigged, there was no assembly, or `.113` refused | Police 14 (strength 20); the statute in full 4 (15, reforms); a division 3 (12) |
+| `.112` All Saints' Day | November 1954, if the election was rigged, there was no assembly, or `.113` refused | Police 14 (strength 20); order, then reforms 4 (15); a division 3 (12) |
 | `.113` Abbas's motion | November 1954 instead, if the votes were honest | Home rule 11; refused 4; independence 2 |
 | `.114` Philippeville | August 1955 | A free hand 12; courts 4; Soustelle's reforms 3 |
 | `.115` Tomatoes in Algiers | February 1956 | Conscripts 14; Catroux stays 3; regulars only 3 |

@@ -216,6 +216,7 @@ te_asia46_malaya_month = {
 			c:GBR ?= { te_asia46_holds_malaya = yes }
 		}
 		te_ecw_forget = { NAME = te_asia46_malaya_question }
+		set_global_variable = { name = te_asia46_malaya_asked_again value = 1 }
 		c:GBR = { trigger_event = { id = te_asia46.56 days = 30 popup = yes } }
 	}
 	te_asia46_malaya_news = yes

@@ -490,7 +490,8 @@ it lasts and for most of a year after, and Israel's answers can raise that or cu
 This opens if Egypt tears up its treaty of 1936 with Britain. Egypt can Raid the
 Base, at a cost of 0.1% of its GDP, once every eight months. Britain can Talk about
 the Base at any time, and is asked in October 1954 or once Egypt has raided it twice.
-It can leave in twenty months, leave now or stay.
+It can leave in twenty months, leave now or stay. If it stays, the question returns once,
+after two years or two more raids.
 
 A British army in Egypt is one of five grievances that bring out the Free Officers in
 July 1952. The others are a lost war, the fight at Ismailia, estates worked by tenants and a
@@ -572,7 +573,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
 | If the north attacks | War in Korea | Fight, send arms, or stay out |
-| April 1951 | There Is No Substitute for Victory | Whether to dismiss MacArthur, if you are fighting in Korea |
+| April 1951 | There Is No Substitute for Victory | Whether to dismiss MacArthur, if you and China are fighting in Korea |
 | August 1951 | A Treaty with Japan | Peace with bases, a neutral Japan, two more years, or no treaty |
 | Third year of the war in Indochina | The Bill for Indochina | Pay France, press for a conference, or stay out |
 | During China's war | The China Bill | Whether to go on arming the Nationalists |
@@ -682,8 +683,8 @@ Meanwhile the empire asks its questions one after another.
 
 Partition gives Pakistan Sindh, the northwest frontier, Baluchistan, the western
 Punjab and eastern Bengal. If you answer "not yet", much of India turns against you
-and the question returns in a year. If you stay in Palestine, it returns once, after
-two years. If you join NATO, your subjects join with you.
+and the question returns in a year. If you stay in Palestine or on the canal, or suspend the
+Gold Coast's constitution, the question returns once, after two years. If you join NATO, your subjects join with you.
 
 ### France
 
@@ -942,6 +943,13 @@ These limits end on January 1, 1956.
 | Plan the conquest of a neighbor | It drops such plans each month, but still fights over other quarrels and joins its allies' wars. Some countries may plan to conquer each other: the two Chinas, the two Koreas, India and Pakistan, Iran and its breakaway governments, the Dutch or the Dutch East Indies and Indonesia, France or French Indochina and Vietnam, and Israel and anyone |
 | Set out to free its whole empire | It doesn't use the Colonial Empire entry's buttons for that and seldom gives up a colony in an event. Monthly drift doesn't take its Colonial Stability below 20. A colony can still break away, and the dated events still free countries |
 | Merge its power bloc into a regional union, such as an Atlantic or European one | From 1956 it needs ten years in the bloc and 75% cohesion first |
+
+### Six years from joining NATO
+
+A country in NATO has a truce of six years with the Soviet Union and with the countries of
+its bloc in Europe, counted from the day it joined, wherever the AI plays both sides. So
+neither camp opens a war in Europe against the other before about 1955. A player on
+either side has no such truce.
 
 ### Until 1966
 

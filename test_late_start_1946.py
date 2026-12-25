@@ -433,6 +433,16 @@ class EconomyTest(unittest.TestCase):
                 for year in full:
                     self.assertLessEqual(sum(float(r[year]) for r in named), float(world[year]) * 1.001)
 
+    def test_cars_are_made_where_they_were(self):
+        """Balanced country by country, the plan gave America 39% of the world's car factories, and it made half the cars
+        instead of four fifths."""
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if '"building_automotive_industry"' in part:
+                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        self.assertGreater(levels["USA"], 0.55 * sum(levels.values()))
+
     @unittest.skipUnless(importlib.util.find_spec("scipy"), "build_economy.py needs SciPy, which CI does not have")
     def test_shares_of_output_are_set_beside_the_real_ones(self):
         tool = load_tool("estimate_economy")
@@ -1153,11 +1163,13 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["austria", "bonn", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["austria", "bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        # A button may bring a question back sooner (te_meaf46_raid_button)
+        pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:
             with self.subTest(what):
                 # One limit block tests both the flag and the two years
-                limits = [block for block in script.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
+                limits = [block for block in pulses.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
                 self.assertEqual(1, len(limits))
                 before = limits[0].split(f"set_global_variable = {sent}\n")[0]
                 self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)

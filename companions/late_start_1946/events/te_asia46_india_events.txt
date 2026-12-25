@@ -173,7 +173,7 @@ te_asia46.22 = {
 
 	option = {
 		name = te_asia46.22.c
-		custom_tooltip = te_asia46_tt_kashmir_line
+		custom_tooltip = te_asia46_tt_kashmir_by_districts
 		hidden_effect = {
 			te_asia46_kashmir_draw_line = yes
 		}
@@ -455,6 +455,7 @@ te_asia46.27 = {
 		name = te_asia46.27.a
 		default_option = yes
 		add_modifier = { name = te_asia46_nation_in_mourning months = 24 }
+		te_ecw_drop_modifier = { NAME = te_asia46_volunteers_banned }
 		add_modifier = { name = te_asia46_volunteers_banned months = 24 }
 		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -504,6 +505,7 @@ te_asia46.28 = {
 	option = {
 		name = te_asia46.28.a
 		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_asia46_volunteers_banned }
 		add_modifier = { name = te_asia46_volunteers_banned months = 24 }
 		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -1021,7 +1023,7 @@ te_asia46.41 = {
 	}
 
 	option = {
-		name = te_asia46.41.d
+		name = te_asia46.41.e
 		custom_tooltip = te_asia46_tt_hyderabad_protected
 		te_asia46_found_hyderabad = yes
 		hidden_effect = {
@@ -1163,7 +1165,15 @@ te_asia46.44 = {
 	placement = ROOT
 
 	title = te_asia46.44.t
-	desc = te_asia46.44.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.44.d_ours
+				trigger = { te_asia46_kashmir_is_ours = yes }
+			}
+			desc = te_asia46.44.d
+		}
+	}
 	flavor = te_asia46.44.f
 
 	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }

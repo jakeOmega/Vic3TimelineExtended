@@ -41,6 +41,7 @@ te_asia46.1 = {
 	option = {
 		name = te_asia46.1.b
 		c:JAP = {
+			te_ecw_drop_modifier = { NAME = te_asia46_old_constitution }
 			add_modifier = { name = te_asia46_old_constitution months = 60 }
 		}
 		te_asia46_relations = { TAG = JAP VALUE = 20 }
@@ -186,6 +187,7 @@ te_asia46.3 = {
 	option = {
 		name = te_asia46.3.c
 		c:JAP = {
+			te_ecw_drop_modifier = { NAME = te_asia46_old_constitution }
 			add_modifier = { name = te_asia46_old_constitution months = 60 }
 		}
 		te_asia46_relations = { TAG = JAP VALUE = 30 }
@@ -579,8 +581,8 @@ te_asia46.10 = {
 
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the war in Korea is over within two weeks
 		c:JAP ?= this
-		is_at_war = no
 		te_asia46_america_fights_in_korea = yes
+		NOT = { has_war_with = c:USA }
 	}
 
 	option = {
@@ -632,7 +634,15 @@ te_asia46.11 = {
 			desc = te_asia46.11.d
 		}
 	}
-	flavor = te_asia46.11.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.11.f_one_china
+				trigger = { OR = { NOT = { exists = c:CHI } NOT = { exists = c:PCN } } }
+			}
+			desc = te_asia46.11.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -698,7 +708,7 @@ te_asia46.11 = {
 	}
 
 	option = {
-		name = te_asia46.11.d
+		name = te_asia46.11.e
 		trigger = { has_global_variable = te_asia46_japan_put_off }
 		custom_tooltip = te_asia46_tt_japan_stays
 		hidden_effect = {
