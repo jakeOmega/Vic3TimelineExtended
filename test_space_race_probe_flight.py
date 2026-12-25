@@ -124,9 +124,21 @@ class ShareTests(unittest.TestCase):
         for c in CATS:
             with self.subTest(c=c):
                 self.assertIn(f"sr_probe_{c}_data_shared = {{", MODS)
-                self.assertIn(f"MODIFIER = sr_probe_{c}_data_shared ", sync)
+                self.assertRegex(sync, rf"sr_sync_shared_probe_data = \{{ MODIFIER = sr_probe_{c}_data +\}}")
         grant = _defn(EFFECTS, "sr_grant_probe_data")
         self.assertIn("add_modifier = { name = $MODIFIER$_shared }", _norm(grant))
+
+    def test_a_full_result_replaces_its_shared_twin(self):
+        """The owner, 2026-12-25: a partner's own result comes to the same total in either order."""
+        grant = _norm(_defn(EFFECTS, "sr_grant_probe_data"))
+        self.assertIn("sr_drop_shared_probe_data = { MODIFIER = $MODIFIER$ }", grant)
+        drop = _norm(_defn(EFFECTS, "sr_drop_shared_probe_data"))
+        self.assertIn("remove_modifier = $MODIFIER$_shared", drop)
+        self.assertIn("remove_variable = $MODIFIER$_shared_held", drop)
+        # and the monthly sync never puts it back beside the full one
+        sync = _norm(_defn(EFFECTS, "sr_sync_shared_probe_data"))
+        self.assertIn("limit = { has_variable = $MODIFIER$_held } sr_drop_shared_probe_data", sync)
+        self.assertIn("else = { sr_sync_probe_data_base = { MODIFIER = $MODIFIER$_shared } }", sync)
 
 
 if __name__ == "__main__":

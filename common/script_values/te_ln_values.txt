@@ -1,0 +1,214 @@
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md). Money is never rounded, and GDP is divided
+# before it is multiplied: large sums wrap (scripting_best_practices.md, "A Large Number Wraps").
+
+# ---- The loan ----------------------------------------------------------------------------------------------------
+
+# The article's quantity: the sum, in basis points of the borrower's GDP.
+te_ln_bp_min = 100
+te_ln_bp_max = 1000
+te_ln_bp_default = 500
+# The principal is repaid in this many monthly parts: twenty years.
+te_ln_months = 240
+# Better terms: five years more.
+te_ln_months_more = 60
+# What a lender may have out in all, as a share of its GDP.
+te_ln_lent_share_max = 0.05
+
+# Article scope or an AI score with scope:article: the quantity in the draft.
+te_ln_draft_bp = {
+	value = te_ln_bp_default
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+
+# Any scope with scope:source_country and scope:target_country: the sum in the draft.
+te_ln_draft_sum = {
+	value = scope:target_country.gdp
+	divide = 10000
+	multiply = te_ln_draft_bp
+}
+
+# Country scope, a lender: what it can still lend.
+te_ln_room = {
+	value = gdp
+	multiply = te_ln_lent_share_max
+	if = {
+		limit = { has_variable = te_ln_lent }
+		subtract = var:te_ln_lent
+	}
+	min = 0
+}
+
+# Country scope, a lender: the yearly interest it asks, in percent. A point over its own rate, 2 to 9.
+te_ln_rate_asked = {
+	value = te_ln_own_rate
+	add = 1
+	min = 2
+	max = 9
+}
+
+# Country scope: what its own creditors ask, 4 when unknown.
+te_ln_own_rate = {
+	value = 4
+	if = {
+		limit = { has_variable = te_rate_paid_pts }
+		value = var:te_rate_paid_pts
+	}
+}
+
+# Country scope, a debtor.
+te_ln_interest_now = {
+	value = var:te_ln_left
+	divide = 1200
+	multiply = var:te_ln_rate
+}
+te_ln_principal_now = {
+	value = var:te_ln_part
+	max = var:te_ln_left
+}
+te_ln_due_now = {
+	value = te_ln_principal_now
+	add = te_ln_interest_now
+}
+te_ln_years_left = {
+	value = var:te_ln_left
+	divide = {
+		value = var:te_ln_part
+		min = 0.01
+	}
+	divide = 12
+	if = {
+		limit = { has_variable = te_ln_wait }
+		add = {
+			value = var:te_ln_wait
+			divide = 12
+		}
+	}
+}
+# The balance as a share of GDP.
+te_ln_left_share = {
+	value = var:te_ln_left
+	divide = {
+		value = gdp
+		min = 1
+	}
+}
+te_ln_quarter = {
+	value = var:te_ln_left
+	multiply = 0.25
+}
+# Country scope, a debtor whose loan is told again with the months stretched: its balance over the months left and
+# five years.
+te_ln_part_longer = {
+	value = var:te_ln_left
+	divide = {
+		value = var:te_ln_left
+		divide = {
+			value = var:te_ln_part
+			min = 0.01
+		}
+		add = te_ln_months_more
+	}
+}
+
+# ---- Aid ---------------------------------------------------------------------------------------------------------
+
+# The article's quantity: a year's aid, in basis points of the recipient's GDP.
+te_ln_aid_bp_min = 25
+te_ln_aid_bp_max = 400
+te_ln_aid_bp_default = 200
+# A donor past this share of its debt limit promises no new aid.
+te_ln_aid_debt_ceiling = 0.25
+# A program's cost a year, as a share of the donor's GDP.
+te_ln_program_share_max = 0.01
+
+te_ln_draft_aid_bp = {
+	value = te_ln_aid_bp_default
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+
+# Country scope, a recipient; scope:te_ln_article: a month's aid.
+te_ln_aid_now = {
+	value = gdp
+	divide = 120000
+	multiply = scope:te_ln_article.input_quantity
+}
+
+# Country scope, a donor: the output a person under which it helps.
+te_ln_poor_line = {
+	value = country_gdp_per_capita
+	multiply = 0.6
+}
+te_ln_program_budget = {
+	value = gdp
+	multiply = te_ln_program_share_max
+}
+# Country scope, an invited country: a year of what it is offered.
+te_ln_offer_cost = {
+	value = gdp
+	divide = 10000
+	multiply = var:te_ln_offer_bp
+}
+# Country scope: the poorest first.
+te_ln_poorest_order = {
+	value = country_gdp_per_capita
+	multiply = -1
+}
+
+# Country scope, the donor; scope:te_ln_guest: the year's pledges with this one.
+te_ln_pledged_with_guest = {
+	value = var:te_ln_pledged
+	add = scope:te_ln_guest.te_ln_offer_cost
+}
+# Country scope: how many countries a program could go to, to know whether one is worth announcing. Root the donor.
+te_ln_helpable = {
+	value = 0
+	every_country = {
+		limit = { te_ln_hurt = yes }
+		add = 1
+	}
+}
+
+# Country scope, a debtor: twice its balance, the reserves at which an AI pays it off.
+te_ln_double_left = {
+	value = var:te_ln_left
+	multiply = 2
+}
+
+# The borrower's scope; scope:te_ln_signed, the signed article: the sum lent.
+te_ln_signed_sum = {
+	value = gdp
+	divide = 10000
+	multiply = scope:te_ln_signed.input_quantity
+}
+
+# Country scope, a lender: the sum of what it is owed.
+te_ln_lent_sum = {
+	value = 0
+	save_temporary_scope_as = te_ln_counted_lender
+	every_country = {
+		limit = {
+			te_ln_owes = yes
+			var:te_ln_lender ?= scope:te_ln_counted_lender
+		}
+		add = var:te_ln_left
+	}
+}
+# Country scope, a debtor that will not pay: 5, and 2 for every 1% of GDP it owes.
+te_ln_repudiate_infamy = {
+	value = te_ln_left_share
+	multiply = 200
+	add = 5
+	max = 25
+}
+# An AI borrower's score: a small loan is worth less to it than a large one.
+te_ln_draft_size = {
+	value = te_ln_draft_bp
+	divide = 1000
+	max = 1
+}

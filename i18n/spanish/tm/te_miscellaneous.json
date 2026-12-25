@@ -1720,8 +1720,8 @@
   "es": "Poner fin a la inyección estratosférica de aerosoles"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "es": "Pone fin a la política y a su coste de funcionamiento del 1% del PIB al año:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nSi ningún otro país mantiene sus aviones en vuelo, regresa el calentamiento que oculta la bruma. El 63% vuelve en un año, y el 95% en tres.$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "es": "Pone fin a la política y a su coste de funcionamiento de hasta el 1% del PIB al año:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nSi ningún otro país mantiene sus aviones en vuelo, regresa el calentamiento que oculta la bruma. El 63% vuelve en un año, y el 95% en tres.$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -7416,8 +7416,8 @@
   "es": "Suspensión: quedan #v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#! meses."
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "es": "#header Confianza en la paridad#!\\nLa confianza en la paridad cae mientras el #v $banking_dash_mon_bankgold_label$#! esté por debajo del 10% de su límite, más rápido cuanto más por debajo del tipo mundial se sitúe el tipo. También cae en una recesión profunda. En caso contrario, se recupera. La tesorería solo interviene a través de la acción #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nCon #v 20#! o menos se plantea la cuestión al gobierno: defender la paridad, suspender la convertibilidad o devaluar.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defensa de la paridad: quedan #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! meses.#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always lowers it. Otherwise it recovers, except under the world rate.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the choice is: defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "es": "#header Confianza en la paridad#!\\nMientras el #v $banking_dash_mon_bankgold_label$#! esté por debajo del 10% de su límite, cae por cada punto en que el tipo se sitúe por debajo del tipo mundial, en una fase de recesión o de pánico y con una deuda superior a la mitad del límite de crédito. Una recesión profunda o una moneda sobrevalorada siempre la desgastan. En caso contrario, se recupera, salvo que el tipo esté por debajo del mundial.\\n$TOOLTIP_DELIMITER$\\nCon #v 20#! o menos, el gobierno debe defender la paridad, suspender la convertibilidad o devaluar.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defensa de la paridad: quedan #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! meses.#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -10804,24 +10804,24 @@
   "es": "Celebrado este mes: [ROOT.GetCountry.GetCustom('ch_we_event_name')]."
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -12510,6 +12510,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "es": "Ataques nucleares tácticos prohibidos"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "es": "No inicia jugadas diplomáticas"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20804,8 +20808,8 @@
   "es": "Paneles lisos de pizarra y botones sencillos"
  },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "es": "Elegimos el calentamiento que queremos mantener, empezando por el objetivo más cálido que quede por debajo del actual. El coste de funcionamiento de arriba corresponde al esfuerzo máximo: solo pagamos la parte de nuestra flota que vuela. Los países a los que la bruma deje al menos #v 0,5 °C#! más fríos de lo que les conviene pierden relaciones con nosotros cada enero."
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "es": "Elegimos el calentamiento que queremos mantener, empezando por el objetivo más cálido que quede por debajo del calentamiento que habría sin ninguna bruma. El coste de funcionamiento de arriba corresponde al esfuerzo máximo: solo pagamos la parte de nuestra flota que vuela. Los países a los que la bruma deje al menos #v 0,5 °C#! más fríos de lo que les conviene pierden relaciones con nosotros cada enero."
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20864,8 +20868,8 @@
   "es": "La bruma está llevando el mundo a #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#! de calentamiento, a lo largo de uno o dos años. Nuestro esfuerzo es la parte de nuestra flota que vuela para ello, #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!. Con el esfuerzo máximo, la bruma cuesta el 1% del PIB al año. Con este cuesta @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#! a la semana.\\n\\nUn país protesta mientras su clima esté al menos #v 0,5 °C#! más frío de lo que le conviene. Cada enero pierde relaciones con todos los países que hayan volado, hasta #R 6#! por cada grado. Una flota que vuela con poco esfuerzo cuesta menos."
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
-  "es": "En retirada: quedan #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! años"
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
+  "es": "En retirada, años restantes: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
@@ -21096,8 +21100,8 @@
   "es": "[GetTechnology('geoengineering').GetName] desbloquea la Inyección de aerosoles estratosféricos, que exige #v 1,0 °C#! de calentamiento bajo cualquier bruma ya desplegada. Los países que la aplican sostienen una máscara de aerosoles: un grado por cada quinta parte del PIB mundial que reúnen, como máximo #v 2 °C#!. La máscara se forma a lo largo de un año o dos, y la temperatura, la penalización por calentamiento, los niveles y los eventos de calentamiento leen el calentamiento menos la máscara. Las emisiones siguen acumulándose por debajo de ella, y los eventos de enfriamiento esperan a que ese calentamiento baje."
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "es": "Cuando ningún país aplica ya la Inyección de aerosoles, el calentamiento enmascarado vuelve tan deprisa como se ocultó: el 63% en un año. Entonces todo país sufre un choque de terminación, cinco años de peores cosechas. La bruma también debilita los monzones del sur y el sudeste de Asia, el sur de China y África Occidental. Los países de esas regiones se oponen a ella, y también los que no la aplicarían por sí mismos. Cada uno de los que se oponen pierde relaciones con el país que la inicia, y pierde más cada enero."
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "es": "Cuando ningún país aplica ya la Inyección de aerosoles, el calentamiento enmascarado vuelve tan deprisa como se ocultó: el 63% en un año. Entonces todo país que se haya adaptado al clima más fresco sufre $gw_climate_dislocation$. La bruma también debilita los monzones del sur y el sudeste de Asia, el sur de China y África Occidental. Un país se opone mientras su clima sea al menos #v 0,5 °C#! más frío de lo que le conviene. Cada enero pierde relaciones con todos los países que hayan volado."
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -30532,8 +30536,8 @@
   "es": "Poner en cola un Campo de entrenamiento: #v +4%#! de ganancia de experiencia del ejército por nivel con personal. Con colonias completas, nuestros [concept_sr_marines|l] también cuentan un #v 5%#! más por nivel con personal, como máximo #v +25%#!, cuando toman una colonia y cuando la mantienen."
  },
  "sr_mod_queue_yard_tt": {
-  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, on Mars or on a moon of Jupiter, Saturn, Uranus or Neptune, the reach also covers our other colonies there.",
-  "es": "Poner en cola un Astillero orbital. Cada nivel con personal añade #v 4#! puntos de Fabricación de módulos al mes. Con colonias completas, cada nivel con personal añade #v 0,5#! de fuerza de la flota al mes al Mando espacial mientras tengamos uno. El astillero construye los módulos de nuestras colonias dentro de su [concept_sr_yard_reach|l], sin lanzamiento desde la Tierra. El alcance es esta colonia. En la Luna, en Marte o en una luna de Júpiter, Saturno, Urano o Neptuno, el alcance abarca también nuestras otras colonias de allí."
+  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, Mercury, Venus or Mars, or on the moons of one giant planet, it also covers our other colonies there.",
+  "es": "Poner en cola un Astillero orbital. Cada nivel con personal añade #v 4#! puntos de Fabricación de módulos al mes. Con colonias completas, cada nivel con personal añade #v 0,5#! de fuerza de la flota al mes al Mando espacial mientras tengamos uno. El astillero construye los módulos de nuestras colonias dentro de su [concept_sr_yard_reach|l], sin lanzamiento desde la Tierra. El alcance es esta colonia. En la Luna, Mercurio, Venus o Marte, o en las lunas de un mismo planeta gigante, abarca también nuestras otras colonias de allí."
  },
  "sr_mod_req_hab_price_fits_tt": {
   "en": "Our module stock can hold its price",
@@ -31516,68 +31520,68 @@
   "es": "$sr_window_name_vesta$: #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#! ahora, ventana en #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! meses"
  },
  "sr_window_line_verdict_ceres": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_eris": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_haumea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_hygiea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_jupiter": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_makemake": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_mars": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_neptune": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pallas": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pluto": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_psyche": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_saturn": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_sedna": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_uranus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_venus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_vesta": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "es": "    Lanzar ahora ahorra #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#! meses y cuesta #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_wait_ceres": {
   "en": "$sr_window_name_ceres$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
@@ -34212,8 +34216,8 @@
   "es": "\\n• Los [GetInterestGroupVariant('ig_devout',GetPlayer).GetName], descontentos y fuera del gobierno: #R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "es": "\\n• Doctrinas favorecidas por el origen o incómodas para él: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "es": "\\n• Doctrinas favorecidas por el origen o incómodas para él, y nuestras decisiones en los eventos: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -38652,8 +38656,8 @@
   "es": "#b Mecánica#!\\nUna de las seis [concept_skills|l].\\n Máquinas y práctica de la ingeniería.\\n Ahora: #v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, tiende a #v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n Los migrantes del mundo aportan: #v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#! de la bonificación completa de #G +7,5%#! de rendimiento de las manufacturas\\n La aumenta la alfabetización\\n La usan: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
-  "es": "#b Ciencia#!\\nUna de las seis [concept_skills|l].\\n Cálculo, teoría e investigación.\\n Ahora: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, tiende a #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Los migrantes del mundo aportan: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! de la bonificación completa de #G -10%#! de muertes por enfermedades crónicas\\n La aumentan la alfabetización (sobre todo en las culturas aceptadas), $institution_schools$ y el $institution_ministry_of_science$\\n La usan: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "es": "#b Ciencia#!\\nUna de las seis [concept_skills|l].\\n Cálculo, teoría e investigación.\\n Ahora: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, tiende a #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Los migrantes del mundo aportan: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! de la bonificación completa de #G -10%#! de muertes por enfermedades crónicas\\n La aumentan la alfabetización (sobre todo en las culturas aceptadas), el $institution_schools$ y el $institution_ministry_of_science$\\n La usan: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
   "en": "#v [Country.MakeScope.Var('te_dg_sk_academics').GetValue|%1]#! trained",
@@ -39624,8 +39628,8 @@
   "es": "#b Mecánica#!\\nUna de las seis [concept_skills|l].\\n Máquinas y práctica de la ingeniería.\\n Ahora: #v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, tiende a #v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n Último cambio por la reserva nacional: #v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n La aumenta la alfabetización\\n La usan: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
-  "es": "#b Ciencia#!\\nUna de las seis [concept_skills|l].\\n Cálculo, teoría e investigación.\\n Ahora: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, tiende a #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Último cambio por la reserva nacional: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n La aumentan la alfabetización (sobre todo en las culturas aceptadas), $institution_schools$ y el $institution_ministry_of_science$\\n La usan: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "es": "#b Ciencia#!\\nUna de las seis [concept_skills|l].\\n Cálculo, teoría e investigación.\\n Ahora: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, tiende a #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Último cambio por la reserva nacional: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n La aumentan la alfabetización (sobre todo en las culturas aceptadas), el $institution_schools$ y el $institution_ministry_of_science$\\n La usan: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
   "en": "#v [State.MakeScope.Var('te_dg_sk_academics').GetValue|%1]#! trained",
@@ -41104,8 +41108,8 @@
   "es": "Nuestra respuesta no cambia. El sistema permanece en nuestras oficinas hasta que reduzcamos la propagación a 0."
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "es": "El control sobre nuestros sistemas de IA ha subido hasta #v 10#!, y la alarma social en #v 20#!.\\nSi la crisis de allí crece, puede reducir el rendimiento de nuestra industria automatizada hasta que nuestro control llegue a #v 60#!."
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "es": "El control sobre nuestros sistemas de IA ha subido hasta #v 10#!, y la alarma social en #v 20#!.\\nSi la crisis de allí crece, puede reducir el rendimiento de todos nuestros edificios, tanto más cuanto más automatizada esté nuestra industria, hasta que nuestro control llegue a #v 60#!."
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -42420,8 +42424,8 @@
   "es": "Pacificación"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "es": "La Resistencia sube más. Con Resistencia 100, perdemos un #G 40%#! menos de provincias en una derrota, nuestros ejércitos ganan #G +20%#! de defensa en nuestro propio territorio y la ocupación nos cuesta menos [concept_war_support|l]. Con Resistencia 50, cada uno de estos efectos es la mitad.\\nMientras dure, recaudamos un #R 10%#! menos de impuestos y los efectos de la [concept_turmoil|l] son un #R 20%#! peores en todos nuestros estados.\\nDespués de la guerra, las armas se quedan. El crimen y el descontento aumentan en el estado de la capital y en los estados vecinos durante diez años. El aumento es mayor cuanto más haya durado la Guerra popular.\\nNo podemos cambiar esta elección en un año."
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "es": "La Resistencia sube más. Con Resistencia 100, perdemos un #G 40%#! menos de provincias en una derrota, nuestros ejércitos ganan #G +20%#! de defensa en nuestro propio territorio y la ocupación nos cuesta menos [concept_war_support|l]. Con Resistencia 50, cada uno de estos efectos es la mitad.\\nMientras dure, recaudamos un #R 10%#! menos de impuestos y los efectos de la [concept_turmoil|l] son un #R 20%#! peores en todos nuestros estados.\\nDespués de la guerra, las armas se quedan. Durante diez años, el estado de nuestra capital y los estados vecinos recaudan hasta un #R 10%#! menos de impuestos, y los efectos de la [concept_turmoil|l] allí son hasta un #R 10%#! peores. Ambos efectos se desvanecen con el tiempo. Todo esto es mayor cuanto más haya durado la Guerra popular.\\nNo podemos cambiar esta elección en un año."
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -45031,6 +45035,14 @@
   "en": "Presses May Not Be Stopped",
   "es": "No se pueden detener las prensas"
  },
+ "te_jud_lc_p_capture_no": {
+  "en": "Capture Order Upheld",
+  "es": "Orden de captura confirmada"
+ },
+ "te_jud_lc_p_capture_up": {
+  "en": "Capture Order Curbed",
+  "es": "Orden de captura limitada"
+ },
  "te_jud_lc_p_climate_no": {
   "en": "No Climate Duty",
   "es": "Sin deber climático"
@@ -45039,6 +45051,14 @@
   "en": "Climate Duty of Care",
   "es": "Deber de protección climática"
  },
+ "te_jud_lc_p_damages_no": {
+  "en": "No Climate Damages",
+  "es": "Sin indemnización climática"
+ },
+ "te_jud_lc_p_damages_up": {
+  "en": "Oil Companies Liable",
+  "es": "Petroleras responsables"
+ },
  "te_jud_lc_p_dossier_no": {
   "en": "Secret Evidence Allowed",
   "es": "Pruebas secretas permitidas"
@@ -45046,6 +45066,14 @@
  "te_jud_lc_p_dossier_up": {
   "en": "Secret Evidence Barred",
   "es": "Pruebas secretas prohibidas"
+ },
+ "te_jud_lc_p_driver_no": {
+  "en": "Makers Not to Blame",
+  "es": "Fabricantes sin culpa"
+ },
+ "te_jud_lc_p_driver_up": {
+  "en": "Makers Answer for Their Cars",
+  "es": "Fabricantes responsables de sus coches"
  },
  "te_jud_lc_p_formula_no": {
   "en": "Sealed Sentencing Models",
@@ -45063,17 +45091,25 @@
   "en": "Gold Clauses Honored",
   "es": "Cláusulas oro respetadas"
  },
+ "te_jud_lc_p_robot_no": {
+  "en": "Robot Tax Allowed",
+  "es": "Impuesto a robots permitido"
+ },
+ "te_jud_lc_p_robot_up": {
+  "en": "Robot Tax Curbed",
+  "es": "Impuesto a robots limitado"
+ },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "es": "Escuelas separadas confirmadas"
+  "en": "Separate Schools Allowed",
+  "es": "Escuelas separadas permitidas"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "es": "Escuelas separadas ilegales"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "es": "Incautación de guerra confirmada"
+  "en": "Wartime Seizure Allowed",
+  "es": "Incautación de guerra permitida"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -45086,6 +45122,14 @@
  "te_jud_lc_p_shift_up": {
   "en": "A Share for the Displaced",
   "es": "Una parte para los desplazados"
+ },
+ "te_jud_lc_p_smoke_no": {
+  "en": "Smoke Tolerated",
+  "es": "Humo tolerado"
+ },
+ "te_jud_lc_p_smoke_up": {
+  "en": "Smoke a Nuisance",
+  "es": "El humo, un perjuicio"
  },
  "te_jud_lc_p_strike_no": {
   "en": "Strike Funds Protected",
@@ -45392,8 +45436,8 @@
   "es": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! escaños"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "es": "Escaños contados: hace #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! meses\\n\\nLos escaños se mantienen así hasta las próximas elecciones."
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "es": "Escaños contados: hace #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! meses\\n\\nLos escaños se mantienen así hasta las próximas elecciones, salvo que algunos miembros cambien de bancada."
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -45456,8 +45500,8 @@
   "es": "Desarrollar su campo basta para retenerlos. La pestaña indica el número de niveles."
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "es": "Elegir su campo como especialidad basta para retenerlos. La pestaña indica cuál."
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "es": "La plena [concept_ch_fit|l] en la especialidad de su campo basta para retenerlos. La pestaña indica cuál."
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -45495,6 +45539,10 @@
   "en": "we are at war",
   "es": "estamos en guerra"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "es": "el Premio Mundial"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "es": "cómo les respondimos cuando se pronunciaron"
@@ -45512,7 +45560,7 @@
   "es": "[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName] se marcha a [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName] dentro de #v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#! meses.\\nMotivo principal: [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]."
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "es": "Ya no hay ninguna eminencia a punto de dejarnos."
  },
  "te_lum_all_btn": {
@@ -46508,8 +46556,8 @@
   "es": "Motivo principal: $te_lum_term_free$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! por detrás)\\n[Character.GetCountry.GetName] tiene $te_lum_law_home$. [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName] tiene $te_lum_law_best$."
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "es": "El hogar va por delante en todo salvo en los lazos."
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "es": "Nuestro país no va por detrás en nada, salvo quizá en el idioma compartido."
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -46518,6 +46566,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "es": "Motivo principal: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! por detrás)\\n[Character.GetCountry.GetName] está en guerra."
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "es": "Principal motivo: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! por detrás)\\nEl Premio Mundial que ganó, o que un país le impidió recibir, pesa más en el extranjero que en su país."
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -47824,12 +47876,12 @@
   "es": "Cómo funciona la política nacional"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "es": "De vez en cuando llega al tribunal supremo una pretensión que fijará el derecho durante una generación. El gobierno elige su posición: puede defender cualquiera de las partes, mantenerse al margen o presionar a los jueces en una demanda contra el Estado. El tribunal falla un año después. Su inclinación decide la sentencia, sin que intervenga la suerte.\\n\\nUna sentencia sienta precedente durante 20 años, o hasta que desaparezca su objeto. Un gobierno al que no le guste una sentencia puede responder con una ley. También puede desafiar o copar un tribunal que anula leyes. Cada caso se presenta una sola vez."
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "es": "De vez en cuando llega al tribunal supremo una pretensión que fijará el derecho durante una generación. El gobierno elige su posición: puede defender cualquiera de las partes, mantenerse al margen o presionar a los jueces en una demanda contra el Estado. El tribunal falla un año después. Su inclinación decide la sentencia, sin que intervenga la suerte.\\n\\nUna sentencia sienta precedente durante 20 años, o hasta que desaparezca su objeto. Un gobierno al que no le guste una sentencia puede responder con una ley. La excepción es una demanda contra el Estado que haya ganado ante un tribunal que anula leyes: el gobierno solo puede acatarla, desafiar al tribunal o coparlo. Cada caso se presenta una sola vez."
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "es": "Pasa el cursor sobre [concept_te_legislature] para ver cómo se cuentan los escaños y qué hace que un grupo se incline. Los escaños se mantienen entre elecciones, así que un gobierno que haya ganado [concept_clout|l] desde el último recuento puede tener más peso en el país que en la cámara.\\n\\nMientras se promulga una ley, el gobierno puede imponer disciplina a sus miembros, pactar con un grupo indeciso o contrario, o jugarse su existencia en la ley. También puede disolver la cámara, lo que cuesta menos [concept_legitimacy|l] cuanto más antiguo sea el recuento. Un país sin elecciones no tiene cámara."
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "es": "Pasa el cursor sobre [concept_te_legislature] para ver cómo se cuentan los escaños y qué hace que un grupo se incline. Los escaños se mantienen entre elecciones, salvo que algunos miembros cambien de bancada. Un gobierno que haya ganado [concept_clout|l] desde el último recuento puede tener más peso en el país que en la cámara.\\n\\nMientras se promulga una ley, el gobierno puede imponer disciplina a sus miembros, pactar con un grupo indeciso o contrario, o jugarse su existencia en la ley. También puede disolver la cámara, lo que cuesta menos [concept_legitimacy|l] cuanto más antiguo sea el recuento. Un país sin elecciones no tiene cámara."
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -47895,13 +47947,25 @@
   "en": "Can the government stop a newspaper from printing its secrets?",
   "es": "¿Puede el gobierno impedir que un periódico imprima sus secretos?"
  },
+ "te_np_lc_ask_capture": {
+  "en": "Can the government order plants to capture their carbon?",
+  "es": "¿Puede el gobierno ordenar a las plantas que capturen su carbono?"
+ },
  "te_np_lc_ask_climate": {
   "en": "Must the government cut emissions to protect its citizens?",
   "es": "¿Debe el gobierno reducir las emisiones para proteger a sus ciudadanos?"
  },
+ "te_np_lc_ask_damages": {
+  "en": "Must oil companies pay for what a warmer climate costs?",
+  "es": "¿Deben las petroleras pagar lo que cuesta un clima más cálido?"
+ },
  "te_np_lc_ask_dossier": {
   "en": "Can an officer be convicted on evidence the defense never saw?",
   "es": "¿Puede condenarse a un funcionario con pruebas que la defensa nunca vio?"
+ },
+ "te_np_lc_ask_driver": {
+  "en": "Who answers when a car with no driver kills someone?",
+  "es": "¿Quién responde cuando un coche sin conductor mata a alguien?"
  },
  "te_np_lc_ask_formula": {
   "en": "Can a defendant be sentenced by a model no one may examine?",
@@ -47910,6 +47974,10 @@
  "te_np_lc_ask_gold": {
   "en": "Must bonds that promised gold be paid in gold?",
   "es": "¿Deben pagarse en oro los bonos que prometieron oro?"
+ },
+ "te_np_lc_ask_robot": {
+  "en": "Can a machine be taxed for doing a worker's job?",
+  "es": "¿Se puede gravar a una máquina por hacer el trabajo de un obrero?"
  },
  "te_np_lc_ask_schools": {
   "en": "Can the state send children to separate schools by descent?",
@@ -47922,6 +47990,10 @@
  "te_np_lc_ask_shift": {
   "en": "Does a firm owe the workers its machines replace?",
   "es": "¿Debe una empresa algo a los trabajadores a los que sustituyen sus máquinas?"
+ },
+ "te_np_lc_ask_smoke": {
+  "en": "Must a works stop smoke that ruins its neighbors' land?",
+  "es": "¿Debe una fábrica detener el humo que arruina las tierras de sus vecinos?"
  },
  "te_np_lc_ask_strike": {
   "en": "Must a union pay for what its strike cost the company?",
@@ -48043,13 +48115,25 @@
   "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
   "es": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!)"
  },
+ "te_np_lc_row_capture": {
+  "en": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#! years left)",
+  "es": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#!)"
+ },
  "te_np_lc_row_climate": {
   "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
   "es": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!)"
  },
+ "te_np_lc_row_damages": {
+  "en": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#! years left)",
+  "es": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#!)"
+ },
  "te_np_lc_row_dossier": {
   "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
   "es": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!)"
+ },
+ "te_np_lc_row_driver": {
+  "en": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#! years left)",
+  "es": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#!)"
  },
  "te_np_lc_row_formula": {
   "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
@@ -48058,6 +48142,10 @@
  "te_np_lc_row_gold": {
   "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
   "es": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!)"
+ },
+ "te_np_lc_row_robot": {
+  "en": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#! years left)",
+  "es": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#!)"
  },
  "te_np_lc_row_schools": {
   "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
@@ -48070,6 +48158,10 @@
  "te_np_lc_row_shift": {
   "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
   "es": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!)"
+ },
+ "te_np_lc_row_smoke": {
+  "en": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#! years left)",
+  "es": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (años restantes: #v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#!)"
  },
  "te_np_lc_row_strike": {
   "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
@@ -48428,8 +48520,8 @@
   "es": "Gobierno personal"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "es": "El apoyo al líder en la policía avanza hacia un nivel 10 más alto. A partir de los 70, la edad del líder cuesta el doble de apoyo. Cuando muera el líder, el siguiente conservará como máximo 30 de cada apoyo, y perderemos 15 de [concept_legitimacy|l], efecto que se desvanece en 2 años. Renunciar al Gobierno personal cuesta 10 de [concept_legitimacy|l], que también se desvanece en 2 años. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "es": "El apoyo al líder en la policía avanza hacia un nivel 10 más alto. A partir de los 70, la edad del líder cuesta el doble de apoyo. Cuando muera el líder, el siguiente conservará como máximo 30 de cada apoyo, y perderemos 15 de [concept_legitimacy|l], efecto que se desvanece en 2 años. Renunciar al Gobierno personal cuesta 10 de [concept_legitimacy|l], que también se desvanece en 2 años. Promulgar «$law_direct_democracy$» le pone fin al mismo coste. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",
@@ -65976,8 +66068,8 @@
   "es": "Enviar armas"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "es": "Cuando termina la guerra, un cliente que siga siendo independiente de su enemigo nos recuerda. La mejora de las relaciones crece con los meses durante los que lo armamos, hasta [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] meses. A partir de [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] meses, el cliente además nos debe una [concept_obligation|l].\\nGane quien gane, las armas se quedan. El crimen y el descontento aumentan en el estado de la capital del cliente y en los estados vecinos durante diez años."
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "es": "Cuando termina la guerra, un cliente que siga siendo independiente de su enemigo nos recuerda. La mejora de las relaciones crece con los meses durante los que lo armamos, hasta [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] meses. A partir de [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] meses, el cliente además nos debe una [concept_obligation|l].\\nGane quien gane, las armas se quedan. Durante diez años, el estado de la capital del cliente y los estados vecinos recaudan hasta un #R 10%#! menos de impuestos, y los efectos de la [concept_turmoil|l] allí son hasta un #R 10%#! peores. Ambos efectos se desvanecen con el tiempo."
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -67418,6 +67510,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "es": "Capellanes en filas"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "es": "No está obligado por una $te_renunciation_of_war$, que solo permite unirse a un defensor o a un [concept_overlord|l]"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "es": "No está obligado por una $te_renunciation_of_war$, que no permite ninguna jugada salvo por la independencia frente a un [concept_overlord|l]"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "es": "No estamos obligados por una $te_renunciation_of_war$"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "es": "por su reciente derrota"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "es": "por las tierras que aún reivindica"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "es": "por la amenaza que supone el otro país"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -69272,8 +69388,8 @@
   "es": "por el límite al ejército"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "es": "Lo que aporta este socio"
+  "en": "from what this partner brings",
+  "es": "por lo que aporta este socio"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -69400,8 +69516,8 @@
   "es": "por la necesidad de la misión y nuestros lazos con su anfitrión"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "es": "El donante es miembro de las Naciones Unidas, dirige su propia política exterior, paga sus [concept_un_dues|l], no está bajo sanciones de la ONU, no está en impago y no está en guerra con el anfitrión"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "es": "El donante es miembro de las Naciones Unidas, dirige su propia política exterior, paga sus [concept_un_dues|l], no tiene suspendidas sus credenciales en la ONU, no está bajo sanciones de la ONU, no está en impago y no está en guerra con el anfitrión"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -69892,8 +70008,8 @@
   "es": "Instrucción permanente"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "es": "Lo que hacemos cuando se convocan pujas para este evento. También vale para una convocatoria que esté abierta ahora."
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "es": "Lo que hacemos la próxima vez que se convoquen pujas para este evento. Si las pujas están abiertas ahora, solo determina si la barra superior nos avisa."
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
@@ -71098,6 +71214,10 @@
  "un_found_tech_early_tt": {
   "en": "You have researched $multilateral_alliances$ or $intergovernmental_organizations$",
   "es": "Has investigado la tecnología $multilateral_alliances$ o la tecnología $intergovernmental_organizations$"
+ },
+ "un_founder_recognized_tt": {
+  "en": "Most countries recognize this government",
+  "es": "La mayoría de los países reconoce a este gobierno"
  },
  "un_founding_cost_modifier": {
   "en": "UN Founding Costs",

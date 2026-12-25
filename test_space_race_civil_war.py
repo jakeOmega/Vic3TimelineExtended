@@ -275,10 +275,13 @@ class RewardTests(unittest.TestCase):
         granted = set(re.findall(r"sr_grant_probe_data = \{ MODIFIER = (\w+) \}", text))
         defined = set(re.findall(r"^(sr_probe_\w+_data) = \{", MODIFIERS, re.M))
         self.assertEqual(granted, defined)
-        synced = set(re.findall(r"MODIFIER = (\w+)", _block(EFFECTS, "sr_sync_probe_data")))
+        sync = _block(EFFECTS, "sr_sync_probe_data")
+        synced = set(re.findall(r"sr_sync_probe_data_base = \{ MODIFIER = (\w+)", sync))
+        twins = set(re.findall(r"sr_sync_shared_probe_data = \{ MODIFIER = (\w+)", sync))
         # An international probe's partners hold each result's half-strength
         # twin (<modifier>_shared, sr_grant_probe_data), synced the same way.
-        self.assertEqual(synced, defined | {f"{m}_shared" for m in defined})
+        self.assertEqual(synced, defined)
+        self.assertEqual(twins, defined)
 
     def test_colony_modifiers_are_recorded(self):
         # Each option records its specialization (sr_site_choose_spec), and
