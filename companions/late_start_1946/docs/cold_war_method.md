@@ -74,6 +74,11 @@ November to February and -2 while fighters are in the corridors. With a step add
 pass 80 in the spring of 1949, when the Soviet Union is asked to lift the blockade. Left at one step the city is empty
 nine months in.
 
+**Who defends whom.** Britain drops its guarantee of Greece when it stops paying (`.5`), and the Truman Doctrine (`.6`, not
+the quiet answer) and the grant (`.7`) bring American ones for Greece and Turkey for five years. The Soviet Union renounces
+its pact of 1945 with Yugoslavia in `.42` unless it lets the matter rest, with a truce of six years. The real renunciation
+came in September 1949 (from memory). The rest is in [ties_method.md](ties_method.md).
+
 **The Italian vote.** The Popular Front's chance is about one in fifteen on the real course (American and Soviet money, the
 Church's campaign, the news from Prague, the aid program) and about three in five if nobody meddles and Italy keeps every
 party in. If it wins and governs, NATO doesn't invite Italy.

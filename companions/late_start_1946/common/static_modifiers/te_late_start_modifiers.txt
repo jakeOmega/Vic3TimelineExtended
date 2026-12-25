@@ -86,6 +86,14 @@ te_late_start_statute = {
 	country_cannot_decrease_autonomy_bool = yes
 }
 
+# From data/ties/commitments.csv (zz_te_late_start_ties.txt). A pact or guarantee gives the stronger side's bloc 300
+# leverage on the country, and in the twenty-fourth test game Iraq was in the Commonwealth by March 1946 and Greece a year
+# later. It ends before NATO is founded for those NATO asks
+te_late_start_no_strings = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_leverage_resistance_add = 300
+}
+
 # The Soviet Union: it stayed in northern Iran with no government there to protect (te_late_start.1)
 te_late_start_caspian_garrison = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds

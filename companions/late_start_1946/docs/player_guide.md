@@ -87,7 +87,25 @@ with 45 points of cohesion and makes outsiders far less willing to join. The
 bonus fades over five years once he is gone, so expect the bloc to loosen then.
 
 Relations between the United States and the Soviet Union start at 0. They won the
-war together and haven't fallen out yet.
+war together and haven't fallen out yet. Countries of one camp start on good terms:
+the western Allies, the Commonwealth's Dominions, Moscow's friends, the American
+republics, the Arab League and the Nordic countries.
+
+Some have a stronger country bound to defend them if they are attacked. A pact works
+both ways, a guarantee doesn't.
+
+| Defender | Pacts | Guarantees |
+|---|---|---|
+| Britain | Portugal, Egypt, Iraq, Turkey | Greece, Norway, Denmark, Austria |
+| United States | None | Iceland, Italy, Iran, Saudi Arabia, Austria |
+| Soviet Union | Czechoslovakia, Poland, Yugoslavia, Mongolia | Romania, Hungary, Bulgaria, Albania, Austria |
+| France | None | Austria |
+
+Few of the guarantees were ever written down. They stand for troops on the ground, a
+declaration or what everyone expected. Britain's and America's can be dropped without
+penalty at some point between 1947 and 1951, Austria's from May 1955, and the Soviet
+Union's others between 1955 and 1968. Nobody guarantees Belgium, the Netherlands,
+Luxembourg, Finland or China.
 
 ### War damage
 
@@ -328,6 +346,9 @@ and at 0 Athens falls.
 | Paying for it alone | +1 |
 | Arms from Yugoslavia | −1.5 |
 | Arms from Albania or Bulgaria | −0.5 each |
+
+If Britain stops paying it also withdraws its guarantee. The Truman Doctrine brings an
+American one for Greece, and for Turkey if it takes the grant.
 
 With no help you lose slowly, so an ally matters more than any battle. Clear a
 Range adds 6 once a year and makes military goods dearer for six months. Offer

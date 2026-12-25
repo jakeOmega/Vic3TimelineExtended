@@ -192,6 +192,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
+			te_late_start_check_ties = yes
 			te_late_start_check_war_damage_fades = yes
 			if = {
 				limit = {
@@ -351,6 +352,7 @@ te_late_start_census = {
 		te_late_start_log_idle = yes
 		te_late_start_log_budgets = yes
 		te_late_start_log_money = yes
+		te_late_start_log_ties = yes
 	}
 }
 

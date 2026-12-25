@@ -1,12 +1,14 @@
 ﻿# Treaties in force on January 1, 1946. Written by hand. The Anglo-Soviet, Franco-Soviet and Sino-Soviet alliances are
-# left out: they bound against Germany and Japan, but a pact in the game binds against everyone.
+# left out: they bound against Germany and Japan, but a pact in the game binds against everyone. Guarantees come from
+# data/ties (te_late_start_guarantees.txt), which also has a source for every pact here. Once a treaty's binding years are
+# over the AI may leave it at any time.
 TREATIES = {
 	create_treaty = {
 		name = te_late_start_treaty_anglo_portuguese
 		first_country = c:GBR
 		second_country = c:POR
 		is_draft = no
-		entered_into_force_on = 1373.6.16
+		entered_into_force_on = 1943.10.12
 		binding_period = { years = 20 }
 		articles_to_create = {
 			{ article = defensive_pact }
@@ -143,7 +145,7 @@ TREATIES = {
 			second_country = c:MGL
 			is_draft = no
 			entered_into_force_on = 1936.3.12
-			binding_period = { years = 10 }
+			binding_period = { years = 20 }
 			articles_to_create = {
 				{ article = defensive_pact }
 				{ article = military_access source_country = c:MGL target_country = c:RUS }

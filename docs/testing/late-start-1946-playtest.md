@@ -37,6 +37,11 @@ What the twenty-fifth plays first:
 | Stalin died of old age on March 4, 1950, a day the engine had drawn when the game was made (23rd, probably the 22nd too). The day is drawn anew each game: April 1966 in the 24th | Nobody dies of old age before they really did (check `late_start_old_age`, September 1946), and Stalin not before his stroke. Expect te_ecw.78 in March 1953 and the check `late_start_stalins_heir` a month or two later |
 | Shared states got their farmland from an effect of ours | The main mod gives it to them (PR 3050): `late_start_split_land` and `arable_shared_region` should both be OK |
 
+| Britain's treaty with Portugal was gone by the first save, and the Soviet one with Mongolia by 1948 (24th) | Dated 1943 instead of 1373, and binding for twenty years instead of ten. `late_start_treaties` counts all 65 treaties in the first month |
+| Romania, Bulgaria, Hungary and Albania had no claim on Moscow, nor Greece, Norway, Denmark, Italy, Iran or Austria on anybody (24th) | Fourteen guarantees (`data/ties/commitments.csv`). `TE_LATE_START commitments` lines with each census say how many stand, and `tie gone` lines which don't. Watch for a great power in a war over one of them, and America's spare influence: 243 at the end of 1947, and its guarantees cost 50 each, 200 at the start and 100 more with the Truman Doctrine |
+| Iraq joined the Commonwealth in March 1946 and Greece in January 1947 (24th) | Leverage from pacts and guarantees is canceled for the years before NATO (`te_late_start_no_strings`) |
+| Moscow was bound to defend Yugoslavia after their break (24th) | It renounces the pact in te_ecw.42, with a truce of six years |
+
 Still open after the twenty-fourth:
 
 - Israel had fewer than 3 battalions a month after its founding (`late_start_israel` BROKEN), 3 in its war, and lost it.
@@ -65,6 +70,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
+| `late_start_treaties` | On about January 15, every treaty of `common/history/treaties/` stands, by country pair and article | The `TE_LATE_START tie gone` lines name them. A guarantee gone at once was refused for the giver's rank or interest in the region, or dropped by its AI: create it again with `te_late_start_give_guarantee` in the first month, or drop its row |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |

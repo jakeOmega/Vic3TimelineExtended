@@ -201,6 +201,17 @@ te_ecw_greece_turns_communist = {
 	ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 	hidden_effect = {
 		te_ecw_stop_greek_war = yes
+		# It wants no protection from London or Washington
+		c:GRE ?= {
+			if = {
+				limit = { te_late_start_guarantees = { BY = GBR FOR = GRE } }
+				te_late_start_end_guarantee = { BY = GBR FOR = GRE }
+			}
+			if = {
+				limit = { te_late_start_guarantees = { BY = USA FOR = GRE } }
+				te_late_start_end_guarantee = { BY = USA FOR = GRE }
+			}
+		}
 		set_global_variable = { name = te_ecw_greek_result value = 2 }
 		te_ecw_add_score = { BY = -10 }
 		te_ecw_greek_news = yes
@@ -610,4 +621,17 @@ te_ecw_berlin_month = {
 		}
 		te_ecw_leave_berlin = yes
 	}
+}
+
+# Country scope (the Soviet Union). Moscow renounced the treaty of 1945 on September 28, 1949. The armies on the border never
+# crossed it, so the truce outlasts Stalin
+te_ecw_disown_tito = {
+	every_scope_treaty = {
+		limit = {
+			binds = c:YUG
+			any_scope_article = { has_type = defensive_pact }
+		}
+		withdraw = { country = PREV }
+	}
+	create_bidirectional_truce = { country = c:YUG months = 72 }
 }
