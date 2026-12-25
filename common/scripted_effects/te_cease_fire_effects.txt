@@ -17,6 +17,7 @@
 # te_cfl_to on each state that changes hands, te_cfl_moved on the offering country,
 # te_cfl_bill (infamy), te_cfl_regions and te_cfl_mixed_regions (lists) on who takes
 # land, te_cfl_foes (list) on each signer: every country it was at war with.
+# While a rival government is set up (one effect): te_cfl_refund, on its protector.
 #
 # Signing takes four days, because the occupation goes with the war and a state
 # object can merge as it changes hands: te_cfl.90 marks the land and stops the
@@ -264,6 +265,7 @@ te_cfl_flag_land = {
 						if = {
 							limit = {
 								scope:te_cfl_h = {
+									has_variable_list = te_cfl_mixed_regions
 									is_target_in_variable_list = { name = te_cfl_mixed_regions target = scope:te_cfl_sr }
 								}
 							}
@@ -552,6 +554,8 @@ te_cfl_set_up_government = {
 			exists = scope:te_cfl_capital
 			exists = scope:te_cfl_culture
 		}
+		# before the land goes: its share of what we took
+		set_variable = { name = te_cfl_refund value = te_cfl_government_infamy }
 		every_scope_state = {
 			limit = { te_cfl_state_of_kin = yes }
 			set_variable = { name = te_cfl_cede days = 5 }
@@ -572,7 +576,7 @@ te_cfl_set_up_government = {
 		scope:te_cfl_capital.owner = { save_scope_as = te_cfl_new }
 		if = {
 			limit = { NOT = { scope:te_cfl_new = scope:te_cfl_patron } }
-			change_infamy = te_cfl_government_infamy
+			change_infamy = te_cfl_refund_due
 			create_diplomatic_pact = {
 				country = scope:te_cfl_new
 				type = puppet
@@ -581,6 +585,8 @@ te_cfl_set_up_government = {
 				set_variable = te_cfl_set_up
 				every_scope_state = { remove_variable = te_cfl_held }
 			}
+			# our own line ends without the notice an old line's other side gets: we chose this
+			scope:te_cfl_them = { te_cfl_shelve = yes }
 			te_cfl_open_line = { A = scope:te_cfl_them B = scope:te_cfl_new }
 			# Each of the two calls itself the government of the whole: the old country
 			# has its claims from the armistice, and the new one claims its capital.
@@ -603,8 +609,9 @@ te_cfl_set_up_government = {
 			}
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN cfl_rival_government patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] (create_dynamic_country made nothing, so the land stays ours) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN cfl_rival_government patron=[THIS.GetCountry.GetNameNoFormatting] (create_dynamic_country made nothing, so the land stays ours) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+		remove_variable = te_cfl_refund
 	}
 }
 
@@ -810,11 +817,22 @@ te_cfl_repair_after_civil_war = {
 			set_variable = { name = te_cfl_held value = scope:te_cfl_x }
 		}
 	}
+	# Nobody has seen whether an inherited timed variable goes on counting: none is left
+	# to block a button, or the incidents, for good.
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		remove_variable = te_cfl_gap
+		remove_variable = te_cfl_fresh
+		remove_variable = te_cfl_asked
+		remove_variable = te_cfl_posture_lock
+	}
 }
 
-# Scope: country with much of its land occupied (te_cfl_monthly_country, once a game).
+# Scope: country with much of its land occupied (te_cfl_monthly_country, until it has an
+# answer). One occupied state that reads its enemy settles it. That none does proves
+# nothing in a small country, overrun by provinces with no state taken whole, so BROKEN
+# waits for a larger one that has lost most of its land.
 te_cfl_check_controller = {
-	set_global_variable = te_cfl_controller_read
 	save_scope_as = te_cfl_x
 	if = {
 		limit = {
@@ -822,9 +840,18 @@ te_cfl_check_controller = {
 				controller ?= { has_war_with = scope:te_cfl_x }
 			}
 		}
-		debug_log = "TE_SELF_CHECK OK cfl_controller_read country=[SCOPE.sCountry('te_cfl_x').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = te_cfl_controller_read
+		debug_log = "TE_SELF_CHECK OK cfl_controller_read country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
-	else = {
-		debug_log = "TE_SELF_CHECK BROKEN cfl_controller_read country=[SCOPE.sCountry('te_cfl_x').GetNameNoFormatting] (40% occupied, and no state's controller is an enemy) date=[TimeKeeper.GetCurrentDate.GetString]"
+	else_if = {
+		limit = {
+			enemy_occupation >= 0.7
+			any_scope_state = {
+				count >= 5
+				always = yes
+			}
+		}
+		set_global_variable = te_cfl_controller_read
+		debug_log = "TE_SELF_CHECK BROKEN cfl_controller_read country=[THIS.GetCountry.GetNameNoFormatting] (five states or more, 70% occupied, and no state's controller is an enemy) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }

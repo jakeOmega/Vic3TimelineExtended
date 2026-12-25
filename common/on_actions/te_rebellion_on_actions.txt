@@ -24,13 +24,14 @@ te_reb_monthly_country = {
 				limit = { NOT = { has_global_variable = te_reb_census_wait } }
 				te_reb_census = yes
 			}
-			if = {
-				limit = { NOT = { has_variable = te_reb_look } }
-				te_reb_look_over = yes
-			}
+			# the month first: it finds a lost seat a new one among the states the look-over tidies
 			if = {
 				limit = { has_variable = te_reb_open }
 				te_reb_month = yes
+			}
+			if = {
+				limit = { NOT = { has_variable = te_reb_look } }
+				te_reb_look_over = yes
 			}
 		}
 	}
