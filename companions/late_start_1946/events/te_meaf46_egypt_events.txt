@@ -26,6 +26,7 @@ te_meaf46.30 = {
 	option = {
 		name = te_meaf46.30.a
 		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
 		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
 		te_meaf46_relations = { TAG = EGY VALUE = 15 }
 		ai_chance = { base = 14 }
@@ -37,6 +38,7 @@ te_meaf46.30 = {
 			text = te_meaf46_tt_british_leave
 			te_meaf46_british_leave = yes
 		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_egypt_given_up }
 		add_modifier = { name = te_meaf46_egypt_given_up months = 36 }
 		te_meaf46_relations = { TAG = EGY VALUE = 50 }
 		te_meaf46_relations = { TAG = USA VALUE = 10 }
@@ -51,6 +53,7 @@ te_meaf46.30 = {
 
 	option = {
 		name = te_meaf46.30.c
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
 		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
 		c:EGY = {
 			add_radicals = { value = large_radicals }
@@ -82,6 +85,8 @@ te_meaf46.31 = {
 		is_subject = no
 		is_revolutionary = no
 		is_at_war = no
+		has_law = law_type:law_monarchy
+		te_meaf46_officers_govern = no
 	}
 
 	option = {
@@ -193,6 +198,8 @@ te_meaf46.33 = {
 		is_subject = no
 		is_revolutionary = no
 		has_global_variable = te_meaf46_ismailia
+		has_law = law_type:law_monarchy
+		te_meaf46_officers_govern = no
 	}
 
 	option = {
@@ -400,6 +407,7 @@ te_meaf46.36 = {
 		ig:ig_armed_forces ?= { remove_ruling_interest_group = yes }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		add_loyalists = { value = medium_radicals }
+		te_ecw_drop_modifier = { NAME = te_meaf46_back_to_barracks }
 		add_modifier = { name = te_meaf46_back_to_barracks months = 60 }
 		te_meaf46_relations = { TAG = GBR VALUE = 20 }
 		ai_chance = { base = 4 }
@@ -445,6 +453,7 @@ te_meaf46.37 = {
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
 		ig:ig_armed_forces ?= { remove_ruling_interest_group = yes }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_back_to_barracks }
 		add_modifier = { name = te_meaf46_back_to_barracks months = 60 }
 		te_meaf46_relations = { TAG = GBR VALUE = 15 }
 		te_meaf46_relations = { TAG = USA VALUE = 10 }
@@ -466,7 +475,15 @@ te_meaf46.38 = {
 	placement = ROOT
 
 	title = te_meaf46.38.t
-	desc = te_meaf46.38.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.38.d_shared
+				trigger = { ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib } }
+			}
+			desc = te_meaf46.38.d
+		}
+	}
 	flavor = te_meaf46.38.f
 
 	event_image = { texture = "gfx/event_pictures/terrorist_attack_aftermath.dds" }
@@ -482,6 +499,7 @@ te_meaf46.38 = {
 			ruler ?= { has_template = te_meaf46_EGY_gamal_abdel_nasser }
 			ruler ?= { has_template = te_meaf46_EGY_muhammad_naguib }
 		}
+		NOT = { has_modifier = te_meaf46_back_to_barracks }
 	}
 
 	option = {
@@ -519,7 +537,15 @@ te_meaf46.39 = {
 	placement = ROOT
 
 	title = te_meaf46.39.t
-	desc = te_meaf46.39.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.39.d_again
+				trigger = { has_global_variable = te_late_start_refused_canal_base }
+			}
+			desc = te_meaf46.39.d
+		}
+	}
 	flavor = te_meaf46.39.f
 
 	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
@@ -553,6 +579,7 @@ te_meaf46.39 = {
 			text = te_meaf46_tt_british_leave
 			te_meaf46_british_leave = yes
 		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_egypt_given_up }
 		add_modifier = { name = te_meaf46_egypt_given_up months = 36 }
 		te_meaf46_relations = { TAG = EGY VALUE = 50 }
 		te_meaf46_relations = { TAG = USA VALUE = 15 }
@@ -561,6 +588,11 @@ te_meaf46.39 = {
 
 	option = {
 		name = te_meaf46.39.c
+		te_late_start_ask_once_more = { WHAT = canal_base SENT = te_meaf46_sent_39 }
+		hidden_effect = {
+			c:EGY ?= { te_ecw_forget = { NAME = te_meaf46_raided_once } }
+		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_canal_garrison }
 		add_modifier = { name = te_meaf46_canal_garrison months = 60 }
 		c:EGY = { add_radicals = { value = large_radicals } }
 		te_meaf46_relations = { TAG = EGY VALUE = -40 }
@@ -594,6 +626,7 @@ te_meaf46.40 = {
 		c:GBR ?= this
 		is_revolutionary = no
 		c:SUD ?= { is_subject_of = c:GBR }
+		exists = c:EGY
 	}
 
 	option = {
@@ -709,7 +742,19 @@ te_meaf46.42 = {
 	placement = ROOT
 
 	title = te_meaf46.42.t
-	desc = te_meaf46.42.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.42.d_west
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			triggered_desc = {
+				desc = te_meaf46.42.d_quiet
+				trigger = { OR = { NOT = { exists = c:ISR } NOT = { te_meaf46_holds = { STATE = STATE_PALESTINE } } } }
+			}
+			desc = te_meaf46.42.d
+		}
+	}
 	flavor = te_meaf46.42.f
 
 	event_image = { texture = "gfx/event_pictures/joint_military_exercises.dds" }
@@ -729,6 +774,7 @@ te_meaf46.42 = {
 		name = te_meaf46.42.a
 		trigger = {
 			c:CZH ?= {
+				te_ecw_in_moscows_camp = yes
 				NOT = { has_war_with = ROOT }
 			}
 		}

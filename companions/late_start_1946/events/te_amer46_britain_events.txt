@@ -453,6 +453,7 @@ te_amer46.62 = {
 
 	option = {
 		name = te_amer46.62.b
+		te_ecw_drop_modifier = { NAME = te_amer46_steel_board }
 		add_modifier = { name = te_amer46_steel_board months = 96 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 7 }
@@ -464,6 +465,7 @@ te_amer46.62 = {
 			value = gdp
 			multiply = -0.002
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
 		add_modifier = { name = te_amer46_houses_first months = 60 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -580,6 +582,7 @@ te_amer46.64 = {
 
 	option = {
 		name = te_amer46.64.c
+		te_ecw_drop_modifier = { NAME = te_amer46_houses_first }
 		add_modifier = { name = te_amer46_houses_first months = 24 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -800,6 +803,7 @@ te_amer46.68 = {
 			value = gdp
 			multiply = 0.003
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_steel_board }
 		add_modifier = { name = te_amer46_steel_board months = 96 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 9 }

@@ -29,7 +29,7 @@ Every event asks that its country exists and is nobody's subject, and asks again
 | American strikes (`.36` to `.38`, `.53`) | the right to organize is law; for 1952 also a war in Korea | each answer |
 | Civil rights (`.39` to `.44`) | segregation is still law | A stronger or weaker plank, and a ruling enforced, left to the courts or defied |
 | The Red Scare (`.45` to `.51`) | March 1947, only if the powers are at odds | see below |
-| MacArthur (`.52`) | April 1951, America fighting in Korea | each answer |
+| MacArthur (`.52`) | April 1951, America and China both fighting in Korea | each answer |
 | Polio (`.54`) | April 1955 | each answer |
 | Britain (`.55` to `.69`) | bread, coal, health and steel need the unions in government; the King and the coronation need the monarch | see below |
 | France (`.70` to `.82`) | de Gaulle's resignation needs him ruling; the later ones need the republic | see below |
@@ -73,7 +73,7 @@ kept its vote, and succeeds in about two of three.
 - **George VI's death** has 40 chances in 100 each month from February 1952.
 - **Costa Rica without an army** is a modifier. Nothing stops it from building barracks.
 - **Félix Gouin** leads France after de Gaulle and takes over the intelligentsia from Léon Blum.
-- **Eva Perón, McCarthy, Mendès France, Bevan and Gaitán** are in the texts only. They aren't characters.
+- **Eva Perón, McCarthy, Mendès France and Bevan** are in the texts only. They aren't characters.
 - The amounts of the modifiers and payments, the Red Scare's figures and the chances above are estimates, set by judgment.
 
 ## Sources

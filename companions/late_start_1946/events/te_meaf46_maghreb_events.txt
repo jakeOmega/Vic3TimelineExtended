@@ -121,6 +121,7 @@ te_meaf46.92 = {
 			text = te_meaf46_tt_tunis_refused
 			set_global_variable = { name = te_meaf46_tunis value = 1 }
 		}
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
 		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
 		c:TUN = {
 			add_radicals = { value = very_large_radicals }
@@ -269,8 +270,24 @@ te_meaf46.95 = {
 	placement = ROOT
 
 	title = te_meaf46.95.t
-	desc = te_meaf46.95.d
-	flavor = te_meaf46.95.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.95.d_mendes
+				trigger = { global_var:te_amer46_mendes ?= 1 }
+			}
+			desc = te_meaf46.95.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.95.f_mendes
+				trigger = { global_var:te_amer46_mendes ?= 1 }
+			}
+			desc = te_meaf46.95.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -310,6 +327,7 @@ te_meaf46.95 = {
 
 	option = {
 		name = te_meaf46.95.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
 		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
 		add_treasury = { value = gdp multiply = -0.001 }
 		c:TUN = {
@@ -431,6 +449,7 @@ te_meaf46.97 = {
 
 	option = {
 		name = te_meaf46.97.c
+		te_ecw_drop_modifier = { NAME = te_meaf46_tunis_garrison }
 		add_modifier = { name = te_meaf46_tunis_garrison months = 36 }
 		add_treasury = { value = gdp multiply = -0.002 }
 		c:MOR = {
@@ -449,8 +468,24 @@ te_meaf46.98 = {
 	placement = ROOT
 
 	title = te_meaf46.98.t
-	desc = te_meaf46.98.d
-	flavor = te_meaf46.98.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.98.d_one
+				trigger = { NOT = { AND = { c:MOR ?= { is_subject_of = c:FRA } c:TUN ?= { is_subject_of = c:FRA } } } }
+			}
+			desc = te_meaf46.98.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.98.f_one
+				trigger = { NOT = { AND = { c:MOR ?= { is_subject_of = c:FRA } c:TUN ?= { is_subject_of = c:FRA } } } }
+			}
+			desc = te_meaf46.98.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -467,6 +502,17 @@ te_meaf46.98 = {
 	option = {
 		name = te_meaf46.98.a
 		default_option = yes
+		if = {
+			limit = {
+				global_var:te_meaf46_morocco ?= 1
+				c:MOR ?= { is_subject_of = c:FRA }
+			}
+			custom_tooltip = {
+				text = te_meaf46_tt_sultan_returns
+				te_meaf46_return_sultan = yes
+				set_global_variable = { name = te_meaf46_morocco value = 2 }
+			}
+		}
 		custom_tooltip = {
 			text = te_meaf46_tt_both_free
 			te_meaf46_free = { TAG = MOR FROM = FRA }

@@ -533,7 +533,15 @@ te_meaf46.72 = {
 	placement = ROOT
 
 	title = te_meaf46.72.t
-	desc = te_meaf46.72.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.72.d_again
+				trigger = { has_global_variable = te_late_start_refused_gold }
+			}
+			desc = te_meaf46.72.d
+		}
+	}
 	flavor = te_meaf46.72.f
 
 	event_image = { texture = "gfx/event_pictures/election_campaign_rally.dds" }
@@ -577,12 +585,14 @@ te_meaf46.72 = {
 
 	option = {
 		name = te_meaf46.72.c
+		te_late_start_ask_once_more = { WHAT = gold SENT = te_meaf46_sent_72 }
 		every_scope_state = {
 			limit = { state_region = s:STATE_GOLD_COAST }
 			add_radicals_in_state = { value = 0.4 }
 		}
 		change_infamy = 3
-		add_modifier = { name = te_meaf46_constitution_suspended months = 36 }
+		te_ecw_drop_modifier = { NAME = te_meaf46_constitution_suspended }
+		add_modifier = { name = te_meaf46_constitution_suspended months = 24 }
 		ai_chance = { base = 2 }
 	}
 }
@@ -840,6 +850,7 @@ te_meaf46.82 = {
 		every_scope_state = {
 			limit = { state_region = s:STATE_KENYA }
 			add_radicals_in_state = { value = 0.15 }
+			te_ecw_drop_modifier = { NAME = te_meaf46_wire_and_huts }
 			add_modifier = { name = te_meaf46_wire_and_huts months = 48 }
 		}
 		ai_chance = { base = 13 }
@@ -986,6 +997,7 @@ te_meaf46.84 = {
 		name = te_meaf46.84.c
 		every_scope_state = {
 			limit = { state_region = s:STATE_KENYA }
+			te_ecw_drop_modifier = { NAME = te_meaf46_wire_and_huts }
 			add_modifier = { name = te_meaf46_wire_and_huts months = 48 }
 			add_radicals_in_state = { value = 0.1 }
 		}

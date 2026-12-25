@@ -119,6 +119,7 @@ te_amer46.2 = {
 			set_global_variable = { name = te_amer46_arg value = 1 }
 		}
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -131,6 +132,7 @@ te_amer46.2 = {
 		te_amer46_leaves = { IG = ig_trade_unions }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
 		add_modifier = { name = te_amer46_annulled_vote months = 60 }
 		ai_chance = { base = 1 }
 	}
@@ -186,6 +188,7 @@ te_amer46.3 = {
 			set_global_variable = { name = te_amer46_arg value = 2 }
 		}
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		if = {
@@ -200,6 +203,7 @@ te_amer46.3 = {
 		add_radicals = { value = 0.15 }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
 		add_modifier = { name = te_amer46_annulled_vote months = 60 }
 		if = {
 			limit = { exists = c:USA }
@@ -296,7 +300,15 @@ te_amer46.5 = {
 	placement = ROOT
 
 	title = te_amer46.5.t
-	desc = te_amer46.5.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.5.d_tamborini
+				trigger = { NOT = { ruler ?= { has_template = te_late_start_ARG_juan_domingo_peron } } }
+			}
+			desc = te_amer46.5.d
+		}
+	}
 	flavor = te_amer46.5.f
 
 	event_image = { video = "europenorthamerica_sufferage" }
@@ -636,6 +648,7 @@ te_amer46.10 = {
 			te_amer46_joins = { IG = ig_intelligentsia }
 			te_ecw_seat_ruler = { WHO = te_late_start_ARG_jose_tamborini }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -685,6 +698,7 @@ te_amer46.11 = {
 			set_global_variable = { name = te_amer46_gaitan value = 25 }
 		}
 		te_amer46_joins = { IG = ig_intelligentsia }
+		te_ecw_drop_modifier = { NAME = te_amer46_national_union }
 		add_modifier = { name = te_amer46_national_union months = 36 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -788,7 +802,15 @@ te_amer46.13 = {
 	placement = ROOT
 
 	title = te_amer46.13.t
-	desc = te_amer46.13.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.13.d_gaitan
+				trigger = { any_scope_character = { has_template = te_late_start_CLM_jorge_eliecer_gaitan } }
+			}
+			desc = te_amer46.13.d
+		}
+	}
 	flavor = te_amer46.13.f
 
 	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
@@ -847,6 +869,7 @@ te_amer46.13 = {
 			te_amer46_joins = { IG = ig_intelligentsia }
 			set_global_variable = { name = te_amer46_clm value = 2 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_national_front }
 		add_modifier = { name = te_amer46_national_front months = 120 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 6 }
@@ -914,6 +937,7 @@ te_amer46.14 = {
 			te_ecw_drop_modifier = { NAME = te_amer46_violencia }
 		}
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_national_front }
 		add_modifier = { name = te_amer46_national_front months = 120 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 6 }
@@ -972,6 +996,7 @@ te_amer46.15 = {
 			te_ecw_seat_ruler = { WHO = te_late_start_CLM_jorge_eliecer_gaitan }
 			set_global_variable = { name = te_amer46_clm value = 2 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_national_union }
 		add_modifier = { name = te_amer46_national_union months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -984,6 +1009,7 @@ te_amer46.15 = {
 		add_radicals = { value = 0.12 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
 		add_modifier = { name = te_amer46_annulled_vote months = 48 }
 		ai_chance = { base = 4 }
 	}
@@ -1083,6 +1109,7 @@ te_amer46.17 = {
 		is_subject = no
 		is_revolutionary = no
 		NOT = { has_law = law_type:law_autocracy }
+		global_var:te_amer46_bol ?= 1
 		ig:ig_petty_bourgeoisie ?= { is_in_government = no }
 		any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
 		NOT = { ruler ?= { has_template = te_late_start_BOL_victor_paz_estenssoro } }
@@ -1121,6 +1148,7 @@ te_amer46.17 = {
 		name = te_amer46.17.c
 		add_radicals = { value = 0.06 }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
 		add_modifier = { name = te_amer46_annulled_vote months = 48 }
 		ai_chance = { base = 5 }
 	}
@@ -1192,6 +1220,7 @@ te_amer46.18 = {
 			set_global_variable = { name = te_amer46_bol value = 3 }
 		}
 		te_enact_law_checked = { LAW = law_type:law_census_voting AS = te_enact_law }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 5 }
@@ -1362,6 +1391,7 @@ te_amer46.21 = {
 			limit = { exists = c:BOL }
 			change_relations = { country = c:BOL value = 40 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_kept_a_friend }
 		add_modifier = { name = te_amer46_kept_a_friend months = 36 }
 		ai_chance = { base = 18 }
 	}
@@ -1644,6 +1674,7 @@ te_amer46.25 = {
 			limit = { exists = scope:te_amer46_junta }
 			change_relations = { country = scope:te_amer46_junta value = -15 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
 		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
 		ai_chance = { base = 6 }
 	}
@@ -1854,6 +1885,7 @@ te_amer46.28 = {
 			limit = { exists = c:GUA }
 			change_relations = { country = c:GUA value = -10 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
 		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
 		ai_chance = { base = 8 }
 	}
@@ -1864,6 +1896,7 @@ te_amer46.28 = {
 			limit = { exists = c:GUA }
 			change_relations = { country = c:GUA value = 35 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_kept_a_friend }
 		add_modifier = { name = te_amer46_kept_a_friend months = 36 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 4 }
@@ -1875,8 +1908,24 @@ te_amer46.29 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_amer46.29.t
-	desc = te_amer46.29.d
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.29.t_unknown
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			desc = te_amer46.29.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.29.d_unknown
+				trigger = { NOT = { c:CZH ?= { te_ecw_in_moscows_camp = yes } } }
+			}
+			desc = te_amer46.29.d
+		}
+	}
 	flavor = te_amer46.29.f
 
 	event_image = { texture = "gfx/event_pictures/foreign_security_advisors.dds" }
@@ -1920,6 +1969,7 @@ te_amer46.29 = {
 			limit = { exists = c:GUA }
 			change_relations = { country = c:GUA value = -20 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_held_out_for_votes }
 		add_modifier = { name = te_amer46_held_out_for_votes months = 24 }
 		ai_chance = { base = 6 }
 	}
@@ -2051,6 +2101,7 @@ te_amer46.31 = {
 			}
 		}
 		add_radicals = { value = 0.12 }
+		te_ecw_drop_modifier = { NAME = te_amer46_annulled_vote }
 		add_modifier = { name = te_amer46_annulled_vote months = 24 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 18 }
@@ -2127,6 +2178,7 @@ te_amer46.32 = {
 			te_amer46_seats_new = { WHO = te_amer46_COS_jose_figueres }
 			set_global_variable = { name = te_amer46_cos value = 3 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 7 }
@@ -2155,7 +2207,15 @@ te_amer46.33 = {
 	placement = ROOT
 
 	title = te_amer46.33.t
-	desc = te_amer46.33.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.33.d_betancourt
+				trigger = { ruler ?= { has_template = te_late_start_VNZ_romulo_betancourt } }
+			}
+			desc = te_amer46.33.d
+		}
+	}
 	flavor = te_amer46.33.f
 
 	event_image = { video = "unspecific_politicians_arguing" }
@@ -2220,6 +2280,7 @@ te_amer46.33 = {
 		name = te_amer46.33.c
 		te_amer46_joins = { IG = ig_devout }
 		te_amer46_joins = { IG = ig_armed_forces }
+		te_ecw_drop_modifier = { NAME = te_amer46_broad_cabinet }
 		add_modifier = { name = te_amer46_broad_cabinet months = 48 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }

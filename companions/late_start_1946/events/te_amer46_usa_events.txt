@@ -28,6 +28,7 @@ te_amer46.36 = {
 	option = {
 		name = te_amer46.36.a
 		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 24 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		add_loyalists = { value = 0.03 }
@@ -44,6 +45,7 @@ te_amer46.36 = {
 
 	option = {
 		name = te_amer46.36.c
+		te_ecw_drop_modifier = { NAME = te_amer46_strike_wave }
 		add_modifier = { name = te_amer46_strike_wave months = 6 }
 		add_radicals = { value = 0.05 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
@@ -85,6 +87,7 @@ te_amer46.37 = {
 
 	option = {
 		name = te_amer46.37.b
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 24 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -93,6 +96,7 @@ te_amer46.37 = {
 
 	option = {
 		name = te_amer46.37.c
+		te_ecw_drop_modifier = { NAME = te_amer46_strike_wave }
 		add_modifier = { name = te_amer46_strike_wave months = 6 }
 		add_radicals = { value = 0.04 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -131,6 +135,7 @@ te_amer46.38 = {
 					add_modifier = { name = te_amer46_taft_hartley months = 120 }
 				}
 				20 = {
+					te_ecw_drop_modifier = { NAME = te_amer46_veto_held }
 					add_modifier = { name = te_amer46_veto_held months = 60 }
 				}
 			}
@@ -233,6 +238,7 @@ te_amer46.40 = {
 			text = te_amer46_tt_rights_two
 			set_global_variable = { name = te_amer46_rights value = 2 }
 		}
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
 		add_modifier = { name = te_amer46_rights_program months = 48 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -243,6 +249,7 @@ te_amer46.40 = {
 	option = {
 		name = te_amer46.40.b
 		set_global_variable = { name = te_amer46_rights value = 1 }
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
 		add_modifier = { name = te_amer46_rights_program months = 24 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 9 }
@@ -453,6 +460,7 @@ te_amer46.44 = {
 
 	option = {
 		name = te_amer46.44.b
+		te_ecw_drop_modifier = { NAME = te_amer46_rights_program }
 		add_modifier = { name = te_amer46_rights_program months = 36 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -611,6 +619,7 @@ te_amer46.47 = {
 		name = te_amer46.47.b
 		set_global_variable = { name = te_amer46_mccarthy value = 2 }
 		te_amer46_fear_falls = { BY = 5 }
+		te_ecw_drop_modifier = { NAME = te_amer46_spoke_plainly }
 		add_modifier = { name = te_amer46_spoke_plainly months = 24 }
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -660,6 +669,7 @@ te_amer46.48 = {
 					add_modifier = { name = te_amer46_internal_security months = 120 }
 				}
 				20 = {
+					te_ecw_drop_modifier = { NAME = te_amer46_veto_held }
 					add_modifier = { name = te_amer46_veto_held months = 60 }
 				}
 			}
@@ -864,6 +874,10 @@ te_amer46.52 = {
 		is_subject = no
 		te_ecw_korea_fights = yes
 		var:te_ecw_korea_side ?= 2
+		OR = {
+			c:PCN ?= { var:te_ecw_korea_side ?= 1 }
+			c:CHI ?= { var:te_ecw_korea_side ?= 1 }
+		}
 		any_scope_character = { has_template = te_late_start_USA_douglas_macarthur }
 		NOT = { ruler ?= { has_template = te_late_start_USA_douglas_macarthur } }
 	}
@@ -917,7 +931,15 @@ te_amer46.53 = {
 	placement = ROOT
 
 	title = te_amer46.53.t
-	desc = te_amer46.53.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_amer46.53.d_no_law
+				trigger = { NOT = { has_modifier = te_amer46_taft_hartley } }
+			}
+			desc = te_amer46.53.d
+		}
+	}
 	flavor = te_amer46.53.f
 
 	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
@@ -956,6 +978,7 @@ te_amer46.53 = {
 
 	option = {
 		name = te_amer46.53.b
+		trigger = { has_modifier = te_amer46_taft_hartley }
 		add_modifier = { name = te_amer46_steel_injunction months = 3 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -964,6 +987,7 @@ te_amer46.53 = {
 
 	option = {
 		name = te_amer46.53.c
+		te_ecw_drop_modifier = { NAME = te_amer46_wage_round }
 		add_modifier = { name = te_amer46_wage_round months = 24 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
