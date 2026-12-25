@@ -6,12 +6,12 @@ ATG,Gaston,Browne,ig_leader,1967.2.9,,afro_caribbean,,trade_unions,reformer,expe
 ATG,Telbert,Benjamin,general,1974.12.18,,afro_caribbean,,armed_forces,moderate,,WEST_INDIES,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q131917242
 BAH,Dame Cynthia,Pratt,ruler,1945.11.5,yes,afro_caribbean,catholic,landowners,moderate,experienced_political_operator,BAHAMAS,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q4376482. Religion: Wikidata
 BAH,Philip,Davis,ig_leader,1951.6.7,,afro_caribbean,,intelligentsia,liberal_leader,experienced_political_operator,BAHAMAS,rulers_org;wp_state_leaders;wikidata,Head of government since 2021. Wikidata Q7183082
-BAH,Raymond,King,admiral,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+BAH,Floyd,Moxey,admiral,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,tribune_moxey,Head of the armed forces since May 2025. No published birth date: 60 years old by the rule
 BLZ,Froyla,Tzalam,ruler,1971.7.27,yes,mayan,,landowners,moderate,basic_political_operator;erudite,GUATEMALA,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q106601151
 BLZ,Johnny,Briceño,ig_leader,1960.7.17,,mayan,,trade_unions,reformer,expert_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government since 2020. Wikidata Q6266369
 BLZ,Azariel,Loria,general,1965.7.1,,central_american,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q118716856. No published birth date: 60 years old by the rule
 BOL,Rodrigo,Paz,ruler;ig_leader,1967.9.22,,south_andean,,industrialists,market_liberal,basic_political_operator,,rulers_org;wp_state_leaders;wikidata;wp_party,President since 2025. Christian Democratic Party. Wikidata Q110520817
-BOL,César Moisés,Vallejos Rocha,general,1965.7.1,,south_andean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+BOL,Víctor Hugo,Balderrama Quezada,general,1965.7.1,,south_andean,,armed_forces,moderate,,,brujula_balderrama,Head of the armed forces since November 13, 2025. No published birth date: 60 years old by the rule
 BRB,Mia,Mottley,ruler;ig_leader,1965.10.1,yes,afro_caribbean,,trade_unions,reformer,expert_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2018. Barbados Labour Party. Wikidata Q6827147
 BRB,Jeffrey,Bostic,ig_leader,1960.10.27,,afro_caribbean,,intelligentsia,reformer,basic_political_operator;master_bureaucrat,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of state. Barbados Labour Party. Wikidata Q107718230
 BRB,Carlos,Lovell,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
@@ -21,7 +21,7 @@ CAN,Mary,Simon,ruler,1947.8.21,yes,inuit,,landowners,moderate,expert_political_o
 CAN,Mark,Carney,ig_leader,1965.3.16,,anglo_canadian,catholic,intelligentsia,liberal_leader,basic_political_operator;basic_entrepreneur,NORTHWEST_TERRITORIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q192533. Religion: Wikidata
 CAN,Jennie,Carignan,general,1968.7.1,yes,franco_canadian,,armed_forces,moderate,,QUEBEC,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q44479898. Only the year of birth is known
 CHL,Gabriel,Boric,ruler;ig_leader,1986.2.11,,south_andean,atheist,trade_unions,reformer,experienced_political_operator,ARAUCANIA,rulers_org;wp_state_leaders;wikidata,President since 2022. Broad Front. Wikidata Q16297876. Religion: Wikidata
-CHL,Pablo,Niemann Figari,general,1965.7.1,,south_andean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+CHL,Leonardo,Romanini Gutiérrez,general,1965.7.1,,south_andean,,armed_forces,moderate,,,biobio_romanini,Head of the armed forces since June 2025. No published birth date: 60 years old by the rule
 CLM,Gustavo,Petro,ruler;ig_leader,1960.4.19,,north_andean,,trade_unions,reformer,expert_political_operator;basic_diplomat,ANTIOQUIA,rulers_org;wp_state_leaders;wikidata,President since 2022. Humane Colombia. Wikidata Q704022
 CLM,Hugo Alejandro,López Barreto,general,1965.7.1,,north_andean,,armed_forces,moderate,,,colombia_cupula_2025,"Appointed by decree on December 29, 2025. No published birth date: 60 years old by the rule"
 COS,Rodrigo,Chaves,ruler;ig_leader,1961.6.10,,central_american,,intelligentsia,liberal_leader,basic_political_operator;master_bureaucrat,COSTA_RICA,rulers_org;wp_state_leaders;wikidata;wp_party,President since 2022. Social Democratic Progress Party. Wikidata Q98017689
@@ -46,7 +46,7 @@ GUY,Omar,Khan,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chief
 HAI,Laurent,Saint-Cyr,ruler,1965.7.1,,afro_antillean,,industrialists,authoritarian,basic_political_operator;basic_entrepreneur,,rulers_org;wp_state_leaders;wikidata,President of the Transitional Presidential Council. Wikidata Q135665800. No published birth date: 60 years old by the rule
 HAI,Alix Didier,Fils-Aimé,ig_leader,1971.11.14,,afro_antillean,,intelligentsia,moderate,basic_political_operator;basic_entrepreneur,HAITI,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q131140314
 HON,Xiomara,Castro,ruler;ig_leader,1959.9.30,yes,central_american,,trade_unions,reformer,basic_political_operator,HONDURAS,rulers_org;wp_state_leaders;wikidata,President since 2022. Liberty and Refoundation. Wikidata Q8044708
-HON,Roosevelt Leonel,Hernández Aguilar,general,1965.7.1,,central_american,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+HON,Héctor Benjamín,Valerio Ardón,general,1965.7.1,,central_american,,armed_forces,moderate,,,tunota_valerio,Head of the armed forces since December 18, 2025. No published birth date: 60 years old by the rule
 JAM,Sir Patrick,Allen,ruler,1951.2.7,,afro_caribbean,,landowners,moderate,experienced_political_operator,JAMAICA,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q109147
 JAM,Andrew,Holness,ig_leader,1972.7.22,,afro_caribbean,,industrialists,market_liberal,expert_political_operator,JAMAICA,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q505200
 JAM,Antonette,Wemyss Gorman,admiral,1972.7.1,yes,afro_caribbean,,armed_forces,moderate,,JAMAICA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q110663428. Only the year of birth is known
@@ -61,7 +61,7 @@ NIC,Rosario,Murillo,ig_leader,1951.6.22,yes,central_american,,intelligentsia,ref
 NIC,Julio César,Avilés Castillo,general,1956.8.11,,central_american,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q86629496
 PEU,José,Jerí,ruler;ig_leader,1986.11.13,,south_andean,,industrialists,market_liberal,basic_political_operator,LIMA,rulers_org;wp_state_leaders;wikidata,President until February 2026. We Are Peru Democratic Party. Wikidata Q107480088
 PEU,Ernesto,Álvarez Miranda,ig_leader,1961.5.21,,south_andean,,petty_bourgeoisie,market_liberal,basic_political_operator,LIMA,rulers_org;wp_state_leaders;wikidata,Head of government. Christian People's Party. Wikidata Q120431460
-PEU,David,Ojeda Parra,general,1965.7.1,,peruvian,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+PEU,César Augusto,Briceño Valdivia,general,1965.7.1,,peruvian,,armed_forces,moderate,,,larepublica_briceno,Head of the armed forces since January 1, 2026. No published birth date: 60 years old by the rule
 PNM,José Raúl,Mulino,ruler;ig_leader,1959.6.13,,central_american,,industrialists,market_liberal,expert_political_operator;experienced_diplomat,PANAMA,rulers_org;wp_state_leaders;wikidata,President since 2024. Realizing Goals. Wikidata Q108454869
 PRG,Santiago,Peña,ruler;ig_leader,1978.11.16,,platinean,,industrialists,market_liberal,experienced_political_operator;erudite,ALTO_PARAGUAY,rulers_org;wp_state_leaders;wikidata;wp_party,President since 2023. Colorado Party. Wikidata Q22695687
 PRG,Óscar Arnaldo,Cardozo,general,1965.7.1,,guarani,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
@@ -69,7 +69,7 @@ SRN,Jennifer,Geerlings-Simons,ruler;ig_leader,1953.9.5,yes,afro_caribbean,,trade
 SRN,Werner,Kioe A Sen,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q113956879. No published birth date: 60 years old by the rule
 TTO,Kamla,Persad-Bissessar,ruler;ig_leader,1952.4.22,yes,bihari,hindu,trade_unions,reformer,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. United National Congress. Wikidata Q57712. Religion: Wikidata
 TTO,Christine,Kangaloo,ig_leader,1961.12.1,yes,afro_caribbean,,intelligentsia,liberal_leader,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. People's National Movement. Wikidata Q97400315
-TTO,Dan,Polo,admiral,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+TTO,Don,Polo,admiral,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 URU,Yamandú,Orsi,ruler;ig_leader,1967.6.13,,platinean,atheist,trade_unions,reformer,experienced_political_operator;erudite,URUGUAY,rulers_org;wp_state_leaders;wikidata,President since 2025. Movement of Popular Participation. Wikidata Q19946921. Religion: Wikidata
 URU,Rodolfo,Pereyra Martínez,general,1966.4.26,,platinean,,armed_forces,moderate,,URUGUAY,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q111793137
 USA,Donald,Trump,ruler;ig_leader,1946.6.14,,yankee,,petty_bourgeoisie,traditionalist,basic_political_operator;basic_entrepreneur,NEW_YORK,rulers_org;wp_state_leaders;wikidata,President since 2025. Republican Party. Wikidata Q22686

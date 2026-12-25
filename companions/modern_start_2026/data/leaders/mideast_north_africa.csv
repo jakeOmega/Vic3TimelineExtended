@@ -27,7 +27,7 @@ BHU,Jigme Khesar Namgyel,Wangchuck,ruler,1980.2.21,,tibetan,,landowners,royalist
 BHU,Tshering,Tobgay,ig_leader,1965.9.19,,tibetan,,intelligentsia,liberal_leader,experienced_political_operator,EASTERN_HIMALAYAS,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. People's Democratic Party. Wikidata Q7849613
 BHU,Batoo,Tshering,general,1951.12.11,,tibetan,,armed_forces,moderate,,EASTERN_HIMALAYAS,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q16147943
 CYP,Nikos,Christodoulides,ruler;ig_leader,1973.12.6,,greek,,intelligentsia,moderate,experienced_political_operator;experienced_diplomat,CYPRUS,rulers_org;wp_state_leaders;wikidata,President since 2023. Wikidata Q48905549
-CYP,Georgios,Tsitsikostas,general,1965.7.1,,greek,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+CYP,Emmanouil,Theodorou,general,1967.7.1,,greek,,armed_forces,moderate,,,eeas_theodorou,Head of the armed forces since October 2025. Born in 1967
 DJI,Ismail Omar,Guelleh,ruler;ig_leader,1947.11.27,,afar,,industrialists,authoritarian,expert_political_operator,,rulers_org;wp_state_leaders;wikidata,President since 1999. People's Rally for Progress. Wikidata Q57390
 DJI,Abdoulkader Kamil,Mohamed,ig_leader,1952.7.1,,afar,,intelligentsia,moderate,experienced_political_operator,ERITREA,rulers_org;wp_state_leaders;wikidata,Head of government since 2013. People's Rally for Progress. Wikidata Q10522744
 DJI,Zakaria Cheikh,Ibrahim,general,1965.7.1,,somali,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
@@ -55,7 +55,7 @@ ISR,Eyal,Zamir,general,1966.1.26,,sephardic,,armed_forces,moderate,,,wp_chiefs;w
 KUW,Mishal al-Ahmad,Al-Sabah,ruler,1940.9.27,,bedouin,,landowners,royalist,basic_political_operator,BASRA,rulers_org;wp_state_leaders;wikidata,Monarch since 2023. Wikidata Q12243161
 KUW,Ahmad al-Abdullah,Al-Sabah,ig_leader,1952.9.5,,bedouin,,intelligentsia,moderate,expert_political_operator,BASRA,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q16151955
 KUW,Sabah al-Khalid,Al-Sabah,heir,1953.3.15,,bedouin,,landowners,moderate,,BASRA,wp_heirs;wikidata,Heir to the throne. Wikidata Q12219691
-KUW,Bandar Salem Abdullah,Al-Muzayan,general,1965.7.1,,bedouin,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces (acting). No published birth date: 60 years old by the rule
+KUW,Khaled Daraj Saad,Al-Shuraian,general,1965.7.1,,bedouin,,armed_forces,moderate,,,defaiya_shuraian,Head of the armed forces since September 2025. No published birth date: 60 years old by the rule
 LBE,Khalifa,Haftar,ruler,1943.11.7,,bedouin,,armed_forces,authoritarian,basic_political_operator,LIBYA,rulers_org;wp_state_leaders;wikidata,"Commander of the Libyan National Army, the power behind the Benghazi government. Wikidata Q2298768"
 LBE,Osama,Hammad,ig_leader,1979.7.1,,bedouin,,intelligentsia,moderate,basic_political_operator;master_bureaucrat,LIBYA,rulers_org;wp_state_leaders;wikidata,Prime minister of the Benghazi government. Wikidata Q118903129. Only the year of birth is known
 LBY,Mohamed,al-Menfi,ruler,1976.3.3,,maghrebi,,industrialists,authoritarian,basic_political_operator;basic_diplomat,,rulers_org;wp_state_leaders;wikidata,Chairman of the Presidential Council. Wikidata Q105319610
@@ -118,7 +118,7 @@ TNC,Ünal,Üstel,ig_leader,1955.1.4,,turkish,,intelligentsia,moderate,expert_pol
 TNC,İlker,Görgülü,general,1965.7.1,,turkish,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 TUN,Kais,Saied,ruler;ig_leader,1958.2.22,,maghrebi,,intelligentsia,moderate,basic_political_operator;erudite,TUNISIA,rulers_org;wp_state_leaders;wikidata,President since 2019. Wikidata Q16120878
 TUN,Sarra,Zaafrani Zenzri,ig_leader,1963.1.26,yes,maghrebi,,petty_bourgeoisie,moderate,basic_political_operator;engineer,TUNISIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q108892374
-TUN,Abdel Moneim,Belati,general,1965.7.1,,maghrebi,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+TUN,Mohamed,El Ghoul,general,1965.7.1,,maghrebi,,armed_forces,moderate,,,businessnews_ghoul,Head of the land army, in office in December 2025. No published birth date: 60 years old by the rule
 TUR,Recep Tayyip,Erdoğan,ruler;ig_leader,1954.2.26,,turkish,,petty_bourgeoisie,authoritarian,expert_political_operator,EASTERN_THRACE,rulers_org;wp_state_leaders;wikidata,President since 2014. Justice and Development Party. Wikidata Q39259
 TUR,Selçuk,Bayraktaroğlu,general,1961.3.9,,turkish,,armed_forces,moderate,,TRABZON,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q107662265
 YEM,Rashad,al-Alimi,ruler,1954.1.15,,yemenite,sunni,intelligentsia,authoritarian,experienced_political_operator,YEMEN,rulers_org;wp_state_leaders;wikidata,Chairman of the Presidential Leadership Council. General People's Congress. Wikidata Q12213376

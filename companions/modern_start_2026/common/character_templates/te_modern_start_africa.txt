@@ -1054,9 +1054,9 @@ te_modern_start_SIL_julius_maada_bio = {
 	home_region = STATE_SIERRA_LEONE
 	traits = { expert_political_operator }
 }
-te_modern_start_SIL_sullay_ibrahim_sesay = {
-	first_name = te_modern_start_sullay_ibrahim
-	last_name = te_modern_start_sesay
+te_modern_start_SIL_amara_idara_bangura = {
+	first_name = te_modern_start_amara_idara
+	last_name = te_modern_start_bangura
 	historical = yes
 	birth_date = 1965.7.1
 	is_general = yes
@@ -1162,9 +1162,9 @@ te_modern_start_STP_americo_ramos = {
 	home_region = STATE_SOUTH_CAMEROON
 	traits = { basic_political_operator basic_entrepreneur }
 }
-te_modern_start_STP_idalecio_pachire = {
-	first_name = te_modern_start_idalecio
-	last_name = te_modern_start_pachire
+te_modern_start_STP_joao_pedro_cravid = {
+	first_name = te_modern_start_joao_pedro
+	last_name = te_modern_start_cravid
 	historical = yes
 	birth_date = 1965.7.1
 	is_general = yes

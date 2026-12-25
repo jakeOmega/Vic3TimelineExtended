@@ -431,7 +431,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KIRGHIZIA count = 2 }
 			save_scope_as = te_modern_start_KYR_27
 		}
-		create_character = { template = te_modern_start_KYR_kumarbek_kalmataev save_scope_as = te_modern_start_KYR_27_commander }
+		create_character = { template = te_modern_start_KYR_tariel_otonbaev save_scope_as = te_modern_start_KYR_27_commander }
 		scope:te_modern_start_KYR_27_commander = { transfer_to_formation = scope:te_modern_start_KYR_27 }
 	}
 	c:TJI ?= {

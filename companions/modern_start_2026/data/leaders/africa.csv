@@ -78,7 +78,7 @@ SEN,Bassirou,Diomaye Faye,ruler;ig_leader,1980.3.25,,wolof,,trade_unions,reforme
 SEN,Ousmane,Sonko,ig_leader,1974.7.15,,wolof,,intelligentsia,reformer,basic_political_operator,SENEGAL,rulers_org;wp_state_leaders;wikidata,"Head of government. African Patriots of Senegal for Work, Ethics and Fraternity. Wikidata Q56312650"
 SEN,Mbaye,Cissé,general,1965.7.1,,wolof,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q137925542. No published birth date: 60 years old by the rule
 SIL,Julius,Maada Bio,ruler;ig_leader,1964.5.12,,kissi,catholic,intelligentsia,liberal_leader,expert_political_operator,SIERRA_LEONE,rulers_org;wp_state_leaders;wikidata,President since 2018. Sierra Leone People's Party. Wikidata Q283829. Religion: Wikidata
-SIL,Sullay Ibrahim,Sesay,general,1965.7.1,,mande,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+SIL,Amara Idara,Bangura,general,1965.7.1,,mande,,armed_forces,moderate,,,statehouse_bangura,Head of the armed forces since November 2024. No published birth date: 60 years old by the rule
 SOL,Abdirahman Mohamed,Abdullahi,ruler;ig_leader,1956.4.24,,somali,,intelligentsia,moderate,experienced_political_operator;basic_diplomat,SOMALILAND,rulers_org;wp_state_leaders;wikidata,President. Waddani. Wikidata Q4664994
 SOL,Nimcaan Yusuf,Osman,general,1985.7.1,,somali,,armed_forces,moderate,,SOMALILAND,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q131928225. Only the year of birth is known
 SOM,Hassan Sheikh,Mohamud,ruler,1955.11.29,,somali,,industrialists,authoritarian,experienced_political_operator;engineer,SOMALILAND,rulers_org;wp_state_leaders;wikidata,President since 2022. Union for Peace and Development Party. Wikidata Q319153
@@ -86,7 +86,7 @@ SOM,Hamza Abdi,Barre,ig_leader,1972.7.1,,somali,,petty_bourgeoisie,market_libera
 SOM,Odowaa Yusuf,Rageh,general,1987.4.14,,somali,,armed_forces,moderate,,SOMALILAND,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q86377062
 STP,Carlos,Vila Nova,ruler;ig_leader,1959.7.27,,equatorial_bantu,,industrialists,market_liberal,basic_political_operator,SOUTH_CAMEROON,rulers_org;wp_state_leaders;wikidata,President since 2021. Independent Democratic Action. Wikidata Q27982047
 STP,Américo,Ramos,ig_leader,1966.7.21,,equatorial_bantu,,intelligentsia,moderate,basic_political_operator;basic_entrepreneur,SOUTH_CAMEROON,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q131749390
-STP,Idalécio,Pachire,general,1965.7.1,,afro_brazilian,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+STP,João Pedro,Cravid,general,1965.7.1,,afro_brazilian,,armed_forces,moderate,,,cplp_chiefs_2025,Head of the armed forces since 2022. No published birth date: 60 years old by the rule
 SWZ,King,Mswati III,ruler,1968.4.19,,nguni,,landowners,royalist,expert_political_operator,TRANSVAAL,rulers_org;wp_state_leaders;wikidata,Monarch since 1986. Wikidata Q57340
 SWZ,Russell,Dlamini,ig_leader,1973.10.23,,nguni,,intelligentsia,moderate,basic_political_operator,TRANSVAAL,rulers_org;wp_state_leaders;wikidata,Head of government since 2023. Wikidata Q123342092
 SWZ,Mashikilisane,Fakudze,general,1965.7.1,,nguni,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
