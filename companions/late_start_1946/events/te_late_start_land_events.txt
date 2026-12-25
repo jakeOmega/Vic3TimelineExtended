@@ -7,7 +7,6 @@ te_late_start_land.1 = {
 	hidden = yes
 
 	immediate = {
-		te_late_start_add_split_land = yes
 		te_late_start_hold_american_workforce = yes
 		trigger_event = { id = te_late_start_land.2 days = 1 }
 	}

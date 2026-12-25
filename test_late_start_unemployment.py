@@ -49,16 +49,11 @@ class TestTable(unittest.TestCase):
 
 
 class TestSharedLand(unittest.TestCase):
-    def test_main_mod_still_skips_shared_regions(self):
-        """The effect is only right while the main mod's own event leaves out regions with several owners and keeps its
-        count in arable_land_added. If this fails, te_late_start_add_split_land may add the land twice."""
+    def test_main_mod_gives_shared_regions_their_land(self):
+        """The companion had an effect of its own for this until the main mod's PR 3050."""
         event = text(MOD.parents[1] / "events" / "minor_events.txt").split("minor_events_timelineextended.2 =")[0]
-        self.assertRegex(event, r"NOT = \{\s*state_region = \{\s*any_scope_state = \{\s*NOT = \{ owner = ROOT.owner \}")
-        self.assertIn("name = arable_land_added", event)
-
-    def test_land_is_worked_out_before_any_is_added(self):
-        effect = text(COMMON / "scripted_effects" / "te_late_start_land.txt")
-        self.assertLess(effect.index("value = te_late_start_split_land\n"), effect.index("add_arable_land ="))
+        self.assertNotRegex(event, r"NOT = \{ owner = ROOT.owner \}")
+        self.assertNotIn("add_arable_land", text(COMMON / "scripted_effects" / "te_late_start_land.txt"))
 
     def test_events_are_sent(self):
         sent = text(COMMON / "on_actions" / "zz_te_late_start_on_actions.txt")

@@ -22,12 +22,13 @@ had stopped looking, found 6% and 7%.
 
 ## What was wrong
 
-1. **Shared states had too little land.** The technology of 1946 adds half as much land again or more, but the main mod gives
+1. **Shared states had too little land.** The technology of 1946 adds half as much land again or more, but the main mod gave
    it only to state regions one country holds whole. Madras (with French Pondicherry), Bombay and Gujarat (Goa), Guangdong
    (Macau), Sichuan (Tibetan Kham), Henan and Xi'an (the two Chinas) and most of the German zones' states are shared.
    There 25% to 40% of the workers stood idle, and hardly anywhere else more than 12%. Working out the land without the
    technology gives each of these states' idle workers within a few points of what the games logged.
-   `te_late_start_add_split_land` adds it a day after the campaign opens.
+   Since PR 3050 the main mod gives it to shared regions too, and later technologies' land as well. The twenty-fourth test
+   game still played our own version, `te_late_start_add_split_land`, now removed.
 2. **The land left a tenth without work on purpose.** `free_land` used the same tenth as the buildings (`IDLE`), who leave
    it for the jobs the game adds. Those came to about nothing, so it now uses the table.
 3. **Expellees had no land to go to.** The zones take in 4.5 million by event. The table's `newcomers` (thousands) counts them.
@@ -52,7 +53,4 @@ With what the games add, 3% to 7% everywhere. Buildings are unchanged. The new p
 incomes should rise by some 7% in China, 2% in India and 1% in the zones (from `PLOT`, not played).
 
 - `late_start_split_land` BROKEN: the shared states' land did not arrive.
-- When one country comes to hold a shared region, the main mod takes over: the land already given is in its own variable
-  (`arable_land_added`), so it isn't given twice. If the game drops a part's variable as two parts merge, that part's land
-  counts as natural, and technology adds half as much on top of it.
-- Later technologies give shared states nothing, as in every start of the main mod.
+- `arable_shared_region` BROKEN, the main mod's own check: the land would be given again every year, or not at all.

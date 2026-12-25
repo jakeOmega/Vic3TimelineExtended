@@ -46,8 +46,8 @@ played it without a crash, the longest to January 1954.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
 
 `data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
-[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
-from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land technology brings to states
+shared by two countries, and what holds America's workforce near its size of 1946.
 
 ## Public services, debt and gold
 
