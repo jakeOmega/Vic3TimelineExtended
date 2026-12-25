@@ -54,12 +54,17 @@ te_cfl_armistice_action = {
 		}
 		custom_tooltip = {
 			text = te_cfl_need_not_refused_tt
-			NOT = { var:te_cfl_refused ?= scope:target_country }
+			NAND = {
+				has_variable = te_cfl_refused
+				is_target_in_variable_list = { name = te_cfl_refusers target = scope:target_country }
+			}
 		}
 	}
 
 	accept_effect = {
 		custom_tooltip = te_cfl_armistice_effect_land_tt
+		te_cfl_show_trade = { OWNER = scope:target_country HOLDER = ROOT }
+		te_cfl_show_trade = { OWNER = ROOT HOLDER = scope:target_country }
 		custom_tooltip = te_cfl_armistice_effect_line_tt
 		hidden_effect = {
 			set_variable = { name = te_cfl_pending value = scope:target_country days = 10 }
@@ -74,7 +79,12 @@ te_cfl_armistice_action = {
 	decline_effect = {
 		custom_tooltip = te_cfl_armistice_declined_tt
 		hidden_effect = {
-			set_variable = { name = te_cfl_refused value = scope:target_country days = 180 }
+			if = {
+				limit = { NOT = { has_variable = te_cfl_refused } }
+				clear_variable_list = te_cfl_refusers
+			}
+			set_variable = { name = te_cfl_refused days = 180 }
+			add_to_variable_list = { name = te_cfl_refusers target = scope:target_country }
 		}
 	}
 
@@ -162,7 +172,7 @@ te_cfl_armistice_action = {
 			}
 			if = {
 				limit = {
-					has_variable = un_cf_order_months
+					te_cfl_ordered_out_of = { VICTIM = scope:actor }
 				}
 				add = {
 					desc = "TE_CFL_ACCEPT_ORDER"
@@ -199,6 +209,10 @@ te_cfl_armistice_action = {
 			add = {
 				desc = "TE_CFL_ACCEPT_LAND_LOST"
 				value = te_cfl_w_lost
+			}
+			add = {
+				desc = "TE_CFL_ACCEPT_INFAMY"
+				value = te_cfl_w_infamy
 			}
 		}
 	}

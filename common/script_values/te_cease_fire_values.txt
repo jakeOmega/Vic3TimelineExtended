@@ -23,15 +23,13 @@ te_cfl_government_infamy = {
 }
 te_cfl_government_min_people = 250000
 
-# SCOPE: country at war. Its people behind enemy lines, 0 to 100 percent.
+# SCOPE: country at war. The share of its people that an armistice would leave behind
+# the line, 0 to 100.
 te_cfl_people_lost = {
 	value = 0
 	save_temporary_scope_as = te_cfl_v_owner
 	every_scope_state = {
-		limit = {
-			is_capital = no
-			controller ?= { has_war_with = scope:te_cfl_v_owner }
-		}
+		limit = { te_cfl_state_would_go = { OWNER = scope:te_cfl_v_owner } }
 		add = state_population
 	}
 	divide = {
@@ -39,6 +37,24 @@ te_cfl_people_lost = {
 		min = 1
 	}
 	multiply = 100
+}
+
+# SCOPE: country at war, also ROOT (state_infamy_value reads the taker there). The
+# infamy of what an armistice would give it.
+te_cfl_sign_infamy = {
+	value = 0
+	every_country = {
+		limit = { has_war_with = root }
+		save_temporary_scope_as = te_cfl_v_owner
+		every_scope_state = {
+			limit = {
+				controller ?= root
+				te_cfl_state_would_go = { OWNER = scope:te_cfl_v_owner }
+			}
+			add = state_infamy_value
+		}
+	}
+	multiply = te_cfl_infamy_share
 }
 
 # What weighs on a country the AI plays when an armistice is on the table. The
@@ -53,7 +69,13 @@ te_cfl_w_default = 15
 te_cfl_w_lost = {
 	value = te_cfl_people_lost
 	multiply = -1
-	min = -50
+}
+# What the land would cost it past 50 infamy.
+te_cfl_w_infamy = {
+	value = 50
+	subtract = infamy
+	subtract = te_cfl_sign_infamy
+	max = 0
 }
 te_cfl_w_beaten = 20
 te_cfl_w_winning = -60
@@ -90,7 +112,7 @@ te_cfl_ai_wish = {
 		add = te_cfl_w_year
 	}
 	if = {
-		limit = { has_variable = un_cf_order_months }
+		limit = { te_cfl_ordered_out_of = { VICTIM = scope:target_country } }
 		add = te_cfl_w_order
 	}
 	if = {
@@ -106,6 +128,7 @@ te_cfl_ai_wish = {
 		add = te_cfl_w_winning
 	}
 	add = te_cfl_w_lost
+	add = te_cfl_w_infamy
 }
 
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
@@ -229,9 +252,12 @@ te_cfl_tension_next = {
 # The truce an armistice brings, as long as any peace's (DEFAULT_TRUCE_MONTHS), and
 # each extension.
 te_cfl_truce_months = 60
-# At it or above, an incident can be made the start of a war, for no infamy.
+# Until its last year nobody offers to extend it.
+te_cfl_truce_fresh_days = 1460
+# At it or above, an incident can be made the start of a war: the truce ends at no
+# price of its own.
 te_cfl_flash_tension = 60
-# Nobody breaks an armistice before this.
+# Nobody breaks an armistice before this, by the button or over an incident.
 te_cfl_break_wait = 24
 # A percent chance a month. SCOPE: a country with a line.
 te_cfl_incident_chance = {
@@ -262,6 +288,14 @@ te_cfl_held_people = {
 	value = 0
 	every_scope_state = {
 		limit = { te_cfl_state_is_held = yes }
+		add = state_population
+	}
+}
+# SCOPE: the holder; scope:te_cfl_t_kin, the country the land was taken from.
+te_cfl_kin_held = {
+	value = 0
+	every_scope_state = {
+		limit = { te_cfl_state_of_kin = yes }
 		add = state_population
 	}
 }
@@ -298,6 +332,15 @@ te_cfl_ai_army_needed = {
 	if = {
 		limit = { exists = var:te_cfl_other }
 		value = var:te_cfl_other.army_power_projection
+		if = {
+			limit = {
+				var:te_cfl_other = {
+					is_subject = yes
+					exists = overlord
+				}
+			}
+			add = var:te_cfl_other.overlord.army_power_projection
+		}
 		multiply = 1.5
 	}
 }

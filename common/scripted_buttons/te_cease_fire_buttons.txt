@@ -126,13 +126,16 @@ te_cfl_extend_button = {
 		if = {
 			limit = {
 				te_cfl_ai_would_break = no
-				NOT = { has_truce_with = var:te_cfl_other }
 			}
 			add = 30
 		}
 	}
 
 	possible = {
+		custom_tooltip = {
+			text = te_cfl_fresh_tt
+			NOT = { has_variable = te_cfl_fresh }
+		}
 		custom_tooltip = {
 			text = te_cfl_asked_tt
 			NOT = { has_variable = te_cfl_asked }

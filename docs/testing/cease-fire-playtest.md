@@ -16,10 +16,11 @@ The first logs once a game, the others at each armistice, to `debug.log`.
 
 ## To look at
 
-1. **An armistice between two countries with allies.** Only the two signers' states change hands, no capital does, the claims are
-   on the right states, and everything of an ally's goes back.
+1. **An armistice between two countries with allies.** The offer lists the states and the infamy, and just those change hands. No
+   capital does, the claims are on the right states, everything of an ally's goes back, and each ally has a truce with each
+   enemy.
 2. **A split state.** An armistice where the taker already owns part of the state region: the two parts merge, and the merged
-   state carries Taken at the Armistice.
+   state neither carries Taken at the Armistice nor goes to a rival government.
 3. **The rival government.** It is a puppet of the taker, has the loser's culture and a name that reads as a country, and the
    line runs between it and the loser. The taker's own entry is gone within a month.
 4. **Asking for the other half.** The protector gets the question. If it agrees, the two are one country and nobody is at war.

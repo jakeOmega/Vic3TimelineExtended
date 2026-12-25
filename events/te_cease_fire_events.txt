@@ -112,7 +112,6 @@ te_cfl.2 = {
 
 	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: [2 calls] te_cfl_draw_line opens the line before it queues this; cancels if the line or our land on it is gone within the days
 		te_cfl_stands = yes
-		te_cfl_holds_land = yes
 		var:te_cfl_other = { save_temporary_scope_as = te_cfl_t_loser }
 		te_cfl_can_set_up_government = { LOSER = scope:te_cfl_t_loser }
 	}
@@ -146,8 +145,17 @@ te_cfl.2 = {
 				add = 3
 			}
 		}
-		custom_tooltip = te_cfl.2.b_tt
-		hidden_effect = { te_cfl_set_up_government = yes }
+		if = {
+			limit = {
+				te_cfl_stands = yes
+				te_cfl_can_set_up_government = { LOSER = scope:te_cfl_them }
+			}
+			custom_tooltip = te_cfl.2.b_tt
+			hidden_effect = { te_cfl_set_up_government = yes }
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
+		}
 	}
 }
 
@@ -207,7 +215,7 @@ te_cfl.3 = {
 		}
 	}
 
-	# The incident is the pretext: no infamy, unlike the button.
+	# The incident is the pretext: ending the truce costs nothing, unlike the button.
 	option = {
 		name = te_cfl.3.c
 		trigger = { te_cfl_near_war = yes }
@@ -218,8 +226,17 @@ te_cfl.3 = {
 				add = 6
 			}
 		}
-		custom_tooltip = te_cfl_demand_tt
-		hidden_effect = { te_cfl_break = yes }
+		if = {
+			limit = {
+				te_cfl_stands = yes
+				te_cfl_near_war = yes
+			}
+			custom_tooltip = te_cfl_demand_tt
+			hidden_effect = { te_cfl_break = yes }
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
+		}
 	}
 }
 
@@ -324,14 +341,20 @@ te_cfl.7 = {
 			modifier = {
 				trigger = {
 					te_cfl_has_claim_across = yes
-					army_power_projection > te_cfl_ai_army_needed
+					te_cfl_stronger_across = yes
 				}
 				factor = 0.2
 			}
 		}
-		custom_tooltip = te_cfl.7.a_tt
-		te_cfl_shift = { WAY = subtract N = 20 }
-		hidden_effect = { te_cfl_extend_truce = yes }
+		if = {
+			limit = { te_cfl_stands = yes }
+			custom_tooltip = te_cfl.7.a_tt
+			te_cfl_shift = { WAY = subtract N = 20 }
+			hidden_effect = { te_cfl_extend_truce = yes }
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
+		}
 	}
 
 	option = {
@@ -398,12 +421,18 @@ te_cfl.10 = {
 				factor = 0.5
 			}
 		}
-		custom_tooltip = te_cfl_recognized_effect_tt
-		change_relations = {
-			country = scope:te_cfl_them
-			value = 30
+		if = {
+			limit = { te_cfl_stands = yes }
+			custom_tooltip = te_cfl_recognized_effect_tt
+			change_relations = {
+				country = scope:te_cfl_them
+				value = 30
+			}
+			hidden_effect = { te_cfl_recognize = yes }
 		}
-		hidden_effect = { te_cfl_recognize = yes }
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
+		}
 	}
 
 	option = {
@@ -442,15 +471,7 @@ te_cfl.12 = {
 	duration = 3
 
 	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: the button asks the protector of a half on a standing line; cancels if any of the three changes within the three days
-		exists = scope:te_cfl_them
-		exists = scope:te_cfl_half
-		scope:te_cfl_them = {
-			te_cfl_stands = yes
-			te_cfl_half_has_protector = yes
-			var:te_cfl_other ?= scope:te_cfl_half
-			NOT = { has_war_with = ROOT }
-		}
-		scope:te_cfl_half = { is_subject_of = ROOT }
+		te_cfl_may_give_up_half = yes
 	}
 
 	option = {
@@ -459,7 +480,7 @@ te_cfl.12 = {
 			base = 0
 			modifier = {
 				trigger = { "relations(scope:te_cfl_them)" >= relations_threshold:amicable }
-				add = 4
+				add = 3
 			}
 			modifier = {
 				trigger = { scope:te_cfl_half = { liberty_desire >= 50 } }
@@ -474,14 +495,20 @@ te_cfl.12 = {
 				factor = 0.3
 			}
 		}
-		custom_tooltip = te_cfl.12.a_tt
-		change_relations = {
-			country = scope:te_cfl_them
-			value = 30
+		if = {
+			limit = { te_cfl_may_give_up_half = yes }
+			custom_tooltip = te_cfl.12.a_tt
+			change_relations = {
+				country = scope:te_cfl_them
+				value = 30
+			}
+			hidden_effect = {
+				scope:te_cfl_them = { set_owes_obligation_to = { country = ROOT setting = yes } }
+				te_cfl_give_up_half = yes
+			}
 		}
-		hidden_effect = {
-			scope:te_cfl_them = { set_owes_obligation_to = { country = ROOT setting = yes } }
-			te_cfl_give_up_half = yes
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
 		}
 	}
 
@@ -489,7 +516,7 @@ te_cfl.12 = {
 		name = te_cfl.12.b
 		default_option = yes
 		ai_chance = {
-			base = 6
+			base = 8
 		}
 		change_relations = {
 			country = scope:te_cfl_them

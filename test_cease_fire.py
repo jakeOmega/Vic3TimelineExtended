@@ -63,14 +63,14 @@ class SwitchTests(unittest.TestCase):
         self.assertRegex(pulse, r"limit = \{ has_variable = te_cfl_other \}\s*te_cfl_month = yes")
 
     def test_no_visible_event_fires_without_a_line(self):
-        for n in (1, 2, 3, 5, 7, 10, 12):
+        for n in (1, 2, 3, 5, 7, 10):
             with self.subTest(event=n):
                 self.assertIn("te_cfl_stands = yes", _block(EVENTS, f"te_cfl.{n}"))
 
 
 class RecordTests(unittest.TestCase):
     TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
-                           "te_cfl_held"}
+                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_refused"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -80,6 +80,7 @@ class RecordTests(unittest.TestCase):
         cleared = set(re.findall(r"remove_variable = (te_cfl_\w+)", _block(EFFECTS, "te_cfl_clear")))
         self.assertEqual(written - cleared - self.TIMED_WHILE_SIGNING, set())
         self.assertIn("te_cfl_held", cleared)
+        self.assertIn("te_cfl_mixed", cleared)
 
     def test_a_shift_and_a_step_write_both_sides(self):
         self.assertIn("te_cfl_mirror_tension = yes", _block(EFFECTS, "te_cfl_shift"))
@@ -100,20 +101,42 @@ class ArmisticeTests(unittest.TestCase):
         self.assertLess(stop.index("end_play = yes"), stop.index("te_cfl.91"))
 
     def test_a_capital_never_changes_hands(self):
-        self.assertIn("is_capital = no", _block(EFFECTS, "te_cfl_mark_land"))
+        self.assertIn("is_capital = no", _block(TRIGGERS, "te_cfl_state_would_go"))
         self.assertIn("is_capital = no", _block(TRIGGERS, "te_cfl_holds_land_of"))
 
     def test_only_the_two_signers_trade_land(self):
         """An ally was never asked, so nothing of its own may change hands."""
         signing = EFFECTS[:EFFECTS.index("te_cfl_draw_line = {")]
         self.assertNotIn("every_country", signing)
-        self.assertNotIn("every_scope_play_involved", signing)
         self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b \}")
         self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a \}")
 
     def test_a_un_order_gives_the_land_back(self):
-        self.assertIn("te_cfl_ordered_out_of", _block(EFFECTS, "te_cfl_mark_land"))
+        self.assertIn("te_cfl_ordered_out_of", _block(TRIGGERS, "te_cfl_state_would_go"))
         self.assertIn("un_cf_victim", _block(TRIGGERS, "te_cfl_ordered_out_of"))
+
+    def test_what_is_shown_weighed_and_moved_is_one_test(self):
+        for text, name in ((EFFECTS, "te_cfl_mark_land"), (EFFECTS, "te_cfl_show_trade"),
+                           (VALUES, "te_cfl_people_lost"), (VALUES, "te_cfl_sign_infamy")):
+            self.assertIn("te_cfl_state_would_go", _block(text, name))
+
+    def test_allies_get_a_truce(self):
+        stop = _block(EFFECTS, "te_cfl_stop_war")
+        self.assertLess(stop.rindex("te_cfl_note_foes"), stop.index("end_play = yes"))
+        self.assertIn("te_cfl_truce_for_all = yes", _block(EFFECTS, "te_cfl_draw_line"))
+
+    def test_an_accepted_offer_asks_again_whether_it_stands(self):
+        """An answer can come three months after the question."""
+        for n in (2, 3, 7, 10, 12):
+            with self.subTest(event=n):
+                self.assertIn("te_cfl_lapsed_tt", _block(EVENTS, f"te_cfl.{n}"))
+
+    def test_nobody_breaks_an_armistice_before_two_years(self):
+        self.assertIn("te_cfl_break_wait", _block(TRIGGERS, "te_cfl_near_war"))
+        self.assertIn("te_cfl_break_wait", _block(BUTTONS, "te_cfl_break_button"))
+
+    def test_the_ai_counts_the_protectors_army(self):
+        self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_ai_army_needed"))
 
     def test_no_rising_is_an_interstate_war(self):
         self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))

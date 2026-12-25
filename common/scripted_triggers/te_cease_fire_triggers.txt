@@ -70,6 +70,27 @@ te_cfl_holds_land_of = {
 	}
 }
 
+# Scope: country at war. An armistice between it and $OTHER$ would be possible in
+# principle: the two began a war against each other.
+te_cfl_began_war_with = {
+	has_war_with = $OTHER$
+	save_temporary_scope_as = te_cfl_t_beginner
+	any_diplomatic_play = {
+		te_cfl_is_war_of = { A = scope:te_cfl_t_beginner B = $OTHER$ }
+	}
+}
+
+# Scope: state. The next armistice of $OWNER$, its owner, would leave it with the
+# country that holds it. What marks the land (te_cfl_mark_land), what the offer
+# lists and what the AI weighs all read this.
+te_cfl_state_would_go = {
+	is_capital = no
+	controller ?= {
+		te_cfl_began_war_with = { OTHER = $OWNER$ }
+		NOT = { te_cfl_ordered_out_of = { VICTIM = $OWNER$ } }
+	}
+}
+
 # Scope: country, at war with $OTHER$ for $MONTHS$ or more.
 te_cfl_war_lasts = {
 	any_scope_war = {
@@ -201,24 +222,52 @@ te_cfl_has_claim_across = {
 # The holder's choice, and the AI
 # ---------------------------------------------------------------------------
 
-# Scope: the holder. It can set up a government for $LOSER$'s people in the land
-# it holds: a foreign people, enough of them, and a country that may have subjects.
+# Scope: the holder. It can set up a government for $LOSER$'s people: enough of them
+# in the land it took, in a country that may have subjects and is not of that people.
 te_cfl_can_set_up_government = {
 	is_subject = no
 	NOT = { te_cfl_same_people = { OTHER = $LOSER$ } }
-	te_cfl_held_people >= te_cfl_government_min_people
+	$LOSER$ = { save_temporary_scope_as = te_cfl_t_kin }
+	te_cfl_kin_held >= te_cfl_government_min_people
 }
 
-# Scope: country with a line. The other half of its people is under a foreign
-# protector, which could give it up. An independent half is a matter for Irredentism
-# and Reunification (voluntary_union, te_reunify_country).
+# Scope: state. The holder took all of it and it is a homeland of
+# scope:te_cfl_t_kin's people, so it can go to a government of theirs. A state that
+# merged with land the holder had before (te_cfl_mixed) can't.
+te_cfl_state_of_kin = {
+	te_cfl_state_is_held = yes
+	is_capital = no
+	NOT = { has_variable = te_cfl_mixed }
+	is_homeland_of_country_cultures = scope:te_cfl_t_kin
+}
+
+# Scope: country with a line. The other half is a government that a foreign power set
+# up (te_cfl_set_up, te_cfl.2) and still protects, so its protector could give it up.
+# Any other half is a matter for Irredentism and Reunification (voluntary_union,
+# te_reunify_country).
 te_cfl_half_has_protector = {
 	te_cfl_divided = yes
 	is_subject = no
 	var:te_cfl_other ?= {
+		has_variable = te_cfl_set_up
 		is_subject = yes
 		is_player = no
 	}
+}
+
+# Scope: country, the protector. scope:te_cfl_them may still ask it for
+# scope:te_cfl_half: an answer can come three months after the question.
+te_cfl_may_give_up_half = {
+	exists = scope:te_cfl_them
+	exists = scope:te_cfl_half
+	save_temporary_scope_as = te_cfl_t_protector
+	scope:te_cfl_them = {
+		te_cfl_stands = yes
+		te_cfl_half_has_protector = yes
+		var:te_cfl_other ?= scope:te_cfl_half
+		NOT = { has_war_with = scope:te_cfl_t_protector }
+	}
+	scope:te_cfl_half = { is_subject_of = scope:te_cfl_t_protector }
 }
 
 # Scope: country with a line. Some of the land it took is its own people's.
@@ -232,6 +281,7 @@ te_cfl_has_homeland_there = {
 
 # Scope: country with a line. An incident now could be the start of a war.
 te_cfl_near_war = {
+	var:te_cfl_months >= te_cfl_break_wait
 	te_cfl_tension_now >= te_cfl_flash_tension
 	te_cfl_can_demand = yes
 }
@@ -247,5 +297,18 @@ te_cfl_ai_would_break = {
 	te_cfl_near_war = yes
 	in_default = no
 	infamy < 25
+	te_cfl_stronger_across = yes
+}
+
+# Scope: country with a line. It would win: the other side's army is weaker by half,
+# its protector's included, and no truce binds us to that protector.
+te_cfl_stronger_across = {
 	army_power_projection > te_cfl_ai_army_needed
+	save_temporary_scope_as = te_cfl_t_strong
+	NOT = {
+		var:te_cfl_other ?= {
+			is_subject = yes
+			overlord ?= { has_truce_with = scope:te_cfl_t_strong }
+		}
+	}
 }

@@ -494,6 +494,13 @@ te_cfl_broken_notice = {
 	color = bad
 }
 
+te_cfl_ward_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
 te_cfl_government_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"

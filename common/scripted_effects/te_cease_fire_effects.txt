@@ -9,15 +9,20 @@
 #   te_cfl_lead      its monthly pulse steps the line for both
 #   te_cfl_fortified chosen                  te_cfl_posture_lock, te_cfl_asked timed
 #   te_cfl_gap       timed: no incident yet  te_cfl_turn, whose side had the last one
-# On a state: te_cfl_held, the country that took it at the armistice.
+# On both: te_cfl_fresh, timed: more than a year of the truce is left.
+# On a state: te_cfl_held, the country that took it at the armistice; te_cfl_mixed, it
+# merged with land that country had before.
+# On a country a protector set up (te_cfl.2): te_cfl_set_up, for good.
 # While an armistice is signed (days): te_cfl_pending (the other signer) on both,
 # te_cfl_to on each state that changes hands, te_cfl_moved on the offering country,
-# te_cfl_bill (infamy) and te_cfl_regions (list) on who takes land.
+# te_cfl_bill (infamy), te_cfl_regions and te_cfl_mixed_regions (lists) on who takes
+# land, te_cfl_foes (list) on each signer: every country it was at war with.
 #
 # Signing takes four days, because the occupation goes with the war and a state
 # object can merge as it changes hands: te_cfl.90 marks the land and stops the
 # war, .91 hands the land over, .92 draws the line. Only the two signers trade
-# land: an ally has not been asked, so what it lost or holds goes back.
+# land: an ally has not been asked, so what it lost or holds goes back, and it gets
+# a truce with every enemy.
 # ============================================================================
 
 # --- Signing ----------------------------------------------------------------
@@ -41,8 +46,11 @@ te_cfl_stop_war = {
 			limit = {
 				te_cfl_is_war_of = { A = scope:te_cfl_a B = scope:te_cfl_b }
 			}
-			end_play = yes
+			save_scope_as = te_cfl_play
 		}
+		te_cfl_note_foes = { SIGNER = scope:te_cfl_a }
+		te_cfl_note_foes = { SIGNER = scope:te_cfl_b }
+		scope:te_cfl_play = { end_play = yes }
 		scope:te_cfl_a = { trigger_event = { id = te_cfl.91 days = 1 } }
 		scope:te_cfl_b = { trigger_event = { id = te_cfl.91 days = 1 } }
 		trigger_event = { id = te_cfl.92 days = 3 }
@@ -52,21 +60,70 @@ te_cfl_stop_war = {
 # Any scope. Each state of $OWNER$ that $HOLDER$ holds is marked. Not a capital, so
 # nobody loses the last state, and nothing the UN has ordered $HOLDER$ out of.
 te_cfl_mark_land = {
-	if = {
-		limit = {
-			NOT = { $HOLDER$ = { te_cfl_ordered_out_of = { VICTIM = $OWNER$ } } }
+	$OWNER$ = {
+		every_scope_state = {
+			limit = {
+				controller ?= $HOLDER$
+				te_cfl_state_would_go = { OWNER = $OWNER$ }
+			}
+			set_variable = { name = te_cfl_to value = $HOLDER$ days = 10 }
+			scope:te_cfl_a = { set_variable = { name = te_cfl_moved days = 10 } }
 		}
-		$OWNER$ = {
-			every_scope_state = {
-				limit = {
-					is_capital = no
-					controller ?= $HOLDER$
+	}
+}
+
+# Any scope, for the offer's tooltip: the states $HOLDER$ would take from $OWNER$, one
+# to a line, and what they cost it.
+te_cfl_show_trade = {
+	$OWNER$ = {
+		every_scope_state = {
+			limit = {
+				controller ?= $HOLDER$
+				te_cfl_state_would_go = { OWNER = $OWNER$ }
+			}
+			custom_tooltip = te_cfl_state_goes_tt
+		}
+	}
+	$HOLDER$ = { custom_tooltip = te_cfl_sign_infamy_tt }
+}
+
+# Any scope, before the war ends.
+te_cfl_note_foes = {
+	$SIGNER$ = {
+		clear_variable_list = te_cfl_foes
+		scope:te_cfl_play = {
+			every_scope_play_involved = {
+				limit = { has_war_with = $SIGNER$ }
+				save_scope_as = te_cfl_foe
+				$SIGNER$ = {
+					add_to_variable_list = { name = te_cfl_foes target = scope:te_cfl_foe }
 				}
-				set_variable = { name = te_cfl_to value = $HOLDER$ days = 10 }
-				scope:te_cfl_a = { set_variable = { name = te_cfl_moved days = 10 } }
 			}
 		}
 	}
+}
+
+# Any scope, after it. A foe of one signer fought every foe of the other.
+te_cfl_truce_for_all = {
+	scope:te_cfl_a = {
+		every_in_list = {
+			variable = te_cfl_foes
+			save_scope_as = te_cfl_p
+			scope:te_cfl_b = {
+				every_in_list = {
+					variable = te_cfl_foes
+					limit = {
+						NOT = { this = scope:te_cfl_p }
+						NOT = { has_truce_with = scope:te_cfl_p }
+						NOT = { has_war_with = scope:te_cfl_p }
+					}
+					create_bidirectional_truce = { country = scope:te_cfl_p months = te_cfl_truce_months }
+				}
+			}
+		}
+		clear_variable_list = te_cfl_foes
+	}
+	scope:te_cfl_b = { clear_variable_list = te_cfl_foes }
 }
 
 # Scope: ROOT, a signer (te_cfl.91). It takes what it held. ROOT, because
@@ -78,7 +135,7 @@ te_cfl_take_land = {
 		}
 		if = {
 			limit = { this = scope:te_cfl_a }
-			debug_log = "TE_SELF_CHECK BROKEN cfl_war_stopped (the two are still at war the day after end_play, so no land changed hands: docs/testing/cease-fire-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN cfl_war_stopped (the two are at war the day after end_play, in this war or another between them, so no land changed hands: docs/testing/cease-fire-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	else = {
@@ -98,6 +155,12 @@ te_cfl_take_land = {
 				ROOT = {
 					change_variable = { name = te_cfl_bill add = scope:te_cfl_s.state_infamy_value }
 					add_to_variable_list = { name = te_cfl_regions target = scope:te_cfl_sr }
+					if = {
+						limit = {
+							any_scope_state = { state_region = scope:te_cfl_sr }
+						}
+						add_to_variable_list = { name = te_cfl_mixed_regions target = scope:te_cfl_sr }
+					}
 				}
 				if = {
 					limit = { NOT = { has_claim_by = scope:te_cfl_giver } }
@@ -126,6 +189,7 @@ te_cfl_draw_line = {
 			}
 			scope:te_cfl_b = { is_country_alive = yes }
 		}
+		te_cfl_truce_for_all = yes
 		te_cfl_open_line = { A = scope:te_cfl_a B = scope:te_cfl_b }
 		te_cfl_flag_land = { HOLDER = scope:te_cfl_a }
 		te_cfl_flag_land = { HOLDER = scope:te_cfl_b }
@@ -179,10 +243,19 @@ te_cfl_flag_land = {
 					random_scope_state = {
 						limit = { state_region = scope:te_cfl_sr }
 						set_variable = { name = te_cfl_held value = scope:te_cfl_h }
+						if = {
+							limit = {
+								scope:te_cfl_h = {
+									is_target_in_variable_list = { name = te_cfl_mixed_regions target = scope:te_cfl_sr }
+								}
+							}
+							set_variable = te_cfl_mixed
+						}
 					}
 				}
 			}
 			clear_variable_list = te_cfl_regions
+			clear_variable_list = te_cfl_mixed_regions
 		}
 		te_cfl_refresh = yes
 	}
@@ -194,8 +267,8 @@ te_cfl_flag_land = {
 # line of either is shelved: the border and the claims stay, the entry goes.
 # Another script that has drawn its own border can call this to hand it over.
 te_cfl_open_line = {
-	$A$ = { te_cfl_shelve = yes }
-	$B$ = { te_cfl_shelve = yes }
+	$A$ = { te_cfl_shelve_told = yes }
+	$B$ = { te_cfl_shelve_told = yes }
 	$A$ = { set_variable = te_cfl_lead }
 	te_cfl_open_side = { US = $A$ THEM = $B$ }
 	te_cfl_open_side = { US = $B$ THEM = $A$ }
@@ -213,8 +286,15 @@ te_cfl_open_side = {
 		set_variable = { name = te_cfl_tension value = te_cfl_start_tension }
 		set_variable = { name = te_cfl_months value = 0 }
 		set_variable = { name = te_cfl_quiet value = 0 }
+		set_variable = { name = te_cfl_fresh days = te_cfl_truce_fresh_days }
 		add_journal_entry = { type = je_te_cease_fire_line }
 	}
+}
+
+# Scope: country, about to get another line. Whoever is across the old one hears of it.
+te_cfl_shelve_told = {
+	var:te_cfl_other ?= { post_notification = te_cfl_faded_notice }
+	te_cfl_shelve = yes
 }
 
 # Scope: country. Its line ends for both, with no word to anyone.
@@ -238,6 +318,7 @@ te_cfl_clear = {
 	every_scope_state = {
 		limit = { has_variable = te_cfl_held }
 		remove_variable = te_cfl_held
+		remove_variable = te_cfl_mixed
 	}
 	remove_variable = te_cfl_other
 	remove_variable = te_cfl_tension
@@ -248,6 +329,7 @@ te_cfl_clear = {
 	remove_variable = te_cfl_posture_lock
 	remove_variable = te_cfl_asked
 	remove_variable = te_cfl_gap
+	remove_variable = te_cfl_fresh
 	remove_variable = te_cfl_turn
 }
 
@@ -354,7 +436,10 @@ te_cfl_refresh = {
 		add_modifier = { name = te_cfl_fortified_modifier months = 2 }
 	}
 	every_scope_state = {
-		limit = { te_cfl_state_is_held = yes }
+		limit = {
+			te_cfl_state_is_held = yes
+			NOT = { has_variable = te_cfl_mixed }
+		}
 		add_modifier = { name = te_cfl_held_land_modifier months = 2 }
 	}
 	save_scope_as = te_cfl_bar
@@ -401,18 +486,27 @@ te_cfl_mirror_tension = {
 # --- The rival government ----------------------------------------------------
 
 # Scope: ROOT, the holder; scope:te_cfl_them, the country the land was taken from
-# (te_cfl.2). The held states become a country of the loser's people under our
+# (te_cfl.2). Its people's homelands among the held states become a country of the loser's people under our
 # protection, and the line runs between the two halves from now on.
 te_cfl_set_up_government = {
 	save_scope_as = te_cfl_patron
+	scope:te_cfl_them = { save_scope_as = te_cfl_t_kin }
 	ordered_scope_state = {
-		limit = { te_cfl_state_is_held = yes }
+		limit = { te_cfl_state_of_kin = yes }
 		order_by = state_population
 		max = 1
 		save_scope_as = te_cfl_capital
 	}
 	scope:te_cfl_them = {
-		random_primary_culture = { save_scope_as = te_cfl_culture }
+		random_primary_culture = {
+			limit = {
+				save_temporary_scope_as = te_cfl_t_culture
+				scope:te_cfl_capital ?= {
+					state_region = { is_homeland = scope:te_cfl_t_culture }
+				}
+			}
+			save_scope_as = te_cfl_culture
+		}
 		religion = { save_scope_as = te_cfl_religion }
 	}
 	if = {
@@ -421,7 +515,7 @@ te_cfl_set_up_government = {
 			exists = scope:te_cfl_culture
 		}
 		every_scope_state = {
-			limit = { te_cfl_state_is_held = yes }
+			limit = { te_cfl_state_of_kin = yes }
 			set_variable = { name = te_cfl_cede days = 5 }
 		}
 		create_dynamic_country = {
@@ -446,6 +540,7 @@ te_cfl_set_up_government = {
 				type = puppet
 			}
 			scope:te_cfl_new = {
+				set_variable = te_cfl_set_up
 				every_scope_state = { remove_variable = te_cfl_held }
 			}
 			te_cfl_open_line = { A = scope:te_cfl_them B = scope:te_cfl_new }
@@ -531,6 +626,10 @@ te_cfl_extend_truce = {
 		end_truce = scope:te_cfl_them
 	}
 	create_bidirectional_truce = { country = scope:te_cfl_them months = te_cfl_truce_months }
+	set_variable = { name = te_cfl_fresh days = te_cfl_truce_fresh_days }
+	scope:te_cfl_them = {
+		set_variable = { name = te_cfl_fresh days = te_cfl_truce_fresh_days }
+	}
 }
 
 # Scope: ROOT, the protector that gives the other half up (te_cfl.12); scope:te_cfl_them,
@@ -558,6 +657,10 @@ te_cfl_break = {
 	var:te_cfl_other ?= {
 		save_scope_as = te_cfl_y
 		post_notification = te_cfl_broken_notice
+		if = {
+			limit = { is_subject = yes }
+			overlord ?= { post_notification = te_cfl_ward_notice }
+		}
 	}
 	set_variable = { name = te_cfl_tension value = 100 }
 	te_cfl_mirror_tension = yes
