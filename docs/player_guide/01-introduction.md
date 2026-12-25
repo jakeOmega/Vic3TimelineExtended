@@ -31,7 +31,7 @@ A tab with a journal entry ends on the entry's modifier icons, the ones its
 journal page shows at the top right, above the Open Journal Entry button. Hover
 an icon for its effects.
 
-The Map Room is a page of world maps with a button for each, in nine
+The Map Room is a page of world maps with a button for each, in ten
 groups by theme. Click a group's header to open it or close it; every group
 starts closed, and one you open stays open as you switch maps. The census's
 maps show only while the Demographics census runs, and a system's map only
@@ -39,13 +39,14 @@ while its game rule is on; a group with none of its maps to show is hidden.
 
 | Group | Maps |
 |---|---|
-| Population | Population, Population Density, Urban People, Population Growth, Net Migration, Crowding Penalty, City Rank |
+| Population | Population, Population Density, Urban People, Population Growth, Net Migration, Crowding Penalty, City Rank, Refugees |
 | Families and Ages | Birth Rate, Death Rate, Natural Change, Fertility, Family Planning, Median Age, Aged 65 and Over, Sex Balance |
 | Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
+| Skills | Letters, Science, Mechanics, Crafts, Commerce, Command |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
 | Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
-| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Violence, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
+| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks, Resistance |
 | Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
 | Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
 
@@ -161,6 +162,16 @@ Underground orange and Armed red.
 Illicit Activity colors each state a criminal network works by the strength of
 its rackets, striped orange where a task force has located it. It never shows
 the officials a network has bought.
+Political Violence colors each country by its
+[Threat](07-social-movements.md#political-violence), on a fixed scale so early
+trouble reads as mild. Stripes mark a state attacked in the last year: blue for
+a cell's attack, darker for a worse one, and teal for an organization's.
+Resistance colors each occupied country by its Resistance, from 0 to 100, and
+stripes a country at war that others are sending arms.
+Refugees, under the Full census, shows where people fled abroad last year in
+rust and where they were taken in in blue. The Skills maps show each state's
+level in one of the census's six skills, to compare states for a university or
+a skilled industry.
 Cultural Distance, while Cultural Friction is on, is the share of a state's
 people of no primary culture, each counted by how far their culture stands from
 the primary ones.
@@ -238,13 +249,15 @@ A map's tooltip follows the options: it says what the map shows, its range
 now, the scale in force and the colors in force, so it tells you which color
 is the low end whatever you have set.
 
-The tabs of the nine systems with a map here (Emissions, Nuclear Weapons,
+The tabs of nine systems with a map here (Emissions, Nuclear Weapons,
 Agent Networks, United Nations, Political Models, Ocean Basins, Grandeur,
 Colonies and Power Grids), and Demographics', have a map button left of the
 "?" that opens the Map Room on their map, except that the Global Warming tab's
-opens Extreme Heat. Seven of the nine (all but Ocean
-Basins and Power Grids) also draw the same map in their own journal entry while its page is
-open. Banking's button opens its journal entry,
+opens Extreme Heat. The Political Violence card on the National Politics tab has
+one too, as do each skill and the Net Migration figure in the Demographics tab.
+Seven of the nine (all but Ocean
+Basins and Power Grids), Political Violence and the two occupation entries also draw the same map in their
+own journal entry while its page is open. Banking's button opens its journal entry,
 which colors every country by the phase of its banking cycle. A journal
 entry's map shows only while its page is open, so the crossed-out eye at the
 top left of every journal page fades the page until you click it again or close
@@ -396,6 +409,7 @@ turn a default system off.
 | Legislated Tax Code | Tax Code Disabled | Experimental. *Tax Code Enabled*: the five taxation laws can't be enacted; every country holds the Legislated Tax Code instead, and each tax rate changes only through a bill that enough interest groups commit to, taking effect on the 1st of its month. AI countries legislate their taxes the same way. *Tax Code and Customs Enabled*: as Enabled, and a country that owns its market sets its tariffs and subsidies by bill too. *Light Tax Code*: the taxation laws stay and set each tax's range; within it you set each tax directly from the Tax Code tab, your heaviest tax sets the tax level, and interest groups react to each change. AI countries keep choosing their tax level. *Tax Code Disabled*: base-game taxes. | [Taxation (experimental)](05-tax-code.md) |
 | Nationalization of Foreign Property | Basic Nationalization | Untested. *Expanded Nationalization*: a country where foreigners own much of the economy can give one owner notice, hear its answer, and take its property at a price it chooses; an owner who isn't paid in full may press a claim, organize a boycott or threaten war. *Basic Nationalization*: nationalization as in the base game. | [Economy and construction](03-economy.md#foreign-property) |
 | International Organizations | Organizations Disabled | Experimental. *Organizations Enabled*: countries found and join standing organizations for defense, trade or consultation, several at once and beside any power bloc. | [Diplomacy](09-diplomacy.md#international-organizations) |
+| Strategic Air War | Air War Disabled | Experimental. *Air War Enabled*: countries at war send their aircraft against an enemy's industry, railways or cities, or keep them for home defense. *Air War Disabled*: aircraft only fight in battles. | [Military and war](13-military.md#strategic-air-war) |
 | Custom Religion Allowed | Not allowed | A journal entry that lets you design a religion of your own. | [Government, laws and characters](06-politics.md) |
 
 The base game's Base Construction Capacity rule shows one setting, No Effect.
