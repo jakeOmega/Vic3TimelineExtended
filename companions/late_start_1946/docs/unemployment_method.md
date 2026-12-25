@@ -13,10 +13,10 @@ the farmland by it.
 | Western Germany | 820,000 in December 1946, 466,000 in December 1947, 1.6 million (8% to 9%) in December 1949, over 2 million (12%) in February 1950 | Work paid little until the currency reform of June 1948, so few looked for it, and newcomers were put up on farms |
 | Japan | 370,000 in 1947, about 1% | Those who came home went to their families' farms |
 | United States | 3.9% in 1946 and 1947, 5.5% in 1954 | 8.3 million at work on farms in 1946 (15%) and 6.2 million in 1954 (10%) |
-| Italy | 1.6 million in 1947, 1.8 million in 1948, about 8% | Not reached: the game gives nearly everybody a plot of land |
+| Italy | 1.6 million in 1947, 1.8 million in 1948, about 8% | Reached only from Campania and Abruzzo to Sicily, see below |
 
 So in poor countries few were without any work, and many had too little of it. In the game the second kind are peasants:
-the target is 3% to 5% without work in all of these, and the rest on the land. The sources are in
+the target is 3% to 5% without work in all of these but Italy, and the rest on the land. The sources are in
 `data/sources/unemployment.csv`, by the keys in the table. India's survey of 1956 and 1957, which also counted people who
 had stopped looking, found 6% and 7%.
 
@@ -40,11 +40,28 @@ had stopped looking, found 6% and 7%.
 Its peasants are not idle workers without land. Two things make them grow. Its people grow, and the main mod's census draws the share who
 work from 30 in 100 toward 33.9, within a few years of 1947. Counting the armed forces, the real share went from about 43 in
 100 of all people in 1946 to about 41 in 1954. So `te_late_start_home_and_college` takes 4 points off on the first day,
-fading over 20 years: the census then heads for 30 at first and 31.5 in 1954. That is about 7% fewer workers in 1954 than
-without it. If all of them would have been peasants, 23.5% becomes about 17%, near the 18.5% of 1948. Real subsistence
-and small part-time farms kept about 4% of workers, so America still has too many; the rest hangs on jobs, not on people.
+fading over ten years: the census then heads for 30 at first, 31.5 in 1950 and 33 in 1954.
+
+It faded over twenty years at first, because peasants were expected at 17% in 1954 with it and 23.5% without. The
+twenty-fourth test game had 14% in 1948, but 1% in 1954 and 0% to 2% without work: jobs had grown faster than people, and
+America had run out of workers. Really about 4% lived off small farms and 4% to 5.5% were out of work. Over ten years there
+are 1% more workers in 1948, 3% more in 1950 and 5% more in 1954. If the jobs stay as they were, some 7% are peasants or
+out of work in 1954. Without the modifier it would be some 10%, and too little is better than too much (the owner).
 
 Sweden (34.8), Norway, Denmark, Australia and Canada head up in the same way and have no such hold.
+
+## Italy
+
+Its target is 8%, but the effect only adds land, and the north's own fields already have room for everybody. So only the
+five southern states get less: Sicily 29 units instead of 35, Calabria 20 instead of 23, Abruzzo 11 instead of 14, Apulia 6
+instead of 11 and Campania none instead of 7. By the files 2.8% of Italians are without work on the first day, instead of
+1.5%, all of them there. Taking land from the north would need an effect nobody has tried (`add_arable_land` below nothing).
+
+## Everywhere else
+
+The twenty-fourth game had 0% to 2% nearly everywhere from 1951. A worker without a job takes any free plot, so the game only
+leaves people without work where the land is full, and new jobs empty the land first. Nothing cheap holds a share of people
+idle, so this stays as it is.
 
 ## What to expect
 

@@ -50,6 +50,15 @@ Still open after the twenty-fourth:
   to 0.46 in Finland between 1948 and 1955. Finland's trade centers are 18% staffed and Switzerland's 33%, and fruit, tobacco,
   copper, rubber and coffee cost far too much there.
 - Both Chinas stand still from 1948: the Communists' GDP falls by a quarter.
+
+From the balance pass, unplayed (the first game after the twenty-fifth):
+
+- **China's builders.** 117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
+  state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should grow from 1948 where there is
+  no war. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
+- **America's workers.** 5% more of them in 1954 than before. Expect some 7% as peasants or out of work together, not 1% to 3%. Over
+  12%, bring `te_late_start_home_and_college` back toward 240 months.
+- **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
 - Algeria chose home rule in the first month, a less likely answer, so its war is still unplayed.
 
 ## How to run
