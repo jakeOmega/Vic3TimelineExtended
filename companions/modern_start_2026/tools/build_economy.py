@@ -1574,6 +1574,29 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
     return [*lines, "}", ""]
 
 
+def script(key: str, entry, depth: int = 0) -> list[str]:
+    """A parsed entry as script again: the parser keeps (operator, value), and a list of those for a key given more than once."""
+    if isinstance(entry, list):
+        return [line for each in entry for line in script(key, each, depth)]
+    sign, value = entry
+    tabs = "\t" * depth
+    if isinstance(value, dict):
+        return [f"{tabs}{key} {sign} {{", *(line for k, v in value.items() for line in script(k, v, depth + 1)), f"{tabs}}}"]
+    return [f"{tabs}{key} {sign} " + (f"{{ {' '.join(value)} }}" if isinstance(value, list) else str(value))]
+
+
+def free_methods(places: list[Territory], everything: dict[tuple[str, str], list[Site]]) -> list[str]:
+    """Copies of the methods in use here that need electricity or digital access, without the need. The game took them all out of
+    use while it worked out the opening day, when no power plant had run, so the first prices, trade routes and GDP were those
+    of a world on its oldest machines: GDP was 11,603M on January 1 in the tenth test game and 21,424M a day later."""
+    used = {m for rows in everything.values() for site in rows for m in site.methods} | {m for z in places for m in town_methods(z)}
+    lines = []
+    for name in sorted(filter(electric, used)):
+        entry = {k: v for k, v in game()["PMs"][name].items() if k != "required_input_goods"}
+        lines += script(f"REPLACE:{name}", ("=", entry))
+    return lines
+
+
 def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: str) -> list[str]:
     """Who owns a building: the state, its own workers, landowners or investors."""
     kind = owner_kind(site.building, laws)
@@ -1736,6 +1759,9 @@ def outputs() -> dict[Path, str]:
              *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more_land(acres).items()), "}", ""]
     found[ROOT / "common" / "scripted_effects" / "te_modern_start_farmland.txt"] = "\n".join(lines)
     found[ROOT / "common" / "scripted_effects" / "te_modern_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
+    found[ROOT / "common" / "production_methods" / "zz_te_modern_start_free_methods.txt"] = "\n".join(
+        [STAMP, "# The main mod's methods without required_input_goods, so that the opening day is worked out with them (free_methods)",
+         *free_methods(places, everything), ""])
     return build_companies.hand_over(found)
 
 

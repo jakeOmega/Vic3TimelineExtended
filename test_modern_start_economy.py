@@ -1,4 +1,5 @@
 """companions/modern_start_2026: resources, money, budgets, companies and services. The tables hold together and the game files fit them."""
+
 import csv
 import importlib.util
 import re
@@ -8,6 +9,8 @@ from collections import Counter
 from pathlib import Path
 
 import conftest  # noqa: F401  (stands in for the game's paths)
+from load_order_audit import load_state
+from paradox_file_parser import ParadoxFileParser
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "modern_start_2026"
@@ -386,6 +389,24 @@ class ModernEconomyTest(EconomyTest):
 
 
 class ProductionMethods(unittest.TestCase):
+    def test_methods_need_no_power_on_the_opening_day(self):
+        """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""
+        def body(entry):
+            return entry[1][0] if isinstance(entry[1], list) else entry[1]
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common/production_methods/zz_te_modern_start_free_methods.txt"))
+        copies = {name.removeprefix("REPLACE:"): body(entry) for name, entry in parser.data.items()}
+        methods = {name: body(entry) for name, entry in load_state(str(REPO)).get_data("PMs").items()}
+        for name, copy in copies.items():
+            self.assertEqual({k: v for k, v in methods[name].items() if k != "required_input_goods"}, copy, name)
+        used = set()
+        for path in (MOD / "common/history").rglob("*.txt"):
+            text = path.read_text(encoding="utf-8-sig")
+            for block in re.findall(r"activate_production_methods = \{([^}]*)\}", text):
+                used.update(re.findall(r'"(\w+)"', block))
+            used.update(re.findall(r"production_method = (\w+)", text))
+        self.assertEqual({name for name in used if "required_input_goods" in methods.get(name, {})}, set(copies))
+
     def test_nothing_switches_a_building_to_a_method_it_has(self):
         """The game then runs the method twice: in the seventh test game 2,796 buildings used, made and employed double."""
         switches = 0

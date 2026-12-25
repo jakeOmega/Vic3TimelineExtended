@@ -37,6 +37,10 @@ countries, since the Congo is too poor in the plan to run more mines.
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one two steps behind, poorer ones older ones too (`OLDER`).
   On the newest alone, nearly half of America's workers had no job.
+- **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
+  digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade
+  came from a world on its oldest machines. The methods used here are therefore copied without `required_input_goods`
+  (`zz_te_modern_start_free_methods.txt`, generated). They still buy the power. The cost: a building may now take them in a state without power, and run short.
 - **Methods that need electricity** come on by script as the campaign opens and again on January 2 to 5, 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
   campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
   seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
