@@ -528,6 +528,19 @@ decolonization_events.3 = {
 		name = decolonization_events.3.b
 		ai_chance = {
 			base = 1
+			# No colonial war in default or beside a war with a great power, as in .13.e
+			# and .70.c. Where the AI may not release, this is its only answer.
+			modifier = {
+				trigger = {
+					decol_overlord_decides = no
+					colonial_ai_holds_colonies_in_civil_war = no
+					OR = {
+						in_default = yes
+						decol_iw_at_war_with_great_power = yes
+					}
+				}
+				factor = 0
+			}
 		}
 		add_modifier = {
 			name = colonial_crackdown_modifier
@@ -2258,19 +2271,20 @@ decolonization_events.15 = {
 
 		change_infamy = 5
 
-		# Private Actors (§ 7.6): foreign firms' concessions here are troubled for five years (te_pa_abroad_effects.txt)
-		if = {
-			limit = { te_pa_on = yes }
-			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
-		}
-
-		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner is given notice
+		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner is given notice,
+		# before the firms are asked, so that its own don't petition while it answers (te_nz_quarrel_with)
 		if = {
 			limit = {
 				te_nz_on = yes
 				te_nz_question_open = yes
 			}
 			custom_tooltip = { text = te_nz_question_some_tt hidden_effect = { te_nz_from_question = { DO = te_nz_question_notice } } }
+		}
+
+		# Private Actors (§ 7.6): foreign firms' concessions here are troubled for five years (te_pa_abroad_effects.txt)
+		if = {
+			limit = { te_pa_on = yes }
+			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
 		}
 
 		add_loyalists = { value = small_radicals strata = lower }
@@ -6209,7 +6223,16 @@ decolonization_events.74 = {
 			}
 		}
 		show_as_unavailable = { always = yes }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			# Arming the rebels (.b) costs far less and has the same bar.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+		}
 		scope:decol_iw_gp_rebels = {
 			every_scope_war = {
 				limit = { is_war_participant = scope:decol_iw_gp_metropole }

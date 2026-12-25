@@ -34,6 +34,19 @@ mental_health_events.1 = {
 		default_option = yes
 		ai_chance = {
 			base = 2
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = mental_health_leave_modifier
@@ -110,6 +123,19 @@ mental_health_events.2 = {
 		default_option = yes
 		ai_chance = {
 			base = 2
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = youth_mental_health_funding_modifier
@@ -289,6 +315,19 @@ mental_health_events.4 = {
 		default_option = yes
 		ai_chance = {
 			base = 3
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = veteran_mental_health_modifier

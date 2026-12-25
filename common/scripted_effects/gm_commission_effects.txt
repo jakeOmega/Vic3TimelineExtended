@@ -507,12 +507,17 @@ gm_com_monthly = {
 	# The AI's next levels: one queue (on seizing, gm_com_ai_queue) takes at
 	# most 100, which past twenty times 1836's wealth is short of the target,
 	# so once its last site is dedicated and counted it queues what is still
-	# missing. A player presses Raise It again.
+	# missing. A player presses Raise It again. Not at war, in hard times or in
+	# debt, where it would not have accepted (gm_com_ai_declines): it asks again
+	# next month.
 	if = {
 		limit = {
 			has_variable = gm_com_open
 			is_ai = yes
 			gm_com_levels_to_go > 0
+			is_at_war = no
+			gm_country_hard_times = no
+			NOT = { scaled_debt > 0 }
 			NOT = { any_scope_state = { has_building = building_grand_monument_site } }
 		}
 		gm_com_ai_queue = yes

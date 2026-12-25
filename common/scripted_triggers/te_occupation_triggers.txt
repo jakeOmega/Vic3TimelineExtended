@@ -1,0 +1,138 @@
+﻿# ============================================================================
+# OCCUPATION OF DEFEATED COUNTRIES - triggers
+# docs/systems/mod_systems/occupation.md
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. always = yes turns it on. A save
+# that ran with it on and is loaded with it off ends every occupation at the next
+# monthly pulse.
+te_occ_on = {
+	always = no
+}
+
+# Scope: country. $POWER$ could occupy it now: at peace with each other, and nobody
+# else's subject.
+te_occ_may_hold = {
+	is_country_alive = yes
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+	NOT = { this = $POWER$ }
+	NOT = { has_war_with = $POWER$ }
+	trigger_if = {
+		limit = { is_subject = yes }
+		is_direct_subject_of = $POWER$
+	}
+	save_temporary_scope_as = te_occ_t_land
+	$POWER$ = {
+		is_country_alive = yes
+		is_revolutionary = no
+		NOT = { is_subject_of = scope:te_occ_t_land }
+	}
+}
+
+# Scope: country. It is occupied, and the occupation still holds together.
+te_occ_stands = {
+	te_occ_on = yes
+	has_variable = te_occ_power
+	has_variable = te_occ_consent
+	exists = var:te_occ_power
+	var:te_occ_power = { save_temporary_scope_as = te_occ_t_power }
+	te_occ_may_hold = { POWER = scope:te_occ_t_power }
+}
+
+# Scope: country. $POWER$ occupies it.
+te_occ_is_held_by = {
+	te_occ_stands = yes
+	var:te_occ_power ?= $POWER$
+}
+
+# Scope: country. It occupies somebody.
+te_occ_is_occupier = {
+	te_occ_on = yes
+	save_temporary_scope_as = te_occ_t_holder
+	any_country = {
+		var:te_occ_power ?= scope:te_occ_t_holder
+		te_occ_stands = yes
+	}
+}
+
+# Scope: country, the occupier. The country its entry shows is one it occupies.
+te_occ_focus_stands = {
+	te_occ_on = yes
+	has_variable = te_occ_focus
+	save_temporary_scope_as = te_occ_t_viewer
+	var:te_occ_focus ?= {
+		te_occ_is_held_by = { POWER = scope:te_occ_t_viewer }
+	}
+}
+
+# Scope: country, occupied. 0 or none Hold, 1 Punish, 2 Rebuild.
+te_occ_punished = { var:te_occ_course ?= 1 }
+te_occ_rebuilt = { var:te_occ_course ?= 2 }
+
+# Its occupier rebuilds it, and has the money: one in default gives nothing.
+te_occ_is_paid = {
+	te_occ_rebuilt = yes
+	var:te_occ_power ?= { in_default = no }
+}
+
+te_occ_day_named = { has_variable = te_occ_left }
+
+# Scope: country, occupied. The laws on who governs and who votes are those of the day
+# the occupation began, or the occupier's own.
+te_occ_settlement_holds = {
+	te_occ_law_holds = { VAR = te_occ_law_rule GROUP = lawgroup_governance_principles }
+	te_occ_law_holds = { VAR = te_occ_law_vote GROUP = lawgroup_distribution_of_power }
+}
+te_occ_law_holds = {
+	trigger_if = {
+		limit = { has_variable = $VAR$ }
+		save_temporary_scope_as = te_occ_t_us
+		OR = {
+			has_law = var:$VAR$
+			var:te_occ_power ?= {
+				active_law:$GROUP$ ?= {
+					type = { save_temporary_scope_as = te_occ_t_theirs }
+				}
+				scope:te_occ_t_us = { has_law = scope:te_occ_t_theirs }
+			}
+		}
+	}
+}
+
+# ---- The AI ----
+
+# Scope: country, asked whether to stay in scope:te_occ_l.
+te_occ_ai_can_stay = {
+	in_default = no
+	is_at_war = no
+	authority >= 100
+}
+
+# Scope: country, an occupier. Money for more than the garrison.
+te_occ_ai_can_pay = {
+	in_default = no
+	is_at_war = no
+	weekly_net_fixed_income > 0
+}
+
+# Scope: country, an occupier looking at var:te_occ_focus. It means to punish: an
+# authoritarian government, under Total War or resisted hard, for the first year and a
+# half. Not relations: an enforced Regime Change sets those to 50.
+te_occ_ai_means_harm = {
+	country_is_authoritarian = yes
+	OR = {
+		has_law = law_type:law_total_war
+		var:te_occ_focus ?= { te_occ_bitter_now >= te_ins_bitter_from }
+	}
+	var:te_occ_focus ?= { te_occ_months_now < te_occ_ai_harm_months }
+}
+
+# Scope: country, occupied. Its occupier has little left to stay for.
+te_occ_ai_time_to_go = {
+	OR = {
+		te_occ_rooted_now >= te_occ_ai_go_rooted
+		var:te_occ_months >= te_occ_ai_go_months
+		var:te_occ_power ?= { in_default = yes }
+	}
+}
