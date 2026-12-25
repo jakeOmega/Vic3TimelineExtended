@@ -1,0 +1,134 @@
+﻿# One-party leadership (docs/systems/mod_systems/one_party_leadership.md): the leader's backing in the party, the army
+# and the police, the rival, and what the leader can do about them. Behind te_ops_on. It opens in any Single-Party State
+# without a crown and closes when the country stops being one.
+je_te_one_party = {
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	disable_evaluation = {
+		NOT = { te_ops_on = yes }
+	}
+
+	is_shown_when_inactive = {
+		te_ops_applies = yes
+	}
+
+	possible = {
+		te_ops_applies = yes
+		exists = ruler
+	}
+
+	scripted_progress_bar = te_ops_party_bar
+	scripted_progress_bar = te_ops_army_bar
+	scripted_progress_bar = te_ops_police_bar
+
+	scripted_button = te_ops_reward_generals_button
+	scripted_button = te_ops_build_security_button
+	scripted_button = te_ops_give_office_button
+	scripted_button = te_ops_purge_button
+	scripted_button = te_ops_shared_button
+	scripted_button = te_ops_personal_button
+	scripted_button = te_ops_ordinary_button
+
+	scaling_modifiers_while_active = {
+		modifier = te_ops_firm_hand
+		value = { value = te_ops_firm_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_weak_hand
+		value = { value = te_ops_weak_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_shared_leadership
+		value = { value = te_ops_shared_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ops_personal_rule
+		value = { value = te_ops_personal_now }
+	}
+
+	immediate = {
+		te_ops_open = yes
+		scope:journal_entry = {
+			set_bar_progress = { name = te_ops_party_bar value = root.var:te_ops_party }
+			set_bar_progress = { name = te_ops_army_bar value = root.var:te_ops_army }
+			set_bar_progress = { name = te_ops_police_bar value = root.var:te_ops_police }
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_one_party_status_inactive
+				trigger = { NOT = { has_variable = te_ops_party } }
+			}
+			triggered_desc = {
+				desc = je_te_one_party_status_shared
+				trigger = { var:te_ops_style ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_one_party_status_personal
+				trigger = { var:te_ops_style ?= 2 }
+			}
+			triggered_desc = {
+				desc = je_te_one_party_status
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_one_party_rival_party
+				trigger = {
+					te_ops_rival_stands = yes
+					var:te_ops_rival_base ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_one_party_rival_army
+				trigger = {
+					te_ops_rival_stands = yes
+					var:te_ops_rival_base ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_one_party_rival_police
+				trigger = {
+					te_ops_rival_stands = yes
+					var:te_ops_rival_base ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_one_party_no_rival
+				trigger = { has_variable = te_ops_party }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			te_ops_month = yes
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_one_party_invalid_conclusion_desc
+		trigger = {
+			te_ops_applies = no
+		}
+		effect = {
+			te_ops_close = yes
+		}
+	}
+
+	weight = 300
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+	should_update_on_player_command = yes
+}

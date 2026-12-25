@@ -672,3 +672,5 @@ concept_te_ct_effort = {}
 concept_te_ct_readiness = {}
 concept_te_ct_foil = {}
 concept_te_ct_network = {}
+concept_te_hold_on_power = {}
+concept_te_party_rival = {}

@@ -1,0 +1,60 @@
+﻿# ======================================================================
+#  ONE-PARTY LEADERSHIP: triggers (docs/systems/mod_systems/one_party_leadership.md)
+# ======================================================================
+
+# Scope: any. The one switch for the whole feature, off until a release takes it
+# in (owner, 2026-12-25). Off, no country opens the entry, no hook runs, and an
+# entry from a session with it on closes at its next update.
+te_ops_on = {
+	always = no
+}
+
+# Scope: country. The system applies: a party-state whose ruler is not crowned.
+# Nothing here asks for a ruler, since a dead one's place can stand empty a day.
+te_ops_applies = {
+	te_ops_on = yes
+	has_law_or_variant = law_type:law_single_party_state
+	country_has_monarchy_law = no
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. The system applies and is running.
+te_ops_runs = {
+	te_ops_applies = yes
+	has_variable = te_ops_party
+}
+
+# Scope: character. Could lead the party in the ruler's place: the head of a
+# group in government, or a commander who belongs to one.
+te_ops_may_rival = {
+	is_character_alive = yes
+	is_adult = yes
+	is_in_void = no
+	is_in_exile_pool = no
+	is_ruler_of_own_country = no
+	interest_group ?= { is_in_government = yes }
+	OR = {
+		is_interest_group_leader = yes
+		has_role_of_type = general
+		has_role_of_type = admiral
+	}
+}
+
+# Scope: country. There is a rival, still able to rule.
+te_ops_rival_stands = {
+	has_variable = te_ops_rival
+	save_temporary_scope_as = te_ops_here
+	var:te_ops_rival ?= {
+		te_ops_may_rival = yes
+		owner ?= scope:te_ops_here
+	}
+}
+
+# Scope: country. The laws let the state execute its own.
+te_ops_may_execute = {
+	OR = {
+		has_law_or_variant = law_type:law_secret_police
+		has_law_or_variant = law_type:law_outlawed_dissent
+	}
+}

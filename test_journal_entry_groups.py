@@ -67,6 +67,7 @@ SYSTEM_ENTRIES = frozenset({
     "je_te_political_violence",
     "je_frontier_ai",
     "je_te_resistance",
+    "je_te_one_party",
     "je_te_occupation",
 })
 RIGHTS_ENTRIES = frozenset({

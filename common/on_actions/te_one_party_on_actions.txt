@@ -1,0 +1,68 @@
+﻿# ======================================================================
+#  ONE-PARTY LEADERSHIP: on actions (docs/systems/mod_systems/one_party_leadership.md)
+#  The monthly work is je_te_one_party's own pulse.
+# ======================================================================
+
+# ROOT = the country. Under a presidential transfer of power, which every uncrowned
+# Single-Party State has, the engine then seats the leader of the interest group
+# with the most clout (transfer_of_power_presidential_elective_desc). The
+# congress decides two days later whether that stands.
+on_election_campaign_end = {
+	on_actions = { te_ops_election_on_action }
+}
+
+te_ops_election_on_action = {
+	trigger = { te_ops_runs = yes }
+	effect = {
+		set_variable = { name = te_ops_awaiting days = 30 }
+		if = {
+			limit = { te_ops_hold >= te_ops_congress_keeps }
+			set_variable = { name = hide_ruler_change_notification days = 3 }
+		}
+		trigger_event = { id = te_one_party.8 days = 2 }
+	}
+}
+
+# ROOT = the dying character.
+on_character_death = {
+	on_actions = { te_ops_death_on_action }
+}
+
+te_ops_death_on_action = {
+	trigger = {
+		te_ops_on = yes
+		is_ruler_of_own_country = yes
+		owner ?= { te_ops_runs = yes }
+	}
+	effect = {
+		owner = {
+			set_variable = { name = te_ops_awaiting days = 30 }
+			trigger_event = { id = te_one_party.9 days = 3 }
+		}
+	}
+}
+
+# ROOT = a country on the side that won or lost.
+on_won_war = {
+	on_actions = { te_ops_won_war_on_action }
+}
+
+te_ops_won_war_on_action = {
+	trigger = { te_ops_runs = yes }
+	effect = {
+		te_ops_shift = { PILLAR = party BY = 5 }
+		te_ops_shift = { PILLAR = army BY = 10 }
+	}
+}
+
+on_lost_war = {
+	on_actions = { te_ops_lost_war_on_action }
+}
+
+te_ops_lost_war_on_action = {
+	trigger = { te_ops_runs = yes }
+	effect = {
+		te_ops_shift = { PILLAR = party BY = -10 }
+		te_ops_shift = { PILLAR = army BY = -15 }
+	}
+}
