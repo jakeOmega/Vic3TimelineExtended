@@ -674,7 +674,7 @@ concept_te_ct_foil = {}
 concept_te_ct_network = {}
 
 # One-party leadership (docs/systems/mod_systems/one_party_leadership.md). Kept out
-# of the encyclopedia while te_ops_on is off (test_hidden_while_off.py).
+# of the encyclopedia while its switch is off (test_hidden_while_off.py).
 concept_te_hold_on_power = {
 	shown_in_encyclopedia = no
 }
