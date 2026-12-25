@@ -56,6 +56,26 @@ te_np_lc_case_name = {
 		localization_key = te_np_lc_name_shift
 	}
 	text = {
+		trigger = { var:te_jud_lc_case ?= 13 }
+		localization_key = te_np_lc_name_smoke
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 14 }
+		localization_key = te_np_lc_name_capture
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 15 }
+		localization_key = te_np_lc_name_damages
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 16 }
+		localization_key = te_np_lc_name_driver
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 17 }
+		localization_key = te_np_lc_name_robot
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_np_lc_none
 	}
@@ -111,6 +131,26 @@ te_np_lc_case_ask = {
 	text = {
 		trigger = { var:te_jud_lc_case ?= 12 }
 		localization_key = te_np_lc_ask_shift
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 13 }
+		localization_key = te_np_lc_ask_smoke
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 14 }
+		localization_key = te_np_lc_ask_capture
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 15 }
+		localization_key = te_np_lc_ask_damages
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 16 }
+		localization_key = te_np_lc_ask_driver
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 17 }
+		localization_key = te_np_lc_ask_robot
 	}
 	text = {
 		trigger = { always = yes }

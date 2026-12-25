@@ -929,8 +929,10 @@ gw_ai_capture_standard_cost = {
 # a later, cleaner economy sits low in that range.
 #
 # A standard in force has already cut the burn this reads by its tier's 25, 50 or
-# 75%. Dividing by what is left keeps the estimate where it stood, or adopting a
-# tier would make the next look cheaper.
+# 75%. Dividing by what is left puts that back, or adopting a tier would make the
+# next look cheaper. But it also scales up the burn no method fits, by up to four
+# times at Tier III, so while a standard is held the estimate may fall and never
+# rise above the last one: adopting a tier can't make itself look dearer.
 gw_capture_cost_pct_value = {
 	value = 0
 	if = {
@@ -946,6 +948,13 @@ gw_capture_cost_pct_value = {
 		multiply = 5200
 		divide = gdp
 		multiply = 100
+		if = {
+			limit = {
+				gw_ai_capture_standard_held > 0
+				has_variable = gw_capture_cost_pct
+			}
+			max = var:gw_capture_cost_pct
+		}
 	}
 	min = 0
 }

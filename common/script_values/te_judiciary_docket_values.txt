@@ -80,6 +80,22 @@ te_jud_lc_t_settled = {
 		limit = { var:te_jud_lc_case ?= 12 }
 		value = -10 # shift
 	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 13 }
+		value = -5 # smoke
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 14 }
+		value = -5 # capture
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 15 }
+		value = -15 # damages
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 17 }
+		value = -10 # robot
+	}
 }
 
 # Judicial Independence, in a claim against the state: -4 at 30, +10 at 100.
@@ -174,6 +190,31 @@ te_jud_lc_t_groups = {
 		add = ig:ig_trade_unions.ig_clout
 		subtract = ig:ig_industrialists.ig_clout
 	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 13 }
+		add = ig:ig_rural_folk.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 14 }
+		add = ig:ig_industrialists.ig_clout
+		subtract = ig:ig_intelligentsia.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 15 }
+		add = ig:ig_rural_folk.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 16 }
+		add = ig:ig_petty_bourgeoisie.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 17 }
+		add = ig:ig_industrialists.ig_clout
+		subtract = ig:ig_trade_unions.ig_clout
+	}
 	multiply = 50
 	min = -15
 	max = 15
@@ -223,6 +264,34 @@ te_jud_lc_t_movement = {
 		every_political_movement = {
 			limit = { is_political_movement_type = movement_labor }
 			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 13 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_environmental }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 14 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_environmental }
+			subtract = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 15 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_environmental }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 17 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_labor }
+			subtract = this.political_movement_support
 		}
 	}
 	multiply = 100
@@ -383,6 +452,56 @@ te_jud_lc_left_shift = {
 	}
 }
 
+te_jud_lc_left_smoke = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_smoke }
+		value = var:te_jud_lc_until_smoke
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_capture = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_capture }
+		value = var:te_jud_lc_until_capture
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_damages = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_damages }
+		value = var:te_jud_lc_until_damages
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_driver = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_driver }
+		value = var:te_jud_lc_until_driver
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_robot = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_robot }
+		value = var:te_jud_lc_until_robot
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
 # ----------------------------------------------------------------------
 #  The National Politics tab's Landmark Cases section (display only)
 # ----------------------------------------------------------------------
@@ -462,6 +581,11 @@ te_np_lc_force_count = {
 	if = { limit = { te_np_lc_code_warrant > 0 } add = 1 }
 	if = { limit = { te_np_lc_code_formula > 0 } add = 1 }
 	if = { limit = { te_np_lc_code_shift > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_smoke > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_capture > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_damages > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_driver > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_robot > 0 } add = 1 }
 }
 
 te_np_lc_past_count = {
@@ -478,6 +602,11 @@ te_np_lc_past_count = {
 	if = { limit = { te_np_lc_past_warrant > 0 } add = 1 }
 	if = { limit = { te_np_lc_past_formula > 0 } add = 1 }
 	if = { limit = { te_np_lc_past_shift > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_smoke > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_capture > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_damages > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_driver > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_robot > 0 } add = 1 }
 }
 
 # By case: which side is in force (1 the claim's, 2 the other), and what became
@@ -826,6 +955,151 @@ te_np_lc_past_shift = {
 
 te_np_lc_years_shift = {
 	value = te_jud_lc_left_shift
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_smoke = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = smoke } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = smoke } }
+		value = 2
+	}
+}
+
+te_np_lc_past_smoke = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_smoke
+			te_np_lc_code_smoke = 0
+		}
+		value = var:te_jud_lc_side_smoke
+	}
+}
+
+te_np_lc_years_smoke = {
+	value = te_jud_lc_left_smoke
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_capture = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = capture } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = capture } }
+		value = 2
+	}
+}
+
+te_np_lc_past_capture = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_capture
+			te_np_lc_code_capture = 0
+		}
+		value = var:te_jud_lc_side_capture
+	}
+}
+
+te_np_lc_years_capture = {
+	value = te_jud_lc_left_capture
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_damages = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = damages } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = damages } }
+		value = 2
+	}
+}
+
+te_np_lc_past_damages = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_damages
+			te_np_lc_code_damages = 0
+		}
+		value = var:te_jud_lc_side_damages
+	}
+}
+
+te_np_lc_years_damages = {
+	value = te_jud_lc_left_damages
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_driver = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = driver } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = driver } }
+		value = 2
+	}
+}
+
+te_np_lc_past_driver = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_driver
+			te_np_lc_code_driver = 0
+		}
+		value = var:te_jud_lc_side_driver
+	}
+}
+
+te_np_lc_years_driver = {
+	value = te_jud_lc_left_driver
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_robot = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = robot } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = robot } }
+		value = 2
+	}
+}
+
+te_np_lc_past_robot = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_robot
+			te_np_lc_code_robot = 0
+		}
+		value = var:te_jud_lc_side_robot
+	}
+}
+
+te_np_lc_years_robot = {
+	value = te_jud_lc_left_robot
 	divide = 12
 	ceiling = yes
 }

@@ -498,7 +498,11 @@ un_global_authority_on_action = {
 									has_global_variable = un_conference_top_power_joins
 									has_global_variable = un_conference_top_power
 									exists = global_var:un_conference_top_power
-									global_var:un_conference_top_power = { is_revolutionary = no }	# as the Join button
+									# As the Join button
+									global_var:un_conference_top_power = {
+										un_membership_eligible = yes
+										is_revolutionary = no
+									}
 								}
 								global_var:un_conference_top_power = {
 									un_join_organisation = yes

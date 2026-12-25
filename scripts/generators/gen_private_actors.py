@@ -674,8 +674,11 @@ def tech_era(data: Data, tech: str) -> int:
 
 
 def building_era(data: Data, building: str) -> int:
-    """The era a building type opens in: the latest era of its unlocking technologies, 0 with none."""
+    """The era a building type opens in: the latest era of its unlocking technologies, 0 with none. A project building
+    (the Space Elevator) has none of its own: its construction site's."""
     techs = _names(_body(data.buildings, building).get("unlocking_technologies"))
+    if not techs:
+        techs = _names(_body(data.buildings, f"{building}_construction_site").get("unlocking_technologies"))
     return max((tech_era(data, t) for t in techs if t in data.technologies), default=0)
 
 
@@ -7724,7 +7727,12 @@ def pv_picker_loc_entries() -> dict:
             put(f"te_pa_pvgen_{i}_status_imp", f"$te_pa_pvg_status_held$ {years}. $te_pa_pvg_status_imp$")
         elif g.covert_law:
             cov = _gt0(_rv(f"te_pa_r_pv_{i}_cov"))
-            put(f"te_pa_pvgen_{i}_word", f"[SelectLocalization( {cov}, 'te_pa_pvg_word_cov', 'te_pa_pvg_word_imp' )]")
+            # A privilege out in the open (a criminal network's, exposed) is one we gave, not one imposed: its years.
+            shown = "te_pa_pvg_word_imp"
+            if g.side == "privilege":
+                shown = f"te_pa_pvgen_{i}_word_on"
+                put(shown, f"$te_pa_pvg_word_held$ {years}")
+            put(f"te_pa_pvgen_{i}_word", f"[SelectLocalization( {cov}, 'te_pa_pvg_word_cov', '{shown}' )]")
             put(f"te_pa_pvgen_{i}_status", f"[SelectLocalization( {held}, SelectLocalization( {cov}, "
                                          f"'te_pa_pvgen_{i}_status_cov', 'te_pa_pvgen_{i}_status_on' ), 'te_pa_pvg_status_off' )]")
             put(f"te_pa_pvgen_{i}_status_cov", f"$te_pa_pvg_status_held$ {years}. $te_pa_pvg_status_cov$")

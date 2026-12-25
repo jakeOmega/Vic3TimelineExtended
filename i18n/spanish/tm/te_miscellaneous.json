@@ -45601,7 +45601,7 @@
  },
  "te_lum_deed_flight_line": {
   "en": "\\n$EFFECT_LIST_BULLET$$historical_events.1.t$: be the first country to research $military_aviation$",
-  "es": "\\n$EFFECT_LIST_BULLET$$$historical_events.1.t$: ser el primer país en investigar $military_aviation$"
+  "es": "\\n$EFFECT_LIST_BULLET$$historical_events.1.t$: ser el primer país en investigar $military_aviation$"
  },
  "te_lum_deed_none_line": {
   "en": "\\n$EFFECT_LIST_BULLET$None",
