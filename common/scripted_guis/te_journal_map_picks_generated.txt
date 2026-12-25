@@ -921,10 +921,10 @@ te_jmap_pick_grid_flows_sgui = {
 }
 
 # Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the newcomers'
-# cultural distance, the organizations' locals, the stage each has reached and the criminal networks' rackets; then
-# the political models the world follows, the United Nations and the colonial empires, each while its system's rule is
-# on; and each country's Regional Blocs, what they put on their states and how far each state stands from its country,
-# while Private Actors runs.
+# cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets and
+# political violence; then the political models the world follows, the United Nations and the colonial empires, each
+# while its system's rule is on; and each country's Regional Blocs, what they put on their states and how far each
+# state stands from its country, while Private Actors runs.
 
 te_jmap_pick_turmoil_sgui = {
 	scope = country
@@ -1005,6 +1005,19 @@ te_jmap_pick_illicit_activity_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 104 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 104 }
+	}
+}
+
+te_jmap_pick_political_violence_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_ct_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 107 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 107 }
 	}
 }
 

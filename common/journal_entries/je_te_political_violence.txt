@@ -120,6 +120,77 @@ je_te_political_violence = {
 		}
 	}
 
+	# The map while this page is open, the Map Room's 107 (docs/systems/mod_systems/journal_map_modes.md, The Systems'
+	# Maps). Root: the state being painted. test_journal_map_modes.py holds the two alike.
+	map_color = {
+		if = {
+			limit = {
+				te_jmap_ct_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ct_low"
+				max_color = "te_jmap_ct_high"
+				factor = te_jmap_ct_factor
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+	map_color_second = {
+		if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = major }
+			}
+			value = "te_jmap_ct_major"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = serious }
+			}
+			value = "te_jmap_ct_serious"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_org_struck = yes
+			}
+			value = "te_jmap_ct_org"
+		}
+		else_if = {
+			limit = {
+				te_jmap_ct_struck = { SIZE = minor }
+			}
+			value = "te_jmap_ct_minor"
+		}
+	}
+	map_tooltip = {
+		if = {
+			limit = {
+				te_jmap_ct_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ct
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = major } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_major
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = serious } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_serious
+			}
+			if = {
+				limit = { te_jmap_ct_org_struck = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_org
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = minor } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_minor
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = te_jmap_tt_ct_none
+		}
+	}
+
 	weight = 400
 	should_be_pinned_by_default_uninvolved_or_context = yes
 	can_revolution_inherit = yes

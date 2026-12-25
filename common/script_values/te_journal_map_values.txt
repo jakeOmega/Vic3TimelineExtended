@@ -28,7 +28,8 @@
 # one firm's holdings (the firm chosen on its page in the Private Actors window; 2026-12-07); 94 regional blocs
 # (2026-12-10); the climate maps (2026-12-11): 95 building harshness, 96 farming harshness, 97 extreme heat, 98 farming
 # change and 99 comfort change since 1836; 100 regional diversity, 101 cultural distance, 102 organizations' locals,
-# 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 0 none. 6
+# 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 105 leading firms and 106 locals
+# by stage (2026-12-19); 107 political violence (each country's Threat, 2026-12-25); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -1194,4 +1195,17 @@ te_jmap_crim_smuggling_pct = {
 		value = var:te_crim_pl_m
 		multiply = 15
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Political Violence (107), 2026-12-25: the Threat and Public Fear of the state's country, 0 to 100, 0 without its entry
+# (te_ct_v_*, te_ct_values.txt: stored figures, stepped by the entry's month)
+# ---------------------------------------------------------------------------
+te_jmap_ct_threat = {
+	value = 0
+	owner ?= { add = te_ct_v_threat }
+}
+te_jmap_ct_fear = {
+	value = 0
+	owner ?= { add = te_ct_v_fear }
 }

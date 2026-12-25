@@ -557,6 +557,12 @@ TABLE = [
     # rackets' strength. Fixed, full at 25 (2026-12-15: at 50 a new network's floor of 5 showed as a tenth, unseen).
     dict(name="crim", input="te_jmap_crim_rackets", guards=[], three=False, knots=linear(0, 25),
          note="Illicit Activity's paleness: the state's rackets, pale at none and full at 25"),
+    # Political Violence (2026-12-25), drawn by its own entry too: the Threat of the state's country. Fixed: a point is
+    # the same chance of an attack wherever it is, and with a few troubled countries a fitted range would paint a calm
+    # world as a crisis.
+    dict(name="ct", input="te_jmap_ct_threat", guards=[], three=False, knots=soft_cap(0, 40, 100),
+         note="Political Violence: the Threat of the state's country, 0 to 100, 73% of the color by 40. Fixed: early "
+              "trouble should read as mild"),
 ]
 
 

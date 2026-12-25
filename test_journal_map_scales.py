@@ -225,9 +225,10 @@ class ScalesTest(unittest.TestCase):
         # 2026-12-11: Extreme Heat, on a fixed curve so that early warming reads as mild (the owner's pick), and the
         # paleness of Regional Diversity's and the organizations' locals' categories (div, lc), as Ownership's is; and
         # the criminal networks' rackets (crim), a strength on a two-color map, as the locals' is.
+        # 2026-12-25: Political Violence's Threat (ct), a point of which is the same chance of an attack anywhere.
         self.assertEqual({s["name"] for s in FIXED},
                          {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp", "heat", "div",
-                          "lc", "crim"})
+                          "lc", "crim", "ct"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:
