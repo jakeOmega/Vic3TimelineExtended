@@ -17,6 +17,7 @@ te_reb_monthly_country = {
 		if = {
 			limit = { te_reb_on = no }
 			te_reb_close = yes
+			te_reb_drop_event_modifiers = yes
 		}
 		else_if = {
 			limit = { te_reb_country = yes }

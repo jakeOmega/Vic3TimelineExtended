@@ -2,7 +2,7 @@
 
 `docs/systems/mod_systems/rebellions.md`. Off (`te_reb_on = { always = no }`): a test game sets it to `yes` in its own copy. In-game checks do not gate a merge.
 
-`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 10, activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
+`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 5 (10 until the second game below), activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
 
 ## Self-checks
 
@@ -19,7 +19,17 @@
 - The AI answered both in the third month with Columns, as meant for a weak rebellion that the army can reach (fighters 7.5). Guarded Villages and Relief were never called for, so they are untested.
 - Both began at 25 and never passed 28, so the spread at 40 is untested too. The Long Campaign and the bill faded within a year of the end, and nothing was left after the switch-off.
 - The window, opened on that game's save of April 1954 (Bolivia): it works, and all four answers read well. Fixed since and not seen again: the movement's icon stood there twice, the tooltip of the answer in force lacked its bullet point, a rise in activism was green, and the entry's text was cut after two lines in the journal list.
-- `reb_civil_war_handover` never logged: neither movement went to war.
+
+**The same start again, December 25, 2026**, with `census_stopped` in.
+
+- **Four rebellions in ten years**: Bukovina (July 1949), Natal (December 1952), Eastern Cape (June 1953), Polish Brandenburg (November 1953). At most three at a time.
+- The census of January 1951: 16 Armed, one ready. The armed wing stopped 11 of them, five by itself; activism ten, four by itself; the kind one. So the wing now needs 5 instead of 10. Look at `census_stopped` again before touching activism or the chance.
+- The AI met three with Columns, and each was beaten in 15 or 16 months, about as fast as one can be. It held the towns in the Eastern Cape, which was still going after 26 months. If Columns end nearly every one that fast in the next game too, `te_reb_off_columns` is too strong.
+- Three months after the switch-off a pardon's and an escort's modifier were left, timed for a year by events. They now go with the switch.
+
+In both games:
+
+- `reb_civil_war_handover` never logged: no movement went to war.
 
 ## To look at
 

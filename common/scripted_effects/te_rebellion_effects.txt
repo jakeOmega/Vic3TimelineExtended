@@ -861,6 +861,15 @@ te_reb_close = {
 	remove_variable = te_reb_event_wait
 }
 
+# The switch went off: what events left for a year or two goes too. After an ordinary end
+# it runs its course. Scope: country.
+te_reb_drop_event_modifiers = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_officers_tried_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_escorts_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_pardons_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_courts_modifier }
+}
+
 # ---------------------------------------------------------------------------
 # The civil war
 # ---------------------------------------------------------------------------

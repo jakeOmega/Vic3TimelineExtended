@@ -109,7 +109,9 @@ te_reb_militant = {
 # Scope: political movement with an Armed organization. What else it needs before it may
 # rise, one by one: te_reb_census counts how many each stops.
 te_reb_gate_kind = { te_reb_kind_fights = yes }
-te_reb_gate_wing = { te_pa_v_arm >= 10 }
+# 5, not the 10 a wing opens with: 11 of 16 Armed organizations stood below 10, and that alone
+# held back five of them (test game, 2026-12-25).
+te_reb_gate_wing = { te_pa_v_arm >= 5 }
 te_reb_gate_anger = { political_movement_radicalism >= 0.5 }
 te_reb_gate_rest = {
 	NOT = { has_variable = te_reb_quiet }

@@ -20,7 +20,7 @@ A movement that is angry enough to fight and not strong enough for a civil war *
 Read twice a year for each country. A movement qualifies when all hold:
 
 - **Its kind fights.** The peoples' and faiths' movements (minority, majority, national, slave revolt, Cossack), the land reformers, the revolutionary left, radicals, and the radical and dynastic right. Never the peace, civil rights, women's, environmental, technocratic and like movements.
-- **It is militant.** With Private Actors on and an organization on the movement: the organization is Armed, its armed wing has at least 10 strength, and activism is 0.5 or more. An organization that keeps its people in lawful politics keeps them out of the hills. Without one: activism 0.65 or more at two readings running.
+- **It is militant.** With Private Actors on and an organization on the movement: the organization is Armed, its armed wing has at least 5 strength (10 until a test game showed 11 of 16 Armed organizations below it), and activism is 0.5 or more. An organization that keeps its people in lawful politics keeps them out of the hills. Without one: activism 0.65 or more at two readings running.
 - **No civil war of its own has begun,** and no rebellion of its kind ended here in the last five years (kept on the seat's state and on the country by kind, so a movement that disbands and forms again doesn't lose it).
 - **It has somewhere to fight:** a seat outside the capital. For a movement with a people, a homeland state where they are at least 20%, the most obstinate first; with a faith, a state where it is at least 20%, the same. For every other kind (the national causes carry no people script can read), the rural state with most turmoil.
 

@@ -93,6 +93,11 @@ class RecordTests(unittest.TestCase):
         for name in ("te_reb_h_anger", "te_reb_arms_now", "te_reb_h_abroad", "te_reb_h_answer", "te_reb_h_tired"):
             self.assertRegex(_block(VALUES, name), r"round = yes\s*\}$", name)
 
+    def test_the_switch_takes_what_events_left(self):
+        placed = set(re.findall(r"add_modifier = \{ name = (te_reb_\w+)", EVENTS))
+        gone = set(re.findall(r"MODIFIER = (te_reb_\w+)", _block(EFFECTS, "te_reb_drop_event_modifiers")))
+        self.assertEqual(placed, gone)
+
     def test_a_seat_leaves_whole(self):
         """Everything the start and the month write on a seat goes with te_reb_leave."""
         seat = set()
