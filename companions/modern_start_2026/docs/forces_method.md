@@ -39,6 +39,11 @@ Ships are GlobalFirepower's counts for 2026. Carriers and assault ships are one 
 submarines, or six frigates and corvettes. A kind counts only from three escorts, two submarines or two destroyers. Russia's
 Admiral Kuznetsov, out of service for years, is left out.
 
+Supercarriers and nearly all submarines count as obsolete by the main mod's technologies, and the AI scraps obsolete ships after 100
+days. In the fifth test game 374 ships in April were 232 in September, and all 11 American supercarriers were gone. `common/defines/` gives the AI five years instead of 100 days,
+as in the 1946 start. The lasting answer is later technologies in the ships' `is_obsolete`, in the main mod. Not yet played: see
+whether it also holds ships that are *very* obsolete, such as the conventional carriers and submarines of most countries.
+
 ## Nuclear weapons
 
 - **Warheads** are SIPRI's military stockpiles for January 2026
