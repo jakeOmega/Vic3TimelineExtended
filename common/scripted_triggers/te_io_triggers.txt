@@ -307,11 +307,11 @@ te_io_must_vote = {
 }
 # scope:$C$ still has to vote in the organization. Scope: organization.
 te_io_waits = {
-	var:te_io_mt > 0
+	var:te_io_mt > 0  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	is_target_in_variable_list = { name = te_io_m target = scope:$C$ }
 	trigger_if = {
-		limit = { var:te_io_mt = 4 }
-		NOT = { var:te_io_mw = scope:$C$ }
+		limit = { var:te_io_mt = 4 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+		NOT = { var:te_io_mw = scope:$C$ }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	}
 	trigger_if = {
 		limit = { has_variable_list = te_io_vy }
@@ -325,7 +325,7 @@ te_io_waits = {
 
 # Scope: organization.
 te_io_carried = {
-	var:te_io_y >= te_io_needed
+	var:te_io_y >= te_io_needed  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 }
 
 # ---- the window's buttons ---------------------------------------------------

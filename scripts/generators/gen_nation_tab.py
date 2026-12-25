@@ -728,7 +728,6 @@ NOT_A_ROW = {
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
-    "country_*_export_tariffs_rate_add": "the agreed duties' own lines, and the Organizations window",
     # A broadly skilled public (te_demog_sk_public_*)
     "building_group_bg_manufacturing_throughput_add": "the skilled public's own lines, and the Skills section's hovers",
     "building_training_rate_mult": "the skilled public's own lines, and the Skills section's hovers",

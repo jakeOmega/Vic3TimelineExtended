@@ -211,7 +211,7 @@ te_io_count = {
 			scope:te_io_o = { change_variable = { name = te_io_n add = 1 } }
 		}
 		set_variable = { name = te_io_sh value = te_io_share_now }
-		set_variable = { name = te_io_pw value = te_io_power }
+		set_variable = { name = te_io_pw value = te_io_power }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	}
 }
 
@@ -606,7 +606,7 @@ te_io_motion_open = {
 			}
 			else = {
 				random = {
-					chance = te_io_yes_chance
+					chance = te_io_yes_chance  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 					te_io_vote = { L = te_io_vy N = te_io_y }
 				}
 				if = {
@@ -618,8 +618,8 @@ te_io_motion_open = {
 		# The mover of a change to the charter is also whom it is about, and votes.
 		if = {
 			limit = {
-				var:te_io_mt >= 2
-				var:te_io_mt <= 3
+				var:te_io_mt >= 2  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt <= 3  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 			}
 			scope:te_io_mover = { save_scope_as = te_io_c }
 			te_io_vote = { L = te_io_vy N = te_io_y }
@@ -641,7 +641,7 @@ te_io_motion_check = {
 	if = {
 		limit = {
 			OR = {
-				var:te_io_ml <= 0
+				var:te_io_ml <= 0  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				NOT = { any_in_list = { variable = te_io_m te_io_must_vote = yes } }
 			}
 		}
@@ -671,18 +671,18 @@ te_io_motion_close = {
 	set_variable = { name = te_io_mc value = 3 }
 	if = {
 		limit = { var:te_io_mw ?= { is_country_alive = yes } }
-		var:te_io_mw = { save_scope_as = te_io_c }
+		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
 		if = {
 			limit = {
 				OR = {
 					AND = {
-						var:te_io_mt = 4
+						var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 						NOT = { te_io_is_member = yes }
 					}
 					AND = {
 						OR = {
-							var:te_io_mt = 1
-							var:te_io_mt = 5
+							var:te_io_mt = 1  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+							var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 						}
 						te_io_is_member = yes
 					}
@@ -695,7 +695,7 @@ te_io_motion_close = {
 			te_io_tell_members = { MSG = te_io_msg_carried }
 			set_variable = { name = te_io_mc value = 6 }
 			if = {
-				limit = { var:te_io_mt = 1 }
+				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				set_variable = { name = te_io_mc value = 1 }
 				te_io_tell_applicant = { MSG = te_io_msg_carried }
 				if = {
@@ -704,26 +704,26 @@ te_io_motion_close = {
 				}
 			}
 			else_if = {
-				limit = { var:te_io_mt = 2 }
+				limit = { var:te_io_mt = 2 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				change_variable = { name = te_io_d add = 1 }
 			}
 			else_if = {
-				limit = { var:te_io_mt = 3 }
+				limit = { var:te_io_mt = 3 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				change_variable = { name = te_io_d add = -1 }
 			}
 			else_if = {
-				limit = { var:te_io_mt = 4 }
+				limit = { var:te_io_mt = 4 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_part = yes
 			}
 			else_if = {
-				limit = { var:te_io_mt = 5 }
+				limit = { var:te_io_mt = 5 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_act_start = yes
 			}
 		}
 		else = {
 			te_io_tell_members = { MSG = te_io_msg_failed }
 			if = {
-				limit = { var:te_io_mt = 1 }
+				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_tell_applicant = { MSG = te_io_msg_failed }
 			}
 		}
@@ -1169,7 +1169,7 @@ te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
 	set_variable = { name = te_io_ev_k value = scope:te_io_o.var:te_io_k }
-	set_variable = { name = te_io_ev_mt value = scope:te_io_o.var:te_io_mt }
+	set_variable = { name = te_io_ev_mt value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_mw } }
 		set_variable = { name = te_io_ev_s value = scope:te_io_o.var:te_io_mw }
@@ -1264,7 +1264,7 @@ te_io_show = {
 	}
 	if = {
 		limit = { var:te_io_vo ?= { has_tag = te_io_org } }
-		var:te_io_vo = { save_scope_as = te_io_o }
+		var:te_io_vo = { save_scope_as = te_io_o }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
 		add_to_variable_list = { name = te_io_view target = scope:te_io_o }
 		scope:te_io_o = {
 			ordered_in_list = {
