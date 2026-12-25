@@ -859,6 +859,9 @@ gw_ai_repeal_margin_aerosol_injection = {
 # the total), and +15 while an emissions-reduction treaty binds it, since the
 # others have promised to pay too. The stake sits in the margins, not the will,
 # so the will keeps the table's seven signals.
+#
+# THE BILL (Jake, 2026-12-25). The equipment's estimated cost against GDP takes
+# up to 30 points off every tier (gw_ai_capture_standard_cost below).
 gw_ai_will_capture_standard = {
 	value = gw_ai_will_shared
 	add = { value = gw_ai_sig_laissez_faire multiply = -20 }
@@ -897,6 +900,56 @@ gw_ai_capture_standard_stake = {
 	}
 }
 
+# What the equipment would cost, in points off the margins: 4 for each 1% of
+# GDP, at most 30 (Jake, 2026-12-25, after a 2026 start's Germany adopted Tier I
+# at an estimated 14% to 19% of its GDP). Without it the AI looked at the climate,
+# politics and its share of world emissions, never at the bill.
+#
+# The share of GDP is Tier I's, estimated from what the country's buildings burn
+# (gw_capture_cost_pct, the yearly snapshot), and 0 until the first snapshot. In
+# a 1836 to 2045 game it was 0.2% in Europe and 3% in China in 2023, 1% and 2%
+# in 1990, and 8% in a poor England.
+gw_ai_capture_standard_cost = {
+	value = 0
+	if = {
+		limit = { has_variable = gw_capture_cost_pct }
+		add = var:gw_capture_cost_pct
+	}
+	multiply = 4
+	min = 0
+	max = 30
+}
+
+# Tier I's yearly cost as a percentage of GDP, for the yearly snapshot
+# (gw_snapshot_country_emissions_effect). Fitting the capture methods to what
+# France, England and China ran in that game, 1959 to 2023, their goods at base
+# prices came to 57 to 127 a week for each unit of
+# state_greenhouse_gas_emissions_add, mostly around 100: 5,200 a year. The units
+# include what no capture method fits, ports and railways above all, which is why
+# a later, cleaner economy sits low in that range.
+#
+# A standard in force has already cut the burn this reads by its tier's 25, 50 or
+# 75%. Dividing by what is left keeps the estimate where it stood, or adopting a
+# tier would make the next look cheaper.
+gw_capture_cost_pct_value = {
+	value = 0
+	if = {
+		limit = { gdp > 0 }
+		every_scope_state = {
+			add = modifier:state_greenhouse_gas_emissions_add
+		}
+		divide = {
+			value = gw_ai_capture_standard_held
+			multiply = -0.25
+			add = 1
+		}
+		multiply = 5200
+		divide = gdp
+		multiply = 100
+	}
+	min = 0
+}
+
 # The tier in force, 0 to 3.
 gw_ai_capture_standard_held = {
 	value = 0
@@ -914,11 +967,13 @@ gw_ai_capture_standard_held = {
 	}
 }
 
-# The margin for Tier I: the will and the stake against its threshold.
+# The margin for Tier I: the will and the stake, less the bill, against its
+# threshold.
 gw_ai_base_margin_capture_standard = {
 	value = gw_ai_will_capture_standard
 	subtract = 55
 	add = gw_ai_capture_standard_stake
+	subtract = gw_ai_capture_standard_cost
 }
 
 # For the next tier up: 15 more per tier already held.

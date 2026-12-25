@@ -2580,8 +2580,9 @@ decol_ai_review_subjects = {
 		random_direct_subject = {
 			limit = { decol_ai_subject_to_free = yes }
 			save_scope_as = decol_offer_subject
+			# Logged here: the saved scope's name printed empty from the empire's scope (a 1946 start, 2026-12-25).
+			debug_log = "TE_INFO decol_ai_review freed subject=[THIS.GetCountry.GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		debug_log = "TE_INFO decol_ai_review freed subject=[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		decol_free_offered_subject = yes
 		decol_ai_review_wait_start = yes
 	}
@@ -2596,8 +2597,8 @@ decol_ai_review_subjects = {
 		random_direct_subject = {
 			limit = { decol_ai_subject_to_raise = yes }
 			save_scope_as = decol_offer_subject
+			debug_log = "TE_INFO decol_ai_review dominion subject=[THIS.GetCountry.GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		debug_log = "TE_INFO decol_ai_review dominion subject=[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		scope:decol_offer_subject = { post_notification = colonial_dominion_granted_notice }
 		decol_raise_offered_subject = yes
 		decol_ai_review_wait_start = yes

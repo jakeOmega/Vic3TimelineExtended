@@ -509,6 +509,8 @@ te_ct_resent_gain = {
 	add = te_ct_resent_powers
 	add = te_ct_resent_reconciliation
 	add = te_ct_resent_pa
+	# Columns and Guarded Villages against a rebellion (rebellions.md)
+	add = te_reb_resent
 }
 te_ct_resent_next = {
 	value = 1
