@@ -181,6 +181,8 @@ te_pa_org_talks_ask_lift = {
 }
 # Not while the law is being enacted (A2b's review: as the petition's Demand, te_pa_orgv_can_demand; otherwise a deal
 # pledged a law already on its way, and its keeping paid the government Favor 30 for an enactment it had begun anyway).
+# Nor a law the government said No to (te_pa_said_no, off the table for twenty years; the owner, 2026-12-25): its Demand
+# is worked out afresh only on its yearly turn, so it can still name one refused since.
 te_pa_org_talks_ask_demand = {
 	value = 0
 	if = {
@@ -188,6 +190,7 @@ te_pa_org_talks_ask_demand = {
 			has_variable = te_pa_org_demand
 			te_pa_gen_od_open = { VAR = te_pa_org_demand }
 			NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
+			NOT = { te_pa_gen_od_said_no = { VAR = te_pa_org_demand } }
 		}
 		value = te_pa_org_terms_demand
 	}
