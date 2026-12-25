@@ -2410,9 +2410,9 @@ COUNTRIES = {
 		set_state_religion = rel:sunni
 		set_next_election_date = 2027.1.16
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
-		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
 	}
 	c:NMB ?= {
 		set_country_type = recognized
@@ -2705,8 +2705,10 @@ COUNTRIES = {
 		set_next_election_date = 2029.9.12
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
 	}
 	c:SEN ?= {
 		set_country_type = recognized

@@ -1668,9 +1668,9 @@ COUNTRIES = {
 		set_state_religion = rel:jewish
 		set_next_election_date = 2026.10.27
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
-		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_devout }
 	}
 	c:KUW ?= {
 		set_country_type = recognized
@@ -2706,8 +2706,10 @@ COUNTRIES = {
 		set_next_election_date = 2029.2.28
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
 	}
 	c:PAL ?= {
 		set_country_type = recognized

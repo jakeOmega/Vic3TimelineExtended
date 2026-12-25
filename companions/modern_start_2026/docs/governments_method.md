@@ -32,8 +32,8 @@ an oligarchy.
 | LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a civil union with full protection: comprehensive protections. One of the two, or EU employment law: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
 | Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Blank where no vote is due |
 
-`ruling` names the interest group of the person who governs, from the leaders' table, and a partner. Parties and party leaders
-wait for the main mod's new party setup.
+`ruling` names the interest group of the person who governs, from the leaders' table, and a partner. In the countries of
+`data/parties.csv` it names a group of each governing party ([parties_method.md](parties_method.md)).
 
 # Flags and names
 

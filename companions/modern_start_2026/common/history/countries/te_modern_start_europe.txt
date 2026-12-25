@@ -1480,8 +1480,10 @@ COUNTRIES = {
 		set_next_election_date = 2029.3.25
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
 	}
 	c:GRE ?= {
 		set_country_type = recognized
@@ -3286,8 +3288,10 @@ COUNTRIES = {
 		set_next_election_date = 2027.11.11
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_rural_folk }
 	}
 	c:POR ?= {
 		set_country_type = recognized
