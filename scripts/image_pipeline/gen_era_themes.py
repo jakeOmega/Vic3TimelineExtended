@@ -271,6 +271,11 @@ def backgrounds(p: Palette):
     yield "backgrounds/entry_bg_simple_colored", box(200, 200, (0, 0, 200, 200), 8, WHITE, 31, p.line_soft, 2)
     yield "backgrounds/entry_bg_simple_solid", box(200, 200, (0, 0, 200, 200), 8, p.row, 235, p.line_soft, 2)
     yield "backgrounds/entry_bg_unit_dark", box(200, 200, (0, 0, 200, 200), 8, line=p.line, lw=4, line_alpha=150)
+    # The journal in the outliner, message cards and the Theme menu's lists are "paper", cut at 10 px. The light
+    # sheet stays vanilla's (its text is dark), and so does paper_card_bg, which the game tints for each tooltip.
+    yield "backgrounds/paper_bg", box(600, 600, (3, 3, 597, 597), 4, p.panel, line=p.line_soft, lw=2, sh=3)
+    yield "backgrounds/paper_bg_dark", box(600, 600, (3, 3, 597, 597), 4, p.popup, line=p.line_soft, lw=2, sh=3)
+    yield "backgrounds/paper_texture", plain(NEUTRAL)
     yield "backgrounds/text_edit_bg", box(26, 26, (0, 0, 26, 26), 4, p.inset, 200, p.line, 2)
     yield "backgrounds/simple_frame", box(100, 100, (1, 1, 99, 99), 8, line=p.line, lw=2)
     yield "backgrounds/rounded_bg", box(58, 58, (6, 6, 52, 52), 14, p.panel, line=p.line_soft, lw=2, sh=4)
