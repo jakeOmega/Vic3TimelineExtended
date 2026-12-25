@@ -224,6 +224,17 @@ class OneQuarrelTest(unittest.TestCase):
 		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
 
 
+class SeatsTest(unittest.TestCase):
+	def test_an_ai_claimant_keeps_its_seats(self):
+		"""Short of influence it would leave its organizations; attacking a fellow member, it would be expelled."""
+		options = body(code(EVENTS), "te_nationalization.10").split("\n\toption = {")
+		boycott, ultimatum = (next(o for o in options if f"name = te_nationalization.10.{x}\n" in o) for x in "ce")
+		kept = body(code("common/static_modifiers/te_nz_modifiers.txt"), "te_nz_boycott_kept")
+		cost = re.search(r"country_influence_add = -(\d+)", kept).group(1)
+		self.assertRegex(boycott, rf"trigger = \{{ influence < {cost} \}}\s*factor = 0\s")
+		self.assertRegex(ultimatum, r"trigger = \{ te_nz_shares_seat = yes \}\s*factor = 0\s")
+
+
 class TeardownTest(unittest.TestCase):
 	def test_what_outlasts_the_entry_asks_the_rule(self):
 		self.assertIn("te_nz_on = yes", body(code(TRIGGERS), "te_nz_quarrel_with"))
