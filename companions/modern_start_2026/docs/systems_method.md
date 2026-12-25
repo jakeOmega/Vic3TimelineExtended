@@ -6,7 +6,7 @@ Where the main mod's systems stand on January 1, 2026. The script is
 
 Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
 modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
-`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026 and
+`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space`, `_empires` and `_emissions` are written in March 2026 and
 `_expectations` in October. Each system stays off when its game rule is off.
 
 ## United Nations
@@ -34,6 +34,11 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   from 1901, that gives 0.91 and 0.98. The gap of 0.45 costs about 2% of throughput and 7% of farm output, which fades only
   if warming slows.
 - **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3]. Other policies are left to the AI.
+- **First-year emissions:** counted once in February 2026 for every country and the world. The main mod takes each country's on
+  its own day of the year and the world's only in January, so the AI had no shares to weigh a carbon capture law by until
+  2027. Every country counts as a negligible emitter without them (10 points off its score). In the fourth test
+  game's save of January 2027 China had 17.9% of the total, India 11.5%, the United States 6.5% and Germany 0.9%. At those
+  shares China and India gain 20 points, the United States 13 and Germany 2. Really the United States emits more than India.
 - The announcements of the first 0.5 and 1 degrees are marked as past.
 
 ## Space
