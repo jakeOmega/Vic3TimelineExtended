@@ -8,6 +8,7 @@
     build_map.py claims PNG OUT [AREA]  the same map, striped where another country claims the land
     build_map.py where AREA|STATE   each province's old owner, longitude and latitude, to write a split from
     build_map.py centers PNG        refresh data/province_centers.csv after the game's map changes
+    build_map.py rivers PNG PNG     refresh data/rivers.csv, from the game's provinces.png and rivers.png
 """
 from __future__ import annotations
 
@@ -325,6 +326,22 @@ def write_centers(png: str) -> None:
             out.writerow([p, f"{lon:.2f}", f"{lat:.2f}"])
 
 
+def write_rivers(png: str, rivers: str) -> None:
+    """The states with a river in the game's map, where it allows dams."""
+    import numpy as np
+    from PIL import Image
+
+    names, index = _read_png(png)
+    wet = np.asarray(Image.open(rivers)) < 254      # 254 is sea and 255 land; the rest are the widths of a river
+    count = dict(zip(names, np.bincount(index[wet], minlength=len(names)).tolist()))
+    with (DATA / "rivers.csv").open("w", encoding="utf-8", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(["state", "pixels"])
+        for state, entry in sorted(load_vanilla().items()):
+            if n := sum(count.get(p.upper().replace("X", "x"), 0) for part in entry["parts"] for p in part["provinces"]):
+                out.writerow([state, n])
+
+
 def country_colors() -> dict[str, tuple[int, int, int]]:
     colors = {}
     game = Path(os.environ.get("VIC3_BASE_GAME") or REPO.parent / "vic3")
@@ -391,6 +408,8 @@ def draw_map(png: str, out: str, area: str | None = None, claims: bool = False) 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["centers"]:
         write_centers(argv[1])
+    elif argv[:1] == ["rivers"]:
+        write_rivers(*argv[1:3])
     elif argv[:1] == ["map"]:
         draw_map(*argv[1:4])
     elif argv[:1] == ["claims"]:

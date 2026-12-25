@@ -56,7 +56,7 @@ HEADROOM = 1.2      # the AI builds offices until it makes this much of the bure
 OFFICE = "building_government_administration"
 # What one level of offices makes, by the method it runs on
 OFFICE_METHODS = {"pm_simple_organization": 10, "pm_horizontal_drawer_cabinets": 50, "pm_vertical_filing_cabinets": 65,
-                  "pm_switch_boards": 100}
+                  "pm_switch_boards": 100, "pm_teletype_communications": 180, "pm_internet_communications": 220}
 
 
 def body(entry):
