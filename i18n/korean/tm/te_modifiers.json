@@ -6983,6 +6983,14 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "ko": "이 주의 $building_space_forces_base$에서 소유국 함대의 승무원, 함대의 해병, 식민지 인력 모듈의 직원이 되도록 훈련하는 사람입니다. 선단 전력 1포인트에는 #v 100#!명, 해병 대대나 모듈 레벨 하나에는 #v 1,000#!명이 필요합니다. 이미 궤도에 있으므로 주가 점령되어도 계산됩니다."
  },
+ "state_te_aw_base_add": {
+  "en": "Aircraft Battalions Served",
+  "ko": "지원 항공기 대대"
+ },
+ "state_te_aw_base_add_desc": {
+  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
+  "ko": "[concept_te_aw_campaign]에서 이 주의 $building_air_base$가 지원할 수 있는 항공기 대대 수"
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]도시의 가족 주택[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -7038,6 +7046,14 @@
  "state_yearly_cultural_acceptance_add_desc": {
   "en": "The amount of cultural acceptance gained each year for cultures with negative acceptance modifiers.",
   "ko": "수용도에 부정적 변화 요인이 있는 문화가 매년 얻는 문화 수용도의 양입니다."
+ },
+ "unit_combat_unit_type_bomber_aircraft_defense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_defense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "ko": "[GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] 부대의 [concept_defense]에 대한 보너스 또는 불이익"
+ },
+ "unit_combat_unit_type_bomber_aircraft_offense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_offense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "ko": "[GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] 부대의 [concept_offense]에 대한 보너스 또는 불이익"
  },
  "unit_combat_unit_type_jet_powered_fighters_defense_mult_desc": {
   "en": "A percentage bonus or penalty to the defense capability of Jet-Powered Fighters combat units",

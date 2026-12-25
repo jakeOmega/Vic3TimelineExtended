@@ -75,6 +75,10 @@
   "en": "Space Race",
   "zh": "太空竞赛"
  },
+ "rule_te_air_war_rule": {
+  "en": "Strategic Air War",
+  "zh": "战略空中战争"
+ },
  "rule_te_batch_investment_rule": {
   "en": "Batched Private Investment",
   "zh": "批量民间投资"
@@ -502,6 +506,22 @@
  "setting_space_race_enabled_desc": {
   "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
   "zh": "[concept_space_race]日志条目已启用。[Concept('concept_great_power', '列强')]和[Concept('concept_major_power', '主要政权')]依其资助决定的节奏，竞逐从亚轨道飞行到星际探测器的各个里程碑。殖民地始终归属于建立它的政权。"
+ },
+ "setting_te_air_war_disabled": {
+  "en": "Air War Disabled",
+  "zh": "禁用空中战争"
+ },
+ "setting_te_air_war_disabled_desc": {
+  "en": "Aircraft only fight in battles. Turned off mid-game, every campaign ends within a month and bombed states recover.",
+  "zh": "飞机只在战斗中作战。若在游戏中途关闭，所有轰炸行动会在一个月内结束，遭轰炸的地区逐渐恢复。"
+ },
+ "setting_te_air_war_enabled": {
+  "en": "Air War Enabled",
+  "zh": "启用空中战争"
+ },
+ "setting_te_air_war_enabled_desc": {
+  "en": "Countries at war can send bombers against an enemy's industry, railways or cities, and must defend against theirs. The raids damage states, kill people and change how long a country is willing to fight. This is new and has not been played much.",
+  "zh": "交战国可以派轰炸机打击敌方的工业、铁路或城市，也必须防御敌方的轰炸机。空袭会破坏地区、造成人员死亡，并改变一国愿意作战多久。这是一项新功能，尚未经过多少实际游玩。"
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

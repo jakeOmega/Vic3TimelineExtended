@@ -23603,6 +23603,62 @@
   "en": "Inside Our Networks",
   "ja": "我々のネットワークの内側"
  },
+ "te_aw.1.a": {
+  "en": "Dig shelters in every city.",
+  "ja": "すべての都市に防空壕を掘る。"
+ },
+ "te_aw.1.a_tt": {
+  "en": "For two years, raids kill #G 50%#! fewer of our people",
+  "ja": "2年間、空襲による我が国民の死者が#G 50%#!減少"
+ },
+ "te_aw.1.b": {
+  "en": "Call our own bombers home.",
+  "ja": "我が軍の爆撃機を呼び戻す。"
+ },
+ "te_aw.1.b_tt": {
+  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
+  "ja": "我が軍の空襲は中止され、すべての航空機が$TE_AW_HOME_BUTTON$に回る"
+ },
+ "te_aw.1.c": {
+  "en": "Ask the people to carry on.",
+  "ja": "国民に平静を保つよう求める。"
+ },
+ "te_aw.1.d": {
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "ja": "[SCOPE.sCountry('te_aw_a').GetName]の爆撃機が我が陸軍の頭上を越え、その遥か後方を攻撃しました。我が軍の航空機と高射砲の一部が応戦しましたが、空襲を止めるには遅すぎました。今後も攻撃は続くでしょう。サイレンが鳴ったらどこへ避難すればよいのか、国民は政府に尋ねています。"
+ },
+ "te_aw.1.f": {
+  "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
+  "ja": "防空監視員の報告書は4ページに及んだ。そこには閉鎖された通り、安全な井戸、そしてより良い場所が見つかるまで家族が寝泊まりできる学校が列挙されていた。末尾の備考欄に監視員はこう記していた。サイレンが鳴り始めたのは、最初の爆弾が落ちた後だった、と。サイレン係には、電話線が操車場の脇を通っていることを誰も知らせていなかった。自転車1台とそれに乗る少年、そして遠回りする2本目の回線が要請されている。"
+ },
+ "te_aw.1.t": {
+  "en": "The First Air Raid",
+  "ja": "最初の空襲"
+ },
+ "te_aw.2.a": {
+  "en": "Aim at their factories instead.",
+  "ja": "代わりに工場を狙う。"
+ },
+ "te_aw.2.a_tt": {
+  "en": "Our bombers turn from the enemy's cities to its industry",
+  "ja": "我が軍の爆撃機は、敵の都市から工業へ目標を移す"
+ },
+ "te_aw.2.b": {
+  "en": "Keep going until they give in.",
+  "ja": "屈服するまで続ける。"
+ },
+ "te_aw.2.d": {
+  "en": "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war.",
+  "ja": "6か月にわたり、我が軍の爆撃機は[SCOPE.sCountry('te_aw_e').GetName]の都市を攻撃してきました。焼け落ちた街の写真が我が国の新聞にも届き、教授や聖職者はこの空襲が何のためなのかを問う書簡に署名しました。航空参謀は、あと数か月で戦争は終わると答えています。"
+ },
+ "te_aw.2.f": {
+  "en": "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find.",
+  "ja": "写真は非常な高空から撮られており、一見しただけではほとんど何も分からなかった。士官が委員会に説明しなければならなかった。この白っぽい四角は屋根を失った家々です。この黒い線は川です。一人の委員が兵器工場はどこかと尋ねると、士官は白い四角からかなり離れた端の一点に指を置いた。委員は、そこには命中したのかと尋ねた。士官は、春に2度命中しました、都市のほうが見つけやすかったのです、と答えた。"
+ },
+ "te_aw.2.t": {
+  "en": "What the Photographs Show",
+  "ja": "写真が示すもの"
+ },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
   "ja": "債権者に支払う。"
@@ -29320,24 +29376,24 @@
   "ja": "銀行は何のためにあるのか"
  },
  "te_nationalization.1.a": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
-  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]に通告する。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting]政府に通告する。"
  },
  "te_nationalization.1.a_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]は我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を所有しています。そのすべてを接収する意向を同国政府に伝えると、1、2週間で回答があります。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。"
  },
  "te_nationalization.1.b": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
-  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]に通告する。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting]政府に通告する。"
  },
  "te_nationalization.1.b_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]は我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!を所有しています。そのすべてを接収する意向を同国政府に伝えると、1、2週間で回答があります。同国との[concept_relations]は#R 10#!低下し、1年間は貸し手が我が国を警戒します。"
  },
  "te_nationalization.1.c": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
-  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]に通告する。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting]政府に通告する。"
  },
  "te_nationalization.1.c_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",

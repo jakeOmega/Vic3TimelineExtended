@@ -3799,6 +3799,62 @@
   "en": "warheads",
   "de": "Sprengköpfe"
  },
+ "TE_AW_CITIES_BUTTON": {
+  "en": "Bomb Cities",
+  "de": "Städte bombardieren"
+ },
+ "TE_AW_CITIES_BUTTON_DESC": {
+  "en": "Send the bombers against the people who live in the enemy's cities.",
+  "de": "Die Bomber gegen die Menschen in den feindlichen Städten schicken."
+ },
+ "TE_AW_HOME_BUTTON": {
+  "en": "Home Defense",
+  "de": "Heimatverteidigung"
+ },
+ "TE_AW_HOME_BUTTON_DESC": {
+  "en": "Bring the bombers home and keep every aircraft for our own skies.",
+  "de": "Die Bomber heimholen und jedes Flugzeug für unseren eigenen Luftraum behalten."
+ },
+ "TE_AW_INDUSTRY_BUTTON": {
+  "en": "Bomb Industry",
+  "de": "Industrie bombardieren"
+ },
+ "TE_AW_INDUSTRY_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's factories.",
+  "de": "Die Bomber gegen die feindlichen Fabriken schicken."
+ },
+ "TE_AW_LESS_BUTTON": {
+  "en": "Lower the Effort",
+  "de": "Einsatzstärke senken"
+ },
+ "TE_AW_LESS_BUTTON_DESC": {
+  "en": "Keep more of our aircraft at home.",
+  "de": "Mehr unserer Flugzeuge daheim behalten."
+ },
+ "TE_AW_MORE_BUTTON": {
+  "en": "Raise the Effort",
+  "de": "Einsatzstärke erhöhen"
+ },
+ "TE_AW_MORE_BUTTON_DESC": {
+  "en": "Send more of our aircraft on each raid.",
+  "de": "Mehr unserer Flugzeuge in jeden Angriff schicken."
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON": {
+  "en": "Choose Another Enemy",
+  "de": "Anderen Feind wählen"
+ },
+ "TE_AW_NEXT_ENEMY_BUTTON_DESC": {
+  "en": "Send the bombers against another of the enemies they can reach.",
+  "de": "Die Bomber gegen einen anderen der Feinde schicken, die sie erreichen können."
+ },
+ "TE_AW_RAIL_BUTTON": {
+  "en": "Bomb Railways",
+  "de": "Eisenbahnen bombardieren"
+ },
+ "TE_AW_RAIL_BUTTON_DESC": {
+  "en": "Send the bombers against the enemy's bridges, yards and lines.",
+  "de": "Die Bomber gegen die Brücken, Bahnhöfe und Strecken des Feindes schicken."
+ },
  "TE_CFL_ACCEPT_BASE": {
   "en": "We have not given up on this war",
   "de": "Wir haben diesen Krieg noch nicht aufgegeben"
@@ -4775,6 +4831,14 @@
   "en": "Give up the takeover we have signed.",
   "de": "Die unterzeichnete Übernahme aufgeben."
  },
+ "TE_OCC_ACCEPT_LAWS_BUTTON": {
+  "en": "Accept the New Laws",
+  "de": "Die neuen Gesetze annehmen"
+ },
+ "TE_OCC_ACCEPT_LAWS_BUTTON_DESC": {
+  "en": "Build on the laws that the country has now.",
+  "de": "Auf den Gesetzen aufbauen, die das Land jetzt hat."
+ },
  "TE_OCC_ASK_BUTTON": {
   "en": "Ask for a Day",
   "de": "Um einen Termin bitten"
@@ -4912,8 +4976,8 @@
   "de": "Ihre Regierung gehört zum gegnerischen Lager"
  },
  "TE_REC_ACCEPT_HOSTILE": {
-  "en": "We are hostile to them",
-  "de": "Wir sind ihnen feindlich gesinnt"
+  "en": "We are on bad terms with them",
+  "de": "Wir stehen schlecht miteinander"
  },
  "TE_REC_ACCEPT_OTHER_HALF": {
   "en": "We stand by the other half of their people",
@@ -4928,8 +4992,8 @@
   "de": "Unsere Beziehungen sind gut"
  },
  "TE_REC_ACCEPT_VOTE": {
-  "en": "Their coup ended the vote",
-  "de": "Ihr Putsch hat die Wahlen beendet"
+  "en": "They took power by force, and nobody votes there",
+  "de": "Sie haben die Macht mit Gewalt ergriffen, und dort wählt niemand"
  },
  "TE_SPR_LEAVE_BUTTON": {
   "en": "Give Up Non-Alignment",
@@ -5822,6 +5886,14 @@
  "VOLUNTARY_UNION_PROPOSE_TILT_WARLIKE": {
   "en": "Our government heavily prefers conquest to merger",
   "de": "Unsere Regierung bevorzugt deutlich Eroberung gegenüber Zusammenschluss"
+ },
+ "WAR_SUPPORT_TE_AW_CITIES_BOMBED": {
+  "en": "Our cities are bombed",
+  "de": "Unsere Städte werden bombardiert"
+ },
+ "WAR_SUPPORT_TE_AW_HARDENED": {
+  "en": "Hardened by the bombing",
+  "de": "Durch die Bombardierung abgehärtet"
  },
  "WAR_SUPPORT_TE_CIVIL_DEFENCE": {
   "en": "Shelters and civil defense",
@@ -11778,6 +11850,14 @@
  "concept_te_army_coup": {
   "en": "Army Coup",
   "de": "Armeeputsch"
+ },
+ "concept_te_aw_campaign": {
+  "en": "Bombing Campaign",
+  "de": "Bombenkampagne"
+ },
+ "concept_te_aw_strength": {
+  "en": "Air Strength",
+  "de": "Luftstärke"
  },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
@@ -33791,6 +33871,78 @@
   "en": "Robot Tax",
   "de": "Robotersteuer"
  },
+ "te_aw_ai_base_cap_tt": {
+  "en": "An AI country builds Air Bases only while its aircraft need more of them, and only out of default.",
+  "de": "Ein KI-Land baut Luftstützpunkte nur, solange seine Flugzeuge mehr davon brauchen, und nur, wenn es nicht zahlungsunfähig ist."
+ },
+ "te_aw_away_modifier": {
+  "en": "Bombers Away",
+  "de": "Bomber im Einsatz"
+ },
+ "te_aw_cities_allowed_tt": {
+  "en": "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force",
+  "de": "Weder $law_limited_war$ noch $law_humanitarian_regulations$ oder $law_war_crimes_forbidden$ ist in Kraft"
+ },
+ "te_aw_cities_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nRaids on cities kill civilians, and lower a state's [concept_sol] and taxes. They wear down the enemy's [concept_war_support] at first. After eight months they strengthen it instead.\\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "de": "Jeden Monat greifen unsere Bomber so viele Staaten an, wie unsere Einsatzstärke beträgt, höchstens drei.\\nAngriffe auf Städte töten Zivilisten und senken den [concept_sol] und die Steuern eines Staates. Zunächst zermürben sie den [concept_war_support] des Feindes. Nach acht Monaten stärken sie ihn stattdessen.\\nWir erhalten #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] pro Monat. Die $united_nations$ können uns die Angriffe vorhalten.\\nBei unserer jetzigen Einsatzstärke kostet es #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! pro Monat. Unsere Kasernen kaufen außerdem mehr $aeroplanes$, um Verluste zu ersetzen, und einige unserer Soldaten und Offiziere sterben."
+ },
+ "te_aw_city_damage_modifier": {
+  "en": "Bombed Cities",
+  "de": "Bombardierte Städte"
+ },
+ "te_aw_control_bar_name": {
+  "en": "Control of the Air",
+  "de": "Luftherrschaft"
+ },
+ "te_aw_home_button_tt": {
+  "en": "The raids stop. All our aircraft defend our states, and each counts #G 25%#! more.\\nOur aircraft fight at full strength in battles again.",
+  "de": "Die Angriffe werden eingestellt. Alle unsere Flugzeuge verteidigen unsere Staaten, und jedes zählt #G 25%#! mehr.\\nUnsere Flugzeuge kämpfen in Schlachten wieder mit voller Stärke."
+ },
+ "te_aw_industry_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged industry lowers the [concept_throughput] of a state's manufacturing, by up to #G 50%#!. Some bombs fall on the city around it.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "de": "Jeden Monat greifen unsere Bomber so viele Staaten an, wie unsere Einsatzstärke beträgt, höchstens drei.\\nBeschädigte Industrie senkt den [concept_throughput] des verarbeitenden Gewerbes eines Staates um bis zu #G 50%#!. Einige Bomben fallen auf die Stadt ringsum.\\nBei unserer jetzigen Einsatzstärke kostet es #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! pro Monat. Unsere Kasernen kaufen außerdem mehr $aeroplanes$, um Verluste zu ersetzen, und einige unserer Soldaten und Offiziere sterben."
+ },
+ "te_aw_industry_damage_modifier": {
+  "en": "Bombed Industry",
+  "de": "Bombardierte Industrie"
+ },
+ "te_aw_less_button_tt": {
+  "en": "We raid one state fewer each month and send #v 33%#! less of our [concept_te_aw_strength]. More aircraft stay to defend our own states, and aircraft in battle regain #G 20%#! of their [concept_offense] and [concept_defense].",
+  "de": "Wir greifen jeden Monat einen Staat weniger an und schicken #v 33%#! weniger unserer [concept_te_aw_strength]. Mehr Flugzeuge bleiben, um unsere eigenen Staaten zu verteidigen, und Flugzeuge in Schlachten gewinnen #G 20%#! ihrer [concept_offense] und [concept_defense] zurück."
+ },
+ "te_aw_losses_modifier": {
+  "en": "Aircraft Lost on Raids",
+  "de": "Bei Angriffen verlorene Flugzeuge"
+ },
+ "te_aw_map_none_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNot damaged by bombing",
+  "de": "#b [THIS.GetState.GetName]#!\\nNicht durch Bombardierung beschädigt"
+ },
+ "te_aw_map_tt": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIndustry damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nRailway damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nCity damage: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nSchäden an der Industrie: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_ind_shown')|0]%#!\\nSchäden an Eisenbahnen: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_rail_shown')|0]%#!\\nSchäden an Städten: #R [THIS.GetState.MakeScope.ScriptValue('te_aw_city_shown')|0]%#!"
+ },
+ "te_aw_more_button_tt": {
+  "en": "We raid one more state each month and send another #v 33%#! of our [concept_te_aw_strength]. Fewer aircraft stay to defend our own states, and aircraft in battle lose another #R 20%#! of their [concept_offense] and [concept_defense].",
+  "de": "Wir greifen jeden Monat einen Staat mehr an und schicken weitere #v 33%#! unserer [concept_te_aw_strength]. Weniger Flugzeuge bleiben, um unsere eigenen Staaten zu verteidigen, und Flugzeuge in Schlachten verlieren weitere #R 20%#! ihrer [concept_offense] und [concept_defense]."
+ },
+ "te_aw_next_enemy_button_tt": {
+  "en": "We aim at the next enemy in reach, in order of [concept_gdp]. After the smallest comes the largest again.",
+  "de": "Wir nehmen den nächsten Feind in Reichweite ins Visier, in der Reihenfolge des [Concept('concept_gdp', 'Bruttoinlandsprodukts')]. Nach dem kleinsten kommt wieder der größte."
+ },
+ "te_aw_rail_button_tt": {
+  "en": "Each month our bombers raid as many states as our effort, up to three.\\nDamaged railways lower a state's [concept_infrastructure], by up to #G 60%#!. Some bombs fall on the towns along the line.\\nAt our present effort it costs #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! a month. Our barracks also buy more $aeroplanes$ to replace losses, and some of our soldiers and officers die.",
+  "de": "Jeden Monat greifen unsere Bomber so viele Staaten an, wie unsere Einsatzstärke beträgt, höchstens drei.\\nBeschädigte Eisenbahnen senken die [concept_infrastructure] eines Staates um bis zu #G 60%#!. Einige Bomben fallen auf die Orte entlang der Strecke.\\nBei unserer jetzigen Einsatzstärke kostet es #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_sortie_cost')|K]#! pro Monat. Unsere Kasernen kaufen außerdem mehr $aeroplanes$, um Verluste zu ersetzen, und einige unserer Soldaten und Offiziere sterben."
+ },
+ "te_aw_rail_damage_modifier": {
+  "en": "Bombed Railways",
+  "de": "Bombardierte Eisenbahnen"
+ },
+ "te_aw_retaliate_tt": {
+  "en": "Our bombers begin raiding the enemy's cities each month",
+  "de": "Unsere Bomber beginnen, jeden Monat die feindlichen Städte anzugreifen"
+ },
  "te_backstop_provider_needs_bank_tt": {
   "en": "The provider has a national bank and is not a command economy",
   "de": "Der Geber verfügt über eine Nationalbank und ist keine Planwirtschaft"
@@ -43327,21 +43479,53 @@
   "en": "Our Part of the World",
   "de": "Unser Teil der Welt"
  },
+ "te_io_pick_for_1_tt": {
+  "en": "#header Our Part of the World#!\\nCountries whose capital is on the same continent as ours. The Americas count as one.",
+  "de": "#header Unser Teil der Welt#!\\nLänder, deren Hauptstadt auf demselben Kontinent liegt wie unsere. Nord- und Südamerika zählen als einer."
+ },
  "te_io_pick_for_2": {
   "en": "Our Heritage",
   "de": "Unser Erbe"
+ },
+ "te_io_pick_for_2_tt": {
+  "en": "#header Our Heritage#!\\nCountries with a primary culture that shares a heritage with one of ours.",
+  "de": "#header Unser Erbe#!\\nLänder mit einer Hauptkultur, die ein Erbe mit einer der unseren teilt."
  },
  "te_io_pick_for_3": {
   "en": "Our Former Empire",
   "de": "Unser früheres Reich"
  },
+ "te_io_pick_for_3_tt": {
+  "en": "#header Our Former Empire#!\\nOur subjects, and the countries that used to be.",
+  "de": "#header Unser früheres Reich#!\\nUnsere Klientelländer und die Länder, die es einmal waren."
+ },
  "te_io_pick_for_4": {
   "en": "The Unaligned",
   "de": "Die Blockfreien"
  },
+ "te_io_pick_for_4_tt": {
+  "en": "#header The Unaligned#!\\nCountries outside any [concept_power_bloc].",
+  "de": "#header Die Blockfreien#!\\nLänder außerhalb jedes [Concept('concept_power_bloc', 'Machtblocks')]."
+ },
  "te_io_pick_for_5": {
   "en": "Anyone",
   "de": "Alle"
+ },
+ "te_io_pick_for_5_tt": {
+  "en": "#header Anyone#!\\nEvery country, whatever its place, heritage or bloc.",
+  "de": "#header Alle#!\\nJedes Land, gleich welcher Lage, welchen Erbes oder Blocks."
+ },
+ "te_io_pick_kind_1_tt": {
+  "en": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\nA seat takes #negative_value 100#! [concept_influence] and 5 more for each member past the third, and twice that from a great power.",
+  "de": "#header $te_io_kind_1$#!\\n$te_io_offers_1$\\nEin Sitz bindet #negative_value 100#! [concept_influence] und 5 mehr für jedes Mitglied nach dem dritten, und das Doppelte bei einer Großmacht."
+ },
+ "te_io_pick_kind_2_tt": {
+  "en": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\nA seat takes #negative_value 75#! [concept_influence], and twice that from a great power.",
+  "de": "#header $te_io_kind_2$#!\\n$te_io_offers_2$\\nEin Sitz bindet #negative_value 75#! [concept_influence], und das Doppelte bei einer Großmacht."
+ },
+ "te_io_pick_kind_3_tt": {
+  "en": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nA seat takes #negative_value 50#! [concept_influence], and twice that from a great power.",
+  "de": "#header $te_io_kind_3$#!\\n$te_io_offers_3$\\nEin Sitz bindet #negative_value 50#! [concept_influence], und das Doppelte bei einer Großmacht."
  },
  "te_io_refuse_bound_tt": {
   "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
@@ -43350,6 +43534,10 @@
  "te_io_refuse_tt": {
   "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
   "de": "Unsere Beziehungen zu [SCOPE.sCountry('te_io_target').GetAltName('DAT')] sinken um #negative_value 5#!."
+ },
+ "te_io_row_member_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants to stay: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Below 0 it may leave.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "de": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nWie sehr das Land bleiben will: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Unter 0 kann es austreten.\\n• Beziehungen zu den Mitgliedern: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Ob die Organisation für es gedacht ist: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• Was es braucht: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• Was es fernhält: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
  },
  "te_io_row_odds_tt": {
   "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
@@ -43362,6 +43550,10 @@
  "te_io_row_view": {
   "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
   "de": "Beitrittswunsch: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_row_view_member": {
+  "en": "Wants to stay: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "de": "Bleibewunsch: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
  },
  "te_io_sec_members": {
   "en": "Members",
@@ -43519,6 +43711,10 @@
   "en": "Population",
   "de": "Bevölkerung"
  },
+ "te_jmap_cat_skills": {
+  "en": "Skills",
+  "de": "Fertigkeiten"
+ },
  "te_jmap_ce_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the colonies, each colored by its empire's colonial stability. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei den Kolonien, jede nach der Kolonialen Stabilität ihres Kolonialreichs eingefärbt. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
@@ -43662,6 +43858,10 @@
  "te_jmap_crim_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on Illicit Activity, every state your criminal network works colored by its rackets, striped where a task force has located it. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei der Illegalen Aktivität, jeder Staat, in dem Ihr Kriminelles Netzwerk tätig ist, nach seinen Erpressungsgeschäften eingefärbt und gestreift, wo eine Sonderkommission es aufgespürt hat. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
+ },
+ "te_jmap_ct_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Political Violence: every country by its [concept_te_ct_threat], with stripes where an attack struck in the last year. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei der Politischen Gewalt: jedes Land nach seiner [concept_te_ct_threat], mit Streifen, wo im letzten Jahr ein Anschlag traf. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
  },
  "te_jmap_curve_doubling": {
   "en": "$te_jmap_scale_text_own$ Each doubling of the figure takes the same share of the color, from the range's low to its high.",
@@ -44119,6 +44319,10 @@
   "en": "Political Models",
   "de": "Politische Modelle"
  },
+ "te_jmap_pick_political_violence": {
+  "en": "Political Violence",
+  "de": "Politische Gewalt"
+ },
  "te_jmap_pick_pollution": {
   "en": "Pollution",
   "de": "Verschmutzung"
@@ -44163,6 +44367,14 @@
   "en": "$te_jmap_color_text_own$ Red where radicals outnumber loyalists, cream where they balance, blue where loyalists do.",
   "de": "$te_jmap_color_text_own$ Rot, wo Radikale die Loyalisten zahlenmäßig übertreffen, Creme, wo sie sich die Waage halten, Blau, wo Loyalisten überwiegen."
  },
+ "te_jmap_pick_refugees": {
+  "en": "Refugees",
+  "de": "Flüchtlinge"
+ },
+ "te_jmap_pick_refugees_colors": {
+  "en": "$te_jmap_color_text_own$ Rust where people fled, cream where as many came as went, blue where refugees arrived.",
+  "de": "$te_jmap_color_text_own$ Rostrot, wo Menschen geflohen sind, cremefarben, wo so viele kamen wie gingen, blau, wo Flüchtlinge angekommen sind."
+ },
  "te_jmap_pick_regional_blocs": {
   "en": "Regional Blocs",
   "de": "Regionalblöcke"
@@ -44171,6 +44383,10 @@
   "en": "Regional Diversity",
   "de": "Regionale Vielfalt"
  },
+ "te_jmap_pick_resistance": {
+  "en": "Resistance",
+  "de": "Widerstand"
+ },
  "te_jmap_pick_sex_balance": {
   "en": "Sex Balance",
   "de": "Geschlechterverhältnis"
@@ -44178,6 +44394,54 @@
  "te_jmap_pick_sex_balance_colors": {
   "en": "$te_jmap_color_text_own$ Rose with fewer men, cream at even, blue with more.",
   "de": "$te_jmap_color_text_own$ Rosa bei weniger Männern, Creme bei Gleichstand, Blau bei mehr."
+ },
+ "te_jmap_pick_skill_command": {
+  "en": "Command",
+  "de": "Führung"
+ },
+ "te_jmap_pick_skill_command_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
+ },
+ "te_jmap_pick_skill_commerce": {
+  "en": "Commerce",
+  "de": "Handel"
+ },
+ "te_jmap_pick_skill_commerce_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
+ },
+ "te_jmap_pick_skill_crafts": {
+  "en": "Crafts",
+  "de": "Handwerk"
+ },
+ "te_jmap_pick_skill_crafts_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
+ },
+ "te_jmap_pick_skill_letters": {
+  "en": "Letters",
+  "de": "Schriftkunde"
+ },
+ "te_jmap_pick_skill_letters_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
+ },
+ "te_jmap_pick_skill_mechanics": {
+  "en": "Mechanics",
+  "de": "Mechanik"
+ },
+ "te_jmap_pick_skill_mechanics_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
+ },
+ "te_jmap_pick_skill_science": {
+  "en": "Science",
+  "de": "Wissenschaft"
+ },
+ "te_jmap_pick_skill_science_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to deep green-blue at the high.",
+  "de": "$te_jmap_color_text_own$ Von blassem Strohgelb am unteren Ende bis tiefem Blaugrün am oberen."
  },
  "te_jmap_pick_sol_vs_expected": {
   "en": "SoL vs Expected",
@@ -44275,6 +44539,10 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on your regional blocs, every state in its bloc's color and each bloc's anchor striped. The map shows while its page is open. The eye at the page's top left fades the page so the whole map shows.",
   "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei Ihren Regionalblöcken, jeder Staat in der Farbe seines Blocks und der Ankerstaat jedes Blocks gestreift. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
  },
+ "te_jmap_refugees_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Refugees: the states people fled abroad from and the states that took them in. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei den Flüchtlingen: die Staaten, aus denen Menschen ins Ausland geflohen sind, und die Staaten, die sie aufgenommen haben. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
+ },
  "te_jmap_room_pick_heading": {
   "en": "#b Show on the map#!",
   "de": "#b Auf der Karte zeigen#!"
@@ -44358,6 +44626,10 @@
  "te_jmap_seabed_button_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei den Meeresbecken, jeder Küstenstaat in der Farbe seines Beckens. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
+ },
+ "te_jmap_skill_button_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on this skill, every state colored by its level. The other skills are a click away. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei dieser Fertigkeit, jeder Staat nach seinem Niveau eingefärbt. Die anderen Fertigkeiten sind einen Klick entfernt. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
  },
  "te_jmap_tile_crowding_tt": {
   "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
@@ -44582,6 +44854,30 @@
  "te_jmap_tt_crowding_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nNot crowded: #v [THIS.GetState.GetPopulationSize|K]#! people, under its threshold of #v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!",
   "de": "#b [THIS.GetState.GetName]#!\\nNicht überfüllt: #v [THIS.GetState.GetPopulationSize|K]#! Menschen, unter der Schwelle von #v [THIS.GetState.MakeScope.ScriptValue('migration_crowding_threshold_pop')|K]#!"
+ },
+ "te_jmap_tt_ct": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[concept_te_ct_threat] in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#! of 100\\n[concept_te_ct_fear]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#! of 100",
+  "de": "#b [THIS.GetState.GetName]#!\\n[concept_te_ct_threat] [THIS.GetState.GetOwner.GetAltName('IN')]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_threat')|0]#! von 100\\n[concept_te_ct_fear]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ct_fear')|0]#! von 100"
+ },
+ "te_jmap_tt_ct_major": {
+  "en": "A [concept_te_ct_cell] carried out a major attack here in the last year",
+  "de": "Eine [concept_te_ct_cell] hat hier im letzten Jahr einen großen Anschlag verübt"
+ },
+ "te_jmap_tt_ct_minor": {
+  "en": "A [concept_te_ct_cell] carried out a minor attack here in the last year",
+  "de": "Eine [concept_te_ct_cell] hat hier im letzten Jahr einen kleinen Anschlag verübt"
+ },
+ "te_jmap_tt_ct_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo extremist organization in this country has gone into hiding or taken up arms.",
+  "de": "#b [THIS.GetState.GetName]#!\\nKeine extremistische Organisation in diesem Land ist untergetaucht oder hat zu den Waffen gegriffen."
+ },
+ "te_jmap_tt_ct_org": {
+  "en": "An organization attacked this state in the last year",
+  "de": "Eine Organisation hat diesen Staat im letzten Jahr angegriffen"
+ },
+ "te_jmap_tt_ct_serious": {
+  "en": "A [concept_te_ct_cell] carried out a serious attack here in the last year",
+  "de": "Eine [concept_te_ct_cell] hat hier im letzten Jahr einen schweren Anschlag verübt"
  },
  "te_jmap_tt_current_comfort": {
   "en": "#b [THIS.GetState.GetName]#!\\n$concept_local_climate$ with its owner's technologies: [THIS.GetState.MakeScope.ScriptValue('te_climate_effect_now')|+=0]% migration attraction\\nBefore any technology: [THIS.GetState.MakeScope.ScriptValue('te_jmap_comfort_base_effect')|+=0]%",
@@ -44866,6 +45162,22 @@
  "te_jmap_tt_infra": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_infrastructure] less its usage: #v [THIS.GetState.GetInfrastructureBalance|+0]#!",
   "de": "#b [THIS.GetState.GetName]#!\\n[concept_infrastructure] abzüglich Nutzung: #v [THIS.GetState.GetInfrastructureBalance|+0]#!"
+ },
+ "te_jmap_tt_ins": {
+  "en": "#b [THIS.GetState.GetName]#!\\nResistance in [THIS.GetState.GetOwner.GetName]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#! of 100",
+  "de": "#b [THIS.GetState.GetName]#!\\nWiderstand [THIS.GetState.GetOwner.GetAltName('IN')]: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_level')|0]#! von 100"
+ },
+ "te_jmap_tt_ins_armed": {
+  "en": "Countries sending it arms: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!",
+  "de": "Länder, die ihm Waffen schicken: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_ins_backers')|0]#!"
+ },
+ "te_jmap_tt_ins_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetName] isn't resisting an occupier.",
+  "de": "#b [THIS.GetState.GetName]#!\\n[THIS.GetState.GetOwner.GetAltName('IN')|U] gibt es keinen Widerstand gegen eine Besatzungsmacht."
+ },
+ "te_jmap_tt_ins_occupier": {
+  "en": "Main occupier: [THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]",
+  "de": "Wichtigste Besatzungsmacht: [THIS.GetState.GetOwner.MakeScope.Var('te_ins_occupier').GetCountry.GetName]"
  },
  "te_jmap_tt_invest": {
   "en": "#b [THIS.GetState.GetName]#!\\nPaid into the [concept_investment_pool] each week, estimated: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_value')|K]#!\\nFrom financial districts and company headquarters: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_cap')|K]#!\\nFrom manor houses: @money!#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_invest_ari')|K]#!",
@@ -45159,6 +45471,14 @@
   "en": "#b [THIS.GetState.GetName]#!\\nYour own state.",
   "de": "#b [THIS.GetState.GetName]#!\\nIhr eigener Staat."
  },
+ "te_jmap_tt_refugees": {
+  "en": "#b [THIS.GetState.GetName]#!\\nFled abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#! people\\nCame from abroad: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#! people\\nThat is #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#! per 1,000 people at the last yearly census",
+  "de": "#b [THIS.GetState.GetName]#!\\nIns Ausland geflohen: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_sent')|0]#! Menschen\\nAus dem Ausland gekommen: #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_taken')|0]#! Menschen\\nDas sind #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_rf_net')|+1]#! pro 1.000 Einwohner bei der letzten jährlichen Volkszählung"
+ },
+ "te_jmap_tt_refugees_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo refugees crossed a border from here or to here in the last yearly census.",
+  "de": "#b [THIS.GetState.GetName]#!\\nBei der letzten jährlichen Volkszählung hat kein Flüchtling von hier oder nach hier eine Grenze überquert."
+ },
  "te_jmap_tt_seabed_arctic": {
   "en": "#b [THIS.GetState.GetName]#!\\nOcean basin: #v $te_seabed_basin_arctic$#!",
   "de": "#b [THIS.GetState.GetName]#!\\nMeeresbecken: #v $te_seabed_basin_arctic$#!"
@@ -45190,6 +45510,30 @@
  "te_jmap_tt_sex_balance": {
   "en": "#b [THIS.GetState.GetName]#!\\nSex balance: #v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#! men per 100 women aged 20 to 59\\nAll ages: #v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#! men per 100 women",
   "de": "#b [THIS.GetState.GetName]#!\\nGeschlechterverhältnis: #v [THIS.GetState.MakeScope.Var('te_dg_sex_balance').GetValue|0]#! Männer je 100 Frauen im Alter von 20 bis 59\\nAlle Altersstufen: #v [THIS.GetState.MakeScope.ScriptValue('te_demog_state_sex_balance_all')|0]#! Männer je 100 Frauen"
+ },
+ "te_jmap_tt_skill_command": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommand: #v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nFührung: #v [THIS.GetState.MakeScope.Var('te_dg_sk_command').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_command').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_commerce": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCommerce: #v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nHandel: #v [THIS.GetState.MakeScope.Var('te_dg_sk_commerce').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_commerce').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_crafts": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCrafts: #v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nHandwerk: #v [THIS.GetState.MakeScope.Var('te_dg_sk_crafts').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_crafts').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_letters": {
+  "en": "#b [THIS.GetState.GetName]#!\\nLetters: #v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nSchriftkunde: #v [THIS.GetState.MakeScope.Var('te_dg_sk_letters').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_letters').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_mechanics": {
+  "en": "#b [THIS.GetState.GetName]#!\\nMechanics: #v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nMechanik: #v [THIS.GetState.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!"
+ },
+ "te_jmap_tt_skill_science": {
+  "en": "#b [THIS.GetState.GetName]#!\\nScience: #v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!",
+  "de": "#b [THIS.GetState.GetName]#!\\nWissenschaft: #v [THIS.GetState.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, Entwicklung in Richtung #v [THIS.GetState.MakeScope.Var('te_dg_skt_science').GetValue|2]#!"
  },
  "te_jmap_tt_sol": {
   "en": "#b [THIS.GetState.GetName]#!\\n[concept_sol]: #v [THIS.GetState.MakeScope.Var('te_dg_sol').GetValue|1]#!, its people's mean at the last yearly count (#v [THIS.GetState.GetAverageStandardOfLivingAll|1]#! now)",
@@ -45870,6 +46214,10 @@
  "te_ln_ai_rate": {
   "en": "Interest Rate Against Our Own",
   "de": "Zinssatz im Vergleich zu unserem"
+ },
+ "te_ln_ai_subject": {
+  "en": "Subject of Another Country",
+  "de": "Klientelland eines anderen Landes"
  },
  "te_ln_ai_sum": {
   "en": "Size of the Sum",
@@ -48854,6 +49202,10 @@
  "te_nz_withdraw_button_tt": {
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "de": "Wir ziehen das Dekret zurück, und nichts wird genommen. In zwei Jahren können wir erneut eine Verstaatlichung ankündigen. Haben wir dafür bereits einen Vertrag beendet, erhalten wir dennoch #R 5#! [concept_infamy]."
+ },
+ "te_occ_accept_laws_button_tt": {
+  "en": "The country's present laws on who governs and who votes become the settlement. Its government is #R 15#! points less rooted, and gains ground again each month.",
+  "de": "Die jetzigen Gesetze des Landes darüber, wer regiert und wer wählt, werden zur Nachkriegsordnung. Seine Regierung ist um #R 15#! Punkte weniger verwurzelt und gewinnt jeden Monat wieder an Boden."
  },
  "te_occ_ask_button_tt": {
   "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",

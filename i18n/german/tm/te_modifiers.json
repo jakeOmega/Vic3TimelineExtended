@@ -6983,6 +6983,14 @@
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
   "de": "Menschen, die die $building_space_forces_base$ dieses Staates ausbildet, um die Flotten seines Besitzers zu bemannen, als seine Marineinfanterie zu kämpfen und die Personalmodule seiner Kolonien zu besetzen: Ein Punkt Flottenstärke braucht #v 100#!, ein Marineinfanteriebataillon oder eine Modulstufe #v 1.000#!. Sie zählen auch, solange der Staat besetzt ist, da sie bereits im Orbit sind."
  },
+ "state_te_aw_base_add": {
+  "en": "Aircraft Battalions Served",
+  "de": "Versorgte Flugzeugbataillone"
+ },
+ "state_te_aw_base_add_desc": {
+  "en": "How many battalions of aircraft this state's $building_air_base$ can serve in a [concept_te_aw_campaign]",
+  "de": "Wie viele Flugzeugbataillone der $building_air_base$ dieses Staates in einer [concept_te_aw_campaign] versorgen kann"
+ },
  "state_urban_fertility_relief_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Familienwohnungsbau in Städten[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -7038,6 +7046,14 @@
  "state_yearly_cultural_acceptance_add_desc": {
   "en": "The amount of cultural acceptance gained each year for cultures with negative acceptance modifiers.",
   "de": "Der Betrag an kultureller Akzeptanz, der jedes Jahr für Kulturen mit negativen Akzeptanzmodifikatoren gewonnen wird."
+ },
+ "unit_combat_unit_type_bomber_aircraft_defense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_defense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "de": "Ein Bonus oder Malus auf die [concept_defense] von Einheiten vom Typ [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName]"
+ },
+ "unit_combat_unit_type_bomber_aircraft_offense_mult_desc": {
+  "en": "A bonus or penalty to the [concept_offense] of [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName] units",
+  "de": "Ein Bonus oder Malus auf die [concept_offense] von Einheiten vom Typ [GetCombatUnitType('combat_unit_type_bomber_aircraft').GetName]"
  },
  "unit_combat_unit_type_jet_powered_fighters_defense_mult_desc": {
   "en": "A percentage bonus or penalty to the defense capability of Jet-Powered Fighters combat units",

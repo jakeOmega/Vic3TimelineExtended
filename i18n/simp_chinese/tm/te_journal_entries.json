@@ -10575,6 +10575,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "zh": "在你的首都建造$building_strategic_reserve_hub$，或采取决议#b $te_decision_establish_strategic_reserve$#!。"
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "zh": "空中战争"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "zh": "我们的$building_air_base$等级太少，或人手不足。我方空袭只能以全部实力的#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#!进行。"
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 城市#!。"
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "zh": "本场战争中，我方已有#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!人在空袭中丧生。"
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。敌方以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!的防御迎击，我方轰炸机有#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#!突防成功。"
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!。"
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "zh": "上个月的空袭打击了#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!、#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!和#v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!。"
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "zh": "我们的飞机留作#v 本土防御#!。我方轰炸机能够打到[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]。"
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 工业#!。"
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "zh": "轰炸机已经停飞。"
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "zh": "我们的飞机太少，无法轰炸任何人。军事基地、雷达以及我们拥有的飞机守卫着我们的地区。"
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "zh": "我方轰炸机打不到任何敌人，因此我们的飞机留作#v 本土防御#!。"
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName]正在轰炸我们。本场战争的空袭已造成我方#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!人死亡。"
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "zh": "我们正在以#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!级（最高3级）的投入力度轰炸[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]的#v 铁路#!。"
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "zh": "这场战争不再只在前线进行。轰炸机可以越过军队，打击其后方的工厂、铁路和城市。每个政府都必须决定是发动[concept_te_aw_campaign]，还是把飞机留作本土防御。"
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "zh": "我们的[concept_te_aw_strength]为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!。"
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "zh": "城市遭受的破坏正在降低我们的[concept_war_support]。"
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "zh": "我国人民已习惯了空袭，并对敌人心怀愤怒。城市遭受的破坏如今反而提高了我们的[concept_war_support]。"
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName]的轰炸机能够打到我们。"
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "zh": "停火线"
@@ -10627,6 +10707,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "zh": "来自[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]的公司与我们分享利润。上个月，该国政府向我们支付了#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!。协议总共为期十年，有效期间我们不能向任何业主国发出通知。"
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "zh": "要求收归的公众呼声为#v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#!（满分100）。"
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "zh": "我们仍欠原业主#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#!的补偿款。除非处于[concept_default]状态，我们每月支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!。"
@@ -10654,6 +10738,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。其次是[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!，以及[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!。"
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",

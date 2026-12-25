@@ -167,6 +167,10 @@
   "en": "AI-Optimized Operations",
   "ru": "Операции, оптимизированные ИИ"
  },
+ "pm_air_base": {
+  "en": "Air Base Operations",
+  "ru": "Работа авиабазы"
+ },
  "pm_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "ru": "Завод Жан-Люка Лагардера"
@@ -9434,6 +9438,10 @@
  "pmg_base_building_advanced_material_fabricator": {
   "en": "Advanced Material Fabricator",
   "ru": "Фабрикатор передовых материалов"
+ },
+ "pmg_base_building_air_base": {
+  "en": "Base",
+  "ru": "База"
  },
  "pmg_base_building_antimatter_engine": {
   "en": "Antimatter Engine",

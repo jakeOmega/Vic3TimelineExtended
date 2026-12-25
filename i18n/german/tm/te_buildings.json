@@ -27,6 +27,14 @@
   "en": "Afghan Nassaji Kabul Mills",
   "de": "Afghan-Nassaji-Mühlen Kabul"
  },
+ "building_air_base": {
+  "en": "Air Base",
+  "de": "Luftstützpunkt"
+ },
+ "building_air_base_desc": {
+  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
+  "de": "Startbahnen, Hangars und Unterkünfte für die Besatzungen, die unsere Angriffe fliegen, und für die Leute, die ihre Flugzeuge in der Luft halten. Jede besetzte Stufe versorgt #v 5#! Flugzeugbataillone in einer [concept_te_aw_campaign]. Flugzeuge ohne Stützpunkt greifen mit halber Stärke an."
+ },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "de": "Jean-Luc-Lagardère-Werk"

@@ -23603,6 +23603,62 @@
   "en": "Inside Our Networks",
   "zh": "我们的网络内部"
  },
+ "te_aw.1.a": {
+  "en": "Dig shelters in every city.",
+  "zh": "在每座城市挖掘防空洞。"
+ },
+ "te_aw.1.a_tt": {
+  "en": "For two years, raids kill #G 50%#! fewer of our people",
+  "zh": "两年内，空袭造成的我方人口死亡减少#G 50%#!"
+ },
+ "te_aw.1.b": {
+  "en": "Call our own bombers home.",
+  "zh": "召回我们自己的轰炸机。"
+ },
+ "te_aw.1.b_tt": {
+  "en": "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$",
+  "zh": "我方停止空袭，全部飞机转为$TE_AW_HOME_BUTTON$"
+ },
+ "te_aw.1.c": {
+  "en": "Ask the people to carry on.",
+  "zh": "请人民照常生活。"
+ },
+ "te_aw.1.d": {
+  "en": "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound.",
+  "zh": "[SCOPE.sCountry('te_aw_a').GetName]的轰炸机越过我方陆军，打击了远在其后方的地方。我们的一些飞机和火炮作出了回应，但为时已晚，未能阻止这次空袭。还会有更多轰炸机来，人们在问政府，警报响起时他们该往哪里去。"
+ },
+ "te_aw.1.f": {
+  "en": "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round.",
+  "zh": "防空员的报告长达四页。报告列出了封闭的街道、可以安全取水的水井，以及在找到更好去处之前供各家过夜的学校。在最后的“备注”栏里，防空员写道：警报是在第一批炸弹落下之后才响的。没有人告诉过拉警报的人，电话线是从铁路货场旁边经过的。现已申请一辆自行车、一个骑车的少年，以及一条绕远路铺设的备用线路。"
+ },
+ "te_aw.1.t": {
+  "en": "The First Air Raid",
+  "zh": "第一次空袭"
+ },
+ "te_aw.2.a": {
+  "en": "Aim at their factories instead.",
+  "zh": "改为瞄准他们的工厂。"
+ },
+ "te_aw.2.a_tt": {
+  "en": "Our bombers turn from the enemy's cities to its industry",
+  "zh": "我方轰炸机从敌方城市转向其工业"
+ },
+ "te_aw.2.b": {
+  "en": "Keep going until they give in.",
+  "zh": "一直炸到他们屈服。"
+ },
+ "te_aw.2.d": {
+  "en": "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war.",
+  "zh": "六个月来，我方轰炸机不断打击[SCOPE.sCountry('te_aw_e').GetName]的城市。被焚毁街道的照片登上了我们自己的报纸，教授和神职人员联名写信，质问这些空袭究竟为了什么。空军参谋部回答说，再过几个月就能结束战争。"
+ },
+ "te_aw.2.f": {
+  "en": "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find.",
+  "zh": "照片拍自极高处，起初看不出多少东西。一名军官不得不向委员会解释：这些灰白的方块是没了屋顶的房屋，这道黑线是河流。一名委员问兵工厂在哪里，军官把手指点在靠近照片边缘的一处，离那些灰白方块很远。委员问它是否被击中过。军官说它在春天被击中过两次，而城市要好找得多。"
+ },
+ "te_aw.2.t": {
+  "en": "What the Photographs Show",
+  "zh": "照片里的景象"
+ },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
   "zh": "偿付其债权人。"
@@ -29320,24 +29376,24 @@
   "zh": "央行为何而设"
  },
  "te_nationalization.1.a": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
-  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]发出通知。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAdjectiveNoFormatting]政府发出通知。"
  },
  "te_nationalization.1.a_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。我们告知其政府，我方打算全部收归，对方将在一两周内答复。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。"
  },
  "te_nationalization.1.b": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
-  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]发出通知。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetAdjectiveNoFormatting]政府发出通知。"
  },
  "te_nationalization.1.b_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
   "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!。我们告知其政府，我方打算全部收归，对方将在一两周内答复。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。"
  },
  "te_nationalization.1.c": {
-  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
-  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]发出通知。"
+  "en": "Give the [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting] government notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetAdjectiveNoFormatting]政府发出通知。"
  },
  "te_nationalization.1.c_tt": {
   "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",

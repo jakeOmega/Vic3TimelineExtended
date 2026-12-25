@@ -19,6 +19,14 @@
   "en": "Afghan Nassaji Kabul Mills",
   "ru": "Кабульские фабрики Афган Нассаджи"
  },
+ "building_air_base": {
+  "en": "Air Base",
+  "ru": "Авиабаза"
+ },
+ "building_air_base_desc": {
+  "en": "Runways, hangars and quarters for the crews who fly our raids and the people who keep their aircraft in the air. Each staffed level serves #v 5#! battalions of aircraft in a [concept_te_aw_campaign]. Aircraft without a base raid at half strength.",
+  "ru": "Взлётные полосы, ангары и жильё для экипажей, летающих в наши налёты, и для людей, которые держат их самолёты в воздухе. Каждый укомплектованный уровень обслуживает #v 5#! батальонов самолётов в [Concept('concept_te_aw_campaign','кампании бомбардировок')]. Самолёты без базы совершают налёты вполсилы."
+ },
  "building_airbus_lagardere_plant": {
   "en": "Jean-Luc Lagardère Plant",
   "ru": "Завод Жан-Люка Лагардера"

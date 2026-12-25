@@ -10575,6 +10575,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "ja": "首都に$building_strategic_reserve_hub$を建設するか、決定#b $te_decision_establish_strategic_reserve$#!を実行してください。"
  },
+ "je_te_air_war": {
+  "en": "The Air War",
+  "ja": "航空戦"
+ },
+ "je_te_air_war_bases_short": {
+  "en": "Our $building_air_base$ levels are too few, or short of people. Our raids fly at #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#! of full strength.",
+  "ja": "我が国の$building_air_base$のレベルが不足しているか、人員が足りません。空襲は本来の戦力の#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_base_mult_shown')|0]%#!で行われています。"
+ },
+ "je_te_air_war_cities": {
+  "en": "We are bombing the #v cities#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]の#v 都市#!を、注力度#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!（最大3）で爆撃しています。"
+ },
+ "je_te_air_war_crews": {
+  "en": "#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#! of our own people have died on raids in this war.",
+  "ja": "この戦争の空襲で、我が国民#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_crew_dead_shown')|D]#!人が命を落としました。"
+ },
+ "je_te_air_war_forces": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!. The enemy met us with a defense of #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!, and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#! of our bombers got through.",
+  "ja": "我が国の[concept_te_aw_strength]は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!です。敵は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_enemy_defense_shown')|1]#!の防御で迎え撃ち、我が軍の爆撃機の#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_through_shown')|0]%#!が突破しました。"
+ },
+ "je_te_air_war_hit_1": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!.",
+  "ja": "先月の空襲は#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!を攻撃しました。"
+ },
+ "je_te_air_war_hit_2": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!.",
+  "ja": "先月の空襲は#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!と#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!を攻撃しました。"
+ },
+ "je_te_air_war_hit_3": {
+  "en": "Last month's raids hit #v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!, #v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#! and #v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!.",
+  "ja": "先月の空襲は#v [ROOT.GetCountry.MakeScope.Var('te_aw_s1').GetState.GetName]#!、#v [ROOT.GetCountry.MakeScope.Var('te_aw_s2').GetState.GetName]#!、#v [ROOT.GetCountry.MakeScope.Var('te_aw_s3').GetState.GetName]#!を攻撃しました。"
+ },
+ "je_te_air_war_home": {
+  "en": "Our aircraft are kept for #v Home Defense#!. Our bombers could reach [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName].",
+  "ja": "我が国の航空機は#v 本土防空#!に充てられています。我が軍の爆撃機は[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]に到達できます。"
+ },
+ "je_te_air_war_industry": {
+  "en": "We are bombing the #v industry#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]の#v 工業#!を、注力度#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!（最大3）で爆撃しています。"
+ },
+ "je_te_air_war_invalid_conclusion_desc": {
+  "en": "The bombers have stopped flying.",
+  "ja": "爆撃機は飛ぶのをやめました。"
+ },
+ "je_te_air_war_no_bombers": {
+  "en": "We have too few aircraft to bomb anyone. Military Bases, Radar and any aircraft we have defend our states.",
+  "ja": "どの国を爆撃するにも航空機が足りません。軍事基地、レーダー、保有する航空機が我が国の州を守っています。"
+ },
+ "je_te_air_war_no_reach": {
+  "en": "Our bombers can't reach any enemy, so our aircraft are kept for #v Home Defense#!.",
+  "ja": "我が軍の爆撃機はどの敵にも到達できないため、航空機は#v 本土防空#!に充てられています。"
+ },
+ "je_te_air_war_raided": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName] is bombing us. The raids of this war have killed #R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#! of our people.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_by').GetCountry.GetName]が我が国を爆撃しています。この戦争の空襲で、我が国民#R [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_dead_shown')|D]#!人が死亡しました。"
+ },
+ "je_te_air_war_rail": {
+  "en": "We are bombing the #v railways#! of [ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName] at effort #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#! of 3.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_enemy').GetCountry.GetName]の#v 鉄道#!を、注力度#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_effort_now')|0]#!（最大3）で爆撃しています。"
+ },
+ "je_te_air_war_reason": {
+  "en": "The front is no longer the only place this war is fought. Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide whether to begin a [concept_te_aw_campaign] or keep its aircraft for home defense.",
+  "ja": "この戦争が戦われる場所は、もはや前線だけではありません。爆撃機は陸軍の頭上を越え、後方の工場、鉄道、都市を攻撃できます。各国政府は、[concept_te_aw_campaign]を始めるか、航空機を本土防空に残すかを決めなければなりません。"
+ },
+ "je_te_air_war_strength": {
+  "en": "Our [concept_te_aw_strength] is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!.",
+  "ja": "我が国の[concept_te_aw_strength]は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_aw_force_shown')|1]#!です。"
+ },
+ "je_te_air_war_terror_down": {
+  "en": "The damage to our cities is lowering our [concept_war_support].",
+  "ja": "都市の被害により、我が国の[concept_war_support]が低下しています。"
+ },
+ "je_te_air_war_terror_up": {
+  "en": "Our people have grown used to the raids and angry at the enemy. The damage to our cities now raises our [concept_war_support].",
+  "ja": "国民は空襲に慣れ、敵への怒りを募らせています。都市の被害は今や我が国の[concept_war_support]を高めています。"
+ },
+ "je_te_air_war_threat": {
+  "en": "The bombers of [ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName] can reach us.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_aw_threat_by').GetCountry.GetName]の爆撃機は我が国に到達できます。"
+ },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
   "ja": "停戦ライン"
@@ -10627,6 +10707,10 @@
   "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
   "ja": "[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]の会社は利益を我が国と分け合っています。先月、同国政府は#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!を支払いました。合計10年の協定期間中、我が国はどの所有者にも通告できません。"
  },
+ "je_te_foreign_property_demand": {
+  "en": "Public demand to take it back stands at #v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#! of 100.",
+  "ja": "資産を取り戻せという国民の要求は、100のうち#v [ROOT.GetCountry.MakeScope.Var('te_nz_pressure').GetValue|0]#!です。"
+ },
  "je_te_foreign_property_due": {
   "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
   "ja": "旧所有者への補償は、まだ#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#!残っています。[concept_default]中を除き、毎月#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!を支払います。"
@@ -10654,6 +10738,14 @@
  "je_te_foreign_property_status_owners": {
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ja": "外国人が我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!を所有しています。最大の所有者は[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]で、#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を占めます。"
+ },
+ "je_te_foreign_property_status_owners_2": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next comes [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!.",
+  "ja": "外国人が我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!を所有しています。最大の所有者は[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]で、#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を占めます。次いで[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]が#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!を占めます。"
+ },
+ "je_te_foreign_property_status_owners_3": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!. Next come [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!, and [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!.",
+  "ja": "外国人が我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!を所有しています。最大の所有者は[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]で、#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を占めます。次いで[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]が#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!、[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]が#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!を占めます。"
  },
  "je_te_government_loans": {
   "en": "Loans Between Governments",
