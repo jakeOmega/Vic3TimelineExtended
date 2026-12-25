@@ -250,8 +250,6 @@ class Flattener:
                 reason = "kept by name"
             elif name in self.gui_words:
                 reason = "named in a gui file"
-            elif name in self.companion_words:
-                reason = "a companion mod names it"
             elif counts.get(name, 0) - 1 < 1:
                 reason = "not called"
             elif counts.get(name, 0) - 1 > max_calls:
