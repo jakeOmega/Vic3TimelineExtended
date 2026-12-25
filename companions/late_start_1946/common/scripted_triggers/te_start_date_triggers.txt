@@ -44,6 +44,12 @@ te_awaits_scripted_settlement = {
 	}
 }
 
+# State scope. Land that Britain or France governs directly while the events of te_meaf46 tell its story: without this the main
+# mod's wars of independence could break out in Algeria or Kenya beside the ones the events tell.
+te_state_awaits_scripted_settlement = {
+	te_meaf46_state_waits = yes
+}
+
 # Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing
 # else holds the AI back. In the twenty-second test game West Germany went to war with France and Britain to unite Germany in
 # 1953, and Yugoslavia with its neighbors in 1947. The regional unions have the next trigger. The year is a choice. Players may form these unions at any time.

@@ -214,3 +214,101 @@ te_meaf46_un_button = {
 		}
 	}
 }
+
+# France, in Algeria: de Gaulle's offer of October 1958 to fighters who came in
+te_meaf46_braves_button = {
+	name = "te_meaf46_braves_button"
+	desc = "te_meaf46_braves_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_algeria_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_algeria_pressed value = 1 days = 365 }
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_5
+			te_meaf46_fln_by = { BY = -5 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_up_2
+			te_meaf46_patience_by = { BY = 2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+# France, in Algeria
+te_meaf46_sweep_button = {
+	name = "te_meaf46_sweep_button"
+	desc = "te_meaf46_sweep_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_once_a_year
+			NOT = { has_variable = te_meaf46_algeria_pressed }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		set_variable = { name = te_meaf46_algeria_pressed value = 1 days = 365 }
+		add_treasury = { value = gdp multiply = -0.001 }
+		custom_tooltip = {
+			text = te_meaf46_tt_fln_down_8
+			te_meaf46_fln_by = { BY = -8 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_patience_down_4
+			te_meaf46_patience_by = { BY = -4 }
+		}
+	}
+}
+
+# France, in Algeria: the talks of 1962, sooner
+te_meaf46_evian_button = {
+	name = "te_meaf46_evian_button"
+	desc = "te_meaf46_evian_button_desc"
+
+	visible = {
+		te_meaf46_algeria_war = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_a_year
+			NOT = { has_global_variable = te_meaf46_algeria_young }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_not_asked
+			NOT = { has_global_variable = te_meaf46_sent_124 }
+		}
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_no_break
+			NOT = { has_global_variable = te_meaf46_alg_talks_off }
+		}
+	}
+
+	ai_chance = { value = 0 }
+
+	effect = {
+		custom_tooltip = {
+			text = te_meaf46_tt_alg_talks
+			te_meaf46_ask_about_algeria = yes
+		}
+	}
+}
