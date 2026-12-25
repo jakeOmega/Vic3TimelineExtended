@@ -1,0 +1,42 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - on actions (docs/systems/mod_systems/coups_recognition.md)
+# A won revolution or secession comes in through te_civil_war_on_actions.txt.
+# ============================================================================
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_coup_monthly
+		te_rec_monthly
+	}
+}
+
+te_coup_monthly = {
+	trigger = { te_coup_may_start = yes }
+	effect = {
+		random = {
+			chance = te_coup_chance
+			te_coup_begin = yes
+		}
+	}
+}
+
+te_rec_monthly = {
+	trigger = {
+		te_coup_on = yes
+		OR = {
+			has_journal_entry = je_ip4_coup
+			has_modifier = modifier_government_recently_couped
+			has_modifier = te_rec_refused
+			has_variable = te_rec_coup_seen
+			has_variable = te_rec_ruler_before
+			has_variable = te_rec_vote_gone
+			has_variable_list = te_rec_settled
+			has_variable = coup_ended_democracy_var
+			te_rec_in_question = yes
+		}
+	}
+	effect = {
+		te_rec_watch_coups = yes
+		te_rec_refresh = yes
+	}
+}

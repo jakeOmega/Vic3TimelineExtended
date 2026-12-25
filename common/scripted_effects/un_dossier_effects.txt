@@ -32,6 +32,7 @@
 #
 # RECORD CALL SITES (un_dossier_record = { RECORD = x POINTS = n }):
 #   aggression  un_dossier_monthly_update (a war begun outside a bound mandate's play)
+#               te_aw_raid (te_air_war_effects.txt; a month of bombing cities)
 #   defiance    un_vote.3 option C (a binding resolution refused),
 #               un_events.5 option C (sanctions busted), un_events.8 option C
 #               (the court defied)

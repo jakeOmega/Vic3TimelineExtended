@@ -1,0 +1,52 @@
+﻿# ============================================================================
+# LOANS BETWEEN GOVERNMENTS (docs/systems/mod_systems/loans_and_aid.md)
+# What this country owes another government, and what others owe it. Behind
+# te_ln_on. No activation triggers: the monthly pulse and a new loan add the
+# entry (te_ln_entry), and add_journal_entry brings a concluded one back.
+# ============================================================================
+je_te_government_loans = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_government_loans_waits
+				trigger = {
+					te_ln_owes = yes
+					has_variable = te_ln_wait
+				}
+			}
+			triggered_desc = {
+				desc = je_te_government_loans_owed
+				trigger = { te_ln_owes = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_government_loans_lent
+				trigger = { has_variable = te_ln_lent }
+			}
+		}
+	}
+
+	scripted_button = te_ln_pay_off_button
+	scripted_button = te_ln_terms_button
+	scripted_button = te_ln_repudiate_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_government_loans_invalid_conclusion_desc
+		trigger = {
+			te_ln_stands = no
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = no
+}

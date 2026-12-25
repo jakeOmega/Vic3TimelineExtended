@@ -1,0 +1,277 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY AND NON-ALIGNMENT: events
+# (docs/systems/mod_systems/superpower_rivalry.md)
+#   .1 a rivalry opens (the two)     .2 a summit is proposed (the other)
+#   .3 a neutral leans the other way (the one behind)
+#   .4 we are leaned on (the neutral)   .5 the rivalry is over (the two)
+# ============================================================================
+namespace = te_spr
+
+# From te_spr_begin.
+te_spr.1 = {
+	type = country_event
+	placement = var:te_spr_foe
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = te_spr.1.t
+	desc = te_spr.1.d
+	flavor = te_spr.1.f
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_spr_foe
+		exists = var:te_spr_foe
+	}
+
+	immediate = {
+		var:te_spr_foe = { save_scope_as = te_spr_foe }
+	}
+
+	option = {
+		name = te_spr.1.a
+		default_option = yes
+		custom_tooltip = te_spr_opens_tt
+	}
+}
+
+# From te_spr_propose. scope:te_spr_host = who proposes it.
+te_spr.2 = {
+	type = country_event
+	placement = scope:te_spr_host
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_spr.2.t
+	desc = te_spr.2.d
+	flavor = te_spr.2.f
+
+	duration = 3
+
+	trigger = {
+		te_spr_runs = yes
+		has_variable = te_spr_foe
+		exists = scope:te_spr_host
+		NOT = { has_war_with = scope:te_spr_host }
+	}
+
+	cancellation_trigger = {
+		OR = {
+			te_spr_runs = no
+			has_war_with = scope:te_spr_host
+		}
+	}
+
+	option = {
+		name = te_spr.2.a
+		default_option = yes
+		# An AI comes exactly when the sum on the button says it will
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_spr_talks >= te_spr_talks_line }
+				add = 100
+			}
+		}
+		te_spr_summit_held = yes
+	}
+
+	option = {
+		name = te_spr.2.b
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_spr_talks < te_spr_talks_line }
+				add = 100
+			}
+		}
+		te_spr_summit_refused = yes
+	}
+}
+
+# From te_spr_court. scope:te_spr_n = the neutral, scope:te_spr_ahead = the other.
+te_spr.3 = {
+	type = country_event
+	placement = scope:te_spr_n
+
+	event_image = { texture = "gfx/event_pictures/cold_war_proxy_competition.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = te_spr.3.t
+	desc = te_spr.3.d
+	flavor = te_spr.3.f
+
+	duration = 3
+
+	trigger = {
+		te_spr_runs = yes
+		has_variable = te_spr_is
+		scope:te_spr_n ?= { has_variable = te_spr_na }
+		exists = scope:te_spr_ahead
+	}
+
+	option = {
+		name = te_spr.3.a
+		trigger = { in_default = no }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { gold_reserves < te_spr_help_money }
+				factor = 0
+			}
+		}
+		add_treasury = te_spr_help_cost
+		custom_tooltip = {
+			text = te_spr_help_tt
+			scope:te_spr_n = {
+				add_treasury = {
+					value = root.gdp
+					multiply = 0.001
+				}
+			}
+		}
+		change_relations = { country = scope:te_spr_n value = 25 }
+	}
+
+	option = {
+		name = te_spr.3.b
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { is_adjacent_to_country = scope:te_spr_n }
+				add = 3
+			}
+		}
+		custom_tooltip = {
+			text = te_spr_lean_on_tt
+			save_scope_as = te_spr_presser
+			scope:te_spr_n = { trigger_event = { id = te_spr.4 } }
+		}
+	}
+
+	option = {
+		name = te_spr.3.c
+		default_option = yes
+		ai_chance = {
+			base = 2
+		}
+		# REVIEWED 2026-12-25 (no_effect_option): leaving it alone is the choice; the tooltip says nothing changes
+		custom_tooltip = te_spr_leave_be_tt
+	}
+}
+
+# From .3.b. scope:te_spr_presser = who leans on us, scope:te_spr_ahead = the other.
+te_spr.4 = {
+	type = country_event
+	placement = scope:te_spr_presser
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_spr.4.t
+	desc = te_spr.4.d
+	flavor = te_spr.4.f
+
+	duration = 3
+
+	trigger = {
+		te_spr_runs = yes
+		has_variable = te_spr_na
+		exists = scope:te_spr_presser
+		exists = scope:te_spr_ahead
+	}
+
+	option = {
+		name = te_spr.4.a
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { is_adjacent_to_country = scope:te_spr_presser }
+				add = 3
+			}
+		}
+		change_relations = { country = scope:te_spr_presser value = 15 }
+		change_relations = { country = scope:te_spr_ahead value = -20 }
+	}
+
+	option = {
+		name = te_spr.4.b
+		default_option = yes
+		ai_chance = {
+			base = 4
+		}
+		change_relations = { country = scope:te_spr_presser value = -25 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_spr_stood_firm }
+		add_modifier = { name = te_spr_stood_firm months = 36 }
+	}
+}
+
+# From te_spr_tell_end. var:te_spr_out says how.
+te_spr.5 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = te_spr.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_spr.5.d_settled
+				trigger = { var:te_spr_out ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_spr.5.d_won
+				trigger = { var:te_spr_out ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_spr.5.d_fell
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_spr.5.f
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_spr_out
+	}
+
+	option = {
+		name = te_spr.5.a
+		default_option = yes
+		if = {
+			limit = { var:te_spr_out ?= 1 }
+			remove_modifier_if_exists_effect = { MODIFIER = te_spr_settled }
+			add_modifier = { name = te_spr_settled months = 120 }
+		}
+		else_if = {
+			limit = { var:te_spr_out ?= 2 }
+			remove_modifier_if_exists_effect = { MODIFIER = te_spr_outlasted }
+			add_modifier = { name = te_spr_outlasted months = 120 }
+		}
+		else = {
+			custom_tooltip = te_spr_fell_tt
+		}
+	}
+}

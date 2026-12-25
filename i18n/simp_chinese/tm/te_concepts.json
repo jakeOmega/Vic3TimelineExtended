@@ -840,16 +840,16 @@
   "zh": "先进材料"
  },
  "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year, paid for as long as the policy is in force.",
-  "zh": "平流层气溶胶注入每周的花费：每年相当于GDP的百分之一，只要该政策仍在生效就要持续支付。"
+  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
+  "zh": "平流层气溶胶注入每周的花费：整个机队每年相当于GDP的百分之一，只需按实际出动的部分支付。"
  },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "zh": "平流层气溶胶注入"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of one percent of GDP a year.",
-  "zh": "飞机向平流层喷洒硫酸盐气溶胶，将少量阳光反射回太空。它对气候的影响体现在世界的[concept_temperature_anomaly]上（被气溶胶遮蔽所压低），而不在这里。其费用来自一项相当于每年GDP百分之一的常设政府开支。"
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
+  "zh": "飞机向平流层喷洒硫酸盐气溶胶，将少量阳光反射回太空。它对气候的影响体现在世界的[concept_temperature_anomaly]上（被气溶胶遮蔽所压低），而不在这里。其费用来自一项每年至多相当于GDP百分之一的常设政府开支。"
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -3524,8 +3524,8 @@
   "zh": "贬值是指本国货币在国外的价值下降。\\n\\n在浮动汇率下，贬值是结果而非决定。它源于低于世界水平的政策利率、高于世界水平的通货膨胀，或贷款人从陷入困境的国库撤离。它使出口变得便宜、进口变得昂贵，并推高物价。\\n\\n在金本位下，贬值是一种选择。当可兑换危机爆发时，它会被提出。我们可以以较低的币值重新挂钩，并在其持续期间获取贸易优势。随之而来的，是我们必须承受压低对手所带来的[concept_infamy]以及列强的怨恨。"
  },
  "concept_custom_treaty_articles_desc": {
-  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
-  "zh": "时间线扩展在原版之外增加了大量条约条款。它们涵盖以下领域：\\n• 经济：资金转移、公司没收与解散、强制私有化和自由港特许。\\n• 社会与文化：少数群体保护、宗教传教、文化交流和人口迁移。\\n• 军事与安全：非军事区、强制裁军、核裁军与计划管控、情报共享和联合军事演习。\\n• 援助：教育、医疗、安全和科学援助。\\n• 外交：影响请求和联合国成员资格。\\n• 气候：减排。"
+  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, renunciations of war, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
+  "zh": "时间线扩展在原版之外增加了大量条约条款。它们涵盖以下领域：\\n• 经济：资金转移、公司没收与解散、强制私有化和自由港特许。\\n• 社会与文化：少数群体保护、宗教传教、文化交流和人口迁移。\\n• 军事与安全：非军事区、强制裁军、放弃战争、核裁军与计划管控、情报共享和联合军事演习。\\n• 援助：教育、医疗、安全和科学援助。\\n• 外交：影响请求和联合国成员资格。\\n• 气候：减排。"
  },
  "concept_decolonization_system": {
   "en": "Decolonization",
@@ -4068,8 +4068,8 @@
   "zh": "封锁会切断我们在某地点的殖民地。当敌对舰队在某地点对峙、而我们没有舰队占据轨道时，该舰队即封锁我们在当地的殖民地。与我们和平相处的国家也可通过拦截以同样方式封锁它们。拦截会让我们获得对该国的宣战理由。\\n\\n被封锁的殖民地会受到以下影响：\\n• 没有移民或模块能够抵达。\\n• 其采矿和运输停止。\\n• 封锁的每个月都视为与本国失去联系一个月。\\n\\n在地球，与我们交战的舰队在轨道上且我们没有舰队时，会封锁我们。此时我们的任何物资都无法离开地球。我们在月球上的殖民地会被封锁，所有殖民地都与本国失去联系。"
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "zh": "殖民地处理自身事务的程度，从#v 0#!到#v 100#!。每个月，殖民地的自治度按以下项变化：\\n• 每1万人口#v +0.05#!，随当地出生人口比例增长，还可再增加至多#v +0.15#!。\\n• 生活水平高于#v 15#!时至多#v -0.15#!，低于该值时至多#v +0.15#!。\\n• 按我们的推进器计，从地球出发每运输一个月#v +0.01#!，至多#v +0.5#!。\\n• 一年没有移民或模块后#v +0.25#!。\\n• 我们处于战争期间#v +0.25#!。\\n• 有驻军时#v +0.2#!。\\n• 本国的牵引力#v -0.25#!。\\n• 有特许时#v -0.4#!。\\n对我们的秘密行动还可增加两项：每个殖民地受到的境外煽动，以及被袭击的殖民地受到的破坏。殖民地的悬停提示会显示这两项，但不会显示是谁在操作。\\n自治度也会趋于稳定：每月减去其#v 1%#!。因此，它最终稳定在各项之和的#v 100#!倍。人口不足#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!的殖民地没有这些项。其自治度只会趋稳，殖民地也不提出要求。自治度另有用处：殖民地自行建造模块，自治度和人口越多越快。自治度达到#v 50#!时，殖民地要求自治：特许、驻军或自由。特许可以在殖民地页面撤销。该殖民地随即升至#v 99#!，其他所有殖民地升#v 10#!。自治度达到#v 100#!时，殖民地宣布自己为[concept_sr_free_colony]。在“全面殖民”下，我们驻扎的海军陆战队可以改为守住它。守住一个殖民地，每#v 100,000#!人口需要一个营。在月球、水星、金星、火星和土卫六上，我们在该星球所有殖民地的海军陆战队合力，将我们在当地的所有殖民地保持在#v 100#!。每个月，殖民地各项之和超出#v 1#!（即在#v 100#!时趋稳所减去的量）的每一点，海军陆战队就损失#v 0.5#!个营。例如，一个本会稳定在#v 120#!的殖民地，大约每十个月消耗一个营。如果海军陆战队不足，该殖民地会宣布自由，与它一同被守住的所有殖民地也随之自由。当我们以这种方式守住殖民地时，反对殖民剥削的利益集团会失去支持度。每损失一个营，其中的激进派就会增加。"
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.12#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\n• #v -0.15#! for each staffed level of its Administration.\\n• #v +0.2#! for ten years after we destroy a colony.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "zh": "殖民地处理自身事务的程度，从#v 0#!到#v 100#!。每个月，殖民地的自治度按以下项变化：\\n• 每1万人口#v +0.05#!，随当地出生人口比例增长，还可再增加至多#v +0.15#!。\\n• 生活水平高于#v 15#!时至多#v -0.12#!，低于该值时至多#v +0.15#!。\\n• 按我们的推进器计，从地球出发每运输一个月#v +0.01#!，至多#v +0.5#!。\\n• 一年没有移民或模块后#v +0.25#!。\\n• 我们处于战争期间#v +0.25#!。\\n• 有驻军时#v +0.2#!。\\n• 本国的牵引力#v -0.25#!。\\n• 有特许时#v -0.4#!。\\n• 其行政机构每有一级配备人员#v -0.15#!。\\n• 我们摧毁一个殖民地后的十年内#v +0.2#!。\\n对我们的秘密行动还可增加两项：每个殖民地受到的境外煽动，以及被袭击的殖民地受到的破坏。殖民地的悬停提示会显示这两项，但不会显示是谁在操作。\\n自治度也会趋于稳定：每月减去其#v 1%#!。因此，它最终稳定在各项之和的#v 100#!倍。人口不足#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!的殖民地没有这些项。其自治度只会趋稳，殖民地也不提出要求。自治度另有用处：殖民地自行建造模块，自治度和人口越多越快。自治度达到#v 50#!时，殖民地要求自治：特许、驻军或自由。特许可以在殖民地页面撤销。该殖民地随即升至#v 99#!，其他所有殖民地升#v 10#!。自治度达到#v 100#!时，殖民地宣布自己为[concept_sr_free_colony]。在“全面殖民”下，我们驻扎的海军陆战队可以改为守住它。守住一个殖民地，每#v 100,000#!人口需要一个营。在月球、水星、金星、火星和土卫六上，我们在该星球所有殖民地的海军陆战队合力，将我们在当地的所有殖民地保持在#v 100#!。每个月，殖民地各项之和超出#v 1#!（即在#v 100#!时趋稳所减去的量）的每一点，海军陆战队就损失#v 0.5#!个营。例如，一个本会稳定在#v 120#!的殖民地，大约每十个月消耗一个营。如果海军陆战队不足，该殖民地会宣布自由，与它一同被守住的所有殖民地也随之自由。当我们以这种方式守住殖民地时，反对殖民剥削的利益集团会失去支持度。每损失一个营，其中的激进派就会增加。"
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4208,8 +4208,8 @@
   "zh": "在“全面殖民”下，$spacers_no_icon$为我们的[concept_sr_space_fleet]配备乘员，作为我们的[concept_sr_marines]作战，并为我们殖民地的军事和秘密模块配备人员。$building_space_forces_base$（$cislunar_infrastructure$，即制造首批模块的科技）每一级满编培训#v 1,000#!人。服役标准：\\n• 一点舰队实力：#v 100#!，有$artificial_intelligence$时为#v 50#!\\n• 一个海军陆战队营，无论在舰上还是驻军中：#v 1,000#!\\n• 我们所持殖民地上的一级航天港、防御设施、秘密基地、训练场或核指挥中心：#v 1,000#!，另加其乘员\\n人员不足时，所有服役的单位按我们能配齐的比例运转。地面预备队在发射前不需要人员，发射只抽走多余的人员。"
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "zh": "轨道船坞为其建造[concept_sr_module]的殖民地：与船坞位于同一地点的我们的所有殖民地。此类模块的点数与在地球相同，但不需要运输栏位、发射窗口或发射。有多个地点的地方：\\n#bold 月球：#!$sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$和$sr_site_name_imbrium$\\n#bold 火星：#!$sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$和$sr_site_name_arcadia_planitia$\\n#bold 水星：#!$sr_site_name_mercury$、$sr_site_name_caloris$和$sr_site_name_rachmaninoff$\\n#bold 金星：#!$sr_site_name_venus$、$sr_site_name_maat_mons$和$sr_site_name_maxwell_montes$\\n#bold 木星卫星：#!$sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$和$sr_site_name_amalthea$\\n#bold 土星卫星：#!$sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$和$sr_site_name_kraken_mare$\\n#bold 天王星卫星：#!$sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$和$sr_site_name_ariel$\\n#bold 海王星卫星：#!$sr_site_name_triton$和$sr_site_name_proteus$\\n其余每个地点自成一处：每颗小行星以及柯伊伯带的每个天体。船坞和殖民地必须都属于我们，且都未被封锁或占领。\\n\\n只有船坞能覆盖一颗行星的各卫星。我们在月球、水星、金星、火星或土卫六上任一殖民地的防御设施和[concept_sr_marines]，防御我们在当地的所有殖民地，而木星、土星、天王星和海王星的每颗卫星只由其自身的力量防御。"
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan defend every colony of ours there, but every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "zh": "轨道船坞为其建造[concept_sr_module]的殖民地：与船坞位于同一地点的我们的所有殖民地。此类模块的点数与在地球相同，但不需要运输栏位、发射窗口或发射。有多个地点的地方：\\n#bold 月球：#!$sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$和$sr_site_name_imbrium$\\n#bold 火星：#!$sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$和$sr_site_name_arcadia_planitia$\\n#bold 水星：#!$sr_site_name_mercury$、$sr_site_name_caloris$和$sr_site_name_rachmaninoff$\\n#bold 金星：#!$sr_site_name_venus$、$sr_site_name_maat_mons$和$sr_site_name_maxwell_montes$\\n#bold 木星卫星：#!$sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$和$sr_site_name_amalthea$\\n#bold 土星卫星：#!$sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$和$sr_site_name_kraken_mare$\\n#bold 天王星卫星：#!$sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$和$sr_site_name_ariel$\\n#bold 海王星卫星：#!$sr_site_name_triton$和$sr_site_name_proteus$\\n其余每个地点自成一处：每颗小行星以及柯伊伯带的每个天体。船坞和殖民地必须都属于我们，且都未被封锁或占领。\\n\\n只有船坞能覆盖一颗行星的各卫星。我们在月球、水星、金星、火星或土卫六上任一殖民地的防御设施和[concept_sr_marines]，防御我们在当地的所有殖民地，而木星、土星、天王星和海王星的其他每颗卫星只由其自身的力量防御。"
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4287,13 +4287,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "zh": "静态估算是按今日经济水平作出的收入估算，不是预测。预算各项目今日的收入，按现行法律和草案在当月设定的税率，与经济快照时生效税率之比进行缩放。该估算假定人群、工资、价格和购买量保持不变。\\n\\n收入按法律征收的位置计算。税负的一部分可能通过价格和工资转嫁。\\n\\n该估算有以下局限：\\n• 它不包括被征税的商品和农业减免。\\n• 它将其他征收修正视为不变。\\n• 它会将同一预算项目中与税法典一并征收的、税法典之外的任何税，一起按比例缩放。\\n\\n农村评估税和人头税共用人头项。两者同时征收时，人头项显示两者之间任何分摊所允许的范围。出于同样的原因，引入或取消农村评估税或人头税，会使另一种税的部分纳税人发生转移。新税率生效后，收入可能滞后数天。"
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "zh": "军队政变是军队出于自身原因发动的[concept_coup]。谁能发动政变、政变如何进行，由原版游戏的规则决定：指挥官的忠诚度须低于25，其[concept_coup_strength]须足以对抗该国的[concept_coup_resistance]。\\n\\n出现以下情况时，军队就有了理由：\\n• 该国在过去5年内输掉过战争，除非它有[concept_te_new_government]\\n• 一场革命的爆发进程过半\\n• 军队与叛军作战已达2年\\n• 该国处于债务违约状态\\n• 外国在该国的政权更迭行动已全面展开\\n\\n每个理由使这样的指挥官每月有1%的几率动手，合计至多3%。一场政变结束后，该国在5年内是安全的。"
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "zh": "军中支持衡量有多少指挥官愿意为领导人出动部队。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!移动2点。该目标值以我军指挥官的平均忠诚度#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!为起点，再加上：\\n• 领导人本身是指挥官：+10\\n• 过去3年内举行过公审大会：+10\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在军中立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5\\n\\n高于50的部分，每20点使我们抵御政变的能力增加1；低于50的部分，每20点使其减少1。"
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "zh": "军中支持衡量有多少指挥官愿意为领导人出动部队。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!移动2点。该目标值以我军指挥官的平均忠诚度#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!为起点，再加上：\\n• 领导人本身是指挥官：+10\\n• 过去3年内举行过公审大会：+10\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 否则，过去3年内签订过让我们失去的人口多于得到的人口的停战协定：-10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在军中立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5\\n\\n高于50的部分，每20点使我们抵御政变的能力增加1；低于50的部分，每20点使其减少1。"
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "zh": "党内支持衡量在争夺最高职位的斗争中，有多少党内干部会站在领导人一边。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!移动2点。该目标值以45为起点，再加上：\\n• [concept_legitimacy]：以50为基准，增减至多10\\n• 领导人的受欢迎程度：增减至多10\\n• 在任年数：每年1，至多15\\n• 集体领导：+10\\n• 受操控的党代表大会：+10\\n• 开放的党代表大会：-5\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在党内立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "zh": "党内支持衡量在争夺最高职位的斗争中，有多少党内干部会站在领导人一边。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!移动2点。该目标值以45为起点，再加上：\\n• [concept_legitimacy]：以50为基准，增减至多10\\n• 领导人的受欢迎程度：增减至多10\\n• 在任年数：每年1，至多15\\n• 集体领导：+10\\n• 受操控的党代表大会：+10\\n• 开放的党代表大会：-5\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 否则，过去3年内签订过让我们失去的人口多于得到的人口的停战协定：-10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在党内立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4308,8 +4312,8 @@
   "zh": "每周，建造队列对其已排队的每一级，最多可使用一周的最大进度。政府的购买和私人投资者的购买各自受其所在队列的数值限制，因此购买超过该数值不会有额外花费，建造暂停时则什么都不会购买。"
  },
  "concept_te_ct_cause_desc": {
-  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
-  "zh": "斗争目标是极端组织为之奋斗的政治类型：革命左翼、激进右翼、民族主义、激进宗教或单一议题。一个[concept_te_ct_cell]为国内处于地下或武装状态的某个组织所持的某一斗争目标而战。"
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country, or a militant one with [concept_te_ct_network].",
+  "zh": "斗争目标是极端组织为之奋斗的政治类型：革命左翼、激进右翼、民族主义、激进宗教或单一议题。一个[concept_te_ct_cell]为国内处于地下或武装状态的某个组织所持的某一斗争目标而战，或为拥有[concept_te_ct_network]的某个激进组织的斗争目标而战。"
  },
  "concept_te_ct_cell_desc": {
   "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
@@ -4356,12 +4360,12 @@
   "zh": "能力衡量一国最先进的人工智能系统能做到什么，从0到100。\\n\\n能力每月提升。以下情况提升更快：\\n• 偏重速度的姿态\\n• 与拥有量最多的国家相比，$building_software_industry$的等级更多\\n• 有领先国家可供学习\\n• 对能力更强的国家进行工业间谍活动\\n\\n在国家研究出$artificial_intelligence$之前，上限为40。"
  },
  "concept_te_fai_control_desc": {
-  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
-  "zh": "控制力衡量一国对其最先进人工智能系统的理解程度以及叫停它的能力，从0到100。\\n\\n控制力每月提升，系统能力越强提升越快。它最多只能比[concept_te_fai_capability]高5点，因为谁也无法学会控制一个尚未建成的系统。"
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It stops rising once it is 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "zh": "控制力衡量一国对其最先进人工智能系统的理解程度以及叫停它的能力，从0到100。\\n\\n控制力每月提升，系统能力越强提升越快。一旦比[concept_te_fai_capability]高出5点，它便停止提升，因为谁也无法学会控制一个尚未建成的系统。"
  },
  "concept_te_fai_control_gap_desc": {
-  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
-  "zh": "控制缺口是一国人工智能的[concept_te_fai_capability]减去其[concept_te_fai_control]。\\n\\n• 低于10，受控：没有危险\\n• 自10起，紧绷：公众警觉上升\\n• 自30起，失控边缘：公众警觉迅速上升\\n• 自45起，危急：国家可能失去对高能力系统的控制"
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
+  "zh": "控制缺口是一国人工智能的[concept_te_fai_capability]减去其[concept_te_fai_control]。\\n\\n• 低于10，受控：没有危险\\n• 自10起，紧绷：系统可能引发事故，公众警觉下降得更慢\\n• 自30起，失控边缘：公众警觉上升，除非该国实行$te_fai_safety_button$、$te_fai_pause_button$或加入了$te_fai_safety_accord$\\n• 自45起，危急：国家可能失去对高能力系统的控制"
  },
  "concept_te_hold_on_power_desc": {
   "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
@@ -4372,8 +4376,8 @@
   "zh": "立法机关"
  },
  "concept_te_legislature_desc": {
-  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
-  "zh": "立法机关是举行[Concept('concept_election','选举')]的国家的民选议院。其席位在每次选举后10天按各[Concept('concept_interest_group','利益集团')]的[concept_clout]分配，并保持不变直到下一次选举。席位数为人口的立方根，介于40到750之间。\\n\\n分配席位时：\\n• 未加入任何党派的集团只能赢得一半。\\n• 在简单多数制下，最大政党的各集团多赢得25%。\\n\\n法律制定期间，各集团会倾向支持或反对。倾向取决于以下因素：\\n• 它对该法律的看法。\\n• 它是否执政。\\n• 它的[concept_approval]。\\n• 其政党的看法。\\n\\n议院的倾向按席位取平均，全国的倾向按势力取平均。议院每高出全国一点，该法律通过的几率提高0.4个百分点，至多15。每低一点则相应减少。"
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one, unless members cross the floor. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "zh": "立法机关是举行[Concept('concept_election','选举')]的国家的民选议院。其席位在每次选举后10天按各[Concept('concept_interest_group','利益集团')]的[concept_clout]分配，并保持不变直到下一次选举，除非有成员倒戈。席位数为人口的立方根，介于40到750之间。\\n\\n分配席位时：\\n• 未加入任何党派的集团只能赢得一半。\\n• 在简单多数制下，最大政党的各集团多赢得25%。\\n\\n法律制定期间，各集团会倾向支持或反对。倾向取决于以下因素：\\n• 它对该法律的看法。\\n• 它是否执政。\\n• 它的[concept_approval]。\\n• 其政党的看法。\\n\\n议院的倾向按席位取平均，全国的倾向按势力取平均。议院每高出全国一点，该法律通过的几率提高0.4个百分点，至多15。每低一点则相应减少。"
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -4386,6 +4390,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "zh": "名家是已经成名的科学家、艺术家、明星或先驱。科学家为其现居国提供#P +5%#! $country_tech_research_speed_mult$，艺术家提供#P +5%#! $building_group_bg_arts_throughput_add$。赢得[concept_te_world_prize]使该加成翻倍。明星提供#P +3%#! $country_mass_migration_attraction_mult$和#P +3%#! $country_cultural_pull_mult$。先驱提供#P +5%#! [concept_prestige]，在十年间逐渐降至#P +1%#!，宇航员还提供#P +3%#! $country_space_race_progress_mult$。\\n\\n学校完善的国家更常出现科学家和艺术家。一国拥有$film$后便会出现电影明星、歌手和运动员，生活优裕的人越多，出现得越频繁。运动员在十年后退役。一项伟大事迹造就一位先驱：一次探险、一次飞行或一次载人太空任务。当另一国的[concept_te_lum_appeal]连续一年高于本国时，名家便移居国外。他们在一个国家的头两年内不会开始离开。时间线扩展窗口的“国家”标签页列出我国的名家，以及什么能留住他们。"
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "zh": "政府因政变、革命或分离而上台后，5年内都算新政府。保留君主在位的政变，只有在终止了选举时才算数。在政府尚属新政府期间，其他国家可以拒绝承认它。什么都不做的国家即视为承认。\\n\\n每一次拒绝承认都使该政府损失[concept_legitimacy]：\\n• 列强：3\\n• 主要政权：2\\n• 其他国家：每个1，这些国家合计最多3\\n\\n总计最多10。被停火线分裂的民族，其两部分在停火线存续期间都可以被拒绝承认，此时总计最多5，除非其政府是新政府。我国政府现在损失#v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!。\\n\\n被拒绝承认的政府在一年后可以请求对方承认。对方如果同意，该政府便欠它一项[concept_obligation]。"
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "zh": "不结盟是一个国家作出的不加入任何一个超级大国阵营的承诺。不结盟国家不属于任何国家集团，与两个超级大国都没有同盟或共同防御条约。\\n\\n它在每个超级大国那里的地位从20起算，再加上两国关系值的一半。包含援助、投资、贸易或军火的条约增加25，无论有多少个。在战争中运去军火增加20。\\n\\n它的分量取决于两个地位中较低的一个，该值达到50时分量为满值。对立度为0时，分量降低50%；列强的分量同样降低50%。在由集团外国家组成的组织中拥有席位，分量提高25%。\\n\\n这一承诺提高对施压的抵抗力。分量带来威望和科技扩散。放弃承诺会在5年内损失威望，且该国10年内不能再次作出承诺。"
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -4780,7 +4792,7 @@
   "zh": "政治中立条款让组织远离政治。它不就其诉求或承认提出请愿，也不提供竞选资金。强加时，其[concept_te_pa_standing]的稳定水平降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!。它不能与[concept_te_pa_pv_rsv]并存。\\n\\n契约是权重为1的[concept_te_pa_pv_liability]，可经同意或强加。对于规模中等的组织，其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#!行政力，强加时另需多付#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#!权威力。它在游戏中显示为中立条款。"
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nIt is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep oversight of an organization covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
   "zh": "特别监督使民间势力受到国家的监视：\\n• 每年，该势力的秘密、[Concept('concept_te_pa_cells','秘密网络')]或[Concept('concept_te_pa_armed_wing','武装派别')]被查出的可能性最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!。\\n• 企业的[Concept('concept_te_pa_regulator','被俘获的监管机构')]的上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!。\\n• 组织的秘密网络上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!。\\n\\n监督是权重为1的[concept_te_pa_pv_liability]。对于规模中等的势力，其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!行政力，国家强加时另加#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!权威力。隐私法律会使对组织的监督保持隐秘。其标签在企业身上显示为受任监督员，在组织身上显示为警方监视。"
  },
  "concept_te_pa_pv_pat_desc": {
@@ -5059,9 +5071,13 @@
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "zh": "当一个[concept_political_movement]愤怒到足以开战、但尚未强大到足以发动[concept_civil_war]时，就会发动叛乱。其成员在自己居住的地区的乡村拿起武器。叛乱绝不会在首都爆发。\\n\\n运动的[Concept('concept_activism','活跃度')]达到65%即可叛乱。若它有自己的组织，50%即可，但前提是该组织已达到武装[concept_te_pa_org_stage]。\\n\\n叛乱以[concept_te_reb_ground]衡量。它会一直持续，直到被军队击败、其成员平息下来，或演变为[concept_civil_war]。"
  },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "zh": "对立度衡量两个超级大国之间关系的恶劣程度，范围为0至100。这两国是相互敌对的最强大的两个国家集团领袖。\\n\\n对立度每月向一个目标值移动1点。该目标值从25起算。两国关系值每高3点，目标值降低1；每低于0达3点，目标值增加1。意识形态对立增加15。不使用核武器的保证减少5，军备限制条约减少10。\\n\\n两国交战时，对立度每月上升2点。彼此的其他举动会立即抬高对立度：\\n  两国之间的核危机：15\\n  与对方集团成员开战：10\\n  向对方友邦的敌人提供军火：8\\n  秘密行动败露：5\\n\\n高对立度使两国获得更多筹码，但军用商品更昂贵、影响力更少。低于40时，两国获得合法性，恶名消退更快。在30或以下时，两国处于缓和状态。"
+ },
  "concept_te_world_prize_desc": {
-  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
-  "zh": "当全球最大公司之一的年迈高管去世并将遗产捐赠给它时，世界奖就此设立。该奖以创立者的名字命名。设有该奖总部的国家获得#P +2%#! [concept_prestige]。\\n\\n该奖每两年颁发一次，依次授予科学、艺术、和平。[concept_te_luminary]工作满五年后方可被考虑。长期的工作、本国在其领域的实力和游说会提高其机会。和平奖授予通过协议结束战争、放弃核弹头或使一国获得自由的统治者。\\n\\n获奖者的加成翻倍，其国家在四年内获得#P +5%#! [concept_prestige]。"
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
+  "zh": "当全球最大公司之一的年迈高管去世并将遗产捐赠给它时，世界奖就此设立。该奖以创立者的名字命名。设有该奖总部的国家获得#P +2%#! [concept_prestige]。\\n\\n该奖每两年颁发一次，依次授予科学、艺术、和平。[concept_te_luminary]工作满五年后方可被考虑。长期的工作、本国在其领域的实力和游说会提高其机会。和平奖授予通过协议结束战争、放弃核弹头或使一国获得自由的统治者。\\n\\n获奖名家的加成翻倍，其国家在四年内获得#P +5%#! [concept_prestige]。若为和平奖，统治者的国家在五年内获得#P +5%#! [concept_prestige]，并失去#P 10#! [concept_infamy]。"
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -5858,6 +5874,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "zh": "我们不得下令发动战术核打击，除非我们或我们所保护的国家遭到打击，或在我们参与的战争中面临被吞并或征服。"
+ },
+ "country_te_renounced_plays_bool_desc": {
+  "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
+  "zh": "无法发起[concept_diplomatic_play]（向[concept_overlord]争取独立除外），也无法加入发起方，除非其宗主国已加入发起方。"
  },
  "country_un_membership_obligation_bool_desc": {
   "en": "This country is treaty-bound to maintain membership in the United Nations.",
@@ -14348,12 +14368,12 @@
   "zh": "• 指定的殖民地立即永久转归接收方，其专业化和发现一并转移。\\n• 条约结束后仍归接收方所有。"
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "zh": "[INITIATOR_COUNTRY.GetName]与我国签署了停战协定。战斗今日结束。"
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与我国已就停战协定达成一致。待所有必须同意的盟友都表示同意后，协定即告签署。"
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "zh": "[INITIATOR_COUNTRY.GetName]与[TARGET_COUNTRY.GetName]签署了停战协定。一条停火线如今将两国分隔开来。"
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与[TARGET_COUNTRY.GetName]已就停战协定达成一致。待所有必须同意的盟友都表示同意后，协定即告签署。"
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14776,8 +14796,8 @@
   "zh": "我们在各团体中安插线人。每一级[concept_te_ct_effort]在就绪后，使[concept_te_ct_foil]增加#v 12%#!，组织暴露的几率增加4%，并每月增加#v 0.3#![concept_te_ct_resentment]。在$law_guaranteed_liberties$或$law_strong_privacy_rights$下，积怨加倍；在$law_intrusive_surveillance$下则减半。"
  },
  "te_ct_doctrine_powers_desc": {
-  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
-  "zh": "我们拘押嫌疑人、突击搜查住宅，并在特别法庭审理案件。每一级[concept_te_ct_effort]在就绪后，使[concept_te_ct_threat]降低#v 10#!，使[concept_te_ct_foil]增加#v 6%#!，并使[concept_te_ct_fear]消退得更快。它还会每月增加至多#v 1#![concept_te_ct_resentment]，在人们害怕时增加得较少。这些权力比任何其他方针都更早就绪。"
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. Under $law_right_of_assembly$ or $law_protected_speech$, each level also costs #R 3#! [concept_legitimacy]. These powers are ready sooner than any other doctrine.",
+  "zh": "我们拘押嫌疑人、突击搜查住宅，并在特别法庭审理案件。每一级[concept_te_ct_effort]在就绪后，使[concept_te_ct_threat]降低#v 10#!，使[concept_te_ct_foil]增加#v 6%#!，并使[concept_te_ct_fear]消退得更快。它还会每月增加至多#v 1#![concept_te_ct_resentment]，在人们害怕时增加得较少。在实行$law_right_of_assembly$或$law_protected_speech$时，每一级还会使[concept_legitimacy]降低#R 3#!。这些权力比任何其他方针都更早就绪。"
  },
  "te_ct_doctrine_protection_desc": {
   "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
@@ -14851,6 +14871,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "zh": "由国家集团测试控制台施加。代替四项各增加一个原则栏位的科技。"
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "zh": "[GetGlobalVariable('te_spr_a').GetCountry.GetName]和[GetGlobalVariable('te_spr_b').GetCountry.GetName]各领一个阵营，都希望我们加入自己这一边。我们可以宣布[concept_te_non_alignment]，同时与双方打交道。"
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "zh": "在“自由市场建造”游戏规则关闭时，每个国家除建筑工地提供的建造点数外，还能获得这些建造点数，因此没有工地的国家也能建造工地。"
@@ -14874,6 +14898,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "zh": "我们的广播机构和友好的外国报纸正对对手强国的机构展开协同宣传攻势。"
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "zh": "经济援助"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]的[concept_investment_pool]注入资金"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "zh": "一国政府出资在另一国兴办新产业，且不要求偿还。"
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "zh": "• 每个月，资金从来源国的国库转入目标国的[concept_investment_pool]。在实行$law_command_economy$的国家，资金转入国库。\\n• 来源国处于[concept_default]状态时，不划拨任何资金。\\n• 仅含本条款的条约在[concept_binding_period]结束时终止。"
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15022,6 +15062,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "zh": "我们的人口中，[Concept('concept_radical', '激进派')]多于[Concept('concept_loyalist', '效忠派')]。两者之差决定这一修正每年的强度。"
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "zh": "政府贷款"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]贷款，须连本带息偿还"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "zh": "一国政府向另一国政府借出一笔款项。借款国在二十年内连本带息偿还。"
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "zh": "• 条约生效时，全部款项从来源国的国库转入目标国的国库。\\n• 此后目标国每月偿还总额的#v 1/240#!，并支付利息。年利率为来源国自身的利率加#v 1#!个百分点，最低#v 2%#!，最高#v 9%#!。利率永不变动。\\n• 即使条约终止，债务依然存在。\\n• 目标国处于[concept_default]状态时不支付任何款项，利息计入债务。\\n• 两国交战期间，不支付任何款项，也不计利息。"
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15456,104 +15512,144 @@
   "zh": "我们就一起案件向法官打了招呼，他们却判我们败诉，报纸也知道了此事。"
  },
  "te_jud_lc_p_archive_no_desc": {
-  "en": "The highest court let the government stop a newspaper from printing a secret history.",
-  "zh": "最高法院允许政府阻止一家报纸刊登一段秘史。"
+  "en": "The government may stop a newspaper from printing a secret history.",
+  "zh": "政府可以阻止报纸刊登一段秘史。"
  },
  "te_jud_lc_p_archive_up_desc": {
-  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
-  "zh": "最高法院裁定政府不得阻止报纸刊登一段秘史。"
+  "en": "The government may not stop a newspaper from printing a secret history.",
+  "zh": "政府不得阻止报纸刊登一段秘史。"
+ },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "zh": "政府可以下令工厂捕集其排放的碳。"
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "zh": "政府须有法律明文授权，才能下令实施碳捕集。"
  },
  "te_jud_lc_p_climate_no_desc": {
-  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
-  "zh": "最高法院裁定，如何应对气候变暖的危险应由政府决定。"
+  "en": "How to meet the danger of a warming climate is for the government to decide.",
+  "zh": "如何应对气候变暖的危险应由政府决定。"
  },
  "te_jud_lc_p_climate_up_desc": {
-  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
-  "zh": "最高法院责令政府削减危害其公民的排放。"
+  "en": "The government must cut the emissions that endanger its citizens.",
+  "zh": "政府必须削减危害其公民的排放。"
+ },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "zh": "不能要求任何公司赔偿气候变暖造成的损害。"
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "zh": "石油公司必须分担气候变暖造成的代价。"
  },
  "te_jud_lc_p_dossier_no_desc": {
-  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
-  "zh": "最高法院允许军事法庭依据辩方从未见过的证据给一名军官定罪。"
+  "en": "A court-martial may convict an officer on evidence the defense never saw.",
+  "zh": "军事法庭可以依据辩方从未见过的证据给军官定罪。"
  },
  "te_jud_lc_p_dossier_up_desc": {
-  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
-  "zh": "最高法院撤销了一项依据辩方从未见过的证据作出的定罪。"
+  "en": "No conviction may rest on evidence the defense never saw.",
+  "zh": "任何定罪都不得以辩方从未见过的证据为依据。"
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "zh": "公司的无人驾驶汽车致人死亡，公司无须担责。"
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "zh": "公司应对其无人驾驶汽车造成的死亡负责。"
  },
  "te_jud_lc_p_formula_no_desc": {
-  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
-  "zh": "最高法院裁定，公司可以对其模型如何给被告打分保密。"
+  "en": "A company may keep secret how its model scores a defendant.",
+  "zh": "公司可以对其模型如何给被告打分保密。"
  },
  "te_jud_lc_p_formula_up_desc": {
-  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
-  "zh": "最高法院裁定，被告可以审查协助量刑的模型。"
+  "en": "A defendant may examine the model that helped to pass sentence.",
+  "zh": "被告可以审查协助量刑的模型。"
  },
  "te_jud_lc_p_gold_no_desc": {
-  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
-  "zh": "最高法院裁定，承诺以黄金兑付的债券可以用纸币支付。"
+  "en": "Bonds that promised gold may be paid in paper.",
+  "zh": "承诺以黄金兑付的债券可以用纸币支付。"
  },
  "te_jud_lc_p_gold_up_desc": {
-  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
-  "zh": "最高法院裁定，承诺以黄金兑付的债券必须按黄金价值支付。"
+  "en": "Bonds that promised gold must be paid at the value of gold.",
+  "zh": "承诺以黄金兑付的债券必须按黄金价值支付。"
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "zh": "可以因机器做了工人的工作而对其征税。"
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "zh": "不得因企业开展工作的方式而对其征税。"
  },
  "te_jud_lc_p_schools_no_desc": {
-  "en": "The highest court ruled that the state may send children to separate schools by descent.",
-  "zh": "最高法院裁定，国家可以按血统把儿童送入隔离的学校。"
+  "en": "The state may send children to separate schools by descent.",
+  "zh": "国家可以按血统把儿童送入隔离的学校。"
  },
  "te_jud_lc_p_schools_up_desc": {
-  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
-  "zh": "最高法院裁定，国家不得按血统把儿童送入隔离的学校。"
+  "en": "The state may not send children to separate schools by descent.",
+  "zh": "国家不得按血统把儿童送入隔离的学校。"
  },
  "te_jud_lc_p_seizure_no_desc": {
-  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
-  "zh": "最高法院裁定，政府可以接管其军队所依赖的工厂。"
+  "en": "The government may seize a works that its armies depend on.",
+  "zh": "政府可以接管其军队所依赖的工厂。"
  },
  "te_jud_lc_p_seizure_up_desc": {
-  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
-  "zh": "最高法院裁定，没有法律授权，政府不得接管工厂。"
+  "en": "The government cannot seize a works without a law that allows it.",
+  "zh": "没有法律授权，政府不得接管工厂。"
  },
  "te_jud_lc_p_shift_no_desc": {
-  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
-  "zh": "最高法院裁定，企业对被其机器取代的工人不再负任何义务。"
+  "en": "A firm owes nothing more to the workers its machines replace.",
+  "zh": "企业对被其机器取代的工人不再负任何义务。"
  },
  "te_jud_lc_p_shift_up_desc": {
-  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
-  "zh": "最高法院裁定，企业应向其机器习得了他们技艺的工人支付一份所得。"
+  "en": "A firm owes a share to the workers whose skills its machines learned.",
+  "zh": "企业应向其机器习得了他们技艺的工人支付一份所得。"
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "zh": "邻居必须忍受工厂的烟尘。"
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "zh": "工厂必须削减毁坏邻人土地的烟尘。"
  },
  "te_jud_lc_p_strike_no_desc": {
-  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
-  "zh": "最高法院裁定，不能要求工会赔偿其罢工造成的损失。"
+  "en": "A union cannot be made to pay for the losses its strike causes.",
+  "zh": "不能要求工会赔偿其罢工造成的损失。"
  },
  "te_jud_lc_p_strike_up_desc": {
-  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
-  "zh": "最高法院裁定，工会必须赔偿其罢工造成的损失。"
+  "en": "A union must pay for the losses its strike causes.",
+  "zh": "工会必须赔偿其罢工造成的损失。"
  },
  "te_jud_lc_p_title_no_desc": {
-  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
-  "zh": "最高法院裁定，任何土地所有权都未能在国家法律到来后存续。"
+  "en": "No title to land survived the arrival of the state's law.",
+  "zh": "任何土地所有权都未能在国家法律到来后存续。"
  },
  "te_jud_lc_p_title_up_desc": {
-  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
-  "zh": "最高法院裁定，在国家法律到来时，一个民族保有其土地所有权。"
+  "en": "A people kept its title to the land when the state's law arrived.",
+  "zh": "在国家法律到来时，一个民族保有其土地所有权。"
  },
  "te_jud_lc_p_trust_no_desc": {
-  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
-  "zh": "最高法院裁定，公司发展到主导本行业并不违法。"
+  "en": "A company breaks no law by growing to dominate its trade.",
+  "zh": "公司发展到主导本行业并不违法。"
  },
  "te_jud_lc_p_trust_up_desc": {
-  "en": "The highest court ordered a trust divided into separate companies.",
-  "zh": "最高法院下令将一家托拉斯分拆为若干独立公司。"
+  "en": "A trust that dominates its trade may be divided into separate companies.",
+  "zh": "主导本行业的托拉斯可以被分拆为若干独立公司。"
  },
  "te_jud_lc_p_warrant_no_desc": {
-  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
-  "zh": "最高法院裁定，警方调取公司持有的客户记录无需搜查令。"
+  "en": "The police need no warrant for the records a company holds on its customers.",
+  "zh": "警方调取公司持有的客户记录无需搜查令。"
  },
  "te_jud_lc_p_warrant_up_desc": {
-  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
-  "zh": "最高法院裁定，警方查阅一个人行踪记录需要搜查令。"
+  "en": "The police need a warrant to read the records of where a person has been.",
+  "zh": "警方查阅一个人行踪记录需要搜查令。"
  },
  "te_jud_lc_statute_desc": {
-  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
-  "zh": "我们通过一项法律推翻最高法院的裁决，为此耗费了我们在立法机关的大量政治资本。"
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our authority on it.",
+  "zh": "我们通过一项法律推翻最高法院的裁决，为此耗费了我们大量权威力。"
  },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
@@ -15768,8 +15864,8 @@
   "zh": "一位为这一运动发声的科学家担任官方职务。"
  },
  "te_lum_stand_excused_desc": {
-  "en": "A star was excused from the draft.",
-  "zh": "一位明星获准免服兵役。"
+  "en": "A star was excused from the draft. This ends with the war.",
+  "zh": "一位明星获准免服兵役。战争结束时失效。"
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -15792,8 +15888,8 @@
   "zh": "一位因其成就而受人敬仰的人为这一运动发声。"
  },
  "te_lum_stand_tour_desc": {
-  "en": "A star performs for the troops.",
-  "zh": "一位明星为部队献演。"
+  "en": "A star performs for the troops. This ends with the war.",
+  "zh": "一位明星为部队献演。战争结束时失效。"
  },
  "te_lum_stars": {
   "en": "Resident Stars",
@@ -15826,6 +15922,50 @@
  "te_nz_pressure_bar_desc": {
   "en": "How strongly we want it back",
   "zh": "我们有多想把它收回来"
+ },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "zh": "我们的军官和官员正在治理另一个国家。"
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "zh": "我国人民对新秩序的接受程度"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "zh": "一支外国军队驻扎在国内，其指挥官在外交事务上拥有最终决定权。"
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "zh": "占领国已经离开，而它留下的政府少有人捍卫。"
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "zh": "占领国已经离开，而它建立的政府仍在执政。"
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "zh": "被占领国人民对新秩序的接受程度"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "zh": "占领国正在拆走我国工厂里的机器，以此充作战争赔偿。"
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "zh": "我们给战败国留下了一个能够自立的政府。"
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "zh": "占领国正在出资兴建公共工程。"
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "zh": "人民不接受占领国，也不接受它建立的政府。认同度低于50后，降得越低，这一效果越强。"
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "zh": "我们占领了一个战败国，而我们在那里建立的政府少有支持者。"
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
@@ -15894,6 +16034,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "zh": "领导权的更迭走了一条党内从未认可过的路子。"
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "zh": "我们为达成停战割让了土地，党和军队都想知道是谁同意的。"
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16403,6 +16547,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "zh": "这里的人们住在围栏之内，要走很远的路才能到自己的田地。"
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已与我们达成和解，我们现在承认其政府。"
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]现在承认[INITIATOR_COUNTRY.GetName]的政府。"
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "zh": "请求一个拒绝承认我国政府的国家予以承认。如果它同意，我们便欠它一项[concept_obligation]。"
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "zh": "我们请求[TARGET_COUNTRY.GetName]承认我国政府"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "zh": "请求一个国家承认某个[concept_te_new_government]"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "zh": "[COUNTRY.GetName]请求[TARGET_COUNTRY.GetName]承认其政府"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]现在开始与我国政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]拒绝与我国政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]现在开始与[TARGET_COUNTRY.GetName]政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]拒绝与[TARGET_COUNTRY.GetName]的新政府打交道。"
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "zh": "宣布我们不会与在那里掌权的人打交道。只要我们拒绝承认，其政府就持续损失[concept_legitimacy]。如果我们什么都不做，就等于承认这个[concept_te_new_government]。"
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "zh": "我们拒绝承认[TARGET_COUNTRY.GetName]政府"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "zh": "拒绝承认某个[concept_te_new_government]"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "zh": "[COUNTRY.GetName]拒绝承认[TARGET_COUNTRY.GetName]政府"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "zh": "不获外国承认"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "zh": "其他国家拒绝与在这里掌权的人打交道。外交面板会显示哪些国家拒绝承认这个[concept_te_new_government]。"
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "zh": "每个团配有一名随军牧师，主持祈祷，并给阵亡者家属写信。效果随配有随军牧师的营所占比例而变化。"
@@ -16410,6 +16618,22 @@
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
   "zh": "该$concept_journal_entry$结束了，其文化已没有任何本土留存"
+ },
+ "te_renunciation_of_war": {
+  "en": "Renunciation of War",
+  "zh": "放弃战争"
+ },
+ "te_renunciation_of_war_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will start no diplomatic plays",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]将不发起任何外交博弈"
+ },
+ "te_renunciation_of_war_desc": {
+  "en": "A promise to give up war as an instrument of policy. The country that makes it keeps its army, its allies and the right to defend itself.",
+  "zh": "承诺放弃以战争作为政策工具。作出承诺的国家保留其军队、盟友和自卫权。"
+ },
+ "te_renunciation_of_war_effects_desc": {
+  "en": "• The source country can't start a [concept_diplomatic_play], except for independence from its [concept_overlord].\\n• It can't join the side that started a play, unless its overlord did. It can still defend itself and join a defender.\\n• Its alliances and pacts stand.\\n• Breaking the treaty within its [concept_binding_period] costs it 10 to 50 relations and 5 to 20 [concept_infamy].",
+  "zh": "• 来源国无法发起[concept_diplomatic_play]，向其[concept_overlord]争取独立除外。\\n• 它无法加入博弈的发起方，除非其宗主国已加入发起方。它仍可自卫，也可加入防御方。\\n• 其同盟和外交条约继续有效。\\n• 在[concept_binding_period]内违反该条约，会使其损失10到50点关系，并获得5到20点[concept_infamy]。"
  },
  "te_reparations": {
   "en": "Reparations",
@@ -16623,6 +16847,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "zh": "• $te_security_cooperation_tt$\\n• 关系随时间改善（至多+40）。\\n• 若两国开战，条约终止。"
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "zh": "政府曾宣布独立日期，后来又撤回了。"
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "zh": "独立到来之前，我们的官员和部长们已经学会了本职工作。"
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "zh": "政府已经公布了这个民族的国家将获得独立的日期。"
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "zh": "士兵"
@@ -16654,6 +16890,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "zh": "太空部队基地的人员，他们操作舰队，并作为舰队的陆战队作战。"
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "zh": "两边争相拉拢"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "zh": "两个超级大国都向我们派来工程师、教师和来访的部长。"
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "zh": "平静的红利"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "zh": "与另一个超级大国的对立度低于40，世界对我们多了几分信任。"
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "zh": "不结盟国家中的朋友"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "zh": "不结盟世界中有一部分更亲近我们，而不是另一个超级大国。"
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "zh": "超级大国态势"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "zh": "我们正维系着一个阵营对抗另一个超级大国。此效果随双方的对立度增强。"
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "zh": "最后的超级大国"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "zh": "另一个超级大国已无法与我们匹敌。"
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "zh": "纷争了结"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "zh": "我们和另一个超级大国结束了对抗，将它抛在身后。"
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "zh": "一个超级大国要我们疏远它的对手，而我们拒绝了。"
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "zh": "$te_spr_strain_bar_name$：#v [GetGlobalVariable('te_spr_strain').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "zh": "已宣布不结盟"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "zh": "我们已告知两个超级大国，我们不会加入任何一方阵营。"
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "zh": "我们曾宣布不结盟，后来放弃了。"
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
@@ -16800,8 +17104,8 @@
   "zh": "我国一位名家接受了世界奖。"
  },
  "te_wp_nobody": {
-  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
-  "zh": "世界上还没有人符合条件。名家工作满五年后方可被考虑。"
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work, and a ruler after a deed for peace.",
+  "zh": "世界上还没有人符合条件。名家工作满五年后方可被考虑，统治者则须有一项和平功绩。"
  },
  "te_wp_peace_broken_desc": {
   "en": "We started a war while our prize for peace was still fresh.",

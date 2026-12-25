@@ -5335,6 +5335,14 @@
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
   "ru": "«Наших окружных чиновников в области [SCOPE.sState('decol_offer_state').GetName] месяцами спрашивают об одном и том же в каждой деревне», — сказал совету глава колониальной администрации. «Когда. У них закончились способы сказать, что столица ещё не решила.»\\n\\n«Тогда столица должна решать по собственному графику, а не по графику деревень. Дата, названная потому, что за неё кричали, учит кричать и дальше.»\\n\\n«Дата, названная поздно, учит, что работает только крик. У меня здесь письма их лидеров. Они пока вежливы, и я хотел бы ответить им, пока они такие.»\\n\\n«Тогда ответьте. Скажите, что правительство решит в течение месяца и что, каким бы ни было решение, их лидеры услышат его от нас прежде, чем прочтут где-либо ещё.»"
  },
+ "decolonization_events.402.g": {
+  "en": "Promise it a date, and prepare it for the day.",
+  "ru": "Пообещать ей дату и подготовить к этому дню."
+ },
+ "decolonization_events.402.g_tt": {
+  "en": "We choose the date next, or look at the promise already made.",
+  "ru": "Далее мы выберем дату или рассмотрим уже данное обещание."
+ },
  "decolonization_events.402.t": {
   "en": "The Future of [SCOPE.sState('decol_offer_state').GetName]",
   "ru": "Будущее области [SCOPE.sState('decol_offer_state').GetName]"
@@ -5354,6 +5362,10 @@
  "decolonization_events.403.d": {
   "en": "The government of [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] already runs most of its own affairs, and its delegates now ask only when it will have the rest. We can sign it over in full, with its own army, its own foreign policy and its own seat among the nations, and part with it on good terms.",
   "ru": "Правительство страны [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] уже ведёт большинство собственных дел, и его делегаты теперь спрашивают лишь, когда оно получит остальное. Мы можем передать ему всё: собственную армию, собственную внешнюю политику и собственное место среди наций, и расстаться на хороших условиях."
+ },
+ "decolonization_events.403.e": {
+  "en": "Promise it a date.",
+  "ru": "Пообещать ей дату."
  },
  "decolonization_events.403.f": {
   "en": "\\\"As our government's resident here, my work is to read what the local government has already decided and to tell its ministers, when they ask, what our government would have preferred. They ask less often than they did. Their army is commanded by their own officers, their schools teach from their own books, and the customs officers at the frontier wear their uniform, not ours. What remains to us is their dealings with other countries and my signature at the foot of their treaties. I have drafted the letter that would hand both over, and I have left the date blank for the government to fill in.\\\"",
@@ -5832,8 +5844,8 @@
   "ru": "С нашим вкладом их «Иностранное оружие» даёт #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! к наступлению и обороне вместо #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#! сейчас. Оружие великой державы засчитывается по размеру её экономики относительно экономики страны [SCOPE.sCountry('decol_iw_gp_metropole').GetName], от ×0,25 до ×4; наше засчитывается с весом #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Каждая следующая поставка прибавляет меньше предыдущей, без предела."
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "ru": "Если они победят, они будут нам должны услугу и будут помнить, кто их вооружил, тем теплее, чем ближе их политика к нашей. Если их политика обернётся против нашей, однажды они могут обернуться против нас. Кто бы ни победил, оружие, которое мы отправим, переживёт войну: преступность и беспорядки в их стране и в соседних странах будут расти годами, тем сильнее, чем больше мы отправим."
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "ru": "Если они победят, они будут нам должны услугу и будут помнить, кто их вооружил, тем теплее, чем ближе их политика к нашей. Если их политика обернётся против нашей, однажды они могут обернуться против нас. Кто бы ни победил, оружие, которое мы отправим, переживёт войну: годами их страна и соседние с ней страны будут собирать меньше налогов и сильнее страдать от беспорядков, тем сильнее, чем больше мы отправим."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6076,8 @@
   "ru": "Наказать их в назидание. Остальные наблюдают."
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "ru": "Страна [SCOPE.sCountry('decol_backstab_subject').GetName] стояла рядом с нами в нашей ссоре с другой державой. Она покинула нашу сторону и повернула против нас. Её народ уже спрашивал, почему он должен сражаться за своего [Concept('concept_overlord','сюзерена')], а наши другие зависимые государства заметят, как мы ответим."
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "ru": "Страна [SCOPE.sCountry('decol_backstab_subject').GetName] стояла рядом с нами в нашей ссоре с другой державой. Она покинула нашу сторону и повернула против нас. Её народ уже спрашивал, почему он должен сражаться за своего [Concept('concept_overlord','сюзерена')], а все прочие зависимые государства, какие у нас есть, заметят, как мы ответим."
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20180,8 @@
   "ru": "Производить химикаты из серы облаков."
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "ru": "Гора Маат — самый высокий вулкан Венеры, поднимающийся примерно на восемь километров над окрестными равнинами. Радарные снимки с орбитального аппарата однажды показали, что жерло на её склонах за несколько месяцев изменило форму, — знак того, что Венера всё ещё извергается. Наша станция парит в мягком воздухе на высоте около 50 километров, и пропеллеры удерживают её возле вулкана против ветра. Отсюда приборы можно опускать к вершине, а облака вокруг станции богаты серой."
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "ru": "Гора Маат — самый высокий вулкан Венеры, поднимающийся примерно на восемь километров над средним уровнем поверхности планеты. Радарные снимки с орбитального аппарата однажды показали, что жерло на её склонах за несколько месяцев изменило форму, — знак того, что Венера всё ещё извергается. Наша станция парит в мягком воздухе на высоте около 50 километров, и пропеллеры удерживают её возле вулкана против ветра. Отсюда приборы можно опускать к вершине, а облака вокруг станции богаты серой."
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -23064,8 +23076,8 @@
   "ru": "Протокол отборочной комиссии (отбор на звание «[ROOT.GetCountry.GetCustom('te_crew_word')]») для директора программы. Комиссия сократила список кандидатов до трёх: доброволец-гражданский, военный лётчик-испытатель и учёный-исследователь. Все трое прошли медицинское обследование и центрифугу, и инструкторы сообщают, что любой из них справится с полётом. У лётчика больше всего часов налёта на высокоскоростных самолётах, и ему требовалось меньше всего обучения. Учёный предлагает набор экспериментов для проведения на орбите и привёз бы данные уже с первого полёта. Доброволец получил от публики больше писем, чем двое других вместе взятые. Комиссия не смогла прийти к согласию и передаёт выбор правительству."
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "ru": "Сын или дочь рабочего класса с безупречной партийной характеристикой."
+  "en": "A loyal member of the Party, with a spotless record.",
+  "ru": "Верный член Партии с безупречной характеристикой."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -23795,6 +23807,34 @@
   "en": "One Country Again",
   "ru": "Снова одна страна"
  },
+ "te_cfl.13.a": {
+  "en": "Agree. We will stop when they stop.",
+  "ru": "Согласны. Мы остановимся, когда остановятся они."
+ },
+ "te_cfl.13.a_tt": {
+  "en": "The war ends once every ally that must agree has done so. None of our war goals is enforced, land that we occupy goes back to its owners and so does ours, and a [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins with every country we fought.",
+  "ru": "Война закончится, как только это одобрят все союзники, чьё согласие обязательно. Ни одна из наших целей войны не будет достигнута, занятые нами земли вернутся владельцам, как и наши, и со всеми странами, с которыми мы воевали, начнётся [concept_truce|l] сроком на [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] мес."
+ },
+ "te_cfl.13.b": {
+  "en": "No. We have war aims of our own.",
+  "ru": "Нет. У нас свои цели в этой войне."
+ },
+ "te_cfl.13.b_tt": {
+  "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
+  "ru": "Война продолжается, и страна [SCOPE.sCountry('te_cfl_us').GetName] и страна [SCOPE.sCountry('te_cfl_enemy').GetName] не смогут предлагать друг другу перемирие шесть месяцев."
+ },
+ "te_cfl.13.d": {
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
+  "ru": "Страна [SCOPE.sCountry('te_cfl_us').GetName] договорилась со страной [SCOPE.sCountry('te_cfl_enemy').GetName] остановить войну там, где стоят армии. Каждая из двух сохранит земли другой, которыми владела на момент соглашения. Без нас они подписать не могут: мы сражаемся на стороне страны [SCOPE.sCountry('te_cfl_us').GetName] ради собственных военных целей, а о них в бумаге нет ни слова. У нас есть месяц на ответ."
+ },
+ "te_cfl.13.f": {
+  "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
+  "ru": "Внизу проекта была одна строка для нашей подписи. У остальных — по две: для правительства и для армии.\\n\\n«Кто это писал?» — спросил генерал.\\n\\n«Они, вместе. Нам прислали чистовик».\\n\\n«Карта приложена?»\\n\\nСекретарь развернул карту и придержал углы. Генерал нашёл место, где стояли наши войска, и положил на него палец. Линия на карте проходила далеко в стороне, между двумя другими армиями.\\n\\n«На обороте есть примечание о нас, — сказал секретарь. — Там сказано, что наши войска возвращаются домой той же дорогой, какой пришли»."
+ },
+ "te_cfl.13.t": {
+  "en": "A Paper We Did Not Write",
+  "ru": "Бумага, написанная не нами"
+ },
  "te_cfl.2.a": {
   "en": "No. We took it and we will govern it.",
   "ru": "Нет. Мы взяли эту землю, нам ею и править."
@@ -23808,8 +23848,8 @@
   "ru": "Дадим им учреждения, печать и нашу защиту."
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "ru": "Занятые нами области, которые являются [Concept('concept_homeland','$concept_homelands|q$')] народа страны [SCOPE.sCountry('te_cfl_them').GetName], образуют отдельную страну — нашу [Concept('concept_puppet','марионетку')]. Прочие занятые земли остаются за нами. Мы возвращаем половину [Concept('concept_infamy','дурной славы')], которой нам стоило перемирие.\\nТогда линия прекращения огня проходит между новой страной и страной [SCOPE.sCountry('te_cfl_them').GetName], которая может потребовать, чтобы мы отказались от марионетки."
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ru": "Занятые нами области, которые являются [Concept('concept_homeland','$concept_homelands|q$')] народа страны [SCOPE.sCountry('te_cfl_them').GetName], образуют отдельную страну — нашу [Concept('concept_puppet','марионетку')]. Прочие занятые земли остаются за нами. Мы возвращаем половину [Concept('concept_infamy','дурной славы')], которой нам стоил захват этих областей.\\nТогда линия прекращения огня проходит между новой страной и страной [SCOPE.sCountry('te_cfl_them').GetName], которая может потребовать, чтобы мы отказались от марионетки."
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -23894,6 +23934,42 @@
  "te_cfl.7.t": {
   "en": "Five More Years",
   "ru": "Ещё пять лет"
+ },
+ "te_coup.1.a": {
+  "en": "Hold the ministries. Find out who is still with us.",
+  "ru": "Удерживайте министерства. Выясните, кто ещё с нами."
+ },
+ "te_coup.1.b": {
+  "en": "Let them through. I will not have the army fire on itself.",
+  "ru": "Пропустите их. Я не позволю армии стрелять в саму себя."
+ },
+ "te_coup.1.d_campaign": {
+  "en": "The troops fighting the rebellion have heard talk of concessions, and their officers say that they will not be the last to die for land the government means to give away. [SCOPE.sCharacter('te_coup_leader').GetFullName] speaks for them now. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] has stopped answering the government's orders and is giving orders of [SCOPE.sCharacter('te_coup_leader').GetHerHis] own.",
+  "ru": "До войск, сражающихся с мятежом, дошли разговоры об уступках, и их офицеры говорят, что не станут последними, кто умрёт за землю, которую правительство намерено отдать. Теперь за них говорит [SCOPE.sCharacter('te_coup_leader').GetFullName]. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] больше не отвечает на приказы правительства и отдаёт [SCOPE.sCharacter('te_coup_leader').GetHerHis] собственные."
+ },
+ "te_coup.1.d_default": {
+  "en": "The treasury has stopped paying its debts, and the army does not expect to be paid either. [SCOPE.sCharacter('te_coup_leader').GetFullName] has told the officers that a government which cannot pay soldiers cannot command them. Several units have put themselves under [SCOPE.sCharacter('te_coup_leader').GetHerHis] orders.",
+  "ru": "Казна перестала платить по долгам, и армия тоже не ждёт жалованья. [SCOPE.sCharacter('te_coup_leader').GetFullName] внушает офицерам, что правительство, неспособное платить солдатам, не вправе ими командовать. Несколько частей перешли под [SCOPE.sCharacter('te_coup_leader').GetHerHis] начало."
+ },
+ "te_coup.1.d_paid": {
+  "en": "Officers with no private means have been settling their debts, and none of them will say who is paying. Most of them serve under [SCOPE.sCharacter('te_coup_leader').GetFullName], who has now refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving without orders from us.",
+  "ru": "Офицеры без личного состояния расплачиваются с долгами, и никто из них не говорит, кто за это платит. Большинство служит под началом человека по имени [SCOPE.sCharacter('te_coup_leader').GetFullName], и вызов правительства этот человек уже отвергает. Части под [SCOPE.sCharacter('te_coup_leader').GetHerHis] командованием выдвигаются без наших приказов."
+ },
+ "te_coup.1.d_revolution": {
+  "en": "[SCOPE.sCharacter('te_coup_leader').GetFullName] has sent word that the army will not wait for the revolution. The message says that the government has let it grow and that soldiers will now do what ministers have not. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving, and none of them has orders from us.",
+  "ru": "[SCOPE.sCharacter('te_coup_leader').GetFullName] передаёт: армия не станет ждать революции. В послании говорится, что правительство позволило ей разрастись и что теперь солдаты сделают то, чего не сделали министры. Части под [SCOPE.sCharacter('te_coup_leader').GetHerHis] командованием уже выдвигаются, и ни одна из них не получала наших приказов."
+ },
+ "te_coup.1.d_war": {
+  "en": "The officers have settled among themselves who lost the war, and they have settled on us. [SCOPE.sCharacter('te_coup_leader').GetFullName] has refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are leaving their barracks, and commanders elsewhere are being asked which side they will take.",
+  "ru": "Офицеры решили между собой, кто проиграл войну, и решили, что это мы. [SCOPE.sCharacter('te_coup_leader').GetFullName] отвечает отказом на вызов правительства. Части под [SCOPE.sCharacter('te_coup_leader').GetHerHis] командованием покидают казармы, а командиров в других местах спрашивают, чью сторону они примут."
+ },
+ "te_coup.1.f": {
+  "en": "\\\"We counted them as they went by, because my brother said that somebody would want to know. He gave up when it got dark. They were very quiet. One of them asked us for water, and I brought him some, and I asked where they were going. He said that he had been told it was a parade. I said that it was a strange hour for one, and he gave me back the cup and thanked me.\\\"",
+  "ru": "«Мы считали их, пока они шли мимо: брат сказал, что кто-нибудь захочет это знать. Когда стемнело, он бросил. Они шли очень тихо. Один попросил воды, я принёс ему и спросил, куда они идут. Он ответил, что ему сказали — на парад. Я сказал, что для парада время странное, а он вернул мне кружку и поблагодарил»."
+ },
+ "te_coup.1.t": {
+  "en": "Orders From Someone Else",
+  "ru": "Приказы от кого-то другого"
  },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
@@ -24392,8 +24468,8 @@
   "ru": "Скажите им, что день близок."
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "ru": "Теперь мы можем провозгласить веру, не превращая приверженцев старой веры в [Concept('concept_radical', 'радикалов')], с помощью #b «Подготовить разрыв»#! в записи журнала #b «$je_create_new_religion$»#!"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "ru": "Низкая готовность больше не превращает приверженцев старой веры в [Concept('concept_radical', 'радикалов')], когда мы провозглашаем веру, хотя выбор судьбы их имущества — по-прежнему да. Провозгласите её с помощью #b «Подготовить разрыв»#! в записи журнала #b «$je_create_new_religion$»#!"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
@@ -27899,6 +27975,134 @@
   "en": "The Last Shift",
   "ru": "Последняя смена"
  },
+ "te_jud_docket_events.13.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.13.b": {
+  "en": "A country that wants industry must put up with smoke.",
+  "ru": "Стране, которой нужна промышленность, придётся мириться с дымом."
+ },
+ "te_jud_docket_events.13.c": {
+  "en": "No one has a right to poison a neighbor's field.",
+  "ru": "Никто не вправе травить поле соседа."
+ },
+ "te_jud_docket_events.13.d": {
+  "en": "Farmers downwind of a large works have asked the highest court to stop its smoke. They say that nothing has grown on the nearest fields for years and that the cattle are sick. The owners answer that the works feeds the town, that every town has smoke, and that they have offered to buy the land.",
+  "ru": "Фермеры с подветренной стороны большого завода просят высший суд прекратить его дым. Они говорят, что на ближайших полях уже много лет ничего не растёт, а скот болеет. Владельцы отвечают, что завод кормит город, что дым есть в каждом городе и что они предлагали выкупить землю."
+ },
+ "te_jud_docket_events.13.f": {
+  "en": "\\\"I will say it to you gentlemen as I said it to the company's man. I sowed clover four springs running, and each time it came up yellow and lay down. The orchard went first on the side that faces the chimney. He offered me a price for the farm. I told him I was not selling a farm, I was asking him to put out a fire.\\\"",
+  "ru": "«Я скажу вам, господа, то же, что сказал человеку от компании. Четыре весны подряд я сеял клевер, и всякий раз он всходил жёлтым и ложился. Сад первым погиб с той стороны, что смотрит на трубу. Он назвал мне цену за ферму. Я сказал ему, что не ферму продаю, а прошу его потушить пожар»."
+ },
+ "te_jud_docket_events.13.t": {
+  "en": "The Smoke Case",
+  "ru": "Дело о дыме"
+ },
+ "te_jud_docket_events.14.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.14.b": {
+  "en": "The order is lawful, and the air needs it.",
+  "ru": "Приказ законен, и воздуху он необходим."
+ },
+ "te_jud_docket_events.14.c": {
+  "en": "An order this large should have been a law.",
+  "ru": "Столь крупный приказ должен был быть законом."
+ },
+ "te_jud_docket_events.14.d": {
+  "en": "The owners of the country's power stations and furnaces have sued over our capture standard. They say that no law tells them to catch the carbon in their smoke, and that so large a change can't rest on an order from the government. Our lawyers say that the power to regulate smoke has always included the power to say what must be taken out of it.",
+  "ru": "Владельцы электростанций и печей страны подали в суд из-за нашего норматива улавливания. Они говорят, что ни один закон не велит им улавливать углерод из их дыма и что столь большая перемена не может опираться на приказ правительства. Наши юристы отвечают, что право регулировать дым всегда включало право указывать, что из него нужно извлекать."
+ },
+ "te_jud_docket_events.14.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.14.f": {
+  "en": "\\\"How much does the unit take?\\\"\\n\\\"About a fifth of what the station makes. We burn more coal to run the thing that catches the smoke from the coal.\\\"\\n\\\"But it catches it.\\\"\\n\\\"It does. I have nothing against the unit. I would like to know who gets to tell me to buy one.\\\"",
+  "ru": "«Сколько забирает установка?»\\n«Примерно пятую часть того, что вырабатывает станция. Мы жжём больше угля, чтобы крутить штуку, которая ловит дым от угля».\\n«Но ведь ловит».\\n«Ловит. Я ничего не имею против установки. Я хотел бы знать, кто вправе велеть мне её купить»."
+ },
+ "te_jud_docket_events.14.t": {
+  "en": "The Capture Order Case",
+  "ru": "Дело о приказе об улавливании"
+ },
+ "te_jud_docket_events.15.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.15.b": {
+  "en": "Everyone burned the oil.",
+  "ru": "Нефть жгли все."
+ },
+ "te_jud_docket_events.15.c": {
+  "en": "Those who sold the harm should pay for it.",
+  "ru": "Кто продавал вред, тот и должен за него платить."
+ },
+ "te_jud_docket_events.15.d": {
+  "en": "A farming district has lost its harvest to drought three times in ten years. It has sued the country's largest oil companies for their share of the loss, worked out from how much of the world's carbon came from their wells. The companies say that everyone burned the oil, and that no court can trace one dry field to one well.",
+  "ru": "Сельский округ трижды за десять лет терял урожай из-за засухи. Он подал в суд на крупнейшие нефтяные компании страны, требуя с них долю убытков, рассчитанную по тому, какая часть мирового углерода вышла из их скважин. Компании говорят, что нефть жгли все и что ни один суд не проследит путь от одного засохшего поля к одной скважине."
+ },
+ "te_jud_docket_events.15.f": {
+  "en": "Remarks overheard in the queue for the public gallery:\\n\\n\\\"They knew. It was in their own reports, and they went on drilling.\\\"\\n\\n\\\"I drove here. So did you. Who is suing us?\\\"\\n\\n\\\"If they win, my pension fund pays for it.\\\"\\n\\n\\\"My brother has sold the herd. Somebody ought to answer for that.\\\"",
+  "ru": "Реплики, услышанные в очереди на места для публики:\\n\\n«Они знали. Это было в их собственных отчётах, а они всё бурили».\\n\\n«Я приехал сюда на машине. Ты тоже. А на нас кто подаёт?»\\n\\n«Если они выиграют, заплатит мой пенсионный фонд».\\n\\n«Мой брат продал стадо. Кто-то должен за это ответить»."
+ },
+ "te_jud_docket_events.15.t": {
+  "en": "The Climate Damages Case",
+  "ru": "Дело о климатическом ущербе"
+ },
+ "te_jud_docket_events.16.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.16.b": {
+  "en": "These cars save more lives than they take.",
+  "ru": "Эти машины спасают больше жизней, чем отнимают."
+ },
+ "te_jud_docket_events.16.c": {
+  "en": "The company that wrote the driver answers for the driver.",
+  "ru": "Кто написал водителя, тот за водителя и отвечает."
+ },
+ "te_jud_docket_events.16.d": {
+  "en": "A car with no one at the wheel struck and killed a person who was crossing the road. The family has sued the company that wrote the software. The company says that its cars kill far fewer people than drivers do, and that the passenger had agreed to its terms. The highest court must say who answers for a car that no one was driving.",
+  "ru": "Автомобиль, за рулём которого никого не было, сбил насмерть человека, переходившего дорогу. Семья подала в суд на компанию, написавшую программу. Компания говорит, что её машины убивают гораздо меньше людей, чем водители, и что пассажир согласился с её условиями. Высший суд должен решить, кто отвечает за машину, которую никто не вёл."
+ },
+ "te_jud_docket_events.16.f": {
+  "en": "At the crossing the technicians set a dummy on a rail and drew it over the road. The car stopped. They moved the lamp, wet the road and drew it across again, and the car stopped. On the ninth run they hung shopping bags from the dummy's arms. The car slowed, seemed to consider it, and drove on. One of them wrote down the time. Nobody spoke for a while, and then they set the dummy up again.",
+  "ru": "На переходе техники поставили манекен на рельс и протащили его через дорогу. Машина остановилась. Они передвинули фонарь, полили дорогу водой и протащили снова — машина остановилась. На девятом заезде они повесили манекену на руки пакеты с покупками. Машина притормозила, будто задумалась, и поехала дальше. Один из техников записал время. Некоторое время все молчали, а потом снова поставили манекен."
+ },
+ "te_jud_docket_events.16.t": {
+  "en": "The Driverless Car Case",
+  "ru": "Дело о беспилотном автомобиле"
+ },
+ "te_jud_docket_events.17.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.17.b": {
+  "en": "A country may choose what it taxes.",
+  "ru": "Страна вправе сама выбирать, что облагать налогом."
+ },
+ "te_jud_docket_events.17.c": {
+  "en": "A tax on progress is a fine for nothing wrong.",
+  "ru": "Налог на прогресс — это штраф за то, в чём нет ничего дурного."
+ },
+ "te_jud_docket_events.17.d": {
+  "en": "A manufacturer has refused to pay our tax on its robots. It says that a robot is a tool, that no one was ever taxed for owning a better hammer, and that a tax on one way of working is a fine for doing nothing wrong. Our lawyers say that the wages the robots replaced used to pay for schools and hospitals, and that a country may choose what it taxes.",
+  "ru": "Один промышленник отказался платить наш налог на своих роботов. Он говорит, что робот — это инструмент, что никого ещё не облагали налогом за то, что у него молоток получше, и что налог на один из способов работы — это штраф ни за что. Наши юристы отвечают, что из зарплат, которые вытеснили роботы, раньше оплачивались школы и больницы и что страна вправе сама выбирать, что облагать налогом."
+ },
+ "te_jud_docket_events.17.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.17.f": {
+  "en": "To the tax office, from the manufacturer's accountants:\\n\\nWe return the form for Line 2 unpaid. It asks how many workers each machine replaces. Machine 6 does the work of eleven people, or of none, since we never employed anyone to do what it does. Machine 7 replaced Machine 5. We ask to be told which figure the office would like, and under what section.",
+  "ru": "В налоговую службу, от бухгалтеров промышленника:\\n\\nВозвращаем бланк по строке 2 без оплаты. В нём спрашивается, скольких рабочих заменяет каждая машина. Машина 6 делает работу одиннадцати человек — или ни одного, поскольку мы никогда никого не нанимали делать то, что делает она. Машина 7 заменила машину 5. Просим сообщить, какую цифру служба желала бы получить и по какому разделу."
+ },
+ "te_jud_docket_events.17.t": {
+  "en": "The Robot Tax Case",
+  "ru": "Дело о налоге на роботов"
+ },
  "te_jud_docket_events.2.a": {
   "en": "Let the judges decide.",
   "ru": "Пусть решают судьи."
@@ -27943,13 +28147,25 @@
   "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
   "ru": "Высший суд вынес решение в пользу газеты. По мнению судей, правительство не доказало, что публикация истории причинит стране непоправимый вред. Следующая часть выйдет завтра."
  },
+ "te_jud_docket_events.20.d_capture": {
+  "en": "The highest court has ruled for the owners. An order that changes a whole industry needs plain words in a law, the judges found, and there were none. The units already fitted may run, but the plants can no longer be made to keep them running at full load.",
+  "ru": "Высший суд вынес решение в пользу владельцев. Приказу, меняющему целую отрасль, нужны прямые слова в законе, постановили судьи, а их не было. Уже поставленные установки могут работать, но предприятия больше нельзя заставить держать их на полной мощности."
+ },
  "te_jud_docket_events.20.d_climate": {
   "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
   "ru": "Высший суд обязал правительство сократить выбросы страны. Государству известно об угрозе жизни граждан, постановили судьи, и оно обязано внести свой вклад в её предотвращение. Заводы спрашивают, насколько велика будет их доля."
  },
+ "te_jud_docket_events.20.d_damages": {
+  "en": "The highest court has ruled for the district. The companies knew what their product would do, the judges found, and must bear a part of the cost in proportion to what they sold. Other districts are adding up their own losses.",
+  "ru": "Высший суд вынес решение в пользу округа. Компании знали, что натворит их продукция, постановили судьи, и должны нести часть расходов соразмерно проданному. Другие округа подсчитывают собственные убытки."
+ },
  "te_jud_docket_events.20.d_dossier": {
   "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
   "ru": "Высший суд отменил приговор офицеру. Приговор, вынесенный на основании скрытых от защиты доказательств, заявили судьи, — это не приговор. Генеральный штаб протестует, а офицер просит вернуть ему прежнее звание."
+ },
+ "te_jud_docket_events.20.d_driver": {
+  "en": "The highest court has ruled for the family. Whoever puts a driver on the road answers for it, the judges found, and the software was the driver. The company has taken its cars off some streets while it works out what they may cost it.",
+  "ru": "Высший суд вынес решение в пользу семьи. Кто выпускает водителя на дорогу, тот за него и отвечает, постановили судьи, а водителем была программа. Компания убрала свои машины с некоторых улиц, пока подсчитывает, во что они могут ей обойтись."
  },
  "te_jud_docket_events.20.d_formula": {
   "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
@@ -27958,6 +28174,10 @@
  "te_jud_docket_events.20.d_gold": {
   "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
   "ru": "Высший суд вынес решение в пользу держателей облигаций. Государство вправе выбирать свои деньги, постановили судьи, но не вправе переписывать уже данное обещание. Казначейству придётся покрыть разницу по каждой облигации, обещавшей золото."
+ },
+ "te_jud_docket_events.20.d_robot": {
+  "en": "The highest court has ruled for the manufacturer. A tax must fall alike on those who do the same work, the judges found, and this one falls on a firm for how it does it. The tax stays on the books, but much of what it raised must be paid back.",
+  "ru": "Высший суд вынес решение в пользу промышленника. Налог должен равно ложиться на тех, кто делает одну и ту же работу, постановили судьи, а этот ложится на фирму за то, как она её делает. Налог остаётся в своде законов, но большую часть собранного придётся вернуть."
  },
  "te_jud_docket_events.20.d_schools": {
   "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
@@ -27970,6 +28190,10 @@
  "te_jud_docket_events.20.d_shift": {
   "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
   "ru": "Высший суд вынес решение в пользу рабочих. То, что знают машины, постановили судьи, взято у людей, которые их обучали, и за это нужно заплатить. Фирма должна выделить уволенным рабочим их долю, и другим фирмам придётся поступить так же."
+ },
+ "te_jud_docket_events.20.d_smoke": {
+  "en": "The highest court has ruled for the farmers. A works may not use the air over other people's land as its chimney, the judges found, and this one must cut its smoke or put out its furnaces. Other towns have sent for copies of the judgment.",
+  "ru": "Высший суд вынес решение в пользу фермеров. Завод не вправе превращать воздух над чужой землёй в свою дымовую трубу, постановили судьи, и этому заводу придётся сократить дым или погасить печи. Другие города запросили копии решения."
  },
  "te_jud_docket_events.20.d_strike": {
   "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
@@ -28011,13 +28235,25 @@
   "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
   "ru": "Высший суд запретил газете продолжать публикацию. Судьи постановили, что правительство вправе хранить свои бумаги в тайне и что копия, добытая вором, не даёт издателю никаких прав на них. Тираж изъят."
  },
+ "te_jud_docket_events.21.d_capture": {
+  "en": "The highest court has upheld the capture standard. The power to regulate smoke would mean little, the judges found, if it stopped at the part that does the most harm. The owners must fit the units and pay for them.",
+  "ru": "Высший суд оставил в силе норматив улавливания. Право регулировать дым мало чего стоило бы, постановили судьи, если бы кончалось на той его части, что вредит больше всего. Владельцы должны поставить установки и заплатить за них."
+ },
  "te_jud_docket_events.21.d_climate": {
   "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
   "ru": "Высший суд отклонил иск граждан. Опасность реальна, постановили судьи, но как с ней бороться — решать правительству. Адвокаты граждан призвали сторонников вынести вопрос на улицы."
  },
+ "te_jud_docket_events.21.d_damages": {
+  "en": "The highest court has ruled for the companies. The harm is real, the judges found, but it has too many authors for a court to divide it among them. The district's lawyers have said that they will ask for a law instead.",
+  "ru": "Высший суд вынес решение в пользу компаний. Вред настоящий, постановили судьи, но виновников слишком много, чтобы суд мог разделить его между ними. Юристы округа заявили, что вместо этого будут добиваться закона."
+ },
  "te_jud_docket_events.21.d_dossier": {
   "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
   "ru": "Высший суд оставил приговор в силе. Судьи постановили, что армейские суды вправе тайно слушать то, что безопасность страны требует держать в тайне. Семья офицера заявила, что не отступит."
+ },
+ "te_jud_docket_events.21.d_driver": {
+  "en": "The highest court has ruled for the company. The software met every standard the law sets for it, the judges found, and a maker who has met them is not to blame for a death it could not foresee. The family has asked who is.",
+  "ru": "Высший суд вынес решение в пользу компании. Программа отвечала всем требованиям, которые предъявляет к ней закон, постановили судьи, а выполнивший их производитель не виновен в смерти, которую не мог предвидеть. Семья спрашивает, кто же тогда виновен."
  },
  "te_jud_docket_events.21.d_formula": {
   "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
@@ -28026,6 +28262,10 @@
  "te_jud_docket_events.21.d_gold": {
   "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
   "ru": "Высший суд вынес решение не в пользу держателей облигаций. Право чеканить монету, постановили судьи, включает право определять, чем платить долг. Старые облигации будут оплачены бумажными деньгами по номиналу."
+ },
+ "te_jud_docket_events.21.d_robot": {
+  "en": "The highest court has upheld the robot tax. The choice of what to tax belongs to those who make the laws, the judges found, and a court has no better view of it. The manufacturer has been told to pay what it owes, with interest.",
+  "ru": "Высший суд оставил в силе налог на роботов. Выбирать, что облагать налогом, — дело тех, кто пишет законы, постановили судьи, и суду тут виднее не становится. Промышленнику велено выплатить долг с процентами."
  },
  "te_jud_docket_events.21.d_schools": {
   "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
@@ -28038,6 +28278,10 @@
  "te_jud_docket_events.21.d_shift": {
   "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
   "ru": "Высший суд вынес решение в пользу фирмы. Рабочим заплатили за их время, постановили судьи, и то, чему они за это время научили машины, принадлежит работодателю. Профсоюзы объявили день протеста."
+ },
+ "te_jud_docket_events.21.d_smoke": {
+  "en": "The highest court has ruled for the works. Some smoke is the price of living near industry, the judges found, and the loss to the fields is less than the loss to the town if the furnaces went out. The farmers may take the owners' price for the land.",
+  "ru": "Высший суд вынес решение в пользу завода. Некоторое количество дыма — это плата за жизнь рядом с промышленностью, постановили судьи, и потеря полей для города меньше, чем потеря от погасших печей. Фермеры могут принять предложенную владельцами плату за землю."
  },
  "te_jud_docket_events.21.d_strike": {
   "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",
@@ -28691,6 +28935,106 @@
   "en": "The Long Debate",
   "ru": "Долгие прения"
  },
+ "te_ln.1.a": {
+  "en": "Give them five more years.",
+  "ru": "Дайте им ещё пять лет."
+ },
+ "te_ln.1.a_tt": {
+  "en": "The debt is repaid over five more years, in smaller monthly payments. The interest rate stays the same.",
+  "ru": "Долг будет выплачиваться ещё пять лет меньшими ежемесячными платежами. Процентная ставка не меняется."
+ },
+ "te_ln.1.b": {
+  "en": "Write off part of it.",
+  "ru": "Списать часть долга."
+ },
+ "te_ln.1.b_tt": {
+  "en": "We give up #R 25%#! of what we are owed.",
+  "ru": "Мы отказываемся от #R 25%#! того, что нам должны."
+ },
+ "te_ln.1.c": {
+  "en": "They signed the first schedule.",
+  "ru": "Они подписали первый график."
+ },
+ "te_ln.1.c_tt": {
+  "en": "The terms of the loan stay as they are.",
+  "ru": "Условия займа остаются прежними."
+ },
+ "te_ln.1.d": {
+  "en": "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] has asked us to change the terms of its loan. It still owes us @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K], and says that the monthly payments are more than its budget can carry. It may ask this only once.",
+  "ru": "Страна [SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] просит нас изменить условия её займа. Она всё ещё должна нам @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K] и говорит, что ежемесячные платежи не по силам её бюджету. Просить об этом она может лишь однажды."
+ },
+ "te_ln.1.f": {
+  "en": "The clerk laid two sheets side by side on the desk. The first was the schedule both governments had signed. The second was the same schedule with smaller figures and more rows.\\n\\n\\\"They have filled in the new totals themselves,\\\" the clerk said. \\\"I checked the addition. It is correct.\\\"\\n\\n\\\"And the last row?\\\"\\n\\n\\\"Later than ours. They have left the space for our signature blank.\\\"",
+  "ru": "Клерк положил на стол два листа рядом. Первый был графиком, подписанным обоими правительствами. Второй — тем же графиком с меньшими суммами и большим числом строк.\\n\\n«Новые итоги они вписали сами, — сказал клерк. — Я проверил сложение. Всё верно».\\n\\n«А последняя строка?»\\n\\n«Позже нашей. Место для нашей подписи они оставили пустым»."
+ },
+ "te_ln.1.t": {
+  "en": "The Repayment Schedule",
+  "ru": "График погашения"
+ },
+ "te_ln.10.a": {
+  "en": "Help the countries that are worst off.",
+  "ru": "Помочь тем странам, кому хуже всех."
+ },
+ "te_ln.10.a_tt": {
+  "en": "We offer #v 2.5%#! of their [concept_gdp] a year, for four years, to countries that have [concept_devastation] or large debts.",
+  "ru": "Мы предлагаем #v 2,5%#! их [Concept('concept_gdp','ВВП')] в год на четыре года странам, где есть [concept_devastation|l] или крупные долги."
+ },
+ "te_ln.10.b": {
+  "en": "Help our friends.",
+  "ru": "Помочь нашим друзьям."
+ },
+ "te_ln.10.b_tt": {
+  "en": "We offer #v 1.5%#! of their [concept_gdp] a year, for four years, to members of our [concept_power_bloc] and to countries with good relations with us.",
+  "ru": "Мы предлагаем #v 1,5%#! их [Concept('concept_gdp','ВВП')] в год на четыре года членам нашего [Concept('concept_power_bloc','блока государств')] и странам, с которыми у нас хорошие отношения."
+ },
+ "te_ln.10.c": {
+  "en": "We will keep the money.",
+  "ru": "Мы оставим деньги себе."
+ },
+ "te_ln.10.c_tt": {
+  "en": "No program is announced. We can announce one later.",
+  "ru": "Программа не объявляется. Мы сможем объявить её позже."
+ },
+ "te_ln.10.d": {
+  "en": "Our government is ready to pay for new industry in poorer countries. We must decide who will be invited. The poorest are asked first, and we stop once the offers would cost us 1% of our output a year. Each government may accept or refuse.",
+  "ru": "Наше правительство готово оплатить новую промышленность в бедных странах. Мы должны решить, кого пригласить. Сначала спросят самых бедных, и мы остановимся, когда предложения будут стоить нам 1% нашего выпуска в год. Каждое правительство вправе согласиться или отказаться."
+ },
+ "te_ln.10.f": {
+  "en": "From the instructions to the drafting office:\\n\\nPrepare one letter for all of them. Change only the name and the sum.\\nState the sum for one year, and state for how many years.\\nDo not describe what the money should buy. Their own investors will decide.\\nLeave room at the bottom for an answer.",
+  "ru": "Из указаний отделу составления документов:\\n\\nПодготовьте одно письмо для всех. Меняйте только название и сумму.\\nУкажите сумму за один год и на сколько лет.\\nНе описывайте, что следует покупать на эти деньги. Решат их собственные инвесторы.\\nОставьте внизу место для ответа."
+ },
+ "te_ln.10.t": {
+  "en": "Money for Other Countries",
+  "ru": "Деньги для других стран"
+ },
+ "te_ln.11.a": {
+  "en": "We accept the money.",
+  "ru": "Мы принимаем деньги."
+ },
+ "te_ln.11.a_tt": {
+  "en": "We sign a treaty with $te_economic_aid$ that binds the donor for four years.",
+  "ru": "Мы подписываем договор со статьёй «$te_economic_aid$», обязывающий донора на четыре года."
+ },
+ "te_ln.11.b": {
+  "en": "We will manage without it.",
+  "ru": "Мы обойдёмся без них."
+ },
+ "te_ln.11.b_tt": {
+  "en": "We sign no treaty and receive no money.",
+  "ru": "Мы не подписываем договор и не получаем денег."
+ },
+ "te_ln.11.d": {
+  "en": "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us.",
+  "ru": "Страна [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] предлагает оплатить новую промышленность в нашей стране. Деньги будут поступать ежемесячно четыре года, и возвращать их не придётся. Пока действует договор, страна [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] приобретает влияние на нас."
+ },
+ "te_ln.11.f": {
+  "en": "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\\n\\n\\\"Is there a second page?\\\"\\n\\n\\\"No. I looked in the envelope.\\\"\\n\\n\\\"Then read me the last paragraph again.\\\"\\n\\n\\\"They ask for a reply. They say the first payment follows the signature.\\\"",
+  "ru": "Письмо было на одну страницу, и большую часть страницы занимала таблица. Один депутат зачитывал цифры, другой выписывал их на доску.\\n\\n«Есть вторая страница?»\\n\\n«Нет. Я заглянул в конверт».\\n\\n«Тогда прочтите мне ещё раз последний абзац».\\n\\n«Они просят ответить. Пишут, что первый платёж последует за подписью»."
+ },
+ "te_ln.11.t": {
+  "en": "An Offer of Aid",
+  "ru": "Предложение помощи"
+ },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
   "ru": "Мы дали слово. Платим."
@@ -29270,6 +29614,110 @@
  "te_nationalization.3.t": {
   "en": "The Price of It",
   "ru": "Цена вопроса"
+ },
+ "te_occ.1.a": {
+  "en": "The army stays until the work is done.",
+  "ru": "Армия останется, пока дело не будет сделано."
+ },
+ "te_occ.1.a_tt": {
+  "en": "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. A journal entry holds our choices.",
+  "ru": "Мы оккупируем страну [SCOPE.sCountry('te_occ_l').GetName] не более чем на #v 10#! лет. Она не может начать [Concept('concept_diplomatic_play','дипломатическую игру')], кроме как за независимость, если это наш [Concept('concept_subject','субъект')]. Гарнизон обходится нам в год в #R 0,5%#!–#R 1,5%#! её [Concept('concept_gdp','ВВП')] и до #R 100#! [Concept('concept_authority','авторитета')] в зависимости от её размера. Наши решения собраны в записи журнала."
+ },
+ "te_occ.1.b": {
+  "en": "We have done what we came for. Bring them home.",
+  "ru": "Мы сделали то, за чем пришли. Верните их домой."
+ },
+ "te_occ.1.b_tt": {
+  "en": "The new government is left to itself.",
+  "ru": "Новое правительство предоставлено самому себе."
+ },
+ "te_occ.1.d": {
+  "en": "The war has given [SCOPE.sCountry('te_occ_l').GetName] a government that we chose, and the peace has been made. Our officers there report that the new ministers have few friends and are asking whether our army will stay. If we go home now, they will have to manage alone. If we stay, we can hold the country, punish it or rebuild it, until the new government can stand without us.",
+  "ru": "Война дала стране [SCOPE.sCountry('te_occ_l').GetName] правительство по нашему выбору, и мир заключён. Наши офицеры там сообщают, что у новых министров мало друзей и что они спрашивают, останется ли наша армия. Если мы уйдём сейчас, им придётся справляться самим. Если останемся, мы сможем удерживать страну, наказывать её или восстанавливать, пока новое правительство не сумеет устоять без нас."
+ },
+ "te_occ.1.f": {
+  "en": "From the report of an officer in the capital:\\n\\nThe new minister received me in his predecessor's office. The clerks were still carrying the old files down to the yard. He asked how many of my men would be here in the spring, and I told him that I had not been told.\\n\\nHe asked me to write to you and find out. He has a budget to draw up and says that he can't do it without knowing.",
+  "ru": "Из донесения офицера в столице:\\n\\nНовый министр принял меня в кабинете своего предшественника. Клерки всё ещё выносили старые папки во двор. Он спросил, сколько моих людей будет здесь весной, и я ответил, что мне этого не сообщали.\\n\\nОн попросил меня написать вам и выяснить. Ему нужно составить бюджет, и он говорит, что не может этого сделать, не зная."
+ },
+ "te_occ.1.t": {
+  "en": "Who Governs the Beaten?",
+  "ru": "Кто правит побеждёнными?"
+ },
+ "te_occ.3.a": {
+  "en": "Give them the date, and put our name to it.",
+  "ru": "Назовите им дату и скрепите её нашим именем."
+ },
+ "te_occ.3.b": {
+  "en": "It is too soon to say.",
+  "ru": "Об этом говорить ещё рано."
+ },
+ "te_occ.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_occ_l').GetName] asks when our army will leave. Its ministers say that they are taken for our servants as long as nobody can name the day. They propose that we go in a year, and want the date in writing so that they can show it to their people.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_occ_l').GetName] спрашивает, когда уйдёт наша армия. Его министры говорят, что их будут считать нашими слугами, пока никто не может назвать этот день. Они предлагают, чтобы мы ушли через год, и хотят получить дату письменно, чтобы показать её своему народу."
+ },
+ "te_occ.3.f": {
+  "en": "Heard in the corridor outside the meeting:\\n\\n\\\"They want a date.\\\"\\n\\n\\\"They want it in writing.\\\"\\n\\n\\\"They have brought a calendar with them. The holidays are marked on it, and the weeks when the roads are bad.\\\"",
+  "ru": "Услышано в коридоре у зала заседаний:\\n\\n«Они хотят дату».\\n\\n«Они хотят получить её письменно».\\n\\n«Они принесли с собой календарь. На нём отмечены праздники и недели, когда дороги плохи»."
+ },
+ "te_occ.3.t": {
+  "en": "They Ask for a Day",
+  "ru": "Они просят назвать день"
+ },
+ "te_occ.4.a": {
+  "en": "We govern ourselves again.",
+  "ru": "Мы снова сами себе хозяева."
+ },
+ "te_occ.4.d_falls": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
+  "ru": "Последние солдаты оккупации покинули нашу страну. Правительство, созданное при них, лишилось единственных своих защитников. Его чиновников в лицо называют коллаборационистами, и несколько из них подали в отставку."
+ },
+ "te_occ.4.d_open": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is in office, and the opposition has let it stay there for now. Both sides say that the laws of the settlement will have to be argued over again.",
+  "ru": "Последние солдаты оккупации покинули нашу страну. Созданное при них правительство остаётся у власти, и оппозиция пока что это терпит. Обе стороны говорят, что о законах послевоенного устройства придётся спорить заново."
+ },
+ "te_occ.4.d_stands": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is still at its desks, and the laws of the settlement are in force. Many people who fought against the foreign army now call that government their own.",
+  "ru": "Последние солдаты оккупации покинули нашу страну. Созданное при них правительство по-прежнему сидит за своими столами, а законы послевоенного устройства действуют. Многие из тех, кто сражался с иностранной армией, теперь называют это правительство своим."
+ },
+ "te_occ.4.f": {
+  "en": "From a letter by a householder near the barracks:\\n\\nThey swept the yard before they went. The keys were left on a nail inside the gate, each with a label, and the boy next door has been trying them in the doors all morning.\\n\\nThe officer who was quartered with us left the rent on the kitchen table and a note about the stove. Your aunt has put the money in the tin and says that the room needs airing.",
+  "ru": "Из письма домовладельца, живущего близ казарм:\\n\\nПеред уходом они подмели двор. Ключи оставили на гвозде за воротами, каждый с биркой, и соседский мальчишка всё утро примеряет их к дверям.\\n\\nОфицер, что стоял у нас на постое, оставил на кухонном столе плату за комнату и записку про печку. Твоя тётка убрала деньги в жестянку и говорит, что комнату надо проветрить."
+ },
+ "te_occ.4.t": {
+  "en": "The Garrison Goes Home",
+  "ru": "Гарнизон уходит домой"
+ },
+ "te_occ.5.a": {
+  "en": "Welcome the garrison home.",
+  "ru": "Встретить гарнизон дома."
+ },
+ "te_occ.5.b": {
+  "en": "Let the country go its own way.",
+  "ru": "Пусть страна идёт своим путём."
+ },
+ "te_occ.5.c": {
+  "en": "The garrison goes, but the country stays under our protection.",
+  "ru": "Гарнизон уходит, но страна остаётся под нашей защитой."
+ },
+ "te_occ.5.d_falls": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has little support, and people jeered at our garrison as it left.",
+  "ru": "Наша оккупация страны [SCOPE.sCountry('te_occ_l').GetName] окончена. У созданного нами там правительства мало поддержки, и люди улюлюкали вслед уходящему гарнизону."
+ },
+ "te_occ.5.d_open": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there is still in office. Our officials don't agree on how long it will last without us.",
+  "ru": "Наша оккупация страны [SCOPE.sCountry('te_occ_l').GetName] окончена. Созданное нами там правительство всё ещё у власти. Наши чиновники расходятся во мнениях, долго ли оно продержится без нас."
+ },
+ "te_occ.5.d_stands": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has its own people behind it now, and its ministers saw our garrison off with a parade.",
+  "ru": "Наша оккупация страны [SCOPE.sCountry('te_occ_l').GetName] окончена. За созданным нами там правительством теперь стоит собственный народ, и его министры проводили наш гарнизон парадом."
+ },
+ "te_occ.5.f": {
+  "en": "From the quartermaster's last return:\\n\\nBlankets and stoves were handed to the town hospital against a receipt. The horses that were hired have gone back to their owners, and two claims for lameness are enclosed. The barracks was found to be short of eleven window panes, which have been paid for.\\n\\nThe garrison band asks whether it may keep the piano.",
+  "ru": "Из последней ведомости квартирмейстера:\\n\\nОдеяла и печки переданы городской больнице под расписку. Нанятые лошади возвращены владельцам, две жалобы на хромоту прилагаются. В казарме недосчитались одиннадцати оконных стёкол, за которые уплачено.\\n\\nОркестр гарнизона спрашивает, можно ли оставить себе пианино."
+ },
+ "te_occ.5.t": {
+  "en": "Our Army Comes Home",
+  "ru": "Наша армия возвращается домой"
  },
  "te_one_party.1.a": {
   "en": "Call the Central Committee together tonight, all of it.",
@@ -31411,6 +31859,78 @@
   "en": "Bubbles Over the Slope",
   "ru": "Пузыри над склоном"
  },
+ "te_self_government.1.a": {
+  "en": "In five years.",
+  "ru": "Через пять лет."
+ },
+ "te_self_government.1.b": {
+  "en": "In ten years.",
+  "ru": "Через десять лет."
+ },
+ "te_self_government.1.c": {
+  "en": "In fifteen years.",
+  "ru": "Через пятнадцать лет."
+ },
+ "te_self_government.1.d": {
+  "en": "Our colonial administration proposes a promised date for [SCOPE.sState('te_sg_place').GetName]. A legislative council would sit there first. For the last five years ministers chosen by the council would govern, and on the day the territory would become independent.\\n\\nA longer road leaves the new government better prepared. A shorter one brings its own ministers in sooner.",
+  "ru": "Наша колониальная администрация предлагает пообещать области [SCOPE.sState('te_sg_place').GetName] дату. Сначала там будет заседать законодательный совет. Последние пять лет будут править избранные советом министры, а в назначенный день территория станет независимой.\\n\\nБолее долгий путь лучше подготовит новое правительство. Более короткий раньше приведёт к власти её собственных министров."
+ },
+ "te_self_government.1.d_kept": {
+  "en": "The date is set and has been published. Our officials there work to it, and so do the parties that expect to govern afterward. We can let the promise stand, or withdraw it.",
+  "ru": "Дата назначена и обнародована. Наши чиновники там работают с оглядкой на неё, как и партии, рассчитывающие потом править. Мы можем оставить обещание в силе или отозвать его."
+ },
+ "te_self_government.1.d_subject": {
+  "en": "The government of [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] asks for the date on which it will be independent. It has its own ministers already. A date would settle the matter for its people, and it would bind us.\\n\\nA longer road leaves the new government better prepared.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] просит назвать дату, когда она станет независимой. У неё уже есть свои министры. Дата решила бы вопрос для её народа и связала бы нас.\\n\\nБолее долгий путь лучше подготовит новое правительство."
+ },
+ "te_self_government.1.e": {
+  "en": "In ten years, under the United Nations.",
+  "ru": "Через десять лет, под эгидой Организации Объединённых Наций."
+ },
+ "te_self_government.1.f": {
+  "en": "Memorandum for the council, from the head of the colonial administration.\\n\\n1. A clerk trained this year can run a district office in five years and a ministry in fifteen. We have trained few.\\n\\n2. The roll of voters has to be drawn up village by village. The survey department asks for two dry seasons.\\n\\n3. The police and the courts should pass to local officers before the treasury does.\\n\\n4. Whatever date is chosen should be announced there and here on the same morning. I attach a draft of the announcement in both languages, with the year left open.",
+  "ru": "Записка для совета от главы колониальной администрации.\\n\\n1. Клерк, обученный в этом году, сможет через пять лет руководить окружной конторой, а через пятнадцать — министерством. Мы обучили немногих.\\n\\n2. Списки избирателей придётся составлять деревня за деревней. Топографическая служба просит два сухих сезона.\\n\\n3. Полицию и суды следует передать местным офицерам раньше, чем казначейство.\\n\\n4. Какую бы дату ни выбрали, объявить её следует там и здесь в одно и то же утро. Прилагаю проект объявления на двух языках, год оставлен незаполненным."
+ },
+ "te_self_government.1.g": {
+  "en": "Withdraw the promise.",
+  "ru": "Отозвать обещание."
+ },
+ "te_self_government.1.h": {
+  "en": "Leave matters as they are.",
+  "ru": "Оставить всё как есть."
+ },
+ "te_self_government.1.t": {
+  "en": "The Road to Self-Government",
+  "ru": "Путь к самоуправлению"
+ },
+ "te_self_government.2.a": {
+  "en": "Lower the flag.",
+  "ru": "Спустить флаг."
+ },
+ "te_self_government.2.b": {
+  "en": "Ask for two more years.",
+  "ru": "Попросить ещё два года."
+ },
+ "te_self_government.2.c": {
+  "en": "Refuse to go.",
+  "ru": "Отказаться уходить."
+ },
+ "te_self_government.2.d": {
+  "en": "The date we promised [SCOPE.sState('te_sg_place').GetName] has come. Its ministers have a constitution ready, and its people expect the flag to change. Our governor asks for instructions.",
+  "ru": "Настал день, обещанный области [SCOPE.sState('te_sg_place').GetName]. Её министры подготовили конституцию, а народ ждёт смены флага. Наш губернатор просит указаний."
+ },
+ "te_self_government.2.d_subject": {
+  "en": "The date we promised [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] has come. Its government has invited delegations from abroad and expects our representative to sign the transfer. Our resident asks for instructions.",
+  "ru": "Настал день, обещанный стране [SCOPE.sCountry('te_sg_land').GetNameNoFormatting]. Её правительство пригласило делегации из-за рубежа и ждёт, что наш представитель подпишет акт о передаче власти. Наш резидент просит указаний."
+ },
+ "te_self_government.2.f": {
+  "en": "The order of the day has been printed. The troops parade at four. At sunset our flag is lowered and folded, and the governor's band plays our anthem for the last time as the anthem of this country. The new flag goes up at once, on the same mast. The new head of government speaks first, then the governor. The governor's household leaves for the harbor the next morning. The archives stay, except for the personal files, and a receipt will be signed for the keys of the treasury.",
+  "ru": "Распорядок дня отпечатан. В четыре — парад войск. На закате наш флаг спустят и сложат, а губернаторский оркестр в последний раз сыграет наш гимн как гимн этой страны. Новый флаг тотчас поднимут на той же мачте. Первым говорит новый глава правительства, затем губернатор. Наутро домочадцы губернатора отбывают в порт. Архивы остаются, кроме личных дел, а за ключи от казначейства будет выдана расписка."
+ },
+ "te_self_government.2.t": {
+  "en": "The Promised Day",
+  "ru": "Обещанный день"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "ru": "[SCOPE.sParty('sps_green_party').GetName]."
@@ -31438,6 +31958,110 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "ru": "Единственная легальная партия"
+ },
+ "te_spr.1.a": {
+  "en": "Then we had better be good at it.",
+  "ru": "Тогда нам стоит преуспеть в этом."
+ },
+ "te_spr.1.d": {
+  "en": "Wherever diplomats meet, the first question about a new treaty is now the same: what will [SCOPE.sCountry('te_spr_foe').GetName] say, and what will we? Each of us leads a camp of allies, and neither trusts the other. The government is asked to treat the rivalry as a lasting one, with a staff and a budget of its own.",
+  "ru": "Где бы ни встречались дипломаты, первый вопрос о новом договоре теперь один: что скажет страна [SCOPE.sCountry('te_spr_foe').GetName] и что скажем мы? Каждый из нас возглавляет лагерь союзников, и никто не доверяет другому. Правительству предлагают считать это соперничество долгим и выделить для него отдельный штат и бюджет."
+ },
+ "te_spr.1.f": {
+  "en": "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\\n\\n\\\"Blue for ours and red for theirs,\\\" the clerk suggested.\\n\\n\\\"And the rest?\\\"\\n\\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to write to every embassy for advice.",
+  "ru": "Новому отделу отвели две комнаты в конце коридора и карту мира. Его начальник всё первое утро решал, какие брать булавки.\\n\\n«Синие для наших, красные для их», — предложил клерк.\\n\\n«А остальные?»\\n\\nКлерк порылся в коробке. Белых было великое множество, и никто ещё не записал, что означает белая булавка. Решили первыми воткнуть белые, поскольку на это уйдёт больше всего времени, и написать во все посольства с просьбой о совете."
+ },
+ "te_spr.1.t": {
+  "en": "Two Powers, Two Camps",
+  "ru": "Две державы, два лагеря"
+ },
+ "te_spr.2.a": {
+  "en": "We will come. Put the difficult questions first.",
+  "ru": "Мы приедем. Начнём с трудных вопросов."
+ },
+ "te_spr.2.b": {
+  "en": "Decline politely. They want a photograph, not an agreement.",
+  "ru": "Вежливо отказаться. Им нужна фотография, а не соглашение."
+ },
+ "te_spr.2.d": {
+  "en": "[SCOPE.sCountry('te_spr_host').GetName] proposes a meeting of the two heads of government. The agenda is short: the places where our allies face each other, the weapons we both keep, and a way to reach one another quickly when something goes wrong. Our allies have already asked whether anything will be agreed about them without them.",
+  "ru": "Страна [SCOPE.sCountry('te_spr_host').GetName] предлагает встречу глав двух правительств. Повестка коротка: места, где наши союзники стоят друг против друга, оружие, которое есть у обоих, и способ быстро связаться, когда что-то пойдёт не так. Наши союзники уже спрашивают, не решат ли что-нибудь о них без них."
+ },
+ "te_spr.2.f": {
+  "en": "Notes of the advance party on the arrangements, for approval.\\n\\nThe table is to be round, since neither side would accept the other at its head. Each delegation will bring its own interpreters, and both will be in the room for every session. The two leaders will enter by separate doors at the same moment. We rehearsed this twice, and the doors are not the same width. The other side has offered to have theirs altered. We have accepted, and have promised in return to move the flags closer together.",
+  "ru": "Заметки передовой группы об организации встречи, на утверждение.\\n\\nСтол будет круглым, поскольку ни одна сторона не согласится видеть другую во главе. Каждая делегация привезёт своих переводчиков, и те и другие будут присутствовать на каждом заседании. Два лидера войдут через разные двери в один и тот же миг. Мы репетировали это дважды, и двери разной ширины. Другая сторона предложила переделать свою. Мы согласились и в ответ пообещали сдвинуть флаги поближе."
+ },
+ "te_spr.2.t": {
+  "en": "An Invitation to Talk",
+  "ru": "Приглашение к разговору"
+ },
+ "te_spr.3.a": {
+  "en": "Send them an engineer, and the money to build with.",
+  "ru": "Послать им инженера и денег на стройку."
+ },
+ "te_spr.3.b": {
+  "en": "Tell them that neutrality has two sides.",
+  "ru": "Объяснить им, что у нейтралитета две стороны."
+ },
+ "te_spr.3.c": {
+  "en": "Leave them be. They may come round.",
+  "ru": "Оставить их в покое. Может, ещё передумают."
+ },
+ "te_spr.3.d": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] calls itself non-aligned, but it stands closer to [SCOPE.sCountry('te_spr_ahead').GetName] than to us. It is the largest of the neutral countries that lean that way, and others will take note of how we answer. We can offer more than we have, tell its government plainly that we are displeased, or leave it to make up its own mind.",
+  "ru": "Страна [SCOPE.sCountry('te_spr_n').GetName] называет себя неприсоединившейся, но держится ближе к стране [SCOPE.sCountry('te_spr_ahead').GetName], чем к нам. Это крупнейшая из нейтральных стран, склоняющихся в ту сторону, и другие заметят, как мы ответим. Мы можем предложить больше, чем имеем, прямо сказать её правительству о своём недовольстве или предоставить ей решать самой."
+ },
+ "te_spr.3.f": {
+  "en": "\\\"You ask why they prefer the others,\\\" the ambassador said. \\\"I have been posted there long enough to tell you. When their minister wanted a dam, he asked us, and we sent a questionnaire. It was a good questionnaire. I helped to write it. [SCOPE.sCountry('te_spr_ahead').GetName] sent an engineer who walked the valley for a week and ate with the minister's family. They have not promised anything yet either. But the minister knows the engineer's name, and he could not tell you the name of anyone here, apart from mine.\\\"",
+  "ru": "«Вы спрашиваете, почему они предпочитают других, — сказал посол. — Я служу там достаточно долго, чтобы ответить. Когда их министру понадобилась плотина, он обратился к нам, а мы прислали анкету. Это была хорошая анкета. Я сам помогал её составить. А страна [SCOPE.sCountry('te_spr_ahead').GetName] прислала инженера, который неделю ходил по долине и обедал с семьёй министра. Пока и они ничего не обещали. Но министр знает имя инженера, а здесь не назовёт ни одного имени, кроме моего»."
+ },
+ "te_spr.3.t": {
+  "en": "Drifting Toward the Other Side",
+  "ru": "Дрейф в другую сторону"
+ },
+ "te_spr.4.a": {
+  "en": "We can see a little less of [SCOPE.sCountry('te_spr_ahead').GetName].",
+  "ru": "Мы можем чуть реже видеться со страной [SCOPE.sCountry('te_spr_ahead').GetName]."
+ },
+ "te_spr.4.b": {
+  "en": "We choose our own friends. Show the ambassador out.",
+  "ru": "Мы сами выбираем друзей. Проводите посла к выходу."
+ },
+ "te_spr.4.d": {
+  "en": "The ambassador of [SCOPE.sCountry('te_spr_presser').GetName] has asked us to explain our friendship with [SCOPE.sCountry('te_spr_ahead').GetName]. The ambassador's government does not believe that a neutral country would have so much to do with its rival, and it expects us to have less. It has not said what will follow if we refuse.",
+  "ru": "Посол страны [SCOPE.sCountry('te_spr_presser').GetName] просит нас объяснить нашу дружбу со страной [SCOPE.sCountry('te_spr_ahead').GetName]. Правительство посла не верит, что нейтральной стране нужно столько общих дел с его соперником, и ждёт, что их станет меньше. Что последует за отказом, оно не говорит."
+ },
+ "te_spr.4.f": {
+  "en": "Three opinions, collected in the ministry on the same afternoon:\\n\\n\\\"We could cancel the trade delegation. It has nothing to sell this season, and they would see that we had done something.\\\"\\n\\n\\\"If we cancel for one of them today, the other will be at the door tomorrow with a list of its own.\\\"\\n\\n\\\"My cousin works at the customs house. Clerks from both embassies come for their parcels on the same day, and they have lunch together afterward.\\\"",
+  "ru": "Три мнения, собранные в министерстве в один и тот же день:\\n\\n«Можно отменить торговую делегацию. В этом сезоне ей нечего продавать, а они увидят, что мы что-то сделали».\\n\\n«Если сегодня отменим ради одних, завтра другие будут у дверей со своим списком».\\n\\n«Мой двоюродный брат служит на таможне. Клерки из обоих посольств приходят за посылками в один и тот же день, а потом вместе обедают»."
+ },
+ "te_spr.4.t": {
+  "en": "Neutral Against Whom?",
+  "ru": "Нейтралитет против кого?"
+ },
+ "te_spr.5.a": {
+  "en": "Close the section, and thank its staff.",
+  "ru": "Закрыть отдел и поблагодарить сотрудников."
+ },
+ "te_spr.5.d_fell": {
+  "en": "We can no longer keep up the place we held. The rivalry took two powers of nearly equal weight, and the world has stopped counting us as one of them. Our embassies report that they are asked fewer questions than before.",
+  "ru": "Мы больше не можем удерживать прежнее место. Соперничество требует двух держав почти равного веса, а мир перестал считать нас одной из них. Наши посольства сообщают, что им задают меньше вопросов, чем прежде."
+ },
+ "te_spr.5.d_settled": {
+  "en": "For years there has been nothing between us and the other superpower that a letter could not settle. The staff that was set up to watch them reports that it has little left to watch, and theirs has said the same to us. Both governments are ready to say in public that the rivalry is over.",
+  "ru": "Уже много лет между нами и другой сверхдержавой нет ничего, что нельзя было бы уладить письмом. Штат, созданный для слежки за ними, докладывает, что следить почти не за чем, и их штат говорит нам то же самое. Оба правительства готовы публично объявить, что соперничество окончено."
+ },
+ "te_spr.5.d_won": {
+  "en": "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc.",
+  "ru": "Другая сверхдержава больше не может с нами тягаться. Наши послы замечают это первыми: их спрашивают, чего хотим мы, и редко — что скажет другая сторона. Мы по-прежнему во главе собственного блока."
+ },
+ "te_spr.5.f": {
+  "en": "Inventory of the end rooms, on closing the section.\\n\\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in.",
+  "ru": "Опись дальних комнат при закрытии отдела.\\n\\nОдна карта мира, на досках, с дырками. Четыре коробки булавок, рассортированных по цветам. Два картотечных шкафа, отправить в архив не вскрывая. Фотография круглого стола, за которым никого нет. Телефон без диска, который звонит только на одном другом столе. Инженеры спрашивают, отключать ли его, и ни у кого в здании нет полномочий ответить. Оставлен на подоконнике, в розетке."
+ },
+ "te_spr.5.t": {
+  "en": "The End of the Rivalry",
+  "ru": "Конец соперничества"
  },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",

@@ -23,10 +23,25 @@ that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vani
 secessions, wars of independence, colonial wars), nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
 the 1946 companion).
 
-- **It takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
-  hands: `te_cfl.90` writes each occupied state's holder on it (`te_cfl_mark_land`) and runs `end_play`, `.91` hands the
+- **Not in a world war** (`te_cfl_is_world_war`; owner, 2026-12-25): a war in which the World War system's two sides fight each
+  other, whoever began it, one of them perhaps no longer a great power. Its peace has winners and terms, and an armistice would leave it with neither.
+- **Allies that must agree** (`te_cfl_must_agree`; owner, 2026-12-25): on either side, one that has a war goal of its own in the war
+  and is at least of the rank of the country that signs for that side, unless it is that country's subject. The offer lists them, and
+  what an AI one would say today. Once the other signer has accepted, each gets `te_cfl.13` (`te_cfl_ask_side`) with a month to
+  answer, and silence is a refusal. One refusal ends it, and the two can't offer each other an armistice for six months
+  (`te_cfl_vetoed`). `te_cfl.90` looks every three days whether anyone is still waited for, so an ally that made its own peace, lost
+  its war goal or is gone holds nothing up, and one that has only now come to qualify is asked.
+- **The land is what the two agreed on**: marked as the offer is taken (`te_cfl_begin_signing`), so nothing taken while an ally thinks
+  it over is in it, and a state lost again by the day of signing is dropped (`te_cfl_keep_marks`).
+- **Nobody is asked under a UN cease-fire order** between the two signers (`te_cfl_un_orders_it`), and an earlier refusal no longer
+  counts, or an ally could keep the order from being obeyed.
+- **An AI ally** (`te_cfl_ally_wish`) starts at -20 and agrees at 0: +20 for a war goal that is stalled, war support of 25 or less, being 30%
+  occupied, or a signer of its own side 40% occupied, +15 in default, +10 for an anti-war movement, -60 while the other signer is 40%
+  occupied. The length of the war is no reason by itself. An AI country makes no offer that an AI ally on either side would refuse.
+- **Signing takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
+  hands: `te_cfl_sign` runs `end_play`, `.91` hands the
   states over, `.92` draws the line.
-- **Only the two signers trade land.** An ally hasn't been asked, so what it lost or holds goes back, its war goals lapse, and
+- **Only the two signers trade land.** What an ally lost or holds goes back, its war goals lapse, and
   it gets a five-year truce with every enemy (`te_cfl_truce_for_all`).
 - **The offer lists what it trades**, state by state, with the infamy each side takes on (`te_cfl_show_trade`). One trigger,
   `te_cfl_state_would_go`, decides what is shown, what the AI weighs and what moves. In a region where each holds the other's
@@ -140,7 +155,8 @@ What was rejected:
 - *`end_play` and a state's `controller` are unproven.* Vanilla uses both (the Texan war, the Russian Civil War). Each has a
   self-check.
 - *Drop Fortify, or limit it to the line.* It is the one cost and choice between crises, and the engine has no army defense by state.
-- *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce.
+- *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce. (The owner has
+  since given a say to allies of the signer's rank or higher that have war goals of their own.)
 
 ## Before switching it on
 

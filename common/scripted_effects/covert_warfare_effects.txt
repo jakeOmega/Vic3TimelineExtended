@@ -1946,6 +1946,16 @@ covert_ops_apply_all_phase_effects = {
 			}
 			save_scope_as = iw_op
 			var:iw_target ?= {
+				# Money for the army: a reason for it to move (coups_recognition.md).
+				if = {
+					limit = { te_coup_on = yes }
+					set_variable = { name = te_coup_paid value = ROOT days = 45 }
+					# te_coup_paid holds one payer; the list holds all of them.
+					if = {
+						limit = { has_journal_entry = je_ip4_coup }
+						add_to_variable_list = { name = te_rec_sponsors target = ROOT }
+					}
+				}
 				je:je_ip4_coup ?= {
 					add_progress = { value = covert_regime_change_coup_push name = je_ip4_coup_progress_bar }
 					# the row's record: the coup progress this operation added

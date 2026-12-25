@@ -13,14 +13,20 @@
 # On a state: te_cfl_held, the country that took it at the armistice; te_cfl_mixed, it
 # merged with land that country had before.
 # On a country a protector set up (te_cfl.2): te_cfl_set_up, for good.
-# While an armistice is signed (days): te_cfl_pending (the other signer) on both,
+# While an armistice waits for allies and is signed (days): te_cfl_pending (the other
+# signer) on both, te_cfl_asked and te_cfl_agreed (lists of allies) on who offered,
 # te_cfl_to on each state that changes hands, te_cfl_moved on the offering country,
 # te_cfl_bill (infamy), te_cfl_regions and te_cfl_mixed_regions (lists) on who takes
 # land, te_cfl_foes (list) on each signer: every country it was at war with.
 # While a rival government is set up (one effect): te_cfl_refund, on its protector.
 #
+# First every ally that must agree is asked (te_cfl.13); te_cfl.90 comes back every three
+# days until none is left, and asks one that has only now come to have a say. An ally that
+# leaves the war or is gone is no longer waited for. One that doesn't answer in a month has
+# refused: te_cfl_vetoed (timed list) on both signers names the other.
+#
 # Signing takes four days, because the occupation goes with the war and a state
-# object can merge as it changes hands: te_cfl.90 marks the land and stops the
+# object can merge as it changes hands: te_cfl_sign stops the
 # war, .91 hands the land over, .92 draws the line. Only the two signers trade
 # land: an ally has not been asked, so what it lost or holds goes back, and it gets
 # a truce with every enemy.
@@ -28,34 +34,181 @@
 
 # --- Signing ----------------------------------------------------------------
 
-# Scope: ROOT, the country that offered (te_cfl.90). The scopes te_cfl_a and
-# te_cfl_b, the signers, go with the two events after it.
-te_cfl_stop_war = {
+# Scope: ROOT, the country that offered (te_cfl.89, the day after the offer was taken). The
+# land the two agreed on is marked now: what is taken while allies think it over isn't in it.
+te_cfl_begin_signing = {
 	save_scope_as = te_cfl_a
 	var:te_cfl_pending ?= { save_scope_as = te_cfl_b }
 	if = {
-		limit = {
-			te_cease_fire_on = yes
-			exists = scope:te_cfl_b
-			any_diplomatic_play = {
-				te_cfl_is_war_of = { A = scope:te_cfl_a B = scope:te_cfl_b }
-			}
-		}
+		limit = { exists = scope:te_cfl_b }
+		te_cfl_drop_lists = yes
+		te_cfl_drop_marks = yes
 		te_cfl_mark_land = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
 		te_cfl_mark_land = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
-		random_diplomatic_play = {
-			limit = {
-				te_cfl_is_war_of = { A = scope:te_cfl_a B = scope:te_cfl_b }
-			}
-			save_scope_as = te_cfl_play
-		}
-		te_cfl_note_foes = { SIGNER = scope:te_cfl_a }
-		te_cfl_note_foes = { SIGNER = scope:te_cfl_b }
-		scope:te_cfl_play = { end_play = yes }
-		scope:te_cfl_a = { trigger_event = { id = te_cfl.91 days = 1 } }
-		scope:te_cfl_b = { trigger_event = { id = te_cfl.91 days = 1 } }
-		trigger_event = { id = te_cfl.92 days = 3 }
+		te_cfl_stop_war = yes
 	}
+}
+
+# Any scope. Each ally of $SIGNER$ that must agree, and hasn't been asked, gets te_cfl.13.
+te_cfl_ask_side = {
+	$SIGNER$ = {
+		save_scope_as = te_cfl_us
+		every_cobelligerent_in_war = {
+			limit = {
+				te_cfl_holds_out = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
+				save_temporary_scope_as = te_cfl_t_new
+				NOT = {
+					scope:te_cfl_a = { te_cfl_on_list = { LIST = te_cfl_asked WHO = scope:te_cfl_t_new } }
+				}
+			}
+			save_scope_as = te_cfl_ally
+			$ENEMY$ = { save_scope_as = te_cfl_enemy }
+			scope:te_cfl_a = {
+				add_to_variable_list = { name = te_cfl_asked target = scope:te_cfl_ally }
+			}
+			trigger_event = { id = te_cfl.13 popup = yes }
+		}
+	}
+}
+
+# Scope: ROOT, the ally asked (te_cfl.13).
+te_cfl_ally_agrees = {
+	save_scope_as = te_cfl_ally
+	scope:te_cfl_a = {
+		add_to_variable_list = { name = te_cfl_agreed target = scope:te_cfl_ally }
+	}
+}
+
+te_cfl_ally_refuses = {
+	save_scope_as = te_cfl_ally
+	scope:te_cfl_a = {
+		add_to_variable_list = { name = te_cfl_vetoed target = scope:te_cfl_b days = 180 }
+		post_notification = te_cfl_ally_refused_notice
+	}
+	scope:te_cfl_b = {
+		add_to_variable_list = { name = te_cfl_vetoed target = scope:te_cfl_a days = 180 }
+		post_notification = te_cfl_ally_refused_notice
+	}
+	te_cfl_offer_lapses = yes
+}
+
+# Any scope. Nothing was signed: both are free to be offered an armistice again.
+te_cfl_offer_lapses = {
+	te_cfl_drop_lists = yes
+	te_cfl_drop_marks = yes
+	scope:te_cfl_a = { remove_variable = te_cfl_pending }
+	scope:te_cfl_b ?= { remove_variable = te_cfl_pending }
+}
+
+te_cfl_drop_lists = {
+	scope:te_cfl_a = {
+		if = {
+			limit = { has_variable_list = te_cfl_asked }
+			clear_variable_list = te_cfl_asked
+		}
+		if = {
+			limit = { has_variable_list = te_cfl_agreed }
+			clear_variable_list = te_cfl_agreed
+		}
+	}
+}
+
+te_cfl_drop_marks = {
+	scope:te_cfl_a = {
+		every_scope_state = {
+			limit = { has_variable = te_cfl_to }
+			remove_variable = te_cfl_to
+		}
+	}
+	scope:te_cfl_b ?= {
+		every_scope_state = {
+			limit = { has_variable = te_cfl_to }
+			remove_variable = te_cfl_to
+		}
+	}
+}
+
+# Scope: ROOT, the country that offered (te_cfl.89, then te_cfl.90 while an ally is waited
+# for). The scopes te_cfl_a and te_cfl_b, the signers, go with every event of the offer:
+# the variable may name another country by now, if an ally refused and one of the two has
+# taken up an offer in another war.
+te_cfl_stop_war = {
+	if = {
+		limit = {
+			exists = scope:te_cfl_b
+			var:te_cfl_pending ?= scope:te_cfl_b
+		}
+		if = {
+			# what the offer asked for still holds
+			limit = {
+				te_cease_fire_on = yes
+				any_diplomatic_play = {
+					te_cfl_is_war_of = { A = scope:te_cfl_a B = scope:te_cfl_b }
+					te_cfl_is_world_war = no
+				}
+				OR = {
+					te_cfl_holds_land_of = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
+					te_cfl_holds_land_of = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
+				}
+			}
+			if = {
+				limit = { te_cfl_waits_for_ally = yes }
+				te_cfl_ask_side = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }
+				te_cfl_ask_side = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }
+				trigger_event = { id = te_cfl.90 days = 3 }
+			}
+			else = {
+				te_cfl_sign = yes
+			}
+		}
+		else = {
+			te_cfl_say_lapsed = yes
+			te_cfl_offer_lapses = yes
+		}
+	}
+	# Two months have gone, or the other signer has. After a refusal the list is gone too.
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_cfl_pending }
+			has_variable_list = te_cfl_asked
+		}
+		te_cfl_say_lapsed = yes
+		te_cfl_offer_lapses = yes
+	}
+	else_if = {
+		limit = { NOT = { exists = scope:te_cfl_b } }
+		te_cfl_offer_lapses = yes
+	}
+}
+
+te_cfl_say_lapsed = {
+	if = {
+		limit = {
+			exists = scope:te_cfl_b
+			scope:te_cfl_a = { has_war_with = scope:te_cfl_b }
+		}
+		scope:te_cfl_a = { post_notification = te_cfl_offer_lapsed_notice }
+		scope:te_cfl_b = { post_notification = te_cfl_offer_lapsed_notice }
+	}
+}
+
+# Scope: ROOT, the country that offered. The war ends today.
+te_cfl_sign = {
+	te_cfl_drop_lists = yes
+	te_cfl_keep_marks = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
+	te_cfl_keep_marks = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
+	random_diplomatic_play = {
+		limit = {
+			te_cfl_is_war_of = { A = scope:te_cfl_a B = scope:te_cfl_b }
+		}
+		save_scope_as = te_cfl_play
+	}
+	te_cfl_note_foes = { SIGNER = scope:te_cfl_a }
+	te_cfl_note_foes = { SIGNER = scope:te_cfl_b }
+	scope:te_cfl_play = { end_play = yes }
+	scope:te_cfl_a = { trigger_event = { id = te_cfl.91 days = 1 } }
+	scope:te_cfl_b = { trigger_event = { id = te_cfl.91 days = 1 } }
+	trigger_event = { id = te_cfl.92 days = 3 }
 }
 
 # Any scope. Each state of $OWNER$ that $HOLDER$ holds is marked. Not a capital, so
@@ -67,8 +220,27 @@ te_cfl_mark_land = {
 				controller ?= $HOLDER$
 				te_cfl_state_would_go = { OWNER = $OWNER$ }
 			}
-			set_variable = { name = te_cfl_to value = $HOLDER$ days = 10 }
-			scope:te_cfl_a = { set_variable = { name = te_cfl_moved days = 10 } }
+			set_variable = { name = te_cfl_to value = $HOLDER$ days = 75 }
+		}
+	}
+}
+
+# Any scope, as it is signed: a mark goes where $HOLDER$ has lost the state since, or may
+# not keep it any more.
+te_cfl_keep_marks = {
+	$OWNER$ = {
+		every_scope_state = {
+			limit = { has_variable = te_cfl_to }
+			if = {
+				limit = {
+					controller ?= $HOLDER$
+					te_cfl_state_would_go = { OWNER = $OWNER$ }
+				}
+				scope:te_cfl_a = { set_variable = { name = te_cfl_moved days = 10 } }
+			}
+			else = {
+				remove_variable = te_cfl_to
+			}
 		}
 	}
 }
@@ -86,6 +258,31 @@ te_cfl_show_trade = {
 		}
 	}
 	$HOLDER$ = { custom_tooltip = te_cfl_sign_infamy_tt }
+}
+
+# Scope: country, for the offer's tooltip: the allies of $SIGNER$ that must agree, and what
+# each would say today.
+te_cfl_show_allies = {
+	$ENEMY$ = { save_scope_as = te_cfl_enemy }
+	$SIGNER$ = {
+		save_scope_as = te_cfl_us
+		every_cobelligerent_in_war = {
+			limit = {
+				te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
+			}
+			if = {
+				limit = { is_ai = no }
+				custom_tooltip = te_cfl_ally_must_agree_tt
+			}
+			else_if = {
+				limit = { te_cfl_ally_wish >= 0 }
+				custom_tooltip = te_cfl_ally_would_agree_tt
+			}
+			else = {
+				custom_tooltip = te_cfl_ally_would_refuse_tt
+			}
+		}
+	}
 }
 
 # Any scope, before the war ends.
@@ -825,6 +1022,7 @@ te_cfl_repair_after_civil_war = {
 		remove_variable = te_cfl_fresh
 		remove_variable = te_cfl_asked
 		remove_variable = te_cfl_posture_lock
+		remove_variable = te_cfl_pending
 	}
 }
 

@@ -256,7 +256,10 @@ te_one_party.3 = {
 			text = te_ops_takes_over_tt
 			te_ops_rival_takes_over = yes
 		}
-		scope:te_ops_fallen ?= { retire_character = yes }
+		if = { # they may have died while the event was open
+			limit = { scope:te_ops_fallen ?= { is_character_alive = yes } }
+			scope:te_ops_fallen = { retire_character = yes }
+		}
 		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
 		ai_chance = { base = 3 }
 	}
@@ -267,12 +270,15 @@ te_one_party.3 = {
 			text = te_ops_takes_over_tt
 			te_ops_rival_takes_over = yes
 		}
-		scope:te_ops_fallen ?= {
-			interest_group ?= {
-				remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
-				add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+		if = {
+			limit = { scope:te_ops_fallen ?= { is_character_alive = yes } }
+			scope:te_ops_fallen = {
+				interest_group ?= {
+					remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
+					add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+				}
+				exile_character_with_martyrdom = yes
 			}
-			exile_character_with_martyrdom = yes
 		}
 		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
 		ai_chance = { base = 2 }
@@ -493,8 +499,12 @@ te_one_party.6 = {
 		any_scope_character = { has_variable = te_ops_leads }
 	}
 
+	# The second: the one the party chose has died or fallen, and .7 or the pulse settles who follows.
 	cancellation_trigger = {
-		NOT = { any_scope_character = { has_variable = te_ops_leads } }
+		OR = {
+			NOT = { any_scope_character = { has_variable = te_ops_leads } }
+			NOT = { ruler ?= scope:te_ops_new }
+		}
 	}
 
 	immediate = {
@@ -609,15 +619,18 @@ te_one_party.7 = {
 			te_ops_rival_stands = yes
 			te_ops_coup_on = no
 		}
+		hidden_effect = {
+			set_variable = { name = hide_ruler_change_notification days = 3 }
+			set_variable = { name = keep_current_ruler_var days = 7 }
+		}
 		var:te_ops_rival ?= {
 			save_scope_as = te_ops_new
 			set_character_as_ruler = yes
 		}
 		te_ops_succeed = yes
 		hidden_effect = {
-			set_variable = { name = hide_ruler_change_notification days = 3 }
 			te_ops_show_bars = yes
-			te_ops_look_later = { WHAT = 2 }
+			te_ops_look_later = { WHAT = 2 WHO = te_ops_new }
 		}
 		ai_chance = { base = 3 }
 	}
@@ -676,7 +689,7 @@ te_one_party.8 = {
 						save_scope_as = te_ops_old
 					}
 					te_ops_keep_leader = yes
-					te_ops_look_later = { WHAT = 1 }
+					te_ops_look_later = { WHAT = 1 WHO = te_ops_old }
 					te_ops_call_congress = yes
 				}
 				else = {
@@ -805,7 +818,7 @@ te_one_party.11 = {
 		if = {
 			limit = { var:te_ops_check ?= 1 }
 			if = {
-				limit = { ruler ?= { has_variable = te_ops_leads } }
+				limit = { var:te_ops_check_who ?= { is_ruler_of_own_country = yes } }
 				debug_log = "TE_SELF_CHECK OK one_party_congress country=[THIS.GetCountry.GetNameNoFormatting] (the leader put back after an election rules a week later)"
 			}
 			else = {
@@ -815,7 +828,7 @@ te_one_party.11 = {
 		else_if = {
 			limit = { var:te_ops_check ?= 2 }
 			if = {
-				limit = { ruler ?= { has_variable = te_ops_leads } }
+				limit = { var:te_ops_check_who ?= { is_ruler_of_own_country = yes } }
 				debug_log = "TE_SELF_CHECK OK one_party_takeover country=[THIS.GetCountry.GetNameNoFormatting] (the rival who took over rules a week later)"
 			}
 			else = {
@@ -825,6 +838,10 @@ te_one_party.11 = {
 		if = {
 			limit = { has_variable = te_ops_check }
 			remove_variable = te_ops_check
+		}
+		if = {
+			limit = { has_variable = te_ops_check_who }
+			remove_variable = te_ops_check_who
 		}
 	}
 }

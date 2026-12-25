@@ -434,6 +434,8 @@ class GlossarySelectionTests(unittest.TestCase):
         f = "te_formable_countries_l_english.yml"
         self.assertTrue(t.is_country_name(t.Entry(f, "AFU", "African Union")))
         self.assertTrue(t.is_country_name(t.Entry(f, "dyn_c_african_empire", "African Empire")))
+        override = "replace/timeline_extended_override_l_english.yml"
+        self.assertTrue(t.is_country_name(t.Entry(override, "rus_warlord_komi_peasant_republic", "Komi Peasant Republic")))
         self.assertFalse(t.is_country_name(t.Entry(f, "AFU_ADJ", "African")))
         self.assertFalse(t.is_country_name(t.Entry(f, "dyn_c_african_empire_adj", "African")))
 

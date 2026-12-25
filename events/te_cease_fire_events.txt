@@ -2,7 +2,16 @@
 # scope:te_cfl_them is always the other side of the line.
 namespace = te_cfl
 
-# Hidden: the three steps of an armistice (te_cease_fire_effects.txt, Signing).
+# Hidden: the steps of an armistice (te_cease_fire_effects.txt, Signing).
+te_cfl.89 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_cfl_begin_signing = yes
+	}
+}
+
 te_cfl.90 = {
 	type = country_event
 	hidden = yes
@@ -560,6 +569,81 @@ te_cfl.12 = {
 		hidden_effect = {
 			save_scope_as = te_cfl_us
 			scope:te_cfl_them = { post_notification = te_cfl_refused_notice }
+		}
+	}
+}
+
+# Our Name Beside Theirs: to an ally that must agree to an armistice. scope:te_cfl_us signs
+# for our side, scope:te_cfl_enemy for the other.
+te_cfl.13 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_cfl.13.t
+	desc = te_cfl.13.d
+	flavor = te_cfl.13.f
+
+	duration = 1
+
+	trigger = {
+		te_cfl_still_asked = yes
+	}
+
+	cancellation_trigger = {
+		te_cfl_still_asked = no
+	}
+
+	option = {
+		name = te_cfl.13.a
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_cfl_ally_wish >= 0 }
+				add = 10
+			}
+		}
+		if = {
+			limit = { te_cfl_still_asked = yes }
+			custom_tooltip = te_cfl.13.a_tt
+			change_relations = {
+				country = scope:te_cfl_us
+				value = 10
+			}
+			hidden_effect = { te_cfl_ally_agrees = yes }
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
+		}
+	}
+
+	# Silence is a refusal.
+	option = {
+		name = te_cfl.13.b
+		default_option = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_cfl_ally_wish < 0 }
+				add = 10
+			}
+		}
+		if = {
+			limit = { te_cfl_still_asked = yes }
+			custom_tooltip = te_cfl.13.b_tt
+			change_relations = {
+				country = scope:te_cfl_us
+				value = -10
+			}
+			hidden_effect = { te_cfl_ally_refuses = yes }
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
 		}
 	}
 }

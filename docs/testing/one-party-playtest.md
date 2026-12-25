@@ -20,5 +20,5 @@ No congress line after two elections means that the strongest group's leader was
 - **A death.** Kill a one-party ruler: The Empty Chair comes three days later, once, and names the ruler the game chose.
 - **What the AI does.** After ten years, count the plots, purges and changes of leader in all Single-Party States. More than one fall in ten years for a typical country is too many; `te_ops_plot_below` is the dial.
 - **An army rival's coup.** The base game's Coup! entry opens with its text filled in ("personal ambitions"), and no plot or purge of ours is offered until it ends. If the coup wins, the entry shows the new ruler with no bar above 45.
-- **A civil war's winner.** Its entry stays open, no bar is above 45, and the rival isn't somebody from the losing side.
+- **A civil war's winner.** Its entry stays open, a rebel winner holds none of `te_ops_awaiting`, `te_ops_quiet` and `coup_event_active` a day later, no bar is above 45, and the rival isn't somebody from the losing side.
 - **The switch off again.** Load a save after setting `te_ops_on` back to `no`: a month later the entry is closed and no `te_ops_` modifier with a running cost is left.

@@ -5335,6 +5335,14 @@
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
   "zh": "“我们在[SCOPE.sState('decol_offer_state').GetName]的地区官员几个月来在每个村子里都被问同一个问题，”殖民政府首脑对议事会说。“什么时候。他们已经想不出还有什么办法来说明首都尚未决定。”\\n\\n“那么首都就应该按自己的时间表来决定，而不是按村子的时间表。因为人们喊叫才给出日期，只会教他们为下一件事继续喊叫。”\\n\\n“迟迟才给出日期，只会教他们明白只有喊叫才管用。我这里有他们领导人的来信。信仍然很有礼貌，我希望趁它们还有礼貌时作出答复。”\\n\\n“那就答复吧。告诉他们政府将在一个月内作出决定，而且无论决定如何，他们的领导人都会先从我们这里得知，而不是先从别处读到。”"
  },
+ "decolonization_events.402.g": {
+  "en": "Promise it a date, and prepare it for the day.",
+  "zh": "向它承诺一个日期，并让它为那一天做好准备。"
+ },
+ "decolonization_events.402.g_tt": {
+  "en": "We choose the date next, or look at the promise already made.",
+  "zh": "接下来我们选定日期，或查看已经作出的承诺。"
+ },
  "decolonization_events.402.t": {
   "en": "The Future of [SCOPE.sState('decol_offer_state').GetName]",
   "zh": "[SCOPE.sState('decol_offer_state').GetName]的未来"
@@ -5354,6 +5362,10 @@
  "decolonization_events.403.d": {
   "en": "The government of [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] already runs most of its own affairs, and its delegates now ask only when it will have the rest. We can sign it over in full, with its own army, its own foreign policy and its own seat among the nations, and part with it on good terms.",
   "zh": "[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting]的政府已经自行处理大部分事务，其代表们现在只问何时能得到其余部分。我们可以将其完全移交，连同它自己的军队、自己的外交政策和它在各国之间的席位，并友好地与它分手。"
+ },
+ "decolonization_events.403.e": {
+  "en": "Promise it a date.",
+  "zh": "向它承诺一个日期。"
  },
  "decolonization_events.403.f": {
   "en": "\\\"As our government's resident here, my work is to read what the local government has already decided and to tell its ministers, when they ask, what our government would have preferred. They ask less often than they did. Their army is commanded by their own officers, their schools teach from their own books, and the customs officers at the frontier wear their uniform, not ours. What remains to us is their dealings with other countries and my signature at the foot of their treaties. I have drafted the letter that would hand both over, and I have left the date blank for the government to fill in.\\\"",
@@ -5832,8 +5844,8 @@
   "zh": "加上我们的，他们的外国军火提供#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#!的攻击和防御，高于现在的#v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!。列强的军火按其经济与[SCOPE.sCountry('decol_iw_gp_metropole').GetName]之比计算，从×0.25到×4，而我们的计为#v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!。每一份军火的增益都比上一份更少，且没有上限。"
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "zh": "如果他们获胜，会亏欠我们一份人情，并记得是谁武装了他们，若其政治立场与我们相近，这份感念会更深。如果他们的政治转而与我们对立，有朝一日可能反过来对付我们。无论谁获胜，我们送去的武器都会比战争持续更久：他们的国土及其周边国家的犯罪和动荡会在数年内上升，我们送得越多，上升越多。"
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "zh": "如果他们获胜，会亏欠我们一份人情，并记得是谁武装了他们，若其政治立场与我们相近，这份感念会更深。如果他们的政治转而与我们对立，有朝一日可能反过来对付我们。无论谁获胜，我们送去的武器都会比战争持续更久：数年内，他们的国土及其周边国家征收的赋税会减少，动乱造成的损害也会加重，我们送得越多，影响越大。"
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6076,8 @@
   "zh": "拿他们杀一儆百。其他人正看着呢。"
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "zh": "[SCOPE.sCountry('decol_backstab_subject').GetName]曾在我国与另一强国的争端中与我们并肩而立。它已离开我方，反过来对付我们。其人民早已在问，为什么要为他们的[concept_overlord]而战，我国的其他附属国也会留意我们如何应对。"
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "zh": "[SCOPE.sCountry('decol_backstab_subject').GetName]曾在我国与另一强国的争端中与我们并肩而立。它已离开我方，反过来对付我们。其人民早已在问，为什么要为他们的[concept_overlord]而战，我国若还有其他附属国，它们也会留意我们如何应对。"
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20180,8 @@
   "zh": "用云中的硫制造化学品。"
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "zh": "玛阿特山是金星上最高的火山，高出周围平原约八公里。轨道器的雷达图像曾显示，其山坡上的一个喷口在几个月内改变了形状，说明金星仍在喷发。我们的观测站漂浮在约50公里高处温和的大气中，螺旋桨顶着风将它保持在火山附近。从这里可以向山顶放下仪器，观测站周围的云层富含硫。"
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "zh": "玛阿特山是金星上最高的火山，高出行星平均地表约八公里。轨道器的雷达图像曾显示，其山坡上的一个喷口在几个月内改变了形状，说明金星仍在喷发。我们的观测站漂浮在约50公里高处温和的大气中，螺旋桨顶着风将它保持在火山附近。从这里可以向山顶放下仪器，观测站周围的云层富含硫。"
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -23064,8 +23076,8 @@
   "zh": "[ROOT.GetCountry.GetCustom('te_crew_word')]遴选委员会致计划主任的会议纪要。委员会已把候选人缩减为三人：一名平民志愿者、一名军事试飞员和一名研究科学家。三人均通过了体检和离心机测试，教官报告说其中任何一人都能完成这次任务。飞行员在高性能飞机上的飞行小时数最多，所需的指导也最少。科学家提出了一套可在轨道上进行的实验，并会从首次飞行中带回数据。志愿者收到的公众来信比另外两人加起来还多。委员会无法达成一致，把选择交由政府决定。"
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "zh": "一位出身工人阶级、党内履历清白无瑕的儿女。"
+  "en": "A loyal member of the Party, with a spotless record.",
+  "zh": "一位忠诚的党员，履历清白无瑕。"
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -23795,6 +23807,34 @@
   "en": "One Country Again",
   "zh": "重归一国"
  },
+ "te_cfl.13.a": {
+  "en": "Agree. We will stop when they stop.",
+  "zh": "同意。他们停，我们就停。"
+ },
+ "te_cfl.13.a_tt": {
+  "en": "The war ends once every ally that must agree has done so. None of our war goals is enforced, land that we occupy goes back to its owners and so does ours, and a [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins with every country we fought.",
+  "zh": "待所有必须同意的盟友都表示同意后，战争即告结束。我们的战争目标一个也不会强制执行，我们占领的土地归还原主，我们失去的土地也一样归还，并与每个交战国开始为期[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]个月的[concept_truce]。"
+ },
+ "te_cfl.13.b": {
+  "en": "No. We have war aims of our own.",
+  "zh": "不。我们有自己的战争目标。"
+ },
+ "te_cfl.13.b_tt": {
+  "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
+  "zh": "战争继续，[SCOPE.sCountry('te_cfl_us').GetName]与[SCOPE.sCountry('te_cfl_enemy').GetName]在六个月内不能向对方提出停战。"
+ },
+ "te_cfl.13.d": {
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
+  "zh": "[SCOPE.sCountry('te_cfl_us').GetName]已同意与[SCOPE.sCountry('te_cfl_enemy').GetName]在两军现所在之处停战。两国各自保有达成一致时所占的对方土地。没有我们，他们无法签字，因为我们为了自己的战争目标与[SCOPE.sCountry('te_cfl_us').GetName]并肩作战，而那份文件对此只字未提。我们有一个月的时间答复。"
+ },
+ "te_cfl.13.f": {
+  "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
+  "zh": "草案最下方为我们的签名留了一行。其他各方各有两行，一行给政府，一行给军队。\\n\\n“这是谁写的？”将军问。\\n\\n“他们一起写的。送给我们的是誊清稿。”\\n\\n“附地图了吗？”\\n\\n秘书展开地图，按住四角。将军找到我军所在的位置，把一根手指按在上面。图上的那条线远远地从别处经过，划在另外两支军队之间。\\n\\n“背面有一条关于我们的附注，”秘书说，“上面说，我军应沿来时的道路回国。”"
+ },
+ "te_cfl.13.t": {
+  "en": "A Paper We Did Not Write",
+  "zh": "一份并非我们起草的文件"
+ },
  "te_cfl.2.a": {
   "en": "No. We took it and we will govern it.",
   "zh": "不。是我们打下来的，就由我们治理。"
@@ -23808,8 +23848,8 @@
   "zh": "给他们官署、印信和我们的保护。"
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "zh": "我们占取的地区中，属于[SCOPE.sCountry('te_cfl_them').GetName]人民的[Concept('concept_homeland','$concept_homelands|q$')]的部分将自成一国，成为我们的[concept_puppet]。我们保有占取的其他土地。停战让我们背负的[concept_infamy]可收回一半。\\n停火线随后位于这个新国家与[SCOPE.sCountry('te_cfl_them').GetName]之间，后者可以要求我们放弃傀儡国。"
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "zh": "我们占取的地区中，属于[SCOPE.sCountry('te_cfl_them').GetName]人民的[Concept('concept_homeland','$concept_homelands|q$')]的部分将自成一国，成为我们的[concept_puppet]。我们保有占取的其他土地。占取这些地区让我们背负的[concept_infamy]可收回一半。\\n停火线随后位于这个新国家与[SCOPE.sCountry('te_cfl_them').GetName]之间，后者可以要求我们放弃傀儡国。"
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -23894,6 +23934,42 @@
  "te_cfl.7.t": {
   "en": "Five More Years",
   "zh": "再续五年"
+ },
+ "te_coup.1.a": {
+  "en": "Hold the ministries. Find out who is still with us.",
+  "zh": "守住各部大楼。查清还有谁站在我们这边。"
+ },
+ "te_coup.1.b": {
+  "en": "Let them through. I will not have the army fire on itself.",
+  "zh": "放他们过去。我不会让军队自相残杀。"
+ },
+ "te_coup.1.d_campaign": {
+  "en": "The troops fighting the rebellion have heard talk of concessions, and their officers say that they will not be the last to die for land the government means to give away. [SCOPE.sCharacter('te_coup_leader').GetFullName] speaks for them now. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] has stopped answering the government's orders and is giving orders of [SCOPE.sCharacter('te_coup_leader').GetHerHis] own.",
+  "zh": "正与叛军作战的部队听说了要让步的传言，军官们说，他们可不愿为政府打算拱手送人的土地当最后一批送死的人。[SCOPE.sCharacter('te_coup_leader').GetFullName]如今代他们发声。[SCOPE.sCharacter('te_coup_leader').GetSheHe|U]已经不再回应政府的命令，下达的是[SCOPE.sCharacter('te_coup_leader').GetHerHis]命令。"
+ },
+ "te_coup.1.d_default": {
+  "en": "The treasury has stopped paying its debts, and the army does not expect to be paid either. [SCOPE.sCharacter('te_coup_leader').GetFullName] has told the officers that a government which cannot pay soldiers cannot command them. Several units have put themselves under [SCOPE.sCharacter('te_coup_leader').GetHerHis] orders.",
+  "zh": "国库已经停止偿债，军队也不指望能领到军饷。[SCOPE.sCharacter('te_coup_leader').GetFullName]告诉军官们，一个发不出军饷的政府没有资格指挥军人。好几支部队已经听从[SCOPE.sCharacter('te_coup_leader').GetHerHis]号令。"
+ },
+ "te_coup.1.d_paid": {
+  "en": "Officers with no private means have been settling their debts, and none of them will say who is paying. Most of them serve under [SCOPE.sCharacter('te_coup_leader').GetFullName], who has now refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving without orders from us.",
+  "zh": "一些没有私产的军官近来纷纷还清了债务，却谁也不肯说是谁掏的钱。他们大多在[SCOPE.sCharacter('te_coup_leader').GetFullName]麾下，而此人刚刚拒绝了政府的传召。[SCOPE.sCharacter('te_coup_leader').GetHerHis]部队正在没有我们命令的情况下调动。"
+ },
+ "te_coup.1.d_revolution": {
+  "en": "[SCOPE.sCharacter('te_coup_leader').GetFullName] has sent word that the army will not wait for the revolution. The message says that the government has let it grow and that soldiers will now do what ministers have not. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving, and none of them has orders from us.",
+  "zh": "[SCOPE.sCharacter('te_coup_leader').GetFullName]传来话说，军队不会坐等革命到来。信中称，是政府放任革命坐大，部长们没做的事，如今要由军人来做。[SCOPE.sCharacter('te_coup_leader').GetHerHis]部队正在调动，没有一支接到过我们的命令。"
+ },
+ "te_coup.1.d_war": {
+  "en": "The officers have settled among themselves who lost the war, and they have settled on us. [SCOPE.sCharacter('te_coup_leader').GetFullName] has refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are leaving their barracks, and commanders elsewhere are being asked which side they will take.",
+  "zh": "军官们私下里已经议定了是谁输掉了战争，认定的正是我们。[SCOPE.sCharacter('te_coup_leader').GetFullName]拒绝了政府的传召。[SCOPE.sCharacter('te_coup_leader').GetHerHis]部队正开出军营，各地的指挥官正被问及要站在哪一边。"
+ },
+ "te_coup.1.f": {
+  "en": "\\\"We counted them as they went by, because my brother said that somebody would want to know. He gave up when it got dark. They were very quiet. One of them asked us for water, and I brought him some, and I asked where they were going. He said that he had been told it was a parade. I said that it was a strange hour for one, and he gave me back the cup and thanked me.\\\"",
+  "zh": "“他们经过的时候我们一直在数，因为我哥哥说总会有人想知道。天黑以后他就不数了。那些人非常安静。其中一个向我们讨水喝，我给他端了一些，问他们要去哪里。他说上头告诉他是去参加阅兵。我说这个时辰阅兵可真怪，他把杯子还给我，向我道了谢。”"
+ },
+ "te_coup.1.t": {
+  "en": "Orders From Someone Else",
+  "zh": "别人的命令"
  },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
@@ -24392,8 +24468,8 @@
   "zh": "告诉他们，那一天近了。"
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "zh": "现在我们可以通过#b $je_create_new_religion$#!日志条目中的#b 筹备决裂#!宣告信仰，而不会使旧信仰信徒变为[Concept('concept_radical', '激进派')]"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "zh": "在我们宣告信仰时，准备度偏低不再使旧信仰信徒变为[Concept('concept_radical', '激进派')]，但如何处置其财产的选择仍会造成这一后果。通过#b $je_create_new_religion$#!日志条目中的#b 筹备决裂#!宣告信仰"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
@@ -27899,6 +27975,134 @@
   "en": "The Last Shift",
   "zh": "最后一班"
  },
+ "te_jud_docket_events.13.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.13.b": {
+  "en": "A country that wants industry must put up with smoke.",
+  "zh": "想要工业的国家就得忍受烟尘。"
+ },
+ "te_jud_docket_events.13.c": {
+  "en": "No one has a right to poison a neighbor's field.",
+  "zh": "谁也无权毒害邻人的田地。"
+ },
+ "te_jud_docket_events.13.d": {
+  "en": "Farmers downwind of a large works have asked the highest court to stop its smoke. They say that nothing has grown on the nearest fields for years and that the cattle are sick. The owners answer that the works feeds the town, that every town has smoke, and that they have offered to buy the land.",
+  "zh": "一座大型工厂下风处的农民请求最高法院制止它排烟。他们说，最近的几块田地多年来寸草不生，牛群也病了。厂主则回应说，这座工厂养活着全镇，哪个城镇没有烟尘，而且他们已经提出收购这些土地。"
+ },
+ "te_jud_docket_events.13.f": {
+  "en": "\\\"I will say it to you gentlemen as I said it to the company's man. I sowed clover four springs running, and each time it came up yellow and lay down. The orchard went first on the side that faces the chimney. He offered me a price for the farm. I told him I was not selling a farm, I was asking him to put out a fire.\\\"",
+  "zh": "“我对公司那位先生说过的话，现在也要对各位先生说一遍。我连着四个春天播下三叶草，每次长出来都是黄的，然后就倒伏了。果园是朝着烟囱的那一侧先死的。他出了个价要买我的农场。我告诉他，我不是在卖农场，我是要他把火灭掉。”"
+ },
+ "te_jud_docket_events.13.t": {
+  "en": "The Smoke Case",
+  "zh": "烟尘案"
+ },
+ "te_jud_docket_events.14.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.14.b": {
+  "en": "The order is lawful, and the air needs it.",
+  "zh": "这道命令合法，空气也需要它。"
+ },
+ "te_jud_docket_events.14.c": {
+  "en": "An order this large should have been a law.",
+  "zh": "如此重大的命令本应经由立法。"
+ },
+ "te_jud_docket_events.14.d": {
+  "en": "The owners of the country's power stations and furnaces have sued over our capture standard. They say that no law tells them to catch the carbon in their smoke, and that so large a change can't rest on an order from the government. Our lawyers say that the power to regulate smoke has always included the power to say what must be taken out of it.",
+  "zh": "全国发电厂和熔炉的业主就我们的碳捕集标准提起了诉讼。他们说，没有哪部法律要求他们捕集烟气中的碳，如此重大的变革不能仅凭政府的一纸命令。我们的律师则认为，监管烟尘的权力向来包括规定必须从中除去什么的权力。"
+ },
+ "te_jud_docket_events.14.e": {
+  "en": "See that the judges understand what is at stake.",
+  "zh": "让法官明白利害所在。"
+ },
+ "te_jud_docket_events.14.f": {
+  "en": "\\\"How much does the unit take?\\\"\\n\\\"About a fifth of what the station makes. We burn more coal to run the thing that catches the smoke from the coal.\\\"\\n\\\"But it catches it.\\\"\\n\\\"It does. I have nothing against the unit. I would like to know who gets to tell me to buy one.\\\"",
+  "zh": "“那套装置要耗掉多少？”\\n“大约是电站发电量的五分之一。为了运转那个捕集煤烟的东西，我们得烧更多的煤。”\\n“可它确实能捕集啊。”\\n“确实能。我对这装置没什么意见。我只想知道，谁有资格叫我去买一套。”"
+ },
+ "te_jud_docket_events.14.t": {
+  "en": "The Capture Order Case",
+  "zh": "碳捕集令案"
+ },
+ "te_jud_docket_events.15.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.15.b": {
+  "en": "Everyone burned the oil.",
+  "zh": "人人都烧过石油。"
+ },
+ "te_jud_docket_events.15.c": {
+  "en": "Those who sold the harm should pay for it.",
+  "zh": "出售祸害的人理应为之付出代价。"
+ },
+ "te_jud_docket_events.15.d": {
+  "en": "A farming district has lost its harvest to drought three times in ten years. It has sued the country's largest oil companies for their share of the loss, worked out from how much of the world's carbon came from their wells. The companies say that everyone burned the oil, and that no court can trace one dry field to one well.",
+  "zh": "一个农业区十年间三度因干旱绝收。它起诉了国内最大的几家石油公司，要求它们按份赔偿损失，份额依全世界的碳排放中出自它们油井的比例推算。这些公司说，石油是人人都烧的，没有哪个法院能把一块干裂的田地追查到某一口油井上。"
+ },
+ "te_jud_docket_events.15.f": {
+  "en": "Remarks overheard in the queue for the public gallery:\\n\\n\\\"They knew. It was in their own reports, and they went on drilling.\\\"\\n\\n\\\"I drove here. So did you. Who is suing us?\\\"\\n\\n\\\"If they win, my pension fund pays for it.\\\"\\n\\n\\\"My brother has sold the herd. Somebody ought to answer for that.\\\"",
+  "zh": "旁听席入口排队人群中听到的议论：\\n\\n“他们早就知道。他们自己的报告里都写着，可还是照钻不误。”\\n\\n“我是开车来的。你也是。那谁来告我们？”\\n\\n“要是他们赢了，掏钱的是我的养老基金。”\\n\\n“我兄弟已经把牛群卖了。总得有人为此负责。”"
+ },
+ "te_jud_docket_events.15.t": {
+  "en": "The Climate Damages Case",
+  "zh": "气候损害赔偿案"
+ },
+ "te_jud_docket_events.16.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.16.b": {
+  "en": "These cars save more lives than they take.",
+  "zh": "这些汽车救下的性命多于夺走的性命。"
+ },
+ "te_jud_docket_events.16.c": {
+  "en": "The company that wrote the driver answers for the driver.",
+  "zh": "编写驾驶程序的公司要为驾驶程序负责。"
+ },
+ "te_jud_docket_events.16.d": {
+  "en": "A car with no one at the wheel struck and killed a person who was crossing the road. The family has sued the company that wrote the software. The company says that its cars kill far fewer people than drivers do, and that the passenger had agreed to its terms. The highest court must say who answers for a car that no one was driving.",
+  "zh": "一辆无人掌控方向盘的汽车撞死了一名过马路的行人。死者家属起诉了编写软件的公司。公司称，其汽车致死的人数远少于人类驾驶员，而且车上的乘客同意过它的条款。最高法院必须裁定，一辆无人驾驶的车出了事，该由谁负责。"
+ },
+ "te_jud_docket_events.16.f": {
+  "en": "At the crossing the technicians set a dummy on a rail and drew it over the road. The car stopped. They moved the lamp, wet the road and drew it across again, and the car stopped. On the ninth run they hung shopping bags from the dummy's arms. The car slowed, seemed to consider it, and drove on. One of them wrote down the time. Nobody spoke for a while, and then they set the dummy up again.",
+  "zh": "在那个路口，技术人员把一个假人装在导轨上，让它横穿马路。车停住了。他们挪了路灯，洒湿路面，再让假人穿过去，车又停住了。第九次试验时，他们在假人胳膊上挂了购物袋。车放慢了速度，似乎考虑了一下，然后开了过去。其中一人记下了时间。好一阵没有人说话，然后他们又把假人立了起来。"
+ },
+ "te_jud_docket_events.16.t": {
+  "en": "The Driverless Car Case",
+  "zh": "无人驾驶汽车案"
+ },
+ "te_jud_docket_events.17.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.17.b": {
+  "en": "A country may choose what it taxes.",
+  "zh": "对什么征税，国家可以自行选择。"
+ },
+ "te_jud_docket_events.17.c": {
+  "en": "A tax on progress is a fine for nothing wrong.",
+  "zh": "对进步征税，就是无过而罚。"
+ },
+ "te_jud_docket_events.17.d": {
+  "en": "A manufacturer has refused to pay our tax on its robots. It says that a robot is a tool, that no one was ever taxed for owning a better hammer, and that a tax on one way of working is a fine for doing nothing wrong. Our lawyers say that the wages the robots replaced used to pay for schools and hospitals, and that a country may choose what it taxes.",
+  "zh": "一家制造商拒绝缴纳我们对其机器人征收的税款。它说机器人是工具，从没有谁因为拥有一把更好的锤子而被征税，对某一种工作方式征税就是无过而罚。我们的律师则说，被机器人取代的那些工资过去供养着学校和医院，而且对什么征税，国家可以自行选择。"
+ },
+ "te_jud_docket_events.17.e": {
+  "en": "See that the judges understand what is at stake.",
+  "zh": "让法官明白利害所在。"
+ },
+ "te_jud_docket_events.17.f": {
+  "en": "To the tax office, from the manufacturer's accountants:\\n\\nWe return the form for Line 2 unpaid. It asks how many workers each machine replaces. Machine 6 does the work of eleven people, or of none, since we never employed anyone to do what it does. Machine 7 replaced Machine 5. We ask to be told which figure the office would like, and under what section.",
+  "zh": "致税务局，来自该制造商的会计人员：\\n\\n兹退回第2号生产线的申报表，税款未缴。表中询问每台机器取代了多少名工人。6号机器干的是十一个人的活，也可以说一个人的活也没顶替，因为它做的事我们从未雇人做过。7号机器取代的是5号机器。敬请告知贵局希望填哪个数字，依据的是哪一条款。"
+ },
+ "te_jud_docket_events.17.t": {
+  "en": "The Robot Tax Case",
+  "zh": "机器人税案"
+ },
  "te_jud_docket_events.2.a": {
   "en": "Let the judges decide.",
   "zh": "让法官裁决。"
@@ -27943,13 +28147,25 @@
   "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
   "zh": "最高法院判报社胜诉。法官认定，政府未能证明刊印这部历史会给国家造成无法弥补的损害。下一部分将于明天刊出。"
  },
+ "te_jud_docket_events.20.d_capture": {
+  "en": "The highest court has ruled for the owners. An order that changes a whole industry needs plain words in a law, the judges found, and there were none. The units already fitted may run, but the plants can no longer be made to keep them running at full load.",
+  "zh": "最高法院判业主胜诉。法官认定，改变整个行业的命令须有法律明文授权，而这样的条文并不存在。已经装好的装置可以运行，但不能再强令工厂让它们满负荷运转。"
+ },
  "te_jud_docket_events.20.d_climate": {
   "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
   "zh": "最高法院命令政府削减本国排放。法官认定，国家明知其公民的生命面临危险，就有义务尽自己的一份力加以防范。工厂主们问他们该承担多大份额。"
  },
+ "te_jud_docket_events.20.d_damages": {
+  "en": "The highest court has ruled for the district. The companies knew what their product would do, the judges found, and must bear a part of the cost in proportion to what they sold. Other districts are adding up their own losses.",
+  "zh": "最高法院判该区胜诉。法官认定，这些公司知道自己的产品会造成什么后果，必须按其销售量分担一部分代价。其他地区正在清点各自的损失。"
+ },
  "te_jud_docket_events.20.d_dossier": {
   "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
   "zh": "最高法院撤销了对该军官的定罪。法官说，依据向辩护方隐瞒的证据作出的裁决根本算不上裁决。总参谋部提出抗议，而那名军官要求恢复原军衔。"
+ },
+ "te_jud_docket_events.20.d_driver": {
+  "en": "The highest court has ruled for the family. Whoever puts a driver on the road answers for it, the judges found, and the software was the driver. The company has taken its cars off some streets while it works out what they may cost it.",
+  "zh": "最高法院判死者家属胜诉。法官认定，谁把驾驶者送上道路，谁就要为其负责，而软件就是驾驶者。该公司已将汽车撤出部分街道，同时估算它们可能让自己付出多大代价。"
  },
  "te_jud_docket_events.20.d_formula": {
   "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
@@ -27958,6 +28174,10 @@
  "te_jud_docket_events.20.d_gold": {
   "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
   "zh": "最高法院判债券持有人胜诉。法官认定，国家可以选择自己的货币，但不得改写已经作出的承诺。国库必须为每一张承诺以黄金支付的债券补足差额。"
+ },
+ "te_jud_docket_events.20.d_robot": {
+  "en": "The highest court has ruled for the manufacturer. A tax must fall alike on those who do the same work, the judges found, and this one falls on a firm for how it does it. The tax stays on the books, but much of what it raised must be paid back.",
+  "zh": "最高法院判制造商胜诉。法官认定，税收必须对从事同样工作的人一视同仁，而这项税却因企业的做事方式而对其课征。这项税仍保留在法典中，但已征收的税款大部分必须退还。"
  },
  "te_jud_docket_events.20.d_schools": {
   "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
@@ -27970,6 +28190,10 @@
  "te_jud_docket_events.20.d_shift": {
   "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
   "zh": "最高法院判工人胜诉。法官认定，机器所掌握的本领取自教会它们的人，必须为此付酬。公司必须给被解雇的工人分一份，其他公司也得照办。"
+ },
+ "te_jud_docket_events.20.d_smoke": {
+  "en": "The highest court has ruled for the farmers. A works may not use the air over other people's land as its chimney, the judges found, and this one must cut its smoke or put out its furnaces. Other towns have sent for copies of the judgment.",
+  "zh": "最高法院判农民胜诉。法官认定，工厂不得把他人土地上方的空气当作自家烟囱，这座工厂必须削减烟尘，否则就得熄灭熔炉。其他城镇已派人索取判决书副本。"
  },
  "te_jud_docket_events.20.d_strike": {
   "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
@@ -28011,13 +28235,25 @@
   "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
   "zh": "最高法院禁止该报继续刊载。法官认定，政府有权为其文件保密，而窃得的副本并不赋予印刷者任何权利。该期报纸已被收回。"
  },
+ "te_jud_docket_events.21.d_capture": {
+  "en": "The highest court has upheld the capture standard. The power to regulate smoke would mean little, the judges found, if it stopped at the part that does the most harm. The owners must fit the units and pay for them.",
+  "zh": "最高法院维持了碳捕集标准。法官认定，如果监管烟尘的权力到危害最大的那一部分就止步，这项权力便没有多大意义。业主必须安装装置并承担费用。"
+ },
  "te_jud_docket_events.21.d_climate": {
   "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
   "zh": "最高法院驳回了公民的诉讼。法官认定，危险确实存在，但如何应对是政府的问题。公民方的律师呼吁支持者把这个问题带到街头。"
  },
+ "te_jud_docket_events.21.d_damages": {
+  "en": "The highest court has ruled for the companies. The harm is real, the judges found, but it has too many authors for a court to divide it among them. The district's lawyers have said that they will ask for a law instead.",
+  "zh": "最高法院判石油公司胜诉。法官认定，损害确实存在，但造成损害者太多，法院无法在他们之间划分责任。该区的律师表示，他们将转而要求立法。"
+ },
  "te_jud_docket_events.21.d_dossier": {
   "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
   "zh": "最高法院维持了定罪。法官认定，军事法庭可以秘密审理国家安全要求保密的事项。军官的家人表示还会继续抗争。"
+ },
+ "te_jud_docket_events.21.d_driver": {
+  "en": "The highest court has ruled for the company. The software met every standard the law sets for it, the judges found, and a maker who has met them is not to blame for a death it could not foresee. The family has asked who is.",
+  "zh": "最高法院判公司胜诉。法官认定，该软件符合法律为其规定的一切标准，而达到了这些标准的制造者，对其无法预见的死亡不应担责。死者家属问道，那该由谁担责。"
  },
  "te_jud_docket_events.21.d_formula": {
   "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
@@ -28026,6 +28262,10 @@
  "te_jud_docket_events.21.d_gold": {
   "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
   "zh": "最高法院判债券持有人败诉。法官认定，铸币权包含规定债务以何种货币偿付的权力。旧债券将按面值以纸币偿付。"
+ },
+ "te_jud_docket_events.21.d_robot": {
+  "en": "The highest court has upheld the robot tax. The choice of what to tax belongs to those who make the laws, the judges found, and a court has no better view of it. The manufacturer has been told to pay what it owes, with interest.",
+  "zh": "最高法院维持了机器人税。法官认定，对什么征税应由立法者选择，法院在这方面并不比他们看得更清楚。制造商被责令缴清欠税及利息。"
  },
  "te_jud_docket_events.21.d_schools": {
   "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
@@ -28038,6 +28278,10 @@
  "te_jud_docket_events.21.d_shift": {
   "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
   "zh": "最高法院判公司胜诉。法官认定，工人的工时已获报酬，他们在工时内教给机器的东西归雇主所有。工会已号召举行抗议日。"
+ },
+ "te_jud_docket_events.21.d_smoke": {
+  "en": "The highest court has ruled for the works. Some smoke is the price of living near industry, the judges found, and the loss to the fields is less than the loss to the town if the furnaces went out. The farmers may take the owners' price for the land.",
+  "zh": "最高法院判工厂胜诉。法官认定，有些烟尘是靠近工业生活的代价，田地的损失小于熔炉熄火给城镇带来的损失。农民可以接受业主为土地开出的价钱。"
  },
  "te_jud_docket_events.21.d_strike": {
   "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",
@@ -28691,6 +28935,106 @@
   "en": "The Long Debate",
   "zh": "漫长的辩论"
  },
+ "te_ln.1.a": {
+  "en": "Give them five more years.",
+  "zh": "再给他们五年。"
+ },
+ "te_ln.1.a_tt": {
+  "en": "The debt is repaid over five more years, in smaller monthly payments. The interest rate stays the same.",
+  "zh": "债务再延长五年偿还，每月还款额减少。利率不变。"
+ },
+ "te_ln.1.b": {
+  "en": "Write off part of it.",
+  "zh": "减免一部分。"
+ },
+ "te_ln.1.b_tt": {
+  "en": "We give up #R 25%#! of what we are owed.",
+  "zh": "我们放弃应收款项的#R 25%#!。"
+ },
+ "te_ln.1.c": {
+  "en": "They signed the first schedule.",
+  "zh": "他们签过最初的还款表。"
+ },
+ "te_ln.1.c_tt": {
+  "en": "The terms of the loan stay as they are.",
+  "zh": "贷款条件维持原状。"
+ },
+ "te_ln.1.d": {
+  "en": "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] has asked us to change the terms of its loan. It still owes us @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K], and says that the monthly payments are more than its budget can carry. It may ask this only once.",
+  "zh": "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting]请求我们修改其贷款条件。它还欠我们@money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K]，并称每月还款超出了其预算的承受能力。它只能提出一次这样的请求。"
+ },
+ "te_ln.1.f": {
+  "en": "The clerk laid two sheets side by side on the desk. The first was the schedule both governments had signed. The second was the same schedule with smaller figures and more rows.\\n\\n\\\"They have filled in the new totals themselves,\\\" the clerk said. \\\"I checked the addition. It is correct.\\\"\\n\\n\\\"And the last row?\\\"\\n\\n\\\"Later than ours. They have left the space for our signature blank.\\\"",
+  "zh": "办事员把两张纸并排放在桌上。第一张是两国政府签署过的还款表。第二张是同一张表，数字小了些，行数多了些。\\n\\n“新的合计他们自己填好了，”办事员说，“我核过加法，没有错。”\\n\\n“最后一行呢？”\\n\\n“比我们的晚。我们签名的地方他们空着。”"
+ },
+ "te_ln.1.t": {
+  "en": "The Repayment Schedule",
+  "zh": "还款时间表"
+ },
+ "te_ln.10.a": {
+  "en": "Help the countries that are worst off.",
+  "zh": "帮助处境最困难的国家。"
+ },
+ "te_ln.10.a_tt": {
+  "en": "We offer #v 2.5%#! of their [concept_gdp] a year, for four years, to countries that have [concept_devastation] or large debts.",
+  "zh": "我们向存在[concept_devastation]或背负巨额债务的国家提供援助，每年为其[concept_gdp]的#v 2.5%#!，为期四年。"
+ },
+ "te_ln.10.b": {
+  "en": "Help our friends.",
+  "zh": "帮助我们的朋友。"
+ },
+ "te_ln.10.b_tt": {
+  "en": "We offer #v 1.5%#! of their [concept_gdp] a year, for four years, to members of our [concept_power_bloc] and to countries with good relations with us.",
+  "zh": "我们向我方[concept_power_bloc]成员及与我们关系良好的国家提供援助，每年为其[concept_gdp]的#v 1.5%#!，为期四年。"
+ },
+ "te_ln.10.c": {
+  "en": "We will keep the money.",
+  "zh": "这笔钱我们自己留着。"
+ },
+ "te_ln.10.c_tt": {
+  "en": "No program is announced. We can announce one later.",
+  "zh": "不宣布任何计划。日后仍可宣布。"
+ },
+ "te_ln.10.d": {
+  "en": "Our government is ready to pay for new industry in poorer countries. We must decide who will be invited. The poorest are asked first, and we stop once the offers would cost us 1% of our output a year. Each government may accept or refuse.",
+  "zh": "我国政府准备出资在较贫穷的国家兴办新产业。我们必须决定邀请哪些国家。最穷的国家最先收到邀请，一旦所提援助的花费将达到我国年产出的1%，便不再发出邀请。各国政府可以接受，也可以拒绝。"
+ },
+ "te_ln.10.f": {
+  "en": "From the instructions to the drafting office:\\n\\nPrepare one letter for all of them. Change only the name and the sum.\\nState the sum for one year, and state for how many years.\\nDo not describe what the money should buy. Their own investors will decide.\\nLeave room at the bottom for an answer.",
+  "zh": "给起草处的指示：\\n\\n给所有国家只拟一封信。只换名称和金额。\\n写明一年的金额，写明共几年。\\n不要说明这笔钱该买什么。他们自己的投资者会决定。\\n信末留出答复的位置。"
+ },
+ "te_ln.10.t": {
+  "en": "Money for Other Countries",
+  "zh": "给他国的钱"
+ },
+ "te_ln.11.a": {
+  "en": "We accept the money.",
+  "zh": "我们接受这笔钱。"
+ },
+ "te_ln.11.a_tt": {
+  "en": "We sign a treaty with $te_economic_aid$ that binds the donor for four years.",
+  "zh": "我们签署一项包含$te_economic_aid$的条约，援助国受其约束四年。"
+ },
+ "te_ln.11.b": {
+  "en": "We will manage without it.",
+  "zh": "没有它我们也能应付。"
+ },
+ "te_ln.11.b_tt": {
+  "en": "We sign no treaty and receive no money.",
+  "zh": "我们不签任何条约，也收不到钱。"
+ },
+ "te_ln.11.d": {
+  "en": "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us.",
+  "zh": "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting]提出出资在我国兴办新产业。这笔钱将在四年里逐月到账，我们无须偿还。条约存续期间，[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting]将获得对我们的影响力。"
+ },
+ "te_ln.11.f": {
+  "en": "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\\n\\n\\\"Is there a second page?\\\"\\n\\n\\\"No. I looked in the envelope.\\\"\\n\\n\\\"Then read me the last paragraph again.\\\"\\n\\n\\\"They ask for a reply. They say the first payment follows the signature.\\\"",
+  "zh": "来信只有一页，页面大半是一张表格。一位议员朗读数字，另一位把它们写在黑板上。\\n\\n“有第二页吗？”\\n\\n“没有。信封里我看过了。”\\n\\n“那把最后一段再给我念一遍。”\\n\\n“他们要求答复。他们说，签字之后就付第一笔款。”"
+ },
+ "te_ln.11.t": {
+  "en": "An Offer of Aid",
+  "zh": "一份援助提议"
+ },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
   "zh": "我们作过承诺。付款。"
@@ -29270,6 +29614,110 @@
  "te_nationalization.3.t": {
   "en": "The Price of It",
   "zh": "代价几何"
+ },
+ "te_occ.1.a": {
+  "en": "The army stays until the work is done.",
+  "zh": "事情办完之前，军队留下。"
+ },
+ "te_occ.1.a_tt": {
+  "en": "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. A journal entry holds our choices.",
+  "zh": "我们占领[SCOPE.sCountry('te_occ_l').GetName]，最长#v 10#!年。它不能发起[concept_diplomatic_play]；如果它是我们的[concept_subject]，争取独立除外。驻军每年花费我们相当于其[concept_gdp]的#R 0.5%#!至#R 1.5%#!，并视其规模占用至多#R 100#![concept_authority]。我们的各项抉择列于一个日志条目中。"
+ },
+ "te_occ.1.b": {
+  "en": "We have done what we came for. Bring them home.",
+  "zh": "来此要办的事已经办完。让他们回家。"
+ },
+ "te_occ.1.b_tt": {
+  "en": "The new government is left to itself.",
+  "zh": "新政府只能靠自己。"
+ },
+ "te_occ.1.d": {
+  "en": "The war has given [SCOPE.sCountry('te_occ_l').GetName] a government that we chose, and the peace has been made. Our officers there report that the new ministers have few friends and are asking whether our army will stay. If we go home now, they will have to manage alone. If we stay, we can hold the country, punish it or rebuild it, until the new government can stand without us.",
+  "zh": "这场战争给[SCOPE.sCountry('te_occ_l').GetName]带来了一个由我们挑选的政府，和约也已订立。我们在那里的军官报告说，新任部长们少有支持者，正在询问我军是否会留下。如果我们现在回国，他们就只能独自应付。如果我们留下，可以维持、惩罚或重建这个国家，直到新政府没有我们也能站稳。"
+ },
+ "te_occ.1.f": {
+  "en": "From the report of an officer in the capital:\\n\\nThe new minister received me in his predecessor's office. The clerks were still carrying the old files down to the yard. He asked how many of my men would be here in the spring, and I told him that I had not been told.\\n\\nHe asked me to write to you and find out. He has a budget to draw up and says that he can't do it without knowing.",
+  "zh": "摘自驻首都一名军官的报告：\\n\\n新任部长在前任的办公室里接见了我。办事员们还在把旧卷宗往院子里搬。他问我手下有多少人到春天还会在这里，我告诉他，没有人跟我说过。\\n\\n他请我写信向您问明。他说他得编一份预算，不知道这一点就编不了。"
+ },
+ "te_occ.1.t": {
+  "en": "Who Governs the Beaten?",
+  "zh": "谁来治理战败者？"
+ },
+ "te_occ.3.a": {
+  "en": "Give them the date, and put our name to it.",
+  "zh": "给他们一个日期，并署上我们的名字。"
+ },
+ "te_occ.3.b": {
+  "en": "It is too soon to say.",
+  "zh": "现在说还为时过早。"
+ },
+ "te_occ.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_occ_l').GetName] asks when our army will leave. Its ministers say that they are taken for our servants as long as nobody can name the day. They propose that we go in a year, and want the date in writing so that they can show it to their people.",
+  "zh": "[SCOPE.sCountry('te_occ_l').GetName]政府询问我军何时撤离。部长们说，只要没人说得出是哪一天，他们就会被当成我们的仆从。他们提议我们一年后撤走，并希望把日期写成文字，好拿给本国人民看。"
+ },
+ "te_occ.3.f": {
+  "en": "Heard in the corridor outside the meeting:\\n\\n\\\"They want a date.\\\"\\n\\n\\\"They want it in writing.\\\"\\n\\n\\\"They have brought a calendar with them. The holidays are marked on it, and the weeks when the roads are bad.\\\"",
+  "zh": "会议室外走廊里听到的话：\\n\\n“他们想要一个日期。”\\n\\n“他们想要白纸黑字。”\\n\\n“他们带来了一本日历。上面标着节假日，还标着道路难行的那几个星期。”"
+ },
+ "te_occ.3.t": {
+  "en": "They Ask for a Day",
+  "zh": "他们要一个日子"
+ },
+ "te_occ.4.a": {
+  "en": "We govern ourselves again.",
+  "zh": "我们重新自己当家作主。"
+ },
+ "te_occ.4.d_falls": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
+  "zh": "占领军的最后一批士兵已经离开我国。在他们卵翼下建立的政府，失去了仅有的捍卫者。其官员被人当面骂作通敌者，已有数人辞职。"
+ },
+ "te_occ.4.d_open": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is in office, and the opposition has let it stay there for now. Both sides say that the laws of the settlement will have to be argued over again.",
+  "zh": "占领军的最后一批士兵已经离开我国。在他们卵翼下建立的政府仍在执政，反对派暂时容许它留在台上。双方都说，战后安排定下的法律还得重新争论一番。"
+ },
+ "te_occ.4.d_stands": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is still at its desks, and the laws of the settlement are in force. Many people who fought against the foreign army now call that government their own.",
+  "zh": "占领军的最后一批士兵已经离开我国。在他们卵翼下建立的政府依旧照常办公，战后安排定下的法律依然有效。许多曾与外国军队作战的人，如今把这个政府称作自己的政府。"
+ },
+ "te_occ.4.f": {
+  "en": "From a letter by a householder near the barracks:\\n\\nThey swept the yard before they went. The keys were left on a nail inside the gate, each with a label, and the boy next door has been trying them in the doors all morning.\\n\\nThe officer who was quartered with us left the rent on the kitchen table and a note about the stove. Your aunt has put the money in the tin and says that the room needs airing.",
+  "zh": "摘自兵营附近一户人家的来信：\\n\\n他们走之前把院子扫了。钥匙挂在大门内侧的一颗钉子上，每把都系着标签，隔壁的男孩一上午都在拿它们挨个试门。\\n\\n借住在我们家的那位军官把房租留在厨房桌上，还留了一张关于炉子的字条。你姨妈已经把钱收进了铁罐，还说那间屋子得通通风。"
+ },
+ "te_occ.4.t": {
+  "en": "The Garrison Goes Home",
+  "zh": "驻军回国"
+ },
+ "te_occ.5.a": {
+  "en": "Welcome the garrison home.",
+  "zh": "欢迎驻军回国。"
+ },
+ "te_occ.5.b": {
+  "en": "Let the country go its own way.",
+  "zh": "让这个国家走自己的路。"
+ },
+ "te_occ.5.c": {
+  "en": "The garrison goes, but the country stays under our protection.",
+  "zh": "驻军撤走，但该国仍受我们保护。"
+ },
+ "te_occ.5.d_falls": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has little support, and people jeered at our garrison as it left.",
+  "zh": "我们对[SCOPE.sCountry('te_occ_l').GetName]的占领结束了。我们在那里建立的政府缺少支持，驻军撤离时，人们朝他们发出嘘声。"
+ },
+ "te_occ.5.d_open": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there is still in office. Our officials don't agree on how long it will last without us.",
+  "zh": "我们对[SCOPE.sCountry('te_occ_l').GetName]的占领结束了。我们在那里建立的政府仍在执政。至于没有我们它能撑多久，官员们意见不一。"
+ },
+ "te_occ.5.d_stands": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has its own people behind it now, and its ministers saw our garrison off with a parade.",
+  "zh": "我们对[SCOPE.sCountry('te_occ_l').GetName]的占领结束了。我们在那里建立的政府如今有了本国人民的支持，部长们以一场阅兵为我们的驻军送行。"
+ },
+ "te_occ.5.f": {
+  "en": "From the quartermaster's last return:\\n\\nBlankets and stoves were handed to the town hospital against a receipt. The horses that were hired have gone back to their owners, and two claims for lameness are enclosed. The barracks was found to be short of eleven window panes, which have been paid for.\\n\\nThe garrison band asks whether it may keep the piano.",
+  "zh": "摘自军需官的最后一份清册：\\n\\n毛毯和火炉已凭收据移交给镇医院。雇来的马匹已归还原主，随附两份马匹跛足的索赔。兵营查出缺了十一块窗玻璃，款项已经付清。\\n\\n驻军乐队询问能否留下那架钢琴。"
+ },
+ "te_occ.5.t": {
+  "en": "Our Army Comes Home",
+  "zh": "我军班师回国"
  },
  "te_one_party.1.a": {
   "en": "Call the Central Committee together tonight, all of it.",
@@ -31411,6 +31859,78 @@
   "en": "Bubbles Over the Slope",
   "zh": "斜坡上方的气泡"
  },
+ "te_self_government.1.a": {
+  "en": "In five years.",
+  "zh": "五年后。"
+ },
+ "te_self_government.1.b": {
+  "en": "In ten years.",
+  "zh": "十年后。"
+ },
+ "te_self_government.1.c": {
+  "en": "In fifteen years.",
+  "zh": "十五年后。"
+ },
+ "te_self_government.1.d": {
+  "en": "Our colonial administration proposes a promised date for [SCOPE.sState('te_sg_place').GetName]. A legislative council would sit there first. For the last five years ministers chosen by the council would govern, and on the day the territory would become independent.\\n\\nA longer road leaves the new government better prepared. A shorter one brings its own ministers in sooner.",
+  "zh": "我国殖民政府提议为[SCOPE.sState('te_sg_place').GetName]承诺一个独立日期。当地将先设立立法会议。在最后五年里，由立法会议选出的部长们执政，到了那一天，该领地即告独立。\\n\\n路走得长些，新政府的准备就更充分。路走得短些，它自己的部长就能更早上任。"
+ },
+ "te_self_government.1.d_kept": {
+  "en": "The date is set and has been published. Our officials there work to it, and so do the parties that expect to govern afterward. We can let the promise stand, or withdraw it.",
+  "zh": "日期已经确定并公布。我们在当地的官员正照此行事，指望日后执政的各党派也是如此。我们可以让承诺继续有效，也可以撤回它。"
+ },
+ "te_self_government.1.d_subject": {
+  "en": "The government of [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] asks for the date on which it will be independent. It has its own ministers already. A date would settle the matter for its people, and it would bind us.\\n\\nA longer road leaves the new government better prepared.",
+  "zh": "[SCOPE.sCountry('te_sg_land').GetNameNoFormatting]政府询问其独立的日期。它早已有了自己的部长。定下日期，其人民便可安心，而我们则要受其约束。\\n\\n路走得长些，新政府的准备就更充分。"
+ },
+ "te_self_government.1.e": {
+  "en": "In ten years, under the United Nations.",
+  "zh": "十年后，在联合国监管下。"
+ },
+ "te_self_government.1.f": {
+  "en": "Memorandum for the council, from the head of the colonial administration.\\n\\n1. A clerk trained this year can run a district office in five years and a ministry in fifteen. We have trained few.\\n\\n2. The roll of voters has to be drawn up village by village. The survey department asks for two dry seasons.\\n\\n3. The police and the courts should pass to local officers before the treasury does.\\n\\n4. Whatever date is chosen should be announced there and here on the same morning. I attach a draft of the announcement in both languages, with the year left open.",
+  "zh": "殖民政府首长呈立法会议的备忘录。\\n\\n1. 今年受训的文员，五年后可以主持一个区公署，十五年后可以主持一个部。我们培训的人很少。\\n\\n2. 选民名册须逐村编制。测量部门要求两个旱季。\\n\\n3. 警察和法院应当先于国库移交给本地官员。\\n\\n4. 无论选定哪个日期，都应在同一天早晨于当地和本土同时宣布。随附两种语言的公告草稿，年份留空。"
+ },
+ "te_self_government.1.g": {
+  "en": "Withdraw the promise.",
+  "zh": "撤回承诺。"
+ },
+ "te_self_government.1.h": {
+  "en": "Leave matters as they are.",
+  "zh": "维持现状。"
+ },
+ "te_self_government.1.t": {
+  "en": "The Road to Self-Government",
+  "zh": "通往自治之路"
+ },
+ "te_self_government.2.a": {
+  "en": "Lower the flag.",
+  "zh": "降旗。"
+ },
+ "te_self_government.2.b": {
+  "en": "Ask for two more years.",
+  "zh": "请求再宽限两年。"
+ },
+ "te_self_government.2.c": {
+  "en": "Refuse to go.",
+  "zh": "拒绝撤离。"
+ },
+ "te_self_government.2.d": {
+  "en": "The date we promised [SCOPE.sState('te_sg_place').GetName] has come. Its ministers have a constitution ready, and its people expect the flag to change. Our governor asks for instructions.",
+  "zh": "我们向[SCOPE.sState('te_sg_place').GetName]承诺的日期到了。当地部长们备好了宪法，人民期待着旗帜更换。总督请求指示。"
+ },
+ "te_self_government.2.d_subject": {
+  "en": "The date we promised [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] has come. Its government has invited delegations from abroad and expects our representative to sign the transfer. Our resident asks for instructions.",
+  "zh": "我们向[SCOPE.sCountry('te_sg_land').GetNameNoFormatting]承诺的日期到了。其政府邀请了外国代表团，并期待我方代表签署移交文件。驻扎官请求指示。"
+ },
+ "te_self_government.2.f": {
+  "en": "The order of the day has been printed. The troops parade at four. At sunset our flag is lowered and folded, and the governor's band plays our anthem for the last time as the anthem of this country. The new flag goes up at once, on the same mast. The new head of government speaks first, then the governor. The governor's household leaves for the harbor the next morning. The archives stay, except for the personal files, and a receipt will be signed for the keys of the treasury.",
+  "zh": "当日的日程已经印好。部队四点列队受阅。日落时分，我国国旗降下并折好，总督府乐队最后一次把我们的国歌当作这个国家的国歌来演奏。新旗随即在同一根旗杆上升起。新任政府首脑先致辞，总督随后。总督一家次日清晨启程前往港口。除人事档案外，档案一律留下，国库钥匙交接时将签署收据。"
+ },
+ "te_self_government.2.t": {
+  "en": "The Promised Day",
+  "zh": "约定之日"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "zh": "[SCOPE.sParty('sps_green_party').GetName]。"
@@ -31438,6 +31958,110 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "zh": "唯一合法的党派"
+ },
+ "te_spr.1.a": {
+  "en": "Then we had better be good at it.",
+  "zh": "那我们最好干得漂亮些。"
+ },
+ "te_spr.1.d": {
+  "en": "Wherever diplomats meet, the first question about a new treaty is now the same: what will [SCOPE.sCountry('te_spr_foe').GetName] say, and what will we? Each of us leads a camp of allies, and neither trusts the other. The government is asked to treat the rivalry as a lasting one, with a staff and a budget of its own.",
+  "zh": "凡是外交官聚会之处，对任何新条约的头一个问题如今都一样：[SCOPE.sCountry('te_spr_foe').GetName]会怎么说，我们又会怎么说？双方各领一个盟友阵营，彼此互不信任。政府被要求把这场对抗视为长期对抗，为其单设人员和预算。"
+ },
+ "te_spr.1.f": {
+  "en": "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\\n\\n\\\"Blue for ours and red for theirs,\\\" the clerk suggested.\\n\\n\\\"And the rest?\\\"\\n\\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to write to every embassy for advice.",
+  "zh": "新成立的处室分到了走廊尽头的两间屋子和一张世界地图。处长第一个上午都在琢磨图钉。\\n\\n“蓝的标我们的，红的标他们的，”办事员建议。\\n\\n“那其余的呢？”\\n\\n办事员翻了翻盒子。里面白色的多得很，而还没有人写下过白图钉代表什么。他们商定先把白图钉钉上，因为这一项最费时间，同时致函各驻外使馆征求意见。"
+ },
+ "te_spr.1.t": {
+  "en": "Two Powers, Two Camps",
+  "zh": "两强，两营"
+ },
+ "te_spr.2.a": {
+  "en": "We will come. Put the difficult questions first.",
+  "zh": "我们会出席。先谈难题。"
+ },
+ "te_spr.2.b": {
+  "en": "Decline politely. They want a photograph, not an agreement.",
+  "zh": "婉言谢绝。他们要的是一张合影，不是一项协议。"
+ },
+ "te_spr.2.d": {
+  "en": "[SCOPE.sCountry('te_spr_host').GetName] proposes a meeting of the two heads of government. The agenda is short: the places where our allies face each other, the weapons we both keep, and a way to reach one another quickly when something goes wrong. Our allies have already asked whether anything will be agreed about them without them.",
+  "zh": "[SCOPE.sCountry('te_spr_host').GetName]提议两国政府首脑举行会晤。议程很短：双方盟友对峙之处、双方都保有的武器，以及出事时迅速取得联系的办法。我们的盟友已经在问，会不会有什么关于他们的事情在他们缺席时被定下来。"
+ },
+ "te_spr.2.f": {
+  "en": "Notes of the advance party on the arrangements, for approval.\\n\\nThe table is to be round, since neither side would accept the other at its head. Each delegation will bring its own interpreters, and both will be in the room for every session. The two leaders will enter by separate doors at the same moment. We rehearsed this twice, and the doors are not the same width. The other side has offered to have theirs altered. We have accepted, and have promised in return to move the flags closer together.",
+  "zh": "先遣组关于会务安排的说明，呈请批准。\\n\\n会议桌应为圆桌，因为任何一方都不肯让对方坐在上首。各代表团自带译员，每场会议双方译员都须在场。两位领导人将在同一时刻分别从两扇门进场。我们排练了两次，发现两扇门宽度不同。对方提出改造他们那扇。我们接受了，并承诺作为回报把两面国旗挪得更近一些。"
+ },
+ "te_spr.2.t": {
+  "en": "An Invitation to Talk",
+  "zh": "会谈邀请"
+ },
+ "te_spr.3.a": {
+  "en": "Send them an engineer, and the money to build with.",
+  "zh": "给他们派一名工程师，再带上建设资金。"
+ },
+ "te_spr.3.b": {
+  "en": "Tell them that neutrality has two sides.",
+  "zh": "告诉他们，中立是要对两边的。"
+ },
+ "te_spr.3.c": {
+  "en": "Leave them be. They may come round.",
+  "zh": "随他们去。他们也许会回心转意。"
+ },
+ "te_spr.3.d": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] calls itself non-aligned, but it stands closer to [SCOPE.sCountry('te_spr_ahead').GetName] than to us. It is the largest of the neutral countries that lean that way, and others will take note of how we answer. We can offer more than we have, tell its government plainly that we are displeased, or leave it to make up its own mind.",
+  "zh": "[SCOPE.sCountry('te_spr_n').GetName]自称不结盟，但它与[SCOPE.sCountry('te_spr_ahead').GetName]的亲近胜过与我们。它是有此倾向的中立国中最大的一个，其他国家会留意我们如何回应。我们可以拿出比现有更多的好处，可以向其政府直言我们的不满，也可以任由它自己拿主意。"
+ },
+ "te_spr.3.f": {
+  "en": "\\\"You ask why they prefer the others,\\\" the ambassador said. \\\"I have been posted there long enough to tell you. When their minister wanted a dam, he asked us, and we sent a questionnaire. It was a good questionnaire. I helped to write it. [SCOPE.sCountry('te_spr_ahead').GetName] sent an engineer who walked the valley for a week and ate with the minister's family. They have not promised anything yet either. But the minister knows the engineer's name, and he could not tell you the name of anyone here, apart from mine.\\\"",
+  "zh": "“您问他们为什么更喜欢对方，”大使说，“我在那里任职够久，可以告诉您。他们的部长想修一座大坝时，来问我们，我们寄去一份问卷。那是一份很好的问卷。我也参与了起草。[SCOPE.sCountry('te_spr_ahead').GetName]派去一名工程师，在河谷里走了一个星期，还和部长一家吃了饭。他们也还什么都没答应。可是部长叫得出那名工程师的名字，而除了我之外，他说不出我们这里任何一个人的名字。”"
+ },
+ "te_spr.3.t": {
+  "en": "Drifting Toward the Other Side",
+  "zh": "倒向另一边"
+ },
+ "te_spr.4.a": {
+  "en": "We can see a little less of [SCOPE.sCountry('te_spr_ahead').GetName].",
+  "zh": "我们可以少见[SCOPE.sCountry('te_spr_ahead').GetName]几面。"
+ },
+ "te_spr.4.b": {
+  "en": "We choose our own friends. Show the ambassador out.",
+  "zh": "交什么朋友由我们自己决定。送大使出门。"
+ },
+ "te_spr.4.d": {
+  "en": "The ambassador of [SCOPE.sCountry('te_spr_presser').GetName] has asked us to explain our friendship with [SCOPE.sCountry('te_spr_ahead').GetName]. The ambassador's government does not believe that a neutral country would have so much to do with its rival, and it expects us to have less. It has not said what will follow if we refuse.",
+  "zh": "[SCOPE.sCountry('te_spr_presser').GetName]的大使要求我们解释与[SCOPE.sCountry('te_spr_ahead').GetName]的友好关系。大使所代表的政府不相信一个中立国会同其对手有这么多往来，并期望我们减少往来。至于我们若拒绝会有什么后果，对方没有说。"
+ },
+ "te_spr.4.f": {
+  "en": "Three opinions, collected in the ministry on the same afternoon:\\n\\n\\\"We could cancel the trade delegation. It has nothing to sell this season, and they would see that we had done something.\\\"\\n\\n\\\"If we cancel for one of them today, the other will be at the door tomorrow with a list of its own.\\\"\\n\\n\\\"My cousin works at the customs house. Clerks from both embassies come for their parcels on the same day, and they have lunch together afterward.\\\"",
+  "zh": "同一天下午在部里收集到的三种意见：\\n\\n“我们可以取消那个贸易代表团。这一季它没什么可卖的，而他们会看到我们做了点什么。”\\n\\n“要是今天为一方取消了，明天另一方就会拿着自己的清单找上门来。”\\n\\n“我表亲在海关工作。两家使馆的办事员同一天去取包裹，事后还一起吃午饭。”"
+ },
+ "te_spr.4.t": {
+  "en": "Neutral Against Whom?",
+  "zh": "对谁中立？"
+ },
+ "te_spr.5.a": {
+  "en": "Close the section, and thank its staff.",
+  "zh": "撤销该处室，向其工作人员致谢。"
+ },
+ "te_spr.5.d_fell": {
+  "en": "We can no longer keep up the place we held. The rivalry took two powers of nearly equal weight, and the world has stopped counting us as one of them. Our embassies report that they are asked fewer questions than before.",
+  "zh": "我们再也保不住原有的地位。这场对抗需要两个分量几乎相当的大国，而世界已经不再把我们算作其中之一。驻外使馆报告说，向他们询问的问题比从前少了。"
+ },
+ "te_spr.5.d_settled": {
+  "en": "For years there has been nothing between us and the other superpower that a letter could not settle. The staff that was set up to watch them reports that it has little left to watch, and theirs has said the same to us. Both governments are ready to say in public that the rivalry is over.",
+  "zh": "多年来，我们与另一个超级大国之间没有什么事是一封信解决不了的。为监视对方而设立的班子报告说，已经没什么可监视的了，对方的班子也向我们说了同样的话。两国政府都准备公开宣布对抗已经结束。"
+ },
+ "te_spr.5.d_won": {
+  "en": "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc.",
+  "zh": "另一个超级大国已无法与我们匹敌。最先察觉的是我国大使：人们问他们我们想要什么，却很少问对方会怎么说。我们依然是本国家集团的领袖。"
+ },
+ "te_spr.5.f": {
+  "en": "Inventory of the end rooms, on closing the section.\\n\\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in.",
+  "zh": "撤销处室时尽头房间的物品清单。\\n\\n世界地图一张，裱在木板上，带钉孔。图钉四盒，按颜色分装。档案柜两个，未经开启送交档案馆。照片一张，拍的是一张无人就座的圆桌。没有拨号盘的电话一部，只能接通另一张办公桌。工程师问过是否要拆线，而楼里无人有权决定。它现在放在窗台上，线还插着。"
+ },
+ "te_spr.5.t": {
+  "en": "The End of the Rivalry",
+  "zh": "对抗的终结"
  },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",

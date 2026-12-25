@@ -56,11 +56,20 @@ class AppealTest(unittest.TestCase):
 
     def test_each_reason_has_its_line_in_the_card_and_the_alert(self):
         codes = {"1"} | set(re.findall(r"te_lum_why_try = \{ TERM = \w+ CODE = (\d) \}", EFFECTS))
-        self.assertEqual(codes, set("1234567"))
-        for term in ("free", "accept", "field", "pay", "peace", "stand", "tax"):
+        self.assertEqual(codes, set("12345678"))
+        for term in ("free", "accept", "field", "pay", "peace", "stand", "tax", "prize"):
             with self.subTest(term=term):
                 self.assertIn(f"te_lum_why_{term}", LOC)
                 self.assertIn(f"te_lum_al_why_{term}", LOC)
+
+
+class OfferSlotTest(unittest.TestCase):
+    def test_a_death_gives_the_bidder_its_slot_back(self):
+        # A dead luminary never closes its offer, so the month counts them afresh.
+        month = block(EFFECTS, "te_lum_world_month")
+        count = month.index("set_variable = { name = te_lum_ofr_n value = 0 }")
+        self.assertLess(count, month.index("var:te_lum_ofr_by = {"))
+        self.assertLess(month.index("var:te_lum_ofr_by = {"), month.index("te_lum_one_month = yes"))
 
 
 class StatedFiguresTest(unittest.TestCase):

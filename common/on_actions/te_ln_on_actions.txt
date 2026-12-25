@@ -1,0 +1,15 @@
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md): the month's payments. Nothing runs while
+# the switch is off.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_ln_monthly_country
+	}
+}
+te_ln_monthly_country = {
+	trigger = {
+		te_ln_has_business = yes
+	}
+	effect = {
+		te_ln_month = yes
+	}
+}

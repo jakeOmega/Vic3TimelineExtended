@@ -1,0 +1,41 @@
+﻿# Announce an Aid Program (docs/systems/mod_systems/loans_and_aid.md): a donor chooses who it is for (te_ln.10), each of them
+# is asked (te_ln.11), and each yes is a treaty with Economic Aid.
+te_decision_aid_program = {
+	is_shown = {
+		te_ln_on = yes
+		country_rank >= rank_value:major_power
+		has_technology_researched = intergovernmental_organizations
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ln_program_wait_tt
+			NOT = { has_variable = te_ln_program }
+		}
+		scaled_debt < 0.25
+		is_revolutionary = no
+	}
+
+	when_taken = {
+		custom_tooltip = {
+			text = te_decision_aid_program_tt
+			set_variable = { name = te_ln_program years = 10 }
+			trigger_event = { id = te_ln.10 popup = yes }
+		}
+	}
+
+	# Four years of a full program is 4% of GDP: a great power with that in its vault, and somebody to help.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				country_rank >= rank_value:great_power
+				scaled_gold_reserves >= 0.25
+				is_at_war = no
+				influence >= 100
+				te_ln_helpable >= 4
+			}
+			add = 10
+		}
+	}
+}

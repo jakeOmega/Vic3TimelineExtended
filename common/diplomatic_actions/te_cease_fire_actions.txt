@@ -1,8 +1,8 @@
 ﻿# ============================================================================
 # OFFER AN ARMISTICE (docs/systems/mod_systems/cease_fire_lines.md)
 # One of the two countries that began a war offers the other a line where the
-# armies stand, for the states they hold of each other. No pact: te_cfl.90 to .92 end
-# the war, move the land and open the line over the next days (te_cease_fire_effects.txt).
+# armies stand, for the states they hold of each other. No pact: te_cfl.89 asks the
+# allies that must agree, and .90 to .92 end the war, move the land and open the line (te_cease_fire_effects.txt).
 # ============================================================================
 te_cfl_armistice_action = {
 	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
@@ -41,6 +41,16 @@ te_cfl_armistice_action = {
 			}
 		}
 		custom_tooltip = {
+			text = te_cfl_need_no_world_war_tt
+			save_temporary_scope_as = te_cfl_t_actor
+			NOT = {
+				any_diplomatic_play = {
+					te_cfl_is_war_of = { A = scope:te_cfl_t_actor B = scope:target_country }
+					te_cfl_is_world_war = yes
+				}
+			}
+		}
+		custom_tooltip = {
 			text = te_cfl_need_months_tt
 			te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = te_cfl_min_months }
 		}
@@ -61,6 +71,17 @@ te_cfl_armistice_action = {
 				}
 			}
 		}
+		custom_tooltip = {
+			text = te_cfl_need_no_veto_tt
+			save_temporary_scope_as = te_cfl_t_actor
+			OR = {
+				NOT = {
+					te_cfl_on_list = { LIST = te_cfl_vetoed WHO = scope:target_country }
+				}
+				# an ally can't keep a UN order from being obeyed
+				te_cfl_un_orders_it = { A = scope:te_cfl_t_actor B = scope:target_country }
+			}
+		}
 	}
 
 	accept_effect = {
@@ -68,13 +89,20 @@ te_cfl_armistice_action = {
 		te_cfl_show_trade = { OWNER = scope:target_country HOLDER = ROOT }
 		te_cfl_show_trade = { OWNER = ROOT HOLDER = scope:target_country }
 		custom_tooltip = te_cfl_armistice_effect_line_tt
+		if = {
+			limit = {
+				NOT = { te_cfl_un_orders_it = { A = ROOT B = scope:target_country } }
+			}
+			te_cfl_show_allies = { SIGNER = ROOT ENEMY = scope:target_country }
+			te_cfl_show_allies = { SIGNER = scope:target_country ENEMY = ROOT }
+		}
 		hidden_effect = {
-			set_variable = { name = te_cfl_pending value = scope:target_country days = 10 }
+			set_variable = { name = te_cfl_pending value = scope:target_country days = 60 }
 			save_scope_as = te_cfl_offerer
 			scope:target_country = {
-				set_variable = { name = te_cfl_pending value = scope:te_cfl_offerer days = 10 }
+				set_variable = { name = te_cfl_pending value = scope:te_cfl_offerer days = 60 }
 			}
-			trigger_event = { id = te_cfl.90 days = 1 }
+			trigger_event = { id = te_cfl.89 days = 1 }
 		}
 	}
 
@@ -92,6 +120,7 @@ te_cfl_armistice_action = {
 
 		will_propose = {
 			te_cfl_ai_wish > 0
+			te_cfl_ally_in_the_way = no
 		}
 
 		propose_score = {

@@ -1,0 +1,109 @@
+﻿# Strategic air war (docs/systems/mod_systems/air_war.md). Both come from te_aw_raid, once a war each.
+namespace = te_aw
+
+# The Night the Sirens Sounded: to a country bombed for the first time in this
+# war. scope:te_aw_a sent the bombers.
+te_aw.1 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = te_aw.1.t
+	desc = te_aw.1.d
+	flavor = te_aw.1.f
+
+	duration = 3
+
+	option = {
+		name = te_aw.1.a
+		default_option = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { in_default = yes }
+				add = -5
+			}
+		}
+		custom_tooltip = {
+			text = te_aw.1.a_tt
+			set_variable = { name = te_aw_shelters days = 730 }
+		}
+		add_treasury = {
+			value = te_aw_shelter_cost
+			multiply = -1
+		}
+	}
+
+	option = {
+		name = te_aw.1.b
+		trigger = { te_aw_is_bombing = yes }
+		ai_chance = { base = 0 }
+		custom_tooltip = {
+			text = te_aw.1.b_tt
+			te_aw_order = { KIND = 0 }
+		}
+	}
+
+	option = {
+		name = te_aw.1.c
+		ai_chance = { base = 3 }
+		add_loyalists = {
+			value = small_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = small_radicals
+			strata = lower
+		}
+	}
+}
+
+# What the Photographs Show: to a country that has bombed cities for six months.
+# scope:te_aw_e is the country it bombs.
+te_aw.2 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = te_aw.2.t
+	desc = te_aw.2.d
+	flavor = te_aw.2.f
+
+	duration = 3
+
+	option = {
+		name = te_aw.2.a
+		default_option = yes
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { country_is_democratic = yes }
+				add = 3
+			}
+		}
+		custom_tooltip = {
+			text = te_aw.2.a_tt
+			set_variable = { name = te_aw_spare days = 730 }
+			te_aw_order = { KIND = 1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+	}
+
+	option = {
+		name = te_aw.2.b
+		ai_chance = { base = 5 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	}
+}

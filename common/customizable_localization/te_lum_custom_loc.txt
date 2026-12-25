@@ -202,6 +202,10 @@ te_lum_why_line = {
 		localization_key = te_lum_why_tax
 	}
 	text = {
+		trigger = { AND = { var:te_lum_why ?= 8 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_prize
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_lum_why_none
 	}
@@ -238,6 +242,10 @@ te_lum_alert_why = {
 	text = {
 		trigger = { var:te_lum_why ?= 7 }
 		localization_key = te_lum_al_why_tax
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 8 }
+		localization_key = te_lum_al_why_prize
 	}
 	text = {
 		trigger = { always = yes }

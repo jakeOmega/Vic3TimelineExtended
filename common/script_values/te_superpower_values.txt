@@ -1,0 +1,339 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY AND NON-ALIGNMENT: every figure
+# (docs/systems/mod_systems/superpower_rivalry.md)
+# ============================================================================
+
+# At or under it the two are in a détente
+te_spr_detente_line = 30
+# Months of a fitting pair before a rivalry opens, and without one before it ends
+te_spr_months_needed = 12
+# At or under this Strain for te_spr_calm_needed months the quarrel is settled
+te_spr_calm_line = 10
+te_spr_calm_needed = 60
+# From this Strain up, the two court the non-aligned by event
+te_spr_court_line = 45
+# An AI comes to a summit from this sum up (te_spr_talks)
+te_spr_talks_line = 20
+# Points of standing by which a neutral leans to one of the two
+te_spr_lean_line = 10
+te_spr_lean_line_b = -10
+
+# ---- where Strain settles ------------------------------------------------------
+# Each part is worked out once a month in te_spr_read_level and kept in a global
+# of the same name less _calc, which the entry's hover reads.
+# Scope: one of the two, scope:te_spr_foe the other.
+te_spr_l_rel_calc = {
+	value = "relations(scope:te_spr_foe)"
+	divide = -3
+	round = yes
+}
+te_spr_l_ideo_calc = {
+	value = 0
+	if = {
+		limit = { country_has_ideological_opposition = { TARGET = scope:te_spr_foe } }
+		add = 15
+	}
+}
+te_spr_l_pact_calc = {
+	value = 0
+	if = {
+		limit = { nd_has_nonuse_pledge_with = { TARGET = scope:te_spr_foe } }
+		subtract = 5
+	}
+	if = {
+		limit = {
+			any_scope_treaty = {
+				binds = scope:te_spr_foe
+				any_scope_article = { has_type = nuclear_arms_limitation }
+			}
+		}
+		subtract = 10
+	}
+}
+te_spr_level_base = 25
+# Scope: any
+te_spr_level_calc = {
+	value = te_spr_level_base
+	if = {
+		limit = { has_global_variable = te_spr_l_rel }
+		add = global_var:te_spr_l_rel
+	}
+	if = {
+		limit = { has_global_variable = te_spr_l_ideo }
+		add = global_var:te_spr_l_ideo
+	}
+	if = {
+		limit = { has_global_variable = te_spr_l_pact }
+		add = global_var:te_spr_l_pact
+	}
+	min = 0
+	max = 100
+}
+
+# Scope: any
+te_spr_strain_value = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_spr_strain }
+		add = global_var:te_spr_strain
+	}
+}
+
+# ---- a summit ------------------------------------------------------------------
+# Scope: any. What brings an AI to one. The same for both sides.
+te_spr_talks_rel = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_spr_rel }
+		add = global_var:te_spr_rel
+	}
+	divide = 2
+	round = yes
+}
+te_spr_talks_years = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_spr_age }
+		add = global_var:te_spr_age
+	}
+	divide = 12
+	floor = yes
+	max = 20
+}
+te_spr_talks_fear = {
+	value = te_spr_strain_value
+	subtract = 50
+	min = 0
+}
+te_spr_talks_scare = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_spr_scare }
+		add = 30
+	}
+}
+te_spr_talks = {
+	value = 10
+	add = te_spr_talks_rel
+	add = te_spr_talks_years
+	add = te_spr_talks_fear
+	add = te_spr_talks_scare
+}
+
+# ---- standing and weight -------------------------------------------------------
+
+# Scope: country, with scope:te_spr_a saved.
+te_spr_standing_a = {
+	value = 20
+	add = {
+		value = "relations(scope:te_spr_a)"
+		divide = 2
+	}
+	if = {
+		limit = { te_spr_has_tie_with = { TARGET = scope:te_spr_a } }
+		add = 25
+	}
+	if = {
+		limit = {
+			save_temporary_scope_as = te_spr_t_client
+			scope:te_spr_a = { var:te_px_client ?= scope:te_spr_t_client }
+		}
+		add = 20
+	}
+	if = {
+		limit = { has_war_with = scope:te_spr_a }
+		multiply = 0
+	}
+	min = 0
+	max = 100
+}
+
+# Scope: country, with scope:te_spr_b saved.
+te_spr_standing_b = {
+	value = 20
+	add = {
+		value = "relations(scope:te_spr_b)"
+		divide = 2
+	}
+	if = {
+		limit = { te_spr_has_tie_with = { TARGET = scope:te_spr_b } }
+		add = 25
+	}
+	if = {
+		limit = {
+			save_temporary_scope_as = te_spr_t_client
+			scope:te_spr_b = { var:te_px_client ?= scope:te_spr_t_client }
+		}
+		add = 20
+	}
+	if = {
+		limit = { has_war_with = scope:te_spr_b }
+		multiply = 0
+	}
+	min = 0
+	max = 100
+}
+
+# Scope: country, both saved. The lower of the two.
+te_spr_lower_standing = {
+	value = te_spr_standing_a
+	max = te_spr_standing_b
+}
+
+# Scope: a non-aligned country. This month's standings, 0 before they are read: the
+# tooltip of the decision walks te_spr_measure without writing them.
+te_spr_st_a_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_a }
+		add = var:te_spr_st_a
+	}
+}
+te_spr_st_b_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_b }
+		add = var:te_spr_st_b
+	}
+}
+# Which of the two it stands closer to: over 0, te_spr_a
+te_spr_lean_calc = {
+	value = te_spr_st_a_now
+	subtract = te_spr_st_b_now
+}
+# Its Weight, 0 to 1
+te_spr_weight_calc = {
+	value = te_spr_st_a_now
+	max = te_spr_st_b_now
+	divide = 50
+	max = 1
+	multiply = {
+		value = te_spr_strain_value
+		divide = 200
+		add = 0.5
+	}
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		multiply = 0.5
+	}
+	if = {
+		limit = { te_spr_has_council = yes }
+		multiply = 1.25
+	}
+	max = 1
+}
+
+# Scope: any. All non-aligned people and 5% of the world's, so that one small
+# country isn't the whole of it.
+te_spr_na_people = {
+	value = global_population
+	multiply = 0.05
+	every_country = {
+		limit = { has_variable = te_spr_lean }
+		add = total_population
+	}
+	min = 1
+}
+
+# Scope: any. The part of the non-aligned world that stands closer to te_spr_a, 0 to 1.
+te_spr_share_a = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_spr_lean
+			var:te_spr_lean >= te_spr_lean_line
+		}
+		add = total_population
+	}
+	divide = te_spr_na_people
+}
+
+# Scope: any. The part of the non-aligned world that stands closer to te_spr_b, 0 to 1.
+te_spr_share_b = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_spr_lean
+			var:te_spr_lean <= te_spr_lean_line_b
+		}
+		add = total_population
+	}
+	divide = te_spr_na_people
+}
+
+# Scope: an AI country, both saved. Its monthly chance to take the stance, in tenths
+# of a percent (te_spr_neutrals rolls 1 in 10 first, so that no fraction reaches random)
+te_spr_declare_permille = {
+	value = te_spr_lower_standing
+	divide = 4
+	round = yes
+}
+
+# ---- what the entry's modifiers read -------------------------------------------
+# Scope: country
+te_spr_footing_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_is }
+		add = te_spr_strain_value
+		divide = 100
+	}
+}
+# Full at a Strain of 0, gone at 40 and while they are at war with each other
+te_spr_dividend_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_spr_is
+			te_spr_at_peace = yes
+		}
+		add = 40
+		subtract = te_spr_strain_value
+		divide = 40
+	}
+	min = 0
+}
+te_spr_following_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_share }
+		add = var:te_spr_share
+	}
+}
+te_spr_vow_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_na }
+		add = 1
+	}
+}
+te_spr_courted_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_w }
+		add = var:te_spr_w
+	}
+}
+
+# ---- courting --------------------------------------------------------------------
+# Scope: the one that sends help
+te_spr_help_money = {
+	value = gdp
+	multiply = 0.001
+}
+te_spr_help_cost = {
+	value = te_spr_help_money
+	multiply = -1
+}
+
+# ---- the entry's figures ------------------------------------------------------------
+te_spr_weight_pct = {
+	value = te_spr_courted_now
+	multiply = 100
+	round = yes
+}
+te_spr_share_pct = {
+	value = te_spr_following_now
+	multiply = 100
+	round = yes
+}

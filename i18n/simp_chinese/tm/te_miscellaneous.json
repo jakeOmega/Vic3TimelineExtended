@@ -1720,8 +1720,8 @@
   "zh": "终止平流层气溶胶注入"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "zh": "终止该政策及其每年GDP的1%的运行成本：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n如果没有其他国家继续出动飞机，薄雾所掩盖的变暖就会卷土重来。其中63%会在一年内回归，95%会在三年内回归。$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "zh": "终止该政策及其每年至多占GDP的1%的运行成本：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n如果没有其他国家继续出动飞机，薄雾所掩盖的变暖就会卷土重来。其中63%会在一年内回归，95%会在三年内回归。$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "zh": "援助等级，范围从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "zh": "每年援助额，以受援国GDP的基点计，从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!（100即1%）"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "zh": "贷款金额，以借款国GDP的基点计，从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!（100即1%）"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "zh": "全额担保中承保的比例，范围从百分之#v [ArticleDraft.GetMinValidQuantity]#!到百分之#v [ArticleDraft.GetMaxValidQuantity]#!"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "zh": "此修正案随国家的其他法律和领导人而定，在它们仍要求时无法废除"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "zh": "还清贷款"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "zh": "一次性偿还我们尚欠的全部款项。"
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "zh": "拒不承认债务"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "zh": "拒绝继续还款。其他贷款国会将其视同违约。"
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "zh": "请求更优条件"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "zh": "请求贷款国让贷款更易偿还。每笔贷款我们只能请求一次。"
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "zh": "向业主国发出通知"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "zh": "放弃我们已签署的接管。"
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "zh": "索要撤离日期"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "zh": "要求占领国说明何时撤离。"
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "zh": "维持占领"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "zh": "让驻军留在那里，其余事务交给该国自己的政府。"
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "zh": "立即撤离"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "zh": "不经通告，召回驻军。"
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "zh": "宣布撤离日期"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "zh": "告知该国我们何时撤离。"
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "zh": "查看另一个国家"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "zh": "显示下一个被我们占领的国家。"
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "zh": "惩罚该国"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "zh": "拿走工厂和钱财，充作战争赔偿。"
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "zh": "重建该国"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "zh": "出资修建道路、房屋和发电站。"
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "zh": "让警方恢复到正常的规模和权力。"
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "zh": "一项义务值得拥有"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "zh": "其政府属于对立阵营"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "zh": "我们对他们抱有敌意"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "zh": "我们支持其民族的另一半"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "zh": "他们夺走了我国投资者的财产且未作赔偿"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "zh": "我们关系良好"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "zh": "他们的政变终止了选举"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "zh": "放弃不结盟"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "zh": "终止我们的[concept_te_non_alignment]，以便自由选边。"
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "zh": "提议峰会"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "zh": "邀请另一个超级大国会谈。任何一方每3年可提议一次峰会。\\n\\n当以下各项之和达到#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#!或更高时，AI政府会出席。目前总和为#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!：\\n基础值：#v 10#!\\n两国关系值的一半：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\n对抗年数，至多20：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\n对立度超过50的部分：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\n过去3年内两国间有过未导致战争即告结束的核危机：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -7412,8 +7544,8 @@
   "zh": "暂停期：还剩#v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#!个月。"
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "zh": "#header 挂钩信心#!\\n当#v $banking_dash_mon_bankgold_label$#!低于其上限的10%时，挂钩信心下降，利率比世界利率低得越多，下降越快。在深度衰退中它也会下降。其他情况下它会恢复。国库只能通过#v $banking_dash_mon_btn_recapitalise$#!介入其中。\\n$TOOLTIP_DELIMITER$\\n降至#v 20#!或以下时，政府将面临抉择：捍卫挂钩、暂停可兑换，或贬值。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 捍卫挂钩：还剩#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!个月。#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always lowers it. Otherwise it recovers, except under the world rate.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the choice is: defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "zh": "#header 挂钩信心#!\\n当#v $banking_dash_mon_bankgold_label$#!低于其上限的10%时，利率每低于世界利率一点、处于衰退或恐慌，以及债务超过信贷上限的一半，都会使挂钩信心下降。深度衰退或货币高估总会使其流失。其他情况下它会恢复，除非利率低于世界利率。\\n$TOOLTIP_DELIMITER$\\n降至#v 20#!或以下时，政府必须捍卫挂钩、暂停可兑换，或贬值。\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 捍卫挂钩：还剩#v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!个月。#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -10780,24 +10912,24 @@
   "zh": "本月已举办：[ROOT.GetCountry.GetCustom('ch_we_event_name')]。"
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -11527,6 +11659,10 @@
   "en": "Static Estimate",
   "zh": "静态估算"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "zh": "军队政变"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "zh": "军中支持"
@@ -11610,6 +11746,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "zh": "吸引力"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "zh": "新政府"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "zh": "不结盟"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12103,6 +12247,10 @@
   "en": "Army's Reach",
   "zh": "军队触及范围"
  },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "zh": "对立度"
+ },
  "concept_te_world_prize": {
   "en": "World Prize",
   "zh": "世界奖"
@@ -12486,6 +12634,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "zh": "禁止战术核打击"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "zh": "不发起外交博弈"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20696,8 +20848,8 @@
   "zh": "扁平的石板色面板和朴素的按钮"
  },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "zh": "我们选择要守住的升温幅度，起始值为低于当前水平的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "zh": "我们选择要守住的升温幅度，起始值为低于毫无雾霾时应有升温幅度的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20756,8 +20908,8 @@
   "zh": "雾霾正在一两年内将全球升温带向#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!。我方投入力度即为此出动的机队比例，为#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!。全力投入时，雾霾每年花费GDP的1%。按当前力度，每周花费@money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!。\\n\\n当一国气候比其适宜状态至少冷#v 0.5 °C#!时，该国就会提出反对。每年一月，它与每个出动过飞机的国家的关系都会恶化，每冷一度最多恶化#R 6#!。以低力度出动的机队付出的代价较小。"
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
-  "zh": "正在逐步停止：剩余#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!年"
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
+  "zh": "正在逐步停止，剩余年数：#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
@@ -20988,8 +21140,8 @@
   "zh": "[GetTechnology('geoengineering').GetName]解锁平流层气溶胶注入，需要在已有雾霾之下仍有#v 1.0 °C#!的变暖。实施该措施的国家共同维持一层气溶胶遮蔽：它们合计每占世界GDP的五分之一，遮蔽一度，至多#v 2 °C#!。遮蔽需一两年逐渐形成，温度、变暖惩罚、各档位和变暖事件都按变暖减去遮蔽后的数值计算。排放在其下继续累积，而降温事件要等该变暖下降后才会出现。"
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "zh": "当不再有国家实施气溶胶注入时，被遮蔽的变暖会以其被掩盖时同样的速度回归：一年内回归63%。届时每个国家都将遭受终止冲击，连续五年收成变差。雾霾还会削弱南亚、东南亚、华南和西非的季风。这些地区的国家会反对它，自己不会实施的国家也会反对。每个反对者都会对启动它的国家失去关系，且每年一月失去更多。"
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "zh": "当不再有国家实施气溶胶注入时，被遮蔽的变暖会以其被掩盖时同样的速度回归：一年内回归63%。届时每个已适应较凉气候的国家都将遭受$gw_climate_dislocation$。雾霾还会削弱南亚、东南亚、华南和西非的季风。当一国气候比其适宜气候至少冷#v 0.5 °C#!时，它就会反对。每年一月，它与每个出动过飞机的国家的关系都会恶化。"
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -30416,8 +30568,8 @@
   "zh": "排入训练场：每个已配员等级提供#v +4%#!陆军经验获取。在完整殖民下，我们的[concept_sr_marines]在夺取和守住殖民地时，每个已配员等级还多计#v 5%#!，上限#v +25%#!。"
  },
  "sr_mod_queue_yard_tt": {
-  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, on Mars or on a moon of Jupiter, Saturn, Uranus or Neptune, the reach also covers our other colonies there.",
-  "zh": "排入轨道船坞。每个已配员等级每月增加#v 4#!点模块制造点数。在完整殖民下，只要我们设有太空司令部，每个已配员等级每月还为其增加#v 0.5#!舰队实力。船坞为其[concept_sr_yard_reach]内的殖民地建造模块，无需从地球发射。覆盖范围为该殖民地本身。在月球、火星或木星、土星、天王星、海王星的卫星上，覆盖范围还包括我们在当地的其他殖民地。"
+  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, Mercury, Venus or Mars, or on the moons of one giant planet, it also covers our other colonies there.",
+  "zh": "排入轨道船坞。每个已配员等级每月增加#v 4#!点模块制造点数。在完整殖民下，只要我们设有太空司令部，每个已配员等级每月还为其增加#v 0.5#!舰队实力。船坞为其[concept_sr_yard_reach]内的殖民地建造模块，无需从地球发射。覆盖范围为该殖民地本身。在月球、水星、金星或火星上，或在同一颗巨行星的卫星上，覆盖范围还包括我们在当地的其他殖民地。"
  },
  "sr_mod_req_hab_price_fits_tt": {
   "en": "Our module stock can hold its price",
@@ -31400,68 +31552,68 @@
   "zh": "$sr_window_name_vesta$：现在为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!，窗口在#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月后"
  },
  "sr_window_line_verdict_ceres": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_eris": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_haumea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_hygiea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_jupiter": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_makemake": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_mars": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_neptune": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pallas": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pluto": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_psyche": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_saturn": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_sedna": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_uranus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_venus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_vesta": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "zh": "    现在发射可节省#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#!个月，代价为#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_wait_ceres": {
   "en": "$sr_window_name_ceres$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
@@ -33607,6 +33759,18 @@
   "en": "What the colony is worth to us",
   "zh": "该殖民地对我们的价值"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "[THIS.GetCountry.GetName]须在一个月内同意：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "须得到[THIS.GetCountry.GetName]同意，而它今天#G 会同意#!：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "须得到[THIS.GetCountry.GetName]同意，而它今天#R 会拒绝#!：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "zh": "提议停战"
@@ -33642,6 +33806,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "zh": "过去一年内没有提议越过停火线"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "zh": "我们与其防御组织成员之间的任何[concept_truce]也随之终止，因此他们可以自由前来援助它。"
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33690,6 +33858,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "zh": "战争已至少持续[GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]个月"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "zh": "过去六个月内我方或对方的盟友都没有拒绝同意我们之间的停战，或者联合国已下令停火"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "zh": "这不是一场世界大战"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -34096,8 +34272,8 @@
   "zh": "\\n• [GetInterestGroupVariant('ig_devout',GetPlayer).GetName]心怀不满且未参政：#R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "zh": "\\n• 受起源青睐或与之不合的教义：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "zh": "\\n• 受起源青睐或与之不合的教义，以及我们在事件中的选择：#v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -35587,6 +35763,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "zh": "太阳系殖民的进度变为两个半殖民地的目标"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "zh": "宣布援助计划"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "zh": "一次性向多个较贫穷国家提供兴办新产业的资金。每个接受的国家都会签署一项包含$te_economic_aid$的条约，该条约约束我们四年。"
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "zh": "我们选择计划面向哪些国家。整个计划每年的花费至多为我们[concept_gdp]的#v 1%#!。"
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "zh": "关闭南极科考站"
@@ -35810,6 +35998,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居仍然空闲的地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。此类地点全部被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "zh": "宣布不结盟"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -38536,7 +38728,7 @@
   "zh": "#b 机械#!\\n六项[concept_skills]之一。\\n 机器与工程实务。\\n 当前：#v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!，正趋向#v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 世界移民带来：#v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]：已达到#v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#!（满值为制造业吞吐量#G +7.5%#!）\\n 受识字率提升\\n 用于[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 世界移民带来：#v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]：已达到#v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#!（满值为慢性病死亡#G -10%#!）\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 用于[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
@@ -39508,8 +39700,8 @@
   "zh": "#b 机械#!\\n六项[concept_skills]之一。\\n 机器与工程实务。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n 受识字率提升\\n 使用者：[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
-  "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 使用者：[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "zh": "#b 科学#!\\n六项[concept_skills]之一。\\n 算术、理论与研究。\\n 当前：#v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!，正趋向#v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 上次受全国人才库影响的变动：#v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 受识字率（尤其是已接纳文化人群的识字率）、$institution_schools$和$institution_ministry_of_science$提升\\n 用于[GetPopType('academics').GetName]、[GetPopType('clerks').GetName]、[GetPopType('engineers').GetName]、[GetPopType('machinists').GetName]、[GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
   "en": "#v [State.MakeScope.Var('te_dg_sk_academics').GetValue|%1]#! trained",
@@ -40988,8 +41180,8 @@
   "zh": "我们的应对措施不变。在我们将扩散降到0之前，该系统仍将留在我们的机关中。"
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "zh": "对我们人工智能系统的控制力最多提高了#v 10#!，公众警觉提高了#v 20#!。\\n若那里的危机扩大，它可能降低我们自动化产业的吞吐量，直到我们的控制力达到#v 60#!。"
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "zh": "对我们人工智能系统的控制力最多提高了#v 10#!，公众警觉提高了#v 20#!。\\n若那里的危机扩大，它可能降低我们所有建筑的吞吐量，我们产业的自动化程度越高，降幅越大，直到我们的控制力达到#v 60#!。"
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -42288,8 +42480,8 @@
   "zh": "绥靖"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "zh": "抵抗运动进一步高涨。抵抗运动达到100时，我们战败时丢失的省份减少#G 40%#!，我们的军队在本国领土上防御力提高#G +20%#!，占领使我们损失的[concept_war_support]减少。抵抗运动为50时，上述各项效果减半。\\n持续期间，我们的税收减少#R 10%#!，且[concept_turmoil]在我们所有地区的影响加重#R 20%#!。\\n战后武器仍会留存。首都地区及相邻地区的犯罪与动荡在十年内上升。人民战争持续越久，上升幅度越大。\\n一年内我们无法改变这一选择。"
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "zh": "抵抗运动进一步高涨。抵抗运动达到100时，我们战败时丢失的省份减少#G 40%#!，我们的军队在本国领土上防御力提高#G +20%#!，占领使我们损失的[concept_war_support]减少。抵抗运动为50时，上述各项效果减半。\\n持续期间，我们的税收减少#R 10%#!，且[concept_turmoil]在我们所有地区的影响加重#R 20%#!。\\n战后武器仍会留存。十年内，首都地区及相邻地区征收的赋税最多减少#R 10%#!，当地[concept_turmoil]的影响最多加重#R 10%#!。两者都会随时间消退。人民战争持续越久，以上各项越严重。\\n一年内我们无法改变这一选择。"
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -42663,6 +42855,10 @@
   "en": "We are not a member",
   "zh": "我们不是成员"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "zh": "我们在过去三天内获得的席位所带来的[concept_influence]已计入"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "zh": "宪章低于最高级别"
@@ -42889,7 +43085,7 @@
  },
  "te_io_voted_not": {
   "en": "Not yet",
-  "zh": "尚未投票"
+  "zh": "尚未开始"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -44899,6 +45095,14 @@
   "en": "Presses May Not Be Stopped",
   "zh": "不得禁止印行"
  },
+ "te_jud_lc_p_capture_no": {
+  "en": "Capture Order Upheld",
+  "zh": "碳捕集令获维持"
+ },
+ "te_jud_lc_p_capture_up": {
+  "en": "Capture Order Curbed",
+  "zh": "碳捕集令受限"
+ },
  "te_jud_lc_p_climate_no": {
   "en": "No Climate Duty",
   "zh": "无气候义务"
@@ -44907,6 +45111,14 @@
   "en": "Climate Duty of Care",
   "zh": "气候注意义务"
  },
+ "te_jud_lc_p_damages_no": {
+  "en": "No Climate Damages",
+  "zh": "无气候赔偿"
+ },
+ "te_jud_lc_p_damages_up": {
+  "en": "Oil Companies Liable",
+  "zh": "石油公司须担责"
+ },
  "te_jud_lc_p_dossier_no": {
   "en": "Secret Evidence Allowed",
   "zh": "允许秘密证据"
@@ -44914,6 +45126,14 @@
  "te_jud_lc_p_dossier_up": {
   "en": "Secret Evidence Barred",
   "zh": "禁止秘密证据"
+ },
+ "te_jud_lc_p_driver_no": {
+  "en": "Makers Not to Blame",
+  "zh": "制造商无责"
+ },
+ "te_jud_lc_p_driver_up": {
+  "en": "Makers Answer for Their Cars",
+  "zh": "制造商为其汽车负责"
  },
  "te_jud_lc_p_formula_no": {
   "en": "Sealed Sentencing Models",
@@ -44931,17 +45151,25 @@
   "en": "Gold Clauses Honored",
   "zh": "黄金条款须履行"
  },
+ "te_jud_lc_p_robot_no": {
+  "en": "Robot Tax Allowed",
+  "zh": "机器人税获准"
+ },
+ "te_jud_lc_p_robot_up": {
+  "en": "Robot Tax Curbed",
+  "zh": "机器人税受限"
+ },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "zh": "维持分校制度"
+  "en": "Separate Schools Allowed",
+  "zh": "准许分校"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "zh": "分校制度违法"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "zh": "维持战时征收"
+  "en": "Wartime Seizure Allowed",
+  "zh": "准许战时征收"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -44954,6 +45182,14 @@
  "te_jud_lc_p_shift_up": {
   "en": "A Share for the Displaced",
   "zh": "被替代者应得一份"
+ },
+ "te_jud_lc_p_smoke_no": {
+  "en": "Smoke Tolerated",
+  "zh": "烟尘须忍受"
+ },
+ "te_jud_lc_p_smoke_up": {
+  "en": "Smoke a Nuisance",
+  "zh": "烟尘构成妨害"
  },
  "te_jud_lc_p_strike_no": {
   "en": "Strike Funds Protected",
@@ -45260,8 +45496,8 @@
   "zh": "[concept_te_legislature]：#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!个议席"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "zh": "议席清点于：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!个月前\\n\\n议席在下次选举前保持不变。"
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "zh": "议席清点于：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!个月前\\n\\n议席在下次选举前保持不变，除非有成员倒戈。"
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -45303,6 +45539,90 @@
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "zh": "执政的每个团体对这项法律的支持倾向再提高#v 40#!点。"
  },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "zh": "曾拒不承认某笔贷款"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "zh": "把我们的钱白送出去"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "zh": "黄金储备不足"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "zh": "把我们的钱借出去"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "zh": "与本国利率相比的利率"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "zh": "款项数额"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "zh": "我们尚未就这笔贷款请求过更优条件"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "zh": "我们的[concept_gold_reserves]足以偿清欠款"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "zh": "援助国未处于[concept_default]状态，且其债务低于上限的#v 25%#!"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "zh": "政府间援助已启用"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "zh": "贷款国依然存在"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "zh": "贷款国对他国政府的贷款（含本笔）至多为其[concept_gdp]的#v 5%#!"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "zh": "贷款国未处于[concept_default]状态"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "zh": "贷款国不欠借款国$te_government_loan$"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "zh": "我们未与贷款国交战"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "zh": "过去十年内我们没有拒不承认过对某国政府的债务"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "zh": "我们向贷款国支付尚欠的#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!，贷款随即结束。"
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "zh": "借款国不欠其他政府的钱，或者这笔贷款足以还清它欠另一贷款国的债务且那两国并未交战"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "zh": "过去十年内我们没有宣布过援助计划"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "zh": "我们不再欠那#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!。十年内，AI控制的国家不会借钱给我们，我们也不能再拒不承认另一笔债务。"
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "zh": "由贷款国选择。它可以多给我们五年还款期、减免债务的25%，或者拒绝。"
+ },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
   "zh": "受保护方没有其他$lender_of_last_resort$"
@@ -45324,8 +45644,8 @@
   "zh": "扶植其领域就足以留住他们。标签页给出所需等级数。"
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "zh": "把其领域选为专长就足以留住他们。标签页会指明该领域。"
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "zh": "其领域专长上的完全[concept_ch_fit]就足以留住他们。标签页会指明该领域。"
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -45363,6 +45683,10 @@
   "en": "we are at war",
   "zh": "我们正处于战争之中"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "zh": "世界奖"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "zh": "当他们公开发声时，我们的回应方式"
@@ -45380,7 +45704,7 @@
   "zh": "[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName]将在#v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#!个月后前往[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName]。\\n最主要原因：[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]。"
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "zh": "已没有名家即将离开我们。"
  },
  "te_lum_all_btn": {
@@ -46376,8 +46700,8 @@
   "zh": "最主要原因：$te_lum_term_free$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n[Character.GetCountry.GetName]实行$te_lum_law_home$。[Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName]实行$te_lum_law_best$。"
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "zh": "除故土纽带外，本国在各项上均领先。"
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "zh": "本国在任何一项上都不落后，或许共同语言除外。"
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -46386,6 +46710,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "zh": "最主要原因：$te_lum_term_peace$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n[Character.GetCountry.GetName]正处于战争之中。"
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "zh": "最主要原因：$te_lum_term_prize$（落后#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#!）\\n他们赢得的世界奖，或某国拒绝让他们领取的世界奖，在国外的分量比在国内更重。"
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -47688,12 +48016,12 @@
   "zh": "国家政治如何运转"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "zh": "不时会有一项将为一代人确立法律的诉求提交到最高法院。政府选择其立场：可以支持任一方、置身事外，或在针对国家的诉求中向法官施压。法院一年后作出裁决，裁决由其倾向决定，不掺杂运气。\\n\\n裁决作为判例有效20年，或直至其所涉事项消失。对裁决不满的政府可以用成文法回应。对于推翻法律的法院，政府还可以无视其裁决或安插法官。每个案件只出现一次。"
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "zh": "不时会有一项将为一代人确立法律的诉求提交到最高法院。政府选择其立场：可以支持任一方、置身事外，或在针对国家的诉求中向法官施压。法院一年后作出裁决，裁决由其倾向决定，不掺杂运气。\\n\\n裁决作为判例有效20年，或直至其所涉事项消失。对裁决不满的政府可以用成文法回应。例外情况是，能推翻法律的法院支持了针对国家的诉求：此时政府只能服从、无视法院或安插法官。每个案件只出现一次。"
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "zh": "将鼠标悬停在[concept_te_legislature]上，可查看议席如何清点以及团体倾向由何决定。两次选举之间议席保持不变，因此自上次清点以来[concept_clout]上升的政府，在全国所占的分量可能大于在议院中所占的分量。\\n\\n在制定法律期间，政府可以督促其议员、与尚未表态或持反对态度的团体达成交易，或把自身存续押在这项法律上。它还可以解散议院，清点越久远，为此损失的[concept_legitimacy]越少。没有选举的国家没有议院。"
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "zh": "将鼠标悬停在[concept_te_legislature]上，可查看议席如何清点以及团体倾向由何决定。两次选举之间议席保持不变，除非有成员倒戈。自上次清点以来[concept_clout]上升的政府，在全国所占的分量可能大于在议院中所占的分量。\\n\\n在制定法律期间，政府可以督促其议员、与尚未表态或持反对态度的团体达成交易，或把自身存续押在这项法律上。它还可以解散议院，清点越久远，为此损失的[concept_legitimacy]越少。没有选举的国家没有议院。"
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -47759,13 +48087,25 @@
   "en": "Can the government stop a newspaper from printing its secrets?",
   "zh": "政府能否阻止报纸刊登其机密？"
  },
+ "te_np_lc_ask_capture": {
+  "en": "Can the government order plants to capture their carbon?",
+  "zh": "政府能否下令工厂捕集其排放的碳？"
+ },
  "te_np_lc_ask_climate": {
   "en": "Must the government cut emissions to protect its citizens?",
   "zh": "政府是否必须削减排放以保护公民？"
  },
+ "te_np_lc_ask_damages": {
+  "en": "Must oil companies pay for what a warmer climate costs?",
+  "zh": "石油公司是否必须为气候变暖的代价买单？"
+ },
  "te_np_lc_ask_dossier": {
   "en": "Can an officer be convicted on evidence the defense never saw?",
   "zh": "能否凭辩方从未见过的证据给一名军官定罪？"
+ },
+ "te_np_lc_ask_driver": {
+  "en": "Who answers when a car with no driver kills someone?",
+  "zh": "无人驾驶的汽车致人死亡，该由谁负责？"
  },
  "te_np_lc_ask_formula": {
   "en": "Can a defendant be sentenced by a model no one may examine?",
@@ -47774,6 +48114,10 @@
  "te_np_lc_ask_gold": {
   "en": "Must bonds that promised gold be paid in gold?",
   "zh": "承诺以黄金兑付的债券是否必须用黄金支付？"
+ },
+ "te_np_lc_ask_robot": {
+  "en": "Can a machine be taxed for doing a worker's job?",
+  "zh": "能否因机器做了工人的工作而对其征税？"
  },
  "te_np_lc_ask_schools": {
   "en": "Can the state send children to separate schools by descent?",
@@ -47786,6 +48130,10 @@
  "te_np_lc_ask_shift": {
   "en": "Does a firm owe the workers its machines replace?",
   "zh": "企业是否亏欠被其机器取代的工人？"
+ },
+ "te_np_lc_ask_smoke": {
+  "en": "Must a works stop smoke that ruins its neighbors' land?",
+  "zh": "工厂是否必须停止排放毁坏邻人土地的烟尘？"
  },
  "te_np_lc_ask_strike": {
   "en": "Must a union pay for what its strike cost the company?",
@@ -47907,13 +48255,25 @@
   "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
   "zh": "$te_np_lc_name_archive$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!年）"
  },
+ "te_np_lc_row_capture": {
+  "en": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#! years left)",
+  "zh": "$te_np_lc_name_capture$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#!年）"
+ },
  "te_np_lc_row_climate": {
   "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
   "zh": "$te_np_lc_name_climate$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!年）"
  },
+ "te_np_lc_row_damages": {
+  "en": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#! years left)",
+  "zh": "$te_np_lc_name_damages$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#!年）"
+ },
  "te_np_lc_row_dossier": {
   "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
   "zh": "$te_np_lc_name_dossier$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!年）"
+ },
+ "te_np_lc_row_driver": {
+  "en": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#! years left)",
+  "zh": "$te_np_lc_name_driver$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#!年）"
  },
  "te_np_lc_row_formula": {
   "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
@@ -47922,6 +48282,10 @@
  "te_np_lc_row_gold": {
   "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
   "zh": "$te_np_lc_name_gold$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!年）"
+ },
+ "te_np_lc_row_robot": {
+  "en": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#! years left)",
+  "zh": "$te_np_lc_name_robot$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#!年）"
  },
  "te_np_lc_row_schools": {
   "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
@@ -47934,6 +48298,10 @@
  "te_np_lc_row_shift": {
   "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
   "zh": "$te_np_lc_name_shift$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!年）"
+ },
+ "te_np_lc_row_smoke": {
+  "en": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#! years left)",
+  "zh": "$te_np_lc_name_smoke$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#!年）"
  },
  "te_np_lc_row_strike": {
   "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
@@ -48171,6 +48539,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "zh": "我们撤回法令，什么都不收归。两年后可以再次发出通知。若我们已为此终止过某项条约，仍会增加#R 5#![concept_infamy]。"
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "zh": "我们要求[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离。如果它拒绝，认同度下降#R 10#!，这会拖慢我们的新政府，但占领国也要付出代价。"
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "zh": "过去一年内我们没有提出过要求"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "zh": "当地认同度下降#R 10#!"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "zh": "过去#v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#!天内方针未曾改变"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "zh": "占领当局"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "zh": "我们对该国既不索取，也不给予。驻军每年花费我们相当于其[concept_gdp]的#R 0.5%#!至#R 1.5%#!，认同度越高花费越少。"
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "zh": "认同度"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "zh": "自问题摆到我们面前以来情况已经变化，因此此事不了了之。"
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "zh": "占领今天结束。身后留下什么，取决于新政府扎根的程度。"
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "zh": "我们在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离，且不能反悔。在此之前，认同度移向的目标值提高#G 10#!。"
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "zh": "我们在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离。在此之前，当地认同度移向的目标值提高#G 10#!。"
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "zh": "本条目及其按钮将转向另一个被我们占领的国家。"
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "zh": "处于占领之下"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "zh": "新秩序垮台"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "zh": "新秩序站稳"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "zh": "认同度"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "zh": "认同度移向的目标值降低#R 25#!。该国每年向我们支付相当于其[concept_gdp]#G 3%#!的款项，其工厂运转效率降低#R 5%#!。"
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "zh": "工厂遭拆解"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "zh": "认同度移向的目标值提高#G 20#!。我们每年向该国支付相当于其[concept_gdp]#R 2%#!的款项，至多为我们自身的#R 1%#!。该国建造效率提高#G 10%#!，其[concept_devastation]恢复速度加快#G 50%#!。"
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "zh": "基业长青"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "zh": "由占领国重建"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "zh": "占领区动荡"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "zh": "徒劳的占领"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "zh": "军官学院军官团"
@@ -48251,6 +48711,10 @@
   "en": "A Rival in High Office",
   "zh": "身居高位的对手"
  },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "zh": "签字割让的土地"
+ },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
   "zh": "对手尚未担任高级职务"
@@ -48292,8 +48756,8 @@
   "zh": "个人统治"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "zh": "领导人的警方支持所趋向的水平提高10。从70岁起，领导人的年龄使支持的损失加倍。领导人去世时，继任者每项支持至多保留30，我们失去15点[concept_legitimacy]，此影响在2年内逐渐消退。放弃个人统治要付出10点[concept_legitimacy]，同样在2年内逐渐消退。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "zh": "领导人的警方支持所趋向的水平提高10。从70岁起，领导人的年龄使支持的损失加倍。领导人去世时，继任者每项支持至多保留30，我们失去15点[concept_legitimacy]，此影响在2年内逐渐消退。放弃个人统治要付出10点[concept_legitimacy]，同样在2年内逐渐消退。颁布$law_direct_democracy$会以同样的代价终结个人统治。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",
@@ -65756,8 +66220,8 @@
   "zh": "输送武器"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "zh": "战争结束时，仍对敌国保持独立的扶持对象会记得我们。关系的增进随我们为其提供武器的月数而增加，最多计[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]个月。自[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月起，扶持对象还会欠我们一项[concept_obligation]。\\n无论谁获胜，武器都会留存。扶持对象首都地区及相邻地区的犯罪与动荡在十年内上升。"
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "zh": "战争结束时，仍对敌国保持独立的扶持对象会记得我们。关系的增进随我们为其提供武器的月数而增加，最多计[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]个月。自[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月起，扶持对象还会欠我们一项[concept_obligation]。\\n无论谁获胜，武器都会留存。十年内，扶持对象首都地区及相邻地区征收的赋税最多减少#R 10%#!，当地[concept_turmoil]的影响最多加重#R 10%#!。两者都会随时间消退。"
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -67147,6 +67611,90 @@
   "en": "Guarded Villages",
   "zh": "设防村庄"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "zh": "请求承认"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "zh": "政府获得承认"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "zh": "政府获得承认"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "zh": "请求承认"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]继续拒绝承认我国政府。一年后我们可以再次请求。"
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]不再拒绝承认我国政府，且不能再次拒绝。"
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "zh": "我们承认这个政府，且不能再次拒绝承认它。"
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "zh": "[SCOPE.sCountry('target_country').GetName]拒绝承认我国政府至少已有一年"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "zh": "[SCOPE.sCountry('target_country').GetName]政府是一个[concept_te_new_government]，或有一条停火线分隔其民族"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]不欠我们[concept_obligation]"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "zh": "我们尚未承认这个政府，也没有出资支持产生它的政变"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "zh": "[SCOPE.sCountry('target_country').GetName]在过去一年内没有回绝过我们"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "zh": "拒绝承认新政府"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "zh": "承认该政府"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "zh": "我国政府获得承认"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "zh": "我国政府遭拒绝承认"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "zh": "新政府获得承认"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "zh": "新政府遭拒绝承认"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "zh": "拒绝承认新政府"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "zh": "从下月起，[SCOPE.sCountry('target_country').GetName]政府损失[concept_legitimacy]。如果我们是列强，它损失#v 3#!；如果我们是主要政权，损失#v 2#!；否则损失#v 1#!。"
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "zh": "当我们承认该政府、它欠我们一项[concept_obligation]，或该政府执政满5年时，拒绝承认即告结束。对于分裂民族的任何一半，拒绝承认与停火线存续时间相同。此后我们不能再拒绝承认这个政府。"
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "zh": "接收国设有国家银行，且国际地位高于债务国或经济规模更大——并且债务国#R 已违约#!。政府资不抵债是提出此要求的唯一理由。"
@@ -67162,6 +67710,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "zh": "军中牧师"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "zh": "不受$te_renunciation_of_war$约束，该条款只允许加入防御方或[concept_overlord]一方"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "zh": "不受$te_renunciation_of_war$约束，该条款只允许为脱离[concept_overlord]争取独立而发起博弈"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "zh": "我们不受$te_renunciation_of_war$约束"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "zh": "来自其近期的战败"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "zh": "来自其仍然宣称的土地"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "zh": "来自对方国家构成的威胁"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -68207,6 +68779,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "zh": "对两国而言，来自[concept_te_ct_network]的[concept_te_ct_threat]降低#G 25%#!，[concept_te_ct_foil]增加#G 3%#!。最多计入三个伙伴"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "zh": "背弃独立承诺"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "zh": "承诺撤回。\\n• 我们损失#R 10#![concept_colonial_stability]。\\n• 我们在#v 5#!年内不能向任何一方作出日期承诺，对这块领地或附属国则在#v 10#!年内不能。\\n• 若是领地，许多人口成为激进派，其[concept_political_movement]的[concept_activism]提高#R 15%#!，持续#v 5#!年。\\n• 若是附属国，其[concept_liberty_desire]增加#R 30#!。"
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "zh": "我们必须是拥有有效席位的联合国成员"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "zh": "它今天独立。通往独立的路越长，其政府起步时的[concept_legitimacy]越高。"
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "zh": "过去#v 10#!年内我们不得在此违背过承诺"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "zh": "我们必须尚未向其承诺独立"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "zh": "该日期此前必须没有推迟过"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "zh": "不得处于联合国托管之下"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "zh": "为自治做好准备"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 10#!年后独立。在最后五年里，领地由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +10#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 15#!年后独立。在最后五年里，领地由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +15#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 5#!年后独立。领地自即日起由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +5#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "zh": "该领地交由联合国托管，#v 10#!年后独立。自即日起由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n我们可以提前放手。我们不能推迟日期，也不能撤回承诺。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n\\n新国家起步时获得#G +10#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "zh": "独立承诺"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "zh": "日期推后#v 2#!年。承诺只能推迟一次。\\n我们损失#R 5#![concept_colonial_stability]。附属国的[concept_liberty_desire]增加#R 10#!。"
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "zh": "已承诺在#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!个月后独立，与[SCOPE.sState('te_sg_shown').GetName]一同独立。当地设有立法会议。"
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "zh": "已承诺在#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!个月后独立，与[SCOPE.sState('te_sg_shown').GetName]一同独立。当地由本地部长执政。"
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "zh": "过去#v 5#!年内我们不得违背过独立承诺"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "zh": "我们将在制定过程中第一个未停滞的后续检查点，从[concept_government]中的其他政党里作出选择。"
@@ -68651,6 +69295,78 @@
   "en": "Space Forces",
   "zh": "太空部队"
  },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "zh": "我们在[GetGlobalVariable('te_spr_a').GetCountry.GetName]与[GetGlobalVariable('te_spr_b').GetCountry.GetName]之间奉行[concept_te_non_alignment]。其收益随我们在两国中较弱的那一个地位而增长，显示在$je_te_superpowers$[concept_journal_entry]中。"
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "zh": "我们不再是两个超级大国之一。"
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "zh": "我们不再是不结盟国家。#R 10#!年内不能重新采取这一立场。"
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "zh": "如果我们与另一个敌对列强是世界上两个最主要的[Concept('concept_power_bloc','国家集团')]领袖，我们之间的$je_te_superpowers$将在数月内开启，而非一年之后。"
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "zh": "[SCOPE.sCountry('te_spr_n').GetName]获得这笔钱。"
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "zh": "[SCOPE.sCountry('te_spr_n').GetName]政府必须作出选择。如果它屈服，它与[SCOPE.sCountry('te_spr_ahead').GetName]的关系下降#G 20#!，与我们的关系提升#G 15#!。如果它顶住，它与我们的关系下降#R 25#!。"
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "zh": "没有任何变化。"
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "zh": "我们是独立国家，且不是起义政权"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "zh": "我们不在任何[concept_power_bloc]中"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "zh": "两个超级大国之间没有核危机"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "zh": "过去10年内我们没有放弃过不结盟"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "zh": "两个超级大国彼此没有交战"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "zh": "我们获得$je_te_superpowers$[concept_journal_entry]。作为两个超级大国之一，我们因[concept_te_spr_strain]而有得有失。"
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "zh": "我们邀请[ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]。如果其政府出席，对立度最多下降#G 10#!，关系提升#G 10#!。如果它拒绝，关系下降#R 5#!。"
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "zh": "顶住超级大国"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "zh": "对立度"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "zh": "[concept_te_spr_strain]最多下降#G 10#!。"
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "zh": "食言弃诺"
+ },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
   "zh": "#v 无#!"
@@ -69008,8 +69724,8 @@
   "zh": "出于对陆军的限制"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "zh": "该伙伴带来的价值"
+  "en": "from what this partner brings",
+  "zh": "来自该伙伴带来的价值"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -69136,8 +69852,8 @@
   "zh": "出于特派团的需要以及我们与其东道国的关系"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "zh": "捐助国须为联合国成员、自主执行外交政策、缴纳其[concept_un_dues]、未受联合国制裁、未违约，且没有与东道国交战"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "zh": "捐助国须为联合国成员、自主执行外交政策、缴纳其[concept_un_dues]、联合国全权证书未被中止、未受联合国制裁、未违约，且没有与东道国交战"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -69628,8 +70344,8 @@
   "zh": "常设指令"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "zh": "当该活动征集出价时我们如何应对。它也适用于目前正在开放的征集。"
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "zh": "当该活动下次征集出价时我们如何应对。若征集目前正在开放，它只决定顶栏是否通知我们。"
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
@@ -70335,6 +71051,14 @@
   "en": "Strategic Arms Limitation Treaty",
   "zh": "限制战略武器条约"
  },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "zh": "$SIGNING_LOCATION$援助协定"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "zh": "$SIGNING_LOCATION$贷款协定"
+ },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",
   "zh": "$SIGNING_LOCATION$特派团支援协定"
@@ -70834,6 +71558,10 @@
  "un_found_tech_early_tt": {
   "en": "You have researched $multilateral_alliances$ or $intergovernmental_organizations$",
   "zh": "你已研究$multilateral_alliances$或$intergovernmental_organizations$"
+ },
+ "un_founder_recognized_tt": {
+  "en": "Most countries recognize this government",
+  "zh": "多数国家承认本政府"
  },
  "un_founding_cost_modifier": {
   "en": "UN Founding Costs",

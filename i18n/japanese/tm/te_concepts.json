@@ -840,16 +840,16 @@
   "ja": "先端素材"
  },
  "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year, paid for as long as the policy is in force.",
-  "ja": "成層圏エアロゾル散布に毎週かかる費用。年間GDPの1パーセントで、政策が有効な間は支払い続ける。"
+  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
+  "ja": "成層圏エアロゾル散布に毎週かかる費用。航空隊全体で年間GDPの1パーセントで、実際に飛行する割合分だけを支払う。"
  },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "ja": "成層圏エアロゾル散布"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of one percent of GDP a year.",
-  "ja": "航空機が硫酸塩エアロゾルを成層圏に散布し、太陽光のわずかな分を宇宙へ反射する。気候への影響は、エアロゾルのマスクによって抑えられた世界の[concept_temperature_anomaly]に現れ、ここには現れない。費用は、年間GDPの1パーセントにあたる政府の恒常的な支出でまかなわれる。"
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
+  "ja": "航空機が硫酸塩エアロゾルを成層圏に散布し、太陽光のわずかな分を宇宙へ反射する。気候への影響は、エアロゾルのマスクによって抑えられた世界の[concept_temperature_anomaly]に現れ、ここには現れない。費用は、最大で年間GDPの1パーセントにあたる政府の恒常的な支出でまかなわれる。"
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -3524,8 +3524,8 @@
   "ja": "切り下げとは、自国通貨の対外的な価値が下がることです。\\n\\n変動相場制の下では、切り下げは決断ではなく結果です。政策金利が世界水準を下回って維持された場合、インフレが世界水準を上回った場合、あるいは貸し手が窮地の国庫から逃げ出した場合に生じます。輸出品は安くなり、輸入品は高くなり、物価は上昇します。\\n\\n金本位制の下では、切り下げは選択です。兌換の危機が勃発すると、その選択肢が提示されます。より低い価値で再びペッグし、続く間は貿易上の優位を得ることができます。ただし、その代償として[concept_infamy]と、自らが出し抜く列強の反感を受け入れなければなりません。"
  },
  "concept_custom_treaty_articles_desc": {
-  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
-  "ja": "Timeline Extendedは、バニラにある条項に加えて、数多くの条約条項を追加します。対象は次の分野です。\\n• 経済：資金の移転、企業の接収と解散、民営化の強制、自由港の利権\\n• 社会と文化：少数派の保護、宗教的な布教、文化交流、住民の移送\\n• 軍事と安全保障：非武装地帯、強制的な武装解除、核軍縮と核開発計画の管理、情報共有、合同軍事演習\\n• 援助：教育、医療、安全保障、科学の援助\\n• 外交：影響力の要求、国連への加盟\\n• 気候：排出削減"
+  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, renunciations of war, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
+  "ja": "Timeline Extendedは、バニラにある条項に加えて、数多くの条約条項を追加します。対象は次の分野です。\\n• 経済：資金の移転、企業の接収と解散、民営化の強制、自由港の利権\\n• 社会と文化：少数派の保護、宗教的な布教、文化交流、住民の移送\\n• 軍事と安全保障：非武装地帯、強制的な武装解除、戦争放棄、核軍縮と核開発計画の管理、情報共有、合同軍事演習\\n• 援助：教育、医療、安全保障、科学の援助\\n• 外交：影響力の要求、国連への加盟\\n• 気候：排出削減"
  },
  "concept_decolonization_system": {
   "en": "Decolonization",
@@ -4068,8 +4068,8 @@
   "ja": "封鎖は、ある場所で我々の植民地を孤立させます。敵対する艦隊が沖合に陣取り、我々の艦隊がどれも軌道を押さえていない間、その艦隊は我々の植民地を封鎖します。我々と平和な関係にある国も、通行妨害によって同じように封鎖できます。通行妨害は、我々にその国に対する開戦事由を与えます。\\n\\n封鎖された植民地には、次の影響が出ます。\\n• 入植者もモジュールも届かない。\\n• 採掘と輸送が止まる。\\n• 封鎖の1か月ごとに、本国からの連絡がない1か月として数えられる。\\n\\n地球では、我々と交戦中の艦隊が、軌道上にあり我々の艦隊がそこにいない間、我々を封鎖します。その間、我々のものは何も地球を離れられません。月にある我々の植民地は封鎖され、すべての植民地が本国との連絡を失います。"
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "ja": "植民地がどこまで自らの事柄を運営するかを、#v 0#!から#v 100#!で表します。毎月、植民地の自治は次の項によって変化します。\\n• 住民1万人につき#v +0.05#!、さらに現地生まれの割合が増えるにつれて最大#v +0.15#!\\n• 生活水準が#v 15#!を上回ると最大#v -0.15#!、下回ると最大#v +0.15#!\\n• 我々の推進機関による地球からの移動の1か月ごとに#v +0.01#!（最大#v +0.5#!）\\n• 入植者もモジュールもない状態が1年続いた後に#v +0.25#!\\n• 我々が戦争中は#v +0.25#!\\n• 守備隊がある間は#v +0.2#!\\n• 本国への引力で#v -0.25#!\\n• 特許状がある間は#v -0.4#!\\n我々に対する秘密工作は、さらに2つの項を加えることがあります。すべての植民地での外国からの扇動と、工作が狙った植民地での破壊活動です。植民地のホバー表示には両方が示されますが、誰が行っているかは示されません。\\n自治はまた安定化します。毎月その#v 1%#!が引かれます。したがって、項の合計の#v 100#!倍で落ち着きます。住民が#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!人未満の植民地には、これらの項はありません。自治は安定化するだけで、植民地は要求をしません。自治には使い道があります。植民地は独自のモジュールを建設し、自治と人口が多いほど速くなります。自治が#v 50#!になると、植民地は自治を要求します。特許状、守備隊、または自由です。特許状は、植民地のページから取り消せます。その植民地は#v 99#!になり、他のすべての植民地は#v 10#!を得ます。自治が#v 100#!になると、植民地は自ら[concept_sr_free_colony]を宣言します。完全植民地の下では、そこにいる我が海兵隊が代わりに植民地を掌握できます。植民地を掌握するには、住民#v 100,000#!人ごとに大隊が1つ必要です。月、水星、金星、火星、タイタンでは、その星にあるすべての我々の植民地にいる海兵隊が、そこにある我々のすべての植民地を、合わせて#v 100#!で掌握します。毎月、海兵隊は、植民地の項が、#v 100#!での安定化による減少分である#v 1#!を超えた1ポイントごとに、#v 0.5#!個の大隊を失います。たとえば、#v 120#!で落ち着くはずの植民地には、約10か月ごとに1個大隊の犠牲がかかります。海兵隊が足りなくなると、植民地は自由を宣言し、隣で掌握されていたすべての植民地も道連れになります。我々がこのように植民地を掌握している間、植民地の搾取に反対する利益集団は支持を失います。失われた大隊ごとに、その中の急進派が増えます。"
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.12#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\n• #v -0.15#! for each staffed level of its Administration.\\n• #v +0.2#! for ten years after we destroy a colony.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "ja": "植民地がどこまで自らの事柄を運営するかを、#v 0#!から#v 100#!で表します。毎月、植民地の自治は次の項によって変化します。\\n• 住民1万人につき#v +0.05#!、さらに現地生まれの割合が増えるにつれて最大#v +0.15#!\\n• 生活水準が#v 15#!を上回ると最大#v -0.12#!、下回ると最大#v +0.15#!\\n• 我々の推進機関による地球からの移動の1か月ごとに#v +0.01#!（最大#v +0.5#!）\\n• 入植者もモジュールもない状態が1年続いた後に#v +0.25#!\\n• 我々が戦争中は#v +0.25#!\\n• 守備隊がある間は#v +0.2#!\\n• 本国への引力で#v -0.25#!\\n• 特許状がある間は#v -0.4#!\\n• 行政庁の人員が配置された1レベルごとに#v -0.15#!\\n• 我々が植民地を破壊した後の10年間は#v +0.2#!\\n我々に対する秘密工作は、さらに2つの項を加えることがあります。すべての植民地での外国からの扇動と、工作が狙った植民地での破壊活動です。植民地のホバー表示には両方が示されますが、誰が行っているかは示されません。\\n自治はまた安定化します。毎月その#v 1%#!が引かれます。したがって、項の合計の#v 100#!倍で落ち着きます。住民が#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!人未満の植民地には、これらの項はありません。自治は安定化するだけで、植民地は要求をしません。自治には使い道があります。植民地は独自のモジュールを建設し、自治と人口が多いほど速くなります。自治が#v 50#!になると、植民地は自治を要求します。特許状、守備隊、または自由です。特許状は、植民地のページから取り消せます。その植民地は#v 99#!になり、他のすべての植民地は#v 10#!を得ます。自治が#v 100#!になると、植民地は自ら[concept_sr_free_colony]を宣言します。完全植民地の下では、そこにいる我が海兵隊が代わりに植民地を掌握できます。植民地を掌握するには、住民#v 100,000#!人ごとに大隊が1つ必要です。月、水星、金星、火星、タイタンでは、その星にあるすべての我々の植民地にいる海兵隊が、そこにある我々のすべての植民地を、合わせて#v 100#!で掌握します。毎月、海兵隊は、植民地の項が、#v 100#!での安定化による減少分である#v 1#!を超えた1ポイントごとに、#v 0.5#!個の大隊を失います。たとえば、#v 120#!で落ち着くはずの植民地には、約10か月ごとに1個大隊の犠牲がかかります。海兵隊が足りなくなると、植民地は自由を宣言し、隣で掌握されていたすべての植民地も道連れになります。我々がこのように植民地を掌握している間、植民地の搾取に反対する利益集団は支持を失います。失われた大隊ごとに、その中の急進派が増えます。"
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4208,8 +4208,8 @@
   "ja": "$spacers_no_icon$とは、完全植民地のもとで、我々の[concept_sr_space_fleet]の乗組員を務め、我々の[concept_sr_marines]として戦い、植民地の軍事モジュールと秘密工作モジュールに配置される人々です。$building_space_forces_base$の人員配置済みレベル1つごとに、#v 1,000#!人を養成します（$cislunar_infrastructure$は、最初のモジュールを製造する技術です）。勤務中の人数は次のとおりです。\\n• 艦隊の戦力1ポイント：#v 100#!人、$artificial_intelligence$があれば#v 50#!人\\n• 海兵隊1個大隊（艦上または守備隊）：#v 1,000#!人\\n• 我々が保持する植民地の宇宙港、防衛設備、ブラックサイト、訓練場、核司令センターの1レベル：乗組員に加えて#v 1,000#!人\\n要員が足りない場合、勤務中のものはすべて、我々が配置できる割合でしか機能しません。地上の予備には、打ち上げられるまで要員は不要で、打ち上げでは余っている要員だけが連れて行かれます。"
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "ja": "軌道造船所が[concept_sr_module]を製造する植民地の範囲で、造船所と同じ場所にある我々のすべての植民地が対象です。このようなモジュールは、地球と同じポイントがかかりますが、出荷枠も打ち上げウィンドウも打ち上げも要りません。複数の拠点を持つ場所は次のとおりです。\\n#bold 月：#! $sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$、$sr_site_name_imbrium$\\n#bold 火星：#! $sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$、$sr_site_name_arcadia_planitia$\\n#bold 水星：#! $sr_site_name_mercury$、$sr_site_name_caloris$、$sr_site_name_rachmaninoff$\\n#bold 金星：#! $sr_site_name_venus$、$sr_site_name_maat_mons$、$sr_site_name_maxwell_montes$\\n#bold 木星の衛星：#! $sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$、$sr_site_name_amalthea$\\n#bold 土星の衛星：#! $sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$、$sr_site_name_kraken_mare$\\n#bold 天王星の衛星：#! $sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$、$sr_site_name_ariel$\\n#bold 海王星の衛星：#! $sr_site_name_triton$、$sr_site_name_proteus$\\nそれ以外の拠点はそれぞれ独立した場所です。各小惑星とカイパーベルトの各天体がそれにあたります。造船所と植民地はどちらも我々のものでなければならず、封鎖も占領もされていてはいけません。\\n\\n惑星の衛星間にまたがって届くのは造船所だけです。月、水星、金星、火星、タイタンにある我々の植民地の防衛設備と[concept_sr_marines]は、そこにある我々のすべての植民地を防衛しますが、木星、土星、天王星、海王星の各衛星は、それぞれ自前の戦力だけで防衛されます。"
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan defend every colony of ours there, but every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "ja": "軌道造船所が[concept_sr_module]を製造する植民地の範囲で、造船所と同じ場所にある我々のすべての植民地が対象です。このようなモジュールは、地球と同じポイントがかかりますが、出荷枠も打ち上げウィンドウも打ち上げも要りません。複数の拠点を持つ場所は次のとおりです。\\n#bold 月：#! $sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$、$sr_site_name_imbrium$\\n#bold 火星：#! $sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$、$sr_site_name_arcadia_planitia$\\n#bold 水星：#! $sr_site_name_mercury$、$sr_site_name_caloris$、$sr_site_name_rachmaninoff$\\n#bold 金星：#! $sr_site_name_venus$、$sr_site_name_maat_mons$、$sr_site_name_maxwell_montes$\\n#bold 木星の衛星：#! $sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$、$sr_site_name_amalthea$\\n#bold 土星の衛星：#! $sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$、$sr_site_name_kraken_mare$\\n#bold 天王星の衛星：#! $sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$、$sr_site_name_ariel$\\n#bold 海王星の衛星：#! $sr_site_name_triton$、$sr_site_name_proteus$\\nそれ以外の拠点はそれぞれ独立した場所です。各小惑星とカイパーベルトの各天体がそれにあたります。造船所と植民地はどちらも我々のものでなければならず、封鎖も占領もされていてはいけません。\\n\\n惑星の衛星間にまたがって届くのは造船所だけです。月、水星、金星、火星、タイタンにある我々の植民地の防衛設備と[concept_sr_marines]は、そこにある我々のすべての植民地を防衛しますが、木星、土星、天王星、海王星のその他の衛星は、それぞれ自前の戦力だけで防衛されます。"
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4287,13 +4287,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ja": "静的推計とは、予測ではなく、現在の経済を前提とした歳入の見積りです。予算の各項目の現在の収入を、既存の法律と草案がその月に定める税率を、経済の基準時点で効力のあった税率と比べた割合で増減させます。この推計は、POP、賃金、価格、購入量が現状のまま変わらないものと仮定します。\\n\\n収入は、法律が徴収する場所で数えられます。税の一部は、価格や賃金を通じて転嫁されることがあります。\\n\\nこの推計には次の限界があります。\\n• 課税対象の商品と農業への救済は含みません。\\n• その他の徴収補正は変わらないものとして扱います。\\n• 同じ予算項目で徴収される税法典の外の税は、税法典自体の税と一緒に増減させます。\\n\\n農村評価額と人頭税は、人頭項目を共有しています。両方が徴収されている間は、人頭項目には、両者の配分によって生じうる範囲が表示されます。同じ理由で、農村評価額または人頭税を導入または廃止すると、もう一方の納税者の一部が動きます。収入は、新しい税率が発効してから数日間、それに遅れることがあります。"
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "ja": "軍のクーデターとは、軍が独自の理由で起こす[concept_coup]です。誰が起こせるか、どう進むかはゲーム本体のルールで決まります。指揮官には忠誠が25未満であることと、国の[concept_coup_resistance]に対して十分な[concept_coup_strength]が必要です。\\n\\n軍が理由を持つのは次の場合です：\\n• 過去5年以内に戦争に敗れた（[concept_te_new_government]がある場合を除く）\\n• 革命が勃発まで半ばに達している\\n• 軍が反乱と2年間戦っている\\n• 国が債務不履行状態である\\n• 国内で外国の体制変更工作が全面的に稼働している\\n\\nそれぞれの理由により、該当する指揮官が行動を起こす確率が毎月1%加わり、最大3%になります。クーデターが終わった後の5年間、その国は安全です。"
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "ja": "軍の支持は、指揮官のうちどれだけが指導者のために部隊を出すかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化します。この目標値は指揮官の忠誠の平均値#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!を基準とし、次の値が加わります：\\n• 指導者が指揮官である：+10\\n• 過去3年以内の見せしめ裁判：+10\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 機構全体の粛清：+15\\n• 軍に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5\\n\\n50を上回る20ポイントごとにクーデターへの抵抗力が1増加し、50を下回る20ポイントごとに1減少します。"
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ja": "軍の支持は、指揮官のうちどれだけが指導者のために部隊を出すかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!に向けて変化します。この目標値は指揮官の忠誠の平均値#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!を基準とし、次の値が加わります：\\n• 指導者が指揮官である：+10\\n• 過去3年以内の見せしめ裁判：+10\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 上記以外で、過去3年以内の休戦協定で得た人口より失った人口が多い：-10\\n• 機構全体の粛清：+15\\n• 軍に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5\\n\\n50を上回る20ポイントごとにクーデターへの抵抗力が1増加し、50を下回る20ポイントごとに1減少します。"
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "ja": "党内の支持は、指導者の座をめぐる争いで、党の幹部のうちどれだけが指導者の側に立つかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化します。この目標値は45を基準とし、次の値が加わります：\\n• [concept_legitimacy]：50を基準に上下最大10\\n• 指導者の人気：上下最大10\\n• 在任年数：1年ごとに1、最大15\\n• 集団指導：+10\\n• 仕組まれた党大会：+10\\n• 開かれた党大会：-5\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 機構全体の粛清：+15\\n• 党に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ja": "党内の支持は、指導者の座をめぐる争いで、党の幹部のうちどれだけが指導者の側に立つかを表します。\\n\\n毎月最大2ずつ、#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!に向けて変化します。この目標値は45を基準とし、次の値が加わります：\\n• [concept_legitimacy]：50を基準に上下最大10\\n• 指導者の人気：上下最大10\\n• 在任年数：1年ごとに1、最大15\\n• 集団指導：+10\\n• 仕組まれた党大会：+10\\n• 開かれた党大会：-5\\n• 過去3年以内の戦勝：+10\\n• 過去3年以内の敗戦：-20\\n• 上記以外で、過去3年以内の休戦協定で得た人口より失った人口が多い：-10\\n• 機構全体の粛清：+15\\n• 党に基盤を持つ[concept_te_party_rival]：-10～-35\\n• 70歳を超えた指導者の年齢1年ごと：-1.5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4308,8 +4312,8 @@
   "ja": "建設キューは、毎週、キューに入れたレベルごとに、最大でその1週間分の最大進捗までしか使えません。政府の購入と民間投資家の購入は、それぞれ自分のキューの上限に抑えられるため、それ以上に買っても追加の費用はかからず、建設が一時停止中は何も購入されません。"
  },
  "concept_te_ct_cause_desc": {
-  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
-  "ja": "大義とは、過激派集団が掲げて戦う政治の種類です。革命的左翼、急進右翼、民族主義、武闘的宗教、単一争点があります。[concept_te_ct_cell]は、国内に潜伏中または武装中の組織がある大義のいずれかのために戦います。"
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country, or a militant one with [concept_te_ct_network].",
+  "ja": "大義とは、過激派集団が掲げて戦う政治の種類です。革命的左翼、急進右翼、民族主義、武闘的宗教、単一争点があります。[concept_te_ct_cell]は、国内に潜伏中または武装中の組織がある大義か、[concept_te_ct_network]を持つ武闘派の組織がある大義のいずれかのために戦います。"
  },
  "concept_te_ct_cell_desc": {
   "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
@@ -4356,12 +4360,12 @@
   "ja": "能力は、国の最先端AIシステムがどれほどのことをできるかを0から100で表します。\\n\\n能力は毎月上昇します。次の場合はより速く上昇します。\\n• 速さを優先する方針\\n• 最も多い国と比べて$building_software_industry$のレベルが多いこと\\n• 学ぶべき先進国があること\\n• より能力の高い国に対する産業スパイ\\n\\n国が$artificial_intelligence$を研究するまで、上限は40です。"
  },
  "concept_te_fai_control_desc": {
-  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
-  "ja": "制御は、国が自らの最先端AIシステムをどれだけ理解し、停止できるかを0から100で表します。\\n\\n制御は毎月上昇し、システムの能力が高まるほど速くなります。まだ作られていないシステムの制御は誰も学べないため、[concept_te_fai_capability]より最大5しか高くなれません。"
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It stops rising once it is 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "ja": "制御は、国が自らの最先端AIシステムをどれだけ理解し、停止できるかを0から100で表します。\\n\\n制御は毎月上昇し、システムの能力が高まるほど速くなります。まだ作られていないシステムの制御は誰も学べないため、[concept_te_fai_capability]を5上回ると上昇が止まります。"
  },
  "concept_te_fai_control_gap_desc": {
-  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
-  "ja": "制御ギャップとは、国のAIの[concept_te_fai_capability]から[concept_te_fai_control]を引いた値です。\\n\\n• 10未満、制御下：危険はありません\\n• 10以上、逼迫：世間の警戒が高まります\\n• 30以上、制御喪失寸前：世間の警戒が急速に高まります\\n• 45以上、危機的：国は高度な能力を持つシステムを制御できなくなることがあります"
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
+  "ja": "制御ギャップとは、国のAIの[concept_te_fai_capability]から[concept_te_fai_control]を引いた値です。\\n\\n• 10未満、制御下：危険はありません\\n• 10以上、逼迫：システムが事故を起こすことがあり、世間の警戒の低下が遅くなります\\n• 30以上、制御喪失寸前：国が$te_fai_safety_button$、$te_fai_pause_button$、または$te_fai_safety_accord$の下にない限り、世間の警戒が高まります\\n• 45以上、危機的：国は高度な能力を持つシステムを制御できなくなることがあります"
  },
  "concept_te_hold_on_power_desc": {
   "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
@@ -4372,8 +4376,8 @@
   "ja": "議会"
  },
  "concept_te_legislature_desc": {
-  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
-  "ja": "議会とは、[Concept('concept_election','選挙')]を行う国の、選挙で選ばれた議院です。議席は各選挙の10日後に[Concept('concept_interest_group','利益集団')]の間で[concept_clout]に応じて配分され、次の選挙まで変わりません。議席数は人口の立方根で、40から750です。\\n\\n議席の配分時は次のとおりです。\\n• どの政党にも属さない集団は、半分の議席を獲得します。\\n• 単純小選挙区制では、最大政党の集団が25%多く獲得します。\\n\\n法律の制定実行中、各集団は賛成か反対に傾きます。傾きは次の要素で決まります。\\n• その法律への見方\\n• 政府に参加しているかどうか\\n• その[concept_approval]\\n• 所属政党の見方\\n\\n議会の傾きは議席数による平均で、国の傾きは影響力による平均です。議会が国を1ポイント上回るごとに、法律の成立確率が0.4パーセントポイント上がります（最大15）。下回る場合は、1ポイントごとに同じだけ下がります。"
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one, unless members cross the floor. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "ja": "議会とは、[Concept('concept_election','選挙')]を行う国の、選挙で選ばれた議院です。議席は各選挙の10日後に[Concept('concept_interest_group','利益集団')]の間で[concept_clout]に応じて配分され、議員の鞍替えがない限り、次の選挙まで変わりません。議席数は人口の立方根で、40から750です。\\n\\n議席の配分時は次のとおりです。\\n• どの政党にも属さない集団は、半分の議席を獲得します。\\n• 単純小選挙区制では、最大政党の集団が25%多く獲得します。\\n\\n法律の制定実行中、各集団は賛成か反対に傾きます。傾きは次の要素で決まります。\\n• その法律への見方\\n• 政府に参加しているかどうか\\n• その[concept_approval]\\n• 所属政党の見方\\n\\n議会の傾きは議席数による平均で、国の傾きは影響力による平均です。議会が国を1ポイント上回るごとに、法律の成立確率が0.4パーセントポイント上がります（最大15）。下回る場合は、1ポイントごとに同じだけ下がります。"
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -4386,6 +4390,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "ja": "巨匠とは、名を成した科学者、芸術家、スター、または先駆者です。科学者は住んでいる国の$country_tech_research_speed_mult$を#P +5%#!、芸術家は$building_group_bg_arts_throughput_add$を#P +5%#!高めます。[concept_te_world_prize]を受賞すると、この効果は2倍になります。スターは$country_mass_migration_attraction_mult$を#P +3%#!、$country_cultural_pull_mult$を#P +3%#!高めます。先駆者は[concept_prestige]を#P +5%#!高め、この効果は10年かけて#P +1%#!まで薄れます。宇宙飛行士はさらに$country_space_race_progress_mult$を#P +3%#!高めます。\\n\\n科学者と芸術家は、良い学校のある国ほど多く現れます。映画スター、歌手、アスリートは、国が$film$を得ると現れるようになり、暮らし向きの良い人が多いほど多く現れます。アスリートは10年後に引退します。探検、飛行、有人の宇宙ミッションといった偉業は先駆者を生みます。他国の[concept_te_lum_appeal]が自国を1年間上回り続けると、巨匠は国外へ移ります。ある国に来て最初の2年間は、去り始めることはありません。Timeline Extendedウィンドウの国家タブに、我が国の巨匠と、引き留めるための手立てが一覧表示されます。"
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "ja": "クーデター、革命、分離独立で政権に就いた政府は、5年間は新政府です。君主が王位に残るクーデターは、選挙を終わらせた場合にのみ数えます。政府が新しい間、他国はその政府を認めないことができます。何もしない国は認めたことになります。\\n\\n認めない国があるたびに、政府は[concept_legitimacy]を失います：\\n• 列強：3\\n• 大国：2\\n• その他の国：1、これらすべてを合わせて3\\n\\n合計は最大10です。停戦ラインで分断された人々のそれぞれの側は、ラインが存続する限り認められないことがあり、その場合、政府が新しくなければ合計は最大5です。我が国の政府は現在#v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!失っています。\\n\\n認められていない政府は、1年後に承認を求めることができます。相手国が同意すれば、相手国に[concept_obligation]ができます。"
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "ja": "非同盟とは、どちらの超大国の陣営にも加わらないという国の約束です。非同盟国はどの勢力ブロックにも属さず、どちらの超大国とも同盟や防衛協定を結びません。\\n\\n各超大国に対する立場は、20に相手との関係の半分を加えた値から始まります。援助、投資、貿易、武器を含む条約があれば、数にかかわらず25が加わります。戦争で送られる武器は20を加えます。\\n\\n比重は2つの立場の低い方に従い、50で最大になります。対立度が0の場合と列強の場合、比重は50%低くなります。ブロック外の国々の組織に議席があると25%高くなります。\\n\\nこの約束は影響力への抵抗を高めます。比重は威信と技術の普及をもたらします。約束を放棄すると5年間威信を失い、10年間は再び宣言できません。"
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -4780,7 +4792,7 @@
   "ja": "政治的中立条項は、組織を政治から遠ざけます。組織はその要求や承認について請願を行わず、選挙資金も提供しません。課された場合、その[concept_te_pa_standing]は#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!低い水準で落ち着きます。[concept_te_pa_pv_rsv]とは両立できません。\\n\\nこの条項は重み1の[concept_te_pa_pv_liability]で、合意するか、押し付けられます。規模が中程度の組織では、維持費は行政力#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#!で、押し付けた場合はさらに権力#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#!かかります。ゲーム内では「中立条項」として表示されます。"
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nIt is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep oversight of an organization covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
   "ja": "特別監督は、民間勢力を国家の監視下に置きます。\\n• 毎年、勢力の秘密、[Concept('concept_te_pa_cells','秘密ネットワーク')]、または[Concept('concept_te_pa_armed_wing','武装部門')]が発覚する確率が最大#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!上昇します。\\n• 会社の[Concept('concept_te_pa_regulator','取り込まれた規制当局')]は上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!低くなります。\\n• 組織の秘密ネットワークは上限が#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!低くなります。\\n\\n監督は重み1の[concept_te_pa_pv_liability]です。規模が中程度の勢力では、維持費は行政力#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!で、国家が課す場合はさらに権力#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!かかります。プライバシーを守る法律の下では、組織への監督は秘密になります。表示名は、会社では「任命された監視役」、組織では「警察の監視」です。"
  },
  "concept_te_pa_pv_pat_desc": {
@@ -5059,9 +5071,13 @@
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "ja": "反乱とは、[concept_political_movement]が、戦うほど怒っていながら、まだ[concept_civil_war]を起こせるほど強くない時に取る行動です。その支持者は、自分たちの住む州の農村部で武器を取ります。首都で始まることはありません。\\n\\n運動は[Concept('concept_activism','運動活動')]が65%以上で反乱を起こせます。組織を持つ運動は50%から起こせますが、その組織が武装の[concept_te_pa_org_stage]に達している場合に限ります。\\n\\n反乱の勢いは[concept_te_reb_ground]で測ります。軍が鎮圧するか、人々が落ち着くか、[concept_civil_war]に発展するまで続きます。"
  },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "ja": "対立度は、2つの超大国の仲がどれほど悪いかを0から100で表します。超大国とは、敵対し合う勢力ブロックリーダーのうち最も強い2か国です。\\n\\n対立度は毎月1ずつ目標値に向けて変化します。目標値は25から始まります。両国の関係3ポイントごとに1下がり、0を下回る3ポイントごとに1上がります。対立するイデオロギーは15を加えます。核兵器を使わないという公約は5を、軍備制限条約は10を差し引きます。\\n\\n両国間の戦争は毎月2ずつ対立度を上げます。その他の行為は対立度を即座に上げます：\\n  両国間の核危機：15\\n  相手のブロックの加盟国との戦争：10\\n  相手の友好国の敵への武器供与：8\\n  秘密工作の発覚：5\\n\\n対立度が高いと、2か国は干渉力が増し、軍需品が高くなり、影響力が減ります。40未満では正当性が増し、悪名が早く減ります。30以下では緊張緩和の状態です。"
+ },
  "concept_te_world_prize_desc": {
-  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
-  "ja": "世界賞は、世界最大級の企業の年老いた経営者が亡くなり、その遺産を賞に託すことで創設されます。賞は創設者の名を冠します。本部を置く国は[concept_prestige]を#P +2%#!獲得します。\\n\\n賞は2年ごとに、科学、芸術、平和の順に授与されます。[concept_te_luminary]は、5年間活動すると選考対象になります。長年の活動、その分野での国の強さ、ロビー活動が受賞の可能性を高めます。平和賞は、合意によって戦争を終わらせた支配者、核弾頭を放棄した支配者、または国を解放した支配者に贈られます。\\n\\n受賞者のボーナスは2倍になり、その国は4年間[concept_prestige]を#P +5%#!獲得します。"
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
+  "ja": "世界賞は、世界最大級の企業の年老いた経営者が亡くなり、その遺産を賞に託すことで創設されます。賞は創設者の名を冠します。本部を置く国は[concept_prestige]を#P +2%#!獲得します。\\n\\n賞は2年ごとに、科学、芸術、平和の順に授与されます。[concept_te_luminary]は、5年間活動すると選考対象になります。長年の活動、その分野での国の強さ、ロビー活動が受賞の可能性を高めます。平和賞は、合意によって戦争を終わらせた支配者、核弾頭を放棄した支配者、または国を解放した支配者に贈られます。\\n\\n受賞した巨匠のボーナスは2倍になり、その国は4年間[concept_prestige]を#P +5%#!獲得します。平和賞の場合、支配者の国は5年間[concept_prestige]を#P +5%#!獲得し、[concept_infamy]を#P 10#!失います。"
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -5858,6 +5874,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "ja": "我々、または我々が保護する国が攻撃されたとき、あるいは我々が戦っている戦争で併合や隷属に直面したときを除き、戦術核攻撃を命じてはならない。"
+ },
+ "country_te_renounced_plays_bool_desc": {
+  "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
+  "ja": "[concept_overlord]からの独立を除き、[concept_diplomatic_play]を開始できません。また、宗主国が加わっていない限り、外交戦を開始した側に参加できません。"
  },
  "country_un_membership_obligation_bool_desc": {
   "en": "This country is treaty-bound to maintain membership in the United Nations.",
@@ -14348,12 +14368,12 @@
   "ja": "• 指定された植民地は、その専門分野と発見物ごと、ただちに永久に受け取る側のものとなります。\\n• 条約が終了しても、受け取る側のものであり続けます。"
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "ja": "[INITIATOR_COUNTRY.GetName]と我が国は休戦協定を結びました。戦闘は本日で終わります。"
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ja": "[INITIATOR_COUNTRY.GetName]と我が国は休戦に合意しました。同意が必要なすべての同盟国が同意し次第、調印されます。"
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "ja": "[INITIATOR_COUNTRY.GetName]と[TARGET_COUNTRY.GetName]が休戦協定を結びました。両国は今後、停戦ラインで隔てられます。"
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ja": "[INITIATOR_COUNTRY.GetName]と[TARGET_COUNTRY.GetName]が休戦に合意しました。同意が必要なすべての同盟国が同意し次第、調印されます。"
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14776,8 +14796,8 @@
   "ja": "集団の中に情報提供者を送り込みます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_foil]に#v 12%#!、組織が摘発される確率に4%が加わり、[concept_te_ct_resentment]が毎月#v 0.3#!増えます。反感は、$law_guaranteed_liberties$または$law_strong_privacy_rights$のもとでは2倍になり、$law_intrusive_surveillance$のもとでは半分になります。"
  },
  "te_ct_doctrine_powers_desc": {
-  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
-  "ja": "容疑者を拘束し、家宅を捜索し、特別法廷で裁きます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_threat]を#v 10#!下げ、[concept_te_ct_foil]に#v 6%#!を加え、[concept_te_ct_fear]の薄れを速めます。また、[concept_te_ct_resentment]が毎月最大#v 1#!増え、人々が恐れている間はより少なくなります。この権限は他のどのドクトリンより早く整います。"
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. Under $law_right_of_assembly$ or $law_protected_speech$, each level also costs #R 3#! [concept_legitimacy]. These powers are ready sooner than any other doctrine.",
+  "ja": "容疑者を拘束し、家宅を捜索し、特別法廷で裁きます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_threat]を#v 10#!下げ、[concept_te_ct_foil]に#v 6%#!を加え、[concept_te_ct_fear]の薄れを速めます。また、[concept_te_ct_resentment]が毎月最大#v 1#!増え、人々が恐れている間はより少なくなります。$law_right_of_assembly$または$law_protected_speech$の下では、各レベルにつき[concept_legitimacy]も#R 3#!失います。この権限は他のどのドクトリンより早く整います。"
  },
  "te_ct_doctrine_protection_desc": {
   "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
@@ -14851,6 +14871,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "ja": "勢力ブロックのテストコンソールから適用されます。原則の枠を1つずつ増やす4つの技術の代わりです。"
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "ja": "[GetGlobalVariable('te_spr_a').GetCountry.GetName]と[GetGlobalVariable('te_spr_b').GetCountry.GetName]はそれぞれ陣営を率いており、どちらも我が国を自陣営に引き入れたいと考えています。[concept_te_non_alignment]を宣言すれば、双方と付き合うことができます。"
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "ja": "自由市場建設のゲームルールが無効な場合、各国は建設現場が提供する分に加えてこの建設力を得るため、建設現場を持たない国でも建設を行えます。"
@@ -14874,6 +14898,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "ja": "我々の放送局と友好的な外国の新聞が、ライバル国の制度に対する組織的なキャンペーンを展開しています。"
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "ja": "経済援助"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]が[TARGET_COUNTRY.GetNameNoFormatting]の[concept_investment_pool]に資金を拠出"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "ja": "ある政府が他国の新しい産業に資金を出し、返済を求めません。"
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "ja": "• 毎月、供与国の国庫から対象国の[concept_investment_pool]へ資金が移ります。$law_command_economy$の国では国庫に入ります。\\n• 供与国が[concept_default]の間は資金は移りません。\\n• この条項のみの条約は、[concept_binding_period]の終了とともに終わります。"
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15022,6 +15062,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "ja": "[Concept('concept_loyalist', '体制派')]より[Concept('concept_radical', '急進派')]が多い状態です。この補正の強さは、両者の差によって毎年決まります。"
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "ja": "政府借款"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]が[TARGET_COUNTRY.GetNameNoFormatting]に利子付きで返済される資金を貸し付け"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "ja": "ある政府が別の政府に資金を貸します。借り手は20年かけて利子を付けて返済します。"
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "ja": "• 条約が発効すると、全額が供与国の国庫から対象国の国庫へ移ります。\\n• その後、対象国は毎月、元の金額の#v 1/240#!を利子とともに返済します。年利は供与国自身の利子率に#v 1#!ポイントを加えた値で、#v 2%#!から#v 9%#!の間です。以後変わりません。\\n• 条約が終了しても負債は残ります。\\n• 対象国が[concept_default]の間は何も支払わず、利子は負債に加算されます。\\n• 両国が戦争中の間は、返済はなく利子もかかりません。"
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15456,104 +15512,144 @@
   "ja": "ある事件について裁判官に口添えしましたが、裁判官は我々に不利な判決を下し、新聞がそれを知りました。"
  },
  "te_jud_lc_p_archive_no_desc": {
-  "en": "The highest court let the government stop a newspaper from printing a secret history.",
-  "ja": "最高裁判所は、政府が新聞による秘史の掲載を差し止めることを認めました。"
+  "en": "The government may stop a newspaper from printing a secret history.",
+  "ja": "政府は、新聞による秘史の掲載を差し止めることができます。"
  },
  "te_jud_lc_p_archive_up_desc": {
-  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
-  "ja": "最高裁判所は、政府は新聞による秘史の掲載を差し止められないとの判決を下しました。"
+  "en": "The government may not stop a newspaper from printing a secret history.",
+  "ja": "政府は、新聞による秘史の掲載を差し止めることはできません。"
+ },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "ja": "政府は、工場に炭素の回収を命じることができます。"
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "ja": "政府が炭素回収を命じるには、法律の明文の規定が必要です。"
  },
  "te_jud_lc_p_climate_no_desc": {
-  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
-  "ja": "最高裁判所は、気候温暖化の危険にどう対処するかは政府が決めることだとの判決を下しました。"
+  "en": "How to meet the danger of a warming climate is for the government to decide.",
+  "ja": "気候温暖化の危険にどう対処するかは、政府が決めることです。"
  },
  "te_jud_lc_p_climate_up_desc": {
-  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
-  "ja": "最高裁判所は、国民を危険にさらす排出を削減するよう政府に命じました。"
+  "en": "The government must cut the emissions that endanger its citizens.",
+  "ja": "政府は、国民を危険にさらす排出を削減しなければなりません。"
+ },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "ja": "温暖化した気候がもたらす害について、企業に支払わせることはできません。"
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "ja": "石油会社は、温暖化した気候がもたらす費用の一部を支払わなければなりません。"
  },
  "te_jud_lc_p_dossier_no_desc": {
-  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
-  "ja": "最高裁判所は、弁護側が一度も見ていない証拠で軍法会議が士官を有罪にすることを認めました。"
+  "en": "A court-martial may convict an officer on evidence the defense never saw.",
+  "ja": "軍法会議は、弁護側が一度も見ていない証拠で士官を有罪にできます。"
  },
  "te_jud_lc_p_dossier_up_desc": {
-  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
-  "ja": "最高裁判所は、弁護側が一度も見ていない証拠に基づく有罪判決を破棄しました。"
+  "en": "No conviction may rest on evidence the defense never saw.",
+  "ja": "いかなる有罪判決も、弁護側が一度も見ていない証拠に基づいてはなりません。"
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "ja": "企業の無人運転車が人を死なせても、企業に責任はありません。"
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "ja": "企業は、自社の無人運転車が引き起こした死亡事故の責任を負います。"
  },
  "te_jud_lc_p_formula_no_desc": {
-  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
-  "ja": "最高裁判所は、企業は自社のモデルが被告をどう評価するかを秘密にしてよいとの判決を下しました。"
+  "en": "A company may keep secret how its model scores a defendant.",
+  "ja": "企業は、自社のモデルが被告をどう評価するかを秘密にできます。"
  },
  "te_jud_lc_p_formula_up_desc": {
-  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
-  "ja": "最高裁判所は、被告は量刑の判断を助けたモデルを調べることができるとの判決を下しました。"
+  "en": "A defendant may examine the model that helped to pass sentence.",
+  "ja": "被告は、量刑の判断を助けたモデルを調べることができます。"
  },
  "te_jud_lc_p_gold_no_desc": {
-  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
-  "ja": "最高裁判所は、金での支払いを約束した債券は紙幣で支払ってよいとの判決を下しました。"
+  "en": "Bonds that promised gold may be paid in paper.",
+  "ja": "金での支払いを約束した債券は、紙幣で支払うことができます。"
  },
  "te_jud_lc_p_gold_up_desc": {
-  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
-  "ja": "最高裁判所は、金での支払いを約束した債券は金の価値で支払わなければならないとの判決を下しました。"
+  "en": "Bonds that promised gold must be paid at the value of gold.",
+  "ja": "金での支払いを約束した債券は、金の価値で支払わなければなりません。"
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "ja": "労働者の仕事をする機械には、課税できます。"
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "ja": "会社に対して、仕事のやり方を理由に課税することはできません。"
  },
  "te_jud_lc_p_schools_no_desc": {
-  "en": "The highest court ruled that the state may send children to separate schools by descent.",
-  "ja": "最高裁判所は、国は出自によって子供を別々の学校に通わせてよいとの判決を下しました。"
+  "en": "The state may send children to separate schools by descent.",
+  "ja": "国は、出自によって子供を別々の学校に通わせることができます。"
  },
  "te_jud_lc_p_schools_up_desc": {
-  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
-  "ja": "最高裁判所は、国は出自によって子供を別々の学校に通わせてはならないとの判決を下しました。"
+  "en": "The state may not send children to separate schools by descent.",
+  "ja": "国は、出自によって子供を別々の学校に通わせてはなりません。"
  },
  "te_jud_lc_p_seizure_no_desc": {
-  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
-  "ja": "最高裁判所は、政府は軍が依存する工場を接収してよいとの判決を下しました。"
+  "en": "The government may seize a works that its armies depend on.",
+  "ja": "政府は、軍が依存する工場を接収できます。"
  },
  "te_jud_lc_p_seizure_up_desc": {
-  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
-  "ja": "最高裁判所は、政府は認める法律がなければ工場を接収できないとの判決を下しました。"
+  "en": "The government cannot seize a works without a law that allows it.",
+  "ja": "政府は、認める法律がなければ工場を接収できません。"
  },
  "te_jud_lc_p_shift_no_desc": {
-  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
-  "ja": "最高裁判所は、会社は機械に置き換えられる労働者にそれ以上何も負わないとの判決を下しました。"
+  "en": "A firm owes nothing more to the workers its machines replace.",
+  "ja": "会社は、機械に置き換えられる労働者にそれ以上何も負いません。"
  },
  "te_jud_lc_p_shift_up_desc": {
-  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
-  "ja": "最高裁判所は、会社は機械がその技能を学んだ労働者に取り分を支払う義務があるとの判決を下しました。"
+  "en": "A firm owes a share to the workers whose skills its machines learned.",
+  "ja": "会社は、機械がその技能を学んだ労働者に取り分を支払う義務があります。"
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "ja": "近隣住民は、工場の煙を我慢しなければなりません。"
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "ja": "工場は、近隣の土地を荒らす煙を減らさなければなりません。"
  },
  "te_jud_lc_p_strike_no_desc": {
-  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
-  "ja": "最高裁判所は、労働組合にストライキが生じさせた損失を支払わせることはできないとの判決を下しました。"
+  "en": "A union cannot be made to pay for the losses its strike causes.",
+  "ja": "労働組合に、ストライキが生じさせた損失を支払わせることはできません。"
  },
  "te_jud_lc_p_strike_up_desc": {
-  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
-  "ja": "最高裁判所は、労働組合はストライキが生じさせた損失を支払わなければならないとの判決を下しました。"
+  "en": "A union must pay for the losses its strike causes.",
+  "ja": "労働組合は、ストライキが生じさせた損失を支払わなければなりません。"
  },
  "te_jud_lc_p_title_no_desc": {
-  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
-  "ja": "最高裁判所は、国の法が及んだ後には、いかなる土地の権原も存続しないとの判決を下しました。"
+  "en": "No title to land survived the arrival of the state's law.",
+  "ja": "国の法が及んだ後には、いかなる土地の権原も存続していません。"
  },
  "te_jud_lc_p_title_up_desc": {
-  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
-  "ja": "最高裁判所は、国の法が及んでも、ある民族は土地の権原を保ち続けたとの判決を下しました。"
+  "en": "A people kept its title to the land when the state's law arrived.",
+  "ja": "国の法が及んでも、ある民族は土地の権原を保ち続けました。"
  },
  "te_jud_lc_p_trust_no_desc": {
-  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
-  "ja": "最高裁判所は、企業が業界を支配するまでに成長しても法には反しないとの判決を下しました。"
+  "en": "A company breaks no law by growing to dominate its trade.",
+  "ja": "企業が業界を支配するまでに成長しても、法には反しません。"
  },
  "te_jud_lc_p_trust_up_desc": {
-  "en": "The highest court ordered a trust divided into separate companies.",
-  "ja": "最高裁判所は、トラストを別々の会社に分割するよう命じました。"
+  "en": "A trust that dominates its trade may be divided into separate companies.",
+  "ja": "業界を支配するトラストは、別々の会社に分割されることがあります。"
  },
  "te_jud_lc_p_warrant_no_desc": {
-  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
-  "ja": "最高裁判所は、警察が企業の保有する顧客の記録を得るのに令状は不要との判決を下しました。"
+  "en": "The police need no warrant for the records a company holds on its customers.",
+  "ja": "警察が企業の保有する顧客の記録を得るのに、令状は不要です。"
  },
  "te_jud_lc_p_warrant_up_desc": {
-  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
-  "ja": "最高裁判所は、警察が人の行動履歴の記録を読むには令状が必要との判決を下しました。"
+  "en": "The police need a warrant to read the records of where a person has been.",
+  "ja": "警察が人の行動履歴の記録を読むには、令状が必要です。"
  },
  "te_jud_lc_statute_desc": {
-  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
-  "ja": "最高裁判所の判決を覆す法律を可決し、そのために議会での我々の信望を大きく費やしました。"
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our authority on it.",
+  "ja": "最高裁判所の判決を覆す法律を可決し、そのために我々の権力を大きく費やしました。"
  },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
@@ -15768,8 +15864,8 @@
   "ja": "この運動を代弁する科学者が、公職に就いています。"
  },
  "te_lum_stand_excused_desc": {
-  "en": "A star was excused from the draft.",
-  "ja": "スターが徴兵を免除された。"
+  "en": "A star was excused from the draft. This ends with the war.",
+  "ja": "スターが徴兵を免除された。これは戦争とともに終わる。"
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -15792,8 +15888,8 @@
   "ja": "その仕事を称賛される人物が、この運動を代弁しています。"
  },
  "te_lum_stand_tour_desc": {
-  "en": "A star performs for the troops.",
-  "ja": "スターが部隊を慰問する。"
+  "en": "A star performs for the troops. This ends with the war.",
+  "ja": "スターが部隊を慰問する。これは戦争とともに終わる。"
  },
  "te_lum_stars": {
   "en": "Resident Stars",
@@ -15826,6 +15922,50 @@
  "te_nz_pressure_bar_desc": {
   "en": "How strongly we want it back",
   "ja": "資産の奪還をどれだけ強く望んでいるか"
+ },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "ja": "我が国の将校と官僚が他国を統治しています。"
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "ja": "我が国の人々が新しい秩序をどこまで受け入れているか"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "ja": "外国の軍隊が国内におり、外交についてはその司令官が最終決定権を持っています。"
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "ja": "占領国は去り、残された政府を守ろうとする者はほとんどいません。"
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "ja": "占領国は去り、その作った政府は今も政権にあります。"
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "ja": "占領された人々が新しい秩序をどこまで受け入れているか"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "ja": "占領国が戦争の代償として我が国の工場から機械を持ち出しています。"
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "ja": "我が国は、敗れた国に自立できる政府を残して去りました。"
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "ja": "占領国が公共事業の費用を出しています。"
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "ja": "人々は占領国も、その作った政府も受け入れていません。同意度が50を下回るほど効果が大きくなります。"
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "ja": "我が国は敗れた国を占領しましたが、そこで作った政府には味方がほとんどいません。"
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
@@ -15894,6 +16034,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "ja": "指導部は、党が一度も同意したことのない道筋で交代しました。"
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "ja": "我が国は休戦協定のために土地を手放し、党と軍は誰がそれに同意したのかを知りたがっています。"
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16403,6 +16547,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "ja": "ここの人々は柵の内側で暮らし、遠い道のりを歩いて畑に通っています。"
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国と折り合いをつけ、我が国は同国の政府を認めました。"
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ja": "[TARGET_COUNTRY.GetName]は[INITIATOR_COUNTRY.GetName]の政府を認めました。"
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "ja": "我が国の政府を認めていない国に承認を求めます。同意すれば、我が国に[concept_obligation]ができます。"
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "ja": "[TARGET_COUNTRY.GetName]に我が国の政府を認めるよう求める"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "ja": "ある国に[concept_te_new_government]を認めるよう求める"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に自国の政府を認めるよう求める"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は我が国の政府との交渉を始めました。"
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は我が国の政府との交渉を拒んでいます。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]の政府との交渉を始めました。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]の新政府との交渉を拒んでいます。"
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "ja": "そこで権力を握った者たちとは交渉しないと宣言します。認めない限り、その政府は[concept_legitimacy]を失います。何もしなければ、[concept_te_new_government]を認めたことになります。"
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "ja": "[TARGET_COUNTRY.GetName]の政府を認めない"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "ja": "[concept_te_new_government]を認めない"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の政府を認めない"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "ja": "国外で不承認"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "ja": "他国はこの国で権力を握った者たちとの交渉を拒んでいます。この[concept_te_new_government]を認めない国は外交パネルで確認できます。"
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "ja": "各連隊に従軍聖職者が1人付き、祈りを導き、戦死者の家族に手紙を書きます。従軍聖職者のいる大隊の割合に比例します。"
@@ -16410,6 +16618,22 @@
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
   "ja": "この$concept_journal_entry$は、自らの文化の母国が残らないまま終了しました"
+ },
+ "te_renunciation_of_war": {
+  "en": "Renunciation of War",
+  "ja": "戦争放棄"
+ },
+ "te_renunciation_of_war_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will start no diplomatic plays",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]は外交戦を開始しない"
+ },
+ "te_renunciation_of_war_desc": {
+  "en": "A promise to give up war as an instrument of policy. The country that makes it keeps its army, its allies and the right to defend itself.",
+  "ja": "政策の手段としての戦争を放棄する約束。約束する国は、自国の軍隊と同盟国、そして自衛の権利を保持する。"
+ },
+ "te_renunciation_of_war_effects_desc": {
+  "en": "• The source country can't start a [concept_diplomatic_play], except for independence from its [concept_overlord].\\n• It can't join the side that started a play, unless its overlord did. It can still defend itself and join a defender.\\n• Its alliances and pacts stand.\\n• Breaking the treaty within its [concept_binding_period] costs it 10 to 50 relations and 5 to 20 [concept_infamy].",
+  "ja": "• 提供国は、[concept_overlord]からの独立を除き、[concept_diplomatic_play]を開始できません。\\n• 宗主国が加わっていない限り、外交戦を開始した側に参加できません。自衛と、防衛側への参加は引き続き可能です。\\n• 同盟と協定は存続します。\\n• [concept_binding_period]内に条約を破ると、関係が10～50低下し、[concept_infamy]が5～20増加します。"
  },
  "te_reparations": {
   "en": "Reparations",
@@ -16623,6 +16847,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "ja": "• $te_security_cooperation_tt$\\n• 時間とともに関係が改善します（最大+40）。\\n• 両国が戦争に突入すると終了します。"
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "ja": "政府は独立の日を定め、その後撤回しました。"
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "ja": "我が国の官僚と大臣は、独立が訪れる前に仕事を身につけました。"
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "ja": "政府は、この人々の国が独立する日を公表しました。"
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "ja": "兵士"
@@ -16654,6 +16890,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "ja": "宇宙軍基地の人々で、艦隊の乗組員を務め、その海兵として戦います。"
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "ja": "両陣営からの誘い"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "ja": "2つの超大国が、技師、教師、そして訪問する閣僚を我が国に送ってきています。"
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "ja": "平穏の配当"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "ja": "もう一方の超大国との対立度は40未満で、世界は我が国を少し信頼するようになっています。"
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "ja": "非同盟諸国の友人"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "ja": "非同盟世界の一部は、もう一方の超大国よりも我が国に近い立場を取っています。"
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "ja": "超大国の態勢"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "ja": "我が国はもう一方の超大国に対抗して陣営をまとめています。両国間の対立度が高いほど効果が大きくなります。"
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "ja": "最後の超大国"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "ja": "もう一方の超大国は、もはや我が国に太刀打ちできません。"
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "ja": "決着した争い"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "ja": "我が国ともう一方の超大国は、ライバル関係を終わらせ、過去のものとしました。"
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "ja": "ある超大国がそのライバルに背を向けるよう迫り、我が国は拒みました。"
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "ja": "$te_spr_strain_bar_name$：#v [GetGlobalVariable('te_spr_strain').GetValue|0]#!、#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!に向けて変化中"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "ja": "非同盟の宣言"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "ja": "我が国は2つの超大国に、どちらの陣営にも加わらないと伝えました。"
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "ja": "我が国は非同盟を宣言していましたが、それを放棄しました。"
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
@@ -16800,8 +17104,8 @@
   "ja": "我が国の巨匠の一人が世界賞を受賞しました。"
  },
  "te_wp_nobody": {
-  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
-  "ja": "世界にはまだ資格のある者がいません。巨匠は、5年間活動すると選考対象になります。"
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work, and a ruler after a deed for peace.",
+  "ja": "世界にはまだ資格のある者がいません。巨匠は5年間活動すると、支配者は平和への功績があると選考対象になります。"
  },
  "te_wp_peace_broken_desc": {
   "en": "We started a war while our prize for peace was still fresh.",

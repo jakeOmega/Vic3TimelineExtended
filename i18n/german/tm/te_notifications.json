@@ -960,8 +960,8 @@
   "de": "Eine Kolonialmacht hält Abstand"
  },
  "notification_gw_aerosol_flying_again_notice_desc": {
-  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
-  "de": "Die Welt ist wärmer als das Ziel, das wir halten, und die Länder, die diese Erwärmung verbargen, verbergen nicht mehr genug davon. Unsere Flugzeuge sind wieder gestartet, und wir bezahlen dafür."
+  "en": "The world is warmer than the goal we hold, and no other haze hides enough of that warming. Our aircraft have taken off again, and we are paying for them.",
+  "de": "Die Welt ist wärmer als das Ziel, das wir halten, und kein anderer Dunst verbirgt genug von dieser Erwärmung. Unsere Flugzeuge sind wieder gestartet, und wir bezahlen dafür."
  },
  "notification_gw_aerosol_flying_again_notice_name": {
   "en": "Our Aerosol Fleet Is Flying Again",
@@ -2851,6 +2851,14 @@
   "en": "The Antarctic Treaty Lapses",
   "de": "Der Antarktisvertrag erlischt"
  },
+ "notification_te_cfl_ally_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months.",
+  "de": "[SCOPE.sCountry('te_cfl_ally').GetAltName('NOM')|U] hat dem Waffenstillstand zwischen [SCOPE.sCountry('te_cfl_a').GetAltName('DAT')] und [SCOPE.sCountry('te_cfl_b').GetAltName('DAT')] die Zustimmung verweigert. Der Krieg geht weiter, und keine der beiden Seiten kann der anderen sechs Monate lang einen Waffenstillstand anbieten."
+ },
+ "notification_te_cfl_ally_refused_notice_name": {
+  "en": "An Ally Refused the Armistice",
+  "de": "Ein Verbündeter lehnt den Waffenstillstand ab"
+ },
  "notification_te_cfl_broken_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended the truce and demands land from us.",
   "de": "[SCOPE.sCountry('te_cfl_x').GetAltName('NOM')|U] hat die Waffenruhe beendet und fordert Land von uns."
@@ -2874,6 +2882,14 @@
  "notification_te_cfl_government_notice_name": {
   "en": "A Rival Government",
   "de": "Eine Gegenregierung"
+ },
+ "notification_te_cfl_offer_lapsed_notice_desc": {
+  "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] was not signed. Either their war is no longer one that an armistice can end, or an ally that must agree was never reached. The war goes on.",
+  "de": "Der Waffenstillstand zwischen [SCOPE.sCountry('te_cfl_a').GetAltName('DAT')] und [SCOPE.sCountry('te_cfl_b').GetAltName('DAT')] wurde nicht unterzeichnet. Entweder kann ihr Krieg nicht mehr durch einen Waffenstillstand beendet werden, oder ein Verbündeter, der zustimmen muss, wurde nie erreicht. Der Krieg geht weiter."
+ },
+ "notification_te_cfl_offer_lapsed_notice_name": {
+  "en": "The Armistice Was Not Signed",
+  "de": "Waffenstillstand nicht unterzeichnet"
  },
  "notification_te_cfl_recognized_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_us').GetName] has accepted our offer. The cease-fire line is the border between us, and neither side claims anything across it.",
@@ -3131,6 +3147,70 @@
   "en": "A Law Replaced",
   "de": "Ein Gesetz ersetzt"
  },
+ "notification_te_ln_aid_withdrawn_desc": {
+  "en": "The country that offered us aid can no longer sign the treaty. We receive nothing.",
+  "de": "Das Land, das uns Hilfe angeboten hat, kann den Vertrag nicht mehr unterzeichnen. Wir erhalten nichts."
+ },
+ "notification_te_ln_aid_withdrawn_name": {
+  "en": "Aid Withdrawn",
+  "de": "Hilfe zurückgezogen"
+ },
+ "notification_te_ln_debt_paid_desc": {
+  "en": "We have made the last payment on our loan from another government.",
+  "de": "Wir haben die letzte Rate unseres Kredits von einer anderen Regierung gezahlt."
+ },
+ "notification_te_ln_debt_paid_name": {
+  "en": "Debt Paid",
+  "de": "Schuld getilgt"
+ },
+ "notification_te_ln_lapsed_desc": {
+  "en": "The government that lent us money no longer exists, and nobody collects the debt.",
+  "de": "Die Regierung, die uns Geld geliehen hat, besteht nicht mehr, und niemand treibt die Schuld ein."
+ },
+ "notification_te_ln_lapsed_name": {
+  "en": "Debt Lapsed",
+  "de": "Schuld verfallen"
+ },
+ "notification_te_ln_repaid_desc": {
+  "en": "[SCOPE.sCountry('te_ln_debtor').GetName] has repaid everything it owed us.",
+  "de": "[SCOPE.sCountry('te_ln_debtor').GetAltName('NOM')|U] hat alles zurückgezahlt, was uns geschuldet wurde."
+ },
+ "notification_te_ln_repaid_name": {
+  "en": "Loan Repaid",
+  "de": "Kredit zurückgezahlt"
+ },
+ "notification_te_ln_repudiated_desc": {
+  "en": "[SCOPE.sCountry('te_ln_debtor').GetName] has refused to pay what it owes us, and we have lost the money.",
+  "de": "[SCOPE.sCountry('te_ln_debtor').GetAltName('NOM')|U] weigert sich zu zahlen, was man uns schuldet, und wir haben das Geld verloren."
+ },
+ "notification_te_ln_repudiated_name": {
+  "en": "Debt Repudiated",
+  "de": "Schuld nicht anerkannt"
+ },
+ "notification_te_ln_terms_less_desc": {
+  "en": "Our lender has written off 25% of what we owe.",
+  "de": "Unser Kreditgeber hat uns 25% unserer Schuld erlassen."
+ },
+ "notification_te_ln_terms_less_name": {
+  "en": "Debt Reduced",
+  "de": "Schuld verringert"
+ },
+ "notification_te_ln_terms_longer_desc": {
+  "en": "Our lender has given us five more years to repay our loan. Our monthly payments are lower.",
+  "de": "Unser Kreditgeber hat uns fünf Jahre mehr gegeben, um den Kredit zurückzuzahlen. Unsere Monatsraten sind niedriger."
+ },
+ "notification_te_ln_terms_longer_name": {
+  "en": "Five More Years",
+  "de": "Fünf Jahre mehr"
+ },
+ "notification_te_ln_terms_refused_desc": {
+  "en": "Our lender has refused to change the terms of our loan.",
+  "de": "Unser Kreditgeber hat es abgelehnt, die Bedingungen unseres Kredits zu ändern."
+ },
+ "notification_te_ln_terms_refused_name": {
+  "en": "Better Terms Refused",
+  "de": "Bessere Bedingungen abgelehnt"
+ },
  "notification_te_lum_appeared_desc": {
   "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has made their name here. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')].",
   "de": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], hat sich hier einen Namen gemacht. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')]."
@@ -3274,6 +3354,30 @@
  "notification_te_nz_paid_off_name": {
   "en": "Compensation Paid",
   "de": "Entschädigung gezahlt"
+ },
+ "notification_te_occ_begun_notice_desc": {
+  "en": "[SCOPE.sCountry('te_occ_p').GetName] has decided to keep its army in our country until our new government can stand alone.",
+  "de": "[SCOPE.sCountry('te_occ_p').GetAltName('NOM')|U] hat beschlossen, die eigene Armee in unserem Land zu belassen, bis unsere neue Regierung auf eigenen Beinen steht."
+ },
+ "notification_te_occ_begun_notice_name": {
+  "en": "Under Occupation",
+  "de": "Unter Besatzung"
+ },
+ "notification_te_occ_broken_notice_desc": {
+  "en": "The occupation of [SCOPE.sCountry('te_occ_l').GetName] is over, with nothing settled between it and the country that occupied it.",
+  "de": "Die Besatzung [SCOPE.sCountry('te_occ_l').GetAltName('GEN')] ist vorbei, ohne dass zwischen dem Land und seiner Besatzungsmacht etwas geregelt wurde."
+ },
+ "notification_te_occ_broken_notice_name": {
+  "en": "The Occupation Is Broken Off",
+  "de": "Die Besatzung ist abgebrochen"
+ },
+ "notification_te_occ_day_notice_desc": {
+  "en": "[SCOPE.sCountry('te_occ_p').GetName] has said that it will end its occupation of our country in a year.",
+  "de": "[SCOPE.sCountry('te_occ_p').GetAltName('NOM')|U] hat erklärt, die Besatzung unseres Landes in einem Jahr zu beenden."
+ },
+ "notification_te_occ_day_notice_name": {
+  "en": "A Day to Leave",
+  "de": "Ein Abzugstermin"
  },
  "notification_te_pa_bloodshed_desc": {
   "en": "Men hired by [SCOPE.sCompany('te_pa_note_firm').GetName] to break its workers' strike have killed strikers. The company loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_bloodshed_stand')|0]#! Standing, its seat gains radicals, its foundation is tainted and a harsh company town of its is halved. If we favor the company, the $ig_trade_unions$ blame us too.",
@@ -3910,6 +4014,22 @@
  "notification_te_seabed_regime_scramble_notice_name": {
   "en": "A Scramble for the Seabed",
   "de": "Ein Wettlauf um den Meeresboden"
+ },
+ "notification_te_spr_no_summit_notice_desc": {
+  "en": "[SCOPE.sCountry('te_spr_guest').GetName] will not come to a summit. The next one can be proposed 3 years after our invitation.",
+  "de": "[SCOPE.sCountry('te_spr_guest').GetAltName('NOM')|U] kommt nicht zu einem Gipfeltreffen. Das nächste kann 3 Jahre nach unserer Einladung vorgeschlagen werden."
+ },
+ "notification_te_spr_no_summit_notice_name": {
+  "en": "Our Invitation Is Refused",
+  "de": "Unsere Einladung wird abgelehnt"
+ },
+ "notification_te_spr_summit_notice_desc": {
+  "en": "[SCOPE.sCountry('te_spr_guest').GetName] accepted our invitation. There is less Strain between us now.",
+  "de": "[SCOPE.sCountry('te_spr_guest').GetAltName('NOM')|U] hat unsere Einladung angenommen. Das Zerwürfnis zwischen uns ist nun geringer."
+ },
+ "notification_te_spr_summit_notice_name": {
+  "en": "The Summit Is Held",
+  "de": "Das Gipfeltreffen hat stattgefunden"
  },
  "notification_te_we_host_chosen_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",

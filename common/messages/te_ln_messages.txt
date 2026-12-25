@@ -1,0 +1,49 @@
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md).
+te_ln_repaid = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+te_ln_debt_paid = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+te_ln_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+te_ln_terms_longer = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = good
+}
+te_ln_terms_less = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = good
+}
+te_ln_terms_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+te_ln_repudiated = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+te_ln_aid_withdrawn = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}

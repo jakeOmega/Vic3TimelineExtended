@@ -436,7 +436,7 @@
   "ko": "#title $ch_we_fair_name$#!\\n[concept_ch_world_event]이며, 5년마다 소집됩니다. 산업, 과학, 예술의 [concept_ch_fit]가 유치 신청에 유리합니다.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "ko": "#title $ch_we_games_name$#!\\n[concept_ch_world_event]이며, 그리스가 올림픽을 부활시키거나 어느 국가든 대중 매체 기술을 알게 되면 4년마다 열립니다. 유치 신청이 시작되기 전까지는 신청 없이 추첨으로 개최국을 정합니다. 스포츠와 번영의 [concept_ch_fit]가 유치 신청에 유리합니다.\\n선수단을 보내는 모든 국가는 4년 동안 약간의 [concept_prestige]을 얻습니다.\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2112,8 +2112,8 @@
   "ko": "#bold 기원:#! 새 신앙이 어디에서 비롯되었는지 선택하십시오."
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "ko": "#bold 포교:#! 준비도는 #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!이며 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!씩 늘어납니다. 준비도는 정부와 기관이 새 신앙을 공식화할 준비가 얼마나 되었는지를 나타내며, 신자 수를 세는 것이 아닙니다. 증가량은 #v 3#!에서 시작하며 #v 1#! 미만이나 #v 8#! 초과가 되지 않습니다. 준비도 #v 50#!부터 옛 신앙과 결별할 수 있고, #v 100#!이면 [Concept('concept_radical', '급진파')] 발생 없이 결별할 수 있습니다."
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "ko": "#bold 포교:#! 준비도는 #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!이며 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!씩 늘어납니다. 준비도는 정부와 기관이 새 신앙을 공식화할 준비가 얼마나 되었는지를 나타내며, 신자 수를 세는 것이 아닙니다. 증가량은 #v 3#!에서 시작하며 #v 1#! 미만이나 #v 8#! 초과가 되지 않습니다. 준비도 #v 50#!부터 옛 신앙과 결별할 수 있습니다. 준비도가 #v 100#!에 못 미치면 옛 신앙 신자 일부가 [Concept('concept_radical', '급진파')]가 되며, 옛 신앙의 재산을 어떻게 처리하든 마찬가지입니다."
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5564,8 +5564,8 @@
   "ko": "필요"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "ko": "#header 필요 해병#!\\n이 수치는 식민지가 [concept_sr_colony_autonomy] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에서 독립을 선언할 경우, 무력으로 장악하는 데 필요한 [concept_sr_marines] 대대 수입니다. 장악에는 인구 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명당 1개 대대가 올림하여 필요하므로, 사람이 있는 식민지는 최소 1개가 필요합니다. 달, 수성, 금성, 화성, 타이탄에서는 그곳 모든 식민지의 인구를 합산합니다. 주둔 명령이 대기 중인 동안에는 이 수치가 최소 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!입니다. 그만큼의 병력이 도착해야 주둔이 시작되기 때문입니다. 그곳의 해병이 필요한 수보다 적으면 빨간색으로 표시됩니다."
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "ko": "#header 필요 해병#!\\n이 수치는 식민지가 [concept_sr_colony_autonomy] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!에서 독립을 선언할 경우, 무력으로 장악하는 데 필요한 [concept_sr_marines] 대대 수입니다. 장악에는 인구 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!명당 1개 대대가 올림하여 필요하므로, 사람이 있는 식민지는 최소 1개가 필요합니다. 같은 천체에서 이미 무력으로 장악하고 있는 우리의 다른 식민지도 함께 계산합니다. 주둔 명령이 대기 중인 동안에는 이 수치가 최소 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!입니다. 그만큼의 병력이 도착해야 주둔이 시작되기 때문입니다. 그곳의 해병이 필요한 수보다 적으면 빨간색으로 표시됩니다."
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -10651,6 +10651,30 @@
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 가장 큰 소유국은 [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!를 가지고 있습니다."
  },
+ "je_te_government_loans": {
+  "en": "Loans Between Governments",
+  "ko": "정부 간 차관"
+ },
+ "je_te_government_loans_invalid_conclusion_desc": {
+  "en": "We owe no other government money, and none owes us.",
+  "ko": "우리는 다른 정부에 빚진 돈이 없고, 우리에게 빚진 정부도 없습니다."
+ },
+ "je_te_government_loans_lent": {
+  "en": "Other governments owe us #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!.",
+  "ko": "다른 정부들이 우리에게 #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!를 빚지고 있습니다."
+ },
+ "je_te_government_loans_owed": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! at #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! interest a year. Our next monthly payment is #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, and the debt is paid in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! years. We pay nothing while we are in [concept_default] or at war with the lender.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]에 연 #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#!의 이자로 #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 빚지고 있습니다. 다음 월 상환액은 #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!이며, 부채는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#!년 후에 모두 상환됩니다. 우리가 [concept_default] 상태이거나 대여국과 전쟁 중인 동안에는 아무것도 갚지 않습니다."
+ },
+ "je_te_government_loans_reason": {
+  "en": "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay.",
+  "ko": "정부들은 $te_government_loan$ 조약으로 서로에게 돈을 빌려줍니다. 차입국은 부채가 없어질 때까지 매달 대여국에 상환합니다. 조기에 갚거나, 더 나은 조건을 요청하거나, 지급을 거부할 수도 있습니다."
+ },
+ "je_te_government_loans_waits": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]에 #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 빚지고 있습니다. 상환은 #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#!개월 후에 시작되며, 그때까지는 이자가 붙지 않습니다."
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "ko": "지도실"
@@ -10658,6 +10682,82 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it.",
   "ko": "인구조사와 국가 현황으로 그린 세계 지도입니다. 위의 버튼으로 지도를 고릅니다. 주에 마우스를 올리면 수치가 표시됩니다. 지도는 이 페이지가 열려 있는 동안에만 보입니다. 왼쪽 위의 눈 모양 버튼은 페이지를 흐리게 하여 뒤의 지도를 볼 수 있게 합니다."
+ },
+ "je_te_occ_land": {
+  "en": "Under Foreign Occupation",
+  "ko": "외국 점령하"
+ },
+ "je_te_occ_land_broken": {
+  "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
+  "ko": "통치자나 투표권자를 정하는 전후 체제의 법을 바꾸었기 때문에, 신정부는 매달 #R 4#!포인트씩 잃고 있습니다. 뿌리내림은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!입니다."
+ },
+ "je_te_occ_land_holds": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
+  "ko": "신정부는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! 뿌리내렸으며, 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#!포인트씩 얻습니다. #v 75%#! 이상이면 점령국이 떠날 때 유지되고, #v 40%#! 미만이면 지키려는 사람이 거의 없습니다."
+ },
+ "je_te_occ_land_invalid_conclusion_desc": {
+  "en": "The occupation is over.",
+  "ko": "점령이 끝났습니다."
+ },
+ "je_te_occ_land_reason": {
+  "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
+  "ko": "외국 군대가 우리나라에 있고, 우리 정부는 그들이 세웠습니다. 우리 국민이 이를 받아들이는 정도가 동의도입니다. 동의도가 높을수록 신정부는 더 빨리 뿌리내립니다."
+ },
+ "je_te_occ_land_status": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName](이)가 우리나라를 점령하고 있으며 언제 떠날지 말하지 않았습니다. 늦어도 #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#!개월 후에는 떠나며, 지금까지 #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!개월 동안 있었습니다."
+ },
+ "je_te_occ_land_status_day": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and will leave in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! months.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName](이)가 우리나라를 점령하고 있으며 #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#!개월 후에 떠납니다."
+ },
+ "je_te_occ_land_terms": {
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "ko": "동의도는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!를 향해 움직이고 있습니다.\\n• 점령: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 정부의 [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• 방침: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• 철수 날짜를 정함: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• 전쟁의 원한: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• 점령 기간: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+ },
+ "je_te_occ_power": {
+  "en": "The Countries We Occupy",
+  "ko": "우리가 점령한 나라들"
+ },
+ "je_te_occ_power_broken": {
+  "en": "It has replaced the laws of the settlement on who governs or who votes, so its government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted.",
+  "ko": "통치자나 투표권자를 정하는 전후 체제의 법을 바꾸었기 때문에, 그 정부는 매달 #R 4#!포인트씩 잃고 있습니다. 뿌리내림은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!입니다."
+ },
+ "je_te_occ_power_day": {
+  "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
+  "ko": "우리는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#!개월 후에 떠납니다."
+ },
+ "je_te_occ_power_invalid_conclusion_desc": {
+  "en": "We occupy nobody.",
+  "ko": "우리는 어느 나라도 점령하고 있지 않습니다."
+ },
+ "je_te_occ_power_no_day": {
+  "en": "We have been there for #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! months and have not named a day to leave.",
+  "ko": "우리는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#!개월 동안 그곳에 있었으며 철수 날짜를 정하지 않았습니다."
+ },
+ "je_te_occ_power_reason": {
+  "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
+  "ko": "우리는 패전국의 정부를 바꾸고 그곳에 남았습니다. 국민이 받아들이는 정부는 뿌리내려 우리가 떠난 뒤에도 유지됩니다. 받아들이지 않는 정부는 지키려는 사람이 거의 없습니다."
+ },
+ "je_te_occ_power_status_hold": {
+  "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName](을)를 유지하며 그 경제는 건드리지 않습니다."
+ },
+ "je_te_occ_power_status_punish": {
+  "en": "We are punishing [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: its factories are taken apart and it pays us.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName](을)를 응징하고 있습니다. 공장은 해체되고, 그들은 우리에게 돈을 냅니다."
+ },
+ "je_te_occ_power_status_rebuild": {
+  "en": "We are paying to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName].",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]의 재건 비용을 대고 있습니다."
+ },
+ "je_te_occ_power_status_unpaid": {
+  "en": "We have promised to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], but we are in [concept_default] and pay nothing.",
+  "ko": "우리는 [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]의 재건을 약속했지만, [concept_default] 상태라 아무것도 지급하지 않습니다."
+ },
+ "je_te_occ_power_terms": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "ko": "신정부는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! 뿌리내렸으며, 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#!포인트씩 얻습니다. #v 75%#! 이상이면 점령국이 떠날 때 유지되고, #v 40%#! 미만이면 지키려는 사람이 거의 없습니다.\\n\\n동의도는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#!이며 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!를 향해 움직이고 있습니다.\\n• 점령: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 정부의 [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• 방침: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• 철수 날짜를 정함: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• 전쟁의 원한: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• 점령 기간: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
   "en": "Occupied Land",
@@ -11022,6 +11122,42 @@
  "je_te_resistance_terms": {
   "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
   "ko": "저항은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!(을)를 향해 움직입니다. 매월 최대 [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0]까지 오르고 최대 [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0]까지 내립니다.\\n• 점령지: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]의 더 큰 군대: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• 외국의 무기: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• 우리 정부의 [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• 점령국의 태세: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\n인민 전쟁은 처음 네 항목에 1.5를 곱합니다. 과거의 보복 때문에 저항은 [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0] 아래로 떨어지지 않습니다."
+ },
+ "je_te_superpowers": {
+  "en": "Superpower Rivalry",
+  "ko": "초강대국 간 경쟁"
+ },
+ "je_te_superpowers_detente": {
+  "en": "\\n\\nThe two are in a #G détente#!. Neither can start a world war against the other.",
+  "ko": "\\n\\n양국은 #G 데탕트#! 상태입니다. 어느 쪽도 상대를 향해 세계 대전을 일으킬 수 없습니다."
+ },
+ "je_te_superpowers_hot": {
+  "en": "\\n\\nStrain doesn't fall by itself while a nuclear crisis between the two goes on, or while one of them arms or fights the other's friends.",
+  "ko": "\\n\\n양국 사이의 핵 위기가 이어지는 동안, 또는 한쪽이 상대의 우방을 무장시키거나 그들과 싸우는 동안에는 대립도가 저절로 떨어지지 않습니다."
+ },
+ "je_te_superpowers_invalid_conclusion_desc": {
+  "en": "The rivalry no longer concerns us.",
+  "ko": "이 경쟁은 더 이상 우리와 상관없습니다."
+ },
+ "je_te_superpowers_reason": {
+  "en": "Two powers stand at the head of the two great camps, and each sees the other as its main opponent. [concept_te_spr_strain] measures how badly they get along. Countries in neither camp can take up [concept_te_non_alignment].\\n\\nThe rivalry is settled when Strain stays at #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! or less for #v 5#! years. It also ends if one of the two is no longer an independent [concept_great_power] at the head of a [concept_power_bloc], or has less than 25% of the other's [concept_prestige], for about a year.",
+  "ko": "두 강국이 양대 진영의 선두에 서서 서로를 주적으로 여깁니다. [concept_te_spr_strain]는 양국의 사이가 얼마나 나쁜지를 나타냅니다. 어느 진영에도 속하지 않은 국가는 [concept_te_non_alignment]을 택할 수 있습니다.\\n\\n대립도가 #v 5#!년 동안 #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! 이하로 유지되면 경쟁은 해소됩니다. 둘 중 하나가 [concept_power_bloc]의 대표인 독립 [concept_great_power]이 아니게 되거나, 상대 [concept_prestige]의 25% 미만인 상태가 약 1년간 이어져도 끝납니다."
+ },
+ "je_te_superpowers_status_neutral": {
+  "en": "We are non-aligned between #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#! and #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nStanding with [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nStanding with [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nWeight: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!",
+  "ko": "우리는 #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#!(와)과 #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#! 사이에서 비동맹을 지키고 있습니다.\\n\\n[GetGlobalVariable('te_spr_a').GetCountry.GetName]에 대한 입지: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\n[GetGlobalVariable('te_spr_b').GetCountry.GetName]에 대한 입지: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\n비중: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!"
+ },
+ "je_te_superpowers_status_over": {
+  "en": "The rivalry is over.",
+  "ko": "경쟁은 끝났습니다."
+ },
+ "je_te_superpowers_status_power": {
+  "en": "The other superpower is #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nNon-aligned people closer to us: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!",
+  "ko": "다른 초강대국은 #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!입니다.\\n\\n우리에게 더 가까운 비동맹 인구: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!"
+ },
+ "je_te_superpowers_strain": {
+  "en": "\\n\\n[concept_te_spr_strain] moves by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!, the sum of these:\\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!",
+  "ko": "\\n\\n[concept_te_spr_strain]는 매달 1씩 #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!를 향해 움직이며, 이 값은 다음의 합입니다:\\n기본: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\n양국 관계: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\n대립하는 이념: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\n핵 협정: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
  },
  "je_te_wp_row_tt": {
   "en": "#header [Country.GetCustom('te_wp_name')]#!\\n[concept_te_world_prize] goes to one person every two years: a scientist, then an artist, then a ruler who worked for peace.",
@@ -16402,6 +16538,14 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "ko": "\\n  @red_cross! 최소 세 열강"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ko": "\\n  @red_cross! 우리를 구속하는 $te_renunciation_of_war$ 없음"
+ },
+ "je_world_war_brink_rival_detente": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: we are in a détente with ours, with [concept_te_spr_strain] at #v 30#! or less",
+  "ko": "\\n  @red_cross! 우리가 [Concept('concept_rivalry','$concept_rival|q$')] 상대로 선언한 적대 진영의 열강: 우리는 상대 진영의 초강대국과 데탕트 상태이며, [concept_te_spr_strain]가 #v 30#! 이하임"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

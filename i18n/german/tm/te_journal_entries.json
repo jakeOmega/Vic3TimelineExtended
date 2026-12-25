@@ -436,7 +436,7 @@
   "de": "#title $ch_we_fair_name$#!\\nEin [concept_ch_world_event], ausgerufen alle 5 Jahre. [concept_ch_fit] in Industrie, Wissenschaft und Kunst stärkt ein Gebot.\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "de": "#title $ch_we_games_name$#!\\nEin [concept_ch_world_event], ausgetragen alle 4 Jahre, sobald Griechenland die Spiele wiederbelebt oder ein Land die Massenmedien kennt. Bis Gebote möglich sind, wird der Gastgeber ohne Gebot ausgelost. [concept_ch_fit] in Sport und Wohlstand stärkt ein Gebot.\\nJedes Land, das eine Mannschaft schickt, erhält vier Jahre lang ein wenig [concept_prestige].\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2192,8 +2192,8 @@
   "de": "#bold Ursprung:#! wählen, woher der neue Glaube kommt."
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "de": "#bold Predigt:#! Die Bereitschaft beträgt #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! und wächst um #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! pro Monat. Die Bereitschaft gibt an, wie gut die Regierung und ihre Institutionen darauf vorbereitet sind, den neuen Glauben amtlich zu machen. Sie zählt keine Gläubigen. Das Wachstum beginnt bei #v 3#! und liegt nie unter #v 1#! oder über #v 8#!. Wir können ab #v 50#! Bereitschaft mit dem alten Glauben brechen, und bei #v 100#!, ohne [Concept('concept_radical', 'Radikale')] zu erzeugen."
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "de": "#bold Predigt:#! Die Bereitschaft beträgt #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! und wächst um #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! pro Monat. Die Bereitschaft gibt an, wie gut die Regierung und ihre Institutionen darauf vorbereitet sind, den neuen Glauben amtlich zu machen. Sie zählt keine Gläubigen. Das Wachstum beginnt bei #v 3#! und liegt nie unter #v 1#! oder über #v 8#!. Wir können ab #v 50#! Bereitschaft mit dem alten Glauben brechen. Jede Bereitschaft unter #v 100#! macht einige Anhänger des alten Glaubens zu [Concept('concept_radical', 'Radikalen')], ebenso alles, was wir mit dem Eigentum des alten Glaubens tun."
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5692,8 +5692,8 @@
   "de": "Bedarf"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "de": "#header Marineinfanteristen benötigt#!\\nDie Zahl nennt die Bataillone der [concept_sr_marines], die wir bräuchten, um diese Kolonie mit Gewalt zu halten, wenn sie bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] die Unabhängigkeit erklärte. Sie zu halten erfordert ein Bataillon je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner, aufgerundet, sodass jede Kolonie mit Bewohnern eines braucht. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan zählt die Zahl die Bevölkerung all unserer Kolonien dort. Solange ein Garnisonsbefehl wartet, beträgt die Zahl mindestens #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, weil die Garnison erst beginnt, wenn so viele dort stehen. Sie ist rot, solange dort weniger stehen."
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "de": "#header Marineinfanteristen benötigt#!\\nDie Zahl nennt die Bataillone der [concept_sr_marines], die wir bräuchten, um diese Kolonie mit Gewalt zu halten, wenn sie bei #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] die Unabhängigkeit erklärte. Sie zu halten erfordert ein Bataillon je #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Einwohner, aufgerundet, sodass jede Kolonie mit Bewohnern eines braucht. Mitgezählt werden auch unsere anderen Kolonien auf derselben Welt, die bereits mit Gewalt gehalten werden. Solange ein Garnisonsbefehl wartet, beträgt die Zahl mindestens #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, weil die Garnison erst beginnt, wenn so viele dort stehen. Sie ist rot, solange dort weniger stehen."
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -10783,6 +10783,30 @@
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "de": "Ausländern gehören #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! unserer Wirtschaft. Der größte Eigentümer ist [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetAltName('NOM')] mit #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!."
  },
+ "je_te_government_loans": {
+  "en": "Loans Between Governments",
+  "de": "Kredite zwischen Regierungen"
+ },
+ "je_te_government_loans_invalid_conclusion_desc": {
+  "en": "We owe no other government money, and none owes us.",
+  "de": "Wir schulden keiner anderen Regierung Geld, und keine schuldet uns welches."
+ },
+ "je_te_government_loans_lent": {
+  "en": "Other governments owe us #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!.",
+  "de": "Andere Regierungen schulden uns #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!."
+ },
+ "je_te_government_loans_owed": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! at #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! interest a year. Our next monthly payment is #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, and the debt is paid in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! years. We pay nothing while we are in [concept_default] or at war with the lender.",
+  "de": "Wir schulden [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetAltName('DAT')] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! zu #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! Zinsen im Jahr. Unsere nächste Monatsrate beträgt #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, und die Schuld ist in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! Jahren getilgt. Wir zahlen nichts, solange wir [Concept('concept_default','zahlungsunfähig')] sind oder im Krieg mit dem Kreditgeber stehen."
+ },
+ "je_te_government_loans_reason": {
+  "en": "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay.",
+  "de": "Regierungen leihen einander per Vertrag Geld, mit einem $te_government_loan$. Der Kreditnehmer zahlt dem Kreditgeber jeden Monat, bis die Schuld getilgt ist. Er kann auch vorzeitig zahlen, um bessere Bedingungen bitten oder die Zahlung verweigern."
+ },
+ "je_te_government_loans_waits": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then.",
+  "de": "Wir schulden [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetAltName('DAT')] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Unsere Zahlungen beginnen in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! Monaten, und bis dahin werden keine Zinsen berechnet."
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "de": "Kartenraum"
@@ -10790,6 +10814,82 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it.",
   "de": "Karten der Welt, gezeichnet aus der Volkszählung und dem Zustand des Reiches. Wählen Sie mit den Schaltflächen oben eine Karte. Fahren Sie über einen Staat, um seinen Wert zu sehen. Die Karte erscheint nur, solange diese Seite geöffnet ist. Das Auge oben links blendet die Seite aus, sodass Sie die Karte dahinter sehen können."
+ },
+ "je_te_occ_land": {
+  "en": "Under Foreign Occupation",
+  "de": "Unter fremder Besatzung"
+ },
+ "je_te_occ_land_broken": {
+  "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
+  "de": "Wir haben die Gesetze der Nachkriegsordnung darüber, wer regiert oder wer wählt, ersetzt, daher verliert die neue Regierung #R 4#! Punkte im Monat. Sie ist zu #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! verwurzelt."
+ },
+ "je_te_occ_land_holds": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
+  "de": "Die neue Regierung ist zu #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! verwurzelt und gewinnt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! Punkte im Monat. Bei #v 75%#! hat sie Bestand, wenn die Besatzungsmacht abzieht, und unter #v 40%#! werden sie nur wenige verteidigen."
+ },
+ "je_te_occ_land_invalid_conclusion_desc": {
+  "en": "The occupation is over.",
+  "de": "Die Besatzung ist vorbei."
+ },
+ "je_te_occ_land_reason": {
+  "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
+  "de": "Eine fremde Armee steht in unserem Land, und unsere Regierung wurde von ihr eingesetzt. Wie weit unser Volk das annimmt, ist die Zustimmung. Je höher sie ist, desto schneller fasst die neue Regierung Fuß."
+ },
+ "je_te_occ_land_status": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
+  "de": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetAltName('NOM')|U] besetzt unser Land und hat nicht gesagt, wann der Abzug erfolgt. Er erfolgt spätestens nach #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! Monaten; die Besatzung dauert bisher #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#! Monate."
+ },
+ "je_te_occ_land_status_day": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and will leave in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! months.",
+  "de": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetAltName('NOM')|U] besetzt unser Land und zieht in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! Monaten ab."
+ },
+ "je_te_occ_land_terms": {
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "de": "Die Zustimmung bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#! zu.\\n• Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] der Regierung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• Der Kurs: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• Ein Abzugstermin ist genannt: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Verbitterung aus dem Krieg: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Jahre der Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+ },
+ "je_te_occ_power": {
+  "en": "The Countries We Occupy",
+  "de": "Die von uns besetzten Länder"
+ },
+ "je_te_occ_power_broken": {
+  "en": "It has replaced the laws of the settlement on who governs or who votes, so its government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted.",
+  "de": "Das Land hat die Gesetze der Nachkriegsordnung darüber, wer regiert oder wer wählt, ersetzt, daher verliert seine Regierung #R 4#! Punkte im Monat. Sie ist zu #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! verwurzelt."
+ },
+ "je_te_occ_power_day": {
+  "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
+  "de": "Wir ziehen in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! Monaten ab."
+ },
+ "je_te_occ_power_invalid_conclusion_desc": {
+  "en": "We occupy nobody.",
+  "de": "Wir besetzen niemanden."
+ },
+ "je_te_occ_power_no_day": {
+  "en": "We have been there for #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! months and have not named a day to leave.",
+  "de": "Wir sind seit #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! Monaten dort und haben keinen Abzugstermin genannt."
+ },
+ "je_te_occ_power_reason": {
+  "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
+  "de": "Wir haben die Regierung eines geschlagenen Landes ausgewechselt und sind geblieben. Eine Regierung, die ihr Volk akzeptiert, fasst Fuß und hat Bestand, wenn wir gehen. Eine, die es nicht akzeptiert, werden nur wenige verteidigen."
+ },
+ "je_te_occ_power_status_hold": {
+  "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
+  "de": "Wir halten [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetAltName('AKK')] und lassen die dortige Wirtschaft in Ruhe."
+ },
+ "je_te_occ_power_status_punish": {
+  "en": "We are punishing [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: its factories are taken apart and it pays us.",
+  "de": "Wir bestrafen [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetAltName('AKK')]: Die dortigen Fabriken werden demontiert, und das Land zahlt an uns."
+ },
+ "je_te_occ_power_status_rebuild": {
+  "en": "We are paying to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName].",
+  "de": "Wir bezahlen den Wiederaufbau [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetAltName('GEN')]."
+ },
+ "je_te_occ_power_status_unpaid": {
+  "en": "We have promised to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], but we are in [concept_default] and pay nothing.",
+  "de": "Wir haben versprochen, [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetAltName('AKK')] wiederaufzubauen, aber wir sind [Concept('concept_default','zahlungsunfähig')] und zahlen nichts."
+ },
+ "je_te_occ_power_terms": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "de": "Die neue Regierung ist zu #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! verwurzelt und gewinnt #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! Punkte im Monat. Bei #v 75%#! hat sie Bestand, wenn die Besatzungsmacht abzieht, und unter #v 40%#! werden sie nur wenige verteidigen.\\n\\nDie Zustimmung liegt bei #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! und bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#! zu.\\n• Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• [concept_legitimacy] der Regierung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• Der Kurs: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• Ein Abzugstermin ist genannt: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Verbitterung aus dem Krieg: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Jahre der Besatzung: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
   "en": "Occupied Land",
@@ -11166,6 +11266,42 @@
  "je_te_resistance_terms": {
   "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
   "de": "Der Widerstand bewegt sich auf #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#! zu. Er steigt um bis zu [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] pro Monat und sinkt um bis zu [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Besetzte Gebiete: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• Die größere Armee [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetAltName('GEN')]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Ausländische Waffen: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• [concept_legitimacy] unserer Regierung: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• Die Haltung des Besatzers: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nEin Volkskrieg multipliziert die ersten vier mit 1,5. Frühere Vergeltung verhindert, dass der Widerstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0] sinkt."
+ },
+ "je_te_superpowers": {
+  "en": "Superpower Rivalry",
+  "de": "Rivalität der Supermächte"
+ },
+ "je_te_superpowers_detente": {
+  "en": "\\n\\nThe two are in a #G détente#!. Neither can start a world war against the other.",
+  "de": "\\n\\nZwischen den beiden herrscht #G Entspannung#!. Keine kann gegen die andere einen Weltkrieg beginnen."
+ },
+ "je_te_superpowers_hot": {
+  "en": "\\n\\nStrain doesn't fall by itself while a nuclear crisis between the two goes on, or while one of them arms or fights the other's friends.",
+  "de": "\\n\\nDas Zerwürfnis sinkt nicht von selbst, solange eine nukleare Krise zwischen den beiden andauert oder eine von ihnen die Freunde der anderen bewaffnet oder bekämpft."
+ },
+ "je_te_superpowers_invalid_conclusion_desc": {
+  "en": "The rivalry no longer concerns us.",
+  "de": "Die Rivalität geht uns nichts mehr an."
+ },
+ "je_te_superpowers_reason": {
+  "en": "Two powers stand at the head of the two great camps, and each sees the other as its main opponent. [concept_te_spr_strain] measures how badly they get along. Countries in neither camp can take up [concept_te_non_alignment].\\n\\nThe rivalry is settled when Strain stays at #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! or less for #v 5#! years. It also ends if one of the two is no longer an independent [concept_great_power] at the head of a [concept_power_bloc], or has less than 25% of the other's [concept_prestige], for about a year.",
+  "de": "Zwei Mächte stehen an der Spitze der beiden großen Lager, und jede sieht in der anderen ihren Hauptgegner. Das [concept_te_spr_strain] misst, wie schlecht sie miteinander auskommen. Länder in keinem der beiden Lager können die [concept_te_non_alignment] erklären.\\n\\nDie Rivalität ist beigelegt, wenn das Zerwürfnis #v 5#! Jahre lang bei #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! oder weniger bleibt. Sie endet auch, wenn eine der beiden etwa ein Jahr lang keine unabhängige [concept_great_power] an der Spitze eines [Concept('concept_power_bloc','Machtblocks')] mehr ist oder weniger als 25% des [Concept('concept_prestige','Prestiges')] der anderen hat."
+ },
+ "je_te_superpowers_status_neutral": {
+  "en": "We are non-aligned between #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#! and #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nStanding with [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nStanding with [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nWeight: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!",
+  "de": "Wir sind blockfrei zwischen #v [GetGlobalVariable('te_spr_a').GetCountry.GetAltName('DAT')]#! und #v [GetGlobalVariable('te_spr_b').GetCountry.GetAltName('DAT')]#!.\\n\\nAnsehen bei [GetGlobalVariable('te_spr_a').GetCountry.GetAltName('DAT')]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nAnsehen bei [GetGlobalVariable('te_spr_b').GetCountry.GetAltName('DAT')]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nGewicht: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!"
+ },
+ "je_te_superpowers_status_over": {
+  "en": "The rivalry is over.",
+  "de": "Die Rivalität ist vorbei."
+ },
+ "je_te_superpowers_status_power": {
+  "en": "The other superpower is #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nNon-aligned people closer to us: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!",
+  "de": "Die andere Supermacht ist #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nBlockfreie Menschen, die uns näherstehen: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!"
+ },
+ "je_te_superpowers_strain": {
+  "en": "\\n\\n[concept_te_spr_strain] moves by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!, the sum of these:\\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!",
+  "de": "\\n\\nDas [concept_te_spr_strain] bewegt sich um 1 pro Monat auf #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#! zu, die Summe aus:\\nGrundwert: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nBeziehungen zwischen den beiden: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nGegensätzliche Ideologien: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNukleare Abkommen: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
  },
  "je_te_wp_row_tt": {
   "en": "#header [Country.GetCustom('te_wp_name')]#!\\n[concept_te_world_prize] goes to one person every two years: a scientist, then an artist, then a ruler who worked for peace.",
@@ -16626,6 +16762,14 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "de": "\\n  @red_cross! Mindestens drei Großmächte"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "de": "\\n  @red_cross! Kein $te_renunciation_of_war$, der uns bindet"
+ },
+ "je_world_war_brink_rival_detente": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: we are in a détente with ours, with [concept_te_spr_strain] at #v 30#! or less",
+  "de": "\\n  @red_cross! Eine Großmacht eines gegnerischen Lagers, die wir zu unserem [Concept('concept_rivalry','$concept_rival|q$')] erklärt haben: Zwischen uns herrscht Entspannung, mit einem [concept_te_spr_strain] von #v 30#! oder weniger"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

@@ -1,6 +1,16 @@
 # Nationalization of foreign property: play-test list
 
-What only the game can show of [`nationalization.md`](../systems/mod_systems/nationalization.md). Written 2026-12-25, unplayed. Off by default: set the Nationalization of Foreign Property rule to Expanded first.
+What only the game can show of [`nationalization.md`](../systems/mod_systems/nationalization.md). Off by default: set the Nationalization of Foreign Property rule to Expanded first.
+
+## Played so far
+
+Two games of the six new systems from the 1946 start, 2026-12-25: a staged one to April 1948 and an AI one to January 1956.
+
+- **Works:** `te_nz_transfer` OK (Iraq, 2 levels to 0). The three staged takeovers from America charged what their terms say, and the bills were paid down month by month. A boycott and an ultimatum were both settled within ten weeks. After the switch-off the entries were gone and nothing was paid.
+- **Nobody took anything by itself:** four notices in ten years (three of them the Question's), one deal and three withdrawals, with five or six countries at a pressure of 53 to 80. The AI now gives notice more often, and withdraws less once it wants the property badly. Check 2 needs another game.
+- **Fixed since:** `te_nz_pressure` unset in `te_nationalization.3` for a country asked the Question on the day of its independence; `te_nz_law_broken` left after the switch-off.
+- **Left as it is:** `te_nz_share`, a number nothing reads while the rule is off, stays on about 60 countries.
+- **Still open:** `te_nz_ultimatum` (the claims were settled before a month was out), and checks 1 and 3 to 5.
 
 ## Self-checks
 

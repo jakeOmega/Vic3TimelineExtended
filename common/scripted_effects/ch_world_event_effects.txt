@@ -554,7 +554,8 @@ ch_we_place_bid = {
 # A country calls a boycott of $E$ (the panel's button, behind
 # ch_we_has_other_host and ch_we_can_boycott; the AI from ch_we_tick). Its
 # subjects and the members of its bloc on poor terms with the host follow.
-# Each boycotter takes 1 off the host's spike, down to ch_we_spike_floor.
+# Each boycotter takes 1 off the host's spike as it stands, build events
+# included, down to ch_we_spike_floor.
 ch_we_boycott = {
 	custom_tooltip = {
 		text = ch_we_boycott_effect_tt
@@ -582,21 +583,19 @@ ch_we_boycott = {
 			}
 			set_variable = { name = ch_we_$E$_boycott value = yes }
 			change_global_variable = { name = ch_we_$E$_boycotts add = 1 }
+			scope:ch_we_boycotted = {
+				if = {
+					limit = { has_variable = ch_we_$E$_spike }
+					change_variable = { name = ch_we_$E$_spike subtract = 1 }
+				}
+			}
 		}
 		scope:ch_we_boycotted = {
 			if = {
-				limit = {
-					has_variable = ch_we_$E$_spike
-					has_global_variable = ch_we_$E$_boycotts
-				}
-				set_variable = {
-					name = ch_we_$E$_spike
-					value = {
-						value = ch_we_spike_base
-						subtract = global_var:ch_we_$E$_boycotts
-						min = ch_we_spike_floor
-					}
-				}
+				limit = { has_variable = ch_we_$E$_spike }
+				# the caller's own
+				change_variable = { name = ch_we_$E$_spike subtract = 1 }
+				clamp_variable = { name = ch_we_$E$_spike min = ch_we_spike_floor max = 30 }
 			}
 		}
 	}

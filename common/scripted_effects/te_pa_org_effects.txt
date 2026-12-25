@@ -985,6 +985,9 @@ te_pa_org_took_power_mark = {
 		# the ban's backlash (the quarter would give the movement its modifier back) and free-ban flag, a broken
 		# pledge's mark and the retired AI pairing's suppression mark (#2717). The once-in-N stamps and its own Rally stay.
 		te_pa_drop = { VAR = te_pa_mam_org_case_end_$MV$ }
+		# the fallen government's verdict on its leaders too: its militancy and Standing terms and the five years
+		# without an armed wing (the owner, 2026-12-25)
+		te_pa_drop = { VAR = te_pa_mam_org_convict_month_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_sweep_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_inquiry_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_repress_pts_$MV$ }

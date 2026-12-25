@@ -840,16 +840,16 @@
   "es": "Materiales avanzados"
  },
  "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year, paid for as long as the policy is in force.",
-  "es": "Lo que cuesta cada semana la inyección de aerosoles estratosféricos: el uno por ciento del PIB al año, que se paga mientras la política esté en vigor."
+  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
+  "es": "Lo que cuesta cada semana la inyección de aerosoles estratosféricos: el uno por ciento del PIB al año por la flota entera, que solo se paga por la parte de ella que vuela."
  },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "es": "Inyección de aerosoles estratosféricos"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of one percent of GDP a year.",
-  "es": "Aviones dispersan aerosoles de sulfato en la estratosfera, donde devuelven un poco de luz solar al espacio. Lo que hace al clima se refleja en la [concept_temperature_anomaly|l] del mundo, contenida por la máscara de aerosoles, y no aquí. Se paga con un gasto público permanente del uno por ciento del PIB al año."
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
+  "es": "Aviones dispersan aerosoles de sulfato en la estratosfera, donde devuelven un poco de luz solar al espacio. Lo que hace al clima se refleja en la [concept_temperature_anomaly|l] del mundo, contenida por la máscara de aerosoles, y no aquí. Se paga con un gasto público permanente de hasta el uno por ciento del PIB al año."
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -3528,8 +3528,8 @@
   "es": "Una devaluación es una caída del valor de la moneda nacional en el extranjero.\\n\\nCon una moneda flotante, una devaluación es un resultado más que una decisión. Resulta de un tipo de interés oficial por debajo del mundial, de una inflación superior a la mundial o de prestamistas que huyen de un tesoro en apuros. Abarata las exportaciones, encarece las importaciones y hace subir los precios.\\n\\nCon un patrón oro, una devaluación es una elección. Se ofrece cuando estalla una crisis de convertibilidad. Podemos fijar de nuevo la paridad a un valor más bajo y aprovechar la ventaja comercial mientras dure. Entonces debemos asumir la [concept_infamy|l] y el resentimiento de las grandes potencias que conlleva restarles competitividad."
  },
  "concept_custom_treaty_articles_desc": {
-  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
-  "es": "Timeline Extended añade numerosos artículos de tratado más allá de los del juego base. Abarcan estos ámbitos:\\n• Economía: transferencias de dinero, confiscación y disolución de compañías, imposición de privatizaciones y concesiones de puertos francos.\\n• Sociedad y cultura: protección de minorías, misiones religiosas, intercambios culturales y transferencias de población.\\n• Militar y seguridad: zonas desmilitarizadas, desarme forzoso, desarme nuclear y control de programas, intercambio de inteligencia y ejercicios militares conjuntos.\\n• Ayuda: ayuda en educación, sanidad, seguridad y ciencia.\\n• Diplomacia: solicitudes de influencia y pertenencia a la ONU.\\n• Clima: reducción de emisiones."
+  "en": "Timeline Extended adds numerous treaty articles beyond vanilla's. They cover these areas:\\n• Economy: money transfers, company seizure and disbanding, privatization enforcement and free port concessions.\\n• Society and culture: minority protection, religious missions, cultural exchanges and population transfers.\\n• Military and security: demilitarized zones, forced disarmament, renunciations of war, nuclear disarmament and program control, intelligence sharing and joint military exercises.\\n• Aid: education, healthcare, security and science aid.\\n• Diplomacy: influence requests and UN membership.\\n• Climate: emissions reduction.",
+  "es": "Timeline Extended añade numerosos artículos de tratado más allá de los del juego base. Abarcan estos ámbitos:\\n• Economía: transferencias de dinero, confiscación y disolución de compañías, imposición de privatizaciones y concesiones de puertos francos.\\n• Sociedad y cultura: protección de minorías, misiones religiosas, intercambios culturales y transferencias de población.\\n• Militar y seguridad: zonas desmilitarizadas, desarme forzoso, renuncias a la guerra, desarme nuclear y control de programas, intercambio de inteligencia y ejercicios militares conjuntos.\\n• Ayuda: ayuda en educación, sanidad, seguridad y ciencia.\\n• Diplomacia: solicitudes de influencia y pertenencia a la ONU.\\n• Clima: reducción de emisiones."
  },
  "concept_decolonization_system": {
   "en": "Decolonization",
@@ -4072,8 +4072,8 @@
   "es": "Un bloqueo aísla nuestras colonias en un lugar. Una flota hostil bloquea allí nuestras colonias mientras permanece apostada y ninguna flota nuestra mantiene la órbita. Un país en paz con nosotros puede bloquearlas del mismo modo mediante una interdicción. La interdicción nos da un casus belli contra ese país.\\n\\nUna colonia bloqueada sufre estos efectos:\\n• No le llegan colonos ni módulos.\\n• Su minería y su transporte se detienen.\\n• Cada mes de bloqueo cuenta como uno sin contacto con la Tierra.\\n\\nEn la Tierra, una flota en guerra con nosotros nos bloquea mientras esté en órbita y ninguna nuestra lo esté. Entonces nada nuestro puede salir de la Tierra. Nuestras colonias en la Luna quedan bloqueadas y todas las colonias pierden el contacto con la Tierra."
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "es": "Hasta qué punto una colonia gestiona sus propios asuntos, de #v 0#! a #v 100#!. Cada mes, la autonomía de una colonia cambia según estos términos:\\n• #v +0,05#! por cada 10 000 de sus habitantes, y hasta #v +0,15#! más a medida que crece la proporción de nacidos allí.\\n• Hasta #v -0,15#! por un nivel de vida superior a #v 15#!, y hasta #v +0,15#! por uno inferior.\\n• #v +0,01#! por cada mes de tránsito desde la Tierra según nuestra propulsión, como máximo #v +0,5#!.\\n• #v +0,25#! tras un año sin colonos ni módulos.\\n• #v +0,25#! mientras estemos en guerra.\\n• #v +0,2#! mientras tenga una guarnición.\\n• #v -0,25#! por la atracción de la Tierra.\\n• #v -0,4#! mientras tenga una carta colonial.\\nLas operaciones encubiertas contra nosotros pueden añadir dos términos más: agitación desde el exterior en todas las colonias y sabotaje en la colonia que ataque una de ellas. La descripción emergente de la colonia muestra ambos, pero no quién los dirige.\\nLa autonomía también se estabiliza: cada mes se resta el #v 1%#! de ella. Por tanto, se nivela en #v 100#! veces la suma de los términos. Una colonia de menos de #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! habitantes no tiene ninguno de estos términos. Su autonomía solo se estabiliza y la colonia no hace ninguna exigencia. La autonomía tiene su utilidad: una colonia construye módulos propios, más rápido cuanta más autonomía y población tiene. Con #v 50#! de autonomía, la colonia exige autogobierno: una carta colonial, una guarnición o su libertad. Una carta colonial puede revocarse desde la página de la colonia. Entonces esa colonia pasa a #v 99#!, y todas las demás ganan #v 10#!. Con #v 100#! de autonomía, la colonia se declara [concept_sr_free_colony|l]. Con colonias completas, nuestros infantes de marina allí pueden retenerla en su lugar. Retener una colonia exige un batallón por cada #v 100 000#! de sus habitantes. En la Luna, Mercurio, Venus, Marte y Titán, nuestros infantes de marina de todas nuestras colonias de ese mundo retienen juntos todas nuestras colonias de allí en #v 100#!. Cada mes, los infantes de marina pierden #v 0,5#! batallones por cada punto en que los términos de la colonia superan #v 1#!, lo que resta la estabilización en #v 100#!. Por ejemplo, una colonia que se estabilizaría en #v 120#! cuesta un batallón cada diez meses aproximadamente. Si los infantes de marina no alcanzan, la colonia se declara libre, junto con todas las colonias retenidas a su lado. Mientras retengamos una colonia de este modo, los grupos de interés que se oponen a la explotación colonial pierden aprobación. Cada batallón perdido añade radicales entre ellos."
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.12#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\n• #v -0.15#! for each staffed level of its Administration.\\n• #v +0.2#! for ten years after we destroy a colony.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "es": "Hasta qué punto una colonia gestiona sus propios asuntos, de #v 0#! a #v 100#!. Cada mes, la autonomía de una colonia cambia según estos términos:\\n• #v +0,05#! por cada 10 000 de sus habitantes, y hasta #v +0,15#! más a medida que crece la proporción de nacidos allí.\\n• Hasta #v -0,12#! por un nivel de vida superior a #v 15#!, y hasta #v +0,15#! por uno inferior.\\n• #v +0,01#! por cada mes de tránsito desde la Tierra según nuestra propulsión, como máximo #v +0,5#!.\\n• #v +0,25#! tras un año sin colonos ni módulos.\\n• #v +0,25#! mientras estemos en guerra.\\n• #v +0,2#! mientras tenga una guarnición.\\n• #v -0,25#! por la atracción de la Tierra.\\n• #v -0,4#! mientras tenga una carta colonial.\\n• #v -0,15#! por cada nivel con personal de su Administración.\\n• #v +0,2#! durante diez años después de que destruyamos una colonia.\\nLas operaciones encubiertas contra nosotros pueden añadir dos términos más: agitación desde el exterior en todas las colonias y sabotaje en la colonia que ataque una de ellas. La descripción emergente de la colonia muestra ambos, pero no quién los dirige.\\nLa autonomía también se estabiliza: cada mes se resta el #v 1%#! de ella. Por tanto, se nivela en #v 100#! veces la suma de los términos. Una colonia de menos de #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! habitantes no tiene ninguno de estos términos. Su autonomía solo se estabiliza y la colonia no hace ninguna exigencia. La autonomía tiene su utilidad: una colonia construye módulos propios, más rápido cuanta más autonomía y población tiene. Con #v 50#! de autonomía, la colonia exige autogobierno: una carta colonial, una guarnición o su libertad. Una carta colonial puede revocarse desde la página de la colonia. Entonces esa colonia pasa a #v 99#!, y todas las demás ganan #v 10#!. Con #v 100#! de autonomía, la colonia se declara [concept_sr_free_colony|l]. Con colonias completas, nuestros infantes de marina allí pueden retenerla en su lugar. Retener una colonia exige un batallón por cada #v 100 000#! de sus habitantes. En la Luna, Mercurio, Venus, Marte y Titán, nuestros infantes de marina de todas nuestras colonias de ese mundo retienen juntos todas nuestras colonias de allí en #v 100#!. Cada mes, los infantes de marina pierden #v 0,5#! batallones por cada punto en que los términos de la colonia superan #v 1#!, lo que resta la estabilización en #v 100#!. Por ejemplo, una colonia que se estabilizaría en #v 120#! cuesta un batallón cada diez meses aproximadamente. Si los infantes de marina no alcanzan, la colonia se declara libre, junto con todas las colonias retenidas a su lado. Mientras retengamos una colonia de este modo, los grupos de interés que se oponen a la explotación colonial pierden aprobación. Cada batallón perdido añade radicales entre ellos."
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4212,8 +4212,8 @@
   "es": "Los $spacers_no_icon$ que dotan nuestras [Concept('concept_sr_space_fleet', 'flotas espaciales')], combaten como nuestros [concept_sr_marines|l] y dotan los módulos militares y encubiertos de nuestras colonias, con colonias completas. Cada nivel con personal de una $building_space_forces_base$ ($cislunar_infrastructure$, la tecnología que fabrica los primeros módulos) adiestra a #v 1 000#!. En servicio:\\n• Un punto de fuerza de la flota: #v 100#!, #v 50#! con $artificial_intelligence$\\n• Un batallón de infantes de marina, a bordo o en una guarnición: #v 1 000#!\\n• Un nivel de Puerto espacial, Defensas, Sitio clandestino, Campo de entrenamiento o Centro de mando nuclear en una colonia que tenemos: #v 1 000#!, además de su dotación\\nCon falta de personal, todo lo que está en servicio funciona en la proporción que podemos dotar. La reserva en tierra no necesita ninguno hasta que se lanza, y un lanzamiento solo toma los sobrantes."
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "es": "Las colonias para las que un Astillero orbital construye [Concept('concept_sr_module', 'módulos de colonia')]: toda colonia nuestra en el mismo lugar que el astillero. Un módulo así cuesta los mismos puntos que en la Tierra, pero no necesita plaza de envío, ventana de lanzamiento ni lanzamiento. Los lugares con varios emplazamientos:\\n#bold La Luna:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ y $sr_site_name_imbrium$\\n#bold Marte:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ y $sr_site_name_arcadia_planitia$\\n#bold Mercurio:#! $sr_site_name_mercury$, $sr_site_name_caloris$ y $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ y $sr_site_name_maxwell_montes$\\n#bold Lunas de Júpiter:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ y $sr_site_name_amalthea$\\n#bold Lunas de Saturno:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ y $sr_site_name_kraken_mare$\\n#bold Lunas de Urano:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ y $sr_site_name_ariel$\\n#bold Lunas de Neptuno:#! $sr_site_name_triton$ y $sr_site_name_proteus$\\nTodos los demás emplazamientos son un lugar aparte: cada asteroide y cada mundo del cinturón de Kuiper. El astillero y la colonia deben ser nuestros, y ninguno puede estar bloqueado ni ocupado.\\n\\nSolo un astillero llega a través de las lunas de un planeta. Las Defensas y los [concept_sr_marines|l] de una de nuestras colonias en la Luna, Mercurio, Venus, Marte o Titán defienden todas nuestras colonias de allí, pero cada luna de Júpiter, Saturno, Urano y Neptuno se defiende solo con lo suyo."
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan defend every colony of ours there, but every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "es": "Las colonias para las que un Astillero orbital construye [Concept('concept_sr_module', 'módulos de colonia')]: toda colonia nuestra en el mismo lugar que el astillero. Un módulo así cuesta los mismos puntos que en la Tierra, pero no necesita plaza de envío, ventana de lanzamiento ni lanzamiento. Los lugares con varios emplazamientos:\\n#bold La Luna:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ y $sr_site_name_imbrium$\\n#bold Marte:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ y $sr_site_name_arcadia_planitia$\\n#bold Mercurio:#! $sr_site_name_mercury$, $sr_site_name_caloris$ y $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ y $sr_site_name_maxwell_montes$\\n#bold Lunas de Júpiter:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ y $sr_site_name_amalthea$\\n#bold Lunas de Saturno:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ y $sr_site_name_kraken_mare$\\n#bold Lunas de Urano:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ y $sr_site_name_ariel$\\n#bold Lunas de Neptuno:#! $sr_site_name_triton$ y $sr_site_name_proteus$\\nTodos los demás emplazamientos son un lugar aparte: cada asteroide y cada mundo del cinturón de Kuiper. El astillero y la colonia deben ser nuestros, y ninguno puede estar bloqueado ni ocupado.\\n\\nSolo un astillero llega a través de las lunas de un planeta. Las Defensas y los [concept_sr_marines|l] de una de nuestras colonias en la Luna, Mercurio, Venus, Marte o Titán defienden todas nuestras colonias de allí, pero cada una de las demás lunas de Júpiter, Saturno, Urano y Neptuno se defiende solo con lo suyo."
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4291,13 +4291,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "es": "Una estimación estática es una estimación de ingresos con la economía de hoy, no una previsión. Los ingresos actuales de cada línea del Presupuesto se escalan según el tipo que fijan la ley vigente y el borrador en su mes, frente al tipo en vigor en la instantánea de la economía. La estimación supone que los colectivos, los salarios, los precios y las compras se mantienen como están.\\n\\nLos ingresos se cuentan donde la ley los recauda. Parte de un impuesto puede trasladarse a los precios y los salarios.\\n\\nLa estimación tiene estos límites:\\n• Deja fuera los bienes gravados y la desgravación agrícola.\\n• Toma otros modificadores de recaudación como inalterados.\\n• Escala con el resto del código cualquier impuesto ajeno a él que recaude la misma línea del Presupuesto.\\n\\nLa contribución rural y el impuesto de capitación comparten la línea de Capitación. Mientras se recaudan ambos, la línea de Capitación muestra el intervalo que permite cualquier reparto entre ellos. Por la misma razón, introducir o retirar la contribución rural o el impuesto de capitación traslada a algunos contribuyentes del otro. Los ingresos pueden tardar unos días en reflejar un tipo nuevo después de que entre en vigor."
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "es": "Un golpe del ejército es un [concept_coup|l] que el ejército inicia por un motivo propio. Las reglas del juego base deciden quién puede iniciarlo y cómo se desarrolla: un comandante necesita una lealtad inferior a 25 y suficiente [concept_coup_strength|l] frente a la [concept_coup_resistance|l] del país.\\n\\nEl ejército tiene un motivo cuando:\\n• El país ha perdido una guerra en los últimos 5 años, salvo que tenga un [concept_te_new_government|l]\\n• Una revolución está a medio camino de estallar\\n• El ejército lleva 2 años combatiendo una rebelión\\n• El país está en suspensión de pagos\\n• Una operación extranjera de cambio de régimen en el país está plenamente operativa\\n\\nCada motivo da a un comandante así una probabilidad del 1% al mes de actuar, hasta un 3%. Un país está a salvo durante 5 años después de que termine un golpe de Estado."
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "es": "El apoyo en el ejército mide cuántos de los comandantes sacarían sus tropas en favor del líder.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Ese nivel parte de la lealtad media de nuestros comandantes, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, y suma:\\n• Un líder que es comandante: +10\\n• Un juicio espectáculo en los últimos 3 años: +10\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5\\n\\nCada 20 puntos por encima de 50 suman 1 a nuestra resistencia a los golpes de Estado, y cada 20 puntos por debajo de 50 restan 1."
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "es": "El apoyo en el ejército mide cuántos de los comandantes sacarían sus tropas en favor del líder.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Ese nivel parte de la lealtad media de nuestros comandantes, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, y suma:\\n• Un líder que es comandante: +10\\n• Un juicio espectáculo en los últimos 3 años: +10\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• En caso contrario, un armisticio en los últimos 3 años que nos costó más población de la que nos aportó: -10\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5\\n\\nCada 20 puntos por encima de 50 suman 1 a nuestra resistencia a los golpes de Estado, y cada 20 puntos por debajo de 50 restan 1."
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "es": "El apoyo en el partido mide cuántos funcionarios del partido respaldarían al líder en una lucha por el cargo.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Ese nivel parte de 45 y suma:\\n• [concept_legitimacy]: hasta 10 en cualquier sentido, desde 50\\n• La popularidad del líder: hasta 10 en cualquier sentido\\n• Años en el cargo: 1 por año, hasta 15\\n• Dirección compartida: +10\\n• Un congreso amañado: +10\\n• Un congreso abierto: -5\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "es": "El apoyo en el partido mide cuántos funcionarios del partido respaldarían al líder en una lucha por el cargo.\\n\\nSe desplaza hasta 2 al mes hacia #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Ese nivel parte de 45 y suma:\\n• [concept_legitimacy]: hasta 10 en cualquier sentido, desde 50\\n• La popularidad del líder: hasta 10 en cualquier sentido\\n• Años en el cargo: 1 por año, hasta 15\\n• Dirección compartida: +10\\n• Un congreso amañado: +10\\n• Un congreso abierto: -5\\n• Una guerra ganada en los últimos 3 años: +10\\n• Una guerra perdida en los últimos 3 años: -20\\n• En caso contrario, un armisticio en los últimos 3 años que nos costó más población de la que nos aportó: -10\\n• Una purga de toda la maquinaria: +15\\n• Un [concept_te_party_rival|l] que se apoya en él: de -10 a -35\\n• Cada año de edad del líder por encima de los 70: -1,5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4312,8 +4316,8 @@
   "es": "Cada semana, una cola de construcción puede usar como máximo el progreso máximo de una semana por cada nivel que tiene en cola. La compra del gobierno y la de los inversores privados quedan limitadas cada una a la cifra de su propia cola, de modo que comprar más que eso no cuesta nada extra, y no se compra nada mientras la construcción está en pausa."
  },
  "concept_te_ct_cause_desc": {
-  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
-  "es": "Una causa es el tipo de política por la que lucha un grupo extremista: la izquierda revolucionaria, la derecha radical, el nacionalismo, la religión militante o un único asunto. Una [concept_te_ct_cell|l] lucha por una de las causas que tienen en el país una organización en la clandestinidad o armada."
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country, or a militant one with [concept_te_ct_network].",
+  "es": "Una causa es el tipo de política por la que lucha un grupo extremista: la izquierda revolucionaria, la derecha radical, el nacionalismo, la religión militante o un único asunto. Una [concept_te_ct_cell|l] lucha por una de las causas que tienen en el país una organización en la clandestinidad o armada, o una combativa con [concept_te_ct_network|l]."
  },
  "concept_te_ct_cell_desc": {
   "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
@@ -4360,12 +4364,12 @@
   "es": "La capacidad mide cuánto puede hacer el sistema de IA más avanzado de un país, de 0 a 100.\\n\\nLa capacidad sube cada mes. Sube más rápido con:\\n• una postura que favorezca la velocidad\\n• más niveles de $building_software_industry$, en comparación con el país que más tiene\\n• un país líder del que aprender\\n• Espionaje industrial contra un país más capaz\\n\\nEl límite es 40 hasta que el país investigue $artificial_intelligence$."
  },
  "concept_te_fai_control_desc": {
-  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
-  "es": "El control mide lo bien que un país comprende su sistema de IA más avanzado y puede detenerlo, de 0 a 100.\\n\\nEl control sube cada mes, y más rápido cuanto más capaz es el sistema. Puede superar como máximo en 5 a la [concept_te_fai_capability|l], porque nadie puede aprender a controlar un sistema que no se ha construido."
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It stops rising once it is 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "es": "El control mide lo bien que un país comprende su sistema de IA más avanzado y puede detenerlo, de 0 a 100.\\n\\nEl control sube cada mes, y más rápido cuanto más capaz es el sistema. Deja de subir cuando supera en 5 a la [concept_te_fai_capability|l], porque nadie puede aprender a controlar un sistema que no se ha construido."
  },
  "concept_te_fai_control_gap_desc": {
-  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
-  "es": "La brecha de control es la [concept_te_fai_capability|l] de la IA de un país menos su [concept_te_fai_control|l].\\n\\n• Menos de 10, controlada: sin peligro\\n• A partir de 10, tensa: crece la alarma social\\n• A partir de 30, a la deriva: la alarma social crece rápidamente\\n• A partir de 45, crítica: un país puede perder el control de un sistema muy capaz"
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: the systems may cause incidents, and public alarm falls more slowly\\n• From 30, slipping: public alarm grows, unless the country is under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$\\n• From 45, critical: a country may lose control of a highly capable system",
+  "es": "La brecha de control es la [concept_te_fai_capability|l] de la IA de un país menos su [concept_te_fai_control|l].\\n\\n• Menos de 10, controlada: sin peligro\\n• A partir de 10, tensa: los sistemas pueden causar incidentes y la alarma social disminuye más despacio\\n• A partir de 30, a la deriva: crece la alarma social, salvo que el país aplique $te_fai_safety_button$, $te_fai_pause_button$ o un $te_fai_safety_accord$\\n• A partir de 45, crítica: un país puede perder el control de un sistema muy capaz"
  },
  "concept_te_hold_on_power_desc": {
   "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
@@ -4376,8 +4380,8 @@
   "es": "Legislativo"
  },
  "concept_te_legislature_desc": {
-  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
-  "es": "El Legislativo es la cámara electa de un país que celebra [Concept('concept_election','elecciones')]. Sus escaños se reparten entre los [Concept('concept_interest_group','grupos de interés')] 10 días después de cada elección, según su [concept_clout|l], y se mantienen así hasta la siguiente. El número de escaños es la raíz cúbica de la población, de 40 a 750.\\n\\nAl repartir los escaños:\\n• Un grupo sin partido obtiene la mitad.\\n• Con Escrutinio mayoritario uninominal, los grupos del partido más grande obtienen un 25% más.\\n\\nMientras se está promulgando una ley, cada grupo se inclina a favor o en contra. La inclinación depende de esto:\\n• Su opinión sobre la ley.\\n• Si está en el gobierno.\\n• Su [concept_approval|l].\\n• La opinión de su partido.\\n\\nLa inclinación de la cámara es la media por escaños, y la del país es la media por Peso. Cada punto en que la cámara supera al país añade 0,4 puntos porcentuales a la probabilidad de aprobación de la ley, hasta 15. Cada punto por debajo resta lo mismo."
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one, unless members cross the floor. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "es": "El Legislativo es la cámara electa de un país que celebra [Concept('concept_election','elecciones')]. Sus escaños se reparten entre los [Concept('concept_interest_group','grupos de interés')] 10 días después de cada elección, según su [concept_clout|l], y se mantienen así hasta la siguiente, salvo que algunos miembros cambien de bancada. El número de escaños es la raíz cúbica de la población, de 40 a 750.\\n\\nAl repartir los escaños:\\n• Un grupo sin partido obtiene la mitad.\\n• Con Escrutinio mayoritario uninominal, los grupos del partido más grande obtienen un 25% más.\\n\\nMientras se está promulgando una ley, cada grupo se inclina a favor o en contra. La inclinación depende de esto:\\n• Su opinión sobre la ley.\\n• Si está en el gobierno.\\n• Su [concept_approval|l].\\n• La opinión de su partido.\\n\\nLa inclinación de la cámara es la media por escaños, y la del país es la media por Peso. Cada punto en que la cámara supera al país añade 0,4 puntos porcentuales a la probabilidad de aprobación de la ley, hasta 15. Cada punto por debajo resta lo mismo."
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -4390,6 +4394,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "es": "Una eminencia es un científico, un artista, una estrella o un pionero que se ha hecho un nombre. Un científico otorga #P +5%#! de $country_tech_research_speed_mult$ al país en el que vive, y un artista, #P +5%#! de $building_group_bg_arts_throughput_add$. Ganar el [concept_te_world_prize] duplica esto. Una estrella otorga #P +3%#! de $country_mass_migration_attraction_mult$ y #P +3%#! de $country_cultural_pull_mult$. Un pionero otorga #P +5%#! de [concept_prestige|l], que se reduce hasta #P +1%#! a lo largo de diez años, y un astronauta además #P +3%#! de $country_space_race_progress_mult$.\\n\\nLos científicos y los artistas aparecen más a menudo en países con buenas escuelas. Las estrellas de cine, los cantantes y los atletas aparecen cuando un país tiene $film$, con más frecuencia donde mucha gente vive bien. Un atleta se retira a los diez años. Una gran hazaña crea un pionero: una expedición, un vuelo o una misión tripulada al espacio. Una eminencia se traslada al extranjero cuando el [concept_te_lum_appeal|l] de otro país supera al del suyo durante un año. No empiezan a marcharse en sus primeros dos años en un país. La pestaña Nación de la ventana Timeline Extended muestra las nuestras y qué las retendría."
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "es": "Un gobierno es nuevo durante 5 años después de que un golpe de Estado, una revolución o una secesión lo lleve al poder. Un golpe que deja a un monarca en el trono solo cuenta si puso fin al voto. Mientras un gobierno es nuevo, otros países pueden rechazarlo. Un país que no hace nada lo acepta.\\n\\nCada rechazo cuesta [concept_legitimacy|l] al gobierno:\\n• Una gran potencia: 3\\n• Una potencia importante: 2\\n• Cualquier otro país: 1, y 3 por todos ellos juntos\\n\\nEl total es de 10 como máximo. Cada mitad de un pueblo dividido por una línea de alto el fuego puede ser rechazada mientras dure la línea, y entonces el total es de 5 como máximo salvo que su gobierno sea nuevo. Nuestro propio gobierno pierde ahora #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!.\\n\\nUn gobierno rechazado puede pedir que lo acepten al cabo de un año. Si el otro país accede, se le debe una [concept_obligation|l]."
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "es": "El no alineamiento es la promesa de un país de no unirse al bando de ninguna de las dos superpotencias. Un país no alineado no está en ningún bloque de poder y no tiene alianza ni pacto de defensa con ninguna.\\n\\nSu posición ante cada superpotencia empieza en 20, más la mitad de sus relaciones. Un tratado que aporte ayuda, inversión, comercio o armas suma 25, por muchos que haya. Las armas enviadas en una guerra suman 20.\\n\\nSu peso depende de la menor de las dos posiciones y es pleno en 50. El peso es un 50% menor con una Tirantez de 0 y para una gran potencia. Es un 25% mayor con un puesto en una organización de países ajenos a los bloques.\\n\\nLa promesa aumenta la resistencia a la potestad. El peso aporta prestigio y difusión tecnológica. Abandonar la promesa cuesta prestigio durante 5 años, y el país no puede volver a hacerla en 10."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -4784,8 +4796,8 @@
   "es": "Una Cláusula de neutralidad política mantiene a una organización fuera de la política. No presenta peticiones por su demanda ni por su reconocimiento y no aporta dinero de campaña. Su [concept_te_pa_standing|l] se asienta #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! más baja cuando se impone. No puede coexistir con [concept_te_pa_pv_rsv|l].\\n\\nUn pacto es una [concept_te_pa_pv_liability|l] de peso 1, pactada o impuesta. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#! de burocracia para una organización de tamaño medio, y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#! más de autoridad cuando se impone. Aparece en el juego como Cláusula de neutralidad."
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
-  "es": "La Supervisión especial pone a un agente bajo la vigilancia del Estado:\\n• Cada año, la probabilidad de descubrir los secretos, las [Concept('concept_te_pa_cells','redes secretas')] o el [Concept('concept_te_pa_armed_wing','brazo armado')] del agente aumenta hasta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!.\\n• El [Concept('concept_te_pa_regulator','regulador cooptado')] de una empresa tiene un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! menor.\\n• Las redes secretas de una organización tienen un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! menor.\\n\\nLa supervisión es una [concept_te_pa_pv_liability|l] de peso 1. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! de burocracia para un agente de tamaño medio y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! de autoridad si se impone. Las leyes de privacidad mantienen encubierta la de una organización. La ficha de una empresa se llama Supervisor designado; la de una organización, Vigilancia policial."
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nIt is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep oversight of an organization covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "es": "La Supervisión especial pone a un agente bajo la vigilancia del Estado:\\n• Cada año, la probabilidad de descubrir los secretos, las [Concept('concept_te_pa_cells','redes secretas')] o el [Concept('concept_te_pa_armed_wing','brazo armado')] del agente aumenta hasta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!.\\n• El [Concept('concept_te_pa_regulator','regulador cooptado')] de una empresa tiene un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! menor.\\n• Las redes secretas de una organización tienen un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! menor.\\n\\nLa supervisión es una [concept_te_pa_pv_liability|l] de peso 1. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! de burocracia para un agente de tamaño medio y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! de autoridad si se impone. Las leyes de privacidad mantienen encubierta la supervisión de una organización. La ficha de una empresa se llama Supervisor designado; la de una organización, Vigilancia policial."
  },
  "concept_te_pa_pv_pat_desc": {
   "en": "Patronage Appointments give an organization's leaders posts in the state. The organization's [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! lower, and its movement is calmer. Its [Concept('concept_te_pa_open_body','open body')] grows while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.\\n\\nPatronage is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! bureaucracy for an organization of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! authority, and legitimacy under laws that open the state to scrutiny. The governing groups that oppose the organization's demand resent it.",
@@ -5063,9 +5075,13 @@
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "es": "Una rebelión es lo que hace un [concept_political_movement|l] cuando está lo bastante enfadado para luchar pero aún no es lo bastante fuerte para una [concept_civil_war|l]. Su gente toma las armas en el campo, en los estados donde vive. Nunca empieza en la capital.\\n\\nUn movimiento puede rebelarse a partir de un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, puede hacerlo a partir del 50%, pero solo cuando esa organización haya alcanzado la [concept_te_pa_org_stage|l] «Armada».\\n\\nLa rebelión se mide por el [concept_te_reb_ground|l]. Dura hasta que el ejército la derrota, su gente se calma o se convierte en una [concept_civil_war|l]."
  },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "es": "La Tirantez mide lo mal que se llevan las dos superpotencias, de 0 a 100. Las dos son los líderes hostiles más fuertes de los bloques de poder.\\n\\nLa Tirantez se desplaza 1 al mes hacia un nivel. El nivel empieza en 25. Baja 1 por cada 3 puntos de relaciones entre las dos, y sube 1 por cada 3 puntos por debajo de 0. Las ideologías opuestas suman 15. Un compromiso de no usar armas nucleares resta 5, y un tratado de limitación de armamentos, 10.\\n\\nUna guerra entre las dos la aumenta 2 al mes. Lo demás que se hagan la una a la otra aumenta la Tirantez de inmediato:\\n  Una crisis nuclear entre ellas: 15\\n  Guerra con un miembro del bloque de la otra: 10\\n  Armas para un enemigo de los amigos de la otra: 8\\n  Una operación encubierta descubierta: 5\\n\\nUna Tirantez alta aporta a las dos más potestad, bienes militares más caros y menos influencia. Por debajo de 40, ganan legitimidad y pierden infamia más deprisa. Con 30 o menos están en distensión."
+ },
  "concept_te_world_prize_desc": {
-  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
-  "es": "El Premio Mundial se funda cuando muere el anciano directivo de una de las mayores empresas del mundo y le lega su fortuna. El premio toma el nombre del fundador. El país donde tiene su sede gana #P +2%#! de [concept_prestige|l].\\n\\nEl premio se concede cada dos años: primero de Ciencia, luego de las Artes y luego de la Paz. Una [concept_te_luminary|l] se toma en consideración tras cinco años de trabajo. Una larga trayectoria, la fuerza de su país en su campo y las presiones aumentan sus posibilidades. El premio de la Paz es para un gobernante que puso fin a una guerra mediante un acuerdo, renunció a ojivas nucleares o liberó un país.\\n\\nLa bonificación de un ganador se duplica, y su país gana #P +5%#! de [concept_prestige|l] durante cuatro años."
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
+  "es": "El Premio Mundial se funda cuando muere el anciano directivo de una de las mayores empresas del mundo y le lega su fortuna. El premio toma el nombre del fundador. El país donde tiene su sede gana #P +2%#! de [concept_prestige|l].\\n\\nEl premio se concede cada dos años: primero de Ciencia, luego de las Artes y luego de la Paz. Una [concept_te_luminary|l] se toma en consideración tras cinco años de trabajo. Una larga trayectoria, la fuerza de su país en su campo y las presiones aumentan sus posibilidades. El premio de la Paz es para un gobernante que puso fin a una guerra mediante un acuerdo, renunció a ojivas nucleares o liberó un país.\\n\\nLa bonificación de una eminencia premiada se duplica, y su país gana #P +5%#! de [concept_prestige|l] durante cuatro años. Con el premio de la Paz, el país del gobernante gana #P +5%#! de [concept_prestige|l] durante cinco años y pierde #P 10#! de [concept_infamy|l]."
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -5862,6 +5878,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool_desc": {
   "en": "We may not order a tactical nuclear strike unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
   "es": "No podemos ordenar un ataque nuclear táctico a menos que nosotros o un país que protegemos hayan sido atacados, o que nos enfrentemos a la anexión o al sometimiento en una guerra que estamos librando."
+ },
+ "country_te_renounced_plays_bool_desc": {
+  "en": "Can't start a [concept_diplomatic_play], except for independence from an [concept_overlord], or join the side that started one, unless its overlord did.",
+  "es": "No puede iniciar una [concept_diplomatic_play|l], salvo por la independencia frente a un [concept_overlord|l], ni unirse al bando que haya iniciado una, a menos que lo haya hecho su soberano."
  },
  "country_un_membership_obligation_bool_desc": {
   "en": "This country is treaty-bound to maintain membership in the United Nations.",
@@ -14352,12 +14372,12 @@
   "es": "• La colonia nombrada pasa al receptor de inmediato y para siempre, con su especialización y sus descubrimientos.\\n• Sigue siendo del receptor cuando el tratado termina."
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "es": "[INITIATOR_COUNTRY.GetName] y nuestro país han firmado un armisticio. Los combates terminan hoy."
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "es": "[INITIATOR_COUNTRY.GetName] y nuestro país han acordado un armisticio. Se firmará en cuanto todos los aliados que deban dar su acuerdo lo hayan hecho."
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "es": "[INITIATOR_COUNTRY.GetName] y [TARGET_COUNTRY.GetName] han firmado un armisticio. Ahora los separa una línea de alto el fuego."
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "es": "[INITIATOR_COUNTRY.GetName] y [TARGET_COUNTRY.GetName] han acordado un armisticio. Se firmará en cuanto todos los aliados que deban dar su acuerdo lo hayan hecho."
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14780,8 +14800,8 @@
   "es": "Infiltramos informantes en los grupos. Cada nivel de [concept_te_ct_effort|l], una vez preparado, añade #v 12%#! a la [concept_te_ct_foil|l], un 4% a la probabilidad de que se destape una organización y #v 0,3#! de [concept_te_ct_resentment|l] al mes. El Resentimiento se duplica con $law_guaranteed_liberties$ o $law_strong_privacy_rights$, y se reduce a la mitad con $law_intrusive_surveillance$."
  },
  "te_ct_doctrine_powers_desc": {
-  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
-  "es": "Detenemos a sospechosos, registramos viviendas y juzgamos casos en tribunales especiales. Cada nivel de [concept_te_ct_effort|l], una vez preparado, resta #v 10#! a la [concept_te_ct_threat|l], añade #v 6%#! a la [concept_te_ct_foil|l] y hace que el [concept_te_ct_fear|l] se desvanezca más rápido. También añade hasta #v 1#! de [concept_te_ct_resentment|l] al mes, y menos mientras la gente tiene miedo. Estos poderes están listos antes que cualquier otra doctrina."
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. Under $law_right_of_assembly$ or $law_protected_speech$, each level also costs #R 3#! [concept_legitimacy]. These powers are ready sooner than any other doctrine.",
+  "es": "Detenemos a sospechosos, registramos viviendas y juzgamos casos en tribunales especiales. Cada nivel de [concept_te_ct_effort|l], una vez preparado, resta #v 10#! a la [concept_te_ct_threat|l], añade #v 6%#! a la [concept_te_ct_foil|l] y hace que el [concept_te_ct_fear|l] se desvanezca más rápido. También añade hasta #v 1#! de [concept_te_ct_resentment|l] al mes, y menos mientras la gente tiene miedo. Con $law_right_of_assembly$ o $law_protected_speech$, cada nivel cuesta además #R 3#! de [concept_legitimacy|l]. Estos poderes están listos antes que cualquier otra doctrina."
  },
  "te_ct_doctrine_protection_desc": {
   "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
@@ -14855,6 +14875,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "es": "Aplicado desde la consola de pruebas de bloques de poder. Hace las veces de las cuatro tecnologías que añaden cada una una casilla de principio."
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "es": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] y [GetGlobalVariable('te_spr_b').GetCountry.GetName] encabezan cada uno un bando, y ambos querrían tenernos en el suyo. Podemos declarar el [concept_te_non_alignment|l] y tratar con los dos."
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "es": "Con la regla de juego Construcción de libre mercado desactivada, todos los países reciben esta construcción además de la que aportan sus Obras de construcción, para que un país que no tenga ninguna pueda seguir construyéndolas."
@@ -14878,6 +14902,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "es": "Nuestras emisoras y la prensa extranjera amiga llevan a cabo una campaña coordinada contra las instituciones de una potencia rival."
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "es": "Ayuda económica"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] aporta dinero al [concept_investment_pool|l] de [TARGET_COUNTRY.GetNameNoFormatting]"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "es": "Un gobierno paga nueva industria en otro país y no pide que se le devuelva el dinero."
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "es": "• Cada mes, pasa dinero del tesoro del país de origen al [concept_investment_pool|l] del país de destino. En un país con $law_command_economy$, va al tesoro.\\n• No se envía dinero mientras el país de origen esté en [concept_default|l].\\n• Un tratado que solo contenga este artículo termina con su [concept_binding_period|l]."
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15026,6 +15066,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "es": "Más de los nuestros son [Concept('concept_radical', 'radicales')] que [Concept('concept_loyalist', 'leales')]. La diferencia entre ambos fija cada año la intensidad de este modificador."
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "es": "Préstamo gubernamental"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] presta dinero a [TARGET_COUNTRY.GetNameNoFormatting], que lo devolverá con intereses"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "es": "Un gobierno presta a otro una suma de dinero. El prestatario la devuelve a lo largo de veinte años, con intereses."
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "es": "• Cuando el tratado entra en vigor, toda la suma pasa del tesoro del país de origen al del país de destino.\\n• Después, el país de destino devuelve cada mes #v 1/240#! de la suma, con intereses. El interés anual es el tipo de interés del país de origen más #v 1#! punto porcentual, entre el #v 2%#! y el #v 9%#!. Nunca cambia.\\n• La deuda se mantiene si el tratado termina.\\n• Mientras el país de destino esté en [concept_default|l], no paga nada, y los intereses se suman a la deuda.\\n• Mientras los dos países estén en guerra, no se paga nada ni se cobran intereses."
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15460,104 +15516,144 @@
   "es": "Hablamos con los jueces sobre un caso, fallaron en nuestra contra y los periódicos se enteraron."
  },
  "te_jud_lc_p_archive_no_desc": {
-  "en": "The highest court let the government stop a newspaper from printing a secret history.",
-  "es": "El tribunal supremo permitió que el gobierno impidiera a un periódico publicar una historia secreta."
+  "en": "The government may stop a newspaper from printing a secret history.",
+  "es": "El gobierno puede impedir a un periódico publicar una historia secreta."
  },
  "te_jud_lc_p_archive_up_desc": {
-  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
-  "es": "El tribunal supremo falló que el gobierno no podía impedir a un periódico publicar una historia secreta."
+  "en": "The government may not stop a newspaper from printing a secret history.",
+  "es": "El gobierno no puede impedir a un periódico publicar una historia secreta."
+ },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "es": "El gobierno puede ordenar a las plantas que capturen su carbono."
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "es": "El gobierno necesita que una ley lo diga claramente para ordenar la captura de carbono."
  },
  "te_jud_lc_p_climate_no_desc": {
-  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
-  "es": "El tribunal supremo falló que corresponde al gobierno decidir cómo afrontar el peligro del calentamiento del clima."
+  "en": "How to meet the danger of a warming climate is for the government to decide.",
+  "es": "Corresponde al gobierno decidir cómo afrontar el peligro del calentamiento del clima."
  },
  "te_jud_lc_p_climate_up_desc": {
-  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
-  "es": "El tribunal supremo ordenó al gobierno reducir las emisiones que ponen en peligro a sus ciudadanos."
+  "en": "The government must cut the emissions that endanger its citizens.",
+  "es": "El gobierno debe reducir las emisiones que ponen en peligro a sus ciudadanos."
+ },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "es": "No se puede obligar a ninguna empresa a pagar el daño de un clima más cálido."
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "es": "Las petroleras deben pagar una parte de lo que cuesta un clima más cálido."
  },
  "te_jud_lc_p_dossier_no_desc": {
-  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
-  "es": "El tribunal supremo permitió que un consejo de guerra condenara a un oficial con pruebas que la defensa nunca vio."
+  "en": "A court-martial may convict an officer on evidence the defense never saw.",
+  "es": "Un consejo de guerra puede condenar a un oficial con pruebas que la defensa nunca vio."
  },
  "te_jud_lc_p_dossier_up_desc": {
-  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
-  "es": "El tribunal supremo anuló una condena dictada con pruebas que la defensa nunca vio."
+  "en": "No conviction may rest on evidence the defense never saw.",
+  "es": "Ninguna condena puede basarse en pruebas que la defensa nunca vio."
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "es": "Una empresa no tiene la culpa cuando su coche sin conductor mata a alguien."
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "es": "Una empresa responde de una muerte causada por su coche sin conductor."
  },
  "te_jud_lc_p_formula_no_desc": {
-  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
-  "es": "El tribunal supremo falló que una empresa puede mantener en secreto cómo puntúa su modelo a un acusado."
+  "en": "A company may keep secret how its model scores a defendant.",
+  "es": "Una empresa puede mantener en secreto cómo puntúa su modelo a un acusado."
  },
  "te_jud_lc_p_formula_up_desc": {
-  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
-  "es": "El tribunal supremo falló que un acusado puede examinar el modelo que ayudó a dictar sentencia."
+  "en": "A defendant may examine the model that helped to pass sentence.",
+  "es": "Un acusado puede examinar el modelo que ayudó a dictar sentencia."
  },
  "te_jud_lc_p_gold_no_desc": {
-  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
-  "es": "El tribunal supremo falló que los bonos que prometían oro pueden pagarse en papel."
+  "en": "Bonds that promised gold may be paid in paper.",
+  "es": "Los bonos que prometían oro pueden pagarse en papel."
  },
  "te_jud_lc_p_gold_up_desc": {
-  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
-  "es": "El tribunal supremo falló que los bonos que prometían oro deben pagarse al valor del oro."
+  "en": "Bonds that promised gold must be paid at the value of gold.",
+  "es": "Los bonos que prometían oro deben pagarse al valor del oro."
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "es": "Se puede gravar a una máquina por hacer el trabajo de un obrero."
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "es": "No se puede gravar a una empresa por la forma en que hace su trabajo."
  },
  "te_jud_lc_p_schools_no_desc": {
-  "en": "The highest court ruled that the state may send children to separate schools by descent.",
-  "es": "El tribunal supremo falló que el Estado puede enviar a los niños a escuelas separadas según su ascendencia."
+  "en": "The state may send children to separate schools by descent.",
+  "es": "El Estado puede enviar a los niños a escuelas separadas según su ascendencia."
  },
  "te_jud_lc_p_schools_up_desc": {
-  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
-  "es": "El tribunal supremo falló que el Estado no puede enviar a los niños a escuelas separadas según su ascendencia."
+  "en": "The state may not send children to separate schools by descent.",
+  "es": "El Estado no puede enviar a los niños a escuelas separadas según su ascendencia."
  },
  "te_jud_lc_p_seizure_no_desc": {
-  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
-  "es": "El tribunal supremo falló que el gobierno puede incautar una fábrica de la que dependen sus ejércitos."
+  "en": "The government may seize a works that its armies depend on.",
+  "es": "El gobierno puede incautar una fábrica de la que dependen sus ejércitos."
  },
  "te_jud_lc_p_seizure_up_desc": {
-  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
-  "es": "El tribunal supremo falló que el gobierno no puede incautar una fábrica sin una ley que lo permita."
+  "en": "The government cannot seize a works without a law that allows it.",
+  "es": "El gobierno no puede incautar una fábrica sin una ley que lo permita."
  },
  "te_jud_lc_p_shift_no_desc": {
-  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
-  "es": "El tribunal supremo falló que una empresa no debe nada más a los trabajadores que sus máquinas sustituyen."
+  "en": "A firm owes nothing more to the workers its machines replace.",
+  "es": "Una empresa no debe nada más a los trabajadores que sus máquinas sustituyen."
  },
  "te_jud_lc_p_shift_up_desc": {
-  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
-  "es": "El tribunal supremo falló que una empresa debe una parte a los trabajadores cuyas destrezas aprendieron sus máquinas."
+  "en": "A firm owes a share to the workers whose skills its machines learned.",
+  "es": "Una empresa debe una parte a los trabajadores cuyas destrezas aprendieron sus máquinas."
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "es": "Los vecinos deben soportar el humo de una fábrica."
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "es": "Una fábrica debe reducir el humo que arruina las tierras de sus vecinos."
  },
  "te_jud_lc_p_strike_no_desc": {
-  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
-  "es": "El tribunal supremo falló que no se puede obligar a un sindicato a pagar las pérdidas que causa su huelga."
+  "en": "A union cannot be made to pay for the losses its strike causes.",
+  "es": "No se puede obligar a un sindicato a pagar las pérdidas que causa su huelga."
  },
  "te_jud_lc_p_strike_up_desc": {
-  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
-  "es": "El tribunal supremo falló que un sindicato debe pagar las pérdidas que causa su huelga."
+  "en": "A union must pay for the losses its strike causes.",
+  "es": "Un sindicato debe pagar las pérdidas que causa su huelga."
  },
  "te_jud_lc_p_title_no_desc": {
-  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
-  "es": "El tribunal supremo falló que ningún título sobre la tierra sobrevivió a la llegada de las leyes del Estado."
+  "en": "No title to land survived the arrival of the state's law.",
+  "es": "Ningún título sobre la tierra sobrevivió a la llegada de las leyes del Estado."
  },
  "te_jud_lc_p_title_up_desc": {
-  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
-  "es": "El tribunal supremo falló que un pueblo conservaba su título sobre la tierra cuando llegaron las leyes del Estado."
+  "en": "A people kept its title to the land when the state's law arrived.",
+  "es": "Un pueblo conservaba su título sobre la tierra cuando llegaron las leyes del Estado."
  },
  "te_jud_lc_p_trust_no_desc": {
-  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
-  "es": "El tribunal supremo falló que una empresa no infringe ninguna ley al crecer hasta dominar su ramo."
+  "en": "A company breaks no law by growing to dominate its trade.",
+  "es": "Una empresa no infringe ninguna ley al crecer hasta dominar su ramo."
  },
  "te_jud_lc_p_trust_up_desc": {
-  "en": "The highest court ordered a trust divided into separate companies.",
-  "es": "El tribunal supremo ordenó dividir un trust en empresas separadas."
+  "en": "A trust that dominates its trade may be divided into separate companies.",
+  "es": "Un trust que domine su ramo puede dividirse en empresas separadas."
  },
  "te_jud_lc_p_warrant_no_desc": {
-  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
-  "es": "El tribunal supremo falló que la policía no necesita orden judicial para acceder a los registros que una empresa guarda sobre sus clientes."
+  "en": "The police need no warrant for the records a company holds on its customers.",
+  "es": "La policía no necesita orden judicial para acceder a los registros que una empresa guarda sobre sus clientes."
  },
  "te_jud_lc_p_warrant_up_desc": {
-  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
-  "es": "El tribunal supremo falló que la policía necesita una orden judicial para leer los registros de dónde ha estado una persona."
+  "en": "The police need a warrant to read the records of where a person has been.",
+  "es": "La policía necesita una orden judicial para leer los registros de dónde ha estado una persona."
  },
  "te_jud_lc_statute_desc": {
-  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
-  "es": "Aprobamos una ley para anular un fallo del tribunal supremo, y gastamos en ello gran parte de nuestro crédito ante el legislativo."
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our authority on it.",
+  "es": "Aprobamos una ley para anular un fallo del tribunal supremo, y gastamos en ello gran parte de nuestra autoridad."
  },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
@@ -15772,8 +15868,8 @@
   "es": "Un científico que habla en nombre de este movimiento ocupa un cargo oficial."
  },
  "te_lum_stand_excused_desc": {
-  "en": "A star was excused from the draft.",
-  "es": "Una estrella fue eximida del reclutamiento."
+  "en": "A star was excused from the draft. This ends with the war.",
+  "es": "Una estrella fue eximida del reclutamiento. Esto termina con la guerra."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -15796,8 +15892,8 @@
   "es": "Alguien admirado por su obra habla en nombre de este movimiento."
  },
  "te_lum_stand_tour_desc": {
-  "en": "A star performs for the troops.",
-  "es": "Una estrella actúa para las tropas."
+  "en": "A star performs for the troops. This ends with the war.",
+  "es": "Una estrella actúa para las tropas. Esto termina con la guerra."
  },
  "te_lum_stars": {
   "en": "Resident Stars",
@@ -15830,6 +15926,50 @@
  "te_nz_pressure_bar_desc": {
   "en": "How strongly we want it back",
   "es": "Cuánto queremos recuperarla"
+ },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "es": "Nuestros oficiales y funcionarios están dirigiendo otro país."
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "es": "Hasta qué punto nuestro pueblo acepta el nuevo orden"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "es": "Hay un ejército extranjero en el país, y su comandante tiene la última palabra en los asuntos extranjeros."
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "es": "El ocupante se ha ido, y pocos defienden el gobierno que dejó atrás."
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "es": "El ocupante se ha ido, y el gobierno que creó sigue en el cargo."
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "es": "Hasta qué punto el pueblo ocupado acepta el nuevo orden"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "es": "El ocupante se lleva máquinas de nuestras fábricas como pago por la guerra."
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "es": "Dejamos un país vencido con un gobierno que se sostiene por sí solo."
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "es": "El ocupante está pagando obras públicas."
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "es": "El pueblo no acepta al ocupante ni al gobierno que este creó. El efecto crece a medida que el Consentimiento cae por debajo de 50."
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "es": "Ocupamos un país vencido, y el gobierno que creamos allí tiene pocos amigos."
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
@@ -15898,6 +16038,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "es": "La dirección cambió de manos por una vía que el partido nunca había acordado."
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "es": "Cedimos tierras a cambio de un armisticio, y el partido y el ejército quieren saber quién dio su acuerdo."
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16407,6 +16551,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "es": "La gente de aquí vive tras vallas y camina largas distancias hasta sus campos."
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "es": "[INITIATOR_COUNTRY.GetName] ha llegado a un acuerdo con nosotros, y ahora aceptamos su gobierno."
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "es": "[TARGET_COUNTRY.GetName] acepta ahora el gobierno de [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "es": "Pedir a un país que rechaza nuestro gobierno que lo acepte. Si accede, le debemos una [concept_obligation|l]."
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "es": "Pedimos a [TARGET_COUNTRY.GetName] que acepte nuestro gobierno"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "es": "Pide a un país que acepte un [concept_te_new_government|l]"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "es": "[COUNTRY.GetName] pide a [TARGET_COUNTRY.GetName] que acepte su gobierno"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "es": "[INITIATOR_COUNTRY.GetName] ya trata con nuestro gobierno."
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "es": "[INITIATOR_COUNTRY.GetName] no quiere tratar con nuestro gobierno."
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] ya trata con el gobierno de [TARGET_COUNTRY.GetName]."
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "es": "[INITIATOR_COUNTRY.GetName] no quiere tratar con el nuevo gobierno de [TARGET_COUNTRY.GetName]."
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "es": "Declarar que no trataremos con quienes tomaron el poder allí. Su gobierno pierde [concept_legitimacy|l] mientras lo rechacemos. Si no hacemos nada, aceptamos el [concept_te_new_government|l]."
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "es": "Rechazamos el gobierno de [TARGET_COUNTRY.GetName]"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "es": "Rechaza un [concept_te_new_government|l]"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "es": "[COUNTRY.GetName] rechaza el gobierno de [TARGET_COUNTRY.GetName]"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "es": "Rechazo en el extranjero"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "es": "Otros países no quieren tratar con quienes tomaron el poder aquí. El panel Diplomacia muestra cuáles rechazan este [concept_te_new_government|l]."
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "es": "Un capellán sirve en cada regimiento, dirige sus oraciones y escribe a las familias de los muertos. Escala con la proporción de batallones que tienen uno."
@@ -16414,6 +16622,22 @@
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
   "es": "La $concept_journal_entry$ terminó sin ninguna patria de su cultura"
+ },
+ "te_renunciation_of_war": {
+  "en": "Renunciation of War",
+  "es": "Renuncia a la guerra"
+ },
+ "te_renunciation_of_war_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will start no diplomatic plays",
+  "es": "[SOURCE_COUNTRY.GetNameNoFormatting] no iniciará ninguna jugada diplomática"
+ },
+ "te_renunciation_of_war_desc": {
+  "en": "A promise to give up war as an instrument of policy. The country that makes it keeps its army, its allies and the right to defend itself.",
+  "es": "La promesa de renunciar a la guerra como instrumento político. El país que la hace conserva su ejército, sus aliados y el derecho a defenderse."
+ },
+ "te_renunciation_of_war_effects_desc": {
+  "en": "• The source country can't start a [concept_diplomatic_play], except for independence from its [concept_overlord].\\n• It can't join the side that started a play, unless its overlord did. It can still defend itself and join a defender.\\n• Its alliances and pacts stand.\\n• Breaking the treaty within its [concept_binding_period] costs it 10 to 50 relations and 5 to 20 [concept_infamy].",
+  "es": "• El país de origen no puede iniciar una [concept_diplomatic_play|l], salvo por la independencia frente a su [concept_overlord|l].\\n• No puede unirse al bando que haya iniciado una jugada, a menos que lo haya hecho su soberano. Aún puede defenderse y unirse a un defensor.\\n• Sus alianzas y pactos se mantienen.\\n• Romper el tratado durante su [concept_binding_period|l] le cuesta de 10 a 50 de relaciones y de 5 a 20 de [concept_infamy|l]."
  },
  "te_reparations": {
   "en": "Reparations",
@@ -16627,6 +16851,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "es": "• $te_security_cooperation_tt$\\n• Mejora las relaciones con el tiempo (como máximo +40).\\n• Termina si los dos países entran en guerra."
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "es": "El gobierno fijó una fecha para la independencia y luego la retiró."
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "es": "Nuestros funcionarios y ministros aprendieron su trabajo antes de que llegara la independencia."
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "es": "El gobierno ha publicado la fecha en la que el país de este pueblo será independiente."
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "es": "Soldados"
@@ -16658,6 +16894,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "es": "La gente de las Bases de Fuerzas Espaciales, que dota las flotas y combate como sus infantes de marina."
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "es": "Cortejados por ambos bandos"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "es": "Las dos superpotencias nos envían ingenieros, maestros y ministros de visita."
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "es": "Dividendo de la calma"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "es": "La Tirantez con la otra superpotencia está por debajo de 40, y el mundo confía un poco más en nosotros."
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "es": "Amigos entre los no alineados"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "es": "Parte del mundo no alineado está más cerca de nosotros que de la otra superpotencia."
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "es": "En pie de superpotencia"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "es": "Mantenemos unido un bando frente a la otra superpotencia. Esto crece con la Tirantez entre nosotros."
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "es": "La última superpotencia"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "es": "La otra superpotencia ya no puede igualarnos."
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "es": "La disputa zanjada"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "es": "La otra superpotencia y nosotros hemos puesto fin a nuestra rivalidad y la hemos dejado atrás."
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "es": "Una superpotencia nos exigió que diéramos la espalda a su rival, y nos negamos."
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "es": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, avanza hacia #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "es": "No alineamiento declarado"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "es": "Hemos dicho a las dos superpotencias que no nos uniremos a ningún bando."
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "es": "Nos habíamos declarado no alineados, y lo abandonamos."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
@@ -16804,8 +17108,8 @@
   "es": "Una de nuestras eminencias aceptó el Premio Mundial."
  },
  "te_wp_nobody": {
-  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
-  "es": "Aún no hay nadie en el mundo que reúna los requisitos. Una eminencia se toma en consideración tras cinco años de trabajo."
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work, and a ruler after a deed for peace.",
+  "es": "Aún no hay nadie en el mundo que reúna los requisitos. Una eminencia se toma en consideración tras cinco años de trabajo, y un gobernante, tras una acción por la paz."
  },
  "te_wp_peace_broken_desc": {
   "en": "We started a war while our prize for peace was still fresh.",

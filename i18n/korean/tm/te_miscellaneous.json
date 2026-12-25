@@ -1720,8 +1720,8 @@
   "ko": "성층권 에어로졸 주입 중단"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "ko": "정책과 연간 GDP 1%의 운영비가 종료됩니다:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n다른 어떤 국가도 살포 항공기를 계속 띄우지 않으면, 연무가 가리던 온난화가 되돌아옵니다. 1년 안에 63%, 3년 안에 95%가 되돌아옵니다.$te_pa_gen_ps_sys_aerosol_injection$"
+  "en": "Ends the policy and its running cost of up to 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "ko": "정책과 연간 GDP의 최대 1%인 운영비가 종료됩니다:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n다른 어떤 국가도 살포 항공기를 계속 띄우지 않으면, 연무가 가리던 온난화가 되돌아옵니다. 1년 안에 63%, 3년 안에 95%가 되돌아옵니다.$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "ko": "원조 등급, #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ko": "연간 원조액(수혜국 GDP의 베이시스 포인트), #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지 (100은 1%)"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ko": "대여액(차입국 GDP의 베이시스 포인트), #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지 (100은 1%)"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "ko": "전액 보증 중 보장하는 비율: #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!퍼센트까지"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "ko": "이 증보는 국가의 다른 법과 지도자를 따르며, 그것들이 이 증보를 요구하는 동안에는 폐지할 수 없음"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "ko": "전액 상환"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "ko": "남은 빚을 한 번에 모두 갚습니다."
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "ko": "채무 이행 거부"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "ko": "더 이상의 지급을 거부합니다. 다른 대여국은 이를 채무불이행처럼 취급합니다."
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "ko": "더 나은 조건 요청"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "ko": "대여국에 차관을 갚기 쉽게 해 달라고 요청합니다. 차관마다 한 번만 요청할 수 있습니다."
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "ko": "소유자에게 통보"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "ko": "서명한 인수를 포기합니다."
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "ko": "철수 날짜 요청"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "ko": "점령국에 언제 떠날지 밝혀 달라고 요청합니다."
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "ko": "국가 유지"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "ko": "주둔군을 남겨 두고 나머지는 그 나라의 정부에 맡깁니다."
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "ko": "즉시 철수"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "ko": "예고 없이 주둔군을 귀국시킵니다."
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "ko": "철수 날짜 지정"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "ko": "그 나라에 우리가 언제 떠날지 알립니다."
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "ko": "다른 국가 보기"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "ko": "우리가 점령 중인 다음 국가를 표시합니다."
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "ko": "국가 응징"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "ko": "전쟁의 대가로 공장과 자금을 가져옵니다."
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "ko": "국가 재건"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "ko": "도로, 주택, 발전소 비용을 댑니다."
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ko": "경찰을 평소의 규모와 권한으로 되돌립니다."
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "ko": "특약은 가질 만한 것"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "ko": "상대 정부가 반대 진영임"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "ko": "우리가 상대에게 적대적임"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "ko": "우리가 상대 민족의 다른 반쪽을 지지함"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "ko": "상대가 우리 투자자의 재산을 빼앗고 보상하지 않음"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "ko": "관계가 좋음"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "ko": "상대의 쿠데타가 투표를 끝냄"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "ko": "비동맹 포기"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "ko": "[concept_te_non_alignment]을 끝내 자유롭게 진영을 선택할 수 있게 합니다."
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "ko": "정상회담 제안"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "ko": "다른 초강대국을 회담에 초청합니다. 정상회담은 어느 쪽이든 3년에 한 번 제안할 수 있습니다.\\n\\nAI 정부는 다음 값의 합이 #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! 이상이면 참석합니다. 현재 합은 #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!입니다:\\n기본: #v 10#!\\n양국 관계도의 절반: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\n경쟁 기간(년), 최대 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\n50을 넘는 대립도: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\n최근 3년 이내에 전쟁 없이 끝난 양국 간 핵 위기: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -7412,8 +7544,8 @@
   "ko": "태환 정지: #v [Country.MakeScope.Var('te_peg_suspended_months').GetValue|0]#!개월 남음."
  },
  "banking_dash_mon_pegconf_tt": {
-  "en": "#header Peg Confidence#!\\nPeg Confidence falls while the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, faster the further the rate sits under the world rate. It also falls in a deep slump. Otherwise it recovers. The treasury enters into it only through #v $banking_dash_mon_btn_recapitalise$#!.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the question is put to the government: defend the peg, suspend convertibility, or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
-  "ko": "#header 고정환율 신뢰도#!\\n#v $banking_dash_mon_bankgold_label$#!이 한도의 10% 아래인 동안 고정환율 신뢰도가 떨어지며, 금리가 세계 금리보다 낮을수록 더 빠르게 떨어집니다. 깊은 불황에서도 떨어집니다. 그 밖에는 회복합니다. 국고는 #v $banking_dash_mon_btn_recapitalise$#!을 통해서만 관여합니다.\\n$TOOLTIP_DELIMITER$\\n#v 20#! 이하가 되면 정부에 선택을 묻습니다. 고정환율을 방어하거나, 태환을 정지하거나, 평가 절하해야 합니다.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 고정환율 방어: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!개월 남음.#!"
+  "en": "#header Peg Confidence#!\\nWhile the #v $banking_dash_mon_bankgold_label$#! is under 10% of its limit, it falls for each point the rate is under the world rate, in a Downturn or Panic, and with debt over half the credit limit. A deep slump or overvalued currency always lowers it. Otherwise it recovers, except under the world rate.\\n$TOOLTIP_DELIMITER$\\nAt #v 20#! or under, the choice is: defend the peg, suspend convertibility or devalue.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] Defense of the peg: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#! months left.#!",
+  "ko": "#header 고정환율 신뢰도#!\\n#v $banking_dash_mon_bankgold_label$#!이 한도의 10% 아래인 동안에는 금리가 세계 금리보다 낮은 1포인트마다, 경기 하강이나 공황 때, 그리고 부채가 신용 상한의 절반을 넘을 때 신뢰도가 떨어집니다. 깊은 불황이나 고평가된 통화는 항상 신뢰도를 깎습니다. 그 밖에는 회복하지만, 금리가 세계 금리보다 낮으면 회복하지 않습니다.\\n$TOOLTIP_DELIMITER$\\n#v 20#! 이하가 되면 고정환율을 방어하거나, 태환을 정지하거나, 평가 절하해야 합니다.\\n#lore [Country.GetCustom('te_mon_peg_suspension_note')] 고정환율 방어: #v [Country.MakeScope.Var('te_peg_defend_months').GetValue|0]#!개월 남음.#!"
  },
  "banking_dash_mon_pegconf_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#! — [Country.GetCustom('te_mon_peg_state')]",
@@ -10780,24 +10912,24 @@
   "ko": "이번 달 개최: [ROOT.GetCountry.GetCustom('ch_we_event_name')]."
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!. 약 6개월마다 다시 집계할 때 2씩 줄어듭니다."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!. 약 6개월마다 다시 집계할 때 1씩 줄어듭니다."
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!. 약 6개월마다 다시 집계할 때 2씩 줄어듭니다."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!. 약 6개월마다 다시 집계할 때 1씩 줄어듭니다."
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!. 약 6개월마다 다시 집계할 때 2씩 줄어듭니다."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!. 약 6개월마다 다시 집계할 때 1씩 줄어듭니다."
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!. 약 6개월마다 다시 집계할 때 2씩 줄어듭니다."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!. 약 6개월마다 다시 집계할 때 1씩 줄어듭니다."
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!. 약 6개월마다 다시 집계할 때 2씩 줄어듭니다."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ko": "지금까지 얻은 원래 [concept_cultural_pull] 합계: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], 세계 전체의 약 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!. 약 6개월마다 다시 집계할 때 1씩 줄어듭니다."
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -11527,6 +11659,10 @@
   "en": "Static Estimate",
   "ko": "정적 추계"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "ko": "군부 쿠데타"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "ko": "군부의 지지"
@@ -11610,6 +11746,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "ko": "매력도"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "ko": "신정부"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "ko": "비동맹"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12103,6 +12247,10 @@
   "en": "Army's Reach",
   "ko": "군대의 활동 범위"
  },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "ko": "대립도"
+ },
  "concept_te_world_prize": {
   "en": "World Prize",
   "ko": "세계상"
@@ -12486,6 +12634,10 @@
  "country_tactical_nuclear_strikes_forbidden_bool": {
   "en": "Tactical Nuclear Strikes Forbidden",
   "ko": "전술 핵 타격 금지"
+ },
+ "country_te_renounced_plays_bool": {
+  "en": "Starts no Diplomatic Plays",
+  "ko": "외교전을 시작하지 않음"
  },
  "country_un_institutional_alignment": {
   "en": "UN Institutional Alignment",
@@ -20696,8 +20848,8 @@
   "ko": "평평한 점판암색 패널과 소박한 버튼"
  },
  "gw_aerosol_adopt_goal_tt": {
-  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
-  "ko": "유지할 온난화 수준을 선택하며, 오늘의 수준보다 낮은 목표 중 가장 따뜻한 것부터 시작합니다. 위의 운영 비용은 전면 투입 기준이며, 우리는 실제로 비행하는 기단의 비율만큼만 지급합니다. 연무 때문에 자국에 알맞은 기온보다 #v 0.5 °C#! 이상 추워지는 국가들은 매년 1월 우리와의 관계가 악화됩니다."
+  "en": "We choose the warming to hold, and start with the warmest goal below the warming there would be without any haze. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "ko": "유지할 온난화 수준을 선택하며, 연무가 전혀 없을 때의 온난화 수준보다 낮은 목표 중 가장 따뜻한 것부터 시작합니다. 위의 운영 비용은 전면 투입 기준이며, 우리는 실제로 비행하는 기단의 비율만큼만 지급합니다. 연무 때문에 자국에 알맞은 기온보다 #v 0.5 °C#! 이상 추워지는 국가들은 매년 1월 우리와의 관계가 악화됩니다."
  },
  "gw_aerosol_goal_1_tt": {
   "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
@@ -20756,8 +20908,8 @@
   "ko": "연무로 인해 세계의 온난화는 1~2년에 걸쳐 #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!로 향합니다. 우리의 투입은 이를 위해 비행하는 기단의 비율인 #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!입니다. 전면 투입 시 연무에는 연간 GDP의 1%가 듭니다. 현재 수준에서는 매주 @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!가 듭니다.\\n\\n국가는 자국의 기후가 알맞은 수준보다 #v 0.5 °C#! 이상 추운 동안 반발합니다. 매년 1월 살포한 모든 국가와의 관계가 1도마다 최대 #R 6#!씩 악화됩니다. 낮은 투입으로 비행하는 기단은 비용이 덜 듭니다."
  },
  "gw_aerosol_state_winding": {
-  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
-  "ko": "단계적 중단 중: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!년 남음"
+  "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
+  "ko": "단계적 중단 중, 남은 연수: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
@@ -20988,8 +21140,8 @@
   "ko": "[GetTechnology('geoengineering').GetName] 기술은 성층권 에어로졸 주입을 해금하며, 이 정책에는 이미 뿌려진 연무 아래에 #v 1.0 °C#!의 온난화가 필요합니다. 살포하는 국가들은 에어로졸 차폐를 유지합니다. 참여국의 세계 GDP 비중 5분의 1마다 1도이며, 최대 #v 2 °C#!입니다. 차폐는 1~2년에 걸쳐 쌓이며, 기온, 온난화 불이익, 단계, 온난화 이벤트는 온난화에서 차폐를 뺀 값을 따릅니다. 배출량은 그 아래에 계속 쌓이며, 냉각 이벤트는 그 온난화가 내려가야 일어납니다."
  },
  "gw_how_aerosols_2": {
-  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "ko": "에어로졸 주입을 하는 국가가 더는 없으면 가려졌던 온난화가 숨겨질 때만큼 빠르게 돌아옵니다. 1년 안에 63%가 돌아옵니다. 그러면 모든 국가가 종료 충격을 겪어 5년 동안 수확이 나빠집니다. 연무는 남아시아와 동남아시아, 중국 남부, 서아프리카의 몬순도 약화시킵니다. 그 지역의 국가들이 반대하며, 스스로는 살포하지 않을 국가들도 반대합니다. 각 반대국은 살포를 시작한 국가와의 관계가 하락하고, 매년 1월에 더 하락합니다."
+  "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country that has adapted to the cooler climate then suffers $gw_climate_dislocation$. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. A country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew.",
+  "ko": "에어로졸 주입을 하는 국가가 더는 없으면 가려졌던 온난화가 숨겨질 때만큼 빠르게 돌아옵니다. 1년 안에 63%가 돌아옵니다. 그러면 더 서늘한 기후에 적응한 모든 국가가 $gw_climate_dislocation$을 겪습니다. 연무는 남아시아와 동남아시아, 중국 남부, 서아프리카의 몬순도 약화시킵니다. 국가는 자국의 기후가 알맞은 기온보다 #v 0.5 °C#! 이상 추운 동안 반대합니다. 매년 1월, 살포 항공기를 띄운 모든 국가와의 관계가 하락합니다."
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -30416,8 +30568,8 @@
   "ko": "훈련장 대기열 추가: 인력이 배치된 레벨당 육군 경험치 획득 #v +4%#!. 완전한 식민지에서는 우리 [concept_sr_marines]가 식민지를 점령하거나 지킬 때 레벨당 #v 5%#!씩 더 강하게 계산되며, 최대 #v +25%#!입니다."
  },
  "sr_mod_queue_yard_tt": {
-  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, on Mars or on a moon of Jupiter, Saturn, Uranus or Neptune, the reach also covers our other colonies there.",
-  "ko": "궤도 조선소 대기열 추가. 인력이 배치된 레벨마다 매달 모듈 제작 포인트가 #v 4#! 늘어납니다. 완전한 식민지에서는 우주 사령부가 있는 동안 인력이 배치된 레벨마다 매달 선단 전력이 #v 0.5#! 늘어납니다. 조선소는 지구에서 발사하지 않고 [concept_sr_yard_reach] 안의 우리 식민지를 위한 모듈을 건설합니다. 범위는 이 식민지입니다. 달, 화성, 또는 목성, 토성, 천왕성, 해왕성의 위성에서는 그곳의 다른 우리 식민지도 포함합니다."
+  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, Mercury, Venus or Mars, or on the moons of one giant planet, it also covers our other colonies there.",
+  "ko": "궤도 조선소 대기열 추가. 인력이 배치된 레벨마다 매달 모듈 제작 포인트가 #v 4#! 늘어납니다. 완전한 식민지에서는 우주 사령부가 있는 동안 인력이 배치된 레벨마다 매달 선단 전력이 #v 0.5#! 늘어납니다. 조선소는 지구에서 발사하지 않고 [concept_sr_yard_reach] 안의 우리 식민지를 위한 모듈을 건설합니다. 범위는 이 식민지입니다. 달, 수성, 금성, 화성, 또는 한 거대 행성의 위성들에서는 그곳의 다른 우리 식민지도 포함합니다."
  },
  "sr_mod_req_hab_price_fits_tt": {
   "en": "Our module stock can hold its price",
@@ -31400,68 +31552,68 @@
   "ko": "$sr_window_name_vesta$: 지금 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!, #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!개월 후 발사 시간대"
  },
  "sr_window_line_verdict_ceres": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_eris": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_haumea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_hygiea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_jupiter": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_makemake": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_mars": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_neptune": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pallas": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pluto": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_psyche": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_saturn": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_sedna": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_uranus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_venus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_vesta": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ko": "    지금 발사하면 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#!개월을 절약하고 비용은 #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_wait_ceres": {
   "en": "$sr_window_name_ceres$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
@@ -33607,6 +33759,18 @@
   "en": "What the colony is worth to us",
   "ko": "우리에게 식민지의 가치"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 한 달 안에 동의해야 함: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 동의해야 하며, 오늘이라면 #G 동의함#!: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 동의해야 하며, 오늘이라면 #R 거부함#!: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "ko": "정전 협정 제안"
@@ -33642,6 +33806,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "ko": "지난 1년 동안 선을 넘어간 제안이 없음"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "ko": "우리와 상대 방위 기구 구성국 사이의 [concept_truce]도 끝나므로, 그들은 자유롭게 상대를 도울 수 있습니다."
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33690,6 +33858,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "ko": "전쟁이 [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]개월 이상 이어짐"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "ko": "최근 6개월 이내에 우리나 상대의 동맹국이 양국 간 정전 협정에 동의하기를 거부한 적이 없거나, 유엔이 휴전을 명령함"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "ko": "세계 대전이 아님"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -34096,8 +34272,8 @@
   "ko": "\\n• 불만을 품고 정부에서 빠진 [GetInterestGroupVariant('ig_devout',GetPlayer).GetName]: #R -[ROOT.GetCountry.MakeScope.ScriptValue('te_cr_clergy_resistance')|1]#!"
  },
  "te_cr_rate_fit": {
-  "en": "\\n• Doctrines favored by or awkward for the origin: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
-  "ko": "\\n• 기원이 선호하거나 기원에 어울리지 않는 교리: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
+  "en": "\\n• Doctrines favored by or awkward for the origin, and our choices in events: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!",
+  "ko": "\\n• 기원이 선호하거나 기원에 어울리지 않는 교리, 그리고 이벤트에서의 우리 선택: #v [ROOT.GetCountry.MakeScope.Var('te_cr_fit').GetValue|+=1]#!"
  },
  "te_cr_rate_keeps_buddhist_moralist": {
   "en": "\\n\\nThe clergy want the new faith to keep $ideology_buddhist_moralist$ among its ideologies.",
@@ -35587,6 +35763,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "ko": "태양계 식민화의 진행도가 식민지 두 개 반의 목표가 됨"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "ko": "원조 계획 발표"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "ko": "여러 가난한 국가에 새 산업을 위한 자금을 한꺼번에 제안합니다. 수락하는 국가마다 우리를 4년 동안 구속하는 $te_economic_aid$ 조약에 서명합니다."
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "ko": "계획의 대상 국가를 선택합니다. 계획 전체의 비용은 매년 최대 우리 [concept_gdp]의 #v 1%#!입니다."
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "ko": "남극 연구 기지 폐쇄"
@@ -35810,6 +35998,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "ko": "우리 $je_space_race_solar_colonization$ 계획이 아직 비어 있는 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 해당 부지가 모두 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "ko": "비동맹 선언"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -38536,7 +38728,7 @@
   "ko": "#b 기계#!\\n여섯 가지 [concept_skills] 중 하나입니다.\\n 기계와 공학 실무.\\n 현재: #v [Country.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, #v [Country.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!(으)로 이동 중\\n 세계 이주자의 수준: #v [GetGlobalVariable('te_dg_wsk_mechanics').GetValue|2]#!\\n [concept_skilled_public]: 제조업 처리율 최대치 #G +7.5%#!의 #v [Country.MakeScope.Var('te_dg_skb_mechanics').GetValue|%0]#!\\n 식자율로 높아집니다\\n 사용 직업: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n The world's migrants bring: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#! of the full #G -10%#! deaths from chronic illness\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ko": "#b 과학#!\\n여섯 가지 [concept_skills] 중 하나입니다.\\n 수리 능력, 이론, 연구.\\n 현재: #v [Country.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, #v [Country.MakeScope.Var('te_dg_skt_science').GetValue|2]#!(으)로 이동 중\\n 세계 이주자의 수준: #v [GetGlobalVariable('te_dg_wsk_science').GetValue|2]#!\\n [concept_skilled_public]: 만성 질환 사망 최대치 #G -10%#!의 #v [Country.MakeScope.Var('te_dg_skb_science').GetValue|%0]#!\\n 식자율로 높아지며, 특히 수용 문화에서 두드러집니다. $institution_schools$와 $institution_ministry_of_science$로도 높아집니다\\n 사용 직업: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_sk_disp_academics": {
@@ -39508,7 +39700,7 @@
   "ko": "#b 기계#!\\n여섯 가지 [concept_skills] 중 하나입니다.\\n 기계와 공학 실무.\\n 현재: #v [State.MakeScope.Var('te_dg_sk_mechanics').GetValue|2]#!, 향하는 값: #v [State.MakeScope.Var('te_dg_skt_mechanics').GetValue|2]#!\\n 국가 인력 풀에 의한 지난 변동: #v [State.MakeScope.Var('te_dg_skp_mechanics').GetValue|+3]#!\\n 식자율에 의해 오름\\n 사용하는 인구층: [GetPopType('engineers').GetName], [GetPopType('machinists').GetName]"
  },
  "te_demog_st_sk_atl_science": {
-  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
+  "en": "#b Science#!\\nOne of the six [concept_skills].\\n Numeracy, theory and research.\\n Now: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, moving toward #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n Last moved by the national pool: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n Raised by literacy, most of all in accepted cultures, by the $institution_schools$ and by the $institution_ministry_of_science$\\n Used by [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]",
   "ko": "#b 과학#!\\n여섯 가지 [concept_skills] 중 하나입니다.\\n 수리, 이론, 연구.\\n 현재: #v [State.MakeScope.Var('te_dg_sk_science').GetValue|2]#!, 향하는 값: #v [State.MakeScope.Var('te_dg_skt_science').GetValue|2]#!\\n 국가 인력 풀에 의한 지난 변동: #v [State.MakeScope.Var('te_dg_skp_science').GetValue|+3]#!\\n 식자율(특히 수용 문화에서), $institution_schools$, $institution_ministry_of_science$에 의해 오름\\n 사용하는 인구층: [GetPopType('academics').GetName], [GetPopType('clerks').GetName], [GetPopType('engineers').GetName], [GetPopType('machinists').GetName], [GetPopType('officers').GetName]"
  },
  "te_demog_st_sk_disp_academics": {
@@ -40988,8 +41180,8 @@
   "ko": "우리의 대응은 바뀌지 않습니다. 확산을 0으로 낮출 때까지 시스템은 우리 관청에 남습니다."
  },
  "te_fai_loss_abroad_tt": {
-  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
-  "ko": "우리 AI 시스템에 대한 통제가 최대 #v 10#!, 대중의 경계심이 #v 20#! 올랐습니다.\\n그곳의 위기가 커지면, 통제가 #v 60#!에 이를 때까지 우리 자동화 산업의 처리율이 낮아질 수 있습니다."
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in all our buildings, by more the more of our industry is automated, until our control reaches #v 60#!.",
+  "ko": "우리 AI 시스템에 대한 통제가 최대 #v 10#!, 대중의 경계심이 #v 20#! 올랐습니다.\\n그곳의 위기가 커지면, 통제가 #v 60#!에 이를 때까지 우리 모든 건물의 처리율이 낮아질 수 있으며, 산업이 더 많이 자동화되어 있을수록 더 크게 낮아집니다."
  },
  "te_fai_loss_of_control": {
   "en": "Loss of Control",
@@ -42288,8 +42480,8 @@
   "ko": "선무"
  },
  "te_ins_peoples_war_button_tt": {
-  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
-  "ko": "레지스탕스가 더 거세집니다. 레지스탕스 100에서는 패배 시 잃는 프로빈스가 #G 40%#! 줄고, 우리 땅에서 우리 군대의 방어가 #G +20%#! 늘며, 점령당할 때 드는 [concept_war_support] 손실이 줄어듭니다. 레지스탕스 50에서는 각 효과가 절반입니다.\\n지속되는 동안 세금이 #R 10%#! 덜 걷히고, 모든 주에서 [concept_turmoil]의 영향이 #R 20%#! 심해집니다.\\n전쟁이 끝나도 무기는 남습니다. 10년 동안 수도 주와 인접 주의 범죄와 소요가 늘어납니다. 인민 전쟁이 오래갔을수록 증가폭이 큽니다.\\n1년 동안 이 선택을 바꿀 수 없습니다."
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. For ten years, our capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time. All of this is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "ko": "레지스탕스가 더 거세집니다. 레지스탕스 100에서는 패배 시 잃는 프로빈스가 #G 40%#! 줄고, 우리 땅에서 우리 군대의 방어가 #G +20%#! 늘며, 점령당할 때 드는 [concept_war_support] 손실이 줄어듭니다. 레지스탕스 50에서는 각 효과가 절반입니다.\\n지속되는 동안 세금이 #R 10%#! 덜 걷히고, 모든 주에서 [concept_turmoil]의 영향이 #R 20%#! 심해집니다.\\n전쟁이 끝나도 무기는 남습니다. 10년 동안 우리 수도 주와 인접 주는 세금이 최대 #R 10%#! 덜 걷히고, 그곳의 [concept_turmoil]의 영향이 최대 #R 10%#! 심해집니다. 둘 다 시간이 지나며 사라집니다. 이 모든 것은 인민 전쟁이 오래갔을수록 커집니다.\\n1년 동안 이 선택을 바꿀 수 없습니다."
  },
  "te_ins_peoples_war_cost_modifier": {
   "en": "A Country in Arms",
@@ -42663,6 +42855,10 @@
   "en": "We are not a member",
   "ko": "우리가 회원국이 아님"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "ko": "최근 3일 이내에 차지한 자리에 대한 [concept_influence]이 계산됨"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "ko": "헌장이 최고 단계보다 낮음"
@@ -42889,7 +43085,7 @@
  },
  "te_io_voted_not": {
   "en": "Not yet",
-  "ko": "아직 투표하지 않음"
+  "ko": "아직 없음"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -44899,6 +45095,14 @@
   "en": "Presses May Not Be Stopped",
   "ko": "발행을 막을 수 없음"
  },
+ "te_jud_lc_p_capture_no": {
+  "en": "Capture Order Upheld",
+  "ko": "포집 명령 유지"
+ },
+ "te_jud_lc_p_capture_up": {
+  "en": "Capture Order Curbed",
+  "ko": "포집 명령 제한"
+ },
  "te_jud_lc_p_climate_no": {
   "en": "No Climate Duty",
   "ko": "기후 의무 없음"
@@ -44907,6 +45111,14 @@
   "en": "Climate Duty of Care",
   "ko": "기후 보호 의무"
  },
+ "te_jud_lc_p_damages_no": {
+  "en": "No Climate Damages",
+  "ko": "기후 피해 배상 없음"
+ },
+ "te_jud_lc_p_damages_up": {
+  "en": "Oil Companies Liable",
+  "ko": "석유 기업 배상 책임"
+ },
  "te_jud_lc_p_dossier_no": {
   "en": "Secret Evidence Allowed",
   "ko": "비밀 증거 허용"
@@ -44914,6 +45126,14 @@
  "te_jud_lc_p_dossier_up": {
   "en": "Secret Evidence Barred",
   "ko": "비밀 증거 금지"
+ },
+ "te_jud_lc_p_driver_no": {
+  "en": "Makers Not to Blame",
+  "ko": "제조사 책임 없음"
+ },
+ "te_jud_lc_p_driver_up": {
+  "en": "Makers Answer for Their Cars",
+  "ko": "제조사의 차량 책임"
  },
  "te_jud_lc_p_formula_no": {
   "en": "Sealed Sentencing Models",
@@ -44931,17 +45151,25 @@
   "en": "Gold Clauses Honored",
   "ko": "금 약관 이행"
  },
+ "te_jud_lc_p_robot_no": {
+  "en": "Robot Tax Allowed",
+  "ko": "로봇세 허용"
+ },
+ "te_jud_lc_p_robot_up": {
+  "en": "Robot Tax Curbed",
+  "ko": "로봇세 제한"
+ },
  "te_jud_lc_p_schools_no": {
-  "en": "Separate Schools Upheld",
-  "ko": "분리 학교 인정"
+  "en": "Separate Schools Allowed",
+  "ko": "분리 학교 허용"
  },
  "te_jud_lc_p_schools_up": {
   "en": "Separate Schools Unlawful",
   "ko": "분리 학교 위법"
  },
  "te_jud_lc_p_seizure_no": {
-  "en": "Wartime Seizure Upheld",
-  "ko": "전시 압류 인정"
+  "en": "Wartime Seizure Allowed",
+  "ko": "전시 압류 허용"
  },
  "te_jud_lc_p_seizure_up": {
   "en": "Seizure Without Law Barred",
@@ -44954,6 +45182,14 @@
  "te_jud_lc_p_shift_up": {
   "en": "A Share for the Displaced",
   "ko": "밀려난 노동자의 몫"
+ },
+ "te_jud_lc_p_smoke_no": {
+  "en": "Smoke Tolerated",
+  "ko": "매연 용인"
+ },
+ "te_jud_lc_p_smoke_up": {
+  "en": "Smoke a Nuisance",
+  "ko": "매연은 생활 방해"
  },
  "te_jud_lc_p_strike_no": {
   "en": "Strike Funds Protected",
@@ -45260,8 +45496,8 @@
   "ko": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!석"
  },
  "te_leg_ui_size_tt": {
-  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
-  "ko": "의석 산정: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!개월 전\\n\\n의석은 다음 선거까지 그대로 유지됩니다."
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election, unless members cross the floor.",
+  "ko": "의석 산정: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!개월 전\\n\\n의석은 의원이 당적을 옮기지 않는 한 다음 선거까지 그대로 유지됩니다."
  },
  "te_leg_ui_stake_btn": {
   "en": "Question of Confidence",
@@ -45303,6 +45539,90 @@
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "ko": "정부에 참여한 모든 집단이 법안 쪽으로 #v 40#!포인트 더 기웁니다."
  },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "ko": "이전 차관의 이행 거부"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "ko": "우리 자금을 내줌"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "ko": "금 보유고 부족"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "ko": "우리 자금을 빌려줌"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "ko": "우리 금리 대비 이율"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "ko": "금액의 규모"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "ko": "이 차관에 대해 더 나은 조건을 요청한 적이 없음"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "ko": "우리의 [concept_gold_reserves]로 빚을 감당할 수 있음"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "ko": "원조국이 [concept_default] 상태가 아니며, 부채가 신용 상한의 #v 25%#! 미만임"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "ko": "정부 간 원조가 활성화됨"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "ko": "대여국이 여전히 존재함"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "ko": "이번 것을 포함해 대여국이 다른 정부에 빌려준 차관이 최대 자국 [concept_gdp]의 #v 5%#!임"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "ko": "대여국이 [concept_default] 상태가 아님"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "ko": "대여국이 차입국에 $te_government_loan$을 빚지고 있지 않음"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "ko": "대여국과 전쟁 중이 아님"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "ko": "최근 10년 이내에 정부에 대한 채무 이행을 거부한 적이 없음"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "ko": "남은 빚 #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 대여국에 갚고 차관이 끝납니다."
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "ko": "차입국이 다른 정부에 빚이 없거나, 이 차관이 다른 대여국의 부채를 갚을 만큼 크며 두 나라가 전쟁 중이 아님"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "ko": "최근 10년 이내에 원조 계획을 발표한 적이 없음"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "ko": "#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 더 이상 빚지지 않습니다. 10년 동안 AI가 조종하는 국가는 우리에게 돈을 빌려주지 않으며, 다른 채무의 이행을 거부할 수 없습니다."
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "ko": "대여국이 결정합니다. 상환 기간을 5년 늘려 주거나, 부채의 25%를 탕감하거나, 거절할 수 있습니다."
+ },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
   "ko": "피보증국에 다른 $lender_of_last_resort$가 없음"
@@ -45324,8 +45644,8 @@
   "ko": "그들의 분야를 키우면 붙잡을 수 있습니다. 필요한 레벨 수는 탭에 표시됩니다."
  },
  "te_lum_al_enough_fit": {
-  "en": "Choosing their field as a specialty is enough to keep them. The tab names it.",
-  "ko": "그들의 분야를 전문 분야로 선택하면 붙잡을 수 있습니다. 탭에 그 이름이 표시됩니다."
+  "en": "Full [concept_ch_fit] in their field's specialty is enough to keep them. The tab names it.",
+  "ko": "그들의 분야에 해당하는 전문 분야의 [concept_ch_fit]가 최대이면 붙잡을 수 있습니다. 탭에 그 이름이 표시됩니다."
  },
  "te_lum_al_enough_free": {
   "en": "Enacting $law_protected_speech$ is enough to keep them.",
@@ -45363,6 +45683,10 @@
   "en": "we are at war",
   "ko": "우리가 전쟁 중임"
  },
+ "te_lum_al_why_prize": {
+  "en": "the World Prize",
+  "ko": "세계상"
+ },
  "te_lum_al_why_stand": {
   "en": "how we answered them when they spoke out",
   "ko": "그들이 목소리를 냈을 때 우리가 보인 대응"
@@ -45380,7 +45704,7 @@
   "ko": "[GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetFullName](이)가 #v [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_months').GetValue|0]#!개월 후 [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.MakeScope.Var('te_lum_b_c').GetCountry.GetName](으)로 떠납니다.\\n가장 큰 이유: [GetPlayer.MakeScope.Var('te_lum_alert').GetCharacter.GetCustom('te_lum_alert_why')]."
  },
  "te_lum_alert_leaving_over": {
-  "en": "No luminary is about to leave us any more.",
+  "en": "No luminary is about to leave us anymore.",
   "ko": "이제 우리를 떠나려는 거장은 없습니다."
  },
  "te_lum_all_btn": {
@@ -46376,8 +46700,8 @@
   "ko": "가장 큰 이유: $te_lum_term_free$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! 뒤짐)\\n[Character.GetCountry.GetName]의 법: $te_lum_law_home$. [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName]의 법: $te_lum_law_best$."
  },
  "te_lum_why_none": {
-  "en": "Home leads on every count but ties.",
-  "ko": "유대를 제외한 모든 항목에서 자국이 앞섭니다."
+  "en": "Home is not behind on any count, except perhaps a shared language.",
+  "ko": "공유하는 언어를 제외하면, 자국이 뒤처지는 항목은 없습니다."
  },
  "te_lum_why_pay": {
   "en": "Biggest reason: $te_lum_term_pay$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe average [concept_sol] is higher in [Character.MakeScope.Var('te_lum_b_c').GetCountry.GetName].",
@@ -46386,6 +46710,10 @@
  "te_lum_why_peace": {
   "en": "Biggest reason: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\n[Character.GetCountry.GetName] is at war.",
   "ko": "가장 큰 이유: $te_lum_term_peace$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! 뒤짐)\\n[Character.GetCountry.GetName](은)는 전쟁 중입니다."
+ },
+ "te_lum_why_prize": {
+  "en": "Biggest reason: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThe World Prize they won, or that a country refused to let them take, counts for more abroad than at home.",
+  "ko": "가장 큰 이유: $te_lum_term_prize$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! 뒤처짐)\\n그들이 받은 세계상, 또는 한 국가가 받지 못하게 막은 세계상은 국내보다 해외에서 더 높이 평가됩니다."
  },
  "te_lum_why_stand": {
   "en": "Biggest reason: $te_lum_term_stand$ (#N [Character.MakeScope.Var('te_lum_why_n').GetValue|0]#! behind)\\nThey have not forgiven how [Character.GetCountry.GetName] answered them when they spoke out.",
@@ -47688,12 +48016,12 @@
   "ko": "국내 정치의 작동 방식"
  },
  "te_np_how_lc": {
-  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
-  "ko": "가끔 한 세대의 법을 정할 청구가 최고 법원에 올라옵니다. 정부는 입장을 선택합니다. 어느 한쪽을 변론하거나, 관여하지 않거나, 국가를 상대로 한 청구에서는 판사에게 압력을 넣을 수 있습니다. 법원은 1년 뒤 판결합니다. 판결은 법원의 성향으로 결정되며 운은 작용하지 않습니다.\\n\\n판결은 20년 동안, 또는 그 대상이 사라질 때까지 판례가 됩니다. 판결이 마음에 들지 않는 정부는 입법으로 대응할 수 있습니다. 법을 폐지하는 법원에는 불복하거나 증원할 수도 있습니다. 각 사건은 한 번만 옵니다."
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. The exception is a claim upheld against the state by a court that strikes down laws: the government can only obey, defy the court or pack it. Each case comes once.",
+  "ko": "가끔 한 세대의 법을 정할 청구가 최고 법원에 올라옵니다. 정부는 입장을 선택합니다. 어느 한쪽을 변론하거나, 관여하지 않거나, 국가를 상대로 한 청구에서는 판사에게 압력을 넣을 수 있습니다. 법원은 1년 뒤 판결합니다. 판결은 법원의 성향으로 결정되며 운은 작용하지 않습니다.\\n\\n판결은 20년 동안, 또는 그 대상이 사라질 때까지 판례가 됩니다. 판결이 마음에 들지 않는 정부는 입법으로 대응할 수 있습니다. 예외는 법을 폐지하는 법원이 국가를 상대로 한 청구를 인용한 경우입니다. 이때 정부는 따르거나, 법원에 불복하거나, 법원을 증원할 수밖에 없습니다. 각 사건은 한 번만 옵니다."
  },
  "te_np_how_leg": {
-  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
-  "ko": "[concept_te_legislature]에 마우스를 올리면 의석 산정 방식과 집단의 성향을 정하는 요소를 볼 수 있습니다. 의석은 선거 사이에 그대로이므로, 지난 산정 이후 [concept_clout]을 얻은 정부는 의회보다 국가에서 더 큰 비중을 차지할 수 있습니다.\\n\\n법을 제정하는 동안 정부는 의원을 단속하거나, 유보적이거나 반대하는 집단과 거래하거나, 정부의 존립을 법안에 걸 수 있습니다. 의회를 해산할 수도 있으며, 산정이 오래될수록 [concept_legitimacy] 비용이 적습니다. 선거가 없는 국가에는 의회가 없습니다."
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, unless members cross the floor. A government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "ko": "[concept_te_legislature]에 마우스를 올리면 의석 산정 방식과 집단의 성향을 정하는 요소를 볼 수 있습니다. 의석은 의원이 당적을 옮기지 않는 한 선거 사이에 그대로 유지됩니다. 지난 산정 이후 [concept_clout]을 얻은 정부는 의회보다 국가에서 더 큰 비중을 차지할 수 있습니다.\\n\\n법을 제정하는 동안 정부는 의원을 단속하거나, 유보적이거나 반대하는 집단과 거래하거나, 정부의 존립을 법안에 걸 수 있습니다. 의회를 해산할 수도 있으며, 산정이 오래될수록 [concept_legitimacy] 비용이 적습니다. 선거가 없는 국가에는 의회가 없습니다."
  },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
@@ -47759,13 +48087,25 @@
   "en": "Can the government stop a newspaper from printing its secrets?",
   "ko": "정부는 신문이 정부의 비밀을 인쇄하는 것을 막을 수 있는가?"
  },
+ "te_np_lc_ask_capture": {
+  "en": "Can the government order plants to capture their carbon?",
+  "ko": "정부는 공장에 탄소를 포집하라고 명령할 수 있는가?"
+ },
  "te_np_lc_ask_climate": {
   "en": "Must the government cut emissions to protect its citizens?",
   "ko": "정부는 시민을 보호하기 위해 배출량을 줄여야 하는가?"
  },
+ "te_np_lc_ask_damages": {
+  "en": "Must oil companies pay for what a warmer climate costs?",
+  "ko": "석유 기업은 더워진 기후로 생기는 비용을 물어야 하는가?"
+ },
  "te_np_lc_ask_dossier": {
   "en": "Can an officer be convicted on evidence the defense never saw?",
   "ko": "피고 측이 본 적 없는 증거로 장교를 유죄 판결할 수 있는가?"
+ },
+ "te_np_lc_ask_driver": {
+  "en": "Who answers when a car with no driver kills someone?",
+  "ko": "운전자 없는 자동차가 사람을 죽이면 누가 책임지는가?"
  },
  "te_np_lc_ask_formula": {
   "en": "Can a defendant be sentenced by a model no one may examine?",
@@ -47774,6 +48114,10 @@
  "te_np_lc_ask_gold": {
   "en": "Must bonds that promised gold be paid in gold?",
   "ko": "금을 약속한 채권은 금으로 상환해야 하는가?"
+ },
+ "te_np_lc_ask_robot": {
+  "en": "Can a machine be taxed for doing a worker's job?",
+  "ko": "노동자의 일을 하는 기계에 세금을 매길 수 있는가?"
  },
  "te_np_lc_ask_schools": {
   "en": "Can the state send children to separate schools by descent?",
@@ -47786,6 +48130,10 @@
  "te_np_lc_ask_shift": {
   "en": "Does a firm owe the workers its machines replace?",
   "ko": "회사는 기계가 대체한 노동자에게 빚이 있는가?"
+ },
+ "te_np_lc_ask_smoke": {
+  "en": "Must a works stop smoke that ruins its neighbors' land?",
+  "ko": "공장은 이웃의 땅을 망치는 매연을 멈춰야 하는가?"
  },
  "te_np_lc_ask_strike": {
   "en": "Must a union pay for what its strike cost the company?",
@@ -47907,13 +48255,25 @@
   "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
   "ko": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!년 남음)"
  },
+ "te_np_lc_row_capture": {
+  "en": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#! years left)",
+  "ko": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#!년 남음)"
+ },
  "te_np_lc_row_climate": {
   "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
   "ko": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!년 남음)"
  },
+ "te_np_lc_row_damages": {
+  "en": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#! years left)",
+  "ko": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#!년 남음)"
+ },
  "te_np_lc_row_dossier": {
   "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
   "ko": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!년 남음)"
+ },
+ "te_np_lc_row_driver": {
+  "en": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#! years left)",
+  "ko": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#!년 남음)"
  },
  "te_np_lc_row_formula": {
   "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
@@ -47922,6 +48282,10 @@
  "te_np_lc_row_gold": {
   "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
   "ko": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!년 남음)"
+ },
+ "te_np_lc_row_robot": {
+  "en": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#! years left)",
+  "ko": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#!년 남음)"
  },
  "te_np_lc_row_schools": {
   "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
@@ -47934,6 +48298,10 @@
  "te_np_lc_row_shift": {
   "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
   "ko": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!년 남음)"
+ },
+ "te_np_lc_row_smoke": {
+  "en": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#! years left)",
+  "ko": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#!년 남음)"
  },
  "te_np_lc_row_strike": {
   "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
@@ -48171,6 +48539,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "ko": "포고령을 철회하며 아무것도 가져가지 않습니다. 2년 뒤에 다시 통보할 수 있습니다. 이 일로 이미 조약을 끝냈다면 [concept_infamy]은 그래도 #R 5#! 얻습니다."
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]에 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠나 달라고 요청합니다. 거절하면 동의도가 #R 10#! 떨어지며, 이는 우리 신정부의 뿌리내림을 늦추지만 점령국에도 손해가 됩니다."
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "ko": "최근 1년 이내에 요청한 적이 없음"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "ko": "그곳의 동의도가 #R 10#! 감소"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "ko": "최근 #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#!일 동안 방침이 바뀌지 않음"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "ko": "점령 통치"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "ko": "그 나라에서 아무것도 가져가지 않고 아무것도 주지 않습니다. 주둔군 비용은 매년 해당 국가 [concept_gdp]의 #R 0.5%#!에서 #R 1.5%#! 사이이며, 동의도가 오를수록 줄어듭니다."
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "ko": "동의도"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "ko": "질문이 전달된 뒤로 상황이 바뀌어, 아무 일도 일어나지 않습니다."
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "ko": "점령이 오늘 끝납니다. 무엇이 남는지는 신정부가 얼마나 뿌리내렸는지에 달려 있습니다."
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "ko": "우리는 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠나며, 이를 되돌릴 수 없습니다. 그때까지 동의도는 #G 10#! 더 높은 수준을 향해 움직입니다."
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "ko": "우리는 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠납니다. 그때까지 그곳의 동의도는 #G 10#! 더 높은 수준을 향해 움직입니다."
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "ko": "이 항목과 버튼이 우리가 점령 중인 다른 국가를 대상으로 바뀝니다."
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "ko": "점령 상태"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "ko": "새로운 질서의 붕괴"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "ko": "새로운 질서의 유지"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "ko": "동의도"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "ko": "동의도가 #R 25#! 더 낮은 수준을 향해 움직입니다. 그 나라는 매년 [concept_gdp]의 #G 3%#!를 우리에게 내며, 공장 효율이 #R 5%#! 나빠집니다."
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "ko": "해체된 공장"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "ko": "동의도가 #G 20#! 더 높은 수준을 향해 움직입니다. 우리는 그 나라에 매년 해당 국가 [concept_gdp]의 #R 2%#!를 지급하며, 우리 자신의 것을 기준으로는 최대 #R 1%#!입니다. 그 나라의 건설 효율이 #G 10%#! 높아지고, [concept_devastation]가 #G 50%#! 더 빨리 회복됩니다."
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "ko": "오래가도록 세우다"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "ko": "점령국의 재건"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "ko": "점령지 소요"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "ko": "헛된 점령"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "ko": "사관학교 장교단"
@@ -48251,6 +48711,10 @@
   "en": "A Rival in High Office",
   "ko": "고위직의 경쟁자"
  },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "ko": "서명으로 넘긴 땅"
+ },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
   "ko": "경쟁자가 이미 고위직에 있지 않음"
@@ -48292,8 +48756,8 @@
   "ko": "개인 통치"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "ko": "지도자에 대한 경찰의 지지가 10 더 높은 수치를 향해 움직입니다. 70세부터는 지도자의 나이로 인한 지지 감소가 두 배가 됩니다. 지도자가 죽으면 다음 지도자는 각 지지를 최대 30까지 유지하며, [concept_legitimacy]을 15 잃고 이는 2년에 걸쳐 사라집니다. 개인 통치를 포기하면 [concept_legitimacy]이 10 감소하며 역시 2년에 걸쳐 사라집니다. 5년 동안 방식을 다시 바꿀 수 없습니다.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "ko": "지도자에 대한 경찰의 지지가 10 더 높은 수치를 향해 움직입니다. 70세부터는 지도자의 나이로 인한 지지 감소가 두 배가 됩니다. 지도자가 죽으면 다음 지도자는 각 지지를 최대 30까지 유지하며, [concept_legitimacy]을 15 잃고 이는 2년에 걸쳐 사라집니다. 개인 통치를 포기하면 [concept_legitimacy]이 10 감소하며 역시 2년에 걸쳐 사라집니다. $law_direct_democracy$ 법률을 제정하면 같은 대가를 치르고 개인 통치가 끝납니다. 5년 동안 방식을 다시 바꿀 수 없습니다.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",
@@ -65516,8 +65980,8 @@
   "ko": "무기 지원"
  },
  "te_px_arms_effect_after_tt": {
-  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
-  "ko": "전쟁이 끝났을 때 피지원국이 적으로부터 여전히 독립해 있으면 우리를 기억합니다. 관계 개선은 무장을 지원한 개월 수에 따라 늘어나며, 최대 [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]개월까지입니다. [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월부터는 피지원국이 우리에게 [concept_obligation]도 빚집니다.\\n누가 이기든 무기는 남습니다. 10년 동안 피지원국의 수도 주와 인접 주의 범죄와 소요가 늘어납니다."
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. For ten years, the client's capital state and the states beside it collect up to #R 10%#! less tax, and the effects of [concept_turmoil] there are up to #R 10%#! worse. Both fade over time.",
+  "ko": "전쟁이 끝났을 때 피지원국이 적으로부터 여전히 독립해 있으면 우리를 기억합니다. 관계 개선은 무장을 지원한 개월 수에 따라 늘어나며, 최대 [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]개월까지입니다. [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월부터는 피지원국이 우리에게 [concept_obligation]도 빚집니다.\\n누가 이기든 무기는 남습니다. 10년 동안 피지원국의 수도 주와 인접 주는 세금이 최대 #R 10%#! 덜 걷히고, 그곳의 [concept_turmoil]의 영향이 최대 #R 10%#! 심해집니다. 둘 다 시간이 지나며 사라집니다."
  },
  "te_px_arms_effect_client_tt": {
   "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
@@ -66907,6 +67371,90 @@
   "en": "Guarded Villages",
   "ko": "경비 마을"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "ko": "인정 요청"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "ko": "정부 승인"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "ko": "정부 승인"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "ko": "인정 요청"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "ko": "[SCOPE.sCountry('target_country').GetName](은)는 계속 우리 정부를 인정하지 않습니다. 1년 후에 다시 요청할 수 있습니다."
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "ko": "[SCOPE.sCountry('target_country').GetName](은)는 우리 정부에 대한 불인정을 거두며 다시 거부할 수 없습니다."
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "ko": "이 정부를 인정하며 다시 거부할 수 없습니다."
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 최소 1년 동안 우리 정부를 인정하지 않음"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "ko": "[SCOPE.sCountry('target_country').GetName]의 정부가 [concept_te_new_government]이거나, 휴전선이 그 민족을 가르고 있음"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 우리에게 [concept_obligation]을 빚지고 있지 않음"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "ko": "이 정부를 아직 인정하지 않았으며, 그 정부를 만든 쿠데타에 자금을 대지 않음"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 최근 1년 이내에 우리를 거절한 적이 없음"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "ko": "정부 인정"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "ko": "우리 정부가 인정받다"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "ko": "우리 정부가 인정받지 못하다"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "ko": "신정부 승인"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "ko": "다음 달부터 [SCOPE.sCountry('target_country').GetName]의 정부가 [concept_legitimacy]을 잃습니다. 우리가 열강이면 #v 3#!, 강대국이면 #v 2#!, 그 외에는 #v 1#!을 잃습니다."
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "ko": "우리가 그 정부를 인정하거나, 그 정부가 우리에게 [concept_obligation]을 빚지거나, 정부가 5년 동안 집권하면 불인정이 끝납니다. 분단된 민족의 한쪽인 경우에는 휴전선이 유지되는 동안 계속됩니다. 그 후에는 이 정부를 다시 거부할 수 없습니다."
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "ko": "인수국이 국립은행을 유지하고 채무국보다 순위가 높거나 경제 규모가 크며, 채무국이 #R 채무 불이행 상태#!임. 지급 불능 정부만이 이를 요구할 수 있는 근거임"
@@ -66922,6 +67470,30 @@
  "te_regimental_chaplains_ministry": {
   "en": "Chaplains in the Ranks",
   "ko": "부대 안의 군종"
+ },
+ "te_renounced_plays_join_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no one but a defender or an [concept_overlord] to be joined",
+  "ko": "$te_renunciation_of_war$에 구속되지 않음 (이는 방어 측이나 [concept_overlord] 외에는 누구에게도 가담하지 못하게 함)"
+ },
+ "te_renounced_plays_start_tt": {
+  "en": "Not bound by a $te_renunciation_of_war$, which allows no play except for independence from an [concept_overlord]",
+  "ko": "$te_renunciation_of_war$에 구속되지 않음 (이는 [concept_overlord]으로부터의 독립을 위한 것 외에는 어떤 외교전도 허용하지 않음)"
+ },
+ "te_renounced_plays_tt": {
+  "en": "We are not bound by a $te_renunciation_of_war$",
+  "ko": "우리는 $te_renunciation_of_war$에 구속되지 않음"
+ },
+ "te_renunciation_ai_beaten": {
+  "en": "from its recent defeat",
+  "ko": "최근의 패배에 따라"
+ },
+ "te_renunciation_ai_claims": {
+  "en": "from land it still claims",
+  "ko": "여전히 명분을 가진 영토에 따라"
+ },
+ "te_renunciation_ai_threat": {
+  "en": "from the threat the other country poses",
+  "ko": "상대 국가가 가하는 위협에 따라"
  },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
@@ -67967,6 +68539,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "ko": "양국 모두 [concept_te_ct_network]에서 오는 [concept_te_ct_threat]을 #G 25%#! 덜고 [concept_te_ct_foil]을 #G 3%#! 더합니다. 협력국은 최대 세 나라까지 계산됩니다"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "ko": "깨진 독립 약속"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "ko": "약속을 철회합니다.\\n• [concept_colonial_stability]를 #R 10#! 잃습니다.\\n• #v 5#!년 동안 누구에게도 날짜를 약속할 수 없으며, 이 영토나 종속국에는 #v 10#!년 동안 약속할 수 없습니다.\\n• 영토에서는 많은 사람이 급진파가 되고, 그들의 [concept_political_movement]은 #v 5#!년 동안 [concept_activism]이 #R 15%#! 증가합니다.\\n• 종속국은 [concept_liberty_desire]이 #R 30#! 증가합니다."
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "ko": "활성 상태의 의석을 가진 유엔 회원국이어야 함"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "ko": "오늘 독립합니다. 준비 기간이 길었을수록 새 정부는 더 많은 [concept_legitimacy]을 가지고 시작합니다."
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "ko": "최근 #v 10#!년 이내에 이곳에서 약속을 깬 적이 없어야 함"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "ko": "독립을 약속한 적이 없어야 함"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "ko": "그날이 연기된 적이 없어야 함"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "ko": "유엔 신탁 통치 아래에 있지 않아야 함"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "ko": "자치 준비 완료"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 10#!년 후 독립합니다. 마지막 5년 동안은 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +10#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 15#!년 후 독립합니다. 마지막 5년 동안은 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +15#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 5#!년 후 독립합니다. 지금부터 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +5#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ko": "해당 영토는 유엔 신탁 통치 아래에 놓이며, #v 10#!년 후 독립합니다. 지금부터 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n더 일찍 해방할 수는 있습니다. 그날을 연기하거나 약속을 철회할 수는 없습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n\\n새 국가는 #G +10#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "ko": "독립 약속"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "ko": "그날이 #v 2#!년 미뤄집니다. 약속은 한 번만 연기할 수 있습니다.\\n[concept_colonial_stability]를 #R 5#! 잃습니다. 종속국은 [concept_liberty_desire]이 #R 10#! 증가합니다."
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "ko": "[SCOPE.sState('te_sg_shown').GetName](와)과 함께 #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!개월 후 독립을 약속함. 그곳에는 입법 평의회가 있습니다."
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "ko": "[SCOPE.sState('te_sg_shown').GetName](와)과 함께 #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!개월 후 독립을 약속함. 자체 장관들이 통치합니다."
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "ko": "최근 #v 5#!년 이내에 독립 약속을 깬 적이 없어야 함"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "ko": "제정이 정체되지 않는 첫 번째 이후 점검 시점에 [concept_government]의 다른 정당 중에서 선택합니다."
@@ -68411,6 +69055,78 @@
   "en": "Space Forces",
   "ko": "우주군"
  },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "ko": "[GetGlobalVariable('te_spr_a').GetCountry.GetName](와)과 [GetGlobalVariable('te_spr_b').GetCountry.GetName] 사이에서 [concept_te_non_alignment]을 택합니다. 그 혜택은 두 입지 중 낮은 쪽에 따라 커집니다. 혜택은 $je_te_superpowers$ [concept_journal_entry]에 표시됩니다."
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "ko": "우리는 더 이상 두 초강대국 중 하나가 아닙니다."
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "ko": "우리는 더 이상 비동맹국이 아닙니다. #R 10#!년 동안 다시 이 입장을 택할 수 없습니다."
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "ko": "우리와 다른 적대적인 열강이 세계에서 [Concept('concept_power_bloc','세력 블록')]의 양대 대표국이라면, 우리 사이의 $je_te_superpowers$은 1년이 아니라 몇 달 안에 시작됩니다."
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "ko": "[SCOPE.sCountry('te_spr_n').GetName](이)가 자금을 받습니다."
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "ko": "[SCOPE.sCountry('te_spr_n').GetName]의 정부는 선택해야 합니다. 굴복하면 [SCOPE.sCountry('te_spr_ahead').GetName](와)과의 관계도가 #G 20#! 떨어지고 우리와의 관계도는 #G 15#! 오릅니다. 버티면 우리와의 관계도가 #R 25#! 떨어집니다."
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "ko": "아무것도 달라지지 않습니다."
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "ko": "우리는 독립국이며 봉기 세력이 아님"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "ko": "[concept_power_bloc]에 속해 있지 않음"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "ko": "두 초강대국 사이에 핵 위기가 없음"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "ko": "최근 10년 이내에 비동맹을 포기한 적이 없음"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "ko": "두 초강대국이 서로 전쟁 중이 아님"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "ko": "$je_te_superpowers$ [concept_journal_entry]을 얻습니다. 두 초강대국 중 하나로서 [concept_te_spr_strain]에 따라 이득을 얻고 대가를 치릅니다."
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName](을)를 초청합니다. 상대 정부가 참석하면 대립도가 최대 #G 10#! 떨어지고 관계도가 #G 10#! 오릅니다. 거절하면 관계도가 #R 5#! 떨어집니다."
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "ko": "초강대국에 맞서 버팀"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "ko": "대립도"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "ko": "[concept_te_spr_strain]가 최대 #G 10#! 감소합니다."
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "ko": "저버린 약속"
+ },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
   "ko": "#v 없음#!"
@@ -68768,8 +69484,8 @@
   "ko": "군대 제한에서"
  },
  "te_ta_ai_partner_size": {
-  "en": "What This Partner Brings",
-  "ko": "이 상대가 가져오는 것"
+  "en": "from what this partner brings",
+  "ko": "이 상대가 가져오는 것에 따라"
  },
  "te_ta_ai_pop_transfer_share": {
   "en": "from the share of people moved",
@@ -68896,8 +69612,8 @@
   "ko": "임무단의 필요와 주둔국과의 유대에서"
  },
  "te_un_support_donor_tt": {
-  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], is not under UN sanctions, is not in default and is not at war with the host",
-  "ko": "지원국은 독자적으로 외교 정책을 수행하고, [concept_un_dues]을 납부하며, 유엔 제재를 받지 않고, 채무 불이행 상태가 아니며, 주둔국과 전쟁 중이 아닌 국제 연합 회원국임"
+  "en": "The donor is a member of the United Nations that conducts its own foreign policy, pays its [concept_un_dues], does not have its UN credentials suspended, is not under UN sanctions, is not in default and is not at war with the host",
+  "ko": "지원국은 독자적으로 외교 정책을 수행하고, [concept_un_dues]을 납부하며, 유엔 신임장이 정지되지 않았으며, 유엔 제재를 받지 않고, 채무 불이행 상태가 아니며, 주둔국과 전쟁 중이 아닌 국제 연합 회원국임"
  },
  "te_un_support_effect_tt": {
   "en": "Raises the [concept_un_mission]'s strength. A sum equal to the mission's cost adds as much as one more contributor, and all donors together never add as much as two. The cost is 5% a year of the state's share of its country's GDP, and at least £5,000 a week.",
@@ -69388,8 +70104,8 @@
   "ko": "상시 지침"
  },
  "te_we_standing_tt": {
-  "en": "What we do when bids are called for this event. It also counts for a call that is open now.",
-  "ko": "이 행사의 유치 신청이 공고될 때 우리가 할 일입니다. 지금 접수 중인 공고에도 적용됩니다."
+  "en": "What we do when bids are next called for this event. If bids are open now, it only sets whether the top bar tells us.",
+  "ko": "이 행사의 유치 신청이 다음에 공고될 때 우리가 할 일입니다. 지금 접수 중이라면 상단 바에 알림을 표시할지만 정합니다."
  },
  "te_we_we_have": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! [concept_ch_soft_power]",
@@ -70095,6 +70811,14 @@
   "en": "Strategic Arms Limitation Treaty",
   "ko": "전략 무기 제한 조약"
  },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "ko": "$SIGNING_LOCATION$ 원조 협정"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "ko": "$SIGNING_LOCATION$ 차관 협정"
+ },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",
   "ko": "$SIGNING_LOCATION$ 임무 지원 협정"
@@ -70594,6 +71318,10 @@
  "un_found_tech_early_tt": {
   "en": "You have researched $multilateral_alliances$ or $intergovernmental_organizations$",
   "ko": "$multilateral_alliances$ 또는 $intergovernmental_organizations$ 기술을 연구함"
+ },
+ "un_founder_recognized_tt": {
+  "en": "Most countries recognize this government",
+  "ko": "대부분의 국가가 이 정부를 승인함"
  },
  "un_founding_cost_modifier": {
   "en": "UN Founding Costs",

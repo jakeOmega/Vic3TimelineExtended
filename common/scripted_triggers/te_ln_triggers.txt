@@ -1,0 +1,139 @@
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md). Values: te_ln_values.txt; effects: te_ln_effects.txt.
+
+# THE SWITCH for the whole system: a proposal, off until the owner takes it in. Off, neither article can be drafted, the
+# decision is hidden, no entry opens and no pulse runs.
+te_ln_on = {
+	always = no
+}
+
+# Country scope: it owes another government.
+te_ln_owes = {
+	has_variable = te_ln_left
+	has_variable = te_ln_lender
+}
+
+# Country scope: the entry stands, for a debtor and for a lender. The monthly pulse adds it on this and its invalid
+# outcome ends it on this.
+te_ln_stands = {
+	te_ln_on = yes
+	NOT = { is_country_type = decentralized }
+	OR = {
+		te_ln_owes = yes
+		has_variable = te_ln_lent
+	}
+}
+
+# Country scope: the monthly pulse has something to do here.
+te_ln_has_business = {
+	te_ln_on = yes
+	OR = {
+		te_ln_owes = yes
+		has_variable = te_ln_lent
+		has_variable = te_ln_aided
+	}
+}
+
+# Country scope, a debtor: the lender is there to be paid.
+te_ln_lender_lives = {
+	te_ln_owes = yes
+	var:te_ln_lender ?= { is_country_alive = yes }
+}
+
+# Country scope, a debtor: it is at war with its lender, so nothing is paid and no interest runs.
+te_ln_at_war_with_lender = {
+	te_ln_lender_lives = yes
+	var:te_ln_lender = { save_temporary_scope_as = te_ln_foe }
+	has_war_with = scope:te_ln_foe
+}
+
+# Country scope, a donor: it can promise new aid. Aid already promised stops only in default.
+te_ln_can_give = {
+	in_default = no
+	scaled_debt < te_ln_aid_debt_ceiling
+}
+
+# Treaty scope: it holds nothing but Economic Aid, so it can end with it.
+te_ln_only_aid = {
+	NOT = {
+		any_scope_article = {
+			NOT = { has_type = te_economic_aid }
+		}
+	}
+}
+
+# Country scope; root the donor. Economic Aid could go here at all: poorer than the donor by far, known to it and not
+# its enemy, and with none from it yet.
+te_ln_can_be_helped = {
+	NOT = { this = root }
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	OR = {
+		is_subject = no
+		is_subject_of = root
+	}
+	country_gdp_per_capita < root.te_ln_poor_line
+	has_diplomatic_relevance = root
+	NOT = { has_war_with = root }
+	NOT = { has_variable = te_ln_offer_bp }
+	NOT = { has_diplomatic_pact = { who = root type = rivalry } }
+	relations:root > relations_threshold:poor
+	NOT = {
+		any_scope_treaty = {
+			binds = root
+			any_scope_article = {
+				has_type = te_economic_aid
+				source_country ?= root
+			}
+		}
+	}
+}
+
+# Country scope; root the donor: hurt by a war, or sinking in debt.
+te_ln_hurt = {
+	te_ln_can_be_helped = yes
+	OR = {
+		any_scope_state = { devastation > 0.1 }
+		scaled_debt >= 0.25
+	}
+}
+
+# Country scope; root the donor: in its bloc, or a friend.
+te_ln_friend = {
+	te_ln_can_be_helped = yes
+	OR = {
+		is_in_same_power_bloc = root
+		relations:root >= relations_threshold:amicable
+	}
+}
+
+# Country scope, the donor of a program being announced; scope:te_ln_guest is next.
+te_ln_fits_budget = {
+	has_variable = te_ln_pledged
+	te_ln_pledged_with_guest <= te_ln_program_budget
+}
+
+# Country scope, a debtor.
+te_ln_lender_is_rival = {
+	te_ln_lender_lives = yes
+	var:te_ln_lender = { save_temporary_scope_as = te_ln_foe }
+	has_diplomatic_pact = { who = scope:te_ln_foe type = rivalry }
+}
+
+# Country scope; root a lender: this country still owes it (te_ln.1, answered days later).
+te_ln_owes_root = {
+	te_ln_owes = yes
+	var:te_ln_lender ?= root
+}
+
+# A loan's can_ratify: the borrower owes nobody, or the new loan is another lender's and pays the old one off.
+te_ln_draft_replaces_older = {
+	OR = {
+		scope:target_country = { te_ln_owes = no }
+		scope:target_country = {
+			te_ln_owes = yes
+			NOT = { var:te_ln_lender ?= scope:source_country }
+			te_ln_at_war_with_lender = no
+			var:te_ln_left <= te_ln_draft_sum
+		}
+	}
+}

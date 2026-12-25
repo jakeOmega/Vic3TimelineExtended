@@ -1,0 +1,223 @@
+﻿namespace = te_ln
+
+# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md). Everything here is behind te_ln_on.
+#
+# te_ln.1   to the lender: a debtor asks for better terms
+# te_ln.10  to a donor: who the aid program is for
+# te_ln.11  to an invited country: accept the aid or not
+# te_ln.90  hidden: three days after, whether the treaty was made
+
+te_ln.1 = {
+	type = country_event
+	placement = scope:te_ln_debtor
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	title = te_ln.1.t
+	desc = te_ln.1.d
+	flavor = te_ln.1.f
+
+	duration = 3
+
+	# Five years more to pay
+	option = {
+		name = te_ln.1.a
+		default_option = yes
+		change_relations = { country = scope:te_ln_debtor value = 10 }
+		custom_tooltip = {
+			text = te_ln.1.a_tt
+			scope:te_ln_debtor = {
+				if = {
+					limit = { te_ln_owes_root = yes }
+					te_ln_longer = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	# A quarter less to pay
+	option = {
+		name = te_ln.1.b
+		change_relations = { country = scope:te_ln_debtor value = 25 }
+		custom_tooltip = {
+			text = te_ln.1.b_tt
+			scope:te_ln_debtor = {
+				if = {
+					limit = { te_ln_owes_root = yes }
+					te_ln_write_off = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = {
+					is_in_same_power_bloc = scope:te_ln_debtor
+					scope:te_ln_debtor = { in_default = yes }
+				}
+				add = 30
+			}
+		}
+	}
+
+	# The terms stand
+	option = {
+		name = te_ln.1.c
+		change_relations = { country = scope:te_ln_debtor value = -10 }
+		custom_tooltip = {
+			text = te_ln.1.c_tt
+			scope:te_ln_debtor = { post_notification = te_ln_terms_refused }
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = { scope:te_ln_debtor.relations:root < relations_threshold:neutral }
+				add = 60
+			}
+		}
+	}
+}
+
+te_ln.10 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "europenorthamerica_london_center" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = te_ln.10.t
+	desc = te_ln.10.d
+	flavor = te_ln.10.f
+
+	duration = 3
+
+	# The countries a war has hurt
+	option = {
+		name = te_ln.10.a
+		default_option = yes
+		trigger = {
+			any_country = { te_ln_hurt = yes }
+		}
+		custom_tooltip = {
+			text = te_ln.10.a_tt
+			te_ln_announce = { WHO = te_ln_hurt BP = 250 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	# Our friends
+	option = {
+		name = te_ln.10.b
+		trigger = {
+			any_country = { te_ln_friend = yes }
+		}
+		custom_tooltip = {
+			text = te_ln.10.b_tt
+			te_ln_announce = { WHO = te_ln_friend BP = 150 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	# Not now
+	option = {
+		name = te_ln.10.c
+		custom_tooltip = {
+			text = te_ln.10.c_tt
+			te_pa_drop = { VAR = te_ln_program }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_ln.11 = {
+	type = country_event
+	placement = scope:te_ln_donor
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	title = te_ln.11.t
+	desc = te_ln.11.d
+	flavor = te_ln.11.f
+
+	duration = 3
+
+	option = {
+		name = te_ln.11.a
+		default_option = yes
+		change_relations = { country = scope:te_ln_donor value = 15 }
+		custom_tooltip = {
+			text = te_ln.11.a_tt
+			te_ln_accept_aid = yes
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = te_ln.11.b
+		change_relations = { country = scope:te_ln_donor value = -10 }
+		custom_tooltip = {
+			text = te_ln.11.b_tt
+			te_pa_drop = { VAR = te_ln_offer_bp }
+		}
+		ai_chance = {
+			base = 2
+			# A bloc of its own, led by the donor's rival
+			modifier = {
+				trigger = {
+					power_bloc ?= {
+						power_bloc_leader = {
+							has_diplomatic_pact = { who = scope:te_ln_donor type = rivalry }
+						}
+					}
+				}
+				add = 200
+			}
+		}
+	}
+}
+
+# ROOT = a country that accepted, scope:te_ln_donor. TE_SELF_CHECK te_ln_aid_treaty: a treaty made by script holds the article
+# and its amount. Broken, the aid never arrives (docs/testing/loans-and-aid-playtest.md).
+te_ln.90 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = te_economic_aid
+						target_country ?= root
+						source_country ?= scope:te_ln_donor
+						exists = input_quantity
+						input_quantity > 0
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = te_sc_ln_aid_ok } }
+				set_global_variable = te_sc_ln_aid_ok
+				debug_log = "TE_SELF_CHECK OK te_ln_aid_treaty ([THIS.GetCountry.GetTagName] has its aid treaty) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = te_sc_ln_aid_broken } }
+			set_global_variable = te_sc_ln_aid_broken
+			debug_log = "TE_SELF_CHECK BROKEN te_ln_aid_treaty ([THIS.GetCountry.GetTagName] accepted and has no aid treaty with an amount; see docs/testing/loans-and-aid-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

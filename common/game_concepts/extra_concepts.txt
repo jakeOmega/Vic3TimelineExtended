@@ -671,6 +671,15 @@ concept_te_ct_doctrine = {}
 concept_te_ct_effort = {}
 concept_te_ct_readiness = {}
 concept_te_ct_foil = {}
+
+# Strategic air war (docs/systems/mod_systems/air_war.md). Kept out of the
+# encyclopedia while its game rule is off by default (test_air_war.py).
+concept_te_aw_campaign = {
+	shown_in_encyclopedia = no
+}
+concept_te_aw_strength = {
+	shown_in_encyclopedia = no
+}
 concept_te_ct_network = {}
 
 # One-party leadership (docs/systems/mod_systems/one_party_leadership.md). Kept out
@@ -703,5 +712,23 @@ concept_te_reb_reach = {
 	shown_in_encyclopedia = no
 }
 concept_te_reb_campaign = {
+	shown_in_encyclopedia = no
+}
+
+# Coups and recognition (docs/systems/mod_systems/coups_recognition.md). Kept out of
+# the encyclopedia while te_coup_on is off (test_hidden_while_off.py).
+concept_te_army_coup = {
+	shown_in_encyclopedia = no
+}
+concept_te_new_government = {
+	shown_in_encyclopedia = no
+}
+
+# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md).
+# Kept out of the encyclopedia while te_spr_on is off (test_hidden_while_off.py).
+concept_te_spr_strain = {
+	shown_in_encyclopedia = no
+}
+concept_te_non_alignment = {
 	shown_in_encyclopedia = no
 }

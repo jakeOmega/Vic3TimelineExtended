@@ -44,6 +44,7 @@ NO_TAB = {
     "je_frontier_ai": "no tab yet; the entry is the Frontier AI Race's only panel (frontier_ai.md)",
     "je_te_one_party": "no tab; the entry is the one-party leadership's only panel (one_party_leadership.md)",
     "je_te_rebellions": "no tab; the entry is the system's only panel (rebellions.md)",
+    "je_te_superpowers": "no tab; the entry is the system's only panel (superpower_rivalry.md)",
     "je_te_foreign_property": "no tab; the entry is the system's only panel (nationalization.md)",
     "je_te_political_violence": "no tab while the system is off (counterterrorism.md § The Panel)",
 }

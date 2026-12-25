@@ -2519,7 +2519,7 @@ IMAGES = {
     "strategic_bombing_ruins": {
         "prompt": "A city devastated by strategic bombing: entire blocks reduced to rubble, fires still burning, civilians picking through the ruins. A cathedral standing skeletal against a smoke-filled sky. The deliberate destruction of civilization from the air.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.11"],
+        "events": ["world_war_events.11", "te_aw.1", "te_aw.2"],
     },
     "resistance_underground": {
         "prompt": "An underground resistance cell meeting in a basement: radio transmitter, hidden weapons, forged documents spread on a table. Faces lit by a single bulb. Outside, occupation forces patrol. The secret war behind enemy lines.",
@@ -2640,7 +2640,7 @@ IMAGES = {
     "diplomatic_meeting": {
         "prompt": "At the left of the frame, a trade adviser in a dark suit stands at the end of a long polished mahogany council table, holding up a document bound in plain dark leather as he speaks; ministers in dark suits sit along both sides of the table listening, small down its length. The room has a parquet floor and tall windows hung with heavy cream curtains; the right of the frame is the far end of the table and the curtained windows.",
         "style": "oil painting, academic art, soft afternoon light",
-        "events": ["decolonization_events.60", "te_cfl.10", "te_io_events.1", "te_occ.3"],
+        "events": ["decolonization_events.60", "te_cfl.10", "te_cfl.13", "te_io_events.1", "te_occ.3"],
     },
     "genetic_engineering": {
         "prompt": "At the left of the frame, a plant scientist in a white coat and rubber gloves kneels in a long glass greenhouse, lifting a young cotton plant from a tray of seedlings to look at its roots. Rows of potted maize and soybean plants on steel benches run into the distance; the right of the frame is the sunlit glass roof and the green rows.",

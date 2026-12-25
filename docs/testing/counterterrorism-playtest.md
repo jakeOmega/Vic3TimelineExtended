@@ -17,3 +17,4 @@ What only the game can show of political violence and counterterrorism ([`counte
 5. An event's timed answer ends: a year after Hunt the Cell (`te_ct.1`, third option) the weekly expenses and the authority held are back to the doctrine's own.
 6. Networks abroad: with several countries holding Armed groups of one cause, the Threat hover's Networks abroad line is above 0 for a country with a Militant group of that cause, and signing Security Cooperation lowers it the next month. AI countries sign it with one another.
 7. The panel, once, in an early game and a late one: every figure draws (no blank or raw key), no text ends in "...", and `gui.log` and `debug.log` name no `te_ct` widget. Pressing each doctrine and both Effort steps changes the readings at once.
+8. The map (2026-12-25), once: a struck state's blue or teal stripes stand out on both the palest and the deepest Threat color, and the journal entry's page and the Map Room paint the same.

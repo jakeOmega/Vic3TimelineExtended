@@ -1194,6 +1194,9 @@ class ReviewTest(unittest.TestCase):
         # its Demand: not a law already being enacted, as the petition's (te_pa_orgv_can_demand)
         self.assertIn("NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }",
                       one_line(PT_VALUES, "te_pa_org_talks_ask_demand"))
+        # nor one the government said No to less than twenty years ago (the owner, 2026-12-25)
+        self.assertIn("NOT = { te_pa_gen_od_said_no = { VAR = te_pa_org_demand } }",
+                      one_line(PT_VALUES, "te_pa_org_talks_ask_demand"))
         self.assertIn("NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }",
                       one_line(PT_TRIGGERS, "te_pa_orgv_can_demand"))
         tk = one_line(PT_EFFECTS, "te_pa_org_tk_set")

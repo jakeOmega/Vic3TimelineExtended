@@ -1,0 +1,138 @@
+"""Strategic air war (docs/systems/mod_systems/air_war.md).
+
+Holds what a mistake would hide: every way in reads the rule, the record is cleared whole, each modifier is added at one
+site and dropped before it, the aircraft weights are the units' own, and the figures typed in the text are the script's.
+"""
+import re
+import unittest
+from pathlib import Path
+
+from test_proxy_war import _block, _read
+
+ROOT = Path(__file__).resolve().parent
+TRIGGERS = _read("common/scripted_triggers/te_air_war_triggers.txt")
+EFFECTS = _read("common/scripted_effects/te_air_war_effects.txt")
+VALUES = _read("common/script_values/te_air_war_values.txt")
+MODIFIERS = _read("common/static_modifiers/te_air_war_modifiers.txt")
+BUTTONS = _read("common/scripted_buttons/te_air_war_buttons.txt")
+ENTRY = _read("common/journal_entries/je_te_air_war.txt")
+EVENTS = _read("events/te_air_war_events.txt")
+UNITS = _read("common/combat_unit_types/extra_combat_units.txt")
+WAR_SUPPORT = _read("common/script_values/zz_te_war_support_injections.txt")
+LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
+STATE_VARS = {"te_aw_ind", "te_aw_rail", "te_aw_city", "te_aw_rng"}
+
+
+def _value(name):
+    return float(re.search(rf"^{name} = (-?[\d.]+)\s*$", VALUES, re.M)[1])
+
+
+def _modifier(name):
+    return {k: float(v) for k, v in re.findall(r"^\t(\w+) = (-?[\d.]+)$", _block(MODIFIERS, name), re.M)}
+
+
+def _text(key):
+    return re.search(rf'^ {re.escape(key)}:0 "(.*)"$', LOC, re.M)[1]
+
+
+class TeardownTests(unittest.TestCase):
+    def test_every_way_in_reads_the_rule_and_the_war(self):
+        self.assertIn("te_air_war_enabled", _block(TRIGGERS, "te_air_war_on"))
+        for name in ("te_aw_runs", "te_aw_stands"):
+            with self.subTest(trigger=name):
+                body = _block(TRIGGERS, name)
+                self.assertIn("te_air_war_on = yes", body)
+                self.assertIn("is_at_war = yes", body)
+
+    def test_the_rule_is_off_by_default(self):
+        rules = _read("common/game_rules/extra_game_rules.txt")
+        self.assertIn("default = te_air_war_disabled", _block(rules, "te_air_war_rule"))
+
+    def test_the_concepts_stay_out_of_the_encyclopedia_with_it(self):
+        off = "default = te_air_war_disabled" in _read("common/game_rules/extra_game_rules.txt")
+        concepts = _read("common/game_concepts/extra_concepts.txt")
+        for name in ("concept_te_aw_campaign", "concept_te_aw_strength"):
+            with self.subTest(concept=name):
+                self.assertEqual("shown_in_encyclopedia = no" in _block(concepts, name), off)
+
+    def test_the_entry_ends_with_the_record(self):
+        outcome = _block(ENTRY, "je_te_air_war").split("outcome = {")[1]
+        self.assertIn("te_aw_stands = no", outcome)
+        self.assertIn("te_aw_end = yes", outcome)
+
+    def test_end_clears_every_country_variable(self):
+        used = set(re.findall(r"(?<!global_)(?<!local_)\bset_variable = (?:\{ name = )?(te_aw_\w+)",
+                              EFFECTS + BUTTONS + EVENTS))
+        cleared = set(re.findall(r"remove_variable = (te_aw_\w+)", _block(EFFECTS, "te_aw_end")))
+        self.assertEqual(used - STATE_VARS, cleared)
+
+    def test_a_state_drops_its_damage_with_the_rule(self):
+        body = _block(EFFECTS, "te_aw_state_month")
+        self.assertIn("te_air_war_on = no", body)
+        for var in STATE_VARS - {"te_aw_rng"}:
+            self.assertIn(f"remove_variable = {var}", body)
+
+
+class ModifierTests(unittest.TestCase):
+    def test_one_site_each_and_dropped_first(self):
+        names = re.findall(r"^(te_aw_\w+_modifier) = \{", MODIFIERS, re.M)
+        self.assertEqual(len(names), 5)
+        for name in names:
+            with self.subTest(modifier=name):
+                self.assertEqual(EFFECTS.count(f"name = {name}"), 1)
+                self.assertEqual(EFFECTS.count(f"remove_modifier = {name}"), 1)
+        for refresh, drop in (("te_aw_refresh_state", "te_aw_drop_state_modifiers"),
+                              ("te_aw_refresh_country", "te_aw_drop_country_modifiers")):
+            body = _block(EFFECTS, refresh)
+            self.assertLess(body.index(drop), body.index("te_aw_add_losses" if "country" in refresh else "add_modifier"))
+
+    def test_the_war_support_lines_are_per_war(self):
+        for key in ("WAR_SUPPORT_TE_AW_CITIES_BOMBED", "WAR_SUPPORT_TE_AW_HARDENED"):
+            with self.subTest(line=key):
+                before = WAR_SUPPORT[:WAR_SUPPORT.index(key)]
+                self.assertIn("is_war_participant = scope:te_aw_ws_bomber", before[-300:])
+
+
+class BalanceTests(unittest.TestCase):
+    def test_strength_counts_each_aircraft_by_its_offense(self):
+        offense = {}
+        for name in re.findall(r"^(combat_unit_type_\w+)\s*=\s*\{", UNITS, re.M):
+            body = _block(UNITS, name)
+            if "combat_unit_group_aircraft" in body:
+                offense[name] = float(re.search(r"unit_offense_add = ([\d.]+)", body)[1])
+        body = _block(VALUES, "te_aw_force_now")
+        weights = {n: float(w or 1) for n, w in
+                   re.findall(r'unit_type:(combat_unit_type_\w+)\)"(?: multiply = ([\d.]+))?', body)}
+        self.assertEqual(set(weights), set(offense))
+        first = offense["combat_unit_type_bomber_aircraft"]
+        for name, weight in weights.items():
+            with self.subTest(unit=name):
+                self.assertAlmostEqual(weight, offense[name] / first, delta=0.02 * weight)
+        away = _modifier("te_aw_away_modifier")
+        for name in offense:
+            for side in ("offense", "defense"):
+                self.assertIn(f"unit_{name}_{side}_mult", away)
+
+    def test_figures_in_the_text(self):
+        industry = _modifier("te_aw_industry_damage_modifier")["building_group_bg_manufacturing_throughput_add"]
+        rail = _modifier("te_aw_rail_damage_modifier")["state_infrastructure_mult"]
+        away = _modifier("te_aw_away_modifier")["unit_combat_unit_type_bomber_aircraft_offense_mult"]
+        self.assertIn(f"#G {-industry:.0%}#!", _text("te_aw_industry_button_tt"))
+        self.assertIn(f"#G {-rail:.0%}#!", _text("te_aw_rail_button_tt"))
+        self.assertIn(f"#R {-away:.0%}#!", _text("te_aw_more_button_tt"))
+        self.assertIn(f"#G {-away:.0%}#!", _text("te_aw_less_button_tt"))
+        self.assertIn(f"#G {1 - _value('te_aw_shelter_mult'):.0%}#!", _text("te_aw.1.a_tt"))
+        self.assertIn(f"{_value('te_aw_region_share'):.0%} of its damage", _text("concept_te_aw_campaign_desc"))
+        self.assertIn("value = 1.25", _block(VALUES, "te_aw_home_share"))
+        self.assertIn("#G 25%#! more", _text("te_aw_home_button_tt"))
+
+    def test_bombed_cities_harden_after_eight_months(self):
+        body = _block(VALUES, "te_aw_terror_support")
+        step = float(re.search(r"multiply = ([\d.]+)", body)[1])
+        start = float(re.search(r"subtract = ([\d.]+)", body)[1])
+        self.assertEqual(start / step, 8)
+        self.assertIn("After eight months", _text("te_aw_cities_button_tt"))
+
+
+if __name__ == "__main__":
+    unittest.main()

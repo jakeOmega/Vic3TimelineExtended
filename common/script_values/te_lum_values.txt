@@ -1053,6 +1053,10 @@ te_lum_d_tax = {
 	value = var:te_lum_b_tax
 	subtract = var:te_lum_h_tax
 }
+te_lum_d_prize = {
+	value = var:te_lum_b_prize
+	subtract = var:te_lum_h_prize
+}
 te_lum_d_stand = {
 	value = var:te_lum_b_stand
 	subtract = var:te_lum_h_stand

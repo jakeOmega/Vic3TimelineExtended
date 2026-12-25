@@ -1,0 +1,23 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY AND NON-ALIGNMENT: hooks
+# (docs/systems/mod_systems/superpower_rivalry.md)
+# ============================================================================
+# With the switch off, one trigger a month and nothing else.
+
+on_monthly_pulse = {
+	on_actions = { te_spr_month_on_action te_spr_off_on_action }
+}
+te_spr_month_on_action = {
+	trigger = { te_spr_on = yes }
+	effect = { te_spr_month = yes }
+}
+te_spr_off_on_action = {
+	trigger = {
+		te_spr_on = no
+		OR = {
+			has_global_variable = te_spr_a
+			has_global_variable = te_spr_wait
+		}
+	}
+	effect = { te_spr_clear = yes }
+}

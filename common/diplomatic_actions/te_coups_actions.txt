@@ -1,0 +1,271 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - diplomatic actions (docs/systems/mod_systems/coups_recognition.md)
+# Silence accepts a new government. Refusing it is the act.
+# ============================================================================
+
+te_rec_refuse_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/un_lobby_against_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = yes
+	should_notify_third_parties = yes
+	show_in_lens = no
+
+	selectable = {
+		te_coup_on = yes
+		is_subject = no
+		is_revolutionary = no
+		is_secessionist = no
+		NOT = { is_country_type = decentralized }
+	}
+
+	potential = {
+		te_coup_on = yes
+		scope:target_country = {
+			te_rec_in_question = yes
+			NOT = { is_subject_of = ROOT }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_rec_need_not_settled_tt
+			scope:target_country = {
+				NAND = {
+					has_variable_list = te_rec_settled
+					is_target_in_variable_list = { name = te_rec_settled target = ROOT }
+				}
+			}
+		}
+	}
+
+	accept_effect = {
+		add_lobby_appeasement_from_diplomacy_unidirectional = {
+			FIRST = root
+			SECOND = scope:target_country
+			PRO_AMOUNT = -2
+			ANTI_AMOUNT = 2
+			FACTOR = appeasement_special_events_negative
+		}
+		custom_tooltip = te_rec_refuse_effect_tt
+		custom_tooltip = te_rec_refuse_end_tt
+		hidden_effect = {
+			scope:target_country = {
+				add_to_variable_list = { name = te_rec_first_year target = ROOT days = 365 }
+				if = {
+					limit = { NOT = { has_global_variable = te_sc_rec_logged } }
+					set_global_variable = te_sc_rec_logged
+					trigger_event = { id = te_coup.3 days = 40 }
+				}
+			}
+		}
+	}
+
+	pact = {
+		cost = 25
+		is_hostile = yes
+		is_two_sided_pact = no
+		show_in_outliner = yes
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		relations_progress_per_day = -1
+
+		# The refused country asks (te_rec_ask_action); it can't simply cancel.
+		target_can_break = {
+			always = no
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_rec_need_in_question_tt
+					scope:target_country = { te_rec_in_question = yes }
+				}
+			}
+		}
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_rec_need_no_obligation_tt
+					NOT = { scope:target_country = { owes_obligation_to = ROOT } }
+				}
+			}
+		}
+
+		manual_break_effect = {
+			custom_tooltip = te_rec_lift_effect_tt
+			hidden_effect = {
+				scope:target_country = {
+					add_to_variable_list = { name = te_rec_settled target = ROOT }
+				}
+			}
+		}
+		# An obligation by another road settles it as well, so nobody is paid twice.
+		# A government that comes after clears the list (te_rec_open).
+		auto_break_effect = {
+			scope:target_country ?= {
+				add_to_variable_list = { name = te_rec_settled target = ROOT }
+			}
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			te_rec_wish > 0
+			can_afford_diplomatic_action = { target = scope:target_country type = te_rec_refuse_action }
+			influence >= 200
+		}
+
+		will_break = {
+			OR = {
+				te_rec_wish < te_rec_lift_below
+				influence < 0
+			}
+		}
+
+		propose_score = {
+			value = 10
+		}
+	}
+}
+
+# The refused government asks one country to accept it and owes it an obligation.
+te_rec_ask_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
+	groups = {
+		general
+	}
+	requires_approval = yes
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = no
+	show_in_lens = no
+	can_use_obligations = no
+
+	selectable = {
+		te_rec_in_question = yes
+	}
+
+	potential = {
+		te_rec_in_question = yes
+		te_rec_refused_by = { WHO = scope:target_country }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_rec_need_a_year_tt
+			NAND = {
+				has_variable_list = te_rec_first_year
+				is_target_in_variable_list = { name = te_rec_first_year target = scope:target_country }
+			}
+		}
+		custom_tooltip = {
+			text = te_rec_need_not_turned_down_tt
+			NAND = {
+				has_variable_list = te_rec_turned_down
+				is_target_in_variable_list = { name = te_rec_turned_down target = scope:target_country }
+			}
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = te_rec_ask_effect_tt
+		scope:target_country = {
+			remove_diplomatic_pact = {
+				country = ROOT
+				type = te_rec_refuse_action
+			}
+		}
+		set_owes_obligation_to = {
+			country = scope:target_country
+			setting = yes
+		}
+		change_relations = { country = scope:target_country value = 10 }
+		hidden_effect = {
+			add_to_variable_list = { name = te_rec_settled target = scope:target_country }
+		}
+	}
+
+	decline_effect = {
+		custom_tooltip = te_rec_ask_declined_tt
+		hidden_effect = {
+			add_to_variable_list = { name = te_rec_turned_down target = scope:target_country days = 365 }
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			scope:target_country = { country_rank >= rank_value:major_power }
+			legitimacy < 50
+			NOT = { te_rec_hostile_to = { TARGET = scope:target_country } }
+		}
+
+		propose_score = {
+			value = 10
+		}
+
+		# ROOT is the country that refuses, scope:actor the one that asks.
+		accept_score = {
+			value = 0
+			add = {
+				desc = "TE_REC_ACCEPT_BASE"
+				value = 60
+			}
+			if = {
+				limit = { te_rec_hostile_to = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_REC_ACCEPT_HOSTILE"
+					value = -30
+				}
+			}
+			if = {
+				limit = { te_rec_other_camp = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_REC_ACCEPT_CAMP"
+					value = -25
+				}
+			}
+			if = {
+				limit = { te_rec_misses_vote = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_REC_ACCEPT_VOTE"
+					value = -20
+				}
+			}
+			if = {
+				limit = { te_rec_owed_property = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_REC_ACCEPT_PROPERTY"
+					value = -25
+				}
+			}
+			if = {
+				limit = { te_rec_backs_other_half = { TARGET = scope:actor } }
+				add = {
+					desc = "TE_REC_ACCEPT_OTHER_HALF"
+					value = -65
+				}
+			}
+			if = {
+				limit = { "relations(scope:actor)" >= relations_threshold:cordial }
+				add = {
+					desc = "TE_REC_ACCEPT_RELATIONS"
+					value = 30
+				}
+			}
+		}
+	}
+}

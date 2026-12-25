@@ -115,6 +115,10 @@ class RecordTests(unittest.TestCase):
         self.assertNotIn("te_prc_refresh", _block(EFFECTS, "te_prc_set_stage"))
         self.assertNotIn("te_prc_choose_stage", _block(EFFECTS, "te_prc_ai_choose"))
 
+    def test_goods_held_back_until_controls_end_come_out_then(self):
+        self.assertRegex(_block(EFFECTS, "te_prc_refresh"), r"else = \{\s*te_prc_drop_empty_shelves = yes")
+        self.assertIn("te_prc_drop_empty_shelves = yes", _block(EFFECTS, "te_prc_end"))
+
     def test_every_event_modifier_has_a_term(self):
         for line in re.findall(r"add_modifier = \{[^}]*\}", EVENTS):
             self.assertIn("months = ", line)

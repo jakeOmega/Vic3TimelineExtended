@@ -14,6 +14,7 @@
 #    te_ops_awaiting      a change of leader is being settled (timed)
 #    te_ops_style_lock, te_ops_purge_lock   button cooldowns (timed)
 #    te_ops_check         what te_one_party.11 looks at: 1 a congress, 2 a takeover
+#    te_ops_check_who     the character it expects to find in office
 #    te_ops_own_succession   set by a scenario whose own script picks the next
 #                         ruler: the next death asks nothing. The scenario
 #                         removes it.
@@ -59,6 +60,29 @@ te_ops_close = {
 	remove_variable = te_ops_police
 	remove_variable = te_ops_style
 	remove_variable = te_ops_months
+	te_ops_drop_timers = yes
+	te_ops_stop_rewards = yes
+	if = {
+		limit = { has_variable = te_ops_policing }
+		remove_variable = te_ops_policing
+	}
+	te_ops_forget_congress = yes
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_show_trial }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_purged }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_interregnum }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_defied_congress }
+	every_interest_group = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_honored }
+	}
+}
+
+# Country scope. Every timed variable of the record, and an open plot's.
+te_ops_drop_timers = {
 	if = {
 		limit = { has_variable = te_ops_quiet }
 		remove_variable = te_ops_quiet
@@ -76,13 +100,21 @@ te_ops_close = {
 		remove_variable = te_ops_purge_lock
 	}
 	te_ops_plot_done = yes
-	te_ops_stop_rewards = yes
+}
+
+# Scope: a civil war's winner, after the merge (te_civil_war_on_won). Rebels who won
+# have the old government's record. Nothing shows that an inherited timed variable
+# still runs out, and te_ops_awaiting or coup_event_active left for good would stop
+# the entry, or every coup, so they lose the timed ones. The next pulse finds a
+# ruler without the mark and starts a new leader. A government that won keeps its own.
+te_ops_repair_after_civil_war = {
 	if = {
-		limit = { has_variable = te_ops_policing }
-		remove_variable = te_ops_policing
+		limit = {
+			var:te_cw_rebels_won ?= 1
+			has_variable = te_ops_party
+		}
+		te_ops_drop_timers = yes
 	}
-	remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
-	remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
 }
 
 # Country scope, from te_cfl_draw_line: an armistice cost it more people than it gained. No war was lost, so
@@ -123,6 +155,23 @@ te_ops_month = {
 		}
 		if = {
 			limit = { ruler = { has_variable = te_ops_leads } }
+			# A leader whom a coup sent into exile kept the mark, and may be back, here or elsewhere.
+			every_scope_character = {
+				limit = {
+					has_variable = te_ops_leads
+					is_ruler_of_own_country = no
+				}
+				remove_variable = te_ops_leads
+			}
+			# Collective Governance leaves no room for Personal Rule, also when it is enacted later.
+			if = {
+				limit = {
+					var:te_ops_style ?= 2
+					has_law_or_variant = law_type:law_direct_democracy
+				}
+				te_ops_leave_personal_rule = yes
+				set_variable = { name = te_ops_style value = 0 }
+			}
 			change_variable = { name = te_ops_months add = 1 }
 			change_variable = { name = te_ops_party add = te_ops_party_step }
 			change_variable = { name = te_ops_army add = te_ops_army_step }
@@ -232,7 +281,8 @@ te_ops_forget_congress = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_open_congress }
 }
 
-# Country scope. Every commander gets the modifier once; new ones the next month.
+# Country scope, from the button and then each month. The modifier runs for two
+# months, so a commander who leaves the country doesn't keep it.
 te_ops_reward_commanders = {
 	every_scope_character = {
 		limit = {
@@ -240,9 +290,9 @@ te_ops_reward_commanders = {
 				has_role_of_type = general
 				has_role_of_type = admiral
 			}
-			NOT = { has_modifier = te_ops_rewarded }
 		}
-		add_modifier = { name = te_ops_rewarded }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_rewarded }
+		add_modifier = { name = te_ops_rewarded months = 2 }
 	}
 }
 
@@ -403,7 +453,7 @@ te_ops_rival_takes_over = {
 		te_ops_shift = { PILLAR = police BY = 20 }
 	}
 	set_variable = { name = te_ops_quiet days = 730 }
-	te_ops_look_later = { WHAT = 2 }
+	te_ops_look_later = { WHAT = 2 WHO = te_ops_new }
 }
 
 # Country scope. Puts the last leader, scope:te_ops_old, back after an election.
@@ -431,12 +481,15 @@ te_ops_call_congress = {
 	}
 }
 
-# Country scope. The self-checks of te_one_party.11, each once a game.
+# Country scope. The self-checks of te_one_party.11, each once a game. $WHO$ = the
+# saved scope of the character just seated: the pulse marks whoever rules, so the
+# mark alone would prove nothing.
 te_ops_look_later = {
 	if = {
 		limit = { NOT = { has_global_variable = te_ops_looked_$WHAT$ } }
 		set_global_variable = te_ops_looked_$WHAT$
 		set_variable = { name = te_ops_check value = $WHAT$ }
+		set_variable = { name = te_ops_check_who value = scope:$WHO$ }
 		trigger_event = { id = te_one_party.11 days = 7 }
 	}
 }

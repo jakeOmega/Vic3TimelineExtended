@@ -159,7 +159,9 @@ class HostingTests(unittest.TestCase):
                                  r"change_variable = \{ name = ch_we_pull subtract = ch_we_pull_decay \}")
         c = constants(read(VALUES))
         # about eight years
-        self.assertEqual((c["ch_we_spike_base"] / c["ch_we_pull_decay"]).to_integral_value(rounding="ROUND_CEILING"), 8)
+        # a recount comes about every six months
+        self.assertEqual((c["ch_we_spike_base"] / c["ch_we_pull_decay"] / 2).to_integral_value(rounding="ROUND_CEILING"), 8)
+        self.assertIn("eight years", loc()["concept_ch_world_event_desc"])
         self.assertIn("15", loc()["concept_ch_world_event_desc"])
 
     def test_the_hosts_year_pays_soft_power(self):
@@ -394,7 +396,11 @@ class BoycottTests(unittest.TestCase):
 
     def test_each_boycotter_takes_one_off_the_spike_down_to_the_floor(self):
         boycott = block(read(EFFECTS), "ch_we_boycott")
-        self.assertRegex(boycott, r"(?s)value = ch_we_spike_base\s*subtract = global_var:ch_we_\$E\$_boycotts\s*min = ch_we_spike_floor")
+        # one for the caller and one for each follower, off what build events left
+        self.assertNotIn("ch_we_spike_base", boycott)
+        self.assertEqual(boycott.count("change_variable = { name = ch_we_$E$_spike subtract = 1 }"), 2)
+        self.assertEqual(boycott.count("change_global_variable = { name = ch_we_$E$_boycotts add = 1 }"), 2)
+        self.assertIn("clamp_variable = { name = ch_we_$E$_spike min = ch_we_spike_floor max = 30 }", boycott)
         c = constants(read(VALUES))
         text = loc()["ch_we_boycott_effect_tt"]
         self.assertIn(f"#v {c['ch_we_boycott_cost']}#!", text)

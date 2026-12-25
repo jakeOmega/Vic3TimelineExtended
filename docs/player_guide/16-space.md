@@ -685,7 +685,8 @@ and +150% the month after that. A nuclear thermal engine burns far less
 propellant for the same extra speed, so with Nuclear Thermal Propulsion those
 figures are about +15% and +45%. With Asteroid Mining, Next Windows shows
 today's figure for each closed destination, at your own engines' premium. A fleet leaves outside a window, for the cheapest
-destination, when the months it saves (until the stage's next window) are worth
+destination, when the months it saves (until that destination's own window, or
+under Races Only the stage's next one) are worth
 the months its premium costs (the goal times the premium, at your monthly pace).
 Standard launches when it saves at least as many months as it costs, Ambitious
 when it saves at least half as many, and Safe always waits for a window. A fleet
@@ -1388,11 +1389,12 @@ the terms that move that colony. It changes every month:
 | What moves it | A month |
 |---|---|
 | The pull of home | −0.25 |
-| Its people | +0.05 for every 10,000, and up to +0.15 more as the share born there grows; a living standard above 15 takes up to 0.15 off, and one below adds as much |
+| Its people | +0.05 for every 10,000, and up to +0.15 more as the share born there grows; a living standard above 15 takes up to 0.12 off, and one below adds up to 0.15 |
 | Its distance: the months your drive takes to reach it | +0.01 a month of transit, at most +0.5 |
 | No settlers or module has landed for more than a year | +0.25 |
 | You are at war | +0.25 |
 | A garrison | +0.2 |
+| You have destroyed a colony in the last ten years | +0.2 |
 | A charter | −0.4 |
 | Its Administration | −0.15 a staffed level |
 | Agitation from abroad: a rival's Incite Colonial Autonomy against you | +0.5 to +2, at every colony |

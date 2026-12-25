@@ -51,6 +51,129 @@ te_cfl_is_rising = {
 	}
 }
 
+# Scope: diplomatic play. It is a world war: powers that the World War system has on
+# opposite sides fight each other in it, whoever began it. That war ends through its own
+# peace, which has winners and terms; an armistice would leave it with neither.
+te_cfl_is_world_war = {
+	OR = {
+		te_cfl_world_war_pair = { LIVE = ww_aggressor_side OTHER = ww_defender_side LATCH = ww_fought_as_defender }
+		te_cfl_world_war_pair = { LIVE = ww_defender_side OTHER = ww_aggressor_side LATCH = ww_fought_as_aggressor }
+	}
+}
+
+# One of the two may have only the mark of the side it fought on: its entry fails when it
+# stops being a great power, and the war goes on. The other has to be in it still, or an
+# old war's mark would count.
+te_cfl_world_war_pair = {
+	save_temporary_scope_as = te_cfl_t_play
+	any_scope_play_involved = {
+		has_variable = $LIVE$
+		NOT = { has_variable = ww_peace_concluded }
+		save_temporary_scope_as = te_cfl_t_power
+		scope:te_cfl_t_play = {
+			any_scope_play_involved = {
+				has_war_with = scope:te_cfl_t_power
+				OR = {
+					has_variable = $OTHER$
+					has_variable = $LATCH$
+				}
+			}
+		}
+	}
+}
+
+# Scope: country. An armistice between $SIGNER$, which it fights beside, and $ENEMY$
+# needs its consent: it has a war goal of its own there, and is no lesser a power than the
+# one that signs for its side.
+te_cfl_must_agree = {
+	NOT = { this = $SIGNER$ }
+	has_war_with = $ENEMY$
+	NOT = { has_war_with = $SIGNER$ }
+	NOT = { is_subject_of = $SIGNER$ }
+	country_rank >= $SIGNER$.country_rank
+	save_temporary_scope_as = te_cfl_t_ally
+	any_scope_war = {
+		is_war_participant = $SIGNER$
+		is_war_participant = $ENEMY$
+		is_holder_of_wargoal_in_war = scope:te_cfl_t_ally
+	}
+}
+
+# Any scope. The UN has ordered one of the two to stop attacking the other: nobody else
+# is asked, or an ally could keep the order from being obeyed.
+te_cfl_un_orders_it = {
+	OR = {
+		$A$ = { te_cfl_ordered_out_of = { VICTIM = $B$ } }
+		$B$ = { te_cfl_ordered_out_of = { VICTIM = $A$ } }
+	}
+}
+
+# Scope: country that offered. $WHO$ is on its list $LIST$ (te_cfl_asked, te_cfl_agreed).
+te_cfl_on_list = {
+	trigger_if = {
+		limit = { has_variable_list = $LIST$ }
+		is_target_in_variable_list = { name = $LIST$ target = $WHO$ }
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+# Scope: country. It must agree to the armistice of te_cfl_a and te_cfl_b, which $SIGNER$
+# signs for its side, and hasn't.
+te_cfl_holds_out = {
+	te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
+	save_temporary_scope_as = te_cfl_t_holdout
+	NOT = {
+		scope:te_cfl_a = { te_cfl_on_list = { LIST = te_cfl_agreed WHO = scope:te_cfl_t_holdout } }
+	}
+}
+
+# Any scope; te_cfl_a and te_cfl_b, the signers. One that has left the war, or is gone,
+# no longer has to agree. An order of the UN overrules them all.
+te_cfl_waits_for_ally = {
+	NOT = { te_cfl_un_orders_it = { A = scope:te_cfl_a B = scope:te_cfl_b } }
+	OR = {
+		scope:te_cfl_a = {
+			any_cobelligerent_in_war = { te_cfl_holds_out = { SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b } }
+		}
+		scope:te_cfl_b = {
+			any_cobelligerent_in_war = { te_cfl_holds_out = { SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a } }
+		}
+	}
+}
+
+# Scope: country, asked by te_cfl.13. The question still stands.
+te_cfl_still_asked = {
+	exists = scope:te_cfl_a
+	exists = scope:te_cfl_b
+	scope:te_cfl_a = { var:te_cfl_pending ?= scope:te_cfl_b }
+	NOT = { te_cfl_un_orders_it = { A = scope:te_cfl_a B = scope:te_cfl_b } }
+	te_cfl_holds_out = { SIGNER = scope:te_cfl_us ENEMY = scope:te_cfl_enemy }
+}
+
+# Scope: an AI country thinking of offering scope:target_country an armistice. An AI ally
+# of either that must agree would refuse today, so the offer would come to nothing.
+te_cfl_ally_in_the_way = {
+	save_temporary_scope_as = te_cfl_t_offerer
+	NOT = { te_cfl_un_orders_it = { A = scope:te_cfl_t_offerer B = scope:target_country } }
+	OR = {
+		te_cfl_side_would_refuse = { SIGNER = scope:te_cfl_t_offerer ENEMY = scope:target_country }
+		te_cfl_side_would_refuse = { SIGNER = scope:target_country ENEMY = scope:te_cfl_t_offerer }
+	}
+}
+te_cfl_side_would_refuse = {
+	$ENEMY$ = { save_temporary_scope_as = te_cfl_enemy }
+	$SIGNER$ = {
+		save_temporary_scope_as = te_cfl_us
+		any_cobelligerent_in_war = {
+			is_ai = yes
+			te_cfl_must_agree = { SIGNER = $SIGNER$ ENEMY = $ENEMY$ }
+			te_cfl_ally_wish < 0
+		}
+	}
+}
+
 # Scope: country. It may sign an armistice at all. A colony's war of
 # independence has its own endings (decol_iw_metropole). te_cfl_own_script is
 # for a scripted conflict of another mod that draws its own line.

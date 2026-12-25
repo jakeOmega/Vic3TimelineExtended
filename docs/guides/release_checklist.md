@@ -7,6 +7,7 @@ How a release is cut, from `main` to the Workshop and GitHub. 1.1.9 (2026-10-18)
 - CI green on `main`'s head. A test-only fault can be fixed in the release PR, so that the commit you tag is green (1.4.0: #2086 left a test class after `test_guide_shots.py`'s `__main__` block).
 - Translations current: `python3 scripts/i18n/translate_loc.py --language german status` (and `spanish`, `russian`, `simp_chinese`, `japanese`, `korean`) shows 0 stale and 0 missing; otherwise run a pass (`i18n/README.md`).
 - Work through the play-test lists marked "Before a release play-test" in `docs/README.md` (`docs/testing/`), and read the latest `TE_SELF_CHECK` lines.
+- Go through `docs/systems/switched_off.md`'s first table: for each system waiting there, ask the owner whether it ships on this time.
 - Leave open any PR that removes an old-save repair a player updating from the last release still needs.
 - On a major release, or one known to change what a guide picture shows: `python3 scripts/image_pipeline/guide_shots_stale.py` lists the stale ones, and `python3 -m game_qa capture` retakes those it can (`docs/player_guide/images/README.md`, "The shot list"). Commit the pictures with the rebuilt PDF.
 

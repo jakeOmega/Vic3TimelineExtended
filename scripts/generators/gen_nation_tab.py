@@ -354,7 +354,6 @@ KEEP_IN_LIST = {
 # show nothing.
 NOT_ON_COUNTRY = {
     "te_cr_prophet_renown": "the prophet, a character",
-    "te_ops_rewarded": "the commanders, characters (je_te_one_party)",
     "banking_*": "je_banking_cycle", "cooperative_*": "je_banking_cycle",
     "planning_*": "je_banking_cycle",
     "ch_cultural_*": "je_cultural_hegemony", "ch_global_media_campaign": "je_cultural_hegemony",

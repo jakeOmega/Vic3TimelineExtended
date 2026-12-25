@@ -3381,6 +3381,12 @@ decolonization_events.21 = {
 			days = long_modifier_time
 			is_decaying = yes
 		}
+		# While two superpowers face each other this is the stance itself
+		# (superpower_rivalry.md, behind its switch)
+		if = {
+			limit = { te_spr_can_declare = yes }
+			te_spr_declare = yes
+		}
 		add_loyalists = { value = medium_radicals strata = lower }
 		add_loyalists = { value = small_radicals pop_type = academics }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }

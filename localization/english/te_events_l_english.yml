@@ -1374,7 +1374,7 @@
  decolonization_events.74.a:0 "We condemn it, before the world."
  decolonization_events.74.b:0 "Send them arms."
  decolonization_events.74.b_arms_tt:0 "With ours, their Foreign Arms give #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! offense and defense, up from #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. A great power's arms count by its economy against [SCOPE.sCountry('decol_iw_gp_metropole').GetName]'s, from ×0.25 to ×4, and ours count #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Each adds less than the last, with no limit."
- decolonization_events.74.b_stake_tt:0 "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send."
+ decolonization_events.74.b_stake_tt:0 "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send."
  decolonization_events.74.b_tt:0 "#header Arms for the rebels#!\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month."
  decolonization_events.74.c:0 "Their fight is ours. We march."
  decolonization_events.74.c_guard_tt:0 "We are a [concept_great_power] at peace and the colonial power's rival with the larger army, not its ally, its bloc partner, its subject or its overlord, and not under a [concept_truce] with it"
@@ -1432,7 +1432,7 @@
  decolonization_events.90.t:0 "The Other Side of the Map"
  decolonization_events.91.a:0 "Find out what they want, and offer them most of it."
  decolonization_events.91.b:0 "Make an example of them. The others are watching."
- decolonization_events.91.d:0 "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer."
+ decolonization_events.91.d:0 "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer."
  decolonization_events.91.f:0 "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates."
  decolonization_events.91.t:0 "An Ally Walks Out"
 
@@ -5061,7 +5061,7 @@
  space_race_colony_events.42.t:0 "Ash on Mercury"
  space_race_colony_events.43.a:0 "Watch the volcano from above."
  space_race_colony_events.43.b:0 "Make chemicals from the sulfur in the clouds."
- space_race_colony_events.43.d:0 "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur."
+ space_race_colony_events.43.d:0 "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur."
  space_race_colony_events.43.f:0 "Station log, first week over the volcano.\n\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\nDay 6. Asked the control room for four more probes on the next supply flight."
  space_race_colony_events.43.t:0 "Above Maat Mons"
  space_race_colony_events.44.a:0 "Mine the metallic frost."
@@ -5793,7 +5793,7 @@
  space_race_events.80.c:0 "A scientist: turn the flight into a research mission."
  space_race_events.80.d:0 "Our orbital program has begun, and we must decide who will fly its first crewed mission. A civilian volunteer would show that space is open to ordinary people. A military test pilot has the most experience of fast, demanding aircraft. A scientist could turn the first flight into a research mission from the first orbit."
  space_race_events.80.f:0 "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government."
- space_race_events.80.party_hero:0 "A son or daughter of the working class, with a spotless party record."
+ space_race_events.80.party_hero:0 "A loyal member of the Party, with a spotless record."
  space_race_events.80.t:0 "Who Flies First?"
  space_race_events.81.a:0 "Venus: study its atmosphere."
  space_race_events.81.b:0 "Mars: search for evidence of life."
@@ -5942,6 +5942,24 @@
  TEMPERATURE_ANOMALY_1.5:0 "Global warming has reached 1.5°C above pre-industrial levels."
 
 #
+# TE_AW
+#
+ te_aw.1.a:0 "Dig shelters in every city."
+ te_aw.1.a_tt:0 "For two years, raids kill #G 50%#! fewer of our people"
+ te_aw.1.b:0 "Call our own bombers home."
+ te_aw.1.b_tt:0 "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$"
+ te_aw.1.c:0 "Ask the people to carry on."
+ te_aw.1.d:0 "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound."
+ te_aw.1.f:0 "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round."
+ te_aw.1.t:0 "The First Air Raid"
+ te_aw.2.a:0 "Aim at their factories instead."
+ te_aw.2.a_tt:0 "Our bombers turn from the enemy's cities to its industry"
+ te_aw.2.b:0 "Keep going until they give in."
+ te_aw.2.d:0 "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war."
+ te_aw.2.f:0 "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find."
+ te_aw.2.t:0 "What the Photographs Show"
+
+#
 # TE_CC
 #
  te_cc.1.a:0 "Pay its creditors."
@@ -5999,6 +6017,13 @@
  te_cfl.12.d:0 "Envoys from [SCOPE.sCountry('te_cfl_them').GetName] have come to ask about [SCOPE.sCountry('te_cfl_half').GetName], whose government lives under our protection. They say that the two are one people and should be one country. They ask us to withdraw our protection and let the two join. In return, [SCOPE.sCountry('te_cfl_them').GetName] would be in our debt."
  te_cfl.12.f:0 "Before the envoys arrived, two men from the museum carried an old map up from the cellar and hung it in the conference room. It showed the country in one color. It had hung in a school until the war, and children's fingers had worn the paper thin around the capital.\n\nThe envoys came in and stopped in front of it. One of them looked for a town, found it, and showed it to the others. Then they took their places along the window side of the table. An usher filled the glasses. A secretary went round with two sets of papers and laid one at each seat, and when she came to the last chair she was a set short and went out to have it copied."
  te_cfl.12.t:0 "One Country Again"
+ te_cfl.13.a:0 "Agree. We will stop when they stop."
+ te_cfl.13.a_tt:0 "The war ends once every ally that must agree has done so. None of our war goals is enforced, land that we occupy goes back to its owners and so does ours, and a [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins with every country we fought."
+ te_cfl.13.b:0 "No. We have war aims of our own."
+ te_cfl.13.b_tt:0 "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months."
+ te_cfl.13.d:0 "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer."
+ te_cfl.13.f:0 "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\n\n\"Who wrote this?\" the general asked.\n\n\"They did, together. We were sent the fair copy.\"\n\n\"Is there a map with it?\"\n\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\n\n\"There is a note about us on the back,\" the secretary said. \"It says that our troops go home by the road they came on.\""
+ te_cfl.13.t:0 "A Paper We Did Not Write"
  te_cfl.2.a:0 "No. We took it and we will govern it."
  te_cfl.2.a_tt:0 "We keep the land. As long as the line lasts, the states we took pay #R 20%#! less tax and the effects of [concept_turmoil] there are #R 20%#! worse."
  te_cfl.2.b:0 "Give them their offices, their seal and our protection."
@@ -6024,6 +6049,19 @@
  te_cfl.7.d:0 "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to extend the truce. It would start again from the day we sign, with the same line and the same rules for the soldiers who guard it. Nothing in the paper says whose land it is. The army points out that the truce would bind us as well as them."
  te_cfl.7.f:0 "Remarks heard on the day the offer became known.\n\n\"My son is at the line. Let them sign it.\"\n\n\"I would rather have a bad paper than another year of lists on the wall of the town hall.\"\n\n\"We signed once, and they have used the time to dig. I have seen what they built, because I sell them eggs.\"\n\n\"It is the same paper with a new date on it. I read them side by side.\"\n\n\"I left a house over there with the table laid. Every time they sign, it is somebody else's for longer.\""
  te_cfl.7.t:0 "Five More Years"
+
+#
+# TE_COUP
+#
+ te_coup.1.a:0 "Hold the ministries. Find out who is still with us."
+ te_coup.1.b:0 "Let them through. I will not have the army fire on itself."
+ te_coup.1.d_campaign:0 "The troops fighting the rebellion have heard talk of concessions, and their officers say that they will not be the last to die for land the government means to give away. [SCOPE.sCharacter('te_coup_leader').GetFullName] speaks for them now. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] has stopped answering the government's orders and is giving orders of [SCOPE.sCharacter('te_coup_leader').GetHerHis] own."
+ te_coup.1.d_default:0 "The treasury has stopped paying its debts, and the army does not expect to be paid either. [SCOPE.sCharacter('te_coup_leader').GetFullName] has told the officers that a government which cannot pay soldiers cannot command them. Several units have put themselves under [SCOPE.sCharacter('te_coup_leader').GetHerHis] orders."
+ te_coup.1.d_paid:0 "Officers with no private means have been settling their debts, and none of them will say who is paying. Most of them serve under [SCOPE.sCharacter('te_coup_leader').GetFullName], who has now refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving without orders from us."
+ te_coup.1.d_revolution:0 "[SCOPE.sCharacter('te_coup_leader').GetFullName] has sent word that the army will not wait for the revolution. The message says that the government has let it grow and that soldiers will now do what ministers have not. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving, and none of them has orders from us."
+ te_coup.1.d_war:0 "The officers have settled among themselves who lost the war, and they have settled on us. [SCOPE.sCharacter('te_coup_leader').GetFullName] has refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are leaving their barracks, and commanders elsewhere are being asked which side they will take."
+ te_coup.1.f:0 "\"We counted them as they went by, because my brother said that somebody would want to know. He gave up when it got dark. They were very quiet. One of them asked us for water, and I brought him some, and I asked where they were going. He said that he had been told it was a parade. I said that it was a strange hour for one, and he gave me back the cup and thanked me.\""
+ te_coup.1.t:0 "Orders From Someone Else"
 
 #
 # TE_CRIM
@@ -6164,7 +6202,7 @@
  te_custom_religion.2.f:0 "The followers had been told to go home and had not. They sat on the floor of the hall where the prophet used to speak, in rows, facing the front. Someone had left the lamp burning beside the chair. A woman near the door was teaching a child the words, a line at a time, and the child kept getting the third line wrong. More people came in, saw where the others were looking, and sat down."
  te_custom_religion.2.t:0 "The Empty Place"
  te_custom_religion.3.a:0 "Tell them the day is close."
- te_custom_religion.3.a.tt:0 "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry"
+ te_custom_religion.3.a.tt:0 "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry"
  te_custom_religion.3.d:0 "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation."
  te_custom_religion.3.f:0 "Notes for officials, to be opened on the day of the proclamation:\n\nThe old form of the oath is no longer valid. Use the enclosed one.\nRegisters of births, marriages and deaths stay where they are until you are told otherwise.\nNobody is to be asked which faith they hold when they come to an office on ordinary business.\nA preacher who asks for the keys to a building must show a letter from the capital.\nReport any disturbance the same day."
  te_custom_religion.3.t:0 "Ready for the Break"
@@ -7401,6 +7439,35 @@
  te_legislature_events.4.t:0 "The Long Debate"
 
 #
+# TE_LN
+#
+ te_ln.1.a:0 "Give them five more years."
+ te_ln.1.a_tt:0 "The debt is repaid over five more years, in smaller monthly payments. The interest rate stays the same."
+ te_ln.1.b:0 "Write off part of it."
+ te_ln.1.b_tt:0 "We give up #R 25%#! of what we are owed."
+ te_ln.1.c:0 "They signed the first schedule."
+ te_ln.1.c_tt:0 "The terms of the loan stay as they are."
+ te_ln.1.d:0 "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] has asked us to change the terms of its loan. It still owes us @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K], and says that the monthly payments are more than its budget can carry. It may ask this only once."
+ te_ln.1.f:0 "The clerk laid two sheets side by side on the desk. The first was the schedule both governments had signed. The second was the same schedule with smaller figures and more rows.\n\n\"They have filled in the new totals themselves,\" the clerk said. \"I checked the addition. It is correct.\"\n\n\"And the last row?\"\n\n\"Later than ours. They have left the space for our signature blank.\""
+ te_ln.1.t:0 "The Repayment Schedule"
+ te_ln.10.a:0 "Help the countries that are worst off."
+ te_ln.10.a_tt:0 "We offer #v 2.5%#! of their [concept_gdp] a year, for four years, to countries that have [concept_devastation] or large debts."
+ te_ln.10.b:0 "Help our friends."
+ te_ln.10.b_tt:0 "We offer #v 1.5%#! of their [concept_gdp] a year, for four years, to members of our [concept_power_bloc] and to countries with good relations with us."
+ te_ln.10.c:0 "We will keep the money."
+ te_ln.10.c_tt:0 "No program is announced. We can announce one later."
+ te_ln.10.d:0 "Our government is ready to pay for new industry in poorer countries. We must decide who will be invited. The poorest are asked first, and we stop once the offers would cost us 1% of our output a year. Each government may accept or refuse."
+ te_ln.10.f:0 "From the instructions to the drafting office:\n\nPrepare one letter for all of them. Change only the name and the sum.\nState the sum for one year, and state for how many years.\nDo not describe what the money should buy. Their own investors will decide.\nLeave room at the bottom for an answer."
+ te_ln.10.t:0 "Money for Other Countries"
+ te_ln.11.a:0 "We accept the money."
+ te_ln.11.a_tt:0 "We sign a treaty with $te_economic_aid$ that binds the donor for four years."
+ te_ln.11.b:0 "We will manage without it."
+ te_ln.11.b_tt:0 "We sign no treaty and receive no money."
+ te_ln.11.d:0 "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us."
+ te_ln.11.f:0 "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\n\n\"Is there a second page?\"\n\n\"No. I looked in the envelope.\"\n\n\"Then read me the last paragraph again.\"\n\n\"They ask for a reply. They say the first payment follows the signature.\""
+ te_ln.11.t:0 "An Offer of Aid"
+
+#
 # TE_LOLR
 #
  te_lolr.1.a:0 "We gave our word. Pay."
@@ -8202,6 +8269,36 @@
  te_single_party_state.1.e:0 "One of the other parties in [concept_government]."
  te_single_party_state.1.f:0 "A party's general secretary, to its branch secretaries:\n\n\"The law will name one party, and every other will be outlawed. If the government names ours, members of the other parties who hold public posts will come to you asking to join. Take each one's name and old membership card and send them to me. Promise nobody that they will keep a post, because that is not ours to decide. If the government names another party, keep our own lists safe and wait for my instructions.\""
  te_single_party_state.1.t:0 "The Sole Legal Party"
+
+#
+# TE_SPR
+#
+ te_spr.1.a:0 "Then we had better be good at it."
+ te_spr.1.d:0 "Wherever diplomats meet, the first question about a new treaty is now the same: what will [SCOPE.sCountry('te_spr_foe').GetName] say, and what will we? Each of us leads a camp of allies, and neither trusts the other. The government is asked to treat the rivalry as a lasting one, with a staff and a budget of its own."
+ te_spr.1.f:0 "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\n\n\"Blue for ours and red for theirs,\" the clerk suggested.\n\n\"And the rest?\"\n\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to write to every embassy for advice."
+ te_spr.1.t:0 "Two Powers, Two Camps"
+ te_spr.2.a:0 "We will come. Put the difficult questions first."
+ te_spr.2.b:0 "Decline politely. They want a photograph, not an agreement."
+ te_spr.2.d:0 "[SCOPE.sCountry('te_spr_host').GetName] proposes a meeting of the two heads of government. The agenda is short: the places where our allies face each other, the weapons we both keep, and a way to reach one another quickly when something goes wrong. Our allies have already asked whether anything will be agreed about them without them."
+ te_spr.2.f:0 "Notes of the advance party on the arrangements, for approval.\n\nThe table is to be round, since neither side would accept the other at its head. Each delegation will bring its own interpreters, and both will be in the room for every session. The two leaders will enter by separate doors at the same moment. We rehearsed this twice, and the doors are not the same width. The other side has offered to have theirs altered. We have accepted, and have promised in return to move the flags closer together."
+ te_spr.2.t:0 "An Invitation to Talk"
+ te_spr.3.a:0 "Send them an engineer, and the money to build with."
+ te_spr.3.b:0 "Tell them that neutrality has two sides."
+ te_spr.3.c:0 "Leave them be. They may come round."
+ te_spr.3.d:0 "[SCOPE.sCountry('te_spr_n').GetName] calls itself non-aligned, but it stands closer to [SCOPE.sCountry('te_spr_ahead').GetName] than to us. It is the largest of the neutral countries that lean that way, and others will take note of how we answer. We can offer more than we have, tell its government plainly that we are displeased, or leave it to make up its own mind."
+ te_spr.3.f:0 "\"You ask why they prefer the others,\" the ambassador said. \"I have been posted there long enough to tell you. When their minister wanted a dam, he asked us, and we sent a questionnaire. It was a good questionnaire. I helped to write it. [SCOPE.sCountry('te_spr_ahead').GetName] sent an engineer who walked the valley for a week and ate with the minister's family. They have not promised anything yet either. But the minister knows the engineer's name, and he could not tell you the name of anyone here, apart from mine.\""
+ te_spr.3.t:0 "Drifting Toward the Other Side"
+ te_spr.4.a:0 "We can see a little less of [SCOPE.sCountry('te_spr_ahead').GetName]."
+ te_spr.4.b:0 "We choose our own friends. Show the ambassador out."
+ te_spr.4.d:0 "The ambassador of [SCOPE.sCountry('te_spr_presser').GetName] has asked us to explain our friendship with [SCOPE.sCountry('te_spr_ahead').GetName]. The ambassador's government does not believe that a neutral country would have so much to do with its rival, and it expects us to have less. It has not said what will follow if we refuse."
+ te_spr.4.f:0 "Three opinions, collected in the ministry on the same afternoon:\n\n\"We could cancel the trade delegation. It has nothing to sell this season, and they would see that we had done something.\"\n\n\"If we cancel for one of them today, the other will be at the door tomorrow with a list of its own.\"\n\n\"My cousin works at the customs house. Clerks from both embassies come for their parcels on the same day, and they have lunch together afterward.\""
+ te_spr.4.t:0 "Neutral Against Whom?"
+ te_spr.5.a:0 "Close the section, and thank its staff."
+ te_spr.5.d_fell:0 "We can no longer keep up the place we held. The rivalry took two powers of nearly equal weight, and the world has stopped counting us as one of them. Our embassies report that they are asked fewer questions than before."
+ te_spr.5.d_settled:0 "For years there has been nothing between us and the other superpower that a letter could not settle. The staff that was set up to watch them reports that it has little left to watch, and theirs has said the same to us. Both governments are ready to say in public that the rivalry is over."
+ te_spr.5.d_won:0 "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc."
+ te_spr.5.f:0 "Inventory of the end rooms, on closing the section.\n\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in."
+ te_spr.5.t:0 "The End of the Rivalry"
 
 #
 # TE_TREATY_AI

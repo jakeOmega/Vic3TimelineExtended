@@ -24,10 +24,11 @@ ch_we_lump_share_3 = 0.016
 ch_we_weekly_share = 0.0002
 ch_we_incident_share = 0.002
 # The raw Cultural Pull a host gains in its year, the least boycotts and
-# setbacks can leave of it, and what each recount takes off.
+# setbacks can leave of it, and what each recount takes off (recounts come about
+# every six months, so 15 lasts about eight years).
 ch_we_spike_base = 15
 ch_we_spike_floor = 5
-ch_we_pull_decay = 2
+ch_we_pull_decay = 1
 # Months: a call stays open, a host builds, an unanswered call waits.
 ch_we_call_months = 2
 ch_we_build_months = 45

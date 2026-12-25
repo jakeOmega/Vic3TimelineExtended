@@ -1,0 +1,126 @@
+﻿# Loans between governments (docs/systems/mod_systems/loans_and_aid.md): what a debtor can do about its loan.
+
+te_ln_pay_off_button = {
+	name = "TE_LN_PAY_OFF_BUTTON"
+	desc = "TE_LN_PAY_OFF_BUTTON_DESC"
+
+	visible = {
+		te_ln_owes = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ln_lender_lives_tt
+			te_ln_lender_lives = yes
+		}
+		custom_tooltip = {
+			text = te_ln_can_pay_off_tt
+			gold_reserves >= var:te_ln_left
+		}
+		custom_tooltip = {
+			text = te_ln_no_war_with_lender_tt
+			te_ln_at_war_with_lender = no
+		}
+	}
+
+	# An AI pays off a loan that is small beside its reserves.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ln_owes = yes
+				te_ln_double_left <= gold_reserves
+			}
+			add = 50
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ln_pay_off_tt
+			te_ln_pay_off = yes
+		}
+	}
+}
+
+te_ln_terms_button = {
+	name = "TE_LN_TERMS_BUTTON"
+	desc = "TE_LN_TERMS_BUTTON_DESC"
+
+	visible = {
+		te_ln_owes = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ln_lender_lives_tt
+			te_ln_lender_lives = yes
+		}
+		custom_tooltip = {
+			text = te_ln_asked_once_tt
+			NOT = { has_variable = te_ln_extended }
+		}
+		custom_tooltip = {
+			text = te_ln_no_war_with_lender_tt
+			te_ln_at_war_with_lender = no
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					scaled_debt >= 0.5
+				}
+			}
+			add = 50
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ln_terms_tt
+			set_variable = te_ln_extended
+			save_scope_as = te_ln_debtor
+			var:te_ln_lender ?= { trigger_event = { id = te_ln.1 popup = yes } }
+		}
+	}
+}
+
+te_ln_repudiate_button = {
+	name = "TE_LN_REPUDIATE_BUTTON"
+	desc = "TE_LN_REPUDIATE_BUTTON_DESC"
+
+	visible = {
+		te_ln_owes = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ln_lender_lives_tt
+			te_ln_lender_lives = yes
+		}
+		custom_tooltip = {
+			text = te_ln_not_twice_tt
+			NOT = { has_variable = te_ln_broke_word }
+		}
+	}
+
+	# Only a debt to a rival, and only one already past paying.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				scaled_debt >= 0.5
+				te_ln_lender_is_rival = yes
+			}
+			add = 20
+		}
+	}
+
+	effect = {
+		te_ln_repudiate = yes
+	}
+}

@@ -1019,7 +1019,8 @@ types te_national_politics_widget_types
 	### all (te_ct_panel, gui/journal_entry_widgets/
 	### te_political_violence_widget.gui); for another country its three meters
 	### and Foil Chance. Drawn only where the entry has opened. The "?" opens
-	### the system's own Help page.
+	### the system's own Help page, and the map button left of it the Map
+	### Room on Political Violence (te_jmap_ct_map_button).
 	### ----------------------------------------------------------------------
 	type te_np_card_violence = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_ct_state'), '(CFixedPoint)0' )]"
@@ -1032,6 +1033,7 @@ types te_national_politics_widget_types
 			blockoverride "text" {
 				text = "te_np_sec_ct"
 			}
+			te_jmap_ct_map_button = {}
 			te_help_button = {
 				visible = "[Not( GetMetaPlayer.IsObserver )]"
 				onclick = "[GetVariableSystem.Set('te_popup', 'help_political_violence')]"
