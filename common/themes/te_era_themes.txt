@@ -5,6 +5,46 @@
 # Field names follow vanilla's 00_themes.txt; its themes.md is out of date.
 # No dynamic_weight yet, so "Country Dynamic" never picks one of these.
 
+########## MID-CENTURY ##########
+gui_skin_te_midcentury = {
+	category = ui_skin_theme
+	bulk_selection_group = "te_midcentury"
+
+	ui_skin = "te_midcentury"
+}
+
+papermap_te_midcentury = {
+	category = papermap_theme
+	bulk_selection_group = "te_midcentury"
+
+	papermap_textures_file = "gfx/map/textures/maptextures_te_midcentury.settings"
+
+	map_object = {
+		pdxmesh = "papermap_extension_top_te_midcentury_mesh"
+		locator = "papermap_extension_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_extension_bottom_te_midcentury_mesh"
+		locator = "papermap_extension_bottom_locator"
+	}
+}
+
+table_te_midcentury = {
+	category = table_top_theme
+	bulk_selection_group = "te_midcentury"
+
+	map_object = {
+		pdxmesh = "papermap_table_top_te_midcentury_mesh"
+		locator = "papermap_table_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_table_bottom_te_midcentury_mesh"
+		locator = "papermap_table_bottom_locator"
+	}
+}
+
 ########## MODERN ##########
 gui_skin_te_modern = {
 	category = ui_skin_theme
@@ -41,6 +81,46 @@ table_te_modern = {
 
 	map_object = {
 		pdxmesh = "papermap_table_bottom_te_modern_mesh"
+		locator = "papermap_table_bottom_locator"
+	}
+}
+
+########## FUTURE ##########
+gui_skin_te_future = {
+	category = ui_skin_theme
+	bulk_selection_group = "te_future"
+
+	ui_skin = "te_future"
+}
+
+papermap_te_future = {
+	category = papermap_theme
+	bulk_selection_group = "te_future"
+
+	papermap_textures_file = "gfx/map/textures/maptextures_te_future.settings"
+
+	map_object = {
+		pdxmesh = "papermap_extension_top_te_future_mesh"
+		locator = "papermap_extension_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_extension_bottom_te_future_mesh"
+		locator = "papermap_extension_bottom_locator"
+	}
+}
+
+table_te_future = {
+	category = table_top_theme
+	bulk_selection_group = "te_future"
+
+	map_object = {
+		pdxmesh = "papermap_table_top_te_future_mesh"
+		locator = "papermap_table_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_table_bottom_te_future_mesh"
 		locator = "papermap_table_bottom_locator"
 	}
 }

@@ -1,0 +1,8 @@
+"Flatmap" = "flatmap_te_midcentury.dds"
+"FlatmapOverlay" = "flatmap_overlay_te_midcentury.dds"
+"ImpassableTerrain" = "impassableterrain.dds"
+"EdgeOfWorldClouds" = "edgeofworld_clouds.dds"
+"ColormapTree" = "colormap_tree.dds"
+"WindmapTree" = "windmap_tree.dds"
+"SolLowTexture" = "bronze_diff.dds"
+"PapermapCubemap" = "tavern.dds"
