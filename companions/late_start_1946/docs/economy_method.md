@@ -48,7 +48,14 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between countries. Trade centers are sized to what crosses the border
    of a whole market, and sit in its leading country.
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
-   they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
+   what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   Cars, steel and ships are made part of the way toward where `data/real_output.csv` says (`factories_abroad`), and carried to
+   where they are used. `MEASURED` says how far for each good: three quarters for cars and about a third for steel and ships.
+   Going further moved small countries' incomes and took workers from America's farms. The Soviet Union, Germany and Japan
+   made no returns of ships, so theirs stay as they are (`UNKNOWN`). A country delivers what it sells of these goods, oil and
+   grain before its own people have enough (`FIRM`). Where a country is in both tables, `real_output.csv` decides the goods it
+   lists and `exports.csv` the rest.
    Eight small countries sell what they really sold (`data/exports.csv`: Swiss machines, Finnish paper, Uruguayan wool)
    until it pays for all they buy (`paid_for`). Before that the plan let Denmark buy goods for a fifth of its income and
    sell almost nothing. Their centers are sized to four fifths of that trade (`SELLERS`), because the calculator says more
@@ -112,11 +119,25 @@ test game a month in, the big countries' GDP came within a fifth but for Japan's
 
 `--real [GOOD]...` sets each country's part of the world's cars, steel, coal, oil, electricity, ships and grain beside its
 real part in 1946 or 1947, from `data/real_output.csv` (sources in `data/sources/real_output.csv`, estimates marked), and
-lists the widest gaps. On December 24 America made half the world's cars instead of four fifths, and Britain a sixth
-instead of a thirteenth. `solve()` balances each country by itself, and only goods tied to land cross borders, so 51
-countries made cars where ten made nearly all of them. Oil had another cause: a country may leave half of what it promised to
-sell undelivered (`bearable`), and oil sold abroad counts against its real income (`t.output`), so Venezuela pumped a
-quarter of what `data/oil.csv` gives it.
+lists the widest gaps. Until December 25 each country made what it used itself, so 50 countries made cars, America half of
+them instead of four fifths, and Venezuela pumped a third of its real part of the world's oil. Since then, against the version before:
+
+| Good | Country | Real | Before | After |
+|---|---|---|---|---|
+| Cars | United States | 81.6% (1947) | 50.7% | 75.0% |
+| Ships | United Kingdom | 56.7% (1947) | 34.1% | 55.9% |
+| Ships | United States | 7.8% (1947) | 27.0% | 12.6% |
+| Steel | United States | 51.3% (1946) | 35.8% | 40.0% |
+| Coal | United States | 43.1% (1946) | 30.1% | 31.7% |
+| Oil | United States | 62.6% (1946) | 75.6% | 70.0% |
+| Cars | United Kingdom | 7.6% (1947) | 17.7% | 9.5% |
+| Oil | Venezuela | 14.9% (1946) | 5.4% | 12.0% |
+| Ships | Sweden | 10.6% (1947) | 1.3% | 2.8% |
+| Steel | Soviet Union | 17.3% (1946) | 8.2% | 11.7% |
+
+What is left and why: Britain's and Canada's power can't cross a border, and the game has no rivers to make it from. More
+coal and steel in America takes the workers who grow its grain. The trade needs 1,028 trade centers instead of 848, and by the
+calculator an average one still earns twice what it pays its staff and ships.
 
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly

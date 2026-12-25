@@ -170,10 +170,6 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: HND company_tata"
 		}
 		if = {
-			limit = { NOT = { c:HUN ?= { has_company = company_type:company_manfred_weiss } } }
-			debug_log = "TE_LATE_START company gone: HUN company_manfred_weiss"
-		}
-		if = {
 			limit = { NOT = { c:HUN ?= { has_company = company_type:company_mav } } }
 			debug_log = "TE_LATE_START company gone: HUN company_mav"
 		}
@@ -375,7 +371,7 @@ te_late_start_selfcheck_companies = {
 				c:GUK ?= { has_company = company_type:company_bayer has_company = company_type:company_volkswagen }
 				c:GUS ?= { has_company = company_type:company_siemens_and_halske }
 				c:HND ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_madura_mills has_company = company_type:company_tata }
-				c:HUN ?= { has_company = company_type:company_manfred_weiss has_company = company_type:company_mav }
+				c:HUN ?= { has_company = company_type:company_mav }
 				c:IRE ?= { has_company = company_type:company_guinness }
 				c:ITA ?= { has_company = company_type:company_ansaldo has_company = company_type:company_fiat has_company = company_type:company_ilva has_company = company_type:company_pirelli }
 				c:JAP ?= { has_company = company_type:company_mitsubishi has_company = company_type:company_mitsui has_company = company_type:company_sumitomo has_company = company_type:company_yasuda }
@@ -436,6 +432,13 @@ te_late_start_selfcheck_companies = {
 		}
 		else = {
 			debug_log = "TE_LATE_START company abroad: GBR owns NO oil_rig of PER"
+		}
+		if = {
+			limit = { c:DEI ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:NET value >= 1 } } } }
+			debug_log = "TE_LATE_START company abroad: NET owns oil_rig of DEI (subject)"
+		}
+		else = {
+			debug_log = "TE_LATE_START company abroad: NET owns NO oil_rig of DEI (subject)"
 		}
 		if = {
 			limit = { c:IRQ ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:NET value >= 1 } } } }

@@ -236,11 +236,6 @@ COUNTRIES = {
 		}
 	}
 	c:HUN ?= {
-		add_company = company_type:company_manfred_weiss
-		company:company_manfred_weiss = {
-			set_company_establishment_date = 1882.1.1
-			set_company_state_region = s:STATE_CENTRAL_HUNGARY
-		}
 		add_company = company_type:company_mav
 		company:company_mav = {
 			set_company_establishment_date = 1870.8.1
