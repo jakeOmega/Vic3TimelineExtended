@@ -100,7 +100,7 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
 
 **Iran.** The state's name goes on the wells of Khuzestan, which are taken down and built again because the engine has no
-effect that nationalizes a building; a field of more than 12 levels keeps its owners. The boycott takes 70% of the oil until
+effect that nationalizes a building; a field of more than 24 levels keeps its owners. The boycott takes 70% of the oil until
 the quarrel is settled. Iran is asked again after ten months, and the United States about a coup after 26, only if Mosaddegh
 is alive, his party governs and Iran still has a shah to sign the decree. A coup works three times in five, and a failed one can make Iran a republic.
 

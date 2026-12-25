@@ -1092,26 +1092,22 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played five test games to January 1956 without a crash. In the two newest no great
-power fought another, and South Korea won the Korean War. These things were off in one of them or both:
+The AI has played six test games to January 1956 without a crash. In the last three no great
+power fought another. Nobody has yet played it by hand for long. These things were off in one or more of the last three:
 
-- Towns employed twice the people they should have, because their buildings ran some methods twice. That
-  took workers from everything else, a fifth of them in the United States in 1946. It's fixed, but no test game
-  has shown it yet, and more people may now be out of work than should be.
-- The Communists gave in after 18 and 25 months of China's civil war with a fifth of their land lost. They have
-  won it in no test game so far. They are stronger now from the war's tenth month.
-- A civil war broke out in the Soviet Union in June 1948 and lasted nine months. The government won. It
-  didn't happen again in the game after that.
-- Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954.
-- Turkey and Mongolia changed rulers too early.
-- The United States spent its gold on rescuing its banks in 1952 and 1954 and went into debt.
+- The Communists lost China's civil war in every test game that had one and didn't end in a line. Their
+  armies now recruit much faster, which no game has shown yet. In the newest game the two sides formed one government.
+- Most countries fall behind the United States during the 1950s, when Western Europe should be catching up.
+  Small rich ones, such as Sweden and Switzerland, fall furthest.
+- Japan can grow far too rich on American-owned factories.
+- Iran may fail to take over its oil wells in 1951. That should be fixed, but no game has shown it yet.
+- Trieste had a civil war from 1951 that neither side could win. British troops now stay there until 1954,
+  if Britain keeps the city.
+- Mongolia changed rulers too early.
+- A civil war broke out in the Soviet Union in June 1948 in one game and lasted nine months.
+- The United States spent its gold on rescuing its banks in 1952 and 1954 in one game and went into debt.
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
-
-These were off in earlier games, and the newest one hasn't been checked for them yet:
-
-- Small rich countries, such as Denmark, Finland and Switzerland, fell behind the United States
-  by the 1950s.
-- Many people were out of work in the first weeks of 1946, and hardly anybody from 1948 on. In the
+- Many people are out of work in the first weeks of 1946, and hardly anybody is from 1948 on. In the
   United States and Italy that is fewer than there should be.
 - The economies of both Chinas stood still after 1948.
 

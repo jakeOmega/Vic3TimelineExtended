@@ -127,6 +127,19 @@ the doubles:
 - Trade centers made by an event now come with their method. The line `TE_LATE_START new_building` says whether script sees a building it has just made: the main
   mod wants to know.
 
+**The long game F** (build 226314c2, December 25, 2026: cce3c348 with all eleven new systems on, to January 1956, no crash, 272 self-checks OK) showed:
+
+- **The new sizes hold at the start.** Income a head beside America's was within a fifth of the real ratio nearly everywhere from July 1946 to 1948: the Soviet Union 1.09 to
+  0.95 of it, where it had been about 1.4. Later most countries fall behind as America grows: by 1955 Britain stands at 0.86, France at 0.77, India at 0.70 and Sweden at 0.52
+  of their 1946 ratio, when Europe should have gained. American peasants run out by 1951. Nobody has looked for the cause.
+- **Japan** grew to three times its real place by 1954 on American-owned works, 2,202 levels of them, and fell back when it took them over.
+- **China** formed one government in May 1947, so the Communists' faster training is unplayed. **Trieste** went to Italy in 1947, so the garrison of 1954 is unplayed.
+- **Iran's wells** were not taken over in 1951 (`late_start_iran_oil` BROKEN). The script knew fields of up to 12 levels and now knows 24, on the guess that the field had
+  grown. Unplayed. If it says BROKEN again, look for `TE_LATE_START Khuzestan has over 24 levels`.
+- **Script sees a building it has just made**, and `create_building` sets its methods at once: `new_building` said "seen with its method" all 12 times.
+- One-party rulers: İnönü and Hoxha stayed. Choibalsan still went, in December 1946.
+- The eleven systems' lines went to their own threads and are not in the repository.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72

@@ -99,7 +99,7 @@ te_ecw_rebuild_rig = {
 	}
 }
 
-# Scope: Iran. A field of more than 12 levels keeps its owners, and Iran only its quarrel
+# Scope: Iran. A field of more than 24 levels keeps its owners (the long game F seems to have passed 12), and Iran only its quarrel
 te_ecw_take_the_oil = {
 	set_global_variable = { name = te_ecw_oil value = 0 }
 	every_scope_state = {
@@ -155,6 +155,55 @@ te_ecw_take_the_oil = {
 			limit = { b:building_oil_rig = { level = 12 } }
 			te_ecw_rebuild_rig = { N = 12 }
 		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 13 } }
+			te_ecw_rebuild_rig = { N = 13 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 14 } }
+			te_ecw_rebuild_rig = { N = 14 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 15 } }
+			te_ecw_rebuild_rig = { N = 15 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 16 } }
+			te_ecw_rebuild_rig = { N = 16 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 17 } }
+			te_ecw_rebuild_rig = { N = 17 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 18 } }
+			te_ecw_rebuild_rig = { N = 18 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 19 } }
+			te_ecw_rebuild_rig = { N = 19 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 20 } }
+			te_ecw_rebuild_rig = { N = 20 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 21 } }
+			te_ecw_rebuild_rig = { N = 21 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 22 } }
+			te_ecw_rebuild_rig = { N = 22 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 23 } }
+			te_ecw_rebuild_rig = { N = 23 }
+		}
+		else_if = {
+			limit = { b:building_oil_rig = { level = 24 } }
+			te_ecw_rebuild_rig = { N = 24 }
+		}
+		else = { debug_log = "TE_LATE_START Khuzestan has over 24 levels of wells, so its owners keep them" }
 	}
 }
 
