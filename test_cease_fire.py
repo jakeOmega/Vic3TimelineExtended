@@ -100,8 +100,8 @@ class RecordTests(unittest.TestCase):
 
 class ArmisticeTests(unittest.TestCase):
     def test_the_land_is_marked_before_the_war_ends(self):
-        stop = _block(EFFECTS, "te_cfl_stop_war")
-        self.assertLess(stop.rindex("te_cfl_mark_land = {"), stop.index("end_play = yes"))
+        stop = _block(EFFECTS, "te_cfl_sign")
+        self.assertLess(stop.rindex("te_cfl_keep_marks = {"), stop.index("end_play = yes"))
         self.assertLess(stop.index("end_play = yes"), stop.index("te_cfl.91"))
 
     def test_a_capital_never_changes_hands(self):
@@ -128,9 +128,73 @@ class ArmisticeTests(unittest.TestCase):
             self.assertIn("te_cfl_state_would_go", _block(text, name))
 
     def test_allies_get_a_truce(self):
-        stop = _block(EFFECTS, "te_cfl_stop_war")
+        stop = _block(EFFECTS, "te_cfl_sign")
         self.assertLess(stop.rindex("te_cfl_note_foes"), stop.index("end_play = yes"))
         self.assertIn("te_cfl_truce_for_all = yes", _block(EFFECTS, "te_cfl_draw_line"))
+
+    def test_a_world_war_ends_only_through_its_own_peace(self):
+        """Asked when the offer is made and again when it is signed: a power can be drawn in between."""
+        possible = ACTION[ACTION.index("possible = {"):ACTION.index("accept_effect = {")]
+        self.assertIn("te_cfl_is_world_war = yes", possible)
+        self.assertIn("te_cfl_is_world_war = no", _block(EFFECTS, "te_cfl_stop_war"))
+        # a belligerent that is no longer a great power has only the mark of its side
+        war = _block(TRIGGERS, "te_cfl_is_world_war")
+        self.assertIn("LATCH = ww_fought_as_defender", war)
+        self.assertIn("LATCH = ww_fought_as_aggressor", war)
+
+    def test_who_must_agree(self):
+        ally = _block(TRIGGERS, "te_cfl_must_agree")
+        self.assertIn("country_rank >= $SIGNER$.country_rank", ally)
+        self.assertIn("is_holder_of_wargoal_in_war = scope:te_cfl_t_ally", ally)
+        for text, name in ((TRIGGERS, "te_cfl_waits_for_ally"), (EFFECTS, "te_cfl_stop_war")):
+            block = _block(text, name)
+            self.assertIn("{ SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }", block)
+            self.assertIn("{ SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }", block)
+        self.assertIn("te_cfl.13 popup = yes", _block(EFFECTS, "te_cfl_ask_side"))
+
+    def test_no_veto_against_a_un_order(self):
+        """Also one that comes while an ally thinks it over, or after an ally refused."""
+        for name in ("te_cfl_waits_for_ally", "te_cfl_still_asked", "te_cfl_ally_in_the_way"):
+            self.assertIn("NOT = { te_cfl_un_orders_it", _block(TRIGGERS, name))
+        possible = ACTION[ACTION.index("te_cfl_need_no_veto_tt"):ACTION.index("accept_effect = {")]
+        self.assertIn("te_cfl_un_orders_it", possible)
+
+    def test_an_ally_that_is_gone_holds_nothing_up(self):
+        """Who must agree is asked again each time the armistice looks for a signature."""
+        self.assertIn("te_cfl_must_agree", _block(TRIGGERS, "te_cfl_holds_out"))
+        for name in ("te_cfl_waits_for_ally", "te_cfl_still_asked"):
+            self.assertIn("te_cfl_holds_out", _block(TRIGGERS, name))
+        stop = _block(EFFECTS, "te_cfl_stop_war")
+        self.assertLess(stop.index("te_cfl_waits_for_ally = yes"), stop.index("te_cfl_sign = yes"))
+
+    def test_the_land_is_what_the_two_agreed_on(self):
+        """Marked when the offer is taken, so a signer gains nothing by advancing while an ally thinks it over."""
+        begin = _block(EFFECTS, "te_cfl_begin_signing")
+        self.assertEqual(begin.count("te_cfl_mark_land = {"), 2)
+        self.assertLess(begin.index("te_cfl_drop_marks = yes"), begin.index("te_cfl_mark_land = {"))
+        self.assertNotIn("te_cfl_mark_land", _block(EFFECTS, "te_cfl_sign"))
+        self.assertNotIn("set_variable = { name = te_cfl_to", _block(EFFECTS, "te_cfl_keep_marks"))
+
+    def test_the_offer_outlives_the_question(self):
+        """A month to answer, and the signers' own record has to be there when the answer comes."""
+        months = int(re.search(r"duration = (\d+)", _block(EVENTS, "te_cfl.13"))[1])
+        days = [int(d) for d in re.findall(r"name = te_cfl_pending value = \S+ days = (\d+)", ACTION)]
+        self.assertEqual(len(days), 2)
+        self.assertGreaterEqual(min(days), 31 * months + 7)
+        marks = int(re.search(r"name = te_cfl_to value = \S+ days = (\d+)", EFFECTS)[1])
+        self.assertGreater(marks, max(days) + 5)
+        refuse = EVENTS[EVENTS.index("name = te_cfl.13.b"):]
+        self.assertIn("default_option = yes", refuse[:60])
+
+    def test_every_way_out_frees_both_signers(self):
+        lapse = _block(EFFECTS, "te_cfl_offer_lapses")
+        self.assertEqual(lapse.count("remove_variable = te_cfl_pending"), 2)
+        self.assertIn("te_cfl_drop_marks = yes", lapse)
+        self.assertEqual(_block(EFFECTS, "te_cfl_stop_war").count("te_cfl_offer_lapses = yes"), 3)
+        self.assertIn("te_cfl_offer_lapses = yes", _block(EFFECTS, "te_cfl_ally_refuses"))
+
+    def test_a_long_war_alone_wins_no_ally(self):
+        self.assertNotIn("te_cfl_w_year", _block(VALUES, "te_cfl_ally_wish"))
 
     def test_an_accepted_offer_asks_again_whether_it_stands(self):
         """An answer can come three months after the question."""
@@ -199,7 +263,7 @@ class ArmisticeTests(unittest.TestCase):
     def test_the_offer_and_the_answer_weigh_the_same_things(self):
         score = ACTION[ACTION.index("accept_score = {"):]
         wish = _block(VALUES, "te_cfl_ai_wish")
-        weights = set(re.findall(r"\bte_cfl_w_\w+", VALUES))
+        weights = set(re.findall(r"\bte_cfl_w_\w+", VALUES)) - {"te_cfl_w_ally"}  # an ally that is asked starts from its own
         self.assertEqual(set(re.findall(r"\bte_cfl_w_\w+", score)), weights)
         self.assertEqual(set(re.findall(r"\bte_cfl_w_\w+", wish)), weights)
         self.assertEqual(score.count("te_cfl_w_year"), wish.count("te_cfl_w_year"))
