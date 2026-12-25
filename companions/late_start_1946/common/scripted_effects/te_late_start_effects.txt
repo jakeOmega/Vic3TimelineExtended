@@ -362,3 +362,46 @@ te_late_start_nato_deters = {
 		}
 	}
 }
+
+# ---- Old age ----
+
+# Scope: a real person, as the history files make them. The engine draws the day of a natural death as it makes a character,
+# about 75 years after the birth: in the twenty-third test game Gandhi was to die in February 1946, Adenauer in March and
+# Truman in 1951. Nobody in data/lifespans.csv dies of old age before they really did. From about then on the engine's own
+# draw holds. Wars, coups and events may still end anybody sooner
+te_late_start_lives_on = {
+	set_character_immortal = yes
+	set_variable = te_late_start_long_life
+	set_variable = { name = te_late_start_still_to_live value = 1 days = $DAYS$ }
+}
+
+# No scope, each month
+te_late_start_old_age_month = {
+	every_character = {
+		limit = {
+			has_variable = te_late_start_long_life
+			NOT = { has_variable = te_late_start_still_to_live }
+		}
+		remove_variable = te_late_start_long_life
+		set_character_immortal = no
+	}
+	# Three whom the engine would have taken by the summer of 1946
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_late_start_old_age_checked }
+			game_date >= 1946.9.1
+		}
+		set_global_variable = te_late_start_old_age_checked
+		if = {
+			limit = {
+				any_character = { has_template = te_late_start_GUK_konrad_adenauer }
+				any_character = { has_template = te_late_start_HND_vallabhbhai_patel }
+				any_character = { has_template = te_late_start_FRA_leon_blum }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_old_age"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_old_age (Adenauer, Patel and Blum should be alive: te_late_start_lives_on keeps old age from them)"
+		}
+	}
+}

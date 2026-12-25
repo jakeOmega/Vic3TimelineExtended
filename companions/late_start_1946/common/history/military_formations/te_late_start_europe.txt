@@ -364,7 +364,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORKSHIRE count = 3 }
 			save_scope_as = te_late_start_GBR_8
 		}
-		create_character = { template = te_late_start_GBR_viscount_alanbrooke save_scope_as = te_late_start_GBR_8_commander }
+		create_character = { template = te_late_start_GBR_viscount_alanbrooke save_scope_as = te_late_start_GBR_8_commander on_created = { te_late_start_lives_on = { DAYS = 6271 } } }
 		scope:te_late_start_GBR_8_commander = { transfer_to_formation = scope:te_late_start_GBR_8 }
 	}
 	c:GBR ?= {
@@ -398,7 +398,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORKSHIRE count = 1 }
 			save_scope_as = te_late_start_GBR_9
 		}
-		create_character = { template = te_late_start_GBR_viscount_montgomery save_scope_as = te_late_start_GBR_9_commander }
+		create_character = { template = te_late_start_GBR_viscount_montgomery save_scope_as = te_late_start_GBR_9_commander on_created = { te_late_start_lives_on = { DAYS = 10935 } } }
 		scope:te_late_start_GBR_9_commander = { transfer_to_formation = scope:te_late_start_GBR_9 }
 	}
 	c:GBR ?= {
@@ -433,7 +433,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORKSHIRE count = 1 }
 			save_scope_as = te_late_start_GBR_10
 		}
-		create_character = { template = te_late_start_GBR_sir_bernard_paget save_scope_as = te_late_start_GBR_10_commander }
+		create_character = { template = te_late_start_GBR_sir_bernard_paget save_scope_as = te_late_start_GBR_10_commander on_created = { te_late_start_lives_on = { DAYS = 5420 } } }
 		scope:te_late_start_GBR_10_commander = { transfer_to_formation = scope:te_late_start_GBR_10 }
 	}
 	c:GBR ?= {
@@ -485,7 +485,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_sheffield }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_kenya }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_nigeria }
-		create_character = { template = te_late_start_GBR_viscount_cunningham save_scope_as = te_late_start_GBR_12_commander }
+		create_character = { template = te_late_start_GBR_viscount_cunningham save_scope_as = te_late_start_GBR_12_commander on_created = { te_late_start_lives_on = { DAYS = 6266 } } }
 		scope:te_late_start_GBR_12_commander = { transfer_to_formation = scope:te_late_start_GBR_12 }
 	}
 	c:GBR ?= {
@@ -527,7 +527,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_euryalus }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_glasgow }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_jamaica }
-		create_character = { template = te_late_start_GBR_sir_bruce_fraser save_scope_as = te_late_start_GBR_14_commander }
+		create_character = { template = te_late_start_GBR_sir_bruce_fraser save_scope_as = te_late_start_GBR_14_commander on_created = { te_late_start_lives_on = { DAYS = 12721 } } }
 		scope:te_late_start_GBR_14_commander = { transfer_to_formation = scope:te_late_start_GBR_14 }
 	}
 	c:FRA ?= {
@@ -565,7 +565,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_RHONE count = 1 }
 			save_scope_as = te_late_start_FRA_15
 		}
-		create_character = { template = te_late_start_FRA_jean_de_lattre_de_tassigny save_scope_as = te_late_start_FRA_15_commander }
+		create_character = { template = te_late_start_FRA_jean_de_lattre_de_tassigny save_scope_as = te_late_start_FRA_15_commander on_created = { te_late_start_lives_on = { DAYS = 2096 } } }
 		scope:te_late_start_FRA_15_commander = { transfer_to_formation = scope:te_late_start_FRA_15 }
 	}
 	c:FRA ?= {
@@ -586,7 +586,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_RHONE count = 1 }
 			save_scope_as = te_late_start_FRA_16
 		}
-		create_character = { template = te_late_start_FRA_joseph_de_goislard_de_monsabert save_scope_as = te_late_start_FRA_16_commander }
+		create_character = { template = te_late_start_FRA_joseph_de_goislard_de_monsabert save_scope_as = te_late_start_FRA_16_commander on_created = { te_late_start_lives_on = { DAYS = 12842 } } }
 		scope:te_late_start_FRA_16_commander = { transfer_to_formation = scope:te_late_start_FRA_16 }
 	}
 	c:FRA ?= {
@@ -725,7 +725,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_BULGARIA count = 16 }
 			save_scope_as = te_late_start_BUL_27
 		}
-		create_character = { template = te_late_start_BUL_damyan_velchev save_scope_as = te_late_start_BUL_27_commander }
+		create_character = { template = te_late_start_BUL_damyan_velchev save_scope_as = te_late_start_BUL_27_commander on_created = { te_late_start_lives_on = { DAYS = 2841 } } }
 		scope:te_late_start_BUL_27_commander = { transfer_to_formation = scope:te_late_start_BUL_27 }
 	}
 	c:CZH ?= {
@@ -757,7 +757,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZEALAND count = 2 }
 			save_scope_as = te_late_start_DEN_29
 		}
-		create_character = { template = te_late_start_DEN_ebbe_grtz save_scope_as = te_late_start_DEN_29_commander }
+		create_character = { template = te_late_start_DEN_ebbe_grtz save_scope_as = te_late_start_DEN_29_commander on_created = { te_late_start_lives_on = { DAYS = 10972 } } }
 		scope:te_late_start_DEN_29_commander = { transfer_to_formation = scope:te_late_start_DEN_29 }
 	}
 	c:DEN ?= {
@@ -834,7 +834,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CENTRAL_HUNGARY count = 3 }
 			save_scope_as = te_late_start_HUN_35
 		}
-		create_character = { template = te_late_start_HUN_jeno_tombor save_scope_as = te_late_start_HUN_35_commander }
+		create_character = { template = te_late_start_HUN_jeno_tombor save_scope_as = te_late_start_HUN_35_commander on_created = { te_late_start_lives_on = { DAYS = 100 } } }
 		scope:te_late_start_HUN_35_commander = { transfer_to_formation = scope:te_late_start_HUN_35 }
 	}
 	c:ICL ?= {
@@ -884,7 +884,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VENETIA count = 3 }
 			save_scope_as = te_late_start_ITA_38
 		}
-		create_character = { template = te_late_start_ITA_raffaele_cadorna save_scope_as = te_late_start_ITA_38_commander }
+		create_character = { template = te_late_start_ITA_raffaele_cadorna save_scope_as = te_late_start_ITA_38_commander on_created = { te_late_start_lives_on = { DAYS = 10110 } } }
 		scope:te_late_start_ITA_38_commander = { transfer_to_formation = scope:te_late_start_ITA_38 }
 	}
 	c:ITA ?= {
@@ -910,7 +910,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_attilio_regolo }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_scipione_africano }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_pompeo_magno }
-		create_character = { template = te_late_start_ITA_raffaele_de_courten save_scope_as = te_late_start_ITA_39_commander }
+		create_character = { template = te_late_start_ITA_raffaele_de_courten save_scope_as = te_late_start_ITA_39_commander on_created = { te_late_start_lives_on = { DAYS = 11817 } } }
 		scope:te_late_start_ITA_39_commander = { transfer_to_formation = scope:te_late_start_ITA_39 }
 	}
 	c:LUX ?= {
@@ -951,7 +951,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_karel_doorman }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_tromp }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_jacob_van_heemskerck }
-		create_character = { template = te_late_start_NET_conrad_helfrich save_scope_as = te_late_start_NET_42_commander }
+		create_character = { template = te_late_start_NET_conrad_helfrich save_scope_as = te_late_start_NET_42_commander on_created = { te_late_start_lives_on = { DAYS = 6001 } } }
 		scope:te_late_start_NET_42_commander = { transfer_to_formation = scope:te_late_start_NET_42 }
 	}
 	c:NOR ?= {
@@ -963,7 +963,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_EASTERN_NORWAY count = 1 }
 			save_scope_as = te_late_start_NOR_43
 		}
-		create_character = { template = te_late_start_NOR_otto_ruge save_scope_as = te_late_start_NOR_43_commander }
+		create_character = { template = te_late_start_NOR_otto_ruge save_scope_as = te_late_start_NOR_43_commander on_created = { te_late_start_lives_on = { DAYS = 5600 } } }
 		scope:te_late_start_NOR_43_commander = { transfer_to_formation = scope:te_late_start_NOR_43 }
 	}
 	c:NOR ?= {
@@ -997,7 +997,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_PRUSSIA count = 1 }
 			save_scope_as = te_late_start_POL_45
 		}
-		create_character = { template = te_late_start_POL_micha_rola_zymierski save_scope_as = te_late_start_POL_45_commander }
+		create_character = { template = te_late_start_POL_micha_rola_zymierski save_scope_as = te_late_start_POL_45_commander on_created = { te_late_start_lives_on = { DAYS = 15888 } } }
 		scope:te_late_start_POL_45_commander = { transfer_to_formation = scope:te_late_start_POL_45 }
 	}
 	c:POR ?= {
@@ -1050,7 +1050,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_WALLACHIA count = 10 }
 			save_scope_as = te_late_start_ROM_49
 		}
-		create_character = { template = te_late_start_ROM_constantin_vasiliu_rascanu save_scope_as = te_late_start_ROM_49_commander }
+		create_character = { template = te_late_start_ROM_constantin_vasiliu_rascanu save_scope_as = te_late_start_ROM_49_commander on_created = { te_late_start_lives_on = { DAYS = 12391 } } }
 		scope:te_late_start_ROM_49_commander = { transfer_to_formation = scope:te_late_start_ROM_49 }
 	}
 	c:SPA ?= {
@@ -1132,7 +1132,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SVEALAND count = 1 }
 			save_scope_as = te_late_start_SWE_53
 		}
-		create_character = { template = te_late_start_SWE_helge_jung save_scope_as = te_late_start_SWE_53_commander }
+		create_character = { template = te_late_start_SWE_helge_jung save_scope_as = te_late_start_SWE_53_commander on_created = { te_late_start_lives_on = { DAYS = 11585 } } }
 		scope:te_late_start_SWE_53_commander = { transfer_to_formation = scope:te_late_start_SWE_53 }
 	}
 	c:SWE ?= {

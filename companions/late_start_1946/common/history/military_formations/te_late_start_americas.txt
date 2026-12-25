@@ -52,7 +52,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_VIRGINIA count = 2 }
 			save_scope_as = te_late_start_USA_0
 		}
-		create_character = { template = te_late_start_USA_dwight_d_eisenhower save_scope_as = te_late_start_USA_0_commander }
+		create_character = { template = te_late_start_USA_dwight_d_eisenhower save_scope_as = te_late_start_USA_0_commander on_created = { te_late_start_lives_on = { DAYS = 8382 } } }
 		scope:te_late_start_USA_0_commander = { transfer_to_formation = scope:te_late_start_USA_0 }
 	}
 	c:USA ?= {
@@ -77,7 +77,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TEXAS count = 4 }
 			save_scope_as = te_late_start_USA_1
 		}
-		create_character = { template = te_late_start_USA_henry_h_arnold save_scope_as = te_late_start_USA_1_commander }
+		create_character = { template = te_late_start_USA_henry_h_arnold save_scope_as = te_late_start_USA_1_commander on_created = { te_late_start_lives_on = { DAYS = 1370 } } }
 		scope:te_late_start_USA_1_commander = { transfer_to_formation = scope:te_late_start_USA_1 }
 	}
 	c:USA ?= {
@@ -99,7 +99,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TEXAS count = 1 }
 			save_scope_as = te_late_start_USA_2
 		}
-		create_character = { template = te_late_start_USA_alexander_vandegrift save_scope_as = te_late_start_USA_2_commander }
+		create_character = { template = te_late_start_USA_alexander_vandegrift save_scope_as = te_late_start_USA_2_commander on_created = { te_late_start_lives_on = { DAYS = 9884 } } }
 		scope:te_late_start_USA_2_commander = { transfer_to_formation = scope:te_late_start_USA_2 }
 	}
 	c:USA ?= {
@@ -115,7 +115,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PUERTO_RICO count = 1 }
 			save_scope_as = te_late_start_USA_3
 		}
-		create_character = { template = te_late_start_USA_willis_d_crittenberger save_scope_as = te_late_start_USA_3_commander }
+		create_character = { template = te_late_start_USA_willis_d_crittenberger save_scope_as = te_late_start_USA_3_commander on_created = { te_late_start_lives_on = { DAYS = 12529 } } }
 		scope:te_late_start_USA_3_commander = { transfer_to_formation = scope:te_late_start_USA_3 }
 	}
 	c:USA ?= {
@@ -147,7 +147,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WASHINGTON count = 1 }
 			save_scope_as = te_late_start_USA_4
 		}
-		create_character = { template = te_late_start_USA_douglas_macarthur save_scope_as = te_late_start_USA_4_commander }
+		create_character = { template = te_late_start_USA_douglas_macarthur save_scope_as = te_late_start_USA_4_commander on_created = { te_late_start_lives_on = { DAYS = 6564 } } }
 		scope:te_late_start_USA_4_commander = { transfer_to_formation = scope:te_late_start_USA_4 }
 	}
 	c:USA ?= {
@@ -217,7 +217,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_amsterdam }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_atlanta }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_miami }
-		create_character = { template = te_late_start_USA_raymond_a_spruance save_scope_as = te_late_start_USA_6_commander }
+		create_character = { template = te_late_start_USA_raymond_a_spruance save_scope_as = te_late_start_USA_6_commander on_created = { te_late_start_lives_on = { DAYS = 8642 } } }
 		scope:te_late_start_USA_6_commander = { transfer_to_formation = scope:te_late_start_USA_6 }
 	}
 	c:USA ?= {
@@ -259,7 +259,7 @@ MILITARY_FORMATIONS = {
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_juneau }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_spokane }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_fresno }
-		create_character = { template = te_late_start_USA_jonas_h_ingram save_scope_as = te_late_start_USA_7_commander }
+		create_character = { template = te_late_start_USA_jonas_h_ingram save_scope_as = te_late_start_USA_7_commander on_created = { te_late_start_lives_on = { DAYS = 2339 } } }
 		scope:te_late_start_USA_7_commander = { transfer_to_formation = scope:te_late_start_USA_7 }
 	}
 	c:CAN ?= {
@@ -312,7 +312,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_VERACRUZ count = 1 }
 			save_scope_as = te_late_start_MEX_11
 		}
-		create_character = { template = te_late_start_MEX_francisco_luis_urquizo save_scope_as = te_late_start_MEX_11_commander }
+		create_character = { template = te_late_start_MEX_francisco_luis_urquizo save_scope_as = te_late_start_MEX_11_commander on_created = { te_late_start_lives_on = { DAYS = 8391 } } }
 		scope:te_late_start_MEX_11_commander = { transfer_to_formation = scope:te_late_start_MEX_11 }
 	}
 	c:GUA ?= {
@@ -394,7 +394,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SANTO_DOMINGO count = 2 }
 			save_scope_as = te_late_start_DOM_19
 		}
-		create_character = { template = te_late_start_DOM_rafael_leonidas_trujillo save_scope_as = te_late_start_DOM_19_commander }
+		create_character = { template = te_late_start_DOM_rafael_leonidas_trujillo save_scope_as = te_late_start_DOM_19_commander on_created = { te_late_start_lives_on = { DAYS = 5523 } } }
 		scope:te_late_start_DOM_19_commander = { transfer_to_formation = scope:te_late_start_DOM_19 }
 	}
 	c:HAI ?= {
@@ -528,7 +528,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_TUCUMAN count = 2 }
 			save_scope_as = te_late_start_ARG_30
 		}
-		create_character = { template = te_late_start_ARG_edelmiro_julian_farrell save_scope_as = te_late_start_ARG_30_commander }
+		create_character = { template = te_late_start_ARG_edelmiro_julian_farrell save_scope_as = te_late_start_ARG_30_commander on_created = { te_late_start_lives_on = { DAYS = 12617 } } }
 		scope:te_late_start_ARG_30_commander = { transfer_to_formation = scope:te_late_start_ARG_30 }
 	}
 	c:ARG ?= {
@@ -587,7 +587,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SAO_PAULO count = 4 }
 			save_scope_as = te_late_start_BRZ_34
 		}
-		create_character = { template = te_late_start_BRZ_pedro_aurelio_de_gois_monteiro save_scope_as = te_late_start_BRZ_34_commander }
+		create_character = { template = te_late_start_BRZ_pedro_aurelio_de_gois_monteiro save_scope_as = te_late_start_BRZ_34_commander on_created = { te_late_start_lives_on = { DAYS = 3836 } } }
 		scope:te_late_start_BRZ_34_commander = { transfer_to_formation = scope:te_late_start_BRZ_34 }
 	}
 	c:BRZ ?= {

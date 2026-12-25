@@ -15,7 +15,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WESTERN_AUSTRALIA count = 1 }
 			save_scope_as = te_late_start_AST_0
 		}
-		create_character = { template = te_late_start_AST_vernon_sturdee save_scope_as = te_late_start_AST_0_commander }
+		create_character = { template = te_late_start_AST_vernon_sturdee save_scope_as = te_late_start_AST_0_commander on_created = { te_late_start_lives_on = { DAYS = 7344 } } }
 		scope:te_late_start_AST_0_commander = { transfer_to_formation = scope:te_late_start_AST_0 }
 	}
 	c:AST ?= {
@@ -31,7 +31,7 @@ MILITARY_FORMATIONS = {
 		scope:te_late_start_AST_1_flagship = { set_as_flagship = yes }
 		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_AST_1 name = te_late_start_hmas_shropshire }
 		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_AST_1 name = te_late_start_hmas_hobart }
-		create_character = { template = te_late_start_AST_sir_louis_hamilton save_scope_as = te_late_start_AST_1_commander }
+		create_character = { template = te_late_start_AST_sir_louis_hamilton save_scope_as = te_late_start_AST_1_commander on_created = { te_late_start_lives_on = { DAYS = 4090 } } }
 		scope:te_late_start_AST_1_commander = { transfer_to_formation = scope:te_late_start_AST_1 }
 	}
 	c:NZL ?= {
@@ -74,7 +74,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PUNJAB count = 16 }
 			save_scope_as = te_late_start_HND_4
 		}
-		create_character = { template = te_late_start_HND_sir_richard_o_connor save_scope_as = te_late_start_HND_4_commander }
+		create_character = { template = te_late_start_HND_sir_richard_o_connor save_scope_as = te_late_start_HND_4_commander on_created = { te_late_start_lives_on = { DAYS = 12846 } } }
 		scope:te_late_start_HND_4_commander = { transfer_to_formation = scope:te_late_start_HND_4 }
 	}
 	c:HND ?= {
@@ -127,7 +127,7 @@ MILITARY_FORMATIONS = {
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_HND_7
 		}
-		create_character = { template = te_late_start_HND_john_godfrey save_scope_as = te_late_start_HND_7_commander }
+		create_character = { template = te_late_start_HND_john_godfrey save_scope_as = te_late_start_HND_7_commander on_created = { te_late_start_lives_on = { DAYS = 8901 } } }
 		scope:te_late_start_HND_7_commander = { transfer_to_formation = scope:te_late_start_HND_7 }
 	}
 	c:BUR ?= {

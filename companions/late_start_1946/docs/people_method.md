@@ -53,6 +53,14 @@ Of 239 rows, 15 had a wrong birth date and five another wrong fact; eight that h
 Not settled: the birthdays of Li Dingming and Adun Adundetcharat (no page found) and the years of Imam al-Khalili and
 Muhammad ibn Ibrahim. Interest group, ideology and traits are judgment, not sourced.
 
+**Old age: `data/lifespans.csv`.** The engine draws a character's day of natural death as it makes them, about 75 years after
+the birth. In the twenty-third test game 74 of these people were to die before 1956, Gandhi, Blum and Adenauer within ten
+weeks of the start. So everyone born by 1892 has a row here with the year or date they really died, read from Wikidata on
+December 25, 2026 (`Recalled` in the note: from memory, to be looked up). Old age can't take them before then; afterwards the
+engine's draw holds, so they die within months of the real date or live on. War, coups and events may end anybody sooner. Seven
+people have no row, as no date was found: Jacob Smit, Kim Tu-bong, Daniel McKenna, Luís Magalhães Correia, Ben Roberts, Paw
+Tun and Ludolph van Oyen. Stalin has none either: `te_ecw.78` decides about him. A new leader born by 1892 needs a row.
+
 ## Forces: `data/forces/<group>.csv`
 
 One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,commander,sources,note`

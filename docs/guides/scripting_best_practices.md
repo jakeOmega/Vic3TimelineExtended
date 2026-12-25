@@ -7266,4 +7266,5 @@ The save carries `death_date` with `is_natural_death=yes` from the first month, 
 years' standard deviation (`CHARACTER_LIFE_EXPECTANCY_*` in the defines). A leader who must live until an event asks about
 him needs `set_character_immortal = yes`, as vanilla's history files give Francia and Metternich, and
 `set_character_immortal = no` just before a `kill_character` or when he falls from office. One who stops being immortal past
-his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way.
+his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way. The 1946
+start keeps everyone born by 1892 this way until the year they really died (`te_late_start_lives_on`).

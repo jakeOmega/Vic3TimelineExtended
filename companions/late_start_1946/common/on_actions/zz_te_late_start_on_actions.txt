@@ -18,6 +18,13 @@ on_monthly_pulse = {
 		te_late_start_settlements
 		te_late_start_transfers
 		te_late_start_quiet_borders
+		te_late_start_old_age
+	}
+}
+
+te_late_start_old_age = {
+	effect = {
+		te_late_start_old_age_month = yes
 	}
 }
 
