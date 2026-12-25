@@ -136,9 +136,25 @@ te_meaf46.112 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_meaf46.112.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.112.t_refused
+				trigger = { has_global_variable = te_meaf46_sent_113 }
+			}
+			desc = te_meaf46.112.t
+		}
+	}
 	desc = te_meaf46.112.d
-	flavor = te_meaf46.112.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.112.f_refused
+				trigger = { has_global_variable = te_meaf46_sent_113 }
+			}
+			desc = te_meaf46.112.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/resistance_underground.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -257,6 +273,7 @@ te_meaf46.113 = {
 		}
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_republic_beside_ours }
 		add_modifier = { name = te_meaf46_republic_beside_ours months = 60 }
 		ai_chance = { base = 11 }
 	}
@@ -333,9 +350,12 @@ te_meaf46.114 = {
 
 	option = {
 		name = te_meaf46.114.c
-		custom_tooltip = {
-			text = te_meaf46_tt_alg_reforms
-			set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+		if = {
+			limit = { NOT = { has_global_variable = te_meaf46_alg_reforms } }
+			custom_tooltip = {
+				text = te_meaf46_tt_alg_reforms
+				set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+			}
 		}
 		add_treasury = { value = gdp multiply = -0.001 }
 		every_scope_state = {
@@ -388,9 +408,12 @@ te_meaf46.115 = {
 
 	option = {
 		name = te_meaf46.115.b
-		custom_tooltip = {
-			text = te_meaf46_tt_alg_reforms
-			set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+		if = {
+			limit = { NOT = { has_global_variable = te_meaf46_alg_reforms } }
+			custom_tooltip = {
+				text = te_meaf46_tt_alg_reforms
+				set_global_variable = { name = te_meaf46_alg_reforms value = 1 }
+			}
 		}
 		custom_tooltip = {
 			text = te_meaf46_tt_fln_down_5
@@ -806,7 +829,15 @@ te_meaf46.121 = {
 	placement = ROOT
 
 	title = te_meaf46.121.t
-	desc = te_meaf46.121.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_meaf46.121.d_no_israel
+				trigger = { NOT = { exists = c:ISR } }
+			}
+			desc = te_meaf46.121.d
+		}
+	}
 	flavor = te_meaf46.121.f
 
 	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
@@ -1227,6 +1258,7 @@ te_meaf46.127 = {
 		}
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_republic_beside_ours }
 		add_modifier = { name = te_meaf46_republic_beside_ours months = 60 }
 		ai_chance = { base = 7 }
 	}

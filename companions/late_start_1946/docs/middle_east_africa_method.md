@@ -116,7 +116,7 @@ them station troops ends with them.
 |---|---|---|
 | `.110` The statute | September 1947 | Two colleges 14; one person, one vote 2; no assembly 3 |
 | `.111` The Assembly's election | April 1948, after two colleges | Rigged 13; an honest count 4 |
-| `.112` All Saints' Day | November 1954, if the election was rigged, there was no assembly, or `.113` refused | Police 14 (strength 20); the statute in full 4 (15, reforms); a division 3 (12) |
+| `.112` All Saints' Day | November 1954, if the election was rigged, there was no assembly, or `.113` refused | Police 14 (strength 20); order, then reforms 4 (15); a division 3 (12) |
 | `.113` Abbas's motion | November 1954 instead, if the votes were honest | Home rule 11; refused 4; independence 2 |
 | `.114` Philippeville | August 1955 | A free hand 12; courts 4; Soustelle's reforms 3 |
 | `.115` Tomatoes in Algiers | February 1956 | Conscripts 14; Catroux stays 3; regulars only 3 |
