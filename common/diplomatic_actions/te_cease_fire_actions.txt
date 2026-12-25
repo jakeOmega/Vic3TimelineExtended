@@ -54,9 +54,11 @@ te_cfl_armistice_action = {
 		}
 		custom_tooltip = {
 			text = te_cfl_need_not_refused_tt
-			NAND = {
-				has_variable_list = te_cfl_refusers
-				is_target_in_variable_list = { name = te_cfl_refusers target = scope:target_country }
+			trigger_if = {
+				limit = { has_variable_list = te_cfl_refusers }
+				NOT = {
+					is_target_in_variable_list = { name = te_cfl_refusers target = scope:target_country }
+				}
 			}
 		}
 	}
