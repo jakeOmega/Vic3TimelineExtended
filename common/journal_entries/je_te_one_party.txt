@@ -10,10 +10,6 @@ je_te_one_party = {
 		always = yes
 	}
 
-	disable_evaluation = {
-		NOT = { te_ops_on = yes }
-	}
-
 	is_shown_when_inactive = {
 		te_ops_applies = yes
 	}
