@@ -23,7 +23,7 @@
 #   te_spr_st_a, te_spr_st_b, te_spr_lean, te_spr_w   standing with each, the
 #                        first less the second, its Weight
 # ON ANY: te_spr_barred (timed, 10 years) it gave the stance up; te_spr_out
-#   (timed) how the rivalry ended for it, read by te_spr.5: 1 settled, 2 it
+#   (timed, past the event's three months) how it ended for it, read by te_spr.5: 1 settled, 2 it
 #   outlasted the other, 3 it fell out.
 # SCOPES. te_spr_scopes saves scope:te_spr_a and scope:te_spr_b.
 # ============================================================================
@@ -121,7 +121,7 @@ te_spr_begin = {
 		limit = { NOT = { has_global_variable = te_spr_strain } }
 		set_global_variable = { name = te_spr_strain value = te_spr_level_calc }
 	}
-	debug_log = "TE_SPR: a rivalry opens between [SCOPE.sCountry('te_spr_ca').GetNameNoFormatting] and [SCOPE.sCountry('te_spr_cb').GetNameNoFormatting], strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_SPR: a rivalry opens between [GetGlobalVariable('te_spr_a').GetCountry.GetNameNoFormatting] and [GetGlobalVariable('te_spr_b').GetCountry.GetNameNoFormatting], strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_spr_ca = { trigger_event = { id = te_spr.1 } }
 	scope:te_spr_cb = { trigger_event = { id = te_spr.1 } }
 	te_spr_show = yes
@@ -257,7 +257,8 @@ te_spr_add_strain = {
 	clamp_global_variable = { name = te_spr_strain min = 0 max = 100 }
 }
 
-# One point a month toward the level, unless they are at war with each other.
+# One point a month toward the level; two points up while they are at war with each
+# other, when nothing is settled either.
 te_spr_drift = {
 	if = {
 		limit = {
@@ -283,8 +284,14 @@ te_spr_drift = {
 			te_spr_add_strain = { N = -1 }
 		}
 	}
+	else = {
+		te_spr_add_strain = { N = 2 }
+	}
 	if = {
-		limit = { global_var:te_spr_strain <= te_spr_calm_line }
+		limit = {
+			global_var:te_spr_strain <= te_spr_calm_line
+			te_spr_at_peace = yes
+		}
 		change_global_variable = { name = te_spr_calm add = 1 }
 	}
 	else = {
@@ -450,6 +457,7 @@ te_spr_summit_held = {
 	save_scope_as = te_spr_guest
 	hidden_effect = {
 		scope:te_spr_host = { post_notification = te_spr_summit_notice }
+		te_spr_show = yes
 	}
 }
 te_spr_summit_refused = {
@@ -483,8 +491,8 @@ te_spr_show = {
 
 te_spr_settle = {
 	te_spr_scopes = yes
-	scope:te_spr_a = { set_variable = { name = te_spr_out value = 1 days = 60 } }
-	scope:te_spr_b = { set_variable = { name = te_spr_out value = 1 days = 60 } }
+	scope:te_spr_a = { set_variable = { name = te_spr_out value = 1 days = 180 } }
+	scope:te_spr_b = { set_variable = { name = te_spr_out value = 1 days = 180 } }
 	te_spr_tell_end = yes
 	te_spr_clear = yes
 }
@@ -495,14 +503,14 @@ te_spr_fell = {
 		if = {
 			limit = { is_country_alive = yes }
 			save_scope_as = te_spr_a
-			set_variable = { name = te_spr_out value = 3 days = 60 }
+			set_variable = { name = te_spr_out value = 3 days = 180 }
 		}
 	}
 	global_var:te_spr_b ?= {
 		if = {
 			limit = { is_country_alive = yes }
 			save_scope_as = te_spr_b
-			set_variable = { name = te_spr_out value = 3 days = 60 }
+			set_variable = { name = te_spr_out value = 3 days = 180 }
 		}
 	}
 	# The one still a great power at the head of a bloc has outlasted the other;
@@ -515,11 +523,11 @@ te_spr_fell = {
 				scope:te_spr_a.prestige >= scope:te_spr_b.prestige
 			}
 		}
-		scope:te_spr_a = { set_variable = { name = te_spr_out value = 2 days = 60 } }
+		scope:te_spr_a = { set_variable = { name = te_spr_out value = 2 days = 180 } }
 	}
 	else_if = {
 		limit = { scope:te_spr_b ?= { te_spr_pole = yes } }
-		scope:te_spr_b = { set_variable = { name = te_spr_out value = 2 days = 60 } }
+		scope:te_spr_b = { set_variable = { name = te_spr_out value = 2 days = 180 } }
 	}
 	te_spr_tell_end = yes
 	te_spr_clear = yes
@@ -531,9 +539,22 @@ te_spr_tell_end = {
 	scope:te_spr_b ?= { trigger_event = { id = te_spr.5 } }
 }
 
+te_spr_clear_pole = {
+	remove_variable = te_spr_is
+	remove_variable = te_spr_foe
+	remove_variable = te_spr_share
+	remove_variable = te_spr_f_arms
+	remove_variable = te_spr_f_war
+	remove_variable = te_spr_f_spying
+}
+
 # Everything off. The entries end on te_spr_in and take their modifiers along.
 # Also the teardown when the switch goes off. Scope: none.
 te_spr_clear = {
+	# By name first: every_country may pass over one that is gone, and a country
+	# released later could bring its place back with it
+	global_var:te_spr_a ?= { te_spr_clear_pole = yes }
+	global_var:te_spr_b ?= { te_spr_clear_pole = yes }
 	every_country = {
 		limit = {
 			OR = {
@@ -543,12 +564,7 @@ te_spr_clear = {
 			}
 		}
 		te_spr_clear_neutral = yes
-		remove_variable = te_spr_is
-		remove_variable = te_spr_foe
-		remove_variable = te_spr_share
-		remove_variable = te_spr_f_arms
-		remove_variable = te_spr_f_war
-		remove_variable = te_spr_f_spying
+		te_spr_clear_pole = yes
 		remove_variable = te_spr_barred
 	}
 	remove_global_variable = te_spr_a
@@ -602,13 +618,14 @@ te_spr_take_place = {
 	global_var:$FOE$ ?= { set_variable = { name = te_spr_foe value = ROOT } }
 }
 
-# From world_war_events.105, where an ally of the last war becomes the next rival:
-# the pair, if it is one, needn't stand for a year first.
+# From world_war_events.105, where an ally of the last war becomes the next rival,
+# for a country that can be one of the two: a pair needn't stand for a year first.
 te_spr_hasten = {
 	if = {
 		limit = {
 			te_spr_on = yes
 			te_spr_runs = no
+			te_spr_pole = yes
 		}
 		custom_tooltip = {
 			text = te_spr_hasten_tt

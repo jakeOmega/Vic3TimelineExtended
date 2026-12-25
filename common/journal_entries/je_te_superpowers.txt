@@ -64,6 +64,7 @@ je_te_superpowers = {
 				trigger = {
 					te_spr_runs = yes
 					te_spr_strain_value <= te_spr_detente_line
+					te_spr_at_peace = yes
 				}
 			}
 			triggered_desc = {

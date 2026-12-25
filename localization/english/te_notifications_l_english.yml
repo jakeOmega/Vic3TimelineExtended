@@ -1412,7 +1412,7 @@
  notification_te_spr_no_summit_notice_desc:0 "[SCOPE.sCountry('te_spr_guest').GetName] will not come to a summit. The next one can be proposed 3 years after our invitation."
  notification_te_spr_no_summit_notice_name:0 "Our Invitation Is Refused"
  notification_te_spr_no_summit_notice_tooltip:0 "#header $notification_te_spr_no_summit_notice_name$#!\n$notification_te_spr_no_summit_notice_desc$"
- notification_te_spr_summit_notice_desc:0 "[SCOPE.sCountry('te_spr_guest').GetName] accepted our invitation. Strain between us has fallen by 10."
+ notification_te_spr_summit_notice_desc:0 "[SCOPE.sCountry('te_spr_guest').GetName] accepted our invitation. There is less Strain between us now."
  notification_te_spr_summit_notice_name:0 "The Summit Is Held"
  notification_te_spr_summit_notice_tooltip:0 "#header $notification_te_spr_summit_notice_name$#!\n$notification_te_spr_summit_notice_desc$"
  notification_te_we_host_chosen_cup_desc:0 "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$"

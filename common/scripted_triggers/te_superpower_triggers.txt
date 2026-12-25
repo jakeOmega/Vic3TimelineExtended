@@ -122,8 +122,8 @@ te_spr_no_pact = {
 	}
 }
 
-# Scope: country. It may take the stance: the decision, two events of other
-# systems (decolonization_events.21, cultural_hegemony.18) and the AI ask this.
+# Scope: country. It may take the stance: the decision, decolonization_events.21
+# and the AI ask this.
 te_spr_can_declare = {
 	te_spr_runs = yes
 	NOT = { has_variable = te_spr_is }

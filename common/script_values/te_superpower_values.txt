@@ -258,11 +258,14 @@ te_spr_footing_now = {
 		divide = 100
 	}
 }
-# Full at a Strain of 0, gone at 40
+# Full at a Strain of 0, gone at 40 and while they are at war with each other
 te_spr_dividend_now = {
 	value = 0
 	if = {
-		limit = { has_variable = te_spr_is }
+		limit = {
+			has_variable = te_spr_is
+			te_spr_at_peace = yes
+		}
 		add = 40
 		subtract = te_spr_strain_value
 		divide = 40

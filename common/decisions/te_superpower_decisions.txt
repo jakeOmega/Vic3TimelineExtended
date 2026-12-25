@@ -23,7 +23,10 @@ te_declare_non_alignment = {
 		}
 		custom_tooltip = {
 			text = te_spr_need_free_tt
-			te_spr_can_declare = yes
+			is_subject = no
+			is_revolutionary = no
+			is_secessionist = no
+			NOT = { is_country_type = decentralized }
 		}
 	}
 

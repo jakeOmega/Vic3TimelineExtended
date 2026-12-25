@@ -125,7 +125,6 @@ te_spr.3 = {
 
 	option = {
 		name = te_spr.3.a
-		default_option = yes
 		trigger = { in_default = no }
 		ai_chance = {
 			base = 5
@@ -165,6 +164,7 @@ te_spr.3 = {
 
 	option = {
 		name = te_spr.3.c
+		default_option = yes
 		ai_chance = {
 			base = 2
 		}
@@ -261,20 +261,18 @@ te_spr.5 = {
 	option = {
 		name = te_spr.5.a
 		default_option = yes
-		trigger = { var:te_spr_out ?= 1 }
-		add_modifier = { name = te_spr_settled months = 120 }
-	}
-
-	option = {
-		name = te_spr.5.b
-		trigger = { var:te_spr_out ?= 2 }
-		add_modifier = { name = te_spr_outlasted months = 120 }
-	}
-
-	option = {
-		name = te_spr.5.c
-		trigger = { var:te_spr_out ?= 3 }
-		# REVIEWED 2026-12-25 (no_effect_option): the news that it is over; te_spr_clear has done the rest
-		custom_tooltip = te_spr_fell_tt
+		if = {
+			limit = { var:te_spr_out ?= 1 }
+			remove_modifier_if_exists_effect = { MODIFIER = te_spr_settled }
+			add_modifier = { name = te_spr_settled months = 120 }
+		}
+		else_if = {
+			limit = { var:te_spr_out ?= 2 }
+			remove_modifier_if_exists_effect = { MODIFIER = te_spr_outlasted }
+			add_modifier = { name = te_spr_outlasted months = 120 }
+		}
+		else = {
+			custom_tooltip = te_spr_fell_tt
+		}
 	}
 }

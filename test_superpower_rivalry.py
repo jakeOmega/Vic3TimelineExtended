@@ -80,7 +80,7 @@ class TestSwitch(unittest.TestCase):
                     self.assertLessEqual(set(re.findall(r"\bte_spr_\w+", handle.read())), allowed, path)
 
     def test_a_country_takes_the_stance_only_when_it_may(self):
-        for path in (("events", "decolonization_events.txt"), ("events", "cultural_hegemony_events.txt")):
+        for path in (("events", "decolonization_events.txt"),):
             text = _read(*path)
             calls = len(re.findall(r"te_spr_declare = yes", text))
             guarded = len(re.findall(r"limit = \{ te_spr_can_declare = yes \}\s*te_spr_declare = yes", text))
@@ -88,7 +88,7 @@ class TestSwitch(unittest.TestCase):
 
 
 class TestTeardown(unittest.TestCase):
-    CLEAR = EFFECTS["te_spr_clear"] + EFFECTS["te_spr_clear_neutral"]
+    CLEAR = EFFECTS["te_spr_clear"] + EFFECTS["te_spr_clear_neutral"] + EFFECTS["te_spr_clear_pole"]
 
     def test_every_variable_is_cleared(self):
         names = set(re.findall(r"set_variable = (?:\{ name = )?(te_spr_\w+)", ALL_SCRIPT))
@@ -103,6 +103,13 @@ class TestTeardown(unittest.TestCase):
         self.assertGreater(len(names), 10)
         for name in names:
             self.assertRegex(self.CLEAR, rf"remove_global_variable = {name}\b", name)
+
+    def test_the_last_event_outlives_its_answer(self):
+        """te_spr.5 can wait three months for an answer, and reads te_spr_out then."""
+        terms = re.findall(r"name = te_spr_out value = \d days = (\d+)", ALL_SCRIPT)
+        self.assertGreater(len(terms), 4)
+        for days in terms:
+            self.assertGreater(int(days), 31 * int(re.search(r"duration = (\d+)", EVENTS["te_spr.5"]).group(1)))
 
     def test_script_adds_only_timed_modifiers(self):
         for name, term in re.findall(r"add_modifier = \{ name = (\w+)([^}]*)\}", ALL_SCRIPT):
@@ -139,8 +146,7 @@ class TestFigures(unittest.TestCase):
     def test_summit(self):
         change = re.search(r"te_spr_add_strain = \{ N = -(\d+)", EFFECTS["te_spr_summit_held"]).group(1)
         self.assertIn(f"#G {change}#!", LOC["te_spr_summit_held_tt"])
-        self.assertIn(f"has fallen by {change}.", LOC["notification_te_spr_summit_notice_desc"])
-        self.assertIn(f"Strain falls by #G {change}#!", LOC["te_spr_propose_tt"])
+        self.assertIn(f"Strain falls by up to #G {change}#!", LOC["te_spr_propose_tt"])
         self.assertRegex(EFFECTS["te_spr_propose"], r"te_spr_met days = 1095")
 
     def test_an_ai_answers_as_the_button_says(self):
@@ -154,6 +160,12 @@ class TestFigures(unittest.TestCase):
         self.assertIn("te_spr_barred days = 3650", EFFECTS["te_spr_go_over"])
         self.assertIn("#R 10#! years", LOC["te_spr_go_over_tt"])
         self.assertEqual(ALL_SCRIPT.count("te_spr_went_over months"), 1)
+
+    def test_a_war_between_them_is_no_calm(self):
+        rise = re.search(r"else = \{\s*te_spr_add_strain = \{ N = (\d+)", EFFECTS["te_spr_drift"]).group(1)
+        self.assertIn(f"raises it by {rise} a month", LOC["concept_te_spr_strain_desc"])
+        self.assertRegex(EFFECTS["te_spr_drift"], r"te_spr_calm_line\s*te_spr_at_peace = yes")
+        self.assertIn("te_spr_at_peace = yes", VALUES["te_spr_dividend_now"])
 
     def test_leaning_on_a_neutral(self):
         values = re.findall(r"change_relations = \{ country = scope:te_spr_(\w+) value = (-?\d+)", EVENTS["te_spr.4"])

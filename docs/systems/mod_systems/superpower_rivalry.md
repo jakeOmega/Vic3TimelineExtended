@@ -15,12 +15,13 @@ stance for everyone else, **Non-Alignment**. What moves them is what countries a
 
 | Exists | What this does with it |
 |---|---|
-| World War entry: each great power's own ideological tension, worked out afresh, leading to one world war | Untouched, but for one line: while the two are in a détente, The Brink of War can't be launched at the other. "The New Rivalry" (`world_war_events.105`), answered with preparation, opens the rivalry at once instead of after a year |
+| World War entry: each great power's own ideological tension, worked out afresh, leading to one world war | Untouched, but for one line: while the two are in a détente, The Brink of War can't be launched at the other. "The New Rivalry" (`world_war_events.105`), answered with preparation by a country that can be one of the two, opens the rivalry within months instead of after a year |
 | Nuclear crises, non-use pledges, Arms Limitation | Read. A crisis raises Strain at once; pledges and limits lower where it settles. Danger and pressure are untouched, and there is no pact of our own beside theirs |
 | Power blocs | They define the two camps. No second kind of membership |
 | Organizations (PR 3069) | A stance has no members and no votes. A seat in a council for countries outside the blocs adds to what the stance gives |
 | Send Arms, treaties, relations, covert operations | They are the courting and the provocation. No new diplomatic action |
-| "The Non-Aligned Path" (`decolonization_events.21`) and "Rival Models" (`cultural_hegemony.18`), each with a modifier for standing apart | Their options also take the stance while a rivalry runs, so there is one non-alignment, not three |
+| "The Non-Aligned Path" (`decolonization_events.21`), with a modifier for standing apart | Its option also takes the stance while a rivalry runs, so a new country isn't asked twice |
+| "Between Two Suns" (`cultural_hegemony.18`), standing apart from two cultural leaders | Left as it is: those two needn't be the superpowers |
 | "International Summit" (`international_relations_events.3`) | Left as it is. The relations it raises lower where Strain settles |
 | 1946 start's tension bar | Stays. Its figure can seed Strain (§ 9) |
 
@@ -30,7 +31,7 @@ Never a tag. **A** is the great power with the most prestige that leads a power 
 the most prestige that is hostile to A: a rival either way, relations below −20, or opposed ideologies, and at least 40% of A's prestige.
 Both have Multilateral Alliances. They aren't at war with each other, and no world war is on.
 
-A monthly count goes up while there is such a pair and down while there isn't, and the rivalry opens at 12. It ends when one of the two is no
+A monthly count goes up while there is such a pair (whichever two they are) and down while there isn't, and the rivalry opens at 12. It ends when one of the two is no
 longer an independent great power leading a bloc, or B has under 25% of A's prestige, counted the same way; or when Strain has been at 10 or less for five years, which
 settles it. Two that settled a rivalry don't open another with each other for ten years (while both have "The Quarrel Settled"). A
 revolution's winner takes its country's place.
@@ -49,7 +50,8 @@ a non-use pledge between them, −10 for an Arms Limitation treaty.
 
 What they do to each other comes on top at once: a nuclear crisis +15; arming an enemy of a friend of the other +8; going to
 war with a member of the other's bloc +10; a covert operation caught +5. Each counts once while it lasts, and Strain doesn't fall
-while a crisis, such arms or such a war goes on.
+by itself while a crisis, such arms or such a war goes on. While the two are at war with each other it rises by 2 a month, there is no
+dividend, and nothing counts toward settling it.
 
 **On the two**, by Strain: at 100, +20% leverage generation, +25% cost of military goods and −10% influence. A quarrel holds a camp
 together and is expensive. Below 40 there is a **dividend** instead, full at 0: +20% infamy decay and +10 legitimacy.
@@ -65,8 +67,8 @@ isn't rolling dice.
 ## 6. Non-Alignment
 
 A decision, open while a rivalry runs to any independent country outside the blocs that is neither of the two and has no alliance or
-defensive pact with either. There is one way out with one price, whatever the reason: 5% prestige for five years and ten years before it can be
-taken up again. Only the rivalry's end is free.
+defensive pact with either. Giving it up by the entry's button, a bloc or a pact has one price: 5% prestige for five years and ten years before it can be
+taken up again. Being made a subject, and the rivalry's end, are free.
 
 **Standing** with each of the two, 0 to 100, is read: 20, half of relations, 25 with a treaty in force that carries aid, investment, trade or arms
 (once, however many), 20 if it sends us arms.
@@ -125,7 +127,11 @@ To switch it on: set the trigger to `yes`, take `shown_in_encyclopedia = no` off
 | Token treaties could farm standing | one treaty counts, of the kinds that carry something |
 | The typical neutral got nearly nothing and few AIs would join | standing starts at 20, the AI's chance scales |
 | Two AIs would agree on talks once in centuries | a sum the player can read, rising with fear and time |
-| The mod already had two non-alignments, a summit and "The New Rivalry" | they are tied in |
+| The mod already had two non-alignments, a summit and "The New Rivalry" | the first and the last are tied in, the others left alone for the reasons in § 2 |
 | High Strain was mostly a reward | it costs influence and military goods, and calm has a dividend |
 
 Not taken: cutting the courting events, since neutral countries courted by both sides are what the proposal is for.
+
+A second review read the build. It found, among other things, that the last event could outlive the variable it reads, that a war between
+the two left Strain standing still and could count as calm, that a second "The Last Superpower" would have stacked, and that the hook in
+`cultural_hegemony.18` was about other countries. All sixteen points are fixed or written down here.
