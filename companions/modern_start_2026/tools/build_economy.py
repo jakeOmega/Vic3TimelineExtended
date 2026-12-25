@@ -95,8 +95,9 @@ PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
-FREIGHT = 2450              # the goods, at base prices, that a level of a trade center carries a week by its plainest method: ten
-                            # trades of about 245 each. Containers and globalization carry five and nine times as much
+FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
+                            # trades of about 245 each. Its method gives it 10, and laws and the rest made that 14 to 17 for
+                            # the world in the sixth test game. Containers and globalization carry five and nine times as much
 HEADROOM = 1.4              # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
                             # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore
 GRID = "building_grid_transfer_station"
