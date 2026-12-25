@@ -245,6 +245,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
   Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
   `te_asia46_free_japan`.
+  If America's subject was called into the war in Korea, does peace with it in 1952 leave it out of that war or in it?
+- **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
+  whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
+  named, or did the group's party come and go with it?
 - **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
   and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the
   Valley, Jammu and Ladakh. As India, `event te_asia46.21`, third option, tries the open war.

@@ -312,6 +312,7 @@ te_meaf46.6 = {
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
 		c:ISR ?= this
 		te_meaf46_palestine_fights = yes
+		enemy_occupation < 0.25
 	}
 
 	option = {
@@ -442,6 +443,7 @@ te_meaf46.8 = {
 
 	option = {
 		name = te_meaf46.8.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_fight_on }
 		add_modifier = { name = te_meaf46_fight_on months = 6 }
 		add_radicals = { value = 0.03 }
 		ai_chance = {
@@ -486,6 +488,7 @@ te_meaf46.9 = {
 
 	option = {
 		name = te_meaf46.9.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_fight_on }
 		add_modifier = { name = te_meaf46_fight_on months = 6 }
 		change_infamy = 3
 		te_meaf46_relations = { TAG = USA VALUE = -10 }
@@ -705,6 +708,7 @@ te_meaf46.13 = {
 	option = {
 		name = te_meaf46.13.a
 		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
 		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
 		add_radicals = { value = medium_radicals }
 		ai_chance = { base = 10 }
@@ -720,6 +724,7 @@ te_meaf46.13 = {
 			remove_variable = te_meaf46_beaten
 		}
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_arms_inquiry }
 		add_modifier = { name = te_meaf46_arms_inquiry months = 36 }
 		ai_chance = { base = 4 }
 	}
@@ -809,6 +814,7 @@ te_meaf46.15 = {
 		te_meaf46_holds = { STATE = STATE_PALESTINE }
 		is_subject = no
 		is_revolutionary = no
+		exists = c:ISR
 	}
 
 	option = {
@@ -880,6 +886,7 @@ te_meaf46.16 = {
 		te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+		te_ecw_drop_modifier = { NAME = te_meaf46_colonel_rules }
 		add_modifier = { name = te_meaf46_colonel_rules months = 36 }
 		te_meaf46_relations = { TAG = USA VALUE = 15 }
 		te_meaf46_relations = { TAG = FRA VALUE = 15 }
@@ -900,8 +907,10 @@ te_meaf46.16 = {
 	option = {
 		name = te_meaf46.16.c
 		default_option = yes
+		te_ecw_drop_modifier = { NAME = te_meaf46_cabinet_resigned }
 		add_modifier = { name = te_meaf46_cabinet_resigned months = 24 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_ecw_drop_modifier = { NAME = te_meaf46_arms_inquiry }
 		add_modifier = { name = te_meaf46_arms_inquiry months = 36 }
 		ai_chance = { base = 3 }
 	}
@@ -945,6 +954,7 @@ te_meaf46.17 = {
 
 	option = {
 		name = te_meaf46.17.b
+		te_ecw_drop_modifier = { NAME = te_meaf46_colonel_rules }
 		add_modifier = { name = te_meaf46_colonel_rules months = 60 }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		add_radicals = { value = medium_radicals }
@@ -1045,6 +1055,7 @@ te_meaf46.20 = {
 		ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
 		te_meaf46_holds = { STATE = STATE_PALESTINE }
 		is_revolutionary = no
+		exists = c:ISR
 	}
 
 	option = {
@@ -1159,8 +1170,8 @@ te_meaf46.22 = {
 		c:ISR ?= this
 		is_subject = no
 		OR = {
-			exists = c:GUS
-			exists = c:GER
+			c:GER ?= { te_ecw_is_west_german = yes }
+			c:GUS ?= { te_ecw_is_west_german = yes }
 		}
 	}
 
@@ -1215,6 +1226,7 @@ te_meaf46.23 = {
 		is_subject = no
 		is_revolutionary = no
 		NOT = { exists = c:ISR }
+		NOT = { has_global_variable = te_meaf46_palestine_result }
 	}
 
 	option = {

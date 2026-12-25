@@ -311,6 +311,7 @@ te_amer46_latin_month = {
 					is_subject = no
 					is_revolutionary = no
 					NOT = { has_law = law_type:law_autocracy }
+					global_var:te_amer46_bol ?= 1
 					ig:ig_petty_bourgeoisie ?= { is_in_government = no }
 					any_scope_character = { has_template = te_late_start_BOL_victor_paz_estenssoro }
 					NOT = { ruler ?= { has_template = te_late_start_BOL_victor_paz_estenssoro } }
@@ -674,7 +675,7 @@ te_amer46_usa_month = {
 		if = {
 			limit = {
 				game_date >= 1954.5.1
-				game_date < 1957.1.1
+				game_date < 1956.1.1
 				NOT = { has_global_variable = te_amer46_sent_43 }
 				c:USA ?= {
 					is_subject = no
@@ -689,7 +690,7 @@ te_amer46_usa_month = {
 		if = {
 			limit = {
 				game_date >= 1955.12.1
-				game_date < 1957.1.1
+				game_date < 1956.1.1
 				NOT = { has_global_variable = te_amer46_sent_44 }
 				c:USA ?= {
 					is_subject = no
@@ -806,6 +807,11 @@ te_amer46_usa_month = {
 					is_subject = no
 					te_ecw_korea_fights = yes
 					var:te_ecw_korea_side ?= 2
+					# He wrote about China, so China has to be in the war
+					OR = {
+						c:PCN ?= { var:te_ecw_korea_side ?= 1 }
+						c:CHI ?= { var:te_ecw_korea_side ?= 1 }
+					}
 					any_scope_character = { has_template = te_late_start_USA_douglas_macarthur }
 					NOT = { ruler ?= { has_template = te_late_start_USA_douglas_macarthur } }
 				}
@@ -835,7 +841,7 @@ te_amer46_usa_month = {
 		if = {
 			limit = {
 				game_date >= 1955.4.1
-				game_date < 1958.1.1
+				game_date < 1956.1.1
 				NOT = { has_global_variable = te_amer46_sent_54 }
 				c:USA ?= {
 					is_subject = no
@@ -1057,7 +1063,7 @@ te_amer46_britain_month = {
 		# The act received assent on May 14, 1953
 		if = {
 			limit = {
-				game_date >= 1952.5.1
+				game_date >= 1953.5.1
 				game_date < 1956.1.1
 				NOT = { has_global_variable = te_amer46_sent_68 }
 				c:GBR ?= {

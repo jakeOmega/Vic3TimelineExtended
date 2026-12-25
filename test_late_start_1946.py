@@ -1163,11 +1163,13 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["austria", "bonn", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["austria", "bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        # A button may bring a question back sooner (te_meaf46_raid_button)
+        pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:
             with self.subTest(what):
                 # One limit block tests both the flag and the two years
-                limits = [block for block in script.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
+                limits = [block for block in pulses.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
                 self.assertEqual(1, len(limits))
                 before = limits[0].split(f"set_global_variable = {sent}\n")[0]
                 self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)

@@ -17,6 +17,7 @@ te_amer46_speak_button = {
 
 	effect = {
 		te_amer46_fear_falls = { BY = 10 }
+		te_ecw_drop_modifier = { NAME = te_amer46_spoke_plainly }
 		add_modifier = { name = te_amer46_spoke_plainly months = 12 }
 		hidden_effect = { set_variable = { name = te_amer46_spoke_or_listed value = 1 days = 365 } }
 	}

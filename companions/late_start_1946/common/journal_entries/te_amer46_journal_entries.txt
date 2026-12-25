@@ -174,6 +174,7 @@ je_te_amer46_fourth_republic = {
 			}
 		}
 		effect = {
+			te_ecw_drop_modifier = { NAME = te_amer46_general_stays }
 			add_modifier = { name = te_amer46_general_stays months = 36 }
 		}
 	}

@@ -274,9 +274,18 @@ te_amer46_begin_fourth = {
 
 # Scope: France, after a government has fallen
 te_amer46_new_cabinet = {
+	te_amer46_mendes_falls = yes
 	set_global_variable = { name = te_amer46_majority value = $START$ }
 	change_global_variable = { name = te_amer46_crises add = 1 }
 	debug_log = "TE_LATE_START France, a new government after [GetGlobalVariable('te_amer46_crises').GetValue|0] fallen date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope. te_amer46_mendes: 1 while his government lasts, 2 once it has fallen; te_meaf46.95 names him only while it lasts
+te_amer46_mendes_falls = {
+	if = {
+		limit = { global_var:te_amer46_mendes ?= 1 }
+		set_global_variable = { name = te_amer46_mendes value = 2 }
+	}
 }
 
 # Any scope. BY has a text for each step it is called with

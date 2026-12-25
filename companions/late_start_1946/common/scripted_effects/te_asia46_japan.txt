@@ -247,8 +247,9 @@ te_asia46_japan_news = {
 			game_date < 1954.1.1
 			NOT = { has_global_variable = te_asia46_sent_10 }
 			te_asia46_america_fights_in_korea = yes
+			# As a subject of the United States it may have been called into the war itself, and the orders come all the same
 			c:JAP ?= {
-				is_at_war = no
+				NOT = { has_war_with = c:USA }
 				te_ecw_is_communist = no
 			}
 		}

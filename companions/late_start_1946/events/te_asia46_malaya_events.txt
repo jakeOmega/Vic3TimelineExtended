@@ -358,7 +358,15 @@ te_asia46.55 = {
 	placement = ROOT
 
 	title = te_asia46.55.t
-	desc = te_asia46.55.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.55.d_citizens
+				trigger = { has_global_variable = te_asia46_malaya_citizens }
+			}
+			desc = te_asia46.55.d
+		}
+	}
 	flavor = te_asia46.55.f
 
 	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
@@ -430,9 +438,33 @@ te_asia46.56 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_asia46.56.t
-	desc = te_asia46.56.d
-	flavor = te_asia46.56.f
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.t_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.d_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.56.f_again
+				trigger = { has_global_variable = te_asia46_malaya_asked_again }
+			}
+			desc = te_asia46.56.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/election_night_results.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -494,7 +526,7 @@ te_asia46.56 = {
 	}
 
 	option = {
-		name = te_asia46.56.d
+		name = te_asia46.56.e
 		custom_tooltip = te_asia46_tt_malaya_stays
 		hidden_effect = {
 			set_global_variable = { name = te_asia46_malaya_question value = 3 }
@@ -516,7 +548,15 @@ te_asia46.57 = {
 	placement = ROOT
 
 	title = te_asia46.57.t
-	desc = te_asia46.57.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_asia46.57.d_gbr
+				trigger = { c:GBR ?= this }
+			}
+			desc = te_asia46.57.d
+		}
+	}
 	flavor = te_asia46.57.f
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
@@ -548,6 +588,7 @@ te_asia46.57 = {
 		hidden_effect = {
 			te_asia46_close_malaya = { RESULT = 3 }
 		}
+		te_ecw_drop_modifier = { NAME = te_asia46_men_out_of_the_jungle }
 		add_modifier = { name = te_asia46_men_out_of_the_jungle months = 36 }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -631,6 +672,7 @@ te_asia46.58 = {
 		hidden_effect = {
 			te_asia46_close_malaya = { RESULT = 3 }
 		}
+		te_ecw_drop_modifier = { NAME = te_asia46_men_out_of_the_jungle }
 		add_modifier = { name = te_asia46_men_out_of_the_jungle months = 36 }
 		random_scope_state = {
 			limit = { state_region = s:STATE_MALAYA }
