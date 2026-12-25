@@ -48428,8 +48428,8 @@
   "es": "Gobierno personal"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "es": "El apoyo al líder en la policía avanza hacia un nivel 10 más alto. A partir de los 70, la edad del líder cuesta el doble de apoyo. Cuando muera el líder, el siguiente conservará como máximo 30 de cada apoyo, y perderemos 15 de [concept_legitimacy|l], efecto que se desvanece en 2 años. Renunciar al Gobierno personal cuesta 10 de [concept_legitimacy|l], que también se desvanece en 2 años. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "es": "El apoyo al líder en la policía avanza hacia un nivel 10 más alto. A partir de los 70, la edad del líder cuesta el doble de apoyo. Cuando muera el líder, el siguiente conservará como máximo 30 de cada apoyo, y perderemos 15 de [concept_legitimacy|l], efecto que se desvanece en 2 años. Renunciar al Gobierno personal cuesta 10 de [concept_legitimacy|l], que también se desvanece en 2 años. Promulgar «$law_direct_democracy$» le pone fin al mismo coste. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",

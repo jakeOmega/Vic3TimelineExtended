@@ -48380,8 +48380,8 @@
   "ru": "Личная власть"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "ru": "Опора лидера в полиции стремится к уровню на 10 выше. С 70 лет возраст лидера отнимает вдвое больше опоры. После смерти лидера преемник сохраняет не более 30 каждой опоры, а мы теряем 15 [Concept('concept_legitimacy','легитимности')]; эта потеря угасает за 2 года. Отказ от личной власти стоит 10 [Concept('concept_legitimacy','легитимности')], также угасая за 2 года. 5 лет стиль нельзя будет снова изменить.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "ru": "Опора лидера в полиции стремится к уровню на 10 выше. С 70 лет возраст лидера отнимает вдвое больше опоры. После смерти лидера преемник сохраняет не более 30 каждой опоры, а мы теряем 15 [Concept('concept_legitimacy','легитимности')]; эта потеря угасает за 2 года. Отказ от личной власти стоит 10 [Concept('concept_legitimacy','легитимности')], также угасая за 2 года. Принятие закона «$law_direct_democracy$» прекращает её той же ценой. 5 лет стиль нельзя будет снова изменить.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",

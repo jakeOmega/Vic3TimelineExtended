@@ -619,6 +619,8 @@ cb_asset_relief_program = {
 		# Avoid when hot
 		if = { limit = { banking_cycle_is_boom = yes } add = -30 }
 		if = { limit = { banking_cycle_is_frenzy = yes } add = -50 }
+		# 2.5% of GDP at once: not on borrowed money
+		if = { limit = { banking_ai_rescue_too_dear = yes } multiply = 0 }
 	}
 
 	possible = { banking_possible_cb_asset_relief_program = yes }
