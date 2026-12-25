@@ -34,14 +34,14 @@
 #   no increase past 10% with its funding, a decrease while over 20%), so a
 #   mission steps down only when the mission itself is too dear.
 #
-# How: the pass records the ceiling it chose (var:sr_ai_mission_ceiling, a
-# tier 1 to 6) and puts the program on the Mission Limit method of that tier
-# (sr_mission_ceiling_pms.txt). The missions above it are then unavailable to
-# the engine's AI, which would otherwise climb back past it under
-# most_productive. The pass then sets the mission itself
-# (var:sr_ai_mission_target): stepping down, the mission first and then the
-# ceiling; climbing, the ceiling first, so neither move ever leaves the
-# program on a mission its ceiling doesn't allow.
+# How: the pass records the ceiling its budget allows (var:sr_ai_mission_ceiling,
+# a tier 1 to 6) and the dearest mission under it that the technology allows
+# (var:sr_ai_mission_target). It puts the program on that mission and on the
+# Mission Limit method that allows that mission alone (sr_mission_ceiling_pms.txt),
+# in one effect. No other mission is then available to the engine's AI, which
+# climbed past the budget under most_productive and, while the method allowed
+# the cheaper missions too, stepped programs down (2026-12-25). A mission a new
+# technology opens waits for the next review.
 #
 # What a step down costs: the Space Program buys no construction, so the
 # mod's retooling surcharge (te_pm_retooling, a construction input multiplier)
@@ -336,12 +336,12 @@ sr_ai_mission_set_mission = {
 	}
 }
 
-# The program onto the Mission Limit of tier var:sr_ai_mission_ceiling,
-# unless it carries it.
+# The program onto the Mission Limit that allows mission var:sr_ai_mission_target
+# alone, unless it carries it.
 sr_ai_mission_set_ceiling = {
 	if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 1
+			var:sr_ai_mission_target ?= 1
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_earth_orbit } }
 		}
 		te_activate_production_method = {
@@ -351,7 +351,7 @@ sr_ai_mission_set_ceiling = {
 	}
 	else_if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 2
+			var:sr_ai_mission_target ?= 2
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_moon } }
 		}
 		te_activate_production_method = {
@@ -361,7 +361,7 @@ sr_ai_mission_set_ceiling = {
 	}
 	else_if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 3
+			var:sr_ai_mission_target ?= 3
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_mars } }
 		}
 		te_activate_production_method = {
@@ -371,7 +371,7 @@ sr_ai_mission_set_ceiling = {
 	}
 	else_if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 4
+			var:sr_ai_mission_target ?= 4
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_solar } }
 		}
 		te_activate_production_method = {
@@ -381,7 +381,7 @@ sr_ai_mission_set_ceiling = {
 	}
 	else_if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 5
+			var:sr_ai_mission_target ?= 5
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_deep_space } }
 		}
 		te_activate_production_method = {
@@ -391,7 +391,7 @@ sr_ai_mission_set_ceiling = {
 	}
 	else_if = {
 		limit = {
-			var:sr_ai_mission_ceiling ?= 6
+			var:sr_ai_mission_target ?= 6
 			NOT = { sr_space_program_runs = { PM = pm_sr_mission_ceiling_interstellar } }
 		}
 		te_activate_production_method = {
@@ -405,15 +405,16 @@ sr_ai_mission_set_ceiling = {
 # facts nobody had read: that script can set a government building's method
 # for the AI, that it then stays, and that the engine's own method AI leaves a
 # Mission Limit ceiling alone and climbs no mission past it.
-#   BROKEN  the ceiling the pass set last month is not the active one, the
+#   BROKEN  the Mission Limit the pass set last month is not the active one, the
 #           program runs a mission past that ceiling, or a cheaper mission
 #           than the pass set: the engine's AI moved one, or the switch did
 #           not take; or the program is still on Any Mission at two reviews in
 #           a row after the pass set a ceiling, so the switch to a ceiling
 #           never took. A dearer mission than the pass set but within the
-#           ceiling is not BROKEN: a country that researches a mission's
-#           technology between reviews may climb to it (the engine's AI, or a
-#           Begin decision), and the ceiling allows that.
+#           budget's ceiling is not BROKEN (a player's before the AI took the
+#           country back). China and Indonesia read BROKEN in a 2026 start, on
+#           a cheaper mission than the pass set: the engine's AI had stepped
+#           down, which the Mission Limits allowed until 2026-12-25.
 #   OK      twelve monthly reviews in which both held while the country's
 #           technology allowed a dearer mission than its ceiling (so the
 #           engine's AI, under most_productive, had a mission to climb to).
