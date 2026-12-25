@@ -1,0 +1,25 @@
+﻿# Self-check renounced_plays (docs/testing/treaty-war-goal-playtest.md): a country bound by Renunciation of War
+# started a play. The article rests on the engine asking can_start_diplomatic_plays_against for every type of play,
+# which nobody has seen. Only a failure is logged, once a game: a bound country that starts nothing may not have
+# wanted to. Independence from an overlord is allowed, and dp_nuclear_exchange is a war a launch opens by script.
+# Root = the play; scope:initiator and scope:target are the hook's own (vanilla's comment on the on-action).
+on_diplomatic_play_started = {
+	on_actions = {
+		te_renounced_plays_on_started
+	}
+}
+
+te_renounced_plays_on_started = {
+	trigger = {
+		NOT = { has_global_variable = te_renounced_plays_sc_done }
+		scope:initiator ?= { te_has_renounced_plays = yes }
+		exists = scope:target
+		scope:initiator = { NOT = { is_direct_subject_of = scope:target } }
+		NOT = { is_diplomatic_play_type = dp_nuclear_exchange }
+	}
+	effect = {
+		set_global_variable = { name = te_renounced_plays_sc_done value = yes }
+		debug_log = "TE_SELF_CHECK BROKEN renounced_plays initiator=[SCOPE.sCountry('initiator').GetTagName] target=[SCOPE.sCountry('target').GetTagName] (a country bound by Renunciation of War started a play: the rule can_start_diplomatic_plays_against is not asked for this type, or an event started it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log_scopes = yes
+	}
+}

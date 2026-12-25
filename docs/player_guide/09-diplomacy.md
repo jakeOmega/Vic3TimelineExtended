@@ -34,7 +34,7 @@ up to 2,000, and the two excavation articles 500. All treaties and pacts
 together add at most 5,000 in a region, the threshold of Pervasive. Articles
 that act once (Seize Company, Return Cultural Property, Population Transfer and
 the like), articles that only restrict the conceding country (Demilitarized
-Zone, Forced Disarmament, Nuclear Disarmament and the like), the seabed leases
+Zone, Forced Disarmament, Renunciation of War and the like), the seabed leases
 and Reduce Subject Liberty build none. The article's tooltip in the draft gives
 its figure.
 
@@ -119,6 +119,7 @@ armed forces.
 |---|---|---|---|
 | Demilitarized Zone | International Relations | Yes | No conscription, Barracks, Naval Fortifications or Military Bases in the chosen state; an existing Military Base is dismantled. While it stands the conceding country uses 25 authority and loses 5 prestige. |
 | Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
+| Renunciation of War | International Relations | Yes | The conceding country can't start a diplomatic play, except for independence from its overlord, or join the side that started one, unless its overlord did. It keeps its alliances and pacts, and can defend itself and join a defender. Breaking the treaty early costs it 5 to 20 infamy. The AI demands it only of a country that threatens it. |
 | Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
 | Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
@@ -198,6 +199,9 @@ between the partner's goodwill and its own interest groups.
 A treaty containing one of the mod's articles gets a fitting name instead of
 "Treaty of" plus the signing city: a Nationalization Accord for a seized
 company, a Convention on Minority Rights, a Demilitarization Agreement, and so
+on for about half of the new articles and for money transfers. The draft's
+randomize button draws from the names that fit.
+
 ### Articles that scale with your partners
 
 Cultural Exchange, Joint Military Exercises and, for its anchor, the Currency Peg
@@ -206,9 +210,6 @@ added together: 10% of the world gives half of the most it can give, and 30%
 three quarters. One great power is worth many small partners. The Intelligence
 Sharing Pact measures each partner against the world's best intelligence
 capacity instead, and one partner as good as the best gives half.
-
-on for about half of the new articles and for money transfers. The draft's
-randomize button draws from the names that fit.
 
 ### The Intelligence Sharing Pact's defense shield
 

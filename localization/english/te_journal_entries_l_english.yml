@@ -4730,6 +4730,7 @@
  je_world_war_brink_header:0 "\n#bold $world_war_events.5.t$ needs:#!"
  je_world_war_brink_powers_met:0 "\n  @green_checkmark! At least three great powers"
  je_world_war_brink_powers_unmet:0 "\n  @red_cross! At least three great powers"
+ je_world_war_brink_renounced_unmet:0 "\n  @red_cross! No $te_renunciation_of_war$ binding us"
  je_world_war_brink_rival_met:0 "\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]"
  je_world_war_brink_rival_named:0 "\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: #v [ROOT.GetCountry.MakeScope.Var('ww_brink_rival').GetCountry.GetName]#!"
  je_world_war_brink_rival_not_ready:0 "\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: ours isn't in $je_world_war$ yet (it lacks the technology) or is in a world war's aftermath"

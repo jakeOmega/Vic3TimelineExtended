@@ -88,6 +88,7 @@ PATTERNS = {
     "enforce_privatization": ("A", RESTRICTION),
     "demilitarized_zone": ("A", RESTRICTION),
     "forced_disarmament": ("A", RESTRICTION),
+    "te_renunciation_of_war": ("A", RESTRICTION),
     "enforce_emissions_reduction": ("A", RESTRICTION),
     "imposed_currency_peg": ("A", RESTRICTION),
     "debt_receivership": ("A", RESTRICTION),

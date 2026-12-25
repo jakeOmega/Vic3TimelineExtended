@@ -341,6 +341,17 @@ treaty_name_country_adj_country_adj_peace_and_disarmament_treaty = {
 	}
 }
 
+treaty_name_city_renunciation_pact = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_renunciation_of_war
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
 ### Diplomatic Aid and Influence Treaties
 
 treaty_name_cooperation_and_development_accord = {
