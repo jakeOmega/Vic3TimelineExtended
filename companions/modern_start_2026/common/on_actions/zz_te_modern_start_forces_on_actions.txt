@@ -1,5 +1,5 @@
-﻿# The 2026 start: the checks of the embargoes in March 2026, of the nuclear arsenals in April and of the two wars in September, once
-# each, and the hold on first use each month
+﻿# The 2026 start: the checks of the nuclear arsenals in April 2026 and of the two wars in September, once each, and the hold on
+# first use each month
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_forces_month
@@ -8,14 +8,6 @@ on_monthly_pulse = {
 
 te_modern_start_forces_month = {
 	effect = {
-		if = {
-			limit = {
-				NOT = { has_global_variable = te_modern_start_embargoes_checked }
-				game_date >= 2026.3.1
-			}
-			set_global_variable = te_modern_start_embargoes_checked
-			te_modern_start_embargoes_check = yes
-		}
 		if = {
 			limit = {
 				NOT = { has_global_variable = te_modern_start_forces_checked }
