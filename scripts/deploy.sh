@@ -98,7 +98,11 @@ FLAT_GEN="$REPO_ROOT/scripts/flatten_scripted_effects.py"
 FLAT_STAGE="$REPO_ROOT/build/flat"
 # Stage the flattened files; the main sync must skip the repo's copies of them
 # (an excluded file is also safe from its --delete).
-mapfile -t FLAT_FILES < <(python3 "$FLAT_GEN" --out "$FLAT_STAGE" --list)
+# Captured first: a failure inside <( ) would not stop the script, and the last
+# pass would then lay an earlier run's stage over the repo's files.
+FLAT_LIST="$(python3 "$FLAT_GEN" --out "$FLAT_STAGE" --list)"
+FLAT_FILES=()
+[[ -n "$FLAT_LIST" ]] && mapfile -t FLAT_FILES <<< "$FLAT_LIST"
 FLAT_EXCLUDES=()
 for rel in "${FLAT_FILES[@]}"; do
   [[ -n "$rel" ]] && FLAT_EXCLUDES+=(--exclude="/$rel")

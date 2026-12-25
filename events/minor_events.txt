@@ -484,7 +484,7 @@ minor_events_timelineextended.6 = {
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_MINUS_5_DESC POINTS = -13 }
 		ai_chance = {
 			base = 50
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.5 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.5 } }
 		}
 	}
 
@@ -502,7 +502,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 50
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.4 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.4 } }
 		}
 	}
 
@@ -520,7 +520,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 50
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.4 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.4 } }
 		}
 	}
 
@@ -540,7 +540,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 60
-			modifier = { factor = 0.4  trigger = { gold_reserves <= 0.3 } }
+			modifier = { factor = 0.4  trigger = { scaled_gold_reserves <= 0.3 } }
 		}
 	}
 
@@ -560,7 +560,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 55
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.4 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.4 } }
 		}
 	}
 
@@ -578,7 +578,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 60
-			modifier = { factor = 0.3  trigger = { gold_reserves <= 0.2 } }
+			modifier = { factor = 0.3  trigger = { scaled_gold_reserves <= 0.2 } }
 		}
 	}
 
@@ -644,7 +644,7 @@ minor_events_timelineextended.6 = {
 		banking_crash_hold_to_prior_state = yes
 		ai_chance = {
 			base = 60
-			modifier = { factor = 0.4  trigger = { gold_reserves <= 0.3 } }
+			modifier = { factor = 0.4  trigger = { scaled_gold_reserves <= 0.3 } }
 		}
 	}
 
@@ -673,7 +673,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 45
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.4 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.4 } }
 		}
 	}
 
@@ -698,7 +698,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 40
-			modifier = { factor = 0.5  trigger = { gold_reserves <= 0.4 } }
+			modifier = { factor = 0.5  trigger = { scaled_gold_reserves <= 0.4 } }
 		}
 	}
 
@@ -725,7 +725,7 @@ minor_events_timelineextended.6 = {
 		}
 		ai_chance = {
 			base = 55
-			modifier = { factor = 0.3  trigger = { gold_reserves <= 0.2 } }
+			modifier = { factor = 0.3  trigger = { scaled_gold_reserves <= 0.2 } }
 		}
 	}
 
@@ -1017,7 +1017,7 @@ minor_events_timelineextended.7 = {
 			}
 			modifier = {
 				factor = 0
-				gold_reserves <= 0.5
+				scaled_gold_reserves <= 0.5
 			}
 		}
 	}

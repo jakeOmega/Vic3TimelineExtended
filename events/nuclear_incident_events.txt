@@ -258,6 +258,16 @@ nuclear_incident.1 = {
 				trigger = { nd_crisis_talks_open_either = yes }
 				factor = 0.5
 			}
+			# In our own civil war only when losing badly under laws that silence
+			# dissent, retaliation included (owner ruling 2026-09-25;
+			# nuclear_custody_triggers.txt).
+			modifier = {
+				trigger = {
+					nd_is_civil_war_counterpart = { ENEMY = scope:nd_warning_suspect }
+					nd_ai_would_strike_own_people = no
+				}
+				factor = 0
+			}
 		}
 	}
 }
@@ -2074,6 +2084,15 @@ nuclear_incident.50 = {
 			modifier = {
 				trigger = { nd_doctrine_compellence = yes }
 				add = 3
+			}
+			# Only where the AI would issue an ultimatum of its own accord, as in
+			# nuclear_weapon_events.18: a threat it can back, credibility to spend and a
+			# taboo that allows coercion.
+			modifier = {
+				trigger = {
+					NOT = { nd_ai_would_issue_ultimatum = { TARGET = scope:nd_mw_enemy } }
+				}
+				factor = 0
 			}
 		}
 	}

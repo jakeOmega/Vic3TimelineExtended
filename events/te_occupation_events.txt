@@ -1,0 +1,331 @@
+﻿# Occupation of defeated countries (docs/systems/mod_systems/occupation.md).
+# scope:te_occ_l is always the occupied country, scope:te_occ_p its occupier.
+namespace = te_occ
+
+# To the winner of a war that changed its enemy's government: does it stay?
+te_occ.1 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_occ.1.t
+	desc = te_occ.1.d
+	flavor = te_occ.1.f
+
+	duration = 3
+
+	trigger = {
+		te_occ_on = yes
+		exists = scope:te_occ_l
+		scope:te_occ_l = { te_occ_may_hold = { POWER = ROOT } }
+	}
+
+
+	option = {
+		name = te_occ.1.a
+		default_option = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_occ_ai_can_stay = yes }
+				add = 3
+			}
+		}
+		if = {
+			limit = {
+				scope:te_occ_l = {
+					te_occ_stands = no
+					te_occ_may_hold = { POWER = ROOT }
+				}
+			}
+			custom_tooltip = te_occ.1.a_tt
+			hidden_effect = {
+				save_scope_as = te_occ_p
+				te_occ_open = { LAND = scope:te_occ_l POWER = scope:te_occ_p }
+			}
+		}
+		else = {
+			custom_tooltip = te_occ_lapsed_tt
+		}
+	}
+
+	option = {
+		name = te_occ.1.b
+		ai_chance = {
+			base = 1
+		}
+		custom_tooltip = te_occ.1.b_tt
+		hidden_effect = {
+			scope:te_occ_l = { remove_variable = te_occ_new_bitter }
+		}
+	}
+}
+
+# To the occupier, from the occupied country's button.
+te_occ.3 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_occ.3.t
+	desc = te_occ.3.d
+	flavor = te_occ.3.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: the button asks under a standing occupation; cancels if it ends within the three days
+		exists = scope:te_occ_l
+		scope:te_occ_l = { te_occ_is_held_by = { POWER = ROOT } }
+	}
+
+
+	option = {
+		name = te_occ.3.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:te_occ_l = { te_occ_is_held_by = { POWER = ROOT } te_occ_ai_time_to_go = yes } }
+				add = 20
+			}
+		}
+		if = {
+			limit = {
+				scope:te_occ_l = { te_occ_is_held_by = { POWER = ROOT } }
+			}
+			custom_tooltip = te_occ_name_day_effect_tt
+			change_relations = {
+				country = scope:te_occ_l
+				value = 10
+			}
+			hidden_effect = {
+				scope:te_occ_l = { te_occ_name_the_day = yes }
+			}
+		}
+		else = {
+			custom_tooltip = te_occ_lapsed_tt
+		}
+	}
+
+	option = {
+		name = te_occ.3.b
+		default_option = yes
+		ai_chance = {
+			base = 6
+		}
+		if = {
+			limit = {
+				scope:te_occ_l = { te_occ_is_held_by = { POWER = ROOT } }
+			}
+			change_relations = {
+				country = scope:te_occ_l
+				value = -10
+			}
+			custom_tooltip = {
+				text = te_occ_consent_down_tt
+				scope:te_occ_l = {
+					change_variable = { name = te_occ_consent add = -10 }
+					clamp_variable = { name = te_occ_consent min = 0 max = 100 }
+				}
+			}
+		}
+		else = {
+			custom_tooltip = te_occ_lapsed_tt
+		}
+	}
+}
+
+# To the country that was occupied, the day after.
+te_occ.4 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_occ.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_occ.4.d_stands
+				trigger = { var:te_occ_result ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_occ.4.d_open
+				trigger = { var:te_occ_result ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_occ.4.d_falls
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_occ.4.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): te_occ_finish sets both variables before it queues this
+		has_variable = te_occ_result
+		has_variable = te_occ_ended_by
+	}
+
+	immediate = {
+		var:te_occ_ended_by ?= { save_scope_as = te_occ_p }
+	}
+
+	option = {
+		name = te_occ.4.a
+		default_option = yes
+		if = {
+			limit = { var:te_occ_result ?= 3 }
+			add_modifier = {
+				name = te_occ_order_stands_modifier
+				days = long_modifier_time
+			}
+			if = {
+				limit = { exists = scope:te_occ_p }
+				change_relations = {
+					country = scope:te_occ_p
+					value = 50
+				}
+				set_owes_obligation_to = {
+					country = scope:te_occ_p
+					setting = yes
+				}
+			}
+		}
+		else_if = {
+			limit = { var:te_occ_result ?= 2 }
+			if = {
+				limit = { exists = scope:te_occ_p }
+				change_relations = {
+					country = scope:te_occ_p
+					value = 10
+				}
+			}
+		}
+		else = {
+			add_modifier = {
+				name = te_occ_order_falls_modifier
+				days = long_modifier_time
+			}
+			if = {
+				limit = { exists = scope:te_occ_p }
+				change_relations = {
+					country = scope:te_occ_p
+					value = -30
+				}
+			}
+		}
+	}
+}
+
+# To the country that left, the day after. Its own subject is freed or kept.
+te_occ.5 = {
+	type = country_event
+	placement = ROOT
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_occ.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_occ.5.d_stands
+				trigger = { scope:te_occ_l = { var:te_occ_result ?= 3 } }
+			}
+			triggered_desc = {
+				desc = te_occ.5.d_open
+				trigger = { scope:te_occ_l = { var:te_occ_result ?= 2 } }
+			}
+			triggered_desc = {
+				desc = te_occ.5.d_falls
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_occ.5.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): te_occ_finish sets the variable before it queues this
+		exists = scope:te_occ_l
+		scope:te_occ_l = { has_variable = te_occ_result }
+	}
+
+
+	option = {
+		name = te_occ.5.a
+		default_option = yes
+		trigger = {
+			NOT = { scope:te_occ_l = { is_direct_subject_of = ROOT } }
+		}
+		te_occ_leave_reward = yes
+	}
+
+	option = {
+		name = te_occ.5.b
+		trigger = {
+			scope:te_occ_l = { is_direct_subject_of = ROOT }
+		}
+		default_option = yes
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:te_occ_l = { var:te_occ_result ?= 3 } }
+				add = 2
+			}
+			modifier = {
+				trigger = { scope:te_occ_l = { liberty_desire >= 50 } }
+				add = 2
+			}
+		}
+		te_occ_leave_reward = yes
+		if = {
+			limit = {
+				scope:te_occ_l = { is_direct_subject_of = ROOT }
+			}
+			scope:te_occ_l = {
+				decol_mark_freed_from = { OVERLORD = ROOT }
+				make_independent = yes
+			}
+			change_relations = {
+				country = scope:te_occ_l
+				value = 20
+			}
+		}
+	}
+
+	option = {
+		name = te_occ.5.c
+		trigger = {
+			scope:te_occ_l = { is_direct_subject_of = ROOT }
+		}
+		ai_chance = {
+			base = 3
+		}
+		te_occ_leave_reward = yes
+		if = {
+			limit = {
+				scope:te_occ_l = { is_direct_subject_of = ROOT }
+			}
+			scope:te_occ_l = { add_liberty_desire = 20 }
+		}
+	}
+}

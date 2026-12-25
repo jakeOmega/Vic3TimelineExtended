@@ -996,6 +996,7 @@ te_pa_org_took_power_mark = {
 		# petition; a petition's and the talks' marks (a suspend dropped them; dropped here as well).
 		te_pa_drop = { VAR = te_pa_mam_org_pl_law_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_pl_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_pl_ext_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_pt_again_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_pt_ask_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_pt_law_$MV$ }

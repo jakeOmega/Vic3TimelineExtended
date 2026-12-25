@@ -2844,7 +2844,19 @@ nd_record_nuclear_use = {
 			}
 		}
 		set_variable = { name = nd_has_used value = 1 }
-		set_variable = { name = nd_first_use_cooldown value = 6 }
+		# The AI's pause before another first use. A longer one already running
+		# (a start date can seed years) is kept, not cut to six months.
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						has_variable = nd_first_use_cooldown
+						var:nd_first_use_cooldown > 6
+					}
+				}
+			}
+			set_variable = { name = nd_first_use_cooldown value = 6 }
+		}
 		nd_snap_public_estimate = yes
 		# Any crisis between the two ends in use.
 		if = {

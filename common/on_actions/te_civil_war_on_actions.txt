@@ -212,6 +212,7 @@ te_civil_war_on_secession_end = {
 		scope:target ?= {
 			if = {
 				limit = { is_country_alive = yes }
+				te_occ_forget = yes
 				# Twenty years' grace from colonial collapse, as for any country
 				# that has just become independent (decol_collapse_grace_on_action).
 				set_variable = { name = decol_collapse_grace days = 7300 }
@@ -393,6 +394,7 @@ te_civil_war_on_won = {
 		te_io_repair_after_civil_war = yes		# Organizations: the old government's seats
 		te_cfl_repair_after_civil_war = yes		# Cease-fire lines: the other side's record names the winner
 		te_reb_repair_after_civil_war = yes		# Rebellions: the waits and rests start afresh
+		te_occ_repair_after_civil_war = yes		# Occupation: thrown over with the government, or passed on with the occupier's
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes
 	}

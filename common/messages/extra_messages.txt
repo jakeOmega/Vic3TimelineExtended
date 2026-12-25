@@ -508,6 +508,28 @@ te_cfl_government_notice = {
 	color = bad
 }
 
+# Occupation (te_occupation_effects.txt)
+te_occ_begun_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_occ_broken_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_occ_day_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 # International Relations bilateral notifications
 arms_race_pressure = {
 	type = country

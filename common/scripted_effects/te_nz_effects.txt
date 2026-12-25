@@ -94,6 +94,21 @@ te_nz_place_owner = {
 
 # Country scope, every month while the switch is on (te_nz_on_actions.txt).
 te_nz_month = {
+	# The influence a boycott costs its caller ends with the boycott, also where the claim passed to its overlord or went
+	# with the country it was against.
+	if = {
+		limit = {
+			has_modifier = te_nz_boycott_kept
+			save_temporary_scope_as = te_nz_caller
+			NOT = {
+				any_country = {
+					var:te_nz_claimant ?= scope:te_nz_caller
+					has_variable = te_nz_boycott_str
+				}
+			}
+		}
+		remove_modifier = te_nz_boycott_kept
+	}
 	if = {
 		limit = {
 			te_nz_is_host = yes
@@ -142,6 +157,10 @@ te_nz_step = {
 		te_nz_deal_step = yes
 	}
 	if = {
+		limit = { te_nz_watched = yes }
+		te_nz_watch_all = yes
+	}
+	if = {
 		limit = { te_nz_disputed = yes }
 		te_nz_claim_month = yes
 	}
@@ -154,7 +173,6 @@ te_nz_step = {
 			is_ai = no
 			te_nz_is_host = yes
 		}
-		te_nz_watch_all = yes
 		if = {
 			limit = {
 				var:te_nz_pressure >= te_nz_demand_from
@@ -183,6 +201,7 @@ te_nz_matter_month = {
 			}
 		}
 		te_nz_clear_matter = yes
+		te_nz_look = yes
 	}
 	else_if = {
 		limit = {
@@ -245,9 +264,10 @@ te_nz_year = {
 # Country scope: OWNER is told, and answers in te_nationalization.2 within the week. The notice has a price of its own,
 # taken or not: relations with the owner, and lenders who hear of it.
 te_nz_give_notice = {
+	# A player's last month is looked at first: what it took unpaid then is a claim, and the notice waits.
+	te_nz_look = yes
 	if = {
 		limit = { te_nz_can_give_notice = yes }
-		te_nz_forget_watch = yes
 		set_variable = { name = te_nz_who value = $OWNER$ }
 		set_variable = { name = te_nz_notice value = 1 days = 100 }
 		save_scope_as = te_nz_host
@@ -257,6 +277,19 @@ te_nz_give_notice = {
 			change_relations = { country = scope:te_nz_host value = -10 }
 			trigger_event = { id = te_nationalization.2 days = 5 }
 		}
+		te_nz_watch_allow = { N = 1 }
+		te_nz_watch_allow = { N = 2 }
+		te_nz_watch_allow = { N = 3 }
+	}
+}
+# The notice's own 10 relations are not the button's.
+te_nz_watch_allow = {
+	if = {
+		limit = {
+			has_variable = te_nz_w$N$
+			var:te_nz_o$N$ ?= scope:te_nz_who
+		}
+		change_variable = { name = te_nz_wr$N$ subtract = 10 }
 	}
 }
 # Owner scope (scope:te_nz_host the country that gave notice), te_nationalization.2.
@@ -269,6 +302,8 @@ te_nz_reply_with = {
 				has_variable = te_nz_notice
 			}
 			set_variable = { name = te_nz_reply value = $REPLY$ }
+			# An owner may take its three months to answer, and we ours to decide.
+			set_variable = { name = te_nz_notice value = 1 days = 100 }
 			trigger_event = { id = te_nationalization.3 days = 2 }
 		}
 	}
@@ -303,12 +338,14 @@ te_nz_order = {
 }
 # Country scope: the owner keeps its property and shares its profits for ten years.
 te_nz_make_deal = {
+	te_nz_look = yes
 	if = {
 		limit = { has_variable = te_nz_who }
 		set_variable = { name = te_nz_deal value = var:te_nz_who years = 10 }
 		var:te_nz_who ?= { save_scope_as = te_nz_who }
 		scope:te_nz_who = { post_notification = te_nz_deal_made }
 		te_nz_clear_matter = yes
+		te_nz_look = yes
 	}
 }
 # The month's payment, from the owner's treasury. An owner in default pays nothing until it is out of it.
@@ -335,14 +372,20 @@ te_nz_deal_step = {
 		te_pa_drop = { VAR = te_nz_deal_now }
 	}
 }
-# Country scope: the notice or the decree is withdrawn. A treaty already ended for it still costs its infamy.
+# Country scope: the notice or the decree is withdrawn. A treaty already ended for it still costs its infamy. A player
+# that has meanwhile taken the property unpaid by the button has a claim instead, and nothing left to withdraw.
 te_nz_withdraw_notice = {
+	te_nz_look = yes
 	if = {
-		limit = { has_variable = te_nz_broke }
-		change_infamy = 5
+		limit = { has_variable = te_nz_who }
+		if = {
+			limit = { has_variable = te_nz_broke }
+			change_infamy = 5
+		}
+		set_variable = { name = te_nz_rest value = 1 years = 2 }
+		te_nz_clear_matter = yes
+		te_nz_look = yes
 	}
-	set_variable = { name = te_nz_rest value = 1 years = 2 }
-	te_nz_clear_matter = yes
 }
 te_nz_clear_matter = {
 	te_nz_forget_watch = yes
@@ -646,16 +689,32 @@ te_nz_end_concession = {
 }
 
 # ---- Vanilla's Nationalize button --------------------------------------------------------------------------------
-# Country scope, a player's month with nothing under way. No on-action tells script that the button was pressed, but it
+# Country scope, a player's month. No on-action tells script that the button was pressed, but it
 # lowers relations by 1 a level with compensation (2 where the owner is a government) and three times that without. So:
 # our law lets property be taken unpaid, owner N lost at least five levels here since last month, with no war between us,
-# and relations fell by at least 2.5 times as many (40 at most). That is property taken without pay, and its government
-# claims it as it would after a decree; the button's own penalties stand (te_nz_quiet).
-# What it compares with is forgotten whenever something of ours moves relations: a notice, a takeover, a claim's end.
+# and relations fell by at least 2.5 times as many (at −100, by more than twice as many). That is property taken without
+# pay, and its government claims it as it would after a decree; the button's own penalties stand (te_nz_quiet). A notice or
+# a signed decree under way gives way to the claim.
+# What it compares with is forgotten whenever something of ours moves relations: a takeover, a claim's end, the Question.
 te_nz_forget_watch = {
 	te_pa_drop = { VAR = te_nz_w1 }
 	te_pa_drop = { VAR = te_nz_w2 }
 	te_pa_drop = { VAR = te_nz_w3 }
+}
+# Before a notice, an agreement, a withdrawal or a decree is carried out, and after it, so that none hides what was taken.
+te_nz_look = {
+	if = {
+		limit = { te_nz_watched = yes }
+		# Behind a click-only marker (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects"): the count goes
+		# through every building, and an option's or a button's tooltip would do it each frame.
+		set_variable = te_nz_click
+		if = {
+			limit = { has_variable = te_nz_click }
+			remove_variable = te_nz_click
+			save_scope_as = te_nz_host
+			te_nz_watch_all = yes
+		}
+	}
 }
 te_nz_watch_all = {
 	te_nz_watch = { N = 1 }
@@ -684,7 +743,13 @@ te_nz_watch = {
 			if = {
 				limit = {
 					te_nz_seen_lost >= 5
-					"relations(scope:te_nz_who)" <= { value = var:te_nz_wr$N$ subtract = te_nz_seen_unpaid }
+					OR = {
+						"relations(scope:te_nz_who)" <= { value = var:te_nz_wr$N$ subtract = te_nz_seen_unpaid }
+						AND = {
+							"relations(scope:te_nz_who)" <= -99
+							"relations(scope:te_nz_who)" <= { value = var:te_nz_wr$N$ subtract = te_nz_seen_floor }
+						}
+					}
 				}
 				set_variable = { name = te_nz_who value = scope:te_nz_who }
 				set_variable = { name = te_nz_terms value = 3 }
@@ -718,13 +783,17 @@ te_nz_from_question = {
 		$DO$ = yes
 	}
 }
+# The Question's own relations are no sign of the button, so what the watch compares with goes.
 te_nz_question_seize = {
+	te_nz_forget_watch = yes
 	set_variable = { name = te_nz_who value = scope:biggest_foreign_owner }
 	set_variable = { name = te_nz_quiet value = 1 }
 	te_nz_order = { TERMS = 3 }
 }
 te_nz_question_notice = {
+	te_nz_forget_watch = yes
 	te_nz_give_notice = { OWNER = scope:biggest_foreign_owner }
+	te_nz_forget_watch = yes
 }
 
 # ---- Compensation ------------------------------------------------------------------------------------------------
@@ -937,11 +1006,15 @@ te_nz_close = {
 	te_pa_drop = { VAR = te_nz_deal_now }
 	te_pa_drop = { VAR = te_nz_distrust }
 	te_pa_drop = { VAR = te_nz_pressure }
-	# Kept while the rule is on: an AI's hold on what it took, and the owner it took it from.
+	# Kept while the rule is on: an AI's hold on what it took, the owner it took it from, and the price of a law broken.
 	if = {
 		limit = { te_nz_on = no }
 		te_pa_drop = { VAR = te_nz_hold }
 		te_pa_drop = { VAR = te_nz_last }
+		if = {
+			limit = { has_modifier = te_nz_law_broken }
+			remove_modifier = te_nz_law_broken
+		}
 	}
 	te_nz_clear_owner = { N = 1 }
 	te_nz_clear_owner = { N = 2 }
@@ -973,13 +1046,26 @@ te_nz_repair_after_civil_war = {
 		te_nz_retime = { VAR = te_nz_hold }
 		te_nz_retime = { VAR = te_nz_last }
 		every_country = {
-			limit = { has_variable = te_nz_share }
+			limit = {
+				OR = {
+					has_variable = te_nz_share
+					has_variable = te_nz_last
+				}
+			}
 			te_nz_repoint = { VAR = te_nz_who }
 			te_nz_repoint = { VAR = te_nz_payee }
 			te_nz_repoint = { VAR = te_nz_claimant }
 			if = {
 				limit = { var:te_nz_deal ?= scope:te_cw_loser }
 				set_variable = { name = te_nz_deal value = scope:te_nz_winner years = 5 }
+			}
+			if = {
+				limit = { var:te_nz_last ?= scope:te_cw_loser }
+				set_variable = { name = te_nz_last value = scope:te_nz_winner years = 5 }
+			}
+			if = {
+				limit = { var:te_nz_squared ?= scope:te_cw_loser }
+				set_variable = { name = te_nz_squared value = scope:te_nz_winner days = 100 }
 			}
 		}
 	}
