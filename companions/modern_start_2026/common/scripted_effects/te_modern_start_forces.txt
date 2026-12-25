@@ -79,6 +79,12 @@ te_modern_start_forces_setup = {
 	c:KAZ ?= { set_variable = { name = nd_renounced value = 1995 } }
 	c:UKR ?= { set_variable = { name = nd_renounced value = 1996 } }
 	c:BYE ?= { set_variable = { name = nd_renounced value = 1996 } }
+
+	# The armies at war hold the men drafted for it already
+	c:RUS ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:UKR ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:SUD ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
+	c:RSF ?= { add_modifier = { name = te_modern_start_men_already_called days = 1826 } }
 }
 
 te_modern_start_arsenal = {
@@ -245,5 +251,24 @@ te_modern_start_forces_check = {
 	}
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_missile_fields usa=[SCOPE.ScriptValue('te_modern_start_fields_usa')|0] rus=[SCOPE.ScriptValue('te_modern_start_fields_rus')|0] chi=[SCOPE.ScriptValue('te_modern_start_fields_chi')|0] (400, 330 and 470 expected: fields were lost or the AI built more)"
+	}
+}
+
+# No scope. Once, in September 2026: are the opening wars still wars, with armies near the size they had and Ukraine's goal in place?
+te_modern_start_fronts_check = {
+	if = {
+		limit = {
+			c:UKR ?= {
+				has_war_with = c:RUS
+				war_participant_has_war_goal_of_type_against = { type = return_state target = c:RUS }
+				army_size_including_raised_conscripts >= 90
+			}
+			c:RUS ?= { army_size_including_raised_conscripts < 800 }
+			c:SUD ?= { has_war_with = c:RSF }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0] ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0] sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0] rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_fronts rus=[SCOPE.ScriptValue('te_modern_start_army_rus')|0] ukr=[SCOPE.ScriptValue('te_modern_start_army_ukr')|0] sud=[SCOPE.ScriptValue('te_modern_start_army_sud')|0] rsf=[SCOPE.ScriptValue('te_modern_start_army_rsf')|0] (battalions: a war is over, Ukraine gave up its goal, or conscripts swamped the front: is te_modern_start_men_already_called on the four?)"
 	}
 }
