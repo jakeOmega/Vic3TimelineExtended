@@ -15,6 +15,7 @@ te_modern_start_nations_opening = {
 	te_modern_start_restore_rulers = yes
 	# The AI has none of them abdicate (common/character_interactions)
 	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
+	te_modern_start_long_lives = yes
 	set_global_variable = te_modern_start_nations_opened
 	c:USA ?= {
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
@@ -133,6 +134,60 @@ te_modern_start_forget_governments = {
 	}
 }
 
+# No scope, once, as the campaign opens. A drawn age of death that is already past means death within weeks, so the oldest get the
+# health to pass it: they die at about 88 (from 75), 92 (from 80), 95 (from 85) or 99 (from 90) instead of 84
+te_modern_start_long_lives = {
+	set_global_variable = { name = te_modern_start_elders value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = {
+				age >= 75
+				NOT = { has_modifier = te_modern_start_long_life }
+			}
+			if = {
+				limit = { age >= 90 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 4 }
+			}
+			else_if = {
+				limit = { age >= 85 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 3 }
+			}
+			else_if = {
+				limit = { age >= 80 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 2 }
+			}
+			else = {
+				add_modifier = { name = te_modern_start_long_life }
+			}
+			change_global_variable = { name = te_modern_start_elders add = 1 }
+		}
+	}
+}
+
+# No scope. Once a game, on April 1: are the people who were 75 or more on January 1 still there? One in ten may be gone
+te_modern_start_check_elders = {
+	set_global_variable = { name = te_modern_start_elders_left value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = { has_modifier = te_modern_start_long_life }
+			change_global_variable = { name = te_modern_start_elders_left add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_modern_start_elders > 0
+			global_var:te_modern_start_elders_left >= {
+				value = global_var:te_modern_start_elders
+				multiply = 0.9
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0] (people of 75 and more die or retire too fast: raise te_modern_start_long_life, or the define does nothing)"
+	}
+}
+
 # No scope. Every month: a player who takes over a country may change its government.
 # Once a game, a month in: prints the rulers and the laws that the game did not keep
 te_modern_start_nations_month = {
@@ -161,5 +216,13 @@ te_modern_start_nations_month = {
 		}
 		te_modern_start_log_laws = yes
 		te_modern_start_check_parties = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_elders_checked }
+			game_date >= 2026.4.1
+		}
+		set_global_variable = te_modern_start_elders_checked
+		te_modern_start_check_elders = yes
 	}
 }
