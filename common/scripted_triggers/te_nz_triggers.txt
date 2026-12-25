@@ -212,7 +212,7 @@ te_nz_can_threaten = {
 	is_at_war = no
 	is_diplomatic_play_committed_participant = no
 	NOT = { has_truce_with = scope:te_nz_host }
-	scope:te_nz_host.relations:this < relations_threshold:cordial
+	"relations(scope:te_nz_host)" < relations_threshold:cordial
 	scope:te_nz_host = {
 		is_subject = no
 		is_diplomatic_play_committed_participant = no

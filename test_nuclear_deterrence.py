@@ -4788,7 +4788,7 @@ class TestDecisionHovers(unittest.TestCase):
                      "nd_claim_belief_per_lie"):
             self.assertIn(term, belief, term)
             self.assertIn(term, mine, term)
-        self.assertIn("scope:nd_sv_enemy.relations:this", mine)
+        self.assertIn('"relations(scope:nd_sv_enemy)"', mine)
         self.assertTrue(belief.endswith("min = 5 max = 90") and mine.endswith("min = 5 max = 90"))
         refresh = squash(block(strip_comments(read(EFFECTS)), "nd_refresh_main_rival"))
         self.assertIn("set_variable = { name = nd_claim_belief_main value = nd_claim_belief_vs_saved }", refresh)

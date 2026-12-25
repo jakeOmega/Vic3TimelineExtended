@@ -1,0 +1,14 @@
+# Prussia, 1836, before it is bound: what the plays need, the pacts to watch, and the probe widget's targets.
+add_technology_researched = international_relations
+add_technology_researched = nationalism
+add_technology_researched = pan-nationalism
+c:SWE = { add_technology_researched = international_relations }
+set_variable = { name = te_qa_c1 value = c:AUS }
+set_variable = { name = te_qa_c2 value = c:DEN }
+set_variable = { name = te_qa_c3 value = c:BAV }
+set_relations = { country = c:DEN value = -40 }
+set_relations = { country = c:BAV value = -40 }
+set_variable = { name = te_qa_s1 value = s:STATE_JUTLAND.region_state:DEN }
+create_diplomatic_pact = { country = c:FRA type = rivalry }
+create_diplomatic_pact = { country = c:FRA type = embargo }
+debug_log = "TE_QA_RW prep done"

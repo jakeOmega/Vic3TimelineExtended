@@ -60,11 +60,16 @@ SYSTEM_MAPS = (
      "gui/journal_entry_widgets/colonial_empire_widget.gui", "has_game_rule = decolonization_enabled"),
     (107, "common/journal_entries/je_te_political_violence.txt", "je_te_political_violence", "political_violence", "ct",
      "gui/te_national_politics_tab.gui", "te_ct_on = yes"),
+    # Resistance has no tab, so no button: the occupied country's page and the occupier's both draw the map
+    (115, "common/journal_entries/je_te_resistance.txt", "je_te_resistance", "resistance", None, None,
+     "te_proxy_war_on = yes"),
+    (115, "common/journal_entries/je_te_resistance.txt", "je_te_occupation", "resistance", None, None,
+     "te_proxy_war_on = yes"),
     # Power Grids have no entry and no game rule, as their tab has none.
     (31, None, None, "power_grids", "grid", "gui/te_grid_widgets.gui", "is_player = yes"),
 )
 SYSTEM_ENTRIES = tuple((rel, key) for _sel, rel, key, *_ in SYSTEM_MAPS if rel)
-MAP_ENTRIES = (HOST, BANKING) + tuple(rel for rel, _key in SYSTEM_ENTRIES)
+MAP_ENTRIES = (HOST, BANKING) + tuple(dict.fromkeys(rel for rel, _key in SYSTEM_ENTRIES))
 TRIGGERS = "common/scripted_triggers/te_journal_map_triggers.txt"
 ON_ACTIONS = "common/on_actions/te_journal_map_on_actions.txt"
 SYSTEMS_WINDOW = "gui/te_systems_window.gui"
@@ -298,7 +303,9 @@ class CauseColorsTest(unittest.TestCase):
                          # Political Violence: a state attacked in the last year, the worst first (2026-12-25)
                          [f"te_jmap_selector = 107 te_jmap_in_area = yes {struck}" for struck in (
                              "te_jmap_ct_struck = { SIZE = major }", "te_jmap_ct_struck = { SIZE = serious }",
-                             "te_jmap_ct_org_struck = yes", "te_jmap_ct_struck = { SIZE = minor }")])
+                             "te_jmap_ct_org_struck = yes", "te_jmap_ct_struck = { SIZE = minor }")] +
+                         # Resistance: a country being sent arms (2026-12-25)
+                         ["te_jmap_selector = 115 te_jmap_in_area = yes te_jmap_ins_armed = yes"])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -339,8 +346,9 @@ class MapRoomTest(unittest.TestCase):
         # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10); 95-99 the climate maps and
         # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
         # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
-        # Actors' map wave 2, 2026-12-19); 107 Political Violence (2026-12-25)
-        self.assertEqual(sorted(picks.values()), list(range(1, 108)), "one pick per selector")
+        # Actors' map wave 2, 2026-12-19); 107 Political Violence, 108 Refugees, 109-114 the six
+        # skills and 115 Resistance (2026-12-25)
+        self.assertEqual(sorted(picks.values()), list(range(1, 116)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -578,8 +586,10 @@ class SystemMapsTest(unittest.TestCase):
         # button on an entry nobody holds has nothing to open
         # the Global Warming tab opens Extreme Heat, the local face of warming, rather than its entry's own Emissions
         # map (2026-12-11); the Local Climate tile on the state panel opens Farming Harshness
-        buttons = [(self.BUTTON_PICKS.get(button, pick), button, tab) for _s, _r, _k, pick, button, tab, _g in SYSTEM_MAPS]
+        buttons = [(self.BUTTON_PICKS.get(button, pick), button, tab) for _s, _r, _k, pick, button, tab, _g in SYSTEM_MAPS
+                   if button]
         buttons.append(("farming_harshness", "climate", "gui/te_state_panel_widgets.gui"))
+        buttons.append(("refugees", "refugees", "gui/te_demographics_widgets.gui"))
         for pick, button, tab in buttons:
             with self.subTest(button=button):
                 name = f"te_jmap_{button}_map_button"
@@ -593,6 +603,24 @@ class SystemMapsTest(unittest.TestCase):
                 self.assertIn("te_jmap_note_viewer_sgui", clicks[1])
                 self.assertIn(f"te_jmap_pick_{pick}_sgui", clicks[2])
                 self.assertEqual(clicks[3], "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]")
+
+    def test_each_skill_s_cell_opens_its_own_map(self):
+        # twelve cells, the Demographics tab's six and the state panel's: each cell's button picks the skill the cell shows
+        gui = code("gui/te_demographics_widgets.gui")
+        for name in ("te_jmap_skill_map_button", "te_jmap_state_skill_map_button"):
+            body = block(self.widgets, name)
+            self.assertIn("GetPlayerJournalEntry('je_te_map_room')", body)
+            self.assertLess(body.index("te_jmap_note_viewer_sgui"), body.index('block "skill_pick"'))
+            self.assertLess(body.index('block "skill_pick"'), body.index("OpenJournalEntryPanel"))
+        cells = re.findall(r'te_demog_sk_cell = \{\s*tooltip = "te_demog_(st_)?sk_atl_(\w+)"\s*blockoverride "map_button" \{\s*'
+                           r'te_jmap_(state_)?skill_(\w+)_map_button = \{\}', gui)
+        self.assertEqual(len(cells), 12)
+        self.assertEqual(gui.count("te_demog_sk_cell = {"), 12)
+        for state, shown, state_button, picked in cells:
+            self.assertEqual(shown, picked)
+            self.assertEqual(bool(state), bool(state_button), "the state panel has no Country to guard on")
+            self.assertIn(f"te_jmap_pick_skill_{picked}_sgui",
+                          block(self.widgets, f"te_jmap_{state_button}skill_{picked}_map_button"))
 
     def test_the_your_maps_follow_the_viewer(self):
         # a paint can't reach the player (is_player drew nothing, 2026-11-05): every pick and map button notes the
@@ -1398,11 +1426,11 @@ class CategoriesTest(unittest.TestCase):
     """The Map Room's picks in collapsible groups by theme (owner's ask, 2026-11-11; by theme, not by game system,
     2026-11-23, #1974)."""
 
-    CATEGORIES = ("population", "families", "living", "classes", "economy", "politics", "military", "climate",
+    CATEGORIES = ("population", "families", "living", "skills", "classes", "economy", "politics", "military", "climate",
                   "land")
     # the group whose every map is the census's: its header hides while it doesn't run (Living Conditions did too,
     # until the first tier's living-standard maps joined it, #1976)
-    GATED = ("families",)
+    GATED = ("families", "skills")
 
     def setUp(self):
         self.row = block(code(PICKS_GUI), "te_jmap_pick_row")
@@ -1472,11 +1500,12 @@ class CategoriesTest(unittest.TestCase):
                 where[key] = cat
         expected = {
             "population": ("population", "population_density", "urban_share", "city_rank", "population_growth",
-                           "net_migration", "crowding"),
+                           "net_migration", "crowding", "refugees"),
             "families": ("birth_rate", "death_rate", "natural_change", "fertility", "family_planning", "median_age",
                          "old_share", "sex_balance"),
             "living": ("standard_of_living", "wealth", "sol_vs_wealth", "sol_vs_expected", "below_expected_sol",
                        "literacy", "life_expectancy", "infant_mortality", "leading_cause", "health_care"),
+            "skills": tuple(f"skill_{a}" for a in ("letters", "science", "mechanics", "crafts", "commerce", "command")),
             "classes": tuple(f"class_{c['pop']}_{kind}" for c in class_table().CLASSES for kind in ("count", "share")),
             "economy": ("gdp", "gdp_per_capita", "unemployment", "vacant_jobs", "gini", "dynastic_wealth", "ownership",
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
@@ -1485,7 +1514,7 @@ class CategoriesTest(unittest.TestCase):
                          "local_stages", "illicit_activity", "political_violence", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
-                         "networks"),
+                         "networks", "resistance"),
             "climate": ("base_comfort", "current_comfort", "comfort_change", "building_harshness",
                         "farming_harshness", "farming_change", "extreme_heat", "emissions"),
             "land": ("tourism_appeal", "pollution", "ocean_basins", "grandeur"),
@@ -1493,7 +1522,7 @@ class CategoriesTest(unittest.TestCase):
         self.assertEqual(where, {key: cat for cat, keys in expected.items() for key in keys})
         values = loc_values()
         names = {"population": "Population", "families": "Families and Ages", "living": "Living Conditions",
-                 "classes": "Classes", "economy": "Economy", "politics": "Politics",
+                 "skills": "Skills", "classes": "Classes", "economy": "Economy", "politics": "Politics",
                  "military": "Military and Security", "climate": "Climate", "land": "Land and Environment"}
         self.assertEqual({cat: values[f"te_jmap_cat_{cat}"] for cat in self.CATEGORIES}, names)
         for gone in ("society", "migration", "systems", "census"):
@@ -1592,9 +1621,10 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 28)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        self.assertEqual(len(stripes), 29)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
         # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
-        # Bloc Status's four, a criminal network's located state and Political Violence's four attacks
+        # Bloc Status's four, a criminal network's located state, Political Violence's four attacks and
+        # the arms sent to a country at war (Resistance)
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)
@@ -2073,7 +2103,7 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         self.assertEqual(ramp.count("te_jmap_selector = "), len(self.rows))
         self.assertEqual(sorted(s["name"] for s in self.rows if self.gen.pick_ramp(s) == self.gen.RAMP_DIV),
                          ["comfort", "comfort_base", "comfort_change", "farm_change", "growth", "infra", "loyal", "mig",
-                          "natural", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
+                          "natural", "refugees", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
 
     def test_the_ramp_reads_the_factor_the_map_s_own_lerp_reads(self):
         pick = " ".join(block(self.generated, "te_jmap_pick_factor").split())
@@ -2303,8 +2333,8 @@ class PickTooltipTest(_RoomBranches, unittest.TestCase):
         picks = self.picks()
         # 36 until the class maps (#1975), whose 30 took the four shares' place, the first tier's ten (#1976) and the
         # second tier's five (#1977), Spacers' two (2026-11-24), and the five of 2026-12-11's fitted to the world (the two
-        # Harshness maps, the two changes since 1836 and Cultural Distance)
-        self.assertEqual(len(picks), 36 - 4 + 30 + 10 + 5 + 2 + 5)
+        # Harshness maps, the two changes since 1836 and Cultural Distance), and Refugees and the six skills (2026-12-25)
+        self.assertEqual(len(picks), 36 - 4 + 30 + 10 + 5 + 2 + 5 + 7)
         for key in sorted(set(re.findall(r'text = "(te_jmap_pick_\w+)"', self.row))):
             self.assertIn(f'tooltip = "{key}_desc"', self.row, key)
         self.assertNotIn("SelectLocalization", self.row, "a pick's tooltip chooses its own parts")
@@ -2605,7 +2635,9 @@ class GuiTest(unittest.TestCase):
 
     def test_map_buttons_open_pages_whole(self):
         names = ["te_jmap_demog_map_button", "te_jmap_banking_map_button", "te_jmap_window_button"]
-        names += [f"te_jmap_{button}_map_button" for *_head, button, _tab, _gate in SYSTEM_MAPS]
+        names += [f"te_jmap_{button}_map_button" for *_head, button, _tab, _gate in SYSTEM_MAPS if button]
+        names += ["te_jmap_refugees_map_button", "te_jmap_skill_map_button",
+                  "te_jmap_state_skill_map_button"]
         for name in names:
             clicks = re.findall(r'onclick\s*=\s*"([^"]*)"', block(code(WIDGETS), name))
             self.assertEqual(clicks[0], "[GetVariableSystem.Clear('te_je_see_through')]", name)

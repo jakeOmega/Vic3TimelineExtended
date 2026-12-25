@@ -1,0 +1,67 @@
+# Reads whether a save holds a deposit, discovered or not (vanilla filters on has_potential_resource before it
+# forces the first oil discovery). new: added by the change; old: there before it; none: no such deposit, so NO.
+
+s:STATE_HENAN = {
+	random_scope_state = {
+		save_scope_as = qa_dep_henan
+		if = {
+			limit = { has_potential_resource = building_bauxite_mine }
+			debug_log = "TE_QA_DEP new STATE_HENAN building_bauxite_mine YES"
+		}
+		else = {
+			debug_log = "TE_QA_DEP new STATE_HENAN building_bauxite_mine NO"
+		}
+	}
+}
+set_variable = { name = qa_dep_henan value = scope:qa_dep_henan }
+s:STATE_WESTERN_NORWAY = {
+	random_scope_state = {
+		save_scope_as = qa_dep_norway
+		if = {
+			limit = { has_potential_resource = building_oil_rig }
+			debug_log = "TE_QA_DEP new STATE_WESTERN_NORWAY building_oil_rig YES"
+		}
+		else = {
+			debug_log = "TE_QA_DEP new STATE_WESTERN_NORWAY building_oil_rig NO"
+		}
+	}
+}
+set_variable = { name = qa_dep_norway value = scope:qa_dep_norway }
+s:STATE_SHANXI = {
+	random_scope_state = {
+		save_scope_as = qa_dep_shanxi
+		if = {
+			limit = { has_potential_resource = building_oil_rig }
+			debug_log = "TE_QA_DEP old STATE_SHANXI building_oil_rig YES"
+		}
+		else = {
+			debug_log = "TE_QA_DEP old STATE_SHANXI building_oil_rig NO"
+		}
+	}
+}
+set_variable = { name = qa_dep_shanxi value = scope:qa_dep_shanxi }
+s:STATE_GUIZHOU = {
+	random_scope_state = {
+		save_scope_as = qa_dep_guizhou
+		if = {
+			limit = { has_potential_resource = building_phosphate_mine }
+			debug_log = "TE_QA_DEP old STATE_GUIZHOU building_phosphate_mine YES"
+		}
+		else = {
+			debug_log = "TE_QA_DEP old STATE_GUIZHOU building_phosphate_mine NO"
+		}
+	}
+}
+set_variable = { name = qa_dep_guizhou value = scope:qa_dep_guizhou }
+s:STATE_HENAN = {
+	random_scope_state = {
+		save_scope_as = qa_dep_none
+		if = {
+			limit = { has_potential_resource = building_oil_rig }
+			debug_log = "TE_QA_DEP none STATE_HENAN building_oil_rig YES"
+		}
+		else = {
+			debug_log = "TE_QA_DEP none STATE_HENAN building_oil_rig NO"
+		}
+	}
+}

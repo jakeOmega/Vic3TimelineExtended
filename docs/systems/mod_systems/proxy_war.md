@@ -83,4 +83,7 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
 - **AI**: a People's War at a quarter occupied and outmatched 1.5 to one. Reprisals under Total War, or under an authoritarian
   government that is losing (`te_ins_ai_cruel`); otherwise Pacification if it can pay; otherwise Garrison.
 
+**The map** (2026-12-25) is the Map Room's 115, Resistance ([`journal_map_modes.md`](journal_map_modes.md) § The Systems'
+Maps): occupied countries by Resistance, countries being sent arms striped. Both entries' pages draw it too.
+
 **What only the game shows:** `docs/testing/proxy-war-playtest.md`.

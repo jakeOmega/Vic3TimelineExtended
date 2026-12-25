@@ -18,6 +18,11 @@
         type = "building_oil_rig"
         undiscovered_amount = 60
     }
+
+    resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 40
+    }
     naval_exit_id = 3046
     min_cold_effect = 0.00
     max_cold_effect = 0.02
