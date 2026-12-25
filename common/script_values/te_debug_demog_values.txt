@@ -858,6 +858,15 @@ te_debug_demog_wf_people_gap = {
 		multiply = -1
 	}
 }
+# How far the figure stands from the define's base, which a new game's pops hold until their births move them.
+te_debug_demog_wf_base_gap = {
+	value = te_debug_demog_wf_engine_read
+	subtract = te_demog_k_working_adult_base
+	if = {
+		limit = { te_debug_demog_wf_engine_read < te_demog_k_working_adult_base }
+		multiply = -1
+	}
+}
 te_debug_demog_wf_dependents_gap = {
 	value = te_debug_demog_wf_engine_read
 	subtract = te_debug_demog_wf_per_dependents
@@ -928,7 +937,7 @@ te_debug_demog_wft_y0_read = {
 # workforce_pull_births (W's lead, 2026-11-07): the census years since the capital's mark (te_debug_demog_wf_pull_mark;
 # the check asks for exactly one); the move the births predicted, its size (at least te_debug_demog_wfp_min_move, so
 # an OK can't come from a figure that had nowhere to go), the engine's move since, signed as the figure moved, and the
-# two's ratio, the verdict (OK from 0.5 to 2). The ratio is read only once the size has passed its minimum.
+# two's ratio, the verdict (OK from 0.5 to 3). The ratio is read only once the size has passed its minimum.
 te_debug_demog_wfp_years = {
 	value = te_demog_year
 	subtract = var:te_dg_wfp_y
