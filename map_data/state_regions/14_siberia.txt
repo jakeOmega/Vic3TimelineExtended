@@ -26,6 +26,11 @@
     max_cold_effect = 0.67
 
     resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 40
+    }
+
+    resource = {
         type = "building_copper_mine"
         discovered_amount = 12
     }

@@ -467,6 +467,11 @@ STATE_ORISSA = {
         type = "building_bauxite_mine"
         undiscovered_amount = 70
     }
+
+    resource = {
+        type = "building_graphite_mine"
+        undiscovered_amount = 40
+    }
     naval_exit_id = 3050
     min_cold_effect = 0.00
     max_cold_effect = 0.01

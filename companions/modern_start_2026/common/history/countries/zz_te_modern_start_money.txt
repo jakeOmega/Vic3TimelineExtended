@@ -338,9 +338,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 3.65 }
 	}
 	c:AFG ?= {
-		set_variable = { name = te_inflation value = 7.6 }
-		set_variable = { name = te_inflation_core value = 7.6 }
-		set_variable = { name = te_inflation_expected value = 4.8 }
+		set_variable = { name = te_inflation value = 5.7 }
+		set_variable = { name = te_inflation_core value = 5.7 }
+		set_variable = { name = te_inflation_expected value = 3.9 }
 		set_variable = { name = te_policy_rate value = 6 }
 		set_variable = { name = te_policy_rate_target value = 6 }
 	}
@@ -401,9 +401,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 3.75 }
 	}
 	c:EGY ?= {
-		set_variable = { name = te_inflation value = 14.9 }
-		set_variable = { name = te_inflation_core value = 14.9 }
-		set_variable = { name = te_inflation_expected value = 8.4 }
+		set_variable = { name = te_inflation value = 12.3 }
+		set_variable = { name = te_inflation_core value = 12.3 }
+		set_variable = { name = te_inflation_expected value = 7.2 }
 		set_variable = { name = te_policy_rate value = 20 }
 		set_variable = { name = te_policy_rate_target value = 20 }
 	}
@@ -513,9 +513,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 4.25 }
 	}
 	c:PAK ?= {
-		set_variable = { name = te_inflation value = 3.2 }
-		set_variable = { name = te_inflation_core value = 3.2 }
-		set_variable = { name = te_inflation_expected value = 2.6 }
+		set_variable = { name = te_inflation value = 5.6 }
+		set_variable = { name = te_inflation_core value = 5.6 }
+		set_variable = { name = te_inflation_expected value = 3.8 }
 		set_variable = { name = te_policy_rate value = 10.5 }
 		set_variable = { name = te_policy_rate_target value = 10.5 }
 	}
@@ -527,9 +527,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 2 }
 	}
 	c:PER ?= {
-		set_variable = { name = te_inflation value = 71.8 }
-		set_variable = { name = te_inflation_core value = 71.8 }
-		set_variable = { name = te_inflation_expected value = 36.9 }
+		set_variable = { name = te_inflation value = 52.6 }
+		set_variable = { name = te_inflation_core value = 52.6 }
+		set_variable = { name = te_inflation_expected value = 27.3 }
 		set_variable = { name = te_policy_rate value = 23 }
 		set_variable = { name = te_policy_rate_target value = 23 }
 		set_variable = { name = te_mon_hyper_cooldown value = 12 }
@@ -705,9 +705,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 4.75 }
 	}
 	c:ETH ?= {
-		set_variable = { name = te_inflation value = 13.9 }
-		set_variable = { name = te_inflation_core value = 13.9 }
-		set_variable = { name = te_inflation_expected value = 8 }
+		set_variable = { name = te_inflation value = 9.7 }
+		set_variable = { name = te_inflation_core value = 9.7 }
+		set_variable = { name = te_inflation_expected value = 5.8 }
 		set_variable = { name = te_policy_rate value = 15 }
 		set_variable = { name = te_policy_rate_target value = 15 }
 	}
@@ -1038,9 +1038,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 4 }
 	}
 	c:HAI ?= {
-		set_variable = { name = te_inflation value = 31.9 }
-		set_variable = { name = te_inflation_core value = 31.9 }
-		set_variable = { name = te_inflation_expected value = 16.9 }
+		set_variable = { name = te_inflation value = 25 }
+		set_variable = { name = te_inflation_core value = 25 }
+		set_variable = { name = te_inflation_expected value = 13.5 }
 		set_variable = { name = te_policy_rate value = 20 }
 		set_variable = { name = te_policy_rate_target value = 20 }
 	}
@@ -1174,9 +1174,9 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate_target value = 10 }
 	}
 	c:BHT ?= {
-		set_variable = { name = te_inflation value = 3.1 }
-		set_variable = { name = te_inflation_core value = 3.1 }
-		set_variable = { name = te_inflation_expected value = 2.5 }
+		set_variable = { name = te_inflation value = 1.3 }
+		set_variable = { name = te_inflation_core value = 1.3 }
+		set_variable = { name = te_inflation_expected value = 2 }
 		set_variable = { name = te_policy_rate value = 5.25 }
 		set_variable = { name = te_policy_rate_target value = 5.25 }
 	}

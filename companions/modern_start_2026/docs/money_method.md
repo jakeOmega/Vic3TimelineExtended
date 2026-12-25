@@ -9,6 +9,9 @@
 - **The start is the rise of prices over 2025**, December on December (`cpi_2025`), from the IMF's World Economic Outlook of
   October 2026. It is the figure closest to January 1, 2026. It is held between -3 and 100: deeper falls gave the
   simulator a crash within years in the 1946 start, and the main mod counts no higher. A figure in `inflation` overrides it.
+- **Seven countries use `inflation`**: Iran, Haiti, Egypt, Ethiopia, Pakistan, India and Afghanistan. The IMF reports them by
+  fiscal year, so its figure isn't for December. Theirs is the rise from December 2024 to December 2025 as published at home
+  or by the World Bank; Egypt's is for its cities.
 - **What people expect** decides how long it lasts: 2, and half of whatever prices rose by beyond that. Figures for 2026 are
   known by now, but nobody expected them on January 1, so they aren't used.
 - **Venezuela, Iran and both Sudans open above 50**, where the main mod's hyperinflation crisis begins. They are spared it for
