@@ -200,7 +200,9 @@ The Nationalization Question reaches every country formed by a release or a
 collapse, a week after it forms, and any subject that becomes independent once
 the era has begun, whenever a foreign country of minor rank or above owns more
 than 5% of its GDP. It can seize everything, nationalize strategic sectors or
-protect foreign property. If it seizes everything, a great-power old ruler still
+protect foreign property. Under Expanded Nationalization, the first two also
+hand the buildings to its government ([Foreign
+property](03-economy.md#foreign-property)). If it seizes everything, a great-power old ruler still
 running the Colonial Empire entry may face The Crisis: send the fleet, impose
 sanctions or accept. Sending the fleet brings Gunboats in the Harbor to every
 other great power, which can condemn the intervention, back it or stay out.

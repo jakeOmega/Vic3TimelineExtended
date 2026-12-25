@@ -2517,6 +2517,37 @@ low-Standing bloc shields it, lowering its Exposure unless your task force has
 it located. A cooperative bloc of high Standing helps you instead: more
 Exposure, and harder raids.
 
+## Foreign property
+
+This system is off by default, under the Nationalization of Foreign Property
+rule. The Foreign Property journal entry opens for an independent country once
+foreigners own 5% of its GDP. Its bar shows how strongly your people and
+government want that property back.
+
+You can take one industry, every building of it that is mostly foreign, or
+everything one country owns here. You then choose what to pay, over five years:
+
+| Terms | Infamy | Relations with the owners | What the owners can still claim |
+|---|---|---|---|
+| Full value | 0 | −10 | Nothing |
+| A third | 3 | −30 | The other two thirds |
+| Nothing | 8 | −60 | The full value |
+
+Breaking a treaty that grants investment rights adds 5 infamy. Laissez-Faire
+bars any takeover, and most market laws bar taking property without paying.
+Lenders charge you more afterward, for up to five years.
+
+If you don't pay in full, the country that lost the most can let the matter go,
+press its claim, organize a boycott that cuts your trade advantage, or open a
+diplomatic play to humiliate you. You can pay the claim or offer half of it from
+the entry. If you are humiliated, you owe all of it. If the play fails, you owe
+nothing, and a claim nobody settles lapses after ten years. You can order the
+next takeover five years after the last, once the claim is closed and the
+compensation is paid.
+
+If you would rather attract investors, guarantee foreign property: for ten years
+you can't take any, and you gain influence and cheaper loans.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

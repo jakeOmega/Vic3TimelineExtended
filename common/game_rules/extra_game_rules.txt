@@ -832,3 +832,20 @@ te_political_violence_rule = {
 		flag = te_political_violence_disabled
 	}
 }
+
+# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): the Foreign Property entry, takeovers
+# of a whole industry or of one country's property, compensation, and the owners' answers. OFF by default until it has
+# been played (owner, 2026-12-25). Read only through te_nz_on (te_nz_triggers.txt), written against the enabled setting,
+# so a game begun before the rule doesn't run it. Off, vanilla's nationalization and the Nationalization Question are
+# all there is. Switched off mid-game, the entry ends with its modifiers and figures (te_nz_close).
+te_nationalization_rule = {
+	default = te_nationalization_basic
+
+	te_nationalization_basic = {
+		flag = te_nationalization_basic
+	}
+
+	te_nationalization_enabled = {
+		flag = te_nationalization_enabled
+	}
+}

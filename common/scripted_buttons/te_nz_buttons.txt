@@ -1,0 +1,175 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md). A player's takeover starts here and
+# goes on in events (te_nationalization.1 to .3); the AI orders its own once a year (te_nz_year), so it presses neither
+# of the first two.
+
+te_nz_industry_button = {
+	name = "TE_NZ_INDUSTRY_BUTTON"
+	desc = "TE_NZ_INDUSTRY_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = no
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_industry_tt
+			te_nz_has_any_ind = yes
+		}
+		te_nz_can_take = yes
+	}
+
+	effect = {
+		custom_tooltip = te_nz_industry_button_tt
+		hidden_effect = { trigger_event = { id = te_nationalization.1 } }
+	}
+}
+
+te_nz_owner_button = {
+	name = "TE_NZ_OWNER_BUTTON"
+	desc = "TE_NZ_OWNER_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = no
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_owner_tt
+			OR = {
+				te_nz_has_owner = { N = 1 }
+				te_nz_has_owner = { N = 2 }
+				te_nz_has_owner = { N = 3 }
+			}
+		}
+		te_nz_can_take = yes
+	}
+
+	effect = {
+		custom_tooltip = te_nz_owner_button_tt
+		hidden_effect = { trigger_event = { id = te_nationalization.2 } }
+	}
+}
+
+te_nz_settle_button = {
+	name = "TE_NZ_SETTLE_BUTTON"
+	desc = "TE_NZ_SETTLE_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = yes
+	}
+
+	# An AI that is threatened, or boycotted and solvent, comes round in time.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_nz_answer ?= 4
+				is_at_war = no
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				var:te_nz_answer ?= 3
+				gold_reserves > var:te_nz_claim
+				te_nz_ai_radical = no
+			}
+			add = 5
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_peace_tt
+			te_nz_at_blows = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_nz_settle_button_tt
+		hidden_effect = { te_nz_settle = { SHARE = 1 RELATIONS = 30 } }
+	}
+}
+
+te_nz_offer_button = {
+	name = "TE_NZ_OFFER_BUTTON"
+	desc = "TE_NZ_OFFER_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_nz_ai_radical = no
+				var:te_nz_claim_age >= 24
+			}
+			add = 10
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_offer_tt
+			NOT = { has_variable = te_nz_offer }
+		}
+		custom_tooltip = {
+			text = te_nz_need_peace_tt
+			te_nz_at_blows = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_nz_offer_button_tt
+		hidden_effect = { te_nz_offer_half = yes }
+	}
+}
+
+te_nz_guarantee_button = {
+	name = "TE_NZ_GUARANTEE_BUTTON"
+	desc = "TE_NZ_GUARANTEE_BUTTON_DESC"
+
+	visible = {
+		NOT = { has_variable = te_nz_guarantee }
+		te_nz_disputed = no
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_variable = te_nz_pressure
+				var:te_nz_pressure < 15
+			}
+			add = 2
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_no_order_tt
+			NOT = { has_variable = te_nz_terms }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_nz_guarantee_button_tt
+		add_radicals = { value = small_radicals strata = lower }
+		hidden_effect = {
+			set_variable = { name = te_nz_guarantee value = 1 years = 10 }
+			te_nz_please_owner = { N = 1 }
+			te_nz_please_owner = { N = 2 }
+			te_nz_please_owner = { N = 3 }
+		}
+	}
+}

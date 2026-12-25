@@ -1,0 +1,977 @@
+﻿# ============================================================================
+# NATIONALIZATION OF FOREIGN PROPERTY (docs/systems/mod_systems/nationalization.md)
+# ============================================================================
+# Behind te_nz_on (te_nz_triggers.txt), off by default. It widens vanilla's nationalization, which takes one building
+# at a time and only from an owner whose country may no longer invest, and the mod's Nationalization Question
+# (decolonization_events.15), which moved no property.
+#
+# A takeover is ordered in two choices, what (one industry, or all that one country owns) and on what terms, and runs
+# in te_nationalization.90, a day later. .91 reads the result three days on and settles the consequences. Whoever
+# gives an order sets these on the country and fires .90 (te_nz_order):
+#   te_nz_kind    1 an industry, 2 one country's property
+#   te_nz_pick    the industry, 1 to 6 (gen_nationalization.py's INDUSTRIES), or 0 for the one with the most at stake
+#   te_nz_who     the owner, for kind 2
+#   te_nz_terms   1 paid in full, 2 a third, 3 nothing. Held from the order to .91: a takeover is under way
+#
+# How property moves:
+#   Kind 2: a nationalization play opened by the country and resolved in its favor in one effect (te_nz_transfer), so
+#     the engine carries out its own war goal: every level the owner holds, the buildings standing as they were. Where
+#     the play can't run, or .91 finds the levels still theirs, the rebuild below takes what the owner holds half of.
+#   Kind 1: each building mostly in foreign hands is removed and raised again at its level, all of it the
+#     government's, on the production methods it ran (te_nz_take_b). Its staff are hired afresh. Verified in game for
+#     the nuclear razing (TE_SELF_CHECK nuclear_raze_rebuild, OK).
+#
+# On the country, from the survey (te_nz_survey, yearly and after a takeover):
+#   te_nz_share             the share of GDP foreigners own
+#   te_nz_o1 to _o3, te_nz_g1 to _g3   the three largest owners and their shares
+#   te_nz_l1 to _l6, te_nz_c1 to _c6   each industry's foreign levels a takeover would get, and their price
+#   te_nz_top               the industry with the most at stake, 0 none
+# Compensation:
+#   te_nz_due, te_nz_pay    what is still owed, and the month's payment
+#   te_nz_y1 to _y3, te_nz_s1 to _s3   who is paid, and each one's share of the levels taken
+# The quarrel, one at a time:
+#   te_nz_claimant, te_nz_claim, te_nz_claim_age   who claims, how much, for how many months
+#   te_nz_answer            1 it let the matter go, 2 it presses its claim, 3 a boycott, 4 an ultimatum
+#   te_nz_boycott_str       the boycott's strength, 1 falling to 0
+#   te_nz_threat            1 a play was opened against us, 2 it was seen running
+#   te_nz_offer             timed: an offer was turned down
+# And te_nz_distrust (0 to 1), te_nz_pressure (0 to 100), the timers te_nz_rest, te_nz_guarantee, te_nz_demanded, and
+# te_nz_hold, which keeps an AI from selling what it took (edited_default_strategy.txt).
+# ============================================================================
+
+# ---- The survey --------------------------------------------------------------------------------------------------
+
+# Country scope.
+te_nz_survey = {
+	save_scope_as = te_nz_host
+	set_variable = { name = te_nz_share value = 0 }
+	te_nz_clear_owner = { N = 1 }
+	te_nz_clear_owner = { N = 2 }
+	te_nz_clear_owner = { N = 3 }
+	every_country = {
+		limit = {
+			NOT = { this = scope:te_nz_host }
+			NOT = { is_country_type = decentralized }
+			country_rank >= rank_value:minor_power
+			scope:te_nz_host = {
+				gdp_ownership_ratio = {
+					target = prev
+					value > te_nz_owner_seen
+				}
+			}
+		}
+		save_scope_as = te_nz_e
+		scope:te_nz_host = { te_nz_rank_owner = yes }
+	}
+	te_nz_clear_ind = { N = 1 }
+	te_nz_clear_ind = { N = 2 }
+	te_nz_clear_ind = { N = 3 }
+	te_nz_clear_ind = { N = 4 }
+	te_nz_clear_ind = { N = 5 }
+	te_nz_clear_ind = { N = 6 }
+	if = {
+		limit = { var:te_nz_share >= te_nz_share_keep }
+		every_scope_state = {
+			every_scope_building = {
+				limit = { te_nz_foreign_half = yes }
+				save_scope_as = te_nz_bld
+				te_nz_count_building = yes
+			}
+		}
+	}
+	set_variable = { name = te_nz_top value = 0 }
+	set_variable = { name = te_nz_top_c value = 0 }
+	te_nz_rank_ind = { N = 1 }
+	te_nz_rank_ind = { N = 2 }
+	te_nz_rank_ind = { N = 3 }
+	te_nz_rank_ind = { N = 4 }
+	te_nz_rank_ind = { N = 5 }
+	te_nz_rank_ind = { N = 6 }
+	remove_variable = te_nz_top_c
+}
+te_nz_clear_owner = {
+	te_pa_drop = { VAR = te_nz_o$N$ }
+	set_variable = { name = te_nz_g$N$ value = 0 }
+}
+te_nz_clear_ind = {
+	set_variable = { name = te_nz_l$N$ value = 0 }
+	set_variable = { name = te_nz_c$N$ value = 0 }
+}
+te_nz_rank_ind = {
+	if = {
+		limit = {
+			var:te_nz_l$N$ >= 1
+			var:te_nz_c$N$ > var:te_nz_top_c
+		}
+		set_variable = { name = te_nz_top value = $N$ }
+		set_variable = { name = te_nz_top_c value = var:te_nz_c$N$ }
+	}
+}
+# Country scope (scope:te_nz_e an owner): add its share, and put it in its place among the three largest.
+te_nz_rank_owner = {
+	set_variable = { name = te_nz_g value = te_nz_owner_share }
+	change_variable = { name = te_nz_share add = var:te_nz_g }
+	if = {
+		limit = { var:te_nz_g > var:te_nz_g1 }
+		te_nz_shift_owner = { FROM = 2 TO = 3 }
+		te_nz_shift_owner = { FROM = 1 TO = 2 }
+		te_nz_place_owner = { N = 1 }
+	}
+	else_if = {
+		limit = { var:te_nz_g > var:te_nz_g2 }
+		te_nz_shift_owner = { FROM = 2 TO = 3 }
+		te_nz_place_owner = { N = 2 }
+	}
+	else_if = {
+		limit = { var:te_nz_g > var:te_nz_g3 }
+		te_nz_place_owner = { N = 3 }
+	}
+	remove_variable = te_nz_g
+}
+te_nz_shift_owner = {
+	if = {
+		limit = { has_variable = te_nz_o$FROM$ }
+		set_variable = { name = te_nz_o$TO$ value = var:te_nz_o$FROM$ }
+		set_variable = { name = te_nz_g$TO$ value = var:te_nz_g$FROM$ }
+	}
+}
+te_nz_place_owner = {
+	set_variable = { name = te_nz_o$N$ value = scope:te_nz_e }
+	set_variable = { name = te_nz_g$N$ value = var:te_nz_g }
+}
+# Building scope (scope:te_nz_bld).
+te_nz_count_building = {
+	if = {
+		limit = { te_nz_in_ind_1 = yes }
+		te_nz_count_in = { N = 1 }
+	}
+	else_if = {
+		limit = { te_nz_in_ind_2 = yes }
+		te_nz_count_in = { N = 2 }
+	}
+	else_if = {
+		limit = { te_nz_in_ind_3 = yes }
+		te_nz_count_in = { N = 3 }
+	}
+	else_if = {
+		limit = { te_nz_in_ind_4 = yes }
+		te_nz_count_in = { N = 4 }
+	}
+	else_if = {
+		limit = { te_nz_in_ind_5 = yes }
+		te_nz_count_in = { N = 5 }
+	}
+	else_if = {
+		limit = { te_nz_in_ind_6 = yes }
+		te_nz_count_in = { N = 6 }
+	}
+}
+te_nz_count_in = {
+	scope:te_nz_host = {
+		change_variable = { name = te_nz_l$N$ add = scope:te_nz_bld.te_nz_b_foreign }
+		change_variable = { name = te_nz_c$N$ add = scope:te_nz_bld.te_nz_b_cost }
+	}
+}
+
+# ---- The month and the year --------------------------------------------------------------------------------------
+
+# Country scope, every month while the switch is on (te_nz_on_actions.txt).
+te_nz_month = {
+	if = {
+		limit = { te_nz_is_host = yes }
+		if = {
+			limit = { NOT = { has_variable = te_nz_share } }
+			te_nz_survey = yes
+		}
+		if = {
+			limit = {
+				te_nz_stands = yes
+				NOT = { has_journal_entry = je_te_foreign_property }
+			}
+			# REVIEWED 2026-12-25 (add_journal_entry): the entry has no activation triggers, so no country holds an
+			# inactive record, and it ends on the same test that adds it (te_nz_stands).
+			add_journal_entry = { type = je_te_foreign_property }
+		}
+		if = {
+			limit = { has_journal_entry = je_te_foreign_property }
+			te_nz_step = yes
+		}
+	}
+}
+
+# Country scope, the entry's month.
+te_nz_step = {
+	set_variable = { name = te_nz_pressure value = te_nz_pressure_value }
+	if = {
+		limit = { has_variable = te_nz_distrust }
+		change_variable = { name = te_nz_distrust add = te_nz_distrust_step }
+		if = {
+			limit = { var:te_nz_distrust <= 0 }
+			remove_variable = te_nz_distrust
+		}
+	}
+	if = {
+		limit = { te_nz_owes = yes }
+		te_nz_pay_month = yes
+	}
+	if = {
+		limit = { te_nz_disputed = yes }
+		te_nz_claim_month = yes
+	}
+	if = {
+		limit = {
+			is_ai = no
+			var:te_nz_pressure >= te_nz_demand_from
+			NOT = { has_variable = te_nz_demanded }
+			te_nz_has_any_ind = yes
+			te_nz_can_take = yes
+		}
+		set_variable = { name = te_nz_demanded value = 1 years = 8 }
+		trigger_event = { id = te_nationalization.20 }
+	}
+}
+
+# Country scope, once a year.
+te_nz_year = {
+	te_nz_survey = yes
+	if = {
+		limit = {
+			is_ai = yes
+			has_journal_entry = je_te_foreign_property
+			has_variable = te_nz_pressure
+			var:te_nz_pressure >= te_nz_ai_from
+			te_nz_can_take = yes
+			is_at_war = no
+		}
+		random = {
+			chance = te_nz_ai_chance
+			te_nz_ai_order = yes
+		}
+	}
+}
+
+# Country scope, an AI: what and on what terms. One country's property where a single owner it has no love for holds a
+# tenth of the economy; otherwise the industry with the most at stake. It seizes outright where its law and its
+# politics are that way inclined, and pays less the less it has.
+te_nz_ai_order = {
+	if = {
+		limit = {
+			te_nz_has_owner = { N = 1 }
+			var:te_nz_g1 >= 0.1
+			var:te_nz_o1 ?= { relations:root < relations_threshold:amicable }
+		}
+		set_variable = { name = te_nz_kind value = 2 }
+		set_variable = { name = te_nz_who value = var:te_nz_o1 }
+		te_nz_ai_terms = yes
+	}
+	else_if = {
+		limit = { var:te_nz_top >= 1 }
+		set_variable = { name = te_nz_kind value = 1 }
+		set_variable = { name = te_nz_pick value = var:te_nz_top }
+		te_nz_ai_terms = yes
+	}
+}
+te_nz_ai_terms = {
+	if = {
+		limit = {
+			te_nz_may_seize = yes
+			OR = {
+				te_nz_ai_radical = yes
+				var:te_nz_pressure >= 75
+			}
+		}
+		te_nz_order = { TERMS = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				var:te_nz_pressure >= 65
+				in_default = yes
+				gold_reserves <= 0
+			}
+		}
+		te_nz_order = { TERMS = 2 }
+	}
+	else = {
+		te_nz_order = { TERMS = 1 }
+	}
+}
+
+# ---- The takeover ------------------------------------------------------------------------------------------------
+
+# Country scope: the order, once te_nz_kind and te_nz_pick or te_nz_who are set. The work runs a day later in a hidden
+# event, so an option's tooltip never walks it.
+te_nz_order = {
+	set_variable = { name = te_nz_terms value = $TERMS$ }
+	trigger_event = { id = te_nationalization.90 days = 1 }
+}
+
+# Country scope: the price of what is about to be taken, for te_nationalization.3's terms (var:te_nz_cost; the takeover
+# counts it again from the buildings), and scope:te_nz_who, the owner, for a takeover aimed at one.
+te_nz_price_up = {
+	set_variable = { name = te_nz_cost value = 0 }
+	if = {
+		limit = {
+			var:te_nz_kind ?= 2
+			has_variable = te_nz_who
+		}
+		var:te_nz_who ?= { save_scope_as = te_nz_who }
+		set_variable = { name = te_nz_cost value = "nationalization_cost(scope:te_nz_who)" }
+	}
+	else = {
+		te_nz_price_ind = { N = 1 }
+		te_nz_price_ind = { N = 2 }
+		te_nz_price_ind = { N = 3 }
+		te_nz_price_ind = { N = 4 }
+		te_nz_price_ind = { N = 5 }
+		te_nz_price_ind = { N = 6 }
+	}
+}
+te_nz_price_ind = {
+	if = {
+		limit = {
+			var:te_nz_pick ?= $N$
+			has_variable = te_nz_c$N$
+		}
+		set_variable = { name = te_nz_cost value = var:te_nz_c$N$ }
+	}
+}
+
+# Country scope (ROOT), te_nationalization.90.
+te_nz_execute = {
+	save_scope_as = te_nz_host
+	save_scope_as = te_pa_home
+	save_scope_as = nationalizing_country
+	set_variable = { name = te_nz_inf0 value = infamy }
+	set_variable = { name = te_nz_got value = 0 }
+	set_variable = { name = te_nz_cost value = 0 }
+	te_nz_clear_payee = { N = 1 }
+	te_nz_clear_payee = { N = 2 }
+	te_nz_clear_payee = { N = 3 }
+	if = {
+		limit = {
+			var:te_nz_kind ?= 2
+			has_variable = te_nz_who
+		}
+		var:te_nz_who ?= { save_scope_as = te_nz_who }
+		set_variable = { name = te_nz_y1 value = var:te_nz_who }
+		set_variable = { name = te_nz_s1 value = 1 }
+		set_variable = { name = te_nz_cost0 value = "nationalization_cost(scope:te_nz_who)" }
+		set_variable = { name = te_nz_lv0 value = te_nz_who_levels }
+		te_nz_transfer = yes
+	}
+	else = {
+		# An order that leaves the industry open (the Nationalization Question's): the one with the most at stake.
+		if = {
+			limit = { var:te_nz_pick ?= 0 }
+			te_nz_survey = yes
+			set_variable = { name = te_nz_pick value = var:te_nz_top }
+		}
+		# Who is paid: the three largest owners, by what they held of the levels taken (te_nz_tally).
+		te_nz_name_payee = { N = 1 }
+		te_nz_name_payee = { N = 2 }
+		te_nz_name_payee = { N = 3 }
+		te_nz_take_all = yes
+	}
+	trigger_event = { id = te_nationalization.91 days = 3 }
+}
+te_nz_clear_payee = {
+	te_pa_drop = { VAR = te_nz_y$N$ }
+	set_variable = { name = te_nz_s$N$ value = 0 }
+}
+te_nz_name_payee = {
+	if = {
+		limit = { has_variable = te_nz_o$N$ }
+		set_variable = { name = te_nz_y$N$ value = var:te_nz_o$N$ }
+	}
+}
+
+# Country scope (scope:te_nz_host, scope:te_nz_who): the engine's own nationalization, everything the owner holds, by a
+# play of ours resolved in our favor the moment it opens. Read in game for conquest goals on 2026-10-28
+# (scripting_best_practices.md § "War Goals, Plays, Adjacency and Claims"); for this goal .91's self-check reads it.
+te_nz_transfer = {
+	if = {
+		limit = { te_nz_play_ok = yes }
+		create_diplomatic_play = {
+			target_country = scope:te_nz_who
+			type = dp_force_nationalization
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_force_nationalization
+				initiator ?= { this = scope:te_nz_host }
+				target ?= { this = scope:te_nz_who }
+			}
+			resolve_play_for = initiator
+		}
+		set_variable = { name = te_nz_by_play value = 1 }
+	}
+	else = {
+		te_nz_take_all = yes
+	}
+}
+
+# Country scope (ROOT and scope:te_nz_host): every building the takeover covers, state by state.
+te_nz_take_all = {
+	every_scope_state = {
+		save_scope_as = te_nz_site
+		te_nz_take_state = yes
+	}
+	te_pa_drop = { VAR = te_pa_pz_gc }
+	te_pa_drop = { VAR = te_pa_pz_gb }
+}
+te_nz_take_state = {
+	te_nz_take_if = { N = 1 }
+	te_nz_take_if = { N = 2 }
+	te_nz_take_if = { N = 3 }
+	te_nz_take_if = { N = 4 }
+	te_nz_take_if = { N = 5 }
+	te_nz_take_if = { N = 6 }
+	te_pa_drop = { VAR = te_nz_lv }
+}
+te_nz_take_if = {
+	if = {
+		limit = {
+			scope:te_nz_host = {
+				OR = {
+					var:te_nz_kind ?= 2
+					var:te_nz_pick ?= $N$
+				}
+			}
+		}
+		te_nz_take_ind_$N$ = yes
+	}
+}
+
+# State scope (scope:te_nz_site; ROOT the country): $B$, number $N$ in te_pa_gen_pz_gov_write, comes down and goes up
+# again at its level, all of it the government's. $PMS$ its production methods. The dispatchers have checked that the
+# engine will raise it. The state is marked for the concessions in it (te_nz_end_concessions).
+te_nz_take_b = {
+	b:$B$ = { te_nz_tally = yes }
+	$PMS$ = { B = $B$ MODE = record }
+	remove_building = $B$
+	root = {
+		set_variable = { name = te_pa_pz_gb value = $N$ }
+		set_variable = { name = te_pa_pz_gc value = scope:te_nz_site.var:te_nz_lv }
+	}
+	te_pa_gen_pz_gov_write = yes
+	$PMS$ = { B = $B$ MODE = restore }
+	set_variable = { name = te_nz_hit value = 1 days = 10 }
+}
+
+# Building scope, before it comes down: its level, its foreign levels, their price and who held them.
+te_nz_tally = {
+	save_scope_as = te_nz_bld
+	scope:te_nz_site = {
+		set_variable = { name = te_nz_lv value = scope:te_nz_bld.level }
+	}
+	scope:te_nz_host = {
+		change_variable = { name = te_nz_got add = scope:te_nz_bld.te_nz_b_foreign }
+		change_variable = { name = te_nz_cost add = scope:te_nz_bld.te_nz_b_cost }
+		if = {
+			limit = { var:te_nz_kind ?= 1 }
+			te_nz_tally_payee = { N = 1 }
+			te_nz_tally_payee = { N = 2 }
+			te_nz_tally_payee = { N = 3 }
+		}
+	}
+}
+te_nz_tally_payee = {
+	if = {
+		limit = { has_variable = te_nz_y$N$ }
+		var:te_nz_y$N$ ?= { save_scope_as = te_nz_payee }
+		change_variable = { name = te_nz_s$N$ add = scope:te_nz_bld.te_nz_b_payee }
+	}
+}
+
+# ---- The result --------------------------------------------------------------------------------------------------
+
+# Country scope (ROOT), te_nationalization.91, three days after .90. A play that moved nothing is caught here, once a
+# game in the log, and the rebuild does its work.
+te_nz_result = {
+	save_scope_as = te_nz_host
+	save_scope_as = te_pa_home
+	save_scope_as = nationalizing_country
+	if = {
+		limit = { has_variable = te_nz_who }
+		var:te_nz_who ?= { save_scope_as = te_nz_who }
+	}
+	if = {
+		limit = {
+			var:te_nz_kind ?= 2
+			exists = scope:te_nz_who
+		}
+		if = {
+			limit = { has_variable = te_nz_by_play }
+			te_nz_check_transfer = yes
+		}
+	}
+	te_nz_name_claimant = yes
+	if = {
+		limit = {
+			var:te_nz_got >= 1
+			exists = scope:te_nz_who
+		}
+		te_nz_consequences = yes
+	}
+	else = {
+		post_notification = te_nz_nothing_taken
+	}
+	te_nz_survey = yes
+	te_nz_clear_order = yes
+}
+
+te_nz_check_transfer = {
+	set_variable = { name = te_nz_lv1 value = te_nz_who_levels }
+	set_variable = {
+		name = te_nz_got
+		value = { value = var:te_nz_lv0 subtract = var:te_nz_lv1 min = 0 }
+	}
+	if = {
+		limit = { has_truce_with = scope:te_nz_who }
+		end_truce = scope:te_nz_who
+	}
+	if = {
+		limit = {
+			var:te_nz_lv0 >= 1
+			var:te_nz_got < te_nz_transfer_least
+		}
+		debug_log = "TE_SELF_CHECK BROKEN te_nz_transfer country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] levels_before=[THIS.Var('te_nz_lv0').GetValue|0] levels_after=[THIS.Var('te_nz_lv1').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (the nationalization play resolved for us left the owner its levels: the rebuild takes the buildings it holds half of)"
+		set_variable = { name = te_nz_got value = 0 }
+		te_nz_take_all = yes
+	}
+	else = {
+		set_variable = { name = te_nz_cost value = var:te_nz_cost0 }
+	}
+	if = {
+		limit = {
+			var:te_nz_lv0 >= 1
+			var:te_nz_lv1 < 1
+			NOT = { has_global_variable = te_nz_transfer_ok }
+		}
+		set_global_variable = te_nz_transfer_ok
+		debug_log = "TE_SELF_CHECK OK te_nz_transfer country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] levels_before=[THIS.Var('te_nz_lv0').GetValue|0] levels_after=[THIS.Var('te_nz_lv1').GetValue|0] infamy_before=[THIS.Var('te_nz_inf0').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString] (logged once a game)"
+	}
+}
+
+# Country scope: the owner that lost the most speaks for all of them, saved as scope:te_nz_who.
+te_nz_name_claimant = {
+	if = {
+		limit = { var:te_nz_kind ?= 1 }
+		clear_saved_scope = te_nz_who
+		if = {
+			limit = {
+				var:te_nz_s1 > 0
+				var:te_nz_s1 >= var:te_nz_s2
+				var:te_nz_s1 >= var:te_nz_s3
+			}
+			var:te_nz_y1 ?= { save_scope_as = te_nz_who }
+		}
+		else_if = {
+			limit = {
+				var:te_nz_s2 > 0
+				var:te_nz_s2 >= var:te_nz_s3
+			}
+			var:te_nz_y2 ?= { save_scope_as = te_nz_who }
+		}
+		else_if = {
+			limit = { var:te_nz_s3 > 0 }
+			var:te_nz_y3 ?= { save_scope_as = te_nz_who }
+		}
+	}
+}
+
+# Country scope (scope:te_nz_who the claimant): infamy, relations, the public, investors, the bill and the claim.
+te_nz_consequences = {
+	debug_log = "TE_NATIONALIZATION country=[THIS.GetCountry.GetNameNoFormatting] kind=[THIS.Var('te_nz_kind').GetValue|0] terms=[THIS.Var('te_nz_terms').GetValue|0] claimant=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] levels=[THIS.Var('te_nz_got').GetValue|0] worth=[THIS.Var('te_nz_cost').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	set_variable = { name = te_nz_hold value = 1 years = 10 }
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { name = te_nz_rest value = 1 years = 10 }
+	}
+	else = {
+		set_variable = { name = te_nz_rest value = 1 years = 5 }
+	}
+	te_nz_hurt_payee = { N = 1 }
+	te_nz_hurt_payee = { N = 2 }
+	te_nz_hurt_payee = { N = 3 }
+	# The Nationalization Question's own infamy, relations and following stand for its takeovers (te_nz_from_question).
+	if = {
+		limit = { NOT = { has_variable = te_nz_quiet } }
+		change_infamy = te_nz_infamy_add
+		if = {
+			limit = { var:te_nz_terms ?= 1 }
+			add_loyalists = { value = small_radicals strata = lower }
+		}
+		else = {
+			add_loyalists = { value = medium_radicals strata = lower }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { var:te_nz_terms ?= 1 }
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		}
+		else = {
+			ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		}
+	}
+	te_nz_distrust_from = yes
+	te_nz_end_concessions = yes
+	# Nothing is owed from before: te_nz_can_take waits for the last bill to be paid.
+	if = {
+		limit = { NOT = { var:te_nz_terms ?= 3 } }
+		set_variable = { name = te_nz_due value = te_nz_due_new }
+		set_variable = { name = te_nz_pay value = te_nz_pay_new }
+	}
+	if = {
+		limit = { var:te_nz_terms ?= 1 }
+		scope:te_nz_who = { post_notification = te_nz_paid_in_full }
+	}
+	else = {
+		set_variable = { name = te_nz_claim value = te_nz_claim_new }
+		set_variable = { name = te_nz_claimant value = scope:te_nz_who }
+		set_variable = { name = te_nz_claim_age value = 0 }
+		set_variable = { name = te_nz_answer value = 0 }
+		scope:te_nz_who = {
+			trigger_event = { id = te_nationalization.10 days = 5 }
+		}
+	}
+}
+te_nz_hurt_payee = {
+	if = {
+		limit = {
+			has_variable = te_nz_y$N$
+			var:te_nz_s$N$ > 0
+		}
+		var:te_nz_y$N$ ?= { save_scope_as = te_nz_payee }
+		if = {
+			limit = { exists = scope:te_nz_payee }
+			if = {
+				limit = { has_variable = te_nz_quiet }
+			}
+			else_if = {
+				limit = { var:te_nz_terms ?= 1 }
+				change_relations = { country = scope:te_nz_payee value = -10 }
+			}
+			else_if = {
+				limit = { var:te_nz_terms ?= 2 }
+				change_relations = { country = scope:te_nz_payee value = -30 }
+			}
+			else = {
+				change_relations = { country = scope:te_nz_payee value = -60 }
+			}
+			scope:te_nz_payee = {
+				if = {
+					limit = { NOT = { this = scope:te_nz_who } }
+					post_notification = nationalization_notice
+				}
+				create_diplomatic_catalyst = {
+					type = catalyst_nationalized_building
+					target = scope:te_nz_host
+				}
+			}
+		}
+	}
+}
+te_nz_distrust_from = {
+	if = {
+		limit = { var:te_nz_terms ?= 1 }
+		te_nz_distrust_at_least = { AMOUNT = 0.2 }
+	}
+	else_if = {
+		limit = { var:te_nz_terms ?= 2 }
+		te_nz_distrust_at_least = { AMOUNT = 0.5 }
+	}
+	else = {
+		te_nz_distrust_at_least = { AMOUNT = 1 }
+	}
+}
+te_nz_distrust_at_least = {
+	if = {
+		limit = { te_nz_distrust_now < $AMOUNT$ }
+		set_variable = { name = te_nz_distrust value = $AMOUNT$ }
+	}
+}
+
+# Country scope: Private Actors. The foreign concessions the takeover reached end, as in the Nationalization Question
+# (te_pa_cn_nationalize_close, te_pa_abroad_effects.txt): each firm petitions its government for protection, or its
+# pledge falls due. An industry's takeover ends those in the states it touched, one country's those of its firms.
+te_nz_end_concessions = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_global_variable_list = te_pa_concession_states
+		}
+		save_scope_as = te_pa_cn_nat_host
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_nz_host }
+			te_nz_end_concession = { N = 1 }
+			te_nz_end_concession = { N = 2 }
+		}
+	}
+}
+te_nz_end_concession = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					scope:te_nz_host = { var:te_nz_kind ?= 1 }
+					has_variable = te_nz_hit
+				}
+				AND = {
+					scope:te_nz_host = { var:te_nz_kind ?= 2 }
+					var:te_pa_c$N$_home ?= scope:te_nz_who
+				}
+			}
+		}
+		te_pa_cn_nationalize_close = { N = $N$ }
+	}
+}
+
+te_nz_clear_order = {
+	te_pa_drop = { VAR = te_nz_kind }
+	te_pa_drop = { VAR = te_nz_pick }
+	te_pa_drop = { VAR = te_nz_who }
+	te_pa_drop = { VAR = te_nz_terms }
+	te_pa_drop = { VAR = te_nz_by_play }
+	te_pa_drop = { VAR = te_nz_quiet }
+	te_pa_drop = { VAR = te_nz_inf0 }
+	te_pa_drop = { VAR = te_nz_got }
+	te_pa_drop = { VAR = te_nz_cost }
+	te_pa_drop = { VAR = te_nz_cost0 }
+	te_pa_drop = { VAR = te_nz_lv0 }
+	te_pa_drop = { VAR = te_nz_lv1 }
+}
+
+# ---- The Nationalization Question (decolonization_events.15) ------------------------------------------------------
+# Country scope, with the switch on, from its first two options: the property is taken too. ALL, everything the largest
+# owner (scope:biggest_foreign_owner) holds, unpaid; otherwise the industry with the most at stake, a third paid. The
+# event's own infamy, relations and following stand, so the takeover adds none (te_nz_quiet).
+te_nz_from_question_all = {
+	if = {
+		limit = {
+			exists = scope:biggest_foreign_owner
+			NOT = { has_variable = te_nz_terms }
+			te_nz_disputed = no
+			te_nz_owes = no
+		}
+		set_variable = { name = te_nz_kind value = 2 }
+		set_variable = { name = te_nz_who value = scope:biggest_foreign_owner }
+		set_variable = { name = te_nz_quiet value = 1 }
+		te_nz_order = { TERMS = 3 }
+	}
+}
+te_nz_from_question_some = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_nz_terms }
+			te_nz_disputed = no
+			te_nz_owes = no
+		}
+		set_variable = { name = te_nz_kind value = 1 }
+		set_variable = { name = te_nz_pick value = 0 }
+		set_variable = { name = te_nz_quiet value = 1 }
+		te_nz_order = { TERMS = 2 }
+	}
+}
+
+# ---- Compensation ------------------------------------------------------------------------------------------------
+
+# Country scope: the month's payment, from the treasury to the owners' investors at home, each by its share.
+te_nz_pay_month = {
+	set_variable = { name = te_nz_now value = te_nz_pay_now }
+	add_treasury = { value = var:te_nz_now multiply = -1 }
+	set_variable = {
+		name = te_nz_s0
+		value = { value = var:te_nz_s1 add = var:te_nz_s2 add = var:te_nz_s3 min = 0.01 }
+	}
+	te_nz_pay_payee = { N = 1 }
+	te_nz_pay_payee = { N = 2 }
+	te_nz_pay_payee = { N = 3 }
+	change_variable = { name = te_nz_due subtract = var:te_nz_now }
+	remove_variable = te_nz_now
+	remove_variable = te_nz_s0
+	if = {
+		limit = { var:te_nz_due <= 1 }
+		remove_variable = te_nz_due
+		remove_variable = te_nz_pay
+		post_notification = te_nz_paid_off
+	}
+}
+te_nz_pay_payee = {
+	if = {
+		limit = {
+			has_variable = te_nz_y$N$
+			var:te_nz_s$N$ > 0
+		}
+		set_variable = {
+			name = te_nz_part
+			value = { value = var:te_nz_now multiply = var:te_nz_s$N$ divide = var:te_nz_s0 }
+		}
+		save_scope_as = te_nz_payer
+		var:te_nz_y$N$ ?= { add_investment_pool = scope:te_nz_payer.var:te_nz_part }
+		remove_variable = te_nz_part
+	}
+}
+# Country scope: SHARE of the claim joins the bill and the quarrel is over, the claimant's play against us included
+# (a war it became is fought out: the buttons and te_nationalization.12 stop at te_nz_at_blows).
+te_nz_settle = {
+	set_variable = {
+		name = te_nz_due
+		value = {
+			value = te_nz_v_due
+			add = { value = var:te_nz_claim multiply = $SHARE$ }
+		}
+	}
+	set_variable = { name = te_nz_pay value = te_nz_pay_new }
+	var:te_nz_claimant ?= { save_scope_as = te_nz_who }
+	if = {
+		limit = { exists = scope:te_nz_who }
+		change_relations = { country = scope:te_nz_who value = $RELATIONS$ }
+		if = {
+			limit = {
+				has_variable = te_nz_threat
+				NOT = { has_war_with = scope:te_nz_who }
+			}
+			save_scope_as = te_nz_host
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_humiliation
+					initiator ?= { this = scope:te_nz_who }
+					target ?= { this = scope:te_nz_host }
+				}
+				end_play = yes
+			}
+		}
+	}
+	te_nz_end_claim = yes
+}
+
+# ---- The quarrel -------------------------------------------------------------------------------------------------
+
+te_nz_end_claim = {
+	te_pa_drop = { VAR = te_nz_claimant }
+	te_pa_drop = { VAR = te_nz_claim }
+	te_pa_drop = { VAR = te_nz_claim_age }
+	te_pa_drop = { VAR = te_nz_answer }
+	te_pa_drop = { VAR = te_nz_boycott_str }
+	te_pa_drop = { VAR = te_nz_threat }
+	te_pa_drop = { VAR = te_nz_offer }
+}
+
+# Country scope: a month of the quarrel.
+te_nz_claim_month = {
+	save_scope_as = te_nz_host
+	change_variable = { name = te_nz_claim_age add = 1 }
+	if = {
+		limit = { has_variable = te_nz_boycott_str }
+		change_variable = { name = te_nz_boycott_str add = te_nz_boycott_step }
+	}
+	if = {
+		# The claimant is gone, or no longer speaks for itself.
+		limit = {
+			NOT = { var:te_nz_claimant ?= { is_country_alive = yes is_subject = no } }
+		}
+		te_nz_end_claim = yes
+	}
+	else_if = {
+		limit = { has_variable = te_nz_threat }
+		var:te_nz_claimant = { save_scope_as = te_nz_who }
+		te_nz_threat_month = yes
+	}
+	else_if = {
+		limit = { var:te_nz_claim_age >= te_nz_claim_months }
+		var:te_nz_claimant = { save_scope_as = te_nz_who }
+		post_notification = te_nz_claim_dropped
+		scope:te_nz_who = { post_notification = te_nz_claim_lapsed }
+		te_nz_end_claim = yes
+	}
+}
+
+# Country scope (scope:te_nz_who the claimant): its play, or the war it became. Humiliated, we owe the whole claim; not,
+# the claimant has tried and failed, and the claim goes. A play never seen running didn't open: the claim is pressed as
+# before.
+te_nz_threat_month = {
+	if = {
+		limit = { te_nz_threat_runs = yes }
+		if = {
+			limit = {
+				var:te_nz_threat ?= 1
+				NOT = { has_global_variable = te_nz_threat_ok }
+			}
+			set_global_variable = te_nz_threat_ok
+			debug_log = "TE_SELF_CHECK OK te_nz_ultimatum country=[THIS.GetCountry.GetNameNoFormatting] claimant=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] (the claimant's play or war against the country is running; logged once a game)"
+		}
+		set_variable = { name = te_nz_threat value = 2 }
+	}
+	else_if = {
+		limit = { has_modifier = country_humiliated }
+		post_notification = te_nz_claim_enforced
+		te_nz_settle = { SHARE = 1 RELATIONS = 10 }
+	}
+	else_if = {
+		limit = { var:te_nz_threat ?= 2 }
+		post_notification = te_nz_claim_dropped
+		scope:te_nz_who = { post_notification = te_nz_claim_lapsed }
+		te_nz_end_claim = yes
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN te_nz_ultimatum country=[THIS.GetCountry.GetNameNoFormatting] claimant=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] (no play or war a month after the ultimatum and no humiliation: it never opened, or ended at once; the claim is pressed as before)"
+		remove_variable = te_nz_threat
+		set_variable = { name = te_nz_answer value = 2 }
+	}
+}
+
+# Claimant scope (scope:te_nz_host the country that took the property), te_nationalization.10's answers.
+te_nz_answer_with = {
+	save_scope_as = te_nz_who
+	scope:te_nz_host = {
+		set_variable = { name = te_nz_answer value = $ANSWER$ }
+		trigger_event = { id = te_nationalization.11 days = 1 }
+	}
+}
+te_nz_threaten = {
+	create_diplomatic_play = {
+		target_country = scope:te_nz_host
+		type = dp_humiliation
+	}
+	scope:te_nz_host = {
+		set_variable = { name = te_nz_threat value = 1 }
+	}
+}
+
+# Country scope: half the claim is offered; the claimant answers in te_nationalization.12. No second offer for two years.
+te_nz_offer_half = {
+	save_scope_as = te_nz_host
+	set_variable = { name = te_nz_offer value = 1 years = 2 }
+	var:te_nz_claimant ?= {
+		trigger_event = { id = te_nationalization.12 days = 5 }
+	}
+}
+# Country scope: foreign property is guaranteed, and the largest owners take note.
+te_nz_please_owner = {
+	if = {
+		limit = { has_variable = te_nz_o$N$ }
+		var:te_nz_o$N$ = { save_scope_as = te_nz_payee }
+		change_relations = { country = scope:te_nz_payee value = 15 }
+	}
+}
+
+# ---- The end -----------------------------------------------------------------------------------------------------
+
+# Country scope: the entry's end (the rule off, the country no longer its own master, or nothing foreign left).
+te_nz_close = {
+	te_nz_clear_order = yes
+	te_nz_end_claim = yes
+	te_pa_drop = { VAR = te_nz_due }
+	te_pa_drop = { VAR = te_nz_pay }
+	te_pa_drop = { VAR = te_nz_y1 }
+	te_pa_drop = { VAR = te_nz_y2 }
+	te_pa_drop = { VAR = te_nz_y3 }
+	te_pa_drop = { VAR = te_nz_distrust }
+	te_pa_drop = { VAR = te_nz_pressure }
+	te_pa_drop = { VAR = te_nz_guarantee }
+	# Re-read when the switch comes back on.
+	te_pa_drop = { VAR = te_nz_share }
+}
