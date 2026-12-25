@@ -1617,10 +1617,13 @@ sr_repair_after_civil_war = {
 # shares the result: every partner (Space Colonization, relevant to us, as the
 # launch's relations) without the result gets its half-strength twin,
 # <modifier>_shared, recorded as <modifier>_shared_held (owner's proposals,
-# Space race 2, 2026-12-18).
+# Space race 2, 2026-12-18). A partner that earns the same result with its own
+# probe gives up the twin for the full one, so the order of the two doesn't
+# matter (owner, 2026-12-25).
 sr_grant_probe_data = {
 	add_modifier = { name = $MODIFIER$ }
 	set_variable = { name = $MODIFIER$_held value = yes }
+	sr_drop_shared_probe_data = { MODIFIER = $MODIFIER$ }
 	if = {
 		limit = { has_variable = sr_probe_international }
 		save_temporary_scope_as = sr_probe_sharer
@@ -1636,6 +1639,30 @@ sr_grant_probe_data = {
 				set_variable = { name = $MODIFIER$_shared_held value = yes }
 			}
 		}
+	}
+}
+
+# Country scope. The half-strength twin of result MODIFIER goes, with its record.
+sr_drop_shared_probe_data = {
+	if = {
+		limit = { has_modifier = $MODIFIER$_shared }
+		remove_modifier = $MODIFIER$_shared
+	}
+	if = {
+		limit = { has_variable = $MODIFIER$_shared_held }
+		remove_variable = $MODIFIER$_shared_held
+	}
+}
+
+# Country scope. The twin of result MODIFIER: gone where the full result is held
+# (a save from before the grant dropped it), otherwise as its record says.
+sr_sync_shared_probe_data = {
+	if = {
+		limit = { has_variable = $MODIFIER$_held }
+		sr_drop_shared_probe_data = { MODIFIER = $MODIFIER$ }
+	}
+	else = {
+		sr_sync_probe_data_base = { MODIFIER = $MODIFIER$_shared }
 	}
 }
 
@@ -1682,10 +1709,10 @@ sr_sync_probe_data = {
 				has_variable = sr_probe_intelligence_data_shared_held
 			}
 		}
-		sr_sync_probe_data_base = { MODIFIER = sr_probe_dead_worlds_data_shared   }
-		sr_sync_probe_data_base = { MODIFIER = sr_probe_astro_wonders_data_shared }
-		sr_sync_probe_data_base = { MODIFIER = sr_probe_biological_data_shared    }
-		sr_sync_probe_data_base = { MODIFIER = sr_probe_intelligence_data_shared  }
+		sr_sync_shared_probe_data = { MODIFIER = sr_probe_dead_worlds_data   }
+		sr_sync_shared_probe_data = { MODIFIER = sr_probe_astro_wonders_data }
+		sr_sync_shared_probe_data = { MODIFIER = sr_probe_biological_data    }
+		sr_sync_shared_probe_data = { MODIFIER = sr_probe_intelligence_data  }
 	}
 }
 
