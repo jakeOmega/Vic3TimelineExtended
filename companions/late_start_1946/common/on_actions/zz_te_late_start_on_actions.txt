@@ -557,10 +557,14 @@ te_late_start_expectations = {
 	}
 }
 
-# The AI's plans of conquest (common/scripted_effects/te_late_start_conquest.txt). The date is a choice
+# The AI's plans of conquest, and the superpowers in others' civil wars (common/scripted_effects/te_late_start_conquest.txt).
+# The date is a choice
 te_late_start_quiet_borders = {
 	trigger = { game_date < 1956.1.1 }
-	effect = { te_late_start_drop_conquests = yes }
+	effect = {
+		te_late_start_drop_conquests = yes
+		te_late_start_keep_superpowers_apart = yes
+	}
 }
 
 # The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose

@@ -201,3 +201,17 @@ te_late_start_zones_are_whole = {
 	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
 	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
 }
+
+# Diplomatic play scope: the United States and the Soviet Union stand behind opposite sides, and neither leads one
+te_late_start_superpowers_opposed = {
+	OR = {
+		AND = {
+			any_scope_initiator_ally = { c:USA ?= this }
+			any_scope_target_ally = { c:RUS ?= this }
+		}
+		AND = {
+			any_scope_initiator_ally = { c:RUS ?= this }
+			any_scope_target_ally = { c:USA ?= this }
+		}
+	}
+}

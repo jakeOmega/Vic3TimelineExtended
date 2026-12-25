@@ -1022,6 +1022,7 @@ These limits end on January 1, 1956.
 |---|---|
 | Plan the conquest of a neighbor | It drops such plans each month, but still fights over other quarrels and joins its allies' wars. Some countries may plan to conquer each other: the two Chinas, the two Koreas, India and Pakistan, Iran and its breakaway governments, the Dutch or the Dutch East Indies and Indonesia, France or French Indochina and Vietnam, and Israel and anyone |
 | Set out to free its whole empire | It doesn't use the Colonial Empire entry's buttons for that and seldom gives up a colony in an event. Monthly drift doesn't take its Colonial Stability below 20. A colony can still break away, and the dated events still free countries |
+| Fight the other superpower over somebody else's civil war | Where the AI plays both the United States and the Soviet Union and they back opposite sides, the backers go home and Cold War tension rises by 5. A side whose superpower shares a power bloc with the country it helps, or is its overlord, stays |
 | Merge its power bloc into a regional union, such as an Atlantic or European one | From 1956 it needs ten years in the bloc and 75% cohesion first |
 
 ### Six years from joining NATO
@@ -1086,16 +1087,18 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played two test games to January 1956 without a crash. In the newest one West
-Germany kept its treaties with the three powers and became sovereign in May 1955, and nobody
-in NATO was attacked. These things were off in that game:
+The AI has played three test games to January 1956 without a crash. In the newest one no great
+power attacked a neutral country, Vietnam won its war with France in June 1948, and West Germany
+became sovereign in May 1955. These things were off in that game:
 
-- The Soviet Union attacked neutral Sweden in April 1952 to make it a protectorate, and the
-  war went on for years. The AI now drops such plans too, but no test game has shown it yet.
-- Many ports stand empty, because every coastal state has one and trade needs fewer. The largest
-  surpluses have been cut since.
+- The United States and the Soviet Union, with both Germanys, fought each other from July 1949 to
+  May 1950 over Yugoslavia's civil war. The AI now goes home from such wars, but no test game has shown it
+  yet.
+- There was no Korean War. It isn't certain to come: the North and Moscow can each decide against it.
+- The Communists have won China's civil war in no test game that ran past 1948.
+- Many ports stand empty, because every coastal state has one and trade needs fewer.
 
-These were off in the game before it, and the newest one hasn't been checked for them yet:
+These were off in earlier games, and the newest one hasn't been checked for them yet:
 
 - Small rich countries, such as Denmark, Finland and Switzerland, fell behind the United States
   by the 1950s.
@@ -1103,5 +1106,5 @@ These were off in the game before it, and the newest one hasn't been checked for
   United States and Italy that is fewer than there should be.
 - The economies of both Chinas stood still after 1948.
 
-The war in Algeria was still going on when that game ended. No test game has shown the demand that Germany give up Austria, or
+The war in Algeria was still going on when the newest game ended. No test game has shown the demand that Germany give up Austria, or
 anything after January 1956.
