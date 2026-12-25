@@ -672,6 +672,7 @@ te_reb_unmark_state = {
 # did to the movement fades by the month. Scope: seat.
 te_reb_set_answer = {
 	set_variable = { name = te_reb_answer value = $N$ }
+	debug_log = "TE_SIX reb answer state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetTagName] answer=[THIS.ScriptValue('te_six_v_te_reb_answer')|0] held=[THIS.ScriptValue('te_six_v_te_reb_held')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	owner = { set_variable = { name = te_reb_bill value = te_reb_bill_share_now } }
 }
 
@@ -743,6 +744,8 @@ te_reb_beaten = {
 
 # $WHY$: 1 beaten, 2 its people went home, 3 its movement is gone. Scope: seat.
 te_reb_ends = {
+	set_variable = { name = te_six_why value = $WHY$ days = 3 }
+	debug_log = "TE_SIX reb ends state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetTagName] why=[THIS.ScriptValue('te_six_v_te_six_why')|0] months=[THIS.ScriptValue('te_six_v_te_reb_months')|0] held=[THIS.ScriptValue('te_six_v_te_reb_held')|0] answer=[THIS.ScriptValue('te_six_v_te_reb_answer')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	owner = {
 		save_scope_value_as = { name = te_reb_why value = $WHY$ }
 		trigger_event = { id = te_reb.8 }
