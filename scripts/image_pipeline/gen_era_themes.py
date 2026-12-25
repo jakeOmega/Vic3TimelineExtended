@@ -38,6 +38,7 @@ WHITE: RGB = (255, 255, 255)
 BLACK: RGB = (0, 0, 0)
 MARK: RGB = (238, 240, 232)      # numerals and symbols, the cream the game writes in
 SPEED_FONT = "InterDisplay-Bold.otf"
+TITLE_TINT = (0.6, 0.4, 0.6)     # tooltip.gui, "HEADER BG"
 
 
 @dataclass(frozen=True)
@@ -62,14 +63,15 @@ class Palette:
     hold: tuple[RGB, RGB, RGB]     # the same while the game is paused
     action_frame: RGB
     hover: RGB          # color-dodged over a button; black would be no change
-    unread: tuple[RGB, RGB]        # an alert button with something new: disc, ring
+    unread: RGB         # the ring of an alert button with something new
     sea: RGB
     shallow: RGB
-    coast: RGB
+    coast: RGB          # also every lake: the game paints country colors on land alone
     graticule: RGB
     sea_text: RGB
     desk: RGB
     desk_edge: RGB
+    grain: float = 0.0      # streaks along the desk, in color steps
     corner: float = 1.0     # times every corner radius; the slices' borders allow about 1.6
     cut: bool = False       # corners cut at 45 degrees instead of rounded
     sea_font: str = "InterDisplay-Medium.otf"
@@ -87,15 +89,15 @@ MODERN = Palette(
     disabled=(43, 47, 52),
     run=((32, 43, 42), (40, 86, 68), (62, 130, 102)),
     hold=((44, 37, 41), (92, 48, 54), (146, 72, 78)),
-    action_frame=(164, 184, 206), hover=(104, 112, 124), unread=((76, 62, 50), (176, 128, 74)),
-    sea=(58, 79, 99), shallow=(77, 102, 124), coast=(38, 54, 70),
+    action_frame=(164, 184, 206), hover=(104, 112, 124), unread=(176, 128, 74),
+    sea=(58, 79, 99), shallow=(77, 102, 124), coast=(50, 69, 88),
     graticule=(68, 90, 111), sea_text=(118, 142, 164),
     desk=(40, 44, 50), desk_edge=(84, 94, 106),
 )
 # Enamel, brass and teak; the sea of a printed school atlas.
 MIDCENTURY = Palette(
     name="te_midcentury",
-    panel=(40, 48, 44), popup=(36, 43, 40), bar=(33, 48, 45), header=(66, 43, 35),
+    panel=(40, 48, 44), popup=(36, 43, 40), bar=(33, 48, 45), header=(54, 36, 30),
     well=(58, 72, 67), inset=(24, 29, 27), row=(52, 62, 57),
     line=(150, 128, 84), line_soft=(94, 88, 68), accent=(216, 158, 62),
     button=((50, 59, 54), (108, 67, 45)),
@@ -105,10 +107,10 @@ MIDCENTURY = Palette(
     disabled=(50, 53, 50),
     run=((40, 50, 44), (50, 88, 62), (74, 130, 86)),
     hold=((52, 44, 42), (100, 52, 44), (152, 78, 62)),
-    action_frame=(206, 182, 128), hover=(112, 108, 92), unread=((86, 62, 34), (216, 158, 62)),
-    sea=(122, 152, 158), shallow=(147, 173, 174), coast=(74, 80, 74),
+    action_frame=(206, 182, 128), hover=(112, 108, 92), unread=(196, 146, 66),
+    sea=(122, 152, 158), shallow=(147, 173, 174), coast=(100, 127, 134),
     graticule=(111, 140, 146), sea_text=(80, 108, 118),
-    desk=(92, 62, 42), desk_edge=(150, 128, 84), corner=1.6,
+    desk=(96, 64, 42), desk_edge=(128, 96, 62), grain=7.0, corner=1.6,
 )
 # Dark glass with cut corners. The cyan is kept to lines and markers.
 FUTURE = Palette(
@@ -123,10 +125,10 @@ FUTURE = Palette(
     disabled=(38, 44, 49),
     run=((22, 41, 43), (26, 84, 80), (38, 130, 121)),
     hold=((42, 34, 41), (92, 44, 57), (150, 70, 84)),
-    action_frame=(150, 200, 206), hover=(92, 116, 120), unread=((70, 58, 40), (214, 164, 84)),
-    sea=(25, 46, 60), shallow=(34, 66, 80), coast=(70, 138, 148),
-    graticule=(32, 58, 73), sea_text=(74, 118, 131),
-    desk=(19, 25, 30), desk_edge=(62, 124, 136), cut=True,
+    action_frame=(150, 200, 206), hover=(92, 116, 120), unread=(196, 150, 80),
+    sea=(43, 70, 87), shallow=(56, 95, 110), coast=(78, 140, 150),
+    graticule=(52, 82, 99), sea_text=(104, 150, 162),
+    desk=(16, 21, 26), desk_edge=(62, 124, 136), cut=True,
 )
 THEMES = (MIDCENTURY, MODERN, FUTURE)
 
@@ -400,10 +402,10 @@ def buttons(p: Palette):
 
     c = Canvas(144, 144)
     yield "current_situations/current_situation_button", c.paint(fill(c.circle(72, 71, 58)), p.well)
-    c = Canvas(144, 144)    # something new: a warm disc inside a bright ring
+    c = Canvas(144, 144)    # something new: the same disc inside a warm ring
     d = c.circle(72, 71, 58)
     yield "current_situations/current_situation_button_unread", c.paint(
-        fill(d), p.unread[0]).paint(stroke(d, 7), p.unread[1])
+        fill(d), p.well).paint(stroke(d, 6), p.unread)
     c = Canvas(144, 144)
     yield "current_situations/current_situation_button_frame", c.paint(
         stroke(c.circle(72, 71, 62), 4), p.line)
@@ -603,6 +605,12 @@ def tooltips(p: Palette):
     yield "tooltip/tooltip_bg", box(200, 200, (6, 6, 194, 194), 5 * k, p.popup)
     yield "tooltip/tooltip_frame", box(200, 200, (4, 4, 196, 196), 6 * k, line=p.line, sh=4)
     yield "tooltip/tooltip_locked", box(180, 180, (0, 0, 180, 180), 6 * k, line=p.accent, lw=5)
+    # Behind a tooltip's title. The .gui multiplies it with a purple at half strength, so the image is the
+    # header color divided by that purple.
+    c = Canvas(650, 110)
+    ends = np.clip(np.minimum(c.y, 110 - c.y) / 5, 0, 1) * np.clip(c.x / 5, 0, 1) * np.clip(1 - c.x / 600, 0, 1)
+    yield "tooltip/tooltip_title_bg", c.paint(ends, tuple(
+        min(255, round(v / t)) for v, t in zip(p.header, TITLE_TINT)))
     c = Canvas(114, 114)
     yield "tooltip/tooltip_icon_frame", c.paint(stroke(c.circle(57, 57, 50), 3), p.line)
 
@@ -711,7 +719,12 @@ def write_map(p: Palette, land_mask: Path) -> list[Path]:
     # texture fades out at the far edge as vanilla's does.
     w, h = 2048, 1024
     y = np.arange(h, dtype=np.float32)[:, None]
-    grain = np.random.default_rng(7).normal(0, 1.2, (h, w)).astype(np.float32)
+    rng = np.random.default_rng(7)
+    grain = rng.normal(0, 1.2, (h, w)).astype(np.float32)
+    if p.grain:     # long wavering streaks: one noise line, read a little higher or lower along the desk
+        rows = np.convolve(rng.normal(0, 1, h + 64), np.ones(3) / 3 ** .5, "same")
+        wave = 9 * np.sin(np.arange(w) / w * 2 * math.pi) + 4 * np.sin(np.arange(w) / w * 6 * math.pi + 1)
+        grain += p.grain * np.interp(np.arange(h)[:, None] + 32 + wave, np.arange(h + 64), rows).astype(np.float32)
     desk = np.clip(1 - np.clip((y - 700) / 324, 0, 1) ** 1.5 * 0.85, 0, 1)[..., None]
     rgb = (np.asarray(p.desk, np.float32) + grain[..., None]) * desk
     rgb[96:104] = p.desk_edge
