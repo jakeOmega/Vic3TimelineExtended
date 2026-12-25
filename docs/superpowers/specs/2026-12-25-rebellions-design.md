@@ -112,7 +112,7 @@ One journal entry, "Rebellions", present while there is one: a row each with the
 
 ## 10. What does not fit, plainly
 
-- Script cannot read a movement's support by state. A people's or faith's movement has its share of the people and vanilla's obstinance; for the others the seat is a proxy (turmoil and countryside), and a revolution may pick other states than those the rebels held.
+- Script cannot read a movement's support by state. A people's or faith's movement has its share of the people and vanilla's obstinance; for the others the seat is a proxy (turmoil and countryside), and a revolution may pick other states than those the rebels held. Jake, 2026-12-25: that is fine, since "rebellions sometimes act outside the regions that most support them", and the guesses can be refined if a game shows something odd.
 - Script cannot start a civil war where none is organizing, or set activism; it pushes the target. So a rebellion at 100 that never reaches activism 1.0 stays a rebellion.
 - A revolution's winner loses the country's movements. The record closes, and the movement may qualify again.
 
