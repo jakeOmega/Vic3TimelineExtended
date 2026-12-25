@@ -30,7 +30,7 @@ CYP,Nikos,Christodoulides,ruler;ig_leader,1973.12.6,,greek,,intelligentsia,moder
 CYP,Georgios,Tsitsikostas,general,1965.7.1,,greek,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 DJI,Ismail Omar,Guelleh,ruler;ig_leader,1947.11.27,,afar,,industrialists,authoritarian,expert_political_operator,,rulers_org;wp_state_leaders;wikidata,President since 1999. People's Rally for Progress. Wikidata Q57390
 DJI,Abdoulkader Kamil,Mohamed,ig_leader,1952.7.1,,afar,,intelligentsia,moderate,experienced_political_operator,ERITREA,rulers_org;wp_state_leaders;wikidata,Head of government since 2013. People's Rally for Progress. Wikidata Q10522744
-DJI,Zakaria Cheikh,Ibrahim,general,1965.7.1,,afar,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+DJI,Zakaria Cheikh,Ibrahim,general,1965.7.1,,somali,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 EGY,Abdel Fattah,el-Sisi,ruler;ig_leader,1954.11.19,,misri,,armed_forces,authoritarian,experienced_political_operator,LOWER_EGYPT,rulers_org;wp_state_leaders;wikidata,President since 2014. Wikidata Q307871
 EGY,Mostafa,Madbouly,ig_leader,1966.4.28,,misri,,intelligentsia,moderate,basic_political_operator;engineer,MIDDLE_EGYPT,rulers_org;wp_state_leaders;wikidata,Head of government since 2018. Wikidata Q54901515
 EGY,Ahmed Fathy,Khalifa,general,1966.7.1,,misri,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q129091741. Only the year of birth is known
@@ -73,7 +73,7 @@ MOR,Moulay,Hassan,heir,2003.5.8,,maghrebi,,landowners,moderate,,FEZ,wp_heirs;wik
 MOR,Mohammed,Berrid,general,1955.7.1,,maghrebi,,armed_forces,moderate,,FEZ,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q117824774. Only the year of birth is known
 MRT,Mohamed,Ould Ghazouani,ruler;ig_leader,1956.12.31,,bidan,,intelligentsia,moderate,basic_political_operator,INNER_MAURITANIA,rulers_org;wp_state_leaders;wikidata,President since 2019. Equity Party. Wikidata Q12241106
 MRT,Mokhtar,Ould Djay,ig_leader,1973.12.28,,bidan,,petty_bourgeoisie,moderate,experienced_political_operator,MAURITANIA,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Equity Party. Wikidata Q66793577
-MRT,Mohamed Val,Ould Rayess,general,1965.7.1,,bidan,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
+MRT,Mohamed Val,Ould Rayess,general,1965.7.1,,haratin,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 NEP,Sushila,Karki,ruler;ig_leader,1952.6.7,yes,nepali,,intelligentsia,moderate,basic_political_operator;experienced_diplomat,HIMALAYAS,rulers_org;wp_state_leaders;wikidata,Prime minister of the interim government until March 2026. Wikidata Q23842116
 NEP,Ram Chandra,Poudel,ig_leader,1944.10.15,,nepali,,trade_unions,reformer,expert_political_operator,HIMALAYAS,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. Nepali Congress. Wikidata Q3183124
 NEP,Ashok Raj,Sigdel,general,1967.2.1,,nepali,,armed_forces,moderate,,HIMALAYAS,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q130295591
@@ -112,7 +112,7 @@ SYR,Ahmed,al-Sharaa,ruler,1982.10.29,,mashriqi,sunni,armed_forces,authoritarian,
 SYR,Ali Noureddine,al-Naasan,general,1987.7.1,,mashriqi,sunni,armed_forces,moderate,,SYRIA,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q131717086. Only the year of birth is known
 TCD,Mahamat Idriss,Déby,ruler;ig_leader,1984.4.4,,teda,,armed_forces,authoritarian,basic_political_operator,CHAD,rulers_org;wp_state_leaders;wikidata,President. Wikidata Q16206405. Wikidata also has 1984-01-01
 TCD,Allamaye,Halina,ig_leader,1967.1.1,,equatorial_bantu,,intelligentsia,moderate,basic_political_operator;basic_diplomat,WADDAI,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q126086566
-TCD,Abakar Abdelkerim,Daoud,general,1968.7.1,,teda,,armed_forces,moderate,,CHAD,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q109035936. Only the year of birth is known
+TCD,Abakar Abdelkerim,Daoud,general,1968.7.1,,sudanese,,armed_forces,moderate,,CHAD,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q109035936. Only the year of birth is known
 TNC,Tufan,Erhürman,ruler;ig_leader,1970.9.11,,turkish,,trade_unions,reformer,experienced_political_operator;erudite,CYPRUS,rulers_org;wp_state_leaders;wikidata,President. Republican Turkish Party. Wikidata Q47188815
 TNC,Ünal,Üstel,ig_leader,1955.1.4,,turkish,,intelligentsia,moderate,expert_political_operator,CYPRUS,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q12812869
 TNC,İlker,Görgülü,general,1965.7.1,,turkish,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule

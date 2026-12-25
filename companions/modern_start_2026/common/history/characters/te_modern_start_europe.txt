@@ -3,23 +3,19 @@ CHARACTERS = {
 	c:ALB ?= {
 		create_character = { template = te_modern_start_ALB_edi_rama }
 		create_character = { template = te_modern_start_ALB_bajram_begaj }
-		create_character = { template = te_modern_start_ALB_arben_kingji }
 	}
 	c:AUS ?= {
 		create_character = { template = te_modern_start_AUS_christian_stocker }
 		create_character = { template = te_modern_start_AUS_alexander_van_der_bellen }
-		create_character = { template = te_modern_start_AUS_rudolf_striedinger }
 	}
 	c:BEL ?= {
 		create_character = { template = te_modern_start_BEL_king_philippe }
 		create_character = { template = te_modern_start_BEL_bart_de_wever }
 		create_character = { template = te_modern_start_BEL_princess_elisabeth }
-		create_character = { template = te_modern_start_BEL_frederik_vansina }
 	}
 	c:BOS ?= {
 		create_character = { template = te_modern_start_BOS_borjana_kristo }
 		create_character = { template = te_modern_start_BOS_zeljko_komsic }
-		create_character = { template = te_modern_start_BOS_gojko_knezevic }
 	}
 	c:BUL ?= {
 		create_character = { template = te_modern_start_BUL_rosen_zhelyazkov }
@@ -29,7 +25,6 @@ CHARACTERS = {
 	c:BYE ?= {
 		create_character = { template = te_modern_start_BYE_alexander_lukashenko }
 		create_character = { template = te_modern_start_BYE_alexander_turchin }
-		create_character = { template = te_modern_start_BYE_pavel_muraveiko }
 	}
 	c:CPV ?= {
 		create_character = { template = te_modern_start_CPV_jose_maria_neves }
@@ -39,54 +34,44 @@ CHARACTERS = {
 	c:CRO ?= {
 		create_character = { template = te_modern_start_CRO_andrej_plenkovic }
 		create_character = { template = te_modern_start_CRO_zoran_milanovic }
-		create_character = { template = te_modern_start_CRO_tihomir_kundid }
 	}
 	c:CZE ?= {
 		create_character = { template = te_modern_start_CZE_andrej_babis }
 		create_character = { template = te_modern_start_CZE_petr_pavel }
-		create_character = { template = te_modern_start_CZE_karel_rehka }
 	}
 	c:DEN ?= {
 		create_character = { template = te_modern_start_DEN_king_frederik_x }
 		create_character = { template = te_modern_start_DEN_mette_frederiksen }
 		create_character = { template = te_modern_start_DEN_crown_prince_christian }
-		create_character = { template = te_modern_start_DEN_michael_hyldgaard }
 	}
 	c:EST ?= {
 		create_character = { template = te_modern_start_EST_kristen_michal }
 		create_character = { template = te_modern_start_EST_alar_karis }
-		create_character = { template = te_modern_start_EST_andrus_merilo }
 	}
 	c:FIN ?= {
 		create_character = { template = te_modern_start_FIN_petteri_orpo }
 		create_character = { template = te_modern_start_FIN_alexander_stubb }
-		create_character = { template = te_modern_start_FIN_janne_jaakkola }
 	}
 	c:FRA ?= {
 		create_character = { template = te_modern_start_FRA_emmanuel_macron }
 		create_character = { template = te_modern_start_FRA_sebastien_lecornu }
-		create_character = { template = te_modern_start_FRA_fabien_mandon }
 	}
 	c:GBR ?= {
 		create_character = { template = te_modern_start_GBR_king_charles_iii }
 		create_character = { template = te_modern_start_GBR_keir_starmer }
 		create_character = { template = te_modern_start_GBR_prince_william }
-		create_character = { template = te_modern_start_GBR_sir_rich_knighton }
 	}
 	c:GER ?= {
 		create_character = { template = te_modern_start_GER_friedrich_merz }
 		create_character = { template = te_modern_start_GER_frank_walter_steinmeier }
-		create_character = { template = te_modern_start_GER_carsten_breuer }
 	}
 	c:GRE ?= {
 		create_character = { template = te_modern_start_GRE_kyriakos_mitsotakis }
 		create_character = { template = te_modern_start_GRE_konstantinos_tasoulas }
-		create_character = { template = te_modern_start_GRE_dimitrios_choupis }
 	}
 	c:HUN ?= {
 		create_character = { template = te_modern_start_HUN_viktor_orban }
 		create_character = { template = te_modern_start_HUN_tamas_sulyok }
-		create_character = { template = te_modern_start_HUN_gabor_borondi }
 	}
 	c:ICL ?= {
 		create_character = { template = te_modern_start_ICL_kristrun_frostadottir }
@@ -95,37 +80,30 @@ CHARACTERS = {
 	c:IRE ?= {
 		create_character = { template = te_modern_start_IRE_micheal_martin }
 		create_character = { template = te_modern_start_IRE_catherine_connolly }
-		create_character = { template = te_modern_start_IRE_rossa_mulcahy }
 	}
 	c:ITA ?= {
 		create_character = { template = te_modern_start_ITA_giorgia_meloni }
 		create_character = { template = te_modern_start_ITA_sergio_mattarella }
-		create_character = { template = te_modern_start_ITA_luciano_portolano }
 	}
 	c:KAZ ?= {
 		create_character = { template = te_modern_start_KAZ_kassym_jomart_tokayev }
 		create_character = { template = te_modern_start_KAZ_olzhas_bektenov }
-		create_character = { template = te_modern_start_KAZ_sultan_kamaletdinov }
 	}
 	c:KOS ?= {
 		create_character = { template = te_modern_start_KOS_albin_kurti }
 		create_character = { template = te_modern_start_KOS_vjosa_osmani }
-		create_character = { template = te_modern_start_KOS_bashkim_jashari }
 	}
 	c:KYR ?= {
 		create_character = { template = te_modern_start_KYR_sadyr_japarov }
 		create_character = { template = te_modern_start_KYR_adylbek_kasymaliyev }
-		create_character = { template = te_modern_start_KYR_kumarbek_kalmataev }
 	}
 	c:LAT ?= {
 		create_character = { template = te_modern_start_LAT_evika_silina }
 		create_character = { template = te_modern_start_LAT_edgars_rinkevics }
-		create_character = { template = te_modern_start_LAT_kaspars_pudans }
 	}
 	c:LIT ?= {
 		create_character = { template = te_modern_start_LIT_gitanas_nauseda }
 		create_character = { template = te_modern_start_LIT_inga_ruginiene }
-		create_character = { template = te_modern_start_LIT_raimundas_vaiksnoras }
 	}
 	c:LUX ?= {
 		create_character = { template = te_modern_start_LUX_grand_duke_guillaume_v }
@@ -135,7 +113,6 @@ CHARACTERS = {
 	c:MKD ?= {
 		create_character = { template = te_modern_start_MKD_hristijan_mickoski }
 		create_character = { template = te_modern_start_MKD_gordana_siljanovska_davkova }
-		create_character = { template = te_modern_start_MKD_sasko_lafciski }
 	}
 	c:MLT ?= {
 		create_character = { template = te_modern_start_MLT_robert_abela }
@@ -145,59 +122,48 @@ CHARACTERS = {
 	c:MOL ?= {
 		create_character = { template = te_modern_start_MOL_alexandru_munteanu }
 		create_character = { template = te_modern_start_MOL_maia_sandu }
-		create_character = { template = te_modern_start_MOL_vitalie_micov }
 	}
 	c:MON ?= {
 		create_character = { template = te_modern_start_MON_milojko_spajic }
 		create_character = { template = te_modern_start_MON_jakov_milatovic }
-		create_character = { template = te_modern_start_MON_zoran_lazarevic }
 	}
 	c:NET ?= {
 		create_character = { template = te_modern_start_NET_king_willem_alexander }
 		create_character = { template = te_modern_start_NET_dick_schoof }
 		create_character = { template = te_modern_start_NET_princess_catharina_amalia }
-		create_character = { template = te_modern_start_NET_onno_eichelsheim }
 	}
 	c:NOR ?= {
 		create_character = { template = te_modern_start_NOR_king_harald_v }
 		create_character = { template = te_modern_start_NOR_jonas_gahr_stre }
 		create_character = { template = te_modern_start_NOR_crown_prince_haakon }
-		create_character = { template = te_modern_start_NOR_eirik_kristoffersen }
 	}
 	c:POL ?= {
 		create_character = { template = te_modern_start_POL_donald_tusk }
 		create_character = { template = te_modern_start_POL_karol_nawrocki }
-		create_character = { template = te_modern_start_POL_wiesaw_kukua }
 	}
 	c:POR ?= {
 		create_character = { template = te_modern_start_POR_marcelo_rebelo_de_sousa }
 		create_character = { template = te_modern_start_POR_luis_montenegro }
-		create_character = { template = te_modern_start_POR_jose_nunes_da_fonseca }
 	}
 	c:ROM ?= {
 		create_character = { template = te_modern_start_ROM_nicusor_dan }
 		create_character = { template = te_modern_start_ROM_ilie_bolojan }
-		create_character = { template = te_modern_start_ROM_gheorghita_vlad }
 	}
 	c:RUS ?= {
 		create_character = { template = te_modern_start_RUS_vladimir_putin }
 		create_character = { template = te_modern_start_RUS_mikhail_mishustin }
-		create_character = { template = te_modern_start_RUS_valery_gerasimov }
 	}
 	c:SER ?= {
 		create_character = { template = te_modern_start_SER_uro_macut }
 		create_character = { template = te_modern_start_SER_aleksandar_vucic }
-		create_character = { template = te_modern_start_SER_milan_mojsilovic }
 	}
 	c:SLV ?= {
 		create_character = { template = te_modern_start_SLV_robert_fico }
 		create_character = { template = te_modern_start_SLV_peter_pellegrini }
-		create_character = { template = te_modern_start_SLV_daniel_zmeko }
 	}
 	c:SLO ?= {
 		create_character = { template = te_modern_start_SLO_robert_golob }
 		create_character = { template = te_modern_start_SLO_natasa_pirc_musar }
-		create_character = { template = te_modern_start_SLO_robert_glavas }
 	}
 	c:SPA ?= {
 		create_character = { template = te_modern_start_SPA_king_felipe_vi }
@@ -209,29 +175,23 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_SWE_king_carl_xvi_gustaf }
 		create_character = { template = te_modern_start_SWE_ulf_kristersson }
 		create_character = { template = te_modern_start_SWE_crown_princess_victoria }
-		create_character = { template = te_modern_start_SWE_michael_claesson }
 	}
 	c:SWI ?= {
 		create_character = { template = te_modern_start_SWI_guy_parmelin }
-		create_character = { template = te_modern_start_SWI_benedikt_roos }
 	}
 	c:TJI ?= {
 		create_character = { template = te_modern_start_TJI_emomali_rahmon }
 		create_character = { template = te_modern_start_TJI_kokhir_rasulzoda }
-		create_character = { template = te_modern_start_TJI_bobojon_saidzoda }
 	}
 	c:TRC ?= {
 		create_character = { template = te_modern_start_TRC_serdar_berdimuhamedow }
-		create_character = { template = te_modern_start_TRC_akmurad_anamedov }
 	}
 	c:UKR ?= {
 		create_character = { template = te_modern_start_UKR_volodymyr_zelenskyy }
 		create_character = { template = te_modern_start_UKR_yulia_svyrydenko }
-		create_character = { template = te_modern_start_UKR_oleksandr_syrskyi }
 	}
 	c:UZB ?= {
 		create_character = { template = te_modern_start_UZB_shavkat_mirziyoyev }
 		create_character = { template = te_modern_start_UZB_abdulla_aripov }
-		create_character = { template = te_modern_start_UZB_zainobiddin_iminov }
 	}
 }

@@ -43,6 +43,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_WEST_BENGAL count = 2 }
 			save_scope_as = te_modern_start_BHT_0
 		}
+		create_character = { template = te_modern_start_BHT_anil_chauhan save_scope_as = te_modern_start_BHT_0_commander }
+		scope:te_modern_start_BHT_0_commander = { transfer_to_formation = scope:te_modern_start_BHT_0 }
 	}
 	c:IDN ?= {
 		create_military_formation = {
@@ -64,6 +66,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_JAVA count = 17 }
 			save_scope_as = te_modern_start_IDN_1
 		}
+		create_character = { template = te_modern_start_IDN_agus_subiyanto save_scope_as = te_modern_start_IDN_1_commander }
+		scope:te_modern_start_IDN_1_commander = { transfer_to_formation = scope:te_modern_start_IDN_1 }
 	}
 	c:BUR ?= {
 		create_military_formation = {
@@ -91,6 +95,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VISAYAS count = 11 }
 			save_scope_as = te_modern_start_PHI_3
 		}
+		create_character = { template = te_modern_start_PHI_romeo_brawner save_scope_as = te_modern_start_PHI_3_commander }
+		scope:te_modern_start_PHI_3_commander = { transfer_to_formation = scope:te_modern_start_PHI_3 }
 	}
 	c:MLY ?= {
 		create_military_formation = {
@@ -124,6 +130,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EAST_BENGAL count = 2 }
 			save_scope_as = te_modern_start_BGD_6
 		}
+		create_character = { template = te_modern_start_BGD_waker_uz_zaman save_scope_as = te_modern_start_BGD_6_commander }
+		scope:te_modern_start_BGD_6_commander = { transfer_to_formation = scope:te_modern_start_BGD_6 }
 	}
 	c:CEY ?= {
 		create_military_formation = {
@@ -134,6 +142,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CEYLON count = 49 }
 			save_scope_as = te_modern_start_CEY_7
 		}
+		create_character = { template = te_modern_start_CEY_lasantha_rodrigo save_scope_as = te_modern_start_CEY_7_commander }
+		scope:te_modern_start_CEY_7_commander = { transfer_to_formation = scope:te_modern_start_CEY_7 }
 	}
 	c:AST ?= {
 		create_military_formation = {
@@ -153,6 +163,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_ISLAND count = 2 }
 			save_scope_as = te_modern_start_NZL_9
 		}
+		create_character = { template = te_modern_start_NZL_tony_davies save_scope_as = te_modern_start_NZL_9_commander }
+		scope:te_modern_start_NZL_9_commander = { transfer_to_formation = scope:te_modern_start_NZL_9 }
 	}
 	c:ARK ?= {
 		create_military_formation = {
@@ -180,6 +192,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_BORNEO count = 1 }
 			save_scope_as = te_modern_start_BRU_12
 		}
+		create_character = { template = te_modern_start_BRU_haszaimi_bol_hassan save_scope_as = te_modern_start_BRU_12_commander }
+		scope:te_modern_start_BRU_12_commander = { transfer_to_formation = scope:te_modern_start_BRU_12 }
 	}
 	c:FJI ?= {
 		create_military_formation = {
@@ -189,6 +203,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_FIJI count = 1 }
 			save_scope_as = te_modern_start_FJI_13
 		}
+		create_character = { template = te_modern_start_FJI_jone_kalouniwai save_scope_as = te_modern_start_FJI_13_commander }
+		scope:te_modern_start_FJI_13_commander = { transfer_to_formation = scope:te_modern_start_FJI_13 }
 	}
 	c:MLD ?= {
 		create_military_formation = {
@@ -198,6 +214,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CEYLON count = 1 }
 			save_scope_as = te_modern_start_MLD_14
 		}
+		create_character = { template = te_modern_start_MLD_ibrahim_hilmy save_scope_as = te_modern_start_MLD_14_commander }
+		scope:te_modern_start_MLD_14_commander = { transfer_to_formation = scope:te_modern_start_MLD_14 }
 	}
 	c:PPU ?= {
 		create_military_formation = {
@@ -207,6 +225,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_NEW_GUINEA count = 1 }
 			save_scope_as = te_modern_start_PPU_15
 		}
+		create_character = { template = te_modern_start_PPU_gilbert_toropo save_scope_as = te_modern_start_PPU_15_commander }
+		scope:te_modern_start_PPU_15_commander = { transfer_to_formation = scope:te_modern_start_PPU_15 }
 	}
 	c:BHT ?= {
 		create_military_formation = {

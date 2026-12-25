@@ -21,6 +21,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_SINDH count = 1 }
 			save_scope_as = te_modern_start_PAK_0
 		}
+		create_character = { template = te_modern_start_PAK_asim_munir save_scope_as = te_modern_start_PAK_0_commander }
+		scope:te_modern_start_PAK_0_commander = { transfer_to_formation = scope:te_modern_start_PAK_0 }
 	}
 	c:PER ?= {
 		create_military_formation = {
@@ -49,6 +51,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_TABRIZ count = 1 }
 			save_scope_as = te_modern_start_PER_1
 		}
+		create_character = { template = te_modern_start_PER_abdolrahim_mousavi save_scope_as = te_modern_start_PER_1_commander }
+		scope:te_modern_start_PER_1_commander = { transfer_to_formation = scope:te_modern_start_PER_1 }
 	}
 	c:TUR ?= {
 		create_military_formation = {
@@ -73,6 +77,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRABZON count = 9 }
 			save_scope_as = te_modern_start_TUR_2
 		}
+		create_character = { template = te_modern_start_TUR_selcuk_bayraktaroglu save_scope_as = te_modern_start_TUR_2_commander }
+		scope:te_modern_start_TUR_2_commander = { transfer_to_formation = scope:te_modern_start_TUR_2 }
 	}
 	c:EGY ?= {
 		create_military_formation = {
@@ -95,6 +101,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UPPER_EGYPT count = 9 }
 			save_scope_as = te_modern_start_EGY_3
 		}
+		create_character = { template = te_modern_start_EGY_ahmed_fathy_khalifa save_scope_as = te_modern_start_EGY_3_commander }
+		scope:te_modern_start_EGY_3_commander = { transfer_to_formation = scope:te_modern_start_EGY_3 }
 	}
 	c:ISR ?= {
 		create_military_formation = {
@@ -107,6 +115,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_PALESTINE count = 2 }
 			save_scope_as = te_modern_start_ISR_4
 		}
+		create_character = { template = te_modern_start_ISR_eyal_zamir save_scope_as = te_modern_start_ISR_4_commander }
+		scope:te_modern_start_ISR_4_commander = { transfer_to_formation = scope:te_modern_start_ISR_4 }
 	}
 	c:ARA ?= {
 		create_military_formation = {
@@ -124,6 +134,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_NEJD count = 1 }
 			save_scope_as = te_modern_start_ARA_5
 		}
+		create_character = { template = te_modern_start_ARA_fayyadh_al_ruwaili save_scope_as = te_modern_start_ARA_5_commander }
+		scope:te_modern_start_ARA_5_commander = { transfer_to_formation = scope:te_modern_start_ARA_5 }
 	}
 	c:ABU ?= {
 		create_military_formation = {
@@ -135,6 +147,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_ABU_DHABI count = 1 }
 			save_scope_as = te_modern_start_ABU_6
 		}
+		create_character = { template = te_modern_start_ABU_issa_al_mazrouei save_scope_as = te_modern_start_ABU_6_commander }
+		scope:te_modern_start_ABU_6_commander = { transfer_to_formation = scope:te_modern_start_ABU_6 }
 	}
 	c:IRQ ?= {
 		create_military_formation = {
@@ -153,6 +167,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MOSUL count = 9 }
 			save_scope_as = te_modern_start_IRQ_7
 		}
+		create_character = { template = te_modern_start_IRQ_abdul_amir_yarallah save_scope_as = te_modern_start_IRQ_7_commander }
+		scope:te_modern_start_IRQ_7_commander = { transfer_to_formation = scope:te_modern_start_IRQ_7 }
 	}
 	c:SYR ?= {
 		create_military_formation = {
@@ -167,6 +183,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SYRIA count = 1 }
 			save_scope_as = te_modern_start_SYR_8
 		}
+		create_character = { template = te_modern_start_SYR_ali_noureddine_al_naasan save_scope_as = te_modern_start_SYR_8_commander }
+		scope:te_modern_start_SYR_8_commander = { transfer_to_formation = scope:te_modern_start_SYR_8 }
 	}
 	c:EOT ?= {
 		create_military_formation = {
@@ -180,6 +198,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TRANSJORDAN count = 1 }
 			save_scope_as = te_modern_start_EOT_9
 		}
+		create_character = { template = te_modern_start_EOT_yousef_huneiti save_scope_as = te_modern_start_EOT_9_commander }
+		scope:te_modern_start_EOT_9_commander = { transfer_to_formation = scope:te_modern_start_EOT_9 }
 	}
 	c:LEB ?= {
 		create_military_formation = {
@@ -190,6 +210,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LEBANON count = 11 }
 			save_scope_as = te_modern_start_LEB_10
 		}
+		create_character = { template = te_modern_start_LEB_rodolphe_haykal save_scope_as = te_modern_start_LEB_10_commander }
+		scope:te_modern_start_LEB_10_commander = { transfer_to_formation = scope:te_modern_start_LEB_10 }
 	}
 	c:KUW ?= {
 		create_military_formation = {
@@ -199,6 +221,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BASRA count = 4 }
 			save_scope_as = te_modern_start_KUW_11
 		}
+		create_character = { template = te_modern_start_KUW_bandar_salem_abdullah_al_muzayan save_scope_as = te_modern_start_KUW_11_commander }
+		scope:te_modern_start_KUW_11_commander = { transfer_to_formation = scope:te_modern_start_KUW_11 }
 	}
 	c:QTR ?= {
 		create_military_formation = {
@@ -208,6 +232,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 3 }
 			save_scope_as = te_modern_start_QTR_12
 		}
+		create_character = { template = te_modern_start_QTR_jassim_bin_mohammed_al_mannai save_scope_as = te_modern_start_QTR_12_commander }
+		scope:te_modern_start_QTR_12_commander = { transfer_to_formation = scope:te_modern_start_QTR_12 }
 	}
 	c:OMA ?= {
 		create_military_formation = {
@@ -235,6 +261,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAHARA count = 1 }
 			save_scope_as = te_modern_start_ALD_14
 		}
+		create_character = { template = te_modern_start_ALD_said_chengriha save_scope_as = te_modern_start_ALD_14_commander }
+		scope:te_modern_start_ALD_14_commander = { transfer_to_formation = scope:te_modern_start_ALD_14 }
 	}
 	c:MOR ?= {
 		create_military_formation = {
@@ -253,6 +281,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_SAHARA count = 1 }
 			save_scope_as = te_modern_start_MOR_15
 		}
+		create_character = { template = te_modern_start_MOR_mohammed_berrid save_scope_as = te_modern_start_MOR_15_commander }
+		scope:te_modern_start_MOR_15_commander = { transfer_to_formation = scope:te_modern_start_MOR_15 }
 	}
 	c:TUN ?= {
 		create_military_formation = {
@@ -263,6 +293,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUNISIA count = 6 }
 			save_scope_as = te_modern_start_TUN_16
 		}
+		create_character = { template = te_modern_start_TUN_abdel_moneim_belati save_scope_as = te_modern_start_TUN_16_commander }
+		scope:te_modern_start_TUN_16_commander = { transfer_to_formation = scope:te_modern_start_TUN_16 }
 	}
 	c:LBY ?= {
 		create_military_formation = {
@@ -272,6 +304,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRIPOLI count = 4 }
 			save_scope_as = te_modern_start_LBY_17
 		}
+		create_character = { template = te_modern_start_LBY_salah_al_namroush save_scope_as = te_modern_start_LBY_17_commander }
+		scope:te_modern_start_LBY_17_commander = { transfer_to_formation = scope:te_modern_start_LBY_17 }
 	}
 	c:LBE ?= {
 		create_military_formation = {
@@ -297,6 +331,8 @@ MILITARY_FORMATIONS = {
 			save_scope_as = te_modern_start_SUD_19
 		}
 		set_variable = { name = te_modern_start_front_army value = scope:te_modern_start_SUD_19 }
+		create_character = { template = te_modern_start_SUD_muhammad_othman_al_hussein save_scope_as = te_modern_start_SUD_19_commander }
+		scope:te_modern_start_SUD_19_commander = { transfer_to_formation = scope:te_modern_start_SUD_19 }
 	}
 	c:RSF ?= {
 		create_military_formation = {
@@ -320,6 +356,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ERITREA count = 2 }
 			save_scope_as = te_modern_start_ERI_21
 		}
+		create_character = { template = te_modern_start_ERI_filipos_woldeyohannes save_scope_as = te_modern_start_ERI_21_commander }
+		scope:te_modern_start_ERI_21_commander = { transfer_to_formation = scope:te_modern_start_ERI_21 }
 	}
 	c:SDS ?= {
 		create_military_formation = {
@@ -332,6 +370,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KORDOFAN count = 1 }
 			save_scope_as = te_modern_start_SDS_22
 		}
+		create_character = { template = te_modern_start_SDS_paul_nang_majok save_scope_as = te_modern_start_SDS_22_commander }
+		scope:te_modern_start_SDS_22_commander = { transfer_to_formation = scope:te_modern_start_SDS_22 }
 	}
 	c:TCD ?= {
 		create_military_formation = {
@@ -341,6 +381,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WADDAI count = 7 }
 			save_scope_as = te_modern_start_TCD_23
 		}
+		create_character = { template = te_modern_start_TCD_abakar_abdelkerim_daoud save_scope_as = te_modern_start_TCD_23_commander }
+		scope:te_modern_start_TCD_23_commander = { transfer_to_formation = scope:te_modern_start_TCD_23 }
 	}
 	c:NER ?= {
 		create_military_formation = {
@@ -350,6 +392,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGER count = 8 }
 			save_scope_as = te_modern_start_NER_24
 		}
+		create_character = { template = te_modern_start_NER_moussa_salaou_barmou save_scope_as = te_modern_start_NER_24_commander }
+		scope:te_modern_start_NER_24_commander = { transfer_to_formation = scope:te_modern_start_NER_24 }
 	}
 	c:MAL ?= {
 		create_military_formation = {
@@ -359,6 +403,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WESTERN_MALI count = 4 }
 			save_scope_as = te_modern_start_MAL_25
 		}
+		create_character = { template = te_modern_start_MAL_oumar_diarra save_scope_as = te_modern_start_MAL_25_commander }
+		scope:te_modern_start_MAL_25_commander = { transfer_to_formation = scope:te_modern_start_MAL_25 }
 	}
 	c:NEP ?= {
 		create_military_formation = {
@@ -369,6 +415,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HIMALAYAS count = 1 }
 			save_scope_as = te_modern_start_NEP_26
 		}
+		create_character = { template = te_modern_start_NEP_ashok_raj_sigdel save_scope_as = te_modern_start_NEP_26_commander }
+		scope:te_modern_start_NEP_26_commander = { transfer_to_formation = scope:te_modern_start_NEP_26 }
 	}
 	c:AFG ?= {
 		create_military_formation = {
@@ -384,6 +432,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KANDAHAR count = 4 }
 			save_scope_as = te_modern_start_AFG_27
 		}
+		create_character = { template = te_modern_start_AFG_fasihuddin_fitrat save_scope_as = te_modern_start_AFG_27_commander }
+		scope:te_modern_start_AFG_27_commander = { transfer_to_formation = scope:te_modern_start_AFG_27 }
 	}
 	c:AZB ?= {
 		create_military_formation = {
@@ -397,6 +447,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ELIZAVETPOL count = 5 }
 			save_scope_as = te_modern_start_AZB_28
 		}
+		create_character = { template = te_modern_start_AZB_karim_valiyev save_scope_as = te_modern_start_AZB_28_commander }
+		scope:te_modern_start_AZB_28_commander = { transfer_to_formation = scope:te_modern_start_AZB_28 }
 	}
 	c:ARM ?= {
 		create_military_formation = {
@@ -407,6 +459,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ARMENIA count = 8 }
 			save_scope_as = te_modern_start_ARM_29
 		}
+		create_character = { template = te_modern_start_ARM_edvard_asryan save_scope_as = te_modern_start_ARM_29_commander }
+		scope:te_modern_start_ARM_29_commander = { transfer_to_formation = scope:te_modern_start_ARM_29 }
 	}
 	c:GEO ?= {
 		create_military_formation = {
@@ -416,6 +470,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 4 }
 			save_scope_as = te_modern_start_GEO_30
 		}
+		create_character = { template = te_modern_start_GEO_giorgi_matiashvili save_scope_as = te_modern_start_GEO_30_commander }
+		scope:te_modern_start_GEO_30_commander = { transfer_to_formation = scope:te_modern_start_GEO_30 }
 	}
 	c:HOU ?= {
 		create_military_formation = {
@@ -426,6 +482,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 3 }
 			save_scope_as = te_modern_start_HOU_31
 		}
+		create_character = { template = te_modern_start_HOU_yusuf_al_madani save_scope_as = te_modern_start_HOU_31_commander }
+		scope:te_modern_start_HOU_31_commander = { transfer_to_formation = scope:te_modern_start_HOU_31 }
 	}
 	c:SYE ?= {
 		create_military_formation = {
@@ -445,6 +503,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 10 }
 			save_scope_as = te_modern_start_YEM_33
 		}
+		create_character = { template = te_modern_start_YEM_sagheer_bin_aziz save_scope_as = te_modern_start_YEM_33_commander }
+		scope:te_modern_start_YEM_33_commander = { transfer_to_formation = scope:te_modern_start_YEM_33 }
 	}
 	c:SDF ?= {
 		create_military_formation = {
@@ -464,6 +524,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 1 }
 			save_scope_as = te_modern_start_ABK_35
 		}
+		create_character = { template = te_modern_start_ABK_vasily_lunev save_scope_as = te_modern_start_ABK_35_commander }
+		scope:te_modern_start_ABK_35_commander = { transfer_to_formation = scope:te_modern_start_ABK_35 }
 	}
 	c:TNC ?= {
 		create_military_formation = {
@@ -473,6 +535,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 3 }
 			save_scope_as = te_modern_start_TNC_36
 		}
+		create_character = { template = te_modern_start_TNC_ilker_gorgulu save_scope_as = te_modern_start_TNC_36_commander }
+		scope:te_modern_start_TNC_36_commander = { transfer_to_formation = scope:te_modern_start_TNC_36 }
 	}
 	c:CYP ?= {
 		create_military_formation = {
@@ -482,6 +546,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 2 }
 			save_scope_as = te_modern_start_CYP_37
 		}
+		create_character = { template = te_modern_start_CYP_georgios_tsitsikostas save_scope_as = te_modern_start_CYP_37_commander }
+		scope:te_modern_start_CYP_37_commander = { transfer_to_formation = scope:te_modern_start_CYP_37 }
 	}
 	c:MRT ?= {
 		create_military_formation = {
@@ -491,6 +557,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MAURITANIA count = 3 }
 			save_scope_as = te_modern_start_MRT_38
 		}
+		create_character = { template = te_modern_start_MRT_mohamed_val_ould_rayess save_scope_as = te_modern_start_MRT_38_commander }
+		scope:te_modern_start_MRT_38_commander = { transfer_to_formation = scope:te_modern_start_MRT_38 }
 	}
 	c:BHN ?= {
 		create_military_formation = {
@@ -500,6 +568,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 2 }
 			save_scope_as = te_modern_start_BHN_39
 		}
+		create_character = { template = te_modern_start_BHN_theyab_bin_saqer_al_noaimi save_scope_as = te_modern_start_BHN_39_commander }
+		scope:te_modern_start_BHN_39_commander = { transfer_to_formation = scope:te_modern_start_BHN_39 }
 	}
 	c:BHU ?= {
 		create_military_formation = {
@@ -509,6 +579,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_HIMALAYAS count = 3 }
 			save_scope_as = te_modern_start_BHU_40
 		}
+		create_character = { template = te_modern_start_BHU_batoo_tshering save_scope_as = te_modern_start_BHU_40_commander }
+		scope:te_modern_start_BHU_40_commander = { transfer_to_formation = scope:te_modern_start_BHU_40 }
 	}
 	c:DJI ?= {
 		create_military_formation = {
@@ -518,6 +590,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ERITREA count = 2 }
 			save_scope_as = te_modern_start_DJI_41
 		}
+		create_character = { template = te_modern_start_DJI_zakaria_cheikh_ibrahim save_scope_as = te_modern_start_DJI_41_commander }
+		scope:te_modern_start_DJI_41_commander = { transfer_to_formation = scope:te_modern_start_DJI_41 }
 	}
 	c:SAH ?= {
 		create_military_formation = {
@@ -527,6 +601,8 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_SAHARA count = 1 }
 			save_scope_as = te_modern_start_SAH_42
 		}
+		create_character = { template = te_modern_start_SAH_mohamed_wali_akeik save_scope_as = te_modern_start_SAH_42_commander }
+		scope:te_modern_start_SAH_42_commander = { transfer_to_formation = scope:te_modern_start_SAH_42 }
 	}
 	c:ABU ?= {
 		create_military_formation = {

@@ -11,17 +11,14 @@ CHARACTERS = {
 	c:BGD ?= {
 		create_character = { template = te_modern_start_BGD_muhammad_yunus }
 		create_character = { template = te_modern_start_BGD_mohammed_shahabuddin }
-		create_character = { template = te_modern_start_BGD_waker_uz_zaman }
 	}
 	c:BHT ?= {
 		create_character = { template = te_modern_start_BHT_narendra_modi }
 		create_character = { template = te_modern_start_BHT_droupadi_murmu }
-		create_character = { template = te_modern_start_BHT_anil_chauhan }
 	}
 	c:BRU ?= {
 		create_character = { template = te_modern_start_BRU_sultan_hassanal_bolkiah }
 		create_character = { template = te_modern_start_BRU_crown_prince_al_muhtadee_billah }
-		create_character = { template = te_modern_start_BRU_haszaimi_bol_hassan }
 	}
 	c:BUR ?= {
 		create_character = { template = te_modern_start_BUR_min_aung_hlaing }
@@ -30,16 +27,13 @@ CHARACTERS = {
 	c:CEY ?= {
 		create_character = { template = te_modern_start_CEY_anura_kumara_dissanayake }
 		create_character = { template = te_modern_start_CEY_harini_amarasuriya }
-		create_character = { template = te_modern_start_CEY_lasantha_rodrigo }
 	}
 	c:FJI ?= {
 		create_character = { template = te_modern_start_FJI_sitiveni_rabuka }
 		create_character = { template = te_modern_start_FJI_ratu_naiqama_lalabalavu }
-		create_character = { template = te_modern_start_FJI_jone_kalouniwai }
 	}
 	c:IDN ?= {
 		create_character = { template = te_modern_start_IDN_prabowo_subianto }
-		create_character = { template = te_modern_start_IDN_agus_subiyanto }
 	}
 	c:MCR ?= {
 		create_character = { template = te_modern_start_MCR_wesley_simina }
@@ -49,7 +43,6 @@ CHARACTERS = {
 	}
 	c:MLD ?= {
 		create_character = { template = te_modern_start_MLD_mohamed_muizzu }
-		create_character = { template = te_modern_start_MLD_ibrahim_hilmy }
 	}
 	c:MLY ?= {
 		create_character = { template = te_modern_start_MLY_sultan_ibrahim_iskandar }
@@ -66,16 +59,13 @@ CHARACTERS = {
 	c:NZL ?= {
 		create_character = { template = te_modern_start_NZL_dame_cindy_kiro }
 		create_character = { template = te_modern_start_NZL_christopher_luxon }
-		create_character = { template = te_modern_start_NZL_tony_davies }
 	}
 	c:PHI ?= {
 		create_character = { template = te_modern_start_PHI_ferdinand_marcos_jr }
-		create_character = { template = te_modern_start_PHI_romeo_brawner }
 	}
 	c:PPU ?= {
 		create_character = { template = te_modern_start_PPU_sir_bob_dadae }
 		create_character = { template = te_modern_start_PPU_james_marape }
-		create_character = { template = te_modern_start_PPU_gilbert_toropo }
 	}
 	c:SGP ?= {
 		create_character = { template = te_modern_start_SGP_wong_lawrence }

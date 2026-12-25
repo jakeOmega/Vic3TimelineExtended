@@ -12,6 +12,8 @@ What is in it:
   country is recognized.
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
+- **Commanders and luminaries:** the head of the armed forces of 174 countries (`data/leaders/`), and 81 scientists, artists, stars
+  and astronauts (`data/luminaries.csv`, written by `tools/build_luminaries.py`), by the rules in the same file.
 - **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
 - **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
   cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
@@ -51,7 +53,7 @@ as the campaign opens, one in February, three in April 2026) and a census of eve
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes). `build_systems.py` and `build_flags.py` can run at any time.
+`build_economy.py` (about four minutes, on eight processes). `build_systems.py`, `build_flags.py` and `build_luminaries.py` can run at any time.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
