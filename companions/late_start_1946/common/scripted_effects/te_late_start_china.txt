@@ -378,6 +378,7 @@ te_china_1946_war_month = {
 	else_if = {
 		limit = { te_china_1946_both_fight = yes }
 		change_global_variable = { name = te_china_1946_war_months add = 1 }
+		te_china_1946_log_war = yes
 		# Garrisons cost more men the longer the war lasts
 		if = {
 			limit = { NOT = { has_global_variable = te_china_1946_stretch_clock } }
@@ -421,6 +422,19 @@ te_china_1946_war_month = {
 		c:CHI ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
 		c:PCN ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
 	}
+}
+
+# Any scope, monthly: how the war goes. In game C the Communists gave in after 25 months, and nothing in the log said how much they had lost
+te_china_1946_log_war = {
+	c:CHI ?= {
+		set_global_variable = { name = te_china_1946_chi_lost value = enemy_occupation }
+		set_global_variable = { name = te_china_1946_chi_army value = army_size }
+	}
+	c:PCN ?= {
+		set_global_variable = { name = te_china_1946_pcn_lost value = enemy_occupation }
+		set_global_variable = { name = te_china_1946_pcn_army value = army_size }
+	}
+	debug_log = "TE_LATE_START China month=[GetGlobalVariable('te_china_1946_war_months').GetValue|0] nationalists_lost=[GetGlobalVariable('te_china_1946_chi_lost').GetValue|2] army=[GetGlobalVariable('te_china_1946_chi_army').GetValue|0] communists_lost=[GetGlobalVariable('te_china_1946_pcn_lost').GetValue|2] army=[GetGlobalVariable('te_china_1946_pcn_army').GetValue|0] overstretch=[GetGlobalVariable('te_china_1946_overstretch').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Any scope, monthly: the Communists don't lose heart while they hold most of their land. An enemy who only advances takes 9 to
