@@ -32,12 +32,36 @@ te_ops_election_on_action = {
 	trigger = {
 		te_ops_runs = yes
 		te_ops_votes = yes
-		te_ops_coup_on = no
 	}
 	effect = {
 		set_variable = { name = te_ops_awaiting days = 100 }
 		set_variable = { name = hide_ruler_change_notification days = 3 }
 		trigger_event = { id = te_one_party.8 days = 2 }
+	}
+}
+
+# ROOT = the new ruler. The game also seats one outside an election: at a reform of
+# the government where the government type has new_leader_on_reform_government, and
+# when a law changes the government type. Two days later te_one_party.13 puts the
+# party's leader back, unless the change was somebody's doing.
+on_new_ruler = {
+	on_actions = { te_ops_new_ruler_on_action }
+}
+
+te_ops_new_ruler_on_action = {
+	trigger = {
+		te_ops_on = yes
+		NOT = { has_variable = te_ops_leads }
+		owner ?= {
+			te_ops_runs = yes
+			NOT = { has_variable = te_ops_awaiting }
+		}
+	}
+	effect = {
+		owner = {
+			set_variable = { name = te_ops_reseating days = 5 }
+			trigger_event = { id = te_one_party.13 days = 2 }
+		}
 	}
 }
 

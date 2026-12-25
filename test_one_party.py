@@ -153,7 +153,7 @@ class TestState(unittest.TestCase):
 
     def test_the_notice_is_held_back_before_a_ruler_is_seated(self):
         for name, body in {**EFFECTS, **EVENTS}.items():
-            if "set_character_as_ruler = yes" in body:
+            if "set_character_as_ruler = yes" in body and name != "te_one_party.13":  # the return is meant to be seen
                 before = body[:body.index("set_character_as_ruler = yes")]
                 for mark in ("hide_ruler_change_notification", "keep_current_ruler_var"):
                     self.assertIn(f"name = {mark} days", before, name)
@@ -170,7 +170,7 @@ class TestState(unittest.TestCase):
 
     def test_each_new_ruler_is_marked(self):
         for name, body in {**EFFECTS, **EVENTS}.items():
-            if "set_character_as_ruler = yes" in body and name != "te_ops_keep_leader":
+            if "set_character_as_ruler = yes" in body and name not in ("te_ops_keep_leader", "te_one_party.13"):
                 self.assertRegex(body, r"te_ops_new_leader = |te_ops_succeed = yes", name)
 
     def test_every_leader_change_hides_no_death(self):
@@ -179,7 +179,7 @@ class TestState(unittest.TestCase):
         self.assertIn("te_ops_own_succession", EVENTS["te_one_party.9"])
 
     def test_delayed_events_have_no_trigger_they_could_fail(self):
-        for number in (8, 9, 11):
+        for number in (8, 9, 11, 13):
             self.assertNotRegex(EVENTS[f"te_one_party.{number}"], r"(?m)^\ttrigger = ")
 
 
@@ -251,6 +251,19 @@ class TestFigures(unittest.TestCase):
         for name in MODIFIERS:
             keys |= {name, name + "_desc"}
         self.assertEqual(sorted(k for k in keys if k not in self.loc), [])
+
+    def test_only_the_system_changes_a_living_leader(self):
+        """In the 1946 games elections turned out leaders with a middling hold, and the game seated others without one."""
+        self.assertIn("te_ops_hold >= te_ops_congress_keeps", EVENTS["te_one_party.8"])
+        self.assertIn("id = te_one_party.13 days = 2", ON_ACTIONS["te_ops_new_ruler_on_action"])
+        self.assertIn("te_ops_leader_passed_over = yes", EVENTS["te_one_party.13"])
+        self.assertIn("add_character_role = politician", EFFECTS["te_ops_month"])  # or the game removes them first
+        self.assertRegex(EVENTS["te_one_party.8"], r"leader_gone[^\n]*\n\s*remove_variable = te_ops_awaiting")
+        passed_over = TRIGGERS["te_ops_leader_passed_over"]
+        self.assertIn("has_variable = keep_current_ruler_var", EVENTS["te_one_party.8"])  # a coup that won
+        for guard in ("NOT = { has_variable = te_ops_awaiting }", "NOT = { has_variable = keep_current_ruler_var }",
+                      "NOT = { has_variable = te_ops_own_succession }", "is_in_exile_pool = no", "is_character_alive = yes"):
+            self.assertIn(guard, passed_over)
 
     def test_a_quiet_leader_is_safe(self):
         """A new, ordinary leader with no rival should not sit under the plot line."""
