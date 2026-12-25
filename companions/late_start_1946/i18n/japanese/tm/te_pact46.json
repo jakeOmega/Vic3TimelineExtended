@@ -1,0 +1,1018 @@
+{
+ "te_pact46.1.a": {
+  "en": "Fifty years, against Germany. Sign it at Dunkirk.",
+  "ja": "対ドイツの50年条約だ。ダンケルクで調印せよ。"
+ },
+ "te_pact46.1.b": {
+  "en": "Why only Germany? Offer France an alliance against anyone.",
+  "ja": "なぜドイツだけなのか？どの国に対しても有効な同盟をフランスに提案せよ。"
+ },
+ "te_pact46.1.c": {
+  "en": "Not yet. Our own coal comes first.",
+  "ja": "まだだ。まず我が国の石炭が先だ。"
+ },
+ "te_pact46.1.d": {
+  "en": "Paris wants a treaty of alliance. Our ambassador there has a draft: each country comes to the other's aid if Germany attacks it again, and the two consult about their economies for as long as the treaty runs. The French would also like more coal from the Ruhr, which we haven't promised them. The Foreign Office proposes Dunkirk for the signing.",
+  "ja": "パリは同盟条約を望んでいます。同地の我が国の大使の手元には草案があります。ドイツが再びいずれかを攻撃すれば両国は互いに援助し、条約が続く限り経済についても協議するというものです。フランスはルールの石炭の増量も望んでいますが、我々はそれを約束していません。イギリス外務省はダンケルクでの調印を提案しています。"
+ },
+ "te_pact46.1.f": {
+  "en": "\\\"To the Foreign Office. Sir, I see that you mean to sign at Dunkirk and that a guard of honor is wanted. I was there in 1940 for three days, and I can tell whoever goes that the mole is no good for dress shoes. Hire boots. Also there used to be a café by the station with a yellow awning, where the owner gave eleven of us soup and would take nothing for it. If it is still standing I owe him for the soup. I enclose ten shillings.\\\"",
+  "ja": "「外務省御中。拝啓、ダンケルクで調印なさるおつもりで、儀仗兵が必要とのこと。私は1940年にあそこで3日過ごしましたので、行かれる方に申し上げますが、あの突堤は礼装用の靴には向きません。長靴を借りてください。それから、駅のそばに黄色い日よけのカフェがありまして、主人は我々11人にスープをふるまい、何も受け取ろうとしませんでした。まだ残っているなら、スープの代金を借りたままです。10シリング同封します」"
+ },
+ "te_pact46.1.t": {
+  "en": "Fifty Years with France",
+  "ja": "フランスとの50年"
+ },
+ "te_pact46.10.a": {
+  "en": "Sign it. Each republic decides what help it sends.",
+  "ja": "調印せよ。どんな援助を送るかは各共和国が決める。"
+ },
+ "te_pact46.10.b": {
+  "en": "Sign it, and give them all the same rifles.",
+  "ja": "調印し、全員に同じ小銃を配れ。"
+ },
+ "te_pact46.10.c": {
+  "en": "Put it off again. We won't sit down with Buenos Aires.",
+  "ja": "また先送りだ。ブエノスアイレスと同じ席には着かない。"
+ },
+ "te_pact46.10.d": {
+  "en": "The American republics are meeting near Rio de Janeiro. We promised them a treaty of defense in 1945, and have put it off since then over our quarrel with Argentina. The draft says that an attack on one of them is an attack on all. Two thirds of the members can vote to break off relations or trade with the attacker, but no country has to send troops unless it agrees to. Our generals would like to go further, and give the whole hemisphere the same weapons.",
+  "ja": "南北アメリカの共和国がリオデジャネイロの近郊で会議を開いています。我々は1945年に防衛条約を約束しましたが、アルゼンチンとの争いのために先延ばしにしてきました。草案は、一国への攻撃は全体への攻撃であるとしています。加盟国の3分の2の票決で攻撃国との国交や貿易を断絶できますが、どの国も同意しない限り派兵の義務はありません。我が国の将軍たちはさらに進んで、半球全体に同じ武器を配りたいと考えています。"
+ },
+ "te_pact46.10.f": {
+  "en": "Hotel Quitandinha, notes for the staff.\\n\\nThe roulette tables are to stay under their cloths. If a delegate asks, gambling has been against the law since last year.\\nThe interpreters eat at six, before the delegations.\\nAll flags are to fly at the same height.\\nThe gentlemen from the American embassy take ice in everything.\\nThe lake is artificial and is not for swimming.\\nNewspapermen aren't to be given the key to the indoor pool, whoever they say has promised it to them.",
+  "ja": "ホテル・キタンジーニャ、従業員への注意事項。\\n\\nルーレット台には覆いをかけたままにすること。代表に尋ねられたら、賭博は昨年から法律で禁じられていると答えること。\\n通訳の食事は、代表団より先の6時。\\n国旗はすべて同じ高さに掲げること。\\nアメリカ大使館の皆様は、何にでも氷を入れる。\\n湖は人造湖であり、遊泳は禁止。\\n新聞記者には、誰が約束したと言おうと、屋内プールの鍵を渡さないこと。"
+ },
+ "te_pact46.10.t": {
+  "en": "A Treaty at Petrópolis",
+  "ja": "ペトロポリスでの条約"
+ },
+ "te_pact46.11.a": {
+  "en": "Sign, with a note that the Malvinas are ours.",
+  "ja": "マルビナス諸島は我々のものだと付記して調印せよ。"
+ },
+ "te_pact46.11.b": {
+  "en": "Sign nothing until every republic has a veto.",
+  "ja": "全共和国が拒否権を持つまで、何も調印するな。"
+ },
+ "te_pact46.11.c": {
+  "en": "Stay out. We take no orders from Washington.",
+  "ja": "加わらない。ワシントンの指図は受けん。"
+ },
+ "te_pact46.11.d": {
+  "en": "The other American republics are signing their treaty of defense near Rio de Janeiro. Our delegation asked for a rule that nothing be decided without everyone's consent, and lost. It also asked for the Malvinas to lie inside the zone that the treaty defends, and it got that. The British will object. The Americans want all the republics to sign, and have been polite to our delegates for two weeks.",
+  "ja": "他の南北アメリカの共和国は、リオデジャネイロの近郊で防衛条約に調印しようとしています。我が代表団は、全員の同意なしには何も決定できないという規則を求めましたが、敗れました。また、条約が防衛する区域にマルビナス諸島を含めるよう求め、こちらは認められました。イギリスは抗議するでしょう。アメリカは全共和国の調印を望んでおり、この2週間、我が代表たちに丁重に接しています。"
+ },
+ "te_pact46.11.f": {
+  "en": "\\\"Señor Ministro: my pupils have drawn the zone of the treaty on the big map, from the newspaper, with string and chalk. It runs from the one Pole to the other. When the string had gone around the outside of the Malvinas they clapped, and I let them. One boy asked whether the islands would now be defended from the English or by them. I said that I would write and ask. We are the third class at School Nine in Río Gallegos, and we would be glad of an answer before the holidays.\\\"",
+  "ja": "「大臣閣下、私の生徒たちが新聞を見ながら、紐とチョークで大きな地図に条約の区域を描きました。区域は一方の極からもう一方の極まで続いています。紐がマルビナス諸島の外側を回ったとき、生徒たちは拍手し、私はそのままにさせました。ある男の子が、これで島はイギリス人から守られるのか、それともイギリス人によって守られるのかと尋ねました。私は手紙を書いて聞いてみると答えました。私たちはリオ・ガジェゴスの第9学校の3年生です。休みの前にお返事をいただければ幸いです」"
+ },
+ "te_pact46.11.t": {
+  "en": "The Rule of Two Thirds",
+  "ja": "3分の2の原則"
+ },
+ "te_pact46.12.a": {
+  "en": "Next year, at Bogotá. Today is about defense.",
+  "ja": "来年、ボゴタで。今日は防衛の話だ。"
+ },
+ "te_pact46.12.b": {
+  "en": "They have earned it. Set up a fund.",
+  "ja": "彼らにはその資格がある。基金を設けよ。"
+ },
+ "te_pact46.12.c": {
+  "en": "Our companies will come, if the laws let them.",
+  "ja": "法律が許すなら、我が国の企業が行く。"
+ },
+ "te_pact46.12.d": {
+  "en": "The treaty is agreed, and now the delegates want to talk about money. They sold us copper, tin and rubber all through the war, at prices that we set, and they say that they are owed something for it. They ask for a fund to build roads, dams and steelworks. The Treasury says that private companies would do it if the laws there made them welcome. The State Department would sooner discuss it next year, when the republics meet at Bogotá.",
+  "ja": "条約はまとまり、今度は代表たちが金の話をしたがっています。彼らは戦争中ずっと、我々が決めた価格で銅、錫、ゴムを売り続けたのだから、何らかの見返りがあってしかるべきだと言います。道路、ダム、製鉄所を建設する基金を求めています。財務省は、現地の法律が民間企業を歓迎するものなら、企業がやるだろうと言います。国務省は、来年ボゴタで共和国が集まるときに議論したいと考えています。"
+ },
+ "te_pact46.12.d_plan": {
+  "en": "The treaty is agreed, and now the delegates want to talk about money. They sold us copper, tin and rubber all through the war, at prices that we set, and they have since watched us offer billions to Europe. They ask for a fund to build roads, dams and steelworks. The Treasury says that private companies would do it if the laws there made them welcome. The State Department would sooner discuss it next year, when the republics meet at Bogotá.",
+  "ja": "条約はまとまり、今度は代表たちが金の話をしたがっています。彼らは戦争中ずっと、我々が決めた価格で銅、錫、ゴムを売り続け、その後は我々がヨーロッパに何十億も差し出すのを見てきました。道路、ダム、製鉄所を建設する基金を求めています。財務省は、現地の法律が民間企業を歓迎するものなら、企業がやるだろうと言います。国務省は、来年ボゴタで共和国が集まるときに議論したいと考えています。"
+ },
+ "te_pact46.12.f": {
+  "en": "\\\"I have a brother in the mines at Catavi, so I will speak about tin. In the war a man came from Washington and told us that the price would be so much and no more, because we were all in it together. My brother dug it. Now a refrigerator costs double, and the tin in it costs the same. I am told that this isn't on the agenda. I ask the chair to tell me under which item I should have raised it.\\\" The stenographer records applause from the back of the hall.",
+  "ja": "「私にはカタビの鉱山で働く兄がいるので、錫の話をします。戦争中、ワシントンから来た人が、値段はこれだけでそれ以上は出せない、皆で一緒に戦っているのだから、と言いました。掘ったのは兄です。今では冷蔵庫の値段は倍になり、その中の錫の値段は同じままです。これは議題にないと聞きました。どの議題で発言すればよかったのか、議長に教えていただきたい」速記者は、会場後方から拍手があったと記録している。"
+ },
+ "te_pact46.12.t": {
+  "en": "Copper, Tin and Rubber",
+  "ja": "銅、錫、ゴム"
+ },
+ "te_pact46.2.a": {
+  "en": "Sign. Let it be Dunkirk.",
+  "ja": "調印せよ。場所はダンケルクだ。"
+ },
+ "te_pact46.2.b": {
+  "en": "Sign, if London backs us on the coal of the Ruhr.",
+  "ja": "ロンドンがルールの石炭で我々を支持するなら調印する。"
+ },
+ "te_pact46.2.c": {
+  "en": "No. We want to be on good terms with London and with Moscow.",
+  "ja": "断る。ロンドンともモスクワとも良い関係でいたい。"
+ },
+ "te_pact46.2.d": {
+  "en": "The British offer a treaty of fifty years. Each of us would come to the other's aid if Germany attacked it again. We signed a pact with Moscow in 1944, and some of our ministers would like to keep the two in balance. Others won't sign anything before the coal of the Ruhr is promised to our steelworks.",
+  "ja": "イギリスは50年の条約を提案しています。ドイツが再びいずれかを攻撃すれば、互いに援助するというものです。我々は1944年にモスクワと条約を結んでおり、閣僚の中には両者の均衡を保ちたいと考える者がいます。ルールの石炭が我が国の製鉄所に約束されるまでは何にも署名しないという者もいます。"
+ },
+ "te_pact46.2.d_wide": {
+  "en": "The British offer more than we asked for: an alliance against any country that attacks either of us, wherever it happens. We signed a pact with Moscow in 1944, and some of our ministers would like to keep the two in balance. Others won't sign anything before the coal of the Ruhr is promised to our steelworks.",
+  "ja": "イギリスは我々が求めた以上のものを提案しています。場所を問わず、いずれかを攻撃する国すべてに対する同盟です。我々は1944年にモスクワと条約を結んでおり、閣僚の中には両者の均衡を保ちたいと考える者がいます。ルールの石炭が我が国の製鉄所に約束されるまでは何にも署名しないという者もいます。"
+ },
+ "te_pact46.2.f": {
+  "en": "Requisition list, town of Dunkirk.\\n\\nA table, large, for the signatures. The school's will do if the ink is sanded off.\\nChairs, twelve, to match if possible.\\nWindow glass for the reception room, four panes.\\nFlags, ours and theirs. Ours is good. Theirs was sewn in 1940 by Madame Verhaeghe and has a stripe too many.\\nCoal for the stove, one sack, to be signed for.\\nThe road from the station to be cleared of rubble by the evening before.",
+  "ja": "ダンケルク市、調達品目一覧。\\n\\n署名用の大きな机、1台。インクを削り落とせば学校のもので足りる。\\n椅子、12脚。できれば揃いのもの。\\n応接室の窓ガラス、4枚。\\n国旗、当方と先方。当方のものは良好。先方のものは1940年にヴェルハーゲ夫人が縫ったもので、縞が1本多い。\\nストーブ用の石炭、1袋。受領の署名を要する。\\n駅からの道の瓦礫は、前日の晩までに撤去すること。"
+ },
+ "te_pact46.2.t": {
+  "en": "The Draft from London",
+  "ja": "ロンドンからの草案"
+ },
+ "te_pact46.20.a": {
+  "en": "One treaty, for all five of us.",
+  "ja": "5か国すべてで、条約は一つだ。"
+ },
+ "te_pact46.20.b": {
+  "en": "A separate promise to each of the three.",
+  "ja": "3か国にそれぞれ個別の約束を。"
+ },
+ "te_pact46.20.c": {
+  "en": "Wait and see what Washington will sign first.",
+  "ja": "まずワシントンが何に署名するか見極めよう。"
+ },
+ "te_pact46.20.d": {
+  "en": "The foreign secretary wants the free countries of Western Europe to stand together, and has told the Commons that the time is ripe. He would begin with France, Belgium, the Netherlands and Luxembourg. One way is to offer each of the smaller three a treaty of its own. The other is a single treaty for all five. The Americans have let it be known that they would like to see what Europe will do for itself before they promise anything.",
+  "ja": "外相は西ヨーロッパの自由な国々が結束することを望み、庶民院で機は熟したと述べました。まずはフランス、ベルギー、オランダ、ルクセンブルクから始めたいとのことです。一つの方法は、小さい3か国のそれぞれに個別の条約を提案することです。もう一つは、5か国すべてで単一の条約を結ぶことです。アメリカは、何かを約束する前に、ヨーロッパが自らのために何をするか見たいと伝えてきています。"
+ },
+ "te_pact46.20.f": {
+  "en": "Three letters that reached the same member of Parliament by one post.\\n\\n\\\"My son is eighteen in May. I would like to know if Luxembourg has an army.\\\"\\n\\n\\\"I drove a truck from Caen to Antwerp and was given tulips, gin and a clock. You may tell the minister that I am in favor.\\\"\\n\\n\\\"We tried keeping out of it in 1938. I still have the gas mask, and I would be obliged if somebody would collect it.\\\"",
+  "ja": "同じ下院議員のもとに、同じ便で届いた3通の手紙。\\n\\n「息子は5月で18になります。ルクセンブルクに軍隊があるのか知りたいのです」\\n\\n「私はトラックでカーンからアントワープまで走り、チューリップとジンと置時計をもらいました。賛成だと大臣に伝えてください」\\n\\n「1938年には関わらないようにしてみました。ガスマスクはまだ持っています。どなたか引き取りに来てくだされば幸いです」"
+ },
+ "te_pact46.20.t": {
+  "en": "Western Union",
+  "ja": "西欧同盟"
+ },
+ "te_pact46.21.a": {
+  "en": "Five signatures, and the economies in it too.",
+  "ja": "署名は5つ、経済も含めて。"
+ },
+ "te_pact46.21.b": {
+  "en": "Take Britain's promise, and sign nothing ourselves.",
+  "ja": "イギリスの約束は受けるが、我々は何にも署名しない。"
+ },
+ "te_pact46.21.c": {
+  "en": "We'll be neutral, as we were.",
+  "ja": "これまでどおり中立を保つ。"
+ },
+ "te_pact46.21.d": {
+  "en": "London proposes to defend us, the Dutch and the Luxembourgers, and our three governments have agreed to answer together. The British first thought of a separate treaty with each of us, against Germany alone. Our ministers call that an inadequate basis. They want one treaty among equals that holds against any attacker, whoever it is, with the staffs and the economies working together. They point to the one that the American republics have written for themselves.",
+  "ja": "ロンドンは我々とオランダ、ルクセンブルクの防衛を申し出ており、3か国の政府は共同で回答することで合意しました。イギリスは当初、各国と個別に、対ドイツに限った条約を結ぶことを考えていました。我が国の閣僚はそれでは基礎として不十分だとしています。彼らは、攻撃者が誰であろうと有効で、参謀と経済が協力する、対等な国同士の単一の条約を望んでいます。南北アメリカの共和国が自らのために書いた条約を手本に挙げています。"
+ },
+ "te_pact46.21.d_plain": {
+  "en": "London proposes to defend us, the Dutch and the Luxembourgers, and our three governments have agreed to answer together. The British first thought of a separate treaty with each of us, against Germany alone. Our ministers call that an inadequate basis. They want one treaty among equals that holds against any attacker, whoever it is, with the staffs and the economies working together.",
+  "ja": "ロンドンは我々とオランダ、ルクセンブルクの防衛を申し出ており、3か国の政府は共同で回答することで合意しました。イギリスは当初、各国と個別に、対ドイツに限った条約を結ぶことを考えていました。我が国の閣僚はそれでは基礎として不十分だとしています。彼らは、攻撃者が誰であろうと有効で、参謀と経済が協力する、対等な国同士の単一の条約を望んでいます。"
+ },
+ "te_pact46.21.f": {
+  "en": "\\\"The first time they came up our road on horses, and my grandmother hid the pig. The second time it was motorcycles, and I hid the pig. Both times a gentleman from Brussels had told us that we were neutral, and that the great powers had signed a paper about it. Now they say that we are to sign something ourselves. My husband wants to know what it will cost, and I have asked him to find out at the town hall.\\\"",
+  "ja": "「連中が最初にうちの道をやって来たときは馬に乗っていて、祖母は豚を隠しました。2度目はオートバイで、私が豚を隠しました。どちらのときも、ブリュッセルから来た紳士が、我が国は中立で、列強がそういう紙に署名したと言っていたんです。今度は、私たち自身が何かに署名するんだそうです。夫がいくらかかるのか知りたがるので、役場で聞いてきてと頼みました」"
+ },
+ "te_pact46.21.t": {
+  "en": "Not Another Dunkirk",
+  "ja": "ダンケルクの二の舞はご免"
+ },
+ "te_pact46.22.a": {
+  "en": "Sign, and put the five staffs around one table.",
+  "ja": "調印し、5か国の参謀を一つの卓に着かせよ。"
+ },
+ "te_pact46.22.b": {
+  "en": "Sign, and ask the Americans for divisions the same day.",
+  "ja": "調印し、その日のうちにアメリカに師団を要請せよ。"
+ },
+ "te_pact46.22.c": {
+  "en": "Not us. This cuts Europe in two.",
+  "ja": "我々は加わらない。これはヨーロッパを二分する。"
+ },
+ "te_pact46.22.d": {
+  "en": "The text is ready: fifty years, and all the help in our power to any of the five that is attacked in Europe. Our generals have read it and counted divisions. They say that the five of us together couldn't hold the Rhine for long without the Americans, and some of our ministers want to tell Washington so on the day that we sign.",
+  "ja": "条文はできあがりました。期間は50年、5か国のいずれかがヨーロッパで攻撃されれば、力の及ぶ限りの援助を行います。我が国の将軍たちはこれを読み、師団の数を数えました。彼らは、5か国を合わせてもアメリカなしではライン川を長くは守れないと言っており、閣僚の中には調印の当日にワシントンにそう伝えたいと考える者がいます。"
+ },
+ "te_pact46.22.f": {
+  "en": "From the notes of a staff officer, written on the train to Brussels.\\n\\nBelgian railways: gauge the same as ours. Ammunition: not the same. The Dutch have Canadian trucks and the Belgians have British ones. We have some of everything, including what the Germans left. Nobody's radios can hear anybody else's. I asked the British colonel which language the orders would be given in, and he said that this would be a matter for a committee. The officer from Luxembourg, who speaks four, has offered to take the minutes.",
+  "ja": "ある参謀将校がブリュッセルへの列車内で記した覚書。\\n\\nベルギーの鉄道：軌間は我が国と同じ。弾薬：同じではない。オランダはカナダ製のトラック、ベルギーはイギリス製。我々はドイツ軍の置き土産も含め、何でも少しずつ持っている。どの国の無線も他国の声が聞こえない。命令は何語で出すのかと英国の大佐に尋ねたところ、それは委員会で扱う事柄だとのことだった。4か国語を話すルクセンブルクの将校が、議事録係を買って出た。"
+ },
+ "te_pact46.22.t": {
+  "en": "The Table at Brussels",
+  "ja": "ブリュッセルの会議卓"
+ },
+ "te_pact46.23.a": {
+  "en": "Pass it. Then we'll talk to them.",
+  "ja": "可決せよ。話し合いはそれからだ。"
+ },
+ "te_pact46.23.b": {
+  "en": "Let them build it alone. We sign nothing.",
+  "ja": "彼らだけで築かせよ。我々は何にも署名しない。"
+ },
+ "te_pact46.23.c": {
+  "en": "Never mind the Senate. Start staff talks now, quietly.",
+  "ja": "上院は放っておけ。今すぐ内密に参謀会談を始めろ。"
+ },
+ "te_pact46.23.d": {
+  "en": "The countries that signed at Brussels have asked what we will do for them. Senator Vandenberg of Michigan has drafted a resolution, short enough for one page. It would let the United States associate itself with such treaties, by constitutional process, as long as the members help themselves and one another. It should pass by a wide margin. A few senators say that it is a blank check, and that Congress alone can send Americans to war.",
+  "ja": "ブリュッセルで調印した国々が、我々は何をしてくれるのかと尋ねています。ミシガン州のヴァンデンバーグ上院議員が、1ページに収まる短い決議案を起草しました。加盟国が自助と相互援助を行う限り、アメリカが憲法上の手続きに従ってそうした条約に参与できるようにするものです。大差で可決される見込みです。少数の上院議員は、これは白紙小切手であり、アメリカ人を戦争に送れるのは議会だけだと言っています。"
+ },
+ "te_pact46.23.f": {
+  "en": "The barber in Grand Rapids said that the senator used to talk about the two oceans. He hadn't for some time. The man in the chair wanted to know if this paper meant the draft. The barber had two boys, and he went on cutting. He said that he had read the thing himself, it was in the Herald, and there was nothing in it about a draft. \\\"So what is in it?\\\" the man asked. \\\"It says they have to help themselves first,\\\" the barber said. \\\"Hold still.\\\"",
+  "ja": "グランドラピッズの床屋によれば、あの上院議員は以前は二つの大洋の話をしていたそうだ。しばらく前からしていない。椅子の客は、その紙は徴兵のことなのかと知りたがった。床屋には息子が二人いたが、はさみは止めなかった。自分で読んでみた、ヘラルド紙に載っていた、徴兵のことはどこにもなかった、と彼は言った。「じゃあ何が書いてあるんだ？」と客が聞いた。「まず自分の身は自分で守れ、とさ」と床屋は言った。「動かないで」"
+ },
+ "te_pact46.23.t": {
+  "en": "Senator Vandenberg's Paragraph",
+  "ja": "ヴァンデンバーグ上院議員の一節"
+ },
+ "te_pact46.30.a": {
+  "en": "A treaty, signed and ratified, or no support from us.",
+  "ja": "条約に署名し批准せよ。さもなくば支持はない。"
+ },
+ "te_pact46.30.b": {
+  "en": "The president's word is good enough.",
+  "ja": "大統領の言葉で十分だ。"
+ },
+ "te_pact46.30.c": {
+  "en": "The Royal Navy will do for us.",
+  "ja": "我々には王室海軍があれば足りる。"
+ },
+ "te_pact46.30.d": {
+  "en": "The Americans are writing a peace with Japan that lets it arm again, and their envoy is coming to Canberra to ask for our support. Our minister for external affairs means to tell him that we will give it if the United States promises, in a treaty, to defend us. The envoy is ready to offer a public assurance by the president. The minister's answer to that is that presidents come and presidents go. London hasn't been consulted.",
+  "ja": "アメリカは日本の再軍備を認める講和条約を起草しており、その特使が我が国の支持を求めてキャンベラに向かっています。我が外相は、アメリカが我が国の防衛を条約で約束するなら支持すると伝えるつもりです。特使には大統領による公の保証を提示する用意があります。外相の答えは、大統領は来ては去るものだ、というものです。ロンドンには相談していません。"
+ },
+ "te_pact46.30.d_free": {
+  "en": "Nothing now stops Japan from arming again, and the Americans want our goodwill in the Pacific. Our minister for external affairs means to tell their envoy that it can be had if the United States promises, in a treaty, to defend us. The envoy is ready to offer a public assurance by the president. The minister's answer to that is that presidents come and presidents go. London hasn't been consulted.",
+  "ja": "日本の再軍備を妨げるものはもはや何もなく、アメリカは太平洋で我が国の好意を求めています。我が外相は、アメリカが我が国の防衛を条約で約束するなら応じると特使に伝えるつもりです。特使には大統領による公の保証を提示する用意があります。外相の答えは、大統領は来ては去るものだ、というものです。ロンドンには相談していません。"
+ },
+ "te_pact46.30.f": {
+  "en": "\\\"I was asked as a mother, so I'll answer as one. Keith came home from the railway at six stone. He is all right now. He grows tomatoes. When the wireless said that the Japanese might have an army again he got up and went out to them, and it was raining. I don't know about treaties. The lady next door says that the Americans would come anyway, because they came before. I would sooner have it written down.\\\"",
+  "ja": "「母親として聞かれましたので、母親としてお答えします。キースは鉄道から帰ってきたとき、体重が6ストーンでした。今はもう大丈夫です。トマトを育てています。日本がまた軍隊を持つかもしれないとラジオが言ったとき、あの子は立ち上がってトマトのところへ出て行きました。雨が降っていました。条約のことは分かりません。お隣の奥さんは、前も来てくれたのだから、アメリカはどのみち来てくれると言います。私は、紙に書いておいてもらうほうがいいです」"
+ },
+ "te_pact46.30.t": {
+  "en": "The Price of a Soft Peace",
+  "ja": "寛大な講和の代価"
+ },
+ "te_pact46.31.a": {
+  "en": "We sign beside Australia.",
+  "ja": "オーストラリアと並んで署名する。"
+ },
+ "te_pact46.31.b": {
+  "en": "A statement by the president will do for us.",
+  "ja": "我々には大統領の声明で足りる。"
+ },
+ "te_pact46.31.c": {
+  "en": "Nothing without Britain.",
+  "ja": "イギリス抜きでは何もしない。"
+ },
+ "te_pact46.31.d": {
+  "en": "Australia wants a treaty with the United States, for the three of us, and has asked whether we will stand beside it. Our own cabinet had been ready to accept a public statement by the president. Several ministers don't like to sign anything that Britain is left out of. The minister for external affairs calls the treaty the richest prize that our diplomacy could win.",
+  "ja": "オーストラリアは我々3か国でアメリカと条約を結ぶことを望み、我が国が同調するかどうか尋ねてきました。我が内閣は大統領の公式声明を受け入れるつもりでいました。閣僚の何人かは、イギリスを除外したものには何であれ署名したがりません。外相はこの条約を、我が国の外交が勝ち得る最大の成果だと言っています。"
+ },
+ "te_pact46.31.f": {
+  "en": "Minutes of the Returned Services' Association, Paekākāriki branch. The chairman asked for views on the American treaty. Mr. Harris said that the Marines had been good company in 1943 and hard on fences. Mrs. Tait has a daughter in Omaha and would like to see her visit more often. Mr. Paewai asked whether England minded. The secretary didn't think that England had been told. Moved by Mr. Paewai, that somebody write to England. Carried.",
+  "ja": "退役軍人会パエカカリキ支部、議事録。会長がアメリカとの条約について意見を求めた。ハリス氏は、海兵隊は1943年には良い仲間だったが、柵には手荒だったと述べた。テイト夫人は娘がオマハにおり、もっと帰省してほしいと述べた。パエワイ氏が、イギリスは気にするのかと尋ねた。書記は、イギリスには知らされていないと思うと答えた。パエワイ氏より、誰かがイギリスに手紙を書くべきだとの動議。可決。"
+ },
+ "te_pact46.31.t": {
+  "en": "Across the Tasman",
+  "ja": "タスマン海の向こうから"
+ },
+ "te_pact46.32.a": {
+  "en": "A treaty of three. Each acts by its own constitution.",
+  "ja": "三国の条約だ。各国は自国の憲法に従って行動する。"
+ },
+ "te_pact46.32.b": {
+  "en": "Bring the Philippines in as well.",
+  "ja": "フィリピンも加えよ。"
+ },
+ "te_pact46.32.c": {
+  "en": "A statement by the president. No treaty.",
+  "ja": "大統領の声明のみ。条約は結ばない。"
+ },
+ "te_pact46.32.d": {
+  "en": "The Australians won't be easy about a Japan that arms again unless we promise to defend them. The draft says that each member would act to meet the common danger in accordance with its constitutional processes, which leaves the decision with us. The Joint Chiefs have no objection, as long as no staff, bases or war plans come of it. Manila has asked why it isn't in the draft.",
+  "ja": "我々が防衛を約束しない限り、オーストラリアは日本の再軍備に安心できません。草案は、各締約国が自国の憲法上の手続きに従って共通の危険に対処するとしており、決定は我々の手に残ります。統合参謀本部は、そこから幕僚組織も基地も戦争計画も生まれないのであれば異存はありません。マニラは、なぜ草案に自国が入っていないのかと尋ねています。"
+ },
+ "te_pact46.32.f": {
+  "en": "Passed along a table at the Pentagon, on a page torn from a pad.\\n\\n\\\"What do they want?\\\"\\n\\n\\\"A treaty.\\\"\\n\\n\\\"What do they want with it?\\\"\\n\\n\\\"To see our war plans.\\\"\\n\\n\\\"Will they?\\\"\\n\\n\\\"No. There is to be a council. It meets once a year.\\\"\\n\\n\\\"Where?\\\"\\n\\n\\\"Nobody has said.\\\"\\n\\n\\\"Say Honolulu.\\\"",
+  "ja": "ペンタゴンの会議卓で回された、メモ帳からちぎった1枚。\\n\\n「向こうの望みは？」\\n\\n「条約だ」\\n\\n「条約で何がしたい？」\\n\\n「我々の戦争計画を見ることだ」\\n\\n「見せるのか？」\\n\\n「いや。理事会を置く。年に1回開く」\\n\\n「場所は？」\\n\\n「誰も言っていない」\\n\\n「ホノルルと言っておけ」"
+ },
+ "te_pact46.32.t": {
+  "en": "Three for the Pacific",
+  "ja": "太平洋の三国"
+ },
+ "te_pact46.33.a": {
+  "en": "Wish them well, and ask for a chair at the back.",
+  "ja": "彼らの幸運を祈り、後ろの席を一つ求めよ。"
+ },
+ "te_pact46.33.b": {
+  "en": "Tell Canberra what we think of it.",
+  "ja": "我々がどう思っているかキャンベラに伝えよ。"
+ },
+ "te_pact46.33.c": {
+  "en": "Good. It is one ocean fewer.",
+  "ja": "結構だ。守る大洋が一つ減る。"
+ },
+ "te_pact46.33.d": {
+  "en": "Australia has signed a treaty of defense with the United States. We weren't asked to join it, or to send an observer. Canberra says that it kept us informed. The Admiralty has answered with a history of the Royal Navy in the Pacific, and some of the newspapers with rather more. The Commonwealth Relations Office points out that we couldn't have spared a fleet for Australia in any case.",
+  "ja": "オーストラリアがアメリカと防衛条約に調印しました。我々は参加も、オブザーバーの派遣も求められませんでした。キャンベラは我々に逐次知らせていたと言っています。海軍本部は太平洋における王室海軍の歴史で応じ、一部の新聞はそれをはるかに上回る分量で応じました。英連邦関係省は、いずれにせよオーストラリアに艦隊を割く余裕はなかったと指摘しています。"
+ },
+ "te_pact46.33.f": {
+  "en": "\\\"Dear Mavis, thank you for the tinned peaches, which came whole. You ask if we are hurt about your treaty. Arthur is. He was on the Prince of Wales until she went down, and he takes it that you have found somebody else. I told him that when the Japanese were coming he was in the water himself and no use to you. He laughed, which he hasn't for a while. We had the peaches on Sunday, with the top of the milk. Write and tell us about the baby.\\\"",
+  "ja": "「メイヴィスへ。桃の缶詰をありがとう。丸ごとの形で届きました。あなたは条約のことで私たちが傷ついているかと聞きましたね。アーサーは傷ついています。あの人はプリンス・オブ・ウェールズが沈むまで乗っていたので、あなた方が別の相手を見つけたと受け取っています。日本軍が迫っていたとき、あなた自身は海に浮かんでいて何の役にも立たなかったでしょう、と言ってやりました。あの人は笑いました。久しぶりのことです。日曜に牛乳の上澄みをかけて桃をいただきました。赤ちゃんのことを書いて知らせてね」"
+ },
+ "te_pact46.33.t": {
+  "en": "Not Invited",
+  "ja": "招かれざる国"
+ },
+ "te_pact46.40.a": {
+  "en": "Sign at Ankara, and let the staffs compare plans.",
+  "ja": "アンカラで調印し、参謀に計画を突き合わせさせよ。"
+ },
+ "te_pact46.40.b": {
+  "en": "Take the West's tanks. We don't need its treaties.",
+  "ja": "西側の戦車はもらう。条約は要らない。"
+ },
+ "te_pact46.40.c": {
+  "en": "We join nobody's alliance, this one included.",
+  "ja": "誰の同盟にも加わらない。これも例外ではない。"
+ },
+ "te_pact46.40.d": {
+  "en": "We belong to neither camp, and the Soviet camp has armies on our borders. The Greeks and the Turks are worried about the same armies, and their generals have come to see ours. They propose a treaty of friendship: the three foreign ministers would meet every year, and the general staffs would compare their plans. It would put Communists at one table with two governments that lock up their own.",
+  "ja": "我々はどちらの陣営にも属しておらず、国境にはソビエト陣営の軍隊がいます。ギリシャとトルコも同じ軍隊を懸念しており、両国の将軍が我が将軍に会いに来ました。彼らは友好条約を提案しています。3か国の外相は毎年会合し、参謀本部は計画を突き合わせます。そうなれば、共産主義者が、自国の共産主義者を投獄している二つの政府と同じ卓に着くことになります。"
+ },
+ "te_pact46.40.f": {
+  "en": "The three generals had no language in common. The Turk spoke French, the Greek spoke French and English, and ours had fought in Spain and swore in Spanish. They settled on French, with the help of a map. At one point all three put a finger on the same river, and the interpreter had nothing to do for some minutes. Lunch was lamb, and each of them explained how it was done at home. The notes record agreement on a railway bridge, on the maps to be exchanged, and on another meeting in the spring.",
+  "ja": "3人の将軍には共通の言葉がなかった。トルコの将軍はフランス語を、ギリシャの将軍はフランス語と英語を話し、我が将軍はスペインで戦い、悪態はスペイン語だった。彼らは地図の助けを借りて、フランス語に落ち着いた。あるとき3人が同じ川に指を置き、通訳は数分間することがなかった。昼食は子羊で、それぞれが故郷の料理法を説明した。記録には、鉄道橋、交換する地図、春の再会について合意したとある。"
+ },
+ "te_pact46.40.t": {
+  "en": "The Roads to Athens and Ankara",
+  "ja": "アテネとアンカラへの道"
+ },
+ "te_pact46.41.a": {
+  "en": "Sign. The three of us have one worry.",
+  "ja": "調印せよ。三国の心配事は一つだ。"
+ },
+ "te_pact46.41.b": {
+  "en": "Sign, and tell Washington first what is in it.",
+  "ja": "調印せよ。ただし内容は先にワシントンに伝えよ。"
+ },
+ "te_pact46.41.c": {
+  "en": "Not while they quarrel with Italy.",
+  "ja": "イタリアと争っているうちは駄目だ。"
+ },
+ "te_pact46.41.d": {
+  "en": "Yugoslavia is ready to sign a treaty of friendship with us and with Greece. The three staffs would plan together for an attack from the north. The text promises meetings and plans, and no troops. Our ministry still has a doubt. Belgrade and Rome are quarreling over Trieste, and the Italians will ask us which side we are on.",
+  "ja": "ユーゴスラビアは、我々およびギリシャと友好条約を結ぶ用意があります。3か国の参謀は北からの攻撃に備えて共同で計画を立てます。条文が約束するのは会合と計画であり、部隊ではありません。それでも我が省には一つ懸念があります。ベオグラードとローマはトリエステをめぐって争っており、イタリアは我々がどちらの側につくのか尋ねてくるでしょう。"
+ },
+ "te_pact46.41.f": {
+  "en": "\\\"My father fought them in 1912, and he would have had an opinion. He fought the Greeks too, and the Bulgarians, and at the end he couldn't always say who was holding which hill. I drive the night bus out of Edirne. If they tell me that the road is open as far as Belgrade, I will drive it. I will need a second driver, and somebody to explain the signs.\\\"",
+  "ja": "「親父は1912年に連中と戦ったから、言いたいこともあっただろう。親父はギリシャ人ともブルガリア人とも戦って、しまいには誰がどの丘を押さえているのか分からないこともあったそうだ。俺はエディルネ発の夜行バスを運転している。ベオグラードまで道が開いていると言われれば、走るさ。交代の運転手がもう一人と、標識を説明してくれる人が要るがね」"
+ },
+ "te_pact46.41.t": {
+  "en": "A Communist at the Table",
+  "ja": "卓に着く共産主義者"
+ },
+ "te_pact46.42.a": {
+  "en": "Sign with both of them.",
+  "ja": "両国と共に調印せよ。"
+ },
+ "te_pact46.42.b": {
+  "en": "Sign, but show them no plans yet.",
+  "ja": "調印せよ。ただし計画はまだ見せるな。"
+ },
+ "te_pact46.42.c": {
+  "en": "Not until they drop Macedonia.",
+  "ja": "マケドニアの件を取り下げるまでは駄目だ。"
+ },
+ "te_pact46.42.d": {
+  "en": "Yugoslavia is ready to sign a treaty of friendship with us and with Turkey. The three staffs would plan together for an attack from the north, and our army would have one long border fewer to watch. The text promises meetings and plans, and no troops. Some of our deputies want to know what Belgrade means to say about Macedonia from now on, and won't vote for it before they hear.",
+  "ja": "ユーゴスラビアは、我々およびトルコと友好条約を結ぶ用意があります。3か国の参謀は北からの攻撃に備えて共同で計画を立て、我が陸軍が見張る長い国境は一つ減ります。条文が約束するのは会合と計画であり、部隊ではありません。議員の中には、ベオグラードが今後マケドニアについて何を言うつもりなのか知りたがり、それを聞くまでは賛成票を投じないという者がいます。"
+ },
+ "te_pact46.42.f": {
+  "en": "Phrases for officers traveling to Belgrade, typed by the general staff.\\n\\nGood morning. Good evening.\\nWhere does this road go?\\nHow many tons will the bridge carry?\\nYour map is newer than ours.\\nWe call it by another name.\\nHow deep is the snow in February?\\nI have eaten enough, thank you.\\nMay I keep this copy?",
+  "ja": "ベオグラードに赴く将校のための会話集。参謀本部がタイプで作成。\\n\\nおはようございます。こんばんは。\\nこの道はどこへ通じていますか。\\nその橋は何トンまで耐えられますか。\\nそちらの地図は我々のより新しいですね。\\n我々は別の名で呼んでいます。\\n2月の雪はどのくらい積もりますか。\\nもう十分いただきました、ありがとう。\\nこの写しをいただいてもよろしいですか。"
+ },
+ "te_pact46.42.t": {
+  "en": "Old Neighbors",
+  "ja": "古くからの隣人"
+ },
+ "te_pact46.43.a": {
+  "en": "Twenty years. An attack on one is an attack on all.",
+  "ja": "20年だ。一国への攻撃は全体への攻撃だ。"
+ },
+ "te_pact46.43.b": {
+  "en": "Keep the treaty of Ankara, and nothing more.",
+  "ja": "アンカラ条約を維持し、それ以上はしない。"
+ },
+ "te_pact46.43.c": {
+  "en": "Trieste first. The alliance can wait.",
+  "ja": "まずトリエステだ。同盟は後でよい。"
+ },
+ "te_pact46.43.d": {
+  "en": "The staffs have done what the treaty of Ankara asked of them, and now they want an alliance: twenty years, and an attack on one of us is an attack on all. The Greeks are impatient to sign. The Turks would like to see Trieste settled first. The Italians say in Washington that we are doing this to squeeze them, and Washington has asked everyone not to hurry.",
+  "ja": "参謀たちはアンカラ条約が求めた仕事を終え、今度は同盟を望んでいます。期間は20年、一国への攻撃は全体への攻撃とみなします。ギリシャは調印を急いでいます。トルコは先にトリエステ問題が決着することを望んでいます。イタリアはワシントンで、これはイタリアを締め上げるためだと訴えており、ワシントンは全員に急がないよう求めています。"
+ },
+ "te_pact46.43.f": {
+  "en": "The boatman at Bled took the Greek minister's wife out to the island, and then the Turkish ambassador, and then a colonel of ours who said that he was only there to look at the water. All three of them rang the bell, which is supposed to bring a wish. The boatman charges the same whether they ring it or not. The colonel rang it twice, and said that the rope had slipped. On the way back he asked how deep the lake was, and whether it froze.",
+  "ja": "ブレッドの船頭は、ギリシャの大臣夫人を島へ渡し、次にトルコの大使を、それから水を見に来ただけだと言う我が方の大佐を渡した。3人とも鐘を鳴らした。鳴らすと願いがかなうことになっている。船頭の料金は、鳴らしても鳴らさなくても同じだ。大佐は2度鳴らし、綱が滑ったのだと言った。帰り道、彼は湖の深さと、凍るかどうかを尋ねた。"
+ },
+ "te_pact46.43.t": {
+  "en": "From Friends to Allies",
+  "ja": "友人から同盟国へ"
+ },
+ "te_pact46.44.a": {
+  "en": "Sign at Bled.",
+  "ja": "ブレッドで調印せよ。"
+ },
+ "te_pact46.44.b": {
+  "en": "Not while Trieste is open. The old treaty is enough.",
+  "ja": "トリエステが未解決のうちは駄目だ。今の条約で足りる。"
+ },
+ "te_pact46.44.c": {
+  "en": "Tell them that one ally across the ocean is enough.",
+  "ja": "大洋の向こうの同盟国は一つで十分だと伝えよ。"
+ },
+ "te_pact46.44.d": {
+  "en": "Yugoslavia offers us a real alliance: twenty years, and an attack on either of us is an attack on both. Our staffs already know each other's roads and bridges. The Italians are against it while Trieste is open, and the Americans have asked us not to hurry. Our own officers would like it signed before the summer is over.",
+  "ja": "ユーゴスラビアは我々に本物の同盟を提案しています。期間は20年、いずれかへの攻撃は双方への攻撃とみなします。両国の参謀はすでに互いの道路と橋を知っています。イタリアはトリエステ問題が未解決のうちは反対しており、アメリカは我々に急がないよう求めています。我が国の将校たちは、夏が終わる前の調印を望んでいます。"
+ },
+ "te_pact46.44.f": {
+  "en": "\\\"They have put us in the hotel by the lake, all the delegations together. The cook has made one cake for everybody, with three flags in sugar, and nobody wants to be the first to cut into a flag. Our admiral got around it by asking for a slice from the side. The talks go well, as far as I can tell from the corridor. I am typing the same page in the third language. The word that they argued over until midnight was 'immediately.'\\\"",
+  "ja": "「代表団はみんな一緒に、湖のほとりのホテルに入れられました。料理人は全員のために砂糖の旗が3つ載ったケーキを1つ作りましたが、誰も最初に旗に刃を入れたがりません。うちの提督は、横から一切れくださいと頼んで切り抜けました。廊下で聞く限り、会談は順調です。私は同じページを3つ目の言語でタイプしています。皆が真夜中まで言い争っていた言葉は『直ちに』でした」"
+ },
+ "te_pact46.44.t": {
+  "en": "The Treaty of Bled",
+  "ja": "ブレッド条約"
+ },
+ "te_pact46.45.a": {
+  "en": "Let them come. The treaty with Athens and Ankara can sleep.",
+  "ja": "来させよ。アテネ、アンカラとの条約は眠らせておけばよい。"
+ },
+ "te_pact46.45.b": {
+  "en": "Let them come, and keep our treaty.",
+  "ja": "来させよ。ただし条約は維持する。"
+ },
+ "te_pact46.45.c": {
+  "en": "They can put it in a letter.",
+  "ja": "手紙で言えば済むことだ。"
+ },
+ "te_pact46.45.d": {
+  "en": "The Soviet leaders want to come to Belgrade. They are ready to say in public that the break with us was a mistake, and to blame it on people who aren't there any longer. In return they would like to hear less about our treaty with Greece and Turkey. Athens and Ankara have become less easy with each other in the meantime, and neither has pressed us lately for another meeting.",
+  "ja": "ソ連の指導者たちがベオグラードを訪問したがっています。彼らは、我々との決裂は誤りだったと公に認め、もはやその地位にいない人々のせいにする用意があります。その代わり、ギリシャ、トルコとの条約の話はあまり聞きたくないようです。アテネとアンカラはその間に互いの仲がぎくしゃくし、どちらも最近は次の会合を催促してきません。"
+ },
+ "te_pact46.45.f": {
+  "en": "Instructions for the guard at the airport.\\n\\nOne carpet, red, the short one.\\nThe band plays both anthems, once.\\nNobody is to clap first.\\nFlowers for the guests are handed over by children, four of them. Not by the children of anyone who went to prison on the guests' account.\\nIf the speech is long, the guard may stand easy at the captain's sign.\\nThe interpreter stands to the left, and translates everything, including the apology.",
+  "ja": "空港の儀仗兵への指示。\\n\\n赤い絨毯、短いほうを1枚。\\n軍楽隊は両国の国歌を1回ずつ演奏する。\\n誰も最初に拍手しないこと。\\n客への花束は子供4人が手渡す。ただし、客のせいで投獄された者の子は除く。\\n演説が長引いた場合、儀仗兵は隊長の合図で休めの姿勢をとってよい。\\n通訳は左側に立ち、謝罪を含め、すべてを訳すこと。"
+ },
+ "te_pact46.45.t": {
+  "en": "Visitors from Moscow",
+  "ja": "モスクワからの客"
+ },
+ "te_pact46.50.a": {
+  "en": "Send them weapons, and the money to use them.",
+  "ja": "武器と、それを使うための資金を送れ。"
+ },
+ "te_pact46.50.b": {
+  "en": "We go to war beside them.",
+  "ja": "彼らと共に戦う。"
+ },
+ "te_pact46.50.c": {
+  "en": "A strong note. We can't do more than that.",
+  "ja": "強硬な抗議書を。それ以上はできない。"
+ },
+ "te_pact46.50.d": {
+  "en": "[SCOPE.sCountry('te_pact46_attacker').GetName] has attacked [SCOPE.sCountry('te_pact46_victim').GetName], and the two are at war. We have a treaty with [SCOPE.sCountry('te_pact46_victim').GetName]. It doesn't oblige us to send troops. It does oblige us to say what we will do. Their ambassador has asked for an hour this evening, and wants an answer to take away. The chiefs of staff can have a list of what we could send ready by the morning.",
+  "ja": "[SCOPE.sCountry('te_pact46_attacker').GetName]が[SCOPE.sCountry('te_pact46_victim').GetName]を攻撃し、両国は戦争状態にあります。我々は[SCOPE.sCountry('te_pact46_victim').GetName]と条約を結んでいます。派兵の義務はありません。しかし、何をするかを表明する義務はあります。同国の大使が今夜1時間の面会を求めており、回答を持ち帰りたいと望んでいます。参謀長たちは、送れるものの一覧を朝までに用意できます。"
+ },
+ "te_pact46.50.f": {
+  "en": "From the duty officer's log.\\n\\n21:10. Ambassador arrives.\\n21:12. Coffee.\\n21:40. More coffee.\\n22:05. Maps asked for, the large ones, and the man who knows where they are kept.\\n22:30. The chiefs of staff on the telephone.\\n23:15. Ambassador leaves by the side door and shakes hands with the porter.\\n23:20. Cabinet called for eight.\\n23:25. Lights on the third floor to stay on until further notice.",
+  "ja": "当直将校の日誌より。\\n\\n21:10　大使到着。\\n21:12　コーヒー。\\n21:40　コーヒー追加。\\n22:05　地図の要求、大判のもの。保管場所を知る係員も。\\n22:30　参謀長たちと電話。\\n23:15　大使は通用口から退出、守衛と握手。\\n23:20　閣議を8時に招集。\\n23:25　3階の照明は別命あるまで点灯のこと。"
+ },
+ "te_pact46.50.t": {
+  "en": "An Attack on a Friend",
+  "ja": "友邦への攻撃"
+ },
+ "te_pact46_american_credits": {
+  "en": "Credits from Washington",
+  "ja": "ワシントンからの借款"
+ },
+ "te_pact46_american_credits_desc": {
+  "en": "The United States is paying for roads, dams and steelworks here.",
+  "ja": "アメリカが当地の道路、ダム、製鉄所の費用を出している。"
+ },
+ "te_pact46_anzus_ally": {
+  "en": "A Treaty with the United States",
+  "ja": "アメリカとの条約"
+ },
+ "te_pact46_anzus_ally_desc": {
+  "en": "The United States has promised in a treaty to meet an attack on us as a common danger.",
+  "ja": "アメリカは、我が国への攻撃を共通の危険として対処すると条約で約束した。"
+ },
+ "te_pact46_asks_for_divisions": {
+  "en": "Asking for American Divisions",
+  "ja": "アメリカ師団の要請"
+ },
+ "te_pact46_asks_for_divisions_desc": {
+  "en": "We told Washington on the day of the signing that the five can't hold the Rhine alone.",
+  "ja": "5か国だけではライン川を守れないと、調印の当日にワシントンに伝えた。"
+ },
+ "te_pact46_between": {
+  "en": "Between London and Moscow",
+  "ja": "ロンドンとモスクワの間"
+ },
+ "te_pact46_between_desc": {
+  "en": "We have refused an alliance so as to stay on terms with both sides.",
+  "ja": "双方との関係を保つため、同盟を拒んだ。"
+ },
+ "te_pact46_bled": {
+  "en": "The Alliance of Bled",
+  "ja": "ブレッド同盟"
+ },
+ "te_pact46_bled_desc": {
+  "en": "Yugoslavia and its neighbors to the south have promised to defend each other.",
+  "ja": "ユーゴスラビアとその南の隣国は、相互の防衛を約束した。"
+ },
+ "te_pact46_both_doors": {
+  "en": "Both Doors Open",
+  "ja": "両方の扉を開けて"
+ },
+ "te_pact46_both_doors_desc": {
+  "en": "We received the Soviet leaders, and kept our treaty with Greece and Turkey.",
+  "ja": "ソ連の指導者たちを迎え、ギリシャ、トルコとの条約も維持した。"
+ },
+ "te_pact46_coal_first": {
+  "en": "Coal Before Treaties",
+  "ja": "条約より石炭"
+ },
+ "te_pact46_coal_first_desc": {
+  "en": "We have told France that the alliance can wait.",
+  "ja": "同盟は後回しでよいとフランスに伝えた。"
+ },
+ "te_pact46_companies_go_south": {
+  "en": "Companies Go South",
+  "ja": "南へ向かう企業"
+ },
+ "te_pact46_companies_go_south_desc": {
+  "en": "Our companies are building in the republics that signed the treaty of Rio.",
+  "ja": "我が国の企業がリオ条約に調印した共和国で建設を行っている。"
+ },
+ "te_pact46_fifty_years": {
+  "en": "Fifty Years with France",
+  "ja": "フランスとの50年"
+ },
+ "te_pact46_fifty_years_desc": {
+  "en": "Britain and France have signed an alliance at Dunkirk.",
+  "ja": "イギリスとフランスはダンケルクで同盟に調印した。"
+ },
+ "te_pact46_friends_arms": {
+  "en": "Weapons from Friends",
+  "ja": "友邦からの武器"
+ },
+ "te_pact46_friends_arms_desc": {
+  "en": "A country that signed a treaty with us is sending weapons for our defense.",
+  "ja": "我が国と条約を結んだ国が、防衛のための武器を送っている。"
+ },
+ "te_pact46_hands_free": {
+  "en": "Hands Free in the Pacific",
+  "ja": "太平洋でのフリーハンド"
+ },
+ "te_pact46_hands_free_desc": {
+  "en": "We gave the Australians a statement in place of a treaty.",
+  "ja": "オーストラリアには条約の代わりに声明を与えた。"
+ },
+ "te_pact46_hemisphere": {
+  "en": "The Treaty of Rio",
+  "ja": "リオ条約"
+ },
+ "te_pact46_hemisphere_desc": {
+  "en": "An attack on one American republic is now an attack on all of them.",
+  "ja": "アメリカの一共和国への攻撃は、今や全共和国への攻撃となる。"
+ },
+ "te_pact46_leads_hemisphere": {
+  "en": "A Hemisphere in One Treaty",
+  "ja": "一つの条約にまとまる半球"
+ },
+ "te_pact46_leads_hemisphere_desc": {
+  "en": "The American republics have signed a treaty of defense with us.",
+  "ja": "アメリカ諸共和国は我が国と防衛条約を結んだ。"
+ },
+ "te_pact46_left_out": {
+  "en": "Left Out of the Pacific",
+  "ja": "太平洋の蚊帳の外"
+ },
+ "te_pact46_left_out_desc": {
+  "en": "We have protested that Australia signed a treaty of defense without us.",
+  "ja": "オーストラリアが我が国抜きで防衛条約に調印したことに抗議した。"
+ },
+ "te_pact46_londons_shield": {
+  "en": "The Royal Navy Will Do",
+  "ja": "王室海軍で足りる"
+ },
+ "te_pact46_londons_shield_desc": {
+  "en": "We have chosen to rely on Britain for our defense, as before.",
+  "ja": "これまでどおり、防衛はイギリスに頼ることを選んだ。"
+ },
+ "te_pact46_macedonia_first": {
+  "en": "Macedonia First",
+  "ja": "まずマケドニア"
+ },
+ "te_pact46_macedonia_first_desc": {
+  "en": "We won't sign with Belgrade before it gives up its claims about Macedonia.",
+  "ja": "ベオグラードがマケドニアをめぐる主張を取り下げるまで、調印しない。"
+ },
+ "te_pact46_malvinas": {
+  "en": "The Malvinas on the Map",
+  "ja": "地図上のマルビナス諸島"
+ },
+ "te_pact46_malvinas_desc": {
+  "en": "We signed at Rio, and the zone that the treaty defends includes the Malvinas.",
+  "ja": "我々はリオで調印し、条約の防衛区域にはマルビナス諸島が含まれる。"
+ },
+ "te_pact46_money_stays": {
+  "en": "Not on the Agenda",
+  "ja": "議題にあらず"
+ },
+ "te_pact46_money_stays_desc": {
+  "en": "We have told the American republics that money will be discussed next year.",
+  "ja": "金の話は来年議論するとアメリカ諸共和国に伝えた。"
+ },
+ "te_pact46_neutral_again": {
+  "en": "Neutral Again",
+  "ja": "再び中立"
+ },
+ "te_pact46_neutral_again_desc": {
+  "en": "We have refused to sign a treaty with Britain and France.",
+  "ja": "イギリス、フランスとの条約への調印を拒んだ。"
+ },
+ "te_pact46_no_entanglement": {
+  "en": "No Entanglements",
+  "ja": "深入り無用"
+ },
+ "te_pact46_no_entanglement_desc": {
+  "en": "We have told the five that signed at Brussels to build their defense without us.",
+  "ja": "ブリュッセルで調印した5か国に、防衛は我が国抜きで築くよう伝えた。"
+ },
+ "te_pact46_no_orders": {
+  "en": "No Orders from Washington",
+  "ja": "ワシントンの指図は受けず"
+ },
+ "te_pact46_no_orders_desc": {
+  "en": "We have stayed out of the treaty of Rio.",
+  "ja": "我々はリオ条約に加わらなかった。"
+ },
+ "te_pact46_nobodys_ally": {
+  "en": "Nobody’s Ally",
+  "ja": "誰の同盟国でもなく"
+ },
+ "te_pact46_nobodys_ally_desc": {
+  "en": "We have refused to join an alliance of either camp.",
+  "ja": "どちらの陣営の同盟にも加わることを拒んだ。"
+ },
+ "te_pact46_observer": {
+  "en": "A Chair at the Back",
+  "ja": "後ろの席"
+ },
+ "te_pact46_observer_desc": {
+  "en": "We have asked to send an observer to the council that Australia and the United States have set up.",
+  "ja": "オーストラリアとアメリカが設置した理事会へのオブザーバー派遣を求めた。"
+ },
+ "te_pact46_one_ally_enough": {
+  "en": "One Ally Is Enough",
+  "ja": "同盟国は一つで十分"
+ },
+ "te_pact46_one_ally_enough_desc": {
+  "en": "We rely on the United States, and have turned down an alliance with Yugoslavia.",
+  "ja": "アメリカを頼りとし、ユーゴスラビアとの同盟は断った。"
+ },
+ "te_pact46_one_ocean_fewer": {
+  "en": "One Ocean Fewer",
+  "ja": "大洋が一つ減る"
+ },
+ "te_pact46_one_ocean_fewer_desc": {
+  "en": "The United States has taken on the defense of Australia, and we are bringing ships home.",
+  "ja": "アメリカがオーストラリアの防衛を引き受けたため、艦船を本国に戻している。"
+ },
+ "te_pact46_own_course": {
+  "en": "Defended, and Unsigned",
+  "ja": "署名なき被保護"
+ },
+ "te_pact46_own_course_desc": {
+  "en": "Britain has promised to defend us, and we have promised nothing in return.",
+  "ja": "イギリスは我が国の防衛を約束し、我々は見返りに何も約束していない。"
+ },
+ "te_pact46_own_road": {
+  "en": "The Republic That Asked for a Veto",
+  "ja": "拒否権を求めた共和国"
+ },
+ "te_pact46_own_road_desc": {
+  "en": "We won't sign the treaty of Rio until every republic can stop a decision.",
+  "ja": "全共和国が決定を阻止できるようになるまで、リオ条約には調印しない。"
+ },
+ "te_pact46_paper_enough": {
+  "en": "Friends, Not Allies",
+  "ja": "友邦であって同盟国ではない"
+ },
+ "te_pact46_paper_enough_desc": {
+  "en": "We have kept the treaty of Ankara and turned down an alliance.",
+  "ja": "アンカラ条約を維持し、同盟は断った。"
+ },
+ "te_pact46_presidents_word": {
+  "en": "The President’s Word",
+  "ja": "大統領の言葉"
+ },
+ "te_pact46_presidents_word_desc": {
+  "en": "The president of the United States has said in public that an attack on us would concern him.",
+  "ja": "アメリカ大統領は、我が国への攻撃は無関心ではいられないと公に述べた。"
+ },
+ "te_pact46_private_capital": {
+  "en": "Companies from the North",
+  "ja": "北から来た企業"
+ },
+ "te_pact46_private_capital_desc": {
+  "en": "Companies from the United States are building here.",
+  "ja": "アメリカの企業が当地で建設を行っている。"
+ },
+ "te_pact46_quarrel_stands": {
+  "en": "No Treaty at Rio",
+  "ja": "リオの条約は結ばれず"
+ },
+ "te_pact46_quarrel_stands_desc": {
+  "en": "We have put the American republics off again over our quarrel with Argentina.",
+  "ja": "アルゼンチンとの争いのため、アメリカ諸共和国をまた待たせた。"
+ },
+ "te_pact46_quiet_talks": {
+  "en": "Quiet Staff Talks",
+  "ja": "内密の参謀会談"
+ },
+ "te_pact46_quiet_talks_desc": {
+  "en": "Our officers are planning with the five that signed at Brussels, and the Senate hasn't been told.",
+  "ja": "我が将校はブリュッセルで調印した5か国と計画を練っているが、上院には知らされていない。"
+ },
+ "te_pact46_ruhr_coal": {
+  "en": "Coal from the Ruhr",
+  "ja": "ルールの石炭"
+ },
+ "te_pact46_ruhr_coal_desc": {
+  "en": "London backs our claim to the Ruhr's coal, and more of it reaches our steelworks.",
+  "ja": "ロンドンがルールの石炭に対する我が国の要求を支持し、より多くの石炭が製鉄所に届いている。"
+ },
+ "te_pact46_ruhr_promised": {
+  "en": "The Ruhr’s Coal Promised",
+  "ja": "約束されたルールの石炭"
+ },
+ "te_pact46_ruhr_promised_desc": {
+  "en": "We have backed France's claim to coal from the Ruhr, while our own homes are short of it.",
+  "ja": "自国の家庭が石炭不足にあるなか、ルールの石炭に対するフランスの要求を支持した。"
+ },
+ "te_pact46_send_a_letter": {
+  "en": "Put It in a Letter",
+  "ja": "手紙でどうぞ"
+ },
+ "te_pact46_send_a_letter_desc": {
+  "en": "We have refused to receive the Soviet leaders in Belgrade.",
+  "ja": "ベオグラードでのソ連指導者の受け入れを拒んだ。"
+ },
+ "te_pact46_staffs_meet": {
+  "en": "The Staffs Compare Plans",
+  "ja": "参謀による計画の突き合わせ"
+ },
+ "te_pact46_staffs_meet_desc": {
+  "en": "Yugoslavia, Greece and Turkey plan together for an attack from the north.",
+  "ja": "ユーゴスラビア、ギリシャ、トルコは北からの攻撃に備えて共同で計画を立てる。"
+ },
+ "te_pact46_standard_arms": {
+  "en": "The Same Rifles",
+  "ja": "同じ小銃"
+ },
+ "te_pact46_standard_arms_desc": {
+  "en": "The American republics are arming their troops with weapons from the United States, and its instructors came with them.",
+  "ja": "アメリカ諸共和国はアメリカ製の武器で軍を装備しており、その教官も武器と共にやって来た。"
+ },
+ "te_pact46_strong_note": {
+  "en": "A Strong Note",
+  "ja": "強硬な抗議書"
+ },
+ "te_pact46_strong_note_desc": {
+  "en": "A country that has a treaty with us was attacked, and we sent a note.",
+  "ja": "条約を結んでいる国が攻撃され、我々は抗議書を送った。"
+ },
+ "te_pact46_tanks_without_treaties": {
+  "en": "Tanks Without Treaties",
+  "ja": "条約なき戦車"
+ },
+ "te_pact46_tanks_without_treaties_desc": {
+  "en": "We take Western weapons, and have declined to sign a treaty with Greece and Turkey.",
+  "ja": "西側の兵器は受け取るが、ギリシャ、トルコとの条約への調印は断った。"
+ },
+ "te_pact46_three_promises": {
+  "en": "Three Promises in the Low Countries",
+  "ja": "低地諸国への三つの約束"
+ },
+ "te_pact46_three_promises_desc": {
+  "en": "We have promised Belgium, the Netherlands and Luxembourg that we will defend them, without France.",
+  "ja": "フランス抜きで、ベルギー、オランダ、ルクセンブルクの防衛を約束した。"
+ },
+ "te_pact46_treaty_bled": {
+  "en": "Treaty of Bled",
+  "ja": "ブレッド条約"
+ },
+ "te_pact46_treaty_brussels": {
+  "en": "Treaty of Brussels",
+  "ja": "ブリュッセル条約"
+ },
+ "te_pact46_treaty_dunkirk": {
+  "en": "Treaty of Dunkirk",
+  "ja": "ダンケルク条約"
+ },
+ "te_pact46_trieste_first": {
+  "en": "Trieste First",
+  "ja": "まずトリエステ"
+ },
+ "te_pact46_trieste_first_desc": {
+  "en": "We have put off the alliance with Greece and Turkey until Trieste is settled.",
+  "ja": "トリエステ問題が決着するまで、ギリシャ、トルコとの同盟を延期した。"
+ },
+ "te_pact46_tt_ankara_offered": {
+  "en": "Turkey and Greece are asked to sign a treaty of friendship with us.",
+  "ja": "トルコとギリシャに、我々との友好条約への調印を求めます。"
+ },
+ "te_pact46_tt_ankara_refused": {
+  "en": "We don't sign.",
+  "ja": "我々は調印しません。"
+ },
+ "te_pact46_tt_ankara_signed": {
+  "en": "We sign with Yugoslavia. If one of the countries in the treaty is attacked, the others are asked what they will do. Nothing obliges them to send troops.",
+  "ja": "我々はユーゴスラビアと共に調印します。条約締約国の一つが攻撃された場合、他の国は対応を問われます。派兵の義務はありません。"
+ },
+ "te_pact46_tt_anzus_asked": {
+  "en": "New Zealand is asked to stand with us, and the United States is asked for a treaty.",
+  "ja": "ニュージーランドに共同歩調を求め、アメリカに条約を求めます。"
+ },
+ "te_pact46_tt_anzus_manila": {
+  "en": "The Philippines sign as well, on the same terms.",
+  "ja": "フィリピンも同じ条件で調印します。"
+ },
+ "te_pact46_tt_anzus_signed": {
+  "en": "The treaty is signed. If one of our partners is attacked, we are asked what we will do. Nothing obliges us to send troops.",
+  "ja": "条約が調印されます。締約国の一つが攻撃された場合、我々は対応を問われます。派兵の義務はありません。"
+ },
+ "te_pact46_tt_anzus_statement": {
+  "en": "The president makes a statement, and there is no treaty.",
+  "ja": "大統領が声明を出し、条約は結ばれません。"
+ },
+ "te_pact46_tt_anzus_with_australia": {
+  "en": "We ask for the treaty together with Australia.",
+  "ja": "我々はオーストラリアと共に条約を求めます。"
+ },
+ "te_pact46_tt_anzus_word": {
+  "en": "The president says in public that an attack on us wouldn't leave the United States idle. Nobody is bound by it.",
+  "ja": "大統領は、我々への攻撃をアメリカは座視しないと公に表明します。これは誰も拘束しません。"
+ },
+ "te_pact46_tt_bled_asks_washington": {
+  "en": "We don't sign. The treaty of Ankara goes on as it is.",
+  "ja": "我々は調印しません。アンカラ条約はそのまま継続します。"
+ },
+ "te_pact46_tt_bled_not_needed": {
+  "en": "The treaty of Ankara goes on as it is.",
+  "ja": "アンカラ条約はそのまま継続します。"
+ },
+ "te_pact46_tt_bled_offered": {
+  "en": "Greece and Turkey, if they signed at Ankara, are each offered a defensive pact with us.",
+  "ja": "アンカラで調印したギリシャとトルコに、それぞれ我々との防衛協定を提案します。"
+ },
+ "te_pact46_tt_bled_signed": {
+  "en": "We sign a defensive pact with Yugoslavia. Each country can call on the other in any war in which it is attacked. After a year, either of them may leave.",
+  "ja": "我々はユーゴスラビアと防衛協定を結びます。いずれかの国が攻撃を受けた戦争では、どの戦争でも相手に支援を求められます。1年後からは、どちらも離脱できます。"
+ },
+ "te_pact46_tt_bled_sleeps": {
+  "en": "We let the treaty with Greece and Turkey sleep. Any defensive pact that it gave us with them ends.",
+  "ja": "ギリシャ、トルコとの条約を休眠させます。この条約により両国との間に結ばれた防衛協定は終了します。"
+ },
+ "te_pact46_tt_brussels_alone": {
+  "en": "Our relations with each of the countries that signed at Brussels fall by 10.",
+  "ja": "ブリュッセルで調印した各国との関係が10低下します。"
+ },
+ "te_pact46_tt_brussels_british": {
+  "en": "Britain alone guarantees Belgium, the Netherlands and Luxembourg. France isn't bound. The promise to the Netherlands begins when it has left the East Indies.",
+  "ja": "イギリスだけがベルギー、オランダ、ルクセンブルクの安全を保障します。フランスは拘束されません。オランダへの保障は、同国が東インド諸島から撤退した時点で発効します。"
+ },
+ "te_pact46_tt_brussels_offered": {
+  "en": "Belgium, the Netherlands and Luxembourg are asked to sign one treaty with Britain and France. Britain and France would then defend each of the three against any attack.",
+  "ja": "ベルギー、オランダ、ルクセンブルクに、イギリス、フランスとの単一の条約への調印を求めます。調印すれば、イギリスとフランスは3か国をあらゆる攻撃から防衛します。"
+ },
+ "te_pact46_tt_brussels_refused": {
+  "en": "There is no treaty of five, and Britain and France promise us nothing.",
+  "ja": "5か国の条約は結ばれず、イギリスもフランスも我々に何も約束しません。"
+ },
+ "te_pact46_tt_brussels_signed": {
+  "en": "The five sign for fifty years. Britain and France each guarantee Belgium, the Netherlands and Luxembourg. The promise to the Netherlands begins when it has left the East Indies. From December 1950, NATO takes the guarantee over for each of the three that is a member.",
+  "ja": "5か国が50年の条約に調印します。イギリスとフランスはそれぞれベルギー、オランダ、ルクセンブルクの安全を保障します。オランダへの保障は、同国が東インド諸島から撤退した時点で発効します。1950年12月以降、3か国のうちNATOに加盟している国への保障はNATOが引き継ぎます。"
+ },
+ "te_pact46_tt_brussels_text": {
+  "en": "The five governments write the treaty. France is asked to sign it.",
+  "ja": "5か国の政府が条約を起草します。フランスに調印を求めます。"
+ },
+ "te_pact46_tt_brussels_welcomed": {
+  "en": "Our relations with each of the countries that signed at Brussels rise by 10.",
+  "ja": "ブリュッセルで調印した各国との関係が10上昇します。"
+ },
+ "te_pact46_tt_brussels_without_us": {
+  "en": "We don't sign. Britain alone guarantees Belgium, the Netherlands and Luxembourg.",
+  "ja": "我々は調印しません。イギリスだけがベルギー、オランダ、ルクセンブルクの安全を保障します。"
+ },
+ "te_pact46_tt_dunkirk_offered": {
+  "en": "France is asked to sign a treaty against Germany. If Germany, the Soviet Union or a country in the Soviet camp attacks one of us, the other is asked what it will do. No other war concerns the treaty.",
+  "ja": "フランスに対ドイツの条約への調印を求めます。ドイツ、ソビエト連邦、またはソビエト陣営の国が我々の一方を攻撃した場合、もう一方は対応を問われます。その他の戦争は条約の対象外です。"
+ },
+ "te_pact46_tt_dunkirk_refused": {
+  "en": "There is no alliance with Britain.",
+  "ja": "イギリスとの同盟は結ばれません。"
+ },
+ "te_pact46_tt_dunkirk_ruhr": {
+  "en": "Britain backs our claim to coal from the Ruhr, and has to defend that at home.",
+  "ja": "イギリスはルールの石炭に対する我々の要求を支持し、国内でその立場を弁明しなければならなくなります。"
+ },
+ "te_pact46_tt_dunkirk_signed": {
+  "en": "The alliance with Britain is signed.",
+  "ja": "イギリスとの同盟が調印されます。"
+ },
+ "te_pact46_tt_dunkirk_wide_offered": {
+  "en": "France is offered a defensive pact. Each country can call on the other in any war in which it is attacked.",
+  "ja": "フランスに防衛協定を提案します。いずれかの国が攻撃を受けた戦争では、どの戦争でも相手に支援を求められます。"
+ },
+ "te_pact46_tt_friend_armed": {
+  "en": "We give the country that was attacked 1% of a year's output of its own, and send it weapons.",
+  "ja": "攻撃された国に、その国の年間生産高の1%を供与し、武器を送ります。"
+ },
+ "te_pact46_tt_friend_joined": {
+  "en": "We enter the war on the side of the country that was attacked.",
+  "ja": "我々は攻撃された国の側に立って参戦します。"
+ },
+ "te_pact46_tt_rio_arms": {
+  "en": "We pay for the weapons and the instructors, with 0.2% of a year's output.",
+  "ja": "我々は年間生産高の0.2%を投じて、武器と教官の費用を負担します。"
+ },
+ "te_pact46_tt_rio_companies": {
+  "en": "Our companies build in the countries that signed.",
+  "ja": "我が国の企業が調印国で施設を建設します。"
+ },
+ "te_pact46_tt_rio_fund": {
+  "en": "We give each of the signatories 1% of a year's output of its own. Our relations with each of them rise by 10.",
+  "ja": "我々は各調印国に、その国の年間生産高の1%を供与します。各国との関係が10上昇します。"
+ },
+ "te_pact46_tt_rio_joins": {
+  "en": "We join the treaty. If a country outside it attacks us, the United States is asked what it will do.",
+  "ja": "我々は条約に加わります。条約外の国が我々を攻撃した場合、アメリカは対応を問われます。"
+ },
+ "te_pact46_tt_rio_put_off": {
+  "en": "There is no treaty. Our relations with the other republics fall by 8.",
+  "ja": "条約は結ばれません。他の共和国との関係が8低下します。"
+ },
+ "te_pact46_tt_rio_signed": {
+  "en": "The American republics that are free to sign do so, except Argentina, which is asked separately. If a country outside the treaty attacks one of them, we are asked what we will do. Nothing obliges us to send troops.",
+  "ja": "自由に調印できる南北アメリカの共和国が調印します。ただしアルゼンチンには別途要請します。条約外の国がいずれかを攻撃した場合、我々は対応を問われます。派兵の義務はありません。"
+ },
+ "te_pact46_tt_rio_stays_out": {
+  "en": "We stay outside the treaty, and nobody is asked if we are attacked.",
+  "ja": "我々は条約の外にとどまります。我々が攻撃されても、誰も対応を問われません。"
+ },
+ "te_pact46_tt_rio_waits": {
+  "en": "The question is left for next year's conference at Bogotá. Our relations with each of the signatories fall by 5.",
+  "ja": "この問題は来年のボゴタ会議に持ち越されます。各調印国との関係が5低下します。"
+ },
+ "te_pact46_vandenberg": {
+  "en": "The Vandenberg Resolution",
+  "ja": "ヴァンデンバーグ決議"
+ },
+ "te_pact46_vandenberg_desc": {
+  "en": "The Senate has agreed that we may associate ourselves with treaties of defense abroad.",
+  "ja": "上院は、我が国が国外の防衛条約に参与することに同意した。"
+ },
+ "te_pact46_visitors": {
+  "en": "The Visitors from Moscow",
+  "ja": "モスクワからの客"
+ },
+ "te_pact46_visitors_desc": {
+  "en": "The Soviet leaders came to Belgrade and called the break with us a mistake.",
+  "ja": "ソ連の指導者たちがベオグラードを訪れ、我々との決裂は誤りだったと認めた。"
+ },
+ "te_pact46_waits_for_washington": {
+  "en": "Waiting for Washington",
+  "ja": "ワシントン待ち"
+ },
+ "te_pact46_waits_for_washington_desc": {
+  "en": "We won't build a union of the West before the Americans have shown their hand.",
+  "ja": "アメリカが手の内を見せるまで、西側の同盟は築かない。"
+ },
+ "te_pact46_western_union": {
+  "en": "Western Union",
+  "ja": "西欧同盟"
+ },
+ "te_pact46_western_union_desc": {
+  "en": "The five that signed at Brussels have one defense committee, and their staffs plan together.",
+  "ja": "ブリュッセルで調印した5か国は一つの防衛委員会を持ち、参謀は共同で計画を立てる。"
+ }
+}
