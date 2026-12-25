@@ -138,7 +138,7 @@ class Small(unittest.TestCase):
         self.assertEqual(["free", "noted"], done)
         self.assertIn("companion", skipped["called"])
         self.assertIn("companion", skipped["called_with"])
-        self.assertIn("built name", skipped["built_a"])
+        self.assertIn("companion", skipped["built_a"])
 
     def test_a_long_body_keeps_its_lines(self):
         long_body = "\n".join(f"\tset_variable = {{ name = v{i} value = {i} }}" for i in range(60))
@@ -269,14 +269,21 @@ class WholeMod(unittest.TestCase):
                     self.assertLessEqual(len(line), longest, f"{rel}:{number}")
 
     def test_no_flattened_name_is_called_by_a_companion_mod(self):
-        """Read here with a plain pattern, not the tool's own reading of the companions."""
-        gone, mods = set(self.done), 0
-        for mod in sorted(p for p in (REPO / "companions").glob("*") if (p / "common").is_dir()):
-            mods += 1
-            for path in sorted(p for top in ("common", "events") for p in (mod / top).rglob("*.txt")):
-                called = set(re.findall(r"\b(\w+)\s*=\s*(?:yes\b|\{)", re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))))
+        """Read here with a plain pattern, not the tool's own reading of the companions (none in some checkouts)."""
+        gone = set(self.done)
+        for path in sorted((REPO / "companions").glob("*/*/**/*.txt")):
+            if path.relative_to(REPO).parts[2] in ("common", "events"):
+                called = set(re.findall(r"\b(\w+)\s*=\s*(?:yes\b|\{)",
+                                        re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))))
                 self.assertEqual(set(), gone & called, path)
-        self.assertGreater(mods, 0)
+
+    def test_what_a_companion_uses_is_in_keep(self):
+        """Its players' main mod may be built from a checkout that doesn't hold the companion."""
+        self.assertEqual([], [n for n, why in self.skipped.items() if why == flat.COMPANION],
+                         "add these to KEEP in scripts/flatten_scripted_effects.py, on main too")
+
+    def test_every_kept_name_is_an_effect(self):
+        self.assertEqual(set(), flat.KEEP - set(self.before))
 
     def test_no_flattened_name_is_left_in_the_deployed_script(self):
         for rel in self.f.changed():

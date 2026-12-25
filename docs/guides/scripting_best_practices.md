@@ -7035,7 +7035,8 @@ which writes an effect named exactly once in the mod's script, as a call from an
 call, and ships the changed files from `build/flat/` in place of the repo's: 1,174 of 5,392 on the day it landed,
 leaving 4,285 in the game (1,106 since a plain body no longer goes into a parameterized caller, below). The repo keeps its helpers, so tests, audits and the simulators read them as before, and
 the budget and `WARN_LINE` count what ships. Kept: names vanilla defines, names a `$PARAM$`-built call could spell,
-names passed as a value or named in a gui file, names a companion mod's script uses (`companions/*/`), recursion, `[[PARAM]` blocks, calls that leave a parameter unpassed,
+names passed as a value or named in a gui file, names a companion mod uses (read from `companions/*/`, and listed in
+`KEEP` for a main mod built without them), recursion, `[[PARAM]` blocks, calls that leave a parameter unpassed,
 and effects whose one caller is not a scripted effect. A body up to 1,000 characters goes on the call's line (line
 numbers kept); a longer one keeps its own lines, its first marked `# flattened: <name>`, and shifts the lines below
 it. `test_flatten_scripted_effects.py` re-expands every changed file with a separate expander and compares tokens.
