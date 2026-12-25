@@ -1,0 +1,203 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - effects (docs/systems/mod_systems/coups_recognition.md)
+#
+# On a country:
+#   te_coup_paid       the country whose Regime Change operation here is fully
+#                      operational, for 45 days (covert_warfare_effects.txt renews it)
+#   te_coup_reason     why the army's last coup began, 1 to 5 (te_coup.1's text)
+#   te_rec_new         five years after a coup, a revolution or a secession
+#   te_rec_vote_gone   the coup ended the vote here, and it hasn't come back
+#   te_rec_coup_seen   the coup whose modifier still runs has been dealt with
+#   te_rec_ruler_before  who ruled while the coup entry was open
+# Lists on the refused country, of countries:
+#   te_rec_sponsors    paid for the coup that is running
+#   te_rec_settled     may not refuse this government (again)
+#   te_rec_first_year  their refusal is less than a year old
+#   te_rec_turned_down were asked and said no, within the year
+# ============================================================================
+
+# Scope: country. The strongest commander moves, through the base game's own coup.
+te_coup_begin = {
+	ordered_scope_character = {
+		limit = { te_coup_commander = yes }
+		order_by = commander_coup_strength
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_coup_leader
+	}
+	if = {
+		limit = { exists = scope:te_coup_leader }
+		# What te_coup.1 says: one of the reasons that hold.
+		random_list = {
+			1 = {
+				trigger = { te_coup_revolution_near = yes }
+				set_variable = { name = te_coup_reason value = 1 }
+			}
+			1 = {
+				trigger = { te_coup_war_lost = yes }
+				set_variable = { name = te_coup_reason value = 2 }
+			}
+			1 = {
+				trigger = { te_coup_long_campaign = yes }
+				set_variable = { name = te_coup_reason value = 3 }
+			}
+			1 = {
+				trigger = { in_default = yes }
+				set_variable = { name = te_coup_reason value = 4 }
+			}
+			1 = {
+				trigger = { has_variable = te_coup_paid }
+				set_variable = { name = te_coup_reason value = 5 }
+			}
+		}
+		create_coup_from_character = { CHARACTER = scope:te_coup_leader }
+		# 4 is "personal ambitions", for the entry's text; 0 is its "something is broken".
+		if = {
+			limit = { var:coup_reason_var ?= 0 }
+			set_variable = { name = coup_reason_var value = 4 }
+		}
+		debug_log = "TE_COUP: an army coup begins in [THIS.GetCountry.GetNameNoFormatting] reason=[THIS.Var('te_coup_reason').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		trigger_event = { id = te_coup.1 popup = yes }
+		if = {
+			limit = { NOT = { has_global_variable = te_sc_coup_logged } }
+			set_global_variable = te_sc_coup_logged
+			trigger_event = { id = te_coup.2 days = 2 }
+		}
+	}
+}
+
+# Scope: country. Its government is new: every country may refuse it for five years.
+# Another script calls this for a government it put in office. Earlier refusals stay.
+te_rec_open = {
+	if = {
+		limit = { te_coup_on = yes }
+		set_variable = { name = te_rec_new days = 1825 }
+		te_rec_clear_list = { LIST = te_rec_settled }
+		te_rec_clear_list = { LIST = te_rec_turned_down }
+		# Whoever paid for it can't refuse it.
+		if = {
+			limit = { has_variable_list = te_rec_sponsors }
+			save_scope_as = te_rec_us
+			every_in_list = {
+				variable = te_rec_sponsors
+				save_scope_as = te_rec_sponsor
+				scope:te_rec_us = {
+					add_to_variable_list = { name = te_rec_settled target = scope:te_rec_sponsor }
+				}
+			}
+		}
+		debug_log = "TE_REC: a new government in [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+te_rec_clear_list = {
+	if = {
+		limit = { has_variable_list = $LIST$ }
+		clear_variable_list = $LIST$
+	}
+}
+
+# Scope: country, monthly. A coup that won is known by the base game's modifier, so
+# one that an event stages with it counts too. Where a monarch still reigns, a coup
+# only changed the ministers: nobody abroad has a new government to refuse, unless
+# it ended the vote.
+te_rec_watch_coups = {
+	if = {
+		limit = { has_journal_entry = je_ip4_coup }
+		if = {
+			limit = { exists = ruler }
+			set_variable = { name = te_rec_ruler_before value = ruler }
+		}
+		if = {
+			limit = { exists = var:te_coup_paid }
+			add_to_variable_list = { name = te_rec_sponsors target = var:te_coup_paid }
+		}
+		if = {
+			limit = { exists = var:coup_sponsor }
+			add_to_variable_list = { name = te_rec_sponsors target = var:coup_sponsor }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = coup_ended_democracy_var
+			NOT = { has_variable = te_rec_vote_gone }
+			country_has_voting_franchise = no
+		}
+		set_variable = { name = te_rec_vote_gone days = 1825 }
+		if = {
+			limit = { NOT = { has_variable = te_rec_new } }
+			te_rec_open = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_rec_vote_gone
+			country_has_voting_franchise = yes
+		}
+		remove_variable = te_rec_vote_gone
+	}
+	if = {
+		limit = {
+			has_modifier = modifier_government_recently_couped
+			NOT = { has_variable = te_rec_coup_seen }
+		}
+		set_variable = te_rec_coup_seen
+		if = {
+			limit = {
+				OR = {
+					country_has_monarchy_law = no
+					AND = {
+						# Not exists = var:...: a ruler the coup removed may be gone altogether.
+						has_variable = te_rec_ruler_before
+						NOT = { var:te_rec_ruler_before ?= ruler }
+					}
+				}
+			}
+			te_rec_open = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_rec_coup_seen
+			NOT = { has_modifier = modifier_government_recently_couped }
+		}
+		remove_variable = te_rec_coup_seen
+	}
+	# The entry closes before the event that decides the coup, whose end sets the
+	# cooldown: until then both are still needed.
+	if = {
+		limit = {
+			NOT = { has_journal_entry = je_ip4_coup }
+			has_variable = coup_cooldown_var
+		}
+		te_rec_clear_list = { LIST = te_rec_sponsors }
+		if = {
+			limit = { has_variable = te_rec_ruler_before }
+			remove_variable = te_rec_ruler_before
+		}
+	}
+	# A later government, or a later cease-fire line, can be refused again.
+	if = {
+		limit = { te_rec_in_question = no }
+		te_rec_clear_list = { LIST = te_rec_settled }
+	}
+}
+
+# Scope: country = ROOT, monthly: the one place that sets the modifier.
+te_rec_refresh = {
+	if = {
+		limit = { has_modifier = te_rec_refused }
+		remove_modifier = te_rec_refused
+	}
+	if = {
+		limit = {
+			te_rec_in_question = yes
+			te_rec_points > 0
+		}
+		add_modifier = {
+			name = te_rec_refused
+			multiplier = te_rec_points
+			months = 2
+		}
+	}
+}

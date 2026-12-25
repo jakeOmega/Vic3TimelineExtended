@@ -1,0 +1,7 @@
+﻿# Coups and recognition (docs/systems/mod_systems/coups_recognition.md).
+
+# One point; te_rec_refresh scales it by te_rec_points every month.
+te_rec_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -1
+}

@@ -706,6 +706,15 @@ concept_te_reb_campaign = {
 	shown_in_encyclopedia = no
 }
 
+# Coups and recognition (docs/systems/mod_systems/coups_recognition.md). Kept out of
+# the encyclopedia while te_coup_on is off (test_hidden_while_off.py).
+concept_te_army_coup = {
+	shown_in_encyclopedia = no
+}
+concept_te_new_government = {
+	shown_in_encyclopedia = no
+}
+
 # Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md).
 # Kept out of the encyclopedia while te_spr_on is off (test_hidden_while_off.py).
 concept_te_spr_strain = {

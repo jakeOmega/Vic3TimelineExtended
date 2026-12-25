@@ -16,6 +16,7 @@ SYSTEMS = {
     "te_prc_on": ("te_price_controls_triggers.txt", r"price_controls|pent_up_prices|prc_\w+"),
     "te_spr_on": ("te_superpower_triggers.txt", r"spr_\w+|non_alignment"),
     "te_cease_fire_on": ("te_cease_fire_triggers.txt", r"cease_fire\w*|cfl_\w+"),
+    "te_coup_on": ("te_coups_triggers.txt", r"army_coup|new_government"),
     "te_occ_on": ("te_occupation_triggers.txt", r"occupation\w*|occ_\w+"),
 }
 # Behind game rules, off by default. A concept can't read a rule, so these systems have none.

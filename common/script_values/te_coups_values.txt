@@ -1,0 +1,105 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - script values (docs/systems/mod_systems/coups_recognition.md)
+# Every number is a first proposal.
+# ============================================================================
+
+# Scope: country. The monthly chance, in percent, that a commander who could move
+# does: one for each reason, at most 3.
+te_coup_chance = {
+	value = 0
+	if = {
+		limit = { te_coup_war_lost = yes }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = te_coup_paid }
+		add = 1
+	}
+	if = {
+		limit = { in_default = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_coup_revolution_near = yes }
+		add = 1
+	}
+	if = {
+		limit = { te_coup_long_campaign = yes }
+		add = 1
+	}
+	max = 3
+}
+
+# Scope: country, the refused one. The countries below a major power that refuse it,
+# which count for 3 points together at most.
+te_rec_small_refusals = {
+	value = 0
+	every_scope_diplomatic_pact = {
+		limit = {
+			is_diplomatic_action_type = te_rec_refuse_action
+			second_country = { this = root }
+			first_country = { country_rank < rank_value:major_power }
+		}
+		add = 1
+	}
+	max = 3
+}
+
+# Scope: country, the refused one, which must be ROOT. The legitimacy it loses:
+# 3 for each great power that refuses it, 2 for each major power, 1 for each other
+# country. At most 10, and 5 for a half whose government isn't new.
+te_rec_points = {
+	value = te_rec_small_refusals
+	every_scope_diplomatic_pact = {
+		limit = {
+			is_diplomatic_action_type = te_rec_refuse_action
+			second_country = { this = root }
+			first_country = { country_rank >= rank_value:major_power }
+		}
+		add = 2
+		if = {
+			limit = { first_country = { country_rank >= rank_value:great_power } }
+			add = 1
+		}
+	}
+	max = 10
+	if = {
+		limit = { NOT = { has_variable = te_rec_new } }
+		max = 5
+	}
+}
+
+# Scope: country (AI). Its wish to refuse scope:target_country's government. Above 0
+# it refuses, below te_rec_lift_below it lifts a refusal.
+te_rec_wish = {
+	value = -35
+	if = {
+		limit = { te_rec_hostile_to = { TARGET = scope:target_country } }
+		add = 20
+	}
+	if = {
+		limit = { te_rec_other_camp = { TARGET = scope:target_country } }
+		add = 25
+	}
+	if = {
+		limit = { te_rec_misses_vote = { TARGET = scope:target_country } }
+		add = 20
+	}
+	if = {
+		limit = { te_rec_owed_property = { TARGET = scope:target_country } }
+		add = 25
+	}
+	if = {
+		limit = { te_rec_backs_other_half = { TARGET = scope:target_country } }
+		add = 45
+	}
+	if = {
+		limit = { scope:target_country.relations:root >= relations_threshold:cordial }
+		add = -40
+	}
+	if = {
+		limit = { is_in_same_power_bloc = scope:target_country }
+		add = -30
+	}
+}
+te_rec_lift_below = -12
