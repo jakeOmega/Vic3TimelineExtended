@@ -377,7 +377,7 @@ te_io_activate = {
 			limit = {
 				te_io_can_act = yes
 				te_io_fits = yes
-				te_io_st_against > -200
+				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				scope:te_io_o.var:te_io_f.relations:this >= 0
 			}
 			trigger_event = { id = te_io_events.1 }
