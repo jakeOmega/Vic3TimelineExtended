@@ -1,0 +1,4858 @@
+{
+ "te_late_start_abdul_haris": {
+  "en": "Abdul Haris",
+  "ko": "압둘 하리스"
+ },
+ "te_late_start_abdullah": {
+  "en": "Abdullah",
+  "ko": "압둘라"
+ },
+ "te_late_start_achille": {
+  "en": "Achille",
+  "ko": "아실"
+ },
+ "te_late_start_adenauer": {
+  "en": "Adenauer",
+  "ko": "아데나워"
+ },
+ "te_late_start_admiral_makarov": {
+  "en": "Admiral Makarov",
+  "ko": "아드미랄 마카로프"
+ },
+ "te_late_start_adnan": {
+  "en": "Adnan",
+  "ko": "아드난"
+ },
+ "te_late_start_adolf": {
+  "en": "Adolf",
+  "ko": "아돌프"
+ },
+ "te_late_start_adulyadej": {
+  "en": "Adulyadej",
+  "ko": "아둔야뎃"
+ },
+ "te_late_start_adun": {
+  "en": "Adun",
+  "ko": "아둔"
+ },
+ "te_late_start_adundetcharat": {
+  "en": "Adundetcharat",
+  "ko": "아둔뎃차랏"
+ },
+ "te_late_start_agustin": {
+  "en": "Agustín",
+  "ko": "아구스틴"
+ },
+ "te_late_start_ahmad": {
+  "en": "Ahmad",
+  "ko": "아마드"
+ },
+ "te_late_start_ahmed_ali": {
+  "en": "Ahmed Ali",
+  "ko": "아흐메드 알리"
+ },
+ "te_late_start_akihito": {
+  "en": "Akihito",
+  "ko": "아키히토"
+ },
+ "te_late_start_al_amin": {
+  "en": "al-Amin",
+  "ko": "알아민"
+ },
+ "te_late_start_al_ash_sheikh": {
+  "en": "Al ash-Sheikh",
+  "ko": "알 앗셰이크"
+ },
+ "te_late_start_al_azhari": {
+  "en": "al-Azhari",
+  "ko": "알아즈하리"
+ },
+ "te_late_start_al_azm": {
+  "en": "al-Azm",
+  "ko": "알아즘"
+ },
+ "te_late_start_al_banna": {
+  "en": "al-Banna",
+  "ko": "알반나"
+ },
+ "te_late_start_al_chadirji": {
+  "en": "al-Chadirji",
+  "ko": "알차디르지"
+ },
+ "te_late_start_al_jaber_al_sabah": {
+  "en": "Al-Jaber Al-Sabah",
+  "ko": "알자베르 알사바"
+ },
+ "te_late_start_al_jabiri": {
+  "en": "al-Jabiri",
+  "ko": "알자비리"
+ },
+ "te_late_start_al_jubouri": {
+  "en": "al-Jubouri",
+  "ko": "알주부리"
+ },
+ "te_late_start_al_khalifa": {
+  "en": "Al Khalifa",
+  "ko": "알 할리파"
+ },
+ "te_late_start_al_khalili": {
+  "en": "al-Khalili",
+  "ko": "알할릴리"
+ },
+ "te_late_start_al_khoury": {
+  "en": "al-Khoury",
+  "ko": "알쿠리"
+ },
+ "te_late_start_al_mahdi": {
+  "en": "al-Mahdi",
+  "ko": "알마흐디"
+ },
+ "te_late_start_al_mirghani": {
+  "en": "al-Mirghani",
+  "ko": "알미르가니"
+ },
+ "te_late_start_al_mwawi": {
+  "en": "al-Mwawi",
+  "ko": "알무와위"
+ },
+ "te_late_start_al_nahyan": {
+  "en": "Al Nahyan",
+  "ko": "알 나하얀"
+ },
+ "te_late_start_al_pachachi": {
+  "en": "al-Pachachi",
+  "ko": "알파차치"
+ },
+ "te_late_start_al_quwatli": {
+  "en": "al-Quwatli",
+  "ko": "알쿠와틀리"
+ },
+ "te_late_start_al_said": {
+  "en": "al-Said",
+  "ko": "알사이드"
+ },
+ "te_late_start_al_salim_al_sabah": {
+  "en": "Al-Salim Al-Sabah",
+  "ko": "알살림 알사바"
+ },
+ "te_late_start_al_saud": {
+  "en": "Al Saud",
+  "ko": "알 사우드"
+ },
+ "te_late_start_al_thani": {
+  "en": "Al Thani",
+  "ko": "알 사니"
+ },
+ "te_late_start_alanbrooke": {
+  "en": "Alanbrooke",
+  "ko": "앨런브룩"
+ },
+ "te_late_start_albanian_national_army": {
+  "en": "Albanian National Army",
+  "ko": "알바니아 국민군"
+ },
+ "te_late_start_alberto": {
+  "en": "Alberto",
+  "ko": "알베르토"
+ },
+ "te_late_start_alcide": {
+  "en": "Alcide",
+  "ko": "알치데"
+ },
+ "te_late_start_aleksandar": {
+  "en": "Aleksandar",
+  "ko": "알렉산다르"
+ },
+ "te_late_start_aleksandr": {
+  "en": "Aleksandr",
+  "ko": "알렉산드르"
+ },
+ "te_late_start_aleman": {
+  "en": "Alemán",
+  "ko": "알레만"
+ },
+ "te_late_start_alexander": {
+  "en": "Alexander",
+  "ko": "알렉산더"
+ },
+ "te_late_start_alexy": {
+  "en": "Alexy",
+  "ko": "알렉시"
+ },
+ "te_late_start_alfred": {
+  "en": "Alfred",
+  "ko": "앨프리드"
+ },
+ "te_late_start_allied_garrison_of_trieste": {
+  "en": "Allied Garrison of Trieste",
+  "ko": "트리에스테 연합군 주둔대"
+ },
+ "te_late_start_almirante_cervera": {
+  "en": "Almirante Cervera",
+  "ko": "알미란테 세르베라"
+ },
+ "te_late_start_almirante_latorre": {
+  "en": "Almirante Latorre",
+  "ko": "알미란테 라토레"
+ },
+ "te_late_start_alphonse": {
+  "en": "Alphonse",
+  "ko": "알퐁스"
+ },
+ "te_late_start_amezaga": {
+  "en": "Amézaga",
+  "ko": "아메사가"
+ },
+ "te_late_start_amir": {
+  "en": "Amir",
+  "ko": "아미르"
+ },
+ "te_late_start_an_nukrashi": {
+  "en": "an-Nukrashi",
+  "ko": "안누크라시"
+ },
+ "te_late_start_anastas": {
+  "en": "Anastas",
+  "ko": "아나스타스"
+ },
+ "te_late_start_anastasio": {
+  "en": "Anastasio",
+  "ko": "아나스타시오"
+ },
+ "te_late_start_anderson": {
+  "en": "Anderson",
+  "ko": "앤더슨"
+ },
+ "te_late_start_andre": {
+  "en": "André",
+  "ko": "앙드레"
+ },
+ "te_late_start_andrea_doria": {
+  "en": "Andrea Doria",
+  "ko": "안드레아 도리아"
+ },
+ "te_late_start_andrei": {
+  "en": "Andrei",
+  "ko": "안드레이"
+ },
+ "te_late_start_andreyev": {
+  "en": "Andreyev",
+  "ko": "안드레예프"
+ },
+ "te_late_start_anton": {
+  "en": "Anton",
+  "ko": "안톤"
+ },
+ "te_late_start_antonio_de_oliveira": {
+  "en": "António de Oliveira",
+  "ko": "안토니우 드 올리베이라"
+ },
+ "te_late_start_aphaiwong": {
+  "en": "Aphaiwong",
+  "ko": "아파이웡"
+ },
+ "te_late_start_ara_almirante_brown": {
+  "en": "ARA Almirante Brown",
+  "ko": "ARA 알미란테 브라운"
+ },
+ "te_late_start_ara_independencia": {
+  "en": "ARA Independencia",
+  "ko": "ARA 인데펜덴시아"
+ },
+ "te_late_start_ara_la_argentina": {
+  "en": "ARA La Argentina",
+  "ko": "ARA 라 아르헨티나"
+ },
+ "te_late_start_ara_moreno": {
+  "en": "ARA Moreno",
+  "ko": "ARA 모레노"
+ },
+ "te_late_start_ara_nueve_de_julio": {
+  "en": "ARA Nueve de Julio",
+  "ko": "ARA 누에베 데 훌리오"
+ },
+ "te_late_start_ara_rivadavia": {
+  "en": "ARA Rivadavia",
+  "ko": "ARA 리바다비아"
+ },
+ "te_late_start_ara_veinticinco_de_mayo": {
+  "en": "ARA Veinticinco de Mayo",
+  "ko": "ARA 베인티싱코 데 마요"
+ },
+ "te_late_start_arab_legion": {
+  "en": "Arab Legion",
+  "ko": "아랍 군단"
+ },
+ "te_late_start_arana": {
+  "en": "Arana",
+  "ko": "아라나"
+ },
+ "te_late_start_arbenz": {
+  "en": "Árbenz",
+  "ko": "아르벤스"
+ },
+ "te_late_start_archbishop": {
+  "en": "Archbishop",
+  "ko": "대주교"
+ },
+ "te_late_start_archbishop_geoffrey": {
+  "en": "Archbishop Geoffrey",
+  "ko": "대주교 제프리"
+ },
+ "te_late_start_archibald": {
+  "en": "Archibald",
+  "ko": "아치볼드"
+ },
+ "te_late_start_aregai": {
+  "en": "Aregai",
+  "ko": "아레가이"
+ },
+ "te_late_start_arevalo": {
+  "en": "Arévalo",
+  "ko": "아레발로"
+ },
+ "te_late_start_arfa": {
+  "en": "Arfa",
+  "ko": "아르파"
+ },
+ "te_late_start_argentine_army": {
+  "en": "Argentine Army",
+  "ko": "아르헨티나 육군"
+ },
+ "te_late_start_argentine_navy": {
+  "en": "Argentine Navy",
+  "ko": "아르헨티나 해군"
+ },
+ "te_late_start_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "ko": "아르한겔스크"
+ },
+ "te_late_start_army_air_forces": {
+  "en": "Army Air Forces",
+  "ko": "육군 항공대"
+ },
+ "te_late_start_army_of_africa": {
+  "en": "Army of Africa",
+  "ko": "아프리카군"
+ },
+ "te_late_start_army_of_morocco": {
+  "en": "Army of Morocco",
+  "ko": "모로코군"
+ },
+ "te_late_start_arnold": {
+  "en": "Arnold",
+  "ko": "아널드"
+ },
+ "te_late_start_arromanches": {
+  "en": "Arromanches",
+  "ko": "아로망슈"
+ },
+ "te_late_start_arthur": {
+  "en": "Arthur",
+  "ko": "아서"
+ },
+ "te_late_start_as_solh": {
+  "en": "as-Solh",
+  "ko": "앗솔흐"
+ },
+ "te_late_start_asfaw": {
+  "en": "Asfaw",
+  "ko": "아스파우"
+ },
+ "te_late_start_asy_ari": {
+  "en": "Asy'ari",
+  "ko": "아시아리"
+ },
+ "te_late_start_atfeh": {
+  "en": "Atfeh",
+  "ko": "아트페"
+ },
+ "te_late_start_atlantic_fleet": {
+  "en": "Atlantic Fleet",
+  "ko": "대서양 함대"
+ },
+ "te_late_start_attilio_regolo": {
+  "en": "Attilio Regolo",
+  "ko": "아틸리오 레골로"
+ },
+ "te_late_start_attlee": {
+  "en": "Attlee",
+  "ko": "애틀리"
+ },
+ "te_late_start_auchinleck": {
+  "en": "Auchinleck",
+  "ko": "오킨렉"
+ },
+ "te_late_start_august": {
+  "en": "August",
+  "ko": "아우구스트"
+ },
+ "te_late_start_aung_san": {
+  "en": "Aung San",
+  "ko": "아웅 산"
+ },
+ "te_late_start_australian_military_forces": {
+  "en": "Australian Military Forces",
+  "ko": "오스트레일리아 육군"
+ },
+ "te_late_start_austrian_gendarmerie": {
+  "en": "Austrian Gendarmerie",
+  "ko": "오스트리아 헌병대"
+ },
+ "te_late_start_avila_camacho": {
+  "en": "Ávila Camacho",
+  "ko": "아빌라 카마초"
+ },
+ "te_late_start_bahrain_levies": {
+  "en": "Bahrain Levies",
+  "ko": "바레인 징모대"
+ },
+ "te_late_start_bai": {
+  "en": "Bai",
+  "ko": "바이"
+ },
+ "te_late_start_baltic_and_northern_fleets": {
+  "en": "Baltic and Northern Fleets",
+  "ko": "발트 함대 및 북방 함대"
+ },
+ "te_late_start_bandaranaike": {
+  "en": "Bandaranaike",
+  "ko": "반다라나이케"
+ },
+ "te_late_start_banomyong": {
+  "en": "Banomyong",
+  "ko": "파놈용"
+ },
+ "te_late_start_bap_almirante_grau": {
+  "en": "BAP Almirante Grau",
+  "ko": "BAP 알미란테 그라우"
+ },
+ "te_late_start_bap_coronel_bolognesi": {
+  "en": "BAP Coronel Bolognesi",
+  "ko": "BAP 코로넬 볼로그네시"
+ },
+ "te_late_start_barzani": {
+  "en": "Barzani",
+  "ko": "바르자니"
+ },
+ "te_late_start_barzani_and_tribal_fighters": {
+  "en": "Barzani and Tribal Fighters",
+  "ko": "바르자니와 부족 전사들"
+ },
+ "te_late_start_batlle_berres": {
+  "en": "Batlle Berres",
+  "ko": "바트예 베레스"
+ },
+ "te_late_start_batur": {
+  "en": "Batur",
+  "ko": "바투르"
+ },
+ "te_late_start_baudouin": {
+  "en": "Baudouin",
+  "ko": "보두앵"
+ },
+ "te_late_start_bayar": {
+  "en": "Bayar",
+  "ko": "바야르"
+ },
+ "te_late_start_bechara": {
+  "en": "Bechara",
+  "ko": "베샤라"
+ },
+ "te_late_start_belgian_army": {
+  "en": "Belgian Army",
+  "ko": "벨기에 육군"
+ },
+ "te_late_start_belgrave": {
+  "en": "Belgrave",
+  "ko": "벨그레이브"
+ },
+ "te_late_start_beltran": {
+  "en": "Beltrán",
+  "ko": "벨트란"
+ },
+ "te_late_start_ben": {
+  "en": "Ben",
+  "ko": "벤"
+ },
+ "te_late_start_benes": {
+  "en": "Beneš",
+  "ko": "베네시"
+ },
+ "te_late_start_bertil": {
+  "en": "Bertil",
+  "ko": "베르틸"
+ },
+ "te_late_start_betancourt": {
+  "en": "Betancourt",
+  "ko": "베탕쿠르"
+ },
+ "te_late_start_bey": {
+  "en": "Bey",
+  "ko": "베이"
+ },
+ "te_late_start_bey_muhammad_viii": {
+  "en": "Bey Muhammad VIII",
+  "ko": "베이 무함마드 8세"
+ },
+ "te_late_start_bey_s_guard": {
+  "en": "Bey's Guard",
+  "ko": "베이 근위대"
+ },
+ "te_late_start_biao": {
+  "en": "Biao",
+  "ko": "뱌오"
+ },
+ "te_late_start_bidault": {
+  "en": "Bidault",
+  "ko": "비도"
+ },
+ "te_late_start_bierut": {
+  "en": "Bierut",
+  "ko": "비에루트"
+ },
+ "te_late_start_bin_abdulaziz": {
+  "en": "bin Abdulaziz",
+  "ko": "빈 압둘아지즈"
+ },
+ "te_late_start_bin_abdullah": {
+  "en": "bin Abdullah",
+  "ko": "빈 압둘라"
+ },
+ "te_late_start_bin_said": {
+  "en": "bin Said",
+  "ko": "빈 사이드"
+ },
+ "te_late_start_bin_salman": {
+  "en": "bin Salman",
+  "ko": "빈 살만"
+ },
+ "te_late_start_bin_taimur": {
+  "en": "bin Taimur",
+  "ko": "빈 타이무르"
+ },
+ "te_late_start_bin_yahya": {
+  "en": "bin Yahya",
+  "ko": "빈 야흐야"
+ },
+ "te_late_start_binh": {
+  "en": "Binh",
+  "ko": "빈"
+ },
+ "te_late_start_birla": {
+  "en": "Birla",
+  "ko": "비를라"
+ },
+ "te_late_start_black_sea_fleet": {
+  "en": "Black Sea Fleet",
+  "ko": "흑해 함대"
+ },
+ "te_late_start_blum": {
+  "en": "Blum",
+  "ko": "블룸"
+ },
+ "te_late_start_bocheng": {
+  "en": "Bocheng",
+  "ko": "보청"
+ },
+ "te_late_start_bolesaw": {
+  "en": "Bolesław",
+  "ko": "볼레스와프"
+ },
+ "te_late_start_bolivian_army": {
+  "en": "Bolivian Army",
+  "ko": "볼리비아 육군"
+ },
+ "te_late_start_borujerdi": {
+  "en": "Borujerdi",
+  "ko": "보루제르디"
+ },
+ "te_late_start_bracken": {
+  "en": "Bracken",
+  "ko": "브래컨"
+ },
+ "te_late_start_brazilian_army": {
+  "en": "Brazilian Army",
+  "ko": "브라질 육군"
+ },
+ "te_late_start_brazilian_navy": {
+  "en": "Brazilian Navy",
+  "ko": "브라질 해군"
+ },
+ "te_late_start_briggs": {
+  "en": "Briggs",
+  "ko": "브리그스"
+ },
+ "te_late_start_british_army_of_the_rhine": {
+  "en": "British Army of the Rhine",
+  "ko": "영국 라인 주둔군"
+ },
+ "te_late_start_british_pacific_fleet": {
+  "en": "British Pacific Fleet",
+  "ko": "영국 태평양 함대"
+ },
+ "te_late_start_british_zone_garrison": {
+  "en": "British Zone Garrison",
+  "ko": "영국 점령 지구 주둔군"
+ },
+ "te_late_start_bufang": {
+  "en": "Bufang",
+  "ko": "부팡"
+ },
+ "te_late_start_bulgarian_army": {
+  "en": "Bulgarian Army",
+  "ko": "불가리아 육군"
+ },
+ "te_late_start_burma_army": {
+  "en": "Burma Army",
+  "ko": "버마군"
+ },
+ "te_late_start_bustamante_y_rivero": {
+  "en": "Bustamante y Rivero",
+  "ko": "부스타만테 이 리베로"
+ },
+ "te_late_start_butler": {
+  "en": "Butler",
+  "ko": "버틀러"
+ },
+ "te_late_start_cadorna": {
+  "en": "Cadorna",
+  "ko": "카도르나"
+ },
+ "te_late_start_caio_duilio": {
+  "en": "Caio Duilio",
+  "ko": "카이오 둘리오"
+ },
+ "te_late_start_caldera": {
+  "en": "Caldera",
+  "ko": "칼데라"
+ },
+ "te_late_start_calderon_guardia": {
+  "en": "Calderón Guardia",
+  "ko": "칼데론 과르디아"
+ },
+ "te_late_start_cambridge": {
+  "en": "Cambridge",
+  "ko": "케임브리지"
+ },
+ "te_late_start_canadian_army": {
+  "en": "Canadian Army",
+  "ko": "캐나다 육군"
+ },
+ "te_late_start_canarias": {
+  "en": "Canarias",
+  "ko": "카나리아스"
+ },
+ "te_late_start_cardenas": {
+  "en": "Cárdenas",
+  "ko": "카르데나스"
+ },
+ "te_late_start_cardinal_august": {
+  "en": "Cardinal August",
+  "ko": "추기경 아우구스트"
+ },
+ "te_late_start_cariappa": {
+  "en": "Cariappa",
+  "ko": "카리아파"
+ },
+ "te_late_start_carias_andino": {
+  "en": "Carías Andino",
+  "ko": "카리아스 안디노"
+ },
+ "te_late_start_caribbean_defense_command": {
+  "en": "Caribbean Defense Command",
+  "ko": "카리브 방위 사령부"
+ },
+ "te_late_start_carl": {
+  "en": "Carl",
+  "ko": "카를"
+ },
+ "te_late_start_carlo": {
+  "en": "Carlo",
+  "ko": "카를로"
+ },
+ "te_late_start_carlos": {
+  "en": "Carlos",
+  "ko": "카를로스"
+ },
+ "te_late_start_carmona": {
+  "en": "Carmona",
+  "ko": "카르모나"
+ },
+ "te_late_start_cashin": {
+  "en": "Cashin",
+  "ko": "캐신"
+ },
+ "te_late_start_castaneda_castro": {
+  "en": "Castaneda Castro",
+  "ko": "카스타네다 카스트로"
+ },
+ "te_late_start_celal": {
+  "en": "Celâl",
+  "ko": "젤랄"
+ },
+ "te_late_start_central_army_group": {
+  "en": "Central Army Group",
+  "ko": "중앙 집단군"
+ },
+ "te_late_start_central_china_field_army": {
+  "en": "Central China Field Army",
+  "ko": "화중 야전군"
+ },
+ "te_late_start_ceylon_defence_force": {
+  "en": "Ceylon Defence Force",
+  "ko": "실론 방위군"
+ },
+ "te_late_start_chacabuco": {
+  "en": "Chacabuco",
+  "ko": "차카부코"
+ },
+ "te_late_start_charles": {
+  "en": "Charles",
+  "ko": "샤를"
+ },
+ "te_late_start_charles_bhn": {
+  "en": "Charles",
+  "ko": "찰스"
+ },
+ "te_late_start_charles_can": {
+  "en": "Charles",
+  "ko": "찰스"
+ },
+ "te_late_start_charlotte": {
+  "en": "Charlotte",
+  "ko": "샤를로트"
+ },
+ "te_late_start_chehab": {
+  "en": "Chehab",
+  "ko": "셰하브"
+ },
+ "te_late_start_chen": {
+  "en": "Chen",
+  "ko": "천"
+ },
+ "te_late_start_chester_w": {
+  "en": "Chester W.",
+  "ko": "체스터 W."
+ },
+ "te_late_start_chi_minh": {
+  "en": "Chi Minh",
+  "ko": "찌민"
+ },
+ "te_late_start_chiang": {
+  "en": "Chiang",
+  "ko": "장"
+ },
+ "te_late_start_chibas": {
+  "en": "Chibás",
+  "ko": "치바스"
+ },
+ "te_late_start_chifley": {
+  "en": "Chifley",
+  "ko": "치플리"
+ },
+ "te_late_start_chilean_army": {
+  "en": "Chilean Army",
+  "ko": "칠레 육군"
+ },
+ "te_late_start_chilean_navy": {
+  "en": "Chilean Navy",
+  "ko": "칠레 해군"
+ },
+ "te_late_start_chinh": {
+  "en": "Chinh",
+  "ko": "찐"
+ },
+ "te_late_start_chistyakov": {
+  "en": "Chistyakov",
+  "ko": "치스탸코프"
+ },
+ "te_late_start_cho": {
+  "en": "Cho",
+  "ko": "조"
+ },
+ "te_late_start_choe": {
+  "en": "Choe",
+  "ko": "최"
+ },
+ "te_late_start_choibalsan": {
+  "en": "Choibalsan",
+  "ko": "초이발상"
+ },
+ "te_late_start_chongxi": {
+  "en": "Chongxi",
+  "ko": "충시"
+ },
+ "te_late_start_christian_x": {
+  "en": "Christian X",
+  "ko": "크리스티안 10세"
+ },
+ "te_late_start_churchill": {
+  "en": "Churchill",
+  "ko": "처칠"
+ },
+ "te_late_start_clarence_lorenzo": {
+  "en": "Clarence Lorenzo",
+  "ko": "클래런스 로렌조"
+ },
+ "te_late_start_clark": {
+  "en": "Clark",
+  "ko": "클라크"
+ },
+ "te_late_start_clay": {
+  "en": "Clay",
+  "ko": "클레이"
+ },
+ "te_late_start_clement": {
+  "en": "Clement",
+  "ko": "클레먼트"
+ },
+ "te_late_start_clinton": {
+  "en": "Clinton",
+  "ko": "클린턴"
+ },
+ "te_late_start_coldwell": {
+  "en": "Coldwell",
+  "ko": "콜드웰"
+ },
+ "te_late_start_colombian_army": {
+  "en": "Colombian Army",
+  "ko": "콜롬비아 육군"
+ },
+ "te_late_start_colombian_navy": {
+  "en": "Colombian Navy",
+  "ko": "콜롬비아 해군"
+ },
+ "te_late_start_colonial_garrisons": {
+  "en": "Colonial Garrisons",
+  "ko": "식민지 주둔군"
+ },
+ "te_late_start_conrad": {
+  "en": "Conrad",
+  "ko": "콘라트"
+ },
+ "te_late_start_constantin": {
+  "en": "Constantin",
+  "ko": "콘스탄틴"
+ },
+ "te_late_start_contreras_labarca": {
+  "en": "Contreras Labarca",
+  "ko": "콘트레라스 라바르카"
+ },
+ "te_late_start_costa_rican_army": {
+  "en": "Costa Rican Army",
+  "ko": "코스타리카 육군"
+ },
+ "te_late_start_cripps": {
+  "en": "Cripps",
+  "ko": "크립스"
+ },
+ "te_late_start_crittenberger": {
+  "en": "Crittenberger",
+  "ko": "크리텐버거"
+ },
+ "te_late_start_crown_prince": {
+  "en": "Crown Prince",
+  "ko": "왕세자"
+ },
+ "te_late_start_crown_prince_saud": {
+  "en": "Crown Prince Saud",
+  "ko": "왕세자 사우드"
+ },
+ "te_late_start_cruz_coke": {
+  "en": "Cruz-Coke",
+  "ko": "크루스코케"
+ },
+ "te_late_start_cuban_army": {
+  "en": "Cuban Army",
+  "ko": "쿠바 육군"
+ },
+ "te_late_start_cunningham": {
+  "en": "Cunningham",
+  "ko": "커닝엄"
+ },
+ "te_late_start_czechoslovak_army": {
+  "en": "Czechoslovak Army",
+  "ko": "체코슬로바키아 육군"
+ },
+ "te_late_start_d_argenlieu": {
+  "en": "d'Argenlieu",
+  "ko": "다르장리외"
+ },
+ "te_late_start_d_s": {
+  "en": "D. S.",
+  "ko": "D. S."
+ },
+ "te_late_start_damaskinos": {
+  "en": "Damaskinos",
+  "ko": "다마스키노스"
+ },
+ "te_late_start_damyan": {
+  "en": "Damyan",
+  "ko": "다먄"
+ },
+ "te_late_start_daneshian": {
+  "en": "Daneshian",
+  "ko": "다네시안"
+ },
+ "te_late_start_dange": {
+  "en": "Dange",
+  "ko": "당게"
+ },
+ "te_late_start_daniel": {
+  "en": "Daniel",
+  "ko": "대니얼"
+ },
+ "te_late_start_danish_army": {
+  "en": "Danish Army",
+  "ko": "덴마크 육군"
+ },
+ "te_late_start_daoud_khan": {
+  "en": "Daoud Khan",
+  "ko": "다우드 칸"
+ },
+ "te_late_start_dapcevic": {
+  "en": "Dapčević",
+  "ko": "답체비치"
+ },
+ "te_late_start_de": {
+  "en": "De",
+  "ko": "더"
+ },
+ "te_late_start_de_courten": {
+  "en": "de Courten",
+  "ko": "데 쿠르텐"
+ },
+ "te_late_start_de_gasperi": {
+  "en": "De Gasperi",
+  "ko": "데 가스페리"
+ },
+ "te_late_start_de_gaulle": {
+  "en": "de Gaulle",
+  "ko": "드골"
+ },
+ "te_late_start_de_lattre_de_tassigny": {
+  "en": "de Lattre de Tassigny",
+  "ko": "드 라트르 드 타시니"
+ },
+ "te_late_start_de_schryver": {
+  "en": "de Schryver",
+  "ko": "드 스리베르"
+ },
+ "te_late_start_de_valera": {
+  "en": "de Valera",
+  "ko": "데 벌레라"
+ },
+ "te_late_start_dehuai": {
+  "en": "Dehuai",
+  "ko": "더화이"
+ },
+ "te_late_start_delgado_chalbaud": {
+  "en": "Delgado Chalbaud",
+  "ko": "델가도 찰바우드"
+ },
+ "te_late_start_demobilization_bureaus": {
+  "en": "Demobilization Bureaus",
+  "ko": "복원국"
+ },
+ "te_late_start_dempsey": {
+  "en": "Dempsey",
+  "ko": "뎀프시"
+ },
+ "te_late_start_devers": {
+  "en": "Devers",
+  "ko": "데버스"
+ },
+ "te_late_start_dewey": {
+  "en": "Dewey",
+  "ko": "듀이"
+ },
+ "te_late_start_didi": {
+  "en": "Didi",
+  "ko": "디디"
+ },
+ "te_late_start_didwho": {
+  "en": "Didwho",
+  "ko": "디드후"
+ },
+ "te_late_start_dimitrov": {
+  "en": "Dimitrov",
+  "ko": "디미트로프"
+ },
+ "te_late_start_dingming": {
+  "en": "Dingming",
+  "ko": "딩밍"
+ },
+ "te_late_start_dixmude": {
+  "en": "Dixmude",
+  "ko": "딕스뮈드"
+ },
+ "te_late_start_dorman_smith": {
+  "en": "Dorman-Smith",
+  "ko": "도먼스미스"
+ },
+ "te_late_start_douglas": {
+  "en": "Douglas",
+  "ko": "더글러스"
+ },
+ "te_late_start_drees": {
+  "en": "Drees",
+  "ko": "드레이스"
+ },
+ "te_late_start_du": {
+  "en": "Du",
+  "ko": "두"
+ },
+ "te_late_start_duguay_trouin": {
+  "en": "Duguay-Trouin",
+  "ko": "뒤게트루앵"
+ },
+ "te_late_start_dupong": {
+  "en": "Dupong",
+  "ko": "뒤퐁"
+ },
+ "te_late_start_duquesne": {
+  "en": "Duquesne",
+  "ko": "뒤켄"
+ },
+ "te_late_start_dutra": {
+  "en": "Dutra",
+  "ko": "두트라"
+ },
+ "te_late_start_dwight_d": {
+  "en": "Dwight D.",
+  "ko": "드와이트 D."
+ },
+ "te_late_start_eamon": {
+  "en": "Éamon",
+  "ko": "에이먼"
+ },
+ "te_late_start_eastern_command": {
+  "en": "Eastern Command",
+  "ko": "동부 사령부"
+ },
+ "te_late_start_ebbe": {
+  "en": "Ebbe",
+  "ko": "에베"
+ },
+ "te_late_start_echege": {
+  "en": "Echege",
+  "ko": "에체게"
+ },
+ "te_late_start_ecuadorian_army": {
+  "en": "Ecuadorian Army",
+  "ko": "에콰도르 육군"
+ },
+ "te_late_start_edelmiro_julian": {
+  "en": "Edelmiro Julián",
+  "ko": "에델미로 훌리안"
+ },
+ "te_late_start_edouard": {
+  "en": "Édouard",
+  "ko": "에두아르"
+ },
+ "te_late_start_eduard_von": {
+  "en": "Eduard von",
+  "ko": "에두아르트 폰"
+ },
+ "te_late_start_eduardo": {
+  "en": "Eduardo",
+  "ko": "에두아르도"
+ },
+ "te_late_start_eduardo_brz": {
+  "en": "Eduardo",
+  "ko": "에두아르두"
+ },
+ "te_late_start_edvard": {
+  "en": "Edvard",
+  "ko": "에드바르트"
+ },
+ "te_late_start_edwin": {
+  "en": "Edwin",
+  "ko": "에드빈"
+ },
+ "te_late_start_ehmetjan": {
+  "en": "Ehmetjan",
+  "ko": "에흐메트잔"
+ },
+ "te_late_start_eichelberger": {
+  "en": "Eichelberger",
+  "ko": "아이켈버거"
+ },
+ "te_late_start_einar": {
+  "en": "Einar",
+  "ko": "에이나르"
+ },
+ "te_late_start_eisenhower": {
+  "en": "Eisenhower",
+  "ko": "아이젠하워"
+ },
+ "te_late_start_el_glaoui": {
+  "en": "El Glaoui",
+  "ko": "엘 글라위"
+ },
+ "te_late_start_el_khoury": {
+  "en": "El Khoury",
+  "ko": "엘 쿠리"
+ },
+ "te_late_start_el_nahas": {
+  "en": "el-Nahas",
+  "ko": "엘나하스"
+ },
+ "te_late_start_eleventh_war_zone": {
+  "en": "Eleventh War Zone",
+  "ko": "제11전구"
+ },
+ "te_late_start_elie": {
+  "en": "Élie",
+  "ko": "엘리"
+ },
+ "te_late_start_elihan": {
+  "en": "Elihan",
+  "ko": "엘리한"
+ },
+ "te_late_start_elizabeth": {
+  "en": "Elizabeth",
+  "ko": "엘리자베스"
+ },
+ "te_late_start_emanuele_filiberto_duca_d_aosta": {
+  "en": "Emanuele Filiberto Duca d'Aosta",
+  "ko": "에마누엘레 필리베르토 두카 다오스타"
+ },
+ "te_late_start_emile_bertin": {
+  "en": "Émile Bertin",
+  "ko": "에밀 베르탱"
+ },
+ "te_late_start_emir_abdullah": {
+  "en": "Emir Abdullah",
+  "ko": "에미르 압둘라"
+ },
+ "te_late_start_emperor": {
+  "en": "Emperor",
+  "ko": "천황"
+ },
+ "te_late_start_enlai": {
+  "en": "Enlai",
+  "ko": "언라이"
+ },
+ "te_late_start_enrique_adolfo": {
+  "en": "Enrique Adolfo",
+  "ko": "엔리케 아돌포"
+ },
+ "te_late_start_enver": {
+  "en": "Enver",
+  "ko": "엔베르"
+ },
+ "te_late_start_erhard": {
+  "en": "Erhard",
+  "ko": "에르하르트"
+ },
+ "te_late_start_ernst": {
+  "en": "Ernst",
+  "ko": "에른스트"
+ },
+ "te_late_start_eskandari": {
+  "en": "Eskandari",
+  "ko": "에스칸다리"
+ },
+ "te_late_start_eugenio_di_savoia": {
+  "en": "Eugenio di Savoia",
+  "ko": "에우제니오 디 사보이아"
+ },
+ "te_late_start_eurico_gaspar": {
+  "en": "Eurico Gaspar",
+  "ko": "에우리쿠 가스파르"
+ },
+ "te_late_start_european_theater": {
+  "en": "European Theater",
+  "ko": "유럽 전구"
+ },
+ "te_late_start_evatt": {
+  "en": "Evatt",
+  "ko": "에바트"
+ },
+ "te_late_start_evered": {
+  "en": "Evered",
+  "ko": "에버레드"
+ },
+ "te_late_start_fadden": {
+  "en": "Fadden",
+  "ko": "패든"
+ },
+ "te_late_start_fagerholm": {
+  "en": "Fagerholm",
+  "ko": "파예르홀름"
+ },
+ "te_late_start_far_east_command": {
+  "en": "Far East Command",
+  "ko": "극동 사령부"
+ },
+ "te_late_start_far_eastern_forces": {
+  "en": "Far Eastern Forces",
+  "ko": "극동 주둔군"
+ },
+ "te_late_start_farhat": {
+  "en": "Farhat",
+  "ko": "파르하트"
+ },
+ "te_late_start_faris": {
+  "en": "Faris",
+  "ko": "파리스"
+ },
+ "te_late_start_farrell": {
+  "en": "Farrell",
+  "ko": "파렐"
+ },
+ "te_late_start_fernando": {
+  "en": "Fernando",
+  "ko": "페르난두"
+ },
+ "te_late_start_fidel": {
+  "en": "Fidel",
+  "ko": "피델"
+ },
+ "te_late_start_fifth_war_zone": {
+  "en": "Fifth War Zone",
+  "ko": "제5전구"
+ },
+ "te_late_start_figl": {
+  "en": "Figl",
+  "ko": "피글"
+ },
+ "te_late_start_filipp": {
+  "en": "Filipp",
+  "ko": "필리프"
+ },
+ "te_late_start_finnish_army": {
+  "en": "Finnish Army",
+  "ko": "핀란드 육군"
+ },
+ "te_late_start_finnish_coastal_fleet": {
+  "en": "Finnish Coastal Fleet",
+  "ko": "핀란드 연안 함대"
+ },
+ "te_late_start_first_war_zone": {
+  "en": "First War Zone",
+  "ko": "제1전구"
+ },
+ "te_late_start_fisher": {
+  "en": "Fisher",
+  "ko": "피셔"
+ },
+ "te_late_start_force_publique": {
+  "en": "Force Publique",
+  "ko": "공안군"
+ },
+ "te_late_start_fouad": {
+  "en": "Fouad",
+  "ko": "푸아드"
+ },
+ "te_late_start_foulkes": {
+  "en": "Foulkes",
+  "ko": "폴크스"
+ },
+ "te_late_start_francis": {
+  "en": "Francis",
+  "ko": "프랜시스"
+ },
+ "te_late_start_francisco": {
+  "en": "Francisco",
+  "ko": "프란시스코"
+ },
+ "te_late_start_francisco_javier": {
+  "en": "Francisco Javier",
+  "ko": "프란시스코 하비에르"
+ },
+ "te_late_start_francisco_luis": {
+  "en": "Francisco Luis",
+  "ko": "프란시스코 루이스"
+ },
+ "te_late_start_franco": {
+  "en": "Franco",
+  "ko": "프랑코"
+ },
+ "te_late_start_francois": {
+  "en": "François",
+  "ko": "프랑수아"
+ },
+ "te_late_start_fraser": {
+  "en": "Fraser",
+  "ko": "프레이저"
+ },
+ "te_late_start_frederik": {
+  "en": "Frederik",
+  "ko": "프레데리크"
+ },
+ "te_late_start_french_army": {
+  "en": "French Army",
+  "ko": "프랑스 육군"
+ },
+ "te_late_start_french_far_east_expeditionary_corps": {
+  "en": "French Far East Expeditionary Corps",
+  "ko": "프랑스 극동 원정군"
+ },
+ "te_late_start_french_navy": {
+  "en": "French Navy",
+  "ko": "프랑스 해군"
+ },
+ "te_late_start_french_occupation_troops_in_germany": {
+  "en": "French Occupation Troops in Germany",
+  "ko": "독일 주둔 프랑스 점령군"
+ },
+ "te_late_start_french_zone_garrison": {
+  "en": "French Zone Garrison",
+  "ko": "프랑스 점령 지구 주둔군"
+ },
+ "te_late_start_fu": {
+  "en": "Fu",
+  "ko": "푸"
+ },
+ "te_late_start_fyodor": {
+  "en": "Fyodor",
+  "ko": "표도르"
+ },
+ "te_late_start_gabriel": {
+  "en": "Gabriel",
+  "ko": "가브리엘"
+ },
+ "te_late_start_gaitan": {
+  "en": "Gaitán",
+  "ko": "가이탄"
+ },
+ "te_late_start_galicia": {
+  "en": "Galicia",
+  "ko": "갈리시아"
+ },
+ "te_late_start_galvez": {
+  "en": "Gálvez",
+  "ko": "갈베스"
+ },
+ "te_late_start_gandhi": {
+  "en": "Gandhi",
+  "ko": "간디"
+ },
+ "te_late_start_garde_d_haiti": {
+  "en": "Garde d'Haïti",
+  "ko": "아이티 국가 경비대"
+ },
+ "te_late_start_gardiner": {
+  "en": "Gardiner",
+  "ko": "가디너"
+ },
+ "te_late_start_gebre_giyorgis": {
+  "en": "Gebre Giyorgis",
+  "ko": "게브레 기요르기스"
+ },
+ "te_late_start_gemayel": {
+  "en": "Gemayel",
+  "ko": "제마옐"
+ },
+ "te_late_start_genovevo": {
+  "en": "Genovevo",
+  "ko": "헤노베보"
+ },
+ "te_late_start_george_c": {
+  "en": "George C.",
+  "ko": "조지 C."
+ },
+ "te_late_start_george_ii": {
+  "en": "George II",
+  "ko": "요르요스 2세"
+ },
+ "te_late_start_george_vi": {
+  "en": "George VI",
+  "ko": "조지 6세"
+ },
+ "te_late_start_georges": {
+  "en": "Georges",
+  "ko": "조르주"
+ },
+ "te_late_start_georges_leygues": {
+  "en": "Georges Leygues",
+  "ko": "조르주 레그"
+ },
+ "te_late_start_georges_thierry": {
+  "en": "Georges Thierry",
+  "ko": "조르주 티에리"
+ },
+ "te_late_start_georgi": {
+  "en": "Georgi",
+  "ko": "게오르기"
+ },
+ "te_late_start_georgiev": {
+  "en": "Georgiev",
+  "ko": "게오르기에프"
+ },
+ "te_late_start_georgios_averof": {
+  "en": "Georgios Averof",
+  "ko": "요르요스 아베로프"
+ },
+ "te_late_start_georgy": {
+  "en": "Georgy",
+  "ko": "게오르기"
+ },
+ "te_late_start_gerhardsen": {
+  "en": "Gerhardsen",
+  "ko": "게르하르센"
+ },
+ "te_late_start_getulio": {
+  "en": "Getúlio",
+  "ko": "제툴리우"
+ },
+ "te_late_start_ghazi": {
+  "en": "Ghazi",
+  "ko": "가지"
+ },
+ "te_late_start_gheorghe": {
+  "en": "Gheorghe",
+  "ko": "게오르게"
+ },
+ "te_late_start_gheorghiu_dej": {
+  "en": "Gheorghiu-Dej",
+  "ko": "게오르기우데지"
+ },
+ "te_late_start_gholam_yahya": {
+  "en": "Gholam Yahya",
+  "ko": "골람 야히아"
+ },
+ "te_late_start_gideon_brand": {
+  "en": "Gideon Brand",
+  "ko": "기데온 브란트"
+ },
+ "te_late_start_giron": {
+  "en": "Girón",
+  "ko": "히론"
+ },
+ "te_late_start_giulio_cesare": {
+  "en": "Giulio Cesare",
+  "ko": "줄리오 체사레"
+ },
+ "te_late_start_giuseppe_garibaldi": {
+  "en": "Giuseppe Garibaldi",
+  "ko": "주세페 가리발디"
+ },
+ "te_late_start_gloire": {
+  "en": "Gloire",
+  "ko": "글루아르"
+ },
+ "te_late_start_glubb": {
+  "en": "Glubb",
+  "ko": "글럽"
+ },
+ "te_late_start_godfrey": {
+  "en": "Godfrey",
+  "ko": "고드프리"
+ },
+ "te_late_start_gois_monteiro": {
+  "en": "Góis Monteiro",
+  "ko": "고이스 몬테이루"
+ },
+ "te_late_start_goislard_de_monsabert": {
+  "en": "Goislard de Monsabert",
+  "ko": "구알라르 드 몽사베르"
+ },
+ "te_late_start_gomes": {
+  "en": "Gomes",
+  "ko": "고메스"
+ },
+ "te_late_start_gomez": {
+  "en": "Gómez",
+  "ko": "고메스"
+ },
+ "te_late_start_gonzalez_videla": {
+  "en": "González Videla",
+  "ko": "곤살레스 비델라"
+ },
+ "te_late_start_gottwald": {
+  "en": "Gottwald",
+  "ko": "고트발트"
+ },
+ "te_late_start_govorov": {
+  "en": "Govorov",
+  "ko": "고보로프"
+ },
+ "te_late_start_grand_duchess": {
+  "en": "Grand Duchess",
+  "ko": "여대공"
+ },
+ "te_late_start_grau_san_martin": {
+  "en": "Grau San Martín",
+  "ko": "그라우 산 마르틴"
+ },
+ "te_late_start_grotewohl": {
+  "en": "Grotewohl",
+  "ko": "그로테볼"
+ },
+ "te_late_start_group_of_soviet_forces_in_germany": {
+  "en": "Group of Soviet Forces in Germany",
+  "ko": "독일 주둔 소련군 집단"
+ },
+ "te_late_start_groza": {
+  "en": "Groza",
+  "ko": "그로자"
+ },
+ "te_late_start_grtz": {
+  "en": "Gørtz",
+  "ko": "괴르츠"
+ },
+ "te_late_start_gualberto": {
+  "en": "Gualberto",
+  "ko": "구알베르토"
+ },
+ "te_late_start_guatemalan_army": {
+  "en": "Guatemalan Army",
+  "ko": "과테말라 육군"
+ },
+ "te_late_start_gustaf": {
+  "en": "Gustaf",
+  "ko": "구스타프"
+ },
+ "te_late_start_gustaf_adolf": {
+  "en": "Gustaf Adolf",
+  "ko": "구스타프 아돌프"
+ },
+ "te_late_start_gustaf_v": {
+  "en": "Gustaf V",
+  "ko": "구스타프 5세"
+ },
+ "te_late_start_haakon_vii": {
+  "en": "Haakon VII",
+  "ko": "호콘 7세"
+ },
+ "te_late_start_hached": {
+  "en": "Hached",
+  "ko": "하셰드"
+ },
+ "te_late_start_haile": {
+  "en": "Haile",
+  "ko": "하일레"
+ },
+ "te_late_start_haile_darge": {
+  "en": "Haile Darge",
+  "ko": "하일레 다르게"
+ },
+ "te_late_start_haj_ali": {
+  "en": "Haj Ali",
+  "ko": "하지 알리"
+ },
+ "te_late_start_hambro": {
+  "en": "Hambro",
+  "ko": "함브로"
+ },
+ "te_late_start_hamdi": {
+  "en": "Hamdi",
+  "ko": "함디"
+ },
+ "te_late_start_hamid_ed_din": {
+  "en": "Hamid ed-Din",
+  "ko": "하미드 웃딘"
+ },
+ "te_late_start_hamidiye": {
+  "en": "Hamidiye",
+  "ko": "하미디예"
+ },
+ "te_late_start_hamidullah": {
+  "en": "Hamidullah",
+  "ko": "하미둘라"
+ },
+ "te_late_start_hamilton": {
+  "en": "Hamilton",
+  "ko": "해밀턴"
+ },
+ "te_late_start_hans": {
+  "en": "Hans",
+  "ko": "한스"
+ },
+ "te_late_start_hansson": {
+  "en": "Hansson",
+  "ko": "한손"
+ },
+ "te_late_start_harding": {
+  "en": "Harding",
+  "ko": "하딩"
+ },
+ "te_late_start_harold": {
+  "en": "Harold",
+  "ko": "해럴드"
+ },
+ "te_late_start_harry_s": {
+  "en": "Harry S.",
+  "ko": "해리 S."
+ },
+ "te_late_start_hashem": {
+  "en": "Hashem",
+  "ko": "하솀"
+ },
+ "te_late_start_hassan": {
+  "en": "Hassan",
+  "ko": "하산"
+ },
+ "te_late_start_hasyim": {
+  "en": "Hasyim",
+  "ko": "하심"
+ },
+ "te_late_start_hatoyama": {
+  "en": "Hatoyama",
+  "ko": "하토야마"
+ },
+ "te_late_start_hatta": {
+  "en": "Hatta",
+  "ko": "하타"
+ },
+ "te_late_start_haya_de_la_torre": {
+  "en": "Haya de la Torre",
+  "ko": "아야 데 라 토레"
+ },
+ "te_late_start_he": {
+  "en": "He",
+  "ko": "허"
+ },
+ "te_late_start_he_pcn": {
+  "en": "He",
+  "ko": "허"
+ },
+ "te_late_start_hedtoft": {
+  "en": "Hedtoft",
+  "ko": "헤드토프트"
+ },
+ "te_late_start_helfrich": {
+  "en": "Helfrich",
+  "ko": "헬프리히"
+ },
+ "te_late_start_helge": {
+  "en": "Helge",
+  "ko": "헬게"
+ },
+ "te_late_start_hellenic_army": {
+  "en": "Hellenic Army",
+  "ko": "그리스 육군"
+ },
+ "te_late_start_hendrik": {
+  "en": "Hendrik",
+  "ko": "헨드릭"
+ },
+ "te_late_start_henry_a": {
+  "en": "Henry A.",
+  "ko": "헨리 A."
+ },
+ "te_late_start_henry_h": {
+  "en": "Henry H.",
+  "ko": "헨리 H."
+ },
+ "te_late_start_herrera": {
+  "en": "Herrera",
+  "ko": "에레라"
+ },
+ "te_late_start_herriot": {
+  "en": "Herriot",
+  "ko": "에리오"
+ },
+ "te_late_start_higinio": {
+  "en": "Higinio",
+  "ko": "이히니오"
+ },
+ "te_late_start_hirano": {
+  "en": "Hirano",
+  "ko": "히라노"
+ },
+ "te_late_start_hirohito": {
+  "en": "Hirohito",
+  "ko": "히로히토"
+ },
+ "te_late_start_hlond": {
+  "en": "Hlond",
+  "ko": "흘론트"
+ },
+ "te_late_start_hmas_australia": {
+  "en": "HMAS Australia",
+  "ko": "HMAS 오스트레일리아"
+ },
+ "te_late_start_hmas_hobart": {
+  "en": "HMAS Hobart",
+  "ko": "HMAS 호바트"
+ },
+ "te_late_start_hmas_shropshire": {
+  "en": "HMAS Shropshire",
+  "ko": "HMAS 슈롭셔"
+ },
+ "te_late_start_hmcs_ontario": {
+  "en": "HMCS Ontario",
+  "ko": "HMCS 온타리오"
+ },
+ "te_late_start_hmcs_uganda": {
+  "en": "HMCS Uganda",
+  "ko": "HMCS 우간다"
+ },
+ "te_late_start_hmcs_warrior": {
+  "en": "HMCS Warrior",
+  "ko": "HMCS 워리어"
+ },
+ "te_late_start_hmnzs_bellona": {
+  "en": "HMNZS Bellona",
+  "ko": "HMNZS 벨로나"
+ },
+ "te_late_start_hmnzs_black_prince": {
+  "en": "HMNZS Black Prince",
+  "ko": "HMNZS 블랙 프린스"
+ },
+ "te_late_start_hms_ajax": {
+  "en": "HMS Ajax",
+  "ko": "HMS 에이잭스"
+ },
+ "te_late_start_hms_belfast": {
+  "en": "HMS Belfast",
+  "ko": "HMS 벨파스트"
+ },
+ "te_late_start_hms_bermuda": {
+  "en": "HMS Bermuda",
+  "ko": "HMS 버뮤다"
+ },
+ "te_late_start_hms_cleopatra": {
+  "en": "HMS Cleopatra",
+  "ko": "HMS 클레오파트라"
+ },
+ "te_late_start_hms_devonshire": {
+  "en": "HMS Devonshire",
+  "ko": "HMS 데번셔"
+ },
+ "te_late_start_hms_diadem": {
+  "en": "HMS Diadem",
+  "ko": "HMS 다이어뎀"
+ },
+ "te_late_start_hms_dido": {
+  "en": "HMS Dido",
+  "ko": "HMS 다이도"
+ },
+ "te_late_start_hms_duke_of_york": {
+  "en": "HMS Duke of York",
+  "ko": "HMS 듀크 오브 요크"
+ },
+ "te_late_start_hms_euryalus": {
+  "en": "HMS Euryalus",
+  "ko": "HMS 유라이얼러스"
+ },
+ "te_late_start_hms_glasgow": {
+  "en": "HMS Glasgow",
+  "ko": "HMS 글래스고"
+ },
+ "te_late_start_hms_glory": {
+  "en": "HMS Glory",
+  "ko": "HMS 글로리"
+ },
+ "te_late_start_hms_howe": {
+  "en": "HMS Howe",
+  "ko": "HMS 하우"
+ },
+ "te_late_start_hms_illustrious": {
+  "en": "HMS Illustrious",
+  "ko": "HMS 일러스트리어스"
+ },
+ "te_late_start_hms_implacable": {
+  "en": "HMS Implacable",
+  "ko": "HMS 임플래커블"
+ },
+ "te_late_start_hms_jamaica": {
+  "en": "HMS Jamaica",
+  "ko": "HMS 자메이카"
+ },
+ "te_late_start_hms_kenya": {
+  "en": "HMS Kenya",
+  "ko": "HMS 케냐"
+ },
+ "te_late_start_hms_king_george_v": {
+  "en": "HMS King George V",
+  "ko": "HMS 킹 조지 5세"
+ },
+ "te_late_start_hms_leander": {
+  "en": "HMS Leander",
+  "ko": "HMS 리앤더"
+ },
+ "te_late_start_hms_liverpool": {
+  "en": "HMS Liverpool",
+  "ko": "HMS 리버풀"
+ },
+ "te_late_start_hms_london": {
+  "en": "HMS London",
+  "ko": "HMS 런던"
+ },
+ "te_late_start_hms_mauritius": {
+  "en": "HMS Mauritius",
+  "ko": "HMS 모리셔스"
+ },
+ "te_late_start_hms_nelson": {
+  "en": "HMS Nelson",
+  "ko": "HMS 넬슨"
+ },
+ "te_late_start_hms_nigeria": {
+  "en": "HMS Nigeria",
+  "ko": "HMS 나이지리아"
+ },
+ "te_late_start_hms_norfolk": {
+  "en": "HMS Norfolk",
+  "ko": "HMS 노퍽"
+ },
+ "te_late_start_hms_ocean": {
+  "en": "HMS Ocean",
+  "ko": "HMS 오션"
+ },
+ "te_late_start_hms_phoebe": {
+  "en": "HMS Phoebe",
+  "ko": "HMS 피비"
+ },
+ "te_late_start_hms_sheffield": {
+  "en": "HMS Sheffield",
+  "ko": "HMS 셰필드"
+ },
+ "te_late_start_hms_sirius": {
+  "en": "HMS Sirius",
+  "ko": "HMS 시리우스"
+ },
+ "te_late_start_hms_superb": {
+  "en": "HMS Superb",
+  "ko": "HMS 수퍼브"
+ },
+ "te_late_start_hms_sussex": {
+  "en": "HMS Sussex",
+  "ko": "HMS 서식스"
+ },
+ "te_late_start_hms_theseus": {
+  "en": "HMS Theseus",
+  "ko": "HMS 테세우스"
+ },
+ "te_late_start_hms_triumph": {
+  "en": "HMS Triumph",
+  "ko": "HMS 트라이엄프"
+ },
+ "te_late_start_hms_vanguard": {
+  "en": "HMS Vanguard",
+  "ko": "HMS 뱅가드"
+ },
+ "te_late_start_hms_venerable": {
+  "en": "HMS Venerable",
+  "ko": "HMS 베너러블"
+ },
+ "te_late_start_hms_vengeance": {
+  "en": "HMS Vengeance",
+  "ko": "HMS 벤전스"
+ },
+ "te_late_start_hms_victorious": {
+  "en": "HMS Victorious",
+  "ko": "HMS 빅토리어스"
+ },
+ "te_late_start_hnlms_jacob_van_heemskerck": {
+  "en": "HNLMS Jacob van Heemskerck",
+  "ko": "HNLMS 야코프 판 헤임스케르크"
+ },
+ "te_late_start_hnlms_karel_doorman": {
+  "en": "HNLMS Karel Doorman",
+  "ko": "HNLMS 카럴 도르만"
+ },
+ "te_late_start_hnlms_tromp": {
+  "en": "HNLMS Tromp",
+  "ko": "HNLMS 트롬프"
+ },
+ "te_late_start_ho": {
+  "en": "Ho",
+  "ko": "호"
+ },
+ "te_late_start_hodge": {
+  "en": "Hodge",
+  "ko": "하지"
+ },
+ "te_late_start_hoegner": {
+  "en": "Hoegner",
+  "ko": "회그너"
+ },
+ "te_late_start_hoernle": {
+  "en": "Hoernle",
+  "ko": "회른레"
+ },
+ "te_late_start_hofmeyr": {
+  "en": "Hofmeyr",
+  "ko": "호프메이어"
+ },
+ "te_late_start_holland": {
+  "en": "Holland",
+  "ko": "홀랜드"
+ },
+ "te_late_start_home_fleet": {
+  "en": "Home Fleet",
+  "ko": "본토 함대"
+ },
+ "te_late_start_home_forces": {
+  "en": "Home Forces",
+  "ko": "본토 방위군"
+ },
+ "te_late_start_hon_yong": {
+  "en": "Hon-yong",
+  "ko": "헌영"
+ },
+ "te_late_start_honduran_army": {
+  "en": "Honduran Army",
+  "ko": "온두라스 육군"
+ },
+ "te_late_start_horace": {
+  "en": "Horace",
+  "ko": "호러스"
+ },
+ "te_late_start_hossein": {
+  "en": "Hossein",
+  "ko": "호세인"
+ },
+ "te_late_start_hoxha": {
+  "en": "Hoxha",
+  "ko": "호자"
+ },
+ "te_late_start_hswms_aran": {
+  "en": "HSwMS Äran",
+  "ko": "HSwMS 에란"
+ },
+ "te_late_start_hswms_drottning_victoria": {
+  "en": "HSwMS Drottning Victoria",
+  "ko": "HSwMS 드로트닝 빅토리아"
+ },
+ "te_late_start_hswms_fylgia": {
+  "en": "HSwMS Fylgia",
+  "ko": "HSwMS 퓔기아"
+ },
+ "te_late_start_hswms_gotland": {
+  "en": "HSwMS Gotland",
+  "ko": "HSwMS 고틀란드"
+ },
+ "te_late_start_hswms_gustaf_v": {
+  "en": "HSwMS Gustaf V",
+  "ko": "HSwMS 구스타프 5세"
+ },
+ "te_late_start_hswms_manligheten": {
+  "en": "HSwMS Manligheten",
+  "ko": "HSwMS 만리그헤텐"
+ },
+ "te_late_start_hswms_oscar_ii": {
+  "en": "HSwMS Oscar II",
+  "ko": "HSwMS 오스카르 2세"
+ },
+ "te_late_start_hswms_sverige": {
+  "en": "HSwMS Sverige",
+  "ko": "HSwMS 스베리예"
+ },
+ "te_late_start_hswms_tapperheten": {
+  "en": "HSwMS Tapperheten",
+  "ko": "HSwMS 타페르헤텐"
+ },
+ "te_late_start_htms_sri_ayudhya": {
+  "en": "HTMS Sri Ayudhya",
+  "ko": "HTMS 시 아유타야"
+ },
+ "te_late_start_hu": {
+  "en": "Hu",
+  "ko": "후"
+ },
+ "te_late_start_hubertus": {
+  "en": "Hubertus",
+  "ko": "휘베르튀스"
+ },
+ "te_late_start_huddleston": {
+  "en": "Huddleston",
+  "ko": "허들스턴"
+ },
+ "te_late_start_huggins": {
+  "en": "Huggins",
+  "ko": "허긴스"
+ },
+ "te_late_start_hungarian_army": {
+  "en": "Hungarian Army",
+  "ko": "헝가리 육군"
+ },
+ "te_late_start_huu_tu": {
+  "en": "Huu Tu",
+  "ko": "흐우 뜨"
+ },
+ "te_late_start_ibrahim": {
+  "en": "Ibrahim",
+  "ko": "이브라힘"
+ },
+ "te_late_start_icelandic_police": {
+  "en": "Icelandic Police",
+  "ko": "아이슬란드 경찰"
+ },
+ "te_late_start_ichiro": {
+  "en": "Ichiro",
+  "ko": "이치로"
+ },
+ "te_late_start_il_sung": {
+  "en": "Il-sung",
+  "ko": "일성"
+ },
+ "te_late_start_ili_national_army": {
+  "en": "Ili National Army",
+  "ko": "이리 민족군"
+ },
+ "te_late_start_imam_muhammad": {
+  "en": "Imam Muhammad",
+  "ko": "이맘 무함마드"
+ },
+ "te_late_start_imam_s_army": {
+  "en": "Imam's Army",
+  "ko": "이맘의 군대"
+ },
+ "te_late_start_imam_yahya": {
+  "en": "Imam Yahya",
+  "ko": "이맘 야흐야"
+ },
+ "te_late_start_imperial_ethiopian_army": {
+  "en": "Imperial Ethiopian Army",
+  "ko": "에티오피아 제국군"
+ },
+ "te_late_start_imperial_iranian_army": {
+  "en": "Imperial Iranian Army",
+  "ko": "이란 제국군"
+ },
+ "te_late_start_ingram": {
+  "en": "Ingram",
+  "ko": "잉그럼"
+ },
+ "te_late_start_international_gendarmerie": {
+  "en": "International Gendarmerie",
+  "ko": "국제 헌병대"
+ },
+ "te_late_start_iraj": {
+  "en": "Iraj",
+  "ko": "이라지"
+ },
+ "te_late_start_irish_army": {
+  "en": "Irish Army",
+  "ko": "아일랜드 육군"
+ },
+ "te_late_start_ishaq_beg": {
+  "en": "Ishaq Beg",
+  "ko": "이스하크 베그"
+ },
+ "te_late_start_ismail": {
+  "en": "Ismail",
+  "ko": "이스마일"
+ },
+ "te_late_start_ismet": {
+  "en": "İsmet",
+  "ko": "이스메트"
+ },
+ "te_late_start_italian_army_and_carabinieri": {
+  "en": "Italian Army and Carabinieri",
+  "ko": "이탈리아 육군과 카라비니에리"
+ },
+ "te_late_start_italian_navy": {
+  "en": "Italian Navy",
+  "ko": "이탈리아 해군"
+ },
+ "te_late_start_iuliu": {
+  "en": "Iuliu",
+  "ko": "이울리우"
+ },
+ "te_late_start_ivan": {
+  "en": "Ivan",
+  "ko": "이반"
+ },
+ "te_late_start_jacob": {
+  "en": "Jacob",
+  "ko": "야코프"
+ },
+ "te_late_start_jacob_l": {
+  "en": "Jacob L.",
+  "ko": "제이컵 L."
+ },
+ "te_late_start_jacobo": {
+  "en": "Jacobo",
+  "ko": "하코보"
+ },
+ "te_late_start_jafar": {
+  "en": "Jafar",
+  "ko": "자파르"
+ },
+ "te_late_start_jakob": {
+  "en": "Jakob",
+  "ko": "야코프"
+ },
+ "te_late_start_jalandoni": {
+  "en": "Jalandoni",
+  "ko": "할란도니"
+ },
+ "te_late_start_james_g": {
+  "en": "James G.",
+  "ko": "제임스 G."
+ },
+ "te_late_start_jan": {
+  "en": "Jan",
+  "ko": "얀"
+ },
+ "te_late_start_jan_hendrik": {
+  "en": "Jan Hendrik",
+  "ko": "얀 헨드릭"
+ },
+ "te_late_start_jang_bahadur_rana": {
+  "en": "Jang Bahadur Rana",
+  "ko": "장 바하두르 라나"
+ },
+ "te_late_start_jarl": {
+  "en": "Jarl",
+  "ko": "야를"
+ },
+ "te_late_start_jawaharlal": {
+  "en": "Jawaharlal",
+  "ko": "자와할랄"
+ },
+ "te_late_start_jean": {
+  "en": "Jean",
+  "ko": "장"
+ },
+ "te_late_start_jean_baptiste": {
+  "en": "Jean-Baptiste",
+  "ko": "장바티스트"
+ },
+ "te_late_start_jeanne_d_arc": {
+  "en": "Jeanne d'Arc",
+  "ko": "잔 다르크"
+ },
+ "te_late_start_jeno": {
+  "en": "Jenő",
+  "ko": "예뇌"
+ },
+ "te_late_start_jimenez": {
+  "en": "Jiménez",
+  "ko": "히메네스"
+ },
+ "te_late_start_jinnah": {
+  "en": "Jinnah",
+  "ko": "진나"
+ },
+ "te_late_start_john": {
+  "en": "John",
+  "ko": "존"
+ },
+ "te_late_start_john_bagot": {
+  "en": "John Bagot",
+  "ko": "존 배고트"
+ },
+ "te_late_start_john_h": {
+  "en": "John H.",
+  "ko": "존 H."
+ },
+ "te_late_start_john_r": {
+  "en": "John R.",
+  "ko": "존 R."
+ },
+ "te_late_start_jonas_h": {
+  "en": "Jonas H.",
+  "ko": "조너스 H."
+ },
+ "te_late_start_jones": {
+  "en": "Jones",
+  "ko": "존스"
+ },
+ "te_late_start_jorge_eliecer": {
+  "en": "Jorge Eliécer",
+  "ko": "호르헤 엘리에세르"
+ },
+ "te_late_start_jose": {
+  "en": "José",
+  "ko": "호세"
+ },
+ "te_late_start_jose_antonio": {
+  "en": "José Antonio",
+  "ko": "호세 안토니오"
+ },
+ "te_late_start_jose_brz": {
+  "en": "José",
+  "ko": "조제"
+ },
+ "te_late_start_jose_luis": {
+  "en": "José Luis",
+  "ko": "호세 루이스"
+ },
+ "te_late_start_jose_maria": {
+  "en": "José María",
+  "ko": "호세 마리아"
+ },
+ "te_late_start_josef": {
+  "en": "Josef",
+  "ko": "요제프"
+ },
+ "te_late_start_joseph": {
+  "en": "Joseph",
+  "ko": "이오시프"
+ },
+ "te_late_start_joseph_de": {
+  "en": "Joseph de",
+  "ko": "조제프 드"
+ },
+ "te_late_start_joseph_t": {
+  "en": "Joseph T.",
+  "ko": "조지프 T."
+ },
+ "te_late_start_josip_broz": {
+  "en": "Josip Broz",
+  "ko": "요시프 브로즈"
+ },
+ "te_late_start_jozef": {
+  "en": "Jozef",
+  "ko": "요제프"
+ },
+ "te_late_start_jozsef": {
+  "en": "József",
+  "ko": "요제프"
+ },
+ "te_late_start_juan": {
+  "en": "Juan",
+  "ko": "후안"
+ },
+ "te_late_start_juan_antonio": {
+  "en": "Juan Antonio",
+  "ko": "후안 안토니오"
+ },
+ "te_late_start_juan_domingo": {
+  "en": "Juan Domingo",
+  "ko": "후안 도밍고"
+ },
+ "te_late_start_juan_jose": {
+  "en": "Juan José",
+  "ko": "후안 호세"
+ },
+ "te_late_start_juan_jose_de": {
+  "en": "Juan José de",
+  "ko": "후안 호세 데"
+ },
+ "te_late_start_juan_manuel": {
+  "en": "Juan Manuel",
+  "ko": "후안 마누엘"
+ },
+ "te_late_start_juho_kusti": {
+  "en": "Juho Kusti",
+  "ko": "유호 쿠스티"
+ },
+ "te_late_start_juin": {
+  "en": "Juin",
+  "ko": "쥐앵"
+ },
+ "te_late_start_juliana": {
+  "en": "Juliana",
+  "ko": "율리아나"
+ },
+ "te_late_start_jung": {
+  "en": "Jung",
+  "ko": "융"
+ },
+ "te_late_start_kaganovich": {
+  "en": "Kaganovich",
+  "ko": "카가노비치"
+ },
+ "te_late_start_kagawa": {
+  "en": "Kagawa",
+  "ko": "가가와"
+ },
+ "te_late_start_kai_shek": {
+  "en": "Kai-shek",
+  "ko": "제스"
+ },
+ "te_late_start_kaiser": {
+  "en": "Kaiser",
+  "ko": "카이저"
+ },
+ "te_late_start_kalinin": {
+  "en": "Kalinin",
+  "ko": "칼리닌"
+ },
+ "te_late_start_kamil": {
+  "en": "Kamil",
+  "ko": "카밀"
+ },
+ "te_late_start_kardelj": {
+  "en": "Kardelj",
+  "ko": "카르델"
+ },
+ "te_late_start_karl": {
+  "en": "Karl",
+  "ko": "카를"
+ },
+ "te_late_start_karl_august": {
+  "en": "Karl-August",
+  "ko": "카를아우구스트"
+ },
+ "te_late_start_katayama": {
+  "en": "Katayama",
+  "ko": "가타야마"
+ },
+ "te_late_start_kaviani": {
+  "en": "Kaviani",
+  "ko": "카비아니"
+ },
+ "te_late_start_kekkonen": {
+  "en": "Kekkonen",
+  "ko": "케코넨"
+ },
+ "te_late_start_khalid": {
+  "en": "Khalid",
+  "ko": "칼리드"
+ },
+ "te_late_start_khammao": {
+  "en": "Khammao",
+  "ko": "캄마오"
+ },
+ "te_late_start_khan": {
+  "en": "Khan",
+  "ko": "칸"
+ },
+ "te_late_start_khorloogiin": {
+  "en": "Khorloogiin",
+  "ko": "허를러긴"
+ },
+ "te_late_start_khuang": {
+  "en": "Khuang",
+  "ko": "쿠앙"
+ },
+ "te_late_start_kijuro": {
+  "en": "Kijuro",
+  "ko": "기주로"
+ },
+ "te_late_start_kim": {
+  "en": "Kim",
+  "ko": "김"
+ },
+ "te_late_start_kimon": {
+  "en": "Kimon",
+  "ko": "키몬"
+ },
+ "te_late_start_king": {
+  "en": "King",
+  "ko": "국왕"
+ },
+ "te_late_start_king_abdulaziz": {
+  "en": "King Abdulaziz",
+  "ko": "국왕 압둘아지즈"
+ },
+ "te_late_start_king_ananda": {
+  "en": "King Ananda",
+  "ko": "국왕 아난다"
+ },
+ "te_late_start_king_can": {
+  "en": "King",
+  "ko": "킹"
+ },
+ "te_late_start_king_faisal_ii": {
+  "en": "King Faisal II",
+  "ko": "국왕 파이살 2세"
+ },
+ "te_late_start_king_farouk": {
+  "en": "King Farouk",
+  "ko": "국왕 파루크"
+ },
+ "te_late_start_king_jigme": {
+  "en": "King Jigme",
+  "ko": "국왕 지그메"
+ },
+ "te_late_start_king_mohammed": {
+  "en": "King Mohammed",
+  "ko": "국왕 모하메드"
+ },
+ "te_late_start_king_tribhuvan": {
+  "en": "King Tribhuvan",
+  "ko": "국왕 트리부반"
+ },
+ "te_late_start_kirov": {
+  "en": "Kirov",
+  "ko": "키로프"
+ },
+ "te_late_start_klement": {
+  "en": "Klement",
+  "ko": "클레멘트"
+ },
+ "te_late_start_knud": {
+  "en": "Knud",
+  "ko": "크누드"
+ },
+ "te_late_start_kobelt": {
+  "en": "Kobelt",
+  "ko": "코벨트"
+ },
+ "te_late_start_koca": {
+  "en": "Koča",
+  "ko": "코차"
+ },
+ "te_late_start_koenig": {
+  "en": "Koenig",
+  "ko": "쾨니그"
+ },
+ "te_late_start_konev": {
+  "en": "Konev",
+  "ko": "코네프"
+ },
+ "te_late_start_konrad": {
+  "en": "Konrad",
+  "ko": "콘라트"
+ },
+ "te_late_start_konstantin": {
+  "en": "Konstantin",
+  "ko": "콘스탄틴"
+ },
+ "te_late_start_konstantinos": {
+  "en": "Konstantinos",
+  "ko": "콘스탄티노스"
+ },
+ "te_late_start_korean_constabulary": {
+  "en": "Korean Constabulary",
+  "ko": "조선경비대"
+ },
+ "te_late_start_krasny_kavkaz": {
+  "en": "Krasny Kavkaz",
+  "ko": "크라스니 캅카스"
+ },
+ "te_late_start_krasny_krym": {
+  "en": "Krasny Krym",
+  "ko": "크라스니 크림"
+ },
+ "te_late_start_kristensen": {
+  "en": "Kristensen",
+  "ko": "크리스텐센"
+ },
+ "te_late_start_kruls": {
+  "en": "Kruls",
+  "ko": "크륄스"
+ },
+ "te_late_start_ku": {
+  "en": "Ku",
+  "ko": "구"
+ },
+ "te_late_start_kulz": {
+  "en": "Külz",
+  "ko": "퀼츠"
+ },
+ "te_late_start_kurt": {
+  "en": "Kurt",
+  "ko": "쿠르트"
+ },
+ "te_late_start_kuznetsov": {
+  "en": "Kuznetsov",
+  "ko": "쿠즈네초프"
+ },
+ "te_late_start_lan": {
+  "en": "Lan",
+  "ko": "란"
+ },
+ "te_late_start_lao_issara": {
+  "en": "Lao Issara",
+  "ko": "라오 이사라"
+ },
+ "te_late_start_laureano": {
+  "en": "Laureano",
+  "ko": "라우레아노"
+ },
+ "te_late_start_lazaro": {
+  "en": "Lázaro",
+  "ko": "라사로"
+ },
+ "te_late_start_le": {
+  "en": "Le",
+  "ko": "레"
+ },
+ "te_late_start_lebanese_army": {
+  "en": "Lebanese Army",
+  "ko": "레바논 육군"
+ },
+ "te_late_start_leclerc": {
+  "en": "Leclerc",
+  "ko": "르클레르"
+ },
+ "te_late_start_lembede": {
+  "en": "Lembede",
+  "ko": "렘베데"
+ },
+ "te_late_start_lemonnier": {
+  "en": "Lemonnier",
+  "ko": "르모니에"
+ },
+ "te_late_start_leningrad_and_baltic_military_districts": {
+  "en": "Leningrad and Baltic Military Districts",
+  "ko": "레닌그라드 및 발트 군관구"
+ },
+ "te_late_start_leo": {
+  "en": "Leo",
+  "ko": "레오"
+ },
+ "te_late_start_leon": {
+  "en": "Léon",
+  "ko": "레옹"
+ },
+ "te_late_start_leonid": {
+  "en": "Leonid",
+  "ko": "레오니트"
+ },
+ "te_late_start_leopold": {
+  "en": "Leopold",
+  "ko": "레오폴트"
+ },
+ "te_late_start_lescot": {
+  "en": "Lescot",
+  "ko": "레스코"
+ },
+ "te_late_start_lettrich": {
+  "en": "Lettrich",
+  "ko": "레트리흐"
+ },
+ "te_late_start_li": {
+  "en": "Li",
+  "ko": "리"
+ },
+ "te_late_start_liang": {
+  "en": "Liang",
+  "ko": "량"
+ },
+ "te_late_start_lianzhong": {
+  "en": "Lianzhong",
+  "ko": "롄중"
+ },
+ "te_late_start_liberian_frontier_force": {
+  "en": "Liberian Frontier Force",
+  "ko": "라이베리아 국경수비대"
+ },
+ "te_late_start_lifu": {
+  "en": "Lifu",
+  "ko": "리푸"
+ },
+ "te_late_start_lin": {
+  "en": "Lin",
+  "ko": "린"
+ },
+ "te_late_start_linhares": {
+  "en": "Linhares",
+  "ko": "리냐레스"
+ },
+ "te_late_start_liu": {
+  "en": "Liu",
+  "ko": "류"
+ },
+ "te_late_start_lleras_camargo": {
+  "en": "Lleras Camargo",
+  "ko": "예라스 카마르고"
+ },
+ "te_late_start_lockhart": {
+  "en": "Lockhart",
+  "ko": "록하트"
+ },
+ "te_late_start_long": {
+  "en": "Long",
+  "ko": "룽"
+ },
+ "te_late_start_lucius_d": {
+  "en": "Lucius D.",
+  "ko": "루셔스 D."
+ },
+ "te_late_start_ludolph": {
+  "en": "Ludolph",
+  "ko": "뤼돌프"
+ },
+ "te_late_start_ludvik": {
+  "en": "Ludvík",
+  "ko": "루드비크"
+ },
+ "te_late_start_ludwig": {
+  "en": "Ludwig",
+  "ko": "루트비히"
+ },
+ "te_late_start_luigi_cadorna": {
+  "en": "Luigi Cadorna",
+  "ko": "루이지 카도르나"
+ },
+ "te_late_start_luigi_di_savoia_duca_degli_abruzzi": {
+  "en": "Luigi di Savoia Duca degli Abruzzi",
+  "ko": "루이지 디 사보이아 두카 델리 아브루치"
+ },
+ "te_late_start_luis": {
+  "en": "Luís",
+  "ko": "루이스"
+ },
+ "te_late_start_luis_2": {
+  "en": "Luis",
+  "ko": "루이스"
+ },
+ "te_late_start_luis_alberto_de": {
+  "en": "Luis Alberto de",
+  "ko": "루이스 알베르토 데"
+ },
+ "te_late_start_luis_carlos": {
+  "en": "Luís Carlos",
+  "ko": "루이스 카를루스"
+ },
+ "te_late_start_lundqvist": {
+  "en": "Lundqvist",
+  "ko": "룬드크비스트"
+ },
+ "te_late_start_luxembourg_army": {
+  "en": "Luxembourg Army",
+  "ko": "룩셈부르크 육군"
+ },
+ "te_late_start_lyttelton": {
+  "en": "Lyttelton",
+  "ko": "리틀턴"
+ },
+ "te_late_start_lyuh": {
+  "en": "Lyuh",
+  "ko": "여"
+ },
+ "te_late_start_ma": {
+  "en": "Ma",
+  "ko": "마"
+ },
+ "te_late_start_macarthur": {
+  "en": "MacArthur",
+  "ko": "맥아더"
+ },
+ "te_late_start_madeley": {
+  "en": "Madeley",
+  "ko": "매들리"
+ },
+ "te_late_start_magalhaes_correia": {
+  "en": "Magalhães Correia",
+  "ko": "마갈량이스 코헤이아"
+ },
+ "te_late_start_mahatma": {
+  "en": "Mahatma",
+  "ko": "마하트마"
+ },
+ "te_late_start_mahidol": {
+  "en": "Mahidol",
+  "ko": "마히돈"
+ },
+ "te_late_start_mahmoud": {
+  "en": "Mahmoud",
+  "ko": "마흐무드"
+ },
+ "te_late_start_maier": {
+  "en": "Maier",
+  "ko": "마이어"
+ },
+ "te_late_start_malan": {
+  "en": "Malan",
+  "ko": "말란"
+ },
+ "te_late_start_malinovsky": {
+  "en": "Malinovsky",
+  "ko": "말리놉스키"
+ },
+ "te_late_start_man_sik": {
+  "en": "Man-sik",
+  "ko": "만식"
+ },
+ "te_late_start_maniu": {
+  "en": "Maniu",
+  "ko": "마니우"
+ },
+ "te_late_start_mannerheim": {
+  "en": "Mannerheim",
+  "ko": "만네르헤임"
+ },
+ "te_late_start_manuel": {
+  "en": "Manuel",
+  "ko": "마누엘"
+ },
+ "te_late_start_manuel_a": {
+  "en": "Manuel A.",
+  "ko": "마누엘 A."
+ },
+ "te_late_start_mao": {
+  "en": "Mao",
+  "ko": "마오"
+ },
+ "te_late_start_marcos": {
+  "en": "Marcos",
+  "ko": "마르코스"
+ },
+ "te_late_start_marie_pierre": {
+  "en": "Marie-Pierre",
+  "ko": "마리피에르"
+ },
+ "te_late_start_mark_w": {
+  "en": "Mark W.",
+  "ko": "마크 W."
+ },
+ "te_late_start_marks": {
+  "en": "Marks",
+  "ko": "마크스"
+ },
+ "te_late_start_martin_artajo": {
+  "en": "Martín-Artajo",
+  "ko": "마르틴아르타호"
+ },
+ "te_late_start_mast": {
+  "en": "Mast",
+  "ko": "마스트"
+ },
+ "te_late_start_master": {
+  "en": "Master",
+  "ko": "대사"
+ },
+ "te_late_start_matyas": {
+  "en": "Mátyás",
+  "ko": "마차시"
+ },
+ "te_late_start_maurice": {
+  "en": "Maurice",
+  "ko": "모리스"
+ },
+ "te_late_start_maxim_gorky": {
+  "en": "Maxim Gorky",
+  "ko": "막심 고리키"
+ },
+ "te_late_start_mckenna": {
+  "en": "McKenna",
+  "ko": "매케나"
+ },
+ "te_late_start_mcnarney": {
+  "en": "McNarney",
+  "ko": "맥나니"
+ },
+ "te_late_start_mecidiye": {
+  "en": "Mecidiye",
+  "ko": "메지디예"
+ },
+ "te_late_start_mediterranean_fleet": {
+  "en": "Mediterranean Fleet",
+  "ko": "지중해 함대"
+ },
+ "te_late_start_menderes": {
+  "en": "Menderes",
+  "ko": "멘데레스"
+ },
+ "te_late_start_mendez_nunez": {
+  "en": "Méndez Núñez",
+  "ko": "멘데스 누녜스"
+ },
+ "te_late_start_menzies": {
+  "en": "Menzies",
+  "ko": "멘지스"
+ },
+ "te_late_start_mexican_army": {
+  "en": "Mexican Army",
+  "ko": "멕시코 육군"
+ },
+ "te_late_start_micha": {
+  "en": "Michał",
+  "ko": "미하우"
+ },
+ "te_late_start_michael": {
+  "en": "Michael",
+  "ko": "미하이"
+ },
+ "te_late_start_middle_east_land_forces": {
+  "en": "Middle East Land Forces",
+  "ko": "중동 지상군"
+ },
+ "te_late_start_miguel": {
+  "en": "Miguel",
+  "ko": "미겔"
+ },
+ "te_late_start_miguel_de_cervantes": {
+  "en": "Miguel de Cervantes",
+  "ko": "미겔 데 세르반테스"
+ },
+ "te_late_start_mikoajczyk": {
+  "en": "Mikołajczyk",
+  "ko": "미코와이치크"
+ },
+ "te_late_start_mikoyan": {
+  "en": "Mikoyan",
+  "ko": "미코얀"
+ },
+ "te_late_start_minas_geraes": {
+  "en": "Minas Geraes",
+  "ko": "미나스 제라이스"
+ },
+ "te_late_start_mindszenty": {
+  "en": "Mindszenty",
+  "ko": "민드센티"
+ },
+ "te_late_start_minobe": {
+  "en": "Minobe",
+  "ko": "미노베"
+ },
+ "te_late_start_mohamed_amin": {
+  "en": "Mohamed Amin",
+  "ko": "모하메드 아민"
+ },
+ "te_late_start_mohammad": {
+  "en": "Mohammad",
+  "ko": "모하마드"
+ },
+ "te_late_start_mohammad_hashim": {
+  "en": "Mohammad Hashim",
+  "ko": "모하마드 하심"
+ },
+ "te_late_start_mohammed": {
+  "en": "Mohammed",
+  "ko": "모하메드"
+ },
+ "te_late_start_mohan_shumsher": {
+  "en": "Mohan Shumsher",
+  "ko": "모한 샴셰르"
+ },
+ "te_late_start_moisiu": {
+  "en": "Moisiu",
+  "ko": "모이시우"
+ },
+ "te_late_start_molotov": {
+  "en": "Molotov",
+  "ko": "몰로토프"
+ },
+ "te_late_start_monck_mason_moore": {
+  "en": "Monck-Mason Moore",
+  "ko": "멍크메이슨 무어"
+ },
+ "te_late_start_mongolian_people_s_army": {
+  "en": "Mongolian People's Army",
+  "ko": "몽골 인민군"
+ },
+ "te_late_start_montcalm": {
+  "en": "Montcalm",
+  "ko": "몽칼름"
+ },
+ "te_late_start_montgomery": {
+  "en": "Montgomery",
+  "ko": "몽고메리"
+ },
+ "te_late_start_mora_valverde": {
+  "en": "Mora Valverde",
+  "ko": "모라 발베르데"
+ },
+ "te_late_start_morinigo": {
+  "en": "Morínigo",
+  "ko": "모리니고"
+ },
+ "te_late_start_moroccan_goums_and_royal_guard": {
+  "en": "Moroccan Goums and Royal Guard",
+  "ko": "모로코 구미에와 왕실 근위대"
+ },
+ "te_late_start_mosaddegh": {
+  "en": "Mosaddegh",
+  "ko": "모사데크"
+ },
+ "te_late_start_moscow_and_volga_military_districts": {
+  "en": "Moscow and Volga Military Districts",
+  "ko": "모스크바 및 볼가 군관구"
+ },
+ "te_late_start_muhammad": {
+  "en": "Muhammad",
+  "ko": "무함마드"
+ },
+ "te_late_start_muhammad_ali": {
+  "en": "Muhammad Ali",
+  "ko": "무함마드 알리"
+ },
+ "te_late_start_muhammad_ibn_ibrahim": {
+  "en": "Muhammad ibn Ibrahim",
+  "ko": "무함마드 이븐 이브라힘"
+ },
+ "te_late_start_mulcahy": {
+  "en": "Mulcahy",
+  "ko": "멀케이히"
+ },
+ "te_late_start_muller": {
+  "en": "Müller",
+  "ko": "뮐러"
+ },
+ "te_late_start_munonov": {
+  "en": "Munonov",
+  "ko": "무노노프"
+ },
+ "te_late_start_munoz_grandes": {
+  "en": "Muñoz Grandes",
+  "ko": "무뇨스 그란데스"
+ },
+ "te_late_start_murmansk": {
+  "en": "Murmansk",
+  "ko": "무르만스크"
+ },
+ "te_late_start_muscat_levies": {
+  "en": "Muscat Levies",
+  "ko": "무스카트 징모대"
+ },
+ "te_late_start_mustafa": {
+  "en": "Mustafa",
+  "ko": "무스타파"
+ },
+ "te_late_start_nasution": {
+  "en": "Nasution",
+  "ko": "나수티온"
+ },
+ "te_late_start_national_army": {
+  "en": "National Army",
+  "ko": "국민군"
+ },
+ "te_late_start_national_guard": {
+  "en": "National Guard",
+  "ko": "국가 경비대"
+ },
+ "te_late_start_national_police": {
+  "en": "National Police",
+  "ko": "국립 경찰"
+ },
+ "te_late_start_navarra": {
+  "en": "Navarra",
+  "ko": "나바라"
+ },
+ "te_late_start_nehru": {
+  "en": "Nehru",
+  "ko": "네루"
+ },
+ "te_late_start_nenni": {
+  "en": "Nenni",
+  "ko": "넨니"
+ },
+ "te_late_start_new_fourth_army_and_shandong_field_army": {
+  "en": "New Fourth Army and Shandong Field Army",
+  "ko": "신사군 및 산둥 야전군"
+ },
+ "te_late_start_new_zealand_army": {
+  "en": "New Zealand Army",
+  "ko": "뉴질랜드 육군"
+ },
+ "te_late_start_newall": {
+  "en": "Newall",
+  "ko": "뉴월"
+ },
+ "te_late_start_newfoundland_regiment": {
+  "en": "Newfoundland Regiment",
+  "ko": "뉴펀들랜드 연대"
+ },
+ "te_late_start_ngawang_sungrab": {
+  "en": "Ngawang Sungrab",
+  "ko": "아왕 숭랍"
+ },
+ "te_late_start_nguyen": {
+  "en": "Nguyen",
+  "ko": "응우옌"
+ },
+ "te_late_start_nguyen_giap": {
+  "en": "Nguyen Giap",
+  "ko": "응우옌 잡"
+ },
+ "te_late_start_nie": {
+  "en": "Nie",
+  "ko": "녜"
+ },
+ "te_late_start_nikola": {
+  "en": "Nikola",
+  "ko": "니콜라"
+ },
+ "te_late_start_nikolai": {
+  "en": "Nikolai",
+  "ko": "니콜라이"
+ },
+ "te_late_start_nikos": {
+  "en": "Nikos",
+  "ko": "니코스"
+ },
+ "te_late_start_nimitz": {
+  "en": "Nimitz",
+  "ko": "니미츠"
+ },
+ "te_late_start_nobs": {
+  "en": "Nobs",
+  "ko": "놉스"
+ },
+ "te_late_start_norman": {
+  "en": "Norman",
+  "ko": "노먼"
+ },
+ "te_late_start_norodom": {
+  "en": "Norodom",
+  "ko": "노로돔"
+ },
+ "te_late_start_north_western_army": {
+  "en": "North Western Army",
+  "ko": "북서군"
+ },
+ "te_late_start_northeast_command": {
+  "en": "Northeast Command",
+  "ko": "동북 사령부"
+ },
+ "te_late_start_northeast_people_s_autonomous_army": {
+  "en": "Northeast People's Autonomous Army",
+  "ko": "동북 인민 자치군"
+ },
+ "te_late_start_northwest_headquarters": {
+  "en": "Northwest Headquarters",
+  "ko": "서북 행영"
+ },
+ "te_late_start_norton": {
+  "en": "Norton",
+  "ko": "노턴"
+ },
+ "te_late_start_norwegian_army": {
+  "en": "Norwegian Army",
+  "ko": "노르웨이 육군"
+ },
+ "te_late_start_nuri": {
+  "en": "Nuri",
+  "ko": "누리"
+ },
+ "te_late_start_o_connor": {
+  "en": "O'Connor",
+  "ko": "오코너"
+ },
+ "te_late_start_o_higgins": {
+  "en": "O'Higgins",
+  "ko": "오이긴스"
+ },
+ "te_late_start_odria": {
+  "en": "Odría",
+  "ko": "오드리아"
+ },
+ "te_late_start_oerip": {
+  "en": "Oerip",
+  "ko": "우립"
+ },
+ "te_late_start_of_egypt": {
+  "en": "of Egypt",
+  "ko": "이집트"
+ },
+ "te_late_start_of_gloucester": {
+  "en": "of Gloucester",
+  "ko": "글로스터"
+ },
+ "te_late_start_of_hejaz": {
+  "en": "of Hejaz",
+  "ko": "헤자즈"
+ },
+ "te_late_start_of_iraq": {
+  "en": "of Iraq",
+  "ko": "이라크"
+ },
+ "te_late_start_of_morocco": {
+  "en": "of Morocco",
+  "ko": "모로코"
+ },
+ "te_late_start_of_transjordan": {
+  "en": "of Transjordan",
+  "ko": "트란스요르단"
+ },
+ "te_late_start_ohlin": {
+  "en": "Ohlin",
+  "ko": "올린"
+ },
+ "te_late_start_oktyabrskaya_revolyutsiya": {
+  "en": "Oktyabrskaya Revolyutsiya",
+  "ko": "옥탸브리스카야 레볼류치야"
+ },
+ "te_late_start_oktyabrsky": {
+  "en": "Oktyabrsky",
+  "ko": "옥탸브리스키"
+ },
+ "te_late_start_olafur": {
+  "en": "Ólafur",
+  "ko": "올라퓌르"
+ },
+ "te_late_start_olav": {
+  "en": "Olav",
+  "ko": "올라프"
+ },
+ "te_late_start_oliver": {
+  "en": "Oliver",
+  "ko": "올리버"
+ },
+ "te_late_start_omurtak": {
+  "en": "Omurtak",
+  "ko": "오무르타크"
+ },
+ "te_late_start_orbay": {
+  "en": "Orbay",
+  "ko": "오르바이"
+ },
+ "te_late_start_oscar": {
+  "en": "Óscar",
+  "ko": "오스카르"
+ },
+ "te_late_start_osman": {
+  "en": "Osman",
+  "ko": "오스만"
+ },
+ "te_late_start_osmena": {
+  "en": "Osmeña",
+  "ko": "오스메냐"
+ },
+ "te_late_start_osten": {
+  "en": "Östen",
+  "ko": "외스텐"
+ },
+ "te_late_start_otto": {
+  "en": "Otto",
+  "ko": "오토"
+ },
+ "te_late_start_paasikivi": {
+  "en": "Paasikivi",
+  "ko": "파시키비"
+ },
+ "te_late_start_pacific_fleet": {
+  "en": "Pacific Fleet",
+  "ko": "태평양 함대"
+ },
+ "te_late_start_padma_shumsher": {
+  "en": "Padma Shumsher",
+  "ko": "파드마 샴셰르"
+ },
+ "te_late_start_paget": {
+  "en": "Paget",
+  "ko": "패짓"
+ },
+ "te_late_start_pahlavi": {
+  "en": "Pahlavi",
+  "ko": "팔라비"
+ },
+ "te_late_start_pak": {
+  "en": "Pak",
+  "ko": "박"
+ },
+ "te_late_start_palmiro": {
+  "en": "Palmiro",
+  "ko": "팔미로"
+ },
+ "te_late_start_paraguayan_army": {
+  "en": "Paraguayan Army",
+  "ko": "파라과이 육군"
+ },
+ "te_late_start_patel": {
+  "en": "Patel",
+  "ko": "파텔"
+ },
+ "te_late_start_patriarch": {
+  "en": "Patriarch",
+  "ko": "총대주교"
+ },
+ "te_late_start_paul_henri": {
+  "en": "Paul-Henri",
+  "ko": "폴앙리"
+ },
+ "te_late_start_paz_estenssoro": {
+  "en": "Paz Estenssoro",
+  "ko": "파스 에스텐소로"
+ },
+ "te_late_start_peace_preservation_corps": {
+  "en": "Peace Preservation Corps",
+  "ko": "보안대"
+ },
+ "te_late_start_pedro": {
+  "en": "Pedro",
+  "ko": "페드로"
+ },
+ "te_late_start_pedro_aurelio_de": {
+  "en": "Pedro Aurélio de",
+  "ko": "페드루 아우렐리우 드"
+ },
+ "te_late_start_peko": {
+  "en": "Peko",
+  "ko": "페코"
+ },
+ "te_late_start_pena": {
+  "en": "Peña",
+  "ko": "페냐"
+ },
+ "te_late_start_peng": {
+  "en": "Peng",
+  "ko": "펑"
+ },
+ "te_late_start_people_s_army_and_fedayeen": {
+  "en": "People's Army and Fedayeen",
+  "ko": "인민군과 페다인"
+ },
+ "te_late_start_people_s_security_army": {
+  "en": "People's Security Army",
+  "ko": "인민 치안군"
+ },
+ "te_late_start_per_albin": {
+  "en": "Per Albin",
+  "ko": "페르 알빈"
+ },
+ "te_late_start_perera": {
+  "en": "Perera",
+  "ko": "페레라"
+ },
+ "te_late_start_perez_damera": {
+  "en": "Pérez Dámera",
+  "ko": "페레스 다메라"
+ },
+ "te_late_start_perez_jimenez": {
+  "en": "Pérez Jiménez",
+  "ko": "페레스 히메네스"
+ },
+ "te_late_start_peron": {
+  "en": "Perón",
+  "ko": "페론"
+ },
+ "te_late_start_peruvian_army": {
+  "en": "Peruvian Army",
+  "ko": "페루 육군"
+ },
+ "te_late_start_peruvian_navy": {
+  "en": "Peruvian Navy",
+  "ko": "페루 해군"
+ },
+ "te_late_start_peter": {
+  "en": "Peter",
+  "ko": "피터"
+ },
+ "te_late_start_petkov": {
+  "en": "Petkov",
+  "ko": "페트코프"
+ },
+ "te_late_start_petru": {
+  "en": "Petru",
+  "ko": "페트루"
+ },
+ "te_late_start_phetsarath": {
+  "en": "Phetsarath",
+  "ko": "펫사랏"
+ },
+ "te_late_start_philippe": {
+  "en": "Philippe",
+  "ko": "필리프"
+ },
+ "te_late_start_philippine_army": {
+  "en": "Philippine Army",
+  "ko": "필리핀 육군"
+ },
+ "te_late_start_picado": {
+  "en": "Picado",
+  "ko": "피카도"
+ },
+ "te_late_start_pieck": {
+  "en": "Pieck",
+  "ko": "피크"
+ },
+ "te_late_start_pierre": {
+  "en": "Pierre",
+  "ko": "피에르"
+ },
+ "te_late_start_pietro": {
+  "en": "Pietro",
+  "ko": "피에트로"
+ },
+ "te_late_start_piron": {
+  "en": "Piron",
+  "ko": "피롱"
+ },
+ "te_late_start_pishevari": {
+  "en": "Pishevari",
+  "ko": "피셰바리"
+ },
+ "te_late_start_pistarini": {
+  "en": "Pistarini",
+  "ko": "피스타리니"
+ },
+ "te_late_start_pleven": {
+  "en": "Pleven",
+  "ko": "플레방"
+ },
+ "te_late_start_polish_people_s_army": {
+  "en": "Polish People's Army",
+  "ko": "폴란드 인민군"
+ },
+ "te_late_start_pompeo_magno": {
+  "en": "Pompeo Magno",
+  "ko": "폼페오 마뇨"
+ },
+ "te_late_start_poole": {
+  "en": "Poole",
+  "ko": "풀"
+ },
+ "te_late_start_popovic": {
+  "en": "Popović",
+  "ko": "포포비치"
+ },
+ "te_late_start_portuguese_army": {
+  "en": "Portuguese Army",
+  "ko": "포르투갈 육군"
+ },
+ "te_late_start_portuguese_navy": {
+  "en": "Portuguese Navy",
+  "ko": "포르투갈 해군"
+ },
+ "te_late_start_pramoj": {
+  "en": "Pramoj",
+  "ko": "쁘라못"
+ },
+ "te_late_start_prestes": {
+  "en": "Prestes",
+  "ko": "프레스치스"
+ },
+ "te_late_start_pridi": {
+  "en": "Pridi",
+  "ko": "쁘리디"
+ },
+ "te_late_start_prince": {
+  "en": "Prince",
+  "ko": "왕자"
+ },
+ "te_late_start_prince_abd_al_ilah": {
+  "en": "Prince Abd al-Ilah",
+  "ko": "왕자 압둘일라"
+ },
+ "te_late_start_prince_ahmad": {
+  "en": "Prince Ahmad",
+  "ko": "왕자 아마드"
+ },
+ "te_late_start_prince_ahmad_shah": {
+  "en": "Prince Ahmad Shah",
+  "ko": "왕자 아마드 샤"
+ },
+ "te_late_start_prince_ali_reza": {
+  "en": "Prince Ali Reza",
+  "ko": "왕자 알리 레자"
+ },
+ "te_late_start_prince_bhumibol": {
+  "en": "Prince Bhumibol",
+  "ko": "왕자 푸미폰"
+ },
+ "te_late_start_prince_ezzeddine": {
+  "en": "Prince Ezzeddine",
+  "ko": "왕자 이제딘"
+ },
+ "te_late_start_prince_hassan": {
+  "en": "Prince Hassan",
+  "ko": "왕자 하산"
+ },
+ "te_late_start_prince_henry": {
+  "en": "Prince Henry",
+  "ko": "왕자 헨리"
+ },
+ "te_late_start_prince_jigme_dorji": {
+  "en": "Prince Jigme Dorji",
+  "ko": "왕자 지그메 도르지"
+ },
+ "te_late_start_prince_mahendra": {
+  "en": "Prince Mahendra",
+  "ko": "왕자 마헨드라"
+ },
+ "te_late_start_prince_mansour": {
+  "en": "Prince Mansour",
+  "ko": "왕자 만수르"
+ },
+ "te_late_start_prince_mohammed_ali": {
+  "en": "Prince Mohammed Ali",
+  "ko": "왕자 모하메드 알리"
+ },
+ "te_late_start_prince_qaboos": {
+  "en": "Prince Qaboos",
+  "ko": "왕자 카부스"
+ },
+ "te_late_start_prince_siaosi": {
+  "en": "Prince Siaosi",
+  "ko": "왕자 시아오시"
+ },
+ "te_late_start_prince_talal": {
+  "en": "Prince Talal",
+  "ko": "왕자 탈랄"
+ },
+ "te_late_start_princess": {
+  "en": "Princess",
+  "ko": "공주"
+ },
+ "te_late_start_puaux": {
+  "en": "Puaux",
+  "ko": "퓌오"
+ },
+ "te_late_start_qasimi": {
+  "en": "Qasimi",
+  "ko": "카시미"
+ },
+ "te_late_start_qavam": {
+  "en": "Qavam",
+  "ko": "카밤"
+ },
+ "te_late_start_qazi": {
+  "en": "Qazi",
+  "ko": "카지"
+ },
+ "te_late_start_queen": {
+  "en": "Queen",
+  "ko": "여왕"
+ },
+ "te_late_start_queen_salote": {
+  "en": "Queen Sālote",
+  "ko": "여왕 살로테"
+ },
+ "te_late_start_r_a": {
+  "en": "R. A.",
+  "ko": "R. A."
+ },
+ "te_late_start_rafael": {
+  "en": "Rafael",
+  "ko": "라파엘"
+ },
+ "te_late_start_rafael_angel": {
+  "en": "Rafael Ángel",
+  "ko": "라파엘 앙헬"
+ },
+ "te_late_start_rafael_leonidas": {
+  "en": "Rafael Leónidas",
+  "ko": "라파엘 레오니다스"
+ },
+ "te_late_start_raffaele": {
+  "en": "Raffaele",
+  "ko": "라파엘레"
+ },
+ "te_late_start_raimondo_montecuccoli": {
+  "en": "Raimondo Montecuccoli",
+  "ko": "라이몬도 몬테쿠콜리"
+ },
+ "te_late_start_rakosi": {
+  "en": "Rákosi",
+  "ko": "라코시"
+ },
+ "te_late_start_ramon": {
+  "en": "Ramón",
+  "ko": "라몬"
+ },
+ "te_late_start_rana": {
+  "en": "Rana",
+  "ko": "라나"
+ },
+ "te_late_start_rankovic": {
+  "en": "Ranković",
+  "ko": "란코비치"
+ },
+ "te_late_start_ras_abebe": {
+  "en": "Ras Abebe",
+  "ko": "라스 아베베"
+ },
+ "te_late_start_ras_kassa": {
+  "en": "Ras Kassa",
+  "ko": "라스 카사"
+ },
+ "te_late_start_raymond_a": {
+  "en": "Raymond A.",
+  "ko": "레이먼드 A."
+ },
+ "te_late_start_razmara": {
+  "en": "Razmara",
+  "ko": "라즈마라"
+ },
+ "te_late_start_reinhold": {
+  "en": "Reinhold",
+  "ko": "라인홀트"
+ },
+ "te_late_start_rene": {
+  "en": "René",
+  "ko": "르네"
+ },
+ "te_late_start_repatriation_and_minesweeping_fleet": {
+  "en": "Repatriation and Minesweeping Fleet",
+  "ko": "복원·소해 함대"
+ },
+ "te_late_start_republic_of_china_navy": {
+  "en": "Republic of China Navy",
+  "ko": "중화민국 해군"
+ },
+ "te_late_start_rhee": {
+  "en": "Rhee",
+  "ko": "이"
+ },
+ "te_late_start_riad": {
+  "en": "Riad",
+  "ko": "리아드"
+ },
+ "te_late_start_richard": {
+  "en": "Richard",
+  "ko": "리처드"
+ },
+ "te_late_start_richelieu": {
+  "en": "Richelieu",
+  "ko": "리슐리외"
+ },
+ "te_late_start_rikizo": {
+  "en": "Rikizo",
+  "ko": "리키조"
+ },
+ "te_late_start_rio_grande_do_sul": {
+  "en": "Rio Grande do Sul",
+  "ko": "히우 그란데 두 술"
+ },
+ "te_late_start_rios": {
+  "en": "Ríos",
+  "ko": "리오스"
+ },
+ "te_late_start_rob": {
+  "en": "Rob",
+  "ko": "롭"
+ },
+ "te_late_start_robert": {
+  "en": "Robert",
+  "ko": "로버트"
+ },
+ "te_late_start_robert_a": {
+  "en": "Robert A.",
+  "ko": "로버트 A."
+ },
+ "te_late_start_robert_l": {
+  "en": "Robert L.",
+  "ko": "로버트 L."
+ },
+ "te_late_start_roberts": {
+  "en": "Roberts",
+  "ko": "로버츠"
+ },
+ "te_late_start_robertson": {
+  "en": "Robertson",
+  "ko": "로버트슨"
+ },
+ "te_late_start_rodion": {
+  "en": "Rodion",
+  "ko": "로디온"
+ },
+ "te_late_start_rokossovsky": {
+  "en": "Rokossovsky",
+  "ko": "로코솝스키"
+ },
+ "te_late_start_rola_zymierski": {
+  "en": "Rola-Żymierski",
+  "ko": "롤라지미에르스키"
+ },
+ "te_late_start_romanian_army": {
+  "en": "Romanian Army",
+  "ko": "루마니아 육군"
+ },
+ "te_late_start_romme": {
+  "en": "Romme",
+  "ko": "로메"
+ },
+ "te_late_start_romulo": {
+  "en": "Rómulo",
+  "ko": "로물로"
+ },
+ "te_late_start_rongzhen": {
+  "en": "Rongzhen",
+  "ko": "룽전"
+ },
+ "te_late_start_roxas": {
+  "en": "Roxas",
+  "ko": "로하스"
+ },
+ "te_late_start_royal_afghan_army": {
+  "en": "Royal Afghan Army",
+  "ko": "아프가니스탄 왕립 육군"
+ },
+ "te_late_start_royal_australian_navy": {
+  "en": "Royal Australian Navy",
+  "ko": "오스트레일리아 왕립 해군"
+ },
+ "te_late_start_royal_canadian_navy": {
+  "en": "Royal Canadian Navy",
+  "ko": "캐나다 왕립 해군"
+ },
+ "te_late_start_royal_danish_navy": {
+  "en": "Royal Danish Navy",
+  "ko": "덴마크 왕립 해군"
+ },
+ "te_late_start_royal_egyptian_army": {
+  "en": "Royal Egyptian Army",
+  "ko": "이집트 왕립 육군"
+ },
+ "te_late_start_royal_guards_and_militia": {
+  "en": "Royal Guards and Militia",
+  "ko": "왕실 근위대와 민병대"
+ },
+ "te_late_start_royal_hellenic_navy": {
+  "en": "Royal Hellenic Navy",
+  "ko": "그리스 왕립 해군"
+ },
+ "te_late_start_royal_indian_navy": {
+  "en": "Royal Indian Navy",
+  "ko": "인도 왕립 해군"
+ },
+ "te_late_start_royal_iraqi_army": {
+  "en": "Royal Iraqi Army",
+  "ko": "이라크 왕립 육군"
+ },
+ "te_late_start_royal_nepalese_army": {
+  "en": "Royal Nepalese Army",
+  "ko": "네팔 왕립 육군"
+ },
+ "te_late_start_royal_netherlands_army": {
+  "en": "Royal Netherlands Army",
+  "ko": "네덜란드 왕립 육군"
+ },
+ "te_late_start_royal_netherlands_indies_army": {
+  "en": "Royal Netherlands Indies Army",
+  "ko": "네덜란드령 동인도 왕립군"
+ },
+ "te_late_start_royal_netherlands_navy": {
+  "en": "Royal Netherlands Navy",
+  "ko": "네덜란드 왕립 해군"
+ },
+ "te_late_start_royal_new_zealand_navy": {
+  "en": "Royal New Zealand Navy",
+  "ko": "뉴질랜드 왕립 해군"
+ },
+ "te_late_start_royal_norwegian_navy": {
+  "en": "Royal Norwegian Navy",
+  "ko": "노르웨이 왕립 해군"
+ },
+ "te_late_start_royal_swedish_navy": {
+  "en": "Royal Swedish Navy",
+  "ko": "스웨덴 왕립 해군"
+ },
+ "te_late_start_royal_thai_army": {
+  "en": "Royal Thai Army",
+  "ko": "태국 왕립 육군"
+ },
+ "te_late_start_royal_thai_navy": {
+  "en": "Royal Thai Navy",
+  "ko": "태국 왕립 해군"
+ },
+ "te_late_start_ruge": {
+  "en": "Ruge",
+  "ko": "루게"
+ },
+ "te_late_start_russell_jr": {
+  "en": "Russell Jr.",
+  "ko": "러셀 주니어"
+ },
+ "te_late_start_s_a": {
+  "en": "S. A.",
+  "ko": "S. A."
+ },
+ "te_late_start_s_w_r_d": {
+  "en": "S. W. R. D.",
+  "ko": "S. W. R. D."
+ },
+ "te_late_start_saadallah": {
+  "en": "Saadallah",
+  "ko": "사아달라"
+ },
+ "te_late_start_salazar": {
+  "en": "Salazar",
+  "ko": "살라자르"
+ },
+ "te_late_start_salih": {
+  "en": "Salih",
+  "ko": "살리흐"
+ },
+ "te_late_start_salih_saib": {
+  "en": "Salih Saib",
+  "ko": "살리흐 사이브"
+ },
+ "te_late_start_salvador": {
+  "en": "Salvador",
+  "ko": "살바도르"
+ },
+ "te_late_start_salvadoran_army": {
+  "en": "Salvadoran Army",
+  "ko": "엘살바도르 육군"
+ },
+ "te_late_start_santos_costa": {
+  "en": "Santos Costa",
+  "ko": "산투스 코스타"
+ },
+ "te_late_start_sao_paulo": {
+  "en": "São Paulo",
+  "ko": "상 파울루"
+ },
+ "te_late_start_saracoglu": {
+  "en": "Saracoğlu",
+  "ko": "사라조을루"
+ },
+ "te_late_start_saudi_army_and_ikhwan_levies": {
+  "en": "Saudi Army and Ikhwan Levies",
+  "ko": "사우디 육군과 이크완 징모대"
+ },
+ "te_late_start_sayyid_abd_al_rahman": {
+  "en": "Sayyid Abd al-Rahman",
+  "ko": "사이이드 압둘라흐만"
+ },
+ "te_late_start_sayyid_ali": {
+  "en": "Sayyid Ali",
+  "ko": "사이이드 알리"
+ },
+ "te_late_start_scharf": {
+  "en": "Schärf",
+  "ko": "셰르프"
+ },
+ "te_late_start_schermerhorn": {
+  "en": "Schermerhorn",
+  "ko": "스헤르메르호른"
+ },
+ "te_late_start_schmid": {
+  "en": "Schmid",
+  "ko": "슈미트"
+ },
+ "te_late_start_schumacher": {
+  "en": "Schumacher",
+  "ko": "슈마허"
+ },
+ "te_late_start_scipione_africano": {
+  "en": "Scipione Africano",
+  "ko": "시피오네 아프리카노"
+ },
+ "te_late_start_second_and_twelfth_war_zones": {
+  "en": "Second and Twelfth War Zones",
+  "ko": "제2전구 및 제12전구"
+ },
+ "te_late_start_selassie": {
+  "en": "Selassie",
+  "ko": "셀라시에"
+ },
+ "te_late_start_senanayake": {
+  "en": "Senanayake",
+  "ko": "세나나야케"
+ },
+ "te_late_start_seni": {
+  "en": "Seni",
+  "ko": "세니"
+ },
+ "te_late_start_sergio": {
+  "en": "Sergio",
+  "ko": "세르히오"
+ },
+ "te_late_start_sevastopol": {
+  "en": "Sevastopol",
+  "ko": "세바스토폴"
+ },
+ "te_late_start_shah": {
+  "en": "Shah",
+  "ko": "샤"
+ },
+ "te_late_start_shah_mahmud": {
+  "en": "Shah Mahmud",
+  "ko": "샤 마흐무드"
+ },
+ "te_late_start_shah_mohammad_reza": {
+  "en": "Shah Mohammad Reza",
+  "ko": "샤 모하마드 레자"
+ },
+ "te_late_start_shanxi_chahar_hebei_field_army": {
+  "en": "Shanxi-Chahar-Hebei Field Army",
+  "ko": "진찰기 야전군"
+ },
+ "te_late_start_shanxi_hebei_shandong_henan_field_army": {
+  "en": "Shanxi-Hebei-Shandong-Henan Field Army",
+  "ko": "진기로예 야전군"
+ },
+ "te_late_start_shanxi_suiyuan_and_yan_an_armies": {
+  "en": "Shanxi-Suiyuan and Yan'an Armies",
+  "ko": "진수 및 옌안 부대"
+ },
+ "te_late_start_shaoqi": {
+  "en": "Shaoqi",
+  "ko": "사오치"
+ },
+ "te_late_start_sheikh_abdullah": {
+  "en": "Sheikh Abdullah",
+  "ko": "셰이크 압둘라"
+ },
+ "te_late_start_sheikh_ahmad": {
+  "en": "Sheikh Ahmad",
+  "ko": "셰이크 아마드"
+ },
+ "te_late_start_sheikh_hamad": {
+  "en": "Sheikh Hamad",
+  "ko": "셰이크 하마드"
+ },
+ "te_late_start_sheikh_isa": {
+  "en": "Sheikh Isa",
+  "ko": "셰이크 이사"
+ },
+ "te_late_start_sheikh_s_guards": {
+  "en": "Sheikh's Guards",
+  "ko": "셰이크 근위대"
+ },
+ "te_late_start_sheikh_salman": {
+  "en": "Sheikh Salman",
+  "ko": "셰이크 살만"
+ },
+ "te_late_start_sheikh_shakhbut": {
+  "en": "Sheikh Shakhbut",
+  "ko": "셰이크 샤크부트"
+ },
+ "te_late_start_sheikhs_guards": {
+  "en": "Sheikhs' Guards",
+  "ko": "셰이크들의 근위대"
+ },
+ "te_late_start_shidehara": {
+  "en": "Shidehara",
+  "ko": "시데하라"
+ },
+ "te_late_start_shigeru": {
+  "en": "Shigeru",
+  "ko": "시게루"
+ },
+ "te_late_start_shukri": {
+  "en": "Shukri",
+  "ko": "슈크리"
+ },
+ "te_late_start_shuming": {
+  "en": "Shuming",
+  "ko": "수밍"
+ },
+ "te_late_start_sidney": {
+  "en": "Sidney",
+  "ko": "시드니"
+ },
+ "te_late_start_sihanouk": {
+  "en": "Sihanouk",
+  "ko": "시아누크"
+ },
+ "te_late_start_simeon_ii": {
+  "en": "Simeon II",
+  "ko": "시메온 2세"
+ },
+ "te_late_start_simon": {
+  "en": "Simon",
+  "ko": "시몬"
+ },
+ "te_late_start_simpson": {
+  "en": "Simpson",
+  "ko": "심프슨"
+ },
+ "te_late_start_sir_bernard": {
+  "en": "Sir Bernard",
+  "ko": "서 버나드"
+ },
+ "te_late_start_sir_brian": {
+  "en": "Sir Brian",
+  "ko": "서 브라이언"
+ },
+ "te_late_start_sir_bruce": {
+  "en": "Sir Bruce",
+  "ko": "서 브루스"
+ },
+ "te_late_start_sir_campbell": {
+  "en": "Sir Campbell",
+  "ko": "서 캠벨"
+ },
+ "te_late_start_sir_claude": {
+  "en": "Sir Claude",
+  "ko": "서 클로드"
+ },
+ "te_late_start_sir_cyril": {
+  "en": "Sir Cyril",
+  "ko": "서 시릴"
+ },
+ "te_late_start_sir_godfrey": {
+  "en": "Sir Godfrey",
+  "ko": "서 고드프리"
+ },
+ "te_late_start_sir_henry": {
+  "en": "Sir Henry",
+  "ko": "서 헨리"
+ },
+ "te_late_start_sir_hubert": {
+  "en": "Sir Hubert",
+  "ko": "서 휴버트"
+ },
+ "te_late_start_sir_humphrey": {
+  "en": "Sir Humphrey",
+  "ko": "서 험프리"
+ },
+ "te_late_start_sir_louis": {
+  "en": "Sir Louis",
+  "ko": "서 루이스"
+ },
+ "te_late_start_sir_miles": {
+  "en": "Sir Miles",
+  "ko": "서 마일스"
+ },
+ "te_late_start_sir_paw": {
+  "en": "Sir Paw",
+  "ko": "서 포"
+ },
+ "te_late_start_sir_pierre": {
+  "en": "Sir Pierre",
+  "ko": "서 피에르"
+ },
+ "te_late_start_sir_reginald": {
+  "en": "Sir Reginald",
+  "ko": "서 레지널드"
+ },
+ "te_late_start_sir_richard": {
+  "en": "Sir Richard",
+  "ko": "서 리처드"
+ },
+ "te_late_start_sir_stafford": {
+  "en": "Sir Stafford",
+  "ko": "서 스태퍼드"
+ },
+ "te_late_start_sjahrir": {
+  "en": "Sjahrir",
+  "ko": "샤흐리르"
+ },
+ "te_late_start_sjarifuddin": {
+  "en": "Sjarifuddin",
+  "ko": "샤리푸딘"
+ },
+ "te_late_start_smit": {
+  "en": "Smit",
+  "ko": "스밋"
+ },
+ "te_late_start_smith_dun": {
+  "en": "Smith Dun",
+  "ko": "스미스 던"
+ },
+ "te_late_start_smuts": {
+  "en": "Smuts",
+  "ko": "스뮈츠"
+ },
+ "te_late_start_soemohardjo": {
+  "en": "Soemohardjo",
+  "ko": "수모하르조"
+ },
+ "te_late_start_sofoulis": {
+  "en": "Sofoulis",
+  "ko": "소풀리스"
+ },
+ "te_late_start_sokolovsky": {
+  "en": "Sokolovsky",
+  "ko": "소콜롭스키"
+ },
+ "te_late_start_somoza_garcia": {
+  "en": "Somoza García",
+  "ko": "소모사 가르시아"
+ },
+ "te_late_start_song_su": {
+  "en": "Song-su",
+  "ko": "성수"
+ },
+ "te_late_start_soong": {
+  "en": "Soong",
+  "ko": "쑹"
+ },
+ "te_late_start_souphanouvong": {
+  "en": "Souphanouvong",
+  "ko": "수파누봉"
+ },
+ "te_late_start_south_african_naval_forces": {
+  "en": "South African Naval Forces",
+  "ko": "남아프리카 해군"
+ },
+ "te_late_start_south_east_asia_land_forces": {
+  "en": "South East Asia Land Forces",
+  "ko": "동남아시아 지상군"
+ },
+ "te_late_start_southern_command": {
+  "en": "Southern Command",
+  "ko": "남부 사령부"
+ },
+ "te_late_start_southern_military_districts": {
+  "en": "Southern Military Districts",
+  "ko": "남부 군관구"
+ },
+ "te_late_start_southern_resistance": {
+  "en": "Southern Resistance",
+  "ko": "남부 저항군"
+ },
+ "te_late_start_southern_rhodesian_forces": {
+  "en": "Southern Rhodesian Forces",
+  "ko": "남로디지아군"
+ },
+ "te_late_start_soviet_zone_garrison": {
+  "en": "Soviet Zone Garrison",
+  "ko": "소련 점령 지구 주둔군"
+ },
+ "te_late_start_spaak": {
+  "en": "Spaak",
+  "ko": "스파크"
+ },
+ "te_late_start_spanish_army": {
+  "en": "Spanish Army",
+  "ko": "스페인 육군"
+ },
+ "te_late_start_spanish_navy": {
+  "en": "Spanish Navy",
+  "ko": "스페인 해군"
+ },
+ "te_late_start_spellman": {
+  "en": "Spellman",
+  "ko": "스펠먼"
+ },
+ "te_late_start_spiro": {
+  "en": "Spiro",
+  "ko": "스피로"
+ },
+ "te_late_start_spoor": {
+  "en": "Spoor",
+  "ko": "스포르"
+ },
+ "te_late_start_spruance": {
+  "en": "Spruance",
+  "ko": "스프루언스"
+ },
+ "te_late_start_sramek": {
+  "en": "Šrámek",
+  "ko": "슈라메크"
+ },
+ "te_late_start_stalin": {
+  "en": "Stalin",
+  "ko": "스탈린"
+ },
+ "te_late_start_stanisaw": {
+  "en": "Stanisław",
+  "ko": "스타니스와프"
+ },
+ "te_late_start_steiger": {
+  "en": "Steiger",
+  "ko": "슈타이거"
+ },
+ "te_late_start_strijdom": {
+  "en": "Strijdom",
+  "ko": "스트레이돔"
+ },
+ "te_late_start_sturdee": {
+  "en": "Sturdee",
+  "ko": "스터디"
+ },
+ "te_late_start_su": {
+  "en": "Su",
+  "ko": "쑤"
+ },
+ "te_late_start_sudan_defence_force": {
+  "en": "Sudan Defence Force",
+  "ko": "수단 방위군"
+ },
+ "te_late_start_sudirman": {
+  "en": "Sudirman",
+  "ko": "수디르만"
+ },
+ "te_late_start_suffren": {
+  "en": "Suffren",
+  "ko": "쉬프랑"
+ },
+ "te_late_start_sukarno": {
+  "en": "Sukarno",
+  "ko": "수카르노"
+ },
+ "te_late_start_sukru": {
+  "en": "Şükrü",
+  "ko": "쉬크뤼"
+ },
+ "te_late_start_sultan_abdul_majeed": {
+  "en": "Sultan Abdul Majeed",
+  "ko": "술탄 압둘 마지드"
+ },
+ "te_late_start_sultan_mohammed_v": {
+  "en": "Sultan Mohammed V",
+  "ko": "술탄 무함마드 5세"
+ },
+ "te_late_start_sultan_s_guard": {
+  "en": "Sultan's Guard",
+  "ko": "술탄 근위대"
+ },
+ "te_late_start_sultan_said": {
+  "en": "Sultan Said",
+  "ko": "술탄 사이드"
+ },
+ "te_late_start_sumatra_command": {
+  "en": "Sumatra Command",
+  "ko": "수마트라 사령부"
+ },
+ "te_late_start_sun": {
+  "en": "Sun",
+  "ko": "쑨"
+ },
+ "te_late_start_surkhang": {
+  "en": "Surkhang",
+  "ko": "수르캉"
+ },
+ "te_late_start_sutan": {
+  "en": "Sutan",
+  "ko": "수탄"
+ },
+ "te_late_start_svoboda": {
+  "en": "Svoboda",
+  "ko": "스보보다"
+ },
+ "te_late_start_swedish_army": {
+  "en": "Swedish Army",
+  "ko": "스웨덴 육군"
+ },
+ "te_late_start_swiss_army": {
+  "en": "Swiss Army",
+  "ko": "스위스 육군"
+ },
+ "te_late_start_syngman": {
+  "en": "Syngman",
+  "ko": "승만"
+ },
+ "te_late_start_syrian_army": {
+  "en": "Syrian Army",
+  "ko": "시리아 육군"
+ },
+ "te_late_start_taft": {
+  "en": "Taft",
+  "ko": "태프트"
+ },
+ "te_late_start_tait": {
+  "en": "Tait",
+  "ko": "테이트"
+ },
+ "te_late_start_taixu": {
+  "en": "Taixu",
+  "ko": "타이쉬"
+ },
+ "te_late_start_taktra": {
+  "en": "Taktra",
+  "ko": "탁트라"
+ },
+ "te_late_start_tamborini": {
+  "en": "Tamborini",
+  "ko": "탐보리니"
+ },
+ "te_late_start_tanguy_prigent": {
+  "en": "Tanguy-Prigent",
+  "ko": "탕기프리장"
+ },
+ "te_late_start_taruc": {
+  "en": "Taruc",
+  "ko": "타루크"
+ },
+ "te_late_start_tatsukichi": {
+  "en": "Tatsukichi",
+  "ko": "다쓰키치"
+ },
+ "te_late_start_tenzin_gyatso": {
+  "en": "Tenzin Gyatso,",
+  "ko": "텐진 갸초,"
+ },
+ "te_late_start_teodoro": {
+  "en": "Teodoro",
+  "ko": "테오도로"
+ },
+ "te_late_start_tetsu": {
+  "en": "Tetsu",
+  "ko": "데쓰"
+ },
+ "te_late_start_tewfik": {
+  "en": "Tewfik",
+  "ko": "타우피크"
+ },
+ "te_late_start_thami": {
+  "en": "Thami",
+  "ko": "타미"
+ },
+ "te_late_start_than_tun": {
+  "en": "Than Tun",
+  "ko": "탄 툰"
+ },
+ "te_late_start_the_14th_dalai_lama": {
+  "en": "the 14th Dalai Lama",
+  "ko": "제14대 달라이 라마"
+ },
+ "te_late_start_themistoklis": {
+  "en": "Themistoklis",
+  "ko": "테미스토클리스"
+ },
+ "te_late_start_thomas_e": {
+  "en": "Thomas E.",
+  "ko": "토머스 E."
+ },
+ "te_late_start_thorez": {
+  "en": "Thorez",
+  "ko": "토레즈"
+ },
+ "te_late_start_thors": {
+  "en": "Thors",
+  "ko": "토르스"
+ },
+ "te_late_start_thrasyvoulos": {
+  "en": "Thrasyvoulos",
+  "ko": "트라시불로스"
+ },
+ "te_late_start_tibetan_army": {
+  "en": "Tibetan Army",
+  "ko": "티베트군"
+ },
+ "te_late_start_tiburcio": {
+  "en": "Tiburcio",
+  "ko": "티부르시오"
+ },
+ "te_late_start_tildy": {
+  "en": "Tildy",
+  "ko": "틸디"
+ },
+ "te_late_start_tito": {
+  "en": "Tito",
+  "ko": "티토"
+ },
+ "te_late_start_togliatti": {
+  "en": "Togliatti",
+  "ko": "톨리아티"
+ },
+ "te_late_start_tolbukhin": {
+  "en": "Tolbukhin",
+  "ko": "톨부힌"
+ },
+ "te_late_start_tom": {
+  "en": "Tom",
+  "ko": "톰"
+ },
+ "te_late_start_tombor": {
+  "en": "Tombor",
+  "ko": "톰보르"
+ },
+ "te_late_start_tonga_defence_force": {
+  "en": "Tonga Defence Force",
+  "ko": "통가 방위군"
+ },
+ "te_late_start_tore": {
+  "en": "Tore",
+  "ko": "퇴레"
+ },
+ "te_late_start_tourville": {
+  "en": "Tourville",
+  "ko": "투르빌"
+ },
+ "te_late_start_towers": {
+  "en": "Towers",
+  "ko": "타워스"
+ },
+ "te_late_start_toyohiko": {
+  "en": "Toyohiko",
+  "ko": "도요히코"
+ },
+ "te_late_start_tribal_levies": {
+  "en": "Tribal Levies",
+  "ko": "부족 징모대"
+ },
+ "te_late_start_tributs": {
+  "en": "Tributs",
+  "ko": "트리부츠"
+ },
+ "te_late_start_trujillo": {
+  "en": "Trujillo",
+  "ko": "트루히요"
+ },
+ "te_late_start_truman": {
+  "en": "Truman",
+  "ko": "트루먼"
+ },
+ "te_late_start_truong": {
+  "en": "Truong",
+  "ko": "쯔엉"
+ },
+ "te_late_start_tsakalotos": {
+  "en": "Tsakalotos",
+  "ko": "차칼로토스"
+ },
+ "te_late_start_tsaldaris": {
+  "en": "Tsaldaris",
+  "ko": "찰다리스"
+ },
+ "te_late_start_tsar": {
+  "en": "Tsar",
+  "ko": "차르"
+ },
+ "te_late_start_tsedenbal": {
+  "en": "Tsedenbal",
+  "ko": "체뎅발"
+ },
+ "te_late_start_tu_bong": {
+  "en": "Tu-bong",
+  "ko": "두봉"
+ },
+ "te_late_start_tubman": {
+  "en": "Tubman",
+  "ko": "터브먼"
+ },
+ "te_late_start_tuker": {
+  "en": "Tuker",
+  "ko": "투커"
+ },
+ "te_late_start_tun": {
+  "en": "Tun",
+  "ko": "툰"
+ },
+ "te_late_start_tuong_tam": {
+  "en": "Tuong Tam",
+  "ko": "뜨엉 땀"
+ },
+ "te_late_start_tupou_iii": {
+  "en": "Tupou III",
+  "ko": "투포우 3세"
+ },
+ "te_late_start_tupou_iv": {
+  "en": "Tupou IV",
+  "ko": "투포우 4세"
+ },
+ "te_late_start_turkish_army": {
+  "en": "Turkish Army",
+  "ko": "튀르키예 육군"
+ },
+ "te_late_start_turkish_fleet": {
+  "en": "Turkish Fleet",
+  "ko": "튀르키예 함대"
+ },
+ "te_late_start_twe": {
+  "en": "Twe",
+  "ko": "트웨"
+ },
+ "te_late_start_umberto": {
+  "en": "Umberto",
+  "ko": "움베르토"
+ },
+ "te_late_start_unden": {
+  "en": "Undén",
+  "ko": "운덴"
+ },
+ "te_late_start_union_defence_force": {
+  "en": "Union Defence Force",
+  "ko": "연방 방위군"
+ },
+ "te_late_start_united_states_army": {
+  "en": "United States Army",
+  "ko": "미국 육군"
+ },
+ "te_late_start_united_states_constabulary": {
+  "en": "United States Constabulary",
+  "ko": "미국 경찰대"
+ },
+ "te_late_start_united_states_marine_corps": {
+  "en": "United States Marine Corps",
+  "ko": "미국 해병대"
+ },
+ "te_late_start_urho": {
+  "en": "Urho",
+  "ko": "우르호"
+ },
+ "te_late_start_urquizo": {
+  "en": "Urquizo",
+  "ko": "우르키소"
+ },
+ "te_late_start_uruguayan_army": {
+  "en": "Uruguayan Army",
+  "ko": "우루과이 육군"
+ },
+ "te_late_start_uss_albany": {
+  "en": "USS Albany",
+  "ko": "USS 올버니"
+ },
+ "te_late_start_uss_amsterdam": {
+  "en": "USS Amsterdam",
+  "ko": "USS 암스테르담"
+ },
+ "te_late_start_uss_antietam": {
+  "en": "USS Antietam",
+  "ko": "USS 앤티텀"
+ },
+ "te_late_start_uss_astoria": {
+  "en": "USS Astoria",
+  "ko": "USS 애스토리아"
+ },
+ "te_late_start_uss_atlanta": {
+  "en": "USS Atlanta",
+  "ko": "USS 애틀랜타"
+ },
+ "te_late_start_uss_boxer": {
+  "en": "USS Boxer",
+  "ko": "USS 복서"
+ },
+ "te_late_start_uss_bremerton": {
+  "en": "USS Bremerton",
+  "ko": "USS 브레머턴"
+ },
+ "te_late_start_uss_chicago": {
+  "en": "USS Chicago",
+  "ko": "USS 시카고"
+ },
+ "te_late_start_uss_columbus": {
+  "en": "USS Columbus",
+  "ko": "USS 콜럼버스"
+ },
+ "te_late_start_uss_dayton": {
+  "en": "USS Dayton",
+  "ko": "USS 데이턴"
+ },
+ "te_late_start_uss_duluth": {
+  "en": "USS Duluth",
+  "ko": "USS 덜루스"
+ },
+ "te_late_start_uss_fall_river": {
+  "en": "USS Fall River",
+  "ko": "USS 폴리버"
+ },
+ "te_late_start_uss_fargo": {
+  "en": "USS Fargo",
+  "ko": "USS 파고"
+ },
+ "te_late_start_uss_flint": {
+  "en": "USS Flint",
+  "ko": "USS 플린트"
+ },
+ "te_late_start_uss_franklin_d_roosevelt": {
+  "en": "USS Franklin D. Roosevelt",
+  "ko": "USS 프랭클린 D. 루스벨트"
+ },
+ "te_late_start_uss_fresno": {
+  "en": "USS Fresno",
+  "ko": "USS 프레즈노"
+ },
+ "te_late_start_uss_helena": {
+  "en": "USS Helena",
+  "ko": "USS 헬레나"
+ },
+ "te_late_start_uss_houston": {
+  "en": "USS Houston",
+  "ko": "USS 휴스턴"
+ },
+ "te_late_start_uss_huntington": {
+  "en": "USS Huntington",
+  "ko": "USS 헌팅턴"
+ },
+ "te_late_start_uss_iowa": {
+  "en": "USS Iowa",
+  "ko": "USS 아이오와"
+ },
+ "te_late_start_uss_juneau": {
+  "en": "USS Juneau",
+  "ko": "USS 주노"
+ },
+ "te_late_start_uss_kearsarge": {
+  "en": "USS Kearsarge",
+  "ko": "USS 키어사지"
+ },
+ "te_late_start_uss_leyte": {
+  "en": "USS Leyte",
+  "ko": "USS 레이테"
+ },
+ "te_late_start_uss_little_rock": {
+  "en": "USS Little Rock",
+  "ko": "USS 리틀 록"
+ },
+ "te_late_start_uss_los_angeles": {
+  "en": "USS Los Angeles",
+  "ko": "USS 로스 앤젤레스"
+ },
+ "te_late_start_uss_macon": {
+  "en": "USS Macon",
+  "ko": "USS 메이컨"
+ },
+ "te_late_start_uss_manchester": {
+  "en": "USS Manchester",
+  "ko": "USS 맨체스터"
+ },
+ "te_late_start_uss_miami": {
+  "en": "USS Miami",
+  "ko": "USS 마이애미"
+ },
+ "te_late_start_uss_midway": {
+  "en": "USS Midway",
+  "ko": "USS 미드웨이"
+ },
+ "te_late_start_uss_missouri": {
+  "en": "USS Missouri",
+  "ko": "USS 미주리"
+ },
+ "te_late_start_uss_new_jersey": {
+  "en": "USS New Jersey",
+  "ko": "USS 뉴 저지"
+ },
+ "te_late_start_uss_oakland": {
+  "en": "USS Oakland",
+  "ko": "USS 오클랜드"
+ },
+ "te_late_start_uss_oklahoma_city": {
+  "en": "USS Oklahoma City",
+  "ko": "USS 오클라호마 시티"
+ },
+ "te_late_start_uss_oregon_city": {
+  "en": "USS Oregon City",
+  "ko": "USS 오리건 시티"
+ },
+ "te_late_start_uss_pasadena": {
+  "en": "USS Pasadena",
+  "ko": "USS 패서디나"
+ },
+ "te_late_start_uss_philippine_sea": {
+  "en": "USS Philippine Sea",
+  "ko": "USS 필리핀 시"
+ },
+ "te_late_start_uss_portsmouth": {
+  "en": "USS Portsmouth",
+  "ko": "USS 포츠머스"
+ },
+ "te_late_start_uss_princeton": {
+  "en": "USS Princeton",
+  "ko": "USS 프린스턴"
+ },
+ "te_late_start_uss_providence": {
+  "en": "USS Providence",
+  "ko": "USS 프로비던스"
+ },
+ "te_late_start_uss_randolph": {
+  "en": "USS Randolph",
+  "ko": "USS 랜돌프"
+ },
+ "te_late_start_uss_rochester": {
+  "en": "USS Rochester",
+  "ko": "USS 로체스터"
+ },
+ "te_late_start_uss_saint_paul": {
+  "en": "USS Saint Paul",
+  "ko": "USS 세인트폴"
+ },
+ "te_late_start_uss_saipan": {
+  "en": "USS Saipan",
+  "ko": "USS 사이판"
+ },
+ "te_late_start_uss_shangri_la": {
+  "en": "USS Shangri-La",
+  "ko": "USS 샹그릴라"
+ },
+ "te_late_start_uss_spokane": {
+  "en": "USS Spokane",
+  "ko": "USS 스포캔"
+ },
+ "te_late_start_uss_springfield": {
+  "en": "USS Springfield",
+  "ko": "USS 스프링필드"
+ },
+ "te_late_start_uss_tarawa": {
+  "en": "USS Tarawa",
+  "ko": "USS 타라와"
+ },
+ "te_late_start_uss_toledo": {
+  "en": "USS Toledo",
+  "ko": "USS 톨리도"
+ },
+ "te_late_start_uss_topeka": {
+  "en": "USS Topeka",
+  "ko": "USS 토피카"
+ },
+ "te_late_start_uss_tucson": {
+  "en": "USS Tucson",
+  "ko": "USS 투손"
+ },
+ "te_late_start_uss_valley_forge": {
+  "en": "USS Valley Forge",
+  "ko": "USS 밸리 포지"
+ },
+ "te_late_start_uss_vicksburg": {
+  "en": "USS Vicksburg",
+  "ko": "USS 빅스버그"
+ },
+ "te_late_start_uss_wilkes_barre": {
+  "en": "USS Wilkes-Barre",
+  "ko": "USS 윌크스배러"
+ },
+ "te_late_start_uss_wisconsin": {
+  "en": "USS Wisconsin",
+  "ko": "USS 위스콘신"
+ },
+ "te_late_start_vainamoinen": {
+  "en": "Väinämöinen",
+  "ko": "베이네뫼이넨"
+ },
+ "te_late_start_vallabhbhai": {
+  "en": "Vallabhbhai",
+  "ko": "발라브바이"
+ },
+ "te_late_start_van_acker": {
+  "en": "Van Acker",
+  "ko": "판 아커르"
+ },
+ "te_late_start_van_mook": {
+  "en": "van Mook",
+  "ko": "판 모크"
+ },
+ "te_late_start_van_oyen": {
+  "en": "van Oyen",
+  "ko": "판 오이언"
+ },
+ "te_late_start_van_ryneveld": {
+  "en": "van Ryneveld",
+  "ko": "판 레이네벨트"
+ },
+ "te_late_start_van_thinh": {
+  "en": "Van Thinh",
+  "ko": "반 틴"
+ },
+ "te_late_start_van_zyl": {
+  "en": "van Zyl",
+  "ko": "판 제일"
+ },
+ "te_late_start_vandegrift": {
+  "en": "Vandegrift",
+  "ko": "밴더그리프트"
+ },
+ "te_late_start_vargas": {
+  "en": "Vargas",
+  "ko": "바르가스"
+ },
+ "te_late_start_vasilevsky": {
+  "en": "Vasilevsky",
+  "ko": "바실렙스키"
+ },
+ "te_late_start_vasiliu_rascanu": {
+  "en": "Vasiliu-Rășcanu",
+  "ko": "바실리우러슈카누"
+ },
+ "te_late_start_vasily": {
+  "en": "Vasily",
+  "ko": "바실리"
+ },
+ "te_late_start_velasco_ibarra": {
+  "en": "Velasco Ibarra",
+  "ko": "벨라스코 이바라"
+ },
+ "te_late_start_velazquez": {
+  "en": "Velázquez",
+  "ko": "벨라스케스"
+ },
+ "te_late_start_velchev": {
+  "en": "Velchev",
+  "ko": "벨체프"
+ },
+ "te_late_start_venezuelan_army": {
+  "en": "Venezuelan Army",
+  "ko": "베네수엘라 육군"
+ },
+ "te_late_start_vernon": {
+  "en": "Vernon",
+  "ko": "버넌"
+ },
+ "te_late_start_victor": {
+  "en": "Víctor",
+  "ko": "빅토르"
+ },
+ "te_late_start_victor_raul": {
+  "en": "Víctor Raúl",
+  "ko": "빅토르 라울"
+ },
+ "te_late_start_vilay": {
+  "en": "Vilay",
+  "ko": "빌라이"
+ },
+ "te_late_start_villarroel": {
+  "en": "Villarroel",
+  "ko": "비야로엘"
+ },
+ "te_late_start_viscount": {
+  "en": "Viscount",
+  "ko": "자작"
+ },
+ "te_late_start_vittorio_emanuele": {
+  "en": "Vittorio Emanuele",
+  "ko": "비토리오 에마누엘레"
+ },
+ "te_late_start_vladimir": {
+  "en": "Vladimir",
+  "ko": "블라디미르"
+ },
+ "te_late_start_vo": {
+  "en": "Vo",
+  "ko": "보"
+ },
+ "te_late_start_voroshilov": {
+  "en": "Voroshilov",
+  "ko": "보로실로프"
+ },
+ "te_late_start_voznesensky": {
+  "en": "Voznesensky",
+  "ko": "보즈네센스키"
+ },
+ "te_late_start_wallace": {
+  "en": "Wallace",
+  "ko": "월리스"
+ },
+ "te_late_start_walter": {
+  "en": "Walter",
+  "ko": "월터"
+ },
+ "te_late_start_walwyn": {
+  "en": "Walwyn",
+  "ko": "월윈"
+ },
+ "te_late_start_wangchen_gelek": {
+  "en": "Wangchen Gelek",
+  "ko": "왕첸 겔렉"
+ },
+ "te_late_start_wangchuck": {
+  "en": "Wangchuck",
+  "ko": "왕축"
+ },
+ "te_late_start_wavell": {
+  "en": "Wavell",
+  "ko": "웨이벌"
+ },
+ "te_late_start_weir": {
+  "en": "Weir",
+  "ko": "위어"
+ },
+ "te_late_start_wilhelm": {
+  "en": "Wilhelm",
+  "ko": "빌헬름"
+ },
+ "te_late_start_wilhelmina": {
+  "en": "Wilhelmina",
+  "ko": "빌헬미나"
+ },
+ "te_late_start_willem": {
+  "en": "Willem",
+  "ko": "빌럼"
+ },
+ "te_late_start_william": {
+  "en": "William",
+  "ko": "윌리엄"
+ },
+ "te_late_start_william_lyon_mackenzie": {
+  "en": "William Lyon Mackenzie",
+  "ko": "윌리엄 라이언 매켄지"
+ },
+ "te_late_start_william_v_s": {
+  "en": "William V. S.",
+  "ko": "윌리엄 V. S."
+ },
+ "te_late_start_williams": {
+  "en": "Williams",
+  "ko": "윌리엄스"
+ },
+ "te_late_start_willis_d": {
+  "en": "Willis D.",
+  "ko": "윌리스 D."
+ },
+ "te_late_start_wim": {
+  "en": "Wim",
+  "ko": "빔"
+ },
+ "te_late_start_winston": {
+  "en": "Winston",
+  "ko": "윈스턴"
+ },
+ "te_late_start_wohleb": {
+  "en": "Wohleb",
+  "ko": "볼레프"
+ },
+ "te_late_start_woon_hyung": {
+  "en": "Woon-hyung",
+  "ko": "운형"
+ },
+ "te_late_start_wossen": {
+  "en": "Wossen",
+  "ko": "워센"
+ },
+ "te_late_start_xishan": {
+  "en": "Xishan",
+  "ko": "시산"
+ },
+ "te_late_start_xue": {
+  "en": "Xue",
+  "ko": "쉐"
+ },
+ "te_late_start_xuefan": {
+  "en": "Xuefan",
+  "ko": "쉐판"
+ },
+ "te_late_start_xuma": {
+  "en": "Xuma",
+  "ko": "쿠마"
+ },
+ "te_late_start_yague": {
+  "en": "Yagüe",
+  "ko": "야궤"
+ },
+ "te_late_start_yan": {
+  "en": "Yan",
+  "ko": "옌"
+ },
+ "te_late_start_yavuz": {
+  "en": "Yavuz",
+  "ko": "야부즈"
+ },
+ "te_late_start_yi": {
+  "en": "Yi",
+  "ko": "이"
+ },
+ "te_late_start_yingqin": {
+  "en": "Yingqin",
+  "ko": "잉친"
+ },
+ "te_late_start_yong_gon": {
+  "en": "Yong-gon",
+  "ko": "용건"
+ },
+ "te_late_start_yoshida": {
+  "en": "Yoshida",
+  "ko": "요시다"
+ },
+ "te_late_start_yu": {
+  "en": "Yu",
+  "ko": "위"
+ },
+ "te_late_start_yue": {
+  "en": "Yue",
+  "ko": "웨"
+ },
+ "te_late_start_yugoslav_army": {
+  "en": "Yugoslav Army",
+  "ko": "유고슬라비아 육군"
+ },
+ "te_late_start_yumashev": {
+  "en": "Yumashev",
+  "ko": "유마셰프"
+ },
+ "te_late_start_yuming": {
+  "en": "Yuming",
+  "ko": "위밍"
+ },
+ "te_late_start_yumjaagiin": {
+  "en": "Yumjaagiin",
+  "ko": "욤자긴"
+ },
+ "te_late_start_yun": {
+  "en": "Yun",
+  "ko": "윈"
+ },
+ "te_late_start_zachariadis": {
+  "en": "Zachariadis",
+  "ko": "자하리아디스"
+ },
+ "te_late_start_zahir_shah": {
+  "en": "Zahir Shah",
+  "ko": "자히르 샤"
+ },
+ "te_late_start_zedong": {
+  "en": "Zedong",
+  "ko": "쩌둥"
+ },
+ "te_late_start_zhang": {
+  "en": "Zhang",
+  "ko": "장"
+ },
+ "te_late_start_zhdanov": {
+  "en": "Zhdanov",
+  "ko": "즈다노프"
+ },
+ "te_late_start_zhi": {
+  "en": "Zhi",
+  "ko": "즈"
+ },
+ "te_late_start_zhizhong": {
+  "en": "Zhizhong",
+  "ko": "즈중"
+ },
+ "te_late_start_zhou": {
+  "en": "Zhou",
+  "ko": "저우"
+ },
+ "te_late_start_zhu": {
+  "en": "Zhu",
+  "ko": "주"
+ },
+ "te_late_start_zhukov": {
+  "en": "Zhukov",
+  "ko": "주코프"
+ },
+ "te_late_start_zoltan": {
+  "en": "Zoltán",
+  "ko": "졸탄"
+ },
+ "te_late_start_zongnan": {
+  "en": "Zongnan",
+  "ko": "쭝난"
+ },
+ "te_late_start_zuoyi": {
+  "en": "Zuoyi",
+  "ko": "쭤이"
+ }
+}

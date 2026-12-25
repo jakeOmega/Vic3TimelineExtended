@@ -1,0 +1,2342 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "zh": "马来亚"
+ },
+ "MLY_ADJ": {
+  "en": "Malayan",
+  "zh": "马来亚"
+ },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "zh": "克什米尔战争"
+ },
+ "dp_te_asia46_kashmir_war_desc": {
+  "en": "India and Pakistan each say that Kashmir is theirs.",
+  "zh": "印度和巴基斯坦都声称克什米尔是自己的。"
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "zh": "克什米尔"
+ },
+ "je_te_asia46_kashmir_line_conclusion_desc": {
+  "en": "A line divides Kashmir. Neither side calls it a border.",
+  "zh": "一条线分割了克什米尔。双方都不称它为边界。"
+ },
+ "je_te_asia46_kashmir_other_conclusion_desc": {
+  "en": "The quarrel over Kashmir ended in another way.",
+  "zh": "克什米尔争端以另一种方式结束。"
+ },
+ "je_te_asia46_kashmir_ours_conclusion_desc": {
+  "en": "All of Kashmir is ours.",
+  "zh": "整个克什米尔归我们。"
+ },
+ "je_te_asia46_kashmir_reason": {
+  "en": "India and Pakistan both claim Kashmir. While they fight over it in the hills, the bar shows India's hold on the state. In a month it moves by 2 points for each step between India's effort and Pakistan's, and by 1 point in winter, when the passes are shut. A cease-fire draws a line that depends on the bar.",
+  "zh": "印度和巴基斯坦都声称对克什米尔拥有主权。双方在山地争夺期间，进度条显示印度对该土邦的控制。印度与巴基斯坦的投入每相差一级，它每月变动2点；冬季山口封闭时则变动1点。停火会划定一条线，线的位置取决于进度条。"
+ },
+ "je_te_asia46_kashmir_status_asked": {
+  "en": "A cease-fire was offered within the last eight months. India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "zh": "过去八个月内有人提出过停火。印度的投入为#v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!，巴基斯坦的投入为#v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!。"
+ },
+ "je_te_asia46_kashmir_status_start": {
+  "en": "India's effort is #v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#! and Pakistan's is #v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!.",
+  "zh": "印度的投入为#v [GetGlobalVariable('te_asia46_kashmir_india').GetValue|0]#!，巴基斯坦的投入为#v [GetGlobalVariable('te_asia46_kashmir_pakistan').GetValue|0]#!。"
+ },
+ "je_te_asia46_kashmir_status_vote": {
+  "en": "The fighting has stopped, and Kashmir is getting ready to vote. The winner takes all of it.",
+  "zh": "战事已经停止，克什米尔正在筹备公投。胜者取得全部。"
+ },
+ "je_te_asia46_kashmir_status_war": {
+  "en": "India and Pakistan are at war. The bar no longer counts, and the peace decides who gets Kashmir.",
+  "zh": "印度和巴基斯坦正在交战。进度条不再起作用，克什米尔的归属由和约决定。"
+ },
+ "je_te_asia46_kashmir_theirs_conclusion_desc": {
+  "en": "Kashmir has gone to the other side.",
+  "zh": "克什米尔归了对方。"
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "zh": "马来亚紧急状态"
+ },
+ "je_te_asia46_malaya_handed_conclusion_desc": {
+  "en": "Malaya is independent, and the Emergency is its own affair now.",
+  "zh": "马来亚独立了，紧急状态如今是它自己的事。"
+ },
+ "je_te_asia46_malaya_lost_conclusion_desc": {
+  "en": "The guerrillas have marched into Kuala Lumpur.",
+  "zh": "游击队已开进吉隆坡。"
+ },
+ "je_te_asia46_malaya_other_conclusion_desc": {
+  "en": "The Emergency ended in another way.",
+  "zh": "紧急状态以另一种方式结束了。"
+ },
+ "je_te_asia46_malaya_reason": {
+  "en": "Communist guerrillas fight the government of Malaya from the jungle. The bar shows the government's hold on the country. At 95 it has won, and at 5 it is about to lose. Each month the hold falls by 2 and rises by 1 for each step of effort. Guarded villages, citizenship, a date for independence and good government raise it faster. A Communist China across the sea lowers it by 1, and from 1960 on the guerrillas run out of men and it rises by 1.",
+  "zh": "共产党游击队在丛林中同马来亚政府作战。进度条显示政府对该国的控制。达到95即告获胜，降至5则败局将至。控制每月降低2，每一级投入使其提高1。有守卫的村庄、公民权、独立日期和良好的施政能让它提高得更快。海那边的共产党中国使其降低1，1960年起游击队兵源枯竭，使其提高1。"
+ },
+ "je_te_asia46_malaya_settled_conclusion_desc": {
+  "en": "The guerrillas have come out of the jungle, and their party is legal.",
+  "zh": "游击队走出了丛林，他们的党也成了合法政党。"
+ },
+ "je_te_asia46_malaya_status_high": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas are short of rice and lose more men than they can find.",
+  "zh": "目前的投入力度为#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!。游击队缺米，减员多得无法补充。"
+ },
+ "je_te_asia46_malaya_status_low": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. The guerrillas move as they like in most of the country.",
+  "zh": "目前的投入力度为#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!。游击队在全国大部分地区来去自如。"
+ },
+ "je_te_asia46_malaya_status_start": {
+  "en": "The effort is #v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!. Neither side is winning yet.",
+  "zh": "目前的投入力度为#v [GetGlobalVariable('te_asia46_malaya_effort').GetValue|0]#!。双方都还没有占到上风。"
+ },
+ "je_te_asia46_malaya_won_conclusion_desc": {
+  "en": "The guerrillas are beaten, and the Emergency is over.",
+  "zh": "游击队已被击败，紧急状态结束了。"
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "zh": "占领日本"
+ },
+ "je_te_asia46_occupation_other_conclusion_desc": {
+  "en": "The occupation ended without a treaty.",
+  "zh": "占领未经订约即告结束。"
+ },
+ "je_te_asia46_occupation_peace_conclusion_desc": {
+  "en": "The peace treaty has taken effect, and Japan governs itself.",
+  "zh": "和约已经生效，日本实现自治。"
+ },
+ "je_te_asia46_occupation_reason": {
+  "en": "American officers have governed Japan through its own ministers since the surrender of 1945. The occupation ends when the two have signed a peace treaty and it has taken effect. The question comes before the United States in 1951, and either side can bring it up from 1947.",
+  "zh": "自1945年投降以来，美国军官通过日本自己的内阁治理日本。双方签署和约且和约生效后，占领即告结束。此问题将于1951年提交美国，自1947年起任何一方都可提出。"
+ },
+ "je_te_asia46_occupation_refused_conclusion_desc": {
+  "en": "The Americans have told us that their army will stay and that there will be no treaty.",
+  "zh": "美国人已告知我们，他们的军队将留驻，不会订立和约。"
+ },
+ "je_te_asia46_occupation_status_later": {
+  "en": "The peace treaty has been put off for now.",
+  "zh": "和约暂时搁置。"
+ },
+ "je_te_asia46_occupation_status_peace": {
+  "en": "The occupation has been told to finish, and a treaty is being drafted.",
+  "zh": "占领当局已奉命收尾，条约正在起草。"
+ },
+ "je_te_asia46_occupation_status_rebuild": {
+  "en": "The occupation is there to get Japan's industry going again.",
+  "zh": "占领当局的任务是让日本工业重新运转起来。"
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "zh": "占领当局继续推行改革，并解散大公司。"
+ },
+ "je_te_asia46_occupation_status_signed": {
+  "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
+  "zh": "和约已经签署。待足够多的政府批准后生效，即签署后约七个月。"
+ },
+ "je_te_asia46_occupation_status_start": {
+  "en": "The occupation is at work on Japan's laws, its land and its great companies.",
+  "zh": "占领当局正在着手改造日本的法律、土地和大公司。"
+ },
+ "je_te_asia46_occupation_stays_conclusion_desc": {
+  "en": "We have told Japan that our army will stay and that there will be no treaty.",
+  "zh": "我们已告知日本，我军将留驻，不会订立和约。"
+ },
+ "te_asia46.1.a": {
+  "en": "Hand them our draft, and give them a few days.",
+  "zh": "把我们的草案交给他们，给他们几天时间。"
+ },
+ "te_asia46.1.b": {
+  "en": "It is their constitution. Let the cabinet write it.",
+  "zh": "这是他们的宪法。让内阁自己写。"
+ },
+ "te_asia46.1.c": {
+  "en": "No emperor at all. Japan will be a republic.",
+  "zh": "天皇一概不要。日本应当成为共和国。"
+ },
+ "te_asia46.1.d": {
+  "en": "Japan's cabinet has sent us its changes to the constitution of 1889. The emperor would still stand above the law, and the army's old rights are struck out in one line that could be put back in another. General MacArthur's staff have written a draft of their own in a week. Parliament would be the highest power, the emperor a symbol, and women the equals of men, and one article gives up war. The generals' lawyers are not sure that an occupying army may do this.",
+  "zh": "日本内阁把对1889年宪法的修改案送来了。天皇仍将凌驾于法律之上，军队的旧有特权用一行字划掉，也能用另一行字添回去。麦克阿瑟将军的幕僚在一周之内写出了他们自己的草案。国会将是最高权力机关，天皇只是象征，男女平等，还有一条放弃战争。将军手下的律师们拿不准占领军能否这样做。"
+ },
+ "te_asia46.1.f": {
+  "en": "The ballroom on the sixth floor had been cut up with screens, and behind each screen three or four officers were writing a chapter. The youngest of them had grown up in Tokyo. On Monday she had taken a jeep around the city's libraries and signed for every constitution that they had, from a different library each time so that nobody would ask why. By Thursday the Weimar one had coffee on it. \\\"How many rights can a woman have before the colonel notices?\\\" said the man at the next desk. She was typing and did not look up. \\\"I have got to twenty-one,\\\" she said.",
+  "zh": "六楼的舞厅用屏风隔成了一间间，每道屏风后面都有三四名军官在写一章。其中最年轻的那位是在东京长大的。星期一，她开着吉普车跑遍了城里的图书馆，把他们有的宪法一本本借了出来，每次换一家图书馆，免得有人问为什么。到了星期四，魏玛那一本上已经洒了咖啡。“女人能有几项权利，上校才会发现？”邻桌的男人问。她正在打字，头也没抬。“我已经写到二十一项了。”她说。"
+ },
+ "te_asia46.1.t": {
+  "en": "A Constitution for Japan",
+  "zh": "日本的宪法"
+ },
+ "te_asia46.10.a": {
+  "en": "Take every order they have, day shift and night shift.",
+  "zh": "订单照单全收，白班夜班一起干。"
+ },
+ "te_asia46.10.b": {
+  "en": "Share the orders out among the small workshops.",
+  "zh": "把订单分给小作坊。"
+ },
+ "te_asia46.10.c": {
+  "en": "Trucks and blankets, yes. No shells and no napalm.",
+  "zh": "卡车和毛毯可以。炮弹和凝固汽油弹不做。"
+ },
+ "te_asia46.10.d": {
+  "en": "The armies in Korea need trucks, sandbags, blankets, barbed wire and shells, and we are the nearest country that makes them. American officers are going from factory to factory with order forms, and they pay in dollars. The motor works were about to close last month, and now they are hiring. The unions say that the men are on double shifts for the same pay. Some of the orders are for napalm tanks, and the workers know what those are for.",
+  "zh": "在朝鲜作战的军队需要卡车、沙袋、毛毯、铁丝网和炮弹，而我们是离得最近的生产国。美国军官拿着订货单一家家工厂地跑，付的是美元。上个月汽车厂还快要倒闭，如今却在招人。工会说工人两班倒，工钱却没有增加。有些订单订的是凝固汽油弹弹壳，工人们知道那是干什么用的。"
+ },
+ "te_asia46.10.f": {
+  "en": "Remarks heard at the gate of a motor works in Aichi, at the change of shift.\\n\\n\\\"Last spring they called out the names of the ones who were to go. Now they stop you in the street and ask if your cousin can weld.\\\"\\n\\n\\\"A thousand trucks. I have never seen a thousand of anything.\\\"\\n\\n\\\"My cousin's husband is in Pusan. He writes that it rains, and that the trucks are good.\\\"\\n\\n\\\"I will sleep on Sunday.\\\"\\n\\n\\\"The shop has fish again. She asked if I wanted the head as well, and I took it.\\\"",
+  "zh": "爱知某汽车厂门口换班时听到的话。\\n\\n“去年春天，他们点名叫哪些人走人。现在他们在街上拦住你，问你表弟会不会电焊。”\\n\\n“一千辆卡车。任何东西我都没见过一千个。”\\n\\n“我表姐夫在釜山。他来信说那里下雨，卡车很好用。”\\n\\n“星期天我要睡觉。”\\n\\n“铺子里又有鱼了。老板娘问我鱼头要不要，我要了。”"
+ },
+ "te_asia46.10.t": {
+  "en": "Orders from Korea",
+  "zh": "朝鲜来的订单"
+ },
+ "te_asia46.11.a": {
+  "en": "Peace, with a pact and our bases.",
+  "zh": "缔和，订立条约，保留基地。"
+ },
+ "te_asia46.11.b": {
+  "en": "Peace, and we take our soldiers home.",
+  "zh": "缔和，把士兵接回家。"
+ },
+ "te_asia46.11.c": {
+  "en": "Not yet. Two more years.",
+  "zh": "还不到时候。再等两年。"
+ },
+ "te_asia46.11.d": {
+  "en": "Our army still governs Japan. Our diplomats say that people who are kept waiting for peace too long begin to hate the guest. They have a draft that asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "zh": "我国军队仍在统治日本。我们的外交官说，让人为和平等得太久，他们就会开始憎恨客人。他们拟好了一份草案，不索赔款，也不限制日本的贸易。参谋长联席会议只有在保留基地、并在和约之外另订一项条约的条件下才肯签字。莫斯科和日本的一些政客则希望日本保持中立，境内没有一个外国士兵。无论如何决定，冲绳都将留在我们手中。"
+ },
+ "te_asia46.11.d_again": {
+  "en": "We put off peace with Japan once and said that we would come back to it. Since then there has been a meeting outside our headquarters every week. The draft has not changed. It asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Others would leave Japan neutral, with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "zh": "我们曾一度推迟对日媾和，说以后再议。从那以后，我们的总司令部外面每周都有集会。草案没有改动。它不索赔款，也不限制日本的贸易。参谋长联席会议只有在保留基地、并在和约之外另订一项条约的条件下才肯签字。另一些人则主张让日本中立，境内没有一个外国士兵。无论如何决定，冲绳都将留在我们手中。"
+ },
+ "te_asia46.11.d_korea": {
+  "en": "Our army still governs Japan, and our planes fly to Korea from its airfields. Our diplomats say that this is the time to make peace, while Japan has a reason to want us there. Their draft asks for no reparations and sets no limits on Japan's trade. The Joint Chiefs will sign only if the bases stay, with a pact beside the treaty. Moscow and some of Japan's own politicians want a neutral Japan with no foreign soldier in it. Okinawa would stay in our hands whatever is decided.",
+  "zh": "我国军队仍在统治日本，我们的飞机从日本的机场飞往朝鲜。我们的外交官说，现在正是缔和的时机，因为日本有理由希望我们留在那里。他们的草案不索赔款，也不限制日本的贸易。参谋长联席会议只有在保留基地、并在和约之外另订一项条约的条件下才肯签字。莫斯科和日本的一些政客则希望日本保持中立，境内没有一个外国士兵。无论如何决定，冲绳都将留在我们手中。"
+ },
+ "te_asia46.11.e": {
+  "en": "Never. Japan stays under our command.",
+  "zh": "决不。日本仍归我们管辖。"
+ },
+ "te_asia46.11.f": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nThe two Chinas each say that they will come if the other does not. The British will invite neither, and we have agreed.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "zh": "旧金山歌剧院座次安排备忘，如果真开到那一步：\\n\\n各代表团按英文字母顺序就座。如果意大利出席，日本就坐在意大利和老挝之间，此事尚未敲定。\\n两个中国都声称，只要对方不来，自己就来。英国两个都不邀请，我们已经同意。\\n印度来函表示不出席，将自行缔和。\\n日方的讲稿写在一卷有房间那么长的纸上，将用日语宣读。请告诉舞台工人不要把它当废纸收走。\\n星期五有一场歌剧，布景须在那之前搬回来。"
+ },
+ "te_asia46.11.f_one_china": {
+  "en": "Notes for the seating at the opera house in San Francisco, if it comes to that:\\n\\nDelegations sit by the English alphabet. This puts Japan between Italy and Laos if Italy comes, which has not been settled.\\nChina says that it will bring sixty people. We have written back that there are forty chairs.\\nIndia has written that it will not attend and will make its own peace.\\nThe Japanese speech is on a roll of paper as long as a room and will be read in Japanese. Please tell the stagehands not to clear it away.\\nThere is an opera on the Friday, and the scenery has to be back by then.",
+  "zh": "旧金山歌剧院座次安排备忘，如果真开到那一步：\\n\\n各代表团按英文字母顺序就座。如果意大利出席，日本就坐在意大利和老挝之间，此事尚未敲定。\\n中国表示将带六十人来。我们已复函称只有四十把椅子。\\n印度来函表示不出席，将自行缔和。\\n日方的讲稿写在一卷有房间那么长的纸上，将用日语宣读。请告诉舞台工人不要把它当废纸收走。\\n星期五有一场歌剧，布景须在那之前搬回来。"
+ },
+ "te_asia46.11.t": {
+  "en": "A Treaty with Japan",
+  "zh": "对日和约"
+ },
+ "te_asia46.12.a": {
+  "en": "Sign both. We will have our country back.",
+  "zh": "两份都签。我们要收回自己的国家。"
+ },
+ "te_asia46.12.b": {
+  "en": "Sign the peace and a pact, but no bases on our soil.",
+  "zh": "签和约，也订安保条约，但本土不设基地。"
+ },
+ "te_asia46.12.c": {
+  "en": "Peace with everyone, or no peace yet.",
+  "zh": "要么同所有国家媾和，要么暂不媾和。"
+ },
+ "te_asia46.12.d": {
+  "en": "The Americans are ready to make peace. Their treaty would end the occupation, ask for no reparations, and take away nothing that we have not lost already. There is a second paper to sign the same day. It lets them keep their soldiers in Japan, and it does not quite say that they must defend us. The Socialists have split over it. Some of our professors want no peace at all until the Soviet Union and China will sign one too.",
+  "zh": "美国人准备缔和了。他们的和约将结束占领，不索赔款，除了我们早已失去的东西之外，什么也不再拿走。同一天还有第二份文件要签。它允许美军继续留驻日本，却没有明确说他们必须保卫我们。社会党已经为此分裂。我们的一些教授主张，除非苏联和中国也签字，否则根本不要媾和。"
+ },
+ "te_asia46.12.f": {
+  "en": "The prime minister had asked for the text to be read aloud, and a secretary was reading it. At the second article somebody in the corridor dropped a tray. The secretary waited and went on. Formosa, the Kuriles, the southern half of Sakhalin. At each name the oldest of the ministers nodded slightly, as if somebody were being introduced to him. \\\"And the other one?\\\" said the prime minister. The secretary held it up. It was a single sheet with five articles on it. \\\"I will sign that one by myself,\\\" said the prime minister.",
+  "zh": "首相要人把条文念出来，一名秘书正在念。念到第二条时，走廊里有人打翻了托盘。秘书等了一下，接着念。台湾、千岛群岛、库页岛南半部。每念到一个地名，最年长的那位大臣就微微点头，仿佛有人正被引见给他。“另一份呢？”首相问。秘书举起来给他看。只有一页纸，上面五条。“那一份我一个人签。”首相说。"
+ },
+ "te_asia46.12.t": {
+  "en": "Two Treaties",
+  "zh": "两个条约"
+ },
+ "te_asia46.13.a": {
+  "en": "Say what is wrong with it, and walk out.",
+  "zh": "指出和约的错处，然后退场。"
+ },
+ "te_asia46.13.b": {
+  "en": "Sign. The islands are ours in any case.",
+  "zh": "签字。反正那些岛屿是我们的。"
+ },
+ "te_asia46.13.c": {
+  "en": "Refuse, and tell Tokyo what neutrality could bring.",
+  "zh": "拒签，并告诉东京中立能带来什么。"
+ },
+ "te_asia46.13.d": {
+  "en": "The Americans have a treaty with Japan ready to sign, and they have asked us to come and sign it as well. It does not say that southern Sakhalin and the Kuriles are ours, only that Japan gives them up. China has not been asked at all. If we stay away nobody will hear our objections. If we go, the rules of procedure have been written so that no amendment can be moved.",
+  "zh": "美国人已备好一份对日和约，请我们也去签字。和约没有写明南库页岛和千岛群岛归我们所有，只说日本放弃它们。中国根本没有受到邀请。如果我们不去，就没人听到我们的反对意见。如果去了，议事规则已经定得任何修正案都无法提出。"
+ },
+ "te_asia46.13.f": {
+  "en": "To the ministry, from the delegation. We were met at the station by a band and by a large number of men in the same hat. The hall is an opera house. I asked for the floor on the first morning and was given it for one hour, and I used the hour. I moved that China be invited, and the chair ruled that the motion was out of order. I asked under which rule, and the chair read me the rule. It was adopted yesterday. The Poles and the Czechoslovaks spoke after me and were very good. Please advise by tonight if we are to be in our seats when the pens are handed out.",
+  "zh": "代表团致部里。我们在车站受到一支乐队和一大群戴着同样帽子的人迎接。会场是一座歌剧院。第一天上午我要求发言，获准讲一个小时，我讲足了一个小时。我提议邀请中国，主席裁定该动议不合议事规则。我问依据哪一条，主席把那一条念给我听。那是昨天通过的。波兰人和捷克斯洛伐克人在我之后发言，讲得很好。分发签字笔时我们是否应在座位上，请于今晚前指示。"
+ },
+ "te_asia46.13.t": {
+  "en": "The Conference on Japan",
+  "zh": "对日和会"
+ },
+ "te_asia46.14.a": {
+  "en": "Let the purged men come back to work.",
+  "zh": "让被清除的人回来工作。"
+ },
+ "te_asia46.14.b": {
+  "en": "Open the ports. We will live by trade.",
+  "zh": "开放港口。我们靠贸易生存。"
+ },
+ "te_asia46.14.c": {
+  "en": "Make it a holiday, and send a wreath to Hiroshima.",
+  "zh": "定为节日，并向广岛敬献花圈。"
+ },
+ "te_asia46.14.d": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed. The Americans keep their bases under the pact that we signed, and they keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "zh": "和约已经生效，日本重新实现自治。占领军总司令部已经关闭。美国人依据我们签署的条约保留基地，并继续占有冲绳，那里生活着我们近百万同胞。投降后被开除公职的数以万计的人正要求复职，其中有些人原本非常能干。"
+ },
+ "te_asia46.14.d_neutral": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The last American troopship has sailed, and no country has promised to defend us. The Americans keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "zh": "和约已经生效，日本重新实现自治。最后一艘美国运兵船已经启航，没有任何国家承诺保卫我们。美国人继续占有冲绳，那里生活着我们近百万同胞。投降后被开除公职的数以万计的人正要求复职，其中有些人原本非常能干。"
+ },
+ "te_asia46.14.d_pact": {
+  "en": "The treaty has taken effect, and Japan governs itself again. The occupation's headquarters has closed, and the American soldiers are leaving. We have a pact with them and no bases. They keep Okinawa, where nearly a million of our people live. Tens of thousands of men who were purged from public life after the surrender are asking for their places back, and some of them were very good at their work.",
+  "zh": "和约已经生效，日本重新实现自治。占领军总司令部已经关闭，美军士兵正在撤离。我们与他们订有条约，但不提供基地。他们继续占有冲绳，那里生活着我们近百万同胞。投降后被开除公职的数以万计的人正要求复职，其中有些人原本非常能干。"
+ },
+ "te_asia46.14.f": {
+  "en": "At half past ten in the evening the announcer said that the treaty was now in force, and the orchestra played the anthem. In the bar behind the station nobody was sure if one stood up for it. An old man did, and then sat down again. The owner reached up and turned over the sign on the wall that said which nights were for Allied personnel. The other side of it was an advertisement for soy sauce from before the war. \\\"Leave that up,\\\" somebody said. \\\"Is it still a yen?\\\" \\\"It says ten sen.\\\" They looked at it for a while and went on with their drinks.",
+  "zh": "晚上十点半，播音员说和约现已生效，乐队奏起了国歌。车站后面的酒馆里，谁也拿不准该不该为此起立。一个老人站了起来，随后又坐下了。老板伸手把墙上那块写着哪几晚专供盟军人员的牌子翻了过来。背面是一张战前的酱油广告。“就让它挂着吧，”有人说。“现在还是一日元吗？”“上面写的是十钱。”他们看了一会儿，接着喝酒。"
+ },
+ "te_asia46.14.t": {
+  "en": "The Occupation Ends",
+  "zh": "占领结束"
+ },
+ "te_asia46.15.a": {
+  "en": "The police did their duty. Clear the plaza.",
+  "zh": "警察尽了职责。清场。"
+ },
+ "te_asia46.15.b": {
+  "en": "Open the plaza to them, and hear what they want.",
+  "zh": "向他们开放广场，听听他们要什么。"
+ },
+ "te_asia46.15.c": {
+  "en": "Bring in the law against subversive groups.",
+  "zh": "提出取缔破坏性团体的法案。"
+ },
+ "te_asia46.15.d": {
+  "en": "Three days after the occupation ended, a crowd carrying placards against the American bases pushed past the police line and onto the plaza in front of the Imperial Palace. The police had forbidden the plaza to them. The police have used tear gas and pistols. Two people are dead, hundreds are hurt, and along the moat American cars are burning upside down. The marchers called it the People's Plaza. The government's lawyers have a law against subversive groups ready in a drawer.",
+  "zh": "占领结束三天后，一群举着反对美军基地标语牌的人冲破警戒线，涌上了皇居前广场。警方事先禁止他们进入广场。警察动用了催泪瓦斯和手枪。两人死亡，数百人受伤，护城河边的美国汽车四轮朝天燃烧着。游行者把这里叫作人民广场。政府的律师们抽屉里早就备好了一部取缔破坏性团体的法案。"
+ },
+ "te_asia46.15.f": {
+  "en": "Statements taken in the evening.\\n\\n\\\"I had a flag, and then I had a stick with no flag on it. I do not remember in between.\\\"\\n\\n\\\"I am a policeman, and I also have a union card. Which one do you want to see?\\\"\\n\\n\\\"We only wanted to eat our lunch there. It is the only grass in the middle of Tokyo.\\\"\\n\\n\\\"The car was a Buick. It took nine of us to turn it over.\\\"\\n\\n\\\"I sell balloons. I have sold balloons on that corner since the war, and I would like to know who pays.\\\"",
+  "zh": "当晚录取的口供。\\n\\n“我本来拿着一面旗子，后来手里只剩一根没有旗的棍子。中间的事我不记得了。”\\n\\n“我是警察，可我也有工会会员证。你要看哪一个？”\\n\\n“我们只是想在那儿吃午饭。东京市中心就那么一块草地。”\\n\\n“那是辆别克。我们九个人才把它掀翻。”\\n\\n“我是卖气球的。打完仗我就在那个街角卖气球，我想知道这谁来赔。”"
+ },
+ "te_asia46.15.t": {
+  "en": "The Crowd on the Plaza",
+  "zh": "广场上的人群"
+ },
+ "te_asia46.17.a": {
+  "en": "Let the sentences stand.",
+  "zh": "维持原判。"
+ },
+ "te_asia46.17.b": {
+  "en": "Prison is enough. There will be no hangings.",
+  "zh": "监禁足矣。不执行绞刑。"
+ },
+ "te_asia46.17.c": {
+  "en": "The emperor should answer for it as well.",
+  "zh": "天皇也应当为此负责。"
+ },
+ "te_asia46.17.d": {
+  "en": "The tribunal in Tokyo has found all twenty-five of the men before it guilty. Seven are to hang, among them General Tojo, who was prime minister on the day of Pearl Harbor. The judge from India would have acquitted every one of them, because no law against such a war existed when they made it. General MacArthur may lower the sentences but not raise them. The emperor was never charged, and two of the judges have written that he should have been named.",
+  "zh": "东京的法庭裁定受审的二十五人全部有罪。七人将处绞刑，其中包括东条将军，珍珠港事件那天他正是首相。来自印度的法官主张将他们全部无罪开释，因为他们发动战争时并没有禁止这种战争的法律。麦克阿瑟将军可以减刑，但不能加刑。天皇从未受到起诉，有两名法官写道本应将他列名其中。"
+ },
+ "te_asia46.17.f": {
+  "en": "Letters received at headquarters in the week after the verdict, sorted by the mail room:\\n\\nFrom American mothers, forty-four. Most of them give a name and the place where he was lost.\\nFrom Japanese citizens asking for mercy, three hundred and six. Many are written in blood, or say that they are.\\nFrom Japanese citizens asking for the hangings to be quick, nineteen.\\nFrom Manila, one, with nine hundred signatures.\\nFrom a school in Nagano, a drawing of General MacArthur with a dove. We do not know which pile it goes in.",
+  "zh": "判决后一周内总司令部收到的来信，收发室分类如下：\\n\\n美国母亲来信，四十四封。多数写着一个名字和他阵亡的地点。\\n日本国民请求宽大处理，三百零六封。其中许多是用血写的，或者自称是用血写的。\\n日本国民请求从速执行绞刑，十九封。\\n马尼拉来信一封，有九百人签名。\\n长野一所学校寄来的一幅画，画着麦克阿瑟将军和一只鸽子。我们不知道该归哪一堆。"
+ },
+ "te_asia46.17.t": {
+  "en": "The Verdict in Tokyo",
+  "zh": "东京的判决"
+ },
+ "te_asia46.18.a": {
+  "en": "He is right. Start on a treaty.",
+  "zh": "他说得对。着手拟订和约。"
+ },
+ "te_asia46.18.b": {
+  "en": "Give the ministries more to do, and name no year.",
+  "zh": "多给各省厅放权，但不定年份。"
+ },
+ "te_asia46.18.c": {
+  "en": "The date is ours to choose.",
+  "zh": "日期由我们来定。"
+ },
+ "te_asia46.18.d": {
+  "en": "The Japanese government has sent an envoy to ask when the occupation will end. The envoy says that Japan has kept every condition of the surrender, and that a parliament which needs a colonel's stamp on each law teaches people little about parliaments. The army thinks that it could hand over much of the daily work to the ministries now, and keep the last word for itself.",
+  "zh": "日本政府派来一名特使，询问占领何时结束。特使说，日本遵守了投降的每一项条件，而一个每部法律都要盖上校图章的国会，教不会人民多少议会政治。陆军认为现在就可以把大部分日常事务移交各省厅，而把最终决定权留在自己手里。"
+ },
+ "te_asia46.18.f": {
+  "en": "Record of a conversation, for the desk. He had flown by way of Wake and Honolulu, and apologized for his collar. He put a small book on the table and said that it held each directive which they had received since the surrender, with the date on which it was carried out. I looked up one that I remembered, on the milling of flour, and it was there. I said that I could promise nothing. He replied that he had not come for a promise and would be content with a year. When he stood up to go he left the book behind. I had it sent to his hotel, and it has come back to me by messenger.",
+  "zh": "谈话记录，存本科备查。他是经威克岛和檀香山飞来的，为自己的衣领不整道了歉。他把一个小本子放在桌上，说里面记着投降以来他们收到的每一项指令及其执行日期。我查了一项我记得的、关于面粉加工的指令，果然在里面。我说我什么也不能许诺。他回答说他不是来讨许诺的，能给一个年份就满足了。起身告辞时，他把本子留下了。我让人送到他下榻的旅馆，它又由信差送回到我这里。"
+ },
+ "te_asia46.18.t": {
+  "en": "Tokyo Asks for a Date",
+  "zh": "东京想要一个日期"
+ },
+ "te_asia46.2.a": {
+  "en": "Take it as it stands. It may save the throne.",
+  "zh": "原样接受。也许能保住皇位。"
+ },
+ "te_asia46.2.b": {
+  "en": "Take it, with a few words changed about defense.",
+  "zh": "接受，但国防方面改几个字。"
+ },
+ "te_asia46.2.c": {
+  "en": "Send it back. We were not defeated by a typing pool.",
+  "zh": "退回去。打败我们的可不是一间打字室。"
+ },
+ "te_asia46.2.d": {
+  "en": "The Americans came to the foreign minister's house this morning and laid a constitution on the table. They had read ours and called it unacceptable. Theirs takes all power from the throne and gives it to parliament, and it says that Japan will never keep an army. They hinted that the emperor's own safety may depend on it, since some of the Allies want him in the dock. They expect our answer within days.",
+  "zh": "今天上午，美国人来到外务大臣官邸，把一部宪法放在桌上。他们看过了我们的草案，称之为不可接受。他们的草案把天皇的一切权力交给国会，并规定日本永远不得拥有军队。他们暗示，天皇本人的安危或许系于此事，因为盟国中有人想把他送上被告席。他们要我们几天之内答复。"
+ },
+ "te_asia46.2.f": {
+  "en": "Translator's notes on the American text, for the cabinet's committee:\\n\\n\\\"Symbol.\\\" We have no word for this in law. In the draft we have used the one for a badge or an emblem.\\n\\\"The people.\\\" They mean everyone, the emperor's subjects and the emperor's own cousins alike. The old text has no such word either.\\n\\\"Shall be forever renounced.\\\" I asked if forever could be softened. The colonel said that it was the general's favorite word.\\nThe pages are numbered in pencil and one chapter is in a different typeface. It was finished in a hurry, and we could say so.",
+  "zh": "译员就美方文本所作的注释，供内阁委员会参阅：\\n\\n“象征。”法律上没有这个词。译稿中我们用了表示徽章或标记的那个词。\\n“人民。”他们指的是所有人，天皇的臣民和天皇本人的堂兄弟一概在内。旧宪法里也没有这样的词。\\n“永远放弃。”我问过“永远”二字能否缓和一些。上校说那是将军最喜欢的词。\\n页码是用铅笔编的，有一章的打字字体与别处不同。可见完稿仓促，我们不妨指出这一点。"
+ },
+ "te_asia46.2.t": {
+  "en": "The Garden of the Foreign Minister",
+  "zh": "外务大臣的庭院"
+ },
+ "te_asia46.20.a": {
+  "en": "Let them go through, and let them have the trucks.",
+  "zh": "放他们过去，卡车也给他们。"
+ },
+ "te_asia46.20.b": {
+  "en": "Turn them back, and ask India to hold a vote.",
+  "zh": "拦回他们，并要求印度举行投票。"
+ },
+ "te_asia46.20.c": {
+  "en": "Send the army. Kashmir is the K in our name.",
+  "zh": "出兵。我国国名里的K就是克什米尔。"
+ },
+ "te_asia46.20.d": {
+  "en": "The maharaja of Kashmir is a Hindu, and three in four of his subjects are Muslims. He has joined neither India nor us, and he is waiting to see if he can be a country by himself. In Poonch, in the west of his state, former soldiers have risen against his taxes and are being shot at by his troops. Several thousand Pathan tribesmen have gathered at the border and say that they are going to help. They have rifles. They have asked us for trucks and petrol.",
+  "zh": "克什米尔的土邦主是印度教徒，而他的臣民四个里有三个是穆斯林。他既没有加入印度，也没有加入我们，正观望能否自成一国。在他邦国西部的蓬奇，退伍军人起来反抗他的税收，正遭到他军队的枪击。数千名帕坦部落民聚集在边境，声称要前去相助。他们有步枪。他们向我们要卡车和汽油。"
+ },
+ "te_asia46.20.f": {
+  "en": "Entries in the fuel book of the depot at Abbottabad:\\n\\nForty drums, for a wedding party.\\nForty drums, for the same wedding party.\\nEleven trucks, lent to a contractor who gave no address. He was a major when I knew him.\\nOne staff car, for a gentleman who asked how far it is to Srinagar and if the bridge at Domel is wide enough for two trucks.\\nNo payment received for any of the above. The contractor says that it will be made in Srinagar.",
+  "zh": "阿伯塔巴德油库燃油登记簿记录：\\n\\n四十桶，供一场婚礼使用。\\n四十桶，供同一场婚礼使用。\\n卡车十一辆，借给一位没有留地址的承包商。我认识他时他还是个少校。\\n参谋车一辆，借给一位先生，他问过到斯利那加有多远，多梅尔的桥够不够两辆卡车并行。\\n以上各项均未收款。承包商说到斯利那加付。"
+ },
+ "te_asia46.20.t": {
+  "en": "Trucks on the Abbottabad Road",
+  "zh": "阿伯塔巴德路上的卡车"
+ },
+ "te_asia46.21.a": {
+  "en": "Accept his letter and fly in the first battalion.",
+  "zh": "接受他的信，空运第一个营过去。"
+ },
+ "te_asia46.21.b": {
+  "en": "Accept, but ask the people before we send an army.",
+  "zh": "接受，但出兵之前先征询人民意见。"
+ },
+ "te_asia46.21.c": {
+  "en": "The raiders come from Pakistan, and so will our answer.",
+  "zh": "入侵者来自巴基斯坦，我们的回答也要朝那里去。"
+ },
+ "te_asia46.21.d": {
+  "en": "Tribesmen from Pakistan are in Kashmir and are burning the towns on the road to Srinagar. The maharaja's own army has gone over to them or gone home. He has left his capital by night and sent us a letter in which Kashmir joins India, and he begs for soldiers. The only good road into the valley runs through Pakistan, so the first of them would have to go by air. Our governor-general advises us to accept, and to say in the same breath that the people will be asked once the raiders are gone.",
+  "zh": "来自巴基斯坦的部落民进了克什米尔，正在焚烧通往斯利那加沿路的城镇。土邦主自己的军队有的倒向了他们，有的回了家。他连夜逃离都城，给我们送来一封信，宣布克什米尔加入印度，恳求我们派兵。进入谷地的唯一一条好路要经过巴基斯坦，因此第一批部队只能空运过去。我们的总督建议接受，并同时表明：一旦入侵者撤走，就征询人民的意见。"
+ },
+ "te_asia46.21.f": {
+  "en": "The pilot had flown over Srinagar twice and drew the strip for the colonel on the back of a menu. \\\"It's grass, with poplars at this end. I can't tell you who is on it. The last man I saw there was waving a turban.\\\"\\n\\n\\\"At you, or us?\\\" asked the colonel.\\n\\n\\\"He was the airfield's cook. At least he was last week.\\\"\\n\\nOut on the tarmac at Delhi they were unscrewing the seats, so that the men could sit on their packs. Most of them had not been in an airplane before. The colonel asked how the pilot would know from the air if the wrong people were on the strip. \\\"If there are people on it I don't land,\\\" said the pilot. The colonel turned the menu over and read it.",
+  "zh": "飞行员两次飞越斯利那加，在一张菜单背面给上校画出了跑道。“是草地跑道，这一头有白杨树。我说不准上面是什么人。我上次在那儿见到的最后一个人正挥着缠头巾。”\\n\\n“冲着你挥，还是冲着我们？”上校问。\\n\\n“他是机场的厨子。至少上星期还是。”\\n\\n外面德里的停机坪上，他们正在拆座椅，好让士兵坐在自己的背包上。其中大多数人从没坐过飞机。上校问，飞行员在空中怎么知道跑道上是不是不该在那儿的人。“上面有人我就不降落。”飞行员说。上校把菜单翻过来看了看。"
+ },
+ "te_asia46.21.t": {
+  "en": "The Maharaja's Letter",
+  "zh": "土邦主的信"
+ },
+ "te_asia46.22.a": {
+  "en": "Agreed. Kashmir will vote in a year's time.",
+  "zh": "同意。一年后克什米尔举行公投。"
+ },
+ "te_asia46.22.b": {
+  "en": "The maharaja has signed. Kashmir is Indian.",
+  "zh": "大君已经签字。克什米尔属于印度。"
+ },
+ "te_asia46.22.c": {
+  "en": "Divide it by districts, as we divided the Punjab.",
+  "zh": "按县分割，就像分割旁遮普那样。"
+ },
+ "te_asia46.22.d": {
+  "en": "Pakistan says that it has turned back several thousand tribesmen who meant to march on Kashmir. In return it asks that the people of Kashmir vote on which of us to join. The maharaja, who is a Hindu, would sooner sign his state over to us today. Three in four of his subjects are Muslims, but the largest party in the valley is a friend of the Congress and has no love for the landlords who run Pakistan. A third way would be to divide the state by districts and be done with it.",
+  "zh": "巴基斯坦称，他们劝退了数千名打算进军克什米尔的部落民。作为回报，他们要求让克什米尔人民投票决定加入我们中的哪一方。大君是印度教徒，恨不得今天就把土邦交给我们。他的臣民中四分之三是穆斯林，但谷地里最大的政党与国大党交好，对那些把持巴基斯坦的地主毫无好感。第三条路是按县把土邦一分为二，就此了结。"
+ },
+ "te_asia46.22.f": {
+  "en": "To the prime minister, from a friend in Srinagar. You ask me how they would vote. The boatmen would vote for Sheikh Abdullah, and he would vote for you, today. The man who sells me paper has a cousin in Rawalpindi and says that he will not vote for a frontier across his own family. In Gilgit nobody has heard of either of us. In Jammu they would vote for you twice. I went to the shrine on Friday and listened, and they were talking about the price of salt, which has doubled since the road was closed. If you hold it, hold it before the winter, or let the salt through first.",
+  "zh": "总理阁下，一位斯利那加的朋友敬启。您问我他们会怎么投。船夫们会投给谢赫·阿卜杜拉，而他今天会投给您。卖纸给我的那个人有个表亲在拉瓦尔品第，他说他不会投票在自家人中间划一道国界。在吉尔吉特，我们两个谁也没人听说过。在查谟，他们会投您两次。周五我去了圣祠，听了听，他们在谈盐价，自从道路封闭，盐价涨了一倍。您若要守住它，就赶在入冬前守住，要不就先让盐运进来。"
+ },
+ "te_asia46.22.t": {
+  "en": "Karachi Proposes a Vote",
+  "zh": "卡拉奇提议公投"
+ },
+ "te_asia46.23.a": {
+  "en": "Send the battalions in, and say that we have.",
+  "zh": "派营进去，并公开承认。"
+ },
+ "te_asia46.23.b": {
+  "en": "Send guns and money, and keep the battalions back.",
+  "zh": "送枪送钱，但营按兵不动。"
+ },
+ "te_asia46.23.c": {
+  "en": "Enough. Tell India that we would talk about a cease-fire.",
+  "zh": "够了。告诉印度，我们愿意谈停火。"
+ },
+ "te_asia46.23.d": {
+  "en": "The tribesmen in Kashmir have gone home with what they could carry, or are asking when they may. The Indians are bringing up guns for their next push, and refugees are crossing to our side of the border. Our commander-in-chief advises us to put battalions of our own into the hills before the Indians reach the canals that water the Punjab. We have said for months that we have no soldiers there. A number of our officers happen to be on leave in the district.",
+  "zh": "进入克什米尔的部落民带着能拿走的东西回家了，没走的也在问什么时候可以走。印度人正在为下一次进攻调运火炮，难民正越过边界涌到我们这边。总司令建议我们派自己的营进山，赶在印度人打到灌溉旁遮普的水渠之前。几个月来我们一直声称那里没有我们的士兵。碰巧我们有不少军官正在那一带休假。"
+ },
+ "te_asia46.23.f": {
+  "en": "\\\"The colonel says that we are on leave. All of us, the whole battalion, with the mortars. He says that if we are taken we are to say we were visiting relatives. I said to him, sir, I am from Jhelum, I have no relatives here. He said that a man always has more relatives than he thinks. It snowed on us in the night, and they had given us socks for the plains. I do not mind the leave so much. I would like to know if they will count it against my real one, because my sister is to be married.\\\"",
+  "zh": "“上校说我们在休假。全体都是，整个营，连迫击炮一起。他说要是被俘了，就说是去走亲戚。我对他说，长官，我是杰赫勒姆人，这儿没有亲戚。他说一个人的亲戚总比自己以为的多。夜里下雪了，可发给我们的是平原上穿的袜子。休这个假我倒不太在意。我只想知道会不会从我真正的假期里扣，因为我妹妹要出嫁了。”"
+ },
+ "te_asia46.23.t": {
+  "en": "Regulars in the Hills",
+  "zh": "山里的正规军"
+ },
+ "te_asia46.24.a": {
+  "en": "Send it. The world should judge.",
+  "zh": "发出去。让世界来评判。"
+ },
+ "te_asia46.24.b": {
+  "en": "This is our house. Send more troops.",
+  "zh": "这是我们自己家的事。增派军队。"
+ },
+ "te_asia46.24.c": {
+  "en": "Write to Karachi, and leave New York out of it.",
+  "zh": "给卡拉奇写信，别把纽约扯进来。"
+ },
+ "te_asia46.24.d": {
+  "en": "The fighting in Kashmir has settled into the hills. The raiders have their camps, trucks and hospitals on Pakistan's side of the border. The governor-general urges us to take the quarrel to the United Nations and ask it to make Pakistan stop. The army chiefs would rather strike at the camps, which would mean war with Pakistan itself. Others say that a council of foreigners will spend a week on our complaint and a year on Pakistan's.",
+  "zh": "克什米尔的战事已经陷入山地拉锯。袭击者在边界的巴基斯坦一侧设有营地、卡车和医院。总督敦促我们把争端提交联合国，请它让巴基斯坦住手。陆军首脑们宁愿打击那些营地，而这意味着与巴基斯坦本身开战。另一些人说，一个由外国人组成的理事会会花一个星期审我们的控诉，再花一年审巴基斯坦的。"
+ },
+ "te_asia46.24.f": {
+  "en": "Draft of the complaint, with the prime minister's corrections:\\n\\n\\\"Pakistan has been guilty of\\\" is struck out. Written above it: \\\"Pakistan should be asked to\\\".\\nThe number of raiders is given as nineteen thousand. In the margin: \\\"Who counted?\\\"\\nA paragraph on the burned convent at Baramulla has been moved from page four to page one.\\nThe promise that the people of Kashmir will decide their own future is underlined, and beside it are two initials, one of which has been crossed out.\\nThe last line gives us the right to act in our own defense if the Council does nothing. No correction.",
+  "zh": "控诉书草案，附总理修改意见：\\n\\n“巴基斯坦犯有……”一句已划去。上方写着：“应请巴基斯坦……”。\\n袭击者人数写为一万九千。页边批注：“谁数的？”\\n关于巴拉穆拉修道院被焚的一段，已从第四页移到第一页。\\n“克什米尔人民将自行决定自己的前途”这一承诺下面画了线，旁边有两个姓名缩写，其中一个被划掉了。\\n最后一行写明，如安理会毫无作为，我方有权自卫。无修改。"
+ },
+ "te_asia46.24.t": {
+  "en": "A Letter to Lake Success",
+  "zh": "致成功湖的一封信"
+ },
+ "te_asia46.25.a": {
+  "en": "Pay the money, and pay it tonight.",
+  "zh": "把钱付了，今晚就付。"
+ },
+ "te_asia46.25.b": {
+  "en": "Pay it, and give him his peace in Delhi, street by street.",
+  "zh": "付钱，再挨街挨巷地给他一个太平的德里。"
+ },
+ "te_asia46.25.c": {
+  "en": "Not one rupee while they are shooting at us.",
+  "zh": "他们还在朝我们开枪，一个卢比也不给。"
+ },
+ "te_asia46.25.d": {
+  "en": "When India was divided, so was its cash. We still owe Pakistan 550 million rupees, and the cabinet is holding the money back for as long as there is fighting in Kashmir, because it would buy rifles. Mahatma Gandhi has begun to fast. He says that he wants peace between Hindus and Muslims in Delhi, where mosques have been occupied by refugees with nowhere else to go. His doctors are worried about his kidneys. He has told visitors that a debt is a debt.",
+  "zh": "印度分治时，国库现金也一并分割。我们还欠巴基斯坦5.5亿卢比，而内阁决定，只要克什米尔还在打仗，这笔钱就先扣着，因为它能用来买步枪。圣雄甘地已经开始绝食。他说他要德里的印度教徒与穆斯林和睦相处，那里的清真寺已被无处可去的难民占据。医生担心他的肾脏。他对来访者说，欠债就是欠债。"
+ },
+ "te_asia46.25.f": {
+  "en": "Remarks heard in Delhi during the fast.\\n\\n\\\"He is seventy-eight. My grandfather was seventy-eight, and we did not let him miss a meal.\\\"\\n\\n\\\"I came from Lahore with what I had on. I sleep in a mosque. Where does he want me to sleep?\\\"\\n\\n\\\"They will buy guns with it, and the guns will be pointed at my son.\\\"\\n\\n\\\"The rickshaw men have signed a paper that they will not fight. I saw it. Those who can't write put their thumbs.\\\"\\n\\n\\\"He drinks hot water with a little salt. It is in the newspaper every day, how much.\\\"",
+  "zh": "绝食期间在德里听到的话。\\n\\n“他七十八了。我爷爷七十八的时候，我们可没让他少吃一顿。”\\n\\n“我从拉合尔来，身上就这一身衣服。我睡在清真寺里。他想让我睡哪儿？”\\n\\n“他们会拿这钱买枪，枪口会对准我儿子。”\\n\\n“人力车夫们在一张纸上签了名，保证不打架。我亲眼看见的。不会写字的就按手印。”\\n\\n“他喝热水，加一点盐。喝了多少，报纸上天天登。”"
+ },
+ "te_asia46.25.t": {
+  "en": "Fifty-Five Crore",
+  "zh": "五亿五千万"
+ },
+ "te_asia46.26.a": {
+  "en": "Thirty men in plain clothes, and nobody is searched.",
+  "zh": "派三十名便衣，不搜任何人的身。"
+ },
+ "te_asia46.26.b": {
+  "en": "Search everyone at the gate, whatever he says.",
+  "zh": "不管他怎么说，进门的一律搜身。"
+ },
+ "te_asia46.26.c": {
+  "en": "Get him out of Delhi. Pakistan has asked him to visit.",
+  "zh": "让他离开德里。巴基斯坦请过他去访问。"
+ },
+ "te_asia46.26.d": {
+  "en": "A bomb went off today at the back of the garden where Mahatma Gandhi holds his evening prayers. Nobody was hurt. The young man who lit it is in custody, and he has told the police that there are others, and that they will come again. They are Hindus who think that the Mahatma has given too much to the Muslims. Several hundred people come to the prayers each day and nobody is searched. He has forbidden it. He says that a man of prayer has God for a guard.",
+  "zh": "今天，圣雄甘地做晚祷的花园后部有一枚炸弹爆炸。无人受伤。点燃炸弹的年轻人已被拘押，他告诉警方，还有别人，他们还会再来。他们是印度教徒，认为圣雄给穆斯林让步太多。每天有数百人前来祈祷，没有一个人被搜身。他不准搜。他说祈祷的人有神守护。"
+ },
+ "te_asia46.26.f": {
+  "en": "The superintendent had brought a plan of the garden. Gandhi was spinning and went on with it. \\\"Here is the gate, and here is the wall,\\\" said the superintendent. \\\"We should like a man at each, and we should like to look inside the coats.\\\" \\\"It is winter,\\\" said Gandhi. \\\"They will be cold.\\\" \\\"Only those we do not know, Bapu.\\\" \\\"And which of them do you know?\\\" The thread broke, and he bent to join it. The superintendent waited, and folded the plan along its creases. \\\"You may come yourself,\\\" said Gandhi. \\\"Without the hat. You could sit with the others and sing.\\\"",
+  "zh": "警司带来了一张花园平面图。甘地正在纺纱，手上没停。“这儿是大门，这儿是围墙，”警司说，“我们想在两处各派一个人，还想看看大衣里面。”“现在是冬天，”甘地说，“他们会冷的。”“只查我们不认识的人，巴布。”“那他们当中您认识哪一个？”纱线断了，他俯身去接。警司等着，沿着折痕把图叠好。“你可以自己来，”甘地说，“别戴帽子。你可以跟别人坐在一起唱歌。”"
+ },
+ "te_asia46.26.t": {
+  "en": "A Bomb in the Garden",
+  "zh": "花园里的炸弹"
+ },
+ "te_asia46.27.a": {
+  "en": "Ban the volunteers and arrest their leaders.",
+  "zh": "取缔志愿者团体，逮捕其头目。"
+ },
+ "te_asia46.27.b": {
+  "en": "Let the courts deal with the man, and let the country mourn.",
+  "zh": "凶手交给法院，让举国哀悼。"
+ },
+ "te_asia46.27.c": {
+  "en": "He asked us for peace with Pakistan. We will begin with that.",
+  "zh": "他要我们与巴基斯坦和睦。就从这件事做起。"
+ },
+ "te_asia46.27.d": {
+  "en": "Mahatma Gandhi was ten minutes late for prayers this evening and was crossing the lawn with a hand on the shoulder of each of his grandnieces. A man stepped out of the crowd, bowed to him, and shot him three times. He died within the half hour. The man is a Hindu, the editor of a small newspaper in Poona. He used to belong to a body of volunteers that drills with staves in many of our towns. Crowds are gathering in the dark, and somebody has to tell them who did it before they start to guess.",
+  "zh": "今晚圣雄甘地祈祷迟到了十分钟，他两手分别扶着两个侄孙女的肩膀，正穿过草坪。一名男子从人群中走出，向他鞠躬，然后朝他开了三枪。不到半小时他就去世了。凶手是印度教徒，浦那一家小报的编辑。他曾是一个志愿者团体的成员，那个团体在我们许多城镇持棍操练。人群正在夜色中聚集，必须有人赶在他们开始猜测之前告诉他们是谁干的。"
+ },
+ "te_asia46.27.f": {
+  "en": "All India Radio, order of announcements for tonight:\\n\\nSay in the first sentence that the man was a Hindu. Say it again in the last. Every station must do this, and nobody is to wait for a better wording.\\nNo music.\\nThe prime minister will speak when he can. He has no text. Do not ask him for one.\\nThe procession leaves at half past eleven tomorrow. The route is five miles, and the gun carriage is to be drawn by men and not by an engine.\\nThose who telephone to ask if it is true should be told yes.",
+  "zh": "全印广播电台，今晚播报次序：\\n\\n第一句就说明凶手是印度教徒。最后一句再说一遍。各台必须照办，谁也不要等更好的措辞。\\n不放音乐。\\n总理能讲话时自会讲话。他没有稿子。不要向他要稿。\\n送葬队伍明天十一点半出发。路线长五英里，炮车由人力牵引，不用机车。\\n凡来电询问消息是否属实者，一律答复属实。"
+ },
+ "te_asia46.27.t": {
+  "en": "On the Way to Prayers",
+  "zh": "祈祷路上"
+ },
+ "te_asia46.28.a": {
+  "en": "Try him, and shut the movement down.",
+  "zh": "审判他，取缔那个运动。"
+ },
+ "te_asia46.28.b": {
+  "en": "Try him, and let the Mahatma speak to the court.",
+  "zh": "审判他，让圣雄向法庭陈词。"
+ },
+ "te_asia46.28.d": {
+  "en": "A man was stopped at Mahatma Gandhi's evening prayers with a loaded Beretta under his coat. He is the editor of a small newspaper in Poona, and he had come with the people who set off the bomb ten days ago. The Mahatma has been told. He asked if the man had eaten. He wants him set free and sent to him to talk. The police want the whole of the volunteer movement he once belonged to shut down.",
+  "zh": "一名男子在圣雄甘地的晚祷会上被拦下，大衣下藏着一支上了膛的伯莱塔手枪。他是浦那一家小报的编辑，与十天前放炸弹的那伙人一起来的。已经告诉了圣雄。他问那人吃过饭没有。他要求放了他，把他送到自己那里谈谈。警方则要求把他曾加入的志愿者运动整个取缔。"
+ },
+ "te_asia46.28.f": {
+  "en": "\\\"I was sitting where you told me to sit, sir, by the hedge. I'd left my hat as you said. He had his hands together like everybody else, but he held them low, and his coat was good, and he was looking at the path and not at the platform. I asked him for the time. He said that he had no watch. And I could see the strap of it. So I sat down against him, rather heavily, and I felt the thing in his pocket, and I put my arm around his shoulders as if we were cousins. We sat like that until the hymn was over. He was shaking, or else I was.\\\"",
+  "zh": "“长官，我坐在您指定的地方，树篱旁边。照您说的，帽子我没戴。他跟别人一样合着双手，可手放得很低，他的大衣料子不错，眼睛看着小路，不看讲坛。我问他几点了。他说他没有表。可我看得见表带。于是我挨着他坐下，身子压得挺重，摸到了他口袋里那东西，我就搂住他的肩膀，好像我们是表兄弟。我们就那么坐着，直到赞歌唱完。他在发抖，要不就是我在发抖。”"
+ },
+ "te_asia46.28.t": {
+  "en": "A Pistol under a Coat",
+  "zh": "大衣下的手枪"
+ },
+ "te_asia46.29.a": {
+  "en": "Cease fire where we stand.",
+  "zh": "就地停火。"
+ },
+ "te_asia46.29.b": {
+  "en": "Cease fire, and name a year for the vote.",
+  "zh": "停火，并定下公投的年份。"
+ },
+ "te_asia46.29.c": {
+  "en": "Refuse. We can still win this.",
+  "zh": "拒绝。这仗我们还能赢。"
+ },
+ "te_asia46.29.d": {
+  "en": "The fighting in Kashmir costs us more each month than we gain by it. Pakistan would stop shooting where the two armies stand, and so would our own officers. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn. We have said in public that Kashmir will be asked what it wants.",
+  "zh": "克什米尔的战事每个月让我们付出的代价都超过所得。巴基斯坦愿意在两军现有阵地上停火，我们自己的军官也愿意。划一条线，谷地和拉达克归我们，吉尔吉特周围的山区则要放弃，除非划线之前有一方打得比另一方好得多。我们公开说过，要征询克什米尔的意愿。"
+ },
+ "te_asia46.29.d_un": {
+  "en": "The United Nations has a commission in the field, and its paper is on our table. It asks for a cease-fire where the two armies stand. After that Pakistan would take its men out, we would take out most of ours, and Kashmir would vote. Our officers want the cease-fire, since each hill costs more than the last. A line would leave the valley and Ladakh on our side and give up the mountains around Gilgit, unless one of us does much better than the other before it is drawn.",
+  "zh": "联合国有一个委员会正在当地，它的文件摆在我们桌上。文件要求两军在现有阵地停火。之后巴基斯坦撤出其人员，我们撤出大部分人员，由克什米尔投票。我们的军官想停火，因为每拿一座山头，代价都比上一座大。划一条线，谷地和拉达克归我们，吉尔吉特周围的山区则要放弃，除非划线之前有一方打得比另一方好得多。"
+ },
+ "te_asia46.29.f": {
+  "en": "Notes by a member of the map party, on tracing paper:\\n\\nFrom Manawar north to Keran the line can be walked in places. We walked it.\\nEast of Keran it goes from peak to peak. Neither side has been on the peaks.\\nAt one village the line passes between the houses and the well. Both majors looked at this for some time. We have moved it by the width of a pencil.\\nAfter point NJ 9842 there is only ice. The officers have written \\\"thence north to the glaciers\\\", and we have packed the instruments.",
+  "zh": "一名制图组成员写在描图纸上的笔记：\\n\\n从马纳瓦尔往北到凯兰，这条线有些地段可以步行勘定。我们走过了。\\n凯兰以东，它从一座山峰连到另一座山峰。双方谁也没上过那些山峰。\\n在一个村子里，这条线从房屋和水井之间穿过。两位少校对着它看了好一阵。我们把它挪了一支铅笔的宽度。\\nNJ 9842点以北只有冰。军官们写下“由此向北至冰川”，我们就把仪器收了起来。"
+ },
+ "te_asia46.29.t": {
+  "en": "A Line across Kashmir",
+  "zh": "横贯克什米尔的一条线"
+ },
+ "te_asia46.3.a": {
+  "en": "Print it. Let the people see what was refused.",
+  "zh": "印出来。让人民看看被拒绝的是什么。"
+ },
+ "te_asia46.3.b": {
+  "en": "Give them their army clause, and keep the rest.",
+  "zh": "给他们军队条款，其余保留。"
+ },
+ "te_asia46.3.c": {
+  "en": "Let them have their old one, with the mending.",
+  "zh": "让他们留着修修补补的旧宪法吧。"
+ },
+ "te_asia46.3.d": {
+  "en": "The Japanese cabinet has sent our draft back with a polite letter. The letter says that a rose of the west, planted in Japan, may lose its scent. We could print the draft in every newspaper and let the country read what its ministers have refused. That would probably carry it, and everybody would know whose constitution it was. The cabinet would settle for one that keeps the elected parliament and leaves the door open to an army.",
+  "zh": "日本内阁客客气气地附了一封信，把我们的草案退了回来。信上说，西方的玫瑰移栽到日本，恐怕会失去芬芳。我们可以把草案登在每一家报纸上，让全国看看他们的大臣拒绝了什么。这样多半能让它通过，而人人也都会知道这是谁写的宪法。内阁愿意接受的方案，是保留民选国会，同时给军队留一扇门。"
+ },
+ "te_asia46.3.f": {
+  "en": "Memorandum from the Government Section, for the general's signature or his wastebasket. The cabinet has met four times. Eleven ministers are against us, two are for us, and the rest look at the floor. Our liaison officer says that they were less troubled by the clause on war than by the one on the nobility. I have the draft set in type, in Japanese, at a printer's that belongs to nobody in politics. He can deliver to all the Tokyo papers by six in the morning. If we wish to talk to the cabinet again, he will need to be told by midnight, and paid either way.",
+  "zh": "民政局备忘录，呈将军签字或投入废纸篓。内阁已开会四次。十一名大臣反对我们，两名赞成，其余的看着地板。我方联络官说，相比放弃战争的条款，关于华族的那一条更让他们不安。我已请一家与政界毫无瓜葛的印刷所用日文把草案排了版。他能在早晨六点前把它送到东京各大报社。如果我们还想再同内阁谈，须在午夜前通知他，而且无论哪种情况都得付钱给他。"
+ },
+ "te_asia46.3.t": {
+  "en": "Tokyo Says No",
+  "zh": "东京说不"
+ },
+ "te_asia46.30.a": {
+  "en": "Agreed. We hold what we hold.",
+  "zh": "同意。各守现有之地。"
+ },
+ "te_asia46.30.b": {
+  "en": "Withdraw, and let Kashmir vote.",
+  "zh": "撤军，让克什米尔投票。"
+ },
+ "te_asia46.30.c": {
+  "en": "Not yet. Send more men.",
+  "zh": "还不行。增派人手。"
+ },
+ "te_asia46.30.d": {
+  "en": "India would stop shooting in Kashmir where the two armies stand. We would keep the mountains around Gilgit and the hills west of Poonch, and more or less than that if the fighting has gone very well or very badly for us. We would not have the valley, which is what most of our people think of when they say Kashmir. India still talks of a vote some day but will put no year to it. The army is short of shells, and it says so in writing.",
+  "zh": "印度愿意在克什米尔两军现有阵地上停火。我们将保有吉尔吉特周围的山区和蓬奇以西的丘陵，若战事对我们极为有利或极为不利，所得则会多于或少于此。谷地不会归我们，而我国大多数人说起克什米尔时，想到的正是谷地。印度仍说将来要公投，却不肯定下哪一年。陆军炮弹短缺，并已书面说明。"
+ },
+ "te_asia46.30.d_vote": {
+  "en": "India would stop shooting in Kashmir and has said that its people will vote. For that we would have to take all our men out first, and the tribesmen as well, and trust the Indians to thin out their own. Or we could take the cease-fire alone and keep the ground that we stand on, which is the mountains around Gilgit and the hills west of Poonch. The army is short of shells, and it says so in writing.",
+  "zh": "印度愿意在克什米尔停火，并表示当地人民将投票。为此我们得先撤出全部人员，部落民也要撤走，还要相信印度人会削减自己的兵力。或者我们只接受停火，保住脚下的土地，即吉尔吉特周围的山区和蓬奇以西的丘陵。陆军炮弹短缺，并已书面说明。"
+ },
+ "te_asia46.30.f": {
+  "en": "One minute before midnight the battery on the ridge fired everything that it had left, so as not to have to carry it down. Then it was the hour, and the lieutenant blew his whistle, though nobody could have failed to notice. They could hear water. A little later there was a cough on the other side of the ravine, quite close, and someone called out in Punjabi to ask which village they were from. \\\"Don't answer,\\\" said the lieutenant. The sergeant had cupped his hands already. He shouted the name of it. After a pause the voice said that it knew the place, and that there used to be a good sweet shop.",
+  "zh": "午夜前一分钟，山脊上的炮兵连把剩下的炮弹全打了出去，省得往下扛。时间到了，中尉吹响哨子，其实谁都不可能没注意到。听得见水声。过了一会儿，深沟对面很近的地方传来一声咳嗽，有人用旁遮普语喊问他们是哪个村的。“别答话。”中尉说。中士已经把手拢在嘴边了。他喊出了村名。停了一下，那边的声音说知道那地方，从前那儿有家很好的甜食铺。"
+ },
+ "te_asia46.30.t": {
+  "en": "Cease-Fire",
+  "zh": "停火"
+ },
+ "te_asia46.31.a": {
+  "en": "Bring them out. Kashmir is lost.",
+  "zh": "把他们撤出来。克什米尔丢了。"
+ },
+ "te_asia46.31.b": {
+  "en": "Attack Pakistan. The road to Kashmir runs through Lahore.",
+  "zh": "进攻巴基斯坦。通往克什米尔的路要经过拉合尔。"
+ },
+ "te_asia46.31.c": {
+  "en": "Fly in every man who can hold a rifle.",
+  "zh": "凡能扛枪的，一个不留全部空运过去。"
+ },
+ "te_asia46.31.d": {
+  "en": "We are losing Kashmir. The airfield is under fire, and Srinagar has been without light since the power station was taken. The general there says that he can hold the city for a week, or bring out his men and as many of the people as will come over the Banihal pass on foot. If we want to keep the state we would have to throw in everything that can be flown, or carry the war into Pakistan itself.",
+  "zh": "我们正在失去克什米尔。机场遭到炮火射击，发电站被占后斯利那加一直没有电。当地的将军说，他可以守城一个星期，或者带着部队和愿意跟来的百姓步行翻过巴尼哈尔山口撤出来。若想保住这个土邦，我们就得把所有能空运的都投进去，或者把战火烧进巴基斯坦本土。"
+ },
+ "te_asia46.31.f": {
+  "en": "To headquarters, from the brigade at Srinagar. The population has started for the pass, with bedding. I have put a company at the bridge to keep the carts to the left. The hospital has asked me if it is to go or to stay, and I have no orders on the hospital. There is flour for nine days. The bank manager came with the state's silver in two ammunition boxes and asked for a receipt, and I gave him one. The enemy is three miles off and has the high ground on both sides. Request orders on the hospital by six o'clock.",
+  "zh": "斯利那加旅部呈总部：居民已携铺盖向山口出发。我已派一个连守在桥头，让大车靠左行。医院问我是走是留，我没有关于医院的命令。面粉够吃九天。银行经理带着装在两只弹药箱里的土邦白银来要收据，我给了他一张。敌军在三英里外，占据两侧高地。请于六点前就医院一事下达命令。"
+ },
+ "te_asia46.31.t": {
+  "en": "The Road Out of Srinagar",
+  "zh": "撤出斯利那加的路"
+ },
+ "te_asia46.32.a": {
+  "en": "Send the men home for the planting.",
+  "zh": "让士兵回家赶播种。"
+ },
+ "te_asia46.32.b": {
+  "en": "Keep the army where it is. This isn't over.",
+  "zh": "军队原地不动。这事还没完。"
+ },
+ "te_asia46.32.d": {
+  "en": "The question of Kashmir is closed, and it has gone against us. The other side has the state. Our soldiers are back behind the old border, and there are refugees in every town within a day's walk of it.",
+  "zh": "克什米尔问题已经了结，结果于我不利。土邦归了对方。我们的士兵退回了旧边界之内，离边界一天脚程以内的每座城镇都有难民。"
+ },
+ "te_asia46.32.d_line": {
+  "en": "The shooting in Kashmir has stopped, and there is a line on the map where the two armies stood. Neither government calls it a border. Families have a cousin on the other side, or a field, and the officers on both sides are building shelters that will last more than one winter.",
+  "zh": "克什米尔的枪声停了，地图上两军对峙之处多了一条线。两国政府谁也不称它为边界。许多人家在线那边有个表亲，或有一块田，两边的军官都在修能过不止一个冬天的掩体。"
+ },
+ "te_asia46.32.d_ours": {
+  "en": "The question of Kashmir is closed, and the state is ours. Our administrators are moving into the offices at Srinagar. The other side has not said that it accepts this, and its newspapers print maps that do not show it.",
+  "zh": "克什米尔问题已经了结，土邦归我们了。我们的行政官员正在进驻斯利那加的官署。对方并未表示接受，他们的报纸刊登的地图上也不这么画。"
+ },
+ "te_asia46.32.d_vote_india": {
+  "en": "Kashmir has voted, and it has chosen India. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "zh": "克什米尔投了票，选择了印度。票箱在两国观察员面前清点，有些县的结果比双方预料的都要接近。"
+ },
+ "te_asia46.32.d_vote_pakistan": {
+  "en": "Kashmir has voted, and it has chosen Pakistan. The boxes were counted in front of observers from both countries, and the result was closer in some districts than either side had expected.",
+  "zh": "克什米尔投了票，选择了巴基斯坦。票箱在两国观察员面前清点，有些县的结果比双方预料的都要接近。"
+ },
+ "te_asia46.32.f": {
+  "en": "Heard at the bus stand in Sialkot and at the bus stand in Pathankot, in the same week.\\n\\n\\\"It used to be four hours to Jammu. I have been asked for a paper that my father never had.\\\"\\n\\n\\\"I am demobilized. I have a blanket, a tin of ghee and a letter to say that I am brave.\\\"\\n\\n\\\"They will want the schoolhouse for another year. It is full of sergeants.\\\"\\n\\n\\\"The apples came down this autumn. I do not ask from where.\\\"",
+  "zh": "同一个星期里，在锡亚尔科特汽车站和帕坦科特汽车站听到的话。\\n\\n“从前到查谟只要四个钟头。如今问我要一张我爹从来没有过的证件。”\\n\\n“我复员了。我有一条毯子、一罐酥油，还有一封信，说我很勇敢。”\\n\\n“校舍他们还要再占一年。里头住满了中士。”\\n\\n“今年秋天苹果运下来了。从哪儿来的，我不问。”"
+ },
+ "te_asia46.32.f_line": {
+  "en": "Items brought before the two local commanders at their Friday meeting on the bridge:\\n\\nThree goats, which crossed on Tuesday. Returned.\\nA schoolmaster, who crossed on Wednesday and had meant to. Not returned.\\nA complaint that the other side plays its loudspeaker during the evening prayer. The other side will turn it around.\\nLetters, one sack from each side, to be exchanged unread. Both commanders gave their word on it and both smiled.\\nThe mill wheel at Teetwal, which is on one bank while its millstones are on the other.",
+  "zh": "两位当地指挥官周五在桥上会晤时受理的事项：\\n\\n山羊三只，周二越界。已归还。\\n教师一名，周三越界，系有意为之。未归还。\\n投诉：对方在晚祷时段开高音喇叭。对方将把喇叭掉个方向。\\n信件，双方各一袋，约定不拆阅即行交换。两位指挥官均作了保证，均面带微笑。\\n蒂特瓦尔的水磨轮在河这一岸，磨盘在另一岸。"
+ },
+ "te_asia46.32.t": {
+  "en": "After Kashmir",
+  "zh": "克什米尔之后"
+ },
+ "te_asia46.33.a": {
+  "en": "Ask for a line, and save Gilgit.",
+  "zh": "请求划线，保住吉尔吉特。"
+ },
+ "te_asia46.33.b": {
+  "en": "It is over. Kashmir is India's.",
+  "zh": "结束了。克什米尔归印度。"
+ },
+ "te_asia46.33.c": {
+  "en": "Then it will be a real war, on the plains.",
+  "zh": "那就在平原上打一场真正的战争。"
+ },
+ "te_asia46.33.d": {
+  "en": "We have lost the fight for Kashmir. The Indians hold the valley and Poonch, their light tanks have been over the high passes, and what is left of our side is a few thousand men around Gilgit and a road full of refugees. If we ask for a line now we may keep the far north, where the scouts went over to us by themselves. The army says that a full war could still turn it around. The finance minister has asked the army to say how.",
+  "zh": "我们在克什米尔打输了。印度人占据了谷地和蓬奇，他们的轻型坦克已经翻过高山隘口，我方只剩下吉尔吉特周围的几千人和一路的难民。如果现在请求划线，或许还能保住最北端，那里的侦察兵是自行倒向我们的。陆军说，打一场全面战争仍可能扭转局面。财政部长要陆军说说怎么个扭转法。"
+ },
+ "te_asia46.33.f": {
+  "en": "Remarks heard in a refugee camp near Muzaffarabad.\\n\\n\\\"We were eleven when we left. I will not count today.\\\"\\n\\n\\\"The gentleman wrote our names and asked what we had owned. I told him about the walnut trees. He asked what they were worth. I said, to whom?\\\"\\n\\n\\\"There is milk for the ones under five. Mine was five last week, and I have told them that he is four.\\\"\\n\\n\\\"The tribesmen went home in our bus.\\\"\\n\\n\\\"I keep the key. It is a big iron one. It is heavy, and I keep it.\\\"",
+  "zh": "在穆扎法拉巴德附近一处难民营听到的话。\\n\\n“我们走的时候是十一口。今天我不想数。”\\n\\n“那位先生记下我们的名字，问我们原先有什么产业。我跟他说了核桃树。他问值多少钱。我说，卖给谁？”\\n\\n“五岁以下的孩子有牛奶。我那个上星期满五岁，我跟他们说他四岁。”\\n\\n“那些部落民坐我们的公共汽车回家了。”\\n\\n“钥匙我留着。一把大铁钥匙。挺沉的，我留着。”"
+ },
+ "te_asia46.33.t": {
+  "en": "Back over the Passes",
+  "zh": "退过山口"
+ },
+ "te_asia46.4.a": {
+  "en": "Buy the land and sell it to whoever plows it.",
+  "zh": "买下土地，卖给耕种它的人。"
+ },
+ "te_asia46.4.b": {
+  "en": "Cap the rents. That will do for now.",
+  "zh": "限定地租。眼下这样就够了。"
+ },
+ "te_asia46.4.c": {
+  "en": "Leave the land with the families who own it.",
+  "zh": "土地仍归原来的人家所有。"
+ },
+ "te_asia46.4.d": {
+  "en": "Nearly half of our farmland is worked by tenants, who pay up to half of the rice they grow as rent. The Americans want the state to buy the land of every landlord who does not live beside it, and to sell it to the people who work it. The owners would be paid in bonds at last year's prices, and prices rise every month. The landlords' friends in parliament offer a law that caps the rent and leaves the land where it is.",
+  "zh": "我国近半耕地由佃农耕种，他们要把多达一半的稻米收成交作地租。美国人希望国家买下所有不住在当地的地主的土地，再卖给耕种的人。地主将按去年的价格以债券得到偿付，而物价月月在涨。地主在国会里的朋友提出一项法案，只限定地租上限，土地原封不动。"
+ },
+ "te_asia46.4.f": {
+  "en": "\\\"I went to the temple, and the priest had the map of the village on the floor. All the fields. He had a red pencil for the ones that would be sold if the law comes. The master's son was there, and he sat down beside me on the mat, which I had not seen him do before. He asked me how the lower field drained. I have worked it for thirty-one years, and his father never asked me that. I said it drains badly at the north end and you have to open the ditch before the rains. He wrote it down. I think he wanted something to do with his hands.\\\"",
+  "zh": "“我去了寺里，住持把村子的地图摊在地上。所有的田都在上面。他手里拿着一支红铅笔，法律要是颁布，哪些田要卖就用它标出来。东家的儿子也在，他在席子上挨着我坐下了，以前从没见他这样。他问我下田怎么排水。那块田我种了三十一年，他父亲从没问过我这个。我说北头排水不好，得在雨季前把沟挖开。他记了下来。我想他是想找点事让手忙着。”"
+ },
+ "te_asia46.4.t": {
+  "en": "Land for the Tenants",
+  "zh": "佃农的土地"
+ },
+ "te_asia46.40.a": {
+  "en": "Give him his year. Sign the standstill.",
+  "zh": "给他一年。签维持现状协定。"
+ },
+ "te_asia46.40.b": {
+  "en": "He signs the accession now, like all the others.",
+  "zh": "他现在就签加入书，和其他土邦一样。"
+ },
+ "te_asia46.40.c": {
+  "en": "Let him have his country, under our protection.",
+  "zh": "让他自立为国，受我们保护。"
+ },
+ "te_asia46.40.d": {
+  "en": "The Nizam of Hyderabad is said to be the richest man in the world, and his state in the middle of our country is as large as many a kingdom. He is a Muslim, and most of his people are Hindus. He will not join India. He wants to be a country of his own, with an ambassador in London. His lawyers offer us a year in which everything stays as it is. A militia called the Razakars marches in his streets and says that the flag of Hyderabad will fly over Delhi one day.",
+  "zh": "海得拉巴的尼扎姆据说是世界首富，他那位于我国腹地的土邦大过许多王国。他是穆斯林，而他的大部分臣民是印度教徒。他不肯加入印度。他想自立为国，在伦敦派驻大使。他的律师向我们提议，以一年为期，一切维持现状。一支叫拉扎卡尔的民兵在他的街道上列队行进，扬言海得拉巴的旗帜总有一天要飘扬在德里上空。"
+ },
+ "te_asia46.40.f": {
+  "en": "To the States Department, from our man in Hyderabad. I was received for eleven minutes. He wore a fez with a stain on it and a pair of slippers that I would not have given to a servant, and on the desk there was a lump the size of an egg under a sheet of newspaper. I am told that it is a diamond. I said what I had been told to say, that no part of India can be a foreign country. He replied that his house had ruled there since before Delhi was British, and asked if I would take tea. There was one cup. He drank it, and I left.",
+  "zh": "我驻海得拉巴人员呈土邦事务部：我获接见十一分钟。他戴一顶有污渍的菲斯帽，穿一双我连给仆人都不肯给的拖鞋，桌上一张报纸下面盖着个鸡蛋大小的疙瘩。据说那是一颗钻石。我照吩咐陈述：印度的任何部分都不能成为外国。他答称，他的家族在德里归英国之前就已统治此地，又问我是否用茶。茶杯只有一只。他喝了，我告退了。"
+ },
+ "te_asia46.40.t": {
+  "en": "His Exalted Highness",
+  "zh": "尊贵的殿下"
+ },
+ "te_asia46.41.a": {
+  "en": "Send in the army and call it a police action.",
+  "zh": "出兵，称之为警察行动。"
+ },
+ "te_asia46.41.b": {
+  "en": "Close every road and railway, and wait.",
+  "zh": "封锁所有公路铁路，等着。"
+ },
+ "te_asia46.41.c": {
+  "en": "Tell him to put it to his people in a vote.",
+  "zh": "让他交给百姓投票决定。"
+ },
+ "te_asia46.41.d": {
+  "en": "The standstill with Hyderabad has brought us nothing. The Nizam has lent money to Pakistan, bought rifles that arrive by night from Karachi, and taken his case to the United Nations. The Razakars burn villages that fly our flag, and in the east of the state the Communists have driven out the landlords and hand out their land. We have an armored division at Sholapur. The generals say that it would take them two weeks at the most. They have named the plan after the game of polo, since the Nizam has more polo grounds than anyone in India.",
+  "zh": "与海得拉巴的维持现状协定让我们一无所获。尼扎姆借钱给巴基斯坦，买下了从卡拉奇夜运而来的步枪，还把他的案子告到了联合国。拉扎卡尔焚烧悬挂我国国旗的村庄，在土邦东部，共产党赶走了地主，分掉他们的土地。我们在绍拉布尔驻有一个装甲师。将军们说最多两个星期就能解决。他们用马球运动给这个计划命了名，因为尼扎姆的马球场比印度任何人都多。"
+ },
+ "te_asia46.41.e": {
+  "en": "Let the Nizam have his country, under our protection.",
+  "zh": "让尼扎姆自立为国，受我们保护。"
+ },
+ "te_asia46.41.f": {
+  "en": "\\\"My wife's brother came over the river with two buffalo and the clock. He says that the Razakars come for a subscription, and if you have paid they give you a receipt, and the next lot does not honor the receipt. He says that the other ones come at night, the red ones, and they give you your landlord's field, and in the morning the police come and ask who gave you that field. He asked me which country he is standing in. I said this is India. He said good, and could he have some tea, and he set the clock by ours. It was forty minutes different.\\\"",
+  "zh": "“我内兄牵着两头水牛、抱着座钟过河来了。他说拉扎卡尔来收捐款，交了钱就给你一张收据，可下一拨人不认这收据。他说另一拨人是夜里来的，红的那帮，把你地主的田给你，到了早上警察来问这田是谁给你的。他问我他脚下是哪个国家。我说这是印度。他说那好，能不能给他来点茶，然后照我们的钟点对了他的钟。差了四十分钟。”"
+ },
+ "te_asia46.41.t": {
+  "en": "The Year Runs Out",
+  "zh": "一年期满"
+ },
+ "te_asia46.42.a": {
+  "en": "File it. Printing it would start it all again.",
+  "zh": "归档。一旦公布，事端又起。"
+ },
+ "te_asia46.42.b": {
+  "en": "Print it, and put the men on trial.",
+  "zh": "公布报告，审判那些人。"
+ },
+ "te_asia46.42.c": {
+  "en": "Keep it to ourselves, and send seed, tents and doctors.",
+  "zh": "秘而不宣，送去种子、帐篷和医生。"
+ },
+ "te_asia46.42.d": {
+  "en": "Hyderabad fell to our army in five days, and the Nizam has said on the radio that he is glad. Since then letters have been coming in from the western districts. The prime minister sent a small mission of his own friends to look. They have come back and say that tens of thousands of Muslims were killed in the weeks afterward by their neighbors, and that in some places soldiers and policemen took part. Their report has not been printed. It is in one copy, on our table.",
+  "zh": "海得拉巴在五天内落入我军之手，尼扎姆在广播里说他很高兴。此后西部各县不断来信。总理派了一个由他几位朋友组成的小型调查团前去查看。他们回来报告说，此后几个星期里，数以万计的穆斯林被邻人杀害，有些地方还有士兵和警察参与。他们的报告没有付印。只有一份，就在我们桌上。"
+ },
+ "te_asia46.42.f": {
+  "en": "From the mission's notebooks:\\n\\nAt the first village we asked for the headman, and a boy of fourteen came.\\nThe wells at three places are not to be used. We were told so by people who would not say why.\\nA police inspector gave us figures for his district. He then asked us to forget who had given them to us.\\nIn one town the Hindu cloth merchants had hidden four hundred people in their warehouse for nine days and fed them. They asked us to write that down as well, and we have.\\nWomen ask us where the men were taken. We have a list of names for this. It is on both sides of the paper.",
+  "zh": "摘自调查团笔记：\\n\\n在第一个村子，我们要见村长，来的是个十四岁的男孩。\\n有三处的井不能用。这是一些不肯说明缘由的人告诉我们的。\\n一名警督向我们提供了他辖区的数字。然后又请我们忘掉是谁给的。\\n在一个镇上，印度教布商把四百人藏在自己的货仓里九天，供他们吃饭。他们请我们把这件事也记下来，我们记了。\\n妇女们问我们，男人被带到哪里去了。我们为此列了一份名单。纸的两面都写满了。"
+ },
+ "te_asia46.42.t": {
+  "en": "Reports from the Districts",
+  "zh": "各县来报"
+ },
+ "te_asia46.43.a": {
+  "en": "Clear the villages, and put the owners back.",
+  "zh": "清剿村庄，让业主回来。"
+ },
+ "te_asia46.43.b": {
+  "en": "Abolish the great estates. The tenants keep the fields.",
+  "zh": "废除大地产。田归佃农耕种。"
+ },
+ "te_asia46.43.c": {
+  "en": "Pardon the rebels, and let their party stand for election.",
+  "zh": "赦免叛乱者，让他们的党参加选举。"
+ },
+ "te_asia46.43.d": {
+  "en": "In Telangana, the eastern part of Hyderabad, tenants led by the Communists have thrown out the landlords and run the villages themselves. They have burned the records of debt and shared out about a million acres. Almost half of the land in the state used to belong to nobles who held it from the Nizam. The army wants to clear the forests village by village. The revenue officers say that people would come out by themselves if they could keep the fields.",
+  "zh": "在海得拉巴东部的特伦甘纳，共产党领导的佃农赶走了地主，自己管理村庄。他们烧掉了债务账册，分掉了约一百万英亩土地。土邦近一半的土地原先属于从尼扎姆手中受封的贵族。陆军想逐村清剿森林。税务官员说，只要能保住田地，人们自己就会走出来。"
+ },
+ "te_asia46.43.f": {
+  "en": "The landlord's house had been a school for a year. On the wall of the best room somebody had drawn a cow with chalk and written the word for it underneath, and then a plow, and then a landlord, and the landlord was very like. The lieutenant looked at him. \\\"Who is the teacher here?\\\" An old woman said that the teacher had gone to the forest. \\\"When will she be back?\\\" \\\"That depends upon you,\\\" said the old woman. She had sat down on the step. She asked him if it was true that in Delhi they had made a law about the land, and he said that he had not heard of one yet.",
+  "zh": "地主的宅子当了一年学校。最好那间屋子的墙上，有人用粉笔画了一头牛，下面写着牛字，接着画了一张犁，然后是一个地主，画得很像。中尉打量着画上的地主。“这儿谁是老师？”一个老妇人说老师到森林里去了。“她什么时候回来？”“那要看你们了。”老妇人说。她已经在台阶上坐下了。她问他，德里是不是真的定了一部关于土地的法律，他说还没听说过。"
+ },
+ "te_asia46.43.t": {
+  "en": "Three Thousand Villages",
+  "zh": "三千个村庄"
+ },
+ "te_asia46.44.a": {
+  "en": "Protest at the United Nations, in the strongest words.",
+  "zh": "向联合国提出抗议，措辞要最强硬。"
+ },
+ "te_asia46.44.b": {
+  "en": "If they may take Hyderabad, we may press on in Kashmir.",
+  "zh": "他们能拿海得拉巴，我们就能在克什米尔继续推进。"
+ },
+ "te_asia46.44.c": {
+  "en": "Lahore could be next. Give every village a home guard.",
+  "zh": "下一个可能是拉合尔。村村建立自卫队。"
+ },
+ "te_asia46.44.d": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that the same reasoning would give Kashmir to us.",
+  "zh": "印度军队开进了海得拉巴。用了五天。尼扎姆的土邦曾向联合国求助，安理会把此事排到了下个星期。卡拉奇的印度高级专员公署外聚集着人群，要求我们进军。海得拉巴距离我们最近的士兵有七百英里。律师们指出，印度拿下它的理由是那里的人民是印度教徒，不管其统治者意愿如何，而同样的道理会把克什米尔判给我们。"
+ },
+ "te_asia46.44.d_ours": {
+  "en": "India's army has marched into Hyderabad. It took five days. The Nizam's state had asked the United Nations for help, and the Council had put the matter down for the following week. There are crowds outside the Indian high commission in Karachi who want us to march. Hyderabad is seven hundred miles from our nearest soldier. The lawyers point out that India took it because its people are Hindus, whatever their ruler wanted, and that by the same reasoning nobody can complain that Kashmir is ours.",
+  "zh": "印度军队开进了海得拉巴。用了五天。尼扎姆的土邦曾向联合国求助，安理会把此事排到了下个星期。卡拉奇的印度高级专员公署外聚集着人群，要求我们进军。海得拉巴距离我们最近的士兵有七百英里。律师们指出，印度拿下它的理由是那里的人民是印度教徒，不管其统治者意愿如何，而按照同样的道理，克什米尔归我们，谁也无话可说。"
+ },
+ "te_asia46.44.f": {
+  "en": "Remarks heard in the crowd on Victoria Road, Karachi.\\n\\n\\\"Five days. My brother's wedding was longer.\\\"\\n\\n\\\"The Nizam lent us money. My uncle is in the State Bank, and he says that it is still in London and that they will argue over it until we are all dead.\\\"\\n\\n\\\"What is a Nizam to me? I want to know who is watching Lahore.\\\"\\n\\n\\\"Somebody has brought stones. I have asked him to put them down. There are children here.\\\"",
+  "zh": "在卡拉奇维多利亚路的人群中听到的话。\\n\\n“五天。我哥哥办喜事都比这长。”\\n\\n“尼扎姆借钱给我们了。我叔叔在国营银行，他说钱还在伦敦，他们能为这笔钱争到我们都死光。”\\n\\n“尼扎姆关我什么事？我想知道谁在守着拉合尔。”\\n\\n“有人带了石头来。我叫他放下了。这儿有孩子。”"
+ },
+ "te_asia46.44.t": {
+  "en": "News from the Deccan",
+  "zh": "德干来的消息"
+ },
+ "te_asia46.45.a": {
+  "en": "Accept. Let the trains in on Wednesday.",
+  "zh": "接受。星期三放火车进去。"
+ },
+ "te_asia46.45.b": {
+  "en": "Too late. The army goes in.",
+  "zh": "太迟了。军队开进去。"
+ },
+ "te_asia46.45.d": {
+  "en": "For eight months nothing has gone into Hyderabad by road or rail except medicine. The Nizam has written to us in his own hand. He will join India if he may keep his title, his palaces and an allowance, and he has had the leader of the Razakars locked up as a sign of good will. There is hunger in the villages by now, and it was we who closed the roads. The army still has its plan and would rather have a victory.",
+  "zh": "八个月来，除了药品，公路铁路上没有任何东西运进海得拉巴。尼扎姆亲笔给我们写了信。只要能保住称号、宫殿和一笔年金，他就加入印度，并且已把拉扎卡尔的头目关了起来以示诚意。如今村子里已经闹起饥荒，而封路的正是我们。陆军的计划还在，他们宁愿打一个胜仗。"
+ },
+ "te_asia46.45.f": {
+  "en": "Terms proposed by His Exalted Highness, in his own hand and numbered by him:\\n\\nThe title, for his lifetime.\\nThe palaces, except those that leak.\\nAn allowance of five million rupees a year. This has been altered from four, and we think that he did it while the ink was wet.\\nThe salute of twenty-one guns, to be fired on his birthday at the state's expense.\\nHe asks that the trains be let in from Wednesday. He would be obliged for some cigarettes with the first one, of the cheap kind.",
+  "zh": "尊贵的殿下亲笔所拟并亲自编号的条件：\\n\\n称号，终其一生。\\n宫殿，漏雨的除外。\\n每年五百万卢比的年金。此数由四百万改来，我们认为是他趁墨迹未干时改的。\\n二十一响礼炮，在他生日时鸣放，费用由国家负担。\\n他请求从星期三起放火车进来。如能随第一列车捎些香烟，便宜的那种，他将不胜感激。"
+ },
+ "te_asia46.45.t": {
+  "en": "The Nizam Writes Again",
+  "zh": "尼扎姆再次来信"
+ },
+ "te_asia46.5.a": {
+  "en": "Forbid it. The general will put it in writing.",
+  "zh": "禁止。让将军下书面命令。"
+ },
+ "te_asia46.5.b": {
+  "en": "They have the right. Feed the cities by truck.",
+  "zh": "这是他们的权利。用卡车给城市运粮。"
+ },
+ "te_asia46.5.c": {
+  "en": "Tell the cabinet to find the money tonight.",
+  "zh": "叫内阁今晚就把钱找出来。"
+ },
+ "te_asia46.5.d": {
+  "en": "The unions of Japan have called a general strike. The railwaymen, the teachers, the post office and the clerks of the ministries would stop work together, more than two million people in all. Their wages buy less each week, and the cabinet has offered them a third of what they asked for. We gave them the right to strike ourselves. If the trains stop, the food we ship in will not reach the cities.",
+  "zh": "日本的工会号召举行总罢工。铁路工人、教师、邮局职工和各省厅职员将一齐停工，总计两百多万人。他们的工资一周比一周买得少，而内阁只肯给他们所要求的三分之一。罢工权是我们自己给他们的。一旦火车停开，我们运来的粮食就进不了城市。"
+ },
+ "te_asia46.5.f": {
+  "en": "Items found on the desk of the railway workers' branch at Shinagawa:\\n\\nA list of the men who will put out the fires in the engines, with the hour for each shed.\\nA smaller list of the two trains that will run whatever happens. One is the rice train, and the other carries American mail.\\nA page of sums, showing a guard's monthly pay and what a sack of sweet potatoes costs. The sums have been done twice in different hands and agree.\\nAn envelope of coins for the families of men who are arrested.",
+  "zh": "在品川铁路工会支部办公桌上发现的物品：\\n\\n一份熄灭机车炉火人员的名单，附各机车库的时间。\\n一份较短的名单，列出无论如何都照开的两趟列车。一趟是运米列车，另一趟运送美国邮件。\\n一页算式，列着一名列车员的月薪和一袋红薯的价钱。算了两遍，笔迹不同，结果一致。\\n一只装硬币的信封，留给被捕者的家属。"
+ },
+ "te_asia46.5.t": {
+  "en": "Everybody Out on Saturday",
+  "zh": "星期六全体出动"
+ },
+ "te_asia46.50.a": {
+  "en": "Give the sultans back their thrones, in a federation.",
+  "zh": "把王权还给苏丹们，组成联合邦。"
+ },
+ "te_asia46.50.b": {
+  "en": "Keep the union. Whoever is born there belongs there.",
+  "zh": "保留联盟。生在那里的就是那里的人。"
+ },
+ "te_asia46.50.c": {
+  "en": "Let them settle it themselves, and promise them a country.",
+  "zh": "让他们自己解决，并答应给他们一个国家。"
+ },
+ "te_asia46.50.d": {
+  "en": "In April we joined the nine Malay states and two of our own settlements into one Malayan Union. The sultans signed away their thrones, and anyone born in the country may become a citizen, the Chinese and the Indians too. The Malays had not protested against anything for seventy years. Now their men wear white for mourning, their women are speaking at meetings, and the sultans stayed away when our governor was sworn in. They want the states and the rulers back. The Chinese, who did most of the fighting against Japan, are waiting to see if we keep our word to them.",
+  "zh": "四月，我们把马来九邦和我们自己的两个海峡殖民地合并为一个马来亚联盟。各苏丹签字交出了王权，凡在当地出生者，包括华人和印度人，都可成为公民。马来人七十年来从未抗议过任何事情。如今他们的男人戴孝穿白，妇女在集会上发言，总督宣誓就职时苏丹们缺席。他们要求恢复各邦和统治者。抗日作战中出力最多的华人，则在观望我们是否对他们守信。"
+ },
+ "te_asia46.50.f": {
+  "en": "\\\"Seven days of white, they said, as for a death. My mother wore it, and she has never in her life gone out of the front gate without my father. She stood on a chair in the school at Batu Pahat and she spoke. I did not know that she had so much to say. She said that the Sultan had been asked to sign in one evening, with a pen that was handed to him, and that nobody had read it to him in Malay. My father held the chair. Afterward they walked home on two sides of the road, because he wanted to think.\\\"",
+  "zh": "“他们说要穿七天白，像办丧事一样。我母亲也穿了，她这辈子没有丈夫陪着从没出过大门。她在峇株巴辖的学校里站到椅子上讲话。我不知道她有那么多话要说。她说苏丹被要求在一个晚上签字，笔是别人递到他手里的，而且没有人用马来话念给他听。我父亲扶着椅子。事后他们分走马路两边回家，因为他想好好想想。”"
+ },
+ "te_asia46.50.t": {
+  "en": "White Armbands",
+  "zh": "白臂章"
+ },
+ "te_asia46.51.a": {
+  "en": "Declare an emergency and send battalions.",
+  "zh": "宣布紧急状态，派营前往。"
+ },
+ "te_asia46.51.b": {
+  "en": "Leave it to the police, and talk to the unions.",
+  "zh": "交给警察处理，同工会谈谈。"
+ },
+ "te_asia46.51.c": {
+  "en": "Send every brigade that we can spare.",
+  "zh": "能抽出的旅全部派去。"
+ },
+ "te_asia46.51.d": {
+  "en": "Three British planters were shot at their desks this morning near Sungai Siput. Strikes, fires and killings have gone on in Malaya for months, and the police now say that the Communist Party has taken its men into the jungle. We armed many of them ourselves in 1943 to fight the Japanese. Malaya's rubber and tin earn more dollars than anything else we sell. The planters want an emergency declared today. The insurers have told them not to call it a war, since the policies do not cover one.",
+  "zh": "今天早上，和丰附近三名英国种植园主在办公桌前被枪杀。马来亚的罢工、纵火和杀戮已持续数月，警方现在说共产党已把人马拉进丛林。他们当中许多人是1943年我们自己为抗日而武装起来的。马来亚的橡胶和锡为我们赚取的美元比其他任何出口都多。种植园主要求今天就宣布紧急状态。保险公司告诉他们别称之为战争，因为保单不承保战争。"
+ },
+ "te_asia46.51.f": {
+  "en": "Notice from the manager of an estate in Perak to his assistants:\\n\\nThe tappers' roll is to be called at six and not at half past five, when it is light enough to see who is there.\\nNo one is to ride the same track two mornings together.\\nThe wages will not be fetched from Ipoh on Fridays. The day will be told to you on the day.\\nThe revolver in the office safe is for whoever is in the office. Please learn how the catch works before you need it.\\nMrs. Tennant's tennis party will take place.",
+  "zh": "霹雳州某园丘经理致各助理的通知：\\n\\n割胶工改在六点点名，不再是五点半，那时天亮得看得清到场的是谁。\\n任何人不得连续两个早上走同一条小道。\\n周五不再去怡保取工资。取款日期当天通知。\\n办公室保险柜里的左轮手枪供在办公室的人使用。请在需要它之前弄清保险怎么开。\\n坦南特太太的网球聚会照常举行。"
+ },
+ "te_asia46.51.t": {
+  "en": "Three Planters at Sungai Siput",
+  "zh": "和丰的三名种植园主"
+ },
+ "te_asia46.52.a": {
+  "en": "They were shot trying to escape. That is the report.",
+  "zh": "他们是企图逃跑时被击毙的。报告就这么写。"
+ },
+ "te_asia46.52.b": {
+  "en": "Hold a public inquiry, and let the women speak.",
+  "zh": "进行公开调查，让妇女们说话。"
+ },
+ "te_asia46.52.c": {
+  "en": "Pay the families, and say as little as we can.",
+  "zh": "抚恤家属，尽量少说。"
+ },
+ "te_asia46.52.d": {
+  "en": "A patrol of the Scots Guards has shot twenty-four Chinese rubber tappers in a village called Batang Kali. The first report said that they were bandits who tried to escape. No weapon was found. The village has been burned. The women, who were put on a truck before the shooting, say that the men had been locked up in one hut all night. The high commissioner's lawyers advise that nothing be said that would make soldiers think twice.",
+  "zh": "苏格兰卫队的一支巡逻队在一个叫峇冬加里的村子里枪杀了二十四名华人割胶工。最初的报告称他们是企图逃跑的匪徒。没有发现任何武器。村子已被焚毁。枪击之前就被装上卡车的妇女们说，男人们整夜被锁在一间屋子里。高级专员的律师建议，不要说任何会让士兵有所顾忌的话。"
+ },
+ "te_asia46.52.f": {
+  "en": "Statement of a tapper's wife, taken in Cantonese and read back to her: \\\"They were young. One of them gave my small one a biscuit. They asked us about the men in the jungle, and we said that we sell them nothing. In the morning they told us to get onto the lorry with what we could hold. I held the child and the lamp. The lorry went a little way, and then we heard it. The driver did not stop. I went back after a week with my brother, and I knew him by his belt. Please write that he had been paid on the Saturday and that the money was in the belt.\\\"",
+  "zh": "一名割胶工之妻的陈述，以粤语记录并向她宣读：“他们都很年轻。有一个给了我小的那个一块饼干。他们向我们打听丛林里的人，我们说什么也不卖给他们。早上他们叫我们拿上拿得动的东西上卡车。我抱着孩子和灯。卡车开出不远，我们就听见了。司机没停。过了一个星期我和兄弟回去，凭腰带认出了他。请写上，他星期六刚领了工钱，钱就在腰带里。”"
+ },
+ "te_asia46.52.t": {
+  "en": "Batang Kali",
+  "zh": "峇冬加里"
+ },
+ "te_asia46.53.a": {
+  "en": "Move them all, and put up the wire.",
+  "zh": "全部迁走，架起铁丝网。"
+ },
+ "te_asia46.53.b": {
+  "en": "Move them, with land titles, a clinic and a school.",
+  "zh": "迁村，给地契、诊所和学校。"
+ },
+ "te_asia46.53.c": {
+  "en": "Leave them be, and send more patrols.",
+  "zh": "随他们去，增派巡逻队。"
+ },
+ "te_asia46.53.d": {
+  "en": "Half a million Chinese live along the edge of Malaya's jungle on land that they have no title to. The guerrillas take rice, money and recruits from them, by asking or by other means. General Briggs wants to move all of them, within two years, into new villages with wire, lights and a police post, so that the men in the jungle have nobody to ask. It has never been tried on this scale. The villages could be camps, or they could be villages, and the second costs three times as much.",
+  "zh": "五十万华人住在马来亚丛林边缘没有地契的土地上。游击队从他们那里取米、取钱、招人，或开口要，或用别的手段。布里格斯将军想在两年内把他们全部迁入有铁丝网、电灯和警察哨所的新村，让丛林里的人无人可找。如此规模的做法从未尝试过。这些村子可以办成集中营，也可以办成村庄，后者要花三倍的钱。"
+ },
+ "te_asia46.53.f": {
+  "en": "Dear Margaret, we did our first one on Tuesday, four hundred people. The lorries came out of the mist at five, and an officer read a paper to them in the wrong kind of Chinese. They were very quick. One old boy took his roof with him. Everyone has a number on a stick to show them where to build, and by dark there were fires at most of the sticks and somebody was frying something. A woman pulled my sleeve and walked me along to the wire and pointed at her pepper vines, two miles away on the hill. I said that she could go in daylight. I don't know if she can. I have written to ask.",
+  "zh": "亲爱的玛格丽特：星期二我们迁了第一批，四百人。五点钟卡车从雾里开出来，一名军官用不对路的那种中国话向他们念了一份文告。他们动作很快。有个老伯连屋顶都带走了。每人一根编了号的木桩，指明在哪儿盖房，天黑时大多数木桩旁都生了火，还有人在炒什么东西。一个女人扯着我的袖子，把我拉到铁丝网边，指着两英里外山上她的胡椒藤。我说她白天可以去。我不知道到底行不行。我已经写信去问了。"
+ },
+ "te_asia46.53.t": {
+  "en": "General Briggs's Plan",
+  "zh": "布里格斯将军的计划"
+ },
+ "te_asia46.54.a": {
+  "en": "Send one general, with the army and the government under him.",
+  "zh": "派一位将军，军政大权统归他掌管。"
+ },
+ "te_asia46.54.b": {
+  "en": "Send a civilian, with citizenship for the Chinese in his bag.",
+  "zh": "派一位文官，让他带着给华人的公民权去。"
+ },
+ "te_asia46.54.c": {
+  "en": "It isn't worth it. Start bringing battalions home.",
+  "zh": "不值得。开始撤营回国。"
+ },
+ "te_asia46.54.d": {
+  "en": "The high commissioner of Malaya was on his way up to Fraser's Hill for the weekend when his car was ambushed at a bend. He got out, shut the door on his wife, and walked toward the guns, so that they would fire at him and not at the car. He is dead. The police, the army and the civil government in Kuala Lumpur each blame one another. The planters say that nobody is in charge. The colonial secretary asks who is to go out next, and with what powers.",
+  "zh": "马来亚高级专员上山去福隆港度周末，座车在一处弯道遭到伏击。他下了车，把妻子关在车里，迎着枪口走去，好让他们朝他开枪而不是朝车开枪。他死了。吉隆坡的警方、军方和文官政府互相指责。种植园主说没人主事。殖民地大臣问，接下来派谁去，授予什么权力。"
+ },
+ "te_asia46.54.f": {
+  "en": "From the inquiry into the ambush:\\n\\nThe armored car that should have followed had stopped with the wireless van, which had boiled over.\\nThe party of guerrillas had waited two days for any convoy. They had not known who was in this one.\\nThirty-five holes were counted in the Rolls-Royce. The rear seat had none.\\nIt was usual to fly a flag on the car. It was flying.\\nThe post for his successor has been offered to two men, and both have asked for a week.",
+  "zh": "摘自伏击事件调查报告：\\n\\n本应跟随的装甲车与无线电通信车一起停在路上，后者水箱开了锅。\\n那队游击队员为等车队已守候两天。他们不知道这一队里坐的是谁。\\n劳斯莱斯车身上数出三十五个弹孔。后座一个也没有。\\n车上按惯例悬挂旗帜。旗帜当时挂着。\\n继任人选已问过两人，两人都请求考虑一个星期。"
+ },
+ "te_asia46.54.t": {
+  "en": "The Road to Fraser's Hill",
+  "zh": "去福隆港的路"
+ },
+ "te_asia46.55.a": {
+  "en": "Half the rice, and two hours a day to buy it.",
+  "zh": "米粮减半，每天两小时出门买米。"
+ },
+ "te_asia46.55.b": {
+  "en": "Citizenship for everyone who was born there.",
+  "zh": "凡在当地出生者都给予公民权。"
+ },
+ "te_asia46.55.c": {
+  "en": "Offer good money for good information.",
+  "zh": "出大价钱买好情报。"
+ },
+ "te_asia46.55.d": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. Another is to give the Chinese born in Malaya its citizenship, so that they have something to lose by keeping silent. The police would sooner pay.",
+  "zh": "游击队在丹绒马林镇外伏击了一支抢修队，打死十二人。这是三个月来当地第五起袭击，而镇上没有一个人看见或听见任何事。一项建议是让所有人每天二十二小时不得出门，大米配给减半，并给每户发一张纸，可以不署名写下所知情况。另一项建议是给予在马来亚出生的华人公民权，使他们一旦保持沉默就有所损失。警方则宁愿花钱。"
+ },
+ "te_asia46.55.d_citizens": {
+  "en": "Guerrillas have ambushed a repair party outside the town of Tanjong Malim and killed twelve men. It is the fifth attack there in three months, and nobody in the town has seen or heard anything. One proposal is to keep everyone indoors for twenty-two hours a day, cut the rice ration in half, and send each household a sheet of paper on which it may write what it knows without signing. The Chinese born in Malaya have their citizenship now, but in this town it has loosened nobody's tongue. The police would sooner pay for what people know.",
+  "zh": "游击队在丹绒马林镇外伏击了一支抢修队，打死十二人。这是三个月来当地第五起袭击，而镇上没有一个人看见或听见任何事。一项建议是让所有人每天二十二小时不得出门，大米配给减半，并给每户发一张纸，可以不署名写下所知情况。在马来亚出生的华人如今已有公民权，但在这个镇上，这并没有让谁开口。警方则宁愿花钱买情报。"
+ },
+ "te_asia46.55.f": {
+  "en": "Boxes for the use of the town, as ordered from the public works carpenter at Tanjong Malim, if the order is confirmed:\\n\\nSix, in teak, with a slot that takes one folded sheet and will not take a hand.\\nLocks, each different. One key for each lock, and all the keys to one officer.\\nNo number, mark or color on the box that shows which street it is for.\\nThe schoolmaster has been asked what people will write with. Most of them own no pencil, and one that was given out by the police would be a joke.\\nThe carpenter is from the town. He says that he knows nothing, and that the boxes will be ready on Friday.",
+  "zh": "供全镇使用的箱子，向丹绒马林公共工程局木匠订制（订单如获确认）：\\n\\n柚木箱六只，投口只容一张折好的纸，手伸不进去。\\n锁各不相同。一锁一钥，钥匙全部交一名官员保管。\\n箱上不得有任何表明属于哪条街的号码、记号或颜色。\\n已向校长询问人们用什么写。多数人没有铅笔，而由警察发一支会成为笑话。\\n木匠是本镇人。他说他什么也不知道，箱子星期五做好。"
+ },
+ "te_asia46.55.t": {
+  "en": "The Town That Would Not Talk",
+  "zh": "不肯开口的小镇"
+ },
+ "te_asia46.56.a": {
+  "en": "Ministers of their own now, and independence in two years.",
+  "zh": "现在就组自己的内阁，两年后独立。"
+ },
+ "te_asia46.56.b": {
+  "en": "They won. Give them their country this month.",
+  "zh": "他们赢了。这个月就把国家交给他们。"
+ },
+ "te_asia46.56.c": {
+  "en": "When the fighting is over, and not before.",
+  "zh": "仗打完再说，之前不行。"
+ },
+ "te_asia46.56.d": {
+  "en": "Malaya has voted for the first time, and an alliance of the Malay, Chinese and Indian parties has won all but one of the elected seats. Its leader is Tunku Abdul Rahman, a sultan's son who failed his law examinations in London for years and enjoyed himself there. He now wants a date for independence, and says that a country with a date would have no use for men in the jungle. Our companies own most of the tin and much of the rubber.",
+  "zh": "马来亚首次举行选举，由马来人、华人和印度人政党组成的联盟赢得了除一席以外的全部民选议席。其领袖是东姑阿都拉曼，一位苏丹之子，当年在伦敦多年考不过法律考试，日子倒过得很快活。现在他要求定下独立日期，还说一个有了日期的国家，丛林里的人便没了用处。大部分锡矿和许多橡胶园归我们的公司所有。"
+ },
+ "te_asia46.56.d_again": {
+  "en": "We told Malaya's ministers that they would have a date for independence when the Emergency was over, and it is over. Tunku Abdul Rahman has come to London to remind us. His alliance of the Malay, Chinese and Indian parties won all but one of the elected seats, and he says that his voters have been patient. Our companies still own most of the tin and much of the rubber.",
+  "zh": "我们曾告诉马来亚的部长们，紧急状态结束之日就给他们定下独立日期，如今它结束了。东姑阿都拉曼来到伦敦提醒我们。他那个由马来人、华人和印度人政党组成的联盟赢得了除一席以外的全部民选议席，他说他的选民一直很有耐心。大部分锡矿和许多橡胶园仍归我们的公司所有。"
+ },
+ "te_asia46.56.e": {
+  "en": "No. Malaya stays British.",
+  "zh": "不行。马来亚仍归英国。"
+ },
+ "te_asia46.56.f": {
+  "en": "Remarks heard on the night of the count at the Selangor Club and outside it.\\n\\n\\\"He plays a decent hand of poker. One could do worse.\\\"\\n\\n\\\"I voted. My thumb is still blue. I am showing it to everybody.\\\"\\n\\n\\\"Four years, they say. My father-in-law said four years in 1946, but he was talking about the drains.\\\"\\n\\n\\\"What becomes of my pension?\\\"\\n\\n\\\"They have three parties in one car, and they haven't hit a tree yet.\\\"",
+  "zh": "开票当晚在雪兰莪俱乐部内外听到的话。\\n\\n“他扑克打得不错。比他差的人选多的是。”\\n\\n“我投票了。拇指还是蓝的。我见人就亮给他看。”\\n\\n“他们说四年。我岳父1946年也说四年，不过他说的是下水道。”\\n\\n“我的养老金怎么办？”\\n\\n“一辆车里坐了三个党，到现在还没撞树。”"
+ },
+ "te_asia46.56.f_again": {
+  "en": "The delegation had been told to bring overcoats, and one of its members had borrowed his from a taller man. They waited in a corridor under a painting of a sea battle. A messenger came by with a coal scuttle and asked if they were for the Minister.\\n\\n\\\"We were told to come back when it was finished,\\\" said the man in the long coat.\\n\\n\\\"When what was finished, sir?\\\"\\n\\n\\\"The war. It is finished.\\\"\\n\\nThe messenger thought about it, put down the scuttle and went to see if there were more chairs.",
+  "zh": "代表团事先被告知要带大衣，其中一位的大衣是向一个个子更高的人借的。他们在一幅海战油画下面的走廊里等候。一个提煤斗的信差走过，问他们是不是来见大臣的。\\n\\n“我们被告知，等完了再来。”穿长大衣的那位说。\\n\\n“什么完了，先生？”\\n\\n“战争。战争完了。”\\n\\n信差想了想，放下煤斗，去看看还有没有椅子。"
+ },
+ "te_asia46.56.t": {
+  "en": "Fifty-One Seats of Fifty-Two",
+  "zh": "五十二席中的五十一席"
+ },
+ "te_asia46.56.t_again": {
+  "en": "The Fighting Is Over",
+  "zh": "仗打完了"
+ },
+ "te_asia46.57.a": {
+  "en": "No party and no pardon without questions. Take him back.",
+  "zh": "不许建党，赦免必须经过盘问。送他回去。"
+ },
+ "te_asia46.57.b": {
+  "en": "Let them come out, and let them stand for election.",
+  "zh": "让他们出来，让他们参加选举。"
+ },
+ "te_asia46.57.c": {
+  "en": "Arrest him at the edge of the jungle.",
+  "zh": "在丛林边上逮捕他。"
+ },
+ "te_asia46.57.d": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and the British gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "zh": "陈平走出丛林来谈判了。自从上一任总书记卷款潜逃，他就领导着马来亚共产党，1945年英国人还授予过他勋章。他的人一月比一月少，而且挨着饿。只要他的党可以合法活动、他的人可以不受盘问回家，他就放下武器。开出的大赦条件两样都不答应。他是凭安全通行的保证来的，而校舍周围有四百名警察。"
+ },
+ "te_asia46.57.d_gbr": {
+  "en": "Chin Peng has come out of the jungle to talk. He has led Malaya's Communists since the last secretary ran off with the funds, and we gave him a medal in 1945. He has fewer men each month, and they are hungry. He will lay down his arms if his party may be legal and his people may go home without being questioned. The amnesty on offer allows neither. He came under a promise of safe conduct, and there are four hundred policemen around the schoolhouse.",
+  "zh": "陈平走出丛林来谈判了。自从上一任总书记卷款潜逃，他就领导着马来亚共产党，1945年我们还授予过他勋章。他的人一月比一月少，而且挨着饿。只要他的党可以合法活动、他的人可以不受盘问回家，他就放下武器。开出的大赦条件两样都不答应。他是凭安全通行的保证来的，而校舍周围有四百名警察。"
+ },
+ "te_asia46.57.f": {
+  "en": "They had put a blue cloth over the school tables. He wore a khaki shirt that someone had ironed badly and drank his orange squash in one go, and the major who had been in the jungle with him in the war pushed over his own glass. \\\"You have got thin, John,\\\" he said. \\\"You have got fat,\\\" said Chin Peng. They talked about a man called Itu, who had died. Then the door opened and the ministers came in, and everybody stood. \\\"Is it to be in English?\\\" somebody asked. It was, and he spoke slowly and corrected himself. By four o'clock they had come to the word surrender, and they did not get past it.",
+  "zh": "他们在课桌上铺了一块蓝布。他穿一件熨得很糟的卡其衬衫，一口气喝干了他的橙汁，战时同他一起在丛林里待过的那位少校把自己那杯推了过去。“你瘦了，约翰。”他说。“你胖了。”陈平说。他们谈起一个叫伊图的人，那人已经死了。这时门开了，部长们走进来，所有人起立。“用英语谈吗？”有人问。用英语，他说得很慢，不时自己纠正自己。到四点钟，他们谈到了“投降”这个词，再也没能往下走。"
+ },
+ "te_asia46.57.t": {
+  "en": "Tea at Baling",
+  "zh": "华玲茶叙"
+ },
+ "te_asia46.58.a": {
+  "en": "It is over. Let them have it.",
+  "zh": "完了。让给他们吧。"
+ },
+ "te_asia46.58.b": {
+  "en": "Send everything, once, and hold on.",
+  "zh": "倾尽所有，就这一次，顶住。"
+ },
+ "te_asia46.58.c": {
+  "en": "Talk to them, and give them places in the government.",
+  "zh": "同他们谈判，让他们加入政府。"
+ },
+ "te_asia46.58.d": {
+  "en": "The government of Malaya now holds the big towns, the railway by daylight and not much else. The estates have been abandoned one after another, and the tin dredges stand still. The police no longer answer from a third of their posts. The commanders say that they could hold on if they had everything that can be spared from elsewhere, and that this will not work a second time. The guerrillas have let it be known that they would talk, and that they would expect to be ministers.",
+  "zh": "马来亚政府如今只控制着大城镇、白天的铁路，此外所剩无几。园丘一座接一座被放弃，采锡船停了工。三分之一的警察哨所已经联系不上。指挥官们说，若能把别处抽得出的力量全给他们，还能守住，但这招不能用第二次。游击队放出话来，说愿意谈判，并且指望当部长。"
+ },
+ "te_asia46.58.f": {
+  "en": "Last entries in the station book at Kuala Kubu:\\n\\n0610. Mail for Ipoh not arrived.\\n0800. Ipoh asks where the mail is.\\n1115. Line dead north of us.\\n1300. Two hundred people on the platform for Kuala Lumpur. Have told them there is no train. They are staying.\\n1540. A train. It is the armored one, and it has no driver for the return. Mr. Pillai says that he drove a sugar engine once.\\n1605. Left with all aboard. Points set, lamps out, key under the usual stone.",
+  "zh": "瓜拉古毛车站值班簿最后几条记录：\\n\\n0610。发往怡保的邮件未到。\\n0800。怡保询问邮件在哪里。\\n1115。北面线路中断。\\n1300。站台上有两百人等去吉隆坡。已告知他们没有火车。他们不走。\\n1540。来了一列火车。是装甲列车，回程没有司机。皮莱先生说他从前开过运甘蔗的机车。\\n1605。全体上车发车。道岔已扳好，灯已熄，钥匙在老地方的石头下面。"
+ },
+ "te_asia46.58.t": {
+  "en": "The Roads Are Cut",
+  "zh": "道路被切断"
+ },
+ "te_asia46.59.a": {
+  "en": "End the Emergency tonight, curfew, passes and all.",
+  "zh": "今晚就结束紧急状态，宵禁、通行证一并取消。"
+ },
+ "te_asia46.59.b": {
+  "en": "Keep the emergency laws. We may need them.",
+  "zh": "保留紧急法令。说不定还用得着。"
+ },
+ "te_asia46.59.d": {
+  "en": "The guerrillas in Malaya are beaten. A few hundred are left in the hills on the border with Siam, and their last large unit has come out of the swamps of Johore with its hands up. Most of the country is marked white on the police maps, which means no curfew and no rationing. The laws of the Emergency still let a man be held for two years without a trial. The police would like to keep them for a while.",
+  "zh": "马来亚的游击队被打败了。暹罗边境的山里还剩几百人，他们最后一支大部队已举着手从柔佛的沼泽里走了出来。警方地图上，全国大部分地区标成了白色，这意味着没有宵禁，也没有配给。紧急状态法令仍允许不经审判将人关押两年。警方想把这些法令再保留一阵子。"
+ },
+ "te_asia46.59.f": {
+  "en": "\\\"I sold them rice. I may say it now, I suppose. Four years. They came to the wire at the corner where the lamp was broken, and I pushed it through in a bicycle tube. It wasn't politics. One of them was my cousin's boy, and the other had a gun. The lamp was mended, and then I stopped. Last week they took the wire down, and the men who took it down gave it to anyone who wanted it, for the chickens. So I have got the same wire. It goes around my chickens. The boy came out in March. He is very yellow, and he will not sleep under a roof.\\\"",
+  "zh": "“我卖过米给他们。现在可以说了吧，我想。四年。他们到拐角那盏坏了灯的铁丝网边来，我用一截自行车内胎装着米塞过去。不是为了政治。一个是我表兄的儿子，另一个有枪。后来灯修好了，我就不干了。上星期他们把铁丝网拆了，拆的人把铁丝送给想要的人围鸡。所以我拿到的还是那截铁丝网。现在围着我的鸡。那孩子三月里出来了。他脸色蜡黄，不肯睡在屋顶底下。”"
+ },
+ "te_asia46.59.t": {
+  "en": "White Areas",
+  "zh": "白区"
+ },
+ "te_asia46.6.a": {
+  "en": "Hold an election this spring, and let them vote on us.",
+  "zh": "今春举行选举，让他们用选票评判我们。"
+ },
+ "te_asia46.6.b": {
+  "en": "The companies may let the organizers go.",
+  "zh": "公司可以解雇组织者。"
+ },
+ "te_asia46.6.c": {
+  "en": "Give each works a council where both sides sit.",
+  "zh": "每家工厂设劳资双方共同出席的协议会。"
+ },
+ "te_asia46.6.d": {
+  "en": "The Americans have forbidden the general strike a few hours before it was to begin. The head of the strike committee was taken to the radio station and read out the order himself. He was in tears, and he ended by telling the workers to take one step back and two forward. The trains are running this morning. The unions blame the cabinet, and the employers think that the moment has come to be rid of the organizers.",
+  "zh": "总罢工开始前几个小时，美国人下令禁止。罢工委员会主席被带到广播电台，亲口宣读了命令。他流着泪，最后告诉工人们：退一步，进两步。今天早上火车照常运行。工会怪罪内阁，雇主们则认为除掉工会组织者的时机到了。"
+ },
+ "te_asia46.6.f": {
+  "en": "\\\"I was in the shed with my hand on the rake, and somebody shouted to be quiet for the radio. It was his voice, but he sounded as if he had a cold. When he said the word obey, old Mori took off his cap and put it on again. Nobody said anything about it. Then the foreman looked at the clock, and it was twenty to ten, and the Osaka goods was due out at ten. So we built the fire up again. It takes three hours to do it properly. We did it in the time we had.\\\"",
+  "zh": "“我在车库里，手里拿着炉耙，有人喊大家安静听广播。是他的声音，可听着像是感冒了。他说到‘服从’两个字时，老森摘下帽子，又戴了回去。谁也没说什么。接着工头看了看钟，九点四十了，开往大阪的货车十点发车。于是我们又把火生旺了。要好好生火得花三个钟头。我们就用手头那点时间把它生起来了。”"
+ },
+ "te_asia46.6.t": {
+  "en": "One Step Back",
+  "zh": "退一步"
+ },
+ "te_asia46.60.a": {
+  "en": "One people. Three parties will share the government.",
+  "zh": "一个民族。三党共同执政。"
+ },
+ "te_asia46.60.b": {
+  "en": "The land was Malay first, and the law will say so.",
+  "zh": "这土地原是马来人的，法律要写明这一点。"
+ },
+ "te_asia46.60.c": {
+  "en": "Land for the landless. Clear the jungle and plant it.",
+  "zh": "耕者无其田者给田。开垦丛林，种上庄稼。"
+ },
+ "te_asia46.60.d": {
+  "en": "Malaya is independent. Seven times this morning the prime minister called out the word for freedom, and seven times the crowd called it back. The country lives by rubber and tin, whose prices are set in London and New York. A little more than two in five of its people are Malays and about as many are Chinese, and the constitution has to say who may own land, who may join the civil service and which language goes on the stamps.",
+  "zh": "马来亚独立了。今天早上总理七次高呼“自由”，人群七次应声高呼。国家靠橡胶和锡过活，而它们的价格在伦敦和纽约决定。全国五分之二强是马来人，华人的人数也大致相当，宪法必须写明谁可以拥有土地、谁可以进入公务员体系、邮票上印哪种语言。"
+ },
+ "te_asia46.60.f": {
+  "en": "It had rained since four in the morning, and the grass of the new stadium was under water. The band had been told to play whatever happened. A boy of nine was sitting on his uncle's shoulders with a paper flag, and the red had run into the white. \\\"How many times is he going to shout it?\\\" he asked. \\\"I don't know,\\\" said his uncle. \\\"Until they are sure.\\\" The man in front of them wore a songkok wrapped in a plastic bag. He turned around to say that it would be seven. He had been at the rehearsal, he said, and it had been seven there too, but nobody had answered.",
+  "zh": "雨从凌晨四点下起，新体育场的草地泡在水里。军乐队接到命令，无论发生什么都照常演奏。一个九岁的男孩骑在叔叔肩上，手里拿着一面纸旗，红色已经洇进了白色。“他要喊几遍呀？”他问。“不知道，”叔叔说，“喊到他们信了为止。”他们前面那人的宋谷帽上套着个塑料袋。他转过头来说会喊七遍。他说他看过彩排，那次也是七遍，只是没人应声。"
+ },
+ "te_asia46.60.t": {
+  "en": "Merdeka",
+  "zh": "默迪卡"
+ },
+ "te_asia46.7.a": {
+  "en": "Get the factories going. Japan should be our workshop in Asia.",
+  "zh": "让工厂开工。日本应当做我们在亚洲的工场。"
+ },
+ "te_asia46.7.b": {
+  "en": "Finish what we began, and break up the trusts.",
+  "zh": "把开了头的事做完，拆散托拉斯。"
+ },
+ "te_asia46.7.c": {
+  "en": "Neither. It is time to make peace and go home.",
+  "zh": "都不必。该缔结和约回家了。"
+ },
+ "te_asia46.7.d": {
+  "en": "We came to Japan to take away its power to make war, and to break up the great companies that had supplied it. That has cost us a grant of food and raw material every year, and Japan still cannot pay its way. The planning staff at the State Department want to stop breaking companies up and to get the factories going, so that Japan can stand on its own against the Soviet Union. The officers who wrote the reforms say that we would be putting the old owners back in their chairs.",
+  "zh": "我们到日本来，是要剥夺它发动战争的能力，拆散为战争提供物资的大公司。为此我们每年要拨给粮食和原料援助，而日本仍然无法自立。国务院的政策规划人员主张停止拆分公司，让工厂开工，使日本能靠自己的力量抵挡苏联。起草改革方案的军官们则说，这样等于把旧老板请回原来的位子。"
+ },
+ "te_asia46.7.f": {
+  "en": "Remarks heard in the officers' mess of the Dai-Ichi building.\\n\\n\\\"There were three hundred and twenty-five companies on my list in February. I am told that I may keep eleven.\\\"\\n\\n\\\"My wife's brother makes looms in Lowell. He would like to know whose side we are on.\\\"\\n\\n\\\"You can't have a poor ally. You can have a poor enemy, and that works for about ten years.\\\"\\n\\n\\\"I have spent two years teaching them about trusts, and they took very good notes.\\\"",
+  "zh": "第一生命大楼军官食堂里听到的话。\\n\\n“二月份我的名单上有三百二十五家公司。现在告诉我只能留十一家。”\\n\\n“我太太的哥哥在洛厄尔造织布机。他想知道我们到底站在哪一边。”\\n\\n“穷朋友是要不得的。穷敌人倒可以有，这办法大约能管十年。”\\n\\n“我花了两年给他们讲托拉斯的问题，他们笔记记得非常认真。”"
+ },
+ "te_asia46.7.t": {
+  "en": "What the Occupation Is For",
+  "zh": "占领为了什么"
+ },
+ "te_asia46.8.a": {
+  "en": "Balance the books this year, all of it.",
+  "zh": "今年就把账全部做平。"
+ },
+ "te_asia46.8.b": {
+  "en": "Balance them over three years.",
+  "zh": "分三年做平。"
+ },
+ "te_asia46.8.c": {
+  "en": "Thank the banker and keep the loans flowing.",
+  "zh": "谢过银行家，贷款照放。"
+ },
+ "te_asia46.8.d": {
+  "en": "Prices in Japan have risen without a stop since the surrender. The Americans have sent us a banker from Detroit, and he says that our economy walks on two stilts, one of American aid and one of subsidies, and that both must be sawn off. He wants the budget balanced this year, the state bank's loans to industry stopped, and one rate for the yen, 360 to the dollar. The railways alone would have to let go of nearly a hundred thousand people.",
+  "zh": "投降以来，日本的物价涨个不停。美国人给我们派来一位底特律的银行家，他说我们的经济踩着两根高跷走路，一根是美国援助，一根是补贴，两根都得锯掉。他要求今年就平衡预算，停止国营银行对工业的贷款，日元只设一个汇率，360日元兑1美元。单是铁路就得裁掉近十万人。"
+ },
+ "te_asia46.8.f": {
+  "en": "To my brother in Sendai. The new minister read out the budget on Monday, and it was the first I have ever seen with more on the left side of the page than on the right. We in the bureau went out and had a drink on it. On Tuesday the list came down for our own building. I have been spared, since I am needed to write the letters to the others. The rate is to be 360, and a shipper whom I know here did not even complain. He said that for three years every parcel had its own rate and he had needed a man only for that. The man is on the list too. Please keep the radishes for us.",
+  "zh": "寄给仙台的哥哥。新任大臣星期一宣读了预算，我头一回见到左边一栏比右边多的预算。我们局里的人出去为此喝了一杯。星期二，我们自己这幢楼的名单下来了。我得以保留，因为需要我给其他人写通知信。汇率要定为360，我在这里认识的一个货运商连怨言都没有。他说三年来每个包裹都有自己的汇率，他专门雇了一个人干这个。那个人也在名单上。萝卜请给我们留着。"
+ },
+ "te_asia46.8.t": {
+  "en": "The Banker from Detroit",
+  "zh": "底特律来的银行家"
+ },
+ "te_asia46.9.a": {
+  "en": "Raise the reserve. They are policemen if we say so.",
+  "zh": "组建预备队。我们说是警察，就是警察。"
+ },
+ "te_asia46.9.b": {
+  "en": "Japan has had enough of uniforms. We decline.",
+  "zh": "军装日本已经穿够了。我们拒绝。"
+ },
+ "te_asia46.9.c": {
+  "en": "If we need an army, we should call it one.",
+  "zh": "如果需要军队，就该称它为军队。"
+ },
+ "te_asia46.9.d": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. The recruiting offices expect five men for every place. The left calls it an army with its cap on backward.",
+  "zh": "守卫日本的美军师团要调往别处，总司令部要求由七万五千名日本人接管他们的营地。这支队伍叫作警察预备队。他们住在营房里，扛美制卡宾枪，以营为单位操练，用于训练的坦克将称作特车。招募处预计五个人争一个名额。左派说这是一支把帽子反戴的军队。"
+ },
+ "te_asia46.9.d_const": {
+  "en": "The American divisions that guarded Japan are needed elsewhere, and General Headquarters wants 75,000 Japanese to take over their camps. They would be called a police reserve. They would live in barracks, carry American carbines and drill by battalions, and the tanks they are to train on will be called special vehicles. Article 9 of our constitution says that Japan will never keep land, sea or air forces. The left asks how a policeman comes to need a tank.",
+  "zh": "守卫日本的美军师团要调往别处，总司令部要求由七万五千名日本人接管他们的营地。这支队伍叫作警察预备队。他们住在营房里，扛美制卡宾枪，以营为单位操练，用于训练的坦克将称作特车。我国宪法第9条规定，日本永远不保持陆海空军。左派问道，一个警察怎么会需要坦克。"
+ },
+ "te_asia46.9.f": {
+  "en": "Instructions to recruiting stations:\\n\\nApplicants are to be addressed as policemen, and the word soldier is not to be used.\\nMen who held a commission in the old army are not to be taken for the present. If one applies, take his address.\\nThe boots supplied are American. If they do not fit, two pairs of socks may be issued.\\nReporters will ask what the reserve is for. It is for keeping order at home.\\nThe retirement grant after two years' service is 60,000 yen. This is to be put on the poster in larger type than the rest.",
+  "zh": "募集所须知：\\n\\n对应募者一律称呼警察，不得使用“士兵”一词。\\n在旧军队任过军官者，暂不录用。如有人应募，记下其住址。\\n配发的军靴为美国货。如不合脚，可发给两双袜子。\\n记者会问预备队是干什么的。是维持国内治安的。\\n服役两年后的退职金为60,000日元。此项须印在招贴上，字号要大于其他内容。"
+ },
+ "te_asia46.9.t": {
+  "en": "Seventy-Five Thousand Policemen",
+  "zh": "七万五千名警察"
+ },
+ "te_asia46_april_election": {
+  "en": "An Election in the Spring",
+  "zh": "春季选举"
+ },
+ "te_asia46_april_election_desc": {
+  "en": "The government has asked the voters what they think of it.",
+  "zh": "政府问过选民对它有什么看法了。"
+ },
+ "te_asia46_army_in_the_passes": {
+  "en": "Battalions in the Mountains",
+  "zh": "山中的步兵营"
+ },
+ "te_asia46_army_in_the_passes_desc": {
+  "en": "Our army fights above the snow line, and all its supplies go up by mule.",
+  "zh": "我军在雪线以上作战，所有补给都靠骡子驮上去。"
+ },
+ "te_asia46_army_on_the_line": {
+  "en": "An Army on the Line",
+  "zh": "驻守停火线的军队"
+ },
+ "te_asia46_army_on_the_line_desc": {
+  "en": "Our divisions have dug in for good along the line through Kashmir.",
+  "zh": "我军各师沿着横贯克什米尔的战线长期掘壕固守。"
+ },
+ "te_asia46_balanced_budget": {
+  "en": "A Balanced Budget",
+  "zh": "平衡的预算"
+ },
+ "te_asia46_balanced_budget_desc": {
+  "en": "The government spends no more than it takes in, and has let go of everyone it could not pay.",
+  "zh": "政府量入为出，付不起薪水的人一律辞退了。"
+ },
+ "te_asia46_budget_by_steps": {
+  "en": "A Budget in Three Steps",
+  "zh": "分三步走的预算"
+ },
+ "te_asia46_budget_by_steps_desc": {
+  "en": "The government cuts its spending a little each year.",
+  "zh": "政府逐年削减一点开支。"
+ },
+ "te_asia46_camps_and_seed": {
+  "en": "Seed, Tents and Doctors",
+  "zh": "种子、帐篷和医生"
+ },
+ "te_asia46_camps_and_seed_desc": {
+  "en": "The army runs relief camps in the districts where people were driven out.",
+  "zh": "军队在人们被赶出家园的各县办起了救济营。"
+ },
+ "te_asia46_constitution_with_a_door": {
+  "en": "A Constitution with a Door in It",
+  "zh": "留了一扇门的宪法"
+ },
+ "te_asia46_constitution_with_a_door_desc": {
+  "en": "The constitution gives power to parliament, and a few words in it leave room for an army.",
+  "zh": "宪法把权力交给议会，其中寥寥数语为军队留下了余地。"
+ },
+ "te_asia46_easy_credit": {
+  "en": "Easy Credit",
+  "zh": "宽松信贷"
+ },
+ "te_asia46_easy_credit_desc": {
+  "en": "The state bank goes on lending to industry, and prices go on rising.",
+  "zh": "国营银行继续向工业放贷，物价继续上涨。"
+ },
+ "te_asia46_emergency_powers": {
+  "en": "Emergency Laws",
+  "zh": "紧急状态法令"
+ },
+ "te_asia46_emergency_powers_desc": {
+  "en": "The police may still hold a suspect for two years without a trial.",
+  "zh": "警察仍可不经审判将嫌疑人关押两年。"
+ },
+ "te_asia46_emperor_accused": {
+  "en": "The Emperor Accused",
+  "zh": "被指控的天皇"
+ },
+ "te_asia46_emperor_accused_desc": {
+  "en": "The tribunal's judgment names the emperor among those who are guilty of the war.",
+  "zh": "法庭判决书将天皇列入对这场战争负有罪责者之中。"
+ },
+ "te_asia46_end_in_sight": {
+  "en": "An End in Sight",
+  "zh": "结束在望"
+ },
+ "te_asia46_end_in_sight_desc": {
+  "en": "The Americans have said that they will make peace and go home.",
+  "zh": "美国人已经表示，他们将缔结和约，然后回国。"
+ },
+ "te_asia46_estates_attacked": {
+  "en": "Estates under Attack",
+  "zh": "种植园遇袭"
+ },
+ "te_asia46_estates_attacked_desc": {
+  "en": "Guerrillas slash the rubber trees, burn the smokehouses and shoot at the tin dredges.",
+  "zh": "游击队割毁橡胶树，焚烧熏胶房，向采锡船开枪。"
+ },
+ "te_asia46_farmers_go_home": {
+  "en": "Soldiers Home for the Planting",
+  "zh": "士兵回乡插秧"
+ },
+ "te_asia46_farmers_go_home_desc": {
+  "en": "Men who fought in Kashmir are back in their fields.",
+  "zh": "在克什米尔打过仗的人回到了自己的田里。"
+ },
+ "te_asia46_friend_of_neutral_japan": {
+  "en": "A Friend of Neutral Japan",
+  "zh": "中立日本之友"
+ },
+ "te_asia46_friend_of_neutral_japan_desc": {
+  "en": "We tell Asia that Japan could have had peace without foreign bases.",
+  "zh": "我们告诉亚洲各国，日本本来可以在没有外国基地的情况下获得和平。"
+ },
+ "te_asia46_general_strike": {
+  "en": "The General Strike",
+  "zh": "总罢工"
+ },
+ "te_asia46_general_strike_desc": {
+  "en": "Trains, post offices, schools and mines have stopped all over Japan.",
+  "zh": "日本各地的火车、邮局、学校和矿山全部停摆。"
+ },
+ "te_asia46_holiday_for_peace": {
+  "en": "A Wreath for Hiroshima",
+  "zh": "献给广岛的花圈"
+ },
+ "te_asia46_holiday_for_peace_desc": {
+  "en": "We marked the end of the occupation by speaking for peace.",
+  "zh": "我们以为和平发声的方式纪念占领结束。"
+ },
+ "te_asia46_home_guard": {
+  "en": "A Home Guard in Every Village",
+  "zh": "村村建乡勇队"
+ },
+ "te_asia46_home_guard_desc": {
+  "en": "Volunteers drill with sticks and old rifles in case India's army marches on us.",
+  "zh": "志愿者拿着棍棒和老式步枪操练，以防印度军队向我们开来。"
+ },
+ "te_asia46_imposed_constitution": {
+  "en": "The Occupiers’ Constitution",
+  "zh": "占领者的宪法"
+ },
+ "te_asia46_imposed_constitution_desc": {
+  "en": "Everybody knows that the constitution was written in English and that our ministers refused it.",
+  "zh": "人人都知道这部宪法是用英文写的，而且我们的大臣曾经拒绝过它。"
+ },
+ "te_asia46_jungle_brigades": {
+  "en": "Brigades in the Jungle",
+  "zh": "丛林中的各旅"
+ },
+ "te_asia46_jungle_brigades_desc": {
+  "en": "More soldiers patrol the jungle of Malaya than the budget foresaw.",
+  "zh": "在马来亚丛林中巡逻的士兵比预算设想的多。"
+ },
+ "te_asia46_kashmir_bar": {
+  "en": "India's Hold on Kashmir",
+  "zh": "印度对克什米尔的控制"
+ },
+ "te_asia46_kashmir_bar_desc": {
+  "en": "The bar shows how much of Kashmir India holds, from 0 to 100. Its effort raises the bar, and Pakistan's effort lowers it.",
+  "zh": "此进度条显示印度控制着多少克什米尔地区，范围为0到100。印度的投入力度使其上升，巴基斯坦的投入力度使其下降。"
+ },
+ "te_asia46_kashmir_less_button": {
+  "en": "Bring Men Home from Kashmir",
+  "zh": "从克什米尔撤兵回国"
+ },
+ "te_asia46_kashmir_less_button_desc": {
+  "en": "We take a brigade out of the hills. After this we cannot change our effort for five months.",
+  "zh": "我们从山里撤出一个旅。此后五个月内不能改变投入力度。"
+ },
+ "te_asia46_kashmir_more_button": {
+  "en": "Send More Men to Kashmir",
+  "zh": "向克什米尔增兵"
+ },
+ "te_asia46_kashmir_more_button_desc": {
+  "en": "We put another brigade into the hills. After this we cannot change our effort for five months.",
+  "zh": "我们再派一个旅进山。此后五个月内不能改变投入力度。"
+ },
+ "te_asia46_kashmir_talks_button": {
+  "en": "Offer a Cease-Fire",
+  "zh": "提议停火"
+ },
+ "te_asia46_kashmir_talks_button_desc": {
+  "en": "We offer to stop shooting where the two armies stand.",
+  "zh": "我们提议两军就地停止射击。"
+ },
+ "te_asia46_kashmir_war_name": {
+  "en": "War over Kashmir",
+  "zh": "克什米尔战争"
+ },
+ "te_asia46_land_to_the_tiller": {
+  "en": "Land to the Tiller",
+  "zh": "耕者有其田"
+ },
+ "te_asia46_land_to_the_tiller_desc": {
+  "en": "The state has bought the landlords' fields and sold them to the people who plow them.",
+  "zh": "国家买下地主的田地，卖给了耕种它们的人。"
+ },
+ "te_asia46_malay_places": {
+  "en": "Places Kept for Malays",
+  "zh": "为马来人保留的名额"
+ },
+ "te_asia46_malay_places_desc": {
+  "en": "The constitution keeps land and most posts in the civil service for Malays.",
+  "zh": "宪法将土地和公务员体系中的多数职位保留给马来人。"
+ },
+ "te_asia46_malay_regiment": {
+  "en": "Malay Regiment",
+  "zh": "马来军团"
+ },
+ "te_asia46_malaya_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "zh": "宣布大赦"
+ },
+ "te_asia46_malaya_amnesty_button_desc": {
+  "en": "Aircraft drop safe-conduct passes over the jungle for anyone who wants to come out.",
+  "zh": "飞机向丛林空投安全通行证，发给任何愿意走出来的人。"
+ },
+ "te_asia46_malaya_bar": {
+  "en": "The Government's Hold on Malaya",
+  "zh": "政府对马来亚的控制"
+ },
+ "te_asia46_malaya_bar_desc": {
+  "en": "The bar shows how much of Malaya the government holds, from 0 to 100.",
+  "zh": "此进度条显示政府控制着多少马来亚地区，范围为0到100。"
+ },
+ "te_asia46_malaya_less_button": {
+  "en": "Bring Battalions Home",
+  "zh": "撤回步兵营"
+ },
+ "te_asia46_malaya_less_button_desc": {
+  "en": "We leave more of the work to the police. After this we cannot change our effort for eight months.",
+  "zh": "我们把更多工作交给警察。此后八个月内不能改变投入力度。"
+ },
+ "te_asia46_malaya_more_button": {
+  "en": "Send More Battalions",
+  "zh": "增派步兵营"
+ },
+ "te_asia46_malaya_more_button_desc": {
+  "en": "We send more troops into the jungle. After this we cannot change our effort for eight months.",
+  "zh": "我们向丛林增派部队。此后八个月内不能改变投入力度。"
+ },
+ "te_asia46_malaya_promise_button": {
+  "en": "Promise Independence",
+  "zh": "许诺独立"
+ },
+ "te_asia46_malaya_promise_button_desc": {
+  "en": "We tell Malaya that it will govern itself, and take that argument away from the guerrillas.",
+  "zh": "我们告诉马来亚，它将自己治理自己，让游击队没了这个理由。"
+ },
+ "te_asia46_men_out_of_the_jungle": {
+  "en": "Men out of the Jungle",
+  "zh": "走出丛林的人"
+ },
+ "te_asia46_men_out_of_the_jungle_desc": {
+  "en": "Former guerrillas sit on town councils beside the policemen who hunted them.",
+  "zh": "昔日的游击队员在镇议会里与追捕过他们的警察比邻而坐。"
+ },
+ "te_asia46_name_abdul_rahman": {
+  "en": "Abdul Rahman",
+  "zh": "阿都拉曼"
+ },
+ "te_asia46_name_chin": {
+  "en": "Chin",
+  "zh": "陈"
+ },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "zh": "汗"
+ },
+ "te_asia46_name_osman_ali": {
+  "en": "Osman Ali",
+  "zh": "奥斯曼·阿里"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "zh": "彭"
+ },
+ "te_asia46_name_tunku": {
+  "en": "Tunku",
+  "zh": "东姑"
+ },
+ "te_asia46_nation_in_mourning": {
+  "en": "A Nation in Mourning",
+  "zh": "举国哀悼"
+ },
+ "te_asia46_nation_in_mourning_desc": {
+  "en": "Millions lined the river as Gandhi's ashes were given to the water.",
+  "zh": "甘地的骨灰撒入水中时，数百万人列队于河岸。"
+ },
+ "te_asia46_new_army": {
+  "en": "A New Army",
+  "zh": "一支新军"
+ },
+ "te_asia46_new_army_desc": {
+  "en": "Japan has an army again, and calls it one.",
+  "zh": "日本又有了军队，而且就管它叫军队。"
+ },
+ "te_asia46_nizams_army": {
+  "en": "Hyderabad State Forces",
+  "zh": "海得拉巴土邦军"
+ },
+ "te_asia46_nizams_writ": {
+  "en": "The Nizam’s Writ",
+  "zh": "尼扎姆的号令"
+ },
+ "te_asia46_nizams_writ_desc": {
+  "en": "For a year Hyderabad keeps its own laws, coins and customs posts.",
+  "zh": "在一年之内，海得拉巴保有自己的法律、钱币和关卡。"
+ },
+ "te_asia46_no_soldiers": {
+  "en": "No More Soldiers",
+  "zh": "不再有士兵"
+ },
+ "te_asia46_no_soldiers_desc": {
+  "en": "We told the Americans that Japan raises no troops for anyone.",
+  "zh": "我们告诉美国人，日本不为任何人招募军队。"
+ },
+ "te_asia46_old_constitution": {
+  "en": "The Old Constitution, Mended",
+  "zh": "修补过的旧宪法"
+ },
+ "te_asia46_old_constitution_desc": {
+  "en": "Japan's cabinet has patched the constitution of 1889, and the parties of the left call it a fraud.",
+  "zh": "日本内阁给1889年的宪法打了补丁，左翼各党称之为骗局。"
+ },
+ "te_asia46_one_man_in_charge": {
+  "en": "One Man in Charge",
+  "zh": "一人主事"
+ },
+ "te_asia46_one_man_in_charge_desc": {
+  "en": "One general commands the army, the police and the government in Malaya.",
+  "zh": "一位将军统管马来亚的军队、警察和政府。"
+ },
+ "te_asia46_open_for_trade": {
+  "en": "Open for Trade",
+  "zh": "开港通商"
+ },
+ "te_asia46_open_for_trade_desc": {
+  "en": "Our merchants sell abroad under their own flag again.",
+  "zh": "我国商人重新悬挂本国国旗向海外售货。"
+ },
+ "te_asia46_open_talks_button": {
+  "en": "Start on a Peace Treaty",
+  "zh": "着手议订和约"
+ },
+ "te_asia46_open_talks_button_desc": {
+  "en": "We decide now what a peace with Japan should look like, without waiting for 1951.",
+  "zh": "我们现在就决定对日和约应该是什么样子，不必等到1951年。"
+ },
+ "te_asia46_orders_shared_out": {
+  "en": "Work for Small Shops",
+  "zh": "给小作坊的活计"
+ },
+ "te_asia46_orders_shared_out_desc": {
+  "en": "Thousands of family workshops sew and weld for the armies in Korea.",
+  "zh": "数以千计的家庭作坊为朝鲜的军队缝缝补补、焊焊接接。"
+ },
+ "te_asia46_peace_constitution": {
+  "en": "The Peace Constitution",
+  "zh": "和平宪法"
+ },
+ "te_asia46_peace_constitution_desc": {
+  "en": "Parliament is the highest power, and Japan has given up war.",
+  "zh": "议会是最高权力机关，日本已放弃战争。"
+ },
+ "te_asia46_peace_in_delhi": {
+  "en": "Peace in Delhi",
+  "zh": "德里的和平"
+ },
+ "te_asia46_peace_in_delhi_desc": {
+  "en": "Committees of Hindus, Sikhs and Muslims walk the streets of Delhi together every evening.",
+  "zh": "印度教徒、锡克教徒和穆斯林组成的委员会每晚结伴走过德里街头。"
+ },
+ "te_asia46_plaza_cleared": {
+  "en": "The Plaza Cleared",
+  "zh": "广场已清空"
+ },
+ "te_asia46_plaza_cleared_desc": {
+  "en": "Many people remember who was hurt in front of the palace.",
+  "zh": "许多人记得是谁在皇宫前受了伤。"
+ },
+ "te_asia46_police_reserve": {
+  "en": "The Police Reserve",
+  "zh": "警察预备队"
+ },
+ "te_asia46_police_reserve_desc": {
+  "en": "75,000 men live in barracks, drill with carbines and are called policemen.",
+  "zh": "75,000人住在营房里，用卡宾枪操练，被称作警察。"
+ },
+ "te_asia46_powers_returned": {
+  "en": "Powers Given Back",
+  "zh": "交还权力"
+ },
+ "te_asia46_powers_returned_desc": {
+  "en": "The ministries in Tokyo can pass most laws without an American stamp.",
+  "zh": "东京各省厅无需美国人盖章即可通过大多数法律。"
+ },
+ "te_asia46_press_for_peace_button": {
+  "en": "Ask Washington for a Date",
+  "zh": "向华盛顿要一个日期"
+ },
+ "te_asia46_press_for_peace_button_desc": {
+  "en": "We send an envoy to ask when the occupation will end.",
+  "zh": "我们派一名特使去问占领何时结束。"
+ },
+ "te_asia46_purged_men_return": {
+  "en": "The Purged Men Return",
+  "zh": "被整肃者复出"
+ },
+ "te_asia46_purged_men_return_desc": {
+  "en": "Officials who were barred after the surrender are back at their desks.",
+  "zh": "投降后被解除公职的官员回到了办公桌前。"
+ },
+ "te_asia46_quiet_yards": {
+  "en": "Quiet Yards",
+  "zh": "安静的厂区"
+ },
+ "te_asia46_quiet_yards_desc": {
+  "en": "The companies have dismissed the men who organized the strike.",
+  "zh": "各公司解雇了组织罢工的人。"
+ },
+ "te_asia46_rents_capped": {
+  "en": "A Cap on Rents",
+  "zh": "地租上限"
+ },
+ "te_asia46_rents_capped_desc": {
+  "en": "The law says how much of the rice a landlord may take.",
+  "zh": "法律规定了地主最多可以收走多少稻米。"
+ },
+ "te_asia46_roads_closed": {
+  "en": "The Roads Are Closed",
+  "zh": "道路封闭"
+ },
+ "te_asia46_roads_closed_desc": {
+  "en": "India lets no food, fuel or salt into Hyderabad.",
+  "zh": "印度不让任何粮食、燃料和食盐进入海得拉巴。"
+ },
+ "te_asia46_searches_in_delhi": {
+  "en": "Searches at the Gate",
+  "zh": "门口搜身"
+ },
+ "te_asia46_searches_in_delhi_desc": {
+  "en": "The police search everyone who comes to Gandhi's prayers, and his followers complain.",
+  "zh": "警察对每个前来参加甘地祈祷会的人搜身，他的追随者为此抱怨。"
+ },
+ "te_asia46_soldiers_in_the_villages": {
+  "en": "Soldiers in the Villages",
+  "zh": "村里的士兵"
+ },
+ "te_asia46_soldiers_in_the_villages_desc": {
+  "en": "The army is searching the villages of Telangana one after another.",
+  "zh": "军队正在逐村搜查特仑甘纳的村庄。"
+ },
+ "te_asia46_special_orders": {
+  "en": "Special Orders",
+  "zh": "特需订货"
+ },
+ "te_asia46_special_orders_desc": {
+  "en": "Our factories work day and night for the armies in Korea.",
+  "zh": "我国工厂为朝鲜的军队日夜开工。"
+ },
+ "te_asia46_subversion_law": {
+  "en": "The Law against Subversion",
+  "zh": "破坏活动防止法"
+ },
+ "te_asia46_subversion_law_desc": {
+  "en": "The government may dissolve a group that it thinks is planning violence.",
+  "zh": "政府可以解散它认定正在策划暴力的团体。"
+ },
+ "te_asia46_three_parties": {
+  "en": "Three Parties, One Government",
+  "zh": "三党同一个政府"
+ },
+ "te_asia46_three_parties_desc": {
+  "en": "Malay, Chinese and Indian ministers sit in one cabinet.",
+  "zh": "马来族、华人和印度裔部长同在一个内阁。"
+ },
+ "te_asia46_treaty_japan": {
+  "en": "Japanese-American Security Treaty",
+  "zh": "日美安全保障条约"
+ },
+ "te_asia46_treaty_malaya": {
+  "en": "Anglo-Malayan Defence Agreement",
+  "zh": "英马防务协定"
+ },
+ "te_asia46_troops_come_home": {
+  "en": "Troops Come Home",
+  "zh": "部队回国"
+ },
+ "te_asia46_troops_come_home_desc": {
+  "en": "Battalions are coming back from Malaya.",
+  "zh": "步兵营正从马来亚陆续返回。"
+ },
+ "te_asia46_trucks_and_blankets": {
+  "en": "Trucks and Blankets",
+  "zh": "卡车与毛毯"
+ },
+ "te_asia46_trucks_and_blankets_desc": {
+  "en": "Our factories supply the armies in Korea with everything except shells.",
+  "zh": "除了炮弹，我国工厂向朝鲜的军队供应一切。"
+ },
+ "te_asia46_trusts_broken": {
+  "en": "The Trusts Broken Up",
+  "zh": "财阀解体"
+ },
+ "te_asia46_trusts_broken_desc": {
+  "en": "The great companies have been split into hundreds of smaller ones, which are still finding their feet.",
+  "zh": "大公司被拆分成数百家小公司，它们至今还没站稳脚跟。"
+ },
+ "te_asia46_tt_360_yen": {
+  "en": "The yen gets a fixed rate against the dollar, 360 to 1.",
+  "zh": "日元对美元实行固定汇率，360比1。"
+ },
+ "te_asia46_tt_accede_now": {
+  "en": "Hyderabad joins India under threat. The question is closed.",
+  "zh": "海得拉巴在威胁之下加入印度。问题就此了结。"
+ },
+ "te_asia46_tt_accession_army": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 3 and Pakistan's at 2. Each step costs us 0.03% of our yearly GDP a month.",
+  "zh": "克什米尔开战。一个日志条目显示印度对该地的控制，初始值为45。我方投入从3开始，巴基斯坦从2开始。每一级投入每月耗费我们年度GDP的0.03%。"
+ },
+ "te_asia46_tt_accession_vote": {
+  "en": "Fighting begins in Kashmir. A journal entry shows India's hold on it, which starts at 45. Our effort starts at 1 and Pakistan's at 2. Pakistan may later agree to a vote.",
+  "zh": "克什米尔开战。一个日志条目显示印度对该地的控制，初始值为45。我方投入从1开始，巴基斯坦从2开始。巴基斯坦日后可能同意公投。"
+ },
+ "te_asia46_tt_after_the_war": {
+  "en": "The question comes back when the Emergency is over.",
+  "zh": "紧急状态结束后，此问题重新提出。"
+ },
+ "te_asia46_tt_all_kashmir_ours": {
+  "en": "All of Kashmir is ours, and the question is closed.",
+  "zh": "整个克什米尔归我们，问题就此了结。"
+ },
+ "te_asia46_tt_all_kashmir_theirs": {
+  "en": "India keeps all of Kashmir, and the question is closed.",
+  "zh": "印度保有整个克什米尔，问题就此了结。"
+ },
+ "te_asia46_tt_amnesty_wait": {
+  "en": "There has been no amnesty within the last two years.",
+  "zh": "过去两年内没有颁布过大赦。"
+ },
+ "te_asia46_tt_army_to_hyderabad": {
+  "en": "Our army takes Hyderabad within a week. The question is closed.",
+  "zh": "我军在一周内拿下海得拉巴。问题就此了结。"
+ },
+ "te_asia46_tt_button_wait": {
+  "en": "We have not changed our effort lately.",
+  "zh": "我们近期没有调整过投入。"
+ },
+ "te_asia46_tt_cease_fire": {
+  "en": "Pakistan is asked to accept a line. If it does, the fighting ends.",
+  "zh": "要求巴基斯坦接受划线。如果接受，战事结束。"
+ },
+ "te_asia46_tt_cease_fire_and_vote": {
+  "en": "Pakistan is asked to accept a line, or to withdraw so that Kashmir can vote.",
+  "zh": "要求巴基斯坦接受划线，或撤军以便克什米尔举行公投。"
+ },
+ "te_asia46_tt_citizens": {
+  "en": "The Chinese and Indians born in Malaya become citizens. The government's hold on it gains 0.5 a month, unless they had this already.",
+  "zh": "在马来亚出生的华人和印度人成为公民。政府对马来亚的控制每月提高0.5，他们此前已是公民则除外。"
+ },
+ "te_asia46_tt_date_1957": {
+  "en": "Malaya becomes independent in two years. Until then the government's hold on it gains 0.5 a month from the promise, unless it had one already.",
+  "zh": "马来亚两年后独立。在此之前，政府对马来亚的控制每月因这一承诺提高0.5，此前已有承诺则除外。"
+ },
+ "te_asia46_tt_date_promised": {
+  "en": "We promise Malaya its independence and name no year. The government's hold gains 0.5 a month from this while a rising lasts.",
+  "zh": "我们承诺让马来亚独立，但不指明年份。叛乱持续期间，政府的控制每月因此提高0.5。"
+ },
+ "te_asia46_tt_draft_published": {
+  "en": "Japan adopts our draft, and everybody knows who wrote it.",
+  "zh": "日本采纳我们的草案，而且人人都知道它出自谁手。"
+ },
+ "te_asia46_tt_draft_refused": {
+  "en": "The United States decides whether to publish its draft over our heads, to compromise or to give way.",
+  "zh": "美国决定是越过我们公布其草案、作出妥协还是让步。"
+ },
+ "te_asia46_tt_draft_sent": {
+  "en": "Japan's government gets our draft and gives its answer within two weeks.",
+  "zh": "日本政府收到我们的草案，并在两周内答复。"
+ },
+ "te_asia46_tt_effort_least": {
+  "en": "Our effort in Kashmir is above 1.",
+  "zh": "我们在克什米尔的投入高于1。"
+ },
+ "te_asia46_tt_effort_most": {
+  "en": "Our effort in Kashmir is below 4.",
+  "zh": "我们在克什米尔的投入低于4。"
+ },
+ "te_asia46_tt_emergency_1": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 1. The unions are listened to, and the hold gains 0.5 a month from this.",
+  "zh": "一个日志条目显示政府对马来亚的控制，初始值为40。我方投入从1开始。工会的意见得到听取，控制每月因此提高0.5。"
+ },
+ "te_asia46_tt_emergency_2": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 2.",
+  "zh": "一个日志条目显示政府对马来亚的控制，初始值为40。我方投入从2开始。"
+ },
+ "te_asia46_tt_emergency_3": {
+  "en": "A journal entry shows the government's hold on Malaya, which starts at 40. Our effort starts at 3.",
+  "zh": "一个日志条目显示政府对马来亚的控制，初始值为40。我方投入从3开始。"
+ },
+ "te_asia46_tt_emperor_answers": {
+  "en": "The emperor is named in the judgment. He keeps his throne.",
+  "zh": "判决书点了天皇的名。他保住了皇位。"
+ },
+ "te_asia46_tt_federation": {
+  "en": "The sultans get their states back in a Federation of Malaya. Few of the Chinese can become citizens.",
+  "zh": "苏丹们在马来亚联合邦中收回各自的邦。华人中只有少数能成为公民。"
+ },
+ "te_asia46_tt_from_1947": {
+  "en": "It is March 1947 or later.",
+  "zh": "时间在1947年3月或之后。"
+ },
+ "te_asia46_tt_garden_20": {
+  "en": "The chance that he is killed is 20%.",
+  "zh": "他遇害的几率为20%。"
+ },
+ "te_asia46_tt_garden_40": {
+  "en": "The chance that he is killed is 40%.",
+  "zh": "他遇害的几率为40%。"
+ },
+ "te_asia46_tt_garden_70": {
+  "en": "The chance that he is killed is 70%.",
+  "zh": "他遇害的几率为70%。"
+ },
+ "te_asia46_tt_hearts": {
+  "en": "The new man has the powers to put clinics, schools and patrols under one plan. The government's hold on Malaya gains 0.5 a month, unless it has this already.",
+  "zh": "新任长官有权把诊所、学校和巡逻纳入同一计划。政府对马来亚的控制每月提高0.5，已享有此加成则除外。"
+ },
+ "te_asia46_tt_hold_down_3": {
+  "en": "India's hold on Kashmir falls by 3.",
+  "zh": "印度对克什米尔的控制降低3。"
+ },
+ "te_asia46_tt_hold_out": {
+  "en": "We sign nothing. The United States is asked again in a year.",
+  "zh": "我们什么也不签。一年后再次向美国提出。"
+ },
+ "te_asia46_tt_hyderabad_protected": {
+  "en": "Hyderabad becomes a country of its own under the Nizam, as our protectorate.",
+  "zh": "海得拉巴在尼扎姆治下自立为国，作为我们的保护国。"
+ },
+ "te_asia46_tt_hyderabad_votes": {
+  "en": "Hyderabad votes to join India. The question is closed.",
+  "zh": "海得拉巴投票决定加入印度。问题就此了结。"
+ },
+ "te_asia46_tt_india_effort_down": {
+  "en": "India's effort in Kashmir falls by 1 step.",
+  "zh": "印度在克什米尔的投入降低1级。"
+ },
+ "te_asia46_tt_india_effort_up": {
+  "en": "India's effort in Kashmir rises by 1 step, to 4 at most. Each step costs India 0.03% of its yearly GDP a month.",
+  "zh": "印度在克什米尔的投入提高1级，最高4级。每一级投入每月耗费印度年度GDP的0.03%。"
+ },
+ "te_asia46_tt_japan_stays": {
+  "en": "Japan stays our subject. The question does not come back.",
+  "zh": "日本仍是我们的附属国。此问题不会再提出。"
+ },
+ "te_asia46_tt_kashmir_asked": {
+  "en": "Nobody has offered a cease-fire within the last eight months.",
+  "zh": "过去八个月内无人提出停火。"
+ },
+ "te_asia46_tt_kashmir_by_districts": {
+  "en": "A line divides Kashmir. Pakistan gets the far north, the west and Skardu, and we keep the Valley, Jammu and Ladakh. The two countries keep a truce for five years.",
+  "zh": "划线分割克什米尔。巴基斯坦取得最北部、西部和斯卡杜，我们保有谷地、查谟和拉达克。两国停战五年。"
+ },
+ "te_asia46_tt_kashmir_divided": {
+  "en": "A line divides Kashmir.",
+  "zh": "克什米尔被一条线分割。"
+ },
+ "te_asia46_tt_kashmir_line": {
+  "en": "A line divides Kashmir. Pakistan gets the far north. It also gets the west and Skardu if India's hold is below 75, and the Valley as well if it is below 35. The two countries keep a truce for five years.",
+  "zh": "划线分割克什米尔。巴基斯坦取得最北部。如果印度的控制低于75，它还取得西部和斯卡杜；如果低于35，连谷地也归它。两国停战五年。"
+ },
+ "te_asia46_tt_kashmir_lost": {
+  "en": "Pakistan gets all of Kashmir, and the question is closed.",
+  "zh": "巴基斯坦取得整个克什米尔，问题就此了结。"
+ },
+ "te_asia46_tt_kashmir_ours": {
+  "en": "Kashmir is ours.",
+  "zh": "克什米尔归我们。"
+ },
+ "te_asia46_tt_kashmir_six_months": {
+  "en": "The fighting has gone on for six months.",
+  "zh": "战事已持续六个月。"
+ },
+ "te_asia46_tt_kashmir_theirs": {
+  "en": "Kashmir belongs to the other side.",
+  "zh": "克什米尔属于对方。"
+ },
+ "te_asia46_tt_kashmir_war": {
+  "en": "War breaks out between India and Pakistan. The winner takes all of Kashmir. If they make peace with nothing settled, a line divides it.",
+  "zh": "印度与巴基斯坦之间爆发战争。胜者取得整个克什米尔。如果双方议和时胜负未分，则划线分割。"
+ },
+ "te_asia46_tt_last_stand": {
+  "en": "The fighting goes on. India's hold starts again at 15, and its effort is 4. This can be done once.",
+  "zh": "战事继续。印度的控制从15重新开始，其投入为4。此举只能做一次。"
+ },
+ "te_asia46_tt_line_peace": {
+  "en": "The occupation is to end soon. A peace treaty comes before us from September 1948, three years ahead of time.",
+  "zh": "占领即将结束。和约问题将从1948年9月起提交给我们，比原定提前三年。"
+ },
+ "te_asia46_tt_line_rebuild": {
+  "en": "The occupation is now there to rebuild Japan's industry. We will ask its government to balance the budget next year.",
+  "zh": "占领当局的任务转为重建日本工业。明年我们将要求日本政府平衡预算。"
+ },
+ "te_asia46_tt_line_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "zh": "占领当局继续推行改革，并解散大公司。"
+ },
+ "te_asia46_tt_malaya_effort_down": {
+  "en": "The effort in Malaya falls by 1 step. The government's hold gains 1 a month less.",
+  "zh": "在马来亚的投入降低1级。政府的控制每月少提高1。"
+ },
+ "te_asia46_tt_malaya_effort_least": {
+  "en": "The effort is above 1.",
+  "zh": "投入高于1。"
+ },
+ "te_asia46_tt_malaya_effort_most": {
+  "en": "The effort is below 3.",
+  "zh": "投入低于3。"
+ },
+ "te_asia46_tt_malaya_effort_up": {
+  "en": "The effort in Malaya rises by 1 step, to 3 at most. The government's hold gains 1 a month for each step. A step costs Britain 0.01% of its yearly GDP a month, and an independent Malaya 0.05%.",
+  "zh": "在马来亚的投入提高1级，最高3级。每一级投入使政府的控制每月提高1。每一级投入每月耗费英国年度GDP的0.01%，耗费独立的马来亚年度GDP的0.05%。"
+ },
+ "te_asia46_tt_malaya_fell": {
+  "en": "The guerrillas have won.",
+  "zh": "游击队已经获胜。"
+ },
+ "te_asia46_tt_malaya_free": {
+  "en": "Malaya becomes an independent country, with Singapore. It has a defensive pact with us, and it goes on fighting the Emergency if that has not ended.",
+  "zh": "马来亚连同新加坡成为独立国家。它与我们订有共同防御条约，如果紧急状态尚未结束，它将继续应对。"
+ },
+ "te_asia46_tt_malaya_handed": {
+  "en": "Malaya is independent and fights on by itself.",
+  "zh": "马来亚已经独立，独自继续作战。"
+ },
+ "te_asia46_tt_malaya_last_stand": {
+  "en": "The fighting goes on. The government's hold starts again at 20, and the effort is 3. This can be done once.",
+  "zh": "战事继续。政府的控制从20重新开始，投入为3。此举只能做一次。"
+ },
+ "te_asia46_tt_malaya_lost": {
+  "en": "The guerrillas win. Malaya is an independent country governed by its Communist Party.",
+  "zh": "游击队获胜。马来亚成为由马来亚共产党执政的独立国家。"
+ },
+ "te_asia46_tt_malaya_settled": {
+  "en": "The fighting ends. The Communist Party of Malaya is legal, and its men go home.",
+  "zh": "战事结束。马来亚共产党取得合法地位，其人员返回家园。"
+ },
+ "te_asia46_tt_malaya_stays": {
+  "en": "Malaya stays ours. The question does not come back.",
+  "zh": "马来亚仍归我们。此问题不会再提出。"
+ },
+ "te_asia46_tt_malaya_talked": {
+  "en": "The guerrillas have come out of the jungle under an agreement.",
+  "zh": "游击队已根据协议走出丛林。"
+ },
+ "te_asia46_tt_malaya_up_12": {
+  "en": "The guerrillas lose their leader. The government's hold on Malaya rises by 12.",
+  "zh": "游击队失去了领袖。政府对马来亚的控制提高12。"
+ },
+ "te_asia46_tt_malaya_up_2": {
+  "en": "The government's hold on Malaya rises by 2.",
+  "zh": "政府对马来亚的控制提高2。"
+ },
+ "te_asia46_tt_malaya_up_4": {
+  "en": "The government's hold on Malaya rises by 4.",
+  "zh": "政府对马来亚的控制提高4。"
+ },
+ "te_asia46_tt_malaya_up_6": {
+  "en": "The talks fail, and many guerrillas give up. The government's hold on Malaya rises by 6.",
+  "zh": "谈判破裂，许多游击队员放弃抵抗。政府对马来亚的控制提高6。"
+ },
+ "te_asia46_tt_malaya_won": {
+  "en": "The guerrillas are beaten.",
+  "zh": "游击队已被击败。"
+ },
+ "te_asia46_tt_malaya_year": {
+  "en": "The Emergency has gone on for a year.",
+  "zh": "紧急状态已持续一年。"
+ },
+ "te_asia46_tt_nizam_signs": {
+  "en": "Hyderabad joins India, and the Nizam keeps his title. The question is closed.",
+  "zh": "海得拉巴加入印度，尼扎姆保留其称号。问题就此了结。"
+ },
+ "te_asia46_tt_no_date_yet": {
+  "en": "Malaya has not been promised its independence.",
+  "zh": "尚未向马来亚承诺独立。"
+ },
+ "te_asia46_tt_no_throne": {
+  "en": "Japan becomes a republic, and Hirohito is no longer its ruler.",
+  "zh": "日本成为共和国，裕仁不再是其统治者。"
+ },
+ "te_asia46_tt_not_asked": {
+  "en": "No treaty is on the table yet.",
+  "zh": "目前尚无条约提上议程。"
+ },
+ "te_asia46_tt_note_to_washington": {
+  "en": "The United States is asked to name a date. It may start on a treaty, give our ministries more to do, or refuse.",
+  "zh": "要求美国定下日期。其可能着手拟订条约、给我们各部增派事务，或予以拒绝。"
+ },
+ "te_asia46_tt_occupation_no_end": {
+  "en": "The United States has said that the occupation will not end.",
+  "zh": "美国已表示占领不会结束。"
+ },
+ "te_asia46_tt_occupation_over": {
+  "en": "The peace treaty has taken effect.",
+  "zh": "和约已经生效。"
+ },
+ "te_asia46_tt_occupation_stays": {
+  "en": "Japan stays under our rule for good.",
+  "zh": "日本将永远处于我们的统治之下。"
+ },
+ "te_asia46_tt_offer_to_india": {
+  "en": "India is offered a cease-fire.",
+  "zh": "向印度提出停火。"
+ },
+ "te_asia46_tt_offer_to_pakistan": {
+  "en": "Pakistan is offered a cease-fire.",
+  "zh": "向巴基斯坦提出停火。"
+ },
+ "te_asia46_tt_pakistan_effort_down": {
+  "en": "Pakistan's effort in Kashmir falls by 1 step.",
+  "zh": "巴基斯坦在克什米尔的投入降低1级。"
+ },
+ "te_asia46_tt_pakistan_effort_up": {
+  "en": "Pakistan's effort in Kashmir rises by 1 step, to 4 at most. Each step costs Pakistan 0.06% of its yearly GDP a month.",
+  "zh": "巴基斯坦在克什米尔的投入提高1级，最高4级。每一级投入每月耗费巴基斯坦年度GDP的0.06%。"
+ },
+ "te_asia46_tt_pakistan_mourns": {
+  "en": "Shops in Karachi and Lahore close for a day of mourning.",
+  "zh": "卡拉奇和拉合尔的商店停业一天以示哀悼。"
+ },
+ "te_asia46_tt_peace_put_off": {
+  "en": "The question comes back in two years. This can be done once.",
+  "zh": "此问题两年后重新提出。此举只能做一次。"
+ },
+ "te_asia46_tt_peace_with_bases": {
+  "en": "Japan is asked to sign a peace treaty and a security treaty. If it signs both, it becomes independent about seven months later. We then have a defensive pact with it and keep our bases there.",
+  "zh": "要求日本签署一项和约和一项安全条约。如果日本两项都签，约七个月后即获独立。届时我们与其订有共同防御条约，并保留在当地的基地。"
+ },
+ "te_asia46_tt_peace_without_bases": {
+  "en": "Japan becomes independent in about seven months. We have no pact with it and no bases there.",
+  "zh": "日本约七个月后独立。我们与其没有条约关系，在当地也没有基地。"
+ },
+ "te_asia46_tt_pressed_lately": {
+  "en": "We have not asked within the last year.",
+  "zh": "我们在过去一年内未提出过要求。"
+ },
+ "te_asia46_tt_raiders": {
+  "en": "The tribesmen cross into Kashmir. India decides whether to fight for it.",
+  "zh": "部落民越境进入克什米尔。印度决定是否为之一战。"
+ },
+ "te_asia46_tt_report_filed": {
+  "en": "Nobody outside the cabinet hears of the report.",
+  "zh": "内阁以外无人知晓这份报告。"
+ },
+ "te_asia46_tt_roads_closed": {
+  "en": "Nothing goes in or out of Hyderabad. The Nizam gives his answer in eight months.",
+  "zh": "任何东西都不得进出海得拉巴。尼扎姆将在八个月后答复。"
+ },
+ "te_asia46_tt_shame": {
+  "en": "The government's hold on Malaya loses 0.5 a month for as long as the Emergency lasts.",
+  "zh": "只要紧急状态持续，政府对马来亚的控制每月降低0.5。"
+ },
+ "te_asia46_tt_shame_short": {
+  "en": "The government's hold on Malaya loses 0.5 a month for 18 months.",
+  "zh": "政府对马来亚的控制每月降低0.5，持续18个月。"
+ },
+ "te_asia46_tt_sign_both": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army may stay on our soil.",
+  "zh": "我们约七个月后独立。届时我们与美国订有共同防御条约，其军队可以留驻我国领土。"
+ },
+ "te_asia46_tt_sign_without_bases": {
+  "en": "We become independent in about seven months. We then have a defensive pact with the United States, and its army goes home.",
+  "zh": "我们约七个月后独立。届时我们与美国订有共同防御条约，其军队撤回本国。"
+ },
+ "te_asia46_tt_standstill": {
+  "en": "Hyderabad's laws and taxes stay the Nizam's for a year. We then decide about it again.",
+  "zh": "海得拉巴的法律和税收在一年内仍归尼扎姆。届时我们再作决定。"
+ },
+ "te_asia46_tt_strike_banned": {
+  "en": "The strike does not take place. Japan's government decides what the unions get in its stead.",
+  "zh": "罢工不会举行。日本政府决定给工会什么作为替代。"
+ },
+ "te_asia46_tt_talks_begin": {
+  "en": "A peace treaty with Japan comes before the United States within weeks.",
+  "zh": "对日和约问题将在数周内提交给美国。"
+ },
+ "te_asia46_tt_un_commission": {
+  "en": "The United Nations sends a commission. It brings a cease-fire to both sides after 13 months of fighting, where they would otherwise tire after 20.",
+  "zh": "联合国派出一个委员会。它使双方在交战13个月后停火，否则双方要到20个月后才会打不动。"
+ },
+ "te_asia46_tt_union_of_citizens": {
+  "en": "Everybody born in Malaya can become a citizen. If a rising comes, the government's hold gains 0.5 a month from this.",
+  "zh": "凡在马来亚出生者都可成为公民。若发生叛乱，政府的控制每月因此提高0.5。"
+ },
+ "te_asia46_tt_villages": {
+  "en": "Half a million people are moved into guarded villages. The government's hold on Malaya gains 1 a month.",
+  "zh": "五十万人被迁入有守卫的村庄。政府对马来亚的控制每月提高1。"
+ },
+ "te_asia46_tt_villages_and_hearts": {
+  "en": "Half a million people are moved into villages of their own. The government's hold on Malaya gains 1.5 a month.",
+  "zh": "五十万人迁入属于自己的村庄。政府对马来亚的控制每月提高1.5。"
+ },
+ "te_asia46_tt_vote_asked": {
+  "en": "India decides whether Kashmir votes, joins India or is divided.",
+  "zh": "印度决定克什米尔是举行公投、加入印度还是分割。"
+ },
+ "te_asia46_tt_vote_in_a_year": {
+  "en": "Kashmir votes in a year, and the winner takes all of it. Pakistan's chance is 60% and India's is 40%.",
+  "zh": "克什米尔一年后公投，胜者取得全部。巴基斯坦胜率为60%，印度为40%。"
+ },
+ "te_asia46_volunteers_banned": {
+  "en": "The Volunteers Banned",
+  "zh": "志愿团被取缔"
+ },
+ "te_asia46_volunteers_banned_desc": {
+  "en": "The government has banned the Hindu volunteer movement and is holding its leaders.",
+  "zh": "政府取缔了印度教志愿者运动，并关押着其头目。"
+ },
+ "te_asia46_wages_raised": {
+  "en": "Higher Wages",
+  "zh": "提高工资"
+ },
+ "te_asia46_wages_raised_desc": {
+  "en": "The railwaymen, teachers and clerks got a good part of what they asked for.",
+  "zh": "铁路工人、教师和职员的要求得到了相当大的满足。"
+ },
+ "te_asia46_watching_the_polls": {
+  "en": "Watching the Polls",
+  "zh": "监督投票"
+ },
+ "te_asia46_watching_the_polls_desc": {
+  "en": "Our officials run the vote in Hyderabad and count it twice.",
+  "zh": "我们的官员主持海得拉巴的投票，并把票数点了两遍。"
+ },
+ "te_asia46_works_councils": {
+  "en": "Works Councils",
+  "zh": "劳资协议会"
+ },
+ "te_asia46_works_councils_desc": {
+  "en": "Managers and workers sit down together once a week.",
+  "zh": "经理和工人每周坐下来谈一次。"
+ },
+ "te_asia46_workshop_of_asia": {
+  "en": "The Workshop of Asia",
+  "zh": "亚洲工场"
+ },
+ "te_asia46_workshop_of_asia_desc": {
+  "en": "American cotton, coal and credit go to Japan's factories.",
+  "zh": "美国的棉花、煤炭和信贷流向日本的工厂。"
+ },
+ "war_goal_te_asia46_all_kashmir": {
+  "en": "All of Kashmir, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "从[WAR_GOAL_DRAFT.GetTarget.GetName]手中取得整个克什米尔"
+ },
+ "war_goal_te_asia46_all_kashmir_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] gets all of Kashmir.",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]取得整个克什米尔。"
+ },
+ "war_goal_te_asia46_all_kashmir_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Kashmir.",
+  "zh": "试图以帮助[WAR_GOAL_DRAFT.GetHolder.GetName]夺取克什米尔为条件，说服其加入我方。"
+ },
+ "war_goal_te_asia46_all_kashmir_type_desc": {
+  "en": "The winner gets all of Kashmir. It also gets Kashmir if the other side gives way before the fighting starts.",
+  "zh": "胜者取得整个克什米尔。如果对方在开战前就让步，它同样取得克什米尔。"
+ },
+ "war_goal_te_asia46_all_kashmir_type_name": {
+  "en": "All of Kashmir",
+  "zh": "整个克什米尔"
+ }
+}

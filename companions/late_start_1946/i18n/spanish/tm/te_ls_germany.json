@@ -1,0 +1,94 @@
+{
+ "te_ls_germany.1.a": {
+  "en": "Austria must be independent again.",
+  "es": "Austria debe volver a ser independiente."
+ },
+ "te_ls_germany.1.b": {
+  "en": "Send a protest, and leave it at that.",
+  "es": "Enviemos una protesta, y nada más."
+ },
+ "te_ls_germany.1.c": {
+  "en": "The war is over. Let it stand.",
+  "es": "La guerra ha terminado. Que así se quede."
+ },
+ "te_ls_germany.1.d": {
+  "en": "[SCOPE.sCountry('te_ls_germany').GetName] governs Austrian land. In November 1943 the Allies declared the union of 1938 null and void, and said that they wished to see Austria free and independent. The ministry wants to know what we mean to do about that declaration now.",
+  "es": "[SCOPE.sCountry('te_ls_germany').GetName] gobierna tierras austriacas. En noviembre de 1943 los Aliados declararon nula y sin efecto la unión de 1938, y dijeron que deseaban ver a Austria libre e independiente. El ministerio quiere saber qué pensamos hacer ahora con aquella declaración."
+ },
+ "te_ls_germany.1.f": {
+  "en": "\\\"To the minister, from the legal section. You asked whether Germany has broken an agreement with us. On Austria it has signed nothing, so there is nothing for it to have broken. The declaration of 1943 is an Allied one. It binds us, if it binds anyone. We have also said a good deal about Germany's eastern border and its western one, and if we let this one go, we should expect to be asked which of the others we meant.\\\"",
+  "es": "«Al señor ministro, de la sección jurídica. Preguntó usted si Alemania ha incumplido un acuerdo con nosotros. Sobre Austria no ha firmado nada, de modo que no hay nada que haya podido incumplir. La declaración de 1943 es de los Aliados. Nos obliga a nosotros, si es que obliga a alguien. Además, hemos dicho bastantes cosas sobre la frontera oriental de Alemania y sobre la occidental, y si dejamos pasar esta, debemos esperar que nos pregunten cuáles de las otras decíamos en serio.»"
+ },
+ "te_ls_germany.1.t": {
+  "en": "Austria Under Germany Again",
+  "es": "Austria, de nuevo bajo Alemania"
+ },
+ "te_ls_germany.2.a": {
+  "en": "Austria can have its independence back.",
+  "es": "Austria puede recuperar su independencia."
+ },
+ "te_ls_germany.2.b": {
+  "en": "Give Austria its own government, under our protection.",
+  "es": "Demos a Austria gobierno propio, bajo nuestra protección."
+ },
+ "te_ls_germany.2.c": {
+  "en": "Austria stays with us.",
+  "es": "Austria se queda con nosotros."
+ },
+ "te_ls_germany.2.d": {
+  "en": "We have been told by the Allies of the last war that Austria may not be part of Germany. The demand sets no date and doesn't say what will follow if we refuse. Our diplomats think that a refusal would cost us most of the trust we have won back since 1945, among our neighbors as well.",
+  "es": "Los Aliados de la última guerra nos han comunicado que Austria no puede formar parte de Alemania. La exigencia no fija fecha ni dice qué ocurrirá si nos negamos. Nuestros diplomáticos creen que una negativa nos costaría la mayor parte de la confianza que hemos recuperado desde 1945, también entre nuestros vecinos."
+ },
+ "te_ls_germany.2.f": {
+  "en": "The school atlas is ready for the printer except for page nine. The publisher has rung the education ministry twice to ask where the southern border goes. The first time he was told to wait until the government had met. The second time he was told that it had met, and to wait. He has sent the printers pages one to eight.",
+  "es": "El atlas escolar está listo para la imprenta, salvo la página nueve. El editor ha telefoneado dos veces al ministerio de Educación para preguntar por dónde va la frontera sur. La primera vez le dijeron que esperase a que se reuniera el gobierno. La segunda le dijeron que ya se había reunido, y que esperase. Ha enviado a los impresores las páginas de la uno a la ocho."
+ },
+ "te_ls_germany.2.t": {
+  "en": "The Allies Want Austria Freed",
+  "es": "Los Aliados quieren una Austria liberada"
+ },
+ "te_ls_let_austria_go": {
+  "en": "Austria Given Up",
+  "es": "Austria abandonada"
+ },
+ "te_ls_let_austria_go_desc": {
+  "en": "We promised Austria its independence during the war, and then let Germany keep it.",
+  "es": "Durante la guerra prometimos a Austria su independencia, y luego dejamos que Alemania se la quedara."
+ },
+ "te_ls_occupation_statute": {
+  "en": "Occupation Statute",
+  "es": "Estatuto de Ocupación"
+ },
+ "te_ls_occupation_statute_desc": {
+  "en": "West Germany governs itself, but the United States, Britain and France decide about its army, its alliances and its atomic research.",
+  "es": "Alemania Occidental se gobierna sola, pero Estados Unidos, el Reino Unido y Francia deciden sobre su ejército, sus alianzas y su investigación atómica."
+ },
+ "te_ls_treaty_guarantee": {
+  "en": "The Guarantee of West Germany",
+  "es": "La garantía de Alemania Occidental"
+ },
+ "te_ls_treaty_troops": {
+  "en": "The Allied Troops in West Germany",
+  "es": "Las tropas aliadas en Alemania Occidental"
+ },
+ "te_ls_tt_austria_freed": {
+  "en": "Austria becomes an independent country with all the Austrian land we hold.",
+  "es": "Austria se convierte en un país independiente con todas las tierras austriacas que tenemos."
+ },
+ "te_ls_tt_austria_subject": {
+  "en": "Austria becomes our [concept_protectorate], with all the Austrian land we hold.",
+  "es": "Austria se convierte en nuestro [concept_protectorate|l], con todas las tierras austriacas que tenemos."
+ },
+ "te_ls_tt_free_austria": {
+  "en": "We demand that [SCOPE.sCountry('te_ls_germany').GetName] give up its Austrian land. It answers within the month. A refusal costs it #b 30#! [concept_infamy].",
+  "es": "Exigimos que [SCOPE.sCountry('te_ls_germany').GetName] renuncie a sus tierras austriacas. Responderá en el plazo de un mes. Una negativa le cuesta #b 30#! de [concept_infamy|l]."
+ },
+ "te_ls_under_four_powers": {
+  "en": "Watched by Four Powers",
+  "es": "Bajo la vigilancia de cuatro potencias"
+ },
+ "te_ls_under_four_powers_desc": {
+  "en": "The powers that defeated Germany in 1945 kept the last word on its borders. Few Germans expect to govern themselves soon. If a German state takes land, its neighbors will remember it for longer.",
+  "es": "Las potencias que derrotaron a Alemania en 1945 se reservaron la última palabra sobre sus fronteras. Pocos alemanes esperan gobernarse pronto. Si un Estado alemán se apodera de tierras, sus vecinos lo recordarán durante más tiempo."
+ }
+}
