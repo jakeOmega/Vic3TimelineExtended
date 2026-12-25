@@ -535,6 +535,28 @@ treaty_name_status_of_forces_agreement = {
 	}
 }
 
+treaty_name_te_economic_aid = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_economic_aid
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_te_government_loan = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_government_loan
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
 treaty_name_city_swap_arrangement = {
 	trigger = {
 		any_scope_article_option = {

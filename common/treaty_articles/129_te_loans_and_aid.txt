@@ -1,0 +1,478 @@
+﻿# ============================================================================
+# TREATY ARTICLES: te_government_loan, te_economic_aid
+# (docs/systems/mod_systems/loans_and_aid.md; behind te_ln_on, off)
+# ============================================================================
+# te_government_loan. DIRECTED: source = the lender, target = the borrower. The
+# quantity is the sum, in basis points of the borrower's GDP. The article works
+# once, at entry into force: the sum moves and the record of the debt opens on
+# the borrower (te_ln_open, te_ln_effects.txt). The debt is not the treaty: it
+# stands when the treaty ends. So the article is one-time and can't be
+# renegotiated, which would run the hook again.
+#
+# The rest of the family lends for other reasons and stays as it is: the Swap
+# Line (111) in a currency crisis, the Lender of Last Resort (112) on a default,
+# the Debt Receivership (114) for a bankrupt.
+# ============================================================================
+te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, like vanilla's money transfer and take on debt, which build none
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/take_on_debt_treaties.dds"
+	kind = directed
+	cost = 0
+
+	flags = {
+		is_one_time
+		giftable
+		friendly
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_treaty
+
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_ln_bp_min
+	}
+	quantity_max_value = {
+		value = te_ln_bp_max
+	}
+
+	# Root is the source. Not unlocked_by_technologies: the technology might list the article while the switch is off.
+	visible = {
+		te_ln_on = yes
+		has_technology_researched = international_exchange_standards
+	}
+
+	possible = {
+		te_ln_on = yes
+		has_diplomatic_relevance = scope:other_country
+		NOT = { has_war_with = scope:other_country }
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = te_ln_lender_solvent_tt
+			scope:source_country = { in_default = no }
+		}
+		# All its loans together
+		custom_tooltip = {
+			text = te_ln_lender_room_tt
+			scope:source_country = { te_ln_room >= te_ln_draft_sum }
+		}
+		# A second loan pays off the first, so it is another lender's and at least as large.
+		custom_tooltip = {
+			text = te_ln_pays_off_older_tt
+			te_ln_draft_replaces_older = yes
+		}
+		custom_tooltip = {
+			text = te_ln_no_circle_tt
+			scope:source_country = {
+				trigger_if = {
+					limit = { te_ln_owes = yes }
+					NOT = { var:te_ln_lender ?= scope:target_country }
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		# The designer walks this every frame, with scope:article_options sometimes unset.
+		custom_tooltip_no_bullet = te_government_loan_effects_desc
+		hidden_effect = {
+			scope:article_options = {
+				source_country = { save_scope_as = te_ln_creditor }
+				target_country = { save_scope_as = te_ln_borrower }
+				save_scope_as = te_ln_signed
+			}
+			if = {
+				limit = {
+					exists = scope:te_ln_creditor
+					exists = scope:te_ln_borrower
+					exists = scope:te_ln_signed.input_quantity
+				}
+				scope:te_ln_borrower = {
+					set_variable = { name = te_ln_new_sum value = te_ln_signed_sum }
+					set_variable = { name = te_ln_new_rate value = scope:te_ln_creditor.te_ln_rate_asked }
+					set_variable = { name = te_ln_new_months value = te_ln_months }
+					set_variable = { name = te_ln_new_wait value = 0 }
+					te_ln_open = yes
+				}
+			}
+		}
+	}
+
+	on_withdrawal = {}
+	on_break = {}
+
+	ai = {
+		treaty_categories = { economy }
+		article_ai_usage = { request }
+
+		# A government goes looking for a loan once its debts are priced by the markets.
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = {
+					te_ln_on = yes
+					scaled_debt >= 0.25
+					in_default = no
+					te_ln_owes = no
+				}
+				add = 0.03
+			}
+		}
+
+		quantity_input_value = {
+			value = te_ln_bp_default
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The other party (scope:other_country is not set here, #2359)
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			# --- the LENDER ----------------------------------------------------
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ln_ai_lender_base"
+					value = -20
+				}
+				if = {
+					limit = { is_in_same_power_bloc = scope:target_country }
+					add = {
+						desc = "AI_SAME_POWER_BLOC"
+						value = 15
+					}
+				}
+				if = {
+					limit = { country_rank >= rank_value:great_power }
+					add = {
+						desc = "te_ai_backstop_influence"
+						value = 10
+					}
+				}
+				if = {
+					limit = { scaled_debt >= 0.25 }
+					add = {
+						desc = "te_ai_backstop_own_debt"
+						value = -30
+					}
+				}
+				if = {
+					limit = {
+						exists = scope:target_country.market.owner
+						scope:target_country.market.owner = this
+					}
+					add = {
+						desc = "te_ai_peg_shared_market"
+						value = 10
+					}
+				}
+				# It lends out of a vault, not on credit
+				if = {
+					limit = { scaled_gold_reserves < 0.25 }
+					add = {
+						desc = "te_ln_ai_empty_vault"
+						value = -30
+					}
+				}
+				# The sum against its own economy: -20 at the most it can lend
+				add = {
+					desc = "te_ln_ai_sum"
+					value = te_ln_draft_sum
+					divide = {
+						value = gdp
+						min = 1
+					}
+					multiply = -400
+					min = -50
+				}
+				if = {
+					limit = { scope:target_country = { scaled_debt >= 0.5 } }
+					add = {
+						desc = "te_ai_backstop_recipient_debt"
+						value = -30
+					}
+				}
+				if = {
+					limit = { scope:target_country = { has_variable = te_ln_broke_word } }
+					add = {
+						desc = "te_ln_ai_broke_word"
+						value = -1000
+					}
+				}
+			}
+			# --- the BORROWER: a cheaper rate is the reason ---------------------
+			else = {
+				add = {
+					desc = "te_ai_backstop_dependence"
+					value = -10
+				}
+				add = {
+					desc = "te_ln_ai_rate"
+					value = te_ln_own_rate
+					subtract = scope:source_country.te_ln_rate_asked
+					multiply = 5
+					min = -30
+					max = 30
+					multiply = te_ln_draft_size
+				}
+				if = {
+					limit = { scaled_debt >= 0.25 }
+					add = {
+						desc = "te_ai_backstop_wanted"
+						value = {
+							value = scaled_debt
+							multiply = 40
+							max = 30
+							multiply = te_ln_draft_size
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:te_treaty_partner type = rivalry } }
+				add = {
+					desc = "te_ai_arrangement_rivalry"
+					value = -1000
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -50
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# te_economic_aid. DIRECTED: source = the donor, target = the recipient. The
+# quantity is a year's aid, in basis points of the recipient's GDP. Every month
+# a twelfth leaves the donor's treasury and enters the recipient's investment
+# pool, or its treasury in a command economy (te_ln_aid_month). A treaty
+# that holds nothing else ends with its term.
+# A plain gift to a treasury is vanilla's money_transfer.
+# ============================================================================
+te_economic_aid = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	kind = directed
+	# Low, so that a donor can sign with many: the money is the cost
+	cost = 10
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 50
+	max_target_involvement = 1000
+	target_involvement_applies_to = target_country
+
+	flags = {
+		can_be_renegotiated
+		giftable
+		friendly
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_ln_aid_bp_min
+	}
+	quantity_max_value = {
+		value = te_ln_aid_bp_max
+	}
+
+	# Generated against the country whose block carries it (110_currency_peg.txt): the recipient
+	target_modifier = {
+		country_treaty_leverage_generation_add = 100
+	}
+
+	# Root is the source. Not unlocked_by_technologies: the technology might list the article while the switch is off.
+	visible = {
+		te_ln_on = yes
+		has_technology_researched = intergovernmental_organizations
+	}
+
+	possible = {
+		te_ln_on = yes
+		has_diplomatic_relevance = scope:other_country
+		NOT = { has_war_with = scope:other_country }
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_ln_is_on_tt
+				te_ln_on = yes
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = te_ln_donor_can_pay_tt
+			scope:source_country = { te_ln_can_give = yes }
+		}
+	}
+
+	non_fulfillment = {
+		consequences = withdraw
+		conditions = {
+			weekly = {
+				scope:article = {
+					root = { has_war_with = scope:other_country }
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_economic_aid_effects_desc
+		hidden_effect = {
+			scope:article_options = {
+				target_country = { set_variable = te_ln_aided }
+			}
+		}
+	}
+
+	on_withdrawal = {}
+
+	ai = {
+		treaty_categories = { economy }
+		# The AI gives through its aid programs (te_decision_aid_program) and proposes none here.
+		article_ai_usage = { offer }
+
+		evaluation_chance = {
+			value = 0
+		}
+
+		quantity_input_value = {
+			value = te_ln_aid_bp_default
+		}
+
+		inherent_accept_score = {
+			value = 0
+
+			# The other party (scope:other_country is not set here, #2359)
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			# --- the DONOR: money for nothing, so it wants something in return --
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_ln_ai_donor_base"
+					value = -60
+				}
+				if = {
+					limit = { is_in_same_power_bloc = scope:target_country }
+					add = {
+						desc = "AI_SAME_POWER_BLOC"
+						value = 15
+					}
+				}
+				if = {
+					limit = { country_rank >= rank_value:great_power }
+					add = {
+						desc = "te_ai_backstop_influence"
+						value = 10
+					}
+				}
+				if = {
+					limit = { scaled_debt >= 0.25 }
+					add = {
+						desc = "te_ai_backstop_own_debt"
+						value = -30
+					}
+				}
+				add = {
+					desc = "te_ln_ai_sum"
+					value = te_ln_draft_aid_bp
+					multiply = -0.1
+				}
+				add = {
+					desc = "te_ai_backstop_cost"
+					value = {
+						value = scope:target_country.gdp
+						divide = {
+							value = gdp
+							min = 1
+						}
+						max = 1
+						multiply = -50
+					}
+				}
+			}
+			# --- the RECIPIENT -------------------------------------------------
+			else = {
+				add = {
+					desc = "te_ln_ai_sum"
+					value = te_ln_draft_aid_bp
+					multiply = 0.1
+				}
+			}
+
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:te_treaty_partner type = rivalry } }
+				add = {
+					desc = "te_ai_arrangement_rivalry"
+					value = -1000
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -50
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its money.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+}
