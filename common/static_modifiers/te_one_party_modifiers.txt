@@ -83,6 +83,12 @@ te_ops_war_lost = {
 	country_coup_resistance_add = -0.5
 }
 
+# Half a defeat: an armistice that gave up land (te_ops_land_given_up).
+te_ops_land_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_coup_resistance_add = -0.25
+}
+
 te_ops_purged = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	unit_army_offense_mult = -0.1

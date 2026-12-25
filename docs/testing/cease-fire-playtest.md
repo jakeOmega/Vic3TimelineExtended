@@ -31,3 +31,5 @@ The first logs once a game, the others at each armistice, to `debug.log`.
 7. **What the AI does.** In an unattended run, count armistices each decade. A few in a century of long wars is the aim. None in
    fifty years, or one in every war, means `te_cfl_w_base` needs tuning. Then count extended truces, pretexts and recognitions.
 8. **The switch, turned off mid-game**: both entries, the bar and both modifiers are gone within a month.
+9. **Breaking a line, with International Organizations on.** The other side has fellow members in an organization for defense that
+   fought in the first war: they are called when the play opens, and those that answer are on its side.
