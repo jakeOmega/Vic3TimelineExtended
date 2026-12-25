@@ -672,14 +672,36 @@ concept_te_ct_effort = {}
 concept_te_ct_readiness = {}
 concept_te_ct_foil = {}
 concept_te_ct_network = {}
-concept_te_hold_on_power = {}
-concept_te_party_rival = {}
-concept_te_backing_party = {}
-concept_te_backing_army = {}
-concept_te_backing_police = {}
 
-# Rebellions (docs/systems/mod_systems/rebellions.md)
-concept_te_rebellion = {}
-concept_te_reb_ground = {}
-concept_te_reb_reach = {}
-concept_te_reb_campaign = {}
+# One-party leadership (docs/systems/mod_systems/one_party_leadership.md). Kept out
+# of the encyclopedia while te_ops_on is off (test_hidden_while_off.py).
+concept_te_hold_on_power = {
+	shown_in_encyclopedia = no
+}
+concept_te_party_rival = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_party = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_army = {
+	shown_in_encyclopedia = no
+}
+concept_te_backing_police = {
+	shown_in_encyclopedia = no
+}
+
+# Rebellions (docs/systems/mod_systems/rebellions.md). Kept out of the encyclopedia
+# while te_reb_on is off (test_hidden_while_off.py).
+concept_te_rebellion = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_ground = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_reach = {
+	shown_in_encyclopedia = no
+}
+concept_te_reb_campaign = {
+	shown_in_encyclopedia = no
+}
