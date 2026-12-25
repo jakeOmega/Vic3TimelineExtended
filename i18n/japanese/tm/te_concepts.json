@@ -15467,6 +15467,14 @@
   "en": "The government may not stop a newspaper from printing a secret history.",
   "ja": "政府は、新聞による秘史の掲載を差し止めることはできません。"
  },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "ja": "政府は、工場に炭素の回収を命じることができます。"
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "ja": "政府が炭素回収を命じるには、法律の明文の規定が必要です。"
+ },
  "te_jud_lc_p_climate_no_desc": {
   "en": "How to meet the danger of a warming climate is for the government to decide.",
   "ja": "気候温暖化の危険にどう対処するかは、政府が決めることです。"
@@ -15475,6 +15483,14 @@
   "en": "The government must cut the emissions that endanger its citizens.",
   "ja": "政府は、国民を危険にさらす排出を削減しなければなりません。"
  },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "ja": "温暖化した気候がもたらす害について、企業に支払わせることはできません。"
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "ja": "石油会社は、温暖化した気候がもたらす費用の一部を支払わなければなりません。"
+ },
  "te_jud_lc_p_dossier_no_desc": {
   "en": "A court-martial may convict an officer on evidence the defense never saw.",
   "ja": "軍法会議は、弁護側が一度も見ていない証拠で士官を有罪にできます。"
@@ -15482,6 +15498,14 @@
  "te_jud_lc_p_dossier_up_desc": {
   "en": "No conviction may rest on evidence the defense never saw.",
   "ja": "いかなる有罪判決も、弁護側が一度も見ていない証拠に基づいてはなりません。"
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "ja": "企業の無人運転車が人を死なせても、企業に責任はありません。"
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "ja": "企業は、自社の無人運転車が引き起こした死亡事故の責任を負います。"
  },
  "te_jud_lc_p_formula_no_desc": {
   "en": "A company may keep secret how its model scores a defendant.",
@@ -15498,6 +15522,14 @@
  "te_jud_lc_p_gold_up_desc": {
   "en": "Bonds that promised gold must be paid at the value of gold.",
   "ja": "金での支払いを約束した債券は、金の価値で支払わなければなりません。"
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "ja": "労働者の仕事をする機械には、課税できます。"
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "ja": "会社に対して、仕事のやり方を理由に課税することはできません。"
  },
  "te_jud_lc_p_schools_no_desc": {
   "en": "The state may send children to separate schools by descent.",
@@ -15522,6 +15554,14 @@
  "te_jud_lc_p_shift_up_desc": {
   "en": "A firm owes a share to the workers whose skills its machines learned.",
   "ja": "会社は、機械がその技能を学んだ労働者に取り分を支払う義務があります。"
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "ja": "近隣住民は、工場の煙を我慢しなければなりません。"
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "ja": "工場は、近隣の土地を荒らす煙を減らさなければなりません。"
  },
  "te_jud_lc_p_strike_no_desc": {
   "en": "A union cannot be made to pay for the losses its strike causes.",

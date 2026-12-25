@@ -15471,6 +15471,14 @@
   "en": "The government may not stop a newspaper from printing a secret history.",
   "de": "Die Regierung darf eine Zeitung nicht am Abdruck einer geheimen Geschichte hindern."
  },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "de": "Die Regierung darf Anlagen anweisen, ihr CO2 abzuscheiden."
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "de": "Die Regierung braucht klare Worte in einem Gesetz, um die CO2-Abscheidung anzuordnen."
+ },
  "te_jud_lc_p_climate_no_desc": {
   "en": "How to meet the danger of a warming climate is for the government to decide.",
   "de": "Wie der Gefahr eines sich erwärmenden Klimas zu begegnen ist, ist Sache der Regierung."
@@ -15479,6 +15487,14 @@
   "en": "The government must cut the emissions that endanger its citizens.",
   "de": "Die Regierung muss die Emissionen senken, die ihre Bürger gefährden."
  },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "de": "Kein Unternehmen kann gezwungen werden, für die Schäden eines wärmeren Klimas zu zahlen."
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "de": "Ölkonzerne müssen einen Teil dessen zahlen, was ein wärmeres Klima kostet."
+ },
  "te_jud_lc_p_dossier_no_desc": {
   "en": "A court-martial may convict an officer on evidence the defense never saw.",
   "de": "Ein Kriegsgericht darf einen Offizier aufgrund von Beweisen verurteilen, die die Verteidigung nie gesehen hat."
@@ -15486,6 +15502,14 @@
  "te_jud_lc_p_dossier_up_desc": {
   "en": "No conviction may rest on evidence the defense never saw.",
   "de": "Keine Verurteilung darf auf Beweisen beruhen, die die Verteidigung nie gesehen hat."
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "de": "Ein Unternehmen ist nicht schuld, wenn sein fahrerloses Auto jemanden tötet."
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "de": "Ein Unternehmen haftet für einen Todesfall, den sein fahrerloses Auto verursacht."
  },
  "te_jud_lc_p_formula_no_desc": {
   "en": "A company may keep secret how its model scores a defendant.",
@@ -15502,6 +15526,14 @@
  "te_jud_lc_p_gold_up_desc": {
   "en": "Bonds that promised gold must be paid at the value of gold.",
   "de": "Anleihen, die Gold versprachen, müssen zum Goldwert bezahlt werden."
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "de": "Eine Maschine darf besteuert werden, weil sie die Arbeit eines Arbeiters verrichtet."
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "de": "Ein Unternehmen darf nicht dafür besteuert werden, wie es seine Arbeit verrichtet."
  },
  "te_jud_lc_p_schools_no_desc": {
   "en": "The state may send children to separate schools by descent.",
@@ -15526,6 +15558,14 @@
  "te_jud_lc_p_shift_up_desc": {
   "en": "A firm owes a share to the workers whose skills its machines learned.",
   "de": "Eine Firma schuldet den Arbeitern, deren Fertigkeiten ihre Maschinen erlernt haben, einen Anteil."
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "de": "Die Nachbarn müssen den Rauch eines Werks hinnehmen."
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "de": "Ein Werk muss den Rauch verringern, der das Land seiner Nachbarn verdirbt."
  },
  "te_jud_lc_p_strike_no_desc": {
   "en": "A union cannot be made to pay for the losses its strike causes.",

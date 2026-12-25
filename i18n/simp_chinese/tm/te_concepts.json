@@ -15467,6 +15467,14 @@
   "en": "The government may not stop a newspaper from printing a secret history.",
   "zh": "政府不得阻止报纸刊登一段秘史。"
  },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "zh": "政府可以下令工厂捕集其排放的碳。"
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "zh": "政府须有法律明文授权，才能下令实施碳捕集。"
+ },
  "te_jud_lc_p_climate_no_desc": {
   "en": "How to meet the danger of a warming climate is for the government to decide.",
   "zh": "如何应对气候变暖的危险应由政府决定。"
@@ -15475,6 +15483,14 @@
   "en": "The government must cut the emissions that endanger its citizens.",
   "zh": "政府必须削减危害其公民的排放。"
  },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "zh": "不能要求任何公司赔偿气候变暖造成的损害。"
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "zh": "石油公司必须分担气候变暖造成的代价。"
+ },
  "te_jud_lc_p_dossier_no_desc": {
   "en": "A court-martial may convict an officer on evidence the defense never saw.",
   "zh": "军事法庭可以依据辩方从未见过的证据给军官定罪。"
@@ -15482,6 +15498,14 @@
  "te_jud_lc_p_dossier_up_desc": {
   "en": "No conviction may rest on evidence the defense never saw.",
   "zh": "任何定罪都不得以辩方从未见过的证据为依据。"
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "zh": "公司的无人驾驶汽车致人死亡，公司无须担责。"
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "zh": "公司应对其无人驾驶汽车造成的死亡负责。"
  },
  "te_jud_lc_p_formula_no_desc": {
   "en": "A company may keep secret how its model scores a defendant.",
@@ -15498,6 +15522,14 @@
  "te_jud_lc_p_gold_up_desc": {
   "en": "Bonds that promised gold must be paid at the value of gold.",
   "zh": "承诺以黄金兑付的债券必须按黄金价值支付。"
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "zh": "可以因机器做了工人的工作而对其征税。"
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "zh": "不得因企业开展工作的方式而对其征税。"
  },
  "te_jud_lc_p_schools_no_desc": {
   "en": "The state may send children to separate schools by descent.",
@@ -15522,6 +15554,14 @@
  "te_jud_lc_p_shift_up_desc": {
   "en": "A firm owes a share to the workers whose skills its machines learned.",
   "zh": "企业应向其机器习得了他们技艺的工人支付一份所得。"
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "zh": "邻居必须忍受工厂的烟尘。"
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "zh": "工厂必须削减毁坏邻人土地的烟尘。"
  },
  "te_jud_lc_p_strike_no_desc": {
   "en": "A union cannot be made to pay for the losses its strike causes.",

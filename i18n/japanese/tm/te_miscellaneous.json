@@ -30420,8 +30420,8 @@
   "ja": "訓練場をキューに入れる：稼働レベルあたり、陸軍の経験獲得が#v +4%#!。完全植民地では、我が国の[concept_sr_marines]は、植民地を奪取する時と掌握する時に、稼働レベルあたりさらに#v 5%#!多く数えられる（最大#v +25%#!）。"
  },
  "sr_mod_queue_yard_tt": {
-  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, on Mars or on a moon of Jupiter, Saturn, Uranus or Neptune, the reach also covers our other colonies there.",
-  "ja": "軌道造船所をキューに入れる。稼働レベルあたり、毎月モジュール製造ポイントが#v 4#!増える。完全植民地では、宇宙軍司令部がある間、稼働レベルあたり毎月艦隊戦力が#v 0.5#!増える。造船所は、[concept_sr_yard_reach]にある我が国の植民地のモジュールを、地球からの打ち上げなしで建造する。到達範囲はこの植民地である。月、火星、または木星・土星・天王星・海王星の衛星では、到達範囲はそこにある我が国の他の植民地にも及ぶ。"
+  "en": "Queue an Orbital Yard. Each staffed level adds #v 4#! Module Fabrication points a month. Under Full Colonies, each staffed level adds #v 0.5#! fleet strength a month to Space Command while we have one. The yard builds the modules for our colonies in its [concept_sr_yard_reach], with no launch from Earth. The reach is this colony. On the Moon, Mercury, Venus or Mars, or on the moons of one giant planet, it also covers our other colonies there.",
+  "ja": "軌道造船所をキューに入れる。稼働レベルあたり、毎月モジュール製造ポイントが#v 4#!増える。完全植民地では、宇宙軍司令部がある間、稼働レベルあたり毎月艦隊戦力が#v 0.5#!増える。造船所は、[concept_sr_yard_reach]にある我が国の植民地のモジュールを、地球からの打ち上げなしで建造する。到達範囲はこの植民地である。月、水星、金星、火星、または1つの巨大惑星の衛星群では、到達範囲はそこにある我が国の他の植民地にも及ぶ。"
  },
  "sr_mod_req_hab_price_fits_tt": {
   "en": "Our module stock can hold its price",
@@ -31404,68 +31404,68 @@
   "ja": "$sr_window_name_vesta$：現在#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!、ウィンドウまで#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月"
  },
  "sr_window_line_verdict_ceres": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_ceres')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_ceres')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_ceres'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_eris": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_eris')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_eris')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_eris'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_haumea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_haumea')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_haumea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_haumea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_hygiea": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_hygiea')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_hygiea')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_hygiea'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_jupiter": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_jupiter')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_jupiter')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_jupiter'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_makemake": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_makemake')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_makemake')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_makemake'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_mars": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_mars')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_mars')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_mars'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_neptune": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_neptune')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_neptune')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_neptune'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pallas": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pallas')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pallas')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pallas'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_pluto": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_pluto')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_pluto')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_pluto'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_psyche": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_psyche')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_psyche')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_psyche'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_saturn": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_saturn')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_saturn')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_saturn'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_sedna": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_sedna')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_sedna')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_sedna'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_uranus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_uranus')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_uranus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_uranus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_venus": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_venus')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_venus')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_venus'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_verdict_vesta": {
-  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
-  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
+  "en": "    Launching now saves #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#! months and costs #v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!: [AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]",
+  "ja": "    今すぐ打ち上げると#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_months_saved_vesta')|0]#!か月短縮でき、費用は#v [THIS.GetCountry.MakeScope.ScriptValue('sr_launch_months_cost_vesta')|0]#!：[AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)1' ), 'sr_window_verdict_launches' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)0' ), 'sr_window_verdict_waits' )][AddLocalizationIf( EqualTo_CFixedPoint( THIS.GetCountry.MakeScope.ScriptValue('sr_window_disp_verdict_vesta'), '(CFixedPoint)2' ), 'sr_window_verdict_safe' )]"
  },
  "sr_window_line_wait_ceres": {
   "en": "$sr_window_name_ceres$: window in #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months",
@@ -44903,6 +44903,14 @@
   "en": "Presses May Not Be Stopped",
   "ja": "印刷の差し止め禁止"
  },
+ "te_jud_lc_p_capture_no": {
+  "en": "Capture Order Upheld",
+  "ja": "回収命令の支持"
+ },
+ "te_jud_lc_p_capture_up": {
+  "en": "Capture Order Curbed",
+  "ja": "回収命令の制限"
+ },
  "te_jud_lc_p_climate_no": {
   "en": "No Climate Duty",
   "ja": "気候への義務なし"
@@ -44911,6 +44919,14 @@
   "en": "Climate Duty of Care",
   "ja": "気候に関する注意義務"
  },
+ "te_jud_lc_p_damages_no": {
+  "en": "No Climate Damages",
+  "ja": "気候損害賠償なし"
+ },
+ "te_jud_lc_p_damages_up": {
+  "en": "Oil Companies Liable",
+  "ja": "石油会社に賠償責任"
+ },
  "te_jud_lc_p_dossier_no": {
   "en": "Secret Evidence Allowed",
   "ja": "秘密証拠の容認"
@@ -44918,6 +44934,14 @@
  "te_jud_lc_p_dossier_up": {
   "en": "Secret Evidence Barred",
   "ja": "秘密証拠の禁止"
+ },
+ "te_jud_lc_p_driver_no": {
+  "en": "Makers Not to Blame",
+  "ja": "製造者に責任なし"
+ },
+ "te_jud_lc_p_driver_up": {
+  "en": "Makers Answer for Their Cars",
+  "ja": "製造者が車の責任を負う"
  },
  "te_jud_lc_p_formula_no": {
   "en": "Sealed Sentencing Models",
@@ -44934,6 +44958,14 @@
  "te_jud_lc_p_gold_up": {
   "en": "Gold Clauses Honored",
   "ja": "金約款の尊重"
+ },
+ "te_jud_lc_p_robot_no": {
+  "en": "Robot Tax Allowed",
+  "ja": "ロボット税の容認"
+ },
+ "te_jud_lc_p_robot_up": {
+  "en": "Robot Tax Curbed",
+  "ja": "ロボット税の制限"
  },
  "te_jud_lc_p_schools_no": {
   "en": "Separate Schools Allowed",
@@ -44958,6 +44990,14 @@
  "te_jud_lc_p_shift_up": {
   "en": "A Share for the Displaced",
   "ja": "職を失った者への分け前"
+ },
+ "te_jud_lc_p_smoke_no": {
+  "en": "Smoke Tolerated",
+  "ja": "煙の容認"
+ },
+ "te_jud_lc_p_smoke_up": {
+  "en": "Smoke a Nuisance",
+  "ja": "煙は生活妨害"
  },
  "te_jud_lc_p_strike_no": {
   "en": "Strike Funds Protected",
@@ -47771,13 +47811,25 @@
   "en": "Can the government stop a newspaper from printing its secrets?",
   "ja": "政府は新聞が政府の秘密を報じるのを差し止められるか？"
  },
+ "te_np_lc_ask_capture": {
+  "en": "Can the government order plants to capture their carbon?",
+  "ja": "政府は工場に炭素の回収を命じられるか？"
+ },
  "te_np_lc_ask_climate": {
   "en": "Must the government cut emissions to protect its citizens?",
   "ja": "政府は国民を守るために排出を削減しなければならないか？"
  },
+ "te_np_lc_ask_damages": {
+  "en": "Must oil companies pay for what a warmer climate costs?",
+  "ja": "石油会社は、温暖化した気候がもたらす費用を支払わなければならないか？"
+ },
  "te_np_lc_ask_dossier": {
   "en": "Can an officer be convicted on evidence the defense never saw?",
   "ja": "弁護側が一度も見ていない証拠で、将校を有罪にできるか？"
+ },
+ "te_np_lc_ask_driver": {
+  "en": "Who answers when a car with no driver kills someone?",
+  "ja": "運転手のいない車が人を死なせたら、誰が責任を負うのか？"
  },
  "te_np_lc_ask_formula": {
   "en": "Can a defendant be sentenced by a model no one may examine?",
@@ -47786,6 +47838,10 @@
  "te_np_lc_ask_gold": {
   "en": "Must bonds that promised gold be paid in gold?",
   "ja": "金での支払いを約束した債券は、金で支払わなければならないか？"
+ },
+ "te_np_lc_ask_robot": {
+  "en": "Can a machine be taxed for doing a worker's job?",
+  "ja": "労働者の仕事をする機械に課税できるか？"
  },
  "te_np_lc_ask_schools": {
   "en": "Can the state send children to separate schools by descent?",
@@ -47798,6 +47854,10 @@
  "te_np_lc_ask_shift": {
   "en": "Does a firm owe the workers its machines replace?",
   "ja": "会社は、機械に取って代わられた労働者に対して義務を負うか？"
+ },
+ "te_np_lc_ask_smoke": {
+  "en": "Must a works stop smoke that ruins its neighbors' land?",
+  "ja": "工場は、近隣の土地を荒らす煙を止めなければならないか？"
  },
  "te_np_lc_ask_strike": {
   "en": "Must a union pay for what its strike cost the company?",
@@ -47919,13 +47979,25 @@
   "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
   "ja": "$te_np_lc_name_archive$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!年）"
  },
+ "te_np_lc_row_capture": {
+  "en": "$te_np_lc_name_capture$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#! years left)",
+  "ja": "$te_np_lc_name_capture$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_capture'), '(CFixedPoint)1' ), 'te_jud_lc_p_capture_up', 'te_jud_lc_p_capture_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_capture')|0]#!年）"
+ },
  "te_np_lc_row_climate": {
   "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
   "ja": "$te_np_lc_name_climate$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!年）"
  },
+ "te_np_lc_row_damages": {
+  "en": "$te_np_lc_name_damages$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#! years left)",
+  "ja": "$te_np_lc_name_damages$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_damages'), '(CFixedPoint)1' ), 'te_jud_lc_p_damages_up', 'te_jud_lc_p_damages_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_damages')|0]#!年）"
+ },
  "te_np_lc_row_dossier": {
   "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
   "ja": "$te_np_lc_name_dossier$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!年）"
+ },
+ "te_np_lc_row_driver": {
+  "en": "$te_np_lc_name_driver$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#! years left)",
+  "ja": "$te_np_lc_name_driver$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_driver'), '(CFixedPoint)1' ), 'te_jud_lc_p_driver_up', 'te_jud_lc_p_driver_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_driver')|0]#!年）"
  },
  "te_np_lc_row_formula": {
   "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
@@ -47934,6 +48006,10 @@
  "te_np_lc_row_gold": {
   "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
   "ja": "$te_np_lc_name_gold$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!年）"
+ },
+ "te_np_lc_row_robot": {
+  "en": "$te_np_lc_name_robot$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#! years left)",
+  "ja": "$te_np_lc_name_robot$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_robot'), '(CFixedPoint)1' ), 'te_jud_lc_p_robot_up', 'te_jud_lc_p_robot_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_robot')|0]#!年）"
  },
  "te_np_lc_row_schools": {
   "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
@@ -47946,6 +48022,10 @@
  "te_np_lc_row_shift": {
   "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
   "ja": "$te_np_lc_name_shift$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!年）"
+ },
+ "te_np_lc_row_smoke": {
+  "en": "$te_np_lc_name_smoke$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#! years left)",
+  "ja": "$te_np_lc_name_smoke$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_smoke'), '(CFixedPoint)1' ), 'te_jud_lc_p_smoke_up', 'te_jud_lc_p_smoke_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_smoke')|0]#!年）"
  },
  "te_np_lc_row_strike": {
   "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
@@ -70846,6 +70926,10 @@
  "un_found_tech_early_tt": {
   "en": "You have researched $multilateral_alliances$ or $intergovernmental_organizations$",
   "ja": "$multilateral_alliances$または$intergovernmental_organizations$を研究済みである"
+ },
+ "un_founder_recognized_tt": {
+  "en": "Most countries recognize this government",
+  "ja": "ほとんどの国がこの政府を承認している"
  },
  "un_founding_cost_modifier": {
   "en": "UN Founding Costs",

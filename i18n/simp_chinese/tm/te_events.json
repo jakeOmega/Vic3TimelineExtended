@@ -27899,6 +27899,134 @@
   "en": "The Last Shift",
   "zh": "最后一班"
  },
+ "te_jud_docket_events.13.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.13.b": {
+  "en": "A country that wants industry must put up with smoke.",
+  "zh": "想要工业的国家就得忍受烟尘。"
+ },
+ "te_jud_docket_events.13.c": {
+  "en": "No one has a right to poison a neighbor's field.",
+  "zh": "谁也无权毒害邻人的田地。"
+ },
+ "te_jud_docket_events.13.d": {
+  "en": "Farmers downwind of a large works have asked the highest court to stop its smoke. They say that nothing has grown on the nearest fields for years and that the cattle are sick. The owners answer that the works feeds the town, that every town has smoke, and that they have offered to buy the land.",
+  "zh": "一座大型工厂下风处的农民请求最高法院制止它排烟。他们说，最近的几块田地多年来寸草不生，牛群也病了。厂主则回应说，这座工厂养活着全镇，哪个城镇没有烟尘，而且他们已经提出收购这些土地。"
+ },
+ "te_jud_docket_events.13.f": {
+  "en": "\\\"I will say it to you gentlemen as I said it to the company's man. I sowed clover four springs running, and each time it came up yellow and lay down. The orchard went first on the side that faces the chimney. He offered me a price for the farm. I told him I was not selling a farm, I was asking him to put out a fire.\\\"",
+  "zh": "“我对公司那位先生说过的话，现在也要对各位先生说一遍。我连着四个春天播下三叶草，每次长出来都是黄的，然后就倒伏了。果园是朝着烟囱的那一侧先死的。他出了个价要买我的农场。我告诉他，我不是在卖农场，我是要他把火灭掉。”"
+ },
+ "te_jud_docket_events.13.t": {
+  "en": "The Smoke Case",
+  "zh": "烟尘案"
+ },
+ "te_jud_docket_events.14.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.14.b": {
+  "en": "The order is lawful, and the air needs it.",
+  "zh": "这道命令合法，空气也需要它。"
+ },
+ "te_jud_docket_events.14.c": {
+  "en": "An order this large should have been a law.",
+  "zh": "如此重大的命令本应经由立法。"
+ },
+ "te_jud_docket_events.14.d": {
+  "en": "The owners of the country's power stations and furnaces have sued over our capture standard. They say that no law tells them to catch the carbon in their smoke, and that so large a change can't rest on an order from the government. Our lawyers say that the power to regulate smoke has always included the power to say what must be taken out of it.",
+  "zh": "全国发电厂和熔炉的业主就我们的碳捕集标准提起了诉讼。他们说，没有哪部法律要求他们捕集烟气中的碳，如此重大的变革不能仅凭政府的一纸命令。我们的律师则认为，监管烟尘的权力向来包括规定必须从中除去什么的权力。"
+ },
+ "te_jud_docket_events.14.e": {
+  "en": "See that the judges understand what is at stake.",
+  "zh": "让法官明白利害所在。"
+ },
+ "te_jud_docket_events.14.f": {
+  "en": "\\\"How much does the unit take?\\\"\\n\\\"About a fifth of what the station makes. We burn more coal to run the thing that catches the smoke from the coal.\\\"\\n\\\"But it catches it.\\\"\\n\\\"It does. I have nothing against the unit. I would like to know who gets to tell me to buy one.\\\"",
+  "zh": "“那套装置要耗掉多少？”\\n“大约是电站发电量的五分之一。为了运转那个捕集煤烟的东西，我们得烧更多的煤。”\\n“可它确实能捕集啊。”\\n“确实能。我对这装置没什么意见。我只想知道，谁有资格叫我去买一套。”"
+ },
+ "te_jud_docket_events.14.t": {
+  "en": "The Capture Order Case",
+  "zh": "碳捕集令案"
+ },
+ "te_jud_docket_events.15.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.15.b": {
+  "en": "Everyone burned the oil.",
+  "zh": "人人都烧过石油。"
+ },
+ "te_jud_docket_events.15.c": {
+  "en": "Those who sold the harm should pay for it.",
+  "zh": "出售祸害的人理应为之付出代价。"
+ },
+ "te_jud_docket_events.15.d": {
+  "en": "A farming district has lost its harvest to drought three times in ten years. It has sued the country's largest oil companies for their share of the loss, worked out from how much of the world's carbon came from their wells. The companies say that everyone burned the oil, and that no court can trace one dry field to one well.",
+  "zh": "一个农业区十年间三度因干旱绝收。它起诉了国内最大的几家石油公司，要求它们按份赔偿损失，份额依全世界的碳排放中出自它们油井的比例推算。这些公司说，石油是人人都烧的，没有哪个法院能把一块干裂的田地追查到某一口油井上。"
+ },
+ "te_jud_docket_events.15.f": {
+  "en": "Remarks overheard in the queue for the public gallery:\\n\\n\\\"They knew. It was in their own reports, and they went on drilling.\\\"\\n\\n\\\"I drove here. So did you. Who is suing us?\\\"\\n\\n\\\"If they win, my pension fund pays for it.\\\"\\n\\n\\\"My brother has sold the herd. Somebody ought to answer for that.\\\"",
+  "zh": "旁听席入口排队人群中听到的议论：\\n\\n“他们早就知道。他们自己的报告里都写着，可还是照钻不误。”\\n\\n“我是开车来的。你也是。那谁来告我们？”\\n\\n“要是他们赢了，掏钱的是我的养老基金。”\\n\\n“我兄弟已经把牛群卖了。总得有人为此负责。”"
+ },
+ "te_jud_docket_events.15.t": {
+  "en": "The Climate Damages Case",
+  "zh": "气候损害赔偿案"
+ },
+ "te_jud_docket_events.16.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.16.b": {
+  "en": "These cars save more lives than they take.",
+  "zh": "这些汽车救下的性命多于夺走的性命。"
+ },
+ "te_jud_docket_events.16.c": {
+  "en": "The company that wrote the driver answers for the driver.",
+  "zh": "编写驾驶程序的公司要为驾驶程序负责。"
+ },
+ "te_jud_docket_events.16.d": {
+  "en": "A car with no one at the wheel struck and killed a person who was crossing the road. The family has sued the company that wrote the software. The company says that its cars kill far fewer people than drivers do, and that the passenger had agreed to its terms. The highest court must say who answers for a car that no one was driving.",
+  "zh": "一辆无人掌控方向盘的汽车撞死了一名过马路的行人。死者家属起诉了编写软件的公司。公司称，其汽车致死的人数远少于人类驾驶员，而且车上的乘客同意过它的条款。最高法院必须裁定，一辆无人驾驶的车出了事，该由谁负责。"
+ },
+ "te_jud_docket_events.16.f": {
+  "en": "At the crossing the technicians set a dummy on a rail and drew it over the road. The car stopped. They moved the lamp, wet the road and drew it across again, and the car stopped. On the ninth run they hung shopping bags from the dummy's arms. The car slowed, seemed to consider it, and drove on. One of them wrote down the time. Nobody spoke for a while, and then they set the dummy up again.",
+  "zh": "在那个路口，技术人员把一个假人装在导轨上，让它横穿马路。车停住了。他们挪了路灯，洒湿路面，再让假人穿过去，车又停住了。第九次试验时，他们在假人胳膊上挂了购物袋。车放慢了速度，似乎考虑了一下，然后开了过去。其中一人记下了时间。好一阵没有人说话，然后他们又把假人立了起来。"
+ },
+ "te_jud_docket_events.16.t": {
+  "en": "The Driverless Car Case",
+  "zh": "无人驾驶汽车案"
+ },
+ "te_jud_docket_events.17.a": {
+  "en": "Let the judges decide.",
+  "zh": "让法官裁决。"
+ },
+ "te_jud_docket_events.17.b": {
+  "en": "A country may choose what it taxes.",
+  "zh": "对什么征税，国家可以自行选择。"
+ },
+ "te_jud_docket_events.17.c": {
+  "en": "A tax on progress is a fine for nothing wrong.",
+  "zh": "对进步征税，就是无过而罚。"
+ },
+ "te_jud_docket_events.17.d": {
+  "en": "A manufacturer has refused to pay our tax on its robots. It says that a robot is a tool, that no one was ever taxed for owning a better hammer, and that a tax on one way of working is a fine for doing nothing wrong. Our lawyers say that the wages the robots replaced used to pay for schools and hospitals, and that a country may choose what it taxes.",
+  "zh": "一家制造商拒绝缴纳我们对其机器人征收的税款。它说机器人是工具，从没有谁因为拥有一把更好的锤子而被征税，对某一种工作方式征税就是无过而罚。我们的律师则说，被机器人取代的那些工资过去供养着学校和医院，而且对什么征税，国家可以自行选择。"
+ },
+ "te_jud_docket_events.17.e": {
+  "en": "See that the judges understand what is at stake.",
+  "zh": "让法官明白利害所在。"
+ },
+ "te_jud_docket_events.17.f": {
+  "en": "To the tax office, from the manufacturer's accountants:\\n\\nWe return the form for Line 2 unpaid. It asks how many workers each machine replaces. Machine 6 does the work of eleven people, or of none, since we never employed anyone to do what it does. Machine 7 replaced Machine 5. We ask to be told which figure the office would like, and under what section.",
+  "zh": "致税务局，来自该制造商的会计人员：\\n\\n兹退回第2号生产线的申报表，税款未缴。表中询问每台机器取代了多少名工人。6号机器干的是十一个人的活，也可以说一个人的活也没顶替，因为它做的事我们从未雇人做过。7号机器取代的是5号机器。敬请告知贵局希望填哪个数字，依据的是哪一条款。"
+ },
+ "te_jud_docket_events.17.t": {
+  "en": "The Robot Tax Case",
+  "zh": "机器人税案"
+ },
  "te_jud_docket_events.2.a": {
   "en": "Let the judges decide.",
   "zh": "让法官裁决。"
@@ -27943,13 +28071,25 @@
   "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
   "zh": "最高法院判报社胜诉。法官认定，政府未能证明刊印这部历史会给国家造成无法弥补的损害。下一部分将于明天刊出。"
  },
+ "te_jud_docket_events.20.d_capture": {
+  "en": "The highest court has ruled for the owners. An order that changes a whole industry needs plain words in a law, the judges found, and there were none. The units already fitted may run, but the plants can no longer be made to keep them running at full load.",
+  "zh": "最高法院判业主胜诉。法官认定，改变整个行业的命令须有法律明文授权，而这样的条文并不存在。已经装好的装置可以运行，但不能再强令工厂让它们满负荷运转。"
+ },
  "te_jud_docket_events.20.d_climate": {
   "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
   "zh": "最高法院命令政府削减本国排放。法官认定，国家明知其公民的生命面临危险，就有义务尽自己的一份力加以防范。工厂主们问他们该承担多大份额。"
  },
+ "te_jud_docket_events.20.d_damages": {
+  "en": "The highest court has ruled for the district. The companies knew what their product would do, the judges found, and must bear a part of the cost in proportion to what they sold. Other districts are adding up their own losses.",
+  "zh": "最高法院判该区胜诉。法官认定，这些公司知道自己的产品会造成什么后果，必须按其销售量分担一部分代价。其他地区正在清点各自的损失。"
+ },
  "te_jud_docket_events.20.d_dossier": {
   "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
   "zh": "最高法院撤销了对该军官的定罪。法官说，依据向辩护方隐瞒的证据作出的裁决根本算不上裁决。总参谋部提出抗议，而那名军官要求恢复原军衔。"
+ },
+ "te_jud_docket_events.20.d_driver": {
+  "en": "The highest court has ruled for the family. Whoever puts a driver on the road answers for it, the judges found, and the software was the driver. The company has taken its cars off some streets while it works out what they may cost it.",
+  "zh": "最高法院判死者家属胜诉。法官认定，谁把驾驶者送上道路，谁就要为其负责，而软件就是驾驶者。该公司已将汽车撤出部分街道，同时估算它们可能让自己付出多大代价。"
  },
  "te_jud_docket_events.20.d_formula": {
   "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
@@ -27958,6 +28098,10 @@
  "te_jud_docket_events.20.d_gold": {
   "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
   "zh": "最高法院判债券持有人胜诉。法官认定，国家可以选择自己的货币，但不得改写已经作出的承诺。国库必须为每一张承诺以黄金支付的债券补足差额。"
+ },
+ "te_jud_docket_events.20.d_robot": {
+  "en": "The highest court has ruled for the manufacturer. A tax must fall alike on those who do the same work, the judges found, and this one falls on a firm for how it does it. The tax stays on the books, but much of what it raised must be paid back.",
+  "zh": "最高法院判制造商胜诉。法官认定，税收必须对从事同样工作的人一视同仁，而这项税却因企业的做事方式而对其课征。这项税仍保留在法典中，但已征收的税款大部分必须退还。"
  },
  "te_jud_docket_events.20.d_schools": {
   "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
@@ -27970,6 +28114,10 @@
  "te_jud_docket_events.20.d_shift": {
   "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
   "zh": "最高法院判工人胜诉。法官认定，机器所掌握的本领取自教会它们的人，必须为此付酬。公司必须给被解雇的工人分一份，其他公司也得照办。"
+ },
+ "te_jud_docket_events.20.d_smoke": {
+  "en": "The highest court has ruled for the farmers. A works may not use the air over other people's land as its chimney, the judges found, and this one must cut its smoke or put out its furnaces. Other towns have sent for copies of the judgment.",
+  "zh": "最高法院判农民胜诉。法官认定，工厂不得把他人土地上方的空气当作自家烟囱，这座工厂必须削减烟尘，否则就得熄灭熔炉。其他城镇已派人索取判决书副本。"
  },
  "te_jud_docket_events.20.d_strike": {
   "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
@@ -28011,13 +28159,25 @@
   "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
   "zh": "最高法院禁止该报继续刊载。法官认定，政府有权为其文件保密，而窃得的副本并不赋予印刷者任何权利。该期报纸已被收回。"
  },
+ "te_jud_docket_events.21.d_capture": {
+  "en": "The highest court has upheld the capture standard. The power to regulate smoke would mean little, the judges found, if it stopped at the part that does the most harm. The owners must fit the units and pay for them.",
+  "zh": "最高法院维持了碳捕集标准。法官认定，如果监管烟尘的权力到危害最大的那一部分就止步，这项权力便没有多大意义。业主必须安装装置并承担费用。"
+ },
  "te_jud_docket_events.21.d_climate": {
   "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
   "zh": "最高法院驳回了公民的诉讼。法官认定，危险确实存在，但如何应对是政府的问题。公民方的律师呼吁支持者把这个问题带到街头。"
  },
+ "te_jud_docket_events.21.d_damages": {
+  "en": "The highest court has ruled for the companies. The harm is real, the judges found, but it has too many authors for a court to divide it among them. The district's lawyers have said that they will ask for a law instead.",
+  "zh": "最高法院判石油公司胜诉。法官认定，损害确实存在，但造成损害者太多，法院无法在他们之间划分责任。该区的律师表示，他们将转而要求立法。"
+ },
  "te_jud_docket_events.21.d_dossier": {
   "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
   "zh": "最高法院维持了定罪。法官认定，军事法庭可以秘密审理国家安全要求保密的事项。军官的家人表示还会继续抗争。"
+ },
+ "te_jud_docket_events.21.d_driver": {
+  "en": "The highest court has ruled for the company. The software met every standard the law sets for it, the judges found, and a maker who has met them is not to blame for a death it could not foresee. The family has asked who is.",
+  "zh": "最高法院判公司胜诉。法官认定，该软件符合法律为其规定的一切标准，而达到了这些标准的制造者，对其无法预见的死亡不应担责。死者家属问道，那该由谁担责。"
  },
  "te_jud_docket_events.21.d_formula": {
   "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
@@ -28026,6 +28186,10 @@
  "te_jud_docket_events.21.d_gold": {
   "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
   "zh": "最高法院判债券持有人败诉。法官认定，铸币权包含规定债务以何种货币偿付的权力。旧债券将按面值以纸币偿付。"
+ },
+ "te_jud_docket_events.21.d_robot": {
+  "en": "The highest court has upheld the robot tax. The choice of what to tax belongs to those who make the laws, the judges found, and a court has no better view of it. The manufacturer has been told to pay what it owes, with interest.",
+  "zh": "最高法院维持了机器人税。法官认定，对什么征税应由立法者选择，法院在这方面并不比他们看得更清楚。制造商被责令缴清欠税及利息。"
  },
  "te_jud_docket_events.21.d_schools": {
   "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
@@ -28038,6 +28202,10 @@
  "te_jud_docket_events.21.d_shift": {
   "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
   "zh": "最高法院判公司胜诉。法官认定，工人的工时已获报酬，他们在工时内教给机器的东西归雇主所有。工会已号召举行抗议日。"
+ },
+ "te_jud_docket_events.21.d_smoke": {
+  "en": "The highest court has ruled for the works. Some smoke is the price of living near industry, the judges found, and the loss to the fields is less than the loss to the town if the furnaces went out. The farmers may take the owners' price for the land.",
+  "zh": "最高法院判工厂胜诉。法官认定，有些烟尘是靠近工业生活的代价，田地的损失小于熔炉熄火给城镇带来的损失。农民可以接受业主为土地开出的价钱。"
  },
  "te_jud_docket_events.21.d_strike": {
   "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",

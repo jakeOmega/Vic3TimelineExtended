@@ -254,9 +254,10 @@ organize, a foreign power demanding an execution, a labor law struck down under
 Judicial Supremacy, an election voided, a new regime asking its courts to call
 it lawful, and two paths out of Religious Courts toward Statutory Courts.
 
-Twelve more landmark cases are decided by the court, not by you: a union sued
+Seventeen more landmark cases are decided by the court, not by you: a union sued
 for its strike's losses, bonds that promised gold, separate schools, a duty to
-cut emissions, a sentence passed by a sealed model. They come under Statutory
+cut emissions, a sentence passed by a sealed model, a death under a driverless
+car, the robot tax. They come under Statutory
 Courts, Constitutional Review, Judicial Supremacy and Algorithmic Jurisprudence
 once Judicial Independence is 30, about one a decade. When one is filed you
 argue for the claim, argue against it, stay out, or, where the claim is against
@@ -265,7 +266,8 @@ luck involved. The Landmark Cases section of the National Politics tab shows the
 lean and what makes it. A ruling is a precedent for 20 years, with effects of its
 own, or until its subject is gone: repealing segregation ends a precedent on
 separate schools. You can answer an unwelcome ruling with a statute, which costs
-authority. A court that strikes down laws can also be defied or packed.
+authority, though not a claim upheld against the state by a court that strikes
+down laws. A court that strikes down laws can also be defied or packed.
 
 ### Who builds frontier AI
 
@@ -305,7 +307,7 @@ the gap is the danger.
 
 Both bars rise each month, faster with more Software Industry levels compared
 with the country that has the most, and faster for a country behind the leader.
-Control can be at most 5 higher than capability, so you can't secure a system
+Control stops rising once it is 5 above capability, so you can't secure a system
 you haven't built. Capability stops at 40 until you research Artificial General
 Intelligence. You set the pace with one of four postures, and can change it at
 any time:
@@ -368,8 +370,8 @@ which costs 20% prestige, 15 legitimacy and 15% research speed until you bring
 it back to 0. You never lose land or the game to it.
 
 A loss of control abroad raises your control by up to 10 and your alarm by 20.
-A large one also lowers throughput in your automated industry until your own
-control reaches 60. An AI Safety Accord, a [treaty article](09-diplomacy.md),
+A large one also lowers throughput in all your buildings, by more the more of
+your industry is automated, until your own control reaches 60. An AI Safety Accord, a [treaty article](09-diplomacy.md),
 slows both signatories' capability by 10% and speeds their control by 25%, and
 closes Race to both until six months after it ends. Industrial Espionage against
 a more capable country speeds your capability, never your control. The AI turns
@@ -1144,7 +1146,7 @@ strong privacy rights, decide which option the AI favors.
 
 A country with elections has a chamber. Ten days after each election its seats
 are shared out among the interest groups by their clout, and they stay as they
-are until the next one. A bigger population has a bigger chamber, from 40 to
+are until the next one unless members cross the floor. A bigger population has a bigger chamber, from 40 to
 750 seats. Groups in no party win half as many seats, and under First Past the
 Post the groups of the largest party win 25% more. The Legislature card in the
 National Politics tab shows it all.

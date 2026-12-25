@@ -15467,6 +15467,14 @@
   "en": "The government may not stop a newspaper from printing a secret history.",
   "ko": "정부는 신문이 비밀 역사를 싣는 것을 막을 수 없습니다."
  },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "ko": "정부는 공장에 탄소를 포집하라고 명령할 수 있습니다."
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "ko": "정부가 탄소 포집을 명령하려면 법에 명확한 문구가 있어야 합니다."
+ },
  "te_jud_lc_p_climate_no_desc": {
   "en": "How to meet the danger of a warming climate is for the government to decide.",
   "ko": "온난화의 위험에 어떻게 대처할지는 정부가 결정할 일입니다."
@@ -15475,6 +15483,14 @@
   "en": "The government must cut the emissions that endanger its citizens.",
   "ko": "정부는 시민을 위협하는 배출을 줄여야 합니다."
  },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "ko": "어떤 기업에도 더워진 기후가 끼친 피해를 배상하게 할 수 없습니다."
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "ko": "석유 기업은 더워진 기후로 생기는 비용의 일부를 부담해야 합니다."
+ },
  "te_jud_lc_p_dossier_no_desc": {
   "en": "A court-martial may convict an officer on evidence the defense never saw.",
   "ko": "군사 법원은 변호인이 본 적 없는 증거로 장교에게 유죄를 선고할 수 있습니다."
@@ -15482,6 +15498,14 @@
  "te_jud_lc_p_dossier_up_desc": {
   "en": "No conviction may rest on evidence the defense never saw.",
   "ko": "어떤 유죄 판결도 변호인이 본 적 없는 증거에 근거할 수 없습니다."
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "ko": "무인 자동차가 사람을 죽여도 기업에는 책임이 없습니다."
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "ko": "기업은 자사 무인 자동차가 일으킨 사망에 책임을 집니다."
  },
  "te_jud_lc_p_formula_no_desc": {
   "en": "A company may keep secret how its model scores a defendant.",
@@ -15498,6 +15522,14 @@
  "te_jud_lc_p_gold_up_desc": {
   "en": "Bonds that promised gold must be paid at the value of gold.",
   "ko": "금 지급을 약속한 채권은 금의 가치로 상환해야 합니다."
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "ko": "노동자의 일을 하는 기계에는 세금을 매길 수 있습니다."
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "ko": "회사가 일하는 방식을 이유로 세금을 매길 수 없습니다."
  },
  "te_jud_lc_p_schools_no_desc": {
   "en": "The state may send children to separate schools by descent.",
@@ -15522,6 +15554,14 @@
  "te_jud_lc_p_shift_up_desc": {
   "en": "A firm owes a share to the workers whose skills its machines learned.",
   "ko": "회사는 자사 기계가 기술을 익힌 노동자들에게 몫을 나눠 주어야 합니다."
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "ko": "이웃은 공장의 매연을 참아야 합니다."
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "ko": "공장은 이웃의 땅을 망치는 매연을 줄여야 합니다."
  },
  "te_jud_lc_p_strike_no_desc": {
   "en": "A union cannot be made to pay for the losses its strike causes.",

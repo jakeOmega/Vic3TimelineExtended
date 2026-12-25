@@ -15467,6 +15467,14 @@
   "en": "The government may not stop a newspaper from printing a secret history.",
   "ru": "Правительство не вправе запретить газете напечатать тайную историю."
  },
+ "te_jud_lc_p_capture_no_desc": {
+  "en": "The government may order plants to capture their carbon.",
+  "ru": "Правительство вправе приказать предприятиям улавливать их углерод."
+ },
+ "te_jud_lc_p_capture_up_desc": {
+  "en": "The government needs plain words in a law to order carbon capture.",
+  "ru": "Чтобы приказать улавливать углерод, правительству нужны прямые слова в законе."
+ },
  "te_jud_lc_p_climate_no_desc": {
   "en": "How to meet the danger of a warming climate is for the government to decide.",
   "ru": "Решать, как противостоять угрозе потепления климата, должно правительство."
@@ -15475,6 +15483,14 @@
   "en": "The government must cut the emissions that endanger its citizens.",
   "ru": "Правительство обязано сократить выбросы, угрожающие его гражданам."
  },
+ "te_jud_lc_p_damages_no_desc": {
+  "en": "No company can be made to pay for the harm of a warmer climate.",
+  "ru": "Ни одну компанию нельзя заставить платить за вред от потепления климата."
+ },
+ "te_jud_lc_p_damages_up_desc": {
+  "en": "Oil companies must pay a share of what a warmer climate costs.",
+  "ru": "Нефтяные компании обязаны оплатить долю того, во что обходится потепление климата."
+ },
  "te_jud_lc_p_dossier_no_desc": {
   "en": "A court-martial may convict an officer on evidence the defense never saw.",
   "ru": "Военный трибунал вправе осудить офицера по доказательствам, которых защита не видела."
@@ -15482,6 +15498,14 @@
  "te_jud_lc_p_dossier_up_desc": {
   "en": "No conviction may rest on evidence the defense never saw.",
   "ru": "Ни один приговор не может основываться на доказательствах, которых защита не видела."
+ },
+ "te_jud_lc_p_driver_no_desc": {
+  "en": "A company is not to blame when its driverless car kills someone.",
+  "ru": "Компания не виновна, когда её беспилотный автомобиль убивает человека."
+ },
+ "te_jud_lc_p_driver_up_desc": {
+  "en": "A company answers for a death caused by its driverless car.",
+  "ru": "Компания отвечает за смерть, причинённую её беспилотным автомобилем."
  },
  "te_jud_lc_p_formula_no_desc": {
   "en": "A company may keep secret how its model scores a defendant.",
@@ -15498,6 +15522,14 @@
  "te_jud_lc_p_gold_up_desc": {
   "en": "Bonds that promised gold must be paid at the value of gold.",
   "ru": "Облигации, обещавшие золото, должны оплачиваться по стоимости золота."
+ },
+ "te_jud_lc_p_robot_no_desc": {
+  "en": "A machine can be taxed for doing a worker's job.",
+  "ru": "Машину можно обложить налогом за то, что она выполняет работу рабочего."
+ },
+ "te_jud_lc_p_robot_up_desc": {
+  "en": "A firm cannot be taxed for the way it does its work.",
+  "ru": "Фирму нельзя обложить налогом за то, как она выполняет свою работу."
  },
  "te_jud_lc_p_schools_no_desc": {
   "en": "The state may send children to separate schools by descent.",
@@ -15522,6 +15554,14 @@
  "te_jud_lc_p_shift_up_desc": {
   "en": "A firm owes a share to the workers whose skills its machines learned.",
   "ru": "Фирма должна долю рабочим, чьи навыки переняли её машины."
+ },
+ "te_jud_lc_p_smoke_no_desc": {
+  "en": "Neighbors must put up with the smoke of a works.",
+  "ru": "Соседи обязаны мириться с дымом завода."
+ },
+ "te_jud_lc_p_smoke_up_desc": {
+  "en": "A works must cut the smoke that ruins its neighbors' land.",
+  "ru": "Завод обязан сократить дым, губящий землю соседей."
  },
  "te_jud_lc_p_strike_no_desc": {
   "en": "A union cannot be made to pay for the losses its strike causes.",
