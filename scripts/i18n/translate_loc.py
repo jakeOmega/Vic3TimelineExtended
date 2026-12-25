@@ -488,6 +488,9 @@ def check_translation(en: str, translated: str, language: str = "german") -> tup
             if added:
                 detail.append("extra " + ", ".join(f"{k}×{n}" for k, n in added.items()))
             errors.append(f"{name}: " + "; ".join(detail))
+    if "$" in _DOLLAR.sub("", translated) and "$" not in _DOLLAR.sub("", en):
+        # The profile counts whole references, so a stray $ between two passes it.
+        errors.append("$...$ references: a $ outside any reference")
     unescaped = unescaped_quoted_splices(translated)
     if unescaped:
         # 1.15 logs "missing required quote-escaping" for each one.

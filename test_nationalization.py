@@ -60,6 +60,9 @@ class SwitchTest(unittest.TestCase):
 		for call, more in (("te_nz_question_seize", r"\s*te_nz_may_seize = yes"), ("te_nz_question_notice", "")):
 			self.assertRegex(question, r"limit = \{\s*te_nz_on = yes\s*te_nz_question_open = yes" + more
 				+ r"\s*\}\s*custom_tooltip = \{[^{}]*hidden_effect = \{ te_nz_from_question = \{ DO = " + call)
+		# The owner's firms look for the quarrel (te_nz_quarrel_with), so it has to be there first.
+		for call, how in (("te_nz_question_seize", "close"), ("te_nz_question_notice", "trouble")):
+			self.assertLess(question.index(call), question.index("te_pa_cn_nationalize = { HOW = " + how))
 
 
 class OrderTest(unittest.TestCase):
@@ -79,7 +82,7 @@ class OrderTest(unittest.TestCase):
 		self.assertIn("te_nz_may_seize = no", body(code("common/script_values/te_nz_values.txt"), "te_nz_inf_none"))
 		self.assertIn("te_nz_law_broken", body(code(EFFECTS), "te_nz_consequences"))
 		event = body(code(EVENTS), "te_nationalization.3")
-		self.assertEqual(event.count("trigger = { te_nz_may_take = yes }"), 2)
+		self.assertEqual(event.count("trigger = { te_nz_may_take = yes }"), 3)  # all three ways to take it
 		self.assertEqual(event.count("te_nz_law_broken_tt"), 2)
 
 	def test_notice_asks_every_gate_itself(self):
@@ -103,6 +106,11 @@ class OrderTest(unittest.TestCase):
 		for event in delayed:
 			self.assertNotRegex(body(events, event), r"(?m)^\ttrigger = \{")
 
+	def test_an_answer_gives_the_host_its_own_time(self):
+		"""The notice outlives the owner's three months, and has to outlive the host's three after them."""
+		reply = body(code(EFFECTS), "te_nz_reply_with")
+		self.assertIn("set_variable = { name = te_nz_notice value = 1 days = 100 }", reply)
+
 	def test_a_choice_cancels_by_default(self):
 		"""An event a player lets lapse takes nothing."""
 		events = code(EVENTS)
@@ -114,6 +122,51 @@ class OrderTest(unittest.TestCase):
 			self.assertNotIn("te_nz_order", default[0])
 
 
+class WatchTest(unittest.TestCase):
+	"""te_nz_watch: what relations say of vanilla's Nationalize button (NEconomy defines), which caps nothing."""
+
+	@staticmethod
+	def claims(levels, fall, before=0):
+		after = max(before - fall, -100)
+		return after <= before - 2.5 * levels or (after <= -99 and after <= before - 2 * levels - 5)
+
+	def test_the_script_is_the_rule_modeled_here(self):
+		values = code("common/script_values/te_nz_values.txt")
+		self.assertEqual(body(values, "te_nz_seen_unpaid").split(), "value = te_nz_seen_lost multiply = 2.5".split())
+		self.assertEqual(body(values, "te_nz_seen_floor").split(), "value = te_nz_seen_lost multiply = 2 add = 5".split())
+		watch = body(code(EFFECTS), "te_nz_watch")
+		self.assertRegex(watch, r"<= -99\s*\"relations\(scope:te_nz_who\)\" <= \{[^}]*te_nz_seen_floor")
+
+	def test_a_notice_hides_nothing(self):
+		"""Give notice, take it all unpaid by the button, withdraw: until 2026-12-25 that brought no claim."""
+		watched = body(code(TRIGGERS), "te_nz_watched")
+		self.assertNotIn("te_nz_who", watched)
+		effects = code(EFFECTS)
+		for name in ("te_nz_give_notice", "te_nz_make_deal", "te_nz_withdraw_notice"):
+			self.assertTrue(body(effects, name).strip().startswith("te_nz_look = yes"), name)
+		decree = body(code(EVENTS), "te_nationalization.90")
+		self.assertLess(decree.index("te_nz_look = yes"), decree.index("te_nz_execute = yes"))
+		step = body(effects, "te_nz_step")
+		self.assertLess(step.index("te_nz_watch_all = yes"), step.index("te_nz_claim_month = yes"))
+
+	def test_what_else_moves_relations_is_not_the_button(self):
+		effects = code(EFFECTS)
+		self.assertIn("change_relations = { country = scope:te_nz_host value = -10 }", body(effects, "te_nz_give_notice"))
+		self.assertIn("name = te_nz_wr$N$ subtract = 10", body(effects, "te_nz_watch_allow"))
+		self.assertTrue(body(effects, "te_nz_question_seize").strip().startswith("te_nz_forget_watch = yes"))
+		self.assertEqual(body(effects, "te_nz_question_notice").count("te_nz_forget_watch = yes"), 2)
+
+	def test_property_paid_for_never_brings_a_claim(self):
+		for levels in range(5, 200):
+			for each in (1, 2):  # the owner's investors, its government
+				for before in range(-100, 101, 5):
+					self.assertFalse(self.claims(levels, levels * each, before), (levels, each, before))
+
+	def test_property_taken_unpaid_brings_one(self):
+		for levels in range(5, 33):
+			self.assertTrue(self.claims(levels, levels * 3), levels)
+
+
 class ClaimTest(unittest.TestCase):
 	def test_a_settled_claim_brings_no_boycott_and_no_war(self):
 		effects, events = code(EFFECTS), body(code(EVENTS), "te_nationalization.10")
@@ -122,6 +175,19 @@ class ClaimTest(unittest.TestCase):
 		self.assertIn("te_nz_claim_stands = yes", body(code(TRIGGERS), "te_nz_can_threaten"))
 		self.assertEqual(events.count("te_nz_claim_stands = yes"), 4)  # its picture of the boycott, three options
 		self.assertEqual(events.count("te_nz_claim_stands = no"), 1)
+		half = body(code(EVENTS), "te_nationalization.12")
+		self.assertRegex(half, r"var:te_nz_claimant \?= root\s*te_nz_at_blows = no\s*\}\s*te_nz_settle")
+		self.assertEqual(body(code(EVENTS), "te_nationalization.11").count("te_nz_at_blows = no"), 2)
+
+	def test_taking_the_last_foreign_property_keeps_the_distrust(self):
+		"""The entry carries the distrust, and closes on te_nz_stands: without it a full seizure cleared it at once."""
+		self.assertIn("has_variable = te_nz_distrust", body(code(TRIGGERS), "te_nz_stands"))
+
+	def test_a_boycott_without_its_claim_costs_nobody_influence(self):
+		"""The claim can pass to the caller's overlord, or go with the country it was against."""
+		month = body(code(EFFECTS), "te_nz_month")
+		self.assertRegex(month, r"var:te_nz_claimant \?= scope:te_nz_caller\s*has_variable = te_nz_boycott_str")
+		self.assertIn("remove_modifier = te_nz_boycott_kept", month)
 
 	def test_a_boycott_never_turns_into_a_bonus(self):
 		now = body(code("common/script_values/te_nz_values.txt"), "te_nz_boycott_now")
@@ -137,6 +203,14 @@ class ClaimTest(unittest.TestCase):
 
 
 class OneQuarrelTest(unittest.TestCase):
+	def test_a_decrees_play_is_no_attack_to_an_organization(self):
+		"""It opens dp_force_nationalization and wins it at once: the owner's fellow members have nothing to answer."""
+		decree = body(code(TRIGGERS), "te_nz_is_decree_play")
+		self.assertIn("var:te_nz_who ?= scope:target", decree)
+		run = body(code(EFFECTS), "te_nz_run_play")
+		self.assertLess(run.index("name = te_nz_got value = 0"), run.index("create_diplomatic_play"))
+		self.assertIn("te_nz_is_decree_play = yes", body(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_play_no_attack"))
+
 	def test_the_crisis_leaves_the_owner_to_its_claim(self):
 		crisis = body(code(DECOL), "decolonization_events.19")
 		self.assertEqual(crisis.count("NOT = { te_nz_quarrel_with = { OWNER = root } }"), 2)
@@ -150,7 +224,28 @@ class OneQuarrelTest(unittest.TestCase):
 		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
 
 
+class SeatsTest(unittest.TestCase):
+	def test_an_ai_claimant_keeps_its_seats(self):
+		"""Short of influence it would leave its organizations; attacking a fellow member, it would be expelled."""
+		options = body(code(EVENTS), "te_nationalization.10").split("\n\toption = {")
+		boycott, ultimatum = (next(o for o in options if f"name = te_nationalization.10.{x}\n" in o) for x in "ce")
+		kept = body(code("common/static_modifiers/te_nz_modifiers.txt"), "te_nz_boycott_kept")
+		cost = re.search(r"country_influence_add = -(\d+)", kept).group(1)
+		self.assertRegex(boycott, rf"trigger = \{{ influence < {cost} \}}\s*factor = 0\s")
+		self.assertRegex(ultimatum, r"trigger = \{ te_nz_shares_seat = yes \}\s*factor = 0\s")
+
+
 class TeardownTest(unittest.TestCase):
+	def test_what_outlasts_the_entry_asks_the_rule(self):
+		self.assertIn("te_nz_on = yes", body(code(TRIGGERS), "te_nz_quarrel_with"))
+		self.assertRegex(code("common/ai_strategies/edited_default_strategy.txt"), r"te_nz_on = yes\s*has_variable = te_nz_hold")
+		self.assertIn("remove_modifier = te_nz_law_broken", body(code(EFFECTS), "te_nz_close"))
+
+	def test_a_revolutions_winner_is_who_we_quarreled_with(self):
+		repair = body(code(EFFECTS), "te_nz_repair_after_civil_war")
+		for name in ("te_nz_last value = scope:te_nz_winner years = 5", "te_nz_squared value = scope:te_nz_winner days = 100"):
+			self.assertIn(name, repair)
+
 	# Timers that run out by themselves.
 	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared", "te_nz_promised"}
 

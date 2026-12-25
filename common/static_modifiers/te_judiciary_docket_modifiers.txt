@@ -154,6 +154,69 @@ te_jud_lc_p_shift_no = {
 	state_capitalists_investment_pool_contribution_add = 0.02
 }
 
+te_jud_lc_p_smoke_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pollution_generation_mult = -0.1
+	building_group_bg_heavy_industry_throughput_add = -0.02
+}
+
+te_jud_lc_p_smoke_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	building_group_bg_heavy_industry_throughput_add = 0.02
+	interest_group_ig_rural_folk_approval_add = -1
+}
+
+te_jud_lc_p_capture_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.03
+	country_greenhouse_gas_emissions_mult = 0.03
+	state_pop_support_movement_environmental_mult = 0.2
+}
+
+te_jud_lc_p_capture_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_greenhouse_gas_emissions_mult = -0.03
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+te_jud_lc_p_damages_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_industrialists_pol_str_mult = -0.05
+	state_capitalists_investment_pool_contribution_add = -0.02
+	country_greenhouse_gas_emissions_mult = -0.03
+}
+
+te_jud_lc_p_damages_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_industrialists_pol_str_mult = 0.05
+	state_pop_support_movement_environmental_mult = 0.2
+}
+
+te_jud_lc_p_driver_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	state_infrastructure_mult = -0.02
+}
+
+te_jud_lc_p_driver_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_infrastructure_mult = 0.02
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+te_jud_lc_p_robot_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_capitalists_investment_pool_contribution_add = 0.02
+	state_tax_collection_mult = -0.03
+	interest_group_ig_trade_unions_approval_add = -1
+}
+
+te_jud_lc_p_robot_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_collection_mult = 0.03
+	state_capitalists_investment_pool_contribution_add = -0.02
+}
+
 # A statute that answers a ruling (te_jud_docket_events.20 and .21): five years, decaying.
 te_jud_lc_statute = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds

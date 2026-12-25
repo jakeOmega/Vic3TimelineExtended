@@ -1,0 +1,228 @@
+﻿# Occupation (docs/systems/mod_systems/occupation.md). The AI presses these too. All but the
+# last act on var:te_occ_focus, the country the occupier's entry shows.
+
+te_occ_hold_button = {
+	name = "TE_OCC_HOLD_BUTTON"
+	desc = "TE_OCC_HOLD_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+		var:te_occ_focus ?= {
+			OR = {
+				te_occ_punished = yes
+				te_occ_rebuilt = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_occ_ai_means_harm = no
+				te_occ_ai_can_pay = no
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_course_lock_tt
+			var:te_occ_focus ?= { NOT = { has_variable = te_occ_course_lock } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_hold_button_tt
+		hidden_effect = {
+			te_occ_set_course = { N = 0 }
+		}
+	}
+}
+
+te_occ_punish_button = {
+	name = "TE_OCC_PUNISH_BUTTON"
+	desc = "TE_OCC_PUNISH_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+		var:te_occ_focus ?= { NOT = { te_occ_punished = yes } }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_occ_ai_means_harm = yes }
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_course_lock_tt
+			var:te_occ_focus ?= { NOT = { has_variable = te_occ_course_lock } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_punish_button_tt
+		hidden_effect = {
+			te_occ_set_course = { N = 1 }
+		}
+	}
+}
+
+te_occ_rebuild_button = {
+	name = "TE_OCC_REBUILD_BUTTON"
+	desc = "TE_OCC_REBUILD_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+		var:te_occ_focus ?= { NOT = { te_occ_rebuilt = yes } }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_occ_ai_means_harm = no
+				te_occ_ai_can_pay = yes
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_course_lock_tt
+			var:te_occ_focus ?= { NOT = { has_variable = te_occ_course_lock } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_rebuild_button_tt
+		hidden_effect = {
+			te_occ_set_course = { N = 2 }
+		}
+	}
+}
+
+te_occ_name_day_button = {
+	name = "TE_OCC_NAME_DAY_BUTTON"
+	desc = "TE_OCC_NAME_DAY_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+		var:te_occ_focus ?= { te_occ_day_named = no }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_occ_focus ?= { te_occ_ai_time_to_go = yes }
+			}
+			add = 60
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_occ_name_day_button_tt
+		hidden_effect = {
+			var:te_occ_focus ?= { te_occ_name_the_day = yes }
+		}
+	}
+}
+
+te_occ_leave_button = {
+	name = "TE_OCC_LEAVE_BUTTON"
+	desc = "TE_OCC_LEAVE_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+	}
+
+	ai_chance = {
+		value = 0
+		# The AI gives notice first.
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_occ_leave_button_tt
+		hidden_effect = {
+			var:te_occ_focus ?= { te_occ_finish = yes }
+		}
+	}
+}
+
+te_occ_next_button = {
+	name = "TE_OCC_NEXT_BUTTON"
+	desc = "TE_OCC_NEXT_BUTTON_DESC"
+
+	visible = {
+		te_occ_lands > 1
+	}
+
+	ai_chance = {
+		value = 0
+		# Its pulse does it (te_occ_power_month).
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_occ_next_button_tt
+		hidden_effect = {
+			te_occ_look_at_next = yes
+			te_occ_refresh_power = yes
+		}
+	}
+}
+
+# The occupied country's.
+te_occ_ask_button = {
+	name = "TE_OCC_ASK_BUTTON"
+	desc = "TE_OCC_ASK_BUTTON_DESC"
+
+	visible = {
+		te_occ_stands = yes
+		te_occ_day_named = no
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { var:te_occ_months >= te_occ_ai_ask_months }
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_occ_asked_tt
+			NOT = { has_variable = te_occ_asked }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_occ_ask_button_tt
+		hidden_effect = {
+			set_variable = { name = te_occ_asked days = te_occ_ask_days }
+			save_scope_as = te_occ_l
+			var:te_occ_power ?= {
+				trigger_event = { id = te_occ.3 days = 3 popup = yes }
+			}
+		}
+	}
+}

@@ -7,8 +7,7 @@
 # asks (global_warming_buttons.txt; test_gw_ai_movement_pressure.py holds the
 # two equal). Renewable Investment costs 0.5% of GDP a year instead, so as an
 # answer it also needs a treasury that can take it on
-# (gw_ai_can_take_on_renewable_investment, below). The policy's own will can
-# still adopt it without: this gate is only on the movement's push.
+# (gw_ai_can_take_on_renewable_investment, below).
 #
 # Scope: country.
 
@@ -21,14 +20,19 @@
 # line (repealing it saves the 0.5%, the debt dips, the movement answers
 # again). A hold the treasury can't carry was a gap the owner closed
 # (2026-11-15, PR #1841).
+#
+# Since 2026-12-25 the pair also gates the policy's own will, and Carbon Removal
+# Support's, whose forced subsidies are a bill too: neither is adopted past the
+# first line, and both are dropped past the second. The lines are
+# gw_ai_policy_debt_adopt and gw_ai_policy_debt_keep (global_warming_ai_values.txt).
 gw_ai_can_take_on_renewable_investment = {
 	in_default = no
-	scaled_debt < 0.25
+	scaled_debt < gw_ai_policy_debt_adopt
 }
 
 gw_ai_can_keep_renewable_investment = {
 	in_default = no
-	scaled_debt < 0.5
+	scaled_debt < gw_ai_policy_debt_keep
 }
 
 gw_ai_can_answer_climate_adaptation = {

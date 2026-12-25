@@ -47,6 +47,7 @@ te_io_events.1 = {
 		trigger = {
 			scope:te_io_o ?= { has_tag = te_io_org }
 			influence >= te_io_price
+			NOT = { has_variable = te_io_jn }
 		}
 		custom_tooltip = te_io_join_tt
 		hidden_effect = {

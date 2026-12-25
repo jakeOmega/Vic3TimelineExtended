@@ -277,7 +277,16 @@ banking_cycle_events.104 = {
 		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = { name = banking_event_stockpile_release multiplier = banking_event_expense_huge days = normal_modifier_time is_decaying = yes }
 		add_loyalists = { value = small_radicals strata = lower }
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 60
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
+		}
 	}
 
 	# Option C: Priority triage: fully fund the most critical sectors, abandon the rest
@@ -331,7 +340,16 @@ banking_cycle_events.154 = {
 		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = { name = banking_event_federation_relief_fund multiplier = banking_event_expense_huge days = normal_modifier_time is_decaying = yes }
 		add_loyalists = { value = small_radicals strata = lower }
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 60
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
+		}
 	}
 
 	# Option C: Facilitate forced mergers: weaker cooperatives absorbed by larger members
@@ -624,6 +642,13 @@ banking_cycle_events.4 = {
 			base = 60
 			modifier = { trigger = { has_law = law_type:law_prudential_narrow_banking } add = 15 }
 			modifier = { trigger = { has_law = law_type:law_central_bank_independence } add = 10 }
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 
@@ -1130,6 +1155,20 @@ banking_cycle_events.10 = {
 		ai_chance = {
 			base = 20
 			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
 		}
 	}
 
@@ -1183,7 +1222,24 @@ banking_cycle_events.110 = {
 		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
 		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals pop_type = bureaucrats }
-		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
+		}
 	}
 
 	after = {
@@ -1235,7 +1291,24 @@ banking_cycle_events.160 = {
 		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
 		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals strata = upper }
-		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 banking_cycle_is_panic = yes }
+			# Only where the AI would open the talks itself (banking_restructuring_ai_value),
+			# and not within ten years of the last write-off.
+			modifier = {
+				trigger = {
+					OR = {
+						AND = {
+							in_default = no
+							scaled_debt < 0.75
+						}
+						has_variable = banking_debt_restructured
+					}
+				}
+				factor = 0
+			}
+		}
 	}
 
 	after = {
@@ -1523,6 +1596,13 @@ banking_cycle_events.15 = {
 		}
 		ai_chance = {
 			base = 40
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 
@@ -1594,7 +1674,16 @@ banking_cycle_events.115 = {
 		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = { name = banking_event_fx_defense multiplier = banking_event_expense_large days = normal_modifier_time is_decaying = yes }
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
+		}
 	}
 
 	# Option B: Impose strict import licensing: restrict inputs to critical sectors only
@@ -1646,7 +1735,16 @@ banking_cycle_events.165 = {
 		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = { name = banking_event_fx_defense multiplier = banking_event_expense_large days = normal_modifier_time is_decaying = yes }
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
+		}
 	}
 
 	# Option B: Mandate cooperative import substitution: source domestically wherever possible
@@ -2223,6 +2321,13 @@ banking_cycle_events.18 = {
 		}
 		ai_chance = {
 			base = 40
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 
@@ -3265,6 +3370,13 @@ banking_cycle_events.32 = {
 		}
 		ai_chance = {
 			base = 40
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 
@@ -4244,6 +4356,16 @@ banking_cycle_events.45 = {
 		}
 		ai_chance = {
 			base = 40
+			# The full package is about 5% of our GDP: not on borrowed money.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.5
+					}
+				}
+				factor = 0
+			}
 		}
 	}
 
@@ -4320,6 +4442,16 @@ banking_cycle_events.45 = {
 			modifier = {
 				trigger = { scope:bailout_country ?= { taking_loans = yes } }
 				add = 15
+			}
+			# The full package is about 5% of our GDP: not on borrowed money.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						scaled_debt >= 0.5
+					}
+				}
+				factor = 0
 			}
 		}
 	}
@@ -5582,6 +5714,13 @@ banking_cycle_events.47 = {
 		ai_chance = {
 			base = 25
 			modifier = { add = 30 banking_cycle_is_panic = yes }
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 
@@ -5735,6 +5874,13 @@ banking_cycle_events.58 = {
 		ai_chance = {
 			base = 30
 			modifier = { add = -20 banking_cycle_is_panic = yes }
+			# 5 to 8% of GDP over five years.
+			modifier = {
+				trigger = {
+					banking_ai_rescue_too_dear = yes
+				}
+				factor = 0.25
+			}
 		}
 	}
 

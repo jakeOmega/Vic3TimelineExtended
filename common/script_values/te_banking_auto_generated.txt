@@ -301,6 +301,7 @@ banking_auto_weight_cb_asset_relief_program = {
 	}
 	if = { limit = { banking_cycle_is_boom = yes } add = -30 }
 	if = { limit = { banking_cycle_is_frenzy = yes } add = -50 }
+	if = { limit = { banking_ai_rescue_too_dear = yes } multiply = 0 }
 	min = 0
 }
 banking_auto_weight_cb_disable_asset_relief_program = {
@@ -669,6 +670,7 @@ banking_auto_weight_ce_invest_pool_inject = {
 	if = { limit = { investment_pool < 20000 gold_reserves > 50000 } add = 50 }
 	if = { limit = { gold_reserves < 50000 } add = -50 }
 	if = { limit = { in_default = yes } add = -100 }
+	if = { limit = { gold_reserves < ce_pool_transfer_amount } multiply = 0 }
 	min = 0
 }
 banking_auto_weight_ce_invest_pool_withdraw = {

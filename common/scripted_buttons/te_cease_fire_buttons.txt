@@ -201,6 +201,7 @@ te_cfl_break_button = {
 
 	# Without a truce, a play opens the ordinary way.
 	visible = {
+		has_variable = te_cfl_other
 		has_truce_with = var:te_cfl_other
 	}
 
@@ -222,6 +223,10 @@ te_cfl_break_button = {
 
 	effect = {
 		custom_tooltip = te_cfl_break_button_tt
+		if = {
+			limit = { te_cfl_other_has_allies = yes }
+			custom_tooltip = te_cfl_break_allies_tt
+		}
 		change_infamy = te_cfl_break_infamy
 		hidden_effect = {
 			te_cfl_break = yes

@@ -2180,21 +2180,24 @@ def render_ai_effects() -> list[str]:
            "# for its location, if none of ours is there or on its way; not one closing in",
            "# on a lunar world (lunar colonization § 8.4). One",
            "# order a month. One due on the Moon, a fleet at Earth lands (owner, 2026-11-24).",
-           "sr_fl_ai_send_garrisons = {"]
+           "# A location no fleet can leave for this month leaves the order to the next.",
+           "sr_fl_ai_send_garrisons = {",
+           "\tset_local_variable = { name = sr_fl_ai_garrisoned value = 0 }"]
+    done = "set_local_variable = { name = sr_fl_ai_garrisoned value = 1 }"
     landers = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} {var(n, 'ai_military')} = yes "
                        f"{var(n, 'marines_value')} >= sr_garrison_marines_needed {var(n, 'can_land')} = yes "
                        f"NOT = {{ {var(n, 'closing_at_earth')} = yes }}",
-                       [f"sr_fl_land_at = {{ N = {n} }}"]) for n in range(1, SLOTS + 1)], 0)
-    cases = [("sr_loc_garrison_due_earth = yes", landers)]
+                       [f"sr_fl_land_at = {{ N = {n} }}", done]) for n in range(1, SLOTS + 1)], 0)
+    out += _chain([("sr_loc_garrison_due_earth = yes", landers)])
     for lc in LOCATIONS[1:]:
         k = lc.key
         senders = _chain([(f"has_variable = {var(n, 'loc')} var:{var(n, 'loc')} = {EARTH} {var(n, 'ai_military')} = yes "
                            f"{var(n, 'marines_value')} >= sr_garrison_marines_needed {var(n, f'may_depart_{k}')} = yes "
                            f"{var(n, f'ai_supplied_{k}')} = yes "
                            f"NOT = {{ {var(n, 'closing_at_earth')} = yes }}",
-                           [f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {lc.code} }}"]) for n in range(1, SLOTS + 1)], 0)
-        cases.append((f"sr_loc_garrison_due_{k} = yes NOT = {{ sr_fl_any_at_or_bound = {{ CODE = {lc.code} }} }}", senders))
-    out += _chain(cases)
+                           [f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {lc.code} }}", done]) for n in range(1, SLOTS + 1)], 0)
+        out += _chain([(f"local_var:sr_fl_ai_garrisoned = 0 sr_loc_garrison_due_{k} = yes "
+                        f"NOT = {{ sr_fl_any_at_or_bound = {{ CODE = {lc.code} }} }}", senders)])
     out += ["}", "",
             "# A fleet away from Earth with nothing to do there (no garrison due, no world of",
             "# ours under threat, and (6c) no enemy world it is attacking while its fleets",
@@ -3147,7 +3150,7 @@ def render_display() -> str:
                 "}",
                 f"sr_disp_fl_{n}_land_year = {{",
                 "\tvalue = 0",
-                f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} add = 3 divide = 4 floor = yes divide = 12 }}",
+                f"\tif = {{ limit = {{ has_variable = {var(n, 'arrive')} }} value = var:{var(n, 'arrive')} divide = 4 floor = yes divide = 12 }}",
                 "\tfloor = yes",
                 "}",
                 f"sr_disp_fl_{n}_refit_left = {{",

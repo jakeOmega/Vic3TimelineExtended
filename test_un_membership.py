@@ -69,6 +69,15 @@ class EligibilityTests(unittest.TestCase):
                    if re.search(r"set_variable\s*=\s*(\{\s*name\s*=\s*)?un_unrecognized_government\b", _read(p))]
         self.assertEqual(setters, [])
 
+    def test_a_marked_government_neither_founds_nor_is_seated_by_a_conference(self):
+        for path, name in (("common/scripted_buttons/un_buttons.txt", "un_found_button"),
+                           ("common/scripted_guis/un_action_sguis.txt", "un_act_found_sgui")):
+            self.assertIn("un_government_unrecognized = no", _block(_read(os.path.join(REPO, path)), name))
+        pick = _block(_read(os.path.join(REPO, "common/scripted_effects/un_ladder_effects.txt")), "un_conference_open")
+        self.assertIn("un_membership_eligible = yes", pick)
+        self.assertRegex(_read(os.path.join(REPO, "common/on_actions/un_on_actions.txt")),
+                         r"global_var:un_conference_top_power = \{\s*un_membership_eligible = yes\s*is_revolutionary = no")
+
     def test_billing_needs_a_represented_overlord(self):
         body = _block(_read(TRIGGERS), "un_dues_billed_to_overlord")
         self.assertIn("un_representation_suspended = yes", body)

@@ -176,6 +176,10 @@ REGIME_MULTIPLIERS = {
 }
 for _term, _mult in REGIME_MULTIPLIERS.items():
     EXPECTED[f"un_regime_{_term}_modifier"] = _gated(f"has_variable = un_regime_{_term}_modifier_on", _mult)
+# Colonial pressure weighs less by the share of the colonies with a promised date
+# (te_self_government_values.txt; 1 while that system is off).
+EXPECTED["un_regime_colonial_pressure_modifier"] = _gated(
+    "has_variable = un_regime_colonial_pressure_modifier_on", "un_enforcement multiply = te_sg_un_share")
 
 # What the Assembly imposed on us: an arms embargo while its months run, full
 # or voluntary by its form, and a sanctions regime while its variable is set.
@@ -237,8 +241,8 @@ class UprisingTests(unittest.TestCase):
                 self.assertIn("text = un_join_not_revolutionary_tt\n\t\t\tis_revolutionary = no", gate)
         self.assertIn("un_membership_eligible = yes\n\t\t\t\t\t\tis_revolutionary = no",
                       _read(JE))
-        self.assertIn("global_var:un_conference_top_power = { is_revolutionary = no }",
-                      _block(_read(UN_ON_ACTIONS), "un_global_authority_on_action"))
+        self.assertRegex(_block(_read(UN_ON_ACTIONS), "un_global_authority_on_action"),
+                         r"global_var:un_conference_top_power = \{\s*un_membership_eligible = yes\s*is_revolutionary = no")
         events = _read(_path("events", "un_events.txt"))
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\tis_revolutionary = no"), 1)
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\t\tis_revolutionary = no"), 1)

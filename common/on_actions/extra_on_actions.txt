@@ -2587,7 +2587,23 @@ decolonization_events_on_action = {
 							liberty_desire >= 75
 						}
 					}
-					trigger_event = { id = decolonization_events.3 }
+					# An AI that can neither release the colony nor bear a war over
+					# it gets the event two years later instead, once.
+					if = {
+						limit = { decol_ai_postpones_struggle = yes }
+						if = {
+							limit = { NOT = { has_variable = decol_struggle_postponed } }
+							set_variable = {
+								name = decol_struggle_postponed
+								value = yes
+								days = decol_struggle_postpone_days
+							}
+							trigger_event = { id = decolonization_events.3 days = decol_struggle_postpone_days }
+						}
+					}
+					else = {
+						trigger_event = { id = decolonization_events.3 }
+					}
 				}
 				# Whose Language Do We Dream In? — cultural-identity flavor.
 				# Bumped 10→12: this is one of the strongest narrative beats

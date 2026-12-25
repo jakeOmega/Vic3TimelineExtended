@@ -357,6 +357,14 @@ te_pa_gp_ai_presses = {
 	}
 }
 
+# Country scope, the home. The AI opens the play only in a month without default or another war. Apart from the rule
+# above, which decides whether a pledge is given or broken: the clock runs on meanwhile, the pledge is kept, and a play
+# or war already under way for it (te_pa_gp_acted) is untouched.
+te_pa_gp_ai_free_to_press = {
+	in_default = no
+	is_at_war = no
+}
+
 # ---------------------------------------------------------------------------
 # The state's actions (scripted GUIs, country scope ROOT; scope:te_pa_row a firm's row, scope:te_pa_ab_row an Abroad
 # row)

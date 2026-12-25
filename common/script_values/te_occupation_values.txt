@@ -1,0 +1,320 @@
+﻿# ============================================================================
+# OCCUPATION OF DEFEATED COUNTRIES - values
+# docs/systems/mod_systems/occupation.md. Every number is a first proposal.
+# ============================================================================
+
+# ---- Consent. SCOPE: an occupied country ----
+te_occ_start_consent = {
+	value = 40
+	add = te_occ_t_war
+	min = 0
+}
+te_occ_step_up = 2
+te_occ_step_down = 3
+te_occ_consent_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_consent }
+		value = var:te_occ_consent
+	}
+}
+
+te_occ_months_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_months }
+		add = var:te_occ_months
+	}
+}
+te_occ_left_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_left }
+		add = var:te_occ_left
+	}
+}
+
+te_occ_bitter_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_bitter }
+		add = var:te_occ_bitter
+	}
+}
+
+te_occ_t_base = 20
+te_occ_t_standing = {
+	value = government_legitimacy
+	subtract = 50
+	multiply = 0.4
+	min = -20
+	max = 20
+}
+te_occ_punish_points = -25
+te_occ_rebuild_points = 20
+te_occ_t_course = {
+	value = 0
+	if = {
+		limit = { te_occ_punished = yes }
+		add = te_occ_punish_points
+	}
+	else_if = {
+		limit = { te_occ_is_paid = yes }
+		add = te_occ_rebuild_points
+	}
+}
+te_occ_day_points = 10
+te_occ_t_day = {
+	value = 0
+	if = {
+		limit = { te_occ_day_named = yes }
+		add = te_occ_day_points
+	}
+}
+# What Resistance was when the war ended (te_occ_bitter), gone after five years.
+te_occ_bitter_months = 60
+te_occ_t_war = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_bitter }
+		add = {
+			value = te_occ_bitter_months
+			if = {
+				limit = { has_variable = te_occ_months }
+				subtract = var:te_occ_months
+			}
+			min = 0
+			divide = te_occ_bitter_months
+			multiply = var:te_occ_bitter
+			multiply = -0.3
+		}
+	}
+}
+# Three points for each year after the fifth.
+te_occ_t_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_months }
+		add = {
+			value = var:te_occ_months
+			subtract = 60
+			min = 0
+			divide = 12
+			multiply = -3
+			min = -15
+		}
+	}
+}
+te_occ_target = {
+	value = te_occ_t_base
+	add = te_occ_t_standing
+	add = te_occ_t_course
+	add = te_occ_t_day
+	add = te_occ_t_war
+	add = te_occ_t_years
+	min = 0
+	max = 100
+}
+te_occ_consent_next = {
+	value = te_occ_target
+	min = {
+		value = te_occ_consent_now
+		subtract = te_occ_step_down
+	}
+	max = {
+		value = te_occ_consent_now
+		add = te_occ_step_up
+	}
+}
+
+# ---- Rooted: how far the new government stands on its own, 0 to 100 ----
+te_occ_rooted_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_rooted }
+		value = var:te_occ_rooted
+	}
+}
+# A month's step: Consent / 30 while the settlement holds.
+te_occ_rooted_step = {
+	value = te_occ_consent_now
+	divide = 30
+	if = {
+		limit = { te_occ_settlement_holds = no }
+		value = -4
+	}
+}
+te_occ_rooted_good = 75
+te_occ_rooted_fair = 40
+
+# ---- Unrest, on the occupied country: 0 at Consent 50, 1 at none ----
+te_occ_unrest = {
+	value = 50
+	subtract = te_occ_consent_now
+	divide = 50
+	min = 0
+	max = 1
+}
+
+# ---- Money, a month. SCOPE: an occupied country, te_occ_power the payer ----
+te_occ_month_gdp = {
+	value = gdp
+	divide = 12
+}
+# Neither the garrison nor what we give costs the occupier more than 1% of its own GDP a year.
+te_occ_pay_cap = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_power }
+		add = var:te_occ_power.gdp
+		divide = 1200
+	}
+}
+# 1.5% of the occupied country's GDP at no Consent, 0.5% at 100.
+te_occ_garrison_pay = {
+	value = 1.5
+	subtract = {
+		value = te_occ_consent_now
+		divide = 100
+	}
+	divide = 100
+	multiply = te_occ_month_gdp
+	max = te_occ_pay_cap
+}
+te_occ_punish_pay = {
+	value = te_occ_month_gdp
+	multiply = 0.03
+}
+te_occ_rebuild_pay = {
+	value = te_occ_month_gdp
+	multiply = 0.02
+	max = te_occ_pay_cap
+}
+
+# ---- The occupier. SCOPE: country ----
+te_occ_people_held = {
+	value = 0
+	save_temporary_scope_as = te_occ_v_holder
+	every_country = {
+		limit = {
+			var:te_occ_power ?= scope:te_occ_v_holder
+			te_occ_stands = yes
+		}
+		add = total_population
+	}
+}
+te_occ_burden_now = {
+	value = te_occ_people_held
+	divide = {
+		value = total_population
+		min = 1
+	}
+	min = 0.25
+	max = 1
+}
+te_occ_lands = {
+	value = 0
+	save_temporary_scope_as = te_occ_v_holder
+	every_country = {
+		limit = {
+			var:te_occ_power ?= scope:te_occ_v_holder
+			te_occ_stands = yes
+		}
+		add = 1
+	}
+}
+# What the occupier's entry shows of the country it looks at (var:te_occ_focus).
+te_occ_focus_consent_now = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_consent_now
+	}
+}
+te_occ_focus_rooted_now = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_rooted_now
+	}
+}
+te_occ_focus_rooted_step = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_rooted_step
+	}
+}
+te_occ_focus_target = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_target
+	}
+}
+te_occ_focus_t_standing = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_standing
+	}
+}
+te_occ_focus_t_course = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_course
+	}
+}
+te_occ_focus_t_day = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_day
+	}
+}
+te_occ_focus_t_war = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_war
+	}
+}
+te_occ_focus_t_years = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_t_years
+	}
+}
+te_occ_focus_months_now = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_months_now
+	}
+}
+te_occ_focus_left_now = {
+	value = 0
+	if = {
+		limit = { te_occ_focus_stands = yes }
+		add = var:te_occ_focus.te_occ_left_now
+	}
+}
+
+# ---- The way out ----
+te_occ_notice_months = 12
+te_occ_longest_months = 120
+# The month in which a day is named if none has been.
+te_occ_latest_day = 108
+te_occ_too_short = 6
+te_occ_due_days = 1825
+te_occ_course_days = 180
+te_occ_ask_days = 365
+te_occ_result_days = 200
+
+# ---- The AI ----
+te_occ_ai_harm_months = 18
+te_occ_ai_go_rooted = 60
+te_occ_ai_go_months = 84
+te_occ_ai_ask_months = 36

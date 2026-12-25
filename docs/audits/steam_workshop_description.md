@@ -1,8 +1,8 @@
 # Steam Workshop description
 
-The description for the Workshop as of 1.8.0 (2026-12-20). Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 106 maps (97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
+The description for the Workshop, ready for the release after 1.8.0 (updated 2026-12-25): Korean in the languages line, thirty formable countries (ten at 1.8.0), the migration laws, and lines for the legislature and political violence, the AI race, luminaries and world events, and the interface themes. Don't paste it before that release is uploaded: 1.8.0 lacks most of this. The seven links still point at the 1.8.0 tag and move with the release. The 1.8.0 text is in git history at that tag. Its text is 1.3.2's (2026-11-14, rewritten around six images) with Victoria 3 1.15.3 in its first line, the Map Room's 106 maps (97 at 1.7.0, when the seven that show only with Private Actors on were left out because the rule was off by default; 1.8.0 turns it on and adds two more, Leading Firms and Locals by Stage; counted from `te_journal_map_picks_generated.txt`, 105 picks at 1.7.0 against 93 at 1.6.0), a line under "More ways to shape your country" for Private Actors (a game rule since 1.5.0, off by default and marked experimental until 1.8.0 turned it on and dropped the label; at 1.6.0 its second sentence names the radical and national movements' organizations beside the Union, and at 1.7.0 a third names regional blocs and criminal networks), Simplified Chinese (1.7.0) and Japanese (1.8.0) in the languages line and the seven links at the 1.8.0 tag. What changed from 1.3.1's text is at the end, and that text is in git history at the 1.3.1 tag. Paste the contents of the fenced block below into the Steam Workshop description field. Steam Workshop renders BBCode, not Markdown.
 
-- **Length.** Steam caps a description at 8,000 characters. This one is 5,449 characters, so about 2,550 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
+- **Length.** Steam caps a description at 8,000 characters. This one is 6,033 characters, so about 1,950 are free. Measure after an edit: `python3 -c "import sys;t=open(sys.argv[1],encoding='utf-8').read().strip();print(len(t),len(t.encode()),len(t)+t.count(chr(10)))" <file>`.
 - **Player guide link and image links.** Point all seven at the release's tag (`/tree/<version>/docs/player_guide/README.md` and `raw.githubusercontent.com/.../<version>/docs/workshop/<image>.jpg`), not `main`, so they show the guide and the images that shipped. They resolve only once the tag is pushed, so tag before pasting. See `docs/guides/release_checklist.md`.
 
 ## Images in the description
@@ -29,7 +29,7 @@ Steam shows `[img]URL[/img]` in a description, the URL a direct link to the imag
 [list]
 [*]New goods, production chains, companies, combat units, ship classes, treaty articles, and decrees
 [*]A dashboard for each system, a Map Room of 106 world maps, and new tabs in the Budget, Society, Diplomacy, Military, and Market panels
-[*]English, plus machine-translated German, Spanish, Russian, Simplified Chinese and Japanese; English fallback for other languages
+[*]English, plus machine-translated German, Spanish, Russian, Simplified Chinese, Japanese and Korean; English fallback for other languages
 [/list]
 
 Nineteen systems run alongside the base game. In the economy: banking and monetary policy, free market construction, power grids, and a legislated tax code. Between nations: the United Nations, the global commons, decolonization, cultural hegemony, covert warfare, nuclear weapons, a modern military, global warming, and the space race. Within them: demographics, healthcare and biotechnology, courts and judiciary, social movements, internal resettlement, and grand monuments and archaeology.
@@ -41,14 +41,18 @@ Nineteen systems run alongside the base game. In the economy: banking and moneta
 [h1]More ways to shape your country[/h1]
 
 [b]World War[/b] — Tension between great powers of opposed ideologies builds to a world war and its aftermath.
-[b]Formables and Reunification[/b] — Ten new formable countries, 22 releasable city-states, and divided peoples who press for reunion by war or by consent.
+[b]Formables and Reunification[/b] — Thirty new formable countries, 22 releasable city-states, and divided peoples who press for reunion by war or by consent.
 [b]Strategic Reserves[/b] — Stockpile food, fuel, and military supplies; buy low, release in shortages.
 [b]Tourism[/b] — Historic sites, pollution, turmoil, infrastructure, and air travel shape demand.
 [b]Dynastic Wealth[/b] — Inheritance laws decide who inherits; great fortunes strengthen elites and feed bubbles.
-[b]Migration and Homelands[/b] — Crowded states attract fewer migrants, and homelands form or dissolve with acceptance and population.
+[b]Migration and Homelands[/b] — Seven migration laws run from open borders to closed, people flee states in serious trouble, and homelands form or dissolve with acceptance and population.
 [b]Culture Merges[/b] — Related cultures can grow into one national culture over decades.
 [b]Living-Standard Expectations[/b] — A long boom makes a later downturn harder to accept.
 [b]Power Blocs[/b] — New principles and identities, summits, and names that reflect your bloc's members.
+[b]Parliaments and Political Violence[/b] — Elected legislatures vote on your bills, and extremist cells test how much freedom you trade for safety.
+[b]The AI Race[/b] — Push AI systems ahead or keep them under control, on the way to a superintelligence.
+[b]Luminaries and World Events[/b] — Scientists, artists, stars and pioneers make their names, and countries host World's Fairs, Olympic Games and World Cups.
+[b]Themes[/b] — Mid-Century, Modern and Future looks for the interface and paper map, in the game's Theme menu.
 [b]State Pictures[/b] — The state banner follows technology, city size, and wealth: 356 new pictures of cities, ports, mines, farms, smog, and ruins.
 [b]Rulers and Religion[/b] — Heir education, aptitude traits for all adults, and a custom religion creator.
 [b]Private Actors[/b] (on by default) — Companies become firms with goals of their own: cartels, lobbying, petitions, and holdings abroad. Labor, radical, and national movements form organizations that can strike, go underground, or take up arms. Regional blocs and criminal networks press interests of their own.

@@ -786,6 +786,13 @@ te_pa_org_talks_close = {
 # (Offer Terms with nothing to ask, a petition for Terms granted) its Demand where one is open and recognition where the
 # offer can give it, as A1b's offer.
 te_pa_org_tk_set = {
+	# A local lives to the end of the pulse that runs every organization's month: a second settlement in it would
+	# read the first's gains.
+	set_local_variable = { name = te_pa_org_tk_1 value = 0 }
+	set_local_variable = { name = te_pa_org_tk_2 value = 0 }
+	set_local_variable = { name = te_pa_org_tk_4 value = 0 }
+	set_local_variable = { name = te_pa_org_tk_5 value = 0 }
+	set_local_variable = { name = te_pa_org_tk_6 value = 0 }
 	if = {
 		limit = { te_pa_org_talks_running = yes }
 		if = {

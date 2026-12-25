@@ -116,9 +116,19 @@ te_reb_may_rise = {
 }
 
 # Scope: political movement. Its revolution or secession has broken out: one that only
-# organizes reads below 1.
+# organizes reads below 1. By either link, as te_pa_org_in_uprising: its own, or its
+# country's civil war that names it.
 te_reb_in_civil_war = {
-	civil_war ?= { civil_war_progress >= 1 }
+	save_temporary_scope_as = te_reb_t_mv
+	OR = {
+		civil_war ?= { civil_war_progress >= 1 }
+		owner ?= {
+			any_civil_war = {
+				civil_war_progress >= 1
+				political_movement ?= { this = scope:te_reb_t_mv }
+			}
+		}
+	}
 }
 
 # Scope: political movement; the hooks Private Actors reads. It has a rebellion, and
@@ -232,5 +242,14 @@ te_reb_ai_can_pay = {
 	owner = {
 		scaled_debt <= 0
 		scaled_gold_reserves >= 0.25
+	}
+}
+# And has the authority for Relief, unless it pays for it already: other systems take it too (price raids, a ruling
+# party, an organization's charter), and none of them sees the rest coming.
+te_reb_ai_can_relieve = {
+	te_reb_ai_can_pay = yes
+	OR = {
+		var:te_reb_answer = 3
+		owner = { authority >= 50 }
 	}
 }

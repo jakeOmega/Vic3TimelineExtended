@@ -36,6 +36,7 @@ decolonization_events.1 = {
 		any_subject_or_below = {
 			is_qualifying_colonial_subject = yes
 			liberty_desire >= 50
+			te_sg_subject_kept = no
 			is_subject_of_and_not_being_freed = overlord
 			te_awaits_scripted_settlement = no
 		}
@@ -48,6 +49,7 @@ decolonization_events.1 = {
 			limit = {
 				is_qualifying_colonial_subject = yes
 				liberty_desire >= 50
+				te_sg_subject_kept = no
 				is_subject_of_and_not_being_freed = overlord
 				te_awaits_scripted_settlement = no
 			}
@@ -438,7 +440,7 @@ decolonization_events.3 = {
 
 	cooldown = { days = long_modifier_time }
 
-	trigger = {
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: a postponed draw (decol_ai_postpones_struggle) comes two years on only if a colony still strains to leave
 		has_journal_entry = je_colonial_empire
 		NOR = {
 			has_modifier = colonial_war_exhaustion_modifier
@@ -449,6 +451,7 @@ decolonization_events.3 = {
 		any_subject_or_below = {
 			is_qualifying_colonial_subject = yes
 			liberty_desire >= 75
+			te_sg_subject_kept = no
 			is_subject_of_and_not_being_freed = overlord
 			te_awaits_scripted_settlement = no
 		}
@@ -461,6 +464,7 @@ decolonization_events.3 = {
 			limit = {
 				is_qualifying_colonial_subject = yes
 				liberty_desire >= 75
+				te_sg_subject_kept = no
 				is_subject_of_and_not_being_freed = overlord
 				te_awaits_scripted_settlement = no
 			}
@@ -532,6 +536,19 @@ decolonization_events.3 = {
 		name = decolonization_events.3.b
 		ai_chance = {
 			base = 1
+			# No colonial war in default or beside a war with a great power, as in .13.e
+			# and .70.c. Where the AI may not release, this is its only answer.
+			modifier = {
+				trigger = {
+					decol_overlord_decides = no
+					colonial_ai_holds_colonies_in_civil_war = no
+					OR = {
+						in_default = yes
+						decol_iw_at_war_with_great_power = yes
+					}
+				}
+				factor = 0
+			}
 		}
 		add_modifier = {
 			name = colonial_crackdown_modifier
@@ -1149,6 +1166,7 @@ decolonization_events.9 = {
 		any_scope_state = {
 			is_overseas_colonial_state = yes
 			te_state_awaits_scripted_settlement = no
+			te_sg_state_kept = no
 			any_scope_pop = {
 				pop_acceptance < 20
 			}
@@ -1160,6 +1178,7 @@ decolonization_events.9 = {
 			limit = {
 				is_overseas_colonial_state = yes
 				te_state_awaits_scripted_settlement = no
+				te_sg_state_kept = no
 				any_scope_pop = {
 					pop_acceptance < 20
 				}
@@ -1644,6 +1663,7 @@ decolonization_events.13 = {
 		any_scope_state = {
 			is_overseas_colonial_state = yes
 			te_state_awaits_scripted_settlement = no
+			te_sg_state_kept = no
 			any_scope_pop = {
 				pop_acceptance < 20
 			}
@@ -1655,6 +1675,7 @@ decolonization_events.13 = {
 			limit = {
 				is_overseas_colonial_state = yes
 				te_state_awaits_scripted_settlement = no
+				te_sg_state_kept = no
 				any_scope_pop = {
 					pop_acceptance < 20
 				}
@@ -2285,19 +2306,20 @@ decolonization_events.15 = {
 
 		change_infamy = 5
 
-		# Private Actors (§ 7.6): foreign firms' concessions here are troubled for five years (te_pa_abroad_effects.txt)
-		if = {
-			limit = { te_pa_on = yes }
-			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
-		}
-
-		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner is given notice
+		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner is given notice,
+		# before the firms are asked, so that its own don't petition while it answers (te_nz_quarrel_with)
 		if = {
 			limit = {
 				te_nz_on = yes
 				te_nz_question_open = yes
 			}
 			custom_tooltip = { text = te_nz_question_some_tt hidden_effect = { te_nz_from_question = { DO = te_nz_question_notice } } }
+		}
+
+		# Private Actors (§ 7.6): foreign firms' concessions here are troubled for five years (te_pa_abroad_effects.txt)
+		if = {
+			limit = { te_pa_on = yes }
+			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
 		}
 
 		add_loyalists = { value = small_radicals strata = lower }
@@ -5406,11 +5428,22 @@ decolonization_events.402 = {
 		}
 	}
 
-	# Home rule: it leaves as our protectorate (decol_home_rule).
+	# Home rule: it leaves as our protectorate (decol_home_rule). Not once it is
+	# promised its independence.
 	option = {
 		name = decolonization_events.402.e
 		trigger = {
-			scope:decol_offer_state ?= { owner = root }
+			scope:decol_offer_state ?= {
+				owner = root
+				te_sg_state_kept = no
+			}
+			# nor a promised neighbor that would leave with it
+			NOT = {
+				any_scope_state = {
+					te_sg_state_kept = yes
+					has_variable = decolonization_region_1_marker
+				}
+			}
 			is_subject = no
 		}
 		ai_chance = { base = 1 }
@@ -5418,6 +5451,32 @@ decolonization_events.402 = {
 		scope:decol_offer_state = { save_scope_as = decol_hr_state }
 		decol_home_rule = yes
 		decol_offer_clear = yes
+	}
+
+	# The road to self-government: a promised date (te_self_government.1), or the
+	# state of the one it has. A state that leaves with another territory opens that
+	# territory's.
+	option = {
+		name = decolonization_events.402.g
+		trigger = {
+			te_sg_runs = yes
+			scope:decol_offer_state ?= { owner = root }
+		}
+		ai_chance = { base = 0 }
+		custom_tooltip = {
+			text = decolonization_events.402.g_tt
+			if = {
+				limit = { scope:decol_offer_state = { te_sg_state_kept = yes } }
+				scope:decol_offer_state.var:te_sg_seat = { save_scope_as = te_sg_place }
+			}
+			else = {
+				scope:decol_offer_state = { save_scope_as = te_sg_place }
+			}
+			trigger_event = { id = te_self_government.1 popup = yes }
+		}
+		# The next popup takes over the lock
+		decol_offer_clear = yes
+		set_variable = { name = decol_offer_pending days = 7 }
 	}
 
 	# Reconsider.
@@ -5515,6 +5574,24 @@ decolonization_events.403 = {
 			limit = { has_journal_entry = je_colonial_empire }
 			colonial_empire_refresh_display = yes
 		}
+	}
+
+	# The road to self-government: a promised date (te_self_government.1).
+	option = {
+		name = decolonization_events.403.e
+		trigger = {
+			te_sg_runs = yes
+			scope:decol_offer_subject ?= { is_direct_subject_of = root }
+		}
+		ai_chance = { base = 0 }
+		custom_tooltip = {
+			text = decolonization_events.402.g_tt
+			scope:decol_offer_subject = { save_scope_as = te_sg_land }
+			trigger_event = { id = te_self_government.1 popup = yes }
+		}
+		# The next popup takes over the lock
+		decol_offer_clear = yes
+		set_variable = { name = decol_offer_pending days = 7 }
 	}
 
 	# Reconsider.
@@ -6230,7 +6307,16 @@ decolonization_events.74 = {
 			}
 		}
 		show_as_unavailable = { always = yes }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			# Arming the rebels (.b) costs far less and has the same bar.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+		}
 		scope:decol_iw_gp_rebels = {
 			every_scope_war = {
 				limit = { is_war_participant = scope:decol_iw_gp_metropole }

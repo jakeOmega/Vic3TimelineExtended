@@ -70,7 +70,8 @@ class SwitchTests(unittest.TestCase):
 
 class RecordTests(unittest.TestCase):
     TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
-                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added"}
+                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added",
+                           "te_cfl_refund"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -92,6 +93,9 @@ class RecordTests(unittest.TestCase):
     def test_a_civil_wars_winner_is_repaired_before_the_uprisings(self):
         won = _block(_read("common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_won")
         self.assertIn("te_cfl_repair_after_civil_war = yes", won)
+        repair = _block(EFFECTS, "te_cfl_repair_after_civil_war")
+        for name in ("te_cfl_gap", "te_cfl_fresh", "te_cfl_asked", "te_cfl_posture_lock"):
+            self.assertIn(f"remove_variable = {name}\n", repair)
 
 
 class ArmisticeTests(unittest.TestCase):
@@ -113,7 +117,10 @@ class ArmisticeTests(unittest.TestCase):
 
     def test_a_un_order_gives_the_land_back(self):
         self.assertIn("te_cfl_ordered_out_of", _block(TRIGGERS, "te_cfl_state_would_go"))
-        self.assertIn("un_cf_victim", _block(TRIGGERS, "te_cfl_ordered_out_of"))
+        ordered = _block(TRIGGERS, "te_cfl_ordered_out_of")
+        self.assertIn("var:un_cf_victim ?= $VICTIM$", ordered)
+        # and what it took from another defender in that war, which the UN's own test doesn't see
+        self.assertIn("is_on_defending_side = $VICTIM$", ordered)
 
     def test_what_is_shown_weighed_and_moved_is_one_test(self):
         for text, name in ((EFFECTS, "te_cfl_mark_land"), (EFFECTS, "te_cfl_show_trade"),
@@ -143,6 +150,23 @@ class ArmisticeTests(unittest.TestCase):
             with self.subTest(event=n):
                 self.assertIn("te_cfl_line_with = { THEM = scope:te_cfl_them }", _block(EVENTS, f"te_cfl.{n}"))
 
+    def test_a_small_puppet_does_not_halve_a_large_conquest(self):
+        """The refund goes by the share of the people handed over, read before they go."""
+        refund = _block(VALUES, "te_cfl_government_infamy")
+        self.assertIn("te_cfl_kin_held", refund)
+        self.assertIn("te_cfl_held_people", refund)
+        setup = _block(EFFECTS, "te_cfl_set_up_government")
+        self.assertLess(setup.index("value = te_cfl_government_infamy"), setup.index("create_dynamic_country = {"))
+        self.assertIn("change_infamy = te_cfl_refund_due", setup)
+        self.assertIn("remove_variable = te_cfl_refund", setup)
+
+    def test_nothing_is_signed_while_a_play_runs_between_the_two(self):
+        self.assertIn("any_diplomatic_play", _block(TRIGGERS, "te_cfl_line_with"))
+
+    def test_the_protector_gets_no_notice_of_its_own_choice(self):
+        setup = _block(EFFECTS, "te_cfl_set_up_government")
+        self.assertLess(setup.index("te_cfl_shelve = yes"), setup.index("te_cfl_open_line = {"))
+
     def test_infamy_weighs_no_more_than_the_land_costs(self):
         """A country at 80 infamy that gains nothing has nothing to fear from signing."""
         self.assertRegex(_block(VALUES, "te_cfl_w_infamy"),
@@ -151,11 +175,21 @@ class ArmisticeTests(unittest.TestCase):
     def test_the_ai_counts_the_protectors_army(self):
         self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_ai_army_needed"))
 
+    def test_a_broken_line_frees_the_victims_organization(self):
+        """An organization asks no member that has a truce with the attacker, so theirs end before the play opens."""
+        self.assertIn("NOT = { has_truce_with = scope:te_io_att }",
+                      _block(_read("common/scripted_triggers/te_io_triggers.txt"), "te_io_callable"))
+        broken = _block(EFFECTS, "te_cfl_break")
+        self.assertLess(broken.index("end_truce = scope:te_cfl_x"), broken.index("create_diplomatic_play"))
+        self.assertIn("variable = te_io_m", _block(VALUES, "te_cfl_ai_army_needed"))
+        for text in (_block(BUTTONS, "te_cfl_break_button"), _block(EVENTS, "te_cfl.3")):
+            self.assertIn("te_cfl_break_allies_tt", text)
+
     def test_no_rising_is_an_interstate_war(self):
         self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))
         rising = _block(TRIGGERS, "te_cfl_is_rising")
         for play in ("dp_revolution", "dp_secession", "dp_independence", "dp_te_independence_war",
-                     "dp_unify_russia",
+                     "dp_unify_russia", "dp_balkan_war",
                      "dp_te_colonial_uprising"):
             self.assertRegex(rising, rf"\b{play}\b")
 
