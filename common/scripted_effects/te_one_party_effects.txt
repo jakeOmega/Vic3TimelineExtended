@@ -482,10 +482,11 @@ te_ops_keep_leader = {
 }
 
 # Country scope. The party kept its leader. The delegates only have something to
-# settle when there is a rival or the leader is not secure.
+# settle when there is a rival or the leader is not secure, and don't meet during a coup.
 te_ops_call_congress = {
 	if = {
 		limit = {
+			te_ops_coup_on = no
 			OR = {
 				te_ops_rival_stands = yes
 				te_ops_hold < 55

@@ -32,7 +32,6 @@ te_ops_election_on_action = {
 	trigger = {
 		te_ops_runs = yes
 		te_ops_votes = yes
-		te_ops_coup_on = no
 	}
 	effect = {
 		set_variable = { name = te_ops_awaiting days = 100 }

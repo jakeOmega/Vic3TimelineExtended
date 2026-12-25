@@ -673,6 +673,11 @@ te_one_party.8 = {
 				remove_variable = te_ops_awaiting
 				te_ops_call_congress = yes
 			}
+			# A coup won in the same days: the next pulse starts the new leader.
+			else_if = {
+				limit = { has_variable = keep_current_ruler_var }
+				remove_variable = te_ops_awaiting
+			}
 			else_if = {
 				limit = {
 					any_scope_character = {
@@ -683,7 +688,13 @@ te_one_party.8 = {
 					}
 				}
 				if = {
-					limit = { te_ops_hold >= te_ops_congress_keeps }
+					# While a coup is open, that is where the office is decided.
+					limit = {
+						OR = {
+							te_ops_hold >= te_ops_congress_keeps
+							te_ops_coup_on = yes
+						}
+					}
 					random_scope_character = {
 						limit = { has_variable = te_ops_leads }
 						save_scope_as = te_ops_old
@@ -733,7 +744,7 @@ te_one_party.13 = {
 	immediate = {
 		if = {
 			limit = { te_ops_leader_passed_over = yes }
-			set_variable = { name = keep_current_ruler_var days = 7 }
+			set_variable = { name = keep_current_ruler_var days = 2 } # short: .8 reads it as a coup that won
 			random_scope_character = {
 				limit = { has_variable = te_ops_leads }
 				set_character_as_ruler = yes

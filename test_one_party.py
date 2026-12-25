@@ -260,7 +260,8 @@ class TestFigures(unittest.TestCase):
         self.assertIn("add_character_role = politician", EFFECTS["te_ops_month"])  # or the game removes them first
         self.assertRegex(EVENTS["te_one_party.8"], r"leader_gone[^\n]*\n\s*remove_variable = te_ops_awaiting")
         passed_over = TRIGGERS["te_ops_leader_passed_over"]
-        for guard in ("te_ops_coup_on = no", "NOT = { has_variable = te_ops_awaiting }", "NOT = { has_variable = keep_current_ruler_var }",
+        self.assertIn("has_variable = keep_current_ruler_var", EVENTS["te_one_party.8"])  # a coup that won
+        for guard in ("NOT = { has_variable = te_ops_awaiting }", "NOT = { has_variable = keep_current_ruler_var }",
                       "NOT = { has_variable = te_ops_own_succession }", "is_in_exile_pool = no", "is_character_alive = yes"):
             self.assertIn(guard, passed_over)
 
