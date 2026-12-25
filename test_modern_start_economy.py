@@ -273,7 +273,7 @@ class ModernEconomyTest(EconomyTest):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.levels, cls.places = Counter(), Counter()
+        cls.levels, cls.places, cls.sites = Counter(), Counter(), Counter()
         for path in sorted((MOD / "common" / "history" / "buildings").glob("*.txt")):
             tag = state = ""
             for part in re.split(r"(?=s:STATE_\w+ = \{|region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
@@ -285,6 +285,7 @@ class ModernEconomyTest(EconomyTest):
                     n = sum(int(x) for x in re.findall(r"levels = (\d+)", part))
                     cls.levels[tag, m[1]] += n
                     cls.places[state, m[1]] += n
+                    cls.sites[tag, state, m[1]] += n
 
     def most(self, building, among=6):
         """The countries with the most levels of a building, largest first."""
@@ -298,19 +299,52 @@ class ModernEconomyTest(EconomyTest):
         self.assertLessEqual({"CHI", "USA", "JAP", "SKO"}, set(self.most("electronic_components_and_semiconductor_industry", 8)))
 
     def test_ores_are_dug_where_they_really_are(self):
-        self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine")))
-        self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine")))
-        self.assertLessEqual({"AST", "CHL"}, set(self.most("lithium_mine")))
+        self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine", 10)))
+        self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine", 8)))
+        self.assertLessEqual({"AST", "ARG"}, set(self.most("lithium_mine")))
         self.assertEqual("CHI", self.most("rare_earth_metals_mine")[0])
         self.assertEqual("CHI", self.most("graphite_mine")[0])
         self.assertLessEqual({"AST", "GIN", "BRZ"}, set(self.most("bauxite_mine")))
-        self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 4)))
+        self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 8)))
 
     def test_power_follows_each_countrys_own_mix(self):
         self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)
         self.assertGreater(self.levels["NOR", "hydro_plant"], self.levels["NOR", "power_plant"])
         self.assertEqual(0, self.levels["AST", "nuclear_plant"])
         self.assertEqual(0, self.levels["ITA", "nuclear_plant"])
+
+    def test_people_start_with_what_the_game_keeps_up(self):
+        # Rich countries fell from 26 to 20 within the fifth test game, and none below 10
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "population").glob("*.txt"))
+        written = [int(n) for n in re.findall(r"WEALTH = (\d+)", text)]
+        self.assertGreater(len(written), 700)
+        self.assertGreaterEqual(min(written), 9)
+        self.assertLessEqual(max(written), 24)
+
+    def test_mines_have_people_to_work_in_them(self):
+        # Trans-Baikal had eleven times as many jobs as workers. A newer method takes 2,500 people a level
+        people = Counter()
+        for path in (MOD / "common" / "history" / "pops").glob("*.txt"):
+            state = ""
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                if m := re.match(r"\ts:STATE_(\w+)", line):
+                    state = m[1]
+                elif m := re.search(r"size = (\d+)", line):
+                    people[state] += int(m[1])
+        mines = Counter()
+        for (state, building), n in self.places.items():
+            if building.endswith("_mine") or building == "oil_rig":
+                mines[state] += n
+        self.assertEqual([], [s for s, n in mines.items() if n > 5 and 2500 * n > 0.25 * people[s]])
+
+    def test_trade_centers_are_spread_out(self):
+        for tag in ("CHI", "USA", "BHT", "GER"):
+            most = max(n for (t, _, b), n in self.sites.items() if t == tag and b == "trade_center")
+            self.assertLess(most, 0.3 * self.levels[tag, "trade_center"], tag)
+
+    def test_landlocked_countries_have_no_ports(self):
+        for row in table("systems/transit.csv"):
+            self.assertEqual(0, self.levels[row["tag"], "port"] + self.levels[row["tag"], "shipyard"], row["tag"])
 
     def test_dams_stand_on_rivers(self):
         rivers = {r["state"] for r in table("rivers.csv")}

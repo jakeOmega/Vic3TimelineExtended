@@ -127,6 +127,7 @@ MADE = {"electronic_components": ("building_electronic_components_and_semiconduc
         "digital_assets": ("building_software_industry", ("software_revenue",), 0.5),
         "robotics": ("building_robotics_industry", ("robots_made",), 0.6),
         "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3)}
+PITS = 0.4                  # the part of its income that all of a country's mines may bring in together
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
@@ -503,14 +504,16 @@ class Territory:
 
     def ground(self, state: str, building: str) -> int:
         """The levels of a mine a state has room for and people to work in: a quarter of the map's mines lie where hardly
-        anyone lives. Where there are too few people for all it has, the ores its country really digs come first."""
+        anyone lives. Where there are too few people for all it has, the ores its country has a tenth of
+        the world's or more come first: copper and lithium in Chile."""
         share = self.share[state]
-        caps = {b: n * (1 if self.owner in dug_shares().get(b, {}) or b in ("building_oil_rig", "building_gold_mine") else 0.1)
+        caps = {b: n * (1 if b in ("building_oil_rig", "building_gold_mine")
+                        else max(0.1, min(1.0, 10 * dug_shares().get(b, {}).get(self.owner, 0))))
                 for b, n in regions()[state]["caps"].items() if b in MINES and n}
         if building not in caps:
             return 0
-        # Between the newest method it may run and the one that takes the most hands
-        jobs = sum(n * share * sum(f(r.jobs for r in known) for f in (min, max)) / 2 for b, n in sorted(caps.items())
+        # With the newest machines it may run, which is how zones() has them dig where hands are few
+        jobs = sum(n * share * min(r.jobs for r in known) for b, n in sorted(caps.items())
                    if (known := recipes(b, self.techs, self.laws, self.income)))
         most = MINERS * WORKING * self.people[state] / max(1.0, jobs)
         return round(share * min(regions()[state]["caps"][building], caps[building] * most))
@@ -592,7 +595,11 @@ def zones() -> list[Territory]:
         zone.industry += zone.landless
         for building in sorted(SECTORS):      # in one order, so that every run gives the same answer
             if zone.cap(building) >= 1:
-                zone.recipes += kinds_of(zone, building)
+                known = kinds_of(zone, building)
+                if building in MINES and zone.cap(building) < 0.8 * sum(regions()[s]["caps"].get(building, 0) * zone.share[s]
+                                                                        for s in zone.people):
+                    known = [r for r in known if r.jobs <= 1.3 * min(r.jobs for r in known)]
+                zone.recipes += known
         found.append(zone)
     return found
 
@@ -866,6 +873,8 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     unsold = 0.3 * prices
     for j in range(m):
         unsold[g + len(LOCAL) * j + LOCAL.index("services")] *= UNSOLD / 0.3
+    if "steamers" in at:        # nor should anyone build steamers for the jobs: Nigeria had 93 yards of them
+        unsold[at["steamers"]] *= UNSOLD / 0.3
     for _ in range(3):
         want = lil_matrix((rows, m))
         for j, t in enumerate(members):
@@ -994,6 +1003,20 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 if any(r.building == mine for t in members for r in t.recipes):
                     members[0].mined[mine] = got[tag] / best[tag] if tag in best else 0.0
                     made[good][tag] += got[tag]
+    # All its mines together: Australia, among the first in six ores, dug until nothing else had workers or trade centers
+    for tag, members in found.items():
+        worth = 0.0
+        for good, mines in DUG.items():
+            for mine in mines:
+                known = [r for t in members for r in t.recipes if r.building == mine and r.goods.get(good, 0) > 0]
+                if known and members[0].mined.get(mine):
+                    r = max(known, key=lambda r: r.goods[good])
+                    worth += members[0].mined[mine] * sum(a * price(g) for g, a in r.goods.items())
+        if worth > (most := PITS * sum(t.output for t in members)):
+            for mine in members[0].mined:
+                members[0].mined[mine] *= most / worth
+            for good in DUG:
+                made[good][tag] *= most / worth
     for good, (factory, products, at_home) in MADE.items():
         home = {tag: SCARCE.get(good, 1.0) * book[good][1] for tag, book in books.items() if good in book}
         real = {tag: sum(industry()[tag][p] for p in products) for tag in found if tag in industry()}
