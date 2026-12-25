@@ -74,16 +74,32 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
 - **Monarchs.** The AI has a monarch of 75 or more abdicate once their interest group is weak. For the monarchs of January 2026
   it no longer does (`common/character_interactions/zz_te_modern_start_abdication.txt`). A player still can.
 - **Prime ministers.** As parties form on the first day, the game drops their members from the governments of `data/nations/`. What was
-  left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. Ten days in, each AI
-  country gets its government back (`te_modern_start_seat_governments`, as in the 1946 start) and its ruler, and any law begun by
-  the other government is dropped. Parliamentary governments then stay until the country's election, or for two years where that is
+  left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. As the
+  campaign opens, before the player can look, each country gets its government back (`te_modern_start_seat_governments`) and its
+  ruler. The AI's get them again a day and nine days in if they changed, and any law begun by the other government is dropped.
+  `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 2 says whether they lasted. Parliamentary governments then stay until the country's election, or for two years where that is
   further off, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
 - **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once.
+- **Hungary.** A vanilla event of the 1800s made it a kingdom or a presidential republic in January. It and nineteen others of its
+  time are switched off (`events/00_te_modern_start_retired_events.txt`).
+- **Old age.** Vanilla has people die at 75 on average and at 90 at the latest, and whoever is past the age drawn for them dies
+  within weeks: 59 of the start's 90 people over 70 were gone by the end of 2026. The average is 84 here, and those of 75 or more on
+  January 1 get a further 4 to 15 years by age. `TE_SELF_CHECK OK|BROKEN modern_start_elders` on April 1.
 - **Votes and deaths** still change rulers. Portugal votes on January 18 and Costa Rica on February 1, so theirs may go in the first month.
 
 The log for February 1 has a `TE_LATE_START ruler lost` or `ruler voted out` line for each one gone, a `law lost` line for each
 country's law on government, power, citizenship, church or speech that is gone, and
 `TE_SELF_CHECK OK|BROKEN modern_start_rulers_kept` with the count.
+
+## Keeping their laws
+
+Laws can change from the first day, but three things of the fourth test game were not politics:
+
+- **China, Vietnam and Laos** had a command economy within months, from the button of vanilla's State and Revolution entry that starts
+  a Five-Year Plan and changes the law without a vote. The AI doesn't press it before 2036.
+- **India** became a unitary state in November 2026, and the United States had a bill for it. The AI leaves the choice between
+  unitary, federal and devolved states alone until 2031, unless a strong movement asks for it.
+- **New Zealand** became Aotearoa in January, with another flag. The AI no longer takes the name.
 
 ## Scientists, artists, stars and astronauts
 

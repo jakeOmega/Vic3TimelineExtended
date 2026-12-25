@@ -438,7 +438,7 @@ def settled_days(tag: str) -> int:
 
 def checks(rulers: dict[str, str]) -> str:
     """Scripted effects that put back the rulers the game replaced, and that log rulers and laws it did not keep."""
-    lines = [STAMP, "", "# As the campaign opens, and in AI countries ten days in: the table's rulers, wherever another person is in the post",
+    lines = [STAMP, "", "# As the campaign opens, and in AI countries in the first days: the table's rulers, wherever another person is in the post",
              "te_modern_start_restore_rulers = {"]
     for tag, template in sorted(rulers.items()):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = {",

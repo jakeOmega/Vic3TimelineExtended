@@ -9,12 +9,16 @@ te_modern_start_nations_setup = {
 te_modern_start_nations_opening = {
 	debug_log = "TE_MODERN_START opening nations"
 	te_modern_start_no_regency = yes
-	# The game can put another person in the post while it sorts out who governs: data/leaders says who held it
+	# As it forms the parties, before any script of ours runs, the game seats other governments and rulers than history gave.
+	# The groups have joined their parties of 2026 by now (te_modern_start_opening)
+	te_modern_start_seat_governments = yes
 	te_modern_start_restore_rulers = yes
 	# The AI has none of them abdicate (common/character_interactions)
 	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
+	te_modern_start_long_lives = yes
 	set_global_variable = te_modern_start_nations_opened
 	c:USA ?= {
+		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.1 days = 9 }
 		trigger_event = { id = te_modern_start_nations.2 days = 11 }
 	}
@@ -50,15 +54,16 @@ te_modern_start_no_regency = {
 	}
 }
 
-# No scope, ten days in. As parties form, the game drops their members from the governments of data/nations and seats others:
-# only what belonged to no party stayed, often with two or three percent of the clout, and the AI replaced it within weeks. This
-# puts each AI country's government back, as the 1946 start does. The ruler's own group is seated even where it is marginal
+# No scope. As parties form, the game takes their members out of the governments of data/nations and seats others: in the fourth
+# test game the Democrats governed the United States on January 2. This puts each country's government back as the campaign opens,
+# a player's too, and the AI's again a day and nine days in, in case the game or the AI changed it. The ruler's own group is seated even
+# where it is marginal
 te_modern_start_seat_governments = {
 	every_country = {
 		limit = { has_variable_list = te_modern_start_government }
 		if = {
 			limit = {
-				is_player = no
+				te_modern_start_may_restore = yes
 				is_revolutionary = no
 				any_interest_group = {
 					is_in_government = no
@@ -66,7 +71,7 @@ te_modern_start_seat_governments = {
 					te_modern_start_can_be_seated = yes
 				}
 			}
-			debug_log = "TE_MODERN_START government put back: [THIS.GetCountry.GetTagName]"
+			debug_log = "TE_MODERN_START government put back: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			every_interest_group = {
 				limit = {
 					is_in_government = no
@@ -94,7 +99,92 @@ te_modern_start_seat_governments = {
 				cancel_enactment = yes
 			}
 		}
+	}
+}
+
+# No scope, once a game, a day in and before the governments are put back again: did those seated as the campaign opened last the
+# first day? The countries that lost theirs are named by the "government put back" lines that follow
+te_modern_start_check_governments = {
+	set_global_variable = { name = te_modern_start_governments_lost value = 0 }
+	every_country = {
+		limit = {
+			has_variable_list = te_modern_start_government
+			any_interest_group = {
+				is_in_government = no
+				te_modern_start_is_minister = yes
+				te_modern_start_can_be_seated = yes
+			}
+		}
+		change_global_variable = { name = te_modern_start_governments_lost add = 1 }
+	}
+	if = {
+		limit = { global_var:te_modern_start_governments_lost <= 5 }
+		debug_log = "TE_SELF_CHECK OK modern_start_governments lost=[GetGlobalVariable('te_modern_start_governments_lost').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_governments lost=[GetGlobalVariable('te_modern_start_governments_lost').GetValue|0] (the game changed governments after the campaign opened, so a player sees the wrong ones: seat them again on the first day, players included)"
+	}
+}
+
+# No scope, nine days in, after the last time
+te_modern_start_forget_governments = {
+	every_country = {
+		limit = { has_variable_list = te_modern_start_government }
 		clear_variable_list = te_modern_start_government
+	}
+}
+
+# No scope, once, as the campaign opens. A drawn age of death that is already past means death within weeks, so the oldest get the
+# health to pass it: they die at about 88 (from 75), 92 (from 80), 95 (from 85) or 99 (from 90) instead of 84
+te_modern_start_long_lives = {
+	set_global_variable = { name = te_modern_start_elders value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = {
+				age >= 75
+				NOT = { has_modifier = te_modern_start_long_life }
+			}
+			if = {
+				limit = { age >= 90 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 4 }
+			}
+			else_if = {
+				limit = { age >= 85 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 3 }
+			}
+			else_if = {
+				limit = { age >= 80 }
+				add_modifier = { name = te_modern_start_long_life multiplier = 2 }
+			}
+			else = {
+				add_modifier = { name = te_modern_start_long_life }
+			}
+			change_global_variable = { name = te_modern_start_elders add = 1 }
+		}
+	}
+}
+
+# No scope. Once a game, on April 1: are the people who were 75 or more on January 1 still there? One in ten may be gone
+te_modern_start_check_elders = {
+	set_global_variable = { name = te_modern_start_elders_left value = 0 }
+	every_country = {
+		every_scope_character = {
+			limit = { has_modifier = te_modern_start_long_life }
+			change_global_variable = { name = te_modern_start_elders_left add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_modern_start_elders > 0
+			global_var:te_modern_start_elders_left >= {
+				value = global_var:te_modern_start_elders
+				multiply = 0.9
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_elders were=[GetGlobalVariable('te_modern_start_elders').GetValue|0] left=[GetGlobalVariable('te_modern_start_elders_left').GetValue|0] (people of 75 and more die or retire too fast: raise te_modern_start_long_life, or the define does nothing)"
 	}
 }
 
@@ -126,5 +216,13 @@ te_modern_start_nations_month = {
 		}
 		te_modern_start_log_laws = yes
 		te_modern_start_check_parties = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_elders_checked }
+			game_date >= 2026.4.1
+		}
+		set_global_variable = te_modern_start_elders_checked
+		te_modern_start_check_elders = yes
 	}
 }

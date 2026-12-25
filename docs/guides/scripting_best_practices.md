@@ -7268,6 +7268,13 @@ groups back about ten days in (`te_late_start_seat_cabinets`, `te_modern_start_s
 gives Spain `modifier_regency` and `je_spain_provisional_government` when it is activated after 1836.1.1, which removes the king
 (`te_modern_start_no_regency`). And `abdicate_monarch` lets the AI retire a monarch of 75 or more.
 
+## A character past the age of death drawn for them dies within weeks
+
+`CHARACTER_LIFE_EXPECTANCY_BASE_YEARS` (vanilla 75, spread 5, cut at three spreads) is the mean of one draw per character, moved
+by about 15 years per point of `character_health_add` above 1 and 30 below. It isn't a yearly risk: anyone created older than their
+draw is dead almost at once. A year into the 2026 start 59 of its 90 people over 70 were gone. Give old people that a start or an event
+creates extra health by age (`te_modern_start_long_lives`), or raise the define in a companion.
+
 ## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
 
 The save carries `death_date` with `is_natural_death=yes` from the first month, about 75 years after the birth date with five

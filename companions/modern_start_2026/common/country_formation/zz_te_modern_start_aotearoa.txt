@@ -1,0 +1,10 @@
+﻿# New Zealand holds all the land that Aotearoa asks for, so the AI renamed it, with another flag, in the first month of 2026.
+# Vanilla's entry (game 1.15.3) with only ai_will_do changed: a player may still choose the name.
+REPLACE:AOT = {
+	use_culture_states = yes
+
+	required_states_fraction = 1.0
+
+	# Vanilla: always yes
+	ai_will_do = { always = no }
+}
