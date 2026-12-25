@@ -1,8 +1,9 @@
-﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md): the month's payments. Nothing runs while
-# the switch is off.
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md): the month's payments. While the switch
+# is off, one trigger a month, which clears what a game with it on left behind.
 on_monthly_pulse_country = {
 	on_actions = {
 		te_ln_monthly_country
+		te_ln_off_country
 	}
 }
 te_ln_monthly_country = {
@@ -11,5 +12,13 @@ te_ln_monthly_country = {
 	}
 	effect = {
 		te_ln_month = yes
+	}
+}
+te_ln_off_country = {
+	trigger = {
+		te_ln_left_behind = yes
+	}
+	effect = {
+		te_ln_clear = yes
 	}
 }
