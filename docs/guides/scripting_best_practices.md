@@ -1108,6 +1108,18 @@ So some costs paid the player, and a refund charged them. The rules:
 
 `test_money_rounding.py` fails on a script value that is a share of GDP or income and rounds it whole.
 
+## `credit` Wraps Past 2,147,483,647: Read `scaled_debt`, or `te_credit_limit` for the Amount
+
+`credit`, a country's debt ceiling, comes back as a signed 32-bit number, though the save holds the real one. In two runs
+of a 2026 start (2026-12-25), each log line matched the save of its date or was off by exactly one or two times 2^32:
+China's £6.58 billion read −2.01, and its £6.28 billion read +1.99, so a wrapped figure can look right. A ratio of debt to
+the ceiling is `scaled_debt`, the engine's own, which matched principal over the real ceiling. For the amount,
+`te_credit_limit` (`te_construction_market_ai_values.txt`) reads `principal / scaled_debt` in a country with a debt of 1%
+or more. Otherwise it puts the engine's own floor under the reading: £100,000 and half of GDP (`COUNTRY_MIN_CREDIT_BASE`,
+`COUNTRY_MIN_CREDIT_SCALED`), which can still be a third of the truth. `gdp` doesn't wrap (4.59 billion there).
+`principal`, `gold_reserves`, `gold_reserves_limit` and `investment_pool` were right up to £2.1 billion and are untested
+past it; the AI probe's `TE_AIP S F1` line prints all of them. `test_credit_reads.py` fails on a new bare read.
+
 ## Repeated `min` / `max` in a script value are sequential clamps
 
 `min` and `max` are applied in the order they appear, clamping the running total each time, so repeating `max` is how you write "take the smallest of these". `value = A  max = B  max = C  min = 0` is `clamp(min(A, B, C), 0, ∞)`. Vanilla does it (`common/script_values/negotiation_values.txt`). Order matters relative to the arithmetic: a `multiply = -1` **after** `min = 0` negates the clamped result, which is the clean way to turn a "how much can I move" magnitude into a signed negative rate.
@@ -6307,6 +6319,17 @@ and treat a pact that vanished as broken **by choice** only when it could stand 
 `forced_duration` (12 months for the embargo, during which the holder cannot break it) is over
 (`un_teeth_embargo_busted`). The phase-5 review caught UN embargoes that would all have broken
 by themselves and been booked as sanctions busting.
+
+## To Stop a Country Starting Plays Without Ending Its Pacts, Use the Scripted Rules
+
+`country_disallow_aggressive_plays_bool` does more than its name. Vanilla's alliance, defensive pact, investment rights,
+rivalry and embargo all need both sides to be allowed aggressive plays, so the modifier ends every one its carrier has.
+Its trigger, `aggressive_diplomatic_plays_permitted`, is also missing from the `possible` of the unification and
+leadership plays and of `dp_default_treaty_article`; whether the engine blocks those by itself is unknown. For the ban
+alone, put a script-only marker on the country and test it in `can_start_diplomatic_plays_against` and
+`can_join_side_in_diplomatic_play` (`common/scripted_rules/00_scripted_rules.txt`, the mod's full copy of vanilla's file).
+Renunciation of War does this (`te_has_renounced_plays`). `create_diplomatic_play` isn't known to ask the rules, so script
+that starts a play reads the marker itself. Not yet seen in game: `docs/testing/treaty-war-goal-playtest.md`.
 
 ## A Loc Key Built From a Parameter Is Invisible to `organize_loc.py`
 

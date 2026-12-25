@@ -1,0 +1,44 @@
+﻿# The 2026 start: leaders already elected on January 1, 2026 who took office in the weeks after (te_modern_start_hand_over_power).
+# They follow the rules of docs/leaders_method.md. Written by hand: tools/build_people.py makes only the people of January 1
+# Councillor of Buin 1996, deputy 2002. Republican Party, right-wing. Wikidata Q5937916. President from March 11, 2026
+te_modern_start_CHL_jose_antonio_kast = {
+	first_name = te_modern_start_CHL_jose_antonio_kast_first
+	last_name = te_modern_start_CHL_jose_antonio_kast_last
+	historical = yes
+	birth_date = 1966.1.18
+	ig_leader = yes
+	culture = cu:south_andean
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_traditionalist
+	home_region = STATE_SANTIAGO
+	traits = { expert_political_operator }
+}
+# Deputy 2010, mayor of Tegucigalpa 2014. National Party, right-wing. Wikidata Q16146159. President from January 27, 2026
+te_modern_start_HON_nasry_asfura = {
+	first_name = te_modern_start_HON_nasry_asfura_first
+	last_name = te_modern_start_HON_nasry_asfura_last
+	historical = yes
+	birth_date = 1958.6.8
+	ig_leader = yes
+	culture = cu:central_american
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_traditionalist
+	home_region = STATE_HONDURAS
+	traits = { experienced_political_operator }
+}
+# Councillor of Nijmegen 2010. Democrats 66, center. Wikidata Q28860866. Prime minister from February 23, 2026
+te_modern_start_NET_rob_jetten = {
+	first_name = te_modern_start_NET_rob_jetten_first
+	last_name = te_modern_start_NET_rob_jetten_last
+	historical = yes
+	birth_date = 1987.3.25
+	ig_leader = yes
+	culture = cu:dutch
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal
+	home_region = STATE_HOLLAND
+	traits = { experienced_political_operator }
+}

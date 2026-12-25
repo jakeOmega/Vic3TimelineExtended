@@ -53,5 +53,5 @@ own tables (`data/money.csv`, `docs/forces_method.md`, `data/nations/`, `data/in
 | General | The three warmest years on record | [WMO](https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record) |
 
 **Iran's prices** are the one place where a text leaves the IMF's table. Its 71.8% for the end of 2025 (`cpi_2025` in `data/money.csv`)
-is well above the 52.6% that Iran's own statistics give for December 2025, so the text uses the lower figure. Both are above the
-level of 50 where the main mod's hyperinflation crisis starts.
+is well above the 52.6% that Iran's own statistics give for December 2025, so the text uses the lower figure, and so does the start
+(`inflation` in the same table). It is above the level of 50 where the main mod's hyperinflation crisis starts, as the text says.

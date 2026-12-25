@@ -2,6 +2,7 @@
 CHARACTERS = {
 	c:ARG ?= {
 		create_character = { template = te_modern_start_ARG_javier_milei }
+		create_character = { template = te_modern_start_ARG_marcelo_dalle_nogare }
 	}
 	c:ATG ?= {
 		create_character = { template = te_modern_start_ATG_sir_rodney_williams }
@@ -11,7 +12,7 @@ CHARACTERS = {
 	c:BAH ?= {
 		create_character = { template = te_modern_start_BAH_dame_cynthia_pratt }
 		create_character = { template = te_modern_start_BAH_philip_davis }
-		create_character = { template = te_modern_start_BAH_raymond_king }
+		create_character = { template = te_modern_start_BAH_floyd_moxey }
 	}
 	c:BLZ ?= {
 		create_character = { template = te_modern_start_BLZ_froyla_tzalam }
@@ -28,6 +29,7 @@ CHARACTERS = {
 	}
 	c:BRZ ?= {
 		create_character = { template = te_modern_start_BRZ_luiz_inacio_lula_da_silva }
+		create_character = { template = te_modern_start_BRZ_renato_freire }
 	}
 	c:CAN ?= {
 		create_character = { template = te_modern_start_CAN_mary_simon }
@@ -114,7 +116,7 @@ CHARACTERS = {
 	c:TTO ?= {
 		create_character = { template = te_modern_start_TTO_kamla_persad_bissessar }
 		create_character = { template = te_modern_start_TTO_christine_kangaloo }
-		create_character = { template = te_modern_start_TTO_dan_polo }
+		create_character = { template = te_modern_start_TTO_don_polo }
 	}
 	c:URU ?= {
 		create_character = { template = te_modern_start_URU_yamandu_orsi }

@@ -1,0 +1,33 @@
+﻿# The three pillars (docs/systems/mod_systems/one_party_leadership.md), written by te_ops_show_bars.
+te_ops_party_bar = {
+	name = "te_ops_party_bar_name"
+	desc = "te_ops_party_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_ops_army_bar = {
+	name = "te_ops_army_bar_name"
+	desc = "te_ops_army_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_ops_police_bar = {
+	name = "te_ops_police_bar_name"
+	desc = "te_ops_police_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

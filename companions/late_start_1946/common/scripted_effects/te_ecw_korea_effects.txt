@@ -106,6 +106,8 @@ te_ecw_one_korea = {
 # running. If that fails, escalation 80 brings the war in about three weeks. Each side claims the whole country, so neither can give way for nothing
 te_ecw_korea_open_play = {
 	c:NKO = {
+		# This war has its own ending: the main mod's cease-fire lines draw no line in it
+		set_variable = { name = te_cfl_own_script value = 1 days = 2190 }
 		create_diplomatic_play = {
 			name = te_ecw_korean_war_name
 			type = dp_te_ecw_korean_war
@@ -422,6 +424,8 @@ te_ecw_korea_take_held = {
 	c:$TAG$ ?= {
 		every_scope_state = {
 			limit = { has_variable = te_ecw_korea_held }
+			# First: the call for the other side comes next, and would give a state still marked back
+			remove_variable = te_ecw_korea_held
 			set_state_owner = c:$OTHER$
 		}
 	}

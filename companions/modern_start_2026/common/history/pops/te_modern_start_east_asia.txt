@@ -427,11 +427,11 @@ POPS = {
 	}
 	s:STATE_SHAOZHOU = {
 		region_state:CHI = {
-			create_pop = { culture = han religion = atheist size = 36194802 }
-			create_pop = { culture = han religion = confucian size = 26831088 }
-			create_pop = { culture = han religion = mahayana size = 12404146 }
-			create_pop = { culture = han religion = protestant size = 1810230 }
-			create_pop = { culture = han religion = catholic size = 931823 }
+			create_pop = { culture = han religion = atheist size = 36192424 }
+			create_pop = { culture = han religion = confucian size = 26832115 }
+			create_pop = { culture = han religion = mahayana size = 12404950 }
+			create_pop = { culture = han religion = protestant size = 1810583 }
+			create_pop = { culture = han religion = catholic size = 932017 }
 			create_pop = { culture = zhuang religion = atheist size = 823772 }
 			create_pop = { culture = miao religion = atheist size = 587326 }
 			create_pop = { culture = zhuang religion = confucian size = 497712 }

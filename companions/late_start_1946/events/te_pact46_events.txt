@@ -382,7 +382,7 @@ te_pact46.20 = {
 		ai_chance = {
 			base = 20
 			modifier = {
-				trigger = { NOT = { te_pact46_france_and_britain_can_sign = yes } }
+				trigger = { NOT = { te_pact46_france_and_britain_get_on = yes } }
 				add = -14
 			}
 		}
@@ -497,7 +497,7 @@ te_pact46.22 = {
 	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): holds when queued; cancels if it changed in the days between
 		c:FRA ?= this
 		te_pact46_brussels_can_open = yes
-		te_pact46_france_and_britain_can_sign = yes
+		te_pact46_france_and_britain_get_on = yes
 	}
 
 	option = {
@@ -624,7 +624,7 @@ te_pact46.24 = {
 
 	immediate = {
 		if = {
-			limit = { te_pact46_france_and_britain_can_sign = yes }
+			limit = { te_pact46_france_and_britain_get_on = yes }
 			c:FRA = { trigger_event = { id = te_pact46.22 days = 14 popup = yes } }
 		}
 		else = {
@@ -904,7 +904,6 @@ te_pact46.40 = {
 		default_option = yes
 		custom_tooltip = {
 			text = te_pact46_tt_ankara_offered
-			set_variable = te_pact46_balkan_asks
 			c:TUR ?= { trigger_event = { id = te_pact46.41 days = 8 popup = yes } }
 			c:GRE ?= { trigger_event = { id = te_pact46.42 days = 8 popup = yes } }
 		}

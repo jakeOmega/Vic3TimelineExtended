@@ -334,21 +334,18 @@ POPS = {
 	s:STATE_IVORY_COAST = {
 		region_state:CIV = {
 			create_pop = { culture = dyula religion = sunni size = 3540043 }
-			create_pop = { culture = akan religion = protestant size = 1871405 }
-			create_pop = { culture = akan religion = sunni size = 1614847 }
-			create_pop = { culture = senufo religion = sunni size = 1586909 }
-			create_pop = { culture = mossi religion = protestant size = 1205372 }
-			create_pop = { culture = akan religion = catholic size = 1193582 }
-			create_pop = { culture = kru religion = protestant size = 1084835 }
-			create_pop = { culture = mande religion = protestant size = 1084835 }
-			create_pop = { culture = senufo religion = protestant size = 917486 }
-			create_pop = { culture = akan religion = atheist size = 912739 }
-			create_pop = { culture = senufo religion = catholic size = 713729 }
-			create_pop = { culture = senufo religion = atheist size = 585528 }
+			create_pop = { culture = akan religion = protestant size = 2796287 }
+			create_pop = { culture = senufo religion = sunni size = 2267430 }
+			create_pop = { culture = mossi religion = sunni size = 1694719 }
+			create_pop = { culture = akan religion = catholic size = 1565921 }
+			create_pop = { culture = kru religion = protestant size = 1525247 }
+			create_pop = { culture = akan religion = atheist size = 1230366 }
+			create_pop = { culture = mande religion = sunni size = 1098178 }
 			create_pop = { culture = fulbe religion = sunni size = 574318 }
-			create_pop = { culture = mossi religion = sunni size = 489347 }
-			create_pop = { culture = kru religion = sunni size = 440413 }
-			create_pop = { culture = mande religion = sunni size = 440413 }
+			create_pop = { culture = senufo religion = protestant size = 555026 }
+			create_pop = { culture = senufo religion = atheist size = 507781 }
+			create_pop = { culture = senufo religion = catholic size = 473414 }
+			create_pop = { culture = mande religion = protestant size = 427069 }
 		}
 	}
 	s:STATE_KASAI = {
@@ -756,19 +753,20 @@ POPS = {
 	}
 	s:STATE_TRANSVAAL = {
 		region_state:SAF = {
-			create_pop = { culture = sotho religion = protestant size = 6963740 }
-			create_pop = { culture = zulu religion = protestant size = 5303065 }
-			create_pop = { culture = tswana religion = protestant size = 4300173 }
-			create_pop = { culture = nguni religion = protestant size = 3490873 }
-			create_pop = { culture = tonga religion = protestant size = 3029893 }
-			create_pop = { culture = boer religion = protestant size = 1804856 }
-			create_pop = { culture = xhosa religion = protestant size = 1596340 }
-			create_pop = { culture = british religion = protestant size = 1280954 }
-			create_pop = { culture = shona religion = protestant size = 1184888 }
-			create_pop = { culture = sotho religion = animist size = 820254 }
-			create_pop = { culture = griqua religion = protestant size = 542464 }
-			create_pop = { culture = sotho religion = atheist size = 466654 }
-			create_pop = { culture = sotho religion = catholic size = 436945 }
+			create_pop = { culture = sotho religion = protestant size = 6893038 }
+			create_pop = { culture = zulu religion = protestant size = 5249224 }
+			create_pop = { culture = tswana religion = protestant size = 4256514 }
+			create_pop = { culture = nguni religion = protestant size = 3455430 }
+			create_pop = { culture = tonga religion = protestant size = 2999130 }
+			create_pop = { culture = boer religion = protestant size = 1786531 }
+			create_pop = { culture = xhosa religion = protestant size = 1580132 }
+			create_pop = { culture = british religion = protestant size = 1267949 }
+			create_pop = { culture = shona religion = protestant size = 1172858 }
+			create_pop = { culture = sotho religion = animist size = 811926 }
+			create_pop = { culture = griqua religion = protestant size = 536957 }
+			create_pop = { culture = sotho religion = atheist size = 461916 }
+			create_pop = { culture = sotho religion = catholic size = 432509 }
+			create_pop = { culture = hindustani religion = hindu size = 316987 }
 		}
 		region_state:SWZ = {
 			create_pop = { culture = nguni religion = protestant size = 1101362 }
@@ -869,22 +867,19 @@ POPS = {
 	s:STATE_WINDWARD_COAST = {
 		region_state:CIV = {
 			create_pop = { culture = dyula religion = sunni size = 3111696 }
-			create_pop = { culture = akan religion = protestant size = 1406159 }
-			create_pop = { culture = senufo religion = sunni size = 1240573 }
-			create_pop = { culture = akan religion = sunni size = 1213383 }
-			create_pop = { culture = mossi religion = protestant size = 905707 }
-			create_pop = { culture = akan religion = catholic size = 896848 }
-			create_pop = { culture = kru religion = protestant size = 815136 }
-			create_pop = { culture = mande religion = protestant size = 815136 }
-			create_pop = { culture = senufo religion = protestant size = 723272 }
-			create_pop = { culture = akan religion = atheist size = 685825 }
-			create_pop = { culture = senufo religion = catholic size = 604050 }
-			create_pop = { culture = senufo religion = atheist size = 519015 }
+			create_pop = { culture = akan religion = protestant size = 2101107 }
+			create_pop = { culture = senufo religion = sunni size = 1824043 }
+			create_pop = { culture = mossi religion = sunni size = 1273398 }
+			create_pop = { culture = akan religion = catholic size = 1176620 }
+			create_pop = { culture = kru religion = protestant size = 1146058 }
+			create_pop = { culture = akan religion = atheist size = 924487 }
+			create_pop = { culture = mande religion = sunni size = 825162 }
 			create_pop = { culture = fulbe religion = sunni size = 476711 }
-			create_pop = { culture = senufo religion = animist size = 403553 }
-			create_pop = { culture = mossi religion = sunni size = 367692 }
-			create_pop = { culture = kru religion = sunni size = 330923 }
-			create_pop = { culture = mande religion = sunni size = 330923 }
+			create_pop = { culture = senufo religion = atheist size = 460596 }
+			create_pop = { culture = senufo religion = protestant size = 450922 }
+			create_pop = { culture = senufo religion = catholic size = 423480 }
+			create_pop = { culture = senufo religion = animist size = 331422 }
+			create_pop = { culture = mande religion = protestant size = 320896 }
 		}
 	}
 	s:STATE_YORUBA_STATES = {

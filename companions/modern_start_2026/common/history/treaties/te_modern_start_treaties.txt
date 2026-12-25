@@ -386,4 +386,16 @@ TREATIES = {
 			{ article = defensive_pact }
 		}
 	}
+	# Thailand has no treaty of its own with America: this is the Southeast Asia Treaty of 1954, which outlived its organization
+	create_treaty = {
+		name = te_modern_start_treaty_security
+		first_country = c:USA
+		second_country = c:SIA
+		is_draft = no
+		entered_into_force_on = 1955.2.19
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
 }

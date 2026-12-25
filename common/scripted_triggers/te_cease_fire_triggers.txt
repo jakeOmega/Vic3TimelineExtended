@@ -333,6 +333,7 @@ te_cfl_near_war = {
 te_cfl_can_demand = {
 	te_cfl_has_claim_across = yes
 	aggressive_diplomatic_plays_permitted = yes
+	te_has_renounced_plays = no
 	var:te_cfl_other ?= {
 		relations:root < relations_threshold:cordial
 		trigger_if = {

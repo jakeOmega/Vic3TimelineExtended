@@ -49,7 +49,7 @@ nothing.
 
 `aloof` is the number of months a country has `te_late_start_no_strings`. A pact or guarantee gives the stronger side's bloc 300
 leverage, and the modifier takes 300 away. Iraq and Greece joined the Commonwealth in the twenty-fourth game. It ends by
-January 1949 for the countries NATO asks. The members of Moscow's bloc don't have it: there the leverage is wanted.
+January 1949 for the countries NATO asks. The Truman Doctrine gives it to Greece and Turkey for five years. The members of Moscow's bloc don't have it: there the leverage is wanted.
 
 ## Judgment calls
 

@@ -43,6 +43,8 @@ wherever they live, such as Turks in Germany.
   Cantonese from Mandarin.
 - **Small groups are dropped**, because every pop costs the game memory: a people or faith needs 2% of the place or 400,000
   people (`SMALL_SHARE`, `SMALL_PEOPLE`). That leaves about 4,600 pops, against 4,235 with the peoples of 1836.
+  `data/people/kept.csv` names the exceptions: the largest groups that would vanish from a whole country, such as Germany's
+  Ukrainians and America's Muslims, each in the few states where most of them live.
 
 **Primary cultures** follow the same figures: `data/countries/` for this mod's own countries, two hand-written files in
 `common/country_definitions/`, and `te_modern_start_people_setup` for vanilla's tags, whose definitions can't be read here.
@@ -51,3 +53,10 @@ wherever they live, such as Turks in Germany.
 
 Run `build_population.py`, `build_ages.py` and `build_economy.py`. The next steps depend on people, because buildings and jobs
 are worked out from them.
+
+## Literacy
+
+The `literacy` column of `data/economy/` takes each country's latest figure since 2005 from Our World in Data's
+[literacy rate](https://ourworldindata.org/grapher/cross-country-literacy-rates), 98 at most, and the row's note gives the year.
+Where there is none it stays the estimate from income, which put North Korea at 52 and Guinea at 80 against measured rates of
+100 and 40. A government that holds part of a country takes that country's figure, where it has one.

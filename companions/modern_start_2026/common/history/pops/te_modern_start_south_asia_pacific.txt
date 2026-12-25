@@ -13,12 +13,12 @@ POPS = {
 	}
 	s:STATE_AGRA = {
 		region_state:BHT = {
-			create_pop = { culture = hindustani religion = hindu size = 89349507 }
-			create_pop = { culture = hindustani religion = sunni size = 20711414 }
-			create_pop = { culture = bihari religion = hindu size = 11267275 }
-			create_pop = { culture = pahari religion = hindu size = 5198179 }
-			create_pop = { culture = bihari religion = sunni size = 2674826 }
-			create_pop = { culture = pahari religion = sunni size = 723437 }
+			create_pop = { culture = hindustani religion = hindu size = 89178127 }
+			create_pop = { culture = hindustani religion = sunni size = 20882794 }
+			create_pop = { culture = bihari religion = hindu size = 11251997 }
+			create_pop = { culture = pahari religion = hindu size = 5139836 }
+			create_pop = { culture = bihari religion = sunni size = 2690104 }
+			create_pop = { culture = pahari religion = sunni size = 781781 }
 			create_pop = { culture = panjabi religion = sikh size = 684461 }
 		}
 	}
@@ -53,10 +53,10 @@ POPS = {
 	}
 	s:STATE_AWADH = {
 		region_state:BHT = {
-			create_pop = { culture = hindustani religion = hindu size = 95480161 }
-			create_pop = { culture = hindustani religion = sunni size = 22666780 }
-			create_pop = { culture = bihari religion = hindu size = 12767696 }
-			create_pop = { culture = bihari religion = sunni size = 3031023 }
+			create_pop = { culture = hindustani religion = hindu size = 95350695 }
+			create_pop = { culture = hindustani religion = sunni size = 22796246 }
+			create_pop = { culture = bihari religion = hindu size = 12750384 }
+			create_pop = { culture = bihari religion = sunni size = 3048335 }
 			create_pop = { culture = panjabi religion = sikh size = 412140 }
 		}
 	}
@@ -81,18 +81,18 @@ POPS = {
 	}
 	s:STATE_BOMBAY = {
 		region_state:BHT = {
-			create_pop = { culture = marathi religion = hindu size = 56942223 }
-			create_pop = { culture = kannada religion = hindu size = 12378601 }
-			create_pop = { culture = hindustani religion = hindu size = 10154444 }
-			create_pop = { culture = hindustani religion = sunni size = 9260142 }
+			create_pop = { culture = marathi religion = hindu size = 56942921 }
+			create_pop = { culture = kannada religion = hindu size = 12378643 }
+			create_pop = { culture = hindustani religion = hindu size = 10154534 }
+			create_pop = { culture = hindustani religion = sunni size = 9260052 }
 			create_pop = { culture = marathi religion = mahayana size = 4522323 }
 			create_pop = { culture = telegu religion = hindu size = 2142267 }
 			create_pop = { culture = gujarati religion = hindu size = 1876236 }
-			create_pop = { culture = marathi religion = sunni size = 1029899 }
+			create_pop = { culture = marathi religion = sunni size = 1029201 }
 			create_pop = { culture = rajput religion = sunni size = 679075 }
 			create_pop = { culture = tamil religion = hindu size = 599803 }
 			create_pop = { culture = sindi religion = sunni size = 509306 }
-			create_pop = { culture = kannada religion = sunni size = 463960 }
+			create_pop = { culture = kannada religion = sunni size = 463917 }
 			create_pop = { culture = gondi religion = sunni size = 424422 }
 		}
 	}
@@ -200,10 +200,9 @@ POPS = {
 	}
 	s:STATE_EAST_BENGAL = {
 		region_state:BGD = {
-			create_pop = { culture = bengali religion = sunni size = 161066385 }
-			create_pop = { culture = bengali religion = hindu size = 13921493 }
-			create_pop = { culture = bengali religion = theravada size = 1057329 }
-			create_pop = { culture = kachin religion = sunni size = 711294 }
+			create_pop = { culture = bengali religion = sunni size = 162067691 }
+			create_pop = { culture = bengali religion = hindu size = 13977515 }
+			create_pop = { culture = kachin religion = theravada size = 711294 }
 		}
 	}
 	s:STATE_EAST_BORNEO = {
@@ -263,11 +262,10 @@ POPS = {
 	}
 	s:STATE_HILL_PUNJAB = {
 		region_state:BHT = {
-			create_pop = { culture = panjabi religion = sikh size = 18472397 }
-			create_pop = { culture = panjabi religion = hindu size = 9524382 }
+			create_pop = { culture = panjabi religion = sikh size = 18686222 }
+			create_pop = { culture = panjabi religion = hindu size = 9889319 }
 			create_pop = { culture = pahari religion = hindu size = 6416468 }
 			create_pop = { culture = hindustani religion = hindu size = 5438191 }
-			create_pop = { culture = panjabi religion = sunni size = 578762 }
 		}
 	}
 	s:STATE_HYDERABAD = {
@@ -339,11 +337,11 @@ POPS = {
 	s:STATE_KASHMIR = {
 		region_state:PAK = {
 			create_pop = { culture = pahari religion = sunni size = 4025855 }
-			create_pop = { culture = kho religion = shiite size = 717407 }
-			create_pop = { culture = kho religion = sunni size = 473391 }
+			create_pop = { culture = kho religion = shiite size = 733192 }
+			create_pop = { culture = kho religion = sunni size = 457607 }
 			create_pop = { culture = tibetan religion = shiite size = 396933 }
 			create_pop = { culture = kashmiri religion = sunni size = 346660 }
-			create_pop = { culture = panjabi religion = sikh size = 318954 }
+			create_pop = { culture = panjabi religion = sunni size = 318954 }
 		}
 		region_state:BHT = {
 			create_pop = { culture = kashmiri religion = sunni size = 6963490 }
@@ -385,11 +383,12 @@ POPS = {
 	s:STATE_MALAYA = {
 		region_state:MLY = {
 			create_pop = { culture = malay religion = sunni size = 16591150 }
-			create_pop = { culture = han religion = mahayana size = 6292707 }
+			create_pop = { culture = han religion = mahayana size = 5860042 }
 			create_pop = { culture = tamil religion = hindu size = 2095715 }
-			create_pop = { culture = javan religion = mahayana size = 887574 }
+			create_pop = { culture = javan religion = sunni size = 887574 }
 			create_pop = { culture = bengali religion = sunni size = 633377 }
-			create_pop = { culture = han religion = atheist size = 503077 }
+			create_pop = { culture = han religion = atheist size = 515119 }
+			create_pop = { culture = han religion = protestant size = 420624 }
 		}
 		region_state:SGP = {
 			create_pop = { culture = han religion = mahayana size = 2014048 }
@@ -458,9 +457,9 @@ POPS = {
 	}
 	s:STATE_NEW_SOUTH_WALES = {
 		region_state:AST = {
-			create_pop = { culture = australian religion = atheist size = 2973736 }
-			create_pop = { culture = australian religion = catholic size = 1713405 }
-			create_pop = { culture = australian religion = protestant size = 1498282 }
+			create_pop = { culture = australian religion = atheist size = 2973818 }
+			create_pop = { culture = australian religion = catholic size = 1713361 }
+			create_pop = { culture = australian religion = protestant size = 1498244 }
 			create_pop = { culture = han religion = atheist size = 795320 }
 			create_pop = { culture = british religion = atheist size = 465035 }
 			create_pop = { culture = aborigine religion = atheist size = 431314 }
@@ -484,16 +483,15 @@ POPS = {
 	}
 	s:STATE_NORTH_BORNEO = {
 		region_state:MLY = {
-			create_pop = { culture = bornean religion = sunni size = 1559324 }
-			create_pop = { culture = dayak religion = protestant size = 1449967 }
+			create_pop = { culture = bornean religion = sunni size = 1756265 }
+			create_pop = { culture = dayak religion = protestant size = 1407525 }
 			create_pop = { culture = malay religion = sunni size = 1125794 }
-			create_pop = { culture = dayak religion = catholic size = 945884 }
-			create_pop = { culture = han religion = sunni size = 682353 }
+			create_pop = { culture = dayak religion = catholic size = 931737 }
+			create_pop = { culture = han religion = mahayana size = 745189 }
 			create_pop = { culture = moro religion = sunni size = 518625 }
+			create_pop = { culture = dayak religion = sunni size = 442750 }
 			create_pop = { culture = javan religion = sunni size = 400780 }
-			create_pop = { culture = dayak religion = sunni size = 386161 }
-			create_pop = { culture = han religion = mahayana size = 319672 }
-			create_pop = { culture = bornean religion = mahayana size = 196942 }
+			create_pop = { culture = han religion = protestant size = 256835 }
 		}
 		region_state:BRU = {
 			create_pop = { culture = malay religion = sunni size = 332351 }
@@ -508,11 +506,11 @@ POPS = {
 	}
 	s:STATE_NORTH_ISLAND = {
 		region_state:NZL = {
-			create_pop = { culture = british religion = atheist size = 1683552 }
-			create_pop = { culture = british religion = protestant size = 564673 }
+			create_pop = { culture = british religion = atheist size = 1683901 }
+			create_pop = { culture = british religion = protestant size = 564421 }
 			create_pop = { culture = maori religion = atheist size = 547923 }
 			create_pop = { culture = polynesian religion = protestant size = 382300 }
-			create_pop = { culture = british religion = catholic size = 215252 }
+			create_pop = { culture = british religion = catholic size = 215156 }
 			create_pop = { culture = han religion = atheist size = 213423 }
 			create_pop = { culture = maori religion = protestant size = 182641 }
 			create_pop = { culture = hindustani religion = hindu size = 164172 }
@@ -563,15 +561,14 @@ POPS = {
 	}
 	s:STATE_PUNJAB = {
 		region_state:PAK = {
-			create_pop = { culture = panjabi religion = sunni size = 101648822 }
-			create_pop = { culture = panjabi religion = shiite size = 17306889 }
-			create_pop = { culture = hindustani religion = hindu size = 8017259 }
+			create_pop = { culture = panjabi religion = sunni size = 100582891 }
+			create_pop = { culture = panjabi religion = shiite size = 17852559 }
+			create_pop = { culture = hindustani religion = sunni size = 9434069 }
 			create_pop = { culture = pashtun religion = sunni size = 2991087 }
-			create_pop = { culture = hindustani religion = sunni size = 1466708 }
-			create_pop = { culture = panjabi religion = protestant size = 1153406 }
+			create_pop = { culture = panjabi religion = catholic size = 1363532 }
+			create_pop = { culture = panjabi religion = protestant size = 1227474 }
 			create_pop = { culture = baluchi religion = sunni size = 1062675 }
-			create_pop = { culture = panjabi religion = catholic size = 917340 }
-			create_pop = { culture = hindustani religion = atheist size = 581815 }
+			create_pop = { culture = hindustani religion = shiite size = 631712 }
 		}
 		region_state:BHT = {
 			create_pop = { culture = panjabi religion = sikh size = 1638189 }
@@ -629,17 +626,15 @@ POPS = {
 	s:STATE_SINDH = {
 		region_state:PAK = {
 			create_pop = { culture = sindi religion = sunni size = 23253071 }
-			create_pop = { culture = hindustani religion = sunni size = 9364903 }
+			create_pop = { culture = hindustani religion = sunni size = 10424789 }
 			create_pop = { culture = sindi religion = hindu size = 4459493 }
 			create_pop = { culture = sindi religion = shiite size = 4140958 }
+			create_pop = { culture = panjabi religion = sunni size = 3948784 }
 			create_pop = { culture = pashtun religion = sunni size = 2843124 }
-			create_pop = { culture = hindustani religion = shiite size = 2481449 }
-			create_pop = { culture = panjabi religion = sikh size = 2053368 }
-			create_pop = { culture = panjabi religion = sunni size = 1421562 }
+			create_pop = { culture = hindustani religion = shiite size = 1421562 }
 			create_pop = { culture = baluchi religion = sunni size = 1158310 }
-			create_pop = { culture = gujarati religion = hindu size = 526504 }
-			create_pop = { culture = rajput religion = sunni size = 526504 }
-			create_pop = { culture = panjabi religion = hindu size = 473854 }
+			create_pop = { culture = gujarati religion = sunni size = 526504 }
+			create_pop = { culture = rajput religion = hindu size = 526504 }
 		}
 	}
 	s:STATE_SOLOMON_ISLANDS = {
@@ -798,16 +793,16 @@ POPS = {
 	}
 	s:STATE_WESTERN_AUSTRALIA = {
 		region_state:AST = {
-			create_pop = { culture = australian religion = atheist size = 1172398 }
-			create_pop = { culture = australian religion = protestant size = 409199 }
-			create_pop = { culture = australian religion = catholic size = 379904 }
-			create_pop = { culture = british religion = atheist size = 251228 }
+			create_pop = { culture = australian religion = atheist size = 1174712 }
+			create_pop = { culture = australian religion = protestant size = 407999 }
+			create_pop = { culture = australian religion = catholic size = 378790 }
+			create_pop = { culture = british religion = atheist size = 251724 }
 			create_pop = { culture = han religion = atheist size = 150615 }
 			create_pop = { culture = aborigine religion = atheist size = 136605 }
 			create_pop = { culture = hindustani religion = hindu size = 105080 }
 			create_pop = { culture = cm_italian religion = atheist size = 91070 }
-			create_pop = { culture = british religion = protestant size = 87686 }
-			create_pop = { culture = british religion = catholic size = 81408 }
+			create_pop = { culture = british religion = protestant size = 87428 }
+			create_pop = { culture = british religion = catholic size = 81169 }
 			create_pop = { culture = filipino religion = catholic size = 70054 }
 			create_pop = { culture = boer religion = atheist size = 70054 }
 		}

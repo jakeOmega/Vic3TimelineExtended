@@ -744,7 +744,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:sunni
-		set_next_election_date = 2030.12.15
+		set_next_election_date = 2030.10.26
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
@@ -952,7 +952,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:catholic
-		set_next_election_date = 2032.11.15
+		set_next_election_date = 2032.10.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
@@ -1333,7 +1333,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:protestant
-		set_next_election_date = 2029.1.7
+		set_next_election_date = 2028.12.7
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -1358,33 +1358,33 @@ COUNTRIES = {
 		add_technology_researched = gene_splicing
 		add_technology_researched = barcodes_and_scanners
 		activate_law = law_type:law_presidential_republic
-		activate_law = law_type:law_autocracy
+		activate_law = law_type:law_single_party_state
 		activate_law = law_type:law_cultural_exclusion
 		activate_law = law_type:law_total_separation
-		activate_law = law_type:law_military_bureaucrats
+		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_secret_police
 		activate_law = law_type:law_interventionism
 		activate_law = law_type:law_protectionism
 		activate_law = law_type:law_proportional_taxation
-		activate_law = law_type:law_tenant_farmers
+		activate_law = law_type:law_peasant_proprietorship
 		activate_law = law_type:law_militarized_police
 		activate_law = law_type:law_public_schools
-		activate_law = law_type:law_charitable_health_system
+		activate_law = law_type:law_public_health_insurance
 		activate_law = law_type:law_right_of_assembly
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
-		activate_law = law_type:law_women_in_the_workplace
-		activate_law = law_type:law_poor_laws
+		activate_law = law_type:law_womens_suffrage
+		activate_law = law_type:law_wage_subsidies
 		activate_law = law_type:law_migration_controls
-		activate_law = law_type:law_anti_strike_laws
+		activate_law = law_type:law_corporatized_unions
 		activate_law = law_type:law_equal_inheritance
 		activate_law = law_type:law_traditional_rules_of_war
 		activate_law = law_type:law_traditional_ip_protection
 		activate_law = law_type:law_fiat_currency
 		activate_law = law_type:law_state_secrets
-		activate_law = law_type:law_minority_rights_discrimination
+		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
 		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
@@ -1399,8 +1399,8 @@ COUNTRIES = {
 		activate_law = law_type:law_ministry_of_intelligence_and_security
 		activate_law = law_type:law_ministry_of_commerce
 		activate_law = law_type:law_national_bank
-		activate_law = law_type:law_no_ministry_of_culture
-		activate_law = law_type:law_no_ministry_of_labor
+		activate_law = law_type:law_ministry_of_culture
+		activate_law = law_type:law_pro_capital_ministry_of_labor
 		activate_law = law_type:law_ministry_of_propaganda
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_no_colonial_affairs
@@ -1422,8 +1422,11 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:sunni
+		set_next_election_date = 2032.12.15
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:GMB ?= {
 		set_country_type = recognized
@@ -2155,7 +2158,7 @@ COUNTRIES = {
 	}
 	c:MOZ ?= {
 		set_country_type = recognized
-		set_capital = STATE_MOCAMBIQUE
+		set_capital = STATE_LOURENCO_MARQUES
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -2319,7 +2322,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:protestant
-		set_next_election_date = 2030.10.15
+		set_next_election_date = 2030.9.17
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
@@ -2327,7 +2330,7 @@ COUNTRIES = {
 	}
 	c:NIG ?= {
 		set_country_type = recognized
-		set_capital = STATE_HAUSALAND
+		set_capital = STATE_EAST_HAUSALAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3473,7 +3476,7 @@ COUNTRIES = {
 	}
 	c:TZA ?= {
 		set_country_type = recognized
-		set_capital = STATE_ZANZIBAR
+		set_capital = STATE_LINDI
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3569,7 +3572,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:sunni
-		set_next_election_date = 2030.11.15
+		set_next_election_date = 2030.10.29
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -3658,7 +3661,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:protestant
-		set_next_election_date = 2030.9.15
+		set_next_election_date = 2028.9.3
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -3666,7 +3669,7 @@ COUNTRIES = {
 	}
 	c:ZMB ?= {
 		set_country_type = recognized
-		set_capital = STATE_KAZEMBE
+		set_capital = STATE_ZAMBIA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3

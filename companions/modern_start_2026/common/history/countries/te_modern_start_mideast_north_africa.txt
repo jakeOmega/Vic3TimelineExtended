@@ -2417,7 +2417,7 @@ COUNTRIES = {
 	}
 	c:NER ?= {
 		set_country_type = recognized
-		set_capital = STATE_NIGER
+		set_capital = STATE_OUTER_HAUSALAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3

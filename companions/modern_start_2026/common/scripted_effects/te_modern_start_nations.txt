@@ -23,6 +23,10 @@ te_modern_start_nations_opening = {
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
 		trigger_event = { id = te_modern_start_nations.1 days = 9 }
 		trigger_event = { id = te_modern_start_nations.2 days = 11 }
+		# Leaders elected in 2025 take office. Honduras's did on January 27, but waits here for the count of rulers on February 1
+		trigger_event = { id = te_modern_start_nations.5 days = 32 }
+		trigger_event = { id = te_modern_start_nations.6 days = 53 }
+		trigger_event = { id = te_modern_start_nations.7 days = 69 }
 	}
 	if = {
 		limit = {
@@ -263,13 +267,6 @@ te_modern_start_nations_month = {
 	}
 	if = {
 		limit = {
-			has_global_variable = te_modern_start_governments_settled
-			game_date < 2028.2.1
-		}
-		te_modern_start_restore_rulers = yes
-	}
-	if = {
-		limit = {
 			NOT = { has_global_variable = te_modern_start_nations_month_done }
 			game_date >= 2026.1.15
 		}
@@ -287,6 +284,14 @@ te_modern_start_nations_month = {
 		te_modern_start_log_laws = yes
 		te_modern_start_check_parties = yes
 	}
+	# After the check, which would otherwise count nobody who has just been put back
+	if = {
+		limit = {
+			has_global_variable = te_modern_start_governments_settled
+			game_date < 2028.2.1
+		}
+		te_modern_start_restore_rulers = yes
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_modern_start_elders_checked }
@@ -294,5 +299,13 @@ te_modern_start_nations_month = {
 		}
 		set_global_variable = te_modern_start_elders_checked
 		te_modern_start_check_elders = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_modern_start_handovers_checked }
+			game_date >= 2026.5.1
+		}
+		set_global_variable = te_modern_start_handovers_checked
+		te_modern_start_check_handovers = yes
 	}
 }

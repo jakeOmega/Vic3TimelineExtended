@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 import sys
 import unicodedata
+import zlib
 from collections import defaultdict
 from datetime import date
 from functools import cache
@@ -430,10 +431,22 @@ def days_to_election(tag: str) -> int | None:
     return (date(*map(int, row["election"].split("."))) - START).days if row["election"] else None
 
 
+@cache
+def far_from_election() -> list[str]:
+    """Countries that don't vote within two years, in an order that has nothing to do with their size or place."""
+    tags = [r["tag"] for group in GROUPS for r in build_nations.read_rows("nations", group)]
+    return sorted((t for t in tags if (n := days_to_election(t)) is None or n - SETTLED_FROM >= SETTLED_DAYS),
+                  key=lambda t: zlib.crc32(t.encode()))
+
+
 def settled_days(tag: str) -> int:
-    """How long the AI leaves a government alone: to the election, but never over two years."""
+    """How long the AI leaves a government alone: to the election, but never over two years. Those whose election is further off, or
+    who have none, end one after another over the second year, so that they don't all change government on one day."""
     until = days_to_election(tag)
-    return SETTLED_DAYS if until is None else max(1, min(until - SETTLED_FROM, SETTLED_DAYS))
+    if until is not None and until - SETTLED_FROM < SETTLED_DAYS:
+        return max(1, until - SETTLED_FROM)
+    late = far_from_election()
+    return SETTLED_DAYS - 365 * late.index(tag) // len(late)
 
 
 def checks(rulers: dict[str, str]) -> str:
@@ -448,7 +461,7 @@ def checks(rulers: dict[str, str]) -> str:
                   "\t\t\trandom_scope_character = {", f"\t\t\t\tlimit = {{ has_template = {template} }}",
                   "\t\t\t\tset_character_as_ruler = yes", "\t\t\t}",
                   f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag} date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}", "\t}"]
-    lines += ["}", "", "# Eleven days in: governments the AI may not change before their election, or for two years",
+    lines += ["}", "", "# Eleven days in: governments the AI may not change before their election, or for one to two years",
               "te_modern_start_settle_governments = {"]
     for tag in sorted(rulers):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = { is_player = no }",
@@ -474,7 +487,9 @@ def checks(rulers: dict[str, str]) -> str:
     for tag, laws in kept.items():
         lines.append(f"\tc:{tag} ?= {{")
         for law in sorted(laws):
-            lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
+            # has_law_or_variant takes a parent law only: for a variant it logs an error and answers no
+            trigger = "has_law" if "parent" in entries("Laws", "laws")[law] else "has_law_or_variant"
+            lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ {trigger} = law_type:{law} }} }}",
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
     lines.append(f'\tdebug_log = "TE_LATE_START laws checked: {sum(map(len, kept.values()))} in {len(kept)} countries"')

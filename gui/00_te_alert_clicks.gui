@@ -88,6 +88,7 @@ types te_alert_clicks {
 		te_alert_click_seabed_tab = {}
 		te_alert_click_nation_tab = {}
 		te_alert_click_world_events = {}
+		te_alert_click_organizations = {}
 		### END MOD ###
 	}
 
@@ -242,6 +243,13 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_we_bids_open_name' ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_we_page' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'world_events' )]"
+	}
+
+	### Vote Open: the Organizations window, at the organization last shown.
+	type te_alert_click_organizations = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_io_vote_open_name' ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_io_page' )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'organizations' )]"
 	}
 
 	### Unused Seabed Claims: the Seabed tab, whose Ocean Basins table gives

@@ -26,7 +26,7 @@ BYE,Armed Forces,army,MINSK,49,armor=6;artillery=5;aircraft=4,,,,Muraveiko,wp_mi
 KAZ,Armed Forces,army,AKMOLINSK,39,armor=6;artillery=5;aircraft=3,,,,Kamaletdinov,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 UZB,Armed Forces,army,UZBEKIA,48,armor=6;artillery=5;aircraft=2,,,,Iminov,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 TRC,Armed Forces,army,TURKMENIA,36,armor=6;artillery=5;aircraft=3,,,,Anamedov,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
-KYR,Armed Forces,army,KIRGHIZIA,11,armor=6;artillery=5,,,,Kalmataev,wp_military_personnel;gfp_2026_tanks,
+KYR,Armed Forces,army,KIRGHIZIA,11,armor=6;artillery=5,,,,Otonbaev,wp_military_personnel;gfp_2026_tanks,
 TJI,Armed Forces,army,TAJIKISTAN,8.8,armor=4;artillery=5,,,,Saidzoda,wp_military_personnel;gfp_2026_tanks,
 SER,Armed Forces,army,WESTERN_SERBIA,28,armor=6;artillery=5;aircraft=2,,,,Mojsilović,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 CRO,Armed Forces,army,CROATIA,17,armor=3;artillery=5;aircraft=1,,,,Kundid,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,

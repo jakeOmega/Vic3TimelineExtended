@@ -66,6 +66,7 @@ CHARACTERS = {
 	c:PPU ?= {
 		create_character = { template = te_modern_start_PPU_sir_bob_dadae }
 		create_character = { template = te_modern_start_PPU_james_marape }
+		create_character = { template = te_modern_start_PPU_philip_polewara }
 	}
 	c:SGP ?= {
 		create_character = { template = te_modern_start_SGP_wong_lawrence }

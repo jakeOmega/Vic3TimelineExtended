@@ -183,6 +183,8 @@ te_asia46_kashmir_open_war = {
 	set_global_variable = { name = te_asia46_kashmir_months value = 0 }
 	c:HND = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
 	c:PAK = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
+	# This war has its own ending: the main mod's cease-fire lines draw no line in it
+	c:PAK = { set_variable = { name = te_cfl_own_script value = 1 days = 2190 } }
 	c:$ATTACKER$ = {
 		if = {
 			limit = { has_truce_with = c:$DEFENDER$ }

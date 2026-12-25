@@ -9,6 +9,7 @@ they belong to. The method is in docs/population_method.md.
 data/people/totals.csv     the people of each place the UN counts, and the parts of it that are set by hand
 data/people/regions.csv    each place's provinces, their last count, and the game states they lie in
 data/people/cultures.csv   the peoples and faiths of a place, or of some of its regions
+data/people/kept.csv       peoples and faiths too small for a pop that get one all the same, in the states named
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import math
 import re
 import sys
 from collections import defaultdict
+from collections.abc import Set as AbstractSet
 from functools import cache
 from pathlib import Path
 
@@ -172,9 +174,19 @@ def full_mixes() -> dict[Piece, Mix]:
     return {where: dict(mix) for where, mix in found.items()}
 
 
-def without_small(mix: Mix, everyone: float) -> Mix:
-    """The mix with only the peoples and faiths big enough for a pop. A people's small faiths go to its largest, and a small
-    people's place is taken by the others."""
+@cache
+def kept_small() -> dict[Piece, set[tuple[str, str]]]:
+    """{(state, owner): {(culture, religion, or nothing for its largest)}} that get a pop however few they are."""
+    found: dict[Piece, set[tuple[str, str]]] = defaultdict(set)
+    for row in table("kept"):
+        for state in build_map.tags(row["state"]):
+            found[state, row["owner"]].add((row["culture"], row["religion"]))
+    return dict(found)
+
+
+def without_small(mix: Mix, everyone: float, always: AbstractSet[tuple[str, str]] = frozenset()) -> Mix:
+    """The mix with only the peoples and faiths big enough for a pop, or named in `always`. A people's small faiths go to its
+    largest, and a small people's place is taken by the others."""
     least = min(SMALL_SHARE, SMALL_PEOPLE / everyone)
     cultures: dict[str, dict[str, float]] = defaultdict(dict)
     for (culture, faith), n in mix.items():
@@ -183,9 +195,9 @@ def without_small(mix: Mix, everyone: float) -> Mix:
     kept: Mix = {}
     for culture, faiths in cultures.items():
         size = sum(faiths.values())
-        if size < least and culture != biggest:
+        if size < least and culture != biggest and not any(c == culture for c, _ in always):
             continue
-        big = {f: n for f, n in faiths.items() if n >= least} or {max(faiths, key=faiths.__getitem__): size}
+        big = {f: n for f, n in faiths.items() if n >= least or (culture, f) in always} or {max(faiths, key=faiths.__getitem__): size}
         main = max(big, key=big.__getitem__)
         big[main] += size - sum(big.values())
         kept |= {(culture, faith): n for faith, n in big.items()}
@@ -196,7 +208,7 @@ def without_small(mix: Mix, everyone: float) -> Mix:
 @cache
 def mixes() -> dict[Piece, Mix]:
     """{(state, owner): {(culture, religion): share}}, as the game gets them."""
-    return {where: without_small(mix, people()[where]) for where, mix in full_mixes().items()}
+    return {where: without_small(mix, people()[where], kept_small().get(where, frozenset())) for where, mix in full_mixes().items()}
 
 
 # ---- The economy tables ----------------------------------------------------------------------------------------------
@@ -268,6 +280,9 @@ def problems() -> list[str]:
             seen.add((row["unit"], place))
     for (unit, region), held in region_people().items():
         found += [f"cultures.csv: no row for {unit}, {region}" for state, _ in held if row_for(unit, region, state) is None]
+    for where, always in kept_small().items():
+        found += [f"kept.csv: no {culture} {faith}".rstrip() + f" in {where[1]}'s part of {where[0]}" for culture, faith in sorted(always)
+                  if not any(culture == c and faith in ("", f) for c, f in full_mixes().get(where, {}))]
     owned = {(state, tag.rstrip("*")) for state, owners in build_map.ownership().items() for tag in owners}
     found += [f"nobody lives in {tag}'s part of {state}" for state, tag in sorted(owned - {k for k, n in people().items() if n > 0})]
     found += [f"regions.csv: {tag} holds nothing in {state}" for state, tag in sorted(set(people()) - owned)]

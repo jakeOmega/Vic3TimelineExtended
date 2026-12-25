@@ -64,3 +64,33 @@ nd_mf_ai_capacity_wanted = {
 te_modern_start_fields_usa = { value = c:USA.var:nd_mf_cap }
 te_modern_start_fields_rus = { value = c:RUS.var:nd_mf_cap }
 te_modern_start_fields_chi = { value = c:CHI.var:nd_mf_cap }
+
+# No scope: what te_modern_start_fronts_check prints, in battalions
+te_modern_start_army_rus = {
+	value = 0
+	if = {
+		limit = { exists = c:RUS }
+		add = c:RUS.army_size_including_raised_conscripts
+	}
+}
+te_modern_start_army_ukr = {
+	value = 0
+	if = {
+		limit = { exists = c:UKR }
+		add = c:UKR.army_size_including_raised_conscripts
+	}
+}
+te_modern_start_army_sud = {
+	value = 0
+	if = {
+		limit = { exists = c:SUD }
+		add = c:SUD.army_size_including_raised_conscripts
+	}
+}
+te_modern_start_army_rsf = {
+	value = 0
+	if = {
+		limit = { exists = c:RSF }
+		add = c:RSF.army_size_including_raised_conscripts
+	}
+}

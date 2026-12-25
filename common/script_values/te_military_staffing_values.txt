@@ -15,11 +15,12 @@ te_mil_crew_needed = { value = total_crew_needed }
 te_mil_navy_goal = { value = wanted_navy_size_script_value }
 te_mil_navy_ships = { value = navy_size }
 
-# The sailors the trim leaves: half again the crews needed, and 10,000 more for the ships the AI is building.
+# The sailors the trim leaves: half again the crews needed, and 20,000 more for the ships the AI is building: the 20
+# levels it still wants with no ship (te_ai_navy_goal_cap), or the trim would take what the AI builds back.
 te_mil_sailors_keep = {
 	value = te_mil_crew_needed
 	multiply = 1.5
-	add = 10000
+	add = 20000
 }
 
 te_mil_naval_levels = {

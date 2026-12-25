@@ -22,6 +22,11 @@
         type = "building_oil_rig"
         undiscovered_amount = 5
     }
+
+    resource = {
+        type = "building_manganese_mine"
+        undiscovered_amount = 30
+    }
     naval_exit_id = 3091
 }
 
@@ -370,6 +375,11 @@ STATE_GOLD_COAST = {
     resource = {
         type = "building_rubber_plantation"
         undiscovered_amount = 22
+    }
+
+    resource = {
+        type = "building_manganese_mine"
+        undiscovered_amount = 115
     }
     naval_exit_id = 3091
 }
@@ -1021,6 +1031,11 @@ STATE_NORTH_ANGOLA = {
     resource = {
         type = "building_rubber_plantation"
         undiscovered_amount = 22
+    }
+
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 65
     }
     naval_exit_id = 3104
 }

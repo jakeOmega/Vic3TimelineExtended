@@ -71,6 +71,30 @@ class ModernStartForcesTest(unittest.TestCase):
             body = re.search(rf"^{reader} = \{{\n(.*?)^\}}", triggers, flags=re.M | re.S)[1]
             self.assertRegex(body, rf"NOT = \{{\s*has_variable = {name}\s*\}}")
 
+    def test_ai_threat_trigger_is_the_main_mods_with_the_hold_added(self):
+        """The copy has to follow the main mod's trigger, and be read before it: the first definition of a trigger wins."""
+        name = "00_a_te_modern_start_nuclear_triggers.txt"
+        self.assertLess(name, "nuclear_deterrence_triggers.txt")
+        body = re.compile(r"^nd_ai_would_warn = \{\n.*?^\}", flags=re.M | re.S)
+        main = body.search(read(REPO / "common" / "scripted_triggers" / "nuclear_deterrence_triggers.txt"))[0]
+        copy = body.search(read(MOD / "common" / "scripted_triggers" / name))[0]
+        added = re.compile(r"\t+# Added: .*\n\t+te_modern_start_may_threaten_over_war = \{ TARGET = \$TARGET\$ \}\n")
+        self.assertEqual(2, len(added.findall(copy)))
+        self.assertEqual(main, added.sub("", copy))
+        self.assertEqual(main.count("nd_dispute_war_with"), 2, "a third branch over a war needs the hold too")
+
+    def test_armies_at_war_draft_on_their_own_scale(self):
+        held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
+        self.assertEqual(AT_WAR, set(held))
+
+    def test_the_hold_on_first_use_is_kept_up(self):
+        keep = self.script.split("te_modern_start_keep_nuclear_hold = {")[1].split("\n}")[0]
+        self.assertIn("is_ai = yes", keep)
+        for name in ("nd_monopoly_window_months", "nd_first_use_cooldown"):
+            self.assertIn(f"set_variable = {{ name = {name} value = 12 }}", keep)
+        pulse = "".join(read(p) for p in (MOD / "common/on_actions").glob("zz_te_modern_start_forces*.txt"))
+        self.assertLess(pulse.index("te_modern_start_forces_check = yes"), pulse.index("te_modern_start_keep_nuclear_hold = yes"))
+
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
         for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):

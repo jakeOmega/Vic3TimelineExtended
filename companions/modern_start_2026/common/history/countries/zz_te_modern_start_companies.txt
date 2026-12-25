@@ -406,6 +406,13 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_NORRLAND
 		}
 	}
+	c:SWI ?= {
+		add_company = company_type:company_roche
+		company:company_roche = {
+			set_company_establishment_date = 1896.10.1
+			set_company_state_region = s:STATE_WEST_SWITZERLAND
+		}
+	}
 	c:TWN ?= {
 		add_company = company_type:company_tsmc
 		company:company_tsmc = {

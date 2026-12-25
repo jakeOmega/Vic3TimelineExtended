@@ -1,0 +1,139 @@
+# International Organizations
+
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+## Purpose and Design
+
+**What it is:** standing organizations beside the power blocs, of which a country can join several, whatever bloc it is
+in: NATO, the Commonwealth, the Arab League, the European Community, OPEC and the Non-Aligned Movement are the models. A
+power bloc is one leader's sphere with one membership a country; an organization has members with a vote each, one
+purpose and a charter.
+
+**What it adds that blocs and treaties don't:** a standing group that decides together. A treaty binds two countries and a
+bloc follows its leader; here the members vote on who sits with them, how tightly they are bound and whom they act
+against. It is tied into the rest instead of running beside it (§ Ties to Other Systems).
+
+**Off by default.** The game rule `te_organizations_rule` starts disabled (the owner, 2026-12-25: new systems may merge
+behind a default-off rule until they are ready). Everything reads it through `te_io_on`, written against the *enabled*
+setting, so no game runs the system unasked. Off, the pulses' triggers fail on the rule and nothing else is evaluated.
+
+**Rules of thumb.** Soft limits, not gates: an outsider may apply to any organization and is only much less welcome, and
+the number of seats is limited by influence, not by a cap. Nothing goes by date: technology opens founding, and the AI
+decides by relations, need and rivalry.
+
+**Files:** `te_io_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`, `scripted_guis`,
+`customizable_localization`, `static_modifiers`, `messages`, `modifier_type_definitions`), `events/te_io_events.txt`, the
+alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.py`. Every variable is listed at the head of
+`te_io_effects.txt`.
+
+## Purposes and What They Give
+
+| Purpose | Founding takes | A seat's influence | Bonus for each point of strength |
+|---|---|---|---|
+| Defense | Multilateral Alliances | 100, and 5 for each member past the third | +2% unit defense, +5 maneuvers; members are asked to stand with one that is attacked |
+| Trade | International Exchange Standards | 75 | +10% trade advantage, +10% trade capacity |
+| Consultation | Multilateral Alliances | 50 | +3% prestige, +5% infamy decay, +10% speed of improving relations; members' relations rise 2 a year, to 50 |
+
+- **Strength** (`te_io_power`) is the charter's level, 1 to 3. Trade multiplies it by share / (share + 0.1) of world GDP,
+  consultation by members / (members + 6).
+- **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one for defense adds obligations
+  and no bonus.
+- **A seat's price** (`te_io_price`) is doubled for a great power, as a treaty article's is. A defensive pact costs one
+  about 200 a partner, so a common defense stays cheaper for its size; the charter's obligations are the rest of the
+  price. That it costs more with each member is a soft cap on its size.
+  Each charter level past the first takes 25 authority (`te_io_mod_charter`).
+- **For whom** (`te_io_fits`): a region, the founder's heritage, its former empire, countries outside any bloc, anyone.
+- **The name** (`te_io_name_pick`, `te_io_name`) follows purpose and circle, with the founder's adjective where the proper
+  name is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
+
+**No producers' organization (OPEC).** The first draft had one and the review of 2026-12-25 took it out. An export duty
+reaches only the member that owns its market, `state_export_advantage_mult` covers every good, and a cut in output
+loses its members money, because in the game's price formula a shortage raises revenue by less than the goods it
+costs. Private Actors already has cartels. It needs a lever the engine doesn't offer yet; don't bring it back as
+a bonus.
+
+## Ties to Other Systems
+
+`te_io_refresh` points `te_io_o_def`, `te_io_o_trd` and `te_io_o_con` on a country to the organizations whose bonus it has.
+The rest of the mod asks through triggers that read only those, so with the rule off each is one unset variable:
+
+| Trigger | Asked by |
+|---|---|
+| `te_io_defends_with` | `covert_is_friend` (spying on a friend), `te_px_stands_with` (arming a client), `te_treaty_parties_have_military_ties` (Nuclear Guarantee, Joint Military Exercises) |
+| `te_io_sits_with` (defense or consultation) | the UN's lean: +15 toward a fellow member's proposal, -25 against censuring one |
+| `te_io_unites_with` (trade or consultation at charter level 3) | `is_aligned_with_root`, so a European Economic Community can become the European Union without a shared bloc |
+| `te_io_union_ripe` (the same, ten years old, with every constituent in it) | `te_union_ai_long_partners`, beside ten years in one bloc |
+
+A call to defend a member leaves out whoever a treaty, a bloc, a truce or an overlord already speaks for.
+
+## Votes
+
+One motion at a time (`te_io_motion`): admit, deepen, loosen, expel, act against. One vote a member. AI members vote as it
+opens, by `te_io_opinion`; with no player left to vote it is settled at once, otherwise within three months. More for than
+against carries it, or two for each one against to deepen the charter, expel or act against (`te_io_needed`). The next
+motion waits one month after an admission, six after anything else carried, three after a defeat. The second level of the
+charter takes Multilateral Alliances or International Exchange Standards, the third Intergovernmental Organizations, in the
+country that moves it. A motion about a country that is gone, or has left or joined meanwhile, lapses.
+
+**Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
+that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
+its attacks 30 points more readily and it has -5 maneuvers a point of strength; a common market takes 10% of its trade
+advantage a point; a council takes 3% of its prestige a point. Every member's relations with it fall by 15, so a member
+on good terms with it has a reason to vote against. One target at a time.
+
+## A Member Is Attacked
+
+`te_io_play_opened` (`on_diplomatic_play_started`) first puts the country that opened the play out of every organization it
+shares with the target (`te_io_attacked_fellow`), so joining a common defense is no way to disarm it. Then every
+other member of the target's organizations for defense is asked, once each, unless it isn't free to answer
+(`te_io_callable`): a subject, the attacker's ally, bloc partner, overlord, fellow member of another defense or party to a truce, or the target's own ally,
+whom the treaty calls already. An AI member answers by `te_io_call_chance`: relations with both sides, 30 more for each
+charter level past the first, 30 more against a country the organization acts against, 25 less for a small country in
+another part of the world. A player is asked by `te_io_events.2`. Who answers joins the play (`add_target_backers`),
+where the attacker sees it and can still back down, or the war if it has begun (`join_war`). Staying out costs 5
+relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it. When the war starts, members
+fighting on the attacker's side lose their seats beside the target too.
+
+Civil wars call nobody, nor do the regional unification plays (`te_io_play_unifies`). In the World War's opening play the
+great powers aren't asked, since that system sorts them into sides itself.
+
+## The AI
+
+- **Founding** (`te_io_ai_found`): 3% a month for a great power, 2% for a major, 1% for a minor. It picks a purpose and
+  a circle, draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
+  takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
+- **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
+  against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
+  of the two declared it, so rivals form sides instead of one pact. As an organization is
+  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`); for trade it is the members' share of world GDP, up to 25.
+  Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat,
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
+- **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
+  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first.
+- One with a single member left ends.
+
+## State and Pulses
+
+The global `te_io_store` is a container listing every organization; an organization is a container whose list `te_io_m` is
+the one record of its members. `te_io_month` drops members that died or lost their own foreign policy, settles votes, lets
+the AI act and has each member's modifiers put right, one set again only when its size changes (`te_io_v_*` now, `te_io_a_*`
+applied). `add_modifier` reads its multiplier against ROOT, a script value too, and a pulse has none: so `te_io_refresh`
+runs in `te_io_events.4`, a hidden event of the country's own.
+
+- **A founder that is no more** is followed by the member with the most prestige; a former empire's organization is then
+  open to anyone.
+- **A revolution's winner** takes the old government's seats and its place as founder (`te_io_repair_after_civil_war`):
+  lists aren't inherited.
+- **Switched off mid-game**, the next month ends every organization and takes the modifiers off (`te_io_teardown`).
+- **A companion mod's starting organizations:** in the founder's scope set `te_io_pk` and `te_io_pb`, run
+  `te_io_store_make` and `te_io_draft`, clear `te_io_w` on `scope:te_io_o`, run `te_io_join` with each member wanted as
+  `scope:te_io_c`, and run `te_io_activate`. The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this.
+
+## The Window
+
+`te_organizations_popup` (`te_popup` = `organizations`) opens from the Nation tab's International section and the alert
+Vote Open: the list on the left, the chosen organization's page beside it, and the founding page (`te_io_page` = `found`).
+A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
+as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. Notices and events
+can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the two events stay open
+while other notices overwrite those, so they name countries (saved scopes) and the purpose, not the organization.

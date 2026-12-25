@@ -1798,6 +1798,7 @@ te_late_start.32 = {
 				OR = {
 					is_diplomatic_play_type = dp_te_china_1946_civil_war
 					is_diplomatic_play_type = dp_te_ecw_korean_war
+					is_diplomatic_play_type = dp_te_vietnam_war
 				}
 			}
 			set_war = yes
@@ -1822,10 +1823,10 @@ te_late_start.33 = {
 					}
 				}
 			}
-			debug_log = "TE_SELF_CHECK OK late_start_israel army_size=[ROOT.GetCountry.MakeScope.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK OK late_start_israel army_size=[THIS.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 9 barracks two months after its founding: create_military_formation was refused, the land for Transjordan took some, or the AI closed them in spite of te_ai_army_floor) army_size=[ROOT.GetCountry.MakeScope.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 9 barracks two months after its founding: create_military_formation was refused, the land for Transjordan took some, or the AI closed them in spite of te_ai_army_floor) army_size=[THIS.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

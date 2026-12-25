@@ -118,7 +118,7 @@ by machine, with 300 staff a level against 1,000. A fully staffed level still
 gives 1,000 sailors. None of these methods buys goods, so the newest one is
 always the cheapest. AI countries also remove Naval Administrations their fleets
 no longer need, and from Battleships on they plan smaller fleets for their income
-than in the base game.
+than in the base game, at most about twice the fleet they have.
 
 ## Ships and ship modifications
 
@@ -459,9 +459,10 @@ list](19-appendix-events.md#world-war-event-list).
 The Brink of War can come once all of these hold: your tension is 70 or more, a
 great power of an opposed camp that you have declared your rival holds the entry
 too, at least three great powers exist, no world war is under way, in its
-aftermath or being decided by another great power, and ten years have passed
-since the event last came to you. Even then it is a chance each month, about 20%,
-so it usually comes within a year. Until you are in a world war, the entry lists each
+aftermath or being decided by another great power, no [Renunciation of
+War](09-diplomacy.md#treaty-articles-by-purpose) binds you, and ten years have
+passed since the event last came to you. Even then it is a chance each month,
+about 20%, so it usually comes within a year. Until you are in a world war, the entry lists each
 condition with a tick or a cross and names the rival that qualifies.
 
 Launching makes you the aggressor and your rival the defender, and opens a Cut

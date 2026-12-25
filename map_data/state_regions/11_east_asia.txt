@@ -128,6 +128,11 @@ STATE_GUIZHOU = {
         type = "building_phosphate_mine"
         undiscovered_amount = 65
     }
+
+    resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 55
+    }
 }
 
 STATE_SHAOZHOU = {
@@ -225,6 +230,11 @@ STATE_GUANGXI = {
     resource = {
         type = "building_manganese_mine"
         undiscovered_amount = 115
+    }
+
+    resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 90
     }
 }
 
@@ -382,6 +392,11 @@ STATE_SHANXI = {
     }
     min_cold_effect = 0.02
     max_cold_effect = 0.28
+
+    resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 90
+    }
 }
 
 STATE_NINGXIA = {
@@ -621,6 +636,11 @@ STATE_HENAN = {
     }
     min_cold_effect = 0.00
     max_cold_effect = 0.15
+
+    resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 55
+    }
 }
 
 STATE_ZHILI = {

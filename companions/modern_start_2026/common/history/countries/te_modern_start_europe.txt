@@ -2201,6 +2201,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:sunni
+		set_next_election_date = 2026.6.7
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -2405,7 +2406,7 @@ COUNTRIES = {
 	}
 	c:LIT ?= {
 		set_country_type = recognized
-		set_capital = STATE_LITHUANIA
+		set_capital = STATE_VILNIUS
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3179,7 +3180,7 @@ COUNTRIES = {
 	}
 	c:POL ?= {
 		set_country_type = recognized
-		set_capital = STATE_MAZOVIA
+		set_capital = STATE_GREATER_POLAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3939,7 +3940,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:catholic
-		set_next_election_date = 2027.9.28
+		set_next_election_date = 2027.9.25
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -4053,7 +4054,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:catholic
-		set_next_election_date = 2027.8.22
+		set_next_election_date = 2026.11.29
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
@@ -4538,7 +4539,7 @@ COUNTRIES = {
 	}
 	c:UZB ?= {
 		set_country_type = recognized
-		set_capital = STATE_UZBEKIA
+		set_capital = STATE_FERGANA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3

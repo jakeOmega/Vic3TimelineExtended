@@ -118,7 +118,7 @@ PER,conservative,Principlists,,wp_iran_majlis,"A current, not a party. No vote d
 PER,liberal,Reformists,,wp_iran_majlis,"A current, not a party"
 PER,religious,Combatant Clergy Association,,wp_iran_majlis,
 ISR,conservative,Likud,petty_bourgeoisie;trade_unions;landowners,wp_knesset;jpost_voters,Unions: 46% of its voters earn less than the average; Labor has four seats
-ISR,religious,Shas,devout,wp_knesset,Governs with Likud
+ISR,religious,Shas,devout,wp_knesset,"In the majority, without ministers since July 2025"
 ISR,liberal,Yesh Atid,industrialists;intelligentsia,wp_knesset;jpost_voters,45% of its voters earn more than the average
 ISR,socialist,The Democrats,rural_folk,wp_knesset,"Labor and Meretz, merged in 2024. The kibbutzim"
 ISR,populist,Otzma Yehudit,,wp_knesset,Governs with Likud

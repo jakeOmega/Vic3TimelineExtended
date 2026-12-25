@@ -2125,6 +2125,55 @@ nuclear_incident.50 = {
 				}
 				factor = 0
 			}
+			# The judgement every other AI strike passes: the taboo (only for
+			# survival from 70), the pause between first uses, our own civil
+			# war. Left out until 2026-12-25, when Russia struck Ukraine a
+			# month into a 2026 start. Then the taboo's rungs and an
+			# insurgency's fifth, as in nuclear_crisis.4.g.
+			modifier = {
+				trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { nd_taboo_price_value < 10 }
+				factor = 1.8
+			}
+			modifier = {
+				trigger = {
+					nd_taboo_price_value >= 10
+					nd_taboo_price_value < 20
+				}
+				factor = 1.6
+			}
+			modifier = {
+				trigger = {
+					nd_taboo_price_value >= 20
+					nd_taboo_price_value < 35
+				}
+				factor = 1.25
+			}
+			modifier = {
+				trigger = {
+					nd_taboo_price_value >= 35
+					nd_taboo_price_value < 50
+				}
+				factor = 0.92
+			}
+			modifier = {
+				trigger = { nd_taboo_price_value >= 50 }
+				factor = 0.75
+			}
+			modifier = {
+				trigger = {
+					scope:nd_mw_enemy = {
+						OR = {
+							is_revolutionary = yes
+							is_secessionist = yes
+						}
+					}
+				}
+				factor = 0.2
+			}
 		}
 	}
 }

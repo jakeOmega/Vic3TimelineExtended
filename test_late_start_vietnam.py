@@ -119,6 +119,16 @@ class VietnamTest(unittest.TestCase):
                     "xEDBFB1 xFAB663 xA01EF1 xEF3060".split())
         self.assertEqual({p for p in annam if latitude[p] < 17}, south)
 
+    def test_neither_side_can_back_down_of_the_war(self):
+        """In the twenty-fourth test game Hanoi's AI did while the play ran, and French terms were enforced without a war."""
+        self.assertRegex(block(self.effects, "te_vietnam_open_play"),
+                         r"type = dp_te_vietnam_war[\s\S]*trigger_event = { id = te_late_start\.32 days = 1 }")
+
+    def test_an_armistice_stops_the_war(self):
+        self.assertIn("te_vietnam_stop_war = yes", block(self.effects, "te_vietnam_agree"))
+        self.assertIn("end_play = yes", block(self.effects, "te_vietnam_stop_war"))
+        self.assertIn("te_vietnam_drop_goals = yes", block(self.effects, "te_vietnam_wind_down"))
+
     def test_france_keeps_indochina_until_the_question_is_closed(self):
         text = (MOD / "common/scripted_triggers/te_start_date_triggers.txt").read_text(encoding="utf-8-sig")
         self.assertRegex(block(text, "te_awaits_scripted_settlement"), r"c:INC \?= this[\s\S]*te_vietnam_end")
