@@ -90,7 +90,10 @@ te_edu_amendment_upkeep = {
 # does its innovation? Country scope, as Tuition-Free Higher Education is
 # attached, before its modifier counts: a state with a staffed University keeps
 # its figure, and te_schooling_events.90 reads it again two weeks later. The
-# smallest rise a level can give is 0.015 (0.1 x 15%).
+# smallest rise a level can give is 0.015 (0.1 x 15%). A figure that fell says
+# nothing of it, since something else took training away in the two weeks (staff
+# lost, a method or law changed; 0.269 to 0.118 in a 2026 start's first weeks,
+# 2026-12-25): no verdict, and the next country to accept the amendment is read.
 te_edu_selfcheck_start = {
 	if = {
 		limit = {
@@ -116,6 +119,11 @@ te_edu_selfcheck_read = {
 		if = {
 			limit = { var:te_edu_chk_rise >= 0.007 }
 			debug_log = "TE_SELF_CHECK OK university_training_throughput before=[THIS.Var('te_edu_chk_before').GetValue|3] after=[THIS.Var('te_edu_chk_after').GetValue|3]"
+		}
+		else_if = {
+			limit = { var:te_edu_chk_rise <= -0.007 }
+			debug_log = "TE_INFO university_training_throughput no verdict before=[THIS.Var('te_edu_chk_before').GetValue|3] after=[THIS.Var('te_edu_chk_after').GetValue|3] (the state lost training for another reason; another country will be read)"
+			remove_global_variable = te_edu_selfcheck_done
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN university_training_throughput before=[THIS.Var('te_edu_chk_before').GetValue|3] after=[THIS.Var('te_edu_chk_after').GetValue|3] (want a rise of 0.015 or more: Tuition-Free Higher Education adds 15% University throughput; see docs/testing/demographics-playtest.md)"

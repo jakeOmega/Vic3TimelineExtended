@@ -1107,6 +1107,16 @@ So some costs paid the player, and a refund charged them. The rules:
 
 `test_money_rounding.py` fails on a script value that is a share of GDP or income and rounds it whole.
 
+## `credit` Wraps Past 2,147,483,647: Read `scaled_debt`, or `te_credit_limit` for the Amount
+
+`credit`, a country's debt ceiling, comes back as a signed 32-bit number, though the save holds the real one. In a 2026
+start (2026-12-25) it read negative for the US, India and China, whose saves held up to £5.74 billion. A ratio of debt to
+the ceiling is `scaled_debt`, the engine's own. For the amount, `te_credit_limit` (`te_construction_market_ai_values.txt`)
+puts the engine's own floor under the reading: £100,000 and half of GDP (`COUNTRY_MIN_CREDIT_BASE`,
+`COUNTRY_MIN_CREDIT_SCALED`), below which only a wrapped figure falls. `gdp` doesn't wrap (the section above). Whether
+`principal`, `gold_reserves`, `gold_reserves_limit` and `investment_pool` do isn't known; the AI probe's `TE_AIP S F1`
+line prints all of them beside `credit`. `test_credit_reads.py` fails on a new bare read.
+
 ## Repeated `min` / `max` in a script value are sequential clamps
 
 `min` and `max` are applied in the order they appear, clamping the running total each time, so repeating `max` is how you write "take the smallest of these". `value = A  max = B  max = C  min = 0` is `clamp(min(A, B, C), 0, ∞)`. Vanilla does it (`common/script_values/negotiation_values.txt`). Order matters relative to the arithmetic: a `multiply = -1` **after** `min = 0` negates the clamped result, which is the clean way to turn a "how much can I move" magnitude into a signed negative rate.
