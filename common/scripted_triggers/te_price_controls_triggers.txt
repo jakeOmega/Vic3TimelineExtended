@@ -74,7 +74,8 @@ te_prc_ai_affords = {
 }
 
 # Scope: AI country. Would stage $N$ take it out of the High or the Very High price
-# band? Leaving the lowest of the costly bands, Elevated, isn't worth a stage.
+# band, with room to spare? Leaving the lowest of the costly bands, Elevated, isn't
+# worth a stage.
 te_prc_ai_worth = {
 	OR = {
 		AND = {
@@ -84,7 +85,7 @@ te_prc_ai_worth = {
 			}
 			te_prc_paid_at_$N$ < {
 				value = te_mon_band_edge_high
-				subtract = te_prc_ai_margin
+				subtract = te_prc_ai_clearance
 			}
 		}
 		AND = {
@@ -94,8 +95,22 @@ te_prc_ai_worth = {
 			}
 			te_prc_paid_at_$N$ < {
 				value = te_mon_band_edge_very_high
-				subtract = te_prc_ai_margin
+				subtract = te_prc_ai_clearance
 			}
+		}
+	}
+}
+
+# Scope: AI country. Is it out of one of them now thanks to stage $N$?
+te_prc_ai_helps = {
+	OR = {
+		AND = {
+			var:te_inflation >= te_mon_band_edge_high
+			te_prc_paid_at_$N$ < te_mon_band_edge_high
+		}
+		AND = {
+			var:te_inflation >= te_mon_band_edge_very_high
+			te_prc_paid_at_$N$ < te_mon_band_edge_very_high
 		}
 	}
 }

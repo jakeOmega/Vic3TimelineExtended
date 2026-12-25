@@ -35,11 +35,14 @@ te_prc_event_days = 1460
 te_prc_release_max = 10
 
 # The AI: the share of its bureaucracy that must be spare before it adds a stage;
-# how far past the edge of a price band its inflation and its result must be; and
-# the Pent-up Prices it keeps ceilings for in peacetime, while they still fall by
+# how far over the edge of a price band its inflation must be, and how far under it
+# a stage must bring what people pay, for it to change stage and to start controls
+# at all (they weaken as Pent-up Prices grow, so a start needs room); and the
+# Pent-up Prices it keeps ceilings for in peacetime, while they still fall by
 # te_prc_ai_falling a year.
 te_prc_ai_spare = 0.12
 te_prc_ai_margin = 0.5
+te_prc_ai_start_margin = 2
 te_prc_ai_pent = 8
 te_prc_ai_falling = 1
 
@@ -192,6 +195,13 @@ te_prc_out_now = {
 	}
 }
 
+# The taxes lost to them at first if controls end now, percent (one point of
+# te_prc_release_modifier is 1%).
+te_prc_waste_at_0 = {
+	value = te_prc_out_at_0
+	max = te_prc_release_max
+}
+
 # Scope: country. How fast the prices people pay would rise under each stage.
 te_prc_paid_at_0 = {
 	value = 0
@@ -273,10 +283,19 @@ te_prc_crime = {
 	}
 }
 
+# Scope: AI country. How far under a band's edge a stage must bring it.
+te_prc_ai_clearance = {
+	value = te_prc_ai_start_margin
+	if = {
+		limit = { te_prc_controlled = yes }
+		value = te_prc_ai_margin
+	}
+}
+
 # Scope: AI country. The stage its government wants: none, unless the war with a
-# great power makes one worth its cost, or there are Pent-up Prices to keep in for
-# the war or to let down slowly after it. Controls start only with none of those left, so they aren't switched off
-# and on within a war. A stage goes when bureaucracy runs out.
+# great power makes one worth its cost, or there are Pent-up Prices to let down
+# slowly. It keeps the stage it has while that still puts it in a lower price band.
+# Controls start only with nothing pent up. A stage goes when bureaucracy runs out.
 te_prc_ai_stage = {
 	value = 0
 	if = {
@@ -305,9 +324,17 @@ te_prc_ai_stage = {
 	}
 	else_if = {
 		limit = {
-			te_prc_controlled = yes
 			te_prc_great_war = yes
-			var:te_prc_pent >= te_prc_ai_pent
+			OR = {
+				AND = {
+					te_prc_at_stage = { N = 1 }
+					te_prc_ai_helps = { N = 1 }
+				}
+				AND = {
+					te_prc_at_stage = { N = 2 }
+					te_prc_ai_helps = { N = 2 }
+				}
+			}
 		}
 		add = var:te_prc_stage
 	}
