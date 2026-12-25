@@ -1,8 +1,8 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Twenty-three test games had run by December 24, 2026, none
+What only the game can show about `companions/late_start_1946`. Twenty-four test games had run by December 25, 2026, none
 with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth and
-the twenty-second and twenty-third to January 1954, and the twenty-first to January 1948.
+the twenty-second and twenty-third to January 1954, the twenty-first to January 1948 and the twenty-fourth to January 1956.
 
 Holding since the fourteenth: no empire freed whole before 1951. India divided on June 1, 1947 in all but two games since the
 tenth; in those Britain's AI chose a dominion (21st) or refused (20th), and three such answers in 23 are the odds it is
@@ -22,16 +22,29 @@ became a colony; the 1946 parties took (`late_start_parties`), ten groups moved 
 members. By the logs: China's war ended in April 1949 with a Nationalist victory, Vietnam settled without a war or a
 treaty, Palestine became one state, and 237 self-checks were OK.
 
-What the twenty-fourth plays first:
+Seen to work in the twenty-fourth (build 838db2d): NATO in May 1949 with Britain, France, the Netherlands and Portugal, and no
+war between it and Moscow after that; no atomic bomb used in ten years; Stalin ruled until March 1953 and an heir followed;
+Japan's peace treaty, Libya, the Sudan, Ghana's first government, the Malayan and Kenyan emergencies and Morocco's sultan near
+their dates; a third of the people out of work in the first days of 1946 and hardly anybody from 1948 on, in India and China
+too, where 80% are peasants; American peasants 14% in 1948 and 1% from 1954; American cars 42% under their base price in 1948
+and back near it by 1955. 249 self-checks were OK. Six were BROKEN, five of them the main mod's own.
+
+What the twenty-fifth plays first:
 
 | Seen before | Changed |
 |---|---|
-| The Soviet AI opened a play to make Denmark a protectorate in June 1949, a month after it joined NATO. America came in, the war ran past 1953, and each used atomic bombs in 1950 (23rd) | NATO's AI members and Moscow's AI camp in Europe have a truce of six years from the day each joined (`te_late_start_nato_deters`). Look for any play across the line, and any before NATO |
-| Stalin died of old age on March 4, 1950, a day the engine had drawn when the game was made (23rd, probably the 22nd too) | From the twenty-fifth game on nobody dies of old age before they really did (check `late_start_old_age`, September 1946), and he not before his stroke. The twenty-fourth plays without that and may lose him early again. Expect te_ecw.78 in March 1953 and the check `late_start_stalins_heir` a month or two later |
-| Peasants in Britain and France rose from 25% and 35% in January 1946 to half in 1947 and stayed there, their colonies counted in; unemployed: 11% in India, 14% in China, 13% to 16% in Germany's western zones in January 1948 (23rd) | States shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
-| American peasants rose from 18.5% in 1948 to 23.5% in 1954 with few out of work (22nd), but fell from 13% to 3% (23rd) | The census no longer raises the share of Americans who work from 30 to 34 in 100 so soon |
-| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | America opens with 214, for 75% of the world's cars (really 82%), and 27 countries make cars instead of 50. They still earn well as the game opens, so look for the price again: investors may go on building |
-| Denmark, Finland and Ireland opened with 16, 13 and 12 goods more than 40% over their base price, and with services 52% to 99% under it; two years later 6, 11 and 7 goods still were (23rd) | They sell what they really sold (`data/exports.csv`) |
+| West Germany took in Austria on February 1, 1953 and faced Britain in a nuclear crisis that spring. Within the year most of Europe was at war, and by the summer of 1954 Germany was in zones again (24th; Austria went in the 22nd too) | The AI takes in no country of its own nation before 1966, by a union or by war (`te_ai_may_found_unions`) |
+| Stalin died of old age on March 4, 1950, a day the engine had drawn when the game was made (23rd, probably the 22nd too). The day is drawn anew each game: April 1966 in the 24th | Nobody dies of old age before they really did (check `late_start_old_age`, September 1946), and Stalin not before his stroke. Expect te_ecw.78 in March 1953 and the check `late_start_stalins_heir` a month or two later |
+| Shared states got their farmland from an effect of ours | The main mod gives it to them (PR 3050): `late_start_split_land` and `arable_shared_region` should both be OK |
+
+Still open after the twenty-fourth:
+
+- Israel had fewer than 3 battalions a month after its founding (`late_start_israel` BROKEN), 3 in its war, and lost it.
+- Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
+  to 0.46 in Finland between 1948 and 1955. Finland's trade centers are 18% staffed and Switzerland's 33%, and fruit, tobacco,
+  copper, rubber and coffee cost far too much there.
+- Both Chinas stand still from 1948: the Communists' GDP falls by a quarter.
+- Algeria chose home rule in the first month, a less likely answer, so its war is still unplayed.
 
 ## How to run
 
