@@ -130,6 +130,13 @@ te_io_outsider = {
 	}
 }
 
+# No member of scope:te_io_o is a rival of the country in scope, whichever declared
+# it. Scope: country.
+te_io_seat_clear = {
+	NOT = { any_rival_country = { te_io_outsider = no } }
+	NOT = { any_rivaling_country = { te_io_outsider = no } }
+}
+
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it.
 te_io_threat = {
 	save_temporary_scope_as = te_io_tc
@@ -264,7 +271,16 @@ te_io_callable = {
 	NOT = { has_truce_with = scope:te_io_att }
 	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_att } }
 	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_att } }
-	NOT = { te_io_defends_with = { TARGET = scope:te_io_att } }
+	NOT = {
+		global_var:te_io_store = {
+			any_in_list = {
+				variable = te_io_all
+				var:te_io_k = 1
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_att }
+			}
+		}
+	}
 	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_target } }
 	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_target } }
 	scope:te_io_att = {

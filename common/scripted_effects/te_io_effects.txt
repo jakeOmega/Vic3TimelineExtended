@@ -271,6 +271,8 @@ te_io_draft = {
 				scope:te_io_o = {
 					add_to_variable_list = { name = te_io_w target = scope:te_io_c }
 					change_variable = { name = te_io_wn add = 1 }
+					# Counted in, so the price asked of the founder is the full one.
+					change_variable = { name = te_io_n add = 1 }
 				}
 			}
 		}
@@ -346,7 +348,10 @@ te_io_activate = {
 				variable = te_io_w
 				save_scope_as = te_io_c
 				if = {
-					limit = { te_io_stance >= te_io_join_at }
+					limit = {
+						influence >= te_io_price
+						te_io_seat_clear = yes
+					}
 					te_io_join = yes
 				}
 			}

@@ -310,6 +310,14 @@ te_io_opinion = {
 			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
 			add = -60
 		}
+		# Each member more makes a common defense dearer.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_k = 1
+				influence < 10
+			}
+			add = -60
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 4 }
