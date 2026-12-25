@@ -30,12 +30,9 @@ te_six_month_on_action = {
 			te_six_census = yes
 		}
 		te_six_watch = yes
-# STAGED
-		te_six_stage = yes
-# END STAGED
 		if = {
 			limit = {
-				game_date >= 1947.11.1
+				game_date >= 1955.9.1
 				NOT = { has_global_variable = te_six_off }
 			}
 			te_six_census = yes
@@ -44,7 +41,7 @@ te_six_month_on_action = {
 		}
 		else_if = {
 			limit = {
-				game_date >= 1948.2.1
+				game_date >= 1955.12.1
 				NOT = { has_global_variable = te_six_left_done }
 			}
 			set_global_variable = te_six_left_done
