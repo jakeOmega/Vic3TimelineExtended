@@ -115,13 +115,16 @@ ch_we_tick = {
 			set_global_variable = { name = ch_we_$E$_timer value = ch_we_call_months }
 			set_global_variable = { name = ch_we_$E$_wsum value = 0 }
 			# the AI answers first, so a player's window shows its chance
-			# against their bids
+			# against their bids. Hosting costs up to 5.5% of GDP over the
+			# years, so none bids in default or deep in debt.
 			every_country = {
 				limit = {
 					is_ai = yes
 					has_journal_entry = je_cultural_hegemony
 					has_variable = ch_soft_power
 					is_at_war = no
+					in_default = no
+					scaled_debt < 0.5
 				}
 				if = {
 					limit = { var:ch_soft_power >= 600 }

@@ -50,7 +50,8 @@ ch_increase_program_funding_button = {
 				add = 20
 			}
 			if = {
-				limit = { has_variable = ch_total var:ch_total < 5 }
+				# not where the button below steps it down
+				limit = { has_variable = ch_total var:ch_total >= 2 var:ch_total < 5 }
 				add = 10
 			}
 		}
@@ -130,6 +131,16 @@ ch_world_exposition_button = {
 			limit = { influence < ch_program_ai_influence_start }
 			multiply = 0
 		}
+		# and a budget that can carry it, as for a funding step above
+		if = {
+			limit = {
+				OR = {
+					in_default = yes
+					net_fixed_income <= ch_program_funding_cost_mult
+				}
+			}
+			multiply = 0
+		}
 	}
 
 	possible = {
@@ -169,6 +180,10 @@ ch_disable_world_exposition_button = {
 			limit = { influence < 0 }
 			add = te_ai_influence_deficit_repeal_weight
 		}
+		if = {
+			limit = { in_default = yes }
+			add = 100
+		}
 	}
 
 	possible = {
@@ -204,8 +219,9 @@ ch_global_media_campaign_button = {
 			add = 20
 		}
 		if = {
+			# the stop button's own reason, or it would start and stop in turn
 			limit = { ch_trails_hegemon = yes }
-			add = -30
+			multiply = 0
 		}
 		# Only with influence to spare after the campaign's cost
 		if = {
@@ -280,8 +296,9 @@ ch_cultural_protectionism_button = {
 			add = 20
 		}
 		if = {
+			# the stop button's own reason, or it would start and stop in turn
 			limit = { has_variable = ch_total var:ch_total >= 10 }
-			add = -25
+			multiply = 0
 		}
 	}
 
