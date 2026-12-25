@@ -17,6 +17,7 @@ te_modern_start_opening = {
 		te_modern_start_log_census = yes
 		te_modern_start_people_again = yes
 		te_modern_start_skills_again = yes
+		te_modern_start_join_parties = yes
 		te_modern_start_only_party = yes
 		# Vanilla's election_contextual_events.4 kills party leaders over 60; its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }

@@ -125,5 +125,6 @@ te_modern_start_nations_month = {
 			debug_log = "TE_SELF_CHECK BROKEN modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0] (more rulers of January 1 are gone than deaths explain: the TE_LATE_START ruler lines name them)"
 		}
 		te_modern_start_log_laws = yes
+		te_modern_start_check_parties = yes
 	}
 }

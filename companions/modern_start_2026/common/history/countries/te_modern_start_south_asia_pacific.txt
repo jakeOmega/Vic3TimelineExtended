@@ -847,8 +847,10 @@ COUNTRIES = {
 		set_next_election_date = 2029.10.15
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_devout }
 	}
 	c:MCR ?= {
 		set_country_type = recognized

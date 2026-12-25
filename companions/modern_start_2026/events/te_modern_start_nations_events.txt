@@ -7,6 +7,7 @@ te_modern_start_nations.1 = {
 	hidden = yes
 
 	immediate = {
+		te_modern_start_join_parties = yes
 		te_modern_start_seat_governments = yes
 		te_modern_start_restore_rulers = yes
 	}
