@@ -10804,24 +10804,24 @@
   "es": "Celebrado este mes: [ROOT.GetCountry.GetCustom('ch_we_event_name')]."
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! del mundial. Baja en 2 en cada recuento, aproximadamente cada seis meses."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "es": "[concept_cultural_pull] bruto total obtenido: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], cerca del #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! del mundial. Baja en 1 en cada recuento, aproximadamente cada seis meses."
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -69680,8 +69680,8 @@
   "es": "Nuestra probabilidad es de aproximadamente #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!. Baja si otros países pujan. El anfitrión se elige cuando se cierran las pujas."
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "es": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos cuatro años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "es": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos ocho años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -69736,8 +69736,8 @@
   "es": "Nuestra probabilidad es de aproximadamente #v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!. Baja si otros países pujan. El anfitrión se elige cuando se cierran las pujas."
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "es": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos cuatro años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "es": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos ocho años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
  },
  "te_we_filter_all": {
   "en": "All",
@@ -69820,8 +69820,8 @@
   "es": "Nuestra probabilidad es de aproximadamente #v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!. Baja si otros países pujan. El anfitrión se elige cuando se cierran las pujas."
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "es": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos cuatro años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "es": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nEl anfitrión construye durante 45 meses. Su año suma [concept_cultural_pull|l] bruto, que se desvanece a lo largo de unos ocho años. Durante doce meses tiene además #P +5%#! de [concept_prestige|l], #P +25%#! de producción turística y #P +2#! de [concept_ch_soft_power|l] al mes."
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -69936,8 +69936,8 @@
   "es": "Tenemos #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! de [concept_ch_soft_power|l]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
-  "es": "#P +5%#! de [concept_prestige|l]\\n#P +25%#! de producción turística\\n#P +2#! de [concept_ch_soft_power|l] al mes\\n[concept_cultural_pull] bruto, que se desvanece a lo largo de unos cuatro años"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
+  "es": "#P +5%#! de [concept_prestige|l]\\n#P +25%#! de producción turística\\n#P +2#! de [concept_ch_soft_power|l] al mes\\n[concept_cultural_pull] bruto, que se desvanece a lo largo de unos ocho años"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",

@@ -3956,8 +3956,8 @@
   "ja": "世界的イベント"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
-  "ja": "世界的イベントとは、万国博覧会、五輪競技、ワールドカップを指します。各イベントは、[concept_ch_soft_power]を入札した国々の中から抽選で開催国が決まり、約4年後に開催されます。世界的イベントのウィンドウでは、各イベントの時期が確認でき、入札もできます。\\n\\n入札額が大きいほど、世界の[concept_cultural_pull]に占めるシェアが大きいほど、そしてイベントの得意分野における[concept_ch_fit]が高いほど、入札国の当選確率は上がります。悪名は確率を下げ、過去20年以内に同じイベントを開催していた場合も下がります。落選した国には入札額の半分が戻ります。\\n\\n当選国はすぐに一定額を支払い、建設期間中は毎週の費用を負担します。その年は素点の文化的引力が15加わりますが、ボイコットや失敗があるとその分減り、約4年かけて薄れていきます。"
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "ja": "世界的イベントとは、万国博覧会、五輪競技、ワールドカップを指します。各イベントは、[concept_ch_soft_power]を入札した国々の中から抽選で開催国が決まり、約4年後に開催されます。世界的イベントのウィンドウでは、各イベントの時期が確認でき、入札もできます。\\n\\n入札額が大きいほど、世界の[concept_cultural_pull]に占めるシェアが大きいほど、そしてイベントの得意分野における[concept_ch_fit]が高いほど、入札国の当選確率は上がります。悪名は確率を下げ、過去20年以内に同じイベントを開催していた場合も下がります。落選した国には入札額の半分が戻ります。\\n\\n当選国はすぐに一定額を支払い、建設期間中は毎週の費用を負担します。その年は素点の文化的引力が15加わりますが、ボイコットや失敗があるとその分減り、約8年かけて薄れていきます。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -23064,8 +23064,8 @@
   "ja": "計画責任者へ。[ROOT.GetCountry.GetCustom('te_crew_word')]選考委員会の議事録。委員会は候補者を三人に絞った。民間人の志願者、軍のテストパイロット、研究科学者である。三人とも健康診断と遠心機試験に合格しており、教官たちは、誰でもこのミッションを飛べると報告している。パイロットは高性能機での飛行時間が最も長く、必要な指導も最も少なかった。科学者は軌道上で行う一連の実験を提案し、最初の飛行からデータを持ち帰る。志願者には、他の二人を合わせたよりも多くの手紙が国民から寄せられた。委員会は合意に至らず、選択を政府に委ねる。"
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "ja": "非の打ちどころのない党歴を持つ、労働者階級の子。"
+  "en": "A loyal member of the Party, with a spotless record.",
+  "ja": "非の打ちどころのない経歴を持つ、忠実な党員。"
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",

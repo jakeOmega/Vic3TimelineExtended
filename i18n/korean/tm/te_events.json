@@ -3956,8 +3956,8 @@
   "ko": "세계 행사"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
-  "ko": "세계 행사는 세계 박람회, 올림픽 경기, 월드컵입니다. 각 행사는 [concept_ch_soft_power]를 걸고 유치 신청한 국가 사이의 추첨으로 개최국이 정해지며, 약 4년 뒤에 열립니다. '세계 행사' 창에서 각 행사의 예정 시기를 확인하고 유치 신청을 할 수 있습니다.\\n\\n신청액이 클수록, 세계 [concept_cultural_pull] 점유율이 높을수록, 행사의 전문 분야에 대한 [concept_ch_fit]가 높을수록 당첨 확률이 올라갑니다. 악명은 확률을 낮추며, 최근 20년 안에 해당 행사를 개최한 적이 있어도 낮아집니다. 탈락한 국가는 신청액의 절반을 돌려받습니다.\\n\\n개최국은 일시금을 지불하고 준비하는 동안 매주 비용을 부담합니다. 개최한 해에는 문화적 흡인력 원점수 15가 추가되며, 보이콧과 차질이 있으면 그보다 적어지고, 약 4년에 걸쳐 사라집니다."
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "ko": "세계 행사는 세계 박람회, 올림픽 경기, 월드컵입니다. 각 행사는 [concept_ch_soft_power]를 걸고 유치 신청한 국가 사이의 추첨으로 개최국이 정해지며, 약 4년 뒤에 열립니다. '세계 행사' 창에서 각 행사의 예정 시기를 확인하고 유치 신청을 할 수 있습니다.\\n\\n신청액이 클수록, 세계 [concept_cultural_pull] 점유율이 높을수록, 행사의 전문 분야에 대한 [concept_ch_fit]가 높을수록 당첨 확률이 올라갑니다. 악명은 확률을 낮추며, 최근 20년 안에 해당 행사를 개최한 적이 있어도 낮아집니다. 탈락한 국가는 신청액의 절반을 돌려받습니다.\\n\\n개최국은 일시금을 지불하고 준비하는 동안 매주 비용을 부담합니다. 개최한 해에는 문화적 흡인력 원점수 15가 추가되며, 보이콧과 차질이 있으면 그보다 적어지고, 약 8년에 걸쳐 사라집니다."
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -23064,8 +23064,8 @@
   "ko": "[ROOT.GetCountry.GetCustom('te_crew_word')] 선발 위원회 회의록, 계획 책임자 앞. 위원회는 후보를 세 명으로 좁혔다. 민간인 지원자, 군 시험 조종사, 연구 과학자이다. 세 사람 모두 신체검사와 원심 분리기 훈련을 통과했으며, 교관들은 누구든 임무를 수행할 수 있다고 보고한다. 조종사는 고성능 항공기 비행시간이 가장 길고 교육이 가장 적게 필요했다. 과학자는 궤도에서 수행할 일련의 실험을 제안했으며, 첫 비행에서 자료를 가져올 것이다. 지원자는 나머지 두 사람을 합친 것보다 많은 국민의 편지를 받았다. 위원회는 합의에 이르지 못해 선택을 정부에 넘긴다."
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "ko": "흠 없는 당 경력을 지닌, 노동 계급의 아들딸."
+  "en": "A loyal member of the Party, with a spotless record.",
+  "ko": "흠 없는 경력을 지닌 충성스러운 당원."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",

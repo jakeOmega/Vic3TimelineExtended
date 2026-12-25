@@ -10784,24 +10784,24 @@
   "ru": "Проведено в этом месяце: [ROOT.GetCountry.GetCustom('ch_we_event_name')]."
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! мирового. Оно снижается на 2 при каждом пересчёте, примерно раз в полгода."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! мирового. Оно снижается на 1 при каждом пересчёте, примерно раз в полгода."
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! мирового. Оно снижается на 2 при каждом пересчёте, примерно раз в полгода."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! мирового. Оно снижается на 1 при каждом пересчёте, примерно раз в полгода."
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! мирового. Оно снижается на 2 при каждом пересчёте, примерно раз в полгода."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! мирового. Оно снижается на 1 при каждом пересчёте, примерно раз в полгода."
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! мирового. Оно снижается на 2 при каждом пересчёте, примерно раз в полгода."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! мирового. Оно снижается на 1 при каждом пересчёте, примерно раз в полгода."
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! мирового. Оно снижается на 2 при каждом пересчёте, примерно раз в полгода."
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ru": "Всего получено исходного [Concept('concept_cultural_pull','культурного притяжения')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], около #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! мирового. Оно снижается на 1 при каждом пересчёте, примерно раз в полгода."
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -69624,8 +69624,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -69680,8 +69680,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_filter_all": {
   "en": "All",
@@ -69764,8 +69764,8 @@
   "ru": "Наш шанс — около #v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!. Он снизится, если ставки сделают другие страны. Хозяина выберут по окончании приёма ставок."
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ru": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ru": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nХозяин строит 45 месяцев. Его год добавляет чистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет. Двенадцать месяцев он также получает #P +5%#! [Concept('concept_prestige','престижа')], #P +25%#! к туристическому продукту и #P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц."
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -69880,8 +69880,8 @@
   "ru": "У нас есть #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#! ед. [Concept('concept_ch_soft_power','мягкой силы')]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
-  "ru": "#P +5%#! [Concept('concept_prestige','престижа')]\\n#P +25%#! к туристическому продукту\\n#P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за четыре года"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
+  "ru": "#P +5%#! [Concept('concept_prestige','престижа')]\\n#P +25%#! к туристическому продукту\\n#P +2#! ед. [Concept('concept_ch_soft_power','мягкой силы')] в месяц\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')], которое угасает примерно за восемь лет"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",

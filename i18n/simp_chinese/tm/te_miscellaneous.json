@@ -10780,24 +10780,24 @@
   "zh": "本月已举办：[ROOT.GetCountry.GetCustom('ch_we_event_name')]。"
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。每次重新核算时减少2点，大约每六个月一次。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "zh": "累计获得的原始[concept_cultural_pull]：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]，约占世界的#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。每次重新核算时减少1点，大约每六个月一次。"
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -69416,8 +69416,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -69472,8 +69472,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_filter_all": {
   "en": "All",
@@ -69556,8 +69556,8 @@
   "zh": "我们的几率约为#v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!。若其他国家出价，几率会下降。主办国在出价截止时选定。"
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "zh": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约四年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "zh": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n主办国建设45个月。其主办年增加原始[concept_cultural_pull]，约八年间逐渐消退。在十二个月内还获得#P +5%#![concept_prestige]、#P +25%#!旅游产出和每月#P +2#![concept_ch_soft_power]。"
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -69672,8 +69672,8 @@
   "zh": "我们拥有#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#![concept_ch_soft_power]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
-  "zh": "#P +5%#![concept_prestige]\\n#P +25%#!旅游产出\\n每月#P +2#![concept_ch_soft_power]\\n原始[concept_cultural_pull]，约四年间逐渐消退"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
+  "zh": "#P +5%#![concept_prestige]\\n#P +25%#!旅游产出\\n每月#P +2#![concept_ch_soft_power]\\n原始[concept_cultural_pull]，约八年间逐渐消退"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",

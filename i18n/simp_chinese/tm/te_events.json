@@ -3956,8 +3956,8 @@
   "zh": "世界事件"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about four years.",
-  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。世界事件窗口显示每项事件的预定时间，并接受我们的出价。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约四年内逐渐消退。"
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。世界事件窗口显示每项事件的预定时间，并接受我们的出价。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约八年内逐渐消退。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -23064,8 +23064,8 @@
   "zh": "[ROOT.GetCountry.GetCustom('te_crew_word')]遴选委员会致计划主任的会议纪要。委员会已把候选人缩减为三人：一名平民志愿者、一名军事试飞员和一名研究科学家。三人均通过了体检和离心机测试，教官报告说其中任何一人都能完成这次任务。飞行员在高性能飞机上的飞行小时数最多，所需的指导也最少。科学家提出了一套可在轨道上进行的实验，并会从首次飞行中带回数据。志愿者收到的公众来信比另外两人加起来还多。委员会无法达成一致，把选择交由政府决定。"
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "zh": "一位出身工人阶级、党内履历清白无瑕的儿女。"
+  "en": "A loyal member of the Party, with a spotless record.",
+  "zh": "一位忠诚的党员，履历清白无瑕。"
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",

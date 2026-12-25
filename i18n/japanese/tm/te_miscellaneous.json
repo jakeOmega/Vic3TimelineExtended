@@ -10780,24 +10780,24 @@
   "ja": "今月の開催：[ROOT.GetCountry.GetCustom('ch_we_event_name')]。"
  },
  "ch_we_held_total_even_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。約6か月ごとの集計のたびに2ずつ減ります。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_even')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_even')|1]%#!。約6か月ごとの集計のたびに1ずつ減ります。"
  },
  "ch_we_held_total_m1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。約6か月ごとの集計のたびに2ずつ減ります。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m1')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m1')|1]%#!。約6か月ごとの集計のたびに1ずつ減ります。"
  },
  "ch_we_held_total_m3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。約6か月ごとの集計のたびに2ずつ減ります。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_m3')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_m3')|1]%#!。約6か月ごとの集計のたびに1ずつ減ります。"
  },
  "ch_we_held_total_p1_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。約6か月ごとの集計のたびに2ずつ減ります。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p1')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p1')|1]%#!。約6か月ごとの集計のたびに1ずつ減ります。"
  },
  "ch_we_held_total_p3_tt": {
-  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 2 at each recount, about every six months.",
-  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。約6か月ごとの集計のたびに2ずつ減ります。"
+  "en": "Total raw [concept_cultural_pull] gained: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0], about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#! of the world's. It falls by 1 at each recount, about every six months.",
+  "ja": "獲得した素点の[concept_cultural_pull]の合計：[ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_total_p3')|=+0]、世界全体の約#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_held_part_p3')|1]%#!。約6か月ごとの集計のたびに1ずつ減ります。"
  },
  "ch_we_held_tt": {
   "en": "Raw [concept_cultural_pull] from hosting the [ROOT.GetCountry.GetCustom('ch_we_event_name')]: [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_gain_value')|=+0]",
@@ -69392,8 +69392,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_cup_tt": {
-  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_cup_name$#!\\n$te_we_cup_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_fair_about": {
   "en": "The World's Fair is held about every five years.\\n[concept_ch_fit] in Industry, Science and Art strengthens a bid.",
@@ -69448,8 +69448,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_fair_tt": {
-  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_fair_name$#!\\n$te_we_fair_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_filter_all": {
   "en": "All",
@@ -69532,8 +69532,8 @@
   "ja": "我々の確率は約#v [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_now')|0]%#!です。他国が入札すると下がります。開催国は入札締め切り時に決まります。"
  },
  "te_we_games_tt": {
-  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about four years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
-  "ja": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約4年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
+  "en": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\nThe host builds for 45 months. Its year adds raw [concept_cultural_pull], which fades over about eight years. For twelve months it also has #P +5%#! [concept_prestige], #P +25%#! tourism output and #P +2#! [concept_ch_soft_power] a month.",
+  "ja": "#header $ch_we_games_name$#!\\n$te_we_games_about$\\n\\n開催国は45か月かけて建設します。開催の年には素点の[concept_cultural_pull]が加わり、約8年かけて薄れます。12か月間は[concept_prestige]が#P +5%#!、観光産出量が#P +25%#!、[concept_ch_soft_power]が毎月#P +2#!になります。"
  },
  "te_we_need_hegemony_tt": {
   "en": "We have the $je_cultural_hegemony$ [concept_journal_entry]",
@@ -69648,8 +69648,8 @@
   "ja": "保有：#v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#!の[concept_ch_soft_power]"
  },
  "te_we_year_text": {
-  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about four years",
-  "ja": "[concept_prestige]が#P +5%#!\\n観光産出量が#P +25%#!\\n[concept_ch_soft_power]が毎月#P +2#!\\n素点の[concept_cultural_pull]（約4年かけて薄れる）"
+  "en": "#P +5%#! [concept_prestige]\\n#P +25%#! tourism output\\n#P +2#! [concept_ch_soft_power] a month\\nRaw [concept_cultural_pull], which fades over about eight years",
+  "ja": "[concept_prestige]が#P +5%#!\\n観光産出量が#P +25%#!\\n[concept_ch_soft_power]が毎月#P +2#!\\n素点の[concept_cultural_pull]（約8年かけて薄れる）"
  },
  "te_window_colonial_empire_open_journal_tt": {
   "en": "Opens $je_colonial_empire$ in the journal, which shows these same panels.",
