@@ -937,7 +937,7 @@ class CultureTest(unittest.TestCase):
 
     def test_mistakes_in_specialties(self):
         for tag, chosen, said in (("ARA", "faith;art", "2 specialties in 1 slots"), ("BRZ", "music=0.4", "close music"),
-                                  ("GSV", "faith", "close faith"), ("USA", "chess", "no specialty"), ("USA", "art=2", "not between")):
+                                  ("RUS", "faith", "close faith"), ("USA", "chess", "no specialty"), ("USA", "art=2", "not between")):
             found = self.culture.specialty_problems({"tag": tag, "specialties": chosen})
             self.assertTrue(any(said in line for line in found), (tag, found))
 
