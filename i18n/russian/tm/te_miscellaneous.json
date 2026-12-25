@@ -21063,6 +21063,10 @@
   "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "ru": "Сворачивание, осталось лет: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
+ "gw_aerosol_treaties_on_tt": {
+  "en": "Treaties can govern Aerosol Injection",
+  "ru": "Договоры могут регулировать закачку аэрозолей"
+ },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
   "ru": "Свернуть"
@@ -28724,8 +28728,8 @@
   "ru": "Автономия колонии падает на #v 30#! и ещё на #v 0,4#! каждый месяц. Её специализации работают на нас на #v 80%#!, пока действует хартия."
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
-  "ru": "При полноценных колониях гарнизон — это #v 2#! батальона морской пехоты, высаженных флотом в течение года. На Луне, Меркурии, Венере, Марсе и Титане засчитываются и наши морпехи в любой нашей колонии там. Если никто не высадится, приказ теряет силу."
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
+  "ru": "При полноценных колониях гарнизон — это #v 2#! батальона морской пехоты, высаженных флотом в течение года. На Луне и Марсе засчитываются и наши морпехи в любой нашей колонии там. Если никто не высадится, приказ теряет силу."
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -28952,8 +28956,8 @@
   "ru": "Посадка в Море Спокойствия"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
-  "ru": "Мы решили заселить ещё свободные места ($te_decision_resume_solar_colonization$)"
+  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
+  "ru": "Мы решили заселить Луну, теперь, когда все остальные участки заняты ($te_decision_resume_solar_colonization$)"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -30048,8 +30052,8 @@
   "ru": "Открывает «Морпехи», чтобы выбрать, в каких наших колониях здесь высаживаются морпехи флота и сколько."
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
-  "ru": "В этой колонии высаживаются морпехи с борта, до указанного количества, как её гарнизон. Каждый батальон затрудняет захват колонии, а на Луне, Меркурии, Венере, Марсе и Титане — каждой нашей колонии там."
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
+  "ru": "В этой колонии высаживаются морпехи с борта, до указанного количества, как её гарнизон. Каждый батальон затрудняет захват колонии, а на Луне и Марсе — каждой нашей колонии там."
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -30664,8 +30668,8 @@
   "ru": "Поставить в очередь Культурный центр: укомплектованный уровень даёт #v +3%#! к культурному притяжению, #v +1%#! к престижу и #v +1#! к [Concept('concept_sr_resort_draw','притоку на курорт')] в этой колонии."
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
-  "ru": "Поставить в очередь оборонительные сооружения (только при полноценных колониях). Они ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне, Меркурии, Венере, Марсе и Титане они также защищают другие наши колонии на этом мире."
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
+  "ru": "Поставить в очередь оборонительные сооружения (только при полноценных колониях). Они ведут огонь по вражеским [Concept('concept_sr_space_fleet','космическим флотам')], приближающимся к колонии, и затрудняют её изматывание. На Луне и на Марсе они также защищают другие наши колонии на этом мире."
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -36104,8 +36108,8 @@
   "ru": "Возобновить: $je_space_race_solar_colonization$"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
-  "ru": "Гонка за Солнечную систему окончена, но несколько мест ещё свободны. Заселять их теперь выбор, и наше космическое агентство предлагает сделать его: наша программа колонизации будет работать, пока не будут заняты все они до одного."
+  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
+  "ru": "Все места за пределами Луны заняты, а места на Луне ещё свободны. Заселять их теперь выбор, и наше космическое агентство предлагает сделать его: наша программа колонизации будет работать на Луне, пока та не заполнится."
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -36220,8 +36224,8 @@
   "ru": "Начинаются переговоры с кредиторами, где мы выбираем, какую часть долга списать, либо прерываем их. Их нельзя возобновить в течение #b года#!."
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "ru": "Наша программа $je_space_race_solar_colonization$ работает над заселением ещё свободных мест. За её финансирование и выбранный подход приходится платить, а #b $sr_commercial_space_dividend$#! приостанавливается, пока она идёт, как и всякий раз, когда идёт одна из наших программ. Она останавливается сама, когда все такие места заняты. Завершённая программа сохраняет #b $sr_solar_system_trade$#!."
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "ru": "Наша программа $je_space_race_solar_colonization$ работает над заселением свободных мест на Луне. За её финансирование и выбранный подход приходится платить, а #b $sr_commercial_space_dividend$#! приостанавливается, пока она идёт, как и всякий раз, когда идёт одна из наших программ. Она останавливается сама, когда все лунные места заняты. Завершённая программа сохраняет #b $sr_solar_system_trade$#!."
  },
  "te_declare_non_alignment": {
   "en": "Declare Non-Alignment",

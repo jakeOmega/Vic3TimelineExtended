@@ -88,8 +88,8 @@ types te_national_politics_widget_types
 	### ----------------------------------------------------------------------
 	### The overview (style rule 4): one box a system, two to a row, always
 	### shown. Regional Diversity and Displaced Workers take the second row, the
-	### Legislature and Political Violence the third; Corruption starts a fourth
-	### when it comes. te_nation_panel stacks the rows.
+	### Legislature and Political Violence the third, each while its switch is on
+	### (te_np_leg_on, te_np_ct_on); Corruption starts a fourth when it comes. te_nation_panel stacks the rows.
 	### ----------------------------------------------------------------------
 	type te_np_overview_panel = te_nation_panel {
 		flowcontainer = {
@@ -163,10 +163,13 @@ types te_national_politics_widget_types
 			}
 		}
 		flowcontainer = {
+			visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_leg_on'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_ct_on'), '(CFixedPoint)0' ) )]"
 			direction = horizontal
+			ignoreinvisible = yes
 			spacing = 4
 
 			te_nation_ov_cell = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_leg_on'), '(CFixedPoint)0' )]"
 				tooltip = "te_np_ov_leg_tt"
 				blockoverride "icon" {
 					texture = "gfx/interface/icons/law_icons/parliamentary_republic.dds"
@@ -182,6 +185,7 @@ types te_national_politics_widget_types
 				}
 			}
 			te_nation_ov_cell = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_ct_on'), '(CFixedPoint)0' )]"
 				tooltip = "te_np_ov_ct_tt"
 				blockoverride "icon" {
 					texture = "gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds"
@@ -1088,11 +1092,13 @@ types te_national_politics_widget_types
 			text = "te_np_how_tab"
 		}
 		te_nation_subheader = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_leg_on'), '(CFixedPoint)0' )]"
 			blockoverride "subheader_text" {
 				text = "te_np_how_sub_leg"
 			}
 		}
 		te_nation_note = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_leg_on'), '(CFixedPoint)0' )]"
 			text = "te_np_how_leg"
 		}
 		te_nation_subheader = {
@@ -1104,19 +1110,23 @@ types te_national_politics_widget_types
 			text = "te_nation_how_jud"
 		}
 		te_nation_subheader = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_lc_help_on'), '(CFixedPoint)0' )]"
 			blockoverride "subheader_text" {
 				text = "te_np_how_sub_lc"
 			}
 		}
 		te_nation_note = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_lc_help_on'), '(CFixedPoint)0' )]"
 			text = "te_np_how_lc"
 		}
 		te_nation_subheader = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_ct_on'), '(CFixedPoint)0' )]"
 			blockoverride "subheader_text" {
 				text = "te_np_how_sub_ct"
 			}
 		}
 		te_nation_note = {
+			visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_np_ct_on'), '(CFixedPoint)0' )]"
 			text = "te_np_how_ct"
 		}
 		te_nation_subheader = {

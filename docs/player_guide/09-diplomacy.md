@@ -105,7 +105,6 @@ The humanitarian and cultural articles move people, faiths and cultures.
 | Religious Mission Rights | Colonization | Yes | Each year 5% of the chosen state's pops of other faiths convert to the other side's religion. The side sending the missionaries must be in a Religious Convocation bloc. Neither country can have State Atheism, and the treaty freezes if the conceding country adopts it later. |
 | Cultural Exchange Program | Pan-nationalism | No | Mutual: up to +3 yearly cultural acceptance, +10% prestige and +5 cultural pull, and up to −15 ideological covert defense, by [your partners' share](#articles-that-scale-with-your-partners) of world prestige; better relations. |
 | Visa Waiver | International Relations | No | Mutual: better relations (at most +40) and up to +20% [tourism throughput](08-states.md#tourism-throughput) in every state of both. No effect on migration. It ends if the two go to war or either enacts Closed Borders. |
-| Security Cooperation | International Relations | No | Mutual: better relations (at most +40), 25% less Threat from [networks abroad](07-social-movements.md#networks-abroad) and +3% Foil Chance for both. Three partners count |
 | Population Transfer | Pan-nationalism | Yes | Moves pops of the receiving country's primary cultures out of the conceding country, once. See [population transfers by treaty](#population-transfers-by-treaty). |
 | Return Cultural Property | The Grand Monuments rule | Yes | The conceding country returns every [Grand Monument trophy](02-timeline.md#monument-trophies) taken from the other's lands, once. Each is rebuilt where it stood. |
 | Surrender a Monument | The Grand Monuments rule | Yes | The conceding country gives up the Grand Monument in the chosen state as a trophy, once: the whole of it, a quarter or a tenth, by its form. Never a Grand Shrine. |
@@ -178,7 +177,6 @@ The remaining articles belong to systems with chapters of their own.
 | Emissions Reduction | Global Warming | [Climate and pollution](15-climate.md) |
 | Lease Pacific, Atlantic, Indian, Arctic and Southern Seabed Claims | Global Commons | [The extended timeline](02-timeline.md#leasing-seabed-claims) |
 | Cede Colony | Space Race set to Simple Colonies or Full Colonies | [The space race](16-space.md#ceding-a-colony) |
-| AI Safety Accord | None | [Government, laws and characters](06-politics.md#the-frontier-ai-race) |
 | Grid Interconnection Agreement | None | [Economy and construction](03-economy.md#power-grids) |
 | Corporate Concessions | Private Actors | [Economy and construction](03-economy.md#concessions-abroad) |
 

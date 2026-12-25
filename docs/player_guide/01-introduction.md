@@ -45,8 +45,8 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Skills | Letters, Science, Mechanics, Crafts, Commerce, Command |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
 | Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Leading Firms, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Violence, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
-| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks, Resistance |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Locals by Stage, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
+| Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
 | Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
 | Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
 
@@ -162,12 +162,6 @@ Underground orange and Armed red.
 Illicit Activity colors each state a criminal network works by the strength of
 its rackets, striped orange where a task force has located it. It never shows
 the officials a network has bought.
-Political Violence colors each country by its
-[Threat](07-social-movements.md#political-violence), on a fixed scale so early
-trouble reads as mild. Stripes mark a state attacked in the last year: blue for
-a cell's attack, darker for a worse one, and teal for an organization's.
-Resistance colors each occupied country by its Resistance, from 0 to 100, and
-stripes a country at war that others are sending arms.
 Refugees, under the Full census, shows where people fled abroad last year in
 rust and where they were taken in in blue. The Skills maps show each state's
 level in one of the census's six skills, to compare states for a university or
@@ -253,11 +247,10 @@ The tabs of nine systems with a map here (Emissions, Nuclear Weapons,
 Agent Networks, United Nations, Political Models, Ocean Basins, Grandeur,
 Colonies and Power Grids), and Demographics', have a map button left of the
 "?" that opens the Map Room on their map, except that the Global Warming tab's
-opens Extreme Heat. The Political Violence card on the National Politics tab has
-one too, as do each skill and the Net Migration figure in the Demographics tab.
-Seven of the nine (all but Ocean
-Basins and Power Grids), Political Violence and the two occupation entries also draw the same map in their
-own journal entry while its page is open. Banking's button opens its journal entry,
+opens Extreme Heat. Each skill and the Net Migration figure in the Demographics tab
+have one too. Seven of the nine (all but Ocean Basins and Power Grids) also draw
+the same map in their own journal entry while its page is open. Banking's button
+opens its journal entry,
 which colors every country by the phase of its banking cycle. A journal
 entry's map shows only while its page is open, so the crossed-out eye at the
 top left of every journal page fades the page until you click it again or close
@@ -342,7 +335,7 @@ theme or the year.
 
 ### Game rules
 
-The mod adds thirty-two game rules to the game setup screen. Each one turns a
+The mod adds thirty-one game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 
@@ -360,10 +353,10 @@ law closest to it. What you finished stays: completed space milestones,
 monuments already built, a religion already founded. Culture merges and a probe
 already on its way to another star pause instead, and carry on when the rule is
 turned back on. Turned back on, the Banking Cycle, Monuments, Colonial Empire,
-Covert Warfare, Cultural Hegemony, Frontier AI Race, Political Violence and space
-race entries come back within a month or two wherever their conditions are met
-(Covert Warfare with no operations or agent networks, the AI race and Political
-Violence from the beginning). So does the World War entry, unless a world war was being fought or winding down when you turned the rule off, and the United
+Covert Warfare, Cultural Hegemony and space race entries come back within a
+month or two wherever their conditions are met (Covert Warfare with no
+operations or agent networks). So does the World War entry, unless a world war
+was being fought or winding down when you turned the rule off, and the United
 Nations, which has to be founded anew. The other systems' entries don't return
 in that campaign.
 
@@ -398,8 +391,6 @@ turn a default system off.
 | Private Actors | Private Actors Enabled | Every company becomes a firm with an aim of its own: each year it reads its markets, the laws and its workers, picks one of eight goals and keeps Funds, Connections and Standing. You are told when one of your firms starts failing or reaches Market Power 40, see them put money behind their side of your laws and into research, pay for their workers' welfare or break their strikes, open concessions abroad that can win you an interest in a region, and answer the petitions they bring, a failing firm's plea for rescue and a call to protect a concession abroad among them; a firm you order out of a concession may defy you or turn to another power. AI countries' firms play the same way. Switched off in a running game, the firms stop, and pick up where they were when it is switched back on. | [Private actors](03-economy.md#private-actors) |
 | Cultural Friction | Cultural Friction Enabled | A yearly measure of how strongly your primary cultures resent newcomers unlike them. It raises support for the cultural majority and fascist movements and the militancy of their organizations, and can bring on the nativist backlash event. A radical mood and hard times raise that support too. *Disabled*: none of it. Turned off in a running game, it ends within a year. | [Social movements](07-social-movements.md#cultural-friction) |
 | Luminaries | Luminaries Enabled | Named scientists, artists, stars and pioneers who help the country they live in and can move abroad. *Disabled*: none appear. Turned off in a running game, those who exist return to private life within a month. | [Cultural hegemony and covert warfare](11-influence.md#luminaries) |
-| Frontier AI Race | Frontier AI Race Enabled | The race for capable AI systems from AI Agents on, and the danger of losing control of one. *Disabled*: no race and no danger; the Frontier AI Control laws keep their ordinary effects. | [Government, laws and characters](06-politics.md#the-frontier-ai-race) |
-| Political Violence | Political Violence Enabled | Attacks by small cells once an extremist organization hides or is armed, the fear they spread, and the security doctrines that answer them. *Disabled*: no cells and no journal entry; the organizations and their own attacks stay. | [Social movements](07-social-movements.md#political-violence) |
 | Batched Private Investment | Batched Investment Enabled | A late-game speed measure. *Enabled*: once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once. *Disabled*: one level at a time, as in the base game, and each late-game week takes longer to work out. Switched in a running game, it applies at once. | [Economy and construction](03-economy.md#excess-private-construction) |
 | Global Commons | Enabled | *Enabled*: seabed licenses that cap the Deep-Sea Mine, which only governments build, the Law of the Sea's seabed terms at the UN, Antarctic research stations and the Antarctic Treaty. *Disabled*: the Deep-Sea Mine has no cap, and private investors build it too. | [The extended timeline](02-timeline.md#seabed-licenses) |
 | Power Bloc Principle Slots | Up to Eight | *Up to Eight*: four technologies the bloc leader researches each add a principle slot, up to eight. *Four (Base Game)*: the base game's slots only. | [Diplomacy](09-diplomacy.md#principle-slots) |
@@ -547,9 +538,7 @@ relief your cooperative regional blocs give. From Industrial Robotics, the
 Displaced Workers card shows your automated share, its rise so far this year,
 the workers machines have put out of work, and what moves them:
 unemployment, your [automation law](06-politics.md#automation-policy) and the
-pace at which the displaced find other work. Once extremists in your country hide
-or take up arms, the [Political Violence](07-social-movements.md#political-violence)
-card shows the Threat and holds your security doctrine.
+pace at which the displaced find other work.
 
 ## How the guide is organized
 

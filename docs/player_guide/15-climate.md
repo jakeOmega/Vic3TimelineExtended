@@ -334,7 +334,7 @@ fuels.
 | Public Transit | National | 150 | Transportation output +10%; oil input −5%; infrastructure built 10% faster; pops' automobiles add less infrastructure. |
 | Fossil-Fuel Divestment | National | 200 | Taxes on oil extraction +25%; coal and oil input −5%; household emissions −15%. |
 | Green Building Codes | National | 100 | Construction goods input +5%; electricity input −2.5%; household emissions −60%. |
-| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Costs up to 1% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
+| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Costs 1% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
 
 Carbon Removal Support funds the works in your own country, whether you lead
 your market or joined it. The policy itself removes no CO₂: staffed works must
@@ -400,29 +400,10 @@ Himalayas, Indochina, Indonesia, southern China or West Africa carries Weakened
 Monsoon while any mask is up: for each degree masked, −5% farm throughput and
 droughts 25% worse and longer. That takes back part of the farm relief the
 mask brings there, through cooler hot days, and all of its drought relief. And
-the countries it leaves too cold object.
-
-**The temperature to hold.** A country that flies chooses the warming it wants
-to hold, from 0.5 to 3.0 °C, and flies only while the world is warmer. The
-colder the goal, the more haze it needs and the more countries object. The 1%
-of GDP is the price of the whole fleet: you pay for the share of it that flies,
-and nothing while others hold your goal for you. If they stop, your fleet takes
-off again and your bill comes back.
-
-**Wind Down** thins your haze over 20 years, so that the warming comes back
-slowly. Stopping at once brings back most of what your haze hid within a year.
-
-**Who objects.** Each capital's climate suits a warming of its own: about 1 °C
-for a hot country, 2.5 °C for a cold one, and half a degree more in the monsoon
-regions. Every January a country whose climate is at least 0.5 °C colder than
-that loses relations with each country that flew, up to 6 for each degree. It
-can protest, ask the largest flier to pay for the harm, or accept the haze for
-ten years.
-
-**Treaties.** An Aerosol Injection Ban makes a country wind its haze down over
-five years and keeps it from starting again. You can demand one in a war. With
-an Aerosol Injection Consent, a country stops objecting to yours. Offer money in
-the same treaty to get it.
+other countries object: those in the monsoon regions, and those that would not
+run it themselves (their will for it, below, is more than 15 points short of its
+threshold), each lose 10 relations with a country that starts it, and 5 more every
+January while it keeps it up.
 
 Geoengineering also brings weather modification, whether or not you fly the
 haze: in every state, droughts are 10% milder and 10% shorter, and hailstorms

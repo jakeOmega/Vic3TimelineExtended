@@ -279,10 +279,10 @@ class EconomyTest(unittest.TestCase):
 
 
 class SwitchTest(unittest.TestCase):
-    """On since 2026-12-24; off, the game is as it was."""
+    """Off since 2026-12-25; off, the game is as it was."""
 
-    def test_it_is_on(self):
-        self.assertEqual(flat(blocks(read(SITE_TRIGGERS))[SWITCH]), "always = yes")
+    def test_it_is_off(self):
+        self.assertEqual(flat(blocks(read(SITE_TRIGGERS))[SWITCH]), "always = no")
 
     def test_growth_runs_one_way_or_the_other(self):
         for site in gss.SITES[:1]:
@@ -351,7 +351,9 @@ class SitesTest(unittest.TestCase):
     def test_the_counts_leave_them_out(self):
         values = blocks(read(GEN_VALUES))
         self.assertEqual(flat(values["sr_sites_world_count"]),
-                         f"value = 40 if = {{ limit = {{ {SWITCH} = yes }} add = 5 }}")
+                         f"value = 40 if = {{ limit = {{ {SWITCH} = yes }} add = 5 }} else = {{ "
+                         + " ".join(f"if = {{ limit = {{ has_global_variable = sr_colony_{s.key} }} add = 1 }}"
+                                    for s in self.sites) + " }")
         for world, before, added in (("mercury", 1, 2), ("venus", 1, 2), ("titan", 1, 1)):
             self.assertEqual(flat(values[f"sr_world_sites_{world}"]),
                              f"value = {before} if = {{ limit = {{ {SWITCH} = yes }} add = {added} }}")
@@ -372,6 +374,17 @@ class SitesTest(unittest.TestCase):
         at = begin.index("sr_expansion_sites_begin = yes")
         self.assertIn(f"{SWITCH} = yes", begin[max(0, at - 160):at])
         self.assertRegex(begin[max(0, at - 160):at], r"NOT = \{ has_global_variable = \w+ \}")
+
+    def test_terraforming_is_scaled_back_when_the_switch_goes_off(self):
+        effects = blocks(read(ROOT / gss.EFFECTS_OUT))
+        begin, end = flat(effects["sr_expansion_sites_begin"]), flat(effects["sr_expansion_sites_end"])
+        self.assertIn("remove_global_variable = sr_expansion_sites_begun", end)
+        for world, before, after in (("mercury", 1, 3), ("venus", 1, 3), ("titan", 1, 2)):
+            self.assertIn(f"multiply = sr_world_sites_{world} divide = {before} ", begin)
+            self.assertIn(f"value = sr_world_terra_done_value_{world} multiply = {before} divide = {after} ", end)
+        monthly = flat(read(ROOT / "common/scripted_effects/sr_site_effects.txt"))
+        self.assertIn(f"else_if = {{ limit = {{ NOT = {{ {SWITCH} = yes }} has_global_variable = "
+                      "sr_expansion_sites_begun } sr_expansion_sites_end = yes }", monthly)
 
 
 def gui_type(text, name):
@@ -424,10 +437,14 @@ class SurfaceMapsTest(unittest.TestCase):
 
     def test_the_dormant_sites_and_the_ways_in_are_hidden_while_off(self):
         on = "ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]\""
+        shown = blocks(read(ROOT / gss.DISPLAY_OUT))
         pins = self.maps.split("te_sr_surface_pin = {")[1:]
         for s, pin in zip(self.sites, pins):
             place = pin[:pin.index("pin_picked_visible")]
-            self.assertEqual(on in place, gss.in_expansion(s), s.key)
+            self.assertEqual(f"ScriptValue('sr_disp_drawn_{s.key}')" in place, gss.in_expansion(s), s.key)
+            if gss.in_expansion(s):  # one settled before the switch went off is still drawn
+                self.assertIn(f"OR = {{ {SWITCH} = yes has_global_variable = sr_colony_{s.key} }}",
+                              flat(shown[f"sr_disp_drawn_{s.key}"]))
         for text in (self.gui, self.rows):
             for m in re.finditer(r"te_sr_surface_open_button = \{(?=\s*visible)", text):
                 self.assertIn(on, text[m.start():m.start() + 260])

@@ -21199,6 +21199,10 @@
   "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "de": "Läuft aus, verbleibende Jahre: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
+ "gw_aerosol_treaties_on_tt": {
+  "en": "Treaties can govern Aerosol Injection",
+  "de": "Verträge können Aerosolinjektionen regeln"
+ },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
   "de": "Auslaufen lassen"
@@ -28880,8 +28884,8 @@
   "de": "Die Autonomie der Kolonie sinkt um #v 30#!, und jeden Monat um weitere #v 0,4#!. Ihre Spezialisierungen arbeiten für uns mit #v 80%#!, solange die Charta besteht."
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
-  "de": "Unter Vollen Kolonien besteht eine Garnison aus #v 2#! Marineinfanteriebataillonen, die innerhalb eines Jahres von einer Flotte angelandet werden. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan zählen auch unsere Bataillone in jeder unserer dortigen Kolonien. Landet keines, verfällt der Befehl."
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
+  "de": "Unter Vollen Kolonien besteht eine Garnison aus #v 2#! Marineinfanteriebataillonen, die innerhalb eines Jahres von einer Flotte angelandet werden. Auf dem Mond und dem Mars zählen auch unsere Bataillone in jeder unserer dortigen Kolonien. Landet keines, verfällt der Befehl."
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -29108,8 +29112,8 @@
   "de": "Landung im Meer der Ruhe"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
-  "de": "Wir haben uns entschieden, die noch freien Standorte zu besiedeln ($te_decision_resume_solar_colonization$)"
+  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
+  "de": "Wir haben uns entschieden, jetzt den Mond zu besiedeln, da jeder andere Standort beansprucht ist ($te_decision_resume_solar_colonization$)"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -30204,8 +30208,8 @@
   "de": "Öffnet „Marineinfanterie“, um zu wählen, an welcher unserer Kolonien hier die Marineinfanterie der Flotte landet und wie viele."
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
-  "de": "Bis zur gewählten Menge der Marineinfanterie an Bord landet an dieser Kolonie, als deren Garnison. Jedes Bataillon macht die Kolonie schwerer einnehmbar, und auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan jede dortige Kolonie von uns."
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
+  "de": "Bis zur gewählten Menge der Marineinfanterie an Bord landet an dieser Kolonie, als deren Garnison. Jedes Bataillon macht die Kolonie schwerer einnehmbar, und auf dem Mond und dem Mars jede dortige Kolonie von uns."
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -30820,8 +30824,8 @@
   "de": "Ein Kulturzentrum in die Warteschlange stellen: Jede besetzte Stufe gibt #v +3%#! kulturelle Anziehungskraft, #v +1%#! Prestige und #v +1#! Punkt [concept_sr_resort_draw] in dieser Kolonie."
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
-  "de": "Verteidigungsanlagen in die Warteschlange stellen (nur „Volle Kolonien“). Sie feuern auf feindliche [Concept('concept_sr_space_fleet', 'Weltraumflotten')], die auf die Kolonie vorrücken, und machen sie schwerer zu zermürben. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan verteidigen sie auch unsere anderen Kolonien auf dieser Welt."
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
+  "de": "Verteidigungsanlagen in die Warteschlange stellen (nur „Volle Kolonien“). Sie feuern auf feindliche [Concept('concept_sr_space_fleet', 'Weltraumflotten')], die auf die Kolonie vorrücken, und machen sie schwerer zu zermürben. Auf dem Mond und auf dem Mars verteidigen sie auch unsere anderen Kolonien auf dieser Welt."
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -36324,8 +36328,8 @@
   "de": "$je_space_race_solar_colonization$ fortsetzen"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
-  "de": "Das Rennen um das Sonnensystem ist vorbei, doch einige Standorte sind noch frei. Sie zu besiedeln ist nun eine Entscheidung, und unsere Raumfahrtbehörde schlägt vor, sie zu treffen: Unser Kolonisierungsprogramm würde laufen, bis jeder einzelne von ihnen beansprucht ist."
+  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
+  "de": "Jeder Standort jenseits des Mondes ist beansprucht, und die Standorte auf dem Mond sind noch frei. Sie zu besiedeln ist nun eine Entscheidung, und unsere Raumfahrtbehörde schlägt vor, sie zu treffen: Unser Kolonisierungsprogramm würde für den Mond laufen, bis er voll ist."
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -36440,8 +36444,8 @@
   "de": "Gespräche mit unseren Gläubigern beginnen; dabei wählen wir, wie viel der Schulden erlassen wird, oder brechen sie ab. Sie können #b ein Jahr lang#! nicht wieder aufgenommen werden."
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "de": "Unser Programm $je_space_race_solar_colonization$ läuft, um die noch freien Standorte zu besiedeln. Seine Programmfinanzierung und sein Ansatz werden berechnet, und #b $sr_commercial_space_dividend$#! pausiert, solange es läuft, wie immer, wenn eines unserer Programme läuft. Es endet von selbst, sobald jeder dieser Standorte beansprucht ist. Ein Programm, das abgeschlossen war, behält #b $sr_solar_system_trade$#!."
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "de": "Unser Programm $je_space_race_solar_colonization$ läuft, um die freien Standorte des Mondes zu besiedeln. Seine Programmfinanzierung und sein Ansatz werden berechnet, und #b $sr_commercial_space_dividend$#! pausiert, solange es läuft, wie immer, wenn eines unserer Programme läuft. Es endet von selbst, sobald jeder Mondstandort beansprucht ist. Ein Programm, das abgeschlossen war, behält #b $sr_solar_system_trade$#!."
  },
  "te_declare_non_alignment": {
   "en": "Declare Non-Alignment",

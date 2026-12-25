@@ -20991,6 +20991,10 @@
   "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "ja": "段階的縮小中、残り年数：#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
+ "gw_aerosol_treaties_on_tt": {
+  "en": "Treaties can govern Aerosol Injection",
+  "ja": "条約でエアロゾル散布を取り決められる"
+ },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
   "ja": "段階的に縮小"
@@ -28652,8 +28656,8 @@
   "ja": "植民地の自治度が#v 30#!低下し、さらに毎月#v 0.4#!ずつ低下する。特許状が有効な間、その専門分野は我が国に対して#v 80%#!の力で働く。"
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
-  "ja": "完全植民地では、守備隊とは、1年以内に艦隊が上陸させた#v 2#!個の海兵大隊を指す。月、水星、金星、火星、タイタンでは、そこにある我が国の植民地であればどこにいるものでも数える。上陸しなければ、命令は失効する。"
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
+  "ja": "完全植民地では、守備隊とは、1年以内に艦隊が上陸させた#v 2#!個の海兵大隊を指す。月と火星では、そこにある我が国の植民地であればどこにいるものでも数える。上陸しなければ、命令は失効する。"
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -28880,8 +28884,8 @@
   "ja": "静かの海への着陸"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
-  "ja": "まだ空いている拠点に入植することを選んだ（$te_decision_resume_solar_colonization$）"
+  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
+  "ja": "他のすべての地点が領有された今、自らの選択で月に入植することにした（$te_decision_resume_solar_colonization$）"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -29976,8 +29980,8 @@
   "ja": "「海兵隊」を開き、艦隊の海兵隊をここにある我が国のどの植民地に上陸させるか、何人上陸させるかを選ぶ。"
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
-  "ja": "艦内の海兵隊のうち、指定した数がこの植民地に守備隊として上陸する。各大隊は植民地を奪われにくくし、月、水星、金星、火星、タイタンでは、そこにある我が国のすべての植民地を奪われにくくする。"
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
+  "ja": "艦内の海兵隊のうち、指定した数がこの植民地に守備隊として上陸する。各大隊は植民地を奪われにくくし、月と火星では、そこにある我が国のすべての植民地を奪われにくくする。"
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -30592,8 +30596,8 @@
   "ja": "文化センターをキューに入れる：稼働レベルあたり、この植民地で文化的引力が#v +3%#!、威信が#v +1%#!、[concept_sr_resort_draw]が#v +1#!ポイント。"
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
-  "ja": "防衛設備をキューに入れる（完全植民地のみ）。防衛設備は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃を加え、植民地を消耗させにくくする。月、水星、金星、火星、タイタンでは、同じ世界にある我が国の他の植民地も守る。"
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
+  "ja": "防衛設備をキューに入れる（完全植民地のみ）。防衛設備は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃を加え、植民地を消耗させにくくする。月と火星では、同じ世界にある我が国の他の植民地も守る。"
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -36032,8 +36036,8 @@
   "ja": "$je_space_race_solar_colonization$を再開"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
-  "ja": "太陽系をめぐる競争は終わりましたが、まだいくつかの拠点が空いています。そこに入植するかどうかは今や選択であり、我々の宇宙機関はそれを提案しています。我々の植民地化計画は、そのすべてが領有されるまで進められます。"
+  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
+  "ja": "月より先のすべての拠点が領有され、月の拠点だけがまだ空いている。そこに入植するかどうかは今や選択であり、我々の宇宙機関はそれを提案している。我々の植民地化計画は、月が埋まるまで月を対象に進められる。"
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -36148,8 +36152,8 @@
   "ja": "債権者との協議が始まり、債務をどれだけ減免するかを我々が選ぶか、協議を打ち切る。#b 1年間#!は再開できない。"
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "ja": "我々の$je_space_race_solar_colonization$計画が、まだ空いている拠点に入植するために進められます。その資金と方針には費用がかかり、計画が進行している間は、我々の他の計画が進行しているときと同じく、#b $sr_commercial_space_dividend$#!が一時停止します。該当するすべての拠点が領有された時点で、自動的に停止します。すでに完了していた計画は、#b $sr_solar_system_trade$#!を維持します。"
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "ja": "我々の$je_space_race_solar_colonization$計画が、月の空いている拠点に入植するために進められる。その資金と方針は課金され、計画が進行している間は、我々の計画が進行しているときと同じく、#b $sr_commercial_space_dividend$#!が一時停止する。月のすべての拠点が領有された時点で、自動的に停止する。すでに完了していた計画は、#b $sr_solar_system_trade$#!を維持する。"
  },
  "te_declare_non_alignment": {
   "en": "Declare Non-Alignment",

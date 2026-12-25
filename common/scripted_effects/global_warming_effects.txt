@@ -740,6 +740,12 @@ gw_aerosol_count_goal_effect = {
 		gw_aerosol_add_to_goal_effect = { N = 5 }
 		gw_aerosol_add_to_goal_effect = { N = 6 }
 	}
+	# A save from while the switch was on: the goal goes, and a wind-down with it,
+	# since the AI never cancels the policy in the middle of one.
+	else_if = {
+		limit = { has_variable = gw_aerosol_goal }
+		gw_aerosol_clear_goal_effect = yes
+	}
 }
 
 gw_aerosol_add_to_goal_effect = {

@@ -391,3 +391,28 @@ te_np_ct_state = {
 		value = 1
 	}
 }
+
+# 1 while a system's switch is on: its overview box and its Help topic show with it.
+te_np_leg_on = {
+	value = 0
+	if = {
+		limit = { te_leg_on = yes }
+		value = 1
+	}
+}
+
+te_np_ct_on = {
+	value = 0
+	if = {
+		limit = { te_ct_on = yes }
+		value = 1
+	}
+}
+
+te_np_lc_help_on = {
+	value = 0
+	if = {
+		limit = { te_jud_landmark_docket_on = yes }
+		value = 1
+	}
+}

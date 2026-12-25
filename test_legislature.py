@@ -75,8 +75,8 @@ class SwitchTest(unittest.TestCase):
         self.triggers = _blocks(_read(TRIGGERS))
         self.on_actions = _blocks(_read(ON_ACTIONS))
 
-    def test_ships_on(self):
-        self.assertEqual(self.triggers["te_leg_on"].split(), ["always", "=", "yes"])
+    def test_ships_off(self):
+        self.assertEqual(self.triggers["te_leg_on"].split(), ["always", "=", "no"])
 
     def test_both_gates_read_the_switch(self):
         for name in ("te_leg_should_sit", "te_leg_sits"):

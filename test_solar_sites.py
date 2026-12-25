@@ -1130,8 +1130,9 @@ class MoonStageTest(unittest.TestCase):
         total = _block(values, "sr_total_global_colonies")
         self.assertEqual(re.findall(r"has_global_variable = sr_colony_(\w+) \} add = 1", total),
                          [s.key for s in gss.SITES])
-        self.assertEqual(_block(values, "sr_sites_world_count").split(),
-                         f"value = {len(gss.SITES) - 5} if = {{ limit = {{ {gss.EXPANSION_ON} = yes }} add = 5 }}".split())
+        count = _block(values, "sr_sites_world_count").split()
+        head = f"value = {len(gss.SITES) - 5} if = {{ limit = {{ {gss.EXPANSION_ON} = yes }} add = 5 }} else = {{".split()
+        self.assertEqual(count[:len(head)], head)
         hand = _strip(_raw("common", "script_values", "space_race_values.txt"))
         self.assertNotRegex(hand, r"(?m)^sr_total_global_colonies = \{")
         display = _strip(_raw("common", "script_values", "space_race_display_values.txt"))
@@ -2181,7 +2182,8 @@ class ModulesTest(unittest.TestCase):
                 listed = re.findall(r"\$sr_site_name_(\w+)\$", line)
                 self.assertEqual(listed, [t.key for t in gss.SITES if gss.yard_place_of(t) == place
                                           and (on or not gss.in_expansion(t))])
-        self.assertIn("every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone", reach)
+        self.assertIn(("every other" if on else "each") + " moon of Jupiter, Saturn, Uranus and Neptune is defended by "
+                      "its own alone", reach)
         self.assertIn("concept_sr_yard_reach = {}", _raw("common", "game_concepts", "extra_concepts.txt"))
 
     def test_past_its_cap_a_habitat_needs_its_price_in_stock(self):

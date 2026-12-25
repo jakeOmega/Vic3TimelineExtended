@@ -102,7 +102,7 @@ Exploration appears only when you need it: every site of stages 1 and 2 is
 claimed and you hold no colony beyond the Moon. You can begin the Interstellar
 Mission without finishing colonization, and colonization goes on under it.
 
-Once all 45 sites have been claimed, a site on the Moon that comes free again
+Once all 40 sites have been claimed, a site on the Moon that comes free again
 is settled only by choice, and no program starts on its own. The decision Resume
 Solar System Colonization (or Begin Solar Colonization) runs your program for
 the Moon until it is full. A finished program keeps Interplanetary Trade
@@ -215,7 +215,7 @@ of the first, and its bar is Next Colony, the progress toward your next colony
 bar).
 While a full bar waits for a launch window, Staged in Orbit gives the progress
 built so far in colony fleets ("1.4 fleets"); hover it for each destination's
-next window. Under the bar, the Sites pie counts the 45 sites: gold for your
+next window. Under the bar, the Sites pie counts the 40 sites: gold for your
 colonies, red for other powers' and gray for the sites no one holds; hover it
 for the counts. Its Mission Control adds Next Windows, a table of the
 destinations your next colony fleet can reach: each one's next window and how
@@ -259,7 +259,7 @@ the middle column (folded until you open it), and Fleets in the right-hand
 column above Space Powers.
 
 Colonies (open) has a box for every site you hold, with Colonies Held (out of
-45) at the top. Each box has a small icon for the kind of body it is on (the Moon, Mars,
+40) at the top. Each box has a small icon for the kind of body it is on (the Moon, Mars,
 the asteroids, a moon of Jupiter, Saturn, Uranus or Neptune, Venus, Mercury, or a
 dwarf planet). Hovering its name shows the colony's permanent effects, and
 clicking it, or the arrow beside it, opens the colony's page in a window of its
@@ -558,7 +558,7 @@ Simple Colonies and Full Colonies the fleet travels and founds the colony when i
 lands (see [Colony fleets in flight](#colony-fleets-in-flight)); under Full
 Colonies it is a fleet of colony ships among your other fleets. Each site can be
 claimed once, by anyone, so every other country racing for colonies competes for
-the same 45 sites. Under Races Only a stage opens for everyone once every site in
+the same 40 sites. Under Races Only a stage opens for everyone once every site in
 the one before it has been claimed. Each stage needs more progress per colony.
 
 No colony fleet sets out on a trip longer than 14 years (168 months), under
@@ -574,8 +574,8 @@ needs the fusion torch.
 |---|---|---|---|
 | 0 | The Moon (Shackleton Crater, Peary Crater, Tranquility Base, Marius Hills, Daedalus Crater, Mare Imbrium) | 6 | 300 |
 | 1 | Mars (Valles Marineris, Olympus Mons, Hellas Planitia, Utopia Planitia, Arcadia Planitia) and the asteroids (Ceres, 4 Vesta, 16 Psyche, 2 Pallas, 10 Hygiea) | 10 | 450 |
-| 2 | Jupiter's moons (Io, Europa, Ganymede, Callisto, Himalia, Amalthea) and Venus (a cloud habitat, Maat Mons, Maxwell Montes) | 9 | 525 |
-| 3 | Mercury (its pole, Caloris Basin, Rachmaninoff Basin) and Saturn's moons (Titan, with a second site at Kraken Mare, Enceladus, Rhea, Mimas, Iapetus) | 9 | 600 |
+| 2 | Jupiter's moons (Io, Europa, Ganymede, Callisto, Himalia, Amalthea) and a Venus cloud habitat | 7 | 525 |
+| 3 | Mercury and Saturn's moons (Titan, Enceladus, Rhea, Mimas, Iapetus) | 6 | 600 |
 | 4 | Uranus's moons (Titania, Oberon, Miranda, Ariel) and Neptune's (Triton, Proteus) | 6 | 700 |
 | 5 | The Kuiper Belt and beyond (Pluto-Charon, Eris, Makemake, Haumea, Sedna) | 5 | 800 |
 
@@ -599,7 +599,7 @@ the event Beyond the Blue.
 The entry stays open for as long as you hold a colony, even if you switch off
 the Solar Colonization method, so your colony modifiers are never lost; the
 program simply stops (its panel reads Idle), and bills no funding or approach
-cost, until the method returns. Once all 45 sites are claimed, Solar System
+cost, until the method returns. Once all 40 sites are claimed, Solar System
 Colonization finishes within a month for every country that holds a colony,
 whoever took the last site and whether or not its program is running.
 Finishing grants Interplanetary Trade Networks: +10% prestige, +5% research
@@ -642,7 +642,7 @@ with Earth orbit (see [Battles in space](#battles-in-space)).
 
 ### Launch windows
 
-Every site but Mercury's three and the Moon's six is reached on a transfer orbit that lines up only once
+Every site but Mercury and the Moon's six is reached on a transfer orbit that lines up only once
 in a while. A site's launch window is the month of its best departure and the
 month on either side. The windows are worked out from the planets' and
 asteroids' real orbits: Mars opens one every 26 months or so, each asteroid
@@ -717,7 +717,7 @@ Target window. It lists the unclaimed sites your program can send its next fleet
 to this month, under their locations, each with who holds it and its launch
 window (under Simple and Full Colonies, also its people room, its Habitat cap, its mine room
 and grade, and the fleets on their way); Show all
-lists all 45, and a site you can't target says why on its button. Hover a site's
+lists all 40, and a site you can't target says why on its button. Hover a site's
 name for what it offers: its stage, its two specializations and how long your
 drive takes to reach it. Click Target to choose that site: Colony Fleets names
 it, with Clear beside Change, and its row in the Solar System list reads Our
@@ -861,7 +861,7 @@ sites.
 
 Under Simple Colonies and Full Colonies, colonies hold people. A colony starts as
 an automated outpost with no one in it, so it grows only once settlers arrive:
-then by about 2.4% a year at a living standard of 15, up to its room (3.7% under the Clade Citizenship
+then by about 2.4% a year up to its room (3.7% under the Clade Citizenship
 law, from Self-Directed Evolution in era 13, whose people are born adapted to
 low gravity and radiation), from 10,000 people on the smallest
 moons and the farthest dwarf planets to 50,000 at Valles Marineris and the Hellas
@@ -901,34 +901,6 @@ money to spare, send as many settlers as their module fabrication's budget leave
 room for, 500 at the least; others send 500; in default, or when their colonies
 are full, none.
 
-#### A colony's economy
-
-Under Simple Colonies and Full Colonies, a colony's page has an Economy box, and
-the People view sums it up for all of them.
-
-- **Self-Sufficiency** is the share of its needs a colony makes for itself. A new
-  colony starts at nothing, and moves 1% of the way to its goal each month, faster
-  with water at the site and with Molecular Assemblers. New settlers lower it.
-- **Exports** are income for you, listed as Colony Exports in the budget. A
-  colony that lives off Earth has more hands free to earn, but freight takes 2% of the
-  price for each month of transit, up to 70%.
-- **Imports** are what it doesn't make: 20 Launch Capacity a week for every 1,000
-  people at no Self-Sufficiency, bought by your Space Program.
-- **Its living standard** runs from 12 with nothing of its own to 18 with
-  everything, less in a crowded colony and more with Cultural Centers. The higher
-  it is, the more are born and the fewer die.
-
-The Focus button sets the goal: Self-Sufficiency (100%), Balanced (70%) or Export
-(40%). The People view sets every colony at once. On chemical rockets Export pays on
-Mercury, Venus and Mars, and from Jupiter out a colony costs less looking after
-itself. The AI sets a colony to Self-Sufficiency where freight takes more than 30%
-of the price, to Balanced everywhere else, and never to Export.
-
-**Cut off.** A colony neither exports nor imports while it is blockaded or
-occupied, or while you can't launch. The less it makes for itself, the more its
-living standard falls, and a young colony loses people every month. Settle a
-colony that a rival can blockade on Self-Sufficiency early.
-
 ### Colony modules
 
 Under Simple Colonies and Full Colonies, you build up each colony with modules,
@@ -940,7 +912,7 @@ listed in the Colonies section's Modules view in Solar System Colonization:
 | Habitat | Adds half of the colony's starting room for people, more with five technologies (see below) | A cap by the colony's size: four on Valles Marineris and the Hellas and Utopia plains, one on the smallest moons and dwarf planets; past it each costs more |
 | Terraforming | Works the whole world: worked in full, every colony there gains 12% of its starting room for people a year, until the world has +300% (see below) | Three for each colony site on the world times its difficulty, every holder's counted; only on Mars, the Moon, Mercury, Venus, Europa, Ganymede, Callisto and Titan, with the Terraforming technology |
 | Spaceport | Under Full Colonies, a dock for your fleets: they refill supply, repair 10% of their damage a month a level and refit there, and refuel: fully on a site that makes propellant, a quarter of their tanks a month anywhere else. It takes 1,000 [personnel](#space-forces-personnel) a level besides its crew. Under Simple Colonies, nothing | None on the Moon |
-| Defenses | Under Full Colonies, guns that fire on enemy fleets closing in on the colony and make it harder to wear down, and on the Moon, Mercury, Venus, Mars and Titan your other colonies there too (see [Blockade, seizure and destruction](#blockade-seizure-and-destruction)). They take 1,000 personnel a level besides their crew. Under Simple Colonies, nothing | None |
+| Defenses | Under Full Colonies, guns that fire on enemy fleets closing in on the colony and make it harder to wear down, and on the Moon and Mars your other colonies there too (see [Blockade, seizure and destruction](#blockade-seizure-and-destruction)). They take 1,000 personnel a level besides their crew. Under Simple Colonies, nothing | None |
 | Facilities | See the table below | None |
 
 Every module but the Habitat needs a crew (see below), so a colony's people are
@@ -967,8 +939,8 @@ occupied colony's facilities give nothing.
 
 Terraforming (an era 13 technology, after Space Colonization and
 Geoengineering) works the world itself, and the work belongs to the world, not
-to a colony. Mars's five sites are one world and the Moon's six another, as are Mercury's
-three, Venus's three and Titan's two, and every colony on a world gains the room its work adds, whoever holds it and
+to a colony. Mars's five sites are one world and the Moon's six another, and
+every colony on a world gains the room its work adds, whoever holds it and
 whoever built the levels. A world is finished at +300% of each colony's
 starting room for people, where a Habitat gives +50% at once and stays for
 good. The work a world needs depends on its difficulty:
@@ -977,9 +949,9 @@ good. The work a world needs depends on its difficulty:
 |---|---|---|
 | 1 | Mars | 3 for each of its five sites, 15 in all |
 | 2 | Callisto, Ganymede | 6 |
-| 3 | Titan, Europa, the Moon | 9 for each site: 9 on Europa, 18 on Titan and 54 on the Moon |
-| 4 | Venus | 12 for each of its three sites, 36 in all |
-| 5 | Mercury | 15 for each of its three sites, 45 in all |
+| 3 | Titan, Europa, the Moon | 9; 54 across the Moon's six sites |
+| 4 | Venus | 12 |
+| 5 | Mercury | 15 |
 
 That many levels, every holder's on the world counted with those queued and
 on their way, is the most that can work there at once, and a world worked in
@@ -1120,9 +1092,9 @@ the four a month: once those are built, the first such module in the queue is
 built next, and so on while your stock covers them. A yard reaches every one
 of your colonies on its world, and around a giant planet every one on that
 planet's moons: a yard anywhere on the Moon builds for all your Moon colonies,
-one on Mars for all your Martian ones, likewise on Mercury and Venus, and one on Io for Europa, Ganymede and
+one on Mars for all your Martian ones, and one on Io for Europa, Ganymede and
 Jupiter's other moons, as one on Titan does for Saturn's, and likewise around
-Uranus and Neptune. Each asteroid and each world of the Kuiper
+Uranus and Neptune. Each asteroid, Venus, Mercury and each world of the Kuiper
 Belt has only its own. The moons share nothing else: each moon's Defenses and
 marines defend that moon alone (see [Blockade, seizure and
 destruction](#blockade-seizure-and-destruction)). The yard's hover in the
@@ -1170,11 +1142,11 @@ with their output:
 |---|---|
 | 16 Psyche | +30% |
 | 4 Vesta, Ceres | +20%, +15% |
-| Mars, 2 Pallas, Rachmaninoff Basin | +10% |
-| 10 Hygiea, Himalia, Mercury's other two sites, Tranquility Base, Marius Hills | +5% |
+| Mars, 2 Pallas | +10% |
+| 10 Hygiea, Himalia, Mercury, Tranquility Base, Marius Hills | +5% |
 | The near-Earth asteroids, the Moon's other four sites, Ganymede, Callisto, Amalthea | 0 |
-| Io, Europa, Venus's cloud habitat, Maat Mons | −5% to −10% |
-| Saturn's moons, Maxwell Montes | −15% to −20% |
+| Io, Europa, Venus | −5% to −10% |
+| Saturn's moons | −15% to −20% |
 | Uranus's and Neptune's moons | −25% to −35% |
 | The Kuiper Belt | −35% to −45% |
 
@@ -1185,11 +1157,11 @@ in the same proportions, and the type shifts that mix:
 | Type | Rich in | Poor in | Sites |
 |---|---|---|---|
 | Mixed | Nothing: the method's own mix | Nothing | The near-Earth asteroids |
-| Metallic | Gold, Structural and Conductive Metals | Chemical and Industrial Minerals, Glass and Plastics | 16 Psyche, Maxwell Montes |
-| Rocky | Structural Metals, Glass and Plastics | Gold | 4 Vesta, Valles Marineris, Olympus Mons, Hellas Planitia, Mercury, Caloris Basin, the Moon's four sites away from the poles |
+| Metallic | Gold, Structural and Conductive Metals | Chemical and Industrial Minerals, Glass and Plastics | 16 Psyche |
+| Rocky | Structural Metals, Glass and Plastics | Gold | 4 Vesta, Valles Marineris, Olympus Mons, Hellas Planitia, Mercury, the Moon's four sites away from the poles |
 | Carbonaceous | Chemical and Industrial Minerals, Glass and Plastics, about twice over | Gold | Ceres, 2 Pallas, 10 Hygiea, Himalia, Callisto, Enceladus |
-| Sulfurous | Chemical and Industrial Minerals, four times over | Gold | Amalthea, Io, Europa, Venus's cloud habitat, Maat Mons, Rachmaninoff Basin |
-| Hydrocarbon | Glass and Plastics, three and a half times over, and Chemical and Industrial Minerals | Every metal | Titan, Kraken Mare, Iapetus, Pluto-Charon, Makemake, Sedna |
+| Sulfurous | Chemical and Industrial Minerals, four times over | Gold | Amalthea, Io, Europa, Venus |
+| Hydrocarbon | Glass and Plastics, three and a half times over, and Chemical and Industrial Minerals | Every metal | Titan, Iapetus, Pluto-Charon, Makemake, Sedna |
 | Icy | Chemical and Industrial Minerals, Glass and Plastics, less than Carbonaceous | Gold | The Utopia and Arcadia plains, the Moon's two poles, Ganymede, Rhea, Mimas, Uranus's four moons, Triton, Proteus, Eris, Haumea |
 
 At base prices every type earns the same a level, so the grade alone says what
@@ -1286,7 +1258,7 @@ Full Colonies its levels need room, as mines do, but room of their own. Earth
 orbit gives every country room for 20 levels, and each colony you hold adds its
 own, from 40 levels on the small moons to 200 on Mars, and 50 more
 for each staffed level of its Off-World Resorts. That is about as much room as
-colonies give mines: 4,200 levels over all 45 sites against 4,900. Each colony's room has a draw
+colonies give mines: 3,780 levels over all 40 sites against 4,325. Each colony's room has a draw
 (Resort Draw, a term you can hover in game): how many guests it brings in, the
 spectacle against the length of the trip. It raises or lowers the output of the
 levels that work it, as the grade does for mines:
@@ -1333,7 +1305,7 @@ yours, a flag is the power that holds the site, a ring is unclaimed, a gold ring
 circles your colony fleets' target, and a small dart marks a site a colony fleet
 is flying to. Click a location to list only its sites below the map (click it
 again, or All locations, to go back); click one of your own markers to open that
-colony's window. The list under the map, with Show all, has all 45 under their
+colony's window. The list under the map, with Show all, has all 40 under their
 places in the solar
 system: Ours (with an arrow that opens the colony's window), the holder's flag
 (hover it for the country's name, click it to
@@ -1357,10 +1329,6 @@ A country that comes to hold a colony this way, or by treaty, gets Solar System
 Colonization for it even without a space program. Without the Moon Landing it
 keeps the colony and its specialization but founds no more, and
 the entry reads Idle and costs nothing.
-
-**Surface Maps**, a button under that map, shows the Moon, Mercury, Venus, Mars and
-Titan with their sites where they really are. Click a site for its row, with its
-Target button, or on one of yours with the arrow to its page, which has a button back.
 
 ### Ceding a colony
 
@@ -1390,7 +1358,7 @@ the terms that move that colony. It changes every month:
 | What moves it | A month |
 |---|---|
 | The pull of home | −0.25 |
-| Its people | +0.05 for every 10,000, and up to +0.15 more as the share born there grows; a living standard above 15 takes up to 0.12 off, and one below adds up to 0.15 |
+| Its people | +0.05 for every 10,000 |
 | Its distance: the months your drive takes to reach it | +0.01 a month of transit, at most +0.5 |
 | No settlers or module has landed for more than a year | +0.25 |
 | You are at war | +0.25 |
@@ -1430,8 +1398,8 @@ years at most, and you choose:
 A charter settles a colony at a fifth of its output for as long as it stands; a
 garrison buys ten years and costs Launch Capacity. Under Full Colonies a garrison is real
 troops: it takes effect only once a fleet lands two marine battalions at the
-colony, within a year of the order, or the order lapses. On the Moon,
-Mercury, Venus, Mars and Titan, your marines at any of your colonies there count. Under Simple Colonies a colony
+colony, within a year of the order, or the order lapses. On the Moon and Mars,
+your marines at any of your colonies there count. Under Simple Colonies a colony
 that reaches 100 declares itself free whatever you chose; under Full Colonies your
 marines can hold it (below). A charter stays with the colony when it changes hands;
 a garrison goes home. AI powers grant a charter, garrison while at war, and let
@@ -1450,13 +1418,13 @@ Autonomy view reads Held.
 
 | Holding a colony by force | |
 |---|---|
-| Marines needed | One battalion for every 100,000 of its people. On the Moon, Mercury, Venus, Mars and Titan your marines at all your colonies there hold every colony of yours there at 100 together |
+| Marines needed | One battalion for every 100,000 of its people. On the Moon and Mars your marines at all your colonies there hold every colony of yours there at 100 together |
 | Losses | Half a battalion a month for each point a month its terms exceed the 1 that settling takes off at 100: one that would settle at 120 costs a battalion about every ten months, one at 150 about every four |
 | At home | Every interest group that disapproves of Colonial Exploitation loses 2 approval for the first colony you hold, 1 more for each after and 5 at most, twice that if it strongly disapproves; each battalion lost adds radicals among its supporters. Protected Speech makes both 50% larger, Censorship reduces them by a quarter and Outlawed Dissent halves them |
 | Its militia | Doesn't count for you against a seizure |
 
 When your marines there fall short, the colony declares itself free, and on the
-Moon, Mercury, Venus, Mars and Titan every colony you hold there by force goes with it; the marines at
+Moon and Mars every colony you hold there by force goes with it; the marines at
 those colonies are lost. The colony's page shows about how many months the
 marines hold at this month's losses, and its hover every figure. When a hold
 begins you're asked whether to keep it or let the colony go on good terms, with
@@ -2026,8 +1994,8 @@ Defenses against its holder, the target's hover gives a site's Defenses only
 roughly, and its integrity and marines not at all. With it, the hover also gives
 the marines a seizure takes and how many of them die.
 
-On the Moon, Mercury, Venus, Mars and Titan, where several sites share a world, a
-holder's colonies there defend one another:
+On the Moon and Mars, where several sites share a world, a holder's colonies
+there defend one another:
 
 - **Marines.** Your marines at any of your colonies there are the garrison of
   each, so seizing one takes more marines than 1.5 times all of them and the
@@ -2044,9 +2012,9 @@ with none of its own still holds out longer than it would alone. An occupied
 colony shares nothing: its occupier's garrison defends it alone, and its
 Defenses fire for no one. The Defenses view's Marines and the target's hover
 give the shared figures. A colony's page there shows under People your
-people on that world, in colonies of yours not occupied, under the world's name, such
-as Lunar or Martian Population. The world's hover on the system map does too. Its hover and the
-Marines hover give the battalions it would take to hold them all by force. The other moons of Jupiter, Saturn, Uranus and Neptune share
+Lunar or Martian Population: your people on that world, in colonies of yours not
+occupied, as the Moon's and Mars's hovers on the system map do. Its hover and the
+Marines hover give the battalions it would take to hold them all by force. The moons of Jupiter, Saturn, Uranus and Neptune share
 none of this: each moon is a world of its own, though an Orbital Yard on one of
 them builds for all of its planet's moons.
 
@@ -2183,7 +2151,7 @@ base level queued. It places no orders: it builds in Full by the mix alone.
 ## After the space race
 
 The race is over for you once you have finished all six single-goal
-milestones, all 45 sites have been claimed by anyone, and no program of yours is
+milestones, all 40 sites have been claimed by anyone, and no program of yours is
 still running. A power that gets there after the last site is gone qualifies as
 soon as its own six milestones are done. From then on, the progress your
 sources still give each month goes into your Extraplanetary Mines and Resort
@@ -2321,7 +2289,7 @@ list](19-appendix-events.md#space-race-event-list).
 
 Holding every colony site of a part of the solar system brings an event, once
 for each part: the Moon, Mars, the Asteroid Belt, the moons of Jupiter, of
-Saturn, of Uranus and of Neptune, the Kuiper Belt, and all 45 sites at once.
+Saturn, of Uranus and of Neptune, the Kuiper Belt, and all forty sites at once.
 Each offers +5% prestige (Colonies Celebrated) or +10% Space Program throughput
 (Colonies Run as One) for ten years, or twenty for the whole system. A second
 such event renews the term rather than adding to it.

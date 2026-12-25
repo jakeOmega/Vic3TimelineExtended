@@ -236,6 +236,13 @@ sr_sites_global_monthly = {
 		}
 		sr_expansion_sites_begin = yes
 	}
+	else_if = {
+		limit = {
+			NOT = { te_solar_expansion_on = yes }
+			has_global_variable = sr_expansion_sites_begun
+		}
+		sr_expansion_sites_end = yes
+	}
 	sr_sites_monthly = yes
 	# A holder that lost an occupied world (a peace treaty, a break-away) has no
 	# mirror of it left to unmirror, so nothing above counted it down.

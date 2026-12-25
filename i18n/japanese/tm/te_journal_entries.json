@@ -5536,12 +5536,12 @@
   "ja": "#header 健全性#!\\n植民地の[concept_sr_integrity]で、#v 0#!から#v 100%#!まで。#v 0#!になると、敵は植民地を奪取または破壊できる。"
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "ja": "#header 防衛施設#!\\nこの地点の防衛施設のレベル。1レベルにつき、接近する敵の[concept_sr_space_fleet]に対して係数#v 1.5#!で#v 15#!の戦力で砲撃し、その威力は[concept_sr_integrity]に応じて変わる。各レベルは植民地を削られにくくする。月、水星、金星、火星、タイタンでは、防衛施設は同じ世界にある我々の他の植民地も守る。その場合は全力で砲撃し、威力は攻撃を受けている植民地の健全性に応じて変わる。その植民地を削られにくくする効果は半減する。"
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "ja": "#header 防衛施設#!\\nこの地点の防衛施設のレベル。1レベルにつき、接近する敵の[concept_sr_space_fleet]に対して係数#v 1.5#!で#v 15#!の戦力で砲撃し、その威力は[concept_sr_integrity]に応じて変わる。各レベルは植民地を削られにくくする。月面と火星では、防衛施設は同じ世界にある我々の他の植民地も守る。その場合は全力で砲撃し、威力は攻撃を受けている植民地の健全性に応じて変わる。その植民地を削られにくくする効果は半減する。"
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "ja": "#header 海兵隊#!\\nこの地点を守る我々の[concept_sr_marines]。その地点にいるものと、月、水星、金星、火星、タイタンでは同じ世界にある他の植民地のものを含む。地点を奪取するには、敵はこの海兵隊と地点の民兵（住民2万人につき1大隊、最低1大隊）の合計の1.5倍を超える海兵隊が必要となる。攻撃は、その合計の半分に当たる敵の海兵隊を倒す。地点が陥落すれば、これらの海兵隊はすべて失われる。"
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "ja": "#header 海兵隊#!\\nこの地点を守る我々の[concept_sr_marines]。その地点にいるものと、月面と火星では同じ世界にある他の植民地のものを含む。地点を奪取するには、敵はこの海兵隊と地点の民兵（住民2万人につき1大隊、最低1大隊）の合計の1.5倍を超える海兵隊が必要となる。攻撃は、その合計の半分に当たる敵の海兵隊を倒す。地点が陥落すれば、これらの海兵隊はすべて失われる。"
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -6716,8 +6716,8 @@
   "ja": "出発"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "ja": "保有国の同じ世界にある他の植民地も数えられます。"
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "ja": "月面と火星では、保有国の同じ世界にある他の植民地も数えられます。"
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7580,8 +7580,8 @@
   "ja": "乗船"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "ja": "「上陸」は、乗艦中の海兵隊のうち指定した数までを、植民地の駐屯部隊として降ろします。「乗艦」は、そこにいる我々の海兵隊のうち指定した数までを、艦の空き容量の限り再び乗せます。月、水星、金星、火星、タイタンでは、我々の植民地のどれか1つにいる海兵隊が、そこにある我々の全植民地を守ります。それ以外では、いる植民地のみを守ります。"
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "ja": "「上陸」は、乗艦中の海兵隊のうち指定した数までを、植民地の駐屯部隊として降ろします。「乗艦」は、そこにいる我々の海兵隊のうち指定した数までを、艦の空き容量の限り再び乗せます。月面と火星では、我々の植民地のどれか1つにいる海兵隊が、そこにある我々の全植民地を守ります。それ以外では、いる植民地のみを守ります。"
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7720,8 +7720,8 @@
   "ja": "#header 文化センター#!\\n劇場、放送、植民地独自の祭り：稼働中の1レベルにつき、文化的引力#v +3%#!と威信#v +1%#!。さらに、それを見に来る客のため、稼働中の1レベルごとに、その植民地の[concept_sr_resort_draw]#v +1#!ポイント。"
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "ja": "#header 防衛施設#!\\n防衛施設は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃し、植民地を削られにくくする。月、水星、金星、火星、タイタンでは、同じ世界にある我々の他の植民地も守る。木星、土星、天王星、海王星の各衛星は、軌道造船所の[concept_sr_yard_reach]がその惑星のすべての衛星に及んでいても、それぞれ自らの防衛施設のみで守られる。簡易植民地では、防衛施設は何もしない。防衛施設は[concept_sr_module]であり、乗員が必要である。各レベルは[concept_sr_space_personnel]を#v 1,000#!必要とする。"
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "ja": "#header 防衛施設#!\\n防衛施設は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃し、植民地を削られにくくする。月面と火星では、同じ世界にある我々の他の植民地も守る。木星、土星、天王星、海王星の各衛星は、軌道造船所の[concept_sr_yard_reach]がその惑星のすべての衛星に及んでいても、それぞれ自らの防衛施設のみで守られる。簡易植民地では、防衛施設は何もしない。防衛施設は[concept_sr_module]であり、乗員が必要である。各レベルは[concept_sr_space_personnel]も#v 1,000#!必要とする。"
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8832,8 +8832,8 @@
   "ja": "#header 深宇宙探査機#!\\n#bold 我々が最初に達成した場合：#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold 他国が先に到達した場合：#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "ja": "#header 太陽系植民地化#!\\n植民地を建設するたびに、その地点固有の補正がこのジャーナル記事に恒久的に加わります。各地点を確保できるのは一度だけです。45地点すべてを確保すると、計画は次の報酬を与えます。\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 月への競争#!\\n旧月面基地マイルストーンの賞は、地点間で唯一の競争であり、自国の艦隊が最初に建設した月面植民地に与えられます。\\n#bold いずれかの国が最初に建設した場合：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 他国が先に建設した場合：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "ja": "#header 太陽系植民地化#!\\n植民地を建設するたびに、その地点固有の補正がこのジャーナル記事に恒久的に加わります。各地点を確保できるのは一度だけです。40地点すべてを確保すると、計画は次の報酬を与えます。\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 月への競争#!\\n旧月面基地マイルストーンの賞は、地点間で唯一の競争であり、自国の艦隊が最初に建設した月面植民地に与えられます。\\n#bold いずれかの国が最初に建設した場合：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 他国が先に建設した場合：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",
