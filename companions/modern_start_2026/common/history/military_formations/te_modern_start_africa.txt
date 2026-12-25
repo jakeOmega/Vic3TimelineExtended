@@ -5,12 +5,13 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AMHARA count = 19 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AMHARA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GONDER count = 17 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_GONDER count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OROMIA count = 15 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OROMIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AMHARA count = 37 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AMHARA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_GONDER count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GONDER count = 29 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_GONDER count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OROMIA count = 29 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OROMIA count = 2 }
 			save_scope_as = te_modern_start_ETH_0
 		}
 	}
@@ -19,8 +20,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOMALILAND count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SOMALILAND count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOMALILAND count = 5 }
 			save_scope_as = te_modern_start_SOM_1
 		}
 	}
@@ -29,8 +29,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KENYA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KENYA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KENYA count = 5 }
 			save_scope_as = te_modern_start_KEN_2
 		}
 	}
@@ -39,8 +38,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZANZIBAR count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ZANZIBAR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZANZIBAR count = 5 }
 			save_scope_as = te_modern_start_TZA_3
 		}
 	}
@@ -49,8 +47,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_UGANDA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UGANDA count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_UGANDA count = 1 }
 			save_scope_as = te_modern_start_BUG_4
 		}
 	}
@@ -59,8 +57,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TANGANYIKA count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TANGANYIKA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TANGANYIKA count = 7 }
 			save_scope_as = te_modern_start_RWD_5
 		}
 	}
@@ -69,8 +66,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TANGANYIKA count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TANGANYIKA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TANGANYIKA count = 6 }
 			save_scope_as = te_modern_start_BRD_6
 		}
 	}
@@ -79,14 +75,12 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_equatorial_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAS_CONGO count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BAS_CONGO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO_ORIENTALE count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAS_CONGO count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_CONGO_ORIENTALE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO_ORIENTALE count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_CONGO_ORIENTALE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATEUR count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EQUATEUR count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KASAI count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KASAI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATEUR count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KASAI count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KATANGA count = 3 }
 			save_scope_as = te_modern_start_KON_7
 		}
@@ -96,7 +90,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_equatorial_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO_ORIENTALE count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO_ORIENTALE count = 4 }
 			save_scope_as = te_modern_start_AFC_8
 		}
 	}
@@ -107,10 +101,10 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_ANGOLA count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_NORTH_ANGOLA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_ANGOLA count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NORTH_ANGOLA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOUTH_ANGOLA count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SOUTH_ANGOLA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOUTH_ANGOLA count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SOUTH_ANGOLA count = 1 }
 			save_scope_as = te_modern_start_AGO_9
 		}
 	}
@@ -119,8 +113,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZAMBEZI count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ZAMBEZI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZAMBEZI count = 6 }
 			save_scope_as = te_modern_start_ZIM_10
 		}
 	}
@@ -147,15 +140,11 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_southern_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_CAPE_COLONY count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CAPE_COLONY count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_CAPE count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EASTERN_CAPE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TRANSVAAL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TRANSVAAL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRANSVAAL count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZULULAND count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ZULULAND count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CAPE_COLONY count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_CAPE count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_TRANSVAAL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRANSVAAL count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZULULAND count = 3 }
 			save_scope_as = te_modern_start_SAF_13
 		}
 	}
@@ -173,8 +162,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_equatorial_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOUTH_CAMEROON count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SOUTH_CAMEROON count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SOUTH_CAMEROON count = 5 }
 			save_scope_as = te_modern_start_CMR_15
 		}
 	}
@@ -184,16 +172,12 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BENIN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BENIN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_HAUSALAND count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EAST_HAUSALAND count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAUSALAND count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HAUSALAND count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGERIA count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NIGERIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGER_DELTA count = 10 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NIGER_DELTA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YORUBA_STATES count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_HAUSALAND count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAUSALAND count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGERIA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_NIGER_DELTA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGER_DELTA count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YORUBA_STATES count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YORUBA_STATES count = 1 }
 			save_scope_as = te_modern_start_NIG_16
 		}
@@ -203,8 +187,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VOLTA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_VOLTA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VOLTA count = 5 }
 			save_scope_as = te_modern_start_MOS_17
 		}
 	}
@@ -213,7 +196,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GOLD_COAST count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GOLD_COAST count = 4 }
 			save_scope_as = te_modern_start_GHA_18
 		}
 	}
@@ -222,8 +205,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_IVORY_COAST count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_IVORY_COAST count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_IVORY_COAST count = 5 }
 			save_scope_as = te_modern_start_CIV_19
 		}
 	}
@@ -261,6 +243,115 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_MADAGASCAR count = 3 }
 			save_scope_as = te_modern_start_MAD_23
+		}
+	}
+	c:BEN ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DAHOMEY count = 2 }
+			save_scope_as = te_modern_start_BEN_24
+		}
+	}
+	c:TSW ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_southern_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BOTSWANA count = 2 }
+			save_scope_as = te_modern_start_TSW_25
+		}
+	}
+	c:CAF ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_equatorial_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UBANGI_SHARI count = 2 }
+			save_scope_as = te_modern_start_CAF_26
+		}
+	}
+	c:SWZ ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_southern_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRANSVAAL count = 1 }
+			save_scope_as = te_modern_start_SWZ_27
+		}
+	}
+	c:GAB ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_equatorial_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GABON count = 1 }
+			save_scope_as = te_modern_start_GAB_28
+		}
+	}
+	c:GMB ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SENEGAL count = 1 }
+			save_scope_as = te_modern_start_GMB_29
+		}
+	}
+	c:GNB ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GUINEA count = 1 }
+			save_scope_as = te_modern_start_GNB_30
+		}
+	}
+	c:MWI ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_east_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KAZEMBE count = 2 }
+			save_scope_as = te_modern_start_MWI_31
+		}
+	}
+	c:COG ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_equatorial_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONGO count = 2 }
+			save_scope_as = te_modern_start_COG_32
+		}
+	}
+	c:SIL ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SIERRA_LEONE count = 2 }
+			save_scope_as = te_modern_start_SIL_33
+		}
+	}
+	c:TGO ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_west_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TOGO count = 3 }
+			save_scope_as = te_modern_start_TGO_34
+		}
+	}
+	c:SAF ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_southern_africa
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			ship = { type = ship_type:ship_type_submarine count = 1 }
+			save_scope_as = te_modern_start_SAF_35
 		}
 	}
 }

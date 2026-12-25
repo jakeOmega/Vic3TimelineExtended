@@ -104,7 +104,7 @@ COUNTRIES = {
 		activate_law = law_type:law_monarchy
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_multicultural
-		activate_law = law_type:law_total_separation
+		activate_law = law_type:law_freedom_of_conscience
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -165,7 +165,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2028.5.20
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:BGD ?= {
@@ -226,7 +227,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -261,8 +262,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2026.2.12
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:BHT ?= {
 		set_country_type = recognized
@@ -301,7 +303,7 @@ COUNTRIES = {
 		activate_law = law_type:law_parliamentary_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -313,7 +315,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_censorship
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -363,8 +365,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		activate_law = law_type:law_affirmative_action
+		set_next_election_date = 2029.6.15
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:BRU ?= {
 		set_country_type = recognized
@@ -398,7 +401,7 @@ COUNTRIES = {
 		activate_law = law_type:law_monarchy
 		activate_law = law_type:law_autocracy
 		activate_law = law_type:law_national_supremacy
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_people_of_the_book
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -500,7 +503,7 @@ COUNTRIES = {
 		activate_law = law_type:law_cultural_exclusion
 		activate_law = law_type:law_freedom_of_conscience
 		activate_law = law_type:law_military_bureaucrats
-		activate_law = law_type:law_professional_army
+		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_secret_police
 		activate_law = law_type:law_interventionism
@@ -609,7 +612,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -644,7 +647,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2029.9.15
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:FJI ?= {
@@ -669,7 +673,7 @@ COUNTRIES = {
 		activate_law = law_type:law_parliamentary_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -681,10 +685,10 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
-		activate_law = law_type:law_womens_suffrage
+		activate_law = law_type:law_protected_class
 		activate_law = law_type:law_wage_subsidies
 		activate_law = law_type:law_migration_controls
 		activate_law = law_type:law_right_to_associate
@@ -695,7 +699,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_basic_protections
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -730,8 +734,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2027.2.6
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:IDN ?= {
 		set_country_type = recognized
@@ -755,7 +760,7 @@ COUNTRIES = {
 		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -816,8 +821,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2029.10.15
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:MCR ?= {
 		set_country_type = recognized
@@ -852,7 +858,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -901,8 +907,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2027.3.2
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:MHL ?= {
 		set_country_type = recognized
@@ -922,7 +929,7 @@ COUNTRIES = {
 		add_technology_researched = microprocessor
 		add_technology_researched = gene_splicing
 		add_technology_researched = barcodes_and_scanners
-		activate_law = law_type:law_presidential_republic
+		activate_law = law_type:law_parliamentary_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
 		activate_law = law_type:law_freedom_of_conscience
@@ -937,7 +944,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -951,7 +958,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_basic_protections
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -986,8 +993,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2027.11.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:MLD ?= {
 		set_country_type = recognized
@@ -1054,7 +1062,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1089,8 +1097,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2028.9.15
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:MLY ?= {
 		set_country_type = recognized
@@ -1131,7 +1140,7 @@ COUNTRIES = {
 		activate_law = law_type:law_monarchy
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_people_of_the_book
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -1157,7 +1166,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_federal_system
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1192,8 +1201,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2028.2.17
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:MUS ?= {
 		set_country_type = recognized
@@ -1246,10 +1256,10 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
-		activate_law = law_type:law_womens_suffrage
+		activate_law = law_type:law_protected_class
 		activate_law = law_type:law_wage_subsidies
 		activate_law = law_type:law_migration_controls
 		activate_law = law_type:law_right_to_associate
@@ -1260,7 +1270,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_basic_protections
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1295,7 +1305,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2029.11.15
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:NRU ?= {
@@ -1327,7 +1338,7 @@ COUNTRIES = {
 		add_technology_researched = precision_guided_munitions
 		add_technology_researched = infrared_night_vision
 		add_technology_researched = video_games
-		activate_law = law_type:law_presidential_republic
+		activate_law = law_type:law_parliamentary_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
 		activate_law = law_type:law_freedom_of_conscience
@@ -1342,7 +1353,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -1391,8 +1402,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2029.10.15
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:NZL ?= {
 		set_country_type = recognized
@@ -1440,7 +1452,7 @@ COUNTRIES = {
 		activate_law = law_type:law_monarchy
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_multicultural
-		activate_law = law_type:law_total_separation
+		activate_law = law_type:law_freedom_of_conscience
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -1466,7 +1478,7 @@ COUNTRIES = {
 		activate_law = law_type:law_freedom_of_information
 		activate_law = law_type:law_minority_rights_protection
 		activate_law = law_type:law_rehabilitation_focused_criminal_justice
-		activate_law = law_type:law_comprehensive_rights
+		activate_law = law_type:law_full_equality_and_protection
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_publicly_funded_elections
@@ -1501,8 +1513,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2026.11.7
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:PHI ?= {
 		set_country_type = recognized
@@ -1536,7 +1549,7 @@ COUNTRIES = {
 		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
@@ -1551,7 +1564,7 @@ COUNTRIES = {
 		activate_law = law_type:law_right_of_assembly
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
-		activate_law = law_type:law_womens_suffrage
+		activate_law = law_type:law_protected_class
 		activate_law = law_type:law_wage_subsidies
 		activate_law = law_type:law_migration_controls
 		activate_law = law_type:law_right_to_associate
@@ -1597,8 +1610,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2028.5.8
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:PPU ?= {
 		set_country_type = recognized
@@ -1662,7 +1676,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1697,7 +1711,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2027.7.15
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:SGP ?= {
@@ -1722,7 +1737,7 @@ COUNTRIES = {
 		activate_law = law_type:law_parliamentary_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_professional_navy
@@ -1737,7 +1752,7 @@ COUNTRIES = {
 		activate_law = law_type:law_censorship
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
-		activate_law = law_type:law_womens_suffrage
+		activate_law = law_type:law_protected_class
 		activate_law = law_type:law_wage_subsidies
 		activate_law = law_type:law_migration_controls
 		activate_law = law_type:law_right_to_associate
@@ -1748,7 +1763,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_basic_protections
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1783,8 +1798,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2030.12.5
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:SLB ?= {
 		set_country_type = recognized
@@ -1822,7 +1838,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -1836,7 +1852,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -1871,8 +1887,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2028.4.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:SYC ?= {
 		set_country_type = recognized
@@ -1912,41 +1929,41 @@ COUNTRIES = {
 		add_technology_researched = advanced_workflow_optimization
 		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_universal_suffrage
-		activate_law = law_type:law_cultural_exclusion
+		activate_law = law_type:law_multicultural
 		activate_law = law_type:law_freedom_of_conscience
 		activate_law = law_type:law_appointed_bureaucrats
 		activate_law = law_type:law_professional_army
 		activate_law = law_type:law_professional_navy
-		activate_law = law_type:law_national_guard
+		activate_law = law_type:law_guaranteed_liberties
 		activate_law = law_type:law_interventionism
-		activate_law = law_type:law_protectionism
-		activate_law = law_type:law_proportional_taxation
-		activate_law = law_type:law_peasant_proprietorship
+		activate_law = law_type:law_free_trade
+		activate_law = law_type:law_graduated_taxation
+		activate_law = law_type:law_commercialized_agriculture
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
-		activate_law = law_type:law_regulatory_bodies
-		activate_law = law_type:law_compulsory_primary_school
+		activate_law = law_type:law_protected_speech
+		activate_law = law_type:law_worker_protections
+		activate_law = law_type:law_compulsory_secondary_education
 		activate_law = law_type:law_womens_suffrage
-		activate_law = law_type:law_wage_subsidies
-		activate_law = law_type:law_migration_controls
+		activate_law = law_type:law_old_age_pension
+		activate_law = law_type:law_selective_immigration
 		activate_law = law_type:law_right_to_associate
 		activate_law = law_type:law_equal_inheritance
 		activate_law = law_type:law_war_crimes_forbidden
-		activate_law = law_type:law_traditional_ip_protection
+		activate_law = law_type:law_strict_ip_protection
 		activate_law = law_type:law_fiat_currency
-		activate_law = law_type:law_informal_government_secrecy
-		activate_law = law_type:law_minority_rights_indifference
+		activate_law = law_type:law_freedom_of_information
+		activate_law = law_type:law_minority_rights_protection
 		activate_law = law_type:law_punishment_focused_criminal_justice
 		activate_law = law_type:law_legal_limbo
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
-		activate_law = law_type:law_unregulated_donations
+		activate_law = law_type:law_publicly_funded_elections
 		activate_law = law_type:law_central_bank_independence
 		activate_law = law_type:law_state_sponsored_family_planning
 		activate_law = law_type:law_civic_monolingualism
-		activate_law = law_type:law_freedom_of_contract
+		activate_law = law_type:law_trust_busting
 		activate_law = law_type:law_ministry_of_foreign_affairs
 		activate_law = law_type:law_ministry_of_war
 		activate_law = law_type:law_ministry_of_intelligence_and_security
@@ -1957,24 +1974,25 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_propaganda
 		activate_law = law_type:law_slavery_banned
 		activate_law = law_type:law_no_colonial_affairs
-		activate_law = law_type:law_minimal_privacy_protection
+		activate_law = law_type:law_moderate_data_privacy
 		activate_law = law_type:law_no_augmentation
 		activate_law = law_type:law_natural_form
 		activate_law = law_type:law_traditional_heredity
-		activate_law = law_type:law_unregulated_internet
+		activate_law = law_type:law_net_neutrality
 		activate_law = law_type:law_no_frontier_ai_policy
 		activate_law = law_type:law_unrestricted_extraction
 		activate_law = law_type:law_capture_standard_none
 		activate_law = law_type:law_unrestricted_automation
 		activate_law = law_type:law_ministry_of_the_environment
-		activate_law = law_type:law_no_ministry_of_refugee_affairs
-		activate_law = law_type:law_no_ministry_of_science
+		activate_law = law_type:law_ministry_of_refugee_affairs
+		activate_law = law_type:law_ministry_of_science
 		activate_law = law_type:law_no_ministry_of_thought_control
-		activate_law = law_type:law_no_ministry_of_consumer_protection
+		activate_law = law_type:law_ministry_of_consumer_protection
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2030.10.15
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:TLS ?= {
@@ -2010,12 +2028,12 @@ COUNTRIES = {
 		add_technology_researched = anti_war_movement
 		add_technology_researched = modern_urban_planning
 		add_technology_researched = pop_culture
-		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_presidential_republic
 		activate_law = law_type:law_universal_suffrage
 		activate_law = law_type:law_cultural_exclusion
-		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_total_separation
 		activate_law = law_type:law_appointed_bureaucrats
-		activate_law = law_type:law_professional_army
+		activate_law = law_type:law_mass_conscription
 		activate_law = law_type:law_professional_navy
 		activate_law = law_type:law_national_guard
 		activate_law = law_type:law_interventionism
@@ -2025,7 +2043,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -2074,8 +2092,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2027.3.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 	}
 	c:TNG ?= {
 		set_country_type = recognized
@@ -2110,7 +2129,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -2124,7 +2143,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -2159,8 +2178,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2029.11.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:TVL ?= {
 		set_country_type = recognized
@@ -2195,7 +2215,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -2209,7 +2229,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -2244,8 +2264,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2028.1.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:UWS ?= {
 		set_country_type = unrecognized
@@ -2394,7 +2415,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -2443,8 +2464,9 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2029.1.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:WSM ?= {
 		set_country_type = recognized
@@ -2479,7 +2501,7 @@ COUNTRIES = {
 		activate_law = law_type:law_dedicated_police
 		activate_law = law_type:law_public_schools
 		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_protected_speech
 		activate_law = law_type:law_regulatory_bodies
 		activate_law = law_type:law_compulsory_primary_school
 		activate_law = law_type:law_womens_suffrage
@@ -2493,7 +2515,7 @@ COUNTRIES = {
 		activate_law = law_type:law_informal_government_secrecy
 		activate_law = law_type:law_minority_rights_indifference
 		activate_law = law_type:law_punishment_focused_criminal_justice
-		activate_law = law_type:law_legal_limbo
+		activate_law = law_type:law_active_persecution
 		activate_law = law_type:law_unitary_state
 		activate_law = law_type:law_constitutional_review
 		activate_law = law_type:law_unregulated_donations
@@ -2528,7 +2550,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		set_next_election_date = 2030.8.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 }

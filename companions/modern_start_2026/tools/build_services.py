@@ -1,10 +1,9 @@
-"""Give each 1946 country the levels of its public services and its starting debt or gold, from data/services.csv. The
-method is in docs/services_method.md.
+"""Give each 2026 country the levels of its public services, by the rules in `follow` from data/service_figures.csv and the
+levels set by hand in data/services.csv. The method is in docs/services_method.md. Treasuries are build_budgets.py's.
 
-    build_services.py                write the game files
-    build_services.py --check        list what is wrong in the table, and any game file that is out of date
+    build_services.py                write the game file
+    build_services.py --check        list what is wrong in the tables, and whether the game file is out of date
     build_services.py report [TAG]   what each country's services cost, and the offices it needs to run them
-    build_services.py game LOG...    the same costs and the treasuries as a game's debug.log has them
 
 It reads the laws and technologies of vanilla and the main mod, which takes a few seconds, and the people and buildings
 build_economy.py wrote.
@@ -45,6 +44,12 @@ SERVICES = {        # the table's columns, and the institution each one sets
     "propaganda": "institution_ministry_of_propaganda",
     "culture": "institution_ministry_of_culture",
     "colonial": "institution_colonial_affairs",
+    "environment": "institution_ministry_of_the_environment",
+    "refugees": "institution_ministry_of_refugee_affairs",
+    "science": "institution_ministry_of_science",
+    "consumer": "institution_ministry_of_consumer_protection",
+    "religion": "institution_ministry_of_religion",
+    "urban": "institution_ministry_of_urban_planning",
 }
 MOST = 9            # MAX_INSTITUTION_INVESTMENT in the main mod's defines
 HEADROOM = 1.2      # the AI builds offices until it makes this much of the bureaucracy it uses
@@ -52,7 +57,6 @@ OFFICE = "building_government_administration"
 # What one level of offices makes, by the method it runs on
 OFFICE_METHODS = {"pm_simple_organization": 10, "pm_horizontal_drawer_cabinets": 50, "pm_vertical_filing_cabinets": 65,
                   "pm_switch_boards": 100}
-LOG = re.compile(r"TE_LATE_START budget ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 
 
 def body(entry):
@@ -198,7 +202,7 @@ def readers() -> dict[str, tuple[float, float]]:
 
 
 def schools(tag: str) -> int:
-    """The level at which as many children get an education as adults could read in 1946, so that the schools neither lift
+    """The level at which as many children get an education as adults can read, so that the schools neither lift
     a country's literacy by much nor let it slip."""
     read, wealth = readers()[tag]
     taught = numbers(game()["Laws"][held(tag)["institution_schools"]], "institution_modifier")
@@ -209,14 +213,71 @@ def schools(tag: str) -> int:
 
 
 @cache
+def figures() -> dict[str, dict[str, float]]:
+    """{country: its figures from data/service_figures.csv, its government's spending from data/budgets.csv, and its inflation
+    and any currency it is tied to from data/money.csv}. A figure nobody publishes is left out."""
+    found: dict[str, dict[str, float]] = {tag: {} for tag in nations()}
+    for row in build_map.read_table(DATA / "service_figures.csv"):
+        found.setdefault(row["tag"], {}).update({k: float(v) for k, v in row.items() if k != "tag" and v})
+    for row in build_map.read_table(DATA / "budgets.csv"):
+        if row["spending"]:
+            found.setdefault(row["tag"], {})["spending"] = float(row["spending"])
+    for row in build_map.read_table(DATA / "money.csv"):
+        found.setdefault(row["tag"], {}).update(inflation=float(row["inflation"] or row["cpi_2025"]), tied=float(bool(row["peg"])))
+    return found
+
+
+def step(value: float, *bounds: float) -> int:
+    """1, and one more for each bound the value reaches."""
+    return 1 + sum(value >= bound for bound in bounds)
+
+
+def follow(tag: str) -> dict[str, int]:
+    """{column: the level the country's figures give}, for every service but schools, whatever laws and technologies allow."""
+    f = figures()[tag]
+    law, breaches, spending = f.get("rule_of_law", 0), f.get("labor_breaches", 10), f.get("spending", 0)
+    held_land, murders, laws = f.get("territory", 90), f.get("homicide", 5), held(tag)
+    settled = 1 if held_land < 80 else 2 if held_land < 90 or murders >= 20 else 3
+    police_state = laws.get("institution_home_affairs") == "law_secret_police" and f.get("rule_of_law", 1) < 0.15 and held_land >= 90
+    health = min(step(f.get("health_cover", 0), 50, 65, 75, 80), step(f.get("health_gdp", 0), 1, 2.5, 4.5, 7))
+    pensions = min(step(f.get("social_cover", 0), 30, 65, 90), step(spending, 15, 25, 40))
+    fair = step(law, 0.5, 0.8)
+    return {
+        "health": health,
+        "police": settled + police_state,
+        "home": settled + police_state,
+        "pensions": pensions,
+        "safety": min(fair, step(-breaches, -2.5, -1), step(-f.get("work_deaths", 3), -6, -3)),
+        "war": step(f.get("military_gdp", 0), 3.5),
+        "foreign": step(f.get("posts", 0), 110, 200, 260),
+        "commerce": step(f.get("exports", 0), 0.8, 2.5, 8),
+        "labor": min(fair, step(-breaches, -2.5, -1)),
+        "bank": 1 if f.get("tied") or f.get("inflation", 99) >= 15 else step(law, 0.3, 0.8),
+        "intelligence": step(f.get("military_gdp", 0), 3.5) if not police_state else 2,
+        "propaganda": step(-f.get("expression", 0.2), -0.25, -0.1, -0.04),
+        "culture": step(f.get("posts", 0), 200),
+        "colonial": 1,
+        "environment": min(step(law, 0.7, 0.9), step(f.get("research_gdp", 0), 0.5, 2)),
+        "refugees": step(f.get("refugees", 0), 3, 10),
+        "science": step(f.get("research_gdp", 0), 0.8, 1.8, 3),
+        "consumer": min(step(law, 0.7, 0.9), step(spending, 25, 40)),
+        "religion": 2,
+        "urban": 2,
+    }
+
+
+@cache
 def levels(tag: str) -> dict[str, int]:
-    """{institution: its level}, in the table's order. A service the table leaves empty starts at 1, but schools follow the
-    rule above."""
-    row, found = rows().get(tag, {}), {}
+    """{institution: its level}, in the table's order: the one set by hand in data/services.csv, else what the figures give.
+    Laws and technologies bound the second, so a change to either can't break the table."""
+    row, rule, found = rows().get(tag, {}), follow(tag), {}
+    # A level costs a small country as much as one of a million people: Tuvalu couldn't staff the offices
+    small = 1 if people()[tag] < 200_000 else 2 if people()[tag] < 1_000_000 else MOST
     for column, institution in SERVICES.items():
         if institution in held(tag):
             given = row.get(column, "")
-            found[institution] = int(given) if given else schools(tag) if column == "schools" else 1
+            found[institution] = (int(given) if given else schools(tag) if column == "schools"
+                                  else min(rule[column], most(tag, institution), small))
     return found
 
 
@@ -263,6 +324,7 @@ def problems() -> list[str]:
     found = []
     keys = {row["key"] for row in build_map.read_table(DATA / "sources" / "services.csv")}
     tags = [row["tag"] for row in build_map.read_table(DATA / "services.csv")]
+    found += [f"service_figures: {tag} is in no nations table" for tag in figures() if tag not in nations()]
     found += [f"services: {tag} has two rows" for tag in sorted({t for t in tags if tags.count(t) > 1})]
     for tag, row in rows().items():
         if tag not in nations():
@@ -275,8 +337,8 @@ def problems() -> list[str]:
                 found.append(f"services: {tag} has no law that brings {column}: leave it empty")
             elif not re.fullmatch(r"[1-9]", row[column]) or int(row[column]) > most(tag, institution):
                 found.append(f"services: {tag}: {column} {row[column]!r} should be from 1 to {most(tag, institution)}")
-        if row["treasury"] and not (re.fullmatch(r"-?\d+", row["treasury"]) and -80 <= int(row["treasury"]) <= 100):
-            found.append(f"services: {tag}: treasury {row['treasury']!r} should be from -80, a debt, to 100, full gold")
+        if row["treasury"]:
+            found.append(f"services: {tag}: treasury belongs in budgets.csv: leave it empty")
         missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
         if missing:
             found.append(f"services: {tag} cites {missing}, not in sources/services")
@@ -294,22 +356,8 @@ def render_levels() -> str:
     return "\n".join([*lines, "}", ""])
 
 
-def render_treasuries() -> str:
-    lines = [STAMP, "",
-             "# As the campaign opens: each country's debt as a share of what it may borrow, or its gold as a share of what it may",
-             "# hold. A country left out keeps the game's own start, a quarter of the gold and no debt.",
-             "te_modern_start_treasuries = {"]
-    for tag, row in rows().items():
-        if row["treasury"]:
-            share = int(row["treasury"]) / 100
-            limit = "credit" if share < 0 else "gold_reserves_limit"
-            lines.append(f"\tte_modern_start_treasury = {{ TAG = {tag} LIMIT = {limit} SHARE = {share:g} }}")
-    return "\n".join([*lines, "}", ""])
-
-
 def outputs() -> dict[Path, str]:
-    return {HISTORY / "countries" / "zz_te_modern_start_services.txt": render_levels(),
-            HISTORY.parent / "scripted_effects" / "te_modern_start_treasuries.txt": render_treasuries()}
+    return {HISTORY / "countries" / "zz_te_modern_start_services.txt": render_levels()}
 
 
 def report(tags: list[str]) -> None:
@@ -322,32 +370,9 @@ def report(tags: list[str]) -> None:
               f"{b.made / b.used:7.2f}{b.offices:9}{b.needed:8}  " + " ".join(f"{short[i]}={n}" for i, n in have.items()))
 
 
-def read_logs(paths: list[str]) -> dict[str, list[tuple[str, dict[str, float]]]]:
-    """{country: [(date, its figures)]}, as te_modern_start_log_budgets prints them."""
-    found = defaultdict(list)
-    for path in paths:
-        for date, tag, text in LOG.findall(Path(path).read_text(encoding="utf-8", errors="replace")):
-            found[tag].append((date, {k: float(v) for k, v in re.findall(r"(\w+)=(-?[\d.]+)", text)}))
-    return found
-
-
-def compare(paths: list[str]) -> None:
-    print("used and made: the game's bureaucracy, and in brackets what this tool expects at the start")
-    for tag, lines in sorted(read_logs(paths).items(), key=lambda item: -people()[item[0]]):
-        b = bureaucracy(tag)
-        for date, now in lines:
-            share = -now["debt"] / now["credit"] if now.get("debt") and now.get("credit") else (
-                now["gold"] / now["gold_limit"] if now.get("gold_limit") else 0)
-            print(f"{tag} {date:>18}  used {now['used']:7.0f} ({b.used:.0f})  made {now['made']:7.0f} ({b.made:.0f})  "
-                  f"treasury {share:6.0%} ({rows().get(tag, {}).get('treasury') or 25}%)  "
-                  f"income {now['income']:9.0f}  expenses {now['expenses']:9.0f}")
-
-
 def main(argv: list[str]) -> int:
     if argv[:1] == ["report"]:
         report(argv[1:])
-    elif argv[:1] == ["game"] and len(argv) > 1:
-        compare(argv[1:])
     elif argv in ([], ["--check"]):
         found = problems()
         if not found:

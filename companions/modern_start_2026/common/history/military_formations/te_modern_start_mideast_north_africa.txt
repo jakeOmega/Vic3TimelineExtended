@@ -5,26 +5,20 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_india
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BALUCHISTAN count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BALUCHISTAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_KASHMIR count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KASHMIR count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KASHMIR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PASHTUNISTAN count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PASHTUNISTAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PASHTUNISTAN count = 13 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PASHTUNISTAN count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PUNJAB count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PUNJAB count = 9 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PUNJAB count = 42 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PUNJAB count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_QUETTA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_QUETTA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_QUETTA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_SINDH count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SINDH count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SINDH count = 13 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SINDH count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BALUCHISTAN count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_BALUCHISTAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KASHMIR count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_KASHMIR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PASHTUNISTAN count = 18 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_PASHTUNISTAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_PASHTUNISTAN count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PUNJAB count = 63 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_PUNJAB count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_PUNJAB count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_QUETTA count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_SINDH count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SINDH count = 19 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_SINDH count = 1 }
 			save_scope_as = te_modern_start_PAK_0
 		}
 	}
@@ -33,41 +27,26 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_FARS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_FARS count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_FARS count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_FARS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_IRAKAJEMI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_IRAKAJEMI count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_IRAKAJEMI count = 14 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_IRAKAJEMI count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ISFAHAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ISFAHAN count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ISFAHAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_KERMAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KERMAN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KERMAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_KHORASAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_KHORASAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KHORASAN count = 9 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KHORASAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_KHUZESTAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KHUZESTAN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KHUZESTAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LURISTAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LURISTAN count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LURISTAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MAZANDARAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MAZANDARAN count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MAZANDARAN count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MAZANDARAN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PERSIAN_KURDISTAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PERSIAN_KURDISTAN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PERSIAN_KURDISTAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TABRIZ count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TABRIZ count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TABRIZ count = 13 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TABRIZ count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_FARS count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_FARS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_IRAKAJEMI count = 17 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_IRAKAJEMI count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_IRAKAJEMI count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ISFAHAN count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_ISFAHAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KERMAN count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_KERMAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KHORASAN count = 14 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_KHORASAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KHUZESTAN count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_KHUZESTAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LURISTAN count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_MAZANDARAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MAZANDARAN count = 19 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_MAZANDARAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PERSIAN_KURDISTAN count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TABRIZ count = 20 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_TABRIZ count = 1 }
 			save_scope_as = te_modern_start_PER_1
 		}
 	}
@@ -76,29 +55,22 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ANKARA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ANKARA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ANKARA count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ANKARA count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AYDIN count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AYDIN count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_DIYARBAKIR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_DIYARBAKIR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DIYARBAKIR count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DIYARBAKIR count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_EASTERN_THRACE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_THRACE count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EASTERN_THRACE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_HUDAVENDIGAR count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HUDAVENDIGAR count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HUDAVENDIGAR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_KONYA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_KONYA count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KONYA count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KONYA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TRABZON count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRABZON count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TRABZON count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ANKARA count = 16 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_ANKARA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AYDIN count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_AYDIN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_AYDIN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DIYARBAKIR count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_DIYARBAKIR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_THRACE count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_EASTERN_THRACE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_HUDAVENDIGAR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HUDAVENDIGAR count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_HUDAVENDIGAR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KONYA count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_KONYA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_KONYA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRABZON count = 9 }
 			save_scope_as = te_modern_start_TUR_2
 		}
 	}
@@ -107,28 +79,20 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_nile_basin
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_DONGOLA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_DONGOLA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DONGOLA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EGYPTIAN_DESERT count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EGYPTIAN_DESERT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LOWER_EGYPT count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_LOWER_EGYPT count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LOWER_EGYPT count = 28 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LOWER_EGYPT count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MATRUH count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DONGOLA count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EGYPTIAN_DESERT count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_LOWER_EGYPT count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_LOWER_EGYPT count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LOWER_EGYPT count = 40 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_MATRUH count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_MATRUH count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MATRUH count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MATRUH count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MIDDLE_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MIDDLE_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MIDDLE_EGYPT count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MIDDLE_EGYPT count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SINAI count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SINAI count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_UPPER_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_UPPER_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UPPER_EGYPT count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_UPPER_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_MIDDLE_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_MIDDLE_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MIDDLE_EGYPT count = 12 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_SINAI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SINAI count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_UPPER_EGYPT count = 9 }
 			save_scope_as = te_modern_start_EGY_3
 		}
 	}
@@ -137,10 +101,10 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PALESTINE count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PALESTINE count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PALESTINE count = 21 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PALESTINE count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_PALESTINE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PALESTINE count = 29 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_PALESTINE count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_PALESTINE count = 2 }
 			save_scope_as = te_modern_start_ISR_4
 		}
 	}
@@ -149,17 +113,15 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_HAIL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HAIL count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_HEDJAZ count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_HEDJAZ count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HEDJAZ count = 15 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HEDJAZ count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NEJD count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NEJD count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEJD count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NEJD count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_HAIL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_HEDJAZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HEDJAZ count = 22 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_HEDJAZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_HEDJAZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEJD count = 16 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_NEJD count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_NEJD count = 1 }
 			save_scope_as = te_modern_start_ARA_5
 		}
 	}
@@ -168,10 +130,9 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ABU_DHABI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ABU_DHABI count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ABU_DHABI count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 11 }
+			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_ABU_DHABI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_reactive_armor_tank state_region = s:STATE_ABU_DHABI count = 1 }
 			save_scope_as = te_modern_start_ABU_6
 		}
 	}
@@ -180,19 +141,16 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_BAGHDAD count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAGHDAD count = 11 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BAGHDAD count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_BASRA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BASRA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BASRA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_BAGHDAD count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_BAGHDAD count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_BAGHDAD count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAGHDAD count = 16 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_BASRA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_BASRA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BASRA count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DEIR_EZ_ZOR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HAIL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MOSUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MOSUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MOSUL count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MOSUL count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MOSUL count = 9 }
 			save_scope_as = te_modern_start_IRQ_7
 		}
 	}
@@ -204,8 +162,9 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ALEPPO count = 8 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DEIR_EZ_ZOR count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SYRIA count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SYRIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_SYRIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SYRIA count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_SYRIA count = 1 }
 			save_scope_as = te_modern_start_SYR_8
 		}
 	}
@@ -216,8 +175,9 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAIL count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HEDJAZ count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRANSJORDAN count = 14 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TRANSJORDAN count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_TRANSJORDAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRANSJORDAN count = 15 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TRANSJORDAN count = 1 }
 			save_scope_as = te_modern_start_EOT_9
 		}
 	}
@@ -226,8 +186,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LEBANON count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LEBANON count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_LEBANON count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LEBANON count = 11 }
 			save_scope_as = te_modern_start_LEB_10
 		}
 	}
@@ -236,8 +196,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BASRA count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BASRA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BASRA count = 4 }
 			save_scope_as = te_modern_start_KUW_11
 		}
 	}
@@ -246,8 +205,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ABU_DHABI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 3 }
 			save_scope_as = te_modern_start_QTR_12
 		}
 	}
@@ -256,10 +214,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_OMAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_OMAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OMAN count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OMAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_OMAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OMAN count = 8 }
 			save_scope_as = te_modern_start_OMA_13
 		}
 	}
@@ -268,15 +224,14 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ALGIERS count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ALGIERS count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_CONSTANTINE count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_CONSTANTINE count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONSTANTINE count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_EAST_SAHARA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_SAHARA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ORAN count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ORAN count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_ALGIERS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_ALGIERS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ALGIERS count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_CONSTANTINE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CONSTANTINE count = 9 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EAST_SAHARA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_ORAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ORAN count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAHARA count = 1 }
 			save_scope_as = te_modern_start_ALD_14
 		}
@@ -286,13 +241,15 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_africa
 			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_AL_RIF count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AL_RIF count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AL_RIF count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AL_RIF count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_FEZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_FEZ count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_FEZ count = 10 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_FEZ count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_INNER_MOROCCO count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MARRAKECH count = 12 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MARRAKECH count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MARRAKECH count = 13 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MARRAKECH count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_SAHARA count = 1 }
 			save_scope_as = te_modern_start_MOR_15
 		}
@@ -302,10 +259,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TUNISIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TUNISIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUNISIA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TUNISIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_TUNISIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUNISIA count = 6 }
 			save_scope_as = te_modern_start_TUN_16
 		}
 	}
@@ -314,9 +269,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TRIPOLI count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TRIPOLI count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TRIPOLI count = 1 }
 			save_scope_as = te_modern_start_LBY_17
 		}
 	}
@@ -325,10 +278,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_north_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_LIBYA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_LIBYA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LIBYA count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_LIBYA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_LIBYA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LIBYA count = 11 }
 			save_scope_as = te_modern_start_LBE_18
 		}
 	}
@@ -339,32 +290,34 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BLUE_NILE count = 21 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DARFUR count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DONGOLA count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DONGOLA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_DONGOLA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DONGOLA count = 9 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KORDOFAN count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KORDOFAN count = 2 }
 			save_scope_as = te_modern_start_SUD_19
 		}
+		set_variable = { name = te_modern_start_front_army value = scope:te_modern_start_SUD_19 }
 	}
 	c:RSF ?= {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_nile_basin
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DARFUR count = 8 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DARFUR count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATORIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KORDOFAN count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DARFUR count = 16 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DARFUR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATORIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KORDOFAN count = 11 }
 			save_scope_as = te_modern_start_RSF_20
 		}
+		set_variable = { name = te_modern_start_front_army value = scope:te_modern_start_RSF_20 }
 	}
 	c:ERI ?= {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_east_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ERITREA count = 26 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ERITREA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ERITREA count = 28 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ERITREA count = 2 }
 			save_scope_as = te_modern_start_ERI_21
 		}
 	}
@@ -374,8 +327,8 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_nile_basin
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BLUE_NILE count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATORIA count = 11 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EQUATORIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EQUATORIA count = 13 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_EQUATORIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KORDOFAN count = 1 }
 			save_scope_as = te_modern_start_SDS_22
 		}
@@ -385,8 +338,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_equatorial_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WADDAI count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WADDAI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WADDAI count = 7 }
 			save_scope_as = te_modern_start_TCD_23
 		}
 	}
@@ -395,8 +347,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGER count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NIGER count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NIGER count = 8 }
 			save_scope_as = te_modern_start_NER_24
 		}
 	}
@@ -406,7 +357,6 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_west_africa
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WESTERN_MALI count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_WESTERN_MALI count = 1 }
 			save_scope_as = te_modern_start_MAL_25
 		}
 	}
@@ -415,8 +365,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_himalayas
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HIMALAYAS count = 16 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HIMALAYAS count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HIMALAYAS count = 18 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_HIMALAYAS count = 1 }
 			save_scope_as = te_modern_start_NEP_26
 		}
 	}
@@ -425,14 +375,13 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BALKH count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BALKH count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BALKH count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_BALKH count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CENTRAL_HIGHLANDS count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HERAT count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KABUL count = 13 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KABUL count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KANDAHAR count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KANDAHAR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KABUL count = 14 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KABUL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KANDAHAR count = 4 }
 			save_scope_as = te_modern_start_AFG_27
 		}
 	}
@@ -442,12 +391,10 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ARMENIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_AZERBAIJAN count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AZERBAIJAN count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_AZERBAIJAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ELIZAVETPOL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ELIZAVETPOL count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ELIZAVETPOL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_AZERBAIJAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_AZERBAIJAN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_AZERBAIJAN count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ELIZAVETPOL count = 5 }
 			save_scope_as = te_modern_start_AZB_28
 		}
 	}
@@ -456,10 +403,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ARMENIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ARMENIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ARMENIA count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ARMENIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_ARMENIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ARMENIA count = 8 }
 			save_scope_as = te_modern_start_ARM_29
 		}
 	}
@@ -468,8 +413,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_GREATER_CAUCASUS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 4 }
 			save_scope_as = te_modern_start_GEO_30
 		}
 	}
@@ -478,8 +422,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 34 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 67 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 3 }
 			save_scope_as = te_modern_start_HOU_31
 		}
 	}
@@ -488,8 +432,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 10 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 11 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 1 }
 			save_scope_as = te_modern_start_SYE_32
 		}
 	}
@@ -498,8 +442,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_arabia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 9 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_YEMEN count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_YEMEN count = 10 }
 			save_scope_as = te_modern_start_YEM_33
 		}
 	}
@@ -508,8 +451,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DEIR_EZ_ZOR count = 10 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DEIR_EZ_ZOR count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_DEIR_EZ_ZOR count = 12 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_DEIR_EZ_ZOR count = 1 }
 			save_scope_as = te_modern_start_SDF_34
 		}
 	}
@@ -527,7 +470,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 3 }
 			save_scope_as = te_modern_start_TNC_36
 		}
 	}
@@ -536,8 +479,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_near_east
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_CYPRUS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CYPRUS count = 2 }
 			save_scope_as = te_modern_start_CYP_37
 		}
 	}
@@ -549,5 +491,167 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MAURITANIA count = 3 }
 			save_scope_as = te_modern_start_MRT_38
 		}
+	}
+	c:BHN ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_arabia
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ABU_DHABI count = 2 }
+			save_scope_as = te_modern_start_BHN_39
+		}
+	}
+	c:BHU ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_himalayas
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_HIMALAYAS count = 3 }
+			save_scope_as = te_modern_start_BHU_40
+		}
+	}
+	c:DJI ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_east_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ERITREA count = 2 }
+			save_scope_as = te_modern_start_DJI_41
+		}
+	}
+	c:SAH ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_north_africa
+			name = te_modern_start_armed_forces
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WEST_SAHARA count = 1 }
+			save_scope_as = te_modern_start_SAH_42
+		}
+	}
+	c:ABU ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_arabia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 2 }
+			save_scope_as = te_modern_start_ABU_43
+		}
+	}
+	c:ALD ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_north_africa
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
+			ship = { type = ship_type:ship_type_submarine count = 2 }
+			save_scope_as = te_modern_start_ALD_44
+		}
+	}
+	c:ARA ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_arabia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
+			save_scope_as = te_modern_start_ARA_45
+		}
+	}
+	c:AZB ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_greater_persia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_submarine count = 1 }
+			save_scope_as = te_modern_start_AZB_46
+		}
+	}
+	c:BHN ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_arabia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			save_scope_as = te_modern_start_BHN_47
+		}
+	}
+	c:EGY ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_nile_basin
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
+			ship = { type = ship_type:ship_type_submarine count = 2 }
+			save_scope_as = te_modern_start_EGY_48
+		}
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_48 name = te_modern_start_gamal_abdel_nasser }
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_48 name = te_modern_start_anwar_el_sadat }
+	}
+	c:ISR ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_near_east
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			ship = { type = ship_type:ship_type_submarine count = 2 }
+			save_scope_as = te_modern_start_ISR_49
+		}
+	}
+	c:MOR ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_north_africa
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			save_scope_as = te_modern_start_MOR_50
+		}
+	}
+	c:OMA ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_arabia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			save_scope_as = te_modern_start_OMA_51
+		}
+	}
+	c:PAK ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_north_india
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_submarine count = 2 }
+			save_scope_as = te_modern_start_PAK_52
+		}
+	}
+	c:PER ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_greater_persia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_submarine count = 6 }
+			save_scope_as = te_modern_start_PER_53
+		}
+	}
+	c:QTR ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_arabia
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
+			save_scope_as = te_modern_start_QTR_54
+		}
+	}
+	c:TUR ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_near_east
+			name = te_modern_start_navy
+			ship = { type = ship_type:ship_type_asw_destroyer count = 4 }
+			ship = { type = ship_type:ship_type_submarine count = 4 }
+			save_scope_as = te_modern_start_TUR_55
+		}
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_TUR_55 name = te_modern_start_anadolu }
 	}
 }

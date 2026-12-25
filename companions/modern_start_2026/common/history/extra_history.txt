@@ -186,7 +186,7 @@ GLOBAL = {
 	}
 	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
 	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
-	# old halves of these four, and the merged cultures the main mod adds to definitions such as Canada's.
+	# old parts of these nine, and the merged cultures the main mod adds to definitions such as Canada's.
 	te_modern_start_merged_culture = { MERGE = american CULTURE = yankee RESULT = cm_american }
 	te_modern_start_merged_culture = { MERGE = american CULTURE = dixie RESULT = cm_american }
 	te_modern_start_merged_culture = { MERGE = german CULTURE = north_german RESULT = cm_german }
@@ -194,6 +194,21 @@ GLOBAL = {
 	te_modern_start_merged_culture = { MERGE = italian CULTURE = north_italian RESULT = cm_italian }
 	te_modern_start_merged_culture = { MERGE = italian CULTURE = south_italian RESULT = cm_italian }
 	te_modern_start_merged_culture = { MERGE = french CULTURE = occitan RESULT = french }
+	te_modern_start_merged_culture = { MERGE = brazilian CULTURE = nordestino RESULT = brazilian }
+	te_modern_start_merged_culture = { MERGE = brazilian CULTURE = paulista RESULT = brazilian }
+	te_modern_start_merged_culture = { MERGE = brazilian CULTURE = amazonic RESULT = brazilian }
+	te_modern_start_merged_culture = { MERGE = brazilian CULTURE = sulista RESULT = brazilian }
+	te_modern_start_merged_culture = { MERGE = hungarian CULTURE = szekely RESULT = hungarian }
+	te_modern_start_merged_culture = { MERGE = chinese CULTURE = yue RESULT = han }
+	te_modern_start_merged_culture = { MERGE = chinese CULTURE = min RESULT = han }
+	te_modern_start_merged_culture = { MERGE = chinese CULTURE = hakka RESULT = han }
+	te_modern_start_merged_culture = { MERGE = hindustani CULTURE = avadhi RESULT = hindustani }
+	te_modern_start_merged_culture = { MERGE = hindustani CULTURE = bundeli RESULT = hindustani }
+	te_modern_start_merged_culture = { MERGE = hindustani CULTURE = chhattisgarhi RESULT = hindustani }
+	te_modern_start_merged_culture = { MERGE = hindustani CULTURE = bageli RESULT = hindustani }
+	te_modern_start_merged_culture = { MERGE = filipino CULTURE = visayan RESULT = filipino }
+	te_modern_start_merged_culture = { MERGE = filipino CULTURE = tagalog RESULT = filipino }
+	te_modern_start_merged_culture = { MERGE = filipino CULTURE = ilocano RESULT = filipino }
 	every_country = {
 		limit = { any_scope_state = { always = yes } }
 		te_cmg_monthly_country = yes

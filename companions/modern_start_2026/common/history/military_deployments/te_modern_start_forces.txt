@@ -1,0 +1,7 @@
+﻿# The armies of the wars under way start the campaign mobilized and at the front, as vanilla starts Mexico's in Texas
+MILITARY_DEPLOYMENTS = {
+	te_modern_start_to_front = { TAG = RUS }
+	te_modern_start_to_front = { TAG = UKR }
+	te_modern_start_to_front = { TAG = SUD }
+	te_modern_start_to_front = { TAG = RSF }
+}

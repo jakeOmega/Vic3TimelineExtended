@@ -44,6 +44,7 @@ STATES = {
 			owned_provinces = { xBBC0A2 x4E84EF x0CE121 x923D4D x669ECB xACD960 x9EA436 x1405D1 xD99008 x564B78 x337F6C x43F651 xE070A0 x7D9692 x41D87C x26284F x4020A0 x4333C1 x4AAE9F x63A78D x7F01B0 xA03160 xA3C721 xBEE076 xC8BC69 xD0B0A0 xEC8496 xFD9E2F }
 		}
 		add_homeland = cu:avadhi
+		add_homeland = cu:hindustani
 	}
 	s:STATE_AGRA = {
 		create_state = {
@@ -69,6 +70,7 @@ STATES = {
 		add_homeland = cu:bundeli
 		add_homeland = cu:bageli
 		add_homeland = cu:chhattisgarhi
+		add_homeland = cu:hindustani
 	}
 	s:STATE_MALWA = {
 		create_state = {
@@ -77,6 +79,7 @@ STATES = {
 		}
 		add_homeland = cu:marathi
 		add_homeland = cu:bundeli
+		add_homeland = cu:hindustani
 	}
 	s:STATE_KASHMIR = {
 		create_state = {
@@ -123,6 +126,7 @@ STATES = {
 		add_homeland = cu:deccani
 		add_homeland = cu:bageli
 		add_homeland = cu:bundeli
+		add_homeland = cu:hindustani
 	}
 	s:STATE_SINDH = {
 		create_state = {
