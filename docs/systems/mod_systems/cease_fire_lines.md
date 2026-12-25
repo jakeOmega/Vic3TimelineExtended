@@ -85,7 +85,7 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 - **A rival government** (`te_cfl.2`, `te_cfl_set_up_government`): the side that took more land can make a puppet of the part that is the
   loser's people's homeland, if 250,000 live there, vanilla lets it have a puppet (a minor power or higher, not unrecognized, nobody's subject)
   and it isn't of that people itself. It keeps the
-  rest, and gets half its infamy back. The line moves to run between the two halves. The old country keeps its claims, and the new one
+  rest, and gets back half the infamy of the land it hands over (`te_cfl_government_infamy`, by its share of the people taken). The line moves to run between the two halves. The old country keeps its claims, and the new one
   claims the old one's capital.
 - **The protector stays in it.** While a half made this way (`te_cfl_set_up`) is a subject, the free half can ask its protector to give it up
   (`te_cfl.12`): the halves join and the protector is owed an obligation. The protector also hears when the truce is broken. The AI agrees at amicable relations, to be rid of a

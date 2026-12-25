@@ -220,11 +220,27 @@ te_reb_act_next = {
 		add = var:te_reb_act
 	}
 }
+# What events did to it (te_reb.2 to .6) is apart, or the next month's goal would write
+# over it. It goes by 0.25 a month, so 4 is gone about when the next event can come.
+te_reb_act_event_next = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_act_event }
+		subtract = var:te_reb_act_event
+		min = -0.25
+		max = 0.25
+		add = var:te_reb_act_event
+	}
+}
 # With the ground it holds: 15 at 100.
 te_reb_act_sum = {
 	value = var:te_reb_held
 	multiply = 0.15
 	add = var:te_reb_act
+	if = {
+		limit = { has_variable = te_reb_act_event }
+		add = var:te_reb_act_event
+	}
 }
 # The step placed on the movement (te_reb_stir), even numbers from -24 to 32.
 te_reb_act_step = {
@@ -234,6 +250,18 @@ te_reb_act_step = {
 	multiply = 2
 	min = -24
 	max = 32
+}
+# Scope: political movement. The number its kind rests by when its rebellion ends: 0 for a
+# people or a faith, whose states and movement rest instead.
+te_reb_rest_kind = {
+	value = 0
+	if = {
+		limit = {
+			te_reb_kind_of_people = no
+			te_reb_kind_of_faith = no
+		}
+		value = te_pa_gen_mv_n
+	}
 }
 # Scope: political movement. What our step adds to its activism now: 0 without one.
 # Private Actors' Mobilization leaves this out of what it reads.

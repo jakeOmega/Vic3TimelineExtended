@@ -45,7 +45,7 @@ At 40 it has a 10% chance a month to reach a neighboring state where its people 
 | 2 Guarded Villages | 10, and after ten months 60 × Reach more and half of what comes from abroad | +3%, +10% | 4% of GDP; farms and plantations there −20% |
 | 3 Relief | 10 | −5%, −25%; its organization's Grievance −1 a year | 3% of GDP; 50 authority |
 
-**One sum on the movement.** The answer's part (`te_reb_act`) and the ground's (15% at 100) are one step, placed as a timed modifier from a ladder of literals, since a movement modifier's multiplier is read in ROOT (`te_reb_stir`). A part earned under an earlier answer fades by 0.75% a month, so a burst of force is never free.
+**One sum on the movement.** The answer's part (`te_reb_act`) and the ground's (15% at 100) are one step, placed as a timed modifier from a ladder of literals, since a movement modifier's multiplier is read in ROOT (`te_reb_stir`). A part earned under an earlier answer fades by 0.75% a month, so a burst of force is never free. What events did is kept apart (`te_reb_act_event`), since the month writes the answer's part anew, and fades by 0.25% a month.
 
 **The Army's Reach** (30% to 100%) sets half the army against 20 soldiers for every 1,000 people in all our rebel states, and a war elsewhere halves it. The share of our people is held to 5% to 50%.
 

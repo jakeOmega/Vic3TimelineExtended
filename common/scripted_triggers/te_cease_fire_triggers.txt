@@ -185,10 +185,26 @@ te_cfl_stands = {
 }
 
 # Scope: country. Its line stands, and is still the one with $THEM$: a popup can be
-# answered three months after it opened.
+# answered three months after it opened. Not while a play runs between the two: a truce
+# or a border signed then would not stop the war it brings.
 te_cfl_line_with = {
 	te_cfl_stands = yes
 	var:te_cfl_other ?= $THEM$
+	save_temporary_scope_as = te_cfl_t_line
+	NOT = {
+		any_diplomatic_play = {
+			OR = {
+				AND = {
+					initiator_is = scope:te_cfl_t_line
+					target_is = $THEM$
+				}
+				AND = {
+					initiator_is = $THEM$
+					target_is = scope:te_cfl_t_line
+				}
+			}
+		}
+	}
 }
 
 # Scope: state. Land its owner took at the armistice and still holds.

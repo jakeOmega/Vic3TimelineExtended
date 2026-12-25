@@ -88,6 +88,36 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(seat - gone, {"te_reb_seat"})
         self.assertIn("remove_variable = te_reb_seat", _block(EFFECTS, "te_reb_let_go"))
 
+    def test_an_event_s_mark_on_activism_outlives_the_month(self):
+        """The month writes te_reb_act anew from the answer, so a change an event made there would be gone unseen."""
+        self.assertNotRegex(EVENTS, r"name = te_reb_act add")
+        self.assertIn("add = var:te_reb_act_event", _block(VALUES, "te_reb_act_sum"))
+        step = _block(EFFECTS, "te_reb_seat_step")
+        self.assertLess(step.index("value = te_reb_act_event_next"), step.index("te_reb_stir = yes"))
+
+    def test_an_event_keeps_ground_held_in_range(self):
+        for match in re.finditer(r"name = te_reb_held add = -?\d+ \}\n(.*)", EVENTS):
+            self.assertIn("clamp_variable = { name = te_reb_held min = 0 max = 100 }", match[1])
+
+    def test_the_first_event_leaves_an_answer_from_the_panel(self):
+        """Its default, a popup left to run out, is Hold the Towns."""
+        event = _block(EVENTS, "te_reb.1")
+        self.assertIn("te_reb_holds = yes", event[event.index("cancellation_trigger"):event.index("option = {")])
+
+    def test_another_country_s_seat_never_counts_as_ours(self):
+        """A conquered seat goes before the month counts seats, and a lost one moves before its other states are dropped."""
+        month = _block(EFFECTS, "te_reb_month")
+        order = ["te_reb_drop_foreign_seats", "te_reb_seat_month", "te_reb_move_seats", "te_reb_drop_strays",
+                 "te_reb_home_month", "te_reb_draw_list"]
+        self.assertEqual(sorted(order, key=lambda name: month.index(f"{name} = yes")), order)
+        pulse = _block(PULSE, "te_reb_monthly_country")
+        self.assertLess(pulse.index("te_reb_month = yes"), pulse.index("te_reb_look_over = yes"))
+
+    def test_a_kind_rests_when_its_movement_is_gone(self):
+        clear = _block(EFFECTS, "te_reb_clear")
+        self.assertNotIn("te_pa_gen_mv_n", clear)
+        self.assertLess(clear.index("te_reb_rest_1"), clear.index("te_reb_leave = yes"))
+
     def test_a_timed_modifier_is_dropped_before_it_is_added(self):
         for text in (EFFECTS, EVENTS):
             for match in re.finditer(r"add_modifier = \{ name = (\w+)", text):
@@ -149,6 +179,9 @@ class HookTests(unittest.TestCase):
         for hook in ("on_civil_war_won", "on_secession_end"):
             self.assertIn("te_reb_civil_war_over", _block(PULSE, hook))
         self.assertIn("te_reb_veterans_modifier", _block(PULSE, "te_reb_civil_war_over"))
+        # a colony's war of independence ends in its own record
+        self.assertIn("remove_modifier = te_reb_veterans_modifier",
+                      _block(_read("common/scripted_effects/decolonization_war_effects.txt"), "decol_iw_clear_slot"))
 
 
 class PanelTests(unittest.TestCase):
@@ -184,10 +217,10 @@ class TextTests(unittest.TestCase):
 
     def test_the_events(self):
         """An event's own figures: "X rises by N" is the change_variable beside it."""
-        words = {"te_reb_held": r"\[concept_te_reb_ground\]", "te_reb_act": "The movement's .*?"}
+        words = {"te_reb_held": r"\[concept_te_reb_ground\]", "te_reb_act_event": "The movement's .*?"}
         seen = 0
         for key, body in re.findall(r"text = (te_reb\.[\w.]+_tt)\n(.*?)\n\t\t\}", EVENTS, re.S):
-            for var, change in re.findall(r"change_variable = \{ name = (te_reb_held|te_reb_act) add = (-?\d+) \}", body):
+            for var, change in re.findall(r"change_variable = \{ name = (te_reb_held|te_reb_act_event) add = (-?\d+) \}", body):
                 verb = "falls" if change.startswith("-") else "rises"
                 self.assertRegex(TEXT[key], rf"{words[var]} {verb} by #[GR] {change.lstrip('-')}%?#!", f"{key}: {var}")
                 seen += 1

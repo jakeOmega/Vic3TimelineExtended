@@ -70,7 +70,8 @@ class SwitchTests(unittest.TestCase):
 
 class RecordTests(unittest.TestCase):
     TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
-                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added"}
+                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added",
+                           "te_cfl_refund"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -142,6 +143,23 @@ class ArmisticeTests(unittest.TestCase):
         for n in (1, 2, 7, 10):
             with self.subTest(event=n):
                 self.assertIn("te_cfl_line_with = { THEM = scope:te_cfl_them }", _block(EVENTS, f"te_cfl.{n}"))
+
+    def test_a_small_puppet_does_not_halve_a_large_conquest(self):
+        """The refund goes by the share of the people handed over, read before they go."""
+        refund = _block(VALUES, "te_cfl_government_infamy")
+        self.assertIn("te_cfl_kin_held", refund)
+        self.assertIn("te_cfl_held_people", refund)
+        setup = _block(EFFECTS, "te_cfl_set_up_government")
+        self.assertLess(setup.index("value = te_cfl_government_infamy"), setup.index("create_dynamic_country = {"))
+        self.assertIn("change_infamy = te_cfl_refund_due", setup)
+        self.assertIn("remove_variable = te_cfl_refund", setup)
+
+    def test_nothing_is_signed_while_a_play_runs_between_the_two(self):
+        self.assertIn("any_diplomatic_play", _block(TRIGGERS, "te_cfl_line_with"))
+
+    def test_the_protector_gets_no_notice_of_its_own_choice(self):
+        setup = _block(EFFECTS, "te_cfl_set_up_government")
+        self.assertLess(setup.index("te_cfl_shelve = yes"), setup.index("te_cfl_open_line = {"))
 
     def test_infamy_weighs_no_more_than_the_land_costs(self):
         """A country at 80 infamy that gains nothing has nothing to fear from signing."""
