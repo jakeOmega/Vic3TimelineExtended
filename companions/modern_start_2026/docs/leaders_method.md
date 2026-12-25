@@ -94,13 +94,23 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
 - **Old age.** Vanilla has people die at 75 on average and at 90 at the latest, and whoever is past the age drawn for them dies
   within weeks: 59 of the start's 90 people over 70 were gone by the end of 2026. The average is 84 here, and those of 75 or more on
   January 1 get a further 4 to 15 years by age. `TE_SELF_CHECK OK|BROKEN modern_start_elders` on April 1.
-- **Votes and deaths** still change rulers. Portugal votes on January 18 and Costa Rica on February 1, so theirs may go in the first month.
+- **Votes and deaths** still change rulers. The game holds its own count on the day of a real election, and knows nothing of the real result.
+- **Uganda, Portugal and Costa Rica** voted in January and on February 1, and in the ninth and tenth test games the game's count turned
+  out all three presidents. Yoweri Museveni won with 71.65% (Electoral Commission, in
+  aljazeera.com/news/2026/1/17/ugandas-president-yoweri-museveni-wins-seventh-term-electoral-commission), so an AI Uganda keeps him. The other
+  two keep theirs until the real change of power, below. Later elections are left to the game: Armenia's of June 7 turned out Nikol
+  Pashinyan in the tenth, though his party won it and he was reappointed on August 2.
 
+- **Elected in early 2026.** Portugal: António José Seguro took office on March 9
+  (rr.pt/noticia/politica/2026/03/09/antonio-jose-seguro-toma-posse-como-presidente-da-republica/462253), and the prime minister's group goes on
+  governing with his. Costa Rica: Laura Fernández on May 8
+  (aljazeera.com/news/2026/5/8/laura-fernandez-sworn-in-as-costa-ricas-new-president), with the group of Rodrigo Chaves, who stayed as a minister.
+  They follow the rules above and those of the next point.
 - **Elected in 2025, in office in 2026.** Honduras (Nasry Asfura, January 27), the Netherlands (Rob Jetten, February 23) and Chile
   (José Antonio Kast, March 11) had voted before January 1. An AI country gets its new leader on that date, Honduras on February 2, after
   the count of rulers. A new president brings their own interest group, with the parties it belongs to, and the lock on the government closes
   again for 600 days (`te_modern_start_successors.txt`). A player keeps their own leader until the next election.
-  `TE_SELF_CHECK OK|BROKEN modern_start_handovers` on May 1. Not seen in the game.
+  `TE_SELF_CHECK OK|BROKEN modern_start_handovers` on June 1, for all five.
 
 The log for February 1 has a `TE_LATE_START ruler lost` or `ruler voted out` line for each one gone, a `law lost` line for each
 country's law on government, power, citizenship, church or speech that is gone, and

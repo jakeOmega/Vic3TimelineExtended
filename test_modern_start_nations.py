@@ -177,14 +177,14 @@ class ModernStartNations(unittest.TestCase):
         self.assertIn("has_variable = te_modern_start_own_government", triggers)
 
     def test_elected_successors_take_office(self):
-        """Honduras, the Netherlands and Chile voted in 2025; the winners take over after the count of rulers on February 1."""
+        """Honduras, the Netherlands and Chile voted in 2025, Portugal and Costa Rica in early 2026; the winners take over after February 1."""
         def read(path):
             return (MOD / path).read_text(encoding="utf-8-sig")
         templates = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/character_templates").glob("*.txt"))
         opening = read("common/scripted_effects/te_modern_start_nations.txt").split("te_modern_start_nations_opening = {")[1].split("\n}\n")[0]
         events = read("events/te_modern_start_nations_events.txt")
         names = read("localization/english/te_modern_start_successors_l_english.yml")
-        for number, tag, day in ((5, "HON", 32), (6, "NET", 53), (7, "CHL", 69)):
+        for number, tag, day in ((5, "HON", 32), (6, "NET", 53), (7, "CHL", 69), (11, "POR", 67), (12, "COS", 127)):
             self.assertIn(f"id = te_modern_start_nations.{number} days = {day} ", opening)
             event = events.split(f"te_modern_start_nations.{number} = {{")[1].split("\n}\n")[0]
             self.assertIn(f"c:{tag} ?=", event)
@@ -196,6 +196,22 @@ class ModernStartNations(unittest.TestCase):
             self.assertIn(f"interest_group = ig_{group}\n", body)
             for part in ("first", "last"):
                 self.assertIn(f" {new}_{part}:0 ", names)
+
+    def test_presidents_who_stayed_are_kept(self):
+        """Uganda's, Portugal's and Costa Rica's lost the game's own count in January, and in reality stayed."""
+        events = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+        event = events.split("te_modern_start_nations.10 = {")[1].split("\n}\n")[0]
+        held = (MOD / "common/on_actions/zz_te_modern_start_nations_on_actions.txt").read_text(encoding="utf-8-sig")
+        found = re.findall(r"c:(\w+) \?= this \}\s+te_modern_start_keep_president = \{\s+NAME = (\w+)\s+GROUP = (\w+)\s+PARTNER = (\w+)", event)
+        self.assertEqual(["BUG", "POR", "COS"], [tag for tag, *_ in found])
+        for tag, name, group, partner in found:
+            self.assertIn(f"c:{tag} ?= this\n", held)
+            templates = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/character_templates").glob("*.txt"))
+            self.assertIn(f"interest_group = ig_{group}\n", templates.split(f"\n{name} = {{")[1].split("\n}\n")[0])
+            rows = [line for p in (MOD / "data/nations").glob("*.csv") for line in p.read_text(encoding="utf-8-sig").splitlines()
+                    if line.startswith(f"{tag},")]
+            self.assertEqual(1, len(rows))
+            self.assertIn(f",{group};{partner},", rows[0])
 
     def test_every_character_has_an_ideology_for_characters(self):
         """The elected Dutch prime minister had the Intelligentsia's own in the sixth test game, which the game refused."""

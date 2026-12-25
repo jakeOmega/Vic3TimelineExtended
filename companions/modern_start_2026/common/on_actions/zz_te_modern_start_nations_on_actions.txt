@@ -31,6 +31,20 @@ te_modern_start_election_held = {
 	effect = {
 		remove_modifier = te_modern_start_settled_government
 		debug_log = "TE_MODERN_START early election, government unlocked: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		# Three whose real result is known and was another. Twice, as the winner may form a government of their own a little later
+		if = {
+			limit = {
+				is_player = no
+				game_date < 2026.3.1
+				OR = {
+					c:BUG ?= this
+					c:POR ?= this
+					c:COS ?= this
+				}
+			}
+			trigger_event = { id = te_modern_start_nations.10 days = 1 }
+			trigger_event = { id = te_modern_start_nations.10 days = 14 }
+		}
 	}
 }
 

@@ -1,4 +1,4 @@
-﻿# The 2026 start: leaders already elected on January 1, 2026 who took office in the weeks after (te_modern_start_hand_over_power).
+﻿# The 2026 start: leaders who took office in the first months of 2026 (te_modern_start_successors.txt in scripted_effects).
 # They follow the rules of docs/leaders_method.md. Written by hand: tools/build_people.py makes only the people of January 1
 # Councillor of Buin 1996, deputy 2002. Republican Party, right-wing. Wikidata Q5937916. President from March 11, 2026
 te_modern_start_CHL_jose_antonio_kast = {
@@ -41,4 +41,33 @@ te_modern_start_NET_rob_jetten = {
 	ideology = ideology_liberal_leader
 	home_region = STATE_HOLLAND
 	traits = { experienced_political_operator }
+}
+# Secretary of state 1995, leader of the Socialist Party 2011 to 2014, center-left. President from March 9, 2026
+te_modern_start_POR_antonio_jose_seguro = {
+	first_name = te_modern_start_POR_antonio_jose_seguro_first
+	last_name = te_modern_start_POR_antonio_jose_seguro_last
+	historical = yes
+	birth_date = 1962.3.11
+	ig_leader = yes
+	culture = cu:portuguese
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_reformer
+	home_region = STATE_BEIRA
+	traits = { expert_political_operator }
+}
+# Minister of planning 2022, of the presidency 2024. Sovereign People's Party, right-wing. President from May 8, 2026
+te_modern_start_COS_laura_fernandez = {
+	first_name = te_modern_start_COS_laura_fernandez_first
+	last_name = te_modern_start_COS_laura_fernandez_last
+	historical = yes
+	birth_date = 1986.7.4
+	female = yes
+	ig_leader = yes
+	culture = cu:central_american
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_traditionalist
+	home_region = STATE_COSTA_RICA
+	traits = { basic_political_operator }
 }

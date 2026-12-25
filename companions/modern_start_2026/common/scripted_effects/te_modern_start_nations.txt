@@ -37,6 +37,9 @@ te_modern_start_nations_opening = {
 		trigger_event = { id = te_modern_start_nations.5 days = 32 }
 		trigger_event = { id = te_modern_start_nations.6 days = 53 }
 		trigger_event = { id = te_modern_start_nations.7 days = 69 }
+		# Two who were elected in the first weeks of 2026
+		trigger_event = { id = te_modern_start_nations.11 days = 67 }
+		trigger_event = { id = te_modern_start_nations.12 days = 127 }
 	}
 	if = {
 		limit = {
@@ -313,7 +316,7 @@ te_modern_start_nations_month = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_modern_start_handovers_checked }
-			game_date >= 2026.5.1
+			game_date >= 2026.6.1
 		}
 		set_global_variable = te_modern_start_handovers_checked
 		te_modern_start_check_handovers = yes
