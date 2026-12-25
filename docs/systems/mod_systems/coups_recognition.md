@@ -68,7 +68,7 @@ is the base game's.
   is a vote that is gone (`te_rec_vote_gone`) and comes back.
 
 **The AI** refuses above 0 on `te_rec_wish` and lifts below -12: base -35, a hostile attitude or poor relations +20, a council republic against anything
-else +25, it came by force and nobody votes there while we vote +20, it holds our investors' property unpaid +25, we stand by the other half +45,
+else +25, it came by force and nobody votes there while we vote (a single-party state doesn't count) +20, it holds our investors' property unpaid +25, we stand by the other half +45,
 cordial relations -40, same power bloc -30. It wants 100 influence in hand, and one below a major power refuses only where it is on bad terms. So any two causes
 are enough and one isn't. An AI government under 50 legitimacy asks a great or major power that it isn't hostile to. An AI that is
 asked agrees with two causes against it and refuses with three, or when it stands by the other half.
@@ -91,12 +91,14 @@ clears who settled with the last one. The 1946 companion's nine takeovers would 
 
 ## Before switching it on
 
-1. Play through `docs/testing/coups-recognition-playtest.md`.
-2. Two causes read systems with switches of their own: the rebellion (`te_reb_on`) and the divided people (`te_cease_fire_on`). If
+1. **The army half does next to nothing yet**: one coup in twenty game years over two test games. A country with a reason seldom has a
+   commander who may act, so `te_coup_chance` isn't what holds it back; see `docs/testing/coups-recognition-playtest.md`, Seen so far.
+2. Play through `docs/testing/coups-recognition-playtest.md`.
+3. Two causes read systems with switches of their own: the rebellion (`te_reb_on`) and the divided people (`te_cease_fire_on`). If
    either stays off, take its line out of `concept_te_army_coup_desc` or `concept_te_new_government_desc`.
-3. Run `scripts/run_audits.py` with the switch at `always = yes`: the text audits skip what sits behind `always = no`.
-4. The player guide: a paragraph in the politics chapter (the army's reasons), one in the diplomacy chapter (refusing a government,
+4. Run `scripts/run_audits.py` with the switch at `always = yes`: the text audits skip what sits behind `always = no`.
+5. The player guide: a paragraph in the politics chapter (the army's reasons), one in the diplomacy chapter (refusing a government,
    what it costs, the obligation), and the two actions in the reference.
-5. Translate what has changed since #3122 (`i18n/README.md`).
-6. Icons of their own for the two actions, which borrow two of the mod's.
-7. Take `shown_in_encyclopedia = no` off the two concepts (`test_hidden_while_off.py`).
+6. Translate what has changed since #3122 (`i18n/README.md`).
+7. Icons of their own for the two actions, which borrow two of the mod's.
+8. Take `shown_in_encyclopedia = no` off the two concepts (`test_hidden_while_off.py`).
