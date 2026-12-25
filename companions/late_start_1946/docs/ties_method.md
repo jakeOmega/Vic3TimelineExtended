@@ -80,9 +80,9 @@ January 1949 for the countries NATO asks. The members of Moscow's bloc don't hav
   doctrine; helping quietly gives no guarantee). Moscow renounces its pact with Yugoslavia (te_ecw.42). A Communist Greece
   and an Italy under the Popular Front drop their guarantees. NATO, Japan, the Philippines, South Korea, Taiwan,
   Transjordan and Malaya have events of their own.
-- **No event yet:** the Dunkirk treaty (March 1947), Rio (September 1947), Brussels (March 1948), the Soviet treaty with Finland
-  (April 1948), the Arab League's joint defense treaty (1950), ANZUS (1951) and the Balkan Pact (1953-54). The Soviet treaties of 1948
-  with Romania, Hungary and Bulgaria are covered by the guarantees, which bind as long as those did.
+- **Dunkirk, Rio, Brussels, ANZUS and the Balkan pact** have events of their own: [pacts_method.md](pacts_method.md).
+- **No event yet:** the Soviet treaty with Finland (April 1948) and the Arab League's joint defense treaty (1950). The Soviet
+  treaties of 1948 with Romania, Hungary and Bulgaria are covered by the guarantees, which bind as long as those did.
 
 A treaty in the game has two sides, so a promise by several countries, such as the Moscow Declaration, takes a treaty for
 each.

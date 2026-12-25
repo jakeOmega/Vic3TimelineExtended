@@ -44,7 +44,7 @@ class EventSetsTest(unittest.TestCase):
         """A second add_modifier of the same name counts double. Each site drops the old copy first."""
         sites = defaultdict(lambda: defaultdict(list))
         for name, event in self.events.items():
-            if not re.match(r"te_(asia|meaf|amer)46", name):
+            if not re.match(r"te_(asia|meaf|amer|pact)46", name):
                 continue
             trigger = re.search(r"\n\ttrigger = \{ *\n(.*?)\n\t\}", event, re.S)
             countries = re.findall(r"^\t\tc:(\w+) \?= this", trigger[1] if trigger else "", re.M)
