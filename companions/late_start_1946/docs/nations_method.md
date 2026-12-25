@@ -43,6 +43,26 @@ no row here.
 6. **`election`** is the date of the next national election that was held, as `1948.11.2`. Leave it empty where none was
    coming or where the country has no vote.
 
+### Where no law fits
+
+Checked for all 103 countries on December 25, 2026. These were left as the nearest legal set, on purpose:
+
+- **State-owned banks** need a command economy. Directed credit stands for the nationalized banks of France,
+  Czechoslovakia and the Soviet zone. It costs their towns the 20% throughput that lightly regulated banks give, and so
+  does the split of deposit from investment banks in the United States and Belgium.
+- **A state religion** bars public schools, so countries with both have freedom of conscience: Britain, the Nordic
+  countries, Greece, Egypt, Iraq, Iran, Siam.
+- **Two official languages** in Belgium, South Africa and Canada. The law for it makes every people with a homeland there more accepted, so
+  it would lift the Congolese and the Zulu too, and it is barred beside Canada's assimilation. Finland has it.
+- **Turnover tax** paid 58% of the Soviet budget in 1940, and customs most of the bills of poor countries. The law that taxes
+  goods takes no income tax at all, so the Soviet Union keeps proportional taxation.
+- **No central bank** in Iraq, Panama, the Dominican Republic and Tonga. `data/money.csv` gives them inflation, which needs
+  fiat money, which needs a national bank.
+- **Factory inspection in India and Burma** covered few people, but the service would cost India about 3,900 bureaucracy.
+- **Turkey's land**: sources disagree on how many farmers owned theirs, so it keeps tenant farmers.
+- **Finland** had no sickness insurance until the 1960s, but towns and the state ran its hospitals, so it keeps public
+  health insurance.
+
 ## Technology
 
 `production`, `military` and `society` say how far a country had got in each category. The number is the last era it had

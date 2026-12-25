@@ -24,10 +24,18 @@ te_vietnam_recall_button = {
 		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
 	}
 
+	# Paris looked at Saigon again only after the shooting
 	ai_chance = {
-		value = 1
+		value = 0
 		if = {
-			limit = { te_vietnam_left_in_office = yes }
+			limit = { has_global_variable = te_vietnam_first_clash }
+			add = 1
+		}
+		if = {
+			limit = {
+				has_global_variable = te_vietnam_first_clash
+				te_vietnam_left_in_office = yes
+			}
 			add = 2
 		}
 	}
@@ -69,9 +77,16 @@ te_vietnam_rice_button = {
 	}
 
 	ai_chance = {
-		value = 1
+		value = 0
 		if = {
-			limit = { te_vietnam_left_in_office = yes }
+			limit = { has_global_variable = te_vietnam_first_clash }
+			add = 1
+		}
+		if = {
+			limit = {
+				has_global_variable = te_vietnam_first_clash
+				te_vietnam_left_in_office = yes
+			}
 			add = 1
 		}
 	}

@@ -3916,6 +3916,22 @@ enforce_emissions_reduction_ai_demand_weight = {
 	}
 }
 
+# Only of a country that threatens the demander (te_renunciation_source_threatens),
+# is big enough for its plays to matter, and has renounced none yet, to anyone.
+te_renunciation_of_war_ai_demand_weight = {
+	value = 0
+	if = {
+		limit = {
+			scope:source_country = {
+				country_rank >= rank_value:minor_power
+				te_has_renounced_plays = no
+			}
+			te_renunciation_source_threatens = yes
+		}
+		value = 1
+	}
+}
+
 # The end of a haze the demander finds too cold (te_aerosol_injection.txt); half
 # where the warming beneath it is a degree or more above what suits it.
 end_aerosol_injection_ai_demand_weight = {

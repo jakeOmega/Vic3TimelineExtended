@@ -1815,7 +1815,7 @@ Models a World War lifecycle from rising tensions through active total war to po
 - `country_is_ww_belligerent`, `country_has_opposed_ideology`, `ww_world_war_is_being_fought`, `ww_entry_aggressor_candidate`, `ww_world_war_open_to_entrants`
 - `country_is_democratic`, `country_is_communist`, `country_is_fascist`, `country_is_authoritarian`
 - `ww_ideological_tension` and its terms (`ww_tension_*`)
-- The Brink of War's conditions: `ww_brink_tension_reached`, `ww_brink_rival_qualifies`, `ww_brink_world_clear`, `ww_brink_three_great_powers`; `ww_brink_list_shown`, `ww_opposed_great_power_exists` and its `_tt`, `ww_in_any_play`
+- The Brink of War's conditions: `ww_brink_tension_reached`, `ww_brink_rival_qualifies`, `ww_brink_world_clear`, `ww_brink_three_great_powers`, `te_has_renounced_plays` (listed only while it binds us); `ww_brink_list_shown`, `ww_opposed_great_power_exists` and its `_tt`, `ww_in_any_play`
 
 ### Completion
 Completes when `ww_fully_resolved` is set (36 months post-war). Fails if dropped below great power rank.

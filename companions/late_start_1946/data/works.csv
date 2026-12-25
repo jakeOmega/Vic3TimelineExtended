@@ -10,5 +10,5 @@ HND,steel_mill,BIHAR,10,tata_steel,"Tata's works at Jamshedpur, the largest in t
 HND,textile_mill,WEST_BENGAL,14,india_labour_1948,"The jute mills along the Hooghly. The levels are an estimate"
 HND,textile_mill,BOMBAY,10,india_labour_1950,"Bombay's cotton mills. The province had 789,000 factory workers in 1949, more than any other. The levels are an estimate"
 HND,textile_mill,GUJARAT,8,india_labour_1950,"The cotton mills of Ahmedabad and Baroda. The levels are an estimate"
-NOR,port,EASTERN_NORWAY,7,ece_1948,"Oslo and the south. Norway had the second largest merchant fleet in Europe: 3.76 million tons on June 30, 1947, against Britain's 16.2 million, and less in 1946. British ports made about 0.12 merchant marine for each thousand tons in the twenty-fourth test game, which gives Norway 300 to 450. A level makes 30, and the split by region is an estimate"
-NOR,port,WESTERN_NORWAY,5,ece_1948,"Bergen, Haugesund and Stavanger"
+NOR,port,EASTERN_NORWAY,3,ece_1948,"Oslo and the south. Norway had the second largest merchant fleet in Europe: 3.76 million tons on June 30, 1947, against Britain's 16.2 million, and less in 1946. British ports made about 0.12 merchant marine for each thousand tons in the twenty-fourth test game, which gives Norway 300 to 450. A level makes 30, but only 2 of 13 levels found staff in the twenty-fifth game, so it has 5. The split by region is an estimate"
+NOR,port,WESTERN_NORWAY,2,ece_1948,"Bergen, Haugesund and Stavanger"

@@ -8,6 +8,7 @@
 #   te_vietnam_first_clash, _second_clash  the shooting at Haiphong (te_vietnam.7), which comes twice at most
 #   te_vietnam_end     why the question closed: 1 a free state in the union, 2 independence, 3 French terms, 4 Vietnam won,
 #                      5 divided, 6 overtaken by other events, 7 no settlement
+#   te_vietnam_lost    the share of Hanoi's land that is occupied, for the log
 #   te_vietnam_news    the last thing that happened, for the journal entries
 
 # Any scope. BY is one of the amounts with a te_vietnam_tt_up_ or te_vietnam_tt_down_ text
@@ -384,7 +385,7 @@ te_vietnam_agree = {
 			set_global_variable = { name = te_vietnam_settle value = $REASON$ }
 			set_global_variable = { name = te_vietnam_waiting value = 0 }
 			te_vietnam_tell = { NEWS = 30 }
-			te_vietnam_drop_goals = yes
+			te_vietnam_stop_war = yes
 		}
 		else = {
 			te_vietnam_carry_out_$REASON$ = yes
@@ -392,8 +393,28 @@ te_vietnam_agree = {
 	}
 }
 
-# The two goals lapse by themselves (valid), but whether the game then ends the war hasn't been seen. This takes them off
-# too, which was measured to work in a war
+# The war stops today, as China's did along its line in the twenty-fourth test game (te_china_1946_stop_and_settle). The month
+# after, the land changes hands (te_vietnam_carry_out_armistice)
+te_vietnam_stop_war = {
+	every_diplomatic_play = {
+		limit = {
+			OR = {
+				AND = {
+					initiator_is = c:VNM
+					target_is = c:FRA
+				}
+				AND = {
+					initiator_is = c:FRA
+					target_is = c:VNM
+				}
+			}
+		}
+		end_play = yes
+	}
+}
+
+# The other way out, if end_play didn't stop it: the two goals lapse by themselves (valid), and this takes them off too, which
+# was measured to work in a war
 te_vietnam_drop_goals = {
 	c:VNM = {
 		random_scope_war = {
@@ -406,8 +427,9 @@ te_vietnam_drop_goals = {
 	}
 }
 
-# A month after an armistice: the war ends by itself when both leaders' war support is at its lowest
+# Still at war a month after an armistice: the war ends by itself when both leaders' war support is at its lowest
 te_vietnam_wind_down = {
+	te_vietnam_drop_goals = yes
 	c:VNM = {
 		random_scope_war = {
 			limit = { is_war_participant = c:FRA }
@@ -429,6 +451,8 @@ te_vietnam_open_war = {
 	}
 }
 
+# te_late_start.32 turns the play into a war the next day. In the twenty-fourth test game the play ran its weeks instead, Hanoi's
+# AI backed down in the middle of October 1946, and French terms were enforced without a shot
 te_vietnam_open_play = {
 	if = {
 		limit = {
@@ -437,6 +461,8 @@ te_vietnam_open_play = {
 			te_vietnam_fighting = no
 		}
 		c:VNM = {
+			# This war has its own ending: the main mod's cease-fire lines draw no line in it
+			set_variable = { name = te_cfl_own_script value = 1 days = 5475 }
 			end_truce = c:FRA
 			create_diplomatic_play = {
 				name = te_vietnam_war_name
@@ -450,6 +476,7 @@ te_vietnam_open_play = {
 					primary_demand = yes
 				}
 			}
+			trigger_event = { id = te_late_start.32 days = 1 }
 		}
 	}
 }
@@ -620,6 +647,9 @@ te_vietnam_play_month = {
 
 te_vietnam_war_month = {
 	change_global_variable = { name = te_vietnam_months add = 1 }
+	set_global_variable = { name = te_vietnam_lost value = 0 }
+	c:VNM ?= { set_global_variable = { name = te_vietnam_lost value = enemy_occupation } }
+	debug_log = "TE_LATE_START Vietnam month=[GetGlobalVariable('te_vietnam_months').GetValue|0] occupied=[GetGlobalVariable('te_vietnam_lost').GetValue|2] [TimeKeeper.GetCurrentDate.GetString]"
 	# The month after the State of Vietnam was founded
 	if = {
 		limit = {
@@ -683,7 +713,34 @@ te_vietnam_war_month = {
 	}
 	else = {
 		te_vietnam_add_war_entry = yes
+		te_vietnam_hills_hold = yes
 		te_vietnam_war_events = yes
+	}
+}
+
+# Any scope, monthly: Hanoi doesn't lose heart while it holds enough of its land. An enemy who only advances wears down the war
+# support of a country he wants whole, as in China (te_china_1946_villages_hold). From the hills it can lose more than from the
+# cities, but a government with nowhere left to go still gives in
+te_vietnam_hills_hold = {
+	c:VNM ?= {
+		if = {
+			limit = {
+				OR = {
+					enemy_occupation < 0.25
+					AND = {
+						has_modifier = te_vietnam_peoples_war
+						enemy_occupation < 0.6
+					}
+				}
+			}
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:FRA
+					is_war_participant = c:VNM
+				}
+				add_war_war_support = { target = c:VNM value = 10 }
+			}
+		}
 	}
 }
 

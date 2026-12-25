@@ -559,7 +559,9 @@ class EconomyTest(unittest.TestCase):
         for tag in ("NOR", "GRE", "BUL", "CLM", "CUB", "IRE", "POL", "POR", "SIA", "SKO", "GUK", "PHI", "JAP"):
             self.assertGreater(levels[tag, "port"], 0, tag)
             self.assertGreater(levels[tag, "shipyard"], 0, tag)
-        self.assertGreaterEqual(levels["NOR", "port"], 12)
+        # Half of 720 ports stood idle in the twenty-fifth game, 13 of Norway's 15 among them
+        self.assertGreaterEqual(levels["NOR", "port"], 5)
+        self.assertLess(sum(n for (_, name), n in levels.items() if name == "port"), 620)
 
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
@@ -937,7 +939,7 @@ class CultureTest(unittest.TestCase):
 
     def test_mistakes_in_specialties(self):
         for tag, chosen, said in (("ARA", "faith;art", "2 specialties in 1 slots"), ("BRZ", "music=0.4", "close music"),
-                                  ("GSV", "faith", "close faith"), ("USA", "chess", "no specialty"), ("USA", "art=2", "not between")):
+                                  ("RUS", "faith", "close faith"), ("USA", "chess", "no specialty"), ("USA", "art=2", "not between")):
             found = self.culture.specialty_problems({"tag": tag, "specialties": chosen})
             self.assertTrue(any(said in line for line in found), (tag, found))
 
@@ -1084,6 +1086,12 @@ class SystemsTest(unittest.TestCase):
         self.assertIn("te_awaits_scripted_settlement", names)
         self.assertEqual(names, re.findall(r"^(\w+) = \{", ours, re.M))
 
+    def test_plans_to_dominate_are_dropped_too(self):
+        """The Soviet Union attacked Sweden in April 1952 to make it a protectorate."""
+        text = (MOD / "common/scripted_effects/te_late_start_conquest.txt").read_text(encoding="utf-8-sig")
+        for goal in ("conquer", "dominate"):
+            self.assertIn(f"has_secret_goal = {{ who = scope:te_late_start_prey secret_goal = {goal} }}", text)
+
     def test_wars_of_this_mod_are_not_among_the_conquests_dropped(self):
         def read(path):
             return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
@@ -1093,7 +1101,7 @@ class SystemsTest(unittest.TestCase):
             self.assertIn(pair, may_fight)
         event = read("events/te_late_start_events.txt").split("te_late_start.32 = {")[1]
         hurried = set(re.findall(r"is_diplomatic_play_type = (dp_\w+)", event.split("set_war = yes")[0]))
-        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects")
+        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects", "te_vietnam_effects")
                    for m in re.finditer(r"type = (dp_\w+).*?te_late_start\.32 days = 1",
                                         read(f"common/scripted_effects/{name}.txt"), re.S)}
         self.assertEqual(hurried, openers)

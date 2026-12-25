@@ -20,13 +20,23 @@ Vietnam, with a bar from 0 to 100. The bar decides what comes next, not the date
 - From October, 70 or more brings a treaty offer.
 - After 21 months with neither, the entry closes with a two-year truce and nobody's borders move.
 
-On paper, with the AI's option weights and guessed odds for its buttons, 20,000 runs gave a war in 40% to 60% of games while
-the left sits in the French government and 70% to 80% without it. The rest split between no settlement and a treaty.
+On paper, with the AI's option weights and guessed odds for its buttons, 6,000 runs of the talks gave a war in 40% to 65% of games
+while the left sits in the French government, and 70% to 85% without it, more with generals. The rest are mostly no settlement or
+a treaty. The range is how often the AI looks at the buttons, which nobody has measured. It leaves the high commissioner and
+the rice alone until the first clash, as Paris did.
+
+The twenty-third to twenty-fifth test games all closed without a war. In the twenty-fourth Vietnam did choose to fight, and
+then backed down while the play still ran, so French terms were enforced in October 1946 without a shot. In the twenty-fifth
+it gave way to the ultimatum itself, which the AI does about once in thirteen times (once in eighteen since). In the
+twenty-third the log only says that there was neither a war nor a treaty.
 
 ## The war
 
 Vietnam opens the play `dp_te_vietnam_war`, built like the main mod's `dp_te_independence_war`. Its goal is the south;
-France's is Vietnam as a protectorate. Occupation enforces neither. Vietnam first chooses the hills or the cities.
+France's is Vietnam as a protectorate. Occupation enforces neither. A
+hidden event the next day turns the play into a war (`te_late_start.32`), as in China and Korea. Vietnam first chooses the hills
+or the cities. It regains 10 war support a month while less than a quarter of its land is occupied, or 60% from the hills. The
+figures are guesses taken from China's war.
 
 | Months | Who | What |
 |---|---|---|
@@ -37,7 +47,8 @@ France's is Vietnam as a protectorate. Occupation enforces neither. Vietnam firs
 | 48, or 12 at a war support of 25 or less | France | A conference, a new plan, or Saigon's own army. Again every 18 months |
 
 At a conference France offers the 17th parallel, leaves altogether, or walks out, and Vietnam can refuse the line. An
-armistice removes both goals and lowers both sides' war support to the bottom, and the map changes when the fighting stops.
+armistice ends the war at once (`end_play`), and the map changes the month after. If the war should go on, both goals are
+removed and both sides' war support goes to the bottom.
 Two years after a division the south decides about elections.
 
 ## The map

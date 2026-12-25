@@ -1007,6 +1007,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "religious_mission_rights": {"subject": "a closed brown leather book with a brass clasp and a plain unmarked cover, a wooden walking staff leaning against it", "seed": 0},
         "demilitarized_zone": {"subject": "an upturned steel army helmet with red poppies growing out of it", "seed": 1},
         "forced_disarmament": {"subject": "a heap of rifles and steel helmets bound together by a padlocked chain", "seed": 0},
+        # On vanilla's Non-Colonization Agreement icon until rendered.
+        "te_renunciation_of_war": {"subject": "a steel sword thrust into its scabbard and tied shut with a knotted white ribbon, an olive branch lying across it", "seed": None},
         "cultural_exchange_program": {"subject": "two hands passing a small painted vase between them", "seed": 1},
         "enforce_emissions_reduction": {"subject": "a factory chimney with a big green cork stopper in its top", "seed": 0},
         "nuclear_guarantee": {"subject": "a large open steel umbrella with a yellow-and-black radiation trefoil painted on its canopy", "seed": 0},

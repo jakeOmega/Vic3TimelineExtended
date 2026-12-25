@@ -296,6 +296,8 @@ world_war_conditions_met = {
 	any_rival_country = { ww_brink_rival_qualifies = yes }
 	# At least 3 great powers exist (need enough participants)
 	ww_brink_three_great_powers = yes
+	# The launch opens a play, which Renunciation of War forbids
+	te_has_renounced_plays = no
 }
 
 # --- The Brink of War's conditions, one trigger each ---

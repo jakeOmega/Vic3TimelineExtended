@@ -844,8 +844,8 @@
   "ja": "前回の訪問から少なくとも1年が経過している"
  },
  "te_vietnam_tt_fight": {
-  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. If neither side backs down, the war begins in a few weeks. We fight for the south. France fights to make us its [concept_protectorate].",
-  "ja": "我が国はフランスに対する[concept_diplomatic_play]を開始します。他国は要求を追加できません。どちらも引き下がらなければ、数週間で戦争が始まります。我が国は南部のために戦います。フランスは我が国を[concept_protectorate]にするために戦います。"
+  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate].",
+  "ja": "我が国はフランスに対する[concept_diplomatic_play]を開始します。他国は要求を追加できません。翌日に戦争が始まります。我が国は南部のために戦います。フランスは我が国を[concept_protectorate]にするために戦います。"
  },
  "te_vietnam_tt_fleet_sails": {
   "en": "Our troops land in the north without an agreement. The talks go on from a worse start.",

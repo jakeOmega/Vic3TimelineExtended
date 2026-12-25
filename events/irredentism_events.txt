@@ -233,6 +233,8 @@ irredentism.1 = {
 			# Can only demand a state if we have one to demand AND we're
 			# not already in a play.
 			exists = scope:irr_demanded_state
+			# Bound by Renunciation of War, we have no play to back it with.
+			te_has_renounced_plays = no
 			is_diplomatic_play_committed_participant = no
 			scope:target_country = { is_diplomatic_play_committed_participant = no }
 			# Not of our own overlord: a refusal would have to open

@@ -164,6 +164,7 @@
  te_wage_pact_welcomed_desc:0 "The government took this group's side when the employers asked for a wage pact."
  trade_diplomacy_modifier:0 "Trade Diplomacy"
  trade_diplomacy_modifier_desc:0 "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival."
+ treaty_name_city_renunciation_pact:0 "$SIGNING_LOCATION$ Pact"
  treaty_name_education_and_training_pact:0 "Education and Training Pact"
  un_lobby_against_action_pact_desc:0 "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #R against#! the resolution before the [concept_un_general_assembly]."
  un_lobby_for_action_pact_desc:0 "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #G in favor#! of the resolution before the [concept_un_general_assembly]."
