@@ -45,8 +45,11 @@ Only facts of a career, never character, health or conduct.
 ## Culture, religion, birth
 
 - Culture is the country's largest where the person was born, unless the office is reserved for a community (Bosnia, Lebanon, Iraq,
-  Northern Cyprus) or a published biography names their group. Religion follows the culture. Both are guesses by rule, not claims
-  about the person.
+  Northern Cyprus) or a published biography names their group. It is a guess by rule, not a claim about the person.
+- Religion is what Wikidata states with a reference, where that differs from the rule below (32 people; Guyana's president from
+  Wikipedia). The game has one entry for having no religion, "atheist", so it also stands for agnostics and the non-religious.
+  Everyone else has the largest faith of their culture's people in the country, or of the whole country where the population table
+  has none of that culture. That is a guess by rule too. The game's own default would be the faith of 1836, animist for most of Africa.
 - Birth dates are Wikidata's. A year alone becomes July 1 and a month alone the 15th. Five people with no published date are
   60 years old; their notes say so.
 
@@ -109,4 +112,4 @@ not a claim about their views. A country can still offer one a chair, and the an
 
 Laureates date from the month of their prize, astronauts from the launch, and everyone else from the month they turned 30. The home
 state is the birthplace if the country holds it, and otherwise the capital. Culture follows the rule above or a published biography;
-religion is the culture's own.
+religion is the culture's own, except that two Nigerians have their people's largest faith of today.

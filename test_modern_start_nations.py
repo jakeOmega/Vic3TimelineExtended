@@ -124,3 +124,14 @@ class ModernStartNations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_everyone_has_a_faith_of_today(self):
+        """Left out, it would be the culture's of 1836: Kenya's and Zambia's presidents were animists."""
+        faith = {}
+        for path in (MOD / "common/character_templates").glob("te_modern_start_*.txt"):
+            for name, body in re.findall(r"^(te_modern_start_\w+) = \{\n(.*?)\n\}", path.read_text(encoding="utf-8-sig"), re.S | re.M):
+                faith[name] = re.findall(r"\treligion = rel:(\w+)", body)
+        self.assertEqual([], [name for name, found in faith.items() if len(found) != 1])
+        for name, wanted in (("KEN_william_ruto", "protestant"), ("ZMB_hakainde_hichilema", "protestant"),
+                             ("NIG_bola_tinubu", "sunni"), ("TTO_kamla_persad_bissessar", "hindu")):
+            self.assertEqual([wanted], faith[f"te_modern_start_{name}"])
