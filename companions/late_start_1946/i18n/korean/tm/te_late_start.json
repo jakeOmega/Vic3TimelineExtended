@@ -789,7 +789,7 @@
  },
  "te_late_start_nato_found": {
   "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
-  "ko": "우리는 $identity_military_treaty_organization$ 유형의 세력 블록인 나토를 창설합니다. 공격받은 회원국은 다른 회원국들을 자기편으로 부를 수 있습니다. 블록은 무료 위임권 2개를 받습니다."
+  "ko": "우리는 $identity_military_treaty_organization$ 유형의 세력 블록인 나토를 창설합니다. 공격받은 회원국은 다른 회원국들을 자기편으로 부를 수 있습니다. 블록은 무료 직권 2개를 받습니다."
  },
  "te_late_start_nato_invited": {
   "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",

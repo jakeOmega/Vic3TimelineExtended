@@ -73,7 +73,7 @@
  },
  "te_late_start.11.d": {
   "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others, so we could ask for their help and they could ask for ours. The Soviet Union will take the alliance as aimed at it. If we stay out, we keep our hands free and have no such promise from anyone in it.",
-  "zh": "合众国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员，因此我们可以向他们求援，他们也可以向我们求援。苏联会认为这个联盟是针对它的。如果置身事外，我们可以保持行动自由，但也得不到其中任何一国的这种承诺。"
+  "zh": "美国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员，因此我们可以向他们求援，他们也可以向我们求援。苏联会认为这个联盟是针对它的。如果置身事外，我们可以保持行动自由，但也得不到其中任何一国的这种承诺。"
  },
  "te_late_start.11.f": {
   "en": "Two clerks in the treaty office set the drafts side by side, the English text and the French, with a ruler across each page to keep the place. One followed the lines with a finger while the other turned the leaves. At the fifth article they stopped, went back to its first word and compared it again. One of them put a small mark in pencil beside a comma. Then they moved both rulers down and went on to the sixth.",
@@ -97,7 +97,7 @@
  },
  "te_late_start.12.d": {
   "en": "The United States has founded an alliance called NATO and invites us to join. A member that is attacked can call on all the others. We already lead a bloc of our own, and a country can belong to only one. If we accept, ours is wound up, and whatever dominions and colonies we have come into the alliance with us. Washington would settle for a defensive pact between the two of us.",
-  "zh": "合众国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员。我们已经领导着自己的国家集团，而一个国家只能属于一个集团。如果接受邀请，我们的集团将就此解散，我们现有的自治领和殖民地将随我们一同加入联盟。华盛顿也愿意只与我们两国订立共同防御条约。"
+  "zh": "美国成立了一个名为北约的联盟，邀请我们加入。成员受到攻击时可以号召其他所有成员。我们已经领导着自己的国家集团，而一个国家只能属于一个集团。如果接受邀请，我们的集团将就此解散，我们现有的自治领和殖民地将随我们一同加入联盟。华盛顿也愿意只与我们两国订立共同防御条约。"
  },
  "te_late_start.12.f": {
   "en": "\\\"You are writing the paper on this, so I will tell you what the cable room knows. We have lines to every government that belongs with us, and they are open day and night. When one of them wants something, it asks for our duty officer by name. I have not been told whether those lines stay ours or go through the new headquarters. Two of my clerks know the old codes and I should like to keep them. If the Americans are sending their own machines, we will need a larger room and a man to look after them.\\\"",
@@ -117,7 +117,7 @@
  },
  "te_late_start.16.d": {
   "en": "The United States will not found an alliance in Europe, but it offers us a defensive pact. If either of us is attacked, the other can be called to its side. The pact would bind the two of us for ten years and nobody else, and keeping it up would cost us some of our influence abroad.",
-  "zh": "合众国不会在欧洲组建联盟，但向我们提出订立共同防御条约。任何一方受到攻击，都可以号召另一方站到自己一边。该条约只约束我们两国，为期十年，维持它要让我们在国外损失一些影响力。"
+  "zh": "美国不会在欧洲组建联盟，但向我们提出订立共同防御条约。任何一方受到攻击，都可以号召另一方站到自己一边。该条约只约束我们两国，为期十年，维持它要让我们在国外损失一些影响力。"
  },
  "te_late_start.16.f": {
   "en": "Heard outside the American embassy on the day of the offer.\\n\\n\\\"They came late to both wars. This time it will be in writing.\\\"\\n\\n\\\"My sister married one of their sergeants. She says the whole street over there asks her what we want from them now.\\\"\\n\\n\\\"Two countries sign a pact. What are the small ones between here and the Elbe supposed to do?\\\"\\n\\n\\\"What this town needs from them is coal.\\\"",
@@ -697,7 +697,7 @@
  },
  "te_late_start_gifts_from_abroad_desc": {
   "en": "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army, and some governments help.",
-  "zh": "各地犹太社群，尤以合众国为甚，募款安置我们的新来者、装备我们的军队，一些政府也出手相助。"
+  "zh": "各地犹太社群，尤以美国为甚，募款安置我们的新来者、装备我们的军队，一些政府也出手相助。"
  },
  "te_late_start_haganah": {
   "en": "Haganah",
@@ -789,7 +789,7 @@
  },
  "te_late_start_nato_found": {
   "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
-  "zh": "我们成立北约，一个$identity_military_treaty_organization$类型的国家集团。成员受到攻击时，可以号召其他成员站到自己一边。该集团获得两个免费授权点数。"
+  "zh": "我们成立北约，一个$identity_military_treaty_organization$类型的国家集团。成员受到攻击时，可以号召其他成员站到自己一边。该集团获得两个免费授权。"
  },
  "te_late_start_nato_invited": {
   "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
@@ -845,7 +845,7 @@
  },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
-  "zh": "与合众国之间没有订立条约。"
+  "zh": "与美国之间没有订立条约。"
  },
  "te_late_start_palestine_one_state": {
   "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",

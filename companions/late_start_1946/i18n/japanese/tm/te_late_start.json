@@ -789,7 +789,7 @@
  },
  "te_late_start_nato_found": {
   "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
-  "ja": "$identity_military_treaty_organization$型の勢力ブロックとしてNATOを結成します。攻撃を受けた加盟国は、他の加盟国に味方としての参戦を求めることができます。このブロックは無償のマンデートを2つ得ます。"
+  "ja": "$identity_military_treaty_organization$型の勢力ブロックとしてNATOを結成します。攻撃を受けた加盟国は、他の加盟国に味方としての参戦を求めることができます。このブロックは無償の権限を2つ得ます。"
  },
  "te_late_start_nato_invited": {
   "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",

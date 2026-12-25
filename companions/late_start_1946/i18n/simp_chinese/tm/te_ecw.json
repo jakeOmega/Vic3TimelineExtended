@@ -105,7 +105,7 @@
  },
  "je_te_ecw_recovery_reason": {
   "en": "The United States pays into our treasury each month until the program ends. What we chose to do with the money lasts as long as the program does.\\n\\nThe bar shows how much our output per person has grown since the first payment. If it grows by 30% while the money lasts, we have recovered.",
-  "zh": "合众国每月向我国国库拨款，直到计划结束。我们选择的资金用途，其效果与计划持续时间相同。\\n\\n进度条显示自第一笔拨款以来人均产出增长了多少。如果在资金持续期间增长30%，我们就实现了复兴。"
+  "zh": "美国每月向我国国库拨款，直到计划结束。我们选择的资金用途，其效果与计划持续时间相同。\\n\\n进度条显示自第一笔拨款以来人均产出增长了多少。如果在资金持续期间增长30%，我们就实现了复兴。"
  },
  "je_te_ecw_recovery_status": {
   "en": "Received so far: £[ROOT.GetCountry.MakeScope.ScriptValue('te_ecw_aid_so_far')|K]",
@@ -125,7 +125,7 @@
  },
  "je_te_ecw_rivalry_reason": {
   "en": "The United States and the Soviet Union won the war together and agree on little else. Tension between them runs from 0 to 100. Each month it moves by 1 toward the level that the state of the world calls for: higher with bad relations, with NATO, with a blockade of Berlin, with foreign arms in Greece, and once both have the atomic bomb.\\n\\nAt 25 or more, the United States considers founding NATO. High tension also makes the AI on both sides choose harder answers.",
-  "zh": "合众国和苏联一起赢得了战争，此外几乎没有什么能谈到一处。两国间的紧张度从0到100。它每月向世界局势所决定的水平变动1点：关系恶劣、北约存在、柏林遭到封锁、希腊出现外国武器，以及双方都拥有原子弹后，该水平更高。\\n\\n达到25或以上时，合众国会考虑创建北约。高紧张度还会使双方的AI作出更强硬的选择。"
+  "zh": "美国和苏联一起赢得了战争，此外几乎没有什么能谈到一处。两国间的紧张度从0到100。它每月向世界局势所决定的水平变动1点：关系恶劣、北约存在、柏林遭到封锁、希腊出现外国武器，以及双方都拥有原子弹后，该水平更高。\\n\\n达到25或以上时，美国会考虑创建北约。高紧张度还会使双方的AI作出更强硬的选择。"
  },
  "je_te_ecw_rivalry_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the quarrel #b settled#!",
@@ -1053,7 +1053,7 @@
  },
  "te_ecw_harass_button_desc": {
   "en": "Fly close to the American transports. The United States decides how to answer.",
-  "zh": "贴近美国运输机飞行。合众国决定如何应对。"
+  "zh": "贴近美国运输机飞行。美国决定如何应对。"
  },
  "te_ecw_lean_winter": {
   "en": "Four Hours of Light a Day",
@@ -1165,7 +1165,7 @@
  },
  "te_ecw_quarrel_settled_desc": {
   "en": "The United States and the Soviet Union have learned to live beside each other.",
-  "zh": "合众国和苏联学会了彼此相安共处。"
+  "zh": "美国和苏联学会了彼此相安共处。"
  },
  "te_ecw_recovered": {
   "en": "A Country on Its Feet",
@@ -1253,7 +1253,7 @@
  },
  "te_ecw_tension_bar_desc": {
   "en": "How close the United States and the Soviet Union are to a break.",
-  "zh": "合众国和苏联距离决裂有多近。"
+  "zh": "美国和苏联距离决裂有多近。"
  },
  "te_ecw_tension_down_10": {
   "en": "Tension falls by 10.",
@@ -1309,7 +1309,7 @@
  },
  "te_ecw_tt_aid_is_over": {
   "en": "The program has ended, or we have left it. A member leaves if it goes to war with the United States or becomes a subject. One that took an offer made to the west alone also leaves if it joins the Soviet Union's bloc",
-  "zh": "计划已经结束，或我们已退出。成员国若与合众国开战或沦为附属国即退出。接受仅面向西方之提议的成员国，若加入苏联的国家集团也会退出"
+  "zh": "计划已经结束，或我们已退出。成员国若与美国开战或沦为附属国即退出。接受仅面向西方之提议的成员国，若加入苏联的国家集团也会退出"
  },
  "te_ecw_tt_aid_over_effect": {
   "en": "The payments stop, and so does what they were doing for us.",
@@ -1345,7 +1345,7 @@
  },
  "te_ecw_tt_blockade": {
   "en": "The west of Berlin is cut off. The United States decides whether to supply it by air, send troops up the road, or leave.",
-  "zh": "柏林西区被切断。合众国决定是空运补给、派兵沿公路开进，还是撤离。"
+  "zh": "柏林西区被切断。美国决定是空运补给、派兵沿公路开进，还是撤离。"
  },
  "te_ecw_tt_blockade_lifted": {
   "en": "The Soviet Union has lifted the blockade",
@@ -1365,7 +1365,7 @@
  },
  "te_ecw_tt_britain_stays_home": {
   "en": "The United States supplies Berlin without us.",
-  "zh": "合众国在没有我们的情况下补给柏林。"
+  "zh": "美国在没有我们的情况下补给柏林。"
  },
  "te_ecw_tt_british_help": {
   "en": "Britain pays for our army. Our hold rises by 1.5 a month for as long as it does.",
@@ -1373,7 +1373,7 @@
  },
  "te_ecw_tt_british_leave": {
   "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
-  "zh": "我们停止为希腊军队付款。合众国将被请求接替我们提供援助。"
+  "zh": "我们停止为希腊军队付款。美国将被请求接替我们提供援助。"
  },
  "te_ecw_tt_british_promise_ends": {
   "en": "We take back our promise of 1939 to defend Greece's independence.",
@@ -1381,7 +1381,7 @@
  },
  "te_ecw_tt_british_stay": {
   "en": "We go on paying for the Greek army each month. The United States is not asked.",
-  "zh": "我们继续每月为希腊军队付款。不向合众国提出请求。"
+  "zh": "我们继续每月为希腊军队付款。不向美国提出请求。"
  },
  "te_ecw_tt_close_border": {
   "en": "Nothing goes over the Greek border.",
@@ -1465,7 +1465,7 @@
  },
  "te_ecw_tt_harass": {
   "en": "Berlin's stocks fall by 2 a month for six months, unless the United States finds an answer.",
-  "zh": "柏林的储备在六个月内每月减少2，除非合众国找到对策。"
+  "zh": "柏林的储备在六个月内每月减少2，除非美国找到对策。"
  },
  "te_ecw_tt_harass_wait": {
   "en": "We have not sent fighters in the last nine months",
@@ -1625,11 +1625,11 @@
  },
  "te_ecw_tt_turkey_guaranteed": {
   "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
-  "zh": "合众国保证我国的独立，为期至少五年。如果我国遭到进攻，可以向其求援。"
+  "zh": "美国保证我国的独立，为期至少五年。如果我国遭到进攻，可以向其求援。"
  },
  "te_ecw_tt_turkish_grant": {
   "en": "The United States pays us a grant worth 2% of our yearly GDP.",
-  "zh": "合众国向我们拨款，数额相当于我国年度GDP的2%。"
+  "zh": "美国向我们拨款，数额相当于我国年度GDP的2%。"
  },
  "te_ecw_tt_until_1956": {
   "en": "It is January 1956. The side that is ahead by then gains prestige, and the other loses some",
