@@ -1,0 +1,96 @@
+﻿# Rebellions: the panel's controls (gui/journal_entry_widgets/te_rebellions_widget.gui;
+# docs/systems/mod_systems/rebellions.md). A player's alone: the AI chooses in the
+# monthly pulse (te_reb_ai_month). ROOT is the country, and a row's seat travels as
+# te_reb_row.
+
+# Hold the Towns
+te_reb_answer_hold_sgui = {
+	scope = country
+	saved_scopes = { te_reb_row }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_reb_other_answer_tt
+			scope:te_reb_row ?= {
+				te_reb_is_seat = yes
+				te_reb_holds = no
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_reb_answer_hold_tt
+			scope:te_reb_row = { te_reb_set_answer = { N = 0 } }
+		}
+	}
+}
+
+# Columns
+te_reb_answer_columns_sgui = {
+	scope = country
+	saved_scopes = { te_reb_row }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_reb_other_answer_tt
+			scope:te_reb_row ?= {
+				te_reb_is_seat = yes
+				te_reb_columns = no
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_reb_answer_columns_tt
+			scope:te_reb_row = { te_reb_set_answer = { N = 1 } }
+		}
+	}
+}
+
+# Guarded Villages
+te_reb_answer_villages_sgui = {
+	scope = country
+	saved_scopes = { te_reb_row }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_reb_other_answer_tt
+			scope:te_reb_row ?= {
+				te_reb_is_seat = yes
+				te_reb_villages = no
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_reb_answer_villages_tt
+			scope:te_reb_row = { te_reb_set_answer = { N = 2 } }
+		}
+	}
+}
+
+# Relief
+te_reb_answer_relief_sgui = {
+	scope = country
+	saved_scopes = { te_reb_row }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_reb_other_answer_tt
+			scope:te_reb_row ?= {
+				te_reb_is_seat = yes
+				te_reb_relieves = no
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_reb_answer_relief_tt
+			scope:te_reb_row = { te_reb_set_answer = { N = 3 } }
+		}
+	}
+}

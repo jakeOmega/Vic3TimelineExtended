@@ -1,0 +1,1018 @@
+﻿# ============================================================================
+# REBELLIONS - effects (docs/systems/mod_systems/rebellions.md)
+#
+# A rebellion is a stage of a political movement: the movement is who fights, and this
+# file keeps only the ground it holds and what the government does about it. The record
+# is on the rebellion's seat, a state:
+#   te_reb_mv        the movement           te_reb_against  the country it rose against
+#   te_reb_held      Ground Held, 0 to 100  te_reb_ground   its cover: 0, 5, 10 or 15
+#   te_reb_answer    0 Hold the Towns, 1 Columns, 2 Guarded Villages, 3 Relief
+#   te_reb_since     months under this answer, to 24
+#   te_reb_built     0 to 10, the guarded villages
+#   te_reb_act       what the answers did to its movement, in hundredths of activism
+#   te_reb_anger, te_reb_arms, te_reb_abroad, te_reb_reach, te_reb_people,
+#   te_reb_states    the month's readings, and the timed te_reb_camps (a backer borders us)
+#                    and te_reb_unknown (a payer we don't know)
+#   te_reb_months    its age                te_reb_low      months at 10 or less
+#   te_reb_calm      months under activism 0.4
+#   te_reb_was_armed its organization was Armed in this rebellion
+#   te_reb_ai_look   timed: the AI keeps its answer
+# Every rising state: te_reb_in, its seat. A state it has left: te_reb_quiet (timed).
+# On the movement: te_reb_seat, te_reb_act_m (the step placed, timed with its
+#   modifier), and the timed te_reb_ready and te_reb_quiet.
+# On the country: te_reb_open (it has rebellions or a Long Campaign), te_reb_bill (a
+#   share of a year's GDP), te_reb_campaign (points) and te_reb_campaign_months,
+#   te_reb_force (Resentment a month), te_reb_colony, te_reb_list (the seats, for the
+#   panel), and the timed te_reb_look, te_reb_event_wait, te_reb_campaign_asked and
+#   te_reb_rest_1 to _3 (the kinds of movement that lately rose).
+#
+# The monthly pulse does everything. The entry shows it, holds the country's modifiers
+# and ends when te_reb_open goes.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# How one starts
+# ---------------------------------------------------------------------------
+
+# Twice a year. Scope: country. Tidies what a change of borders left, then looks for a
+# movement ready to take to the hills.
+te_reb_look_over = {
+	set_variable = { name = te_reb_look days = 180 }
+	save_scope_as = te_reb_us
+	every_scope_state = {
+		limit = { has_variable = te_reb_in }
+		if = {
+			# it came with a new owner: its movement stayed behind
+			limit = {
+				te_reb_is_seat = yes
+				NOT = { var:te_reb_against ?= scope:te_reb_us }
+			}
+			te_reb_hand_to_rebels = { WHO = scope:te_reb_us HELD = var:te_reb_held }
+			te_reb_leave = yes
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					var:te_reb_in ?= {
+						te_reb_is_seat = yes
+						owner = scope:te_reb_us
+					}
+				}
+			}
+			te_reb_leave = yes
+		}
+	}
+	every_political_movement = {
+		limit = { te_reb_may_rise = yes }
+		if = {
+			limit = {
+				NOT = { has_variable = te_reb_ready }
+				te_reb_has_org = no
+			}
+			# without an organization, anger has to last from one look to the next (a
+			# look can fall a month late)
+			set_variable = { name = te_reb_ready days = 250 }
+		}
+		else = {
+			set_variable = { name = te_reb_ready days = 250 }
+			te_reb_consider = yes
+		}
+	}
+}
+
+# Scope: a movement that may rise; scope:te_reb_us.
+te_reb_consider = {
+	save_scope_as = te_reb_mv
+	set_variable = { name = te_reb_kind value = te_pa_gen_mv_n }
+	scope:te_reb_us = {
+		if = {
+			limit = {
+				NOT = {
+					any_scope_state = {
+						count >= 2
+						te_reb_is_seat = yes
+					}
+				}
+				te_reb_kind_rests = no
+			}
+			ordered_scope_state = {
+				limit = {
+					te_reb_can_reach = yes
+					te_reb_its_land = yes
+				}
+				order_by = te_reb_seat_score
+				max = 1
+				random = {
+					chance = te_reb_start_chance
+					te_reb_start = { HELD = 25 }
+					scope:te_reb_us = { trigger_event = { id = te_reb.1 } }
+				}
+			}
+		}
+	}
+	remove_variable = te_reb_kind
+}
+
+# A rebellion begins here. A scripted start saves the movement as te_reb_mv and calls
+# this alone on the state; it may set the answer after it. Scope: state.
+te_reb_start = {
+	save_scope_as = te_reb_seat
+	owner = {
+		save_scope_as = te_reb_us
+		te_reb_open_country = yes
+	}
+	set_variable = { name = te_reb_held value = $HELD$ }
+	set_variable = { name = te_reb_mv value = scope:te_reb_mv }
+	set_variable = { name = te_reb_in value = scope:te_reb_seat }
+	set_variable = { name = te_reb_against value = scope:te_reb_us }
+	set_variable = { name = te_reb_answer value = 0 }
+	set_variable = { name = te_reb_since value = 0 }
+	set_variable = { name = te_reb_built value = 0 }
+	set_variable = { name = te_reb_act value = 0 }
+	set_variable = { name = te_reb_months value = 0 }
+	set_variable = { name = te_reb_low value = 0 }
+	set_variable = { name = te_reb_calm value = 0 }
+	set_variable = { name = te_reb_states value = 1 }
+	set_variable = { name = te_reb_people value = state_population }
+	set_variable = { name = te_reb_ground value = te_reb_ground_now }
+	remove_variable = te_reb_quiet
+	scope:te_reb_mv = {
+		set_variable = { name = te_reb_seat value = scope:te_reb_seat }
+		# Private Actors: what it ran in secret here is the rebellion now
+		if = {
+			limit = { te_reb_has_org = yes }
+			te_pa_orgv_c_parallel_break = yes
+		}
+	}
+	te_reb_read_movement = yes
+	te_reb_stir = yes
+	scope:te_reb_us = { te_reb_draw_list = yes }
+	debug_log = "TE_REB start state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: country; safe to run twice.
+te_reb_open_country = {
+	if = {
+		limit = { NOT = { has_variable = te_reb_open } }
+		set_variable = te_reb_open
+		set_variable = { name = te_reb_bill value = 0 }
+		set_variable = { name = te_reb_campaign value = 0 }
+		set_variable = { name = te_reb_campaign_months value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_journal_entry = je_te_rebellions } }
+		add_journal_entry = { type = je_te_rebellions }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The month
+# ---------------------------------------------------------------------------
+
+# Scope: a country with te_reb_open.
+te_reb_month = {
+	save_scope_as = te_reb_us
+	if = {
+		# a revolution's winner holds the variables and no entry
+		limit = { NOT = { has_journal_entry = je_te_rebellions } }
+		add_journal_entry = { type = je_te_rebellions }
+	}
+	every_scope_state = {
+		limit = {
+			te_reb_is_seat = yes
+			var:te_reb_against ?= scope:te_reb_us
+		}
+		te_reb_seat_month = yes
+	}
+	te_reb_move_seats = yes
+	te_reb_home_month = yes
+	te_reb_draw_list = yes
+	if = {
+		limit = { any_scope_state = { te_reb_is_seat = yes } }
+		te_reb_month_events = yes
+	}
+	else_if = {
+		limit = { te_reb_v_campaign <= 0 }
+		te_reb_close = yes
+	}
+}
+
+# What the rebellions together do at home. Scope: us.
+te_reb_home_month = {
+	set_variable = { name = te_reb_bill value = te_reb_bill_share_now }
+	if = {
+		limit = { any_scope_state = { te_reb_is_seat = yes te_reb_uses_force = yes } }
+		change_variable = { name = te_reb_campaign_months add = 1 }
+	}
+	else = {
+		change_variable = { name = te_reb_campaign_months add = -2 }
+	}
+	clamp_variable = { name = te_reb_campaign_months min = 0 max = 60 }
+	set_variable = { name = te_reb_campaign value = te_reb_campaign_next }
+	set_variable = { name = te_reb_force value = te_reb_resent_now days = 62 }
+	set_variable = { name = te_reb_colony value = te_reb_colony_now days = 62 }
+}
+
+# The seats the panel lists, drawn afresh from living states. Scope: country.
+te_reb_draw_list = {
+	clear_variable_list = te_reb_list
+	ordered_scope_state = {
+		limit = { te_reb_is_seat = yes }
+		order_by = var:te_reb_held
+		max = 5
+		check_range_bounds = no
+		save_scope_as = te_reb_listed
+		owner = {
+			add_to_variable_list = { name = te_reb_list target = scope:te_reb_listed }
+		}
+	}
+}
+
+# A seat we lost leaves its other states with us: the largest is the seat from now on,
+# at the strength a rebellion starts with. Scope: us.
+te_reb_move_seats = {
+	every_political_movement = {
+		limit = {
+			has_variable = te_reb_seat
+			NOT = {
+				var:te_reb_seat ?= {
+					te_reb_is_seat = yes
+					owner = scope:te_reb_us
+				}
+			}
+		}
+		save_scope_as = te_reb_mv
+		save_scope_as = te_reb_mv_left
+		scope:te_reb_us = {
+			ordered_scope_state = {
+				limit = {
+					NOT = { te_reb_is_seat = yes }
+					var:te_reb_in ?= scope:te_reb_mv_left.var:te_reb_seat
+				}
+				order_by = state_population
+				max = 1
+				save_scope_as = te_reb_new_seat
+			}
+		}
+		if = {
+			limit = { exists = scope:te_reb_new_seat }
+			scope:te_reb_new_seat = {
+				te_reb_leave = yes
+				te_reb_start = { HELD = 25 }
+			}
+			clear_saved_scope = te_reb_new_seat
+		}
+		else = {
+			te_reb_let_go = yes
+		}
+	}
+}
+
+# Scope: a seat; scope:te_reb_us, its owner.
+te_reb_seat_month = {
+	save_scope_as = te_reb_seat
+	if = {
+		# disbanded, or gone with a revolution's loser
+		limit = { NOT = { exists = var:te_reb_mv } }
+		te_reb_ends = { WHY = 3 }
+	}
+	else_if = {
+		# lost to an uprising or a war and back again: its movement has moved on since
+		limit = { var:te_reb_mv = { NOT = { var:te_reb_seat ?= scope:te_reb_seat } } }
+		te_reb_draw_back = yes
+		te_reb_leave = yes
+	}
+	else_if = {
+		limit = { var:te_reb_mv = { te_reb_in_civil_war = yes } }
+		# te_reb_on_uprising should have closed it as the war began
+		debug_log = "TE_SELF_CHECK BROKEN reb_civil_war_handover seat=[THIS.GetState.GetName] (its movement's war has begun and the seat still holds the record: on_revolution_start and on_secession_start did not match it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_reb_clear = yes
+	}
+	else_if = {
+		limit = { has_variable = decol_declared }
+		te_reb_clear = yes
+	}
+	else = {
+		te_reb_seat_step = yes
+	}
+}
+
+te_reb_seat_step = {
+	var:te_reb_mv = { save_scope_as = te_reb_mv }
+	change_variable = { name = te_reb_months add = 1 }
+	change_variable = { name = te_reb_since add = 1 }
+	clamp_variable = { name = te_reb_since min = 0 max = 24 }
+	# Guarded Villages take ten months to build, and ten to empty.
+	if = {
+		limit = { te_reb_villages = yes }
+		change_variable = { name = te_reb_built add = 1 }
+	}
+	else = {
+		change_variable = { name = te_reb_built add = -1 }
+	}
+	clamp_variable = { name = te_reb_built min = 0 max = 10 }
+	set_variable = { name = te_reb_people value = te_reb_people_now }
+	set_variable = { name = te_reb_states value = te_reb_states_now }
+	te_reb_read_movement = yes
+	if = {
+		limit = { owner = { is_ai = yes } }
+		te_reb_ai_month = yes
+	}
+	set_variable = { name = te_reb_held value = te_reb_next }
+	set_variable = { name = te_reb_act value = te_reb_act_next }
+	te_reb_stir = yes
+	# Relief also answers what its organization holds against us, a point a year
+	if = {
+		limit = {
+			te_reb_relieves = yes
+			scope:te_reb_mv = {
+				te_reb_has_org = yes
+				te_pa_v_griev > 0
+			}
+		}
+		scope:te_reb_mv = {
+			change_variable = { name = te_pa_griev add = -0.0833 }
+			clamp_variable = { name = te_pa_griev min = 0 max = 1000 }
+		}
+	}
+	if = {
+		limit = { var:te_reb_held <= 10 }
+		change_variable = { name = te_reb_low add = 1 }
+	}
+	else = {
+		set_variable = { name = te_reb_low value = 0 }
+	}
+	if = {
+		limit = { var:te_reb_anger < 0.4 }
+		change_variable = { name = te_reb_calm add = 1 }
+	}
+	else = {
+		set_variable = { name = te_reb_calm value = 0 }
+	}
+	if = {
+		limit = {
+			var:te_reb_held >= 40
+			var:te_reb_states < 4
+		}
+		random = {
+			chance = 10
+			te_reb_spread = yes
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_reb_held < 25
+			var:te_reb_states > 1
+		}
+		te_reb_draw_back = yes
+	}
+	if = {
+		limit = {
+			var:te_reb_low >= 3
+			var:te_reb_months >= 12
+		}
+		te_reb_beaten = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				var:te_reb_calm >= 6
+				AND = {
+					has_variable = te_reb_was_armed
+					scope:te_reb_mv = {
+						te_reb_has_org = yes
+						te_pa_v_stage < 4
+					}
+				}
+			}
+		}
+		te_reb_ends = { WHY = 2 }
+	}
+	else = {
+		scope:te_reb_us = {
+			every_scope_state = {
+				limit = { var:te_reb_in ?= scope:te_reb_seat }
+				te_reb_mark_state = yes
+			}
+		}
+	}
+}
+
+# The month's readings. Scope: seat; scope:te_reb_us, scope:te_reb_seat, scope:te_reb_mv.
+te_reb_read_movement = {
+	set_variable = { name = te_reb_anger value = scope:te_reb_mv.political_movement_radicalism }
+	set_variable = { name = te_reb_arms value = scope:te_reb_mv.te_reb_arms_now }
+	set_variable = { name = te_reb_reach value = te_reb_reach_now }
+	if = {
+		limit = { scope:te_reb_mv = { te_reb_org_armed = yes } }
+		set_variable = te_reb_was_armed
+	}
+	# Backers that run what the game and the mod already have. 5 for Support Separatism
+	# on this people, 5 more where one of them borders us, and 5 for a covert operation
+	# that funds this organization: never more, since a border would say whose it is.
+	set_variable = { name = te_reb_abroad value = 0 }
+	if = {
+		limit = { scope:te_reb_mv = { te_reb_kind_of_people = yes } }
+		if = {
+			limit = {
+				scope:te_reb_us = {
+					any_scope_diplomatic_pact = {
+						is_diplomatic_action_type = support_separatism
+						second_country = scope:te_reb_us
+						first_country = { country_has_primary_culture = scope:te_reb_mv.culture }
+					}
+				}
+			}
+			change_variable = { name = te_reb_abroad add = 5 }
+			if = {
+				limit = {
+					scope:te_reb_us = {
+						any_scope_diplomatic_pact = {
+							is_diplomatic_action_type = support_separatism
+							second_country = scope:te_reb_us
+							first_country = {
+								country_has_primary_culture = scope:te_reb_mv.culture
+								is_adjacent_to_country = scope:te_reb_us
+							}
+						}
+					}
+				}
+				change_variable = { name = te_reb_abroad add = 5 }
+				set_variable = { name = te_reb_camps days = 62 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:te_reb_mv = {
+				te_reb_has_org = yes
+				te_pa_fb_current = yes
+			}
+		}
+		change_variable = { name = te_reb_abroad add = 5 }
+		if = {
+			limit = { NOT = { scope:te_reb_mv = { var:te_pa_fb_known ?= 1 } } }
+			set_variable = { name = te_reb_unknown days = 62 }
+		}
+	}
+}
+
+# What the rebellion does to its movement's activism: one step, placed for two months
+# and drawn again each month. A movement modifier's multiplier must be a literal here
+# (te_pa_org_link_quarter has the same ladder). Scope: seat; scope:te_reb_mv.
+te_reb_stir = {
+	set_variable = { name = te_reb_step value = te_reb_act_step }
+	save_scope_as = te_reb_stirs
+	scope:te_reb_mv = {
+		set_variable = { name = te_reb_act_m value = scope:te_reb_stirs.var:te_reb_step days = 62 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_stirred_modifier }
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_calmed_modifier }
+		if = {
+			limit = { var:te_reb_act_m >= 32 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 32 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 30 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 30 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 28 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 28 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 26 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 26 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 24 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 24 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 22 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 22 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 20 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 20 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 18 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 18 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 16 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 16 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 14 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 14 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 12 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 12 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 10 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 10 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 8 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 8 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 6 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 6 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 4 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 4 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m >= 2 }
+			add_modifier = { name = te_reb_stirred_modifier months = 2 multiplier = 2 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -24 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 24 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -22 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 22 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -20 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 20 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -18 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 18 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -16 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 16 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -14 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 14 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -12 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 12 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -10 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 10 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -8 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 8 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -6 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 6 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -4 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 4 }
+		}
+		else_if = {
+			limit = { var:te_reb_act_m <= -2 }
+			add_modifier = { name = te_reb_calmed_modifier months = 2 multiplier = 2 }
+		}
+	}
+	remove_variable = te_reb_step
+}
+
+# Into a neighboring state of the same country where its people live. Scope: seat;
+# scope:te_reb_mv.
+te_reb_spread = {
+	scope:te_reb_us = {
+		random_scope_state = {
+			limit = {
+				te_reb_can_reach = yes
+				te_reb_its_land = yes
+				any_neighbouring_state = { var:te_reb_in ?= scope:te_reb_seat }
+			}
+			set_variable = { name = te_reb_in value = scope:te_reb_seat }
+			save_scope_as = te_reb_spread_to
+			owner = { post_notification = te_reb_spread_notice }
+		}
+	}
+}
+
+# Back to its seat, with no quiet years for the states it leaves. Scope: seat.
+te_reb_draw_back = {
+	scope:te_reb_us = {
+		every_scope_state = {
+			limit = {
+				var:te_reb_in ?= scope:te_reb_seat
+				NOT = { this = scope:te_reb_seat }
+			}
+			te_reb_leave = yes
+		}
+	}
+}
+
+# What a rising state suffers, on a ladder of four, and what its villages cost. Scope:
+# state; scope:te_reb_seat.
+te_reb_mark_state = {
+	te_reb_unmark_state = yes
+	if = {
+		limit = { scope:te_reb_seat = { var:te_reb_held >= 80 } }
+		add_modifier = { name = te_reb_rising_modifier months = 2 multiplier = 4 }
+	}
+	else_if = {
+		limit = { scope:te_reb_seat = { var:te_reb_held >= 55 } }
+		add_modifier = { name = te_reb_rising_modifier months = 2 multiplier = 3 }
+	}
+	else_if = {
+		limit = { scope:te_reb_seat = { var:te_reb_held >= 30 } }
+		add_modifier = { name = te_reb_rising_modifier months = 2 multiplier = 2 }
+	}
+	else = {
+		add_modifier = { name = te_reb_rising_modifier months = 2 }
+	}
+	if = {
+		limit = { scope:te_reb_seat = { var:te_reb_built >= 5 } }
+		add_modifier = { name = te_reb_villages_modifier months = 2 }
+	}
+}
+
+te_reb_unmark_state = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_rising_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_villages_modifier }
+}
+
+# ---------------------------------------------------------------------------
+# The government's choices. The panel's controls and the AI call this.
+# ---------------------------------------------------------------------------
+
+# $N$: 0 Hold the Towns, 1 Columns, 2 Guarded Villages, 3 Relief. The months start
+# again; what an earlier answer did to the movement fades by the month. Scope: seat.
+te_reb_set_answer = {
+	if = {
+		limit = { NOT = { te_reb_d_answer = $N$ } }
+		set_variable = { name = te_reb_since value = 0 }
+	}
+	set_variable = { name = te_reb_answer value = $N$ }
+	owner = { set_variable = { name = te_reb_bill value = te_reb_bill_share_now } }
+}
+
+# An answer is kept three years. It judges by the anger that would be there without the
+# rebellion, or its own answer would talk it out of itself. Scope: seat of an AI
+# country, its month read.
+te_reb_ai_month = {
+	if = {
+		limit = { owner = { in_default = yes } }
+		if = {
+			limit = { te_reb_holds = no }
+			te_reb_set_answer = { N = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_reb_ai_look }
+			# its movement's activism shows by then what the rising added
+			var:te_reb_months >= 3
+		}
+		set_variable = { name = te_reb_ai_look days = 1095 }
+		if = {
+			# one campaign would finish it
+			limit = { te_reb_if_columns <= 5 }
+			te_reb_set_answer = { N = 1 }
+		}
+		else_if = {
+			limit = {
+				te_reb_ai_can_pay = yes
+				te_reb_base_anger <= 0.65
+			}
+			te_reb_set_answer = { N = 3 }
+		}
+		else_if = {
+			# an organization holds its movement's activism up
+			limit = {
+				te_reb_ai_can_pay = yes
+				te_reb_base_anger <= 0.72
+				scope:te_reb_mv = { te_reb_has_org = yes }
+			}
+			te_reb_set_answer = { N = 3 }
+		}
+		else_if = {
+			limit = {
+				te_reb_ai_can_pay = yes
+				te_reb_villages_anger < 0.97
+			}
+			te_reb_set_answer = { N = 2 }
+		}
+		else = {
+			te_reb_set_answer = { N = 0 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# How one ends
+# ---------------------------------------------------------------------------
+
+# The army won. Its organization is defeated with it, in Private Actors' own month
+# (te_pa_org_month reads the mark). Scope: seat; scope:te_reb_mv.
+te_reb_beaten = {
+	if = {
+		limit = { scope:te_reb_mv = { te_reb_has_org = yes } }
+		scope:te_reb_mv = { set_variable = { name = te_reb_org_beaten days = 62 } }
+	}
+	te_reb_ends = { WHY = 1 }
+}
+
+# $WHY$: 1 beaten, 2 its people went home, 3 its movement is gone. Scope: seat.
+te_reb_ends = {
+	owner = {
+		save_scope_value_as = { name = te_reb_why value = $WHY$ }
+		trigger_event = { id = te_reb.8 }
+	}
+	te_reb_clear = yes
+}
+
+# The record goes. For five years its states, its movement and, for a kind that has no
+# people or faith of its own, its kind in this country are quiet. Scope: seat.
+te_reb_clear = {
+	save_scope_as = te_reb_cleared
+	if = {
+		limit = { exists = var:te_reb_mv }
+		var:te_reb_mv = {
+			te_reb_let_go = yes
+			set_variable = { name = te_reb_quiet days = 1825 }
+			if = {
+				limit = {
+					te_reb_kind_of_people = no
+					te_reb_kind_of_faith = no
+				}
+				set_variable = { name = te_reb_kind value = te_pa_gen_mv_n }
+				save_scope_as = te_reb_rests
+				scope:te_reb_cleared.owner = {
+					if = {
+						limit = { NOT = { has_variable = te_reb_rest_1 } }
+						set_variable = { name = te_reb_rest_1 value = scope:te_reb_rests.var:te_reb_kind days = 1825 }
+					}
+					else_if = {
+						limit = { NOT = { has_variable = te_reb_rest_2 } }
+						set_variable = { name = te_reb_rest_2 value = scope:te_reb_rests.var:te_reb_kind days = 1825 }
+					}
+					else = {
+						set_variable = { name = te_reb_rest_3 value = scope:te_reb_rests.var:te_reb_kind days = 1825 }
+					}
+				}
+				remove_variable = te_reb_kind
+			}
+		}
+	}
+	owner = {
+		every_scope_state = {
+			limit = { var:te_reb_in ?= scope:te_reb_cleared }
+			te_reb_leave = yes
+			set_variable = { name = te_reb_quiet days = 1825 }
+		}
+		te_reb_draw_list = yes
+	}
+	debug_log = "TE_REB end state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Scope: political movement. Nothing of a rebellion stays on it.
+te_reb_let_go = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_stirred_modifier }
+	remove_modifier_if_exists_effect = { MODIFIER = te_reb_calmed_modifier }
+	remove_variable = te_reb_seat
+	remove_variable = te_reb_act_m
+	remove_variable = te_reb_ready
+}
+
+# A state is out of it, and a seat's record goes with it. Scope: state.
+te_reb_leave = {
+	te_reb_unmark_state = yes
+	remove_variable = te_reb_in
+	if = {
+		limit = { te_reb_is_seat = yes }
+		remove_variable = te_reb_held
+		remove_variable = te_reb_mv
+		remove_variable = te_reb_against
+		remove_variable = te_reb_answer
+		remove_variable = te_reb_since
+		remove_variable = te_reb_built
+		remove_variable = te_reb_act
+		remove_variable = te_reb_ground
+		remove_variable = te_reb_anger
+		remove_variable = te_reb_arms
+		remove_variable = te_reb_abroad
+		remove_variable = te_reb_camps
+		remove_variable = te_reb_unknown
+		remove_variable = te_reb_reach
+		remove_variable = te_reb_people
+		remove_variable = te_reb_states
+		remove_variable = te_reb_months
+		remove_variable = te_reb_low
+		remove_variable = te_reb_calm
+		remove_variable = te_reb_was_armed
+		remove_variable = te_reb_ai_look
+	}
+}
+
+# Nothing is left, or the switch went off. Scope: country; safe to run twice.
+te_reb_close = {
+	every_scope_state = {
+		limit = { has_variable = te_reb_in }
+		te_reb_leave = yes
+	}
+	every_political_movement = {
+		limit = { has_variable = te_reb_seat }
+		te_reb_let_go = yes
+	}
+	clear_variable_list = te_reb_list
+	remove_variable = te_reb_open
+	remove_variable = te_reb_bill
+	remove_variable = te_reb_campaign
+	remove_variable = te_reb_campaign_months
+	remove_variable = te_reb_campaign_asked
+	remove_variable = te_reb_force
+	remove_variable = te_reb_colony
+	remove_variable = te_reb_event_wait
+}
+
+# ---------------------------------------------------------------------------
+# The civil war
+# ---------------------------------------------------------------------------
+
+# From on_revolution_start and on_secession_start. ROOT, the country they rose against;
+# scope:target, the uprising. A rebellion of the movement that rose is the uprising now,
+# whoever its seat went to. The movement itself is compared, never its kind.
+te_reb_on_uprising = {
+	save_scope_as = te_reb_us
+	every_scope_state = {
+		limit = { te_reb_is_seat = yes }
+		te_reb_joins_uprising = yes
+	}
+	scope:target = {
+		every_scope_state = {
+			limit = { te_reb_is_seat = yes }
+			te_reb_joins_uprising = yes
+		}
+	}
+}
+te_reb_joins_uprising = {
+	if = {
+		limit = { var:te_reb_mv ?= { te_reb_in_civil_war = yes } }
+		debug_log = "TE_SELF_CHECK OK reb_civil_war_handover seat=[THIS.GetState.GetName] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+		te_reb_hand_to_rebels = { WHO = scope:target HELD = var:te_reb_held }
+		save_scope_as = te_reb_seat
+		var:te_reb_mv = { te_reb_let_go = yes }
+		# its states lie on both sides now
+		scope:te_reb_us = {
+			every_scope_state = {
+				limit = { var:te_reb_in ?= scope:te_reb_seat }
+				te_reb_leave = yes
+			}
+		}
+		scope:target = {
+			every_scope_state = {
+				limit = { var:te_reb_in ?= scope:te_reb_seat }
+				te_reb_leave = yes
+			}
+		}
+	}
+}
+
+# $WHO$ has the men who held the ground: morale and defense by 10, 20 or 30 percent, for
+# as long as the war lasts and five years at most. Only a country that rebels fight for
+# takes them. Scope: seat.
+te_reb_hand_to_rebels = {
+	if = {
+		limit = {
+			$WHO$ = {
+				OR = {
+					is_revolutionary = yes
+					is_secessionist = yes
+					has_variable = decol_iw_metropole
+				}
+			}
+		}
+		set_variable = { name = te_reb_handed value = $HELD$ }
+		save_scope_as = te_reb_hands
+		$WHO$ = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_reb_veterans_modifier }
+			if = {
+				limit = { scope:te_reb_hands = { var:te_reb_handed >= 60 } }
+				add_modifier = { name = te_reb_veterans_modifier days = 1825 multiplier = 3 }
+			}
+			else_if = {
+				limit = { scope:te_reb_hands = { var:te_reb_handed >= 30 } }
+				add_modifier = { name = te_reb_veterans_modifier days = 1825 multiplier = 2 }
+			}
+			else = {
+				add_modifier = { name = te_reb_veterans_modifier days = 1825 }
+			}
+		}
+		remove_variable = te_reb_handed
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The events on the way
+# ---------------------------------------------------------------------------
+
+# Scope: us, with a rebellion.
+te_reb_month_events = {
+	if = {
+		limit = {
+			te_reb_v_campaign >= 9
+			NOT = { has_variable = te_reb_campaign_asked }
+		}
+		set_variable = { name = te_reb_campaign_asked days = 1460 }
+		ordered_scope_state = {
+			limit = {
+				te_reb_is_seat = yes
+				te_reb_uses_force = yes
+			}
+			order_by = var:te_reb_held
+			max = 1
+			save_scope_as = te_reb_seat
+			var:te_reb_mv ?= { save_scope_as = te_reb_mv }
+			owner = { trigger_event = { id = te_reb.7 } }
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_reb_event_wait } }
+		random = {
+			chance = 15
+			set_variable = { name = te_reb_event_wait days = 270 }
+			random_scope_state = {
+				limit = { te_reb_is_seat = yes }
+				save_scope_as = te_reb_seat
+				var:te_reb_mv ?= { save_scope_as = te_reb_mv }
+				te_reb_pick_event = yes
+			}
+		}
+	}
+}
+
+# Scope: seat, saved as te_reb_seat.
+te_reb_pick_event = {
+	random_list = {
+		10 = {
+			trigger = { te_reb_columns = yes }
+			owner = { trigger_event = { id = te_reb.2 } }
+		}
+		10 = {
+			trigger = { te_reb_relieves = no }
+			owner = { trigger_event = { id = te_reb.3 } }
+		}
+		10 = {
+			trigger = { te_reb_relieves = yes }
+			owner = { trigger_event = { id = te_reb.4 } }
+		}
+		10 = {
+			trigger = { has_variable = te_reb_camps }
+			owner = { trigger_event = { id = te_reb.5 } }
+		}
+		10 = {
+			trigger = {
+				te_reb_uses_force = yes
+				var:te_reb_reach >= 0.5
+			}
+			owner = { trigger_event = { id = te_reb.6 } }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# For the first test games
+# ---------------------------------------------------------------------------
+
+# Every five years, from whichever country's pulse comes first: how many organizations
+# are Armed, how many movements could rise now and how many have. The start's chances
+# are set from it.
+te_reb_census = {
+	set_global_variable = { name = te_reb_census_wait days = 1825 }
+	set_global_variable = { name = te_reb_census_armed value = 0 }
+	set_global_variable = { name = te_reb_census_ready value = 0 }
+	set_global_variable = { name = te_reb_census_rising value = 0 }
+	every_country = {
+		limit = { te_reb_country = yes }
+		every_political_movement = {
+			if = {
+				limit = { te_reb_org_armed = yes }
+				change_global_variable = { name = te_reb_census_armed add = 1 }
+			}
+			if = {
+				limit = { te_reb_may_rise = yes }
+				change_global_variable = { name = te_reb_census_ready add = 1 }
+			}
+			if = {
+				limit = { te_reb_fights_now = yes }
+				change_global_variable = { name = te_reb_census_rising add = 1 }
+			}
+		}
+	}
+	debug_log = "TE_REB census armed=[GetGlobalVariable('te_reb_census_armed').GetValue] ready=[GetGlobalVariable('te_reb_census_ready').GetValue] rising=[GetGlobalVariable('te_reb_census_rising').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+	remove_global_variable = te_reb_census_armed
+	remove_global_variable = te_reb_census_ready
+	remove_global_variable = te_reb_census_rising
+}

@@ -887,6 +887,12 @@ te_pa_org_month = {
 		te_pa_org_uprising_lost = yes
 		te_pa_row_sync = yes
 	}
+	# The army beat its movement's rebellion (te_reb_beaten, rebellions.md).
+	if = {
+		limit = { has_variable = te_reb_org_beaten }
+		remove_variable = te_reb_org_beaten
+		te_pa_org_rebellion_lost = yes
+	}
 	# A1b (§ 21.6): a case's verdict and a Sweep's end, when their months are up (te_pa_osa_month).
 	te_pa_osa_month = yes
 }
@@ -919,6 +925,21 @@ te_pa_org_uprising_lost = {
 	else = {
 		te_pa_ledger_firm = { VERB = 367 }
 	}
+}
+
+# Political movement scope, an organization whose movement's rebellion the army has beaten (te_reb_beaten,
+# rebellions.md; read in te_pa_org_month): Underground, its armed wing ended and none for five years
+# (te_pa_org_rebel_month, te_pa_org_open_arm), its network halved. Unlike a lost uprising it leaves no Grievance and no
+# free Ban. No ledger line: te_reb.8 tells the country.
+te_pa_org_rebellion_lost = {
+	te_pa_org_stage_set = { TO = 3 WHY = 3 }
+	te_pa_org_h_zero = { H = arm }
+	if = {
+		limit = { te_pa_v_cell > 0 }
+		set_variable = { name = te_pa_cell value = te_pa_org_half_cell }
+	}
+	set_variable = { name = te_pa_org_rebel_month value = te_history_month_index }
+	te_pa_row_sync = yes
 }
 
 # Country scope, a revolution's winner (te_pa_repair_after_civil_war, after te_pa_gen_ma_cw_restore has copied the

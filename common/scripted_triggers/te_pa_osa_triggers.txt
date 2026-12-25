@@ -50,12 +50,14 @@ te_pa_osa_pledge_running = {
 }
 # The state can reach it (§ 10.5: its leaders are known): a holding of it was exposed in the last three years, or its
 # militia marches in the open with any strength (te_pa_org_marches_arm; the owner, 2026-12-09, asked whether a militia
-# that marches in the open should count for Prosecute and Sweep: "yes it should I think"). One OR, so "= no" is safe.
+# that marches in the open should count for Prosecute and Sweep: "yes it should I think"), or its movement has a
+# rebellion (te_reb_fights_now, rebellions.md). One OR, so "= no" is safe.
 te_pa_osa_located = {
 	OR = {
 		te_pa_osa_v_cell_known > te_pa_org_known_since
 		te_pa_osa_v_arm_known > te_pa_org_known_since
 		te_pa_org_marches_arm = yes
+		te_reb_fights_now = yes
 	}
 }
 # Its leaders are known (Prosecute): always at Moderate and Militant; at Underground and Armed once it is Located.
