@@ -19711,7 +19711,7 @@
  te_rec_refuse_action_action_notification_third_party_name:0 "New Government Refused"
  te_rec_refuse_action_action_propose_name:0 "Refuse the New Government"
  te_rec_refuse_effect_tt:0 "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise."
- te_rec_refuse_end_tt:0 "The refusal ends when we accept the government, when the government has been in power for 5 years, or when it owes us an [concept_obligation]. After that we cannot refuse this government again."
+ te_rec_refuse_end_tt:0 "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again."
  te_receivership_pretext_tt:0 "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this."
  te_receivership_receiver_solvent_tt:0 "The receiving country is not itself in default"
  te_receivership_regime_valid_tt:0 "The receiver has a national bank and is solvent. Neither country is a command economy"

@@ -147,7 +147,8 @@ te_rec_watch_coups = {
 				OR = {
 					country_has_monarchy_law = no
 					AND = {
-						exists = var:te_rec_ruler_before
+						# Not exists = var:...: a ruler the coup removed may be gone altogether.
+						has_variable = te_rec_ruler_before
 						NOT = { var:te_rec_ruler_before ?= ruler }
 					}
 				}
@@ -162,13 +163,23 @@ te_rec_watch_coups = {
 		}
 		remove_variable = te_rec_coup_seen
 	}
+	# The entry closes before the event that decides the coup, whose end sets the
+	# cooldown: until then both are still needed.
 	if = {
-		limit = { NOT = { has_journal_entry = je_ip4_coup } }
+		limit = {
+			NOT = { has_journal_entry = je_ip4_coup }
+			has_variable = coup_cooldown_var
+		}
 		te_rec_clear_list = { LIST = te_rec_sponsors }
 		if = {
 			limit = { has_variable = te_rec_ruler_before }
 			remove_variable = te_rec_ruler_before
 		}
+	}
+	# A later government, or a later cease-fire line, can be refused again.
+	if = {
+		limit = { te_rec_in_question = no }
+		te_rec_clear_list = { LIST = te_rec_settled }
 	}
 }
 

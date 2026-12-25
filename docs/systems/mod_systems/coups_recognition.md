@@ -61,7 +61,7 @@ is the base game's.
 - **Ask to Be Accepted** (`te_rec_ask_action`): after a year the refused government can ask, once a year for each country, and owes
   an obligation if it is accepted. That is what refusing pays. Washington accepted Obregón in 1923 on such terms.
 - **It ends** when the refuser lifts it, when the government is five years old, when the line goes, or when the refused country owes
-  the refuser an obligation by any road. Every ending is final for that government (`te_rec_settled`), so nobody collects twice and
+  the refuser an obligation by any road. Every ending is final for that government or that cease-fire line (`te_rec_settled`, cleared once neither is in question), so nobody collects twice and
   nobody toggles. The pact has no forced first year, because a forced pact ignores its requirements. Whoever paid for the coup, by
   Regime Change or Orchestrate Coup, can't refuse its government either (`te_rec_sponsors`, noted while the coup runs).
 - **An election ends nothing by itself.** The base game calls one three months after a coup wherever people still vote. What counts

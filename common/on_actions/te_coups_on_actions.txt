@@ -30,6 +30,7 @@ te_rec_monthly = {
 			has_variable = te_rec_coup_seen
 			has_variable = te_rec_ruler_before
 			has_variable = te_rec_vote_gone
+			has_variable_list = te_rec_settled
 			has_variable = coup_ended_democracy_var
 			te_rec_in_question = yes
 		}

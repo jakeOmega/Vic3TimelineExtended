@@ -24,5 +24,8 @@ An observed game of about twenty years covers the counts and the self-checks. To
 - **A country that splits while a coup runs.** The base game's entry isn't inherited. No commander of the loser's should be left
   with `golpista_var`.
 - **A coup under a monarchy.** The monarch reigns on and nobody can refuse, unless the vote ended.
+- **A coup that deposes a monarch.** A dynastic coup should write a `TE_REC:` line within a month or two. None means the old
+  ruler's variable is lost (`te_rec_ruler_before`).
+- **Who paid.** A country with a fully operational Regime Change there finds the refusal closed when the coup wins.
 - **The switch off again.** Load a save after setting it back to `no`: the refusals are gone within days, the modifier in two
   months.
