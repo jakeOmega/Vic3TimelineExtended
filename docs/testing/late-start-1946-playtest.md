@@ -60,6 +60,17 @@ Still open after the twenty-fourth:
 - Algeria chose home rule in the 24th, which comes in 18% of games. Its war ran in the 25th, at a strength of 45 and a patience
   of 84 on January 1, 1956.
 
+From the balance pass, unplayed (the first game after the twenty-fifth):
+
+- **China's builders.** In the twenty-fifth China's income a head was 0.054 of America's in 1955 (about 0.053 really, Maddison, from
+  memory), so watch for one too high.
+  117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
+  state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should also grow where the war
+  drags on. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
+- **America's workers.** 7% more of them in 1954 than before. Expect 5% to 8% as peasants or out of work together from 1951, not 1% to 3%.
+  Over 12%, bring `te_late_start_home_and_college` back toward 240 months.
+- **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
+
 ## How to run
 
 1. Deploy the main mod from the same branch: the companion needs its `common/scripted_triggers/te_start_date_triggers.txt`.
@@ -157,6 +168,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
   year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
   The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
+  In the twenty-fifth they were: Finland kept 12 of 19 in 1955 and Switzerland, with its French ships, 14 of 15. Denmark fell from 22 of 26
+  to 14, and America from 206 of 229 in 1948 to 252 of 304. Neither had a peasant or an idle worker left, so that is a shortage of
+  workers, not of pay. China's 160 and India's 87 are half empty because more were built than there is trade.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began

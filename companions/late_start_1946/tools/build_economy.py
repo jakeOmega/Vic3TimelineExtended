@@ -110,6 +110,7 @@ ABROAD = 0.5                # the part of what exported oil earned that its fore
 
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
+BUILDERS = 1.0              # the part of the new building wants() counts that every country's own builders can do, at least
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
 
@@ -129,7 +130,7 @@ def game() -> dict[str, dict]:
     from load_order_audit import load_state
     state = load_state(str(REPO))
     return {name: {k: body(v) for k, v in state.get_data(name).items()}
-            for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types")}
+            for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types", "Laws")}
 
 
 @cache
@@ -593,11 +594,16 @@ def buys(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     return found
 
 
+def new_building(t: Territory) -> float:
+    """The construction a week a territory asks for beyond repairs."""
+    return t.population / 1e6 * 1.2 * t.gdp / 1000
+
+
 def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """What its people buy, and what its offices, new buildings and shipping use."""
     found = buys(t, supply)
     # New building beyond repairs, and what offices and universities use
-    found["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
+    found["construction"] += new_building(t)
     for _, levels, recipe in offices(t):
         for good, amount in recipe.goods.items():
             found[good] -= levels * amount
@@ -692,7 +698,8 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
         for i, r in enumerate(t.recipes, starts[j]):
             if r.building == "building_oil_rig":
                 rigs[0, i] = r.goods["oil"]
-    # What a country has at least: its companies' own works, and in the big ones the mills that dressed the poor
+    # What a country has at least: its companies' own works, the builders it needs to grow, and in the big ones the mills
+    # that dressed the poor
     floors: list[tuple[list[int], float]] = []
     for tag in {t.owner for t in members}:
         ours = [j for j, t in enumerate(members) if t.owner == tag]
@@ -702,6 +709,9 @@ def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, f
             few = build_companies.needed()[tag, building.removeprefix("building_")]
             if building == "building_textile_mill" and everyone > MANY and own:
                 few = max(few, MILLS * sum(targets[3 * j + 1] for j in ours) / max(work[:, i].sum() for i in own))
+            if building == "building_construction_sector" and own:
+                asked = sum(new_building(members[j]) for j in ours)
+                few = max(few, BUILDERS * asked / max(r.goods.get("construction", 0.0) for j in ours for r in members[j].recipes))
             if own and few:
                 floors.append((own, min(few, sum(members[j].cap(building) for j in ours if lists[j]))))
             for j in ours:                      # and those known to have stood in its states
@@ -1158,6 +1168,17 @@ def most_scale(tag: str) -> float:
 def scale(tag: str, building: str, levels: float) -> float:
     """What economies of scale add to each level's output and inputs, where this many stand in one state."""
     return SCALE * max(0.0, min(levels - 1, most_scale(tag))) if scales(building) else 0.0
+
+
+@cache
+def by_law(building: str, laws: frozenset[str]) -> float:
+    """What a country's laws add to the output and inputs of every level of a building: lightly regulated banks give town
+    centers a fifth more, split or directed ones nothing. Only estimate_economy.py counts it. The test games behind
+    data/measured.csv had it in every country, so here it would count twice, and poor countries would get too few buildings."""
+    blocks = [game()["Laws"][law] for law in laws]
+    keys = {"building_throughput_add", f"{building}_throughput_add"}
+    return sum(float(body(value)) for block in blocks if "modifier" in block
+               for key, value in body(block["modifier"]).items() if key in keys)
 
 
 def usage(building: str) -> float:

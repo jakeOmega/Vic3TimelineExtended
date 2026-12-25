@@ -15,9 +15,10 @@ te_late_start_check_split_land = {
 }
 
 # The share of Americans at work or in uniform fell a little from 1946 to 1954, but the main mod's census would raise it from
-# 30 to 34 in 100 within a few years, faster than jobs are made, and the rest become peasants
+# 30 to 34 in 100 within a few years, faster than jobs are made, and the rest become peasants. It fades over eight years. Over twenty
+# the last two test games ran out of workers: hardly a peasant or an idle hand was left by 1955
 te_late_start_hold_american_workforce = {
 	c:USA ?= {
-		add_modifier = { name = te_late_start_home_and_college months = 240 is_decaying = yes }
+		add_modifier = { name = te_late_start_home_and_college months = 96 is_decaying = yes }
 	}
 }
