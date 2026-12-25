@@ -7258,3 +7258,11 @@ day. Test `te_past_start_date = yes` (or `te_past_start_months = yes`, two month
 `common/scripted_triggers/te_start_date_triggers.txt`, not `game_date > 1836.1.1`. The 1946 start
 (`companions/late_start_1946`) replaces that file. With the literal date, every 1946 law counted as enacted in play while
 history was still setting the others, and the consistency sweep would have replaced some of them.
+
+## A late start's government and Spanish monarch from history don't last the first weeks
+
+Seen in saves of the 2026 start (2026-12-25, PR 3057). Parties form at load and pull their members out of the government that
+history set with `ruling`; the AI then reforms what is left within weeks, and the prime minister goes with it. Put the interest
+groups back about ten days in (`te_late_start_seat_cabinets`, `te_modern_start_seat_governments`). Vanilla's `law_monarchy` also
+gives Spain `modifier_regency` and `je_spain_provisional_government` when it is activated after 1836.1.1, which removes the king
+(`te_modern_start_no_regency`). And `abdicate_monarch` lets the AI retire a monarch of 75 or more.
