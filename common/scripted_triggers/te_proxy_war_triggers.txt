@@ -24,6 +24,7 @@ te_px_stands_with = {
 		any_subject_or_below = { this = $US$ }
 		has_treaty_alliance_with = { TARGET = $US$ }
 		has_treaty_defensive_pact_with = { TARGET = $US$ }
+		te_io_defends_with = { TARGET = $US$ }
 		is_in_same_power_bloc = $US$
 	}
 }

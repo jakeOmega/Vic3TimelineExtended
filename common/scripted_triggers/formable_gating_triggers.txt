@@ -53,6 +53,9 @@ is_aligned_with_root = {
 		has_treaty_alliance_with = { TARGET = ROOT }
 		has_treaty_defensive_pact_with = { TARGET = ROOT }
 		is_in_customs_union_with = ROOT
+		# An international organization at its closest (te_io_triggers.txt), unsaid,
+		# since its game rule is off by default.
+		hidden_trigger = { te_io_unites_with = { TARGET = ROOT } }
 	}
 }
 
@@ -271,20 +274,26 @@ te_union_ai_outranked = {
 }
 
 # AI only, in the same places. A subject of ROOT needs no tenure of its own. Two
-# countries in one bloc with ten years' tenure each have shared it for ten.
+# countries in one bloc with ten years' tenure each have shared it for ten. An
+# international organization at its closest, ten years old, serves as well as a bloc.
 te_union_ai_long_partners = {
-	te_ai_may_count_bloc_years = yes
-	is_in_power_bloc = yes
-	tenure_in_current_power_bloc_years >= 10
-	power_bloc ?= { current_cohesion_percentage >= 0.75 }
-	NOT = {
-		any_country = {
-			te_is_union_constituent = { REGION = $REGION$ }
-			NOT = { this = ROOT }
-			NOT = { is_subject_of = ROOT }
-			NAND = {
-				is_in_same_power_bloc = ROOT
-				tenure_in_current_power_bloc_years >= 10
+	OR = {
+		te_io_union_ripe = { REGION = $REGION$ }
+		AND = {
+			te_ai_may_count_bloc_years = yes
+			is_in_power_bloc = yes
+			tenure_in_current_power_bloc_years >= 10
+			power_bloc ?= { current_cohesion_percentage >= 0.75 }
+			NOT = {
+				any_country = {
+					te_is_union_constituent = { REGION = $REGION$ }
+					NOT = { this = ROOT }
+					NOT = { is_subject_of = ROOT }
+					NAND = {
+						is_in_same_power_bloc = ROOT
+						tenure_in_current_power_bloc_years >= 10
+					}
+				}
 			}
 		}
 	}

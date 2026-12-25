@@ -1,0 +1,144 @@
+﻿# ======================================================================
+#  ONE-PARTY LEADERSHIP: triggers (docs/systems/mod_systems/one_party_leadership.md)
+# ======================================================================
+
+# Scope: any. The one switch for the whole feature, off until a release takes it
+# in (owner, 2026-12-25). Off, no country opens the entry, no hook runs, and an
+# entry from a session with it on closes at its next update.
+te_ops_on = {
+	always = no
+}
+
+# Scope: country. The system applies: a party-state whose ruler is not crowned.
+# Nothing here asks for a ruler, since a dead one's place can stand empty a day.
+te_ops_applies = {
+	te_ops_on = yes
+	has_law_or_variant = law_type:law_single_party_state
+	country_has_monarchy_law = no
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. The net adds the entry (te_entry_net): an entry that closed
+# when the country left the one-party state doesn't come back by itself.
+te_ops_entry_due = {
+	te_ops_applies = yes
+	exists = ruler
+	NOT = { has_journal_entry = je_te_one_party }
+	NOT = { has_inactive_journal_entry = je_te_one_party }
+}
+
+# Scope: country. The system applies and is running.
+te_ops_runs = {
+	te_ops_applies = yes
+	has_variable = te_ops_party
+}
+
+# Scope: character. Could lead the party in the ruler's place: the head of a
+# group in government, or a commander who belongs to one.
+te_ops_may_rival = {
+	is_character_alive = yes
+	is_adult = yes
+	is_in_void = no
+	is_in_exile_pool = no
+	is_ruler_of_own_country = no
+	interest_group ?= { is_in_government = yes }
+	OR = {
+		is_interest_group_leader = yes
+		has_role_of_type = general
+		has_role_of_type = admiral
+	}
+}
+
+# Scope: country. There is a rival, still able to rule.
+te_ops_rival_stands = {
+	has_variable = te_ops_rival
+	save_temporary_scope_as = te_ops_here
+	var:te_ops_rival ?= {
+		te_ops_may_rival = yes
+		owner ?= scope:te_ops_here
+	}
+}
+
+# Scope: country. The rival is alive and here, in favor or not: what an open event needs.
+te_ops_rival_here = {
+	has_variable = te_ops_rival
+	save_temporary_scope_as = te_ops_here
+	var:te_ops_rival ?= {
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		is_ruler_of_own_country = no
+		owner ?= scope:te_ops_here
+	}
+}
+
+# Scope: country. The laws let the state execute its own.
+te_ops_may_execute = {
+	OR = {
+		has_law_or_variant = law_type:law_secret_police
+		has_law_or_variant = law_type:law_outlawed_dissent
+	}
+}
+
+# Scope: country. Elections pick its ruler. The fascist and theocratic
+# party-states are dictatorships, whose rulers stay for life.
+te_ops_votes = {
+	OR = {
+		government_transfer_of_power = presidential_elective
+		government_transfer_of_power = parliamentary_elective
+	}
+}
+
+# Scope: country. The base game's coup is running or being announced. It has its
+# own fight and its own way of dealing with the plotter, so ours keeps out. Our
+# own open plot or purge sets coup_event_active too (te_ops_plot_opens).
+te_ops_coup_on = {
+	OR = {
+		has_journal_entry = je_ip4_coup
+		AND = {
+			has_variable = coup_event_active
+			NOT = { has_variable = te_ops_plot_open }
+		}
+	}
+}
+
+# Scope: country. Something about the leadership is being settled.
+te_ops_busy = {
+	OR = {
+		te_ops_coup_on = yes
+		has_variable = te_ops_awaiting
+		has_variable = te_ops_plot_open
+	}
+}
+
+# Scope: character. A commander who could start the base game's coup: the same
+# strength ip4_coup.1 asks for, and no great loyalty. A coup that wins seats the
+# leader of the commander's group, and only under the laws below
+# (ip4_coup_victory_government_effects). Where that would change nothing, the
+# commander plots instead.
+te_ops_may_coup = {
+	OR = {
+		has_role_of_type = general
+		has_role_of_type = admiral
+	}
+	is_busy = no
+	loyalty < define:NCharacters|LOYALTY_NEUTRAL_THRESHOLD
+	commander_coup_strength >= {
+		value = owner.country_coup_resistance
+		multiply = 0.9
+	}
+	interest_group.leader ?= { is_ruler_of_own_country = no }
+	owner = {
+		OR = {
+			has_law = law_type:law_parliamentary_republic
+			has_law = law_type:law_presidential_republic
+			has_law = law_type:law_council_republic
+			has_law = law_type:law_corporate_state
+			has_law = law_type:law_colonial_administration
+		}
+		te_ops_coup_on = no
+		NOT = { has_variable = coup_cooldown_var }
+		NOT = { has_variable = coup_immunity }
+	}
+}

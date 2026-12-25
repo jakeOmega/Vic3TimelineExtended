@@ -449,16 +449,11 @@ te_pa_osa_sweep = {
 					exists = var:te_pa_org_parallel_at
 					var:te_pa_org_parallel_at = { has_variable = te_pa_st_parallel_by }
 				}
-				var:te_pa_org_parallel_at = {
-					save_scope_as = te_pa_l_target
-					remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_parallel }
-					te_pa_drop = { VAR = te_pa_st_parallel_by }
-				}
+				var:te_pa_org_parallel_at = { save_scope_as = te_pa_l_target }
 				te_pa_ledger_firm = { VERB = 443 }
 				clear_saved_scope = te_pa_l_target
 			}
-			remove_variable = te_pa_org_parallel_at
-			te_pa_drop = { VAR = te_pa_org_parallel_until }
+			te_pa_orgv_c_parallel_break = yes
 		}
 		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
 	}
@@ -1515,6 +1510,8 @@ te_pa_org_ai_armed = {
 		limit = {
 			te_pa_osa_can_sweep = yes
 			te_pa_osa_pledge_running = no
+			# not against people it answers with Relief (rebellions.md)
+			te_reb_is_relieved = no
 			scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }
 		}
 		te_pa_osa_sweep = yes

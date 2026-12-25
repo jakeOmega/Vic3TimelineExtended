@@ -421,18 +421,39 @@ te_construction_market_ai_credit_stress_rate = {
 	divide = 100
 }
 
+# Country scope: the debt ceiling. `credit` is a signed 32-bit number and wraps
+# past 2,147,483,647: a 2026 start's US, India and China read a negative one
+# (scripting_best_practices.md § `credit` Wraps). The engine never sets a ceiling
+# under 100,000 and half of GDP (COUNTRY_MIN_CREDIT_BASE, COUNTRY_MIN_CREDIT_SCALED),
+# so a lower reading is a wrapped one, and that floor stands in for it. A wrapped
+# reading can also look right (China's 6.28 billion read 1.99), so a country with
+# a debt of 1% or more is read from the debt instead: scaled_debt doesn't wrap.
+te_credit_limit = {
+	value = credit
+	if = {
+		limit = {
+			scaled_debt >= 0.01
+			principal > 0
+		}
+		value = principal
+		divide = scaled_debt
+	}
+	min = {
+		value = gdp
+		multiply = 0.5
+		add = 100000
+	}
+}
+
 # The debt whose interest at that rate is a third of the surplus, as a share of
-# the debt ceiling (`credit`, which scaled_debt is the principal over).
+# the debt ceiling (te_credit_limit, which scaled_debt is the principal over).
 te_construction_market_ai_credit_service_cap = {
 	value = net_fixed_income
 	min = 0
 	multiply = 52
 	multiply = TE_CONSTRUCTION_MARKET_AI_CREDIT_SERVICE_SHARE
 	divide = te_construction_market_ai_credit_stress_rate
-	divide = {
-		value = credit
-		min = 1
-	}
+	divide = te_credit_limit
 }
 
 # The low side of the curve, 0 to 1: how far the spread is under the middle,

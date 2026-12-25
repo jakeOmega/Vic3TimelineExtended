@@ -55,6 +55,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 
 - The bill is on the **higher** of Effort and strength (`te_ct_bill_level`), so an idle doctrine can't be kept ready for free.
 - The Foil Chance starts at 10 plus Private Actors' `country_org_exposure_add`, held to 0 to 30, and never passes 80. Intelligence's exposure points are a term of their own in `te_pa_org_expose_value` (`te_ct_expose_term`), not a `country_org_exposure_add`, or they would count twice.
+- A government that answers a [rebellion](rebellions.md) with Columns or Guarded Villages adds 0.4 or 0.3 Resentment a month, half again overseas (`te_reb_resent`, behind that system's switch).
 - `gdp` is a yearly figure and a country's expenses are weekly: the bill divides by 52.
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
 - **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).

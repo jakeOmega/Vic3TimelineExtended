@@ -175,6 +175,7 @@ covert_is_friend = {
 			OR = {
 				has_treaty_alliance_with = { TARGET = $TARGET$ }
 				has_treaty_defensive_pact_with = { TARGET = $TARGET$ }
+				te_io_defends_with = { TARGET = $TARGET$ }
 				AND = {
 					is_in_power_bloc = yes
 					is_in_same_power_bloc = $TARGET$
