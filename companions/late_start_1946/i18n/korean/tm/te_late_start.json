@@ -1,0 +1,14 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "ko": "정책에 적극 찬성"
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "ko": "동독"
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "ko": "서독"
+ }
+}

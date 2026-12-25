@@ -1,8 +1,9 @@
 """Write the companion mod as the game needs it: its files, and its text in every language of the main mod.
 
-The repository holds English only. The game shows raw keys, not English, for a key the player's language lacks, so this
-script writes a copy of each English file for the ten other languages, with the main mod's own generator
-(scripts/generators/gen_non_english_loc.py). Nothing it writes is committed: run it again after any change.
+The game shows raw keys, not English, for a key the player's language lacks, so this script writes a copy of each
+English file for the ten other languages, with the main mod's own generator (scripts/generators/gen_non_english_loc.py).
+A language with a translation memory in i18n/ gets its translations swapped in, and English where a line has none or its
+English has changed since (i18n/README.md). Nothing it writes is committed: run it again after any change.
 
 Usage, from anywhere in the repository:
     python3 companions/late_start_1946/tools/build_mod.py OUT          # OUT becomes the mod folder
@@ -48,6 +49,17 @@ def _files(root: str) -> list[str]:
             for folder, _, names in os.walk(root) for name in names]
 
 
+def load_overlays() -> dict:
+    """This mod's translations, {language: Overlay}."""
+    i18n = os.path.join(REPO_ROOT, "scripts", "i18n")
+    if i18n not in sys.path:
+        sys.path.insert(0, i18n)
+    import translate_loc
+
+    with translate_loc.companion(os.path.basename(MOD)):
+        return loc.load_overlays()
+
+
 def build(out: str) -> int:
     """Make `out` the mod folder. Returns how many files it holds."""
     if os.path.isdir(out) and os.listdir(out) and _name(out) != _name(MOD):
@@ -61,7 +73,7 @@ def build(out: str) -> int:
             shutil.copy2(os.path.join(MOD, rel), target)
             planned.add(rel)
     english = os.path.join(MOD, "localization", "english")
-    loc.build(english_dir=english, out_dir=os.path.join(out, "localization"))
+    loc.build(english_dir=english, out_dir=os.path.join(out, "localization"), overlays=load_overlays())
     for rel in loc.iter_english_files(english):
         planned.update(os.path.join("localization", loc.output_relpath(rel, language)) for language in loc.LANGUAGES)
     for rel in _files(out):

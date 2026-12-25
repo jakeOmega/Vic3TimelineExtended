@@ -1,0 +1,22 @@
+{
+ "INC": {
+  "en": "French Indochina",
+  "ko": "프랑스령 인도차이나"
+ },
+ "NKO": {
+  "en": "North Korea",
+  "ko": "북한"
+ },
+ "PCN": {
+  "en": "Communist China",
+  "ko": "공산 중국"
+ },
+ "SKO": {
+  "en": "South Korea",
+  "ko": "대한민국"
+ },
+ "VNM": {
+  "en": "Vietnam",
+  "ko": "베트남"
+ }
+}

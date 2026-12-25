@@ -1,0 +1,50 @@
+{
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "es": "Una tregua en China"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "es": "Guerra civil"
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "es": "La tregua perdura"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "es": "Un solo gobierno"
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "es": "Dos países"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "es": "La guerra civil china"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "es": "Sin vencedor"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "es": "Ganan los comunistas"
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "es": "Ganan los nacionalistas"
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "es": "Dos países"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "es": "China nacionalista"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "es": "China"
+ }
+}

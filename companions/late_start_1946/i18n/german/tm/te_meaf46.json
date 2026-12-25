@@ -1,0 +1,100 @@
+{
+ "GHA": {
+  "en": "Ghana",
+  "de": "Ghana"
+ },
+ "GHA_AKK": {
+  "en": "Ghana",
+  "de": "Ghana",
+  "base": "GHA"
+ },
+ "GHA_DAT": {
+  "en": "Ghana",
+  "de": "Ghana",
+  "base": "GHA"
+ },
+ "GHA_GEN": {
+  "en": "Ghana",
+  "de": "Ghanas",
+  "base": "GHA"
+ },
+ "GHA_IN": {
+  "en": "Ghana",
+  "de": "in Ghana",
+  "base": "GHA"
+ },
+ "GHA_NACH": {
+  "en": "Ghana",
+  "de": "nach Ghana",
+  "base": "GHA"
+ },
+ "GHA_NOM": {
+  "en": "Ghana",
+  "de": "Ghana",
+  "base": "GHA"
+ },
+ "GHA_VON": {
+  "en": "Ghana",
+  "de": "von Ghana",
+  "base": "GHA"
+ },
+ "je_te_meaf46_algeria": {
+  "en": "The War in Algeria",
+  "de": "Der Krieg in Algerien"
+ },
+ "je_te_meaf46_canal": {
+  "en": "Beside the Canal",
+  "de": "Neben dem Kanal"
+ },
+ "je_te_meaf46_kenya": {
+  "en": "The Emergency in Kenya",
+  "de": "Der Notstand in Kenia"
+ },
+ "je_te_meaf46_maghreb": {
+  "en": "The Two Protectorates",
+  "de": "Die beiden Protektorate"
+ },
+ "je_te_meaf46_palestine": {
+  "en": "The War for Palestine",
+  "de": "Der Krieg um Palästina"
+ },
+ "te_meaf46_name_gold_coast": {
+  "en": "Gold Coast",
+  "de": "Goldküste"
+ },
+ "te_meaf46_name_gold_coast_AKK": {
+  "en": "Gold Coast",
+  "de": "die Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_DAT": {
+  "en": "Gold Coast",
+  "de": "der Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_GEN": {
+  "en": "Gold Coast",
+  "de": "der Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_IN": {
+  "en": "Gold Coast",
+  "de": "in der Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_NACH": {
+  "en": "Gold Coast",
+  "de": "an die Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_NOM": {
+  "en": "Gold Coast",
+  "de": "die Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ },
+ "te_meaf46_name_gold_coast_VON": {
+  "en": "Gold Coast",
+  "de": "von der Goldküste",
+  "base": "te_meaf46_name_gold_coast"
+ }
+}

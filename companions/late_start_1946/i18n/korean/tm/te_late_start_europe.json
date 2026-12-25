@@ -1,0 +1,18 @@
+{
+ "GFR": {
+  "en": "French Zone",
+  "ko": "프랑스 점령 지구"
+ },
+ "GSV": {
+  "en": "Soviet Zone",
+  "ko": "소련 점령 지구"
+ },
+ "GUK": {
+  "en": "British Zone",
+  "ko": "영국 점령 지구"
+ },
+ "GUS": {
+  "en": "American Zone",
+  "ko": "미국 점령 지구"
+ }
+}

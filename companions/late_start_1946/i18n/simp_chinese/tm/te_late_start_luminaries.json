@@ -1,0 +1,546 @@
+{
+ "te_late_start_lum_akira_kurosawa_first": {
+  "en": "Akira",
+  "zh": "明"
+ },
+ "te_late_start_lum_akira_kurosawa_last": {
+  "en": "Kurosawa",
+  "zh": "黑泽"
+ },
+ "te_late_start_lum_alan_turing_first": {
+  "en": "Alan",
+  "zh": "艾伦"
+ },
+ "te_late_start_lum_alan_turing_last": {
+  "en": "Turing",
+  "zh": "图灵"
+ },
+ "te_late_start_lum_albert_camus_first": {
+  "en": "Albert",
+  "zh": "阿尔贝"
+ },
+ "te_late_start_lum_albert_camus_last": {
+  "en": "Camus",
+  "zh": "加缪"
+ },
+ "te_late_start_lum_albert_einstein_first": {
+  "en": "Albert",
+  "zh": "阿尔伯特"
+ },
+ "te_late_start_lum_albert_einstein_last": {
+  "en": "Einstein",
+  "zh": "爱因斯坦"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_first": {
+  "en": "Albert",
+  "zh": "阿尔伯特"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_last": {
+  "en": "Szent-Györgyi",
+  "zh": "圣捷尔吉"
+ },
+ "te_late_start_lum_alexander_fleming_first": {
+  "en": "Alexander",
+  "zh": "亚历山大"
+ },
+ "te_late_start_lum_alexander_fleming_last": {
+  "en": "Fleming",
+  "zh": "弗莱明"
+ },
+ "te_late_start_lum_alfred_nobel_first": {
+  "en": "Alfred",
+  "zh": "阿尔弗雷德"
+ },
+ "te_late_start_lum_alfred_nobel_last": {
+  "en": "Nobel",
+  "zh": "诺贝尔"
+ },
+ "te_late_start_lum_andrey_kolmogorov_first": {
+  "en": "Andrey",
+  "zh": "安德烈"
+ },
+ "te_late_start_lum_andrey_kolmogorov_last": {
+  "en": "Kolmogorov",
+  "zh": "柯尔莫哥洛夫"
+ },
+ "te_late_start_lum_anna_akhmatova_first": {
+  "en": "Anna",
+  "zh": "安娜"
+ },
+ "te_late_start_lum_anna_akhmatova_last": {
+  "en": "Akhmatova",
+  "zh": "阿赫玛托娃"
+ },
+ "te_late_start_lum_auguste_piccard_first": {
+  "en": "Auguste",
+  "zh": "奥古斯特"
+ },
+ "te_late_start_lum_auguste_piccard_last": {
+  "en": "Piccard",
+  "zh": "皮卡德"
+ },
+ "te_late_start_lum_baishi_qi_first": {
+  "en": "Baishi",
+  "zh": "白石"
+ },
+ "te_late_start_lum_baishi_qi_last": {
+  "en": "Qi",
+  "zh": "齐"
+ },
+ "te_late_start_lum_benjamin_britten_first": {
+  "en": "Benjamin",
+  "zh": "本杰明"
+ },
+ "te_late_start_lum_benjamin_britten_last": {
+  "en": "Britten",
+  "zh": "布里顿"
+ },
+ "te_late_start_lum_bernardo_houssay_first": {
+  "en": "Bernardo",
+  "zh": "贝尔纳多"
+ },
+ "te_late_start_lum_bernardo_houssay_last": {
+  "en": "Houssay",
+  "zh": "奥赛"
+ },
+ "te_late_start_lum_c_v_raman_last": {
+  "en": "Raman",
+  "zh": "拉曼"
+ },
+ "te_late_start_lum_diego_rivera_first": {
+  "en": "Diego",
+  "zh": "迭戈"
+ },
+ "te_late_start_lum_diego_rivera_last": {
+  "en": "Rivera",
+  "zh": "里维拉"
+ },
+ "te_late_start_lum_dmitri_shostakovich_first": {
+  "en": "Dmitri",
+  "zh": "德米特里"
+ },
+ "te_late_start_lum_dmitri_shostakovich_last": {
+  "en": "Shostakovich",
+  "zh": "肖斯塔科维奇"
+ },
+ "te_late_start_lum_dorothy_hodgkin_first": {
+  "en": "Dorothy",
+  "zh": "多萝西"
+ },
+ "te_late_start_lum_dorothy_hodgkin_last": {
+  "en": "Hodgkin",
+  "zh": "霍奇金"
+ },
+ "te_late_start_lum_edith_piaf_first": {
+  "en": "Édith",
+  "zh": "埃迪特"
+ },
+ "te_late_start_lum_edith_piaf_last": {
+  "en": "Piaf",
+  "zh": "皮雅芙"
+ },
+ "te_late_start_lum_enrico_fermi_first": {
+  "en": "Enrico",
+  "zh": "恩里科"
+ },
+ "te_late_start_lum_enrico_fermi_last": {
+  "en": "Fermi",
+  "zh": "费米"
+ },
+ "te_late_start_lum_erwin_schrodinger_first": {
+  "en": "Erwin",
+  "zh": "埃尔温"
+ },
+ "te_late_start_lum_erwin_schrodinger_last": {
+  "en": "Schrödinger",
+  "zh": "薛定谔"
+ },
+ "te_late_start_lum_fausto_coppi_first": {
+  "en": "Fausto",
+  "zh": "福斯托"
+ },
+ "te_late_start_lum_fausto_coppi_last": {
+  "en": "Coppi",
+  "zh": "科皮"
+ },
+ "te_late_start_lum_frank_whittle_first": {
+  "en": "Frank",
+  "zh": "弗兰克"
+ },
+ "te_late_start_lum_frank_whittle_last": {
+  "en": "Whittle",
+  "zh": "惠特尔"
+ },
+ "te_late_start_lum_gabriela_mistral_first": {
+  "en": "Gabriela",
+  "zh": "加布列拉"
+ },
+ "te_late_start_lum_gabriela_mistral_last": {
+  "en": "Mistral",
+  "zh": "米斯特拉尔"
+ },
+ "te_late_start_lum_george_orwell_first": {
+  "en": "George",
+  "zh": "乔治"
+ },
+ "te_late_start_lum_george_orwell_last": {
+  "en": "Orwell",
+  "zh": "奥威尔"
+ },
+ "te_late_start_lum_heitor_villa_lobos_first": {
+  "en": "Heitor",
+  "zh": "埃托尔"
+ },
+ "te_late_start_lum_heitor_villa_lobos_last": {
+  "en": "Villa-Lobos",
+  "zh": "维拉-洛博斯"
+ },
+ "te_late_start_lum_henri_matisse_first": {
+  "en": "Henri",
+  "zh": "亨利"
+ },
+ "te_late_start_lum_henri_matisse_last": {
+  "en": "Matisse",
+  "zh": "马蒂斯"
+ },
+ "te_late_start_lum_henry_moore_first": {
+  "en": "Henry",
+  "zh": "亨利"
+ },
+ "te_late_start_lum_henry_moore_last": {
+  "en": "Moore",
+  "zh": "摩尔"
+ },
+ "te_late_start_lum_hermann_hesse_first": {
+  "en": "Hermann",
+  "zh": "赫尔曼"
+ },
+ "te_late_start_lum_hermann_hesse_last": {
+  "en": "Hesse",
+  "zh": "黑塞"
+ },
+ "te_late_start_lum_hideki_yukawa_first": {
+  "en": "Hideki",
+  "zh": "秀树"
+ },
+ "te_late_start_lum_hideki_yukawa_last": {
+  "en": "Yukawa",
+  "zh": "汤川"
+ },
+ "te_late_start_lum_humphrey_bogart_first": {
+  "en": "Humphrey",
+  "zh": "亨弗莱"
+ },
+ "te_late_start_lum_humphrey_bogart_last": {
+  "en": "Bogart",
+  "zh": "鲍嘉"
+ },
+ "te_late_start_lum_igor_kurchatov_first": {
+  "en": "Igor",
+  "zh": "伊戈尔"
+ },
+ "te_late_start_lum_igor_kurchatov_last": {
+  "en": "Kurchatov",
+  "zh": "库尔恰托夫"
+ },
+ "te_late_start_lum_igor_stravinsky_first": {
+  "en": "Igor",
+  "zh": "伊戈尔"
+ },
+ "te_late_start_lum_igor_stravinsky_last": {
+  "en": "Stravinsky",
+  "zh": "斯特拉文斯基"
+ },
+ "te_late_start_lum_irene_joliot_curie_first": {
+  "en": "Irène",
+  "zh": "伊雷娜"
+ },
+ "te_late_start_lum_irene_joliot_curie_last": {
+  "en": "Joliot-Curie",
+  "zh": "约里奥-居里"
+ },
+ "te_late_start_lum_ivo_andric_first": {
+  "en": "Ivo",
+  "zh": "伊沃"
+ },
+ "te_late_start_lum_ivo_andric_last": {
+  "en": "Andrić",
+  "zh": "安德里奇"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_first": {
+  "en": "J. Robert",
+  "zh": "J·罗伯特"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_last": {
+  "en": "Oppenheimer",
+  "zh": "奥本海默"
+ },
+ "te_late_start_lum_jean_paul_sartre_first": {
+  "en": "Jean-Paul",
+  "zh": "让-保罗"
+ },
+ "te_late_start_lum_jean_paul_sartre_last": {
+  "en": "Sartre",
+  "zh": "萨特"
+ },
+ "te_late_start_lum_jean_sibelius_first": {
+  "en": "Jean",
+  "zh": "让"
+ },
+ "te_late_start_lum_jean_sibelius_last": {
+  "en": "Sibelius",
+  "zh": "西贝柳斯"
+ },
+ "te_late_start_lum_joe_louis_first": {
+  "en": "Joe",
+  "zh": "乔"
+ },
+ "te_late_start_lum_joe_louis_last": {
+  "en": "Louis",
+  "zh": "路易斯"
+ },
+ "te_late_start_lum_john_von_neumann_first": {
+  "en": "John",
+  "zh": "约翰"
+ },
+ "te_late_start_lum_john_von_neumann_last": {
+  "en": "von Neumann",
+  "zh": "冯·诺伊曼"
+ },
+ "te_late_start_lum_jorge_luis_borges_first": {
+  "en": "Jorge Luis",
+  "zh": "豪尔赫·路易斯"
+ },
+ "te_late_start_lum_jorge_luis_borges_last": {
+  "en": "Borges",
+  "zh": "博尔赫斯"
+ },
+ "te_late_start_lum_k_l_saigal_last": {
+  "en": "Saigal",
+  "zh": "赛加尔"
+ },
+ "te_late_start_lum_lanfang_mei_first": {
+  "en": "Lanfang",
+  "zh": "兰芳"
+ },
+ "te_late_start_lum_lanfang_mei_last": {
+  "en": "Mei",
+  "zh": "梅"
+ },
+ "te_late_start_lum_laurence_olivier_first": {
+  "en": "Laurence",
+  "zh": "劳伦斯"
+ },
+ "te_late_start_lum_laurence_olivier_last": {
+  "en": "Olivier",
+  "zh": "奥利弗"
+ },
+ "te_late_start_lum_leonidas_da_silva_first": {
+  "en": "Leônidas",
+  "zh": "莱昂尼达斯"
+ },
+ "te_late_start_lum_leonidas_da_silva_last": {
+  "en": "da Silva",
+  "zh": "达·席尔瓦"
+ },
+ "te_late_start_lum_linus_pauling_first": {
+  "en": "Linus",
+  "zh": "莱纳斯"
+ },
+ "te_late_start_lum_linus_pauling_last": {
+  "en": "Pauling",
+  "zh": "鲍林"
+ },
+ "te_late_start_lum_lise_meitner_first": {
+  "en": "Lise",
+  "zh": "莉泽"
+ },
+ "te_late_start_lum_lise_meitner_last": {
+  "en": "Meitner",
+  "zh": "迈特纳"
+ },
+ "te_late_start_lum_louis_armstrong_first": {
+  "en": "Louis",
+  "zh": "路易斯"
+ },
+ "te_late_start_lum_louis_armstrong_last": {
+  "en": "Armstrong",
+  "zh": "阿姆斯特朗"
+ },
+ "te_late_start_lum_louis_de_broglie_first": {
+  "en": "Louis",
+  "zh": "路易"
+ },
+ "te_late_start_lum_louis_de_broglie_last": {
+  "en": "de Broglie",
+  "zh": "德布罗意"
+ },
+ "te_late_start_lum_luogeng_hua_first": {
+  "en": "Luogeng",
+  "zh": "罗庚"
+ },
+ "te_late_start_lum_luogeng_hua_last": {
+  "en": "Hua",
+  "zh": "华"
+ },
+ "te_late_start_lum_lyubov_orlova_first": {
+  "en": "Lyubov",
+  "zh": "柳博芙"
+ },
+ "te_late_start_lum_lyubov_orlova_last": {
+  "en": "Orlova",
+  "zh": "奥尔洛娃"
+ },
+ "te_late_start_lum_maurice_richard_first": {
+  "en": "Maurice",
+  "zh": "莫里斯"
+ },
+ "te_late_start_lum_maurice_richard_last": {
+  "en": "Richard",
+  "zh": "里夏尔"
+ },
+ "te_late_start_lum_max_planck_first": {
+  "en": "Max",
+  "zh": "马克斯"
+ },
+ "te_late_start_lum_max_planck_last": {
+  "en": "Planck",
+  "zh": "普朗克"
+ },
+ "te_late_start_lum_mikhail_gromov_first": {
+  "en": "Mikhail",
+  "zh": "米哈伊尔"
+ },
+ "te_late_start_lum_mikhail_gromov_last": {
+  "en": "Gromov",
+  "zh": "格罗莫夫"
+ },
+ "te_late_start_lum_niels_bohr_first": {
+  "en": "Niels",
+  "zh": "尼尔斯"
+ },
+ "te_late_start_lum_niels_bohr_last": {
+  "en": "Bohr",
+  "zh": "玻尔"
+ },
+ "te_late_start_lum_pablo_picasso_first": {
+  "en": "Pablo",
+  "zh": "巴勃罗"
+ },
+ "te_late_start_lum_pablo_picasso_last": {
+  "en": "Picasso",
+  "zh": "毕加索"
+ },
+ "te_late_start_lum_paul_dirac_first": {
+  "en": "Paul",
+  "zh": "保罗"
+ },
+ "te_late_start_lum_paul_dirac_last": {
+  "en": "Dirac",
+  "zh": "狄拉克"
+ },
+ "te_late_start_lum_pyotr_kapitsa_first": {
+  "en": "Pyotr",
+  "zh": "彼得"
+ },
+ "te_late_start_lum_pyotr_kapitsa_last": {
+  "en": "Kapitsa",
+  "zh": "卡皮察"
+ },
+ "te_late_start_lum_richard_e_byrd_first": {
+  "en": "Richard E.",
+  "zh": "理查德·E"
+ },
+ "te_late_start_lum_richard_e_byrd_last": {
+  "en": "Byrd",
+  "zh": "伯德"
+ },
+ "te_late_start_lum_roberto_rossellini_first": {
+  "en": "Roberto",
+  "zh": "罗伯托"
+ },
+ "te_late_start_lum_roberto_rossellini_last": {
+  "en": "Rossellini",
+  "zh": "罗西里尼"
+ },
+ "te_late_start_lum_sergei_eisenstein_first": {
+  "en": "Sergei",
+  "zh": "谢尔盖"
+ },
+ "te_late_start_lum_sergei_eisenstein_last": {
+  "en": "Eisenstein",
+  "zh": "爱森斯坦"
+ },
+ "te_late_start_lum_sergei_korolev_first": {
+  "en": "Sergei",
+  "zh": "谢尔盖"
+ },
+ "te_late_start_lum_sergei_korolev_last": {
+  "en": "Korolev",
+  "zh": "科罗廖夫"
+ },
+ "te_late_start_lum_sigrid_undset_first": {
+  "en": "Sigrid",
+  "zh": "西格丽德"
+ },
+ "te_late_start_lum_sigrid_undset_last": {
+  "en": "Undset",
+  "zh": "温塞特"
+ },
+ "te_late_start_lum_t_s_eliot_first": {
+  "en": "T. S.",
+  "zh": "T·S"
+ },
+ "te_late_start_lum_t_s_eliot_last": {
+  "en": "Eliot",
+  "zh": "艾略特"
+ },
+ "te_late_start_lum_thomas_mann_first": {
+  "en": "Thomas",
+  "zh": "托马斯"
+ },
+ "te_late_start_lum_thomas_mann_last": {
+  "en": "Mann",
+  "zh": "曼"
+ },
+ "te_late_start_lum_umm_kulthum_first": {
+  "en": "Umm",
+  "zh": "乌姆"
+ },
+ "te_late_start_lum_umm_kulthum_last": {
+  "en": "Kulthum",
+  "zh": "库勒苏姆"
+ },
+ "te_late_start_lum_vera_lynn_first": {
+  "en": "Vera",
+  "zh": "薇拉"
+ },
+ "te_late_start_lum_vera_lynn_last": {
+  "en": "Lynn",
+  "zh": "林恩"
+ },
+ "te_late_start_lum_walt_disney_first": {
+  "en": "Walt",
+  "zh": "华特"
+ },
+ "te_late_start_lum_walt_disney_last": {
+  "en": "Disney",
+  "zh": "迪士尼"
+ },
+ "te_late_start_lum_werner_heisenberg_first": {
+  "en": "Werner",
+  "zh": "维尔纳"
+ },
+ "te_late_start_lum_werner_heisenberg_last": {
+  "en": "Heisenberg",
+  "zh": "海森堡"
+ },
+ "te_late_start_lum_william_faulkner_first": {
+  "en": "William",
+  "zh": "威廉"
+ },
+ "te_late_start_lum_william_faulkner_last": {
+  "en": "Faulkner",
+  "zh": "福克纳"
+ }
+}

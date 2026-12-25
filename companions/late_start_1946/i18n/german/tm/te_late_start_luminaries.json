@@ -1,0 +1,546 @@
+{
+ "te_late_start_lum_akira_kurosawa_first": {
+  "en": "Akira",
+  "de": "Akira"
+ },
+ "te_late_start_lum_akira_kurosawa_last": {
+  "en": "Kurosawa",
+  "de": "Kurosawa"
+ },
+ "te_late_start_lum_alan_turing_first": {
+  "en": "Alan",
+  "de": "Alan"
+ },
+ "te_late_start_lum_alan_turing_last": {
+  "en": "Turing",
+  "de": "Turing"
+ },
+ "te_late_start_lum_albert_camus_first": {
+  "en": "Albert",
+  "de": "Albert"
+ },
+ "te_late_start_lum_albert_camus_last": {
+  "en": "Camus",
+  "de": "Camus"
+ },
+ "te_late_start_lum_albert_einstein_first": {
+  "en": "Albert",
+  "de": "Albert"
+ },
+ "te_late_start_lum_albert_einstein_last": {
+  "en": "Einstein",
+  "de": "Einstein"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_first": {
+  "en": "Albert",
+  "de": "Albert"
+ },
+ "te_late_start_lum_albert_szent_gyorgyi_last": {
+  "en": "Szent-Györgyi",
+  "de": "Szent-Györgyi"
+ },
+ "te_late_start_lum_alexander_fleming_first": {
+  "en": "Alexander",
+  "de": "Alexander"
+ },
+ "te_late_start_lum_alexander_fleming_last": {
+  "en": "Fleming",
+  "de": "Fleming"
+ },
+ "te_late_start_lum_alfred_nobel_first": {
+  "en": "Alfred",
+  "de": "Alfred"
+ },
+ "te_late_start_lum_alfred_nobel_last": {
+  "en": "Nobel",
+  "de": "Nobel"
+ },
+ "te_late_start_lum_andrey_kolmogorov_first": {
+  "en": "Andrey",
+  "de": "Andrei"
+ },
+ "te_late_start_lum_andrey_kolmogorov_last": {
+  "en": "Kolmogorov",
+  "de": "Kolmogorow"
+ },
+ "te_late_start_lum_anna_akhmatova_first": {
+  "en": "Anna",
+  "de": "Anna"
+ },
+ "te_late_start_lum_anna_akhmatova_last": {
+  "en": "Akhmatova",
+  "de": "Achmatowa"
+ },
+ "te_late_start_lum_auguste_piccard_first": {
+  "en": "Auguste",
+  "de": "Auguste"
+ },
+ "te_late_start_lum_auguste_piccard_last": {
+  "en": "Piccard",
+  "de": "Piccard"
+ },
+ "te_late_start_lum_baishi_qi_first": {
+  "en": "Baishi",
+  "de": "Baishi"
+ },
+ "te_late_start_lum_baishi_qi_last": {
+  "en": "Qi",
+  "de": "Qi"
+ },
+ "te_late_start_lum_benjamin_britten_first": {
+  "en": "Benjamin",
+  "de": "Benjamin"
+ },
+ "te_late_start_lum_benjamin_britten_last": {
+  "en": "Britten",
+  "de": "Britten"
+ },
+ "te_late_start_lum_bernardo_houssay_first": {
+  "en": "Bernardo",
+  "de": "Bernardo"
+ },
+ "te_late_start_lum_bernardo_houssay_last": {
+  "en": "Houssay",
+  "de": "Houssay"
+ },
+ "te_late_start_lum_c_v_raman_last": {
+  "en": "Raman",
+  "de": "Raman"
+ },
+ "te_late_start_lum_diego_rivera_first": {
+  "en": "Diego",
+  "de": "Diego"
+ },
+ "te_late_start_lum_diego_rivera_last": {
+  "en": "Rivera",
+  "de": "Rivera"
+ },
+ "te_late_start_lum_dmitri_shostakovich_first": {
+  "en": "Dmitri",
+  "de": "Dmitri"
+ },
+ "te_late_start_lum_dmitri_shostakovich_last": {
+  "en": "Shostakovich",
+  "de": "Schostakowitsch"
+ },
+ "te_late_start_lum_dorothy_hodgkin_first": {
+  "en": "Dorothy",
+  "de": "Dorothy"
+ },
+ "te_late_start_lum_dorothy_hodgkin_last": {
+  "en": "Hodgkin",
+  "de": "Hodgkin"
+ },
+ "te_late_start_lum_edith_piaf_first": {
+  "en": "Édith",
+  "de": "Édith"
+ },
+ "te_late_start_lum_edith_piaf_last": {
+  "en": "Piaf",
+  "de": "Piaf"
+ },
+ "te_late_start_lum_enrico_fermi_first": {
+  "en": "Enrico",
+  "de": "Enrico"
+ },
+ "te_late_start_lum_enrico_fermi_last": {
+  "en": "Fermi",
+  "de": "Fermi"
+ },
+ "te_late_start_lum_erwin_schrodinger_first": {
+  "en": "Erwin",
+  "de": "Erwin"
+ },
+ "te_late_start_lum_erwin_schrodinger_last": {
+  "en": "Schrödinger",
+  "de": "Schrödinger"
+ },
+ "te_late_start_lum_fausto_coppi_first": {
+  "en": "Fausto",
+  "de": "Fausto"
+ },
+ "te_late_start_lum_fausto_coppi_last": {
+  "en": "Coppi",
+  "de": "Coppi"
+ },
+ "te_late_start_lum_frank_whittle_first": {
+  "en": "Frank",
+  "de": "Frank"
+ },
+ "te_late_start_lum_frank_whittle_last": {
+  "en": "Whittle",
+  "de": "Whittle"
+ },
+ "te_late_start_lum_gabriela_mistral_first": {
+  "en": "Gabriela",
+  "de": "Gabriela"
+ },
+ "te_late_start_lum_gabriela_mistral_last": {
+  "en": "Mistral",
+  "de": "Mistral"
+ },
+ "te_late_start_lum_george_orwell_first": {
+  "en": "George",
+  "de": "George"
+ },
+ "te_late_start_lum_george_orwell_last": {
+  "en": "Orwell",
+  "de": "Orwell"
+ },
+ "te_late_start_lum_heitor_villa_lobos_first": {
+  "en": "Heitor",
+  "de": "Heitor"
+ },
+ "te_late_start_lum_heitor_villa_lobos_last": {
+  "en": "Villa-Lobos",
+  "de": "Villa-Lobos"
+ },
+ "te_late_start_lum_henri_matisse_first": {
+  "en": "Henri",
+  "de": "Henri"
+ },
+ "te_late_start_lum_henri_matisse_last": {
+  "en": "Matisse",
+  "de": "Matisse"
+ },
+ "te_late_start_lum_henry_moore_first": {
+  "en": "Henry",
+  "de": "Henry"
+ },
+ "te_late_start_lum_henry_moore_last": {
+  "en": "Moore",
+  "de": "Moore"
+ },
+ "te_late_start_lum_hermann_hesse_first": {
+  "en": "Hermann",
+  "de": "Hermann"
+ },
+ "te_late_start_lum_hermann_hesse_last": {
+  "en": "Hesse",
+  "de": "Hesse"
+ },
+ "te_late_start_lum_hideki_yukawa_first": {
+  "en": "Hideki",
+  "de": "Hideki"
+ },
+ "te_late_start_lum_hideki_yukawa_last": {
+  "en": "Yukawa",
+  "de": "Yukawa"
+ },
+ "te_late_start_lum_humphrey_bogart_first": {
+  "en": "Humphrey",
+  "de": "Humphrey"
+ },
+ "te_late_start_lum_humphrey_bogart_last": {
+  "en": "Bogart",
+  "de": "Bogart"
+ },
+ "te_late_start_lum_igor_kurchatov_first": {
+  "en": "Igor",
+  "de": "Igor"
+ },
+ "te_late_start_lum_igor_kurchatov_last": {
+  "en": "Kurchatov",
+  "de": "Kurtschatow"
+ },
+ "te_late_start_lum_igor_stravinsky_first": {
+  "en": "Igor",
+  "de": "Igor"
+ },
+ "te_late_start_lum_igor_stravinsky_last": {
+  "en": "Stravinsky",
+  "de": "Strawinsky"
+ },
+ "te_late_start_lum_irene_joliot_curie_first": {
+  "en": "Irène",
+  "de": "Irène"
+ },
+ "te_late_start_lum_irene_joliot_curie_last": {
+  "en": "Joliot-Curie",
+  "de": "Joliot-Curie"
+ },
+ "te_late_start_lum_ivo_andric_first": {
+  "en": "Ivo",
+  "de": "Ivo"
+ },
+ "te_late_start_lum_ivo_andric_last": {
+  "en": "Andrić",
+  "de": "Andrić"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_first": {
+  "en": "J. Robert",
+  "de": "J. Robert"
+ },
+ "te_late_start_lum_j_robert_oppenheimer_last": {
+  "en": "Oppenheimer",
+  "de": "Oppenheimer"
+ },
+ "te_late_start_lum_jean_paul_sartre_first": {
+  "en": "Jean-Paul",
+  "de": "Jean-Paul"
+ },
+ "te_late_start_lum_jean_paul_sartre_last": {
+  "en": "Sartre",
+  "de": "Sartre"
+ },
+ "te_late_start_lum_jean_sibelius_first": {
+  "en": "Jean",
+  "de": "Jean"
+ },
+ "te_late_start_lum_jean_sibelius_last": {
+  "en": "Sibelius",
+  "de": "Sibelius"
+ },
+ "te_late_start_lum_joe_louis_first": {
+  "en": "Joe",
+  "de": "Joe"
+ },
+ "te_late_start_lum_joe_louis_last": {
+  "en": "Louis",
+  "de": "Louis"
+ },
+ "te_late_start_lum_john_von_neumann_first": {
+  "en": "John",
+  "de": "John"
+ },
+ "te_late_start_lum_john_von_neumann_last": {
+  "en": "von Neumann",
+  "de": "von Neumann"
+ },
+ "te_late_start_lum_jorge_luis_borges_first": {
+  "en": "Jorge Luis",
+  "de": "Jorge Luis"
+ },
+ "te_late_start_lum_jorge_luis_borges_last": {
+  "en": "Borges",
+  "de": "Borges"
+ },
+ "te_late_start_lum_k_l_saigal_last": {
+  "en": "Saigal",
+  "de": "Saigal"
+ },
+ "te_late_start_lum_lanfang_mei_first": {
+  "en": "Lanfang",
+  "de": "Lanfang"
+ },
+ "te_late_start_lum_lanfang_mei_last": {
+  "en": "Mei",
+  "de": "Mei"
+ },
+ "te_late_start_lum_laurence_olivier_first": {
+  "en": "Laurence",
+  "de": "Laurence"
+ },
+ "te_late_start_lum_laurence_olivier_last": {
+  "en": "Olivier",
+  "de": "Olivier"
+ },
+ "te_late_start_lum_leonidas_da_silva_first": {
+  "en": "Leônidas",
+  "de": "Leônidas"
+ },
+ "te_late_start_lum_leonidas_da_silva_last": {
+  "en": "da Silva",
+  "de": "da Silva"
+ },
+ "te_late_start_lum_linus_pauling_first": {
+  "en": "Linus",
+  "de": "Linus"
+ },
+ "te_late_start_lum_linus_pauling_last": {
+  "en": "Pauling",
+  "de": "Pauling"
+ },
+ "te_late_start_lum_lise_meitner_first": {
+  "en": "Lise",
+  "de": "Lise"
+ },
+ "te_late_start_lum_lise_meitner_last": {
+  "en": "Meitner",
+  "de": "Meitner"
+ },
+ "te_late_start_lum_louis_armstrong_first": {
+  "en": "Louis",
+  "de": "Louis"
+ },
+ "te_late_start_lum_louis_armstrong_last": {
+  "en": "Armstrong",
+  "de": "Armstrong"
+ },
+ "te_late_start_lum_louis_de_broglie_first": {
+  "en": "Louis",
+  "de": "Louis"
+ },
+ "te_late_start_lum_louis_de_broglie_last": {
+  "en": "de Broglie",
+  "de": "de Broglie"
+ },
+ "te_late_start_lum_luogeng_hua_first": {
+  "en": "Luogeng",
+  "de": "Luogeng"
+ },
+ "te_late_start_lum_luogeng_hua_last": {
+  "en": "Hua",
+  "de": "Hua"
+ },
+ "te_late_start_lum_lyubov_orlova_first": {
+  "en": "Lyubov",
+  "de": "Ljubow"
+ },
+ "te_late_start_lum_lyubov_orlova_last": {
+  "en": "Orlova",
+  "de": "Orlowa"
+ },
+ "te_late_start_lum_maurice_richard_first": {
+  "en": "Maurice",
+  "de": "Maurice"
+ },
+ "te_late_start_lum_maurice_richard_last": {
+  "en": "Richard",
+  "de": "Richard"
+ },
+ "te_late_start_lum_max_planck_first": {
+  "en": "Max",
+  "de": "Max"
+ },
+ "te_late_start_lum_max_planck_last": {
+  "en": "Planck",
+  "de": "Planck"
+ },
+ "te_late_start_lum_mikhail_gromov_first": {
+  "en": "Mikhail",
+  "de": "Michail"
+ },
+ "te_late_start_lum_mikhail_gromov_last": {
+  "en": "Gromov",
+  "de": "Gromow"
+ },
+ "te_late_start_lum_niels_bohr_first": {
+  "en": "Niels",
+  "de": "Niels"
+ },
+ "te_late_start_lum_niels_bohr_last": {
+  "en": "Bohr",
+  "de": "Bohr"
+ },
+ "te_late_start_lum_pablo_picasso_first": {
+  "en": "Pablo",
+  "de": "Pablo"
+ },
+ "te_late_start_lum_pablo_picasso_last": {
+  "en": "Picasso",
+  "de": "Picasso"
+ },
+ "te_late_start_lum_paul_dirac_first": {
+  "en": "Paul",
+  "de": "Paul"
+ },
+ "te_late_start_lum_paul_dirac_last": {
+  "en": "Dirac",
+  "de": "Dirac"
+ },
+ "te_late_start_lum_pyotr_kapitsa_first": {
+  "en": "Pyotr",
+  "de": "Pjotr"
+ },
+ "te_late_start_lum_pyotr_kapitsa_last": {
+  "en": "Kapitsa",
+  "de": "Kapiza"
+ },
+ "te_late_start_lum_richard_e_byrd_first": {
+  "en": "Richard E.",
+  "de": "Richard E."
+ },
+ "te_late_start_lum_richard_e_byrd_last": {
+  "en": "Byrd",
+  "de": "Byrd"
+ },
+ "te_late_start_lum_roberto_rossellini_first": {
+  "en": "Roberto",
+  "de": "Roberto"
+ },
+ "te_late_start_lum_roberto_rossellini_last": {
+  "en": "Rossellini",
+  "de": "Rossellini"
+ },
+ "te_late_start_lum_sergei_eisenstein_first": {
+  "en": "Sergei",
+  "de": "Sergei"
+ },
+ "te_late_start_lum_sergei_eisenstein_last": {
+  "en": "Eisenstein",
+  "de": "Eisenstein"
+ },
+ "te_late_start_lum_sergei_korolev_first": {
+  "en": "Sergei",
+  "de": "Sergei"
+ },
+ "te_late_start_lum_sergei_korolev_last": {
+  "en": "Korolev",
+  "de": "Koroljow"
+ },
+ "te_late_start_lum_sigrid_undset_first": {
+  "en": "Sigrid",
+  "de": "Sigrid"
+ },
+ "te_late_start_lum_sigrid_undset_last": {
+  "en": "Undset",
+  "de": "Undset"
+ },
+ "te_late_start_lum_t_s_eliot_first": {
+  "en": "T. S.",
+  "de": "T. S."
+ },
+ "te_late_start_lum_t_s_eliot_last": {
+  "en": "Eliot",
+  "de": "Eliot"
+ },
+ "te_late_start_lum_thomas_mann_first": {
+  "en": "Thomas",
+  "de": "Thomas"
+ },
+ "te_late_start_lum_thomas_mann_last": {
+  "en": "Mann",
+  "de": "Mann"
+ },
+ "te_late_start_lum_umm_kulthum_first": {
+  "en": "Umm",
+  "de": "Umm"
+ },
+ "te_late_start_lum_umm_kulthum_last": {
+  "en": "Kulthum",
+  "de": "Kulthum"
+ },
+ "te_late_start_lum_vera_lynn_first": {
+  "en": "Vera",
+  "de": "Vera"
+ },
+ "te_late_start_lum_vera_lynn_last": {
+  "en": "Lynn",
+  "de": "Lynn"
+ },
+ "te_late_start_lum_walt_disney_first": {
+  "en": "Walt",
+  "de": "Walt"
+ },
+ "te_late_start_lum_walt_disney_last": {
+  "en": "Disney",
+  "de": "Disney"
+ },
+ "te_late_start_lum_werner_heisenberg_first": {
+  "en": "Werner",
+  "de": "Werner"
+ },
+ "te_late_start_lum_werner_heisenberg_last": {
+  "en": "Heisenberg",
+  "de": "Heisenberg"
+ },
+ "te_late_start_lum_william_faulkner_first": {
+  "en": "William",
+  "de": "William"
+ },
+ "te_late_start_lum_william_faulkner_last": {
+  "en": "Faulkner",
+  "de": "Faulkner"
+ }
+}

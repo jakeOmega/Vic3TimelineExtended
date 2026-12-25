@@ -1,0 +1,18 @@
+{
+ "GFR": {
+  "en": "French Zone",
+  "ja": "フランス占領地区"
+ },
+ "GSV": {
+  "en": "Soviet Zone",
+  "ja": "ソ連占領地区"
+ },
+ "GUK": {
+  "en": "British Zone",
+  "ja": "イギリス占領地区"
+ },
+ "GUS": {
+  "en": "American Zone",
+  "ja": "アメリカ占領地区"
+ }
+}

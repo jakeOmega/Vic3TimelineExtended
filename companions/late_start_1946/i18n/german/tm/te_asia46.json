@@ -1,0 +1,53 @@
+{
+ "MLY": {
+  "en": "Malaya",
+  "de": "Malaya"
+ },
+ "MLY_AKK": {
+  "en": "Malaya",
+  "de": "Malaya",
+  "base": "MLY"
+ },
+ "MLY_DAT": {
+  "en": "Malaya",
+  "de": "Malaya",
+  "base": "MLY"
+ },
+ "MLY_GEN": {
+  "en": "Malaya",
+  "de": "Malayas",
+  "base": "MLY"
+ },
+ "MLY_IN": {
+  "en": "Malaya",
+  "de": "in Malaya",
+  "base": "MLY"
+ },
+ "MLY_NACH": {
+  "en": "Malaya",
+  "de": "nach Malaya",
+  "base": "MLY"
+ },
+ "MLY_NOM": {
+  "en": "Malaya",
+  "de": "Malaya",
+  "base": "MLY"
+ },
+ "MLY_VON": {
+  "en": "Malaya",
+  "de": "von Malaya",
+  "base": "MLY"
+ },
+ "je_te_asia46_kashmir": {
+  "en": "Kashmir",
+  "de": "Kaschmir"
+ },
+ "je_te_asia46_malaya": {
+  "en": "The Malayan Emergency",
+  "de": "Der Notstand in Malaya"
+ },
+ "je_te_asia46_occupation": {
+  "en": "The Occupation of Japan",
+  "de": "Die Besetzung Japans"
+ }
+}

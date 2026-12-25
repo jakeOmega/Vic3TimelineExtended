@@ -1,0 +1,50 @@
+{
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "ja": "中国の停戦"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "ja": "内戦"
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "ja": "停戦が続く"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "ja": "一つの政府"
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "ja": "二つの国"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "ja": "国共内戦"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "ja": "勝者なし"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "ja": "共産党の勝利"
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "ja": "国民党の勝利"
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "ja": "二つの国"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "ja": "国民党中国"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "ja": "中国"
+ }
+}

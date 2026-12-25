@@ -1,0 +1,26 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "ru": "Мир после войны"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "ru": "Берлинский воздушный мост"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "ru": "Дорога на Берлин"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "ru": "Война в горах"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "ru": "Американская помощь"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "ru": "Две державы"
+ }
+}

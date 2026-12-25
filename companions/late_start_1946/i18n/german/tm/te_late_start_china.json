@@ -1,0 +1,120 @@
+{
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "de": "Waffenruhe in China"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "de": "Bürgerkrieg"
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "de": "Die Waffenruhe hält"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "de": "Eine Regierung"
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "de": "Zwei Länder"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "de": "Der Chinesische Bürgerkrieg"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "de": "Kein Sieger"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "de": "Die Kommunisten siegen"
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "de": "Die Nationalisten siegen"
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "de": "Zwei Länder"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "de": "Nationalchina"
+ },
+ "te_china_1946_name_island_AKK": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_DAT": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_GEN": {
+  "en": "Nationalist China",
+  "de": "Nationalchinas",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_IN": {
+  "en": "Nationalist China",
+  "de": "in Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_NACH": {
+  "en": "Nationalist China",
+  "de": "nach Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_NOM": {
+  "en": "Nationalist China",
+  "de": "Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_island_VON": {
+  "en": "Nationalist China",
+  "de": "von Nationalchina",
+  "base": "te_china_1946_name_island"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "de": "China"
+ },
+ "te_china_1946_name_mainland_AKK": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_DAT": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_GEN": {
+  "en": "China",
+  "de": "Chinas",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_IN": {
+  "en": "China",
+  "de": "in China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_NACH": {
+  "en": "China",
+  "de": "nach China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_NOM": {
+  "en": "China",
+  "de": "China",
+  "base": "te_china_1946_name_mainland"
+ },
+ "te_china_1946_name_mainland_VON": {
+  "en": "China",
+  "de": "von China",
+  "base": "te_china_1946_name_mainland"
+ }
+}

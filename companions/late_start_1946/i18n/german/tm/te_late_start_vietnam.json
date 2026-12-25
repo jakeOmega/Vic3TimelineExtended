@@ -1,0 +1,166 @@
+{
+ "je_te_vietnam_talks": {
+  "en": "The Talks on Vietnam",
+  "de": "Die Gespräche über Vietnam"
+ },
+ "je_te_vietnam_war": {
+  "en": "The War in Indochina",
+  "de": "Der Krieg in Indochina"
+ },
+ "te_vietnam_name_cambodia": {
+  "en": "French Cambodia",
+  "de": "Französisch-Kambodscha"
+ },
+ "te_vietnam_name_cambodia_AKK": {
+  "en": "French Cambodia",
+  "de": "Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_DAT": {
+  "en": "French Cambodia",
+  "de": "Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_GEN": {
+  "en": "French Cambodia",
+  "de": "Französisch-Kambodschas",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_IN": {
+  "en": "French Cambodia",
+  "de": "in Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_NACH": {
+  "en": "French Cambodia",
+  "de": "nach Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_NOM": {
+  "en": "French Cambodia",
+  "de": "Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_cambodia_VON": {
+  "en": "French Cambodia",
+  "de": "von Französisch-Kambodscha",
+  "base": "te_vietnam_name_cambodia"
+ },
+ "te_vietnam_name_north": {
+  "en": "North Vietnam",
+  "de": "Nordvietnam"
+ },
+ "te_vietnam_name_north_AKK": {
+  "en": "North Vietnam",
+  "de": "Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_DAT": {
+  "en": "North Vietnam",
+  "de": "Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_GEN": {
+  "en": "North Vietnam",
+  "de": "Nordvietnams",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_IN": {
+  "en": "North Vietnam",
+  "de": "in Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_NACH": {
+  "en": "North Vietnam",
+  "de": "nach Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_NOM": {
+  "en": "North Vietnam",
+  "de": "Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_north_VON": {
+  "en": "North Vietnam",
+  "de": "von Nordvietnam",
+  "base": "te_vietnam_name_north"
+ },
+ "te_vietnam_name_south": {
+  "en": "South Vietnam",
+  "de": "Südvietnam"
+ },
+ "te_vietnam_name_south_AKK": {
+  "en": "South Vietnam",
+  "de": "Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_DAT": {
+  "en": "South Vietnam",
+  "de": "Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_GEN": {
+  "en": "South Vietnam",
+  "de": "Südvietnams",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_IN": {
+  "en": "South Vietnam",
+  "de": "in Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_NACH": {
+  "en": "South Vietnam",
+  "de": "nach Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_NOM": {
+  "en": "South Vietnam",
+  "de": "Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_south_VON": {
+  "en": "South Vietnam",
+  "de": "von Südvietnam",
+  "base": "te_vietnam_name_south"
+ },
+ "te_vietnam_name_state": {
+  "en": "State of Vietnam",
+  "de": "Staat Vietnam"
+ },
+ "te_vietnam_name_state_AKK": {
+  "en": "State of Vietnam",
+  "de": "den Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_DAT": {
+  "en": "State of Vietnam",
+  "de": "dem Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_GEN": {
+  "en": "State of Vietnam",
+  "de": "des Staates Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_IN": {
+  "en": "State of Vietnam",
+  "de": "im Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_NACH": {
+  "en": "State of Vietnam",
+  "de": "in den Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_NOM": {
+  "en": "State of Vietnam",
+  "de": "der Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ },
+ "te_vietnam_name_state_VON": {
+  "en": "State of Vietnam",
+  "de": "vom Staat Vietnam",
+  "base": "te_vietnam_name_state"
+ }
+}

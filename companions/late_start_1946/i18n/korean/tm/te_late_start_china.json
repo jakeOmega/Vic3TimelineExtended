@@ -1,0 +1,50 @@
+{
+ "je_te_china_1946_truce": {
+  "en": "A Truce in China",
+  "ko": "중국의 휴전"
+ },
+ "je_te_china_1946_truce_breaks": {
+  "en": "Civil war",
+  "ko": "내전"
+ },
+ "je_te_china_1946_truce_lasts": {
+  "en": "The truce lasts",
+  "ko": "휴전 유지"
+ },
+ "je_te_china_1946_truce_one": {
+  "en": "One government",
+  "ko": "하나의 정부"
+ },
+ "je_te_china_1946_truce_two": {
+  "en": "Two countries",
+  "ko": "두 개의 나라"
+ },
+ "je_te_china_1946_war": {
+  "en": "The Chinese Civil War",
+  "ko": "국공 내전"
+ },
+ "je_te_china_1946_war_armistice": {
+  "en": "No winner",
+  "ko": "승자 없음"
+ },
+ "je_te_china_1946_war_communists": {
+  "en": "The Communists win",
+  "ko": "공산당의 승리"
+ },
+ "je_te_china_1946_war_nationalists": {
+  "en": "The Nationalists win",
+  "ko": "국민당의 승리"
+ },
+ "je_te_china_1946_war_two": {
+  "en": "Two countries",
+  "ko": "두 개의 나라"
+ },
+ "te_china_1946_name_island": {
+  "en": "Nationalist China",
+  "ko": "국민당 중국"
+ },
+ "te_china_1946_name_mainland": {
+  "en": "China",
+  "ko": "중국"
+ }
+}

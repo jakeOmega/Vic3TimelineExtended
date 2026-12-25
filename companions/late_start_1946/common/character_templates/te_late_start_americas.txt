@@ -310,7 +310,7 @@ te_late_start_CAN_alexander_cambridge = {
 }
 te_late_start_CAN_william_lyon_mackenzie_king = {
 	first_name = te_late_start_william_lyon_mackenzie
-	last_name = te_late_start_king
+	last_name = te_late_start_king_can
 	historical = yes
 	birth_date = 1874.12.17
 	ig_leader = yes
@@ -356,7 +356,7 @@ te_late_start_CAN_m_j_coldwell = {
 	traits = { persistent inspirational_orator }
 }
 te_late_start_CAN_charles_foulkes = {
-	first_name = te_late_start_charles
+	first_name = te_late_start_charles_can
 	last_name = te_late_start_foulkes
 	historical = yes
 	birth_date = 1903.1.3
@@ -1026,7 +1026,7 @@ te_late_start_PRG_higinio_morinigo = {
 	traits = { ruthless basic_political_operator }
 }
 te_late_start_BRZ_jose_linhares = {
-	first_name = te_late_start_jose
+	first_name = te_late_start_jose_brz
 	last_name = te_late_start_linhares
 	historical = yes
 	birth_date = 1886.1.28
@@ -1066,7 +1066,7 @@ te_late_start_BRZ_getulio_vargas = {
 	traits = { charismatic expert_political_operator }
 }
 te_late_start_BRZ_eduardo_gomes = {
-	first_name = te_late_start_eduardo
+	first_name = te_late_start_eduardo_brz
 	last_name = te_late_start_gomes
 	historical = yes
 	birth_date = 1896.9.20

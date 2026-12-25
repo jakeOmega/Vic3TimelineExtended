@@ -1,0 +1,14 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "ru": "Решительно одобряет политику"
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "ru": "Восточная Германия"
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "ru": "Западная Германия"
+ }
+}

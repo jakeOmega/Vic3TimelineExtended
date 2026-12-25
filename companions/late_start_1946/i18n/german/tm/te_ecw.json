@@ -1,0 +1,26 @@
+{
+ "je_group_te_late_start": {
+  "en": "The World After the War",
+  "de": "Die Welt nach dem Krieg"
+ },
+ "je_te_ecw_airlift": {
+  "en": "The Berlin Airlift",
+  "de": "Die Berliner Luftbrücke"
+ },
+ "je_te_ecw_blockade": {
+  "en": "The Road to Berlin",
+  "de": "Der Weg nach Berlin"
+ },
+ "je_te_ecw_greek_war": {
+  "en": "War in the Mountains",
+  "de": "Krieg in den Bergen"
+ },
+ "je_te_ecw_recovery": {
+  "en": "American Aid",
+  "de": "Amerikanische Hilfe"
+ },
+ "je_te_ecw_rivalry": {
+  "en": "Two Powers",
+  "de": "Zwei Mächte"
+ }
+}

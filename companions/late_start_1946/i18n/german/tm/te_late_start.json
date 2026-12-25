@@ -1,0 +1,84 @@
+{
+ "ig_approval_very_positive_modifier": {
+  "en": "Strongly Approves of Policy",
+  "de": "Billigt die Politik stark"
+ },
+ "te_late_start_east_germany": {
+  "en": "East Germany",
+  "de": "Ostdeutschland"
+ },
+ "te_late_start_east_germany_AKK": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_DAT": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_GEN": {
+  "en": "East Germany",
+  "de": "Ostdeutschlands",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_IN": {
+  "en": "East Germany",
+  "de": "in Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_NACH": {
+  "en": "East Germany",
+  "de": "nach Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_NOM": {
+  "en": "East Germany",
+  "de": "Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_east_germany_VON": {
+  "en": "East Germany",
+  "de": "von Ostdeutschland",
+  "base": "te_late_start_east_germany"
+ },
+ "te_late_start_west_germany": {
+  "en": "West Germany",
+  "de": "Westdeutschland"
+ },
+ "te_late_start_west_germany_AKK": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_DAT": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_GEN": {
+  "en": "West Germany",
+  "de": "Westdeutschlands",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_IN": {
+  "en": "West Germany",
+  "de": "in Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_NACH": {
+  "en": "West Germany",
+  "de": "nach Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_NOM": {
+  "en": "West Germany",
+  "de": "Westdeutschland",
+  "base": "te_late_start_west_germany"
+ },
+ "te_late_start_west_germany_VON": {
+  "en": "West Germany",
+  "de": "von Westdeutschland",
+  "base": "te_late_start_west_germany"
+ }
+}
