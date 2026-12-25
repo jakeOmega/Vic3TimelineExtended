@@ -14,6 +14,11 @@ te_awaits_scripted_settlement = {
 	always = no
 }
 
+# State scope. No land leaves its empire by a script of ours.
+te_state_awaits_scripted_settlement = {
+	always = no
+}
+
 # Any scope. India, Indonesia, China, the Balkans and the entries in zz_te_modern_start_formations.txt begin with the
 # technology their unions need, and nothing else holds the AI back. The regional unions have the next trigger. The year is
 # a choice. Players may form these unions at any time.
