@@ -259,6 +259,10 @@ production_methods/pm_wooden_buildings: state_modifiers > workforce_scaled (1 li
 script_values/fraction_of_country_levels_owned_by_zaibatsu: else (1 line)
 script_values/leverage_threshold_to_invite:  = 200
 script_values/power_bloc_leverage_gain: add > if (2 lines)
+script_values/war_support_from_servicing_debt: if > divide = credit
+script_values/war_support_from_servicing_debt: if > limit > credit > 0
+script_values/war_support_from_taking_loans: if > divide = credit
+script_values/war_support_from_taking_loans: if > limit > credit > 0
 scripted_buttons/je_tp_tsar_heir_of_alexander_button_3: possible > army_mobilization_option_fraction (2 lines)
 static_modifiers/company_size_executive_scale: character_prominence_add = 10
 static_modifiers/country_gdp_construction: country_construction_add = 10
