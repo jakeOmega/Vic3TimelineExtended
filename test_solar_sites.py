@@ -2181,7 +2181,7 @@ class ModulesTest(unittest.TestCase):
                 listed = re.findall(r"\$sr_site_name_(\w+)\$", line)
                 self.assertEqual(listed, [t.key for t in gss.SITES if gss.yard_place_of(t) == place
                                           and (on or not gss.in_expansion(t))])
-        self.assertIn("each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone", reach)
+        self.assertIn("every other moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone", reach)
         self.assertIn("concept_sr_yard_reach = {}", _raw("common", "game_concepts", "extra_concepts.txt"))
 
     def test_past_its_cap_a_habitat_needs_its_price_in_stock(self):

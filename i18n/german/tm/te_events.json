@@ -5832,8 +5832,8 @@
   "de": "Mit unseren Waffen verleihen ihre Ausländischen Waffen #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! Offensive und Defensive, zuvor #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#!. Die Waffen einer Großmacht zählen nach ihrer Wirtschaft im Vergleich zur Wirtschaft [SCOPE.sCountry('decol_iw_gp_metropole').GetAltName('GEN')], von ×0,25 bis ×4, und unsere zählen #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Jede addiert weniger als die vorherige, ohne Obergrenze."
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "de": "Wenn sie gewinnen, schulden sie uns einen Gefallen und erinnern sich, wer sie bewaffnet hat, herzlicher, wenn ihre Politik der unseren nahesteht. Wenn sich ihre Politik gegen unsere wendet, könnten sie sich eines Tages gegen uns wenden. Wer auch immer gewinnt, die Waffen, die wir schicken, überdauern den Krieg: Kriminalität und Unruhe steigen in ihrem Land und den Nachbarländern jahrelang, umso mehr, je mehr wir schicken."
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "de": "Wenn sie gewinnen, schulden sie uns einen Gefallen und erinnern sich, wer sie bewaffnet hat, herzlicher, wenn ihre Politik der unseren nahesteht. Wenn sich ihre Politik gegen unsere wendet, könnten sie sich eines Tages gegen uns wenden. Wer auch immer gewinnt, die Waffen, die wir schicken, überdauern den Krieg: jahrelang nehmen ihr Land und die Nachbarländer weniger Steuern ein und leiden stärker unter Aufruhr, umso mehr, je mehr wir schicken."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6064,8 @@
   "de": "An ihnen ein Exempel statuieren. Die anderen sehen zu."
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "de": "[SCOPE.sCountry('decol_backstab_subject').GetAltName('NOM')|U] stand in unserem Streit mit einer anderen Macht an unserer Seite. Nun hat dieses Land unsere Seite verlassen und sich stattdessen gegen uns gewandt. Seine Bevölkerung fragte bereits, warum sie für ihren [concept_overlord] kämpfen sollte, und unsere anderen Klientelländer werden sehen, wie wir antworten."
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "de": "[SCOPE.sCountry('decol_backstab_subject').GetAltName('NOM')|U] stand in unserem Streit mit einer anderen Macht an unserer Seite. Nun hat dieses Land unsere Seite verlassen und sich stattdessen gegen uns gewandt. Seine Bevölkerung fragte bereits, warum sie für ihren [concept_overlord] kämpfen sollte, und etwaige andere Klientelländer von uns werden sehen, wie wir antworten."
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20168,8 @@
   "de": "Gewinnt Chemikalien aus dem Schwefel in den Wolken."
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "de": "Der Maat Mons ist der höchste Vulkan der Venus und erhebt sich etwa acht Kilometer über die umliegenden Ebenen. Radarbilder eines Orbiters zeigten einmal, wie ein Schlot an seinen Hängen binnen Monaten seine Form änderte, ein Zeichen, dass die Venus noch ausbricht. Unsere Station schwebt etwa 50 Kilometer hoch in milder Luft, und ihre Propeller halten sie gegen den Wind in der Nähe des Vulkans. Von hier aus können Instrumente zum Gipfel hinabgelassen werden, und die Wolken um die Station sind reich an Schwefel."
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "de": "Der Maat Mons ist der höchste Vulkan der Venus und erhebt sich etwa acht Kilometer über die durchschnittliche Oberfläche des Planeten. Radarbilder eines Orbiters zeigten einmal, wie ein Schlot an seinen Hängen binnen Monaten seine Form änderte, ein Zeichen, dass die Venus noch ausbricht. Unsere Station schwebt etwa 50 Kilometer hoch in milder Luft, und ihre Propeller halten sie gegen den Wind in der Nähe des Vulkans. Von hier aus können Instrumente zum Gipfel hinabgelassen werden, und die Wolken um die Station sind reich an Schwefel."
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -23064,8 +23064,8 @@
   "de": "Protokoll des Auswahlkomitees „Gesucht: [ROOT.GetCountry.GetCustom('te_crew_word')]“, für die Programmleitung. Das Komitee hat die Bewerber auf drei eingegrenzt: einen zivilen Freiwilligen, einen militärischen Testpiloten und eine Forschungswissenschaftlerin. Alle drei haben die ärztliche Untersuchung und die Zentrifuge bestanden, und die Ausbilder berichten, dass jeder von ihnen die Mission fliegen kann. Der Pilot hat die meisten Stunden in Hochleistungsflugzeugen und brauchte die wenigste Ausbildung. Die Wissenschaftlerin schlägt eine Reihe von Experimenten für den Orbit vor und würde Daten vom ersten Flug zurückbringen. Der Freiwillige hat mehr Briefe aus der Bevölkerung erhalten als die beiden anderen zusammen. Das Komitee konnte sich nicht einigen und legt die Wahl der Regierung vor."
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "de": "Ein Sohn oder eine Tochter der Arbeiterklasse mit makelloser Parteiakte."
+  "en": "A loyal member of the Party, with a spotless record.",
+  "de": "Ein treues Mitglied der Partei mit makelloser Akte."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -24392,8 +24392,8 @@
   "de": "Sagt ihnen, der Tag ist nahe."
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "de": "Wir können den Glauben nun verkünden, ohne die Anhänger des alten Glaubens zu [Concept('concept_radical', 'Radikalen')] zu machen, durch #b Den Bruch vorbereiten#! im Journaleintrag #b $je_create_new_religion$#!"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "de": "Geringe Bereitschaft macht bei der Verkündung des Glaubens die Anhänger des alten Glaubens nicht mehr zu [Concept('concept_radical', 'Radikalen')], die Entscheidung über ihr Eigentum aber weiterhin. Verkünden Sie ihn durch #b Den Bruch vorbereiten#! im Journaleintrag #b $je_create_new_religion$#!"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
@@ -27899,6 +27899,134 @@
   "en": "The Last Shift",
   "de": "Die letzte Schicht"
  },
+ "te_jud_docket_events.13.a": {
+  "en": "Let the judges decide.",
+  "de": "Sollen die Richter entscheiden."
+ },
+ "te_jud_docket_events.13.b": {
+  "en": "A country that wants industry must put up with smoke.",
+  "de": "Ein Land, das Industrie will, muss Rauch ertragen."
+ },
+ "te_jud_docket_events.13.c": {
+  "en": "No one has a right to poison a neighbor's field.",
+  "de": "Niemand hat das Recht, das Feld seines Nachbarn zu vergiften."
+ },
+ "te_jud_docket_events.13.d": {
+  "en": "Farmers downwind of a large works have asked the highest court to stop its smoke. They say that nothing has grown on the nearest fields for years and that the cattle are sick. The owners answer that the works feeds the town, that every town has smoke, and that they have offered to buy the land.",
+  "de": "Bauern, die im Windschatten eines großen Werks wirtschaften, haben das oberste Gericht gebeten, dessen Rauch zu unterbinden. Sie sagen, auf den nächstgelegenen Feldern sei seit Jahren nichts mehr gewachsen und das Vieh sei krank. Die Eigentümer erwidern, das Werk ernähre die Stadt, jede Stadt habe Rauch, und sie hätten angeboten, das Land zu kaufen."
+ },
+ "te_jud_docket_events.13.f": {
+  "en": "\\\"I will say it to you gentlemen as I said it to the company's man. I sowed clover four springs running, and each time it came up yellow and lay down. The orchard went first on the side that faces the chimney. He offered me a price for the farm. I told him I was not selling a farm, I was asking him to put out a fire.\\\"",
+  "de": "„Ich sage es Ihnen, meine Herren, so wie ich es dem Mann vom Unternehmen gesagt habe. Vier Frühjahre hintereinander habe ich Klee gesät, und jedes Mal ging er gelb auf und legte sich nieder. Der Obstgarten starb zuerst auf der Seite, die zum Schornstein zeigt. Er bot mir einen Preis für den Hof. Ich sagte ihm, ich verkaufe keinen Hof, ich bitte ihn, ein Feuer zu löschen.“"
+ },
+ "te_jud_docket_events.13.t": {
+  "en": "The Smoke Case",
+  "de": "Der Rauchfall"
+ },
+ "te_jud_docket_events.14.a": {
+  "en": "Let the judges decide.",
+  "de": "Sollen die Richter entscheiden."
+ },
+ "te_jud_docket_events.14.b": {
+  "en": "The order is lawful, and the air needs it.",
+  "de": "Die Anordnung ist rechtmäßig, und die Luft braucht sie."
+ },
+ "te_jud_docket_events.14.c": {
+  "en": "An order this large should have been a law.",
+  "de": "Eine so weitreichende Anordnung hätte ein Gesetz sein müssen."
+ },
+ "te_jud_docket_events.14.d": {
+  "en": "The owners of the country's power stations and furnaces have sued over our capture standard. They say that no law tells them to catch the carbon in their smoke, and that so large a change can't rest on an order from the government. Our lawyers say that the power to regulate smoke has always included the power to say what must be taken out of it.",
+  "de": "Die Eigentümer der Kraftwerke und Hochöfen des Landes haben gegen unseren Abscheidungsstandard geklagt. Sie sagen, kein Gesetz verlange von ihnen, das CO2 in ihrem Rauch aufzufangen, und eine so große Änderung könne nicht auf einer bloßen Anordnung der Regierung beruhen. Unsere Juristen sagen, die Befugnis, Rauch zu regeln, habe schon immer die Befugnis eingeschlossen zu bestimmen, was ihm entzogen werden muss."
+ },
+ "te_jud_docket_events.14.e": {
+  "en": "See that the judges understand what is at stake.",
+  "de": "Sorgt dafür, dass die Richter begreifen, was auf dem Spiel steht."
+ },
+ "te_jud_docket_events.14.f": {
+  "en": "\\\"How much does the unit take?\\\"\\n\\\"About a fifth of what the station makes. We burn more coal to run the thing that catches the smoke from the coal.\\\"\\n\\\"But it catches it.\\\"\\n\\\"It does. I have nothing against the unit. I would like to know who gets to tell me to buy one.\\\"",
+  "de": "„Wie viel verbraucht die Anlage?“\\n„Etwa ein Fünftel dessen, was das Kraftwerk erzeugt. Wir verbrennen mehr Kohle, um das Ding zu betreiben, das den Rauch der Kohle auffängt.“\\n„Aber es fängt ihn auf.“\\n„Das tut es. Ich habe nichts gegen die Anlage. Ich wüsste nur gern, wer mir vorschreiben darf, eine zu kaufen.“"
+ },
+ "te_jud_docket_events.14.t": {
+  "en": "The Capture Order Case",
+  "de": "Der Fall der Abscheidungsanordnung"
+ },
+ "te_jud_docket_events.15.a": {
+  "en": "Let the judges decide.",
+  "de": "Sollen die Richter entscheiden."
+ },
+ "te_jud_docket_events.15.b": {
+  "en": "Everyone burned the oil.",
+  "de": "Alle haben das Öl verbrannt."
+ },
+ "te_jud_docket_events.15.c": {
+  "en": "Those who sold the harm should pay for it.",
+  "de": "Wer den Schaden verkauft hat, soll dafür zahlen."
+ },
+ "te_jud_docket_events.15.d": {
+  "en": "A farming district has lost its harvest to drought three times in ten years. It has sued the country's largest oil companies for their share of the loss, worked out from how much of the world's carbon came from their wells. The companies say that everyone burned the oil, and that no court can trace one dry field to one well.",
+  "de": "Ein landwirtschaftlicher Bezirk hat in zehn Jahren dreimal seine Ernte durch Dürre verloren. Er hat die größten Ölkonzerne des Landes auf ihren Anteil am Verlust verklagt, berechnet danach, wie viel vom Kohlenstoff der Welt aus ihren Bohrlöchern stammte. Die Unternehmen sagen, alle hätten das Öl verbrannt, und kein Gericht könne ein verdorrtes Feld auf ein bestimmtes Bohrloch zurückführen."
+ },
+ "te_jud_docket_events.15.f": {
+  "en": "Remarks overheard in the queue for the public gallery:\\n\\n\\\"They knew. It was in their own reports, and they went on drilling.\\\"\\n\\n\\\"I drove here. So did you. Who is suing us?\\\"\\n\\n\\\"If they win, my pension fund pays for it.\\\"\\n\\n\\\"My brother has sold the herd. Somebody ought to answer for that.\\\"",
+  "de": "Äußerungen, aufgeschnappt in der Schlange vor der Besuchertribüne:\\n\\n„Sie haben es gewusst. Es stand in ihren eigenen Berichten, und sie haben weitergebohrt.“\\n\\n„Ich bin mit dem Auto hergefahren. Du auch. Wer verklagt uns?“\\n\\n„Wenn die gewinnen, zahlt das meine Pensionskasse.“\\n\\n„Mein Bruder hat die Herde verkauft. Dafür sollte jemand geradestehen.“"
+ },
+ "te_jud_docket_events.15.t": {
+  "en": "The Climate Damages Case",
+  "de": "Der Fall der Klimaschäden"
+ },
+ "te_jud_docket_events.16.a": {
+  "en": "Let the judges decide.",
+  "de": "Sollen die Richter entscheiden."
+ },
+ "te_jud_docket_events.16.b": {
+  "en": "These cars save more lives than they take.",
+  "de": "Diese Autos retten mehr Leben, als sie nehmen."
+ },
+ "te_jud_docket_events.16.c": {
+  "en": "The company that wrote the driver answers for the driver.",
+  "de": "Das Unternehmen, das den Fahrer geschrieben hat, haftet für den Fahrer."
+ },
+ "te_jud_docket_events.16.d": {
+  "en": "A car with no one at the wheel struck and killed a person who was crossing the road. The family has sued the company that wrote the software. The company says that its cars kill far fewer people than drivers do, and that the passenger had agreed to its terms. The highest court must say who answers for a car that no one was driving.",
+  "de": "Ein Auto, an dessen Steuer niemand saß, hat einen Menschen erfasst und getötet, der die Straße überquerte. Die Familie hat das Unternehmen verklagt, das die Software geschrieben hat. Das Unternehmen sagt, seine Autos töteten weit weniger Menschen als menschliche Fahrer, und der Fahrgast habe seinen Bedingungen zugestimmt. Das oberste Gericht muss sagen, wer für ein Auto haftet, das niemand gefahren hat."
+ },
+ "te_jud_docket_events.16.f": {
+  "en": "At the crossing the technicians set a dummy on a rail and drew it over the road. The car stopped. They moved the lamp, wet the road and drew it across again, and the car stopped. On the ninth run they hung shopping bags from the dummy's arms. The car slowed, seemed to consider it, and drove on. One of them wrote down the time. Nobody spoke for a while, and then they set the dummy up again.",
+  "de": "An der Kreuzung setzten die Techniker eine Puppe auf eine Schiene und zogen sie über die Straße. Das Auto hielt an. Sie versetzten die Lampe, nässten die Straße und zogen die Puppe erneut hinüber, und das Auto hielt an. Beim neunten Durchgang hängten sie Einkaufstaschen an die Arme der Puppe. Das Auto wurde langsamer, schien kurz zu überlegen und fuhr weiter. Einer von ihnen notierte die Uhrzeit. Eine Weile sprach niemand, dann stellten sie die Puppe wieder auf."
+ },
+ "te_jud_docket_events.16.t": {
+  "en": "The Driverless Car Case",
+  "de": "Der Fall des fahrerlosen Autos"
+ },
+ "te_jud_docket_events.17.a": {
+  "en": "Let the judges decide.",
+  "de": "Sollen die Richter entscheiden."
+ },
+ "te_jud_docket_events.17.b": {
+  "en": "A country may choose what it taxes.",
+  "de": "Ein Land darf wählen, was es besteuert."
+ },
+ "te_jud_docket_events.17.c": {
+  "en": "A tax on progress is a fine for nothing wrong.",
+  "de": "Eine Steuer auf den Fortschritt ist eine Strafe für kein Vergehen."
+ },
+ "te_jud_docket_events.17.d": {
+  "en": "A manufacturer has refused to pay our tax on its robots. It says that a robot is a tool, that no one was ever taxed for owning a better hammer, and that a tax on one way of working is a fine for doing nothing wrong. Our lawyers say that the wages the robots replaced used to pay for schools and hospitals, and that a country may choose what it taxes.",
+  "de": "Ein Hersteller hat sich geweigert, unsere Steuer auf seine Roboter zu zahlen. Er sagt, ein Roboter sei ein Werkzeug, niemand sei je dafür besteuert worden, dass er einen besseren Hammer besitze, und eine Steuer auf eine bestimmte Arbeitsweise sei eine Strafe für kein Vergehen. Unsere Juristen sagen, die Löhne, die durch die Roboter weggefallen sind, hätten früher Schulen und Krankenhäuser bezahlt, und ein Land dürfe wählen, was es besteuert."
+ },
+ "te_jud_docket_events.17.e": {
+  "en": "See that the judges understand what is at stake.",
+  "de": "Sorgt dafür, dass die Richter begreifen, was auf dem Spiel steht."
+ },
+ "te_jud_docket_events.17.f": {
+  "en": "To the tax office, from the manufacturer's accountants:\\n\\nWe return the form for Line 2 unpaid. It asks how many workers each machine replaces. Machine 6 does the work of eleven people, or of none, since we never employed anyone to do what it does. Machine 7 replaced Machine 5. We ask to be told which figure the office would like, and under what section.",
+  "de": "An das Finanzamt, von der Buchhaltung des Herstellers:\\n\\nWir senden das Formular für Linie 2 unbezahlt zurück. Es fragt, wie viele Arbeiter jede Maschine ersetzt. Maschine 6 leistet die Arbeit von elf Menschen oder von keinem, denn wir haben nie jemanden eingestellt, um das zu tun, was sie tut. Maschine 7 hat Maschine 5 ersetzt. Wir bitten um Mitteilung, welche Zahl das Amt wünscht und nach welchem Paragrafen."
+ },
+ "te_jud_docket_events.17.t": {
+  "en": "The Robot Tax Case",
+  "de": "Der Fall der Robotersteuer"
+ },
  "te_jud_docket_events.2.a": {
   "en": "Let the judges decide.",
   "de": "Sollen die Richter entscheiden."
@@ -27943,13 +28071,25 @@
   "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
   "de": "Das oberste Gericht hat zugunsten der Zeitung entschieden. Die Regierung habe nicht nachgewiesen, so die Richter, dass der Abdruck der Geschichte dem Land einen nicht wiedergutzumachenden Schaden zufügen würde. Der nächste Teil soll morgen erscheinen."
  },
+ "te_jud_docket_events.20.d_capture": {
+  "en": "The highest court has ruled for the owners. An order that changes a whole industry needs plain words in a law, the judges found, and there were none. The units already fitted may run, but the plants can no longer be made to keep them running at full load.",
+  "de": "Das oberste Gericht hat zugunsten der Eigentümer entschieden. Eine Anordnung, die eine ganze Industrie verändert, brauche klare Worte in einem Gesetz, so die Richter, und die habe es nicht gegeben. Die bereits eingebauten Anlagen dürfen laufen, doch die Werke können nicht länger gezwungen werden, sie unter Volllast zu betreiben."
+ },
  "te_jud_docket_events.20.d_climate": {
   "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
   "de": "Das oberste Gericht hat die Regierung angewiesen, die Emissionen des Landes zu senken. Der Staat wisse von einer Gefahr für das Leben seiner Bürger, so die Richter, und sei verpflichtet, seinen Teil zu ihrer Abwendung zu leisten. Die Fabriken fragen, wie groß ihr Anteil sein soll."
  },
+ "te_jud_docket_events.20.d_damages": {
+  "en": "The highest court has ruled for the district. The companies knew what their product would do, the judges found, and must bear a part of the cost in proportion to what they sold. Other districts are adding up their own losses.",
+  "de": "Das oberste Gericht hat zugunsten des Bezirks entschieden. Die Unternehmen hätten gewusst, was ihr Erzeugnis anrichten würde, so die Richter, und müssten einen Teil der Kosten tragen, im Verhältnis zu dem, was sie verkauft haben. Andere Bezirke rechnen nun ihre eigenen Verluste zusammen."
+ },
  "te_jud_docket_events.20.d_dossier": {
   "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
   "de": "Das oberste Gericht hat die Verurteilung des Offiziers aufgehoben. Ein Urteil, das auf vor der Verteidigung verborgenen Beweisen beruht, sagten die Richter, sei kein Urteil. Der Generalstab hat protestiert, und der Offizier hat die Wiedereinsetzung in seinen alten Rang beantragt."
+ },
+ "te_jud_docket_events.20.d_driver": {
+  "en": "The highest court has ruled for the family. Whoever puts a driver on the road answers for it, the judges found, and the software was the driver. The company has taken its cars off some streets while it works out what they may cost it.",
+  "de": "Das oberste Gericht hat zugunsten der Familie entschieden. Wer einen Fahrer auf die Straße schicke, hafte für ihn, so die Richter, und die Software sei der Fahrer gewesen. Das Unternehmen hat seine Autos von einigen Straßen abgezogen, während es ausrechnet, was sie es kosten könnten."
  },
  "te_jud_docket_events.20.d_formula": {
   "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
@@ -27958,6 +28098,10 @@
  "te_jud_docket_events.20.d_gold": {
   "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
   "de": "Das oberste Gericht hat zugunsten der Anleihegläubiger entschieden. Der Staat dürfe sein Geld wählen, so die Richter, aber ein bereits gegebenes Versprechen dürfe er nicht umschreiben. Die Staatskasse muss bei jeder Anleihe, die Gold versprach, den Unterschied ausgleichen."
+ },
+ "te_jud_docket_events.20.d_robot": {
+  "en": "The highest court has ruled for the manufacturer. A tax must fall alike on those who do the same work, the judges found, and this one falls on a firm for how it does it. The tax stays on the books, but much of what it raised must be paid back.",
+  "de": "Das oberste Gericht hat zugunsten des Herstellers entschieden. Eine Steuer müsse alle gleich treffen, die dieselbe Arbeit verrichten, so die Richter, und diese treffe ein Unternehmen dafür, wie es sie verrichtet. Die Steuer bleibt im Gesetz, doch ein großer Teil ihrer Einnahmen muss zurückgezahlt werden."
  },
  "te_jud_docket_events.20.d_schools": {
   "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
@@ -27970,6 +28114,10 @@
  "te_jud_docket_events.20.d_shift": {
   "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
   "de": "Das oberste Gericht hat zugunsten der Arbeiter entschieden. Was die Maschinen wissen, so die Richter, sei von den Menschen genommen worden, die sie angelernt haben, und müsse bezahlt werden. Die Firma muss ihren entlassenen Arbeitern einen Anteil geben, und andere Firmen werden dasselbe tun müssen."
+ },
+ "te_jud_docket_events.20.d_smoke": {
+  "en": "The highest court has ruled for the farmers. A works may not use the air over other people's land as its chimney, the judges found, and this one must cut its smoke or put out its furnaces. Other towns have sent for copies of the judgment.",
+  "de": "Das oberste Gericht hat zugunsten der Bauern entschieden. Ein Werk dürfe die Luft über dem Land anderer nicht als seinen Schornstein benutzen, so die Richter, und dieses müsse seinen Rauch verringern oder seine Öfen löschen. Andere Städte haben Abschriften des Urteils angefordert."
  },
  "te_jud_docket_events.20.d_strike": {
   "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
@@ -28011,13 +28159,25 @@
   "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
   "de": "Das oberste Gericht hat der Zeitung die Fortsetzung untersagt. Die Richter befanden, die Regierung habe das Recht, ihre Papiere geheim zu halten, und die Abschrift eines Diebes gebe einem Drucker kein Recht daran. Die Ausgabe wurde zurückgezogen."
  },
+ "te_jud_docket_events.21.d_capture": {
+  "en": "The highest court has upheld the capture standard. The power to regulate smoke would mean little, the judges found, if it stopped at the part that does the most harm. The owners must fit the units and pay for them.",
+  "de": "Das oberste Gericht hat den Abscheidungsstandard bestätigt. Die Befugnis, Rauch zu regeln, wäre wenig wert, so die Richter, wenn sie vor dem Teil haltmachte, der den größten Schaden anrichtet. Die Eigentümer müssen die Anlagen einbauen und bezahlen."
+ },
  "te_jud_docket_events.21.d_climate": {
   "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
   "de": "Das oberste Gericht hat die Klage der Bürger abgewiesen. Die Gefahr sei real, so die Richter, doch wie man ihr begegne, sei Sache der Regierung. Die Anwälte der Bürger haben ihre Unterstützer aufgerufen, die Frage auf die Straße zu tragen."
  },
+ "te_jud_docket_events.21.d_damages": {
+  "en": "The highest court has ruled for the companies. The harm is real, the judges found, but it has too many authors for a court to divide it among them. The district's lawyers have said that they will ask for a law instead.",
+  "de": "Das oberste Gericht hat zugunsten der Unternehmen entschieden. Der Schaden sei real, so die Richter, doch er habe zu viele Urheber, als dass ein Gericht ihn unter ihnen aufteilen könnte. Die Anwälte des Bezirks haben erklärt, sie würden stattdessen ein Gesetz fordern."
+ },
  "te_jud_docket_events.21.d_dossier": {
   "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
   "de": "Das oberste Gericht hat die Verurteilung bestehen lassen. Die Richter befanden, dass die Militärgerichte im Geheimen verhandeln dürfen, was die Sicherheit des Landes geheim zu halten verlangt. Die Familie des Offiziers hat erklärt, sie werde weiterkämpfen."
+ },
+ "te_jud_docket_events.21.d_driver": {
+  "en": "The highest court has ruled for the company. The software met every standard the law sets for it, the judges found, and a maker who has met them is not to blame for a death it could not foresee. The family has asked who is.",
+  "de": "Das oberste Gericht hat zugunsten des Unternehmens entschieden. Die Software habe jede Norm erfüllt, die das Gesetz ihr setzt, so die Richter, und ein Hersteller, der sie erfüllt habe, sei nicht schuld an einem Tod, den er nicht vorhersehen konnte. Die Familie hat gefragt, wer es dann sei."
  },
  "te_jud_docket_events.21.d_formula": {
   "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
@@ -28026,6 +28186,10 @@
  "te_jud_docket_events.21.d_gold": {
   "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
   "de": "Das oberste Gericht hat gegen die Anleihegläubiger entschieden. Die Befugnis, Geld zu prägen, so die Richter, schließe die Befugnis ein zu bestimmen, womit eine Schuld bezahlt wird. Die alten Anleihen werden zu ihrem Nennwert in Papiergeld ausgezahlt."
+ },
+ "te_jud_docket_events.21.d_robot": {
+  "en": "The highest court has upheld the robot tax. The choice of what to tax belongs to those who make the laws, the judges found, and a court has no better view of it. The manufacturer has been told to pay what it owes, with interest.",
+  "de": "Das oberste Gericht hat die Robotersteuer bestätigt. Die Wahl, was besteuert wird, stehe denen zu, die die Gesetze machen, so die Richter, und ein Gericht habe darauf keinen besseren Blick. Der Hersteller wurde angewiesen, seine Schuld samt Zinsen zu zahlen."
  },
  "te_jud_docket_events.21.d_schools": {
   "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
@@ -28038,6 +28202,10 @@
  "te_jud_docket_events.21.d_shift": {
   "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
   "de": "Das oberste Gericht hat zugunsten der Firma entschieden. Die Arbeiter seien für ihre Zeit bezahlt worden, so die Richter, und was sie den Maschinen in dieser Zeit beigebracht hätten, gehöre dem Arbeitgeber. Die Gewerkschaften haben zu einem Protesttag aufgerufen."
+ },
+ "te_jud_docket_events.21.d_smoke": {
+  "en": "The highest court has ruled for the works. Some smoke is the price of living near industry, the judges found, and the loss to the fields is less than the loss to the town if the furnaces went out. The farmers may take the owners' price for the land.",
+  "de": "Das oberste Gericht hat zugunsten des Werks entschieden. Etwas Rauch sei der Preis des Lebens in der Nähe der Industrie, so die Richter, und der Verlust für die Felder sei geringer als der Verlust für die Stadt, wenn die Öfen ausgingen. Die Bauern können den Preis annehmen, den die Eigentümer für das Land bieten."
  },
  "te_jud_docket_events.21.d_strike": {
   "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",

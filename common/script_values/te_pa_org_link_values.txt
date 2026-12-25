@@ -17,12 +17,13 @@ te_pa_org_link_act_value = { value = this.political_movement_radicalism }
 # The term its mobilization adds now (te_pa_org_mob_m, signed, 0 with none): the movement's activism without it is
 # what the band is read against, since the term itself is in the activism the engine reports. A rebellion's part is
 # left out the same way (te_reb_act_now, 0 without one: rebellions.md), or the band would cancel what the government's
-# answer to it does.
+# answer to it does. So is a promise of independence's (te_sg_act_now).
 te_pa_org_mob_now = { value = 0 if = { limit = { has_variable = te_pa_org_mob_m } value = var:te_pa_org_mob_m } }
 te_pa_org_mob_base_value = {
 	value = te_pa_org_link_act_value
 	subtract = te_pa_org_mob_now
 	subtract = te_reb_act_now
+	subtract = te_sg_act_now
 	min = 0
 }
 

@@ -631,6 +631,10 @@
   "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
   "ru": "Мы выбрали дипломатию вместо санкций, сохранив торговые потоки, но показав нежелание противостоять сопернику."
  },
+ "treaty_name_city_renunciation_pact": {
+  "en": "$SIGNING_LOCATION$ Pact",
+  "ru": "Пакт $SIGNING_LOCATION$"
+ },
  "treaty_name_education_and_training_pact": {
   "en": "Education and Training Pact",
   "ru": "Пакт об образовании и подготовке"

@@ -436,7 +436,7 @@
   "ja": "#title $ch_we_fair_name$#!\\n5年ごとに呼びかけられる[concept_ch_world_event]です。工業、科学、芸術における[concept_ch_fit]が入札を有利にします。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "ja": "#title $ch_we_games_name$#!\\nギリシャが五輪を復活させるか、いずれかの国がマスメディアを知った後、4年ごとに開かれる[concept_ch_world_event]です。入札が始まるまでは、開催国は入札なしの抽選で決まります。スポーツと繁栄における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2112,8 +2112,8 @@
   "ja": "#bold 起源：#!新しい信仰の出どころを選びます。"
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "ja": "#bold 布教：#!準備度は#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!ずつ高まります。準備度は、政府と制度が新しい信仰を公のものとする用意がどれだけできているかを表し、信者の数は数えません。伸びは#v 3#!から始まり、#v 1#!を下回ることも#v 8#!を超えることもありません。準備度#v 50#!から古い信仰と決別でき、#v 100#!なら[Concept('concept_radical', '急進派')]を生まずに済みます。"
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "ja": "#bold 布教：#!準備度は#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!ずつ高まります。準備度は、政府と制度が新しい信仰を公のものとする用意がどれだけできているかを表し、信者の数は数えません。伸びは#v 3#!から始まり、#v 1#!を下回ることも#v 8#!を超えることもありません。準備度#v 50#!から古い信仰と決別できます。準備度が#v 100#!に満たないと、古い信仰の信徒の一部が[Concept('concept_radical', '急進派')]になります。古い信仰の財産をどう扱っても同様です。"
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5568,8 +5568,8 @@
   "ja": "必要"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "ja": "#header 必要な海兵隊#!\\nこの数字は、この植民地が[concept_sr_colony_autonomy]#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!で独立を宣言した場合に、武力で保持するために必要な[concept_sr_marines]の大隊数である。保持には住民#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1大隊が必要で、端数は切り上げられるため、住民がいる植民地ならどこでも1大隊は必要になる。月、水星、金星、火星、タイタンでは、その世界にある我々の全植民地の住民が数に含まれる。駐屯命令が待機中は、その数は少なくとも#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!となる。それだけの海兵隊が配置されて初めて駐屯が始まるためである。配置されている海兵隊が必要数に満たない間は赤く表示される。"
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "ja": "#header 必要な海兵隊#!\\nこの数字は、この植民地が[concept_sr_colony_autonomy]#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#!で独立を宣言した場合に、武力で保持するために必要な[concept_sr_marines]の大隊数である。保持には住民#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1大隊が必要で、端数は切り上げられるため、住民がいる植民地ならどこでも1大隊は必要になる。同じ世界ですでに武力で保持している我々のほかの植民地も数に含まれる。駐屯命令が待機中は、その数は少なくとも#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!となる。それだけの海兵隊が配置されて初めて駐屯が始まるためである。配置されている海兵隊が必要数に満たない間は赤く表示される。"
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -16406,6 +16406,10 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "ja": "\\n  @red_cross! 列強が3か国以上"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ja": "\\n  @red_cross! 我々を拘束する$te_renunciation_of_war$がない"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

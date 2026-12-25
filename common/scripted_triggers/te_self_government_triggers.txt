@@ -1,0 +1,189 @@
+﻿# ============================================================================
+# THE ROAD TO SELF-GOVERNMENT - triggers
+# (docs/systems/mod_systems/decolonization.md, "The Road to Self-Government")
+# ============================================================================
+
+# Scope: any. The one switch. Off until the owner turns it on (2026-12-25): yes here
+# turns everything on. A save that ran with it on and is loaded with it off ends its
+# promises at the next monthly pulse.
+te_sg_on = {
+	always = no
+}
+
+# Scope: country. The switch and the entry's game rule.
+te_sg_runs = {
+	te_sg_on = yes
+	has_game_rule = decolonization_enabled
+}
+
+# ---- What is promised ----
+
+# Scope: state. Its owner has promised it independence: the territory itself or a state
+# that leaves with it. A state that changes hands is not its new owner's promise.
+te_sg_state_kept = {
+	te_sg_runs = yes
+	has_variable = te_sg_seat
+	var:te_sg_by ?= owner
+	owner ?= { has_variable = te_sg_open }
+}
+
+# Scope: state. The territory that holds the record: the clock and its marks.
+te_sg_is_seat = {
+	te_sg_state_kept = yes
+	has_variable = te_sg_left
+}
+
+# Scope: state. Its own ministers govern: the last five years, or all of a trusteeship.
+te_sg_state_has_ministers = {
+	te_sg_state_kept = yes
+	has_variable = te_sg_ministers
+}
+
+# Scope: country. A direct subject whose overlord has promised it independence.
+te_sg_subject_kept = {
+	te_sg_runs = yes
+	has_variable = te_sg_left
+	var:te_sg_by ?= overlord
+}
+
+# ---- Who may promise ----
+
+# Scope: country. The empire's word is still good: no promise broken lately.
+te_sg_word_is_good = {
+	custom_tooltip = {
+		text = te_sg_word_is_good_tt
+		NOT = { has_variable = te_sg_distrust }
+	}
+}
+
+# Scope: state, a territory a release could take.
+te_sg_state_can_be_promised = {
+	is_decolonization_eligible_state = yes
+	te_sg_state_kept = no
+	custom_tooltip = {
+		text = te_sg_not_broken_here_tt
+		NOT = { has_variable = te_sg_broken }
+	}
+}
+
+# Scope: a direct subject.
+te_sg_subject_can_be_promised = {
+	is_qualifying_colonial_subject = yes
+	te_sg_subject_kept = no
+	custom_tooltip = {
+		text = te_sg_not_broken_here_tt
+		NOT = { has_variable = te_sg_broken }
+	}
+}
+
+# Scope: country. It can put a territory under the UN's trusteeship.
+te_sg_can_use_trust = {
+	custom_tooltip = {
+		text = te_sg_can_use_trust_tt
+		has_global_variable = un_founded
+		un_member_represented = yes
+	}
+}
+
+# ---- The AI ----
+
+# Scope: country. An AI empire that gives up its colonies by promise rather than by the
+# three release buttons: liberal, its entry running, and nobody's subject to ask.
+te_sg_ai_takes_road = {
+	te_sg_runs = yes
+	is_ai = yes
+	has_journal_entry = je_colonial_empire
+	decol_ai_illiberal = no
+	decol_overlord_decides = no
+}
+
+# Scope: country. It makes its next promise now.
+te_sg_ai_promises_now = {
+	te_sg_ai_takes_road = yes
+	NOT = { has_variable = te_sg_distrust }
+	colonial_ai_holds_colonies_in_civil_war = no
+	OR = {
+		NOT = { colonial_stability_bar_at_least = { N = 65 } }
+		has_global_variable = un_regime_decolonization
+		colonial_gp_condemners_count >= 1
+	}
+}
+
+# Scope: a direct subject the AI promises a date: restless, and with no dominion open to it
+# (decol_ai_subject_to_raise comes first, at 50).
+te_sg_ai_subject_next = {
+	te_sg_subject_can_be_promised = yes
+	liberty_desire >= 60
+	decol_ai_subject_to_raise = no
+	is_subject_of_and_not_being_freed = overlord
+	NOT = { is_diplomatic_play_enemy_of = root }
+}
+
+# ---- The day ----
+# Scope: state; and a direct subject.
+te_sg_is_due = {
+	te_sg_is_seat = yes
+	te_sg_left_display <= 0
+	NOT = { has_variable = te_sg_asked }
+}
+te_sg_subject_is_due = {
+	te_sg_subject_kept = yes
+	te_sg_left_display <= 0
+	NOT = { has_variable = te_sg_asked }
+}
+
+# ---- The events' target: scope:te_sg_land (a subject) or scope:te_sg_place (a territory) ----
+# Scope: the empire, as ROOT.
+te_sg_target_kept = {
+	trigger_if = {
+		limit = { exists = scope:te_sg_land }
+		scope:te_sg_land = {
+			te_sg_subject_kept = yes
+			overlord ?= root
+		}
+	}
+	trigger_else = {
+		scope:te_sg_place ?= {
+			te_sg_is_seat = yes
+			owner = root
+		}
+	}
+}
+te_sg_target_free = {
+	te_sg_runs = yes
+	te_sg_word_is_good = yes
+	trigger_if = {
+		limit = { exists = scope:te_sg_land }
+		scope:te_sg_land = {
+			is_direct_subject_of = root
+			te_sg_subject_can_be_promised = yes
+		}
+	}
+	trigger_else = {
+		scope:te_sg_place ?= {
+			owner = root
+			te_sg_state_can_be_promised = yes
+		}
+	}
+}
+te_sg_target_not_trust = {
+	custom_tooltip = {
+		text = te_sg_not_trust_tt
+		trigger_if = {
+			limit = { NOT = { exists = scope:te_sg_land } }
+			scope:te_sg_place ?= { NOT = { has_variable = te_sg_trust } }
+		}
+	}
+}
+te_sg_target_not_put_off = {
+	custom_tooltip = {
+		text = te_sg_not_put_off_tt
+		trigger_if = {
+			limit = { exists = scope:te_sg_land }
+			scope:te_sg_land = { NOT = { has_variable = te_sg_put_off } }
+		}
+		trigger_else = {
+			scope:te_sg_place ?= { NOT = { has_variable = te_sg_put_off } }
+		}
+	}
+}

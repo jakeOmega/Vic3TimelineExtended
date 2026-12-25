@@ -436,7 +436,7 @@
   "zh": "#title $ch_we_fair_name$#!\\n一项[concept_ch_world_event]，每5年召开一次。工业、科学和艺术方面的[concept_ch_fit]会提高竞标的几率。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without a bid. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
   "zh": "#title $ch_we_games_name$#!\\n一项[concept_ch_world_event]，在希腊重启奥运会或任一国家掌握大众传媒后，每4年举办一次。在开放出价之前，主办国由抽签决定，无需出价。体育和繁荣方面的[concept_ch_fit]会提高出价的胜算。\\n每个派出队伍的国家会在四年内获得少量[concept_prestige]。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
@@ -2112,8 +2112,8 @@
   "zh": "#bold 起源：#!选择新信仰从何而来。"
  },
  "je_create_new_religion_status_6": {
-  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness, and without making [Concept('concept_radical', 'radicals')] at #v 100#!.",
-  "zh": "#bold 传教：#!准备度为#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!，每月增长#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!。准备度衡量政府及其机构对确立新信仰为官方信仰做了多少准备，并不计算信徒人数。增长从#v 3#!起算，绝不低于#v 1#!，也不高于#v 8#!。准备度达到#v 50#!即可与旧信仰决裂，达到#v 100#!则不会产生[Concept('concept_radical', '激进派')]。"
+  "en": "#bold Preaching:#! Readiness is #v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#! and grows by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#! a month. Readiness measures how prepared the government and its institutions are to make the new faith official. It does not count believers. The growth starts from #v 3#! and is never below #v 1#! or above #v 8#!. We can break with the old faith from #v 50#! Readiness. Any Readiness short of #v 100#! turns some old believers into [Concept('concept_radical', 'radicals')], and so does whatever we do with the old faith's property.",
+  "zh": "#bold 传教：#!准备度为#v [ROOT.GetCountry.MakeScope.Var('te_cr_ready').GetValue|0]#!，每月增长#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_preach_rate')|1]#!。准备度衡量政府及其机构对确立新信仰为官方信仰做了多少准备，并不计算信徒人数。增长从#v 3#!起算，绝不低于#v 1#!，也不高于#v 8#!。准备度达到#v 50#!即可与旧信仰决裂。只要准备度不足#v 100#!，就会有部分旧信仰信徒变为[Concept('concept_radical', '激进派')]，我们对旧信仰财产的处置同样会造成这一后果。"
  },
  "je_create_new_religion_status_7": {
   "en": "#bold Settlement:#! #v [ROOT.GetCountry.MakeScope.Var('te_cr_following').GetValue|1]%#! of the population follows the new faith. Each month about #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cr_convert_month')|2]%#! of everyone else in our incorporated states converts. The faith becomes a national faith at #v 50%#!, and we can accept a plural settlement from #v 25%#!.",
@@ -5568,8 +5568,8 @@
   "zh": "需求"
  },
  "je_space_race_widget_def_need_tt": {
-  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. On the Moon, Mercury, Venus, Mars and Titan, the figure counts the people of all our colonies there. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
-  "zh": "#header 所需海军陆战队#!\\n该数字是我们要以武力控制此殖民地所需的[concept_sr_marines]营数，设想它在 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! 级[concept_sr_colony_autonomy]时宣布独立。每 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! 人需要一个营，向上取整，因此只要殖民地有人口就需要一个营。在月球、水星、金星、火星和土卫六上，该数字统计的是我们在该处所有殖民地的人口。驻防命令等待期间，该数字至少为 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!，因为驻军要等到这么多陆战队到位才会开始。该处陆战队少于所需时，此数字显示为红色。"
+  "en": "#header Marines Needed#!\\nThe figure is the battalions of [concept_sr_marines] we would need to hold this colony by force if it declared independence at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy]. Holding it takes one battalion for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people, rounded up, so any colony with people needs one. It also counts our other colonies on the same world already held by force. While a Garrison order waits, the figure is at least #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!, because the garrison starts only once that many stand there. It is red while fewer stand there.",
+  "zh": "#header 所需海军陆战队#!\\n该数字是我们要以武力控制此殖民地所需的[concept_sr_marines]营数，设想它在 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! 级[concept_sr_colony_autonomy]时宣布独立。每 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! 人需要一个营，向上取整，因此只要殖民地有人口就需要一个营。该数字还计入我们在同一星球上已经以武力控制的其他殖民地。驻防命令等待期间，该数字至少为 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!，因为驻军要等到这么多陆战队到位才会开始。该处陆战队少于所需时，此数字显示为红色。"
  },
  "je_space_race_widget_def_occupied_tt": {
   "en": "#header Occupied#!\\nAn enemy's marines hold this site. It gives us nothing, and it goes back to us at the peace unless the treaty cedes it. A fleet of ours closing in with more marines than the occupier's can free it.",
@@ -16406,6 +16406,10 @@
  "je_world_war_brink_powers_unmet": {
   "en": "\\n  @red_cross! At least three great powers",
   "zh": "\\n  @red_cross! 至少三个列强"
+ },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "zh": "\\n  @red_cross! 我们不受$te_renunciation_of_war$约束"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

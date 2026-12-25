@@ -1100,6 +1100,8 @@ class UprisingTest(unittest.TestCase):
             with self.subTest(field=field):
                 mirror = "te_pa_mam_" + field.removeprefix("te_pa_") + "_$MV$"
                 self.assertIn(f"te_pa_drop = {{ VAR = {mirror} }}", mark)
+        # and the conviction of its leaders (the owner, 2026-12-25)
+        self.assertIn("te_pa_drop = { VAR = te_pa_mam_org_convict_month_$MV$ }", mark)
         for field in kept:
             with self.subTest(kept=field):
                 self.assertNotIn("te_pa_mam_" + field.removeprefix("te_pa_") + "_$MV$", mark)

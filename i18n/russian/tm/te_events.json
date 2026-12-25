@@ -5832,8 +5832,8 @@
   "ru": "С нашим вкладом их «Иностранное оружие» даёт #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_with').GetValue|+%0]#! к наступлению и обороне вместо #v [ROOT.GetCountry.MakeScope.Var('decol_iw_offer_now').GetValue|+%0]#! сейчас. Оружие великой державы засчитывается по размеру её экономики относительно экономики страны [SCOPE.sCountry('decol_iw_gp_metropole').GetName], от ×0,25 до ×4; наше засчитывается с весом #v ×[ROOT.GetCountry.MakeScope.Var('decol_iw_offer_weight').GetValue|2]#!. Каждая следующая поставка прибавляет меньше предыдущей, без предела."
  },
  "decolonization_events.74.b_stake_tt": {
-  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: crime and unrest rise in their land and the lands beside it for years, the more so the more we send.",
-  "ru": "Если они победят, они будут нам должны услугу и будут помнить, кто их вооружил, тем теплее, чем ближе их политика к нашей. Если их политика обернётся против нашей, однажды они могут обернуться против нас. Кто бы ни победил, оружие, которое мы отправим, переживёт войну: преступность и беспорядки в их стране и в соседних странах будут расти годами, тем сильнее, чем больше мы отправим."
+  "en": "If they win, they will owe us a favor and remember who armed them, more warmly if their politics are close to ours. If their politics turn against ours, they may one day turn against us. Whoever wins, the arms we send outlast the war: for years, their land and the lands beside it collect less tax and suffer more from turmoil, the more so the more we send.",
+  "ru": "Если они победят, они будут нам должны услугу и будут помнить, кто их вооружил, тем теплее, чем ближе их политика к нашей. Если их политика обернётся против нашей, однажды они могут обернуться против нас. Кто бы ни победил, оружие, которое мы отправим, переживёт войну: годами их страна и соседние с ней страны будут собирать меньше налогов и сильнее страдать от беспорядков, тем сильнее, чем больше мы отправим."
  },
  "decolonization_events.74.b_tt": {
   "en": "#header Arms for the rebels#!\\nWhile the war lasts, they fight harder and their resolve holds, and we pay them a sum from our [concept_treasury] each month.",
@@ -6064,8 +6064,8 @@
   "ru": "Наказать их в назидание. Остальные наблюдают."
  },
  "decolonization_events.91.d": {
-  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
-  "ru": "Страна [SCOPE.sCountry('decol_backstab_subject').GetName] стояла рядом с нами в нашей ссоре с другой державой. Она покинула нашу сторону и повернула против нас. Её народ уже спрашивал, почему он должен сражаться за своего [Concept('concept_overlord','сюзерена')], а наши другие зависимые государства заметят, как мы ответим."
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and any other subjects we have will take note of how we answer.",
+  "ru": "Страна [SCOPE.sCountry('decol_backstab_subject').GetName] стояла рядом с нами в нашей ссоре с другой державой. Она покинула нашу сторону и повернула против нас. Её народ уже спрашивал, почему он должен сражаться за своего [Concept('concept_overlord','сюзерена')], а все прочие зависимые государства, какие у нас есть, заметят, как мы ответим."
  },
  "decolonization_events.91.f": {
   "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
@@ -20168,8 +20168,8 @@
   "ru": "Производить химикаты из серы облаков."
  },
  "space_race_colony_events.43.d": {
-  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
-  "ru": "Гора Маат — самый высокий вулкан Венеры, поднимающийся примерно на восемь километров над окрестными равнинами. Радарные снимки с орбитального аппарата однажды показали, что жерло на её склонах за несколько месяцев изменило форму, — знак того, что Венера всё ещё извергается. Наша станция парит в мягком воздухе на высоте около 50 километров, и пропеллеры удерживают её возле вулкана против ветра. Отсюда приборы можно опускать к вершине, а облака вокруг станции богаты серой."
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the planet's average surface. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "ru": "Гора Маат — самый высокий вулкан Венеры, поднимающийся примерно на восемь километров над средним уровнем поверхности планеты. Радарные снимки с орбитального аппарата однажды показали, что жерло на её склонах за несколько месяцев изменило форму, — знак того, что Венера всё ещё извергается. Наша станция парит в мягком воздухе на высоте около 50 километров, и пропеллеры удерживают её возле вулкана против ветра. Отсюда приборы можно опускать к вершине, а облака вокруг станции богаты серой."
  },
  "space_race_colony_events.43.f": {
   "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
@@ -23064,8 +23064,8 @@
   "ru": "Протокол отборочной комиссии (отбор на звание «[ROOT.GetCountry.GetCustom('te_crew_word')]») для директора программы. Комиссия сократила список кандидатов до трёх: доброволец-гражданский, военный лётчик-испытатель и учёный-исследователь. Все трое прошли медицинское обследование и центрифугу, и инструкторы сообщают, что любой из них справится с полётом. У лётчика больше всего часов налёта на высокоскоростных самолётах, и ему требовалось меньше всего обучения. Учёный предлагает набор экспериментов для проведения на орбите и привёз бы данные уже с первого полёта. Доброволец получил от публики больше писем, чем двое других вместе взятые. Комиссия не смогла прийти к согласию и передаёт выбор правительству."
  },
  "space_race_events.80.party_hero": {
-  "en": "A son or daughter of the working class, with a spotless party record.",
-  "ru": "Сын или дочь рабочего класса с безупречной партийной характеристикой."
+  "en": "A loyal member of the Party, with a spotless record.",
+  "ru": "Верный член Партии с безупречной характеристикой."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -24392,8 +24392,8 @@
   "ru": "Скажите им, что день близок."
  },
  "te_custom_religion.3.a.tt": {
-  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
-  "ru": "Теперь мы можем провозгласить веру, не превращая приверженцев старой веры в [Concept('concept_radical', 'радикалов')], с помощью #b «Подготовить разрыв»#! в записи журнала #b «$je_create_new_religion$»#!"
+  "en": "Low Readiness no longer makes [Concept('concept_radical', 'radicals')] of old believers when we proclaim the faith, though the choice about their property still does. Proclaim it through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "ru": "Низкая готовность больше не превращает приверженцев старой веры в [Concept('concept_radical', 'радикалов')], когда мы провозглашаем веру, хотя выбор судьбы их имущества — по-прежнему да. Провозгласите её с помощью #b «Подготовить разрыв»#! в записи журнала #b «$je_create_new_religion$»#!"
  },
  "te_custom_religion.3.d": {
   "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
@@ -27899,6 +27899,134 @@
   "en": "The Last Shift",
   "ru": "Последняя смена"
  },
+ "te_jud_docket_events.13.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.13.b": {
+  "en": "A country that wants industry must put up with smoke.",
+  "ru": "Стране, которой нужна промышленность, придётся мириться с дымом."
+ },
+ "te_jud_docket_events.13.c": {
+  "en": "No one has a right to poison a neighbor's field.",
+  "ru": "Никто не вправе травить поле соседа."
+ },
+ "te_jud_docket_events.13.d": {
+  "en": "Farmers downwind of a large works have asked the highest court to stop its smoke. They say that nothing has grown on the nearest fields for years and that the cattle are sick. The owners answer that the works feeds the town, that every town has smoke, and that they have offered to buy the land.",
+  "ru": "Фермеры с подветренной стороны большого завода просят высший суд прекратить его дым. Они говорят, что на ближайших полях уже много лет ничего не растёт, а скот болеет. Владельцы отвечают, что завод кормит город, что дым есть в каждом городе и что они предлагали выкупить землю."
+ },
+ "te_jud_docket_events.13.f": {
+  "en": "\\\"I will say it to you gentlemen as I said it to the company's man. I sowed clover four springs running, and each time it came up yellow and lay down. The orchard went first on the side that faces the chimney. He offered me a price for the farm. I told him I was not selling a farm, I was asking him to put out a fire.\\\"",
+  "ru": "«Я скажу вам, господа, то же, что сказал человеку от компании. Четыре весны подряд я сеял клевер, и всякий раз он всходил жёлтым и ложился. Сад первым погиб с той стороны, что смотрит на трубу. Он назвал мне цену за ферму. Я сказал ему, что не ферму продаю, а прошу его потушить пожар»."
+ },
+ "te_jud_docket_events.13.t": {
+  "en": "The Smoke Case",
+  "ru": "Дело о дыме"
+ },
+ "te_jud_docket_events.14.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.14.b": {
+  "en": "The order is lawful, and the air needs it.",
+  "ru": "Приказ законен, и воздуху он необходим."
+ },
+ "te_jud_docket_events.14.c": {
+  "en": "An order this large should have been a law.",
+  "ru": "Столь крупный приказ должен был быть законом."
+ },
+ "te_jud_docket_events.14.d": {
+  "en": "The owners of the country's power stations and furnaces have sued over our capture standard. They say that no law tells them to catch the carbon in their smoke, and that so large a change can't rest on an order from the government. Our lawyers say that the power to regulate smoke has always included the power to say what must be taken out of it.",
+  "ru": "Владельцы электростанций и печей страны подали в суд из-за нашего норматива улавливания. Они говорят, что ни один закон не велит им улавливать углерод из их дыма и что столь большая перемена не может опираться на приказ правительства. Наши юристы отвечают, что право регулировать дым всегда включало право указывать, что из него нужно извлекать."
+ },
+ "te_jud_docket_events.14.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.14.f": {
+  "en": "\\\"How much does the unit take?\\\"\\n\\\"About a fifth of what the station makes. We burn more coal to run the thing that catches the smoke from the coal.\\\"\\n\\\"But it catches it.\\\"\\n\\\"It does. I have nothing against the unit. I would like to know who gets to tell me to buy one.\\\"",
+  "ru": "«Сколько забирает установка?»\\n«Примерно пятую часть того, что вырабатывает станция. Мы жжём больше угля, чтобы крутить штуку, которая ловит дым от угля».\\n«Но ведь ловит».\\n«Ловит. Я ничего не имею против установки. Я хотел бы знать, кто вправе велеть мне её купить»."
+ },
+ "te_jud_docket_events.14.t": {
+  "en": "The Capture Order Case",
+  "ru": "Дело о приказе об улавливании"
+ },
+ "te_jud_docket_events.15.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.15.b": {
+  "en": "Everyone burned the oil.",
+  "ru": "Нефть жгли все."
+ },
+ "te_jud_docket_events.15.c": {
+  "en": "Those who sold the harm should pay for it.",
+  "ru": "Кто продавал вред, тот и должен за него платить."
+ },
+ "te_jud_docket_events.15.d": {
+  "en": "A farming district has lost its harvest to drought three times in ten years. It has sued the country's largest oil companies for their share of the loss, worked out from how much of the world's carbon came from their wells. The companies say that everyone burned the oil, and that no court can trace one dry field to one well.",
+  "ru": "Сельский округ трижды за десять лет терял урожай из-за засухи. Он подал в суд на крупнейшие нефтяные компании страны, требуя с них долю убытков, рассчитанную по тому, какая часть мирового углерода вышла из их скважин. Компании говорят, что нефть жгли все и что ни один суд не проследит путь от одного засохшего поля к одной скважине."
+ },
+ "te_jud_docket_events.15.f": {
+  "en": "Remarks overheard in the queue for the public gallery:\\n\\n\\\"They knew. It was in their own reports, and they went on drilling.\\\"\\n\\n\\\"I drove here. So did you. Who is suing us?\\\"\\n\\n\\\"If they win, my pension fund pays for it.\\\"\\n\\n\\\"My brother has sold the herd. Somebody ought to answer for that.\\\"",
+  "ru": "Реплики, услышанные в очереди на места для публики:\\n\\n«Они знали. Это было в их собственных отчётах, а они всё бурили».\\n\\n«Я приехал сюда на машине. Ты тоже. А на нас кто подаёт?»\\n\\n«Если они выиграют, заплатит мой пенсионный фонд».\\n\\n«Мой брат продал стадо. Кто-то должен за это ответить»."
+ },
+ "te_jud_docket_events.15.t": {
+  "en": "The Climate Damages Case",
+  "ru": "Дело о климатическом ущербе"
+ },
+ "te_jud_docket_events.16.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.16.b": {
+  "en": "These cars save more lives than they take.",
+  "ru": "Эти машины спасают больше жизней, чем отнимают."
+ },
+ "te_jud_docket_events.16.c": {
+  "en": "The company that wrote the driver answers for the driver.",
+  "ru": "Кто написал водителя, тот за водителя и отвечает."
+ },
+ "te_jud_docket_events.16.d": {
+  "en": "A car with no one at the wheel struck and killed a person who was crossing the road. The family has sued the company that wrote the software. The company says that its cars kill far fewer people than drivers do, and that the passenger had agreed to its terms. The highest court must say who answers for a car that no one was driving.",
+  "ru": "Автомобиль, за рулём которого никого не было, сбил насмерть человека, переходившего дорогу. Семья подала в суд на компанию, написавшую программу. Компания говорит, что её машины убивают гораздо меньше людей, чем водители, и что пассажир согласился с её условиями. Высший суд должен решить, кто отвечает за машину, которую никто не вёл."
+ },
+ "te_jud_docket_events.16.f": {
+  "en": "At the crossing the technicians set a dummy on a rail and drew it over the road. The car stopped. They moved the lamp, wet the road and drew it across again, and the car stopped. On the ninth run they hung shopping bags from the dummy's arms. The car slowed, seemed to consider it, and drove on. One of them wrote down the time. Nobody spoke for a while, and then they set the dummy up again.",
+  "ru": "На переходе техники поставили манекен на рельс и протащили его через дорогу. Машина остановилась. Они передвинули фонарь, полили дорогу водой и протащили снова — машина остановилась. На девятом заезде они повесили манекену на руки пакеты с покупками. Машина притормозила, будто задумалась, и поехала дальше. Один из техников записал время. Некоторое время все молчали, а потом снова поставили манекен."
+ },
+ "te_jud_docket_events.16.t": {
+  "en": "The Driverless Car Case",
+  "ru": "Дело о беспилотном автомобиле"
+ },
+ "te_jud_docket_events.17.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.17.b": {
+  "en": "A country may choose what it taxes.",
+  "ru": "Страна вправе сама выбирать, что облагать налогом."
+ },
+ "te_jud_docket_events.17.c": {
+  "en": "A tax on progress is a fine for nothing wrong.",
+  "ru": "Налог на прогресс — это штраф за то, в чём нет ничего дурного."
+ },
+ "te_jud_docket_events.17.d": {
+  "en": "A manufacturer has refused to pay our tax on its robots. It says that a robot is a tool, that no one was ever taxed for owning a better hammer, and that a tax on one way of working is a fine for doing nothing wrong. Our lawyers say that the wages the robots replaced used to pay for schools and hospitals, and that a country may choose what it taxes.",
+  "ru": "Один промышленник отказался платить наш налог на своих роботов. Он говорит, что робот — это инструмент, что никого ещё не облагали налогом за то, что у него молоток получше, и что налог на один из способов работы — это штраф ни за что. Наши юристы отвечают, что из зарплат, которые вытеснили роботы, раньше оплачивались школы и больницы и что страна вправе сама выбирать, что облагать налогом."
+ },
+ "te_jud_docket_events.17.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.17.f": {
+  "en": "To the tax office, from the manufacturer's accountants:\\n\\nWe return the form for Line 2 unpaid. It asks how many workers each machine replaces. Machine 6 does the work of eleven people, or of none, since we never employed anyone to do what it does. Machine 7 replaced Machine 5. We ask to be told which figure the office would like, and under what section.",
+  "ru": "В налоговую службу, от бухгалтеров промышленника:\\n\\nВозвращаем бланк по строке 2 без оплаты. В нём спрашивается, скольких рабочих заменяет каждая машина. Машина 6 делает работу одиннадцати человек — или ни одного, поскольку мы никогда никого не нанимали делать то, что делает она. Машина 7 заменила машину 5. Просим сообщить, какую цифру служба желала бы получить и по какому разделу."
+ },
+ "te_jud_docket_events.17.t": {
+  "en": "The Robot Tax Case",
+  "ru": "Дело о налоге на роботов"
+ },
  "te_jud_docket_events.2.a": {
   "en": "Let the judges decide.",
   "ru": "Пусть решают судьи."
@@ -27943,13 +28071,25 @@
   "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
   "ru": "Высший суд вынес решение в пользу газеты. По мнению судей, правительство не доказало, что публикация истории причинит стране непоправимый вред. Следующая часть выйдет завтра."
  },
+ "te_jud_docket_events.20.d_capture": {
+  "en": "The highest court has ruled for the owners. An order that changes a whole industry needs plain words in a law, the judges found, and there were none. The units already fitted may run, but the plants can no longer be made to keep them running at full load.",
+  "ru": "Высший суд вынес решение в пользу владельцев. Приказу, меняющему целую отрасль, нужны прямые слова в законе, постановили судьи, а их не было. Уже поставленные установки могут работать, но предприятия больше нельзя заставить держать их на полной мощности."
+ },
  "te_jud_docket_events.20.d_climate": {
   "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
   "ru": "Высший суд обязал правительство сократить выбросы страны. Государству известно об угрозе жизни граждан, постановили судьи, и оно обязано внести свой вклад в её предотвращение. Заводы спрашивают, насколько велика будет их доля."
  },
+ "te_jud_docket_events.20.d_damages": {
+  "en": "The highest court has ruled for the district. The companies knew what their product would do, the judges found, and must bear a part of the cost in proportion to what they sold. Other districts are adding up their own losses.",
+  "ru": "Высший суд вынес решение в пользу округа. Компании знали, что натворит их продукция, постановили судьи, и должны нести часть расходов соразмерно проданному. Другие округа подсчитывают собственные убытки."
+ },
  "te_jud_docket_events.20.d_dossier": {
   "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
   "ru": "Высший суд отменил приговор офицеру. Приговор, вынесенный на основании скрытых от защиты доказательств, заявили судьи, — это не приговор. Генеральный штаб протестует, а офицер просит вернуть ему прежнее звание."
+ },
+ "te_jud_docket_events.20.d_driver": {
+  "en": "The highest court has ruled for the family. Whoever puts a driver on the road answers for it, the judges found, and the software was the driver. The company has taken its cars off some streets while it works out what they may cost it.",
+  "ru": "Высший суд вынес решение в пользу семьи. Кто выпускает водителя на дорогу, тот за него и отвечает, постановили судьи, а водителем была программа. Компания убрала свои машины с некоторых улиц, пока подсчитывает, во что они могут ей обойтись."
  },
  "te_jud_docket_events.20.d_formula": {
   "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
@@ -27958,6 +28098,10 @@
  "te_jud_docket_events.20.d_gold": {
   "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
   "ru": "Высший суд вынес решение в пользу держателей облигаций. Государство вправе выбирать свои деньги, постановили судьи, но не вправе переписывать уже данное обещание. Казначейству придётся покрыть разницу по каждой облигации, обещавшей золото."
+ },
+ "te_jud_docket_events.20.d_robot": {
+  "en": "The highest court has ruled for the manufacturer. A tax must fall alike on those who do the same work, the judges found, and this one falls on a firm for how it does it. The tax stays on the books, but much of what it raised must be paid back.",
+  "ru": "Высший суд вынес решение в пользу промышленника. Налог должен равно ложиться на тех, кто делает одну и ту же работу, постановили судьи, а этот ложится на фирму за то, как она её делает. Налог остаётся в своде законов, но большую часть собранного придётся вернуть."
  },
  "te_jud_docket_events.20.d_schools": {
   "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
@@ -27970,6 +28114,10 @@
  "te_jud_docket_events.20.d_shift": {
   "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
   "ru": "Высший суд вынес решение в пользу рабочих. То, что знают машины, постановили судьи, взято у людей, которые их обучали, и за это нужно заплатить. Фирма должна выделить уволенным рабочим их долю, и другим фирмам придётся поступить так же."
+ },
+ "te_jud_docket_events.20.d_smoke": {
+  "en": "The highest court has ruled for the farmers. A works may not use the air over other people's land as its chimney, the judges found, and this one must cut its smoke or put out its furnaces. Other towns have sent for copies of the judgment.",
+  "ru": "Высший суд вынес решение в пользу фермеров. Завод не вправе превращать воздух над чужой землёй в свою дымовую трубу, постановили судьи, и этому заводу придётся сократить дым или погасить печи. Другие города запросили копии решения."
  },
  "te_jud_docket_events.20.d_strike": {
   "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
@@ -28011,13 +28159,25 @@
   "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
   "ru": "Высший суд запретил газете продолжать публикацию. Судьи постановили, что правительство вправе хранить свои бумаги в тайне и что копия, добытая вором, не даёт издателю никаких прав на них. Тираж изъят."
  },
+ "te_jud_docket_events.21.d_capture": {
+  "en": "The highest court has upheld the capture standard. The power to regulate smoke would mean little, the judges found, if it stopped at the part that does the most harm. The owners must fit the units and pay for them.",
+  "ru": "Высший суд оставил в силе норматив улавливания. Право регулировать дым мало чего стоило бы, постановили судьи, если бы кончалось на той его части, что вредит больше всего. Владельцы должны поставить установки и заплатить за них."
+ },
  "te_jud_docket_events.21.d_climate": {
   "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
   "ru": "Высший суд отклонил иск граждан. Опасность реальна, постановили судьи, но как с ней бороться — решать правительству. Адвокаты граждан призвали сторонников вынести вопрос на улицы."
  },
+ "te_jud_docket_events.21.d_damages": {
+  "en": "The highest court has ruled for the companies. The harm is real, the judges found, but it has too many authors for a court to divide it among them. The district's lawyers have said that they will ask for a law instead.",
+  "ru": "Высший суд вынес решение в пользу компаний. Вред настоящий, постановили судьи, но виновников слишком много, чтобы суд мог разделить его между ними. Юристы округа заявили, что вместо этого будут добиваться закона."
+ },
  "te_jud_docket_events.21.d_dossier": {
   "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
   "ru": "Высший суд оставил приговор в силе. Судьи постановили, что армейские суды вправе тайно слушать то, что безопасность страны требует держать в тайне. Семья офицера заявила, что не отступит."
+ },
+ "te_jud_docket_events.21.d_driver": {
+  "en": "The highest court has ruled for the company. The software met every standard the law sets for it, the judges found, and a maker who has met them is not to blame for a death it could not foresee. The family has asked who is.",
+  "ru": "Высший суд вынес решение в пользу компании. Программа отвечала всем требованиям, которые предъявляет к ней закон, постановили судьи, а выполнивший их производитель не виновен в смерти, которую не мог предвидеть. Семья спрашивает, кто же тогда виновен."
  },
  "te_jud_docket_events.21.d_formula": {
   "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
@@ -28026,6 +28186,10 @@
  "te_jud_docket_events.21.d_gold": {
   "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
   "ru": "Высший суд вынес решение не в пользу держателей облигаций. Право чеканить монету, постановили судьи, включает право определять, чем платить долг. Старые облигации будут оплачены бумажными деньгами по номиналу."
+ },
+ "te_jud_docket_events.21.d_robot": {
+  "en": "The highest court has upheld the robot tax. The choice of what to tax belongs to those who make the laws, the judges found, and a court has no better view of it. The manufacturer has been told to pay what it owes, with interest.",
+  "ru": "Высший суд оставил в силе налог на роботов. Выбирать, что облагать налогом, — дело тех, кто пишет законы, постановили судьи, и суду тут виднее не становится. Промышленнику велено выплатить долг с процентами."
  },
  "te_jud_docket_events.21.d_schools": {
   "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
@@ -28038,6 +28202,10 @@
  "te_jud_docket_events.21.d_shift": {
   "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
   "ru": "Высший суд вынес решение в пользу фирмы. Рабочим заплатили за их время, постановили судьи, и то, чему они за это время научили машины, принадлежит работодателю. Профсоюзы объявили день протеста."
+ },
+ "te_jud_docket_events.21.d_smoke": {
+  "en": "The highest court has ruled for the works. Some smoke is the price of living near industry, the judges found, and the loss to the fields is less than the loss to the town if the furnaces went out. The farmers may take the owners' price for the land.",
+  "ru": "Высший суд вынес решение в пользу завода. Некоторое количество дыма — это плата за жизнь рядом с промышленностью, постановили судьи, и потеря полей для города меньше, чем потеря от погасших печей. Фермеры могут принять предложенную владельцами плату за землю."
  },
  "te_jud_docket_events.21.d_strike": {
   "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",

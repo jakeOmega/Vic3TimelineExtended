@@ -169,17 +169,17 @@ je_frontier_ai = {
 				}
 			}
 			triggered_desc = {
-				desc = je_frontier_ai_status_ready
-				trigger = {
-					te_fai_can_activate = yes
-				}
-			}
-			triggered_desc = {
 				desc = je_frontier_ai_status_danger
 				trigger = {
 					te_fai_can_set_posture = yes
 					te_fai_cap_value >= 70
 					te_fai_gap > 45
+				}
+			}
+			triggered_desc = {
+				desc = je_frontier_ai_status_ready
+				trigger = {
+					te_fai_can_activate = yes
 				}
 			}
 			triggered_desc = {

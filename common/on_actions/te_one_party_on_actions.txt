@@ -60,13 +60,20 @@ te_ops_death_on_action = {
 	}
 }
 
-# ROOT = a country on the side that won or lost.
+# ROOT = a country on the side that won or lost. Only a country that gained or lost
+# by an enforced war goal counts, as in vanilla: an ally that merely stood by has
+# nothing to celebrate or explain. Nationalization wins a play of its own on the spot
+# (te_nz_run_play; te_nz_got stands on the host meanwhile), which is no war.
 on_won_war = {
 	on_actions = { te_ops_won_war_on_action }
 }
 
 te_ops_won_war_on_action = {
-	trigger = { te_ops_runs = yes }
+	trigger = {
+		te_ops_runs = yes
+		exists = scope:benefitted_from_wargoal
+		NOT = { has_variable = te_nz_got }
+	}
 	effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
 		add_modifier = { name = te_ops_war_won months = 36 }
@@ -78,7 +85,11 @@ on_lost_war = {
 }
 
 te_ops_lost_war_on_action = {
-	trigger = { te_ops_runs = yes }
+	trigger = {
+		te_ops_runs = yes
+		exists = scope:victim_of_wargoal
+		NOT = { scope:enemy_country ?= { has_variable = te_nz_got } }
+	}
 	effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
 		add_modifier = { name = te_ops_war_lost months = 36 }
