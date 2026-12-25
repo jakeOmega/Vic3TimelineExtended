@@ -42,3 +42,12 @@ when space race is disabled; enabled-system governance no longer needs an
 unrelated space-elevator building or era-12 technology (colonization begins in
 era 11). The monthly first-colony draw backfills existing saves, with a short
 pending flag preventing it from racing the delayed establishment event.
+
+## The society events in a later start
+
+`society_technology_events.1` to `.5`, `.9` and `.10` greet the pill, second-wave feminism, the sexual revolution and
+globalization as news, and only their technologies guard them. They and their entries in the monthly pool therefore ask
+`te_society_changes_are_news`, which is `always = yes` here. A companion mod that starts after those changes replaces
+`common/scripted_triggers/te_start_date_triggers.txt` (same path, every trigger defined) with `always = no` in it, and
+none of the seven ever fires. A companion that replaces the file must define this trigger whatever its date: left out, it
+is undefined. Test: `test_start_date_switches.py`.

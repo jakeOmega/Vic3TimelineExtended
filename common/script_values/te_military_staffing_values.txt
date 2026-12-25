@@ -10,6 +10,11 @@ te_mil_sailors_provided = { value = modifier:country_sailors_max_add }
 # The crews every ship of the country needs (TE_SELF_CHECK naval_crew_read checks that it reads).
 te_mil_crew_needed = { value = total_crew_needed }
 
+# The ships and Naval Administration levels the AI wants (zz_te_ai_navy_size.txt), and the ships it has, for
+# TE_SELF_CHECK ai_navy_goal.
+te_mil_navy_goal = { value = wanted_navy_size_script_value }
+te_mil_navy_ships = { value = navy_size }
+
 # The sailors the trim leaves: half again the crews needed, and 10,000 more for the ships the AI is building.
 te_mil_sailors_keep = {
 	value = te_mil_crew_needed

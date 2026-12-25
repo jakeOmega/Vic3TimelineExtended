@@ -43,6 +43,18 @@
   "en": "Ministry of Commerce",
   "ko": "상무부"
  },
+ "institution_ministry_of_commerce_board_of_trade": {
+  "en": "Board of Trade",
+  "ko": "무역위원회"
+ },
+ "institution_ministry_of_commerce_commissariat": {
+  "en": "People's Commissariat of Foreign Trade",
+  "ko": "대외무역 인민위원부"
+ },
+ "institution_ministry_of_commerce_department": {
+  "en": "Department of Commerce",
+  "ko": "상무부"
+ },
  "institution_ministry_of_commerce_desc": {
   "en": "The ministry promoting the nation's trade and commercial interests at home and abroad.",
   "ko": "국내외에서 자국의 무역과 상업 이익을 증진하는 부처입니다."
@@ -51,25 +63,61 @@
   "en": "Ministry of Consumer Protection",
   "ko": "소비자보호부"
  },
+ "institution_ministry_of_consumer_protection_bureau": {
+  "en": "Consumer Protection Bureau",
+  "ko": "소비자보호국"
+ },
+ "institution_ministry_of_consumer_protection_committee": {
+  "en": "State Committee for Standards",
+  "ko": "국가표준위원회"
+ },
  "institution_ministry_of_consumer_protection_desc": {
   "en": "Safeguarding the public from unsafe goods and unscrupulous sellers.",
   "ko": "안전하지 않은 상품과 부도덕한 판매자로부터 대중을 보호합니다."
+ },
+ "institution_ministry_of_consumer_protection_fair_trading": {
+  "en": "Office of Fair Trading",
+  "ko": "공정거래청"
  },
  "institution_ministry_of_culture": {
   "en": "Ministry of Culture",
   "ko": "문화부"
  },
+ "institution_ministry_of_culture_commissariat": {
+  "en": "People's Commissariat for Enlightenment",
+  "ko": "계몽 인민위원부"
+ },
  "institution_ministry_of_culture_desc": {
   "en": "Fostering the national culture and spreading it at home and abroad.",
   "ko": "민족 문화를 진흥하고 국내외에 널리 알립니다."
+ },
+ "institution_ministry_of_culture_pontifical": {
+  "en": "Pontifical Council for Culture",
+  "ko": "교황청 문화평의회"
  },
  "institution_ministry_of_foreign_affairs": {
   "en": "Ministry of Foreign Affairs",
   "ko": "외무부"
  },
+ "institution_ministry_of_foreign_affairs_commissariat": {
+  "en": "People's Commissariat for Foreign Affairs",
+  "ko": "외무 인민위원부"
+ },
+ "institution_ministry_of_foreign_affairs_department": {
+  "en": "Department of State",
+  "ko": "국무부"
+ },
  "institution_ministry_of_foreign_affairs_desc": {
   "en": "The diplomatic corps representing the nation's interests abroad.",
   "ko": "해외에서 자국의 이익을 대변하는 외교관 조직입니다."
+ },
+ "institution_ministry_of_foreign_affairs_foreign_office": {
+  "en": "Foreign Office",
+  "ko": "외무성"
+ },
+ "institution_ministry_of_foreign_affairs_secretariat": {
+  "en": "Secretariat of State",
+  "ko": "교황청 국무원"
  },
  "institution_ministry_of_intelligence_and_security": {
   "en": "Ministry of Intelligence and Security",
@@ -94,6 +142,14 @@
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
   "ko": "국제원조부"
+ },
+ "institution_ministry_of_international_aid_agency": {
+  "en": "Agency for International Development",
+  "ko": "국제개발처"
+ },
+ "institution_ministry_of_international_aid_committee": {
+  "en": "Committee for Foreign Economic Relations",
+  "ko": "대외경제관계위원회"
  },
  "institution_ministry_of_international_aid_desc": {
   "en": "Channeling the nation's aid and development funds to other countries.",
@@ -147,28 +203,76 @@
   "en": "Ministry of Refugee Affairs",
   "ko": "난민부"
  },
+ "institution_ministry_of_refugee_affairs_committee": {
+  "en": "Committee for Resettlement",
+  "ko": "이주위원회"
+ },
  "institution_ministry_of_refugee_affairs_desc": {
   "en": "Receiving and settling those who flee to the nation for safety.",
   "ko": "안전을 찾아 이 나라로 피난 온 사람들을 받아들이고 정착시킵니다."
+ },
+ "institution_ministry_of_refugee_affairs_office": {
+  "en": "Office of Refugee Resettlement",
+  "ko": "난민재정착지원국"
  },
  "institution_ministry_of_religion": {
   "en": "Ministry of Religion",
   "ko": "종교부"
  },
+ "institution_ministry_of_religion_council": {
+  "en": "Council for Religious Affairs",
+  "ko": "종교문제평의회"
+ },
  "institution_ministry_of_religion_desc": {
   "en": "Overseeing the nation's religious life and upholding the state faith.",
   "ko": "국가의 종교 생활을 감독하고 국교를 수호합니다."
+ },
+ "institution_ministry_of_religion_dicastery": {
+  "en": "Dicastery for the Faith",
+  "ko": "신앙교리부"
+ },
+ "institution_ministry_of_religion_endowments": {
+  "en": "Ministry of Religious Endowments",
+  "ko": "종교재산부"
+ },
+ "institution_ministry_of_religion_synod": {
+  "en": "Holy Synod",
+  "ko": "신성 종무원"
  },
  "institution_ministry_of_science": {
   "en": "Ministry of Science",
   "ko": "과학부"
  },
+ "institution_ministry_of_science_academy": {
+  "en": "Academy of Sciences",
+  "ko": "과학 아카데미"
+ },
+ "institution_ministry_of_science_department": {
+  "en": "Office of Scientific Research",
+  "ko": "과학연구개발국"
+ },
  "institution_ministry_of_science_desc": {
   "en": "Funding and coordinating the nation's scientific research.",
   "ko": "국가의 과학 연구에 자금을 지원하고 조정합니다."
  },
+ "institution_ministry_of_science_pontifical": {
+  "en": "Pontifical Academy of Sciences",
+  "ko": "교황청 과학원"
+ },
  "institution_ministry_of_the_environment": {
   "en": "Ministry of the Environment",
+  "ko": "환경부"
+ },
+ "institution_ministry_of_the_environment_agency": {
+  "en": "Environmental Protection Agency",
+  "ko": "환경보호청"
+ },
+ "institution_ministry_of_the_environment_committee": {
+  "en": "State Committee for Nature Protection",
+  "ko": "국가자연보호위원회"
+ },
+ "institution_ministry_of_the_environment_department": {
+  "en": "Department of the Environment",
   "ko": "환경부"
  },
  "institution_ministry_of_the_environment_desc": {
@@ -183,9 +287,25 @@
   "en": "Tasked with ensuring that no citizen thinks otherwise than the state.",
   "ko": "어떤 시민도 국가와 다르게 생각하지 않도록 하는 임무를 맡습니다."
  },
+ "institution_ministry_of_thought_control_holy_office": {
+  "en": "Holy Office",
+  "ko": "검사성성"
+ },
+ "institution_ministry_of_thought_control_ideology": {
+  "en": "Department of Ideological Work",
+  "ko": "사상공작부"
+ },
  "institution_ministry_of_urban_planning": {
   "en": "Ministry of Urban Planning",
   "ko": "도시계획부"
+ },
+ "institution_ministry_of_urban_planning_committee": {
+  "en": "State Committee for Construction",
+  "ko": "국가건설위원회"
+ },
+ "institution_ministry_of_urban_planning_department": {
+  "en": "Department of Housing and Urban Development",
+  "ko": "주택도시개발부"
  },
  "institution_ministry_of_urban_planning_desc": {
   "en": "Directing the growth and rebuilding of the nation's cities.",

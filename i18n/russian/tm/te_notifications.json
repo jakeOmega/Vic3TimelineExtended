@@ -456,8 +456,8 @@
   "ru": "$ch_we_cup_name$"
  },
  "notification_ch_we_held_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
-  "ru": "Страна [SCOPE.sCountry('ch_we_host').GetName] провела событие «$ch_we_fair_name$»."
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the [GetPlayer.GetCustom('ch_we_fair_this_name')].",
+  "ru": "Страна [SCOPE.sCountry('ch_we_host').GetName] провела событие «[GetPlayer.GetCustom('ch_we_fair_this_name')]»."
  },
  "notification_ch_we_held_fair_name": {
   "en": "The $ch_we_fair_name$",
@@ -942,6 +942,30 @@
  "notification_gp_support_declined_notice_name": {
   "en": "A Colonial Power Keeps Its Distance",
   "ru": "Колониальная держава держится в стороне"
+ },
+ "notification_gw_aerosol_flying_again_notice_desc": {
+  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
+  "ru": "В мире теплее, чем допускает наша цель, и страны, скрывавшие это потепление, больше не скрывают его в достаточной мере. Наши самолёты снова поднялись в воздух, и мы за них платим."
+ },
+ "notification_gw_aerosol_flying_again_notice_name": {
+  "en": "Our Aerosol Fleet Is Flying Again",
+  "ru": "Наш аэрозольный флот снова летает"
+ },
+ "notification_gw_haze_bill_paid_notice_desc": {
+  "en": "The country flying the largest haze has paid what we asked for the harm. In return we accept the haze for ten years.",
+  "ru": "Страна с самой большой дымкой выплатила то, что мы потребовали за ущерб. Взамен мы принимаем дымку на десять лет."
+ },
+ "notification_gw_haze_bill_paid_notice_name": {
+  "en": "Our Claim Over the Haze Is Paid",
+  "ru": "Наш иск из-за дымки оплачен"
+ },
+ "notification_gw_haze_bill_refused_notice_desc": {
+  "en": "The country flying the largest haze refuses to pay for the harm we say it has done us.",
+  "ru": "Страна с самой большой дымкой отказывается платить за ущерб, который, по нашим словам, она нам причинила."
+ },
+ "notification_gw_haze_bill_refused_notice_name": {
+  "en": "Our Claim Over the Haze Is Refused",
+  "ru": "Наш иск из-за дымки отклонён"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2835,6 +2859,46 @@
   "en": "A Culture Merge Begins in Our Sphere",
   "ru": "Начинается слияние культур в нашей сфере"
  },
+ "notification_te_ct_file_out_desc": {
+  "en": "The public has learned that our own informant helped to plan the crime they reported, and that we kept it from the court. [concept_te_ct_resentment] rises by 20.",
+  "ru": "Общество узнало, что наш собственный осведомитель помогал планировать преступление, о котором сам донёс, а мы скрыли это от суда. [concept_te_ct_resentment] растёт на 20."
+ },
+ "notification_te_ct_file_out_name": {
+  "en": "The File Comes Out",
+  "ru": "Досье всплывает"
+ },
+ "notification_te_ct_foiled_desc": {
+  "en": "The police have arrested [GetPlayer.GetCustom('te_ct_cause_cell')] before it could act.",
+  "ru": "Полиция успела раньше, чем был нанесён удар: задержана [GetPlayer.GetCustom('te_ct_cause_cell')]."
+ },
+ "notification_te_ct_foiled_name": {
+  "en": "Attack Foiled",
+  "ru": "Нападение предотвращено"
+ },
+ "notification_te_ct_strike_major_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed many people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen sharply.",
+  "ru": "По версии полиции, за нападением, унёсшим жизни многих людей в области [SCOPE.sState('te_ct_state').GetName], стоит [GetPlayer.GetCustom('te_ct_cause_cell')]. Налоги и приток людей там падают на год, а [concept_te_ct_fear|l] резко вырос."
+ },
+ "notification_te_ct_strike_major_name": {
+  "en": "Major Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ru": "Крупное нападение: [SCOPE.sState('te_ct_state').GetName]"
+ },
+ "notification_te_ct_strike_minor_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack in [SCOPE.sState('te_ct_state').GetName]. The damage is small. Taxes and arrivals there fall for a year.",
+  "ru": "По версии полиции, за нападением в области [SCOPE.sState('te_ct_state').GetName] стоит [GetPlayer.GetCustom('te_ct_cause_cell')]. Ущерб невелик. Налоги и приток людей там падают на год."
+ },
+ "notification_te_ct_strike_minor_name": {
+  "en": "Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ru": "Нападение в области [SCOPE.sState('te_ct_state').GetName]"
+ },
+ "notification_te_ct_strike_serious_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed and injured people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen.",
+  "ru": "По версии полиции, за нападением, при котором в области [SCOPE.sState('te_ct_state').GetName] погибли и пострадали люди, стоит [GetPlayer.GetCustom('te_ct_cause_cell')]. Налоги и приток людей там падают на год, а [concept_te_ct_fear|l] вырос."
+ },
+ "notification_te_ct_strike_serious_name": {
+  "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ru": "Серьёзное нападение: [SCOPE.sState('te_ct_state').GetName]"
+ },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
   "ru": "Ударная кампания продлилась пять лет и завершилась. Она не может вернуться в течение десяти лет."
@@ -3486,6 +3550,46 @@
  "notification_te_pb_regime_swapped_name": {
   "en": "Bloc Principle Follows the New Government",
   "ru": "Принцип блока следует за новым правительством"
+ },
+ "notification_te_px_client_fell_notice_desc": {
+  "en": "The country we armed has lost its war and its independence. The arms we sent are still there.",
+  "ru": "Страна, которую мы вооружали, проиграла войну и лишилась независимости. Присланное нами оружие всё ещё там."
+ },
+ "notification_te_px_client_fell_notice_name": {
+  "en": "Our Client Is Gone",
+  "ru": "Получателя нашего оружия больше нет"
+ },
+ "notification_te_px_client_stands_notice_desc": {
+  "en": "The war is over and [SCOPE.sCountry('te_px_c').GetName] still stands. It will remember who armed it.",
+  "ru": "Война окончена, и страна [SCOPE.sCountry('te_px_c').GetName] выстояла. Она запомнит, кто её вооружал."
+ },
+ "notification_te_px_client_stands_notice_name": {
+  "en": "Our Client Came Through",
+  "ru": "Получатель нашего оружия выстоял"
+ },
+ "notification_te_px_demand_met_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped sending arms to [SCOPE.sCountry('te_px_c').GetName], as we demanded.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] прекратила поставки оружия стране [SCOPE.sCountry('te_px_c').GetName], как мы и требовали."
+ },
+ "notification_te_px_demand_met_notice_name": {
+  "en": "The Arms Have Stopped",
+  "ru": "Поставки оружия прекращены"
+ },
+ "notification_te_px_demand_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming [SCOPE.sCountry('te_px_c').GetName]. For six months, [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] будет и дальше вооружать страну [SCOPE.sCountry('te_px_c').GetName]. В течение шести месяцев [concept_war_support|l] в нашей войне, где противник — [SCOPE.sCountry('te_px_c').GetName], растёт быстрее."
+ },
+ "notification_te_px_demand_refused_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ru": "Наше требование отвергнуто"
+ },
+ "notification_te_px_enemy_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to [SCOPE.sCountry('te_px_c').GetName], which is at war with us.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] шлёт оружие и деньги стране [SCOPE.sCountry('te_px_c').GetName], которая воюет с нами."
+ },
+ "notification_te_px_enemy_armed_notice_name": {
+  "en": "Our Enemy Is Being Armed",
+  "ru": "Нашего врага вооружают"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

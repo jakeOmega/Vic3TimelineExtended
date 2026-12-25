@@ -176,7 +176,11 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
   than the hook: compare it with vanilla's 1.15 uses before dropping the helpers. A
   `TE_SELF_CHECK BROKEN treaty_reparations_gate` line means `can_create_treaty` refused the Reparations article with
   the payer's record just set (its `visible` / `possible` don't see the record, or `scope:other_country` is unbound
-  there), so every reparation is paid directly and neither verdict above can appear: fix the article's gate. Also check: the treaty shows in both countries' diplomacy panels, named and with the state or
+  there), so every reparation is paid directly and neither verdict above can appear: fix the article's gate. Since
+  2026-12-25 it is logged only where the two countries could have a treaty at all; a pair that is not diplomatically
+  relevant to each other, is at war or already holds the article logs `TE_PROBE treaty_reparations_gate refused` once
+  and is paid directly, as meant. (A 1946 start read BROKEN on 1952.7.13, both names blank; the article itself had
+  read OK in 2026-11's game, below, so an irrelevant pair is the likely cause, not proven.) Also check: the treaty shows in both countries' diplomacy panels, named and with the state or
   Reparations article; the treasuries move by the sum the option's tooltip showed, once; the state does not move
   back, and nothing is paid twice, if the treaty is later withdrawn.
   **2026-11-12: `treaty_reparations` read OK** (a 1.15.1 game, launch of 21:13, 1938.6.3, `paid=12267`): a

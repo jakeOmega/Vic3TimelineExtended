@@ -2207,6 +2207,14 @@
   "en": "The colony on $sr_site_name_callisto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ko": "$sr_site_name_callisto$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
+ "building_sr_site_caloris": {
+  "en": "$sr_site_name_caloris$ Colony",
+  "ko": "$sr_site_name_caloris$ 식민지"
+ },
+ "building_sr_site_caloris_desc": {
+  "en": "The colony at $sr_site_name_caloris$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "수성의 $sr_site_name_caloris$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_ceres": {
   "en": "$sr_site_name_ceres$ Colony",
   "ko": "$sr_site_name_ceres$ 식민지"
@@ -2311,6 +2319,22 @@
   "en": "The colony on $sr_site_name_io$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ko": "$sr_site_name_io$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
+ "building_sr_site_kraken_mare": {
+  "en": "$sr_site_name_kraken_mare$ Colony",
+  "ko": "$sr_site_name_kraken_mare$ 식민지"
+ },
+ "building_sr_site_kraken_mare_desc": {
+  "en": "The colony at $sr_site_name_kraken_mare$ on Titan, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "타이탄의 $sr_site_name_kraken_mare$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
+ "building_sr_site_maat_mons": {
+  "en": "$sr_site_name_maat_mons$ Colony",
+  "ko": "$sr_site_name_maat_mons$ 식민지"
+ },
+ "building_sr_site_maat_mons_desc": {
+  "en": "The colony at $sr_site_name_maat_mons$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "금성의 $sr_site_name_maat_mons$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
  "building_sr_site_makemake": {
   "en": "$sr_site_name_makemake$ Colony",
   "ko": "$sr_site_name_makemake$ 식민지"
@@ -2326,6 +2350,14 @@
  "building_sr_site_marius_hills_desc": {
   "en": "The colony at $sr_site_name_marius_hills$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ko": "달의 $sr_site_name_marius_hills$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
+ "building_sr_site_maxwell_montes": {
+  "en": "$sr_site_name_maxwell_montes$ Colony",
+  "ko": "$sr_site_name_maxwell_montes$ 식민지"
+ },
+ "building_sr_site_maxwell_montes_desc": {
+  "en": "The colony at $sr_site_name_maxwell_montes$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "금성의 $sr_site_name_maxwell_montes$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_mercury": {
   "en": "$sr_site_name_mercury$ Colony",
@@ -2406,6 +2438,14 @@
  "building_sr_site_psyche_desc": {
   "en": "The colony on $sr_site_name_psyche$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ko": "$sr_site_name_psyche$의 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
+ },
+ "building_sr_site_rachmaninoff": {
+  "en": "$sr_site_name_rachmaninoff$ Colony",
+  "ko": "$sr_site_name_rachmaninoff$ 식민지"
+ },
+ "building_sr_site_rachmaninoff_desc": {
+  "en": "The colony at $sr_site_name_rachmaninoff$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ko": "수성의 $sr_site_name_rachmaninoff$에 있는 식민지로, 식민지 할양 조약 조항으로 한 국가에서 다른 국가로 넘길 수 있도록 여기에 이름을 올려 둔 것입니다. 실제로 건설되지는 않습니다."
  },
  "building_sr_site_rhea": {
   "en": "$sr_site_name_rhea$ Colony",

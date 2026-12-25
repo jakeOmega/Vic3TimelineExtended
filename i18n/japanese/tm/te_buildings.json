@@ -2207,6 +2207,14 @@
   "en": "The colony on $sr_site_name_callisto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ja": "$sr_site_name_callisto$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
  },
+ "building_sr_site_caloris": {
+  "en": "$sr_site_name_caloris$ Colony",
+  "ja": "$sr_site_name_caloris$植民地"
+ },
+ "building_sr_site_caloris_desc": {
+  "en": "The colony at $sr_site_name_caloris$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ja": "水星の$sr_site_name_caloris$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
+ },
  "building_sr_site_ceres": {
   "en": "$sr_site_name_ceres$ Colony",
   "ja": "$sr_site_name_ceres$植民地"
@@ -2311,6 +2319,22 @@
   "en": "The colony on $sr_site_name_io$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ja": "$sr_site_name_io$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
  },
+ "building_sr_site_kraken_mare": {
+  "en": "$sr_site_name_kraken_mare$ Colony",
+  "ja": "$sr_site_name_kraken_mare$植民地"
+ },
+ "building_sr_site_kraken_mare_desc": {
+  "en": "The colony at $sr_site_name_kraken_mare$ on Titan, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ja": "タイタンの$sr_site_name_kraken_mare$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
+ },
+ "building_sr_site_maat_mons": {
+  "en": "$sr_site_name_maat_mons$ Colony",
+  "ja": "$sr_site_name_maat_mons$植民地"
+ },
+ "building_sr_site_maat_mons_desc": {
+  "en": "The colony at $sr_site_name_maat_mons$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ja": "金星の$sr_site_name_maat_mons$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
+ },
  "building_sr_site_makemake": {
   "en": "$sr_site_name_makemake$ Colony",
   "ja": "$sr_site_name_makemake$植民地"
@@ -2326,6 +2350,14 @@
  "building_sr_site_marius_hills_desc": {
   "en": "The colony at $sr_site_name_marius_hills$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ja": "月の$sr_site_name_marius_hills$にある植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
+ },
+ "building_sr_site_maxwell_montes": {
+  "en": "$sr_site_name_maxwell_montes$ Colony",
+  "ja": "$sr_site_name_maxwell_montes$植民地"
+ },
+ "building_sr_site_maxwell_montes_desc": {
+  "en": "The colony at $sr_site_name_maxwell_montes$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ja": "金星の$sr_site_name_maxwell_montes$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
  },
  "building_sr_site_mercury": {
   "en": "$sr_site_name_mercury$ Colony",
@@ -2406,6 +2438,14 @@
  "building_sr_site_psyche_desc": {
   "en": "The colony on $sr_site_name_psyche$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "ja": "$sr_site_name_psyche$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
+ },
+ "building_sr_site_rachmaninoff": {
+  "en": "$sr_site_name_rachmaninoff$ Colony",
+  "ja": "$sr_site_name_rachmaninoff$植民地"
+ },
+ "building_sr_site_rachmaninoff_desc": {
+  "en": "The colony at $sr_site_name_rachmaninoff$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "ja": "水星の$sr_site_name_rachmaninoff$の植民地。植民地の割譲の条約条項で、ある国から別の国へ移せるように、ここに名前を置いている。建設されることはない。"
  },
  "building_sr_site_rhea": {
   "en": "$sr_site_name_rhea$ Colony",

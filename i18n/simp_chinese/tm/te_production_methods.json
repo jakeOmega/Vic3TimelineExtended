@@ -5959,6 +5959,10 @@
   "en": "Geophysical Survey Techniques",
   "zh": "地球物理勘测技术"
  },
+ "pm_geothermal_fields": {
+  "en": "Geothermal Fields",
+  "zh": "地热田"
+ },
  "pm_getzner_bludenz_textile_works": {
   "en": "Getzner Bludenz Textile Works",
   "zh": "格茨纳布卢登茨纺织厂"
@@ -8091,6 +8095,10 @@
   "en": "Growth hormone brewed by engineered bacteria, given by injection or implant, makes each animal put on more lean meat from the same feed. The herds are also dosed against the diseases that spread through crowded pens.",
   "zh": "由工程细菌酿造的生长激素，通过注射或植入给予，使每头牲畜在同样的饲料下长出更多瘦肉。畜群还要用药预防在拥挤围栏中传播的疾病。"
  },
+ "pm_regimental_chaplains": {
+  "en": "Regimental Chaplains",
+  "zh": "随团牧师"
+ },
  "pm_regional_branding_building_furniture_manufactory": {
   "en": "Regional Marketing",
   "zh": "地区营销"
@@ -8974,6 +8982,14 @@
  "pm_trade_center_trade_quantity_advanced_4": {
   "en": "Autonomous Logistics",
   "zh": "自主物流"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers": {
+  "en": "Hired Carriers",
+  "zh": "雇佣承运商"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers_desc": {
+  "en": "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade.",
+  "zh": "外国商人前来收货，用马车、驳船和铁路运走。贸易中心无需自有商船，但每名雇员经手的贸易量很少。"
  },
  "pm_transistors": {
   "en": "Transistors",

@@ -1596,8 +1596,15 @@ economy changes. The rule is about who speaks for it abroad.
 
    The mod's own subjugation action (`te_force_become_subject`) produces only tributaries,
    dominions and protectorates. A member subjugated that way therefore stays represented.
-   Suspension comes from the vanilla paths: the puppet and other subject war goals, the
-   decrease-autonomy actions, and releases as a subject.
+   - **A government marked unrecognized is not eligible** (2026-12-24, for a 2026 start's Taiwan, Kosovo and the
+     like). The mark is the country variable `un_unrecognized_government`, which a companion mod sets on each such
+     country at its start (`set_variable = un_unrecognized_government`). Nothing in this mod sets it, so no other game
+     changes. A marked country can't join by button, charter or treaty, and is no pariah for staying out;
+     `remove_variable` opens the door. One that is a member already keeps its seat. Read it through
+     `un_government_unrecognized`.
+   - **`is_country_type = unrecognized` is not that mark.** It is the standing the great powers denied Qing China or
+     Persia in 1836. Decolonization ends it (`tech_marker_grants_on_action`, monthly), so in a late start it would lapse
+     at once, and gating the UN on it would shut those countries out of an early UN in ordinary games.
 2. **One trigger for every way in.** These all ask `un_membership_eligible`, where each used to
    ask `is_subject = no` and not decentralized:
    - the Join button;

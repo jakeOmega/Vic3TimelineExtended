@@ -111,6 +111,14 @@
   "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
   "de": "Keine zweite Belastung: Die Zeile $country_expenses_add$ enthält diesen Betrag bereits. Er wird wiederholt, damit der Reiter „Aufschlüsselung“ der Etat-Tafel ihn unter Vereinte Nationen aufführen kann."
  },
+ "country_te_budget_income_colony_exports_add": {
+  "en": "Breakdown: Colony Exports",
+  "de": "Aufschlüsselung: Kolonieexporte"
+ },
+ "country_te_budget_income_colony_exports_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Colony Exports.",
+  "de": "Keine zweite Zahlung: Die Zeile $country_tax_income_add$ enthält diesen Betrag bereits. Er wird wiederholt, damit der Reiter „Aufschlüsselung“ der Etat-Tafel ihn unter Kolonieexporte aufführen kann."
+ },
  "country_te_budget_income_pension_reform_add": {
   "en": "Breakdown: Pension Reform",
   "de": "Aufschlüsselung: Rentenreform"
@@ -546,6 +554,14 @@
  "te_budget_chart_source_expense_un_tt": {
   "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]",
   "de": "#b Vereinte Nationen#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]"
+ },
+ "te_budget_chart_source_income_colony_exports": {
+  "en": "Colony Exports",
+  "de": "Kolonieexporte"
+ },
+ "te_budget_chart_source_income_colony_exports_tt": {
+  "en": "#b Colony Exports#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]",
+  "de": "#b Kolonieexporte#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]"
  },
  "te_budget_chart_source_income_pension_reform": {
   "en": "Pension Reform",

@@ -15,6 +15,10 @@
   "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
   "ja": "この指導者は、植民地支配は誤りであり、植民地化された人々は自らを統治すべきだと考えている。"
  },
+ "ideology_corpocratic_movement_desc": {
+  "en": "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners.",
+  "ja": "この運動は、国家が企業のように、株を持つ人々によって、その人々のために運営されることを望む。所有者の上に立とうとする君主、教会、評議会に反対する。"
+ },
  "ideology_corporate": {
   "en": "Corpocrat",
   "ja": "コーポクラット"
