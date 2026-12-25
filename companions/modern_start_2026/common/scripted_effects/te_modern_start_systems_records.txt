@@ -701,3 +701,13 @@ te_modern_start_country_marks = {
 		set_variable = { name = gw_carbon_tax_policy value = yes }
 	}
 }
+
+# No scope: names the landlocked countries that still can't reach the world market
+te_modern_start_log_cut_off = {
+	every_country = {
+		limit = {
+			te_modern_start_is_cut_off = yes
+		}
+		debug_log = "TE_MODERN_START cut_off [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName]"
+	}
+}
