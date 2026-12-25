@@ -67,7 +67,7 @@ te_jmap_ce_colony_count = {
 colonial_low_acceptance_count = {
 	value = 0
 	every_scope_state = {
-		limit = { colonial_state_low_acceptance_colony = yes }
+		limit = { colonial_state_low_acceptance_weighs = yes }
 		add = 1
 	}
 }
@@ -2013,7 +2013,7 @@ colonial_territory_disp_weight = {
 colonial_territory_disp_weight_acceptance = {
 	value = 0
 	if = {
-		limit = { colonial_state_low_acceptance_colony = yes }
+		limit = { colonial_state_low_acceptance_weighs = yes }
 		add = colonial_low_acceptance_per_colony
 	}
 	if = {

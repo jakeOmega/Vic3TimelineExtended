@@ -1,0 +1,494 @@
+﻿# ============================================================================
+# THE ROAD TO SELF-GOVERNMENT - effects
+# (docs/systems/mod_systems/decolonization.md, "The Road to Self-Government")
+#
+# An empire promises a territory or a colonial subject its independence in 5, 10 or 15
+# years. The release itself is the Colonial Empire's own (form_decolonized_country,
+# decol_free_offered_subject). Variables:
+#   on the seat (the promised state) or on the subject country
+#     te_sg_left      months to the day
+#     te_sg_total     months of the whole road, for what the new country starts with
+#     te_sg_by        the empire that promised
+#     te_sg_trust     under the UN's trusteeship: can't be put off or taken back
+#     te_sg_put_off   put off once already
+#     te_sg_asked     the day's event is out (timed)
+#     te_sg_broken    a promise was broken here (ten years)
+#   on each state that leaves with the seat, and the seat
+#     te_sg_seat, te_sg_by, te_sg_ministers (its ministers govern)
+#   on the empire
+#     te_sg_open, te_sg_count_* (monthly), te_sg_distrust (five years), te_sg_ai_wait,
+#     te_sg_opinion (the interest groups have reacted, timed)
+#   on a movement
+#     te_sg_calmed (its people hold a promise), te_sg_betrayed (five years)
+# ============================================================================
+
+# ---- A promise ----
+
+# Scope: the empire; scope:te_sg_place, the territory. $MONTHS$: 60, 120 or 180.
+te_sg_promise_territory = {
+	save_scope_as = te_sg_empire
+	set_variable = te_sg_open
+	scope:te_sg_place = {
+		# marks of a promise that ended with the land in other hands
+		te_sg_clear_state = yes
+		if = {
+			limit = { has_variable = te_sg_trust_asked }
+			remove_variable = te_sg_trust_asked
+			set_variable = te_sg_trust
+		}
+		_decolonization_preview_region = {
+			REGION_VAR = te_sg_region
+			COUNT_VAR = te_sg_region_count
+			CULTURE_SCOPE = te_sg_people
+		}
+		set_variable = { name = te_sg_left value = $MONTHS$ }
+		set_variable = { name = te_sg_total value = $MONTHS$ }
+	}
+	every_scope_state = {
+		limit = { has_variable = te_sg_region }
+		remove_variable = te_sg_region
+		# a neighbor promised with another territory stays with that one
+		if = {
+			limit = { te_sg_state_kept = no }
+			if = {
+				limit = { NOT = { this = scope:te_sg_place } }
+				te_sg_clear_state = yes		# another empire's promise, from before we held it
+			}
+			set_variable = { name = te_sg_seat value = scope:te_sg_place }
+			set_variable = { name = te_sg_by value = scope:te_sg_empire }
+			remove_variable = te_sg_ministers
+		}
+	}
+	remove_variable = te_sg_region_count
+	te_sg_after_promise = yes
+}
+
+# Scope: the empire; scope:te_sg_land, a direct subject.
+te_sg_promise_subject = {
+	save_scope_as = te_sg_empire
+	set_variable = te_sg_open
+	scope:te_sg_land = {
+		set_variable = { name = te_sg_left value = $MONTHS$ }
+		set_variable = { name = te_sg_total value = $MONTHS$ }
+		set_variable = { name = te_sg_by value = scope:te_sg_empire }
+	}
+	te_sg_after_promise = yes
+}
+
+# The road's event: the promise for whichever it is about. Scope: the empire.
+te_sg_event_promise = {
+	custom_tooltip = {
+		text = $TEXT$
+		if = {
+			limit = { exists = scope:te_sg_land }
+			te_sg_promise_subject = { MONTHS = $MONTHS$ }
+		}
+		else = {
+			te_sg_promise_territory = { MONTHS = $MONTHS$ }
+		}
+		te_sg_refresh = yes
+		te_sg_show = yes
+	}
+}
+
+te_sg_after_promise = {
+	# One copy at a time, however many promises we make
+	if = {
+		limit = { NOT = { has_variable = te_sg_opinion } }
+		set_variable = { name = te_sg_opinion value = yes days = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	}
+}
+
+# ---- The month ----
+
+# Scope: the empire, with te_sg_open; scope:te_sg_empire.
+te_sg_month = {
+	# A state whose territory has left us is held to nothing. Not while a civil war of our
+	# own decides whose the territory is.
+	if = {
+		limit = { colonial_in_own_civil_war = no }
+		every_scope_state = {
+			limit = {
+				te_sg_state_kept = yes
+				NOT = { var:te_sg_seat ?= { te_sg_is_seat = yes owner = scope:te_sg_empire } }
+			}
+			te_sg_clear_state = yes
+		}
+	}
+	every_scope_state = {
+		limit = { te_sg_is_seat = yes }
+		te_sg_count_down = yes
+	}
+	every_direct_subject = {
+		limit = { te_sg_subject_kept = yes }
+		te_sg_count_down = yes
+	}
+	te_sg_refresh = yes
+	te_sg_day_comes = yes
+}
+
+# Scope: the seat or the subject.
+te_sg_count_down = {
+	change_variable = { name = te_sg_left add = -1 }
+	clamp_variable = { name = te_sg_left min = 0 max = 240 }
+}
+
+# What the promises do now: the ministers, the subjects' liberty desire, the movements, the
+# counts. Closes the record once nothing is promised. At most once in an effect: the AI's
+# promise leaves it to the te_sg_month that follows, since a second run would not see the
+# first one's modifiers and would stack them. Scope: the empire; scope:te_sg_empire.
+te_sg_refresh = {
+	every_scope_state = {
+		limit = {
+			te_sg_state_kept = yes
+			NOT = { has_variable = te_sg_ministers }
+			var:te_sg_seat = {
+				OR = {
+					has_variable = te_sg_trust
+					te_sg_left_display <= te_sg_ministers_months
+				}
+			}
+		}
+		set_variable = te_sg_ministers
+	}
+	every_direct_subject = {
+		limit = { te_sg_subject_kept = yes }
+		remove_modifier_if_exists_effect = { MODIFIER = te_sg_subject_promised_modifier }
+		add_modifier = { name = te_sg_subject_promised_modifier days = 45 }
+	}
+	set_variable = { name = te_sg_count_states value = 0 }
+	set_variable = { name = te_sg_count_free value = 0 }
+	set_variable = { name = te_sg_count_all value = 0 }
+	every_scope_state = {
+		limit = { is_decolonization_eligible_state = yes }
+		scope:te_sg_empire = { change_variable = { name = te_sg_count_all add = 1 } }
+		if = {
+			limit = { te_sg_state_kept = no }
+			scope:te_sg_empire = {
+				change_variable = { name = te_sg_count_free add = 1 }
+				change_variable = { name = te_sg_count_states add = 1 }
+			}
+		}
+	}
+	every_direct_subject = {
+		limit = { is_qualifying_colonial_subject = yes }
+		scope:te_sg_empire = { change_variable = { name = te_sg_count_all add = 1 } }
+		if = {
+			limit = { te_sg_subject_kept = no }
+			scope:te_sg_empire = { change_variable = { name = te_sg_count_free add = 1 } }
+		}
+	}
+	every_political_movement = {
+		limit = {
+			te_reb_kind_of_people = yes
+			NOT = { has_variable = te_sg_betrayed }
+		}
+		save_scope_as = te_sg_mv
+		remove_modifier_if_exists_effect = { MODIFIER = te_sg_promised_modifier }
+		if = {
+			limit = {
+				scope:te_sg_empire = {
+					any_scope_state = {
+						te_sg_state_kept = yes
+						state_region = { is_homeland = scope:te_sg_mv.culture }
+					}
+				}
+			}
+			set_variable = { name = te_sg_calmed days = 45 }
+			add_modifier = { name = te_sg_promised_modifier days = 45 }
+		}
+		else = {
+			remove_variable = te_sg_calmed
+		}
+	}
+	if = {
+		limit = {
+			NOT = { any_scope_state = { te_sg_is_seat = yes } }
+			NOT = { any_direct_subject = { te_sg_subject_kept = yes } }
+			colonial_in_own_civil_war = no
+		}
+		te_sg_close = yes
+	}
+}
+
+# One day a month at most, so that two popups never answer for each other's territory. A
+# day later: an AI's answer refreshes too, and this month's refresh has just run.
+# Scope: the empire; scope:te_sg_empire.
+te_sg_day_comes = {
+	# the AI's own pick this month
+	clear_saved_scope = te_sg_place
+	clear_saved_scope = te_sg_land
+	if = {
+		limit = { any_scope_state = { te_sg_is_due = yes } }
+		random_scope_state = {
+			limit = { te_sg_is_due = yes }
+			save_scope_as = te_sg_place
+			set_variable = { name = te_sg_asked days = 120 }
+		}
+		trigger_event = { id = te_self_government.2 days = 1 }
+	}
+	else_if = {
+		limit = { any_direct_subject = { te_sg_subject_is_due = yes } }
+		random_direct_subject = {
+			limit = { te_sg_subject_is_due = yes }
+			save_scope_as = te_sg_land
+			set_variable = { name = te_sg_asked days = 120 }
+		}
+		trigger_event = { id = te_self_government.2 days = 1 }
+	}
+}
+
+# ---- The day ----
+
+# Scope: the empire, as ROOT; scope:te_sg_place or scope:te_sg_land.
+te_sg_independence = {
+	save_scope_as = te_sg_empire
+	if = {
+		limit = { exists = scope:te_sg_land }
+		save_scope_value_as = { name = te_sg_road value = scope:te_sg_land.var:te_sg_total }
+		scope:te_sg_land = {
+			te_sg_clear_land = yes
+			save_scope_as = decol_offer_subject
+			save_scope_as = te_sg_new_country
+		}
+		save_scope_as = decol_colonial_power
+		decol_free_offered_subject = yes
+	}
+	else = {
+		save_scope_value_as = { name = te_sg_road value = scope:te_sg_place.var:te_sg_total }
+		te_sg_clear_territory = yes
+		# On a Round Table's terms where the Round Table's own test passes that day
+		if = {
+			limit = { scope:te_sg_place = { colonial_state_round_table_ready = yes } }
+			set_variable = decolonization_path_round_table
+		}
+		scope:te_sg_place = {
+			set_variable = decolonization_marker
+			form_decolonized_country = yes
+		}
+		remove_variable = decolonization_path_round_table
+		decol_chosen_release_rewards = { DAYS = normal_modifier_time MONTHS = 8 }
+		scope:decolonized_new_country ?= { save_scope_as = te_sg_new_country }
+	}
+	if = {
+		limit = { scope:te_sg_road >= 180 }
+		scope:te_sg_new_country ?= { add_modifier = { name = te_sg_prepared_modifier multiplier = 3 days = long_modifier_time is_decaying = yes } }
+	}
+	else_if = {
+		limit = { scope:te_sg_road >= 120 }
+		scope:te_sg_new_country ?= { add_modifier = { name = te_sg_prepared_modifier multiplier = 2 days = long_modifier_time is_decaying = yes } }
+	}
+	else = {
+		scope:te_sg_new_country ?= { add_modifier = { name = te_sg_prepared_modifier multiplier = 1 days = long_modifier_time is_decaying = yes } }
+	}
+	debug_log = "TE_SG independence country=[SCOPE.sCountry('te_sg_new_country').GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_sg_refresh = yes
+	te_sg_show = yes
+}
+
+# Two more years, once. Scope: the empire; scope:te_sg_place or scope:te_sg_land.
+te_sg_put_off_now = {
+	if = {
+		limit = { exists = scope:te_sg_land }
+		scope:te_sg_land = {
+			te_sg_two_more_years = yes
+			add_liberty_desire = 10
+		}
+	}
+	else = {
+		scope:te_sg_place = { te_sg_two_more_years = yes }
+	}
+	te_sg_move_bar = { VALUE = te_sg_put_off_bar }
+	te_sg_show = yes
+}
+te_sg_two_more_years = {
+	set_variable = { name = te_sg_left value = 24 }
+	change_variable = { name = te_sg_total add = 24 }
+	set_variable = te_sg_put_off
+	remove_variable = te_sg_asked
+}
+
+# The promise is broken. Scope: the empire; scope:te_sg_place or scope:te_sg_land.
+te_sg_break = {
+	save_scope_as = te_sg_empire
+	set_variable = { name = te_sg_distrust value = yes months = 60 }
+	if = {
+		limit = { exists = scope:te_sg_land }
+		scope:te_sg_land = {
+			te_sg_clear_land = yes
+			set_variable = { name = te_sg_broken value = yes days = 3650 }
+			add_liberty_desire = 30
+		}
+	}
+	else = {
+		every_scope_state = {
+			limit = {
+				te_sg_state_kept = yes
+				var:te_sg_seat = scope:te_sg_place
+			}
+			set_variable = { name = te_sg_broken value = yes days = 3650 }
+			add_radicals_in_state = { value = medium_radicals }
+		}
+		every_political_movement = {
+			limit = { te_reb_kind_of_people = yes }
+			save_scope_as = te_sg_mv
+			if = {
+				limit = {
+					scope:te_sg_empire = {
+						any_scope_state = {
+							te_sg_state_kept = yes
+							var:te_sg_seat = scope:te_sg_place
+							state_region = { is_homeland = scope:te_sg_mv.culture }
+						}
+					}
+				}
+				remove_modifier_if_exists_effect = { MODIFIER = te_sg_promised_modifier }
+				remove_modifier_if_exists_effect = { MODIFIER = te_sg_betrayed_modifier }
+				remove_variable = te_sg_calmed
+				set_variable = { name = te_sg_betrayed value = yes months = 60 }
+				add_modifier = { name = te_sg_betrayed_modifier months = 60 }
+			}
+		}
+		te_sg_clear_territory = yes
+	}
+	te_sg_move_bar = { VALUE = te_sg_break_bar }
+	debug_log = "TE_SG broken empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_sg_refresh = yes
+	te_sg_show = yes
+}
+
+# Scope: the empire.
+te_sg_move_bar = {
+	je:je_colonial_empire ?= { add_progress = { value = $VALUE$ name = colonial_stability_bar } }
+}
+te_sg_show = {
+	if = {
+		limit = { has_journal_entry = je_colonial_empire }
+		colonial_empire_refresh_display = yes
+	}
+}
+
+# ---- Clearing ----
+
+# Every state that leaves with scope:te_sg_place. Scope: the empire.
+te_sg_clear_territory = {
+	every_scope_state = {
+		limit = {
+			has_variable = te_sg_seat
+			var:te_sg_seat = scope:te_sg_place
+		}
+		te_sg_clear_state = yes
+	}
+}
+# Scope: state.
+te_sg_clear_state = {
+	remove_variable = te_sg_seat
+	remove_variable = te_sg_ministers
+	te_sg_clear_record = yes
+}
+# Scope: subject country.
+te_sg_clear_land = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_sg_subject_promised_modifier }
+	te_sg_clear_record = yes
+}
+te_sg_clear_record = {
+	remove_variable = te_sg_left
+	remove_variable = te_sg_total
+	remove_variable = te_sg_by
+	remove_variable = te_sg_trust
+	remove_variable = te_sg_put_off
+	remove_variable = te_sg_asked
+}
+
+# Nothing is promised any more, or the switch or the rule is off. Scope: the empire.
+te_sg_close = {
+	every_scope_state = {
+		limit = { has_variable = te_sg_seat }
+		te_sg_clear_state = yes
+	}
+	every_direct_subject = {
+		limit = { has_variable = te_sg_left }
+		te_sg_clear_land = yes
+	}
+	remove_variable = te_sg_open
+	remove_variable = te_sg_count_states
+	remove_variable = te_sg_count_free
+	remove_variable = te_sg_count_all
+}
+
+# A revolution's winner keeps the nation's word: the promises name the government that
+# lost (scope:te_cw_loser). Scope: the winner, from decol_repair_after_civil_war.
+te_sg_after_civil_war = {
+	if = {
+		limit = {
+			exists = scope:te_cw_loser
+			OR = {
+				any_scope_state = { var:te_sg_by ?= scope:te_cw_loser }
+				any_direct_subject = { var:te_sg_by ?= scope:te_cw_loser }
+			}
+		}
+		save_scope_as = te_sg_empire
+		set_variable = te_sg_open
+		every_scope_state = {
+			limit = { var:te_sg_by ?= scope:te_cw_loser }
+			set_variable = { name = te_sg_by value = scope:te_sg_empire }
+		}
+		every_direct_subject = {
+			limit = { var:te_sg_by ?= scope:te_cw_loser }
+			set_variable = { name = te_sg_by value = scope:te_sg_empire }
+		}
+	}
+}
+
+# ---- The AI ----
+
+# Scope: an AI empire that takes the road; scope:te_sg_empire.
+te_sg_ai_month = {
+	if = {
+		limit = {
+			has_variable = te_sg_ai_wait
+			var:te_sg_ai_wait > 0
+		}
+		change_variable = { name = te_sg_ai_wait add = -1 }
+	}
+	else_if = {
+		limit = {
+			te_sg_ai_promises_now = yes
+			any_direct_subject = { te_sg_ai_subject_next = yes }
+		}
+		random_direct_subject = {
+			limit = { te_sg_ai_subject_next = yes }
+			save_scope_as = te_sg_land
+		}
+		te_sg_promise_subject = { MONTHS = 120 }
+		set_variable = { name = te_sg_ai_wait value = te_sg_ai_interval }
+	}
+	else_if = {
+		limit = {
+			te_sg_ai_promises_now = yes
+			any_scope_state = { te_sg_state_can_be_promised = yes }
+		}
+		ordered_scope_state = {
+			limit = { te_sg_state_can_be_promised = yes }
+			order_by = te_sg_ai_order
+			max = 1
+			save_scope_as = te_sg_place
+		}
+		if = {
+			# our own people have settled there
+			limit = { scope:te_sg_place = { colonial_territory_primary_share_value >= 0.05 } }
+			te_sg_promise_territory = { MONTHS = 180 }
+		}
+		else_if = {
+			limit = { decol_iw_bar_below_40 = yes }
+			te_sg_promise_territory = { MONTHS = 60 }
+		}
+		else = {
+			te_sg_promise_territory = { MONTHS = 120 }
+		}
+		debug_log = "TE_SG ai_promise empire=[THIS.GetCountry.GetNameNoFormatting] territory=[SCOPE.sState('te_sg_place').GetName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_variable = { name = te_sg_ai_wait value = te_sg_ai_interval }
+	}
+}

@@ -1247,11 +1247,14 @@
  decolonization_events.402.e:0 "Offer it home rule under our protection."
  decolonization_events.402.e_tt:0 "[SCOPE.sState('decol_offer_state').GetName] governs itself as our protectorate. It still counts as a colonial subject, so our Colonial Empire runs on and its pressure falls on the new government. Our own people there stay."
  decolonization_events.402.f:0 "\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\" the head of the colonial administration told the council. \"When. They have run out of ways to say that the capital has not decided.\"\n\n\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\"\n\n\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\"\n\n\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\""
+ decolonization_events.402.g:0 "Promise it a date, and prepare it for the day."
+ decolonization_events.402.g_tt:0 "We choose the date next, or look at the promise already made."
  decolonization_events.402.t:0 "The Future of [SCOPE.sState('decol_offer_state').GetName]"
  decolonization_events.403.a:0 "Let it go with our blessing."
  decolonization_events.403.b:0 "Let it go, on terms our firms can live with."
  decolonization_events.403.c:0 "Reconsider. Not yet."
  decolonization_events.403.d:0 "The government of [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] already runs most of its own affairs, and its delegates now ask only when it will have the rest. We can sign it over in full, with its own army, its own foreign policy and its own seat among the nations, and part with it on good terms."
+ decolonization_events.403.e:0 "Promise it a date."
  decolonization_events.403.f:0 "\"As our government's resident here, my work is to read what the local government has already decided and to tell its ministers, when they ask, what our government would have preferred. They ask less often than they did. Their army is commanded by their own officers, their schools teach from their own books, and the customs officers at the frontier wear their uniform, not ours. What remains to us is their dealings with other countries and my signature at the foot of their treaties. I have drafted the letter that would hand both over, and I have left the date blank for the government to fill in.\""
  decolonization_events.403.t:0 "Independence for [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting]"
  decolonization_events.404.a:0 "Grant it dominion status."
@@ -8094,6 +8097,28 @@
  te_seabed.9.d:0 "Part of the continental slope above our Arctic claims has slumped. The collapse broke open the methane hydrates frozen into the sediment, and the gas has been rising to the surface over several square miles for days. Survey ships report the water fizzing and the air above it thick enough to smell. Every country with an Arctic coast has seen the satellite readings, and their governments have asked whether our collectors set it off."
  te_seabed.9.f:0 "\"Did our collectors cause it?\"\n\n\"They worked the plain at the foot of the slope for three seasons. The slope was already unstable. The sediment we stirred up and the vibration may have been enough to tip it, or it may have gone anyway. Nobody can prove either.\"\n\n\"Then what do we tell them?\"\n\n\"That depends on whether you want to pay for the monitoring buoys or for the questions afterwards. The methane is in the air either way.\""
  te_seabed.9.t:0 "Bubbles Over the Slope"
+
+#
+# TE_SELF_GOVERNMENT
+#
+ te_self_government.1.a:0 "In five years."
+ te_self_government.1.b:0 "In ten years."
+ te_self_government.1.c:0 "In fifteen years."
+ te_self_government.1.d:0 "Our colonial administration proposes a promised date for [SCOPE.sState('te_sg_place').GetName]. A legislative council would sit there first. For the last five years ministers chosen by the council would govern, and on the day the territory would become independent.\n\nA longer road leaves the new government better prepared. A shorter one brings its own ministers in sooner."
+ te_self_government.1.d_kept:0 "The date is set and has been published. Our officials there work to it, and so do the parties that expect to govern afterward. We can let the promise stand, or withdraw it."
+ te_self_government.1.d_subject:0 "The government of [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] asks for the date on which it will be independent. It has its own ministers already. A date would settle the matter for its people, and it would bind us.\n\nA longer road leaves the new government better prepared."
+ te_self_government.1.e:0 "In ten years, under the United Nations."
+ te_self_government.1.f:0 "Memorandum for the council, from the head of the colonial administration.\n\n1. A clerk trained this year can run a district office in five years and a ministry in fifteen. We have trained few.\n\n2. The roll of voters has to be drawn up village by village. The survey department asks for two dry seasons.\n\n3. The police and the courts should pass to local officers before the treasury does.\n\n4. Whatever date is chosen should be announced there and here on the same morning. I attach a draft of the announcement in both languages, with the year left open."
+ te_self_government.1.g:0 "Withdraw the promise."
+ te_self_government.1.h:0 "Leave matters as they are."
+ te_self_government.1.t:0 "The Road to Self-Government"
+ te_self_government.2.a:0 "Lower the flag."
+ te_self_government.2.b:0 "Ask for two more years."
+ te_self_government.2.c:0 "Refuse to go."
+ te_self_government.2.d:0 "The date we promised [SCOPE.sState('te_sg_place').GetName] has come. Its ministers have a constitution ready, and its people expect the flag to change. Our governor asks for instructions."
+ te_self_government.2.d_subject:0 "The date we promised [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] has come. Its government has invited delegations from abroad and expects our representative to sign the transfer. Our resident asks for instructions."
+ te_self_government.2.f:0 "The order of the day has been printed. The troops parade at four. At sunset our flag is lowered and folded, and the governor's band plays our anthem for the last time as the anthem of this country. The new flag goes up at once, on the same mast. The new head of government speaks first, then the governor. The governor's household leaves for the harbor the next morning. The archives stay, except for the personal files, and a receipt will be signed for the keys of the treasury."
+ te_self_government.2.t:0 "The Promised Day"
 
 #
 # TE_SINGLE_PARTY_STATE

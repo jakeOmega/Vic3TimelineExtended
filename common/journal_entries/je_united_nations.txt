@@ -610,6 +610,8 @@
 			if = {
 				limit = { has_variable = un_regime_colonial_pressure_modifier_on }
 				add = un_enforcement
+				# less by the share of its colonies with a promised date
+				multiply = te_sg_un_share
 			}
 		}
 	}

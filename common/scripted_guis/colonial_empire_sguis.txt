@@ -186,6 +186,17 @@ colonial_empire_bloc_sgui = {
 				custom_tooltip = je_colonial_empire_bloc_alone
 			}
 			custom_tooltip = je_colonial_empire_bloc_weight
+			if = {
+				limit = { scope:ce_state = { te_sg_state_kept = yes } }
+				scope:ce_state.var:te_sg_seat = { save_temporary_scope_as = te_sg_shown }
+				if = {
+					limit = { scope:ce_state = { te_sg_state_has_ministers = yes } }
+					custom_tooltip = te_sg_row_ministers_tt
+				}
+				else = {
+					custom_tooltip = te_sg_row_council_tt
+				}
+			}
 		}
 	}
 }

@@ -117,6 +117,17 @@ Proposal "Decolonization 4"; D8 of the 2026-10-24 wars spec. A territory can lea
 - **Who.** Not a country that is itself a subject (`is_subject = no` on both options). The AI at `.70`: base 2, +3 under Neocolonialism, +2 a great power, −1 in the Crumbling band or the wave, 0 when a player overlord decides. `.406` (the overlord's answer for its subject) keeps its three answers.
 - **Self-check** `decol_home_rule`, once a game: the new country is our protectorate right after the pact.
 
+### The Road to Self-Government (2026-12-25, switched off)
+
+A promise of independence in 5, 10 or 15 years, to a territory or a colonial subject. **The switch** is `te_sg_on` (`common/scripted_triggers/te_self_government_triggers.txt`), `always = no` until the owner turns it on; every hook below reads it first. Design, reasons and the review: `docs/superpowers/specs/2026-12-25-self-government-design.md`. Before turning it on: `docs/testing/self-government-playtest.md`, the player guide text kept there, and the translations.
+
+- **Files:** `te_self_government_*` in triggers, effects, values, static modifiers and on-actions; `events/te_self_government_events.txt` (`.1` the promise, `.2` the day). Tests: `test_self_government.py`.
+- **Record:** the months left are on the seat (the promised state) or the subject; each state that leaves with it names the seat and the empire (`te_sg_seat`, `te_sg_by`), so land that changes hands isn't its new owner's promise. The effects file's header lists every variable. `te_sg_month` counts down, clears states whose seat is gone, and opens at most one `.2` a month.
+- **Ways in:** `.402.g` and `.403.e` for the player; `te_sg_ai_month` for an AI that takes the road (`te_sg_ai_takes_road`: liberal, its entry running, not a player's subject), for which the three release buttons weigh 0.
+- **While promised:** passed over by `decol_iw_can_declare`, `decol_wave_candidate`, the picks of `.1`, `.3`, `.9` and `.13`, and the AI's review; no home rule (`.402.e`). In its last five years, or all of a UN trusteeship, it leaves `colonial_low_acceptance_count` (`colonial_state_low_acceptance_weighs`, which the panel's row reads too). Its people's movement carries `te_sg_promised_modifier` (−0.1), which Private Actors' Mobilization leaves out as it does a rebellion's part (`te_sg_act_now`).
+- **On the empire:** the months at 100 stand still, the bar doesn't fall once every territory is promised (`colonial_empire_holds_no_territory`), and the UN's colonial pressure is multiplied by `te_sg_un_share`.
+- **A revolution's winner** takes the promises over (`te_sg_after_civil_war`).
+
 ### The Pace of Decolonization (2026-12-19)
 
 Proposal "Decolonization 1", reshaped by the play-test evidence (PR 2744, A4): the owner's saves met the design's total (Britain held 28 territories in 1909 and 8 in 1994) but not its shape. Britain freed fifteen countries on ~1946.3.18, the Dutch East Indies six in 1964 and Portugal four in 1960, each through the AI's Planned Full Decolonization (`.401.a`); each collapse, every 12.9 years, freed 0 to 2; an entry with no colonies still fell and collapsed. Four changes, numbers in `common/script_values/decol_pacing_values.txt`:

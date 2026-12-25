@@ -1,0 +1,192 @@
+﻿namespace = te_self_government
+
+# The road to self-government (docs/systems/mod_systems/decolonization.md, "The Road to
+# Self-Government"). .1 opens from the Release decision on a territory (.402.f) or a
+# subject (.403.d); .2 from the monthly pulse on the promised day. scope:te_sg_land is set
+# for a subject, scope:te_sg_place for a territory.
+
+te_self_government.1 = {
+	type = country_event
+	placement = root
+	is_popup = yes
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = te_self_government.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_self_government.1.d_kept
+				trigger = { te_sg_target_kept = yes }
+			}
+			triggered_desc = {
+				desc = te_self_government.1.d_subject
+				trigger = { exists = scope:te_sg_land }
+			}
+			triggered_desc = {
+				desc = te_self_government.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_self_government.1.f
+
+	duration = 3
+
+	option = {
+		name = te_self_government.1.a
+		trigger = { te_sg_target_free = yes }
+		show_as_unavailable = { te_sg_target_kept = no }
+		ai_chance = { base = 1 }
+		te_sg_event_promise = { MONTHS = 60 TEXT = te_sg_promise_5_tt }
+		decol_offer_clear = yes
+	}
+
+	option = {
+		name = te_self_government.1.b
+		trigger = { te_sg_target_free = yes }
+		show_as_unavailable = { te_sg_target_kept = no }
+		ai_chance = { base = 1 }
+		te_sg_event_promise = { MONTHS = 120 TEXT = te_sg_promise_10_tt }
+		decol_offer_clear = yes
+	}
+
+	option = {
+		name = te_self_government.1.c
+		trigger = { te_sg_target_free = yes }
+		show_as_unavailable = { te_sg_target_kept = no }
+		ai_chance = { base = 1 }
+		te_sg_event_promise = { MONTHS = 180 TEXT = te_sg_promise_15_tt }
+		decol_offer_clear = yes
+	}
+
+	# Under the UN's trusteeship: ten years, its own ministers at once, no way back.
+	option = {
+		name = te_self_government.1.e
+		trigger = {
+			te_sg_target_free = yes
+			NOT = { exists = scope:te_sg_land }
+			te_sg_can_use_trust = yes
+		}
+		show_as_unavailable = {
+			te_sg_target_free = yes
+			NOT = { exists = scope:te_sg_land }
+			has_global_variable = un_founded
+		}
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_sg_promise_trust_tt
+			scope:te_sg_place = { set_variable = te_sg_trust_asked }
+			te_sg_promise_territory = { MONTHS = 120 }
+			te_sg_refresh = yes
+			te_sg_show = yes
+		}
+		decol_offer_clear = yes
+	}
+
+	option = {
+		name = te_self_government.1.g
+		trigger = {
+			te_sg_target_kept = yes
+			te_sg_target_not_trust = yes
+		}
+		show_as_unavailable = { te_sg_target_kept = yes }
+		ai_chance = { base = 0 }
+		custom_tooltip = {
+			text = te_sg_break_tt
+			te_sg_break = yes
+		}
+		decol_offer_clear = yes
+	}
+
+	option = {
+		name = te_self_government.1.h
+		default_option = yes
+		ai_chance = { base = 1 }
+		decol_offer_clear = yes
+	}
+}
+
+# The promised day.
+te_self_government.2 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	title = te_self_government.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_self_government.2.d_subject
+				trigger = { exists = scope:te_sg_land }
+			}
+			triggered_desc = {
+				desc = te_self_government.2.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_self_government.2.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		te_sg_target_kept = no
+	}
+
+	option = {
+		name = te_self_government.2.a
+		default_option = yes
+		ai_chance = { base = 30 }
+		custom_tooltip = {
+			text = te_sg_independence_tt
+			te_sg_independence = yes
+		}
+	}
+
+	option = {
+		name = te_self_government.2.b
+		trigger = {
+			te_sg_target_not_trust = yes
+			te_sg_target_not_put_off = yes
+		}
+		show_as_unavailable = { always = yes }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 5
+			}
+		}
+		custom_tooltip = {
+			text = te_sg_put_off_tt
+			te_sg_put_off_now = yes
+		}
+	}
+
+	option = {
+		name = te_self_government.2.c
+		trigger = { te_sg_target_not_trust = yes }
+		show_as_unavailable = { always = yes }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { decol_ai_illiberal = yes }
+				add = 10
+			}
+		}
+		custom_tooltip = {
+			text = te_sg_break_tt
+			te_sg_break = yes
+		}
+	}
+}

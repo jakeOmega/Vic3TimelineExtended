@@ -168,7 +168,7 @@ for _mod in CONVENTION_MODIFIERS:
 REGIME_MULTIPLIERS = {
     "climate_emitter": "un_enforcement", "climate_adaptation": "un_regime_adaptation_multiplier",
     "npt_inspection": "un_enforcement", "npt_guarantee": "un_enforcement", "naval_curb": "un_enforcement",
-    "rights_violator": "un_enforcement", "colonial_pressure": "un_enforcement",
+    "rights_violator": "un_enforcement", "colonial_pressure": "un_enforcement multiply = te_sg_un_share",
     "colony_liberty": "un_enforcement", "refugee_host": "un_enforcement", "refugee_source": "un_enforcement",
     "space_leader": "un_enforcement", "space_laggard": "un_enforcement", "space_weapon": "un_enforcement",
     "heritage_site": "un_enforcement", "cultural_hegemon": "un_enforcement",

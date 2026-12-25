@@ -1,0 +1,75 @@
+﻿# ============================================================================
+# THE ROAD TO SELF-GOVERNMENT - figures (first proposals, never played)
+# ============================================================================
+
+# The last months of a road, when the territory's own ministers govern.
+te_sg_ministers_months = 60
+
+# What a broken promise and a date put off take from the stability bar at once.
+te_sg_break_bar = -10
+te_sg_put_off_bar = -5
+
+# The people's movement on a kept promise: activism, in the engine's 0 to 1. Private Actors'
+# Mobilization leaves it out of what it reads, as it does a rebellion's part. Scope: movement.
+te_sg_calm_step = -0.1
+te_sg_act_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_calmed }
+		add = te_sg_calm_step
+	}
+}
+
+# The share of the empire's colonies with no promise: what the UN's declaration on
+# decolonization weighs against it. 1 with the system off. Scope: country.
+te_sg_un_share = {
+	value = 1
+	if = {
+		limit = {
+			te_sg_runs = yes
+			has_variable = te_sg_open
+			has_variable = te_sg_count_all
+			has_variable = te_sg_count_free
+		}
+		value = var:te_sg_count_free
+		divide = {
+			value = var:te_sg_count_all
+			min = 1
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# ---- Display ----
+# Scope: the seat or the subject.
+te_sg_left_display = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_left }
+		value = var:te_sg_left
+	}
+}
+
+# ---- The AI ----
+
+# Months between two promises, so that an empire of any size has promised every territory
+# within about eight years. Scope: country.
+te_sg_ai_interval = {
+	value = 96
+	divide = {
+		value = colonial_eligible_state_count
+		min = 1
+	}
+	min = 2
+	max = 12
+}
+
+# The most literate first, and the lands our own people have settled last. Scope: state.
+te_sg_ai_order = {
+	value = literacy_rate
+	subtract = {
+		value = colonial_territory_primary_share_value
+		multiply = 5
+	}
+}
