@@ -27,11 +27,22 @@
 - The four armies marked `front` start mobilized and at the front (`common/history/military_deployments/`, as vanilla starts
   Mexico's in Texas). A hidden event tries again on January 2 and 4 and checks on January 6. Not yet seen in the game.
 
+- **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
+  game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. Ukraine was down
+  to 48,000 men and the RSF to 6,600. The armies above already count the men drafted for the war, so the four countries
+  draft a fifth of what their law allows for five years (`te_modern_start_men_already_called`). Other countries at war later still
+  draft on the game's scale. Not yet seen in the game: `modern_start_fronts` checks in September.
+
 ## Navies
 
 Ships are GlobalFirepower's counts for 2026. Carriers and assault ships are one for one; a game ship stands for four destroyers or
 submarines, or six frigates and corvettes. A kind counts only from three escorts, two submarines or two destroyers. Russia's
 Admiral Kuznetsov, out of service for years, is left out.
+
+Supercarriers and nearly all submarines count as obsolete by the main mod's technologies, and the AI scraps obsolete ships after 100
+days. In the fifth test game 374 ships in April were 232 in September, and all 11 American supercarriers were gone. `common/defines/` gives the AI five years instead of 100 days,
+as in the 1946 start. The lasting answer is later technologies in the ships' `is_obsolete`, in the main mod. Not yet played: see
+whether it also holds ships that are *very* obsolete, such as the conventional carriers and submarines of most countries.
 
 ## Nuclear weapons
 
@@ -59,6 +70,12 @@ draw a new doctrine in the first month, and at war with a country that can't ans
 (`nuclear_incident.50`, 8 percent a month) in which the AI may strike. The opening script sets the main mod's own waiting times for
 that event and for first use to ten years, and has the AI keep its doctrine of January 1 for two. The AI may still answer a strike,
 and a launch by mistake in a crisis stays possible. A country a player starts with has none of these limits.
+
+**No nuclear threats by the AI over a war before 2036** either. In April of the same game Russia opened a nuclear crisis with Ukraine,
+which yielded on June 1 and lost its war goal, the return of its land. Holding Russia to its opening doctrine doesn't stop
+that, because Ukraine's goal is Russian land by the main mod's reading and any doctrine allows a threat over it. So
+`00_a_te_modern_start_nuclear_triggers.txt` replaces the main mod's `nd_ai_would_warn`: the nine may still threaten whoever is out
+to end them, attacks someone they guarantee or strikes them in peacetime.
 
 ## Known limits
 

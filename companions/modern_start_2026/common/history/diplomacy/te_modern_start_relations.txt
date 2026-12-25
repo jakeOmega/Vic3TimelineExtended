@@ -1,6 +1,10 @@
-﻿# How countries stood toward each other on January 1, 2026. Written by hand. The EU's cohesion follows its leader's worst
+﻿# The EU's leader and its members on January 1, 2026, and a truce. Written by hand; other relations are in te_modern_start_ties.txt. The EU's cohesion follows its leader's worst
 # relations with a member.
 DIPLOMACY = {
+	# The ceasefire of December 27, 2025
+	c:SIA ?= {
+		create_bidirectional_truce = { country = c:CAM months = 12 }
+	}
 	c:GER ?= {
 		set_relations = { country = c:FRA value = 60 }
 		set_relations = { country = c:AUS value = 60 }

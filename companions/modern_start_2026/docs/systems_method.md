@@ -95,6 +95,11 @@ defense treaties, one a pair, in the same form:
 | Saudi Arabia and Pakistan, 2025 [10] | the two |
 | Shusha Declaration, 2022 [11] | Turkey and Azerbaijan |
 | Alliance of Sahel States, 2023 [12] | Mali, Burkina Faso and Niger |
+| Alliance and Strategic Partnership, in force 2015 [13] | Russia and Abkhazia, which Georgia claims |
+| Turkey's guarantee | Turkey and Northern Cyprus, where it keeps troops. Turkey claims the right from the Treaty of Guarantee of 1960 [14]. The date is the day it recognized the north |
+
+The United States also has a treaty with Thailand, the Southeast Asia Treaty of 1954 [15]. Australia's with Papua New Guinea
+came into force in July 2026 [16], so it is left out. How countries stand to each other is in [ties_method.md](ties_method.md).
 
 Russia's alliance is treaties and not a bloc because a country can be in only one bloc, and its members trade freely with others.
 
@@ -130,3 +135,7 @@ each route.
 10. Al Jazeera: https://www.aljazeera.com/news/2025/9/18/watershed-how-saudi-pakistan-defence-pact-reshapes-regions-geopolitics
 11. Daily Sabah: https://dailysabah.com/politics/diplomacy/shusha-declaration-published-in-turkeys-official-gazette
 12. Al Jazeera: https://www.aljazeera.com/news/2023/9/16/mali-niger-and-burkina-faso-establish-sahel-security-alliance
+13. OSW: https://www.osw.waw.pl/en/publikacje/osw-commentary/2015-03-12/abkhazias-creeping-incorporation-end-experiment-a-separatist
+14. Wikipedia: https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(1960)
+15. Defense One: https://www.defenseone.com/ideas/2017/02/mapped-americas-collective-defense-agreements/135114/
+16. Prime Minister of Australia: https://www.pm.gov.au/media/alliance-papua-new-guinea-enters-force

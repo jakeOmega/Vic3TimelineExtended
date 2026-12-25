@@ -32,3 +32,12 @@ te_modern_start_long_life = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	character_health_add = 0.25
 }
+
+# On Russia, Ukraine and Sudan's two governments for five years (te_modern_start_forces_setup). A battalion of the armies in data/forces
+# stands for 5,000 men, but the game drafts conscripts a thousand at a time, and those armies already count the men drafted
+# for the war. In the fifth test game Russia had 1,602 battalions of conscripts by September 2026 and Ukraine 459, and Ukraine was down to
+# 48,000 men of its 178,000. A fifth of the draft puts conscripts on the armies' scale
+te_modern_start_men_already_called = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_conscription_rate_mult = -0.8
+}
