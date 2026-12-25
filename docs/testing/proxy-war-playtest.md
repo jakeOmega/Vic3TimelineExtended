@@ -26,3 +26,5 @@ Each logs once a game to `debug.log`.
 6. **The switch, turned off mid-war**: both entries and all their modifiers are gone within a month.
 7. **What the AI chooses.** Over a few occupations in an unattended run, count the postures and the People's Wars. All of one
    kind means the tests need tuning.
+8. **The map** (2026-12-25), once in a war with an occupation: Resistance draws the same on the occupied country's page, the
+   occupier's and in the Map Room, and the amber stripes leave a country within a month of its last backer stopping.

@@ -29,7 +29,8 @@
 # (2026-12-10); the climate maps (2026-12-11): 95 building harshness, 96 farming harshness, 97 extreme heat, 98 farming
 # change and 99 comfort change since 1836; 100 regional diversity, 101 cultural distance, 102 organizations' locals,
 # 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 105 leading firms and 106 locals
-# by stage (2026-12-19); 107 political violence (each country's Threat, 2026-12-25); 0 none. 6
+# by stage (2026-12-19); 107 political violence (each country's Threat, 2026-12-25); 108 refugees across borders, 109-114 the six
+# skills (letters, science, mechanics, crafts, commerce, command) and 115 Resistance (2026-12-25); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -1208,4 +1209,50 @@ te_jmap_ct_threat = {
 te_jmap_ct_fear = {
 	value = 0
 	owner ?= { add = te_ct_v_fear }
+}
+
+# ---------------------------------------------------------------------------
+# Refugees (108), 2026-12-25: who fled abroad from the state and who came to it from abroad, by its last census step (stored;
+# a step without any leaves no variable), and the one less the other per 1,000 of its people
+# ---------------------------------------------------------------------------
+te_jmap_rf_sent = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_rf_out }
+		add = var:te_dg_rf_out
+	}
+}
+te_jmap_rf_taken = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_rf_in }
+		add = var:te_dg_rf_in
+	}
+}
+te_jmap_rf_moved = {
+	value = te_jmap_rf_sent
+	add = te_jmap_rf_taken
+}
+te_jmap_rf_net = {
+	value = te_jmap_rf_taken
+	subtract = te_jmap_rf_sent
+	multiply = 1000
+	divide = { value = state_population min = 1 }
+}
+
+# ---------------------------------------------------------------------------
+# Resistance (115), 2026-12-25: the Resistance of the state's country, 0 to 100, and how many countries send it arms
+# ---------------------------------------------------------------------------
+te_jmap_ins_level = {
+	value = 0
+	owner ?= { add = te_ins_level_now }
+}
+te_jmap_ins_backers = {
+	value = 0
+	owner ?= {
+		if = {
+			limit = { has_variable = te_px_backers }
+			add = var:te_px_backers
+		}
+	}
 }
