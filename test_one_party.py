@@ -81,7 +81,11 @@ class TestSwitch(unittest.TestCase):
                     if path.endswith("te_civil_war_on_actions.txt"):
                         self.assertEqual(text.count(shared), 1)
                         text = text.replace(shared, "")
+                    # An armistice reports the land it cost; the effect asks te_ops_runs itself
+                    if path.endswith("te_cease_fire_effects.txt"):
+                        text = text.replace("te_ops_land_given_up = yes", "")
                     self.assertNotRegex(text, r"te_ops_|te_one_party\.", path)
+        self.assertRegex(EFFECTS["te_ops_land_given_up"], r"^\s*if = \{\s*limit = \{ te_ops_runs = yes \}")
 
 
 class TestState(unittest.TestCase):

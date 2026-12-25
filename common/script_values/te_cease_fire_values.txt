@@ -351,6 +351,28 @@ te_cfl_ai_army_needed = {
 			}
 			add = var:te_cfl_other.overlord.army_power_projection
 		}
+		# The members of its organization for defense are called, and may stay out: half of each army.
+		if = {
+			limit = { te_cfl_other_has_allies = yes }
+			save_temporary_scope_as = te_cfl_v_breaker
+			var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_victim }
+			scope:te_cfl_v_victim.var:te_io_o_def = {
+				every_in_list = {
+					variable = te_io_m
+					limit = {
+						NOT = { this = scope:te_cfl_v_breaker }
+						NOT = { this = scope:te_cfl_v_victim }
+						NOT = {
+							scope:te_cfl_v_victim = { is_subject_of = prev }
+						}
+					}
+					add = {
+						value = army_power_projection
+						multiply = 0.5
+					}
+				}
+			}
+		}
 		multiply = 1.5
 	}
 }

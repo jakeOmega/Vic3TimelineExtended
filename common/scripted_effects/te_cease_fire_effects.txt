@@ -193,6 +193,15 @@ te_cfl_draw_line = {
 		te_cfl_open_line = { A = scope:te_cfl_a B = scope:te_cfl_b }
 		te_cfl_flag_land = { HOLDER = scope:te_cfl_a }
 		te_cfl_flag_land = { HOLDER = scope:te_cfl_b }
+		# Whoever gave up more people than it took answers for it at home.
+		if = {
+			limit = { scope:te_cfl_a.te_cfl_held_people < scope:te_cfl_b.te_cfl_held_people }
+			scope:te_cfl_a = { te_ops_land_given_up = yes }
+		}
+		else_if = {
+			limit = { scope:te_cfl_b.te_cfl_held_people < scope:te_cfl_a.te_cfl_held_people }
+			scope:te_cfl_b = { te_ops_land_given_up = yes }
+		}
 		if = {
 			limit = {
 				OR = {
@@ -702,6 +711,23 @@ te_cfl_break = {
 	if = {
 		limit = { has_truce_with = scope:te_cfl_y }
 		end_truce = scope:te_cfl_y
+	}
+	# Before the play opens, which calls them: an organization asks no member that has a truce with the attacker
+	# (te_io_callable), and the armistice gave one to all who fought.
+	if = {
+		limit = {
+			scope:te_cfl_y = { has_variable = te_io_o_def }
+		}
+		scope:te_cfl_y.var:te_io_o_def = {
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					NOT = { this = scope:te_cfl_x }
+					has_truce_with = scope:te_cfl_x
+				}
+				end_truce = scope:te_cfl_x
+			}
+		}
 	}
 	change_relations = { country = scope:te_cfl_y value = -30 }
 	scope:te_cfl_y = {

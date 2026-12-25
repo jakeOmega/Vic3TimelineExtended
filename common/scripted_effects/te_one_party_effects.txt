@@ -72,6 +72,7 @@ te_ops_close = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_purged }
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
+	remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_interregnum }
 	remove_modifier_if_exists_effect = { MODIFIER = te_ops_defied_congress }
 	every_interest_group = {
@@ -113,6 +114,16 @@ te_ops_repair_after_civil_war = {
 			has_variable = te_ops_party
 		}
 		te_ops_drop_timers = yes
+	}
+}
+
+# Country scope, from te_cfl_draw_line: an armistice cost it more people than it gained. No war was lost, so
+# on_lost_war doesn't come.
+te_ops_land_given_up = {
+	if = {
+		limit = { te_ops_runs = yes }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
+		add_modifier = { name = te_ops_land_lost months = 36 }
 	}
 }
 
