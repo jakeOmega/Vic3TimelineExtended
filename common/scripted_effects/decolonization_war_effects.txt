@@ -789,6 +789,10 @@ decol_iw_clear_slot = {
 			limit = { has_modifier = te_pa_ce_iw_wing_modifier }
 			remove_modifier = te_pa_ce_iw_wing_modifier
 		}
+		if = {
+			limit = { has_modifier = te_reb_veterans_modifier }
+			remove_modifier = te_reb_veterans_modifier
+		}
 		remove_variable = te_pa_ce_iw_wing
 		remove_variable = decol_iw_metropole
 		remove_variable = decol_iw_settlers

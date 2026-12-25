@@ -25,11 +25,13 @@ te_reb.1 = {
 
 	duration = 3
 
+	# also once the panel has given another answer, which the default would undo
 	cancellation_trigger = {
 		NOT = {
 			scope:te_reb_seat ?= {
 				te_reb_is_seat = yes
 				owner = root
+				te_reb_holds = yes
 			}
 		}
 	}
@@ -103,7 +105,7 @@ te_reb.2 = {
 		custom_tooltip = {
 			text = te_reb.2.a_tt
 			scope:te_reb_seat = {
-				change_variable = { name = te_reb_act add = -4 }
+				change_variable = { name = te_reb_act_event add = -4 }
 			}
 		}
 		remove_modifier_if_exists_effect = { MODIFIER = te_reb_officers_tried_modifier }
@@ -116,7 +118,7 @@ te_reb.2 = {
 		custom_tooltip = {
 			text = te_reb.2.b_tt
 			scope:te_reb_seat = {
-				change_variable = { name = te_reb_act add = -2 }
+				change_variable = { name = te_reb_act_event add = -2 }
 			}
 			add_treasury = {
 				value = te_reb_rebuild_cost
@@ -132,7 +134,8 @@ te_reb.2 = {
 			text = te_reb.2.c_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -2 }
-				change_variable = { name = te_reb_act add = 4 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
+				change_variable = { name = te_reb_act_event add = 4 }
 			}
 		}
 	}
@@ -179,6 +182,7 @@ te_reb.3 = {
 			text = te_reb.3.b_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = 4 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
 			}
 		}
 	}
@@ -190,7 +194,8 @@ te_reb.3 = {
 			text = te_reb.3.c_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -3 }
-				change_variable = { name = te_reb_act add = 2 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
+				change_variable = { name = te_reb_act_event add = 2 }
 			}
 		}
 	}
@@ -230,6 +235,7 @@ te_reb.4 = {
 			text = te_reb.4.a_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -8 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
 			}
 		}
 		remove_modifier_if_exists_effect = { MODIFIER = te_reb_pardons_modifier }
@@ -242,7 +248,7 @@ te_reb.4 = {
 		custom_tooltip = {
 			text = te_reb.4.b_tt
 			scope:te_reb_seat = {
-				change_variable = { name = te_reb_act add = 2 }
+				change_variable = { name = te_reb_act_event add = 2 }
 			}
 		}
 	}
@@ -297,6 +303,7 @@ te_reb.5 = {
 			text = te_reb.5.a_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -3 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
 			}
 			add_treasury = {
 				value = te_reb_rebuild_cost
@@ -315,7 +322,8 @@ te_reb.5 = {
 			text = te_reb.5.b_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -12 }
-				change_variable = { name = te_reb_act add = 2 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
+				change_variable = { name = te_reb_act_event add = 2 }
 			}
 		}
 		change_relations = { country = scope:te_reb_host value = -40 }
@@ -329,6 +337,7 @@ te_reb.5 = {
 			text = te_reb.5.c_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = 3 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
 			}
 		}
 	}
@@ -368,7 +377,8 @@ te_reb.6 = {
 			text = te_reb.6.a_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -10 }
-				change_variable = { name = te_reb_act add = 4 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
+				change_variable = { name = te_reb_act_event add = 4 }
 			}
 		}
 	}
@@ -380,7 +390,8 @@ te_reb.6 = {
 			text = te_reb.6.b_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = -6 }
-				change_variable = { name = te_reb_act add = 1 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
+				change_variable = { name = te_reb_act_event add = 1 }
 			}
 		}
 	}
@@ -391,7 +402,7 @@ te_reb.6 = {
 		custom_tooltip = {
 			text = te_reb.6.c_tt
 			scope:te_reb_seat = {
-				change_variable = { name = te_reb_act add = -5 }
+				change_variable = { name = te_reb_act_event add = -5 }
 			}
 		}
 	}
@@ -443,6 +454,7 @@ te_reb.7 = {
 			text = te_reb.7.b_tt
 			scope:te_reb_seat = {
 				change_variable = { name = te_reb_held add = 5 }
+				clamp_variable = { name = te_reb_held min = 0 max = 100 }
 			}
 			change_variable = { name = te_reb_campaign_months add = -12 }
 			clamp_variable = { name = te_reb_campaign_months min = 0 max = 60 }
