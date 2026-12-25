@@ -696,6 +696,11 @@ te_one_party.8 = {
 					trigger_event = { id = te_one_party.6 popup = yes }
 				}
 			}
+			# The old leader is gone. The next pulse starts the new one.
+			else = {
+				debug_log = "TE_OPS leader_gone after an election: [THIS.GetCountry.GetNameNoFormatting]"
+				remove_variable = te_ops_awaiting
+			}
 		}
 	}
 }
@@ -733,6 +738,15 @@ te_one_party.13 = {
 				limit = { has_variable = te_ops_leads }
 				set_character_as_ruler = yes
 			}
+			debug_log = "TE_OPS leader_back outside an election: [THIS.GetCountry.GetNameNoFormatting]"
+		}
+		else_if = {
+			limit = {
+				te_ops_runs = yes
+				ruler ?= { NOT = { has_variable = te_ops_leads } }
+				NOT = { has_variable = te_ops_awaiting }
+			}
+			debug_log = "TE_OPS leader_not_back outside an election: [THIS.GetCountry.GetNameNoFormatting]"
 		}
 		if = {
 			limit = { has_variable = te_ops_reseating }

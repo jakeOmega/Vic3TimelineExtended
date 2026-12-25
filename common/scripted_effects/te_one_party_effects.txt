@@ -161,6 +161,14 @@ te_ops_month = {
 		}
 		if = {
 			limit = { ruler = { has_variable = te_ops_leads } }
+			# A politician's career ends after 5 to 10 years. A ruler with no other role seems to be gone for good
+			# the moment another is seated, before the party can put them back, so the leader stays a politician.
+			ruler = {
+				if = {
+					limit = { NOT = { has_role_of_type = politician } }
+					add_character_role = politician
+				}
+			}
 			# A leader whom a coup sent into exile kept the mark, and may be back, here or elsewhere.
 			every_scope_character = {
 				limit = {
