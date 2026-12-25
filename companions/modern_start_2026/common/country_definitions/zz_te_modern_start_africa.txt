@@ -45,7 +45,7 @@ TZA = { # Tanzania
 	country_type = recognized
 	tier = kingdom
 	cultures = { swahili lacustrine_bantu sukuma nyamwezi maasai }
-	capital = STATE_ZANZIBAR
+	capital = STATE_LINDI
 }
 
 COG = { # Republic of the Congo
@@ -69,7 +69,7 @@ ZMB = { # Zambia
 	country_type = recognized
 	tier = kingdom
 	cultures = { luba tonga chewa lunda nguni }
-	capital = STATE_KAZEMBE
+	capital = STATE_ZAMBIA
 }
 
 GIN = { # Guinea
@@ -117,7 +117,7 @@ NIG = { # Nigeria
 	country_type = recognized
 	tier = kingdom
 	cultures = { hausa yoruba ibo tiv ibibio fulbe kanuri }
-	capital = STATE_HAUSALAND
+	capital = STATE_EAST_HAUSALAND
 }
 
 AGO = { # Angola
@@ -141,7 +141,7 @@ MOZ = { # Mozambique
 	country_type = recognized
 	tier = kingdom
 	cultures = { makua tonga sena lomwe shona chewa }
-	capital = STATE_MOCAMBIQUE
+	capital = STATE_LOURENCO_MARQUES
 }
 
 CMR = { # Cameroon
@@ -165,7 +165,7 @@ NER = { # Niger
 	country_type = recognized
 	tier = kingdom
 	cultures = { hausa songhai tuareg fulbe kanuri }
-	capital = STATE_NIGER
+	capital = STATE_OUTER_HAUSALAND
 }
 
 TGO = { # Togo

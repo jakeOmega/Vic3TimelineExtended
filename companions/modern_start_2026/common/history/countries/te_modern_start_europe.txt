@@ -2405,7 +2405,7 @@ COUNTRIES = {
 	}
 	c:LIT ?= {
 		set_country_type = recognized
-		set_capital = STATE_LITHUANIA
+		set_capital = STATE_VILNIUS
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3179,7 +3179,7 @@ COUNTRIES = {
 	}
 	c:POL ?= {
 		set_country_type = recognized
-		set_capital = STATE_MAZOVIA
+		set_capital = STATE_GREATER_POLAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -4538,7 +4538,7 @@ COUNTRIES = {
 	}
 	c:UZB ?= {
 		set_country_type = recognized
-		set_capital = STATE_UZBEKIA
+		set_capital = STATE_FERGANA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
