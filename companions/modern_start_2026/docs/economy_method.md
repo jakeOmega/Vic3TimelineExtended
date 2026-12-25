@@ -43,6 +43,8 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
+- **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every
+  job was taken its one state's trade centers, which carry all its chips, lost their clerks to better pay.
 - **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple
   factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
 - **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method

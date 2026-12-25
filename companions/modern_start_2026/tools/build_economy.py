@@ -94,6 +94,8 @@ FARMHANDS, FACTORY_HANDS = 0.10, 0.40
 PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
+TIGHT = {"TWN": 0.20}        # the same where no peasants stand by either. In the ninth test game Taiwan had neither from
+                            # April on, pay tripled, and in three games its trade centers then lost their clerks and its chips stayed home
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 UNIONS = 0.1                # what trade unions that approve of their government add to factories (vanilla), twice over if influential
 FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
@@ -862,7 +864,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
-        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - t.traders
+        workers[j] = max(0.3 * t.workforce, (1 - TIGHT.get(t.owner, IDLE)) * t.workforce - t.soldiers - t.traders
                          - sum(x * r.jobs for _, x, r in offices(t)))
         for i, r in enumerate(t.recipes, starts[j]):
             staff[j, i] = r.jobs + staff_of_owners(r.building, t.laws)

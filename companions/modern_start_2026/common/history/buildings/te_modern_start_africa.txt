@@ -6180,7 +6180,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TZA" levels = 30 region = "STATE_TANGANYIKA" }
+					building = { type = "building_financial_district" country = "c:TZA" levels = 29 region = "STATE_TANGANYIKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pulp_pressing" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -6207,7 +6207,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TZA" levels = 1 region = "STATE_TANGANYIKA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_rayon" "pm_manual_batch_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_elastomeric_blends" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -6372,6 +6372,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_crude_tools" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+			}
+			create_building = {
+				building = "building_trade_center"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:MOZ" levels = 8 region = "STATE_MOCAMBIQUE" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_1" "pm_maintenance_light" }
 			}
 			create_building = {
 				building = "building_university"
@@ -9895,7 +9903,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {
-					building = { type = "building_sugar_plantation" country = "c:AGO" levels = 24 region = "STATE_SOUTH_ANGOLA" }
+					building = { type = "building_sugar_plantation" country = "c:AGO" levels = 23 region = "STATE_SOUTH_ANGOLA" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_sugar_plantation" "ox_driven_rollers_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_carbon_capture_na_refinement_building_sugar_plantation" }
@@ -9903,7 +9911,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_tobacco_plantation" country = "c:AGO" levels = 1 region = "STATE_SOUTH_ANGOLA" }
+					building = { type = "building_tobacco_plantation" country = "c:AGO" levels = 2 region = "STATE_SOUTH_ANGOLA" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_tobacco_plantation" "hand_rolled" "radio_stations_tobacco" "pm_road_carts" "pm_hand_harvesting" }
@@ -10809,7 +10817,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {
-					building = { type = "building_sugar_plantation" country = "c:TZA" levels = 12 region = "STATE_TANGANYIKA" }
+					building = { type = "building_sugar_plantation" country = "c:TZA" levels = 13 region = "STATE_TANGANYIKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_sugar_plantation" "ox_driven_rollers_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_carbon_capture_na_refinement_building_sugar_plantation" }
@@ -10825,7 +10833,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_tobacco_plantation" country = "c:TZA" levels = 2 region = "STATE_TANGANYIKA" }
+					building = { type = "building_tobacco_plantation" country = "c:TZA" levels = 1 region = "STATE_TANGANYIKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_tobacco_plantation" "hand_rolled" "radio_stations_tobacco" "pm_road_carts" "pm_hand_harvesting" }
@@ -13976,7 +13984,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {
-					building = { type = "building_sugar_plantation" country = "c:MOZ" levels = 2 region = "STATE_ZAMBEZIA" }
+					building = { type = "building_sugar_plantation" country = "c:MOZ" levels = 3 region = "STATE_ZAMBEZIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_sugar_plantation" "ox_driven_rollers_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_carbon_capture_na_refinement_building_sugar_plantation" }
@@ -14004,14 +14012,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
-			}
-			create_building = {
-				building = "building_trade_center"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MOZ" levels = 8 region = "STATE_MOCAMBIQUE" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_1" "pm_maintenance_light" }
 			}
 			create_building = {
 				building = "building_university"
@@ -14300,7 +14300,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:TZA" levels = 7 region = "STATE_ZANZIBAR" }
+					building = { type = "building_cotton_plantation" country = "c:TZA" levels = 6 region = "STATE_ZANZIBAR" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_cotton_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -14364,7 +14364,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_tobacco_plantation" country = "c:TZA" levels = 5 region = "STATE_ZANZIBAR" }
+					building = { type = "building_tobacco_plantation" country = "c:TZA" levels = 6 region = "STATE_ZANZIBAR" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_tobacco_plantation" "hand_rolled" "radio_stations_tobacco" "pm_road_carts" "pm_hand_harvesting" }

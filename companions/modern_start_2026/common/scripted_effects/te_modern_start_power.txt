@@ -1356,11 +1356,11 @@ te_modern_start_power_on = {
 	}
 	s:STATE_EASTERN_HUBEI.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_FUJIAN.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_GUANGDONG.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
@@ -1393,7 +1393,7 @@ te_modern_start_power_on = {
 	}
 	s:STATE_JIANGSU.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 	}
 	s:STATE_JIANGXI.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
@@ -1406,11 +1406,11 @@ te_modern_start_power_on = {
 	}
 	s:STATE_NANJING.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 	}
 	s:STATE_NINGXIA.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 	}
 	s:STATE_NORTHERN_ANHUI.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
@@ -1462,7 +1462,7 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 		te_modern_start_switch_on_here = { BUILDING = building_copper_mine PM = pm_tailings_treatment }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_SOUTHERN_MANCHURIA.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_settling_ponds }
@@ -1480,7 +1480,7 @@ te_modern_start_power_on = {
 	}
 	s:STATE_WESTERN_HUBEI.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+		te_modern_start_switch_on_here = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 	}
 	s:STATE_XIAN.region_state:CHI ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_settling_ponds }
@@ -3321,6 +3321,7 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_opium PM = pm_continuous_processing }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_silk PM = pm_elastomeric_blends }
+		te_modern_start_switch_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 		te_modern_start_switch_on = { BUILDING = building_tooling_workshop PM = pm_ventilation_systems }
 		te_modern_start_switch_on = { BUILDING = building_university PM = pm_academic_computing }
 	}
@@ -3608,7 +3609,6 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_iron_mine PM = pm_settling_ponds }
 	}
 	s:STATE_VERACRUZ.region_state:MEX ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	s:STATE_YUCATAN.region_state:MEX ?= {
@@ -4144,10 +4144,10 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on = { BUILDING = building_shipyard PM = pm_modular_shipbuilding }
 		te_modern_start_switch_on = { BUILDING = building_steel_mill PM = pm_continuous_casting }
 		te_modern_start_switch_on = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
-		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_advanced_process_control }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_biotech_dyes }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_opium PM = pm_advanced_process_control }
-		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_advanced_process_control }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_distributed_control_systems }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_neodymium_catalyzation }
 		te_modern_start_switch_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 		te_modern_start_switch_on = { BUILDING = building_tooling_workshop PM = pm_ventilation_systems }
@@ -4303,6 +4303,9 @@ te_modern_start_power_on = {
 	s:STATE_ISFAHAN.region_state:PER ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_gas_turbine_engines }
 	}
+	s:STATE_KERMAN.region_state:PER ?= {
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
 	s:STATE_LARISTAN.region_state:PER ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
@@ -4310,9 +4313,6 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_gas_turbine_engines }
 	}
 	s:STATE_TABRIZ.region_state:PER ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
-	}
-	s:STATE_URMIA.region_state:PER ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	c:PEU ?= {
@@ -5910,7 +5910,7 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on = { BUILDING = building_automotive_industry PM = pm_robotic_assembly_lines }
 		te_modern_start_switch_on = { BUILDING = building_automotive_industry PM = pm_electric_cars }
 		te_modern_start_switch_on = { BUILDING = building_banana_plantation PM = GMO_plantation_building_banana_plantation }
-		te_modern_start_switch_on = { BUILDING = building_chemical_plant PM = pm_advanced_process_control }
+		te_modern_start_switch_on = { BUILDING = building_chemical_plant PM = pm_distributed_control_systems }
 		te_modern_start_switch_on = { BUILDING = building_chemical_plant PM = pm_basic_fume_scrubbers }
 		te_modern_start_switch_on = { BUILDING = building_construction_sector PM = pm_3d_printed_buildings }
 		te_modern_start_switch_on = { BUILDING = building_electrics_industry PM = pm_automated_assembly_lines }
@@ -5941,11 +5941,12 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on = { BUILDING = building_software_industry PM = pm_cloud_computing }
 		te_modern_start_switch_on = { BUILDING = building_steel_mill PM = pm_continuous_casting }
 		te_modern_start_switch_on = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
-		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_advanced_process_control }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant PM = pm_biotech_dyes }
-		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_opium PM = pm_advanced_process_control }
-		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_advanced_process_control }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_opium PM = pm_distributed_control_systems }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_distributed_control_systems }
 		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_rubber PM = pm_neodymium_catalyzation }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
 		te_modern_start_switch_on = { BUILDING = building_tea_plantation PM = GMO_plantation_building_tea_plantation }
 		te_modern_start_switch_on = { BUILDING = building_textile_mill PM = pm_automatic_power_looms }
 		te_modern_start_switch_on = { BUILDING = building_textile_mill PM = pm_whole_garment_knitting }
@@ -5975,6 +5976,7 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on = { BUILDING = building_logging_camp PM = pm_debarkers_and_chippers }
 		te_modern_start_switch_on = { BUILDING = building_shipyard PM = pm_arc_welding_shipbuilding }
 		te_modern_start_switch_on = { BUILDING = building_steel_mill PM = pm_basic_oxygen_steelmaking }
+		te_modern_start_switch_on = { BUILDING = building_synthetics_plant_silk PM = pm_elastomeric_blends }
 		te_modern_start_switch_on = { BUILDING = building_university PM = pm_national_labs }
 	}
 	c:UKR ?= {
@@ -6135,8 +6137,8 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ALASKA.region_state:USA ?= {
@@ -6145,14 +6147,14 @@ te_modern_start_power_on = {
 	s:STATE_ARIZONA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ARKANSAS.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_CALIFORNIA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
@@ -6166,24 +6168,24 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_CONNECTICUT.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_DELAWARE.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_DISTRICT_OF_COLUMBIA.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_FLORIDA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
@@ -6197,17 +6199,18 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_shipyard PM = pm_modular_shipbuilding }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_HAWAIIAN_ISLANDS.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_IDAHO.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ILLINOIS.region_state:USA ?= {
@@ -6222,114 +6225,113 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_IOWA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_KANSAS.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_KENTUCKY.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_LOUISIANA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MAINE.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MARYLAND.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MASSACHUSETTS.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MICHIGAN.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MINNESOTA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MISSISSIPPI.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MISSOURI.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MONTANA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 	}
 	s:STATE_NEBRASKA.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEVADA.region_state:USA ?= {
+		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
+		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEW_HAMPSHIRE.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
-	s:STATE_NEW_HAMPSHIRE.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
-		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
 	s:STATE_NEW_JERSEY.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_shipyard PM = pm_modular_shipbuilding }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_MEXICO.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_YORK.region_state:USA ?= {
@@ -6356,7 +6358,7 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
@@ -6364,13 +6366,13 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_OREGON.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_PENNSYLVANIA.region_state:USA ?= {
@@ -6384,20 +6386,20 @@ te_modern_start_power_on = {
 	s:STATE_PUERTO_RICO.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_RHODE_ISLAND.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
-		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_SOUTH_CAROLINA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_SOUTH_DAKOTA.region_state:USA ?= {
@@ -6406,8 +6408,8 @@ te_modern_start_power_on = {
 	s:STATE_TENNESSEE.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_TEXAS.region_state:USA ?= {
@@ -6422,18 +6424,18 @@ te_modern_start_power_on = {
 	s:STATE_UTAH.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_VERMONT.region_state:USA ?= {
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_VIRGINIA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
@@ -6441,21 +6443,21 @@ te_modern_start_power_on = {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WEST_VIRGINIA.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_coal_mine PM = pm_smart_miners_building_coal_mine }
-		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
+		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WISCONSIN.region_state:USA ?= {
 		te_modern_start_switch_on_here = { BUILDING = building_automotive_industry PM = pm_intelligent_manufacturing_systems }
 		te_modern_start_switch_on_here = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
-		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
+		te_modern_start_switch_on_here = { BUILDING = building_motor_industry PM = pm_robotic_assembly_lines_building_motor_industry }
+		te_modern_start_switch_on_here = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_modern_start_switch_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WYOMING.region_state:USA ?= {
