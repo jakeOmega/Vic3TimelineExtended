@@ -75,6 +75,9 @@ wins China for nothing: the truce comes back for a year. The same happens if the
   on attack, and they regain war support up to 40% occupied. They still gave in after 25 months in the long game C and 18 in D,
   with a fifth of their land lost and nobody's front moving much. In D their regulars fell from 207 battalions to 106, though
   they had money and kept their barracks, while the Nationalists stayed at 437: by January 1948 five times the army power.
+  The saves show why: the 207 units were all there, but 149 of them had under 100 men, because a million had fallen and the
+  barracks trained too slowly to replace them. War support was still 49 a month before the end. Armed Villages now adds 200%
+  to training, as the base game's uprisings do, instead of 50%.
   Since then they regain 20 a month, and from the tenth month on Peasants at the Front (`te_china_1946_peasants_join`) adds 6% on attack, 2%
   on defense and 5% on training a month, up to fifteen times. Unplayed, and guesses. Aim:
   the Communists win about as often as not, after two years or more.

@@ -11,13 +11,15 @@ te_china_1946_overstretched = {
 
 # PCN, at war. At a defense of 0.2 the Nationalists, with three times the army, won in 11 and 14 months in the nineteenth and
 # twentieth test games. At 0.5, with 0.15 on offense, they still won in the twenty-third and twenty-fifth. The twenty-fourth ended
-# in a line, and the Communists had won none of the wars played
+# in a line, and the Communists had won none of the wars played. Training: at 0.5 the long game D's Communists lost a million
+# men by January 1948 and could not refill: 207 battalions stood, 149 of them nearly empty, with 3.5 million pounds in the
+# bank. An uprising of the base game trains at 2 as well
 te_china_1946_villages_armed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_army_offense_mult = 0.3
 	unit_army_defense_mult = 0.75
 	unit_morale_loss_mult = -0.35
-	building_training_rate_mult = 0.5
+	building_training_rate_mult = 2
 }
 
 # PCN, at war, times te_china_1946_turn_now: once for each month after the ninth, at most 15 times. The Nationalists attacked for a
