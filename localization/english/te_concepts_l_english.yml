@@ -4098,6 +4098,7 @@
  te_nz_boycott_desc:0 "Merchants in the country that claims our nationalized property refuse to deal with us."
  te_nz_boycott_kept_desc:0 "Our diplomats are asking other governments not to buy from a country that took our investors' property."
  te_nz_investor_distrust_desc:0 "Lenders abroad remember that our government took foreign property."
+ te_nz_law_broken_desc:0 "Our government took foreign property in a way that our own laws forbid."
  te_nz_pressure_bar_desc:0 "How strongly we want it back"
  te_officer_academies_standing_desc:0 "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$."
  te_officers_caste:0 "Officers"

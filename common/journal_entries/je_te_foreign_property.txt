@@ -79,6 +79,7 @@ je_te_foreign_property = {
 	scripted_progress_bar = te_nz_pressure_bar
 
 	scripted_button = te_nz_notice_button
+	scripted_button = te_nz_withdraw_button
 	scripted_button = te_nz_settle_button
 
 	scaling_modifiers_while_active = {

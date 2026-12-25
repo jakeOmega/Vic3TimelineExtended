@@ -146,6 +146,18 @@ te_nz_month_full = {
 	value = te_nz_full
 	divide = te_nz_pay_months
 }
+te_nz_month_third = {
+	value = te_nz_third
+	divide = te_nz_pay_months
+}
+te_nz_month_half = {
+	value = te_nz_half
+	divide = te_nz_pay_months
+}
+te_nz_month_claim = {
+	value = te_nz_month_half
+	multiply = 2
+}
 # 15% of a month's income (`income` is a week's).
 te_nz_afford_month = {
 	value = income
@@ -177,7 +189,8 @@ te_nz_deal_month = {
 }
 
 # Infamy, by the share of the economy taken (var:te_nz_sh0): 5 to 15 for paying nothing, half that for a third, none for
-# the full value. Ending investment rights without the owner's consent adds 5.
+# the full value. A law that forbids taking property unpaid makes it 5 more, half that for a third. Ending investment
+# rights without the owner's consent adds 5.
 te_nz_inf_none = {
 	value = 5
 	if = {
@@ -185,6 +198,10 @@ te_nz_inf_none = {
 		add = { value = var:te_nz_sh0 multiply = 40 }
 	}
 	max = 15
+	if = {
+		limit = { te_nz_may_seize = no }
+		add = 5
+	}
 }
 te_nz_inf_third = {
 	value = te_nz_inf_none
@@ -209,11 +226,13 @@ te_nz_infamy_due = {
 		}
 	}
 }
-# The play that carries it out has charged infamy of its own since var:te_nz_inf0: added or taken back to the sum due.
+# The play that carries it out charged infamy of its own (var:te_nz_inf1): added to, or taken back, to the sum due.
 te_nz_infamy_fix = {
 	value = te_nz_infamy_due
-	add = var:te_nz_inf0
-	subtract = infamy
+	if = {
+		limit = { has_variable = te_nz_inf1 }
+		subtract = var:te_nz_inf1
+	}
 }
 
 # Relations, by the levels taken: vanilla's -1 a level, three times that unpaid, within bounds.
@@ -271,7 +290,6 @@ te_nz_rel_back = {
 # A claim nobody settles is given up after ten years; the claimant thinks again after three and after six. A boycott
 # wears off over the same ten years, as buyers and sellers find each other again.
 te_nz_claim_months = 120
-te_nz_boycott_step = -0.0083
 # Country scope, a claimant: what a boycott it organizes is worth at first.
 te_nz_boycott_from = {
 	value = 0.3
@@ -316,8 +334,12 @@ te_nz_boycott_now = {
 			te_nz_disputed = yes
 			has_variable = te_nz_boycott_str
 		}
-		value = var:te_nz_boycott_str
+		value = 1
+		subtract = { value = var:te_nz_claim_age divide = te_nz_claim_months }
+		multiply = var:te_nz_boycott_str
 	}
+	min = 0
+	max = 1
 }
 te_nz_distrust_now = {
 	value = 0
@@ -329,13 +351,14 @@ te_nz_distrust_now = {
 
 # --- vanilla's Nationalize button ----------------------------------------------------------------------------------
 # Country scope (a player's; scope:te_nz_who one of its three largest owners, slot N in te_nz_watch): what the owner
-# lost since last month, and how far relations fell with it. The button costs 1 a level with compensation and 3 without.
+# lost since last month, and how far relations fell with it. The button costs 1 or 2 a level with compensation,
+# 3 or 6 without.
 te_nz_seen_lost = {
 	value = var:te_nz_wl
 	subtract = te_nz_who_levels
 }
 te_nz_seen_unpaid = {
 	value = te_nz_seen_lost
-	multiply = 2
+	multiply = 2.5
 	max = 40
 }

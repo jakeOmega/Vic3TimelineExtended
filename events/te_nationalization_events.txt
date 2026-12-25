@@ -31,10 +31,6 @@ te_nationalization.1 = {
 
 	duration = 3
 
-	immediate = {
-		te_nz_survey = yes
-	}
-
 	option = {
 		name = te_nationalization.1.a
 		trigger = { te_nz_has_owner = { N = 1 } }
@@ -66,10 +62,14 @@ te_nationalization.1 = {
 	}
 
 	option = {
-		# REVIEWED 2026-12-25 (no_effect_option): giving no notice is the choice; the tooltip says nobody is told
 		name = te_nationalization.1.e
 		default_option = yes
 		custom_tooltip = te_nationalization.1.e_tt
+		# The public was promised a list (.20)
+		if = {
+			limit = { has_variable = te_nz_promised }
+			add_radicals = { value = small_radicals strata = lower }
+		}
 		ai_chance = { base = 1 }
 	}
 }
@@ -122,7 +122,14 @@ te_nationalization.2 = {
 			text = te_nationalization.2.b_tt
 			hidden_effect = { te_nz_reply_with = { REPLY = 2 } }
 		}
-		ai_chance = { base = 45 }
+		ai_chance = {
+			base = 45
+			# A country that hardly wants it back is thought to be bluffing.
+			modifier = {
+				trigger = { scope:te_nz_host = { has_variable = te_nz_pressure var:te_nz_pressure < te_nz_ai_from } }
+				factor = 0.2
+			}
+		}
 	}
 
 	# A refusal
@@ -142,6 +149,10 @@ te_nationalization.2 = {
 					scope:te_nz_host = { country_rank < rank_value:major_power }
 				}
 				add = 20
+			}
+			modifier = {
+				trigger = { scope:te_nz_host = { has_variable = te_nz_pressure var:te_nz_pressure < te_nz_ai_from } }
+				add = 30
 			}
 			modifier = {
 				trigger = { ruler_is_aggressive = yes }
@@ -220,7 +231,7 @@ te_nationalization.3 = {
 				add = 30
 			}
 			modifier = {
-				trigger = { te_nz_can_afford = no }
+				trigger = { NOT = { te_nz_can_afford = { MONTH = te_nz_month_full } } }
 				factor = 0
 			}
 		}
@@ -229,10 +240,14 @@ te_nationalization.3 = {
 	# A third
 	option = {
 		name = te_nationalization.3.c
-		trigger = { te_nz_may_seize = yes }
+		trigger = { te_nz_may_take = yes }
 		custom_tooltip = {
 			text = te_nationalization.3.c_tt
 			hidden_effect = { te_nz_order = { TERMS = 2 } }
+		}
+		if = {
+			limit = { te_nz_may_seize = no }
+			custom_tooltip = te_nz_law_broken_tt
 		}
 		ai_chance = {
 			base = 10
@@ -244,16 +259,28 @@ te_nationalization.3 = {
 				trigger = { var:te_nz_reply ?= 3 }
 				add = 10
 			}
+			modifier = {
+				trigger = { te_nz_may_seize = no }
+				factor = 0.4
+			}
+			modifier = {
+				trigger = { NOT = { te_nz_can_afford = { MONTH = te_nz_month_third } } }
+				factor = 0
+			}
 		}
 	}
 
 	# Nothing
 	option = {
 		name = te_nationalization.3.e
-		trigger = { te_nz_may_seize = yes }
+		trigger = { te_nz_may_take = yes }
 		custom_tooltip = {
 			text = te_nationalization.3.e_tt
 			hidden_effect = { te_nz_order = { TERMS = 3 } }
+		}
+		if = {
+			limit = { te_nz_may_seize = no }
+			custom_tooltip = te_nz_law_broken_tt
 		}
 		ai_chance = {
 			base = 3
@@ -264,6 +291,10 @@ te_nationalization.3 = {
 			modifier = {
 				trigger = { var:te_nz_pressure >= 75 }
 				add = 15
+			}
+			modifier = {
+				trigger = { te_nz_may_seize = no }
+				factor = 0.4
 			}
 		}
 	}
@@ -302,7 +333,7 @@ te_nationalization.10 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { scope:te_nz_host = { var:te_nz_claim_age >= 12 } }
+				trigger = { scope:te_nz_host = { has_variable = te_nz_claim_age var:te_nz_claim_age >= 12 } }
 				desc = te_nationalization.10.d_again
 			}
 			triggered_desc = {
@@ -318,6 +349,7 @@ te_nationalization.10 = {
 	# Let it go
 	option = {
 		name = te_nationalization.10.a
+		trigger = { te_nz_claim_stands = yes }
 		custom_tooltip = {
 			text = te_nationalization.10.a_tt
 			hidden_effect = {
@@ -348,6 +380,7 @@ te_nationalization.10 = {
 	# Press the claim
 	option = {
 		name = te_nationalization.10.b
+		trigger = { te_nz_claim_stands = yes }
 		default_option = yes
 		custom_tooltip = {
 			text = te_nationalization.10.b_tt
@@ -359,12 +392,14 @@ te_nationalization.10 = {
 	# A boycott
 	option = {
 		name = te_nationalization.10.c
-		trigger = { scope:te_nz_host = { NOT = { has_variable = te_nz_boycott_str } } }
+		trigger = {
+			te_nz_claim_stands = yes
+			scope:te_nz_host = { NOT = { has_variable = te_nz_boycott_str } }
+		}
 		custom_tooltip = {
 			text = te_nationalization.10.c_tt
 			hidden_effect = {
-				save_scope_as = te_nz_who
-				scope:te_nz_host = { set_variable = { name = te_nz_boycott_str value = scope:te_nz_who.te_nz_boycott_from } }
+				te_nz_call_boycott = yes
 				te_nz_answer_with = { ANSWER = 3 }
 			}
 		}
@@ -413,7 +448,21 @@ te_nationalization.10 = {
 				trigger = { scope:te_nz_host = { is_in_power_bloc = yes is_power_bloc_leader = no } }
 				factor = 0.5
 			}
+			modifier = {
+				trigger = { army_power_projection < { value = scope:te_nz_host.army_power_projection } }
+				factor = 0
+			}
 		}
+	}
+
+	# Paid while the letter lay on the desk
+	option = {
+		# REVIEWED 2026-12-25 (no_effect_option): the claim is settled, so there is nothing left to choose
+		name = te_nationalization.10.g
+		trigger = { te_nz_claim_stands = no }
+		default_option = yes
+		custom_tooltip = te_nationalization.10.g_tt
+		ai_chance = { base = 1 }
 	}
 }
 
@@ -465,6 +514,10 @@ te_nationalization.11 = {
 				trigger = { te_nz_ai_radical = yes }
 				factor = 0.2
 			}
+			modifier = {
+				trigger = { NOT = { te_nz_can_afford = { MONTH = te_nz_month_claim } } }
+				factor = 0
+			}
 		}
 	}
 
@@ -481,6 +534,10 @@ te_nationalization.11 = {
 			modifier = {
 				trigger = { te_nz_ai_radical = yes }
 				factor = 0.5
+			}
+			modifier = {
+				trigger = { NOT = { te_nz_can_afford = { MONTH = te_nz_month_half } } }
+				factor = 0
 			}
 		}
 	}
@@ -581,7 +638,10 @@ te_nationalization.20 = {
 		name = te_nationalization.20.a
 		custom_tooltip = {
 			text = te_nationalization.20.a_tt
-			hidden_effect = { trigger_event = { id = te_nationalization.1 } }
+			hidden_effect = {
+				set_variable = { name = te_nz_promised value = 1 days = 120 }
+				trigger_event = { id = te_nationalization.1 }
+			}
 		}
 		ai_chance = { base = 1 }
 	}

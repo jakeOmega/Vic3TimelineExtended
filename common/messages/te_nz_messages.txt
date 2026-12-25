@@ -53,3 +53,9 @@ te_nz_deal_made = {
 	notification_type = feed
 	color = good
 }
+te_nz_decree_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

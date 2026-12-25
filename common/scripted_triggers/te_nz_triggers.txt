@@ -65,7 +65,8 @@ te_nz_quarrel_with = {
 te_nz_may_take = {
 	NOT = { modifier:country_disable_nationalization_bool = yes }
 }
-# Country scope: the law lets a government take property without paying its full value.
+# Country scope: the law lets a government take property without paying its full value. One that does so anyway pays for it
+# in infamy (te_nz_inf_none) and legitimacy (te_nz_law_broken).
 te_nz_may_seize = {
 	NOT = { modifier:country_disable_nationalization_without_compensation_bool = yes }
 }
@@ -121,6 +122,8 @@ te_nz_has_any_owner = {
 te_nz_owner_reachable = {
 	is_country_alive = yes
 	is_subject = no
+	# The takeover could not go ahead (te_nz_play_ok).
+	NOT = { has_truce_with = $HOST$ }
 	NOT = {
 		AND = {
 			is_in_same_power_bloc = $HOST$
@@ -167,9 +170,24 @@ te_nz_agreed = {
 	var:te_nz_terms ?= 1
 }
 
+# Country scope, a player's with nothing under way: te_nz_watch looks for property taken by vanilla's button.
+te_nz_watched = {
+	is_ai = no
+	has_journal_entry = je_te_foreign_property
+	te_nz_disputed = no
+	NOT = { has_variable = te_nz_who }
+}
+
+# Country scope, a claimant in te_nationalization.10 (ROOT; scope:te_nz_host the country it claims from): its claim has not
+# been settled while it thought.
+te_nz_claim_stands = {
+	scope:te_nz_host = { var:te_nz_claimant ?= root }
+}
+
 # Country scope, a claimant (scope:te_nz_host the country it claims from): it can answer with an ultimatum. Mirrors
 # dp_humiliation's own needs, so that the play opens where the option is offered.
 te_nz_can_threaten = {
+	te_nz_claim_stands = yes
 	is_subject = no
 	aggressive_diplomatic_plays_permitted = yes
 	is_at_war = no
@@ -207,8 +225,8 @@ te_nz_ai_radical = {
 		has_law_or_variant = law_type:law_cooperative_ownership
 	}
 }
-# Country scope, the AI's (var:te_nz_cost the price): five years of paying the full value take at most 15% of its income.
+# Country scope, the AI's: MONTH, a month of paying over five years, takes at most 15% of its income.
 te_nz_can_afford = {
 	in_default = no
-	te_nz_month_full <= te_nz_afford_month
+	$MONTH$ <= te_nz_afford_month
 }

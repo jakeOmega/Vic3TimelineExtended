@@ -28,6 +28,30 @@ te_nz_notice_button = {
 	}
 }
 
+# A signed decree waits for peace; a player may think better of it.
+te_nz_withdraw_button = {
+	name = "TE_NZ_WITHDRAW_BUTTON"
+	desc = "TE_NZ_WITHDRAW_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_nz_terms
+		NOT = { has_variable = te_nz_got }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_nz_withdraw_button_tt
+		hidden_effect = { te_nz_withdraw_notice = yes }
+	}
+}
+
 te_nz_settle_button = {
 	name = "TE_NZ_SETTLE_BUTTON"
 	desc = "TE_NZ_SETTLE_BUTTON_DESC"
@@ -43,13 +67,14 @@ te_nz_settle_button = {
 			limit = {
 				var:te_nz_answer ?= 4
 				is_at_war = no
+				te_nz_can_afford = { MONTH = te_nz_month_claim }
 			}
 			add = 10
 		}
 		if = {
 			limit = {
 				var:te_nz_answer ?= 3
-				gold_reserves > var:te_nz_claim
+				te_nz_can_afford = { MONTH = te_nz_month_claim }
 				te_nz_ai_radical = no
 			}
 			add = 5

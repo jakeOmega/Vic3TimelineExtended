@@ -22,7 +22,7 @@
 	}
 	# Vanilla's block restated (0, and 100 under Command Economy), with one line of the mod's. At 1 or more the AI
 	# nationalizes, at 0 or less it sells what the government owns: an AI that has just taken foreign property under the
-	# Nationalization rule (te_nz_hold, ten years) sits between the two, so it doesn't sell it off the next week
+	# Nationalization rule (te_nz_hold, ten years) sits between the two (railways' own 0.5 on top stays below 1), so it doesn't sell it off the next week
 	# (docs/systems/mod_systems/nationalization.md). The variable is never set while the rule is off.
 	nationalization_desire = {
 		value = 0.0
@@ -32,7 +32,7 @@
 		}
 		if = {
 			limit = { has_variable = te_nz_hold }
-			add = 0.5
+			add = 0.3
 		}
 	}
 	institution_scores = {

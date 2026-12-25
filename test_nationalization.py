@@ -73,8 +73,21 @@ class OrderTest(unittest.TestCase):
 	def test_every_order_asks_the_law(self):
 		order = body(code(EFFECTS), "te_nz_order")
 		self.assertIn("te_nz_may_take = yes", order)
-		self.assertIn("te_nz_may_seize = no", order)
-		self.assertEqual(code(EFFECTS).count("name = te_nz_terms value"), 3)  # the order's two, and te_nz_watch's
+		self.assertEqual(code(EFFECTS).count("name = te_nz_terms value = $TERMS$"), 1)
+
+	def test_a_law_against_seizure_is_a_price_not_a_ban(self):
+		self.assertIn("te_nz_may_seize = no", body(code("common/script_values/te_nz_values.txt"), "te_nz_inf_none"))
+		self.assertIn("te_nz_law_broken", body(code(EFFECTS), "te_nz_consequences"))
+		event = body(code(EVENTS), "te_nationalization.3")
+		self.assertEqual(event.count("trigger = { te_nz_may_take = yes }"), 2)
+		self.assertEqual(event.count("te_nz_law_broken_tt"), 2)
+
+	def test_only_the_plays_own_infamy_is_given_back(self):
+		"""The review of 2026-12-25: a target figure read days later also refunded whatever else had been charged."""
+		play = body(code(EFFECTS), "te_nz_run_play")
+		self.assertLess(play.index("resolve_play_for"), play.index("te_nz_inf1"))
+		fix = body(code("common/script_values/te_nz_values.txt"), "te_nz_infamy_fix")
+		self.assertNotRegex(fix, r"\binfamy\b")
 
 	def test_delayed_events_have_no_trigger(self):
 		"""The engine drops a delayed event whose trigger is false on the day it is queued."""
@@ -95,6 +108,28 @@ class OrderTest(unittest.TestCase):
 			self.assertNotIn("te_nz_order", default[0])
 
 
+class ClaimTest(unittest.TestCase):
+	def test_a_settled_claim_brings_no_boycott_and_no_war(self):
+		effects, events = code(EFFECTS), body(code(EVENTS), "te_nationalization.10")
+		for effect in ("te_nz_threaten", "te_nz_call_boycott"):
+			self.assertIn("te_nz_claim_stands = yes", body(effects, effect))
+		self.assertIn("te_nz_claim_stands = yes", body(code(TRIGGERS), "te_nz_can_threaten"))
+		self.assertEqual(events.count("te_nz_claim_stands = yes"), 3)
+		self.assertEqual(events.count("te_nz_claim_stands = no"), 1)
+
+	def test_a_boycott_never_turns_into_a_bonus(self):
+		now = body(code("common/script_values/te_nz_values.txt"), "te_nz_boycott_now")
+		self.assertRegex(now, r"\n\tmin = 0\n")
+
+	def test_a_revolutions_winner_takes_over_claims_and_debts(self):
+		repair = body(code(EFFECTS), "te_nz_repair_after_civil_war")
+		for name in ("te_nz_who", "te_nz_payee", "te_nz_claimant"):
+			self.assertIn(f"te_nz_repoint = {{ VAR = {name} }}", repair)
+		won = code("common/on_actions/te_civil_war_on_actions.txt")
+		self.assertLess(won.index("te_civil_war_resolve_sides = yes"), won.index("te_nz_repair_after_civil_war = yes"))
+		self.assertLess(won.index("te_nz_repair_after_civil_war = yes"), won.index("te_civil_war_clear = yes"))
+
+
 class OneQuarrelTest(unittest.TestCase):
 	def test_the_crisis_leaves_the_owner_to_its_claim(self):
 		crisis = body(code(DECOL), "decolonization_events.19")
@@ -111,12 +146,12 @@ class OneQuarrelTest(unittest.TestCase):
 
 class TeardownTest(unittest.TestCase):
 	# Timers that run out by themselves.
-	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared"}
+	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared", "te_nz_promised"}
 
 	def test_the_entry_ends_with_its_debts_and_claims(self):
 		effects = code(EFFECTS)
 		cleared = set()
-		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim"):
+		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt"):
 			cleared |= set(re.findall(r"te_pa_drop = \{ VAR = (te_nz_\w+) \}", body(effects, name)))
 		removed = set(re.findall(r"remove_variable = (te_nz_\w+)", effects))
 		written = set(re.findall(r"set_variable = \{\s*name = (te_nz_\w+)(?![\w$])", effects))

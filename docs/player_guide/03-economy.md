@@ -2524,13 +2524,14 @@ rule. The Foreign Property journal entry opens for an independent country once
 foreigners own 5% of its GDP. Its bar shows how strongly your people and
 government want that property back.
 
-From the entry you give one of the three largest owners notice. Its government
+From the entry you give one of the three largest owners notice, which costs 10
+relations with it and makes lenders wary of you for a year. Its government
 answers within a week or two with a price, a share in the profits or a refusal.
-Then you decide:
+An owner is likely to refuse when the bar is below 50. Then you decide:
 
 | Decision | Infamy | Relations | What the owner can still claim |
 |---|---|---|---|
-| Accept the share, if offered: the owner keeps its property and pays you 4% a year of the GDP it owns here, for ten years | 0 | +10 | Nothing |
+| Accept the share, if offered: the owner keeps its property and pays you 4% a year of the GDP it owns here, for ten years | 0 | 0 | Nothing |
 | Take it for the full value, with interest, over five years | 0 | −5 to −25, or 0 if the owner agreed to sell | Nothing |
 | Take it for a third, over five years | 2.5 to 7.5 | −15 to −50 | The rest |
 | Take it for nothing | 5 to 15 | −30 to −80 | The full value |
@@ -2538,9 +2539,10 @@ Then you decide:
 
 A takeover covers everything that country owns in yours. It ends the treaty that
 gave its investors rights, with 5 more infamy unless the owner agreed to sell.
-The decree waits while either of you is at war or in a diplomatic play.
-Laissez-Faire bars any takeover, and most market laws bar taking property for
-less than the full value.
+The decree waits while you are at war or either of you is in a diplomatic play,
+for two years at most. Laissez-Faire bars any takeover. Most other market laws
+forbid taking property for less than the full value. You can do it anyway, for up
+to 5 more infamy and 10 less legitimacy for five years.
 
 If you don't pay in full, the owner's government can let the matter go, press
 its claim, organize a boycott that cuts your trade advantage, or open a
