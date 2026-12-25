@@ -36,7 +36,8 @@ already has (`company_valid_trigger`).
 A country bound by the article starts no diplomatic play and joins no side that started one
 (`docs/systems/mod_systems/treaties.md` § "Renunciation of War"). The block rests on two scripted rules, and nobody has
 seen the engine ask them for every type of play. Bind the country you play with
-`create_treaty` or a signed treaty, wait a day, and look.
+`create_treaty` or a signed treaty, wait a day, and look. Steps and a probe that reads every play at once:
+[probes/renunciation_2026_12_25](probes/renunciation_2026_12_25/README.md).
 
 | Check | Expect | If it fails |
 |---|---|---|

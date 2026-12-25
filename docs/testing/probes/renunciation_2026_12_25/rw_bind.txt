@@ -1,0 +1,16 @@
+# The played country is bound by Renunciation of War, demanded by Sweden. It reads from the next day.
+save_scope_as = te_qa_rw_bound
+create_treaty = {
+	first_country = c:SWE
+	second_country = scope:te_qa_rw_bound
+	is_draft = no
+	binding_period = { years = 5 }
+	articles_to_create = {
+		{
+			article = te_renunciation_of_war
+			source_country = scope:te_qa_rw_bound
+			target_country = c:SWE
+		}
+	}
+}
+debug_log = "TE_QA_RW bind sent"
