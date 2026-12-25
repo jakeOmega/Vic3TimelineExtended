@@ -1,0 +1,126 @@
+﻿# Price controls and rationing (docs/systems/mod_systems/price_controls.md): the
+# Price Controls row of the banking dashboard.
+
+# The row's figure.
+te_prc_stage_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_prc_at_stage = { N = 1 } }
+		localization_key = te_prc_ceilings_modifier
+	}
+	text = {
+		trigger = { te_prc_at_stage = { N = 2 } }
+		localization_key = te_prc_rationing_modifier
+	}
+	text = {
+		localization_key = te_prc_stage_none
+	}
+}
+
+# What they are doing, in the row's tooltip. The variables are read only where
+# there is a record.
+te_prc_row_state = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_prc_controlled = yes }
+		localization_key = te_prc_row_state_controls
+	}
+	text = {
+		trigger = { has_variable = te_prc_stage }
+		localization_key = te_prc_row_state_release
+	}
+	text = {
+		localization_key = te_prc_row_state_none
+	}
+}
+
+# The price band each stage would put the country in, for the buttons. The ladder's
+# own edges (step 6b of the monetary update).
+te_prc_band_at_0 = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_prc_paid_at_0 < te_mon_band_test_deflation }
+		localization_key = banking_dash_price_band_deflation
+	}
+	text = {
+		trigger = { te_prc_paid_at_0 < te_mon_band_test_elevated }
+		localization_key = banking_dash_price_band_comfort
+	}
+	text = {
+		trigger = { te_prc_paid_at_0 < te_mon_band_test_high }
+		localization_key = banking_dash_price_band_elevated
+	}
+	text = {
+		trigger = { te_prc_paid_at_0 < te_mon_band_test_very_high }
+		localization_key = banking_dash_price_band_high
+	}
+	text = {
+		trigger = { te_prc_paid_at_0 < te_mon_band_test_hyper }
+		localization_key = banking_dash_price_band_very_high
+	}
+	text = {
+		localization_key = banking_dash_price_band_hyper
+	}
+}
+te_prc_band_at_1 = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_prc_paid_at_1 < te_mon_band_test_deflation }
+		localization_key = banking_dash_price_band_deflation
+	}
+	text = {
+		trigger = { te_prc_paid_at_1 < te_mon_band_test_elevated }
+		localization_key = banking_dash_price_band_comfort
+	}
+	text = {
+		trigger = { te_prc_paid_at_1 < te_mon_band_test_high }
+		localization_key = banking_dash_price_band_elevated
+	}
+	text = {
+		trigger = { te_prc_paid_at_1 < te_mon_band_test_very_high }
+		localization_key = banking_dash_price_band_high
+	}
+	text = {
+		trigger = { te_prc_paid_at_1 < te_mon_band_test_hyper }
+		localization_key = banking_dash_price_band_very_high
+	}
+	text = {
+		localization_key = banking_dash_price_band_hyper
+	}
+}
+te_prc_band_at_2 = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_prc_paid_at_2 < te_mon_band_test_deflation }
+		localization_key = banking_dash_price_band_deflation
+	}
+	text = {
+		trigger = { te_prc_paid_at_2 < te_mon_band_test_elevated }
+		localization_key = banking_dash_price_band_comfort
+	}
+	text = {
+		trigger = { te_prc_paid_at_2 < te_mon_band_test_high }
+		localization_key = banking_dash_price_band_elevated
+	}
+	text = {
+		trigger = { te_prc_paid_at_2 < te_mon_band_test_very_high }
+		localization_key = banking_dash_price_band_high
+	}
+	text = {
+		trigger = { te_prc_paid_at_2 < te_mon_band_test_hyper }
+		localization_key = banking_dash_price_band_very_high
+	}
+	text = {
+		localization_key = banking_dash_price_band_hyper
+	}
+}

@@ -3077,3 +3077,10 @@ te_ct_file_out = {
 	notification_type = toast
 	color = bad
 }
+
+te_reb_spread_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}

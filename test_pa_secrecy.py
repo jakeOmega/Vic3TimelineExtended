@@ -111,7 +111,8 @@ class SecrecyTest(unittest.TestCase):
         # "yes it should I think"
         self.assertEqual(flat(OSA_TRIGGERS, "te_pa_osa_located"),
                          "OR = { te_pa_osa_v_cell_known > te_pa_org_known_since te_pa_osa_v_arm_known > "
-                         "te_pa_org_known_since te_pa_org_marches_arm = yes }")
+                         "te_pa_org_known_since te_pa_org_marches_arm = yes te_reb_fights_now = yes }",
+                         "and an organization whose movement has a rebellion (rebellions.md)")
         self.assertEqual(flat(ORG_TRIGGERS, "te_pa_org_marches_arm"),
                          "te_pa_org_open_arm = yes te_pa_v_arm > 0 te_pa_org_hides_arm = no")
         # one AND, so "= no" negates the whole under either reading of a multi-child negation

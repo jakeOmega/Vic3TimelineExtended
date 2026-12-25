@@ -1,0 +1,236 @@
+﻿# ============================================================================
+# REBELLIONS - triggers (docs/systems/mod_systems/rebellions.md)
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. Off until the owner turns it
+# on (2026-12-25): yes here turns everything on. A save that ran with it on and is
+# loaded with it off ends its records at the next monthly pulse.
+te_reb_on = {
+	always = no
+}
+
+# Scope: country. A country that can have rebellions, and whose rebellions move.
+# The new side of a civil war waits until the war decides whose the states are.
+te_reb_country = {
+	te_reb_on = yes
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. Something is left to show or to end.
+te_reb_stands = {
+	te_reb_on = yes
+	has_variable = te_reb_open
+}
+
+# Scope: state. The seat of a rebellion, which holds its record.
+te_reb_is_seat = {
+	has_variable = te_reb_held
+}
+
+# ---- The movement ----
+
+# Scope: political movement. Its kind fights in the countryside: the peoples', the
+# faiths' and the national movements, land, the revolutionary left, radicals, and the
+# radical and dynastic right.
+te_reb_kind_fights = {
+	OR = {
+		te_reb_kind_of_people = yes
+		te_reb_kind_of_faith = yes
+		is_political_movement_type = movement_cultural_majority
+		is_political_movement_type = movement_india_pan_national
+		is_political_movement_type = movement_german_national
+		is_political_movement_type = movement_italian_national
+		is_political_movement_type = movement_yugoslav_national
+		is_political_movement_type = movement_dominican_national
+		is_political_movement_type = movement_cossack
+		is_political_movement_type = movement_land_reform
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_anarchist
+		is_political_movement_type = movement_radical
+		is_political_movement_type = movement_fascist
+		is_political_movement_type = movement_anti_communist
+		is_political_movement_type = movement_reactionary
+		is_political_movement_type = movement_pro_slavery
+		is_political_movement_type = movement_royalist_absolutist
+		is_political_movement_type = movement_legitimist
+		is_political_movement_type = movement_orleanist
+		is_political_movement_type = movement_bonapartist
+		is_political_movement_type = movement_carlist
+		is_political_movement_type = movement_miguelist
+		is_political_movement_type = movement_meiji_restorationist
+		is_political_movement_type = movement_tokugawa_loyalist
+	}
+}
+# It has a culture of its own.
+te_reb_kind_of_people = {
+	OR = {
+		is_political_movement_type = movement_cultural_minority
+		is_political_movement_type = movement_slave_revolt
+	}
+}
+# It has a faith of its own.
+te_reb_kind_of_faith = {
+	OR = {
+		is_political_movement_type = movement_religious_minority
+		is_political_movement_type = movement_religious_majority
+		is_political_movement_type = movement_hindu_nationalist
+		is_political_movement_type = movement_muslim_nationalist
+		is_political_movement_type = movement_pan_religious
+	}
+}
+
+# Scope: political movement. Private Actors keeps an organization on it.
+te_reb_has_org = {
+	te_pa_on = yes
+	te_pa_osa_live = yes
+}
+te_reb_org_armed = {
+	te_reb_has_org = yes
+	te_pa_v_stage >= 4
+}
+
+# Scope: political movement. Angry enough to fight. An organization decides for its
+# movement: one that isn't Armed keeps its people out of the hills.
+te_reb_militant = {
+	trigger_if = {
+		limit = { te_reb_has_org = yes }
+		te_pa_v_stage >= 4
+		te_pa_v_arm >= 10
+		political_movement_radicalism >= 0.5
+	}
+	trigger_else = {
+		political_movement_radicalism >= 0.65
+	}
+}
+
+# Scope: political movement. It could take to the hills now.
+te_reb_may_rise = {
+	te_reb_kind_fights = yes
+	NOT = { has_variable = te_reb_seat }
+	NOT = { has_variable = te_reb_quiet }
+	te_reb_militant = yes
+	te_reb_in_civil_war = no
+}
+
+# Scope: political movement. Its revolution or secession has broken out: one that only
+# organizes reads below 1.
+te_reb_in_civil_war = {
+	civil_war ?= { civil_war_progress >= 1 }
+}
+
+# Scope: political movement; the hooks Private Actors reads. It has a rebellion, and
+# the government answers it with Relief.
+te_reb_fights_now = {
+	te_reb_on = yes
+	has_variable = te_reb_seat
+}
+te_reb_is_relieved = {
+	te_reb_fights_now = yes
+	var:te_reb_seat ?= { te_reb_relieves = yes }
+}
+
+# ---- The land ----
+
+# Scope: state. A rising could start or arrive here.
+te_reb_can_reach = {
+	is_capital = no
+	is_under_colonization = no
+	state_population >= 50000
+	NOT = { has_variable = te_reb_in }
+	NOT = { has_variable = te_reb_quiet }
+	NOT = { has_variable = decol_declared }
+}
+
+# Scope: state; scope:te_reb_mv, the movement. Its people live here: a people's own
+# homeland, a faith's own share, and for a movement with neither the countryside.
+te_reb_its_land = {
+	trigger_if = {
+		limit = { scope:te_reb_mv = { te_reb_kind_of_people = yes } }
+		state_region = { is_homeland = scope:te_reb_mv.culture }
+		culture_percent_state = { target = scope:te_reb_mv.culture value >= 0.2 }
+	}
+	trigger_else_if = {
+		limit = { scope:te_reb_mv = { te_reb_kind_of_faith = yes } }
+		religion_percent_state = { target = scope:te_reb_mv.religion value >= 0.2 }
+	}
+	trigger_else = {
+		te_reb_rural_share >= 0.4
+	}
+}
+
+# ---- The government's answer (seat; none set is Hold the Towns) ----
+te_reb_holds = {
+	OR = {
+		NOT = { has_variable = te_reb_answer }
+		var:te_reb_answer = 0
+	}
+}
+te_reb_columns = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 1
+}
+te_reb_villages = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 2
+}
+te_reb_relieves = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 3
+}
+te_reb_uses_force = {
+	OR = {
+		te_reb_columns = yes
+		te_reb_villages = yes
+	}
+}
+
+# Scope: seat. Part of what the rebellion did to its movement was earned under another
+# answer: it is on the other side of zero, or further from it, than the answer now takes
+# it.
+te_reb_act_must_fade = {
+	OR = {
+		AND = {
+			te_reb_act_goal >= 0
+			var:te_reb_act > te_reb_act_goal
+		}
+		AND = {
+			te_reb_act_goal <= 0
+			var:te_reb_act < te_reb_act_goal
+		}
+		AND = {
+			te_reb_act_goal > 0
+			var:te_reb_act < 0
+		}
+		AND = {
+			te_reb_act_goal < 0
+			var:te_reb_act > 0
+		}
+	}
+}
+
+# Scope: country; scope:te_reb_mv, with its kind's number in te_reb_kind. A movement of
+# that kind lately rose here. Peoples and faiths are left out: two of them share a kind,
+# and their states and the movement itself rest instead.
+te_reb_kind_rests = {
+	scope:te_reb_mv = {
+		te_reb_kind_of_people = no
+		te_reb_kind_of_faith = no
+	}
+	OR = {
+		var:te_reb_rest_1 ?= scope:te_reb_mv.var:te_reb_kind
+		var:te_reb_rest_2 ?= scope:te_reb_mv.var:te_reb_kind
+		var:te_reb_rest_3 ?= scope:te_reb_mv.var:te_reb_kind
+	}
+}
+
+# Scope: seat of an AI country. It has the money for an answer that costs some: no loans,
+# and a quarter of what it may keep in the treasury.
+te_reb_ai_can_pay = {
+	owner = {
+		scaled_debt <= 0
+		scaled_gold_reserves >= 0.25
+	}
+}

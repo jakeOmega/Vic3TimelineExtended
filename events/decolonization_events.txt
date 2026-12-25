@@ -2192,6 +2192,17 @@ decolonization_events.15 = {
 		# Infamy from seizing property
 		change_infamy = 10
 
+		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner's property is taken too.
+		# Before Private Actors' part, whose petitions leave that owner's firms to its government's claim
+		if = {
+			limit = {
+				te_nz_on = yes
+				te_nz_question_open = yes
+				te_nz_may_seize = yes
+			}
+			custom_tooltip = { text = te_nz_question_all_tt hidden_effect = { te_nz_from_question = { DO = te_nz_question_seize } } }
+		}
+
 		# Private Actors (§ 7.6): every foreign firm's concession here ends (te_pa_abroad_effects.txt)
 		if = {
 			limit = { te_pa_on = yes }
@@ -2251,6 +2262,15 @@ decolonization_events.15 = {
 		if = {
 			limit = { te_pa_on = yes }
 			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
+		}
+
+		# The Nationalization rule (docs/systems/mod_systems/nationalization.md): the largest owner is given notice
+		if = {
+			limit = {
+				te_nz_on = yes
+				te_nz_question_open = yes
+			}
+			custom_tooltip = { text = te_nz_question_some_tt hidden_effect = { te_nz_from_question = { DO = te_nz_question_notice } } }
 		}
 
 		add_loyalists = { value = small_radicals strata = lower }
@@ -2947,6 +2967,8 @@ decolonization_events.19 = {
 			var:former_overlord ?= root
 			is_subject = no
 			has_modifier = independence_nationalization_modifier
+			# Its claim is the Nationalization rule's (te_nationalization.10): one quarrel over one taking
+			NOT = { te_nz_quarrel_with = { OWNER = root } }
 		}
 	}
 
@@ -2958,6 +2980,7 @@ decolonization_events.19 = {
 				var:former_overlord ?= root
 				is_subject = no
 				has_modifier = independence_nationalization_modifier
+				NOT = { te_nz_quarrel_with = { OWNER = root } }
 			}
 			save_scope_as = nationalizing_country
 		}

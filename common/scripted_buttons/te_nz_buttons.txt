@@ -1,0 +1,95 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md). A player's takeover starts here and
+# goes on in events (te_nationalization.1 to .3); the AI gives notice once a year at most (te_nz_year), so it never
+# presses the first.
+
+te_nz_notice_button = {
+	name = "TE_NZ_NOTICE_BUTTON"
+	desc = "TE_NZ_NOTICE_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = no
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_owner_tt
+			te_nz_has_any_owner = yes
+		}
+		te_nz_can_give_notice = yes
+	}
+
+	effect = {
+		custom_tooltip = te_nz_notice_button_tt
+		hidden_effect = { trigger_event = { id = te_nationalization.1 } }
+	}
+}
+
+# A signed decree waits for peace; a player may think better of it.
+te_nz_withdraw_button = {
+	name = "TE_NZ_WITHDRAW_BUTTON"
+	desc = "TE_NZ_WITHDRAW_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_nz_terms
+		NOT = { has_variable = te_nz_got }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_nz_withdraw_button_tt
+		hidden_effect = { te_nz_withdraw_notice = yes }
+	}
+}
+
+te_nz_settle_button = {
+	name = "TE_NZ_SETTLE_BUTTON"
+	desc = "TE_NZ_SETTLE_BUTTON_DESC"
+
+	visible = {
+		te_nz_disputed = yes
+	}
+
+	# An AI that is threatened, or boycotted and solvent, comes round in time.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_nz_answer ?= 4
+				is_at_war = no
+				te_nz_can_afford = { MONTH = te_nz_month_claim }
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				var:te_nz_answer ?= 3
+				te_nz_can_afford = { MONTH = te_nz_month_claim }
+				te_nz_ai_radical = no
+			}
+			add = 5
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_nz_need_peace_tt
+			te_nz_at_blows = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_nz_settle_button_tt
+		hidden_effect = { te_nz_settle = { SUM = te_nz_settle_all RELATIONS = 30 } }
+	}
+}

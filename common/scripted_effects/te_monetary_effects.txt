@@ -2354,6 +2354,7 @@ te_monetary_update_inflation = {
 		set_variable = { name = te_cost_push value = 0 }
 		set_variable = { name = te_fx_imported value = 0 }
 		set_variable = { name = te_inflation_band value = 2 }
+		te_prc_end = yes
 	}
 	else = {
 		# --- the hidden noise walk (ruling P7) ------------------------------
@@ -2478,6 +2479,13 @@ te_monetary_update_inflation = {
 			}
 		}
 
+		# --- price controls (docs/systems/mod_systems/price_controls.md) ------
+		# They move the price band and nothing else. te_inflation stays the
+		# country's own, so expectations, the rate paid, a delegated bank and the
+		# hyperinflation crisis see through them. The ladder below reads
+		# te_prc_paid, which is te_inflation for a country without a record.
+		te_prc_month = yes
+
 		# --- the displayed band (§9.2) --------------------------------------
 		# From HEADLINE, not core: the bands are what the country is living
 		# through. This writes the NUMBER; step 6c, immediately after, swaps the
@@ -2506,23 +2514,23 @@ te_monetary_update_inflation = {
 		# only the exit. See the block above te_mon_band_hysteresis in
 		# common/script_values/te_monetary_script_values.txt.
 		if = {
-			limit = { var:te_inflation < te_mon_band_test_deflation }
+			limit = { te_prc_paid < te_mon_band_test_deflation }
 			set_variable = { name = te_inflation_band value = 1 }
 		}
 		else_if = {
-			limit = { var:te_inflation < te_mon_band_test_elevated }
+			limit = { te_prc_paid < te_mon_band_test_elevated }
 			set_variable = { name = te_inflation_band value = 2 }
 		}
 		else_if = {
-			limit = { var:te_inflation < te_mon_band_test_high }
+			limit = { te_prc_paid < te_mon_band_test_high }
 			set_variable = { name = te_inflation_band value = 3 }
 		}
 		else_if = {
-			limit = { var:te_inflation < te_mon_band_test_very_high }
+			limit = { te_prc_paid < te_mon_band_test_very_high }
 			set_variable = { name = te_inflation_band value = 4 }
 		}
 		else_if = {
-			limit = { var:te_inflation < te_mon_band_test_hyper }
+			limit = { te_prc_paid < te_mon_band_test_hyper }
 			set_variable = { name = te_inflation_band value = 5 }
 		}
 		else = {
@@ -2734,6 +2742,7 @@ te_monetary_apply_wage_dividend = {
 			var:te_inflation_band = 2
 			te_mon_has_inflation = yes
 			var:te_mon_dollarised = 0
+			te_prc_controlled = no
 		}
 		set_variable = { name = te_mon_work value = te_mon_wage_dividend_units }
 	}
@@ -3801,6 +3810,8 @@ te_mon_effect_new_currency = {
 		set_variable = { name = te_cost_push value = 0 }
 		# [P4] New money has no exchange-rate history to import inflation off.
 		te_mon_effect_fx_reseed_average = yes
+		# New money carries no Pent-up Prices either.
+		te_prc_end = yes
 	}
 
 	add_modifier = {

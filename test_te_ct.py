@@ -37,13 +37,14 @@ class CtEval(Eval):
     """The values with a country's readings: its variables, `laws` it holds, and technologies."""
 
     def __init__(self, laws=(), techs=(), grants=(), **variables):
-        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "radicals", "exposure", "arms", "legitimacy")}
+        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "radicals", "exposure", "arms", "legitimacy", "rebellion")}
         env |= {
             "gdp": variables.get("gdp", 0),
             "radical_fraction": variables.get("radicals", 0),
             "modifier:country_org_exposure_add": variables.get("exposure", 0),
             "te_pa_on": False,
             "te_proxy_war_on": False,
+            "te_reb_resent": variables.get("rebellion", 0),
         }
         env |= {f"grant:{g}": True for g in grants} | {"government_legitimacy": variables.get("legitimacy", 0)}
         if "arms" in variables:
@@ -97,6 +98,7 @@ class DoctrineTest(unittest.TestCase):
         self.assertAlmostEqual(value(gain, doctrine=POWERS, ready=100, fear=75), 1.5, places=2)
         self.assertAlmostEqual(value(gain, doctrine=RECONCILIATION, ready=100), -0.9, places=2)
         self.assertEqual(value(gain, doctrine=PROTECTION, ready=100), 0)
+        self.assertAlmostEqual(value(gain, doctrine=PROTECTION, ready=100, rebellion=0.6), 0.6, places=2)
 
     def test_the_bill_follows_the_higher_of_effort_and_strength(self):
         """Neither keeping a doctrine ready at Effort 0 nor dropping Effort after an attack is free."""

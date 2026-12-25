@@ -1,0 +1,83 @@
+﻿# Rebellions (docs/systems/mod_systems/rebellions.md). The pulse runs with the switch
+# off too, so a save's records end.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_reb_monthly_country
+	}
+}
+
+te_reb_monthly_country = {
+	trigger = {
+		OR = {
+			te_reb_on = yes
+			has_variable = te_reb_open
+		}
+	}
+	effect = {
+		if = {
+			limit = { te_reb_on = no }
+			te_reb_close = yes
+		}
+		else_if = {
+			limit = { te_reb_country = yes }
+			if = {
+				limit = { NOT = { has_global_variable = te_reb_census_wait } }
+				te_reb_census = yes
+			}
+			if = {
+				limit = { NOT = { has_variable = te_reb_look } }
+				te_reb_look_over = yes
+			}
+			if = {
+				limit = { has_variable = te_reb_open }
+				te_reb_month = yes
+			}
+		}
+	}
+}
+
+# A movement's rebellion becomes its civil war. ROOT, the country it rose against;
+# scope:target, the uprising.
+on_revolution_start = {
+	on_actions = {
+		te_reb_uprising_starts
+	}
+}
+on_secession_start = {
+	on_actions = {
+		te_reb_uprising_starts
+	}
+}
+te_reb_uprising_starts = {
+	trigger = { te_reb_on = yes }
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			te_reb_on_uprising = yes
+		}
+	}
+}
+
+# The war is over: the rebels' advantage goes. ROOT is the winner of a civil war, and
+# for a secession the country it left, with scope:target the country it made.
+on_civil_war_won = {
+	on_actions = {
+		te_reb_civil_war_over
+	}
+}
+on_secession_end = {
+	on_actions = {
+		te_reb_civil_war_over
+	}
+}
+te_reb_civil_war_over = {
+	effect = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_veterans_modifier }
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				remove_modifier_if_exists_effect = { MODIFIER = te_reb_veterans_modifier }
+			}
+		}
+	}
+}
