@@ -316,6 +316,45 @@ class TiesTest(unittest.TestCase):
                 self.assertIn(f"NOT = {{ has_war_with = scope:{who} }}", block(TRIGGERS, name), name)
 
 
+class RelationsTest(unittest.TestCase):
+    """X.relations:this compares X with itself and reads 0 (read in game, 2026-12-25): no country's view of another
+    counted, nobody wanted a consultation, and every ally stayed out of a war."""
+
+    def test_relations_are_read_between_two_countries(self):
+        for path in sorted((ROOT / "common").glob("*/te_io*.txt")) + [ROOT / "events/te_io_events.txt"]:
+            text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
+            self.assertNotRegex(text, r"relations:(this|prev|scope)", path.name)
+            self.assertNotRegex(text, r'(?<!")\brelations\(', path.name)
+        for name in ("te_io_st_rel", "te_io_opinion", "te_io_call_chance"):
+            self.assertIn('"relations(scope:te_io_', block(code("common/script_values/te_io_values.txt"), name), name)
+
+    @staticmethod
+    def stance(relations, need, fits=True):
+        return relations * 0.5 + (20 if fits else -40) + need
+
+    def test_what_relations_now_decide(self):
+        """The figures the design rests on, with relations counted."""
+        values = code("common/script_values/te_io_values.txt")
+        self.assertRegex(block(values, "te_io_st_rel"), r"multiply = 0\.5\s*round = yes")
+        self.assertEqual(re.findall(r"value = (-?\d+)", block(values, "te_io_st_fit")), ["-40", "20"])
+        self.assertRegex(values, r"(?m)^te_io_join_at = 30$")
+        self.assertRegex(block(values, "te_io_st_need"), r"^\s*value = 5\b")
+        # Consultation takes a little goodwill; defense takes good relations or a rival in common.
+        self.assertGreaterEqual(self.stance(10, 5), 30)
+        self.assertLess(self.stance(0, 5), 30)
+        self.assertGreaterEqual(self.stance(20, 0), 30)
+        self.assertGreaterEqual(self.stance(-20, 20), 30)
+        # A member stays until the others are hostile to it, and an outsider to the circle needs more than friendship.
+        self.assertGreaterEqual(self.stance(-40, 0), 0)
+        self.assertLess(self.stance(-60, 5), 0)
+        self.assertLess(self.stance(100, 5, fits=False), 30)
+
+    def test_a_friend_answers_more_readily_than_a_stranger(self):
+        chance = block(code("common/script_values/te_io_values.txt"), "te_io_call_chance")
+        self.assertRegex(chance, r'add = \{\s*value = "relations\(scope:te_io_target\)"\s*multiply = 0\.4')
+        self.assertRegex(chance, r'subtract = \{\s*value = "relations\(scope:te_io_att\)"\s*multiply = 0\.4')
+
+
 class SeatsTest(unittest.TestCase):
     def test_who_may_join_is_the_uns_test_without_recognition(self):
         un = block(code("common/scripted_triggers/un_membership_triggers.txt"), "un_membership_eligible")

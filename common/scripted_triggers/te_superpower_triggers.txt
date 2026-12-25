@@ -26,7 +26,7 @@ te_spr_facing = {
 	OR = {
 		has_diplomatic_pact = { who = $TARGET$ type = rivalry }
 		country_has_ideological_opposition = { TARGET = $TARGET$ }
-		$TARGET$.relations:this < relations_threshold:poor
+		"relations($TARGET$)" < relations_threshold:poor
 	}
 }
 

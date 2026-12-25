@@ -558,6 +558,16 @@ AUDITS: tuple[Audit, ...] = (
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
     ),
     Audit(
+        "relations_link_audit",
+        "A `relations:` link that compares a country with itself (`scope:x.relations:this`, always 0) or that the "
+        "engine doesn't take (`relations:scope:x`). Write `\"relations(scope:x)\"`, quoted, in the country to "
+        "compare with it.",
+        post_load=False,
+        where=VALUE_LINE,
+        report=None,
+        note="`PENDING` in the module names the files whose flags are listed without failing.",
+    ),
+    Audit(
         "dangling_name_audit",
         "Script that names something nothing defines, which reads as false, zero or empty: a variable or "
         "variable list nothing sets, a `scope:x` nothing saves, or a building, law, technology, modifier, "

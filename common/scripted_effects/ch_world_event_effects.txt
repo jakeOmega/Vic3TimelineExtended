@@ -386,7 +386,7 @@ ch_we_tick = {
 									who = scope:ch_we_host
 									type = rivalry
 								}
-								scope:ch_we_host.relations:this <= -50
+								"relations(scope:ch_we_host)" <= -50
 							}
 						}
 					}
@@ -579,7 +579,7 @@ ch_we_boycott = {
 					is_subject_of = scope:ch_we_caller
 					is_in_same_power_bloc = scope:ch_we_caller
 				}
-				scope:ch_we_boycotted.relations:this < 0
+				"relations(scope:ch_we_boycotted)" < 0
 			}
 			set_variable = { name = ch_we_$E$_boycott value = yes }
 			change_global_variable = { name = ch_we_$E$_boycotts add = 1 }

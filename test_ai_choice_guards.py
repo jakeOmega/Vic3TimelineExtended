@@ -126,7 +126,8 @@ class AiChoiceGuards(unittest.TestCase):
         body = block(text, re.search(r"^nuclear_program_aid = \{", text, re.M).start())
         donor = body[body.index("inherent_accept_score"):]
         donor = donor[:donor.index("else = {")]
-        self.assertEqual(donor.count("(scope:target_country)\""), 5)
+        self.assertEqual(len(re.findall(r'"num_\w+\(scope:target_country\)"', donor)), 5)
+        self.assertIn('"relations(scope:target_country)" >= relations_threshold:cordial', donor)
         self.assertNotIn("(scope:source_country)\"", donor)
 
 
