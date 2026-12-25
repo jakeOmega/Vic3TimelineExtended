@@ -13,6 +13,9 @@ It does not show how often attacks come in play, or what AI countries do: that i
 signed in. Read `.claude/skills/game-qa/SKILL.md` first. A `held` or a refusal that the reply's `next` does not settle:
 stop and report. Nothing is deployed.
 
+**The laptop's marker:** `C:\vic3te-data\laptop_free.txt` exists only while the laptop is free. If it is missing, or a game is
+open, stop and report. Delete it just before the launch, and write it again once `stop` has restored everything.
+
 ## 0. Prepare (no game)
 
 In the QA checkout, clean, on a commit that has the Political Violence game rule (PR 3042) and this folder:
@@ -89,7 +92,7 @@ variable, not the rule itself: that the rule feeds `te_ct_on` is step 2's read a
 
 ## 7. End
 
-`selfchecks`, `stop`, remove `gui/te_qa_open_je.gui`. In `error.log` and `debug.log`: every line with `te_ct`, and any `Unlocalized
+`selfchecks`, `stop`, remove `gui/te_qa_open_je.gui`, write `laptop_free.txt` again. In `error.log` and `debug.log`: every line with `te_ct`, and any `Unlocalized
 text`, `FetchData failed` or `is not a valid widget`; then `python3 scripts/analysis/log_triage.py`. Report what each step showed,
 and keep the pictures in `C:\vic3te-data\ct-check-<date>`.
 
