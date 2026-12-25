@@ -19,5 +19,5 @@ te_spr_off_on_action = {
 			has_global_variable = te_spr_wait
 		}
 	}
-	effect = { te_spr_clear = yes }
+	effect = { te_spr_switched_off = yes }
 }
