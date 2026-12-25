@@ -3653,10 +3653,7 @@ decolonization_events.24 = {
 		var:decol_iw_stake_metropole ?= { save_scope_as = decol_stake_metropole }
 		# The arms left behind: on the rebels' capital and the states beside it,
 		# whoever holds them now.
-		var:decol_iw_stake_state ?= {
-			save_scope_as = decol_stake_state
-			decol_leave_arms_behind = yes
-		}
+		decol_leave_arms_at = { STATE = decol_iw_stake_state REGION = decol_iw_stake_region }
 		# The rebels are free: alive, and neither at war with their old rulers nor
 		# their subject. Relations by how far apart our politics are, an
 		# obligation, and a chance of blowback by what we sent.
@@ -3714,6 +3711,7 @@ decolonization_events.24 = {
 		remove_variable = decol_iw_stake_in
 		remove_variable = decol_iw_stake_metropole
 		remove_variable = decol_iw_stake_state
+		remove_variable = decol_iw_stake_region
 		remove_variable = decol_iw_stake_sent
 		remove_variable = decol_iw_stake_scale
 	}
