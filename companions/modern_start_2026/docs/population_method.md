@@ -43,6 +43,8 @@ wherever they live, such as Turks in Germany.
   Cantonese from Mandarin.
 - **Small groups are dropped**, because every pop costs the game memory: a people or faith needs 2% of the place or 400,000
   people (`SMALL_SHARE`, `SMALL_PEOPLE`). That leaves about 4,600 pops, against 4,235 with the peoples of 1836.
+  `data/people/kept.csv` names the exceptions: the largest groups that would vanish from a whole country, such as Germany's
+  Ukrainians and America's Muslims, each in the few states where most of them live.
 
 **Primary cultures** follow the same figures: `data/countries/` for this mod's own countries, two hand-written files in
 `common/country_definitions/`, and `te_modern_start_people_setup` for vanilla's tags, whose definitions can't be read here.
