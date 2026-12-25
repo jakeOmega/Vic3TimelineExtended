@@ -1058,6 +1058,7 @@ te_reb_census = {
 	set_global_variable = { name = te_reb_census_wait days = 1825 }
 	set_global_variable = { name = te_reb_census_armed value = 0 }
 	set_global_variable = { name = te_reb_census_ready value = 0 }
+	set_global_variable = { name = te_reb_census_landless value = 0 }
 	set_global_variable = { name = te_reb_census_rising value = 0 }
 	set_global_variable = { name = te_reb_census_kind value = 0 }
 	set_global_variable = { name = te_reb_census_kind_only value = 0 }
@@ -1081,6 +1082,11 @@ te_reb_census = {
 			if = {
 				limit = { te_reb_may_rise = yes }
 				change_global_variable = { name = te_reb_census_ready add = 1 }
+				save_scope_as = te_reb_mv
+				if = {
+					limit = { te_reb_has_ground = no }
+					change_global_variable = { name = te_reb_census_landless add = 1 }
+				}
 			}
 			if = {
 				limit = { te_reb_fights_now = yes }
@@ -1088,10 +1094,11 @@ te_reb_census = {
 			}
 		}
 	}
-	debug_log = "TE_REB census armed=[GetGlobalVariable('te_reb_census_armed').GetValue] ready=[GetGlobalVariable('te_reb_census_ready').GetValue] rising=[GetGlobalVariable('te_reb_census_rising').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_REB census armed=[GetGlobalVariable('te_reb_census_armed').GetValue] ready=[GetGlobalVariable('te_reb_census_ready').GetValue] ready_without_a_state=[GetGlobalVariable('te_reb_census_landless').GetValue] rising=[GetGlobalVariable('te_reb_census_rising').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 	debug_log = "TE_REB census_stopped (all/by this alone) kind=[GetGlobalVariable('te_reb_census_kind').GetValue]/[GetGlobalVariable('te_reb_census_kind_only').GetValue] wing=[GetGlobalVariable('te_reb_census_wing').GetValue]/[GetGlobalVariable('te_reb_census_wing_only').GetValue] activism=[GetGlobalVariable('te_reb_census_anger').GetValue]/[GetGlobalVariable('te_reb_census_anger_only').GetValue] rest=[GetGlobalVariable('te_reb_census_rest').GetValue]/[GetGlobalVariable('te_reb_census_rest_only').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 	remove_global_variable = te_reb_census_armed
 	remove_global_variable = te_reb_census_ready
+	remove_global_variable = te_reb_census_landless
 	remove_global_variable = te_reb_census_rising
 	remove_global_variable = te_reb_census_kind
 	remove_global_variable = te_reb_census_kind_only

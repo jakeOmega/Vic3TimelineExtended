@@ -2,7 +2,7 @@
 
 `docs/systems/mod_systems/rebellions.md`. Off (`te_reb_on = { always = no }`): a test game sets it to `yes` in its own copy. In-game checks do not gate a merge.
 
-`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 5 (10 until the second game below), activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
+`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, how many of those have no state to rise in, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 5 (10 until the second game below), activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
 
 ## Self-checks
 
@@ -27,7 +27,14 @@
 - The AI met three with Columns, and each was beaten in 15 or 16 months, about as fast as one can be. It held the towns in the Eastern Cape, which was still going after 26 months. If Columns end nearly every one that fast in the next game too, `te_reb_off_columns` is too strong.
 - Three months after the switch-off a pardon's and an escort's modifier were left, timed for a year by events. They now go with the switch.
 
-In both games:
+**The same start, December 25, 2026**, with an armed wing of 5 enough, and all eleven new systems on.
+
+- **Three rebellions**: Spanish Morocco (July 1948), Darfur (June 1951), Polish Brandenburg (December 1951), one or two at a time.
+- The census of January 1951: 19 Armed, seven ready, against one before. The wing stopped nine (four alone), activism nine (four alone).
+- **Ready is no longer the brake.** The half-yearly counts gave 83 lines of ready movements for three rebellions, and most named countries with one state: Panama, El Salvador, Guatemala, the Dominican Republic, Costa Rica, Iceland, Trieste. That state is the capital, where none could start. It can now, in a country with no other. The census says how many ready movements still have no state (`ready_without_a_state`).
+- Darfur was held with Hold the Towns and its people went home after 32 months, the first end of that kind. Columns ended the other two in 12 and 15 months.
+
+In all three games:
 
 - `reb_civil_war_handover` never logged: no movement went to war.
 

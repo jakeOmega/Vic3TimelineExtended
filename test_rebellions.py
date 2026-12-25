@@ -98,6 +98,15 @@ class RecordTests(unittest.TestCase):
         gone = set(re.findall(r"MODIFIER = (te_reb_\w+)", _block(EFFECTS, "te_reb_drop_event_modifiers")))
         self.assertEqual(placed, gone)
 
+    def test_a_country_with_one_state_can_have_one(self):
+        """Its only state is its capital, and most countries with a movement ready to rise had just that."""
+        body = " ".join(_block(TRIGGERS, "te_reb_can_reach").split())
+        self.assertIn("OR = { is_capital = no owner ?= { NOT = { any_scope_state = { is_capital = no } } } }", body)
+        ground = " ".join(_block(TRIGGERS, "te_reb_has_ground").split())
+        for name in ("te_reb_can_reach", "te_reb_its_land"):
+            self.assertIn(f"{name} = yes", ground)
+            self.assertIn(f"{name} = yes", _block(EFFECTS, "te_reb_consider"))
+
     def test_a_seat_leaves_whole(self):
         """Everything the start and the month write on a seat goes with te_reb_leave."""
         seat = set()
