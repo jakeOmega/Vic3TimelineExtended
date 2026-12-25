@@ -1547,6 +1547,8 @@ te_pa_pv_counter_quarter = {
 				change_variable = { name = te_pa_pv_counter_w add = scope:te_pa_pv_cr_part }
 				if = {
 					limit = {
+						# below the ladder's first step it gets no modifier, so nothing touches it yet
+						var:te_pa_pv_counter_w >= 0.25
 						NOT = { has_modifier = te_pa_pv_counter }
 						NOT = { has_variable = te_pa_pv_counter_noted }
 					}

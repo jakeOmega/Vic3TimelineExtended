@@ -439,6 +439,11 @@ te_nationalization.10 = {
 				trigger = { scope:te_nz_host.relations:root >= relations_threshold:cordial }
 				factor = 0
 			}
+			# It takes 50 influence for five years. An AI short of it would leave its organizations (te_io_st_against)
+			modifier = {
+				trigger = { influence < 50 }
+				factor = 0
+			}
 		}
 	}
 
@@ -475,6 +480,16 @@ te_nationalization.10 = {
 			modifier = {
 				trigger = { army_power_projection < { value = scope:te_nz_host.army_power_projection } }
 				factor = 0
+			}
+			# It would be out of the organization they share
+			modifier = {
+				trigger = { te_nz_shares_seat = yes }
+				factor = 0
+			}
+			# Others would be called to the host's defense
+			modifier = {
+				trigger = { scope:te_nz_host = { has_variable = te_io_o_def } }
+				factor = 0.5
 			}
 		}
 	}

@@ -205,6 +205,15 @@ te_nz_can_threaten = {
 	}
 }
 
+# Country scope, with scope:te_nz_host: the claimant sits in an international organization beside the host, which an
+# attack on it would cost it (te_io_attacked_fellow). No variable stands for a seat while organizations are off.
+te_nz_shares_seat = {
+	OR = {
+		te_io_sits_with = { TARGET = scope:te_nz_host }
+		var:te_io_o_trd ?= { is_target_in_variable_list = { name = te_io_m target = scope:te_nz_host } }
+	}
+}
+
 # Country scope, a country with a claim against it: the claimant's play or war against it is under way.
 te_nz_threat_runs = {
 	var:te_nz_claimant ?= {

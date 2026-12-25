@@ -2335,6 +2335,8 @@ sr_site_transfer = {
 		scope:sr_site_from_$KEY$ ?= {
 			if = {
 				limit = { is_country_alive = yes }
+				# The sync recounts through the mirror, which an occupied world has none of.
+				set_variable = { name = sr_colony_count value = sr_sites_held_count }
 				sr_site_lost_$CAUSE$ = { INDEX = $INDEX$ }
 			}
 		}

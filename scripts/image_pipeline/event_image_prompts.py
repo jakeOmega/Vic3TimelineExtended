@@ -455,7 +455,7 @@ IMAGES = {
     "industrial_smog_victorian": {
         "prompt": "A 19th-century industrial city choked with smog.",
         "style": "oil painting, landscape, dramatic sky",
-        "events": [],
+        "events": ["te_jud_docket_events.13"],
     },
     "climate_flooding_city": {
         "prompt": "A coastal city partially submerged in floodwater.",
@@ -500,7 +500,7 @@ IMAGES = {
     "oil_spill_disaster": {
         "prompt": "An oil spill coating a coastline seen from above.",
         "style": "oil painting, landscape, dramatic sky",
-        "events": ["environmentalism_events.3", "te_seabed.8"],
+        "events": ["environmentalism_events.3", "te_seabed.8", "te_jud_docket_events.15"],
     },
     "deforestation_contrast": {
         "prompt": "An aerial view of rainforest next to cleared land.",
@@ -545,7 +545,7 @@ IMAGES = {
     "green_industry_factory": {
         "prompt": "A modern green factory interior with plants.",
         "style": "oil painting, impressionist, bright natural light",
-        "events": ["environmentalism_events.18"],
+        "events": ["environmentalism_events.18", "te_jud_docket_events.14"],
     },
 
     # =========================================================================
@@ -595,7 +595,7 @@ IMAGES = {
     "automation_robots_factory": {
         "prompt": "A factory floor with synchronized robotic arms.",
         "style": "oil painting, contemporary realism, cool blue light",
-        "events": ["extra_law_events.11", "extra_law_events.12"],
+        "events": ["extra_law_events.11", "extra_law_events.12", "te_jud_docket_events.17"],
     },
     "language_reform_classroom": {
         "prompt": "A schoolroom in transition with a teacher and students.",
@@ -1505,7 +1505,7 @@ IMAGES = {
     "autonomous_vehicle_street": {
         "prompt": "A city street dominated by autonomous vehicles.",
         "style": "oil painting, contemporary realism, urban daylight",
-        "events": ["society_technology_events.30", "society_technology_events.31"],
+        "events": ["society_technology_events.30", "society_technology_events.31", "te_jud_docket_events.16"],
         "reframed": "shift 0.2",
     },
 
