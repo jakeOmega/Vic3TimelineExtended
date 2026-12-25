@@ -69,8 +69,9 @@ NEWEST = "era_6"
 IN_USE = {"pm_semiautomatic_rifles", "pm_sound_film", "pm_styrene_butadiene_rubber", "pm_nylon",
           "pm_modern_cartridges"}
 # America made half its power from coal and a third from rivers, which the game hasn't got, and nine tenths of its steel in
-# open hearths. Oil and the electric arc came later.
-NOT_YET = {"pm_oil-fired_plant", "pm_power_centralized_control_systems", "pm_electric_arc_process"}
+# open hearths. Oil and the electric arc came later, and medium wells come with an event of the 1950s: at base prices
+# their engines cost more than the oil they add.
+NOT_YET = {"pm_medium_well", "pm_oil-fired_plant", "pm_power_centralized_control_systems", "pm_electric_arc_process"}
 MODERN = 7000               # the income a person, in 1990 dollars, from which no factory runs on older methods
 AMERICAN = 6.48             # what an American's work is worth a year at full employment, in the game's money
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
@@ -93,6 +94,14 @@ FEW_SHOPS = {"RUS": 100}    # and where te_late_start_few_shops makes it more
 BY_STATE = {"BOL", "CHI", "HND", "JAP", "PCN", "PHI"}
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
+# Made where data/real_output.csv says they were, wherever they are used: the part of the way each country goes from what
+# it would make for itself to its real part of the world's. The most that keeps prices, profits and incomes near what they were
+MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 0.3}
+UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they made no returns: left as they are
+FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
+FILLED = {"oil": 1, "grain": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
+OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base
+ABROAD = 0.5                # the part of what exported oil earned that its foreign owners took
 
 
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
@@ -600,12 +609,14 @@ def owner_kind(building: str, laws: frozenset[str]) -> str:
     return "building_financial_district"
 
 
-def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tuple[float, float]]:
+def solve(members: list[Territory], foreign: dict[str, float], sold: dict[str, float]) -> dict[str, tuple[float, float]]:
     """Set each territory's levels so that its market makes what it uses, and return {good: (made, used)}.
 
     A linear program over the market: every good balances (local ones within each territory), no sector employs more
     people than it had, and factories are spread by where industrial workers were. It pays for living standards and
-    jobs, and charges for shortages and gluts. Where a market can't make enough, living standards give way."""
+    jobs, and charges for shortages and gluts. Where a market can't make enough, living standards give way. `foreign` is
+    what comes in from abroad, or goes out if below nothing; `sold` the part going out that must be made before anything
+    is short at home."""
     goods = sorted({g for t in members for r in t.recipes for g in r.goods} - set(LOCAL))
     at = {good: i for i, good in enumerate(goods)}
     starts = np.cumsum([0] + [len(t.recipes) for t in members])
@@ -698,6 +709,9 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         for good, amount in t.garden.items():
             if good in at or good in LOCAL:
                 imports[at[good] if good in at else g + 3 * j + LOCAL.index(good)] += amount
+    firm = np.array([sold.get(good, 0) for good in goods] + [0.0] * 3 * m)
+    # Foreign companies pumped the oil and kept much of what it earned, which comes on top of a country's own income
+    pumped = ABROAD * sold.get("oil", 0) * price("oil") / sum(t.population for t in members)
     supply: dict[str, float] = {}
     for _ in range(3):
         want = lil_matrix((rows, m))
@@ -708,7 +722,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         spending = np.asarray(want.T @ prices).ravel()
         # Unknowns: levels, living standards, shortages up to a third of what people want, the worse ones past that,
         # gluts, jobs not filled, and those past two fifths of a sector
-        bearable = np.asarray(want.sum(1)).ravel() / 3 + np.maximum(-imports, 0) / 2
+        bearable = np.asarray(want.sum(1)).ravel() / 3 + np.maximum(-imports - firm, 0) / 2
         cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 4 * prices, 0.3 * prices,
                                np.full(3 * m, 0.15), np.full(3 * m, 1.0)])
         equal = hstack([net, -want, identity(rows), identity(rows), -identity(rows), csr_matrix((rows, 6 * m))])
@@ -726,7 +740,8 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         ])
         most = 1.1 * targets + 500
         most[2::3] = 1e9            # town centers come with the rest, whatever the table says
-        ceilings = np.concatenate([-targets, most, caps, acres, workers, [t.output for t in members], offices_towns,
+        ceilings = np.concatenate([-targets, most, caps, acres, workers,
+                                   [t.output + pumped * t.population for t in members], offices_towns,
                                    [wells()[members[0].owner]], [-few for _, few in floors]])
         bounds = [(least[i], v) for i, v in enumerate(top)] + [(0.65, 1.1)] * m + [(0, v) for v in bearable] \
             + [(0, None)] * (2 * rows) + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
@@ -799,11 +814,11 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
             workers = sum(t.workforce for t in members)
             spare[tag] = min(max(0.0, sum(best.values()) - made) * 0.5, workers * 0.04)
             if good == "oil":       # known by country, and few hands and little money of their own drew it
-                spare[tag] = max(0.0, wells()[tag] - wish - use)
+                spare[tag] = max(0.0, OIL * wells()[tag] - wish - use)
             dug = sum(n * max((r.goods.get(good, 0) for r in t.recipes if r.building == building), default=0.0)
                       for (owner, building, s), n in works().items() if owner == tag for t in members if s in t.people)
             firm[tag] = 0.0 if good == "oil" else min(max(0.0, made - wish - use), max(0.0, dug))
-        moved = min(sum(short.values()) * (1 if good == "oil" else 0.6), sum(spare.values()))
+        moved = min(sum(short.values()) * FILLED.get(good, 0.6), sum(spare.values()))
         if moved <= 0:
             continue
         first = min(1.0, moved / sum(firm.values())) if any(firm.values()) else 0.0
@@ -827,14 +842,52 @@ def specialties() -> dict[str, dict[str, float]]:
 
 def paid_for(flows: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
     """The flows, with the countries in data/exports.csv selling enough of what they sold in fact to pay for all they buy.
-    Nobody is made to buy it: beside what the world uses it is little."""
+    Nobody is made to buy it: beside what the world uses it is little. Goods whose makers data/real_output.csv names go by that."""
     found = {tag: defaultdict(float, flow) for tag, flow in flows.items()}
     for tag, shares in specialties().items():
+        shares = {good: n for good, n in shares.items() if not any(tag in build_map.tags(tags) for tags in real_output().get(good, {}))}
         flow = found.setdefault(tag, defaultdict(float))
         bill = max(0.0, sum(price(good) * n for good, n in flow.items()))
         for good, share in shares.items():
-            flow[good] -= bill * share / price(good)
+            flow[good] -= bill * share / sum(shares.values()) / price(good)
     return found
+
+
+def real_output() -> dict[str, dict[str, float]]:
+    """{good: {country's tags: its part of the world's output}}, from data/real_output.csv: in 1946 where that is known,
+    and what is left of 1946 shared as in 1947."""
+    found: dict[str, dict[str, float]] = {}
+    rows = build_map.read_table(DATA / "real_output.csv")
+    for good in MEASURED:
+        first, second = ({r["tags"]: float(r[year]) for r in rows if r["good"] == good and r[year]} for year in ("1946", "1947"))
+        parts = {tags: n / first[""] for tags, n in first.items() if tags} if "" in first else {}
+        later = {tags: n / second[""] for tags, n in second.items() if tags} if "" in second else {}
+        left = (1 - sum(parts.values())) / max(1e-9, 1 - sum(later.get(tags, 0) for tags in parts))
+        found[good] = parts | {tags: n * left for tags, n in later.items() if tags not in parts}
+    return found
+
+
+def factories_abroad(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
+    """What each country buys abroad (positive) and sells there of MEASURED goods, if its part of what the world makes moves
+    as far towards the real one as MEASURED says. Countries the table doesn't name share what is left as they do now."""
+    flows: dict[str, dict[str, float]] = defaultdict(dict)
+    for good, closer in MEASURED.items():
+        made = {tag: books[tag].get(good, (0.0, 0.0))[0] for tag in found}
+        used = {tag: books[tag].get(good, (0.0, 0.0))[1] for tag in found}
+        whole, real = sum(made.values()), {}
+        for tags, part in real_output()[good].items():
+            own = [t for t in build_map.tags(tags) if t in found]
+            now = sum(made[t] for t in own)
+            real.update({t: part * whole * (made[t] / now if now else 1 / len(own)) for t in own})
+        others = {t: n for t, n in made.items() if t not in real}
+        left = max(0.0, whole - sum(real.values())) / max(1e-9, sum(others.values()))
+        real.update({t: n * left for t, n in others.items()})
+        for tag in found:
+            goal = made[tag] + closer * (real[tag] - made[tag])
+            flow = used[tag] * whole / sum(used.values()) - goal
+            if abs(flow) > 1 and tag not in UNKNOWN.get(good, ()):
+                flows[tag][good] = flow
+    return flows
 
 
 def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
@@ -877,9 +930,9 @@ def soldiers() -> dict[str, float]:
     return found
 
 
-def solved(job: tuple[list[Territory], dict[str, float]]) -> tuple[dict, list]:
-    members, foreign = job
-    return solve(members, foreign), [(t.levels, t.living) for t in members]
+def solved(job: tuple[list[Territory], dict[str, float], dict[str, float]]) -> tuple[dict, list]:
+    members, foreign, sold = job
+    return solve(members, foreign, sold), [(t.levels, t.living) for t in members]
 
 
 @cache
@@ -901,7 +954,8 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
                 for tag, members in found.items()}
 
     def balance(flows: dict[str, dict[str, float]]) -> dict[str, dict[str, tuple[float, float]]]:
-        """Every country with what it trades, and the ships its trade centers fill."""
+        """Every country with what it trades, and the ships its trade centers fill. It delivers what it sells of
+        FIRM goods before its own people have enough."""
         jobs = []
         for tag, members in found.items():
             flow, need = flows.get(tag, {}), dict(needs_of[tag])
@@ -909,7 +963,8 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
             need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * houses
             for t in members if tag in specialties() else ():
                 t.clerks = CLERKS * houses * t.population / people[tag]
-            jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()}))
+            jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()},
+                         {good: -flow[good] for good in FIRM if flow.get(good, 0) < 0}))
         books = {}
         for (tag, members), (book, answers) in zip(found.items(), pool.map(solved, jobs)):
             books[tag] = book
@@ -924,10 +979,15 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         for t in places:
             at_scale(t)
         books = balance({})
+        abroad = factories_abroad(found, books)
+
+        def settled(raw: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+            """What crosses borders: raw materials by who has too many, and factories' goods by who made them."""
+            return paid_for({tag: {**raw.get(tag, {}), **abroad.get(tag, {})} for tag in found})
         first = trade(found, books)
         # The materials for what they sell come from abroad too, so trade is settled again with that on order
-        ordered = {tag: {good: n - first.get(tag, {}).get(good, 0.0) for good, n in flow.items()} for tag, flow in paid_for(first).items()}
-        flows = paid_for(trade(found, balance(ordered)))
+        ordered = {tag: {good: n - first.get(tag, {}).get(good, 0.0) for good, n in flow.items()} for tag, flow in settled(first).items()}
+        flows = settled(trade(found, balance(ordered)))
         books = balance(flows)
         # A market short of what it promised to sell sells less, and the buyers get that much less
         for good in {good for flow in flows.values() for good in flow}:

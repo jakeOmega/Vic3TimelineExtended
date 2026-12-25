@@ -31,7 +31,7 @@ What the twenty-third plays first:
 | Israel's 12 battalions fell to 3 in its first month with or without debt, and its debt grew again after the gifts ended (21st, 22nd) | The gifts last ten years, and three battalions are enough for the self-check |
 | Britain voted between Whigs and Tories (22nd, seen by the owner) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
 | American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | From the twenty-fourth game: the census no longer raises the share of Americans who work from 30 to 34 in 100 so soon. Expect some 17% in 1954 |
-| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
+| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | America opens with 214, for 75% of the world's cars (really 82%), and 27 countries make cars instead of 50. They still earn well as the game opens, so look for the price again: investors may go on building |
 | Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st, by a log that read a fifth too high) | From the twenty-fourth game: states shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
 
 ## How to run
