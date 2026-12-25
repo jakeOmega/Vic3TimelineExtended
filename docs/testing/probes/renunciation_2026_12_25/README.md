@@ -45,8 +45,8 @@ Without `--save` it makes a new game first (two loads). Keep `gui_load_errors`. 
 
 ## 2. Before it is bound
 
-1. `run-setup rw_prep`, `advance 2`, `run-setup rw_play`.
-2. `read "te_has_renounced_plays" "has_variable = te_qa_s1" "has_variable = te_qa_play"`: no, yes, yes.
+1. `run-setup rw_prep`, `advance 2`, `run-setup rw_play`, `advance 22`: nobody can take a side during Opening Moves.
+2. `read "te_has_renounced_plays = yes" "has_variable = te_qa_s1" "has_variable = te_qa_play"`: no, yes, yes.
 3. `read "has_diplomatic_pact = { who = c:FRA type = rivalry }" "has_diplomatic_pact = { who = c:FRA type = embargo }"
    "has_treaty_defensive_pact_with = { TARGET = c:RUS }"`: note each. One that is already no can't be judged later.
 4. `show te_qa_rw` (label `plays_before`), `show te_qa_rw_why` (`why_before`), `show te_qa_rw_join` (`join_before`).
@@ -56,7 +56,7 @@ Without `--save` it makes a new game first (two loads). Keep `gui_load_errors`. 
 ## 3. Bound
 
 1. `run-setup rw_bind`, `advance 2`.
-2. `read "te_has_renounced_plays"`: yes. If not, the treaty was not made: stop here and report.
+2. `read "te_has_renounced_plays = yes"`: yes, a few days after signing. If not, the treaty was not made: stop here and report.
 3. The three pictures again (`plays_after`, `why_after`, `join_after`). Expected: no YES left in `plays_after`; `why_after`
    says "Not bound by a Renunciation of War" in both; Support Target as before, Support Initiator no, with its reason.
    `dp_force_nationalization` counts like the rest.
@@ -66,7 +66,7 @@ Without `--save` it makes a new game first (two loads). Keep `gui_load_errors`. 
 ## 4. A bound subject
 
 `tag BIC`, `run-setup rw_subject`, `advance 1`, `show te_qa_rw_free` (`free_before`), `run-setup rw_bind`, `advance 2`,
-`read "te_has_renounced_plays" "is_direct_subject_of = c:GBR"` (yes, yes), `show te_qa_rw_free` (`free_after`),
+`read "te_has_renounced_plays = yes" "is_direct_subject_of = c:GBR"` (yes, yes), `show te_qa_rw_free` (`free_after`),
 `show te_qa_rw` (`subject_after`). Expected: `dp_independence` against Great Britain is the same as before, and its
 reasons never name the article as failed. Then `tag PRU`.
 
@@ -90,4 +90,18 @@ Copy the crops, `summary.md`, `steps.jsonl` and the log lines to `C:\vic3te-data
 
 ## Results
 
-Not run yet.
+**2026-12-25, the laptop, this folder's first commit on `main` at `080d62ecb`, the 24 December fixture, about 25 minutes.**
+
+- **Plays, before and after.** Yes, then no: Regime Change, Make Protectorate, Investment Rights and Humiliation against
+  Denmark and Bavaria, Ban Slavery against Denmark, Conquer State and Take Treaty Port on Jutland. Still yes: none. The
+  other 18, and every play against Austria (a defensive pact), were no both times. The reason shown is ours.
+- **Unification and leadership plays** were closed before too (Prussia was no candidate), so they give no pair. Once bound,
+  Unify Germany, German Leadership and Force Nationalization list our reason as well, so the engine asks the rule.
+- **`dp_default_treaty_article`** is never possible by itself, so enforcing an article stays unseen.
+- **Sides** (France against the Netherlands): support for France went from yes to no, for the Netherlands it stayed yes.
+- **Pacts:** the rivalry, the embargo and the defensive pact with Russia read yes throughout, last 32 days after binding.
+- **The East India Company:** independence lacks only Liberty Desire (19 of 90) before and after, and never names the
+  article; Humiliation of Denmark does. All 25 plays were closed to it from the start. Signed on 6 March, the ban read no
+  on the 9th and yes on the 20th.
+- **By script** the play opened, and `renounced_plays` logged BROKEN, as it should.
+- **Logs:** nothing of ours. The Political Violence map (section 6) was not reached.

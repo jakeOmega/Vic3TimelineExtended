@@ -1,4 +1,4 @@
-# The played country is bound by Renunciation of War, demanded by Sweden. It reads from the next day.
+# The played country is bound by Renunciation of War, demanded by Sweden. It reads some days later.
 save_scope_as = te_qa_rw_bound
 create_treaty = {
 	first_country = c:SWE
