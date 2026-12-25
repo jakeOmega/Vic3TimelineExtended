@@ -4287,13 +4287,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ko": "정적 추계는 예측이 아니라 현재 경제를 기준으로 한 세수 추정치입니다. 예산의 각 항목에 대한 현재 수입에, 기존 법과 초안이 해당 월에 정한 세율과 경제 현황 시점에 적용되던 세율의 비를 곱합니다. 이 추계는 인구층, 임금, 가격, 구매량이 그대로라고 가정합니다.\\n\\n수입은 법이 세금을 걷는 곳에서 계산합니다. 세금의 일부는 가격과 임금을 통해 전가될 수 있습니다.\\n\\n추계에는 다음과 같은 한계가 있습니다:\\n• 과세 상품과 농업 감면은 제외합니다.\\n• 그 밖의 징수 변화 요인은 변하지 않는다고 봅니다.\\n• 같은 예산 항목이 세법 밖의 세금도 걷으면, 세법의 세금과 함께 비례 조정합니다.\\n\\n농촌 과세 평가와 인두세는 인두세 항목을 함께 씁니다. 둘 다 걷는 동안 인두세 항목은 둘 사이의 어떤 배분으로도 가능한 범위를 보여 줍니다. 같은 이유로, 농촌 과세 평가나 인두세를 도입하거나 폐지하면 다른 쪽의 납세자 일부가 옮겨갑니다. 새 세율이 발효된 뒤 며칠간은 수입에 반영이 늦을 수 있습니다."
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "ko": "군부 쿠데타는 군부가 자체적인 이유로 일으키는 [concept_coup]입니다. 누가 일으킬 수 있고 어떻게 진행되는지는 기본 게임의 규칙에 따릅니다. 지휘관의 충성도가 25 미만이어야 하며, 국가의 [concept_coup_resistance]에 맞설 만큼 충분한 [concept_coup_strength]이 필요합니다.\\n\\n다음의 경우 군부에 명분이 생깁니다:\\n• 최근 5년 이내에 전쟁에서 패배함 ([concept_te_new_government]인 경우 제외)\\n• 혁명의 발발이 절반까지 진행됨\\n• 군대가 2년 동안 반란군과 싸움\\n• 국가가 채무불이행 상태임\\n• 해당 국가에서 외국의 정권 교체 작전이 완전히 가동 중임\\n\\n각 명분은 그러한 지휘관이 매달 1%, 최대 3%의 확률로 움직이게 합니다. 쿠데타가 끝난 뒤 5년 동안 국가는 안전합니다."
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ko": "군부의 지지는 지휘관 가운데 얼마나 많은 이가 지도자를 위해 병력을 움직일지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!를 향해 움직입니다. 이 수치는 지휘관들의 평균 충성도 #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!에서 시작해 다음을 더합니다:\\n• 지휘관 출신 지도자: +10\\n• 최근 3년 이내의 공개 재판: +10\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 그 외에, 최근 3년 이내에 얻은 인구보다 잃은 인구가 많은 정전 협정: -10\\n• 기관 전체 숙청: +15\\n• 군부를 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5\\n\\n50을 넘는 20포인트마다 쿠데타 저항력이 1 증가하고, 50에 못 미치는 20포인트마다 1 감소합니다."
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "ko": "당내 지지는 지도자 자리를 둘러싼 싸움에서 얼마나 많은 당 간부가 지도자의 편에 설지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!를 향해 움직입니다. 이 수치는 45에서 시작해 다음을 더합니다:\\n• [concept_legitimacy]: 50을 기준으로 최대 ±10\\n• 지도자의 인기: 최대 ±10\\n• 재임 기간: 1년마다 1, 최대 15\\n• 집단 지도: +10\\n• 동원된 당 대회: +10\\n• 개방된 당 대회: -5\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 기관 전체 숙청: +15\\n• 당을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ko": "당내 지지는 지도자 자리를 둘러싼 싸움에서 얼마나 많은 당 간부가 지도자의 편에 설지를 나타냅니다.\\n\\n매달 최대 2씩 #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!를 향해 움직입니다. 이 수치는 45에서 시작해 다음을 더합니다:\\n• [concept_legitimacy]: 50을 기준으로 최대 ±10\\n• 지도자의 인기: 최대 ±10\\n• 재임 기간: 1년마다 1, 최대 15\\n• 집단 지도: +10\\n• 동원된 당 대회: +10\\n• 개방된 당 대회: -5\\n• 최근 3년 이내의 전쟁 승리: +10\\n• 최근 3년 이내의 전쟁 패배: -20\\n• 그 외에, 최근 3년 이내에 얻은 인구보다 잃은 인구가 많은 정전 협정: -10\\n• 기관 전체 숙청: +15\\n• 당을 기반으로 하는 [concept_te_party_rival]: -10 ~ -35\\n• 지도자의 나이가 70세를 넘는 해마다: -1.5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4386,6 +4390,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "ko": "거장은 이름을 떨친 과학자, 예술가, 스타 또는 선구자입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다. 스타는 $country_mass_migration_attraction_mult$ #P +3%#!와 $country_cultural_pull_mult$ #P +3%#!를 줍니다. 선구자는 [concept_prestige] #P +5%#!를 주며 이는 10년에 걸쳐 #P +1%#!까지 희미해지고, 우주비행사는 $country_space_race_progress_mult$ #P +3%#!도 줍니다.\\n\\n과학자와 예술가는 학교가 좋은 국가에 더 자주 나타납니다. 영화 스타, 가수, 운동선수는 국가가 $film$ 기술을 갖춘 뒤에 나타나며, 많은 사람이 잘사는 곳에서 더 자주 나타납니다. 운동선수는 10년 뒤 은퇴합니다. 선구자는 탐험, 비행, 유인 우주 임무 같은 위업으로 탄생합니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. 타임라인 확장 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "ko": "정부는 쿠데타, 혁명 또는 분리 독립으로 집권한 뒤 5년 동안 신정부입니다. 군주가 왕좌에 남는 쿠데타는 투표를 끝낸 경우에만 해당합니다. 신정부인 동안 다른 국가들은 이 정부를 인정하지 않을 수 있습니다. 아무것도 하지 않는 국가는 인정하는 것입니다.\\n\\n인정 거부마다 정부는 [concept_legitimacy]을 잃습니다:\\n• 열강: 3\\n• 강대국: 2\\n• 그 밖의 국가: 1, 모두 합쳐 3\\n\\n합계는 최대 10입니다. 휴전선으로 분단된 민족의 양쪽은 휴전선이 유지되는 한 계속 인정을 거부당할 수 있으며, 이때 정부가 신정부가 아니라면 합계는 최대 5입니다. 현재 우리 정부는 #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!만큼 잃고 있습니다.\\n\\n인정을 거부당한 정부는 1년 뒤에 인정을 요청할 수 있습니다. 상대국이 동의하면 그 국가에 [concept_obligation]을 빚지게 됩니다."
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "ko": "비동맹은 어느 초강대국의 진영에도 가담하지 않겠다는 국가의 약속입니다. 비동맹국은 어떤 세력 블록에도 속하지 않으며, 어느 초강대국과도 동맹이나 방위 조약을 맺지 않습니다.\\n\\n각 초강대국에 대한 입지는 20에서 시작하며, 양국 관계도의 절반을 더합니다. 원조, 투자, 무역 또는 무기가 담긴 조약은 개수와 상관없이 25를 더합니다. 전쟁 중에 보낸 무기는 20을 더합니다.\\n\\n비중은 두 입지 중 낮은 쪽을 따르며 50에서 최대가 됩니다. 대립도가 0일 때와 열강인 경우에는 비중이 50% 낮아집니다. 블록 밖 국가들의 기구에 자리가 있으면 25% 높아집니다.\\n\\n이 약속은 위상 저항을 높입니다. 비중은 위신과 기술 전파를 가져옵니다. 약속을 포기하면 5년 동안 위신을 잃고, 10년 동안 다시 약속할 수 없습니다."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -5058,6 +5070,10 @@
  "concept_te_rebellion_desc": {
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "ko": "반란은 [concept_political_movement]이 싸울 만큼 분노했지만 아직 [concept_civil_war]을 일으킬 만큼 강하지 않을 때 하는 행동입니다. 운동에 속한 사람들은 자신들이 사는 주의 농촌에서 무기를 듭니다. 반란은 수도에서는 시작되지 않습니다.\\n\\n운동은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 반란을 일으킬 수 있습니다. 조직이 있는 운동은 50%부터 가능하지만, 그 조직이 무장 [concept_te_pa_org_stage]에 도달한 경우에만 그렇습니다.\\n\\n반란의 정도는 [concept_te_reb_ground]으로 측정합니다. 반란은 군대가 진압하거나, 사람들이 진정하거나, [concept_civil_war]이 될 때까지 이어집니다."
+ },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "ko": "대립도는 두 초강대국의 사이가 얼마나 나쁜지를 0에서 100까지로 나타냅니다. 두 초강대국은 서로 적대적인 가장 강력한 세력 블록 대표국입니다.\\n\\n대립도는 매달 1씩 목표 수준을 향해 움직입니다. 목표 수준은 25에서 시작합니다. 두 나라의 관계도 3포인트마다 1 내려가고, 0보다 낮은 3포인트마다 1 올라갑니다. 대립하는 이념은 15를 더합니다. 핵무기 불사용 공약은 5를, 군비 제한 조약은 10을 뺍니다.\\n\\n두 나라 사이의 전쟁은 매달 2씩 높입니다. 그 밖에 서로에게 하는 다음 행동은 대립도를 즉시 높입니다:\\n  두 나라 사이의 핵 위기: 15\\n  상대 블록 구성국과의 전쟁: 10\\n  상대 우방의 적에게 무기 제공: 8\\n  발각된 비밀 작전: 5\\n\\n대립도가 높으면 두 나라는 위상이 늘고, 군용품이 비싸지며, 영향력이 줄어듭니다. 40 미만이면 정통성을 얻고 악명이 더 빨리 줄어듭니다. 30 이하이면 데탕트 상태입니다."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -14352,12 +14368,12 @@
   "ko": "• 명시한 식민지는 특화 분야와 발견물과 함께 즉시 영구히 받는 국가에 넘어갑니다.\\n• 조약이 끝나도 받는 국가의 소유로 남습니다."
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "ko": "[INITIATOR_COUNTRY.GetName](와)과 우리나라가 정전 협정을 맺었습니다. 오늘로 전투가 끝납니다."
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 우리나라가 정전 협정에 합의했습니다. 동의해야 하는 모든 동맹국이 동의하는 즉시 서명됩니다."
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "ko": "[INITIATOR_COUNTRY.GetName](와)과 [TARGET_COUNTRY.GetName](이)가 정전 협정을 맺었습니다. 이제 휴전선이 두 나라를 가릅니다."
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ko": "[INITIATOR_COUNTRY.GetName](와)과 [TARGET_COUNTRY.GetName](이)가 정전 협정에 합의했습니다. 동의해야 하는 모든 동맹국이 동의하는 즉시 서명됩니다."
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14855,6 +14871,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "ko": "세력 블록 시험 콘솔에서 적용했습니다. 각각 원칙 슬롯을 하나씩 더하는 네 가지 기술을 대신합니다."
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "ko": "[GetGlobalVariable('te_spr_a').GetCountry.GetName](와)과 [GetGlobalVariable('te_spr_b').GetCountry.GetName](은)는 각자 한 진영을 이끌고 있으며, 둘 다 우리가 자기 편이 되기를 바랍니다. 우리는 [concept_te_non_alignment]을 선언하고 양쪽 모두와 거래할 수 있습니다."
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "ko": "자유 시장 건설 게임 규칙이 꺼져 있으면 모든 국가가 건설 현장이 제공하는 것 외에 이 건설을 추가로 받으므로, 건설 현장이 없는 국가도 건설 현장을 지을 수 있습니다."
@@ -14878,6 +14898,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "ko": "우리 방송사와 우호적인 외국 신문들이 경쟁 강국의 제도에 맞서 조직적인 선전을 벌입니다."
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "ko": "경제 원조"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]의 [concept_investment_pool]에 자금을 지급함"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "ko": "한 정부가 다른 나라의 새 산업에 비용을 대고 상환을 요구하지 않습니다."
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "ko": "• 매달 원조국의 국고에서 대상 국가의 [concept_investment_pool]으로 자금이 이동합니다. $law_command_economy$ 법을 시행하는 국가에서는 국고로 들어갑니다.\\n• 원조국이 [concept_default] 상태인 동안에는 자금이 이동하지 않습니다.\\n• 이 조항만 담긴 조약은 [concept_binding_period]과 함께 끝납니다."
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15026,6 +15062,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "ko": "우리 국민 중에는 [Concept('concept_radical', '급진파')](이)가 [Concept('concept_loyalist', '충성파')]보다 많습니다. 둘의 격차가 매년 이 변화 요인의 세기를 정합니다."
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "ko": "정부 차관"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "ko": "[SOURCE_COUNTRY.GetNameNoFormatting](이)가 [TARGET_COUNTRY.GetNameNoFormatting]에 자금을 빌려주고 이자와 함께 상환받음"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "ko": "한 정부가 다른 정부에 일정 금액을 빌려줍니다. 차입국은 20년에 걸쳐 이자와 함께 갚습니다."
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "ko": "• 조약이 발효되면 전액이 대여국의 국고에서 대상 국가의 국고로 이동합니다.\\n• 그 후 대상 국가는 매달 원금의 #v 1/240#!을 이자와 함께 상환합니다. 연이율은 대여국의 금리에 #v 1#!%p를 더한 값이며, #v 2%#!에서 #v 9%#! 사이입니다. 이율은 바뀌지 않습니다.\\n• 조약이 끝나도 부채는 남습니다.\\n• 대상 국가가 [concept_default] 상태인 동안에는 아무것도 갚지 않으며, 이자는 부채에 더해집니다.\\n• 두 나라가 전쟁 중인 동안에는 상환도 없고 이자도 붙지 않습니다."
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15871,6 +15923,50 @@
   "en": "How strongly we want it back",
   "ko": "우리가 그것을 되찾기를 얼마나 강하게 원하는지"
  },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "ko": "우리 장교와 관리들이 다른 나라를 운영하고 있습니다."
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "ko": "우리 국민이 새로운 질서를 받아들이는 정도"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "ko": "외국 군대가 이 나라에 주둔하고 있으며, 그 지휘관이 외교 문제의 최종 결정권을 가집니다."
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "ko": "점령국은 떠났고, 점령국이 남긴 정부를 지키려는 사람은 거의 없습니다."
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "ko": "점령국은 떠났고, 점령국이 세운 정부는 여전히 집권하고 있습니다."
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "ko": "점령지 국민이 새로운 질서를 받아들이는 정도"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "ko": "점령국이 전쟁의 대가로 우리 공장에서 기계를 뜯어 가고 있습니다."
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "ko": "우리는 패전국에 스스로 설 수 있는 정부를 남기고 떠났습니다."
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "ko": "점령국이 공공사업 비용을 대고 있습니다."
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "ko": "국민은 점령국도, 점령국이 세운 정부도 받아들이지 않습니다. 동의도가 50 아래로 떨어질수록 효과가 커집니다."
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "ko": "우리는 패전국을 점령했지만, 그곳에 세운 정부에는 지지자가 거의 없습니다."
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ko": "국립 사관학교에서 교육받은 장교들은 정치에 발언권을 가진 자신감 있고 결속력 강한 계급을 이룹니다. $pm_officer_academies$에서 훈련한 정규군 대대의 비율에 비례합니다."
@@ -15938,6 +16034,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "ko": "당이 합의한 적 없는 방식으로 지도부가 바뀌었습니다."
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "ko": "우리는 정전 협정을 위해 땅을 내주었고, 당과 군부는 누가 여기에 동의했는지 알고 싶어 합니다."
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16447,6 +16547,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "ko": "이곳 사람들은 울타리 안에서 살며 밭까지 먼 길을 걸어갑니다."
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리와 합의했고, 이제 우리는 그 정부를 인정합니다."
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 이제 [INITIATOR_COUNTRY.GetName]의 정부를 인정합니다."
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "ko": "우리 정부를 인정하지 않는 국가에 인정을 요청합니다. 상대가 동의하면 우리는 [concept_obligation]을 빚집니다."
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "ko": "[TARGET_COUNTRY.GetName]에 우리 정부를 인정해 달라고 요청"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "ko": "[concept_te_new_government]를 인정해 달라고 요청"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 자국 정부를 인정해 달라고 요청"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 이제 우리 정부를 상대합니다."
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리 정부를 상대하지 않겠다고 합니다."
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 이제 [TARGET_COUNTRY.GetName]의 정부를 상대합니다."
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 신정부를 상대하지 않겠다고 합니다."
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "ko": "그곳에서 권력을 잡은 이들을 상대하지 않겠다고 선언합니다. 우리가 인정을 거부하는 동안 그 정부는 [concept_legitimacy]을 잃습니다. 아무것도 하지 않으면 [concept_te_new_government]를 인정하는 것입니다."
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "ko": "[TARGET_COUNTRY.GetName]의 정부를 인정하지 않음"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "ko": "[concept_te_new_government]를 인정하지 않음"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "ko": "[COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]의 정부를 인정하지 않음"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "ko": "국제적 불인정"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "ko": "다른 국가들이 이곳에서 권력을 잡은 이들을 상대하려 하지 않습니다. 어느 국가가 이 [concept_te_new_government]를 인정하지 않는지는 외교 패널에 표시됩니다."
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "ko": "모든 연대에 군목이 있어 기도를 이끌고 전사자의 가족에게 편지를 씁니다. 군목을 둔 대대의 비율에 비례합니다."
@@ -16683,6 +16847,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "ko": "• $te_security_cooperation_tt$\\n• 시간이 지남에 따라 관계가 개선됩니다(최대 +40).\\n• 두 국가가 전쟁에 돌입하면 종료됩니다."
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "ko": "정부가 독립 날짜를 정했다가 철회했습니다."
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "ko": "우리 관리와 장관들은 독립이 오기 전에 업무를 익혔습니다."
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "ko": "정부가 이 민족의 나라가 독립할 날짜를 공표했습니다."
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "ko": "군인"
@@ -16714,6 +16890,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "ko": "우주군 기지의 사람들로, 함대의 승무원이자 해병으로 싸웁니다."
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "ko": "양측의 구애"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "ko": "두 초강대국 모두 우리에게 기술자와 교사, 방문 장관들을 보냅니다."
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "ko": "평온의 배당"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "ko": "다른 초강대국과의 대립도가 40 미만이며, 세계는 우리를 조금 더 신뢰합니다."
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "ko": "비동맹국의 친구들"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "ko": "비동맹 세계의 일부가 다른 초강대국보다 우리에게 더 가까이 서 있습니다."
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "ko": "초강대국 태세"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "ko": "우리는 다른 초강대국에 맞서 한 진영을 묶어 두고 있습니다. 양국 사이의 대립도가 높을수록 효과가 커집니다."
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "ko": "마지막 초강대국"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "ko": "다른 초강대국은 더 이상 우리에게 맞설 수 없습니다."
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "ko": "해소된 다툼"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "ko": "우리와 다른 초강대국은 경쟁을 끝내고 과거로 돌렸습니다."
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "ko": "한 초강대국이 경쟁국에 등을 돌리라고 했고, 우리는 거절했습니다."
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "ko": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!를 향해 이동 중"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "ko": "비동맹 선언"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "ko": "우리는 두 초강대국에 어느 진영에도 가담하지 않겠다고 밝혔습니다."
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "ko": "우리는 비동맹을 선언했다가 포기했습니다."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

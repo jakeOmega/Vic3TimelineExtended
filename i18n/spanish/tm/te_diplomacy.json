@@ -492,8 +492,8 @@
   "es": "Lanza un [concept_nuclear_strike|l] táctico contra un objetivo militar."
  },
  "te_cfl_armistice_action_proposal_accepted_desc": {
-  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
-  "es": "[TARGET_COUNTRY.GetName] ha aceptado nuestra oferta de armisticio."
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice. It is signed as soon as every ally that must agree has done so.",
+  "es": "[TARGET_COUNTRY.GetName] ha aceptado nuestra oferta de armisticio. Se firmará en cuanto todos los aliados que deban dar su acuerdo lo hayan hecho."
  },
  "te_cfl_armistice_action_proposal_accepted_name": {
   "en": "Armistice Accepted",
@@ -512,8 +512,8 @@
   "es": "[INITIATOR_COUNTRY.GetName] ofrece a [TARGET_COUNTRY.GetName] un armisticio, con una línea de alto el fuego donde están los ejércitos."
  },
  "te_cfl_armistice_action_proposal_notification_effects_desc": {
-  "en": "If we accept, the war ends and each side takes the states it occupies.",
-  "es": "Si aceptamos, la guerra termina y cada bando se queda con los estados que ocupa."
+  "en": "If we accept, and every ally that must agree does so too, the war ends and each side takes the states it occupies.",
+  "es": "Si aceptamos, y todos los aliados que deban dar su acuerdo lo hacen también, la guerra termina y cada bando se queda con los estados que ocupa."
  },
  "te_cfl_armistice_action_proposal_notification_name": {
   "en": "Armistice Offered",
@@ -524,8 +524,8 @@
   "es": "[TARGET_COUNTRY.GetName] ha aceptado un armisticio ofrecido por [INITIATOR_COUNTRY.GetName]."
  },
  "te_cfl_armistice_action_proposal_third_party_accepted_name": {
-  "en": "Armistice Signed",
-  "es": "Armisticio firmado"
+  "en": "Armistice Agreed",
+  "es": "Armisticio acordado"
  },
  "te_cfl_armistice_action_proposal_third_party_declined_desc": {
   "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
@@ -583,6 +583,54 @@
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "es": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] ha sometido a [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] a un embargo tecnológico."
  },
+ "te_rec_ask_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepts our government. We owe it an obligation.",
+  "es": "[TARGET_COUNTRY.GetName] acepta nuestro gobierno. Le debemos una obligación."
+ },
+ "te_rec_ask_action_proposal_accepted_name": {
+  "en": "Our Government Is Accepted",
+  "es": "Aceptan nuestro gobierno"
+ },
+ "te_rec_ask_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses our government.",
+  "es": "[TARGET_COUNTRY.GetName] sigue rechazando nuestro gobierno."
+ },
+ "te_rec_ask_action_proposal_declined_name": {
+  "en": "Still Refused",
+  "es": "Rechazo mantenido"
+ },
+ "te_rec_ask_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to accept its government, and offers to owe us an obligation for it.",
+  "es": "[INITIATOR_COUNTRY.GetName] nos pide que aceptemos su gobierno, y a cambio ofrece debernos una obligación."
+ },
+ "te_rec_ask_action_proposal_notification_effects_desc": {
+  "en": "If we agree, we stop refusing its government, and it owes us an obligation.",
+  "es": "Si accedemos, dejamos de rechazar su gobierno, y nos debe una obligación."
+ },
+ "te_rec_ask_action_proposal_notification_name": {
+  "en": "A Government Asks to Be Accepted",
+  "es": "Un gobierno pide que lo acepten"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "es": "[TARGET_COUNTRY.GetName] acepta ahora el gobierno de [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_name": {
+  "en": "Government Accepted",
+  "es": "Gobierno aceptado"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName].",
+  "es": "[TARGET_COUNTRY.GetName] sigue rechazando el gobierno de [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_proposal_third_party_declined_name": {
+  "en": "Still Refused",
+  "es": "Rechazo mantenido"
+ },
+ "te_rec_refuse_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "es": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] rechaza el gobierno de [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "es": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administra las reclamaciones del lecho marino de [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]"
@@ -594,6 +642,26 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "es": "El país sigue siendo nuestro súbdito directo"
+ },
+ "te_sg_row_subject_tt": {
+  "en": "Promised independence in #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months.",
+  "es": "Independencia prometida dentro de #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! meses."
+ },
+ "te_sg_subject_promised_modifier": {
+  "en": "Promised Independence",
+  "es": "Independencia prometida"
+ },
+ "te_sg_subject_promised_modifier_desc": {
+  "en": "Our overlord has set the date on which we will be independent.",
+  "es": "Nuestro soberano ha fijado la fecha en la que seremos independientes."
+ },
+ "te_spr_need_no_pact_tt": {
+  "en": "We have no alliance or defensive pact with either superpower",
+  "es": "No tenemos alianza ni pacto de defensa con ninguna de las dos superpotencias"
+ },
+ "te_spr_need_no_proposal_tt": {
+  "en": "No summit has been proposed in the last 3 years",
+  "es": "No se ha propuesto ninguna cumbre en los últimos 3 años"
  },
  "te_wage_pact_drain_tt": {
   "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
