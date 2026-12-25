@@ -4287,6 +4287,18 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ru": "Статическая оценка — это оценка доходов при сегодняшней экономике, а не прогноз. Поступления по каждой строке бюджета сегодня масштабируются по ставке, которую задают действующий закон и проект в соответствующем месяце, относительно ставки, действовавшей на момент снимка экономики. Оценка предполагает, что группы населения, зарплаты, цены и покупки остаются прежними.\\n\\nПоступления считаются там, где их собирает закон. Часть налога может передаваться дальше через цены и зарплаты.\\n\\nУ оценки такие ограничения:\\n• Она не учитывает облагаемые товары и сельскохозяйственные льготы.\\n• Она принимает прочие модификаторы сбора неизменными.\\n• Любой налог вне кодекса, который собирает та же строка бюджета, она масштабирует вместе с налогами кодекса.\\n\\nСельский сбор и подушный налог делят строку «Подушный налог». Пока собираются оба, строка показывает диапазон, допускаемый любым разделом между ними. По той же причине введение или отмена сельского сбора или подушного налога переносит часть плательщиков другого. Поступления могут отставать от новой ставки несколько дней после вступления её в силу."
  },
+ "concept_te_backing_army_desc": {
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ru": "Опора в армии показывает, сколько командиров вывели бы свои войска на защиту лидера.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Этот уровень отсчитывается от средней лояльности наших командиров, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, и прибавляет:\\n• Лидер из числа командиров: +10\\n• Показательный процесс за последние 3 года: +10\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на армию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5\\n\\nКаждые 20 пунктов выше 50 добавляют 1 к нашей устойчивости к переворотам, а каждые 20 пунктов ниже 50 отнимают 1."
+ },
+ "concept_te_backing_party_desc": {
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ru": "Опора в партии показывает, сколько партийных функционеров встали бы на сторону лидера в борьбе за пост.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Этот уровень отсчитывается от 45 и прибавляет:\\n• [concept_legitimacy]: до 10 в любую сторону, считая от 50\\n• Популярность лидера: до 10 в любую сторону\\n• Годы у власти: по 1 за каждый, не более 15\\n• Коллективное руководство: +10\\n• Подобранный съезд: +10\\n• Открытый съезд: -5\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на партию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5"
+ },
+ "concept_te_backing_police_desc": {
+  "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ru": "Опора в полиции показывает, насколько служба безопасности работает на лидера и ни на кого другого.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. Этот уровень отсчитывается от 35 и прибавляет:\\n• Каждый уровень института «$institution_home_affairs$»: +5\\n• $law_secret_police$: +15\\n• Личная власть: +10\\n• Коллективное руководство: -10\\n• Усиленная служба безопасности: +15\\n• Показательный процесс за последние 3 года: +10\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на полицию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5"
+ },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
   "ru": "В Timeline Extended [concept_construction|l] — торгуемый товар, а не фиксированный национальный пул очков. Каждое здание $building_construction_sector$ покупает древесину, железо, сталь и тому подобное и продаёт строительство на [Concept('concept_market','рынке')].\\n\\nРынок строительства работает так:\\n• Каждую неделю правительство покупает часть строительства, платя из [Concept('concept_treasury','казны')].\\n• Каждую неделю частные инвесторы покупают часть из [Concept('concept_investment_pool','инвестиционного пула')].\\n• «Строительные площадки» превращают купленное в очки строительства. Игра размещает их автоматически там, где идёт строительство.\\n• Фабрики и инфраструктура тоже понемногу расходуют строительство на содержание.\\n• Цена растёт, когда покупатели хотят больше, чем продаётся.\\n\\nПодробности — на странице справки #b $TE_CM_HOW_IT_WORKS$#!. Её открывает значок «?» справа от заголовка $TE_CM_SECTION_HEADER$ панели строительства.\\n\\nПри создании игры игровое правило «Рыночное строительство» может отменить затраты на переоснащение или всё содержание. Оно может и отключить всё это в пользу строительства базовой игры. Тогда «Строительная площадка» становится нашим строительным сектором и строится и расширяется как любое государственное здание."
@@ -4350,6 +4362,10 @@
  "concept_te_fai_control_gap_desc": {
   "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
   "ru": "Разрыв контроля — это [Concept('concept_te_fai_capability','возможности')] ИИ страны за вычетом показателя «[concept_te_fai_control]».\\n\\n• Меньше 10, под контролем: опасности нет\\n• От 10, напряжённый: растёт общественная тревога\\n• От 30, ускользающий: общественная тревога растёт быстро\\n• От 45, критический: страна может потерять контроль над весьма способной системой"
+ },
+ "concept_te_hold_on_power_desc": {
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "ru": "Прочность власти показывает, насколько надёжно держится на посту лидер государства с законом «$law_single_party_state$». Она складывается из опоры лидера в партии (40%), в армии (30%) и в полиции (30%).\\n\\nКаждая опора меняется не более чем на 2 в месяц, стремясь к уровню, который в сумме дают её причины.\\n\\nПрочность власти действует так:\\n• Каждые 5 пунктов выше 50 дают 1 [Concept('concept_legitimacy','легитимности')], а каждые 5 пунктов ниже 50 отнимают 1.\\n• Пока прочность власти ниже 45, [concept_te_party_rival|l] может составить заговор против лидера.\\n• Если правителя избирают на выборах, лидер с прочностью власти меньше 40 может уступить пост лидеру более сильной [Concept('concept_interest_group','заинтересованной группы')]. Лидеру требуется ещё по 1 за каждый 1% [Concept('concept_clout','уровня влияния')], на который эта группа его опережает, но не более 75."
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5007,9 +5023,41 @@
   "en": "An Unlocated holding is an organization's [Concept('concept_te_pa_cells','network')] or [Concept('concept_te_pa_armed_wing','armed wing')] whose strength the state knows but whose members it cannot find. An exposure Locates it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! months.\\n\\nWhile the organization is Underground or Armed:\\n• The acts done through an Unlocated holding go unattributed. If no other organization could have done it the same way, intelligence officers name a suspect.\\n• Prosecute needs a Located holding or a militia marching openly.\\n• Sweep needs the same, or Emergency Measures.",
   "ru": "Невыявленное владение — это [Concept('concept_te_pa_cells','тайная сеть')] или [Concept('concept_te_pa_armed_wing','вооружённое крыло')] организации, силу которых государство знает, а членов найти не может. Разоблачение делает владение выявленным на #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#! мес.\\n\\nПока организация «Подпольная» или «Вооружённая»:\\n• Действия, совершённые через невыявленное владение, остаются без авторства. Если никакая другая организация не могла бы сделать это так же, офицеры разведки называют подозреваемого.\\n• Для Преследования нужно выявленное владение или открыто марширующее ополчение.\\n• Для Зачистки нужно то же самое или «Чрезвычайные меры»."
  },
+ "concept_te_party_rival_desc": {
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ru": "Соперник — это тот, кто мог бы возглавить партию вместо лидера. Соперник возглавляет [Concept('concept_interest_group','заинтересованную группу')] в правительстве или командует войсками и принадлежит к одной из таких групп.\\n\\nОпора лидера падает в той ветви, на которую опирается соперник: в армии, если это командир, и в партии или полиции во всех остальных случаях. Она падает на 10 и ещё на 0,5 за каждый 1% [Concept('concept_clout','уровня влияния')] группы соперника, но не более чем на 35.\\n\\nПока [concept_te_hold_on_power|l] ниже 45, каждый месяц может возникнуть заговор. Вероятность равна 0,5% за каждый пункт ниже этого порога, но не более 10%:\\n• Она уменьшается вдвое, если [concept_approval|l] группы соперника равно 5 или выше, и удваивается при -5 или ниже.\\n• При коллективном руководстве она уменьшается вдвое.\\n• Пока соперник занимает высокий пост, и вероятность, и потерянная опора уменьшаются вдвое.\\n\\nСоперник, командующий достаточными силами, может вместо заговора поднять переворот."
+ },
+ "concept_te_pent_up_prices_desc": {
+  "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
+  "ru": "Сдержанный рост цен — это подорожание, которое удержал [concept_te_price_controls|l], в процентах от всех цен. Если год сдерживать 6 пунктов инфляции, прибавляется 6%.\\n\\nСдержанный рост цен выходит наружу позже. Когда контроль прекращается, сдержанный рост цен в 12% сначала ускоряет подорожание на 12 пунктов, а через год — примерно на 4 пункта. Пока контроль действует, наружу выходит лишь часть: при уклонении 40% — 40% от этого.\\n\\nКогда наружу выходит больше, чем контроль удерживает, каждый пункт в год добавляет 1% [Concept('concept_tax_waste','налоговых потерь')], снижает эффективность инвестиций капиталистов и лавочников на 3% и заставляет низший класс ждать лучшей жизни. Учитывается не более 10 пунктов."
+ },
+ "concept_te_price_controls_desc": {
+  "en": "Price Controls are legal limits on what goods may be sold for. They hold back price rises when a country's inflation is above 2%, which can keep the country in a lower $banking_dash_mon_band_label$:\\n• $te_prc_ceilings_modifier$: up to 5 points\\n• $te_prc_rationing_modifier$: up to 10 points\\n\\nSome goods are sold above the legal price all the same. This is Evasion, the share of price rises that controls fail to hold back:\\n• 40% under $te_prc_ceilings_modifier$, 25% under $te_prc_rationing_modifier$\\n• 15% more, unless the country is at war with a great power\\n• 3% less for each level of $institution_police$\\nEvasion is never below 20% or above 80%. Selling above the legal price also gives organized crime more to do.\\n\\nControls do not lower inflation itself, the interest on debt, or what goods cost on the market. They do nothing against hyperinflation, and the $te_mon_real_wage_dividend$ is not paid while they last. What they hold back becomes [concept_te_pent_up_prices].",
+  "ru": "Контроль цен — это законные пределы того, по какой цене можно продавать товары. Он сдерживает подорожание, когда инфляция в стране выше 2%, что позволяет стране оставаться в более низком положении (показатель «$banking_dash_mon_band_label$»):\\n• $te_prc_ceilings_modifier$: до 5 пунктов\\n• $te_prc_rationing_modifier$: до 10 пунктов\\n\\nНекоторые товары всё равно продаются выше законной цены. Это уклонение — доля подорожания, которую контролю не удаётся удержать:\\n• 40% при режиме «$te_prc_ceilings_modifier$», 25% при режиме «$te_prc_rationing_modifier$»\\n• На 15% больше, если только страна не воюет с великой державой\\n• На 3% меньше за каждый уровень института «$institution_police$»\\nУклонение не бывает ниже 20% и выше 80%. Торговля выше законной цены также даёт больше работы организованной преступности.\\n\\nКонтроль не снижает саму инфляцию, проценты по долгу и стоимость товаров на рынке. Он бессилен против гиперинфляции, а $te_mon_real_wage_dividend$, пока он действует, не выплачивается. То, что он удерживает, превращается в [Concept('concept_te_pent_up_prices','сдержанный рост цен')]."
+ },
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "ru": "Бонус, который страна получает, когда её Региональное разнообразие ниже 50, а её регионы достаточно похожи, чтобы одна администрация подходила им всем.\\n\\nПри значении 0 и законе, который забирает всё:\\n- Бюрократия: #v +10%#!\\n- Радикализм движений: #v −10%#!\\n\\nЗакон о власти в государстве забирает свою долю: всё при законе «Унитарное государство» и половину при законе «Федеративная система», так что похожие регионы вознаграждают централизованное государство."
+ },
+ "concept_te_reb_campaign_desc": {
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "ru": "Долгая кампания — это то, во что подавление [Concept('concept_te_rebellion','мятежа')] обходится правительству внутри страны, от 0 до 18. Каждый пункт снижает [concept_legitimacy|l] на 1 и привлекает на 4% больше людей в движение за мир.\\n\\nОна начинается с 3, когда мы прибегаем к колоннам или охраняемым деревням, и растёт на 2 за каждый следующий год, до 12. Она на 50% выше, когда мятеж, с которым мы боремся, происходит за морем. Когда мы прекращаем, она угасает на 0,6 в месяц."
+ },
+ "concept_te_reb_ground_desc": {
+  "en": "Ground Held is how much of the countryside a [concept_te_rebellion] controls, from 0 to 100. It rises by at most 2.5 a month and falls by at most 1.5.\\n\\nThe movement's [Concept('concept_activism','Activism')], its weapons, hard ground and help from abroad raise it. The government's answer lowers it, and so does time after the third year.\\n\\nThe states in rebellion build and produce less, and fewer people move there. At 40 it can spread to a neighboring state. The more ground its rebels hold, the higher the movement's [Concept('concept_activism','Activism')], by up to 15%.\\n\\nThe army has beaten a rebellion of a year or more once its Ground Held has been 10 or less for three months.",
+  "ru": "Удерживаемая территория показывает, какую часть сельской местности контролирует [concept_te_rebellion|l], от 0 до 100. Она растёт не более чем на 2,5 в месяц и падает не более чем на 1,5.\\n\\n[Concept('concept_activism','Активизм')] движения, его оружие, труднодоступная местность и помощь из-за рубежа увеличивают её. Ответ правительства уменьшает её, равно как и время после третьего года.\\n\\nМятежные области строят и производят меньше, и туда переезжает меньше людей. При 40 мятеж может перекинуться на соседнюю область. Чем больше территории удерживают мятежники, тем выше [Concept('concept_activism','активизм')] движения — вплоть до 15%.\\n\\nАрмия побеждает мятеж, длящийся год или дольше, когда удерживаемая им территория три месяца составляет 10 или меньше."
+ },
+ "concept_te_reb_reach_desc": {
+  "en": "The Army's Reach is how much of a [concept_te_rebellion]'s countryside our soldiers can hold, from 30% to 100%. Columns and Guarded Villages work in proportion to it.\\n\\nIt compares the size of our army with the number of people in all states that are in rebellion. A war elsewhere cuts it by 50%.",
+  "ru": "Досягаемость армии показывает, какую часть сельской местности, охваченной [Concept('concept_te_rebellion','мятежом')], могут удерживать наши солдаты, от 30% до 100%. Колонны и охраняемые деревни действуют пропорционально ей.\\n\\nОна сопоставляет численность нашей армии с числом жителей всех областей, охваченных мятежом. Война в другом месте урезает её на 50%."
+ },
+ "concept_te_rebellion": {
+  "en": "Rebellion",
+  "ru": "Мятеж"
+ },
+ "concept_te_rebellion_desc": {
+  "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
+  "ru": "Мятеж — это то, к чему прибегает [concept_political_movement|l], когда оно достаточно разгневано, чтобы сражаться, но ещё не настолько сильно, чтобы начать [Concept('concept_civil_war','гражданскую войну')]. Его люди берутся за оружие в сельской местности тех областей, где они живут. Мятеж никогда не начинается в столице.\\n\\nДвижение может поднять мятеж при [Concept('concept_activism','активизме')] от 65%. Если у него есть организация, достаточно 50%, но только после того, как эта организация достигла вооружённой [Concept('concept_te_pa_org_stage','стадии организации')].\\n\\nМятеж измеряется показателем «[concept_te_reb_ground]». Он длится, пока армия не разобьёт его, его люди не успокоятся или он не перерастёт в [Concept('concept_civil_war','гражданскую войну')]."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
@@ -14299,6 +14347,42 @@
   "en": "• The named colony passes to the receiver at once and for good, with its specialization and its discoveries.\\n• It stays the receiver's when the treaty ends.",
   "ru": "• Названная колония сразу и навсегда переходит к получателю вместе со своей специализацией и открытиями.\\n• Она остаётся за получателем и после окончания договора."
  },
+ "te_cfl_armistice_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] и наша страна подписали перемирие. Боевые действия прекращаются сегодня."
+ },
+ "te_cfl_armistice_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] и страна [TARGET_COUNTRY.GetName] подписали перемирие. Теперь их разделяет линия прекращения огня."
+ },
+ "te_cfl_armistice_action_desc": {
+  "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
+  "ru": "Предложить закончить долгую войну там, где стоят армии. Мы и другая страна оставляем за собой занятые нами области друг друга, и отныне нас разделяет линия прекращения огня."
+ },
+ "te_cfl_armistice_action_effect_desc_first": {
+  "en": "We offer [TARGET_COUNTRY.GetName] an armistice",
+  "ru": "Мы предлагаем перемирие стране [TARGET_COUNTRY.GetName]"
+ },
+ "te_cfl_armistice_action_effect_desc_global": {
+  "en": "Ends a long war with a cease-fire line",
+  "ru": "Завершает долгую войну линией прекращения огня"
+ },
+ "te_cfl_armistice_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice",
+  "ru": "Страна [COUNTRY.GetName] предлагает перемирие стране [TARGET_COUNTRY.GetName]"
+ },
+ "te_cfl_fortified_modifier_desc": {
+  "en": "Our army is dug in along the cease-fire line.",
+  "ru": "Наша армия окопалась вдоль линии прекращения огня."
+ },
+ "te_cfl_held_land_modifier_desc": {
+  "en": "Our army was here when the fighting stopped. No treaty has given us this land.",
+  "ru": "Наша армия стояла здесь, когда прекратились бои. Ни один договор не передал нам эту землю."
+ },
+ "te_cfl_tension_bar_desc": {
+  "en": "How close the line is to open fighting",
+  "ru": "Насколько близка линия к открытым боям"
+ },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
   "ru": "Система этой диаграммы больше не работает."
@@ -14974,6 +15058,26 @@
  "te_ins_strain_modifier_desc": {
   "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
   "ru": "На наши обозы нападают, а наши солдаты не знают покоя на занятой нами земле."
+ },
+ "te_io_about": {
+  "en": "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Found one, or wait for another country to.",
+  "ru": "Страны с общими целями могут связать себя постоянной организацией, в каком бы блоке ни состояла каждая. Основайте свою или дождитесь, пока это сделает другая страна."
+ },
+ "te_io_forsaken": {
+  "en": "Refused a Defense Call",
+  "ru": "Отказ в защите союзнику"
+ },
+ "te_io_none": {
+  "en": "There are none yet.",
+  "ru": "Пока их нет."
+ },
+ "te_io_soon": {
+  "en": "The first organizations can be founded from next month.",
+  "ru": "Первые организации можно будет основать со следующего месяца."
+ },
+ "te_io_title": {
+  "en": "International Organizations",
+  "ru": "Международные организации"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15699,6 +15803,30 @@
   "en": "The film stars, singers and athletes who live here are known abroad.",
   "ru": "Живущие здесь кинозвёзды, певцы и спортсмены известны за рубежом."
  },
+ "te_nz_boycott": {
+  "en": "Foreign Boycott",
+  "ru": "Иностранный бойкот"
+ },
+ "te_nz_boycott_desc": {
+  "en": "Merchants in the country that claims our nationalized property refuse to deal with us.",
+  "ru": "Торговцы страны, претендующей на наше национализированное имущество, отказываются иметь с нами дело."
+ },
+ "te_nz_boycott_kept_desc": {
+  "en": "Our diplomats are asking other governments not to buy from a country that took our investors' property.",
+  "ru": "Наши дипломаты просят другие правительства не покупать у страны, отнявшей имущество наших инвесторов."
+ },
+ "te_nz_investor_distrust_desc": {
+  "en": "Lenders abroad remember that our government took foreign property.",
+  "ru": "Зарубежные кредиторы помнят, что наше правительство забрало иностранное имущество."
+ },
+ "te_nz_law_broken_desc": {
+  "en": "Our government took foreign property in a way that our own laws forbid.",
+  "ru": "Наше правительство забрало иностранное имущество способом, который запрещают наши собственные законы."
+ },
+ "te_nz_pressure_bar_desc": {
+  "en": "How strongly we want it back",
+  "ru": "Насколько сильно мы хотим вернуть это имущество"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ru": "Офицеры, обученные в национальных академиях, образуют уверенную сплочённую касту с голосом в политике. Масштабируется долей ваших регулярных батальонов, обученных по методу $pm_officer_academies$."
@@ -15718,6 +15846,114 @@
  "te_officers_class_desc": {
   "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
   "ru": "Офицеры вооружённых сил вместе со своими семьями. Отдельный [Concept('concept_social_class','социальный слой')], чтобы закон о гражданстве мог судить о них по их службе."
+ },
+ "te_ops_army_bar_desc": {
+  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ru": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, стремится к #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!"
+ },
+ "te_ops_army_called_desc": {
+  "en": "The generals saved our leader from a plot, and they expect to be consulted.",
+  "ru": "Генералы спасли нашего лидера от заговора и ждут, что с ними будут советоваться."
+ },
+ "te_ops_army_guard_desc": {
+  "en": "The commanders stand behind our leader, and a plotter would find few of them willing.",
+  "ru": "Командиры стоят за нашего лидера, и заговорщик нашёл бы среди них мало желающих."
+ },
+ "te_ops_army_risk_desc": {
+  "en": "Too few of our commanders would come out to defend our leader.",
+  "ru": "Слишком немногие наши командиры выступили бы на защиту нашего лидера."
+ },
+ "te_ops_defied_congress_desc": {
+  "en": "The congress voted for another leader, and the vote was declared void.",
+  "ru": "Съезд проголосовал за другого лидера, а голосование объявили недействительным."
+ },
+ "te_ops_firm_hand_desc": {
+  "en": "Our leader has firm backing in the party, the army and the police.",
+  "ru": "Наш лидер прочно опирается на партию, армию и полицию."
+ },
+ "te_ops_generals_paid_desc": {
+  "en": "We are paying our commanders in money, houses and decorations to stay loyal to the leader.",
+  "ru": "Мы платим командирам деньгами, домами и наградами, чтобы они оставались верны лидеру."
+ },
+ "te_ops_group_honored_desc": {
+  "en": "The leader has given one of this group's own a high office.",
+  "ru": "Лидер дал высокий пост одному из представителей этой группы."
+ },
+ "te_ops_group_purged_desc": {
+  "en": "The leader had the most prominent member of this group removed.",
+  "ru": "Лидер распорядился устранить самого видного представителя этой группы."
+ },
+ "te_ops_high_office_desc": {
+  "en": "We have given the leader's rival a great office, with a staff and orders of its own to give.",
+  "ru": "Мы дали сопернику лидера большую должность, с собственным штатом и правом отдавать приказы."
+ },
+ "te_ops_interregnum": {
+  "en": "An Unsettled Succession",
+  "ru": "Неурегулированное преемство"
+ },
+ "te_ops_interregnum_desc": {
+  "en": "The leadership changed hands by a road that the party had never agreed on.",
+  "ru": "Руководство перешло в другие руки путём, о котором партия никогда не договаривалась."
+ },
+ "te_ops_open_congress_desc": {
+  "en": "Delegates at the last party congress were allowed to speak against the leadership.",
+  "ru": "Делегатам последнего партийного съезда позволили выступать против руководства."
+ },
+ "te_ops_packed_congress_desc": {
+  "en": "Every delegate at the last party congress was picked by the leader's own office.",
+  "ru": "Каждого делегата последнего партийного съезда отобрала канцелярия самого лидера."
+ },
+ "te_ops_party_bar_desc": {
+  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ru": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, стремится к #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!"
+ },
+ "te_ops_personal_rule_desc": {
+  "en": "The leader decides alone, and the party's committees sign what they are sent.",
+  "ru": "Лидер решает всё один, а партийные комитеты подписывают то, что им присылают."
+ },
+ "te_ops_police_bar_desc": {
+  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ru": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, стремится к #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!"
+ },
+ "te_ops_purged": {
+  "en": "The Apparatus Purged",
+  "ru": "Аппарат вычищен"
+ },
+ "te_ops_purged_desc": {
+  "en": "We have dismissed or arrested officers and officials by the list, and their replacements are still learning the work.",
+  "ru": "Мы увольняли и арестовывали офицеров и чиновников по списку, а их преемники ещё только осваивают работу."
+ },
+ "te_ops_rewarded": {
+  "en": "Rewarded by the Leader",
+  "ru": "Награждён лидером"
+ },
+ "te_ops_rewarded_desc": {
+  "en": "This commander is paid in money, houses and decorations to stay loyal.",
+  "ru": "Этому командиру платят деньгами, домами и наградами, чтобы он оставался верен."
+ },
+ "te_ops_security_built_desc": {
+  "en": "We have given the police more agents, more files and fewer people to answer to.",
+  "ru": "Мы дали полиции больше агентов, больше досье и меньше тех, перед кем нужно отчитываться."
+ },
+ "te_ops_shared_leadership_desc": {
+  "en": "The senior leadership of the party decides together, and the leader only chairs the meeting.",
+  "ru": "Высшее руководство партии решает сообща, а лидер лишь председательствует."
+ },
+ "te_ops_show_trial_desc": {
+  "en": "We tried and shot a leading member of the government for plotting.",
+  "ru": "Мы судили и расстреляли одного из видных членов правительства за заговор."
+ },
+ "te_ops_war_lost_desc": {
+  "en": "We lost a war, and the party and the army want to know whose fault it was.",
+  "ru": "Мы проиграли войну, и партия с армией хотят знать, чья это вина."
+ },
+ "te_ops_war_won_desc": {
+  "en": "We won a war, and our leader's picture hangs beside the news of it.",
+  "ru": "Мы выиграли войну, и портрет нашего лидера висит рядом с вестью о победе."
+ },
+ "te_ops_weak_hand_desc": {
+  "en": "Too few people in the party, the army and the police stand behind our leader.",
+  "ru": "Слишком мало людей в партии, армии и полиции стоят за нашего лидера."
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -15907,6 +16143,34 @@
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ru": "Партийные комиссары в каждой части обучают войска, а через них и их семьи, лояльности правительству. Масштабируется долей ваших регулярных батальонов, обученных по методу $pm_political_commissars$."
  },
+ "te_prc_ceilings_modifier_desc": {
+  "en": "The government has set the highest price that common goods may be sold for.",
+  "ru": "Правительство установило предельные цены, по которым можно продавать обычные товары."
+ },
+ "te_prc_empty_shelves_modifier_desc": {
+  "en": "Producers are waiting for controls to end, and we have refused to end them.",
+  "ru": "Производители ждут отмены контроля, а мы отказались его отменять."
+ },
+ "te_prc_left_alone_modifier_desc": {
+  "en": "Our inspectors have stopped asking what is sold at the back door.",
+  "ru": "Наши инспекторы перестали спрашивать, что продают с чёрного хода."
+ },
+ "te_prc_raids_modifier_desc": {
+  "en": "Inspectors are searching storerooms and prosecuting traders who sell above the legal price.",
+  "ru": "Инспекторы обыскивают склады и привлекают к суду торговцев, продающих выше законной цены."
+ },
+ "te_prc_rationing_modifier_desc": {
+  "en": "Scarce goods are sold at a set price, and each household may buy only its share.",
+  "ru": "Дефицитные товары продаются по твёрдой цене, и каждая семья может купить только свою долю."
+ },
+ "te_prc_release_modifier_desc": {
+  "en": "Prices that our controls held down are catching up, and taxes are worth less by the time they are collected.",
+  "ru": "Цены, которые сдерживал наш контроль, навёрстывают своё, а налоги обесцениваются, пока их собирают."
+ },
+ "te_prc_requisition_modifier_desc": {
+  "en": "We have seized goods that producers were keeping off the market.",
+  "ru": "Мы изъяли товары, которые производители придерживали от рынка."
+ },
  "te_px_arms_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
   "ru": "Страна [INITIATOR_COUNTRY.GetName] прекращает поставки оружия нам."
@@ -16090,6 +16354,54 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "ru": "Научное содружество наложило на эту страну «$te_rc_technology_embargo$». Пока эмбарго действует, её [Concept('concept_technology_spread','распространение технологий')] сокращено, тем сильнее, чем больше доля блока в мировых [Concept('concept_innovation','инновациях')]."
+ },
+ "te_reb_calmed_modifier_desc": {
+  "en": "The government is putting right what the movement's people complain of.",
+  "ru": "Правительство исправляет то, на что жалуются сторонники движения."
+ },
+ "te_reb_campaign_modifier_desc": {
+  "en": "People are tired of sending soldiers against a rebellion in their own country.",
+  "ru": "Люди устали отправлять солдат против мятежа в собственной стране."
+ },
+ "te_reb_cost_modifier_desc": {
+  "en": "The army, the guards and the relief that answer a rebellion have to be paid for.",
+  "ru": "За армию, охрану и помощь, которыми мы отвечаем на мятеж, приходится платить."
+ },
+ "te_reb_courts_modifier_desc": {
+  "en": "Men who fought in the rebellion are being tried one by one.",
+  "ru": "Участников мятежа судят одного за другим."
+ },
+ "te_reb_escorts_modifier_desc": {
+  "en": "Supplies travel only under heavy guard, which slows them and uses up more of them.",
+  "ru": "Припасы перевозят только под усиленной охраной, что замедляет их и увеличивает расход."
+ },
+ "te_reb_officers_tried_modifier_desc": {
+  "en": "Officers are answering in court for what their men did to a village.",
+  "ru": "Офицеры отвечают перед судом за то, что их люди сделали с деревней."
+ },
+ "te_reb_pardons_modifier_desc": {
+  "en": "The government has pardoned people who fired on its soldiers.",
+  "ru": "Правительство помиловало людей, стрелявших по его солдатам."
+ },
+ "te_reb_relief_modifier_desc": {
+  "en": "Officials are settling complaints in the countryside, and the government has to back them against everyone who profits from the old ways.",
+  "ru": "Чиновники разбирают жалобы в деревне, и правительству приходится поддерживать их против всех, кто наживается на старых порядках."
+ },
+ "te_reb_rising_modifier_desc": {
+  "en": "Armed rebels move about here at night, and builders and settlers stay away.",
+  "ru": "По ночам здесь бродят вооружённые мятежники, и строители с переселенцами держатся подальше."
+ },
+ "te_reb_stirred_modifier_desc": {
+  "en": "The movement's rebels hold ground, and the way the government fights them is making new ones.",
+  "ru": "Мятежники движения удерживают территорию, а то, как правительство с ними воюет, порождает новых."
+ },
+ "te_reb_veterans_modifier_desc": {
+  "en": "Many of these soldiers fought in the countryside before the war began, and they know the land.",
+  "ru": "Многие из этих солдат сражались в деревне ещё до начала войны и знают местность."
+ },
+ "te_reb_villages_modifier_desc": {
+  "en": "People here live behind fences and walk long distances to their fields.",
+  "ru": "Люди здесь живут за заборами и ходят к своим полям на большие расстояния."
  },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",

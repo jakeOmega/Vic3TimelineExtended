@@ -3791,6 +3791,110 @@
   "en": "warheads",
   "ko": "핵탄두"
  },
+ "TE_CFL_ACCEPT_BASE": {
+  "en": "We have not given up on this war",
+  "ko": "우리는 이 전쟁을 포기하지 않았음"
+ },
+ "TE_CFL_ACCEPT_DEFAULT": {
+  "en": "We are in default",
+  "ko": "우리가 채무불이행 상태임"
+ },
+ "TE_CFL_ACCEPT_INFAMY": {
+  "en": "The land would make us an outcast",
+  "ko": "그 땅을 가지면 우리는 외톨이가 됨"
+ },
+ "TE_CFL_ACCEPT_LAND_LOST": {
+  "en": "Our people would be left behind the line",
+  "ko": "우리 국민이 선 너머에 남게 됨"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_1": {
+  "en": "The war has lasted a year",
+  "ko": "전쟁이 1년간 이어짐"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_2": {
+  "en": "The war has lasted two years",
+  "ko": "전쟁이 2년간 이어짐"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_3": {
+  "en": "The war has lasted three years",
+  "ko": "전쟁이 3년간 이어짐"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_4": {
+  "en": "The war has lasted four years",
+  "ko": "전쟁이 4년간 이어짐"
+ },
+ "TE_CFL_ACCEPT_MOVEMENT": {
+  "en": "Our people are demonstrating against war",
+  "ko": "우리 국민이 반전 시위를 벌이고 있음"
+ },
+ "TE_CFL_ACCEPT_OCCUPIED": {
+  "en": "The enemy occupies much of our country",
+  "ko": "적이 우리 영토의 상당 부분을 점령함"
+ },
+ "TE_CFL_ACCEPT_ORDER": {
+  "en": "The United Nations has ordered a cease-fire",
+  "ko": "국제 연합이 휴전을 명령함"
+ },
+ "TE_CFL_ACCEPT_STALEMATE": {
+  "en": "The war is not moving",
+  "ko": "전선이 움직이지 않음"
+ },
+ "TE_CFL_ACCEPT_WEARY": {
+  "en": "Our war support is low",
+  "ko": "우리의 전쟁 지지가 낮음"
+ },
+ "TE_CFL_ACCEPT_WINNING": {
+  "en": "We occupy much of the enemy's country",
+  "ko": "우리가 적국 영토의 상당 부분을 점령함"
+ },
+ "TE_CFL_ASK_BACK_BUTTON": {
+  "en": "Ask for the Other Half",
+  "ko": "다른 반쪽 요청"
+ },
+ "TE_CFL_ASK_BACK_BUTTON_DESC": {
+  "en": "Ask the country that protects the other half of our people to give it up.",
+  "ko": "우리 민족의 다른 반쪽을 보호하는 나라에 넘겨 달라고 요청합니다."
+ },
+ "TE_CFL_BREAK_BUTTON": {
+  "en": "Break the Cease-Fire",
+  "ko": "휴전 파기"
+ },
+ "TE_CFL_BREAK_BUTTON_DESC": {
+  "en": "End the truce today and demand our land back.",
+  "ko": "오늘 휴전을 끝내고 우리 땅의 반환을 요구합니다."
+ },
+ "TE_CFL_EXTEND_BUTTON": {
+  "en": "Offer to Extend the Truce",
+  "ko": "휴전 연장 제안"
+ },
+ "TE_CFL_EXTEND_BUTTON_DESC": {
+  "en": "Propose that the truce start again from today.",
+  "ko": "휴전을 오늘부터 다시 시작하자고 제안합니다."
+ },
+ "TE_CFL_FORTIFY_BUTTON": {
+  "en": "Fortify the Line",
+  "ko": "휴전선 요새화"
+ },
+ "TE_CFL_FORTIFY_BUTTON_DESC": {
+  "en": "Dig in along the line and keep the army there.",
+  "ko": "선을 따라 참호를 파고 군대를 그곳에 둡니다."
+ },
+ "TE_CFL_RECOGNIZE_BUTTON": {
+  "en": "Offer to Recognize the Line",
+  "ko": "휴전선 승인 제안"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON_DESC": {
+  "en": "Propose that both countries accept the line as their border.",
+  "ko": "두 나라가 이 선을 국경으로 받아들이자고 제안합니다."
+ },
+ "TE_CFL_STAND_DOWN_BUTTON": {
+  "en": "Stand Down",
+  "ko": "물러서기"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON_DESC": {
+  "en": "Send the garrison of the line back to its barracks.",
+  "ko": "휴전선 수비대를 병영으로 돌려보냅니다."
+ },
  "TE_CLIMATE_HUMIDITY_0": {
   "en": "Dry",
   "ko": "건조"
@@ -4615,6 +4719,102 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "ko": "이 증보는 국가의 다른 법과 지도자를 따르며, 그것들이 이 증보를 요구하는 동안에는 폐지할 수 없음"
  },
+ "TE_NZ_NOTICE_BUTTON": {
+  "en": "Give Notice to an Owner",
+  "ko": "소유자에게 통보"
+ },
+ "TE_NZ_NOTICE_BUTTON_DESC": {
+  "en": "Tell the government of one foreign owner that we mean to take its property here.",
+  "ko": "한 외국 소유자의 정부에 이곳의 재산을 가져가겠다고 알립니다."
+ },
+ "TE_NZ_SETTLE_BUTTON": {
+  "en": "Pay the Claim",
+  "ko": "청구액 지급"
+ },
+ "TE_NZ_SETTLE_BUTTON_DESC": {
+  "en": "Agree to pay the owners everything they claim.",
+  "ko": "소유자들이 청구한 전액을 지급하기로 합의합니다."
+ },
+ "TE_NZ_WITHDRAW_BUTTON": {
+  "en": "Withdraw the Decree",
+  "ko": "포고령 철회"
+ },
+ "TE_NZ_WITHDRAW_BUTTON_DESC": {
+  "en": "Give up the takeover we have signed.",
+  "ko": "서명한 인수를 포기합니다."
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON": {
+  "en": "Strengthen the Security Service",
+  "ko": "보안 기구 강화"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON_DESC": {
+  "en": "Give the police more agents and a freer hand, for as long as we choose.",
+  "ko": "우리가 원하는 동안 경찰에 더 많은 요원과 더 큰 재량을 줍니다."
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON": {
+  "en": "Give the Rival an Office",
+  "ko": "경쟁자에게 직책 부여"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON_DESC": {
+  "en": "Offer [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] a high office for 5 years.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]에게 5년 동안 고위직을 제안합니다."
+ },
+ "TE_OPS_ORDINARY_BUTTON": {
+  "en": "Return to Party Rule",
+  "ko": "당의 통치로 복귀"
+ },
+ "TE_OPS_ORDINARY_BUTTON_DESC": {
+  "en": "End the present style of leadership and govern by the party's ordinary rules.",
+  "ko": "현재의 통치 방식을 끝내고 당의 통상 규칙에 따라 통치합니다."
+ },
+ "TE_OPS_PERSONAL_BUTTON": {
+  "en": "Take Personal Rule",
+  "ko": "개인 통치 채택"
+ },
+ "TE_OPS_PERSONAL_BUTTON_DESC": {
+  "en": "Have the leader decide alone. The state obeys faster, and nobody is ready to follow when the leader dies.",
+  "ko": "지도자가 혼자 결정하게 합니다. 국가는 더 빨리 따르지만, 지도자가 죽으면 뒤를 따를 준비가 된 사람이 없습니다."
+ },
+ "TE_OPS_PURGE_BUTTON": {
+  "en": "Open a Purge",
+  "ko": "숙청 개시"
+ },
+ "TE_OPS_PURGE_BUTTON_DESC": {
+  "en": "Move against [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]. We then choose how far the purge goes.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]에 맞서 움직입니다. 그다음 숙청의 범위를 고릅니다."
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON": {
+  "en": "Reward the Generals",
+  "ko": "장군 포상"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON_DESC": {
+  "en": "Pay the commanders well for their loyalty, for as long as we choose.",
+  "ko": "우리가 원하는 동안 지휘관들의 충성에 후하게 보답합니다."
+ },
+ "TE_OPS_SHARED_BUTTON": {
+  "en": "Adopt Shared Leadership",
+  "ko": "집단 지도 채택"
+ },
+ "TE_OPS_SHARED_BUTTON_DESC": {
+  "en": "Have the senior leadership decide together. The leader gives up some control over the police, and the party grows calmer.",
+  "ko": "고위 지도부가 함께 결정하게 합니다. 지도자는 경찰에 대한 통제력을 일부 내주고, 당은 차분해집니다."
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON": {
+  "en": "Stop Rewarding the Generals",
+  "ko": "장군 포상 중단"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON_DESC": {
+  "en": "End the payments to our commanders.",
+  "ko": "지휘관들에 대한 지급을 끝냅니다."
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON": {
+  "en": "Rein In the Security Service",
+  "ko": "보안 기구 견제"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
+  "en": "Return the police to their ordinary size and powers.",
+  "ko": "경찰을 평소의 규모와 권한으로 되돌립니다."
+ },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
   "ko": "배율"
@@ -4990,6 +5190,30 @@
  "TE_TECHNOCRATIC_MODEL_ABROAD": {
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "ko": "세계 문화에서 $ch_model_technocratic$ 모델의 비중"
+ },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "ko": "미래"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "ko": "어두운 유리 패널, 밤바다, 검은 책상. 21세기 이후를 위한 테마입니다"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "ko": "세기 중반"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "ko": "놋쇠 테두리의 법랑 패널, 지도책의 바다, 티크 책상. 20세기 중반을 위한 테마입니다"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "ko": "현대"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "ko": "점판암색 패널, 소박한 해도, 어두운 책상. 20세기 후반 이후를 위한 테마입니다"
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
@@ -11303,6 +11527,18 @@
   "en": "Static Estimate",
   "ko": "정적 추계"
  },
+ "concept_te_backing_army": {
+  "en": "Backing in the Army",
+  "ko": "군부의 지지"
+ },
+ "concept_te_backing_party": {
+  "en": "Backing in the Party",
+  "ko": "당내 지지"
+ },
+ "concept_te_backing_police": {
+  "en": "Backing in the Police",
+  "ko": "경찰의 지지"
+ },
  "concept_te_construction_market": {
   "en": "Construction Market",
   "ko": "건설 시장"
@@ -11366,6 +11602,10 @@
  "concept_te_fai_control_gap": {
   "en": "Control Gap",
   "ko": "통제 격차"
+ },
+ "concept_te_hold_on_power": {
+  "en": "Hold on Power",
+  "ko": "권력 장악"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -11835,9 +12075,33 @@
   "en": "Unlocated",
   "ko": "소재 불명"
  },
+ "concept_te_party_rival": {
+  "en": "Rival",
+  "ko": "경쟁자"
+ },
+ "concept_te_pent_up_prices": {
+  "en": "Pent-up Prices",
+  "ko": "억눌린 물가"
+ },
+ "concept_te_price_controls": {
+  "en": "Price Controls",
+  "ko": "가격 통제"
+ },
  "concept_te_rb_cohesion": {
   "en": "Regional Cohesion",
   "ko": "지역 결속력"
+ },
+ "concept_te_reb_campaign": {
+  "en": "Long Campaign",
+  "ko": "장기 작전"
+ },
+ "concept_te_reb_ground": {
+  "en": "Ground Held",
+  "ko": "장악 지역"
+ },
+ "concept_te_reb_reach": {
+  "en": "Army's Reach",
+  "ko": "군대의 활동 범위"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -20407,6 +20671,30 @@
   "en": "Green Technology Stimulus",
   "ko": "친환경 기술 부양책"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "ko": "미래"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "ko": "모서리를 깎은 어두운 유리 패널과 가는 청록색 선"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "ko": "세기 중반"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "ko": "짙은 녹색 패널, 놋쇠 테두리, 둥근 모서리"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "ko": "현대"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "ko": "평평한 점판암색 패널과 소박한 버튼"
+ },
  "gw_aerosol_adopt_goal_tt": {
   "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
   "ko": "유지할 온난화 수준을 선택하며, 오늘의 수준보다 낮은 목표 중 가장 따뜻한 것부터 시작합니다. 위의 운영 비용은 전면 투입 기준이며, 우리는 실제로 비행하는 기단의 비율만큼만 지급합니다. 연무 때문에 자국에 알맞은 기온보다 #v 0.5 °C#! 이상 추워지는 국가들은 매년 1월 우리와의 관계가 악화됩니다."
@@ -26851,6 +27139,30 @@
   "en": "One-Party Consolidation",
   "ko": "일당 체제 공고화"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "ko": "야간 해도"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "ko": "희미한 격자가 있는 짙푸른 바다"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "ko": "세기 중반 지도책"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "ko": "인쇄된 학교 지도책의 옅은 바다"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "ko": "현대 해도"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "ko": "옅은 격자가 있는 소박한 푸른 바다"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "ko": "수용된 국경"
@@ -32735,6 +33047,30 @@
   "en": "Massive Surveillance Expansion",
   "ko": "대규모 감시 확대"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "ko": "유리 책상"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "ko": "청록색 테두리의 검은 책상"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "ko": "세기 중반 책상"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "ko": "놋쇠 테두리의 티크 책상"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "ko": "현대 책상"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "ko": "나뭇결 없는 어두운 책상"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "ko": "양국의 [concept_rivalry] 때문"
@@ -33270,6 +33606,142 @@
  "te_cede_colony_ai_worth_lost": {
   "en": "What the colony is worth to us",
   "ko": "우리에게 식민지의 가치"
+ },
+ "te_cfl_armistice_action": {
+  "en": "Offer an Armistice",
+  "ko": "정전 협정 제안"
+ },
+ "te_cfl_armistice_action_action_notification_name": {
+  "en": "Armistice",
+  "ko": "정전 협정"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_name": {
+  "en": "Armistice",
+  "ko": "정전 협정"
+ },
+ "te_cfl_armistice_action_action_propose_name": {
+  "en": "Offer an Armistice",
+  "ko": "정전 협정 제안"
+ },
+ "te_cfl_armistice_declined_tt": {
+  "en": "The country that made the offer can't offer this country an armistice again for six months",
+  "ko": "제안한 국가는 6개월 동안 이 국가에 다시 정전 협정을 제안할 수 없음"
+ },
+ "te_cfl_armistice_effect_land_tt": {
+  "en": "The war ends for everyone in it, and no war goal is enforced.\\nEach of the two countries takes the states of the other that it occupies, except the capital state. States that belong to an ally, or that an ally occupies, go back to their owners. Where each country occupies the other's part of the same state, both parts go back.\\nThe country that loses a state keeps a [concept_claim] on it. Taking a state costs the full [concept_infamy] of a conquest.\\nIf the United Nations has ordered one of the two to cease its attack on the other, that country gives back what it occupies.",
+  "ko": "참전한 모든 국가에게 전쟁이 끝나며, 어떤 전쟁 목표도 집행되지 않습니다.\\n두 나라는 각각 점령한 상대의 주를 가지되, 수도 주는 제외합니다. 동맹국에 속한 주나 동맹국이 점령한 주는 원래 주인에게 돌아갑니다. 같은 주에서 서로의 몫을 점령한 경우에는 양쪽 몫이 모두 돌아갑니다.\\n주를 잃은 나라는 그 주에 대한 [concept_claim]을 유지합니다. 주를 가지면 정복의 [concept_infamy]이 전부 듭니다.\\n국제 연합이 두 나라 중 하나에 상대에 대한 공격을 중지하라고 명령한 경우, 그 나라는 점령한 것을 돌려줍니다."
+ },
+ "te_cfl_armistice_effect_line_tt": {
+  "en": "A [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins, and a cease-fire line divides the two countries.",
+  "ko": "[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]개월의 [concept_truce]이 시작되고, 휴전선이 두 나라를 가릅니다."
+ },
+ "te_cfl_ask_back_button_tt": {
+  "en": "The protector decides whether to accept. If it does, the other half joins us and we owe the protector an [concept_obligation].\\nWhatever the answer, neither side of the line can make another offer for a year.\\nIf the other half were independent, we could ask it for a $voluntary_union$ instead.",
+  "ko": "보호국이 수락 여부를 정합니다. 수락하면 다른 반쪽이 우리에게 합류하고, 우리는 보호국에 [concept_obligation]을 집니다.\\n어떤 답이 오든, 선의 어느 쪽도 1년 동안 다른 제안을 할 수 없습니다.\\n다른 반쪽이 독립국이라면 대신 $voluntary_union$ 제안을 할 수 있습니다."
+ },
+ "te_cfl_asked_tt": {
+  "en": "No offer has crossed the line in the last year",
+  "ko": "지난 1년 동안 선을 넘어간 제안이 없음"
+ },
+ "te_cfl_break_button_tt": {
+  "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
+  "ko": "$te_cfl_demand_tt$\\n휴전을 깨면 그에 더해 [concept_infamy]이 추가로 들며, 휴전선이 잠잠할수록 더 많이 듭니다."
+ },
+ "te_cfl_break_claim_tt": {
+  "en": "We have a [concept_claim] on a state across the line, we are allowed to start a [concept_diplomatic_play], neither side is in one already, and our relations with the other side are below cordial. If it has an overlord, our relations with the overlord are below cordial too, and we have no [concept_truce] with it",
+  "ko": "선 너머의 주에 대한 [concept_claim]이 있고, [concept_diplomatic_play]을 시작할 수 있으며, 어느 쪽도 이미 외교전 중이 아니고, 상대와의 관계가 우호적보다 낮음. 상대에게 지배국이 있으면 지배국과의 관계도 우호적보다 낮고, 지배국과의 [concept_truce]이 없음"
+ },
+ "te_cfl_break_wait_tt": {
+  "en": "The armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old",
+  "ko": "정전 협정이 [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]개월 이상 지남"
+ },
+ "te_cfl_demand_tt": {
+  "en": "The [concept_truce] ends today, and we open a [concept_diplomatic_play] against [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] for a state that we claim, at the play's usual cost in [concept_infamy]. Tension rises to #R 100#! and our relations fall by #R 30#!.",
+  "ko": "[concept_truce]이 오늘 끝나고, 우리가 명분을 가진 주를 두고 [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]에 맞서 [concept_diplomatic_play]을 시작합니다. 외교전의 통상적인 [concept_infamy] 비용이 듭니다. 긴장도가 #R 100#!으로 오르고 관계가 #R 30#! 감소합니다."
+ },
+ "te_cfl_extend_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. If it does, the [concept_truce] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months and Tension falls by #G 20#!. If it refuses, Tension rises by #R 10#!.\\nWhatever the answer, neither side can make another offer for a year.",
+  "ko": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName](이)가 수락 여부를 정합니다. 수락하면 [concept_truce]이 [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]개월로 다시 시작되고 긴장도가 #G 20#! 감소합니다. 거절하면 긴장도가 #R 10#! 증가합니다.\\n어떤 답이 오든, 어느 쪽도 1년 동안 다른 제안을 할 수 없습니다."
+ },
+ "te_cfl_fortified_modifier": {
+  "en": "Fortified Line",
+  "ko": "요새화된 휴전선"
+ },
+ "te_cfl_fortify_button_tt": {
+  "en": "Our armies gain #G +15%#! defense on our own land, and the fortifications use #R 100#! [concept_authority].\\nTension on the line moves toward a level #R 10#! points higher.\\nWe can't stand down for a year.",
+  "ko": "우리 영토에서 군대의 방어력이 #G +15%#! 증가하며, 요새 시설에 [concept_authority] #R 100#!이 듭니다.\\n휴전선의 긴장도가 #R 10#!포인트 더 높은 수치를 향해 움직입니다.\\n1년 동안 병력을 물릴 수 없습니다."
+ },
+ "te_cfl_fresh_tt": {
+  "en": "Our [concept_truce] has a year or less left to run, or has run out",
+  "ko": "[concept_truce]이 1년 이하로 남았거나 만료됨"
+ },
+ "te_cfl_held_land_modifier": {
+  "en": "Taken at the Armistice",
+  "ko": "정전 협정 때 차지한 땅"
+ },
+ "te_cfl_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "ko": "질문이 전달된 뒤로 상황이 바뀌어, 아무 일도 일어나지 않습니다."
+ },
+ "te_cfl_need_land_tt": {
+  "en": "One of the two armies occupies a state of the other country that is not its capital",
+  "ko": "두 군대 중 하나가 상대국의 수도가 아닌 주를 점령함"
+ },
+ "te_cfl_need_months_tt": {
+  "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
+  "ko": "전쟁이 [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]개월 이상 이어짐"
+ },
+ "te_cfl_need_not_refused_tt": {
+  "en": "The target has not refused an armistice in the last six months",
+  "ko": "대상이 최근 6개월 동안 정전 협정을 거절한 적 없음"
+ },
+ "te_cfl_need_war_tt": {
+  "en": "We and the target began this war, and neither of us is the other's [concept_subject] or a people rising against its rulers",
+  "ko": "우리와 대상이 이 전쟁을 시작했고, 어느 쪽도 상대의 [concept_subject]이거나 통치자에 맞서 일어난 사람들이 아님"
+ },
+ "te_cfl_posture_lock_tt": {
+  "en": "We have not fortified the line or stood down in the last year",
+  "ko": "최근 1년 동안 휴전선을 요새화하거나 병력을 물리지 않음"
+ },
+ "te_cfl_recognize_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. Whatever the answer, neither side can make another offer for a year.",
+  "ko": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName](이)가 수락 여부를 정합니다. 어떤 답이 오든, 어느 쪽도 1년 동안 다른 제안을 할 수 없습니다."
+ },
+ "te_cfl_recognized_effect_tt": {
+  "en": "If the line is recognized:\\n• Both countries give up every [concept_claim] on the other's states.\\n• The country that took land with more people pays the other [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1] of its [concept_gdp], and at most [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0] of the other's.\\n• The two are under a [concept_truce] for 10 years.\\n• The cease-fire line ends.",
+  "ko": "휴전선이 승인되면:\\n• 두 나라는 상대의 주에 대한 모든 [concept_claim]을 포기합니다.\\n• 인구가 더 많은 땅을 차지한 나라가 상대에게 자국 [concept_gdp]의 [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1]를 지급하되, 상대국 국내총생산의 [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0]를 넘지 않습니다.\\n• 두 나라는 10년 동안 [concept_truce] 상태가 됩니다.\\n• 휴전선이 사라집니다."
+ },
+ "te_cfl_sign_infamy_tt": {
+  "en": "[THIS.GetCountry.GetName] gains at most #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! [concept_infamy].",
+  "ko": "[THIS.GetCountry.GetName](은)는 [concept_infamy]을 최대 #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! 얻습니다."
+ },
+ "te_cfl_stand_down_button_tt": {
+  "en": "We lose the defense bonus and get the [concept_authority] back.\\nTension on the line moves toward a level #G 10#! points lower.\\nWe can't fortify the line again for a year.",
+  "ko": "방어 보너스를 잃고 [concept_authority]를 돌려받습니다.\\n휴전선의 긴장도가 #G 10#!포인트 더 낮은 수치를 향해 움직입니다.\\n1년 동안 휴전선을 다시 요새화할 수 없습니다."
+ },
+ "te_cfl_state_goes_tt": {
+  "en": "[THIS.GetState.GetName] passes from [THIS.GetState.GetOwner.GetName] to the country that occupies it.",
+  "ko": "[THIS.GetState.GetName](이)가 [THIS.GetState.GetOwner.GetName]에서 점령국으로 넘어갑니다."
+ },
+ "te_cfl_tension_add_10": {
+  "en": "Tension on the line rises by #R 10#!",
+  "ko": "휴전선의 긴장도 #R 10#! 증가"
+ },
+ "te_cfl_tension_add_20": {
+  "en": "Tension on the line rises by #R 20#!",
+  "ko": "휴전선의 긴장도 #R 20#! 증가"
+ },
+ "te_cfl_tension_bar_name": {
+  "en": "Tension",
+  "ko": "긴장도"
+ },
+ "te_cfl_tension_subtract_10": {
+  "en": "Tension on the line falls by #G 10#!",
+  "ko": "휴전선의 긴장도 #G 10#! 감소"
+ },
+ "te_cfl_tension_subtract_20": {
+  "en": "Tension on the line falls by #G 20#!",
+  "ko": "휴전선의 긴장도 #G 20#! 감소"
  },
  "te_chart_open_tt": {
   "en": "See this chart at full size.",
@@ -41847,6 +42319,578 @@
   "en": "Fighting the Resistance",
   "ko": "레지스탕스와의 싸움"
  },
+ "te_io_acts_1": {
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "ko": "[concept_diplomatic_maneuvers]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!이며, 회원국을 공격하면 다른 회원국들이 더 쉽게 응합니다."
+ },
+ "te_io_acts_2": {
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
+  "ko": "회원국들이 상품을 막습니다. [concept_trade_advantage]가 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!입니다."
+ },
+ "te_io_acts_3": {
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
+  "ko": "그 행위가 규탄받습니다. [concept_prestige]이 #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!입니다."
+ },
+ "te_io_answer_tt": {
+  "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
+  "ko": "[SCOPE.sCountry('te_io_target').GetName] 편에서 외교전에, 전쟁이 시작되었으면 전쟁에 참여하며, 해당 국가와의 관계가 #positive_value 15#! 개선됩니다."
+ },
+ "te_io_binds_0": {
+  "en": "It asks nothing of its members when one of them is attacked.",
+  "ko": "회원국이 공격받아도 회원국에 아무것도 요구하지 않습니다."
+ },
+ "te_io_binds_1": {
+  "en": "A member that stays out of another's defense loses a little goodwill.",
+  "ko": "다른 회원국의 방위에 나서지 않는 회원국은 호의를 약간 잃습니다."
+ },
+ "te_io_binds_2": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
+  "ko": "다른 회원국의 방위에 나서지 않는 회원국은 호의를 크게 잃고, 5년 동안 [concept_prestige]이 #negative_value -10%#!입니다."
+ },
+ "te_io_btn_act": {
+  "en": "Act Against",
+  "ko": "제재 발의"
+ },
+ "te_io_btn_act_tt": {
+  "en": "Moves that the members act against this country for five years. Their relations with it fall by #negative_value 15#!. For defense, it loses [concept_diplomatic_maneuvers] and members answer more readily when it attacks; for trade, it loses [concept_trade_advantage]; for consultation, it loses [concept_prestige].",
+  "ko": "회원국들이 5년 동안 이 국가를 제재하자는 안건을 냅니다. 회원국들과의 관계가 #negative_value 15#! 감소합니다. 방위 기구는 [concept_diplomatic_maneuvers]을 잃게 하고 그 국가가 공격할 때 회원국이 더 쉽게 응하며, 무역 기구는 [concept_trade_advantage]를, 협의 기구는 [concept_prestige]을 잃게 합니다."
+ },
+ "te_io_btn_admit": {
+  "en": "Propose",
+  "ko": "제안"
+ },
+ "te_io_btn_admit_tt": {
+  "en": "Moves that the members admit this country.",
+  "ko": "회원국들이 이 국가의 가입을 승인하자는 안건을 냅니다."
+ },
+ "te_io_btn_against": {
+  "en": "Vote Against",
+  "ko": "반대 투표"
+ },
+ "te_io_btn_against_tt": {
+  "en": "Votes against the motion.",
+  "ko": "안건에 반대표를 던집니다."
+ },
+ "te_io_btn_apply": {
+  "en": "Apply",
+  "ko": "가입 신청"
+ },
+ "te_io_btn_apply_tt": {
+  "en": "Asks the members to admit us. They vote, each by its relations with us.",
+  "ko": "회원국들에 우리의 가입을 요청합니다. 각 회원국은 우리와의 관계에 따라 표결합니다."
+ },
+ "te_io_btn_deepen": {
+  "en": "Deepen Charter",
+  "ko": "헌장 심화"
+ },
+ "te_io_btn_deepen_tt": {
+  "en": "Moves that the charter go up a level: a stronger bonus, and more asked of every member.",
+  "ko": "헌장을 한 단계 높이자는 안건을 냅니다. 보너스가 커지고 모든 회원국의 부담도 커집니다."
+ },
+ "te_io_btn_expel": {
+  "en": "Expel",
+  "ko": "추방"
+ },
+ "te_io_btn_expel_tt": {
+  "en": "Moves that the members expel this country. It has no vote on it.",
+  "ko": "회원국들이 이 국가를 제명하자는 안건을 냅니다. 해당 국가는 투표권이 없습니다."
+ },
+ "te_io_btn_for": {
+  "en": "Vote For",
+  "ko": "찬성 투표"
+ },
+ "te_io_btn_for_tt": {
+  "en": "Votes for the motion.",
+  "ko": "안건에 찬성표를 던집니다."
+ },
+ "te_io_btn_found": {
+  "en": "Found It",
+  "ko": "창설"
+ },
+ "te_io_btn_found_tt": {
+  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
+  "ko": "목록의 국가들을 회원국으로 하여 기구를 창설합니다. 목록의 다른 국가와 함께할 수 없는 국가는 빠집니다."
+ },
+ "te_io_btn_leave": {
+  "en": "Leave",
+  "ko": "탈퇴"
+ },
+ "te_io_btn_leave_tt": {
+  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
+  "ko": "즉시 회원 자격을 포기하며, 모든 회원국이 우리를 조금 낮게 평가합니다(관계 #negative_value -10#!)."
+ },
+ "te_io_btn_loosen": {
+  "en": "Loosen Charter",
+  "ko": "헌장 완화"
+ },
+ "te_io_btn_loosen_tt": {
+  "en": "Moves that the charter go down a level.",
+  "ko": "헌장을 한 단계 낮추자는 안건을 냅니다."
+ },
+ "te_io_btn_new": {
+  "en": "Found an Organization",
+  "ko": "기구 창설"
+ },
+ "te_io_btn_new_tt": {
+  "en": "Choose a purpose and whom it is for, and see who would come.",
+  "ko": "목적과 대상을 고르고, 누가 참여할지 확인합니다."
+ },
+ "te_io_draft_gives": {
+  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
+  "ko": "[ScriptContainer.GetCustom('te_io_offers_t')] 대상은 [ScriptContainer.GetCustom('te_io_for_t')]입니다."
+ },
+ "te_io_draft_willing": {
+  "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
+  "ko": "오늘 가입할 국가: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
+ },
+ "te_io_draft_willing_tt": {
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
+  "ko": "#header 가입 희망국#!\\n기구의 대상 국가 중 우리와의 관계, 필요, 다른 회원 자격을 따져 가입할 뜻이 있는 국가입니다. 최소 두 나라가 원해야 합니다. 플레이어에게는 창설 후에 묻습니다."
+ },
+ "te_io_ev_nm_110": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] 조약 기구"
+ },
+ "te_io_ev_nm_210": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] 무역 연합"
+ },
+ "te_io_ev_nm_307": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] 연방"
+ },
+ "te_io_ev_nm_310": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] 이사회"
+ },
+ "te_io_ev_what_0": {
+  "en": "on a motion",
+  "ko": "안건을"
+ },
+ "te_io_ev_what_1": {
+  "en": "to admit [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]의 가입을"
+ },
+ "te_io_ev_what_2": {
+  "en": "to deepen the charter",
+  "ko": "헌장 심화를"
+ },
+ "te_io_ev_what_3": {
+  "en": "to loosen the charter",
+  "ko": "헌장 완화를"
+ },
+ "te_io_ev_what_4": {
+  "en": "to expel [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]의 제명을"
+ },
+ "te_io_ev_what_5": {
+  "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]에 대한 제재를"
+ },
+ "te_io_for_any": {
+  "en": "any country",
+  "ko": "모든 국가"
+ },
+ "te_io_for_empire": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName] and the countries that were once its own",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName](와)과 한때 그 영토였던 국가"
+ },
+ "te_io_for_heritage": {
+  "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName](와)과 명맥을 공유하는 국가"
+ },
+ "te_io_for_region_1": {
+  "en": "countries in Europe",
+  "ko": "유럽 국가"
+ },
+ "te_io_for_region_2": {
+  "en": "countries in the Americas",
+  "ko": "아메리카 국가"
+ },
+ "te_io_for_region_3": {
+  "en": "countries in Africa",
+  "ko": "아프리카 국가"
+ },
+ "te_io_for_region_4": {
+  "en": "countries in Asia",
+  "ko": "아시아 국가"
+ },
+ "te_io_for_region_5": {
+  "en": "countries in Oceania",
+  "ko": "오세아니아 국가"
+ },
+ "te_io_for_unaligned": {
+  "en": "countries outside any [concept_power_bloc]",
+  "ko": "어느 [concept_power_bloc]에도 속하지 않은 국가"
+ },
+ "te_io_found_for": {
+  "en": "Whom is it for?",
+  "ko": "누구를 위한 기구입니까?"
+ },
+ "te_io_found_purpose": {
+  "en": "What is it for?",
+  "ko": "무엇을 위한 기구입니까?"
+ },
+ "te_io_found_title": {
+  "en": "Found an Organization",
+  "ko": "기구 창설"
+ },
+ "te_io_gives_1": {
+  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "ko": "각 회원국 부대의 방어력이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!이고, [concept_diplomatic_maneuvers]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!입니다. 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
+ },
+ "te_io_gives_2": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
+  "ko": "각 회원국의 [concept_trade_advantage]가 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!, 무역 역량이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!입니다."
+ },
+ "te_io_gives_3": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
+  "ko": "각 회원국의 [concept_prestige]이 #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!이고, [concept_infamy]이 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! 더 빨리 사라지며, 관계가 #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! 더 빨리 개선됩니다. 회원국은 해마다 서로 더 우호적이 됩니다."
+ },
+ "te_io_item_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
+  "ko": "[ScriptContainer.GetCustom('te_io_kind_t')], 회원국 [ScriptContainer.GetVariableValue('te_io_n')|0]개국"
+ },
+ "te_io_join_tt": {
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
+  "ko": "회원국이 됩니다. 회원 자격을 유지하는 동안 [concept_influence]이 듭니다. 방위 기구는 #negative_value 100#!에 셋째 이후의 회원국마다 5가 더해지고, 무역 기구는 #negative_value 75#!, 협의 기구는 #negative_value 50#!이며, 열강은 두 배를 냅니다."
+ },
+ "te_io_kind_1": {
+  "en": "Defense",
+  "ko": "방위"
+ },
+ "te_io_kind_2": {
+  "en": "Trade",
+  "ko": "교환"
+ },
+ "te_io_kind_3": {
+  "en": "Consultation",
+  "ko": "협의"
+ },
+ "te_io_mod_charter": {
+  "en": "Deeper Charters",
+  "ko": "심화된 헌장"
+ },
+ "te_io_mod_con": {
+  "en": "Standing Consultation",
+  "ko": "상설 협의"
+ },
+ "te_io_mod_def": {
+  "en": "Common Defense",
+  "ko": "공동 방위"
+ },
+ "te_io_mod_inf": {
+  "en": "Seats in Organizations",
+  "ko": "국제 기구 회원 자격"
+ },
+ "te_io_mod_trd": {
+  "en": "Common Trade",
+  "ko": "공동 무역"
+ },
+ "te_io_mod_xcon": {
+  "en": "Condemned by a Council",
+  "ko": "이사회의 규탄"
+ },
+ "te_io_mod_xdef": {
+  "en": "Marked as a Threat",
+  "ko": "위협국 지정"
+ },
+ "te_io_mod_xtrd": {
+  "en": "Shut Out of a Common Market",
+  "ko": "공동 시장에서 배제"
+ },
+ "te_io_motion_1": {
+  "en": "Motion: admit [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName] 가입"
+ },
+ "te_io_motion_2": {
+  "en": "Motion: deepen the charter",
+  "ko": "안건: 헌장 심화"
+ },
+ "te_io_motion_3": {
+  "en": "Motion: loosen the charter",
+  "ko": "안건: 헌장 완화"
+ },
+ "te_io_motion_4": {
+  "en": "Motion: expel [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName] 제명"
+ },
+ "te_io_motion_5": {
+  "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "ko": "안건: [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName] 제재"
+ },
+ "te_io_nation_row_tt": {
+  "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
+  "ko": "#header $te_io_title$#!\\n이 국가가 회원인 기구의 수입니다. 어느 블록에 있든 회원 자격마다 [concept_influence]이 듭니다."
+ },
+ "te_io_need_deep": {
+  "en": "The charter is above its lowest level",
+  "ko": "헌장이 최저 단계보다 높음"
+ },
+ "te_io_need_depth_tech": {
+  "en": "We have the technology for a closer charter: [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName] for the second level, [GetTechnology('intergovernmental_organizations').GetName] for the third",
+  "ko": "더 긴밀한 헌장을 위한 기술이 있음: 2단계에는 [GetTechnology('multilateral_alliances').GetName] 또는 [GetTechnology('international_exchange_standards').GetName], 3단계에는 [GetTechnology('intergovernmental_organizations').GetName]"
+ },
+ "te_io_need_fit": {
+  "en": "The organization would be meant for us too",
+  "ko": "우리도 그 기구의 대상임"
+ },
+ "te_io_need_free": {
+  "en": "The members are acting against nobody yet",
+  "ko": "회원국들이 아직 누구도 제재하고 있지 않음"
+ },
+ "te_io_need_idle": {
+  "en": "No motion is before the members, and the last was settled some months ago",
+  "ko": "회원국 앞에 계류 중인 안건이 없고, 마지막 안건이 처리된 지 몇 달이 지남"
+ },
+ "te_io_need_influence": {
+  "en": "We have the [concept_influence] for a seat",
+  "ko": "회원 자격에 필요한 [concept_influence]이 있음"
+ },
+ "te_io_need_member": {
+  "en": "We are a member",
+  "ko": "우리가 회원국임"
+ },
+ "te_io_need_members": {
+  "en": "At least two countries would join",
+  "ko": "최소 두 나라가 가입하려 함"
+ },
+ "te_io_need_other": {
+  "en": "The country is not our own",
+  "ko": "해당 국가가 우리나라가 아님"
+ },
+ "te_io_need_outside": {
+  "en": "We are not a member",
+  "ko": "우리가 회원국이 아님"
+ },
+ "te_io_need_shallow": {
+  "en": "The charter is below its highest level",
+  "ko": "헌장이 최고 단계보다 낮음"
+ },
+ "te_io_need_sovereign": {
+  "en": "We conduct our own foreign policy",
+  "ko": "자체 외교 정책을 수행함"
+ },
+ "te_io_need_tech": {
+  "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
+  "ko": "이 목적을 위한 기술이 있음: 무역은 [GetTechnology('international_exchange_standards').GetName], 방위와 협의는 [GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_untaken": {
+  "en": "We are in no other organization for this purpose",
+  "ko": "같은 목적의 다른 기구에 속해 있지 않음"
+ },
+ "te_io_need_vote": {
+  "en": "A motion waits for our vote",
+  "ko": "안건이 우리의 표결을 기다림"
+ },
+ "te_io_need_willing": {
+  "en": "The country wants to join",
+  "ko": "해당 국가가 가입을 원함"
+ },
+ "te_io_nm_101": {
+  "en": "European Defense Community",
+  "ko": "유럽 방위 공동체"
+ },
+ "te_io_nm_102": {
+  "en": "Inter-American Defense Treaty",
+  "ko": "미주 상호 방위 조약 기구"
+ },
+ "te_io_nm_103": {
+  "en": "African Defense Pact",
+  "ko": "아프리카 방위 조약 기구"
+ },
+ "te_io_nm_104": {
+  "en": "Asian Treaty Organization",
+  "ko": "아시아 조약 기구"
+ },
+ "te_io_nm_105": {
+  "en": "Pacific Security Treaty",
+  "ko": "태평양 안전 보장 조약 기구"
+ },
+ "te_io_nm_110": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 조약 기구"
+ },
+ "te_io_nm_201": {
+  "en": "European Economic Community",
+  "ko": "유럽 경제 공동체"
+ },
+ "te_io_nm_202": {
+  "en": "Inter-American Trade Association",
+  "ko": "미주 무역 연합"
+ },
+ "te_io_nm_203": {
+  "en": "African Economic Community",
+  "ko": "아프리카 경제 공동체"
+ },
+ "te_io_nm_204": {
+  "en": "Asian Economic Community",
+  "ko": "아시아 경제 공동체"
+ },
+ "te_io_nm_205": {
+  "en": "Pacific Economic Community",
+  "ko": "태평양 경제 공동체"
+ },
+ "te_io_nm_210": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 무역 연합"
+ },
+ "te_io_nm_301": {
+  "en": "European Congress",
+  "ko": "유럽 회의"
+ },
+ "te_io_nm_302": {
+  "en": "Pan-American Union",
+  "ko": "범아메리카 연합"
+ },
+ "te_io_nm_303": {
+  "en": "Pan-African Congress",
+  "ko": "범아프리카 회의"
+ },
+ "te_io_nm_304": {
+  "en": "Asian Congress",
+  "ko": "아시아 회의"
+ },
+ "te_io_nm_305": {
+  "en": "Pacific Council",
+  "ko": "태평양 이사회"
+ },
+ "te_io_nm_306": {
+  "en": "Arab League",
+  "ko": "아랍 연맹"
+ },
+ "te_io_nm_307": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 연방"
+ },
+ "te_io_nm_308": {
+  "en": "Non-Aligned Movement",
+  "ko": "비동맹 운동"
+ },
+ "te_io_nm_310": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "ko": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] 이사회"
+ },
+ "te_io_offers_1": {
+  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
+  "ko": "회원국 부대의 방어가 강화되며, 한 회원국이 공격받으면 다른 회원국들은 함께해 달라는 요청을 받습니다."
+ },
+ "te_io_offers_2": {
+  "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
+  "ko": "회원국은 무역에서 우위를 얻으며, 세계 경제에서 차지하는 비중이 클수록 우위도 커집니다."
+ },
+ "te_io_offers_3": {
+  "en": "Members gain [concept_prestige], lose [concept_infamy] sooner and grow friendlier, the more so the more of them there are.",
+  "ko": "회원국은 [concept_prestige]을 얻고, [concept_infamy]이 더 빨리 사라지며, 서로 더 우호적이 됩니다. 회원국이 많을수록 효과가 큽니다."
+ },
+ "te_io_open_tt": {
+  "en": "#header $te_io_title$#!\\nThe world's organizations for defense, trade and consultation: join, vote, or found one.",
+  "ko": "#header $te_io_title$#!\\n방위, 무역, 협의를 위한 세계의 기구입니다. 가입하거나, 표결하거나, 창설하십시오."
+ },
+ "te_io_page_acts": {
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
+  "ko": "앞으로 #v [ScriptContainer.GetVariableValue('te_io_am')|0]#!개월 동안 [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] 제재 중. [ScriptContainer.GetCustom('te_io_acts_t')]"
+ },
+ "te_io_page_charter": {
+  "en": "Charter: level #v [ScriptContainer.GetVariableValue('te_io_d')|0]#! of 3. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "ko": "헌장: 3단계 중 #v [ScriptContainer.GetVariableValue('te_io_d')|0]#!단계. [ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_charter_tt": {
+  "en": "#header Charter#!\\nEach level strengthens the bonus and takes another 25 [concept_authority] from every member, [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0] now.",
+  "ko": "#header 헌장#!\\n단계가 오를 때마다 보너스가 강해지고 모든 회원국에서 [concept_authority]가 25 더 듭니다. 현재 [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0]입니다."
+ },
+ "te_io_page_gives_tt": {
+  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
+  "ko": "#header 제공하는 것#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n같은 목적의 기구 여러 곳에 속한 국가는 가장 좋은 보너스 하나만 받습니다. 회원 자격에는 [concept_influence]이 듭니다. 방위 기구는 #negative_value 100#!에 셋째 이후의 회원국마다 5가 더해지고, 무역 기구는 #negative_value 75#!, 협의 기구는 #negative_value 50#!이며, 열강은 두 배를 냅니다."
+ },
+ "te_io_page_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
+  "ko": "[ScriptContainer.GetCustom('te_io_kind_t')] 기구, 대상: [ScriptContainer.GetCustom('te_io_for_t')]. [ScriptContainer.GetVariableValue('te_io_y0')|0]년 창설, 창설국: [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. 회원국 [ScriptContainer.GetVariableValue('te_io_n')|0]개국이 세계 [concept_gdp]의 [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%를 차지합니다."
+ },
+ "te_io_page_votes": {
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "ko": "찬성: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   반대: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   남은 개월: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+ },
+ "te_io_page_votes_tt": {
+  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
+  "ko": "#header 표결#!\\n각 회원국은 한 표를 가집니다. 가입 승인과 헌장 완화는 찬성이 반대보다 많아야 합니다. 헌장 심화, 회원국 제명, 국가 제재는 반대 한 표당 찬성 두 표가 필요합니다."
+ },
+ "te_io_pick_for_1": {
+  "en": "Our Part of the World",
+  "ko": "우리 지역"
+ },
+ "te_io_pick_for_2": {
+  "en": "Our Heritage",
+  "ko": "우리의 명맥"
+ },
+ "te_io_pick_for_3": {
+  "en": "Our Former Empire",
+  "ko": "우리의 옛 제국"
+ },
+ "te_io_pick_for_4": {
+  "en": "The Unaligned",
+  "ko": "비동맹국"
+ },
+ "te_io_pick_for_5": {
+  "en": "Anyone",
+  "ko": "모두"
+ },
+ "te_io_refuse_bound_tt": {
+  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "ko": "헌장이 우리를 구속합니다. [SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 25#! 감소하고, 5년 동안 [concept_prestige]이 #negative_value -10%#!입니다."
+ },
+ "te_io_refuse_tt": {
+  "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
+  "ko": "[SCOPE.sCountry('te_io_target').GetName](와)과의 관계가 #negative_value 5#! 감소합니다."
+ },
+ "te_io_row_odds_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
+  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n어느 회원국이 이 국가를 경쟁국으로 두고 있거나, 이 국가와 전쟁 중입니다."
+ },
+ "te_io_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "ko": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n이곳의 회원 자격을 원하는 정도: [ScriptContainer.GetVariableValue('te_io_rs')|0]. $te_io_join_at_n$ 이상이면 가입합니다.\\n• 회원국들과의 관계: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 기구의 대상인지 여부: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 필요로 하는 것: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 멀리하게 하는 것: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+ },
+ "te_io_row_view": {
+  "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "ko": "가입 의향: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_sec_members": {
+  "en": "Members",
+  "ko": "회원국"
+ },
+ "te_io_sec_odds": {
+  "en": "At Odds with Members",
+  "ko": "회원국과 대립"
+ },
+ "te_io_sec_ours": {
+  "en": "Ours",
+  "ko": "우리"
+ },
+ "te_io_sec_outside": {
+  "en": "Could Join",
+  "ko": "가입 가능"
+ },
+ "te_io_sec_world": {
+  "en": "All Organizations",
+  "ko": "모든 기구"
+ },
+ "te_io_stay_tt": {
+  "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
+  "ko": "아무것도 바뀌지 않습니다. 나중에 $te_io_title$ 창에서 가입을 신청할 수 있습니다."
+ },
+ "te_io_voted_against": {
+  "en": "#negative_value Against#!",
+  "ko": "#negative_value 반대#!"
+ },
+ "te_io_voted_for": {
+  "en": "#positive_value For#!",
+  "ko": "#positive_value 찬성#!"
+ },
+ "te_io_voted_not": {
+  "en": "Not yet",
+  "ko": "아직 투표하지 않음"
+ },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
   "ko": "다음 중 하나라도 해당하면 [SCOPE.sCountry('target_country').GetName]의 블록 상황이 이 통합을 허용합니다.\\n• 해당 국가가 [concept_power_bloc]에 속하지 않음\\n• 해당 국가가 직접 블록을 이끔\\n• 해당 국가의 블록이 외교적 틀임\\n• 해당 국가가 우리가 이끄는 블록에 속함\\n• 해당 국가의 [Concept('concept_power_bloc_leader', '블록 대표국')]이 통합을 승인함"
@@ -47051,9 +48095,301 @@
   "en": "Effects",
   "ko": "효과"
  },
+ "te_nz_boycott_kept": {
+  "en": "Keeping a Boycott Together",
+  "ko": "불매 운동 유지"
+ },
+ "te_nz_investor_distrust": {
+  "en": "Investor Distrust",
+  "ko": "투자자 불신"
+ },
+ "te_nz_law_broken": {
+  "en": "Decree Against the Law",
+  "ko": "법을 어긴 포고령"
+ },
+ "te_nz_law_broken_tt": {
+  "en": "Our laws forbid taking property without paying its full value. If we do it anyway, it costs us more [concept_infamy], which is counted above, and #R 10#! [concept_legitimacy] for five years.",
+  "ko": "우리 법은 전액을 치르지 않고 재산을 가져가는 것을 금지합니다. 그래도 가져가면 위에 계산된 [concept_infamy]이 더 들고, 5년 동안 [concept_legitimacy]이 #R 10#! 감소합니다."
+ },
+ "te_nz_need_independence_tt": {
+  "en": "We are independent",
+  "ko": "우리가 독립국임"
+ },
+ "te_nz_need_law_tt": {
+  "en": "Our laws allow [Concept('concept_nationalize', '$concept_nationalization|q$')]",
+  "ko": "우리 법이 [Concept('concept_nationalize', '$concept_nationalization|q$')]를 허용함"
+ },
+ "te_nz_need_no_claim_tt": {
+  "en": "No claim against us is open from an earlier takeover",
+  "ko": "이전 인수에서 비롯된, 우리에 대한 미해결 청구가 없음"
+ },
+ "te_nz_need_no_deal_tt": {
+  "en": "No foreign owner is sharing its profits with us under an agreement",
+  "ko": "협정에 따라 우리와 이익을 나누는 외국 소유자가 없음"
+ },
+ "te_nz_need_no_order_tt": {
+  "en": "We have given no other owner notice",
+  "ko": "다른 소유자에게 통보한 것이 없음"
+ },
+ "te_nz_need_owner_tt": {
+  "en": "One of the three largest owners holds at least 2% of our economy, is independent, has no [concept_truce] with us, and has no right to invest here through a shared [concept_power_bloc]",
+  "ko": "3대 소유자 중 하나가 우리 경제의 2% 이상을 보유하고, 독립국이며, 우리와 [concept_truce]이 없고, 공동의 [concept_power_bloc]을 통한 투자 권리가 없음"
+ },
+ "te_nz_need_paid_tt": {
+  "en": "We have paid all the compensation we owe",
+  "ko": "갚아야 할 보상금을 모두 지급함"
+ },
+ "te_nz_need_peace_tt": {
+  "en": "We are not at war with the claimant",
+  "ko": "청구국과 전쟁 중이 아님"
+ },
+ "te_nz_need_rest_tt": {
+  "en": "We have taken no foreign property in the last five years, and withdrawn no notice in the last two",
+  "ko": "최근 5년간 외국인 재산을 가져온 적이 없고, 최근 2년간 통보를 철회한 적이 없음"
+ },
+ "te_nz_notice_button_tt": {
+  "en": "We choose one of the three largest owners next. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers within a week or two. If the demand for nationalization is below #v 50#!, it may think that we are bluffing. Only then do we decide whether to take anything.",
+  "ko": "다음으로 3대 소유자 중 하나를 고릅니다. 해당 국가와의 [concept_relations]가 #R 10#! 감소하고, 대부업자들이 1년 동안 우리를 경계합니다. 해당 정부는 1~2주 안에 답합니다. 국유화 요구가 #v 50#! 미만이면 우리가 허세를 부린다고 여길 수 있습니다. 무엇을 가져갈지는 그 뒤에 결정합니다."
+ },
+ "te_nz_pressure_bar_name": {
+  "en": "Demand for Nationalization",
+  "ko": "국유화 요구"
+ },
+ "te_nz_question_all_tt": {
+  "en": "Our government takes everything that [SCOPE.sCountry('biggest_foreign_owner').GetName] owns here and pays nothing. That country will claim the value of the property from us.",
+  "ko": "우리 정부가 [SCOPE.sCountry('biggest_foreign_owner').GetName]의 국내 재산을 모두 가져오고 아무것도 치르지 않습니다. 해당 국가는 우리에게 그 재산의 가치를 청구할 것입니다."
+ },
+ "te_nz_question_some_tt": {
+  "en": "We give [SCOPE.sCountry('biggest_foreign_owner').GetName], the largest foreign owner, notice that we mean to take its property. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers before we decide.",
+  "ko": "가장 큰 외국 소유자인 [SCOPE.sCountry('biggest_foreign_owner').GetName]에 그 재산을 가져가겠다고 통보합니다. 해당 국가와의 [concept_relations]가 #R 10#! 감소하고, 대부업자들이 1년 동안 우리를 경계합니다. 해당 정부가 답한 뒤에 결정합니다."
+ },
+ "te_nz_settle_button_tt": {
+  "en": "We pay #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#! over the next five years. The claim ends, and so does any boycott. Our [concept_relations] with the claimant improve by #G 30#!.",
+  "ko": "앞으로 5년에 걸쳐 #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#!를 지급합니다. 청구가 끝나고 불매 운동도 끝납니다. 청구국과의 [concept_relations]가 #G 30#! 개선됩니다."
+ },
+ "te_nz_withdraw_button_tt": {
+  "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
+  "ko": "포고령을 철회하며 아무것도 가져가지 않습니다. 2년 뒤에 다시 통보할 수 있습니다. 이 일로 이미 조약을 끝냈다면 [concept_infamy]은 그래도 #R 5#! 얻습니다."
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "ko": "사관학교 장교단"
+ },
+ "te_ops_army_bar_name": {
+  "en": "Backing in the Army",
+  "ko": "군부의 지지"
+ },
+ "te_ops_army_called": {
+  "en": "In the Generals’ Debt",
+  "ko": "장군들에게 진 빚"
+ },
+ "te_ops_army_guard": {
+  "en": "Troops Loyal to the Leader",
+  "ko": "지도자에게 충성하는 군대"
+ },
+ "te_ops_army_risk": {
+  "en": "Troops Cool to the Leader",
+  "ko": "지도자에게 냉담한 군대"
+ },
+ "te_ops_build_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #G 15#! higher. Meanwhile we pay #R 50#! [concept_authority].",
+  "ko": "지도자에 대한 경찰의 지지가 #G 15#! 더 높은 수치를 향해 움직입니다. 그동안 [concept_authority] #R 50#!이 듭니다."
+ },
+ "te_ops_busy_tt": {
+  "en": "No coup, plot or change of leader is being settled",
+  "ko": "처리 중인 쿠데타, 음모, 지도자 교체가 없음"
+ },
+ "te_ops_call_army_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#! chance that the army defeats the plot. This is the leader's backing in the army. If the plot succeeds, the rival takes over. If the army wins, the generals expect something for 2 years:\\n[GetStaticModifier('te_ops_army_called').GetDesc]",
+  "ko": "군대가 음모를 분쇄할 확률은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#!입니다. 이는 지도자에 대한 군부의 지지입니다. 음모가 성공하면 경쟁자가 정권을 차지합니다. 군대가 이기면 장군들은 2년 동안 대가를 기대합니다:\\n[GetStaticModifier('te_ops_army_called').GetDesc]"
+ },
+ "te_ops_call_party_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#! chance that the Central Committee defeats the plot. This is the leader's backing in the party. If the plot succeeds, the rival takes over.",
+  "ko": "중앙위원회가 음모를 분쇄할 확률은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#!입니다. 이는 지도자에 대한 당내 지지입니다. 음모가 성공하면 경쟁자가 정권을 차지합니다."
+ },
+ "te_ops_call_police_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police defeats the plot. This is the leader's backing in the police. If the plot succeeds, the rival takes over.",
+  "ko": "경찰이 음모를 분쇄할 확률은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!입니다. 이는 지도자에 대한 경찰의 지지입니다. 음모가 성공하면 경쟁자가 정권을 차지합니다."
+ },
+ "te_ops_defied_congress": {
+  "en": "A Congress Defied",
+  "ko": "무시당한 당 대회"
+ },
+ "te_ops_defy_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#! chance that the old leader stays. This is the old leader's [concept_te_hold_on_power]. Otherwise the old leader goes into exile, and the new one takes over at most 35 of each backing.",
+  "ko": "옛 지도자가 남을 확률은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#!입니다. 이는 옛 지도자의 [concept_te_hold_on_power]입니다. 그렇지 않으면 옛 지도자는 망명하고, 새 지도자는 각 지지를 최대 35까지 이어받습니다."
+ },
+ "te_ops_exile_rival_tt": {
+  "en": "No new [concept_te_party_rival] appears for 2 years.",
+  "ko": "2년 동안 새 [concept_te_party_rival]가 나타나지 않습니다."
+ },
+ "te_ops_firm_hand": {
+  "en": "Firm Hold on Power",
+  "ko": "확고한 권력 장악"
+ },
+ "te_ops_forgive_rival_tt": {
+  "en": "The rival stays in a high office for 5 years. During that time the rival takes half as much backing from the leader. No plot can come for 2 years.",
+  "ko": "경쟁자가 5년 동안 고위직에 남습니다. 그 기간에 경쟁자가 지도자의 지지를 깎는 정도는 절반입니다. 2년 동안 음모가 일어날 수 없습니다."
+ },
+ "te_ops_generals_paid": {
+  "en": "Rewards for the Generals",
+  "ko": "장군 포상"
+ },
+ "te_ops_give_office_tt": {
+  "en": "For 5 years the rival takes half as much backing from the leader, and a plot is half as likely.",
+  "ko": "5년 동안 경쟁자가 지도자의 지지를 깎는 정도가 절반이 되고, 음모가 일어날 가능성도 절반이 됩니다."
+ },
+ "te_ops_group_honored": {
+  "en": "A Friend in High Office",
+  "ko": "고위직의 우군"
+ },
+ "te_ops_group_purged": {
+  "en": "Purged from the Leadership",
+  "ko": "지도부에서 숙청"
+ },
+ "te_ops_high_office": {
+  "en": "A Rival in High Office",
+  "ko": "고위직의 경쟁자"
+ },
+ "te_ops_office_lock_tt": {
+  "en": "The rival does not hold a high office already",
+  "ko": "경쟁자가 이미 고위직에 있지 않음"
+ },
+ "te_ops_open_congress": {
+  "en": "An Open Congress",
+  "ko": "개방된 당 대회"
+ },
+ "te_ops_open_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 5 lower.",
+  "ko": "4년 동안 지도자에 대한 당내 지지가 5 더 낮은 수치를 향해 움직입니다."
+ },
+ "te_ops_ordinary_tt": {
+  "en": "The present style of leadership ends, with all its effects. The style can't change again for 5 years.",
+  "ko": "현재의 통치 방식과 그 모든 효과가 끝납니다. 5년 동안 방식을 다시 바꿀 수 없습니다."
+ },
+ "te_ops_packed_congress": {
+  "en": "A Packed Congress",
+  "ko": "동원된 당 대회"
+ },
+ "te_ops_packed_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 10 higher.",
+  "ko": "4년 동안 지도자에 대한 당내 지지가 10 더 높은 수치를 향해 움직입니다."
+ },
+ "te_ops_party_bar_name": {
+  "en": "Backing in the Party",
+  "ko": "당내 지지"
+ },
+ "te_ops_personal_needs_tt": {
+  "en": "[concept_te_hold_on_power] is at least #v 60#!",
+  "ko": "[concept_te_hold_on_power]이 #v 60#! 이상"
+ },
+ "te_ops_personal_no_council_tt": {
+  "en": "We do not have $law_direct_democracy$",
+  "ko": "우리에게 $law_direct_democracy$ 법이 없음"
+ },
+ "te_ops_personal_rule": {
+  "en": "Personal Rule",
+  "ko": "개인 통치"
+ },
+ "te_ops_personal_tt": {
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "ko": "지도자에 대한 경찰의 지지가 10 더 높은 수치를 향해 움직입니다. 70세부터는 지도자의 나이로 인한 지지 감소가 두 배가 됩니다. 지도자가 죽으면 다음 지도자는 각 지지를 최대 30까지 유지하며, [concept_legitimacy]을 15 잃고 이는 2년에 걸쳐 사라집니다. 개인 통치를 포기하면 [concept_legitimacy]이 10 감소하며 역시 2년에 걸쳐 사라집니다. 5년 동안 방식을 다시 바꿀 수 없습니다.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+ },
+ "te_ops_police_bar_name": {
+  "en": "Backing in the Police",
+  "ko": "경찰의 지지"
+ },
+ "te_ops_purge_all_tt": {
+  "en": "For 5 years the leader's backing in the party, the army and the police moves toward a level 15 higher. No new [concept_te_party_rival] appears for 2 years. There can be no other purge for 5 years.",
+  "ko": "5년 동안 지도자에 대한 당내 지지, 군부의 지지, 경찰의 지지가 15 더 높은 수치를 향해 움직입니다. 2년 동안 새 [concept_te_party_rival]가 나타나지 않습니다. 5년 동안 다른 숙청은 할 수 없습니다."
+ },
+ "te_ops_purge_lock_tt": {
+  "en": "The police are ready for another purge: 5 years after the last, or 2 after calling one off",
+  "ko": "경찰이 다음 숙청을 할 준비가 됨: 마지막 숙청 후 5년, 숙청을 취소한 경우 2년"
+ },
+ "te_ops_purge_off_tt": {
+  "en": "Word of the lists gets out. There can be no purge for 2 years.",
+  "ko": "명단에 대한 소문이 새어 나갑니다. 2년 동안 숙청할 수 없습니다."
+ },
+ "te_ops_purge_one_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police arrest the rival, who goes into exile. This is the leader's backing in the police. No new [concept_te_party_rival] then appears for 2 years, and the rival's [concept_interest_group] has #R 4#! less [concept_approval], fading over 5 years.\\n\\nOtherwise the rival is warned and strikes at once, with a plot or a coup.",
+  "ko": "경찰이 경쟁자를 체포할 확률은 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!이며, 체포된 경쟁자는 망명합니다. 이는 지도자에 대한 경찰의 지지입니다. 그 뒤 2년 동안 새 [concept_te_party_rival]가 나타나지 않고, 경쟁자의 [concept_interest_group]은 [concept_approval]이 #R 4#! 감소하며 5년에 걸쳐 회복됩니다.\\n\\n실패하면 경쟁자는 경고를 받고 즉시 음모나 쿠데타로 반격합니다."
+ },
+ "te_ops_purge_tt": {
+  "en": "We choose between moving against the rival alone and purging the whole apparatus.",
+  "ko": "경쟁자만 제거할지, 기관 전체를 숙청할지 고릅니다."
+ },
+ "te_ops_reward_generals_tt": {
+  "en": "Every commander gains #G 15#! loyalty. The leader's backing in the army follows their average loyalty. This costs 0.4% of our GDP a year.",
+  "ko": "모든 지휘관의 충성도가 #G 15#! 증가합니다. 지도자에 대한 군부의 지지는 지휘관들의 평균 충성도를 따릅니다. 해마다 국내총생산의 0.4%가 듭니다."
+ },
+ "te_ops_rival_costs_tt": {
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
+  "ko": "지도자는 경쟁자가 기반으로 하는 당, 군부, 경찰 중 하나에서 지지를 잃습니다. 경쟁자의 [concept_interest_group]이 강할수록 더 많이 잃으며, 10에서 35까지입니다. 음모는 [concept_te_hold_on_power]이 45 미만일 때만 일어날 수 있습니다."
+ },
+ "te_ops_security_built": {
+  "en": "A Stronger Security Service",
+  "ko": "강화된 보안 기구"
+ },
+ "te_ops_shared_leadership": {
+  "en": "Shared Leadership",
+  "ko": "집단 지도"
+ },
+ "te_ops_shared_succession_tt": {
+  "en": "We then adopt Shared Leadership for at least 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "ko": "이어서 최소 5년 동안 집단 지도를 채택합니다.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_shared_tt": {
+  "en": "The leader's backing moves toward a level 10 higher in the party and 10 lower in the police. The chance of a plot is halved. When the leader dies, the next leader keeps up to 55 of each backing. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "ko": "지도자에 대한 지지가 당에서는 10 더 높은 수치로, 경찰에서는 10 더 낮은 수치로 움직입니다. 음모가 일어날 확률이 절반이 됩니다. 지도자가 죽으면 다음 지도자는 각 지지를 최대 55까지 유지합니다. 5년 동안 방식을 다시 바꿀 수 없습니다.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_show_trial": {
+  "en": "A Show Trial",
+  "ko": "공개 재판"
+ },
+ "te_ops_start_30_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 30#! of the last one's backing.",
+  "ko": "당, 군부, 경찰에서 새 지도자는 전임자의 지지를 최대 #v 30#!까지 이어받습니다."
+ },
+ "te_ops_start_40_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 40#! of the last one's backing.",
+  "ko": "당, 군부, 경찰에서 새 지도자는 전임자의 지지를 최대 #v 40#!까지 이어받습니다."
+ },
+ "te_ops_start_45_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 45#! of the last one's backing.",
+  "ko": "당, 군부, 경찰에서 새 지도자는 전임자의 지지를 최대 #v 45#!까지 이어받습니다."
+ },
+ "te_ops_start_55_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 55#! of the last one's backing.",
+  "ko": "당, 군부, 경찰에서 새 지도자는 전임자의 지지를 최대 #v 55#!까지 이어받습니다."
+ },
+ "te_ops_stop_rewards_tt": {
+  "en": "Every commander loses the #R 15#! loyalty that the rewards gave, and we no longer pay for it.",
+  "ko": "모든 지휘관이 포상으로 얻은 충성도 #R 15#!를 잃고, 비용을 더 이상 내지 않습니다."
+ },
+ "te_ops_stop_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #R 15#! lower. We no longer pay #G 50#! [concept_authority].",
+  "ko": "지도자에 대한 경찰의 지지가 #R 15#! 더 낮은 수치를 향해 움직입니다. 더 이상 [concept_authority] #G 50#!을 내지 않습니다."
+ },
+ "te_ops_style_lock_tt": {
+  "en": "The style of leadership has not changed in the last 5 years",
+  "ko": "최근 5년 동안 통치 방식이 바뀌지 않음"
+ },
+ "te_ops_takes_over_tt": {
+  "en": "The rival becomes our leader and takes over at most #v 35#! of each backing. The rival's own following adds #G 20#! to one of them. No new [concept_te_party_rival] appears for 2 years.",
+  "ko": "경쟁자가 우리의 지도자가 되어 각 지지를 최대 #v 35#!까지 이어받습니다. 경쟁자 자신의 추종 세력이 그중 하나에 #G 20#!을 더합니다. 2년 동안 새 [concept_te_party_rival]가 나타나지 않습니다."
+ },
+ "te_ops_war_lost": {
+  "en": "Defeat Blamed on the Leader",
+  "ko": "지도자에게 돌아간 패전 책임"
+ },
+ "te_ops_war_won": {
+  "en": "Victory Credited to the Leader",
+  "ko": "지도자에게 돌아간 승전의 공"
+ },
+ "te_ops_weak_hand": {
+  "en": "Weak Hold on Power",
+  "ko": "취약한 권력 장악"
  },
  "te_orbit_moratorium_tt": {
   "en": "#header Moratorium on Destructive Anti-Satellite Tests#!\\n[Country.GetCustom('te_asat_moratorium_detail')]",
@@ -64063,6 +65399,90 @@
   "en": "Who your people are: their ages, how many children they have, how long they live, how wealth is held and where they live, from the yearly census.",
   "ko": "연례 인구조사로 본 국민의 모습: 연령, 자녀 수, 수명, 재산 분포, 거주지."
  },
+ "te_prc_below_rationing_tt": {
+  "en": "We are not at $te_prc_rationing_modifier$, the strictest stage",
+  "ko": "가장 엄격한 단계인 $te_prc_rationing_modifier$ 상태가 아님"
+ },
+ "te_prc_ceilings_modifier": {
+  "en": "Price Ceilings",
+  "ko": "가격 상한"
+ },
+ "te_prc_empty_shelves_modifier": {
+  "en": "Goods Held Back",
+  "ko": "매점매석"
+ },
+ "te_prc_have_controls_tt": {
+  "en": "We have [concept_te_price_controls]",
+  "ko": "[concept_te_price_controls] 보유"
+ },
+ "te_prc_inflation_tt": {
+  "en": "Our inflation is above #v 2%#! and below #v 50%#!, where controls can hold it back",
+  "ko": "인플레이션이 통제로 억제할 수 있는 #v 2%#! 초과 #v 50%#! 미만임"
+ },
+ "te_prc_leak_down_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #G 15%#! lower for two years.",
+  "ko": "2년 동안 [concept_te_price_controls]의 회피율이 최대 #G 15%#! 낮아집니다."
+ },
+ "te_prc_leak_up_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #R 15%#! higher for two years.",
+  "ko": "2년 동안 [concept_te_price_controls]의 회피율이 최대 #R 15%#! 높아집니다."
+ },
+ "te_prc_left_alone_modifier": {
+  "en": "Traders Left Alone",
+  "ko": "방임된 상인"
+ },
+ "te_prc_lock_tt": {
+  "en": "We have not changed the stage of controls in the last three months, or ended controls in the last year",
+  "ko": "최근 3개월 동안 통제 단계를 바꾸지 않았고, 최근 1년 동안 통제를 끝내지 않음"
+ },
+ "te_prc_raids_modifier": {
+  "en": "Raids on Traders",
+  "ko": "상인 단속"
+ },
+ "te_prc_rationing_modifier": {
+  "en": "Rationing",
+  "ko": "배급"
+ },
+ "te_prc_release_modifier": {
+  "en": "Pent-up Prices Coming Out",
+  "ko": "억눌린 물가의 분출"
+ },
+ "te_prc_requisition_modifier": {
+  "en": "Stocks Seized",
+  "ko": "재고 압수"
+ },
+ "te_prc_row_state_controls": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "ko": "#title 연간 물가 상승률:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n억제분: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n분출 중인 [concept_te_pent_up_prices]: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n실제 지불 물가: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, 이에 따라 $banking_dash_mon_band_label$이 정해집니다\\n\\n회피율은 #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!입니다. [concept_te_pent_up_prices]는 #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!에 이르렀습니다."
+ },
+ "te_prc_row_state_none": {
+  "en": "The country has no controls and no [concept_te_pent_up_prices].",
+  "ko": "이 국가에는 통제도 [concept_te_pent_up_prices]도 없습니다."
+ },
+ "te_prc_row_state_release": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\n[concept_te_pent_up_prices] are down to #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "ko": "#title 연간 물가 상승률:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n분출 중인 [concept_te_pent_up_prices]: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n실제 지불 물가: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, 이에 따라 $banking_dash_mon_band_label$이 정해집니다\\n\\n[concept_te_pent_up_prices]는 #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!까지 줄었습니다."
+ },
+ "te_prc_row_tt": {
+  "en": "#header Price Controls#!\\nLegal limits on prices. What they hold back comes out later.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]",
+  "ko": "#header 가격 통제#!\\n가격에 대한 법적 제한입니다. 억제한 것은 나중에 터져 나옵니다.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]"
+ },
+ "te_prc_stage_none": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "te_prc_to_ceilings_tt": {
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ko": "#v $te_prc_ceilings_modifier$#!(으)로 전환합니다. #v 2%#!를 넘는 인플레이션을 최대 #v 5#!포인트 억제합니다.\\n실제 지불 물가는 현재의 연 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!에서 연 약 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! 상승이 됩니다. $banking_dash_mon_band_label$은 #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!(이)가 되며, 현재는 #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!입니다.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n3개월 동안 단계를 다시 바꿀 수 없습니다."
+ },
+ "te_prc_to_none_tt": {
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "ko": "통제가 끝나고 [concept_te_pent_up_prices]가 터져 나옵니다. 처음에는 [concept_tax_waste]가 #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! 늘어납니다.\\n실제 지불 물가는 현재의 연 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!에서 연 약 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! 상승이 됩니다. $banking_dash_mon_band_label$은 #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!(이)가 되며, 현재는 #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!입니다.\\n1년 동안 통제를 다시 도입할 수 없습니다."
+ },
+ "te_prc_to_rationing_tt": {
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "ko": "#v $te_prc_rationing_modifier$#!(으)로 전환합니다. #v 2%#!를 넘는 인플레이션을 최대 #v 10#!포인트 억제합니다.\\n실제 지불 물가는 현재의 연 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!에서 연 약 #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! 상승이 됩니다. $banking_dash_mon_band_label$은 #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!(이)가 되며, 현재는 #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!입니다.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n3개월 동안 단계를 다시 바꿀 수 없습니다."
+ },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "ko": "외모로는 누구도 구별할 수 없습니다. 매달 공통 명맥 특성, 공통 명맥 특성 집단, 공통 명맥 없음에서 오는 [concept_acceptance]가 셋 중 가장 높은 값으로 올라가므로 모든 [concept_pop]이 같은 명맥 수치를 얻습니다. $law_clade_citizenship$과 달리 그 위에 더해지는 것은 없습니다. 이 수치는 우리의 시민권 법과 기술이 이미 주는 가장 높은 값입니다"
@@ -65318,6 +66738,174 @@
  "te_rc_technology_embargoed": {
   "en": "Technology Embargo",
   "ko": "기술 금수"
+ },
+ "te_reb_abroad_known": {
+  "en": "Help from abroad",
+  "ko": "해외의 지원"
+ },
+ "te_reb_abroad_unknown": {
+  "en": "Help from abroad, some of it from a source we do not know",
+  "ko": "해외의 지원, 일부는 출처 불명"
+ },
+ "te_reb_anger_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
+  "ko": "운동의 [Concept('concept_activism','운동 참여 활동')]입니다. 100%가 되면 [concept_civil_war]이 시작되고, 반군은 장악한 지역을 가지고 내전에 들어갑니다.\\n\\n이 [concept_te_rebellion]과 우리의 대응이 이를 #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!만큼 바꿉니다."
+ },
+ "te_reb_anger_value": {
+  "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",
+  "ko": "[Concept('concept_activism','운동 참여 활동')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, 100%에서 [concept_civil_war]"
+ },
+ "te_reb_answer_columns": {
+  "en": "Columns",
+  "ko": "토벌대"
+ },
+ "te_reb_answer_columns_tt": {
+  "en": "#b Columns#!\\nThe army searches the countryside. This takes #G 24#! to #G 55#! off the [concept_te_reb_ground] the rebellion is heading for, by our [concept_te_reb_reach].\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 6%#! at once and by #R 18%#! after two years. It costs up to 1% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "ko": "#b 토벌대#!\\n군대가 농촌을 수색합니다. 반란이 향하고 있는 [concept_te_reb_ground] 수치에서 [concept_te_reb_reach]에 따라 #G 24#!~#G 55#!를 뺍니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')]이 즉시 #R 6%#!, 2년 뒤에는 #R 18%#! 증가합니다. 해마다 [concept_gdp]의 최대 1%가 듭니다. 비용은 반란이 일어난 주에 사는 인구의 비율에 따라 달라집니다. [concept_te_reb_campaign]도 시작됩니다."
+ },
+ "te_reb_answer_hold": {
+  "en": "Hold Towns",
+  "ko": "도시 사수"
+ },
+ "te_reb_answer_hold_tt": {
+  "en": "#b Hold the Towns#!\\nSoldiers keep to the towns and the roads. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and costs nothing.",
+  "ko": "#b 도시 사수#!\\n병사들이 도시와 도로를 지킵니다. 반란이 향하고 있는 [concept_te_reb_ground] 수치에서 #G 10#!을 빼며, 비용이 들지 않습니다."
+ },
+ "te_reb_answer_relief": {
+  "en": "Relief",
+  "ko": "구호"
+ },
+ "te_reb_answer_relief_tt": {
+  "en": "#b Relief#!\\nWe take up what the movement's people complain of. Its [Concept('concept_activism','Activism')] falls by #G 5%#! at once and by #G 25%#! after two years, and the Grievance of its organization falls by #G 1#! a year. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for.\\n\\nIt costs #R 50#! [concept_authority] and up to 1.5% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion.",
+  "ko": "#b 구호#!\\n운동에 속한 사람들의 불만거리를 다룹니다. 운동의 [Concept('concept_activism','운동 참여 활동')]이 즉시 #G 5%#!, 2년 뒤에는 #G 25%#! 감소하고, 그 조직의 불만이 해마다 #G 1#! 감소합니다. 반란이 향하고 있는 [concept_te_reb_ground] 수치에서 #G 10#!을 뺍니다.\\n\\n[concept_authority] #R 50#!과 해마다 [concept_gdp]의 최대 1.5%가 듭니다. 비용은 반란이 일어난 주에 사는 인구의 비율에 따라 달라집니다."
+ },
+ "te_reb_answer_villages": {
+  "en": "Villages",
+  "ko": "마을"
+ },
+ "te_reb_answer_villages_tt": {
+  "en": "#b Guarded Villages#!\\nPeople move into fenced villages under guard, which takes ten months. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and then #G 28#! to #G 70#!, by our [concept_te_reb_reach]. They also halve what comes from abroad.\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 3%#! at once and by #R 10%#! after two years. Farms there produce #R 20%#! less. It costs up to 2% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "ko": "#b 경비 마을#!\\n사람들을 울타리를 두른 경비 마을로 옮기며, 10개월이 걸립니다. 반란이 향하고 있는 [concept_te_reb_ground] 수치에서 #G 10#!을 빼고, 그 뒤에는 [concept_te_reb_reach]에 따라 #G 28#!~#G 70#!를 뺍니다. 해외에서 들어오는 지원도 절반으로 줄입니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')]이 즉시 #R 3%#!, 2년 뒤에는 #R 10%#! 증가합니다. 그곳 농장의 생산량이 #R 20%#! 감소합니다. 해마다 [concept_gdp]의 최대 2%가 듭니다. 비용은 반란이 일어난 주에 사는 인구의 비율에 따라 달라집니다. [concept_te_reb_campaign]도 시작됩니다."
+ },
+ "te_reb_bill_label": {
+  "en": "Cost per week",
+  "ko": "주간 비용"
+ },
+ "te_reb_bill_tt": {
+  "en": "What our answers cost. The cost grows with our [concept_gdp] and with the share of our people who live in the states in rebellion.",
+  "ko": "우리의 대응에 드는 비용입니다. [concept_gdp]과 반란이 일어난 주에 사는 인구의 비율에 따라 늘어납니다."
+ },
+ "te_reb_calmed_modifier": {
+  "en": "Relief in the Countryside",
+  "ko": "농촌 구호"
+ },
+ "te_reb_campaign_modifier": {
+  "en": "A Long Campaign",
+  "ko": "장기 작전"
+ },
+ "te_reb_campaign_tt": {
+  "en": "Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Columns and Guarded Villages raise it, and it fades by 0.6 a month once we use neither.",
+  "ko": "1포인트마다 [concept_legitimacy]이 1 감소하고 평화 운동에 끌리는 사람이 4% 늘어납니다. 토벌대와 경비 마을이 이를 높이며, 둘 다 쓰지 않으면 매달 0.6씩 사그라듭니다."
+ },
+ "te_reb_campaign_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, toward #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!",
+  "ko": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, 목표 수치 #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!"
+ },
+ "te_reb_cost_modifier": {
+  "en": "Answering a Rebellion",
+  "ko": "반란 대응"
+ },
+ "te_reb_courts_modifier": {
+  "en": "Rebels on Trial",
+  "ko": "반군 재판"
+ },
+ "te_reb_escorts_modifier": {
+  "en": "Escorted Convoys",
+  "ko": "호위 수송대"
+ },
+ "te_reb_ground_tt": {
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "ko": "#b [concept_te_reb_ground]#!\\n#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!를 향해 움직이며, 매달 최대 2.5씩 오르고 1.5씩 내립니다.\\n\\n[Concept('concept_activism','운동 참여 활동')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n전투원: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n험한 지형: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n이전 전쟁의 무기: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n3년 넘게 지속: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n우리의 대응: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+ },
+ "te_reb_ground_value": {
+  "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
+  "ko": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, 목표 수치 #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!"
+ },
+ "te_reb_home_heading": {
+  "en": "At Home",
+  "ko": "국내"
+ },
+ "te_reb_how_answers": {
+  "en": "Hold the Towns costs nothing and waits.\\n\\nColumns work at once, best with a large army, and suit a rebellion that one campaign can end.\\n\\nGuarded Villages take ten months to build and cost the most. They can end a rebellion that Columns cannot.\\n\\nRelief lowers the movement's [Concept('concept_activism','Activism')] and suits a movement that can still be calmed.\\n\\nColumns and Guarded Villages raise [Concept('concept_activism','Activism')] and start a [concept_te_reb_campaign]. When we change our answer, what the old one did to the movement fades slowly.",
+  "ko": "도시 사수는 비용 없이 기다립니다.\\n\\n토벌대는 즉시 효과를 내며, 대군이 있을 때 가장 좋고, 한 번의 작전으로 끝낼 수 있는 반란에 맞습니다.\\n\\n경비 마을은 짓는 데 10개월이 걸리고 비용이 가장 많이 듭니다. 토벌대로 끝내지 못하는 반란을 끝낼 수 있습니다.\\n\\n구호는 운동의 [Concept('concept_activism','운동 참여 활동')]을 낮추며, 아직 진정시킬 수 있는 운동에 맞습니다.\\n\\n토벌대와 경비 마을은 [Concept('concept_activism','운동 참여 활동')]을 높이고 [concept_te_reb_campaign]을 시작합니다. 대응을 바꾸면 이전 대응이 운동에 미친 영향은 천천히 사라집니다."
+ },
+ "te_reb_how_end": {
+  "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
+  "ko": "1년 이상 이어진 반란은 [concept_te_reb_ground]이 3개월 동안 10 이하이면 군대가 진압한 것이 됩니다. 그러면 그 조직은 지하로 들어가고 5년 동안 무장 조직을 잃습니다.\\n\\n운동의 [Concept('concept_activism','운동 참여 활동')]이 6개월 동안 40% 미만이거나, 무장 상태였던 조직이 더는 무장 상태가 아닐 때도 반란이 끝납니다.\\n\\n[Concept('concept_activism','운동 참여 활동')]이 100%가 되면 운동은 [concept_civil_war]을 시작합니다. 반군이 장악한 지역이 넓었을수록 그 병사들은 더 잘 싸웁니다."
+ },
+ "te_reb_how_ground": {
+  "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
+  "ko": "반군의 [concept_te_reb_ground]은 매달 [Concept('concept_activism','운동 참여 활동')], 전투원, 지형, 해외의 지원이 뒷받침하는 수치에서 우리의 대응이 빼는 만큼을 뺀 값을 향해 움직입니다. 전투원은 조직의 무장 조직이므로, 일제 단속이나 기소는 반란도 약화합니다.\\n\\n40이 되면 이웃 주로 번질 수 있습니다. 3년이 지나면 반군은 지치기 시작합니다."
+ },
+ "te_reb_how_header": {
+  "en": "How Rebellions Work",
+  "ko": "반란의 작동 방식"
+ },
+ "te_reb_how_rise": {
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "ko": "[concept_political_movement]은 [Concept('concept_activism','운동 참여 활동')]이 65% 이상이면 [concept_te_rebellion]을 일으킬 수 있습니다. 조직이 있으면 50%로도 충분하지만, 조직이 무장 상태일 때만 그렇습니다. 무장 상태가 아닌 조직은 그 운동의 반란을 막습니다.\\n\\n민족과 신앙의 운동, 그리고 토지, 혁명, 국왕을 위해 싸우는 운동이 반란을 일으킬 수 있습니다. 한 나라에서는 반란이 동시에 최대 두 건이며, 반란을 일으켰던 운동은 5년이 지나야 다시 일으킬 수 있습니다."
+ },
+ "te_reb_how_sub_answers": {
+  "en": "Our Answers",
+  "ko": "우리의 대응"
+ },
+ "te_reb_how_sub_end": {
+  "en": "How One Ends",
+  "ko": "반란의 종결"
+ },
+ "te_reb_how_sub_rise": {
+  "en": "How One Starts",
+  "ko": "반란의 시작"
+ },
+ "te_reb_officers_tried_modifier": {
+  "en": "Officers on Trial",
+  "ko": "장교 재판"
+ },
+ "te_reb_other_answer_tt": {
+  "en": "Another answer is in force",
+  "ko": "다른 대응이 적용 중임"
+ },
+ "te_reb_pardons_modifier": {
+  "en": "Pardons for Rebels",
+  "ko": "반군 사면"
+ },
+ "te_reb_reach_tt": {
+  "en": "How much of the states in rebellion our soldiers can hold. Columns and Guarded Villages work in proportion to it.",
+  "ko": "우리 병사들이 반란이 일어난 주를 얼마나 지킬 수 있는지입니다. 토벌대와 경비 마을의 효과는 이에 비례합니다."
+ },
+ "te_reb_relief_modifier": {
+  "en": "Relief in Rebel States",
+  "ko": "반란 주 구호"
+ },
+ "te_reb_rising_modifier": {
+  "en": "Rebellion",
+  "ko": "반란"
+ },
+ "te_reb_seat_tt": {
+  "en": "The [concept_te_rebellion] started here. States in rebellion: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!",
+  "ko": "[concept_te_rebellion]이 이곳에서 시작되었습니다. 반란이 일어난 주: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!"
+ },
+ "te_reb_stirred_modifier": {
+  "en": "Rebellion in the Countryside",
+  "ko": "농촌의 반란"
+ },
+ "te_reb_veterans_modifier": {
+  "en": "Fighters from the Rebellion",
+  "ko": "반란 출신 전투원"
+ },
+ "te_reb_villages_modifier": {
+  "en": "Guarded Villages",
+  "ko": "경비 마을"
  },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
@@ -69034,6 +70622,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "ko": "총회 결의 참여국"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "ko": "유엔 회원국 대다수가 이 정부를 승인함"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",
