@@ -161,3 +161,39 @@ te_meaf46_MOR_ben_arafa = {
 	home_region = STATE_FEZ
 	traits = { cautious }
 }
+
+te_meaf46_ALD_ahmed_ben_bella = {
+	first_name = te_meaf46_name_ahmed
+	last_name = te_meaf46_name_ben_bella
+	historical = yes
+	birth_date = 1916.12.25
+	culture = cu:maghrebi
+	interest_group = ig_armed_forces
+	ideology = ideology_anti_colonialist_leader
+	home_region = STATE_ORAN
+	traits = { charismatic basic_political_operator }
+}
+
+te_meaf46_ALD_benyoucef_ben_khedda = {
+	first_name = te_meaf46_name_benyoucef
+	last_name = te_meaf46_name_ben_khedda
+	historical = yes
+	birth_date = 1920.2.23
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_republican_leader
+	home_region = STATE_ALGIERS
+	traits = { cautious basic_political_operator }
+}
+
+te_meaf46_ALD_ferhat_abbas = {
+	first_name = te_meaf46_name_ferhat
+	last_name = te_meaf46_name_abbas
+	historical = yes
+	birth_date = 1899.8.24
+	culture = cu:maghrebi
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+	home_region = STATE_CONSTANTINE
+	traits = { erudite experienced_political_operator }
+}
