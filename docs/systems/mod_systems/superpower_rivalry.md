@@ -1,17 +1,21 @@
 # Superpower Rivalry and Non-Alignment
 
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+## Superpower Rivalry (`te_spr_on`)
+
 Behind its switch, off: `te_spr_on = { always = no }` in `common/scripted_triggers/te_superpower_triggers.txt`. A proposal, not
 yet seen in game; what to look at is in `docs/testing/superpower-rivalry-playtest.md`. The design was reviewed before the build;
 what that changed is in the last section.
 
-## 1. The idea
+### The idea
 
 When two bloc leaders stand above everyone else and against each other, their quarrel becomes a thing of its own: it lasts
 for decades, heats and cools, and countries in neither camp are courted by both. The mod has pieces of that (events, crises, a
 world war's tension) and no memory that ties them together. Two things are added: one figure on the pair, **Strain**, and one
 stance for everyone else, **Non-Alignment**. What moves them is what countries already do in other systems.
 
-## 2. How it relates to what exists
+### How it relates to what exists
 
 | Exists | What this does with it |
 |---|---|
@@ -23,9 +27,9 @@ stance for everyone else, **Non-Alignment**. What moves them is what countries a
 | "The Non-Aligned Path" (`decolonization_events.21`), with a modifier for standing apart | Its option also takes the stance while a rivalry runs, so a new country isn't asked twice |
 | "Between Two Suns" (`cultural_hegemony.18`), standing apart from two cultural leaders | Left as it is: those two needn't be the superpowers |
 | "International Summit" (`international_relations_events.3`) | Left as it is. The relations it raises lower where Strain settles |
-| 1946 start's tension bar | Stays. Its figure can seed Strain (§ 9) |
+| 1946 start's tension bar | Stays. Its figure can seed Strain ("The 1946 start") |
 
-## 3. Who the superpowers are
+### Who the superpowers are
 
 Never a tag. **A** is the great power with the most prestige that leads a power bloc. **B** is the bloc leader of great-power rank with
 the most prestige that is hostile to A: a rival either way, relations below −20, or opposed ideologies, and at least 40% of A's prestige.
@@ -36,7 +40,7 @@ longer an independent great power leading a bloc, or B has under 25% of A's pres
 settles it. Two that settled a rivalry don't open another with each other for ten years (while both have "The Quarrel Settled"). A
 revolution's winner takes its country's place.
 
-## 4. Strain (0 to 100)
+### Strain (0 to 100)
 
 Moves 1 a month toward where it settles: 25, less a third of relations (17 either way at −50 and +50), +15 with opposed ideologies, −5 for
 a non-use pledge between them, −10 for an Arms Limitation treaty.
@@ -57,14 +61,14 @@ dividend, and nothing counts toward settling it.
 together and is expensive. Below 40 there is a **dividend** instead, full at 0: +20% infamy decay and +10 legitimacy.
 At 30 or less they are in a **détente**, which is a name for that, not a treaty: The Brink of War is closed between them.
 
-## 5. A summit
+### A summit
 
 Either can propose one from the entry, once in three years. It takes 10 off Strain and adds 10 to relations. Refusing costs 5 relations.
 An AI comes when this adds up to 20, and the button shows the sum: 10, half of relations, 1 for each year of the rivalry up to 20, the Strain above 50, 30 for
 three years after a nuclear crisis between them ended without war. So fear and time bring them to the table, and the player
 isn't rolling dice.
 
-## 6. Non-Alignment
+### Non-Alignment
 
 A decision, open while a rivalry runs to any independent country outside the blocs that is neither of the two and has no alliance or
 defensive pact with either. Giving it up by the entry's button, a bloc or a pact has one price: 5% prestige for five years and ten years before it can be
@@ -86,36 +90,36 @@ world's).
 (0.1% of our GDP goes to it, relations +25), lean on it, or leave it. A neutral leaned on gives way (relations −20 with the
 other, +15 with the one that asked) or stands firm (relations −25, and +5% prestige for three years).
 
-## 7. The AI
+### The AI
 
 Below great-power rank and outside the blocs, it takes the stance with a monthly chance of the lower standing / 40 percent (rolled in two steps, 1 in 10 and then standing / 4, so no fraction reaches `random`). It never drops it by choice.
 
-## 8. The entry
+### The entry
 
-One, "Superpower Rivalry", for the two and for the non-aligned: Strain's bar with its terms in the hover, and either Propose a Summit and who leans to whom, or our two standings,
+One, "Superpower Rivalry", for the two and for the non-aligned: Strain's bar, what makes up the figure it moves to, and either Propose a Summit and who leans to whom, or our two standings,
 our Weight and Give Up Non-Alignment.
 
-## 9. The 1946 start
+### The 1946 start
 
 Its bar and events stay. When its entry ends, or at once, it can run `te_spr_begin` with the United States, the Soviet Union and its own tension.
 
-## 10. Size
+### Size
 
 5 events, 1 entry, 1 decision, 2 buttons, 5 modifiers on the entry and 4 timed ones. One pulse a month for the world; the entry carries the modifiers, so it takes them along when it ends. Switched off after having been on, everything is cleared at the next monthly pulse (`te_spr_clear`).
 
-## 11. Left out
+### Left out
 
 Aid programs (candidate 9), coups and recognition (6), a non-aligned organization (it exists), Strain feeding nuclear danger or world
 tension (two meters pushing each other), three-cornered rivalries.
 
-## 12. Files
+### Files
 
 Everything is prefixed `te_spr_`: `common/{scripted_triggers,script_values,scripted_effects,on_actions,scripted_buttons,scripted_progress_bars,decisions,static_modifiers,messages}/te_superpower_*.txt`,
 `common/journal_entries/je_te_superpowers.txt` and `events/te_superpower_events.txt`. The variables are listed at the head of the effects file. Static checks: `test_superpower_rivalry.py`.
 
 To switch it on: set the trigger to `yes`, take `shown_in_encyclopedia = no` off its two concepts in `common/game_concepts/extra_concepts.txt`, and add it to the player guide.
 
-## 13. What the review changed
+### What the review changed
 
 | Raised | Done |
 |---|---|
@@ -127,7 +131,7 @@ To switch it on: set the trigger to `yes`, take `shown_in_encyclopedia = no` off
 | Token treaties could farm standing | one treaty counts, of the kinds that carry something |
 | The typical neutral got nearly nothing and few AIs would join | standing starts at 20, the AI's chance scales |
 | Two AIs would agree on talks once in centuries | a sum the player can read, rising with fear and time |
-| The mod already had two non-alignments, a summit and "The New Rivalry" | the first and the last are tied in, the others left alone for the reasons in § 2 |
+| The mod already had two non-alignments, a summit and "The New Rivalry" | the first and the last are tied in, the others left alone for the reasons in the table above |
 | High Strain was mostly a reward | it costs influence and military goods, and calm has a dividend |
 
 Not taken: cutting the courting events, since neutral countries courted by both sides are what the proposal is for.

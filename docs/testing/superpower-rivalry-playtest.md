@@ -13,7 +13,7 @@ One observed game from 1836 past the first Multilateral Alliances, or the 1946 s
 
 ## Look for
 
-- **Strain.** The bar moves by a point a month to the figure in its hover, and the hover's parts add up to that figure.
+- **Strain.** The bar moves by a point a month to the figure on it, and the parts listed in the entry add up to that figure.
 - **The first month.** The entry opens for both on the day of the first event, with the bar already at its figure.
 - **A summit.** Propose one when the button's sum is 19 and when it is 20: refused, then accepted. The bar falls by 10 at once.
 - **Détente.** At a Strain of 30 the entry says so, and The Brink of War names it as the reason when that superpower is our only opposed rival.

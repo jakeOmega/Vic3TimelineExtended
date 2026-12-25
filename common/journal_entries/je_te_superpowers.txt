@@ -60,6 +60,12 @@ je_te_superpowers = {
 		}
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_superpowers_strain
+				trigger = { te_spr_runs = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
 				desc = je_te_superpowers_detente
 				trigger = {
 					te_spr_runs = yes

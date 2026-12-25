@@ -4354,7 +4354,7 @@
  te_spr_settled:0 "The Quarrel Settled"
  te_spr_settled_desc:0 "We and the other superpower have ended our rivalry and put it behind us."
  te_spr_stood_firm_desc:0 "A superpower told us to turn away from its rival, and we refused."
- te_spr_strain_bar_desc:0 "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!\n\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
+ te_spr_strain_bar_desc:0 "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!"
  te_spr_vow:0 "Declared Non-Aligned"
  te_spr_vow_desc:0 "We have told both superpowers that we will join neither camp."
  te_spr_went_over_desc:0 "We had declared ourselves non-aligned, and we gave it up."
