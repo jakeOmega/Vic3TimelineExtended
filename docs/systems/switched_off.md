@@ -26,15 +26,15 @@ The first five are hidden from players altogether. A trigger goes on by setting 
 
 ## Game rules that start off
 
-Older systems that players can turn on in the game rules menu. They are released and in the player guide, so nothing here is hidden. They are listed because a default is easy to stop questioning.
+Older systems that players can turn on in the game rules menu. They are released and in the player guide, so nothing here is hidden. The owner means World War, Heir Education, aptitude traits and custom religion to stay off for now: good enough to offer, not to run in every game (2026-12-25).
 
-| System | What it adds | Switch | Why it is off, where that is written down |
+| System | What it adds | Switch | Why it is off |
 |---|---|---|---|
-| World War | Ideological tension between great powers building to a world war and its aftermath | `world_war_rule` | No reason recorded |
+| World War | Ideological tension between great powers building to a world war and its aftermath | `world_war_rule` | Still a little undercooked (owner, 2026-12-25) |
 | [Legislated tax code](mod_systems/tax_code.md) | Tax rates set by bills that interest groups must back, or (Light) set directly within the law's range | `te_tax_code_rule` | Experimental. Customs and treaty links, more kinds of promise and the carbon levy are unbuilt ([plans index](../superpowers/README.md)) |
-| [Heir Education](mod_systems/heir_education.md) | Educating the heir, and aptitude traits for rulers and heirs | `heir_education_rule` | No reason recorded |
-| Universal aptitude traits | Aptitude traits for every adult character | `universal_aptitude_traits_rule` | No reason recorded |
-| Custom religion | Founding a religion of your own, rebuilt 2026-12-22 (#2896, #2919, #2921) | `custom_religions_allowed_rule` | No reason recorded. The rebuilt version is unplayed ([play-test](../testing/custom-religion-playtest.md)) |
+| [Heir Education](mod_systems/heir_education.md) | Educating the heir, and aptitude traits for rulers and heirs | `heir_education_rule` | Still a little undercooked (owner, 2026-12-25) |
+| Universal aptitude traits | Aptitude traits for every adult character | `universal_aptitude_traits_rule` | Still a little undercooked (owner, 2026-12-25) |
+| Custom religion | Founding a religion of your own, rebuilt 2026-12-22 (#2896, #2919, #2921) | `custom_religions_allowed_rule` | Too "gamey" to be on for now (owner, 2026-12-25). The rebuilt version is unplayed ([play-test](../testing/custom-religion-playtest.md)) |
 | [Small-economy construction](mod_systems/construction.md) | Cheaper construction for small economies, at three strengths | `te_small_economy_construction_rule` | New in 2026-11 and not play-tested (the rule's own comment) |
 
 Four rules run but have a further setting that isn't the default: Early Unlock for the United Nations, Cultural Hegemony and Covert Warfare ([play-test](../testing/early-unlock-rules-playtest.md)), and Hybrid Cultures under Assimilation Across Heritages.
