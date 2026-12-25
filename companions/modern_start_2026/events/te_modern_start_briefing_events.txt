@@ -70,6 +70,9 @@ te_briefing.2 = {
 			desc = te_briefing.2.d_ties
 		}
 		first_valid = {
+			desc = te_briefing.2.d_debt
+		}
+		first_valid = {
 			triggered_desc = {
 				desc = te_briefing.2.d_people
 				trigger = { te_demog_cohorts_run = yes }
