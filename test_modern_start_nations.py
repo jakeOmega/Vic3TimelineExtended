@@ -86,9 +86,14 @@ class ModernStartNations(unittest.TestCase):
         block = text.split("te_modern_start_settle_governments = {")[1].split("\n}\n")[0]
         days = {tag: int(n) for tag, n in re.findall(r"c:(\w+) \?=.*?days = (\d+)", block, re.S)}
         self.assertEqual(730, days["BHT"])      # votes in 2029
-        self.assertEqual(101, days["HUN"])      # April 12, 2026
+        self.assertEqual(90, days["HUN"])       # April 12, 2026, counted from January 12
         self.assertNotIn("USA", days)
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
+
+    def test_history_notes_every_government_for_the_tenth_day(self):
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
+        wanted = sum(len([g for g in row["ruling"].split(";") if g]) for row in self.nations.values())
+        self.assertEqual(wanted, text.count("name = te_modern_start_government target = ig:"))
 
 
 if __name__ == "__main__":

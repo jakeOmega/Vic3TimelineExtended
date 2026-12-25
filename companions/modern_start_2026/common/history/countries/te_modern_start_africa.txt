@@ -80,6 +80,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
 	}
 	c:AGO ?= {
 		set_country_type = recognized
@@ -177,6 +178,8 @@ COUNTRIES = {
 		set_next_election_date = 2027.8.24
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:BEN ?= {
 		set_country_type = recognized
@@ -278,6 +281,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.4.12
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:BRD ?= {
 		set_country_type = recognized
@@ -361,6 +366,8 @@ COUNTRIES = {
 		set_next_election_date = 2027.5.3
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:BST ?= {
 		set_country_type = recognized
@@ -450,6 +457,8 @@ COUNTRIES = {
 		set_next_election_date = 2027.10.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:BUG ?= {
 		set_country_type = recognized
@@ -551,6 +560,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.1.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:CAF ?= {
 		set_country_type = recognized
@@ -640,6 +651,8 @@ COUNTRIES = {
 		set_next_election_date = 2033.1.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:CIV ?= {
 		set_country_type = recognized
@@ -726,6 +739,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.12.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:CMO ?= {
 		set_country_type = recognized
@@ -827,6 +842,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.1.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:CMR ?= {
 		set_country_type = recognized
@@ -928,6 +945,8 @@ COUNTRIES = {
 		set_next_election_date = 2032.11.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:COG ?= {
 		set_country_type = recognized
@@ -1014,6 +1033,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.3.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:ETH ?= {
 		set_country_type = recognized
@@ -1115,6 +1136,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.6.1
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:GAB ?= {
 		set_country_type = recognized
@@ -1211,6 +1234,8 @@ COUNTRIES = {
 		set_next_election_date = 2032.5.15
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
 	}
 	c:GHA ?= {
 		set_country_type = recognized
@@ -1297,6 +1322,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.1.7
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:GIN ?= {
 		set_country_type = recognized
@@ -1381,6 +1408,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
 	}
 	c:GMB ?= {
 		set_country_type = recognized
@@ -1482,6 +1510,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.12.5
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:GNB ?= {
 		set_country_type = recognized
@@ -1569,6 +1599,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
 	}
 	c:GNQ ?= {
 		set_country_type = recognized
@@ -1656,6 +1687,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.11.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:KEN ?= {
 		set_country_type = recognized
@@ -1742,6 +1775,8 @@ COUNTRIES = {
 		set_next_election_date = 2027.8.10
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:KON ?= {
 		set_country_type = recognized
@@ -1831,6 +1866,8 @@ COUNTRIES = {
 		set_next_election_date = 2028.12.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:LIB ?= {
 		set_country_type = recognized
@@ -1914,6 +1951,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.10.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:MAD ?= {
 		set_country_type = recognized
@@ -2001,6 +2040,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
 	}
 	c:MOS ?= {
 		set_country_type = recognized
@@ -2088,6 +2128,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_armed_forces }
 	}
 	c:MOZ ?= {
 		set_country_type = recognized
@@ -2171,6 +2212,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.10.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:MWI ?= {
 		set_country_type = recognized
@@ -2254,6 +2297,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.10.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:NIG ?= {
 		set_country_type = recognized
@@ -2340,6 +2385,8 @@ COUNTRIES = {
 		set_next_election_date = 2027.1.16
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:NMB ?= {
 		set_country_type = recognized
@@ -2437,6 +2484,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.3.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:RWD ?= {
 		set_country_type = recognized
@@ -2538,6 +2587,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.7.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:SAF ?= {
 		set_country_type = recognized
@@ -2625,6 +2676,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.9.12
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:SEN ?= {
 		set_country_type = recognized
@@ -2726,6 +2779,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.4.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:SIL ?= {
 		set_country_type = recognized
@@ -2827,6 +2882,8 @@ COUNTRIES = {
 		set_next_election_date = 2028.6.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:SOL ?= {
 		set_country_type = unrecognized
@@ -2910,6 +2967,8 @@ COUNTRIES = {
 		set_next_election_date = 2029.12.1
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:SOM ?= {
 		set_country_type = recognized
@@ -2992,6 +3051,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:STP ?= {
 		set_country_type = recognized
@@ -3078,6 +3139,8 @@ COUNTRIES = {
 		set_next_election_date = 2026.7.19
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:SWZ ?= {
 		set_country_type = recognized
@@ -3174,6 +3237,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_landowners }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_devout }
 	}
 	c:TGO ?= {
 		set_country_type = recognized
@@ -3275,6 +3340,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.6.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:TSW ?= {
 		set_country_type = recognized
@@ -3362,6 +3429,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.1.5
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 	c:TZA ?= {
 		set_country_type = recognized
@@ -3463,6 +3532,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.11.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:ZIM ?= {
 		set_country_type = recognized
@@ -3549,6 +3620,8 @@ COUNTRIES = {
 		set_next_election_date = 2030.9.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
 	}
 	c:ZMB ?= {
 		set_country_type = recognized
@@ -3650,5 +3723,7 @@ COUNTRIES = {
 		set_next_election_date = 2026.8.13
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_modern_start_government target = ig:ig_petty_bourgeoisie }
 	}
 }

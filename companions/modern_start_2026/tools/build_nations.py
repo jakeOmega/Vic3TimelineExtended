@@ -295,6 +295,9 @@ def render(group: str) -> str:
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")
         lines += [f"\t\tig:ig_{i} ?= {{ add_ruling_interest_group = yes }}" for i in build_map.tags(row["ruling"])]
+        # The engine forms other governments as the game opens: te_modern_start_seat_governments puts these back
+        lines += [f"\t\tadd_to_variable_list = {{ name = te_modern_start_government target = ig:ig_{i} }}"
+                  for i in build_map.tags(row["ruling"])]
         lines.append("\t}")
     return "\n".join([*lines, "}", ""])
 
