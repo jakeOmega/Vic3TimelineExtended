@@ -86,7 +86,7 @@ te_one_party.1 = {
 			if = {
 				limit = { has_variable = te_ops_won }
 				remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
-				add_modifier = { name = te_ops_army_called months = 24 }
+				add_modifier = { name = te_ops_army_called years = 2 }
 			}
 			te_ops_plot_ends = yes
 		}
@@ -186,7 +186,7 @@ te_one_party.2 = {
 		te_ops_punish_group = yes
 		add_radicals = { value = 0.02 }
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_show_trial }
-		add_modifier = { name = te_ops_show_trial months = 36 }
+		add_modifier = { name = te_ops_show_trial years = 3 }
 		scope:te_ops_rival_now = { kill_character = yes } # REVIEWED 2026-12-25: this event's immediate saves the rival, and its trigger tests that they live
 		custom_tooltip = {
 			text = te_ops_exile_rival_tt
@@ -260,7 +260,7 @@ te_one_party.3 = {
 			limit = { scope:te_ops_fallen ?= { is_character_alive = yes } }
 			scope:te_ops_fallen = { retire_character = yes }
 		}
-		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 15 years = 2 is_decaying = yes }
 		ai_chance = { base = 3 }
 	}
 
@@ -275,12 +275,12 @@ te_one_party.3 = {
 			scope:te_ops_fallen = {
 				interest_group ?= {
 					remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
-					add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+					add_modifier = { name = te_ops_group_purged years = 5 is_decaying = yes }
 				}
 				exile_character_with_martyrdom = yes
 			}
 		}
-		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 10 years = 2 is_decaying = yes }
 		ai_chance = { base = 2 }
 	}
 
@@ -380,7 +380,7 @@ te_one_party.4 = {
 				exile_character_with_martyrdom = yes
 			}
 		}
-		add_modifier = { name = te_ops_purged months = 60 }
+		add_modifier = { name = te_ops_purged years = 5 }
 		add_radicals = { value = 0.04 }
 		custom_tooltip = {
 			text = te_ops_purge_all_tt
@@ -437,7 +437,7 @@ te_one_party.5 = {
 	option = { # Packed
 		name = te_one_party.5.a
 		te_ops_forget_congress = yes
-		add_modifier = { name = te_ops_packed_congress months = 48 }
+		add_modifier = { name = te_ops_packed_congress years = 4 }
 		custom_tooltip = te_ops_packed_tt
 		ai_chance = {
 			base = 1
@@ -463,7 +463,7 @@ te_one_party.5 = {
 		name = te_one_party.5.c
 		default_option = yes
 		te_ops_forget_congress = yes
-		add_modifier = { name = te_ops_open_congress months = 48 }
+		add_modifier = { name = te_ops_open_congress years = 4 }
 		custom_tooltip = te_ops_open_tt
 		ai_chance = {
 			base = 1
@@ -523,13 +523,13 @@ te_one_party.6 = {
 			te_ops_new_leader = { START = 40 }
 			te_ops_show_bars = yes
 		}
-		add_modifier = { name = te_ops_interregnum multiplier = 7 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 7 years = 2 is_decaying = yes }
 		ai_chance = { base = 60 }
 	}
 
 	option = { # Refuse
 		name = te_one_party.6.b
-		add_modifier = { name = te_ops_defied_congress months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_defied_congress years = 2 is_decaying = yes }
 		custom_tooltip = {
 			text = te_ops_defy_tt
 			random = {
