@@ -47,7 +47,9 @@ sr_ai_space_fund_down_due = {
 
 # The AI's ceiling allows the mission of that tier: the pass has reviewed the
 # program (an AI ceiling, not Any Mission, is active) and the ceiling is at
-# or above the mission. Read by the mission decisions' AI weights, so that
+# or above the mission. Since 2026-12-25 the active one is the running
+# mission's own, so an AI takes no Begin decision past it and the monthly pass
+# does every climb. Read by the mission decisions' AI weights, so that
 # no decision takes an AI past its ceiling: script moves a method past the
 # lock, and the engine would then switch the program off a mission its
 # ceiling no longer allows.
