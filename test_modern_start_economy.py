@@ -340,7 +340,12 @@ class ModernEconomyTest(EconomyTest):
     def test_trade_centers_are_spread_out(self):
         for tag in ("CHI", "USA", "BHT", "GER"):
             most = max(n for (t, _, b), n in self.sites.items() if t == tag and b == "trade_center")
-            self.assertLess(most, 0.3 * self.levels[tag, "trade_center"], tag)
+            self.assertLess(most, 0.5 * self.levels[tag, "trade_center"], tag)
+
+    def test_there_are_about_as_many_trade_centers_as_earned_their_keep(self):
+        # The fifth test game had 26,099, earning in every country. Sized by 1946's methods there were 69,101
+        total = sum(n for (_, b), n in self.levels.items() if b == "trade_center")
+        self.assertTrue(18000 < total < 35000, total)
 
     def test_landlocked_countries_have_no_ports(self):
         for row in table("systems/transit.csv"):

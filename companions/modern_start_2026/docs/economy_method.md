@@ -39,8 +39,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   On the newest alone, nearly half of America's workers had no job.
 - **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple
   factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
-- **Trade.** Every country of 30,000 people has a trade center. They get two fifths more than the plan's trade fills (`HEADROOM`), since
-  large mines dig more than planned and other goods are traded too. They stand in ports, or everywhere if the ports are too few, by
+- **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method
+  carries nine times as much as the plainest (`carried`). They get two fifths more than the plan's trade fills (`HEADROOM`), since
+  large mines dig more than planned and other goods are traded too: about 25,000 in all, against 26,099 in the fifth test game. They stand in ports, or everywhere if the ports are too few, by
   the workers there. Landlocked countries get no ports or shipyards. Nauru and Tuvalu are too small for a trade center.
 - **Small states** (under 500,000 people) get no power grid, and no data network or power plant unless it would be used.
 - **Memory.** A country opens a factory in a second state only past ten levels (`TOGETHER`). The files hold about as many buildings
