@@ -1,6 +1,6 @@
 # Rebellions: design, second version (a rebellion is a stage of a political movement)
 
-Status: design under review. The first version (its own record, cause, grievance score, talks, foreign pacts and war) is built on this branch and is replaced by this one. Jake, 2026-12-25: "I worry that this is parallel to the existing political movements and associated civil wars/successions, and private actors. Should we potentially tie it to a movement, with these being options for a high militancy movement that is not militant enough for a civil war, say?"
+Status: design reviewed three times by reviewers that had not seen the reasoning (last section); being built. The first version (its own record, cause, grievance score, talks, foreign pacts and war) is built on this branch and is replaced by this one. Jake, 2026-12-25: "I worry that this is parallel to the existing political movements and associated civil wars/successions, and private actors. Should we potentially tie it to a movement, with these being options for a high militancy movement that is not militant enough for a civil war, say?"
 
 ## 1. The idea
 
@@ -13,7 +13,7 @@ A movement that is angry enough to fight and not strong enough for a civil war *
 | Bombs and assassinations in towns | Private Actors' verbs, Political Violence | nothing |
 | When it becomes a war | vanilla's revolution and secession (activism 0.75 organizes, 1.0 starts) | pushes activism, hands over what the rebels held |
 | A colony leaving | vanilla's secession, then the mod's Wars of Independence | nothing of its own |
-| Ground held in part of a country for years, and an army's campaign against it | a little: Private Actors' Parallel Administration (two years of lost tax in one state), and vanilla's obstinance (lost tax where a people's movement is strong) | **this**. Parallel Administration is folded in: closed while its organization's movement has a rebellion, and one that stands ends when the rebellion begins, with the cleanup a Sweep uses. No tax penalty of its own |
+| Ground held in part of a country for years, and an army's campaign against it | a little: Private Actors' Parallel Administration (two years of lost tax in one state), and vanilla's obstinance (lost tax where a people's movement is strong) | **this**. Parallel Administration is folded in: closed while its organization's movement has a rebellion, and one that stands ends when the rebellion begins, with the cleanup a Sweep uses (taken out of `te_pa_osa_sweep` into a helper). No tax penalty of its own |
 
 ## 2. When a movement takes to the hills
 
@@ -65,18 +65,19 @@ A term already earned fades over two years after the answer changes. It never re
 
 **What the figures give** (a monthly model of sections 3 to 5 and 8, kept as a test; the wing regrows 10 a year, a rebellion past 40 spreads and cuts Reach to 60%). Years to the end, at Army's Reach 0.6; "held" is Ground Held after 12 years:
 
-| Activism, wing, ground, abroad | Hold | Relief | Columns | Villages | Villages with police Sweeps |
-|---|---|---|---|---|---|
-| 0.60, 15, 5, 0 | 6 | calm in 2 | 1 | 2 | 1 |
-| 0.60, 30, 10, 0 | 12 | calm in 2 | 4 | 2 | 2 |
-| 0.60, 45, 15, 15 | 40 held | 35 held | 27 held | 9 | 3 |
-| 0.75, 30, 10, 0 | 11 held | 11 | 5 | 3 | 2 |
-| 0.75, 45, 15, 15 | 43 held | 38 held | civil war in 2 | 10 | 3 |
-| 0.85, 15, 5, 0 | 8 | 6 | 1 | 2 | 1 |
-| 0.85, 30, 10, 0 | 13 held | 12 | civil war in 1 | 3 | 2 |
-| 0.85, 45, 15, 15 | 45 held | 40 held | civil war within 1 | civil war in 2 | 3 |
+| Activism, wing, ground, abroad | Hold | Relief | Columns | Villages | Columns, with Sweeps | Villages, with Sweeps |
+|---|---|---|---|---|---|---|
+| 0.60, 15, 5, 0 | 6 | calm in 2 | 1 | 2 | 1 | 1 |
+| 0.60, 30, 10, 0 | 12 | calm in 2 | 4 | 2 | 1 | 2 |
+| 0.60, 45, 15, 15 | 40 held | 35 held | 27 held | 9 | 5 | 3 |
+| 0.75, 15, 5, 0 | 7 | 5 | 1 | 2 | 1 | 1 |
+| 0.75, 30, 10, 0 | 11 held | 11 | 5 | 3 | 1 | 2 |
+| 0.75, 45, 15, 15 | 43 held | 38 held | civil war in 2 | 10 | 5 | 3 |
+| 0.85, 15, 5, 0 | 8 | 6 | 1 | 2 | 1 | 1 |
+| 0.85, 30, 10, 0 | 13 held | 12 | civil war in 1 | 3 | 1 | 2 |
+| 0.85, 45, 15, 15 | 45 held | 40 held | civil war within 1 | civil war in 2 | civil war within 1 | 3 |
 
-So no answer is best everywhere. Reach 1 finishes most of them in a year or two, and Reach 0.3 rarely finishes a large one by force.
+So no answer is best everywhere. The 0.60 rows mean a movement with a weak organization or none: a strong Armed one keeps activism above that, and there Relief works through its Grievance and a step-down, which the model leaves out. At Reach 1 Columns finish most cases in a year, and Reach 0.3 rarely finishes a large one by force.
 
 ## 5. How one ends
 
@@ -101,7 +102,7 @@ No meter. Columns and Villages add to Political Violence's Resentment, as Privat
 
 ## 8. The AI
 
-Decides twice a year and keeps an answer at least three years. It judges by the movement's activism less what the rebellion itself adds or takes, so its own answer never talks it out of itself. In order: Columns if they would bring the heading to 5 or less; Relief if activism is 0.65 or less; Villages if it can pay and activism is 0.8 or less or Reach 0.6 or more; else Hold the Towns. In the model it changes its answer at most once in a rebellion. A quarter of its reserves is the floor. Private Actors' AI goes on with its Sweeps, prosecutions and terms, which now also move the rebellion.
+Decides twice a year and keeps an answer at least three years. It judges by the movement's activism less what the rebellion itself adds or takes, so its own answer never talks it out of itself. In order: Columns if they would bring the heading to 5 or less; Relief if activism is 0.65 or less (0.72 with an organization, whose Mobilization holds activism up); Villages if it can pay and activism + 0.10 + 0.0015 × the heading under Villages stays below 1; else Hold the Towns. In the model it changes its answer at most once in a rebellion. A quarter of its reserves is the floor. Private Actors' AI goes on with its Sweeps, prosecutions and terms, which now also move the rebellion, but it runs no Sweep while its answer is Relief.
 
 How many organizations are Armed around the world has never been counted. The first test game logs it, and the chance in section 2 is set from that before the switch goes on.
 
@@ -126,3 +127,18 @@ The Grievance score, the three causes, Strength, Bitterness, Offer Talks, War We
 ## 13. The 1946 scripts
 
 Left in place. Each could move over by calling `te_reb_start` on a movement: Greece the communists, Malaya and Kenya a people's movement in the British Empire, Algeria likewise. Kashmir is two states' war and stays its own.
+
+## 14. What the reviews changed
+
+| Raised | Done |
+|---|---|
+| Private Actors steers a movement's activism and would have cancelled what force and Relief do to it | it leaves the rebellion's sum out of what it reads |
+| A rebellion could begin and end in the same month, and begin again at once | separate lines for both, and five years between two of a kind |
+| Parallel Administration and obstinance already take taxes where rebels rule | no tax penalty here; Parallel Administration ends and stays closed |
+| Most rebellions could not be beaten, force cost a strong army nothing, the AI flipped | figures reworked in a model, a cost that never resets, an AI that ignores its own effect |
+| The organization's armed wing hardly counted | it is the largest term |
+| War Weariness repeated Political Violence's Resentment | the meter is gone, one modifier stays |
+| The defeat borrowed from civil wars let rebels re-arm in half a year | a defeat of its own |
+| A small colonial people could never hold ground | their share of the seat counts, not their share of the country |
+
+**Not taken.** Two reviewers' cuts: Relief stays, since without it the only way to calm a movement is a law. Patience at home stays as one modifier, since a far-off campaign wearing out its government was one of the finds this system came from. One rebellion a country for the AI and two for a player: both get two, since the rules should be the same.
