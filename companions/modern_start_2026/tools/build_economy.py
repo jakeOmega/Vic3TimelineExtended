@@ -95,7 +95,7 @@ PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 TIGHT = {"TWN": 0.20}        # the same where no peasants stand by either. In the ninth test game Taiwan had neither from
-                            # April on, pay tripled, and in three games its trade centers then lost their clerks and its chips stayed home
+                            # April on and pay tripled. In the seventh and tenth its trade centers lost their clerks, and chips stayed home
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 UNIONS = 0.1                # what trade unions that approve of their government add to factories (vanilla), twice over if influential
 FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
