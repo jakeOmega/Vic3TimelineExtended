@@ -129,7 +129,7 @@ def game() -> dict[str, dict]:
     from load_order_audit import load_state
     state = load_state(str(REPO))
     return {name: {k: body(v) for k, v in state.get_data(name).items()}
-            for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types")}
+            for name in ("Buildings", "PM Groups", "PMs", "Goods", "Pop Needs", "Buy Packages", "Combat Unit Types", "Ship Types", "Laws")}
 
 
 @cache
@@ -1148,6 +1148,17 @@ def most_scale(tag: str) -> float:
 def scale(tag: str, building: str, levels: float) -> float:
     """What economies of scale add to each level's output and inputs, where this many stand in one state."""
     return SCALE * max(0.0, min(levels - 1, most_scale(tag))) if scales(building) else 0.0
+
+
+@cache
+def by_law(building: str, laws: frozenset[str]) -> float:
+    """What a country's laws add to the output and inputs of every level of a building: lightly regulated banks give town
+    centers a fifth more, split or directed ones nothing. Only estimate_economy.py counts it. The test games behind
+    data/measured.csv had it in every country, so here it would count twice, and poor countries would get too few buildings."""
+    blocks = [game()["Laws"][law] for law in laws]
+    keys = {"building_throughput_add", f"{building}_throughput_add"}
+    return sum(float(body(value)) for block in blocks if "modifier" in block
+               for key, value in body(block["modifier"]).items() if key in keys)
 
 
 def usage(building: str) -> float:

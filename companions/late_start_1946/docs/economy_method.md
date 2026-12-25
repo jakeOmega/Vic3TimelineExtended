@@ -126,6 +126,12 @@ before a test game: prices should sit near base, and few buildings should lose m
 test game a month in, the big countries' GDP came within a fifth but for Japan's, Canada's, Belgium's and Mexico's, and goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
 `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
+Laws count since the balance pass: lightly regulated banks give town centers 20% more output, unregulated ones 25%. America, Belgium,
+France, Czechoslovakia and the Soviet zone lost that 20% when their banking laws were corrected. It costs them little, because
+their towns made more services than people could buy: America, France, Belgium and Czechoslovakia lose under half a percent of
+GDP and the Soviet zone about 2.5%, while services cost 6 to 9 points more in the first four and towns pay about as well as before.
+`build_economy.py` leaves the bonus out (`by_law`): with it, poor countries came out 3% to 5% poorer beside America.
+
 `--real [GOOD]...` sets each country's part of the world's cars, steel, coal, oil, electricity, ships and grain beside its
 real part in 1946 or 1947, from `data/real_output.csv` (sources in `data/sources/real_output.csv`, estimates marked), and
 lists the widest gaps. Until December 25 each country made what it used itself, so 50 countries made cars, America half of
