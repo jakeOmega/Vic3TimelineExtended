@@ -38,7 +38,6 @@ WHITE: RGB = (255, 255, 255)
 BLACK: RGB = (0, 0, 0)
 MARK: RGB = (238, 240, 232)      # numerals and symbols, the cream the game writes in
 SPEED_FONT = "InterDisplay-Bold.otf"
-TITLE_TINT = (0.6, 0.4, 0.6)     # tooltip.gui, "HEADER BG"
 
 
 @dataclass(frozen=True)
@@ -610,12 +609,6 @@ def tooltips(p: Palette):
     yield "tooltip/tooltip_bg", box(200, 200, (6, 6, 194, 194), 5 * k, p.popup)
     yield "tooltip/tooltip_frame", box(200, 200, (4, 4, 196, 196), 6 * k, line=p.line, sh=4)
     yield "tooltip/tooltip_locked", box(180, 180, (0, 0, 180, 180), 6 * k, line=p.accent, lw=5)
-    # Behind a tooltip's title. The .gui multiplies it with a purple at half strength, so the image is the
-    # header color divided by that purple.
-    c = Canvas(650, 110)
-    ends = np.clip(np.minimum(c.y, 110 - c.y) / 5, 0, 1) * np.clip(c.x / 5, 0, 1) * np.clip(1 - c.x / 600, 0, 1)
-    yield "tooltip/tooltip_title_bg", c.paint(ends, tuple(
-        min(255, round(v / t)) for v, t in zip(p.header, TITLE_TINT)))
     c = Canvas(114, 114)
     yield "tooltip/tooltip_icon_frame", c.paint(stroke(c.circle(57, 57, 50), 3), p.line)
 
