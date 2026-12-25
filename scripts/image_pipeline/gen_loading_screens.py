@@ -31,41 +31,50 @@ SCREEN_SIZE = (2560, 1440)  # vanilla's are 3840x2160; a 1344 px render holds no
 
 STYLE = ("detailed oil painting, historical genre scene, natural daylight, rich earthy colors, "
          "visible brushwork, wide cinematic composition, no text, no writing, no watermarks")
+# For scenes rendered after the first round (2026-12-25), whose pictures were yellower and smoother than
+# vanilla's and often signed. The prompt says nothing of text: naming it seems to bring it.
+LOOSE = ("loose gouache concept painting, broad visible brush strokes, soft edges in the distance, cool gray and blue "
+         "shadows with muted natural colors, overcast daylight, wide cinematic composition")
 
-# name: (era, scene, seed picked or None)
+# name: (era, scene, seed picked or None[, style, STYLE unless given])
 SCENES = {
     # Mid-century
     "assembly_line": ("midcentury", "A 1950s car factory, a line of rounded pale green car bodies on a conveyor, a few "
                       "workers in blue overalls fitting doors, tall windows with dusty sunbeams", None),
-    "suburb": ("midcentury", "A new 1950s suburb seen from a low hill, rows of small timber houses half built, "
-               "carpenters on a roof frame in the foreground, a parked rounded pickup truck, summer morning", None),
+    "suburb": ("midcentury", "A new American suburb in 1955 seen from a low hill, curving streets of identical small box "
+               "houses with smooth pastel painted walls and low gray shingle roofs, some still bare wooden frames, two "
+               "carpenters nailing a roof frame in the foreground, thin young trees, a rounded turquoise car", None, LOOSE),
     "container_port": ("midcentury", "A 1960s harbor at dawn, dockers in flat caps standing on the quay watching a crane "
                        "lift a plain steel container onto a cargo ship, older sail-rigged barges behind, gulls", None),
     "launch_steppe": ("midcentury", "A dry grass steppe in the 1950s, a small group of engineers in long coats seen from "
                       "behind beside a parked truck, a distant white rocket climbing on a column of flame", None),
     # Modern
-    "wheat_harvest": ("modern", "Three modern combine harvesters working a golden wheat field in echelon, dust in low "
-                      "sun, a farmer standing beside a pickup in the foreground, grain silos far off", None),
+    "wheat_harvest": ("modern", "Three plain green combine harvesters seen from behind and far off, cutting a huge wheat field "
+                      "side by side, dust trailing from them, a farmer and a child standing in the stubble in the "
+                      "foreground with their backs to us, white wind turbines on the horizon", None, LOOSE),
     "tower_builders": ("modern", "Construction workers in hard hats and harnesses standing on steel beams high above a "
                        "hazy modern city of glass towers at sunrise, a tower crane beside them", None),
     "offshore_wind": ("modern", "A work boat with a crew in orange survival suits approaching tall white wind turbines "
                       "on a green choppy sea, broken clouds and sun shafts", None),
-    "night_market": ("modern", "A crowded evening street market under strings of warm lamps, cooks at steaming stalls, "
-                     "scooters parked at the side, glass towers glowing in the distance, wet pavement", None),
+    "night_market": ("modern", "A riverside park at dusk with open food stalls under plain striped canvas awnings and strings of "
+                     "round paper lanterns, cooks at steaming pans, families eating at long wooden tables, a skyline of "
+                     "tall glass towers across the water", None, LOOSE),
     # Future
-    "seawall": ("future", "Workers in light coats resting on a huge curved concrete sea wall, calm gray sea on one side, "
-                "a green terraced city with trees on its towers on the other, afternoon sun", None),
+    "seawall": ("future", "Workers in light gray coveralls resting on top of a colossal smooth white sea wall that curves to the "
+                "horizon, gray sea on one side, on the other a futuristic city far below the water line, slender white "
+                "towers with gardens on every floor, elevated maglev tracks, small flying craft", None, LOOSE),
     "lunar_base": ("future", "The gray surface of the Moon in hard sunlight, three astronauts in white suits unloading "
                    "crates from a squat lander, low domes half buried in dust, the blue Earth in a black sky", None),
     "mars_greenhouse": ("future", "Inside a long arched greenhouse on Mars, settlers in work clothes tending rows of "
                         "green crops, red desert and pale pink sky beyond the clear panels", None),
-    "shipyard_orbit": ("future", "A large unfinished spacecraft hull in orbit above a sunlit ocean planet, a few small "
-                       "workers in white suits on its open ribs, warm sunlight on bare metal", None),
+    "shipyard_orbit": ("future", "Three astronauts in bulky white space suits and round helmets welding the bare metal ribs of a "
+                       "huge unfinished spaceship, blue sparks, the curve of a cloudy blue planet below them, black sky, "
+                       "hard sunlight from one side", None, LOOSE),
 }
 
 
 def prompts() -> dict[str, str]:
-    return {name: f"{scene}, {STYLE}" for name, (_, scene, _) in SCENES.items()}
+    return {name: f"{scene}, {(*style, STYLE)[0]}" for name, (_, scene, _, *style) in SCENES.items()}
 
 
 def fit(im):
