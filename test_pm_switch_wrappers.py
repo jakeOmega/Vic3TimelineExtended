@@ -62,6 +62,15 @@ class SwitchWrapperTests(unittest.TestCase):
         mark = block(text, "te_mark_script_pm_switch")
         self.assertRegex(mark, r"set_variable = \{ name = te_script_pm_switch days = 2 \}")
 
+    def test_the_wrapper_leaves_a_method_already_running_alone(self):
+        """Activating a method a building already runs adds a second copy of it (2026-12-25)."""
+        text = code((ROOT / WRAPPERS).read_text(encoding="utf-8-sig"))
+        body = " ".join(block(text, "te_activate_production_method").split())
+        self.assertTrue(body.startswith(
+            "if = { limit = { NOT = { any_scope_building = { is_building_type = $BUILDING$"
+            " has_active_production_method = $PM$ } } } te_mark_script_pm_switch = yes activate_production_method = {"),
+            body)
+
     def test_a_building_made_with_methods_is_marked_first(self):
         found = 0
         for path, text in source_files():
