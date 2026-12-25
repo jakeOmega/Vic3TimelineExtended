@@ -190,8 +190,8 @@ SECTIONS = {
     ),
     "international": (
         # A country's seats in international organizations (te_io_apply)
-        "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_seat", "te_io_mod_charter", "te_io_mod_oil",
-        "te_io_mod_rubber", "te_io_mod_coffee", "te_io_mod_tea", "te_io_mod_sugar", "te_io_mod_copper",
+        "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
+        "te_io_mod_xtrd", "te_io_mod_xcon",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:

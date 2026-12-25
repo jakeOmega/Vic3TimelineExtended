@@ -4,14 +4,14 @@
 # ============================================================================
 
 # ---- what can be tuned ------------------------------------------------------
-# Influence a seat takes; held to te_io_mod_seat by test_te_organizations.py.
-te_io_seat_influence = 50
 # Countries that must be willing to join before one can be founded.
 te_io_found_min = 2
 # How much a country must want in (te_io_stance) to join.
 te_io_join_at = 30
-# The most organizations the world holds.
-te_io_max = 14
+# Of one purpose, how many the world holds before the AI founds no more.
+te_io_max = 4
+# How long an organization acts against a country, in months.
+te_io_act_months = 60
 # Months a vote stays open while a player has yet to vote.
 te_io_vote_months = 3
 # Relations a consultation's members grow toward.
@@ -64,14 +64,6 @@ te_io_show_10 = {
 	value = var:te_io_pw
 	multiply = 10
 }
-te_io_show_duty = {
-	value = var:te_io_q
-	multiply = 10
-}
-te_io_show_export = {
-	value = var:te_io_q
-	multiply = 5
-}
 te_io_show_share = {
 	value = var:te_io_sh
 	multiply = 100
@@ -80,6 +72,12 @@ te_io_show_authority = {
 	value = var:te_io_d
 	subtract = 1
 	multiply = 25
+}
+
+# Years since it was founded.
+te_io_age = {
+	value = year
+	subtract = var:te_io_y0
 }
 
 te_io_share_now = {
@@ -114,6 +112,24 @@ te_io_region = {
 	else_if = {
 		limit = { capital ?= { is_in_geographic_region = geographic_region_oceania } }
 		value = 5
+	}
+}
+
+# Influence a seat in scope:te_io_o takes from the country in scope: the more it
+# binds, the more, and twice that from a great power, whose pacts cost more too.
+te_io_price = {
+	value = 50
+	if = {
+		limit = { scope:te_io_o.var:te_io_k = 1 }
+		value = 100
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_k = 2 }
+		value = 75
+	}
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		multiply = 2
 	}
 }
 
@@ -152,40 +168,39 @@ te_io_st_fit = {
 	}
 }
 
-# What the purpose offers it: a country with rivals wants defenders, a poor
-# market a rich one, a producer a price.
+# What the purpose offers it. For defense, each rival it shares with a member
+# draws it in, and each rival among the members keeps it out; for trade, a rich
+# market does.
 te_io_st_need = {
-	value = 0
+	value = 5
 	if = {
 		limit = { scope:te_io_o.var:te_io_k = 1 }
-		add = -5
-		every_rival_country = { add = 15 }
-		if = {
-			limit = { is_at_war = yes }
-			add = 10
+		value = 0
+		every_rival_country = {
+			if = {
+				limit = { te_io_outsider = no }
+				add = -60
+			}
+			else_if = {
+				limit = { te_io_threat = yes }
+				add = 20
+			}
 		}
 		max = 40
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_k = 2 }
-		add = {
+		value = {
 			value = scope:te_io_o.var:te_io_sh
 			multiply = 100
 			max = 25
 		}
 	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_k = 3 }
-		add = 5
-	}
-	else = {
-		add = 25
-	}
 }
 
 # What speaks against it: another of the same purpose, whose bonus would not add
-# up; no influence to spare; a war with a member; a closed country; members of
-# a rival bloc under a common defense.
+# up; no influence for it; a war with a member; a closed country; a common defense
+# with the leader of another bloc.
 te_io_st_against = {
 	value = 0
 	global_var:te_io_store = {
@@ -193,7 +208,6 @@ te_io_st_against = {
 			variable = te_io_all
 			limit = {
 				var:te_io_k = scope:te_io_o.var:te_io_k
-				NOT = { var:te_io_k = 4 }
 				NOT = { this = scope:te_io_o }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_c }
 			}
@@ -202,10 +216,21 @@ te_io_st_against = {
 	}
 	if = {
 		limit = {
-			influence < te_io_seat_influence
 			NOT = { te_io_is_member = yes }
+			OR = {
+				influence < te_io_price
+				# A seat taken this month isn't in the figure yet.
+				has_variable = te_io_jn
+			}
 		}
 		add = -60
+	}
+	else_if = {
+		limit = {
+			te_io_is_member = yes
+			influence < 0
+		}
+		add = -40
 	}
 	if = {
 		limit = {
@@ -223,9 +248,12 @@ te_io_st_against = {
 		limit = {
 			scope:te_io_o.var:te_io_k = 1
 			is_in_power_bloc = yes
-			scope:te_io_o.var:te_io_f ?= {
-				is_in_power_bloc = yes
-				NOT = { is_in_same_power_bloc = scope:te_io_c }
+			scope:te_io_o = {
+				any_in_list = {
+					variable = te_io_m
+					is_power_bloc_leader = yes
+					NOT = { is_in_same_power_bloc = scope:te_io_c }
+				}
 			}
 		}
 		add = -40
@@ -241,8 +269,7 @@ te_io_stance = {
 
 # ---- votes ------------------------------------------------------------------
 # What a member thinks of the motion before scope:te_io_o. Scope: member, with
-# scope:te_io_c the member and scope:te_io_subj the country it is about
-# (admitting and expelling).
+# scope:te_io_c the member and scope:te_io_subj the country it is about.
 te_io_opinion = {
 	value = 0
 	if = {
@@ -289,21 +316,24 @@ te_io_opinion = {
 		}
 		add = -20
 	}
-	else_if = {
-		limit = { scope:te_io_o.var:te_io_mt = 5 }
-		add = {
-			value = 20
-			subtract = {
-				value = scope:te_io_o.var:te_io_q
-				multiply = 15
-			}
-		}
-	}
 	else = {
 		add = {
-			value = scope:te_io_o.var:te_io_q
-			multiply = 15
-			subtract = 25
+			value = scope:te_io_subj.relations:this
+			multiply = -0.8
+		}
+		add = -20
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:te_io_subj type = rivalry } }
+			add = 40
+		}
+		if = {
+			limit = {
+				OR = {
+					has_treaty_alliance_with = { TARGET = scope:te_io_subj }
+					is_in_same_power_bloc = scope:te_io_subj
+				}
+			}
+			add = -80
 		}
 	}
 }
@@ -318,14 +348,14 @@ te_io_deepen_view = {
 	}
 }
 # Votes for that carry the motion: more than were cast against, or two for each
-# one against where it deepens the charter or expels. Scope: organization.
+# one against where it deepens the charter, expels or acts against. Scope: organization.
 te_io_needed = {
 	value = var:te_io_x
 	if = {
 		limit = {
 			OR = {
 				var:te_io_mt = 2
-				var:te_io_mt = 4
+				var:te_io_mt >= 4
 			}
 		}
 		multiply = 2
@@ -348,7 +378,7 @@ te_io_yes_chance = {
 # scope:te_io_target and scope:te_io_att. test_te_organizations.py holds the
 # charter's step.
 te_io_call_chance = {
-	value = 20
+	value = 10
 	add = {
 		value = scope:te_io_target.relations:this
 		multiply = 0.4
@@ -363,19 +393,23 @@ te_io_call_chance = {
 		multiply = 30
 	}
 	if = {
-		limit = { is_at_war = yes }
+		limit = { scope:te_io_o.var:te_io_ad ?= scope:te_io_att }
+		add = 30
+	}
+	# A small country far away has little to send.
+	if = {
+		limit = {
+			country_rank < rank_value:great_power
+			NOT = { te_io_region = scope:te_io_target.te_io_region }
+		}
 		add = -25
 	}
 	if = {
-		limit = { is_in_same_power_bloc = scope:te_io_att }
-		add = -100
-	}
-	if = {
-		limit = { has_truce_with = scope:te_io_att }
-		add = -60
+		limit = { is_at_war = yes }
+		add = -25
 	}
 	min = 2
-	max = 97
+	max = 95
 }
 
 # ---- the AI's month ---------------------------------------------------------
@@ -397,18 +431,16 @@ te_io_found_chance = {
 }
 
 # ---- multipliers ------------------------------------------------------------
-# add_modifier reads a var: against ROOT, a script value against the country.
+# add_modifier reads its multiplier against ROOT, so te_io_refresh runs in an event
+# of the country's own (te_io_events.4).
 te_io_mult_def = { value = var:te_io_v_def }
 te_io_mult_trd = { value = var:te_io_v_trd }
 te_io_mult_con = { value = var:te_io_v_con }
-te_io_mult_seat = { value = var:te_io_v_seat }
+te_io_mult_inf = { value = var:te_io_v_inf }
 te_io_mult_charter = { value = var:te_io_v_charter }
-te_io_mult_oil = { value = var:te_io_v_oil }
-te_io_mult_rubber = { value = var:te_io_v_rubber }
-te_io_mult_coffee = { value = var:te_io_v_coffee }
-te_io_mult_tea = { value = var:te_io_v_tea }
-te_io_mult_sugar = { value = var:te_io_v_sugar }
-te_io_mult_copper = { value = var:te_io_v_copper }
+te_io_mult_xdef = { value = var:te_io_v_xdef }
+te_io_mult_xtrd = { value = var:te_io_v_xtrd }
+te_io_mult_xcon = { value = var:te_io_v_xcon }
 
 # ---- the window -------------------------------------------------------------
 # Scope: country. How many it sits in; whether the Nation tab names them (a
@@ -455,8 +487,4 @@ te_io_pk_now = {
 te_io_pb_now = {
 	value = 0
 	if = { limit = { has_variable = te_io_pb } add = var:te_io_pb }
-}
-te_io_pg_now = {
-	value = 0
-	if = { limit = { has_variable = te_io_pg } add = var:te_io_pg }
 }

@@ -13,8 +13,12 @@ Switch **International Organizations** on in the game rules first. Search `debug
 ## To look at
 
 1. An observer game from 1836 to about 1950: how many organizations there are each decade, of which purposes, and that no
-   country sits in more than about four. None before Pan-Nationalism.
-2. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them.
+   country sits in more than about four. None before Multilateral Alliances. No two rivals in one defense.
+2. Influence: a member's breakdown shows Seats in Organizations at the sum of its seats' prices, not at 1. The multiplier
+   is read in a hidden event for this reason, and a wrong one logs nothing.
+3. The window: the list, a page's rows and the founding page draw with no line in `error.log`, and a press redraws them.
    A container as the item of a player's list is proven elsewhere; an organization's own lists of countries are not.
-3. The rule switched off mid-game: within a month the window is empty and no country holds a `te_io_mod_*` modifier.
-4. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
+4. The rule switched off mid-game: within a month the window is empty and no country holds a `te_io_mod_*` modifier.
+5. A revolution wins in a member: the new government keeps the seat, once, with its modifiers.
+6. An AI attacks a member of a common defense: whether it backs down once the others have joined, and how often a play
+   ends with most of a continent on one side.

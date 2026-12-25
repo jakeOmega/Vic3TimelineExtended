@@ -7059,12 +7059,14 @@
 #
  te_io_events.1.a:0 "Sign the charter."
  te_io_events.1.b:0 "We will watch from outside."
- te_io_events.1.d:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded the [ROOT.GetCountry.GetCustom('te_io_ev_name')], an organization for [ROOT.GetCountry.GetCustom('te_io_ev_kind')], and asks us to take a place in it."
+ te_io_events.1.d_con:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it."
+ te_io_events.1.d_def:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it."
+ te_io_events.1.d_trd:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it."
  te_io_events.1.f:0 "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry."
  te_io_events.1.t:0 "An Invitation to Join"
  te_io_events.2.a:0 "We stand with them."
  te_io_events.2.b:0 "This is not our quarrel."
- te_io_events.2.d:0 "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], a fellow member of the [ROOT.GetCountry.GetCustom('te_io_ev_name')]. The members are asked to stand with it."
+ te_io_events.2.d:0 "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked."
  te_io_events.2.f:0 "The telegram quoted the charter's fifth article in full, then asked for an answer by morning."
  te_io_events.2.t:0 "An Ally Calls"
 

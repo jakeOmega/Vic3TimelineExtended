@@ -93,30 +93,6 @@ te_io_name = {
 		trigger = { var:te_io_nm = 310 }
 		localization_key = te_io_nm_310
 	}
-	text = {
-		trigger = { var:te_io_nm = 401 }
-		localization_key = te_io_nm_401
-	}
-	text = {
-		trigger = { var:te_io_nm = 402 }
-		localization_key = te_io_nm_402
-	}
-	text = {
-		trigger = { var:te_io_nm = 403 }
-		localization_key = te_io_nm_403
-	}
-	text = {
-		trigger = { var:te_io_nm = 404 }
-		localization_key = te_io_nm_404
-	}
-	text = {
-		trigger = { var:te_io_nm = 405 }
-		localization_key = te_io_nm_405
-	}
-	text = {
-		trigger = { var:te_io_nm = 406 }
-		localization_key = te_io_nm_406
-	}
 }
 
 te_io_ev_name = {
@@ -206,30 +182,6 @@ te_io_ev_name = {
 		trigger = { var:te_io_ev_nm ?= 310 }
 		localization_key = te_io_ev_nm_310
 	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 401 }
-		localization_key = te_io_nm_401
-	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 402 }
-		localization_key = te_io_nm_402
-	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 403 }
-		localization_key = te_io_nm_403
-	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 404 }
-		localization_key = te_io_nm_404
-	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 405 }
-		localization_key = te_io_nm_405
-	}
-	text = {
-		trigger = { var:te_io_ev_nm ?= 406 }
-		localization_key = te_io_nm_406
-	}
 }
 
 # ---- the window: scope is the organization ----------------------------------
@@ -245,22 +197,14 @@ te_io_kind_t = {
 		localization_key = te_io_kind_2
 	}
 	text = {
-		trigger = { var:te_io_k = 3 }
-		localization_key = te_io_kind_3
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_kind_4
+		localization_key = te_io_kind_3
 	}
 }
 
 te_io_for_t = {
 	type = container
 	random_valid = no
-	text = {
-		trigger = { var:te_io_g > 0 }
-		localization_key = te_io_for_producers
-	}
 	text = {
 		trigger = { var:te_io_b = 1 var:te_io_rg = 1 }
 		localization_key = te_io_for_region_1
@@ -311,12 +255,8 @@ te_io_gives_t = {
 		localization_key = te_io_gives_2
 	}
 	text = {
-		trigger = { var:te_io_k = 3 }
-		localization_key = te_io_gives_3
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_gives_4
+		localization_key = te_io_gives_3
 	}
 }
 
@@ -332,12 +272,8 @@ te_io_offers_t = {
 		localization_key = te_io_offers_2
 	}
 	text = {
-		trigger = { var:te_io_k = 3 }
-		localization_key = te_io_offers_3
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_offers_4
+		localization_key = te_io_offers_3
 	}
 }
 
@@ -382,12 +318,26 @@ te_io_motion_t = {
 		localization_key = te_io_motion_5
 	}
 	text = {
-		trigger = { var:te_io_mt = 6 }
-		localization_key = te_io_motion_6
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+
+# What acting against a country does to it.
+te_io_acts_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_k = 1 }
+		localization_key = te_io_acts_1
+	}
+	text = {
+		trigger = { var:te_io_k = 2 }
+		localization_key = te_io_acts_2
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_acts_3
 	}
 }
 
@@ -434,45 +384,7 @@ te_io_ev_what = {
 		localization_key = te_io_ev_what_5
 	}
 	text = {
-		trigger = { var:te_io_ev_mt ?= 6 }
-		localization_key = te_io_ev_what_6
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_ev_what_6
-	}
-}
-
-te_io_ev_kind = {
-	type = country
-	random_valid = no
-	text = {
-		trigger = { var:te_io_ev_k ?= 1 }
-		localization_key = te_io_ev_kind_1
-	}
-	text = {
-		trigger = { var:te_io_ev_k ?= 2 }
-		localization_key = te_io_ev_kind_2
-	}
-	text = {
-		trigger = { var:te_io_ev_k ?= 3 }
-		localization_key = te_io_ev_kind_3
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = te_io_ev_kind_4
-	}
-}
-
-te_io_ev_bound = {
-	type = country
-	random_valid = no
-	text = {
-		trigger = { var:te_io_ev_d ?= 1 }
-		localization_key = te_io_ev_bound_no
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = te_io_ev_bound_yes
+		localization_key = te_io_ev_what_0
 	}
 }

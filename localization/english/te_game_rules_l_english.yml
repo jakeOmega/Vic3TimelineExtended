@@ -148,7 +148,7 @@
  setting_te_organizations_disabled:0 "Organizations Disabled"
  setting_te_organizations_disabled_desc:0 "No organizations are founded. Turned off mid-game, those that exist end within a month."
  setting_te_organizations_enabled:0 "Organizations Enabled"
- setting_te_organizations_enabled_desc:0 "Countries can found and join standing organizations for defense, trade, consultation or the price of a good, several at once and whatever bloc they are in. Members vote on who joins and how closely they are bound. This is new and has not been played much."
+ setting_te_organizations_enabled_desc:0 "Countries can found and join standing organizations for defense, trade or consultation, several at once and whatever bloc they are in. Members vote on who joins, how closely they are bound and whom they act against. This is new and has not been played much."
  setting_te_political_violence_disabled:0 "Political Violence Disabled"
  setting_te_political_violence_disabled_desc:0 "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it."
  setting_te_political_violence_enabled:0 "Political Violence Enabled"

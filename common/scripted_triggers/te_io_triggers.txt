@@ -25,42 +25,11 @@ te_io_is_member = {
 	}
 }
 
-# The country is one of the ten largest makers of a good. Scope: country.
-te_io_makes = {
-	"goods_production_rank(g:$G$)" <= 10
-	any_scope_state = {
-		sg:$G$ ?= { state_goods_production >= 5 }
-	}
-}
 
 # The country is of the kind the organization is for. Outsiders may still ask;
 # they are only much less welcome. Scope: country, with scope:te_io_o.
 te_io_fits = {
 	trigger_if = {
-		limit = { scope:te_io_o.var:te_io_g = 1 }
-		te_io_makes = { G = oil }
-	}
-	trigger_else_if = {
-		limit = { scope:te_io_o.var:te_io_g = 2 }
-		te_io_makes = { G = rubber }
-	}
-	trigger_else_if = {
-		limit = { scope:te_io_o.var:te_io_g = 3 }
-		te_io_makes = { G = coffee }
-	}
-	trigger_else_if = {
-		limit = { scope:te_io_o.var:te_io_g = 4 }
-		te_io_makes = { G = tea }
-	}
-	trigger_else_if = {
-		limit = { scope:te_io_o.var:te_io_g = 5 }
-		te_io_makes = { G = sugar }
-	}
-	trigger_else_if = {
-		limit = { scope:te_io_o.var:te_io_g = 6 }
-		te_io_makes = { G = copper }
-	}
-	trigger_else_if = {
 		limit = { scope:te_io_o.var:te_io_b = 1 }
 		te_io_region = scope:te_io_o.var:te_io_rg
 	}
@@ -90,15 +59,11 @@ te_io_fits = {
 # The technology a purpose takes to found. Scope: country.
 te_io_kind_open = {
 	trigger_if = {
-		limit = { var:te_io_pk = 1 }
-		has_technology_researched = multilateral_alliances
-	}
-	trigger_else_if = {
-		limit = { var:te_io_pk = 3 }
-		has_technology_researched = pan-nationalism
+		limit = { var:te_io_pk = 2 }
+		has_technology_researched = international_exchange_standards
 	}
 	trigger_else = {
-		has_technology_researched = international_exchange_standards
+		has_technology_researched = multilateral_alliances
 	}
 }
 
@@ -123,28 +88,22 @@ te_io_idle = {
 	var:te_io_mc <= 0
 }
 
-# Some living organization already does what scope:te_io_o, a draft, would do for
-# its founder: the same purpose, for a group the founder is already in, or
-# the same good.
+# The founder of scope:te_io_o, a draft, already sits in one for the same purpose.
 te_io_taken = {
 	global_var:te_io_store ?= {
 		has_variable_list = te_io_all
 		any_in_list = {
 			variable = te_io_all
 			var:te_io_k = scope:te_io_o.var:te_io_k
-			trigger_if = {
-				limit = { var:te_io_k = 4 }
-				var:te_io_g = scope:te_io_o.var:te_io_g
-			}
-			trigger_else = {
-				is_target_in_variable_list = { name = te_io_m target = scope:te_io_o.var:te_io_f }
-			}
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_o.var:te_io_f }
 		}
 	}
 }
 
-# The world has room for one more. Scope: any.
+# The world has room for one more for the purpose var:te_io_pk, as far as the AI
+# is concerned; a player may always found one. Scope: country.
 te_io_room = {
+	save_temporary_scope_as = te_io_tc
 	trigger_if = {
 		limit = {
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
@@ -154,7 +113,7 @@ te_io_room = {
 				any_in_list = {
 					variable = te_io_all
 					count >= te_io_max
-					has_tag = te_io_org
+					var:te_io_k = scope:te_io_tc.var:te_io_pk
 				}
 			}
 		}
@@ -168,6 +127,151 @@ te_io_outsider = {
 		scope:te_io_o = {
 			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
 		}
+	}
+}
+
+# A member of scope:te_io_o has the country in scope as a rival, or is at war with it.
+te_io_threat = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			OR = {
+				has_diplomatic_pact = { who = scope:te_io_tc type = rivalry }
+				has_war_with = scope:te_io_tc
+			}
+		}
+	}
+}
+
+# ---- what the rest of the mod asks -------------------------------------------
+# A country's te_io_o_def, te_io_o_trd and te_io_o_con point to the organization of
+# each purpose whose bonus it has (te_io_refresh). With the rule off nobody has
+# them, so each of these is a variable that isn't there. $TARGET$ = a country (a
+# scope: reference or ROOT). Scope: country.
+
+# The two are bound to defend each other. Read beside the alliance and the
+# defensive pact: covert_is_friend, te_px_stands_with, te_treaty_parties_have_military_ties.
+te_io_defends_with = {
+	var:te_io_o_def ?= { is_target_in_variable_list = { name = te_io_m target = $TARGET$ } }
+}
+# They consult, or defend each other. Read by the UN's lean (un_lean_proposer,
+# un_lean_target).
+te_io_sits_with = {
+	OR = {
+		te_io_defends_with = { TARGET = $TARGET$ }
+		var:te_io_o_con ?= { is_target_in_variable_list = { name = te_io_m target = $TARGET$ } }
+	}
+}
+# They have taken trade or consultation to the charter's third level. Read by
+# is_aligned_with_root, the road to a regional union.
+te_io_unites_with = {
+	OR = {
+		var:te_io_o_trd ?= {
+			var:te_io_d >= 3
+			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
+		}
+		var:te_io_o_con ?= {
+			var:te_io_d >= 3
+			is_target_in_variable_list = { name = te_io_m target = $TARGET$ }
+		}
+	}
+}
+# The AI's test before it merges a region (te_union_ai_long_partners): ROOT and
+# every constituent have been in one such organization, ten years old or more.
+te_io_union_ripe = {
+	OR = {
+		var:te_io_o_trd ?= { te_io_union_whole = { REGION = $REGION$ } }
+		var:te_io_o_con ?= { te_io_union_whole = { REGION = $REGION$ } }
+	}
+}
+# Scope: organization.
+te_io_union_whole = {
+	var:te_io_d >= 3
+	te_io_age >= 10
+	save_temporary_scope_as = te_io_to
+	NOT = {
+		any_country = {
+			te_is_union_constituent = { REGION = $REGION$ }
+			NOT = { this = ROOT }
+			NOT = { is_subject_of = ROOT }
+			NOT = { var:te_io_o_trd ?= scope:te_io_to }
+			NOT = { var:te_io_o_con ?= scope:te_io_to }
+		}
+	}
+}
+
+# ---- a member is attacked ---------------------------------------------------
+# A play that unifies a region, or settles who leads it, attacks nobody. Held to
+# common/diplomatic_plays/te_unification_plays.txt by the test. Scope: play.
+te_io_play_unifies = {
+	OR = {
+		is_diplomatic_play_type = dp_unify_african_union
+		is_diplomatic_play_type = dp_leadership_african_union
+		is_diplomatic_play_type = dp_leadership_bharat
+		is_diplomatic_play_type = dp_leadership_indonesia
+		is_diplomatic_play_type = dp_unify_european_union
+		is_diplomatic_play_type = dp_leadership_european_union
+		is_diplomatic_play_type = dp_unify_united_north_america
+		is_diplomatic_play_type = dp_leadership_united_north_america
+		is_diplomatic_play_type = dp_unify_united_earth
+		is_diplomatic_play_type = dp_leadership_united_earth
+		is_diplomatic_play_type = dp_leadership_china
+		is_diplomatic_play_type = dp_unify_intermarium
+		is_diplomatic_play_type = dp_leadership_intermarium
+		is_diplomatic_play_type = dp_unify_east_african_federation
+		is_diplomatic_play_type = dp_leadership_east_african_federation
+		is_diplomatic_play_type = dp_unify_dar_al_islam
+		is_diplomatic_play_type = dp_leadership_dar_al_islam
+		is_diplomatic_play_type = dp_unify_balkan_federation
+		is_diplomatic_play_type = dp_leadership_balkan_federation
+		is_diplomatic_play_type = dp_unify_south_american_union
+		is_diplomatic_play_type = dp_leadership_south_american_union
+		is_diplomatic_play_type = dp_unify_southeast_asian_union
+		is_diplomatic_play_type = dp_leadership_southeast_asian_union
+		is_diplomatic_play_type = dp_unify_latin_union
+		is_diplomatic_play_type = dp_leadership_latin_union
+		is_diplomatic_play_type = dp_unify_west_african_federation
+		is_diplomatic_play_type = dp_leadership_west_african_federation
+		is_diplomatic_play_type = dp_unify_east_asian_union
+		is_diplomatic_play_type = dp_leadership_east_asian_union
+		is_diplomatic_play_type = dp_unify_atlantic_union
+		is_diplomatic_play_type = dp_leadership_atlantic_union
+	}
+}
+# The attack a player was asked about still stands: its play, or the war it became.
+te_io_call_stands = {
+	exists = scope:te_io_play
+	exists = scope:te_io_target
+	scope:te_io_target = { is_country_alive = yes }
+}
+# The member in scope can be asked to stand with scope:te_io_target against
+# scope:te_io_att. Not one that is bound to the attacker, whose answer would be no
+# fault of its own; nor one bound to the target by treaty, which that calls
+# already; nor a great power in the World War's opening play, which sorts them
+# into sides itself. Scope: country.
+te_io_callable = {
+	save_temporary_scope_as = te_io_tc
+	is_subject = no
+	NOT = { this = scope:te_io_target }
+	NOT = { is_diplomatic_play_involved_with = scope:te_io_target }
+	NOT = { has_truce_with = scope:te_io_att }
+	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_att } }
+	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_att } }
+	NOT = { has_treaty_alliance_with = { TARGET = scope:te_io_target } }
+	NOT = { has_treaty_defensive_pact_with = { TARGET = scope:te_io_target } }
+	scope:te_io_att = {
+		NOT = { is_subject_of = scope:te_io_tc }
+	}
+	trigger_if = {
+		limit = { is_in_power_bloc = yes }
+		NOT = { is_in_same_power_bloc = scope:te_io_att }
+	}
+	trigger_if = {
+		limit = {
+			scope:te_io_att = { has_variable = ww_brink_chk_target }
+		}
+		country_rank < rank_value:great_power
 	}
 }
 
@@ -242,6 +346,6 @@ te_io_btn_idle = {
 te_io_btn_influence = {
 	custom_tooltip = {
 		text = te_io_need_influence
-		influence >= te_io_seat_influence
+		influence >= te_io_price
 	}
 }

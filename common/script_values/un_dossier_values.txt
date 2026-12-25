@@ -442,7 +442,7 @@ un_lean_self = {
 	}
 }
 
-# TIES TO THE PROPOSER: alliance, bloc, rivalry, relevance and relations.
+# TIES TO THE PROPOSER: alliance, bloc, a seat in one international organization, rivalry, relevance and relations.
 un_lean_proposer = {
 	value = 0
 	if = {
@@ -457,6 +457,10 @@ un_lean_proposer = {
 		if = {
 			limit = { is_in_same_power_bloc = scope:un_vote_proposer }
 			add = 20
+		}
+		if = {
+			limit = { te_io_sits_with = { TARGET = scope:un_vote_proposer } }
+			add = 15
 		}
 		if = {
 			limit = { has_diplomatic_pact = { who = scope:un_vote_proposer type = rivalry } }
@@ -500,6 +504,10 @@ un_lean_target = {
 		if = {
 			limit = { is_in_same_power_bloc = scope:un_vote_target }
 			add = -35
+		}
+		if = {
+			limit = { te_io_sits_with = { TARGET = scope:un_vote_target } }
+			add = -25
 		}
 		if = {
 			limit = { has_diplomatic_pact = { who = scope:un_vote_target type = rivalry } }

@@ -49,3 +49,11 @@ te_io_msg_expelled = {
 	notification_type = feed
 	color = bad
 }
+
+# One has resolved to act against us.
+te_io_msg_against = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

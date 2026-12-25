@@ -6,8 +6,8 @@
 # te_io_o, the organization shown or the founding page's draft, and op, which
 # button. Every block tests `exists = scope:op` before it reads op (#2735).
 
-# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 deepen, 6 loosen, 7 raise
-# the duty, 8 lower it.
+# op: 1 vote for, 2 vote against, 3 apply, 4 leave, 5 deepen, 6 loosen. The effect
+# asks again what it needs, since two players may press at once.
 te_io_act_sgui = {
 	scope = country
 	saved_scopes = { op te_io_o te_io_c }
@@ -24,10 +24,6 @@ te_io_act_sgui = {
 		trigger_else_if = {
 			limit = { scope:op >= 4 }
 			te_io_is_member = yes
-			trigger_if = {
-				limit = { scope:op >= 7 }
-				scope:te_io_o.var:te_io_k = 4
-			}
 		}
 	}
 
@@ -81,20 +77,6 @@ te_io_act_sgui = {
 					scope:te_io_o.var:te_io_d > 1
 				}
 			}
-			trigger_else_if = {
-				limit = { scope:op = 7 }
-				custom_tooltip = {
-					text = te_io_need_duty_low
-					scope:te_io_o.var:te_io_q < 3
-				}
-			}
-			trigger_else_if = {
-				limit = { scope:op = 8 }
-				custom_tooltip = {
-					text = te_io_need_duty_high
-					scope:te_io_o.var:te_io_q > 0
-				}
-			}
 		}
 	}
 
@@ -108,38 +90,41 @@ te_io_act_sgui = {
 			save_scope_as = te_io_mover
 			save_scope_as = te_io_subj
 			if = {
-				limit = { scope:op = 1 }
-				te_io_vote = { L = te_io_vy N = te_io_y }
-				scope:te_io_o = { te_io_motion_check = yes }
-			}
-			else_if = {
-				limit = { scope:op = 2 }
-				te_io_vote = { L = te_io_vn N = te_io_x }
-				scope:te_io_o = { te_io_motion_check = yes }
-			}
-			else_if = {
-				limit = { scope:op = 3 }
-				te_io_motion = { M = 1 }
+				limit = { scope:op <= 2 }
+				if = {
+					limit = {
+						scope:te_io_o = { te_io_waits = { C = te_io_c } }
+					}
+					if = {
+						limit = { scope:op = 1 }
+						te_io_vote = { L = te_io_vy N = te_io_y }
+					}
+					else = {
+						te_io_vote = { L = te_io_vn N = te_io_x }
+					}
+					scope:te_io_o = { te_io_motion_check = yes }
+				}
 			}
 			else_if = {
 				limit = { scope:op = 4 }
 				te_io_part = yes
 			}
 			else_if = {
-				limit = { scope:op = 5 }
-				te_io_motion = { M = 2 }
-			}
-			else_if = {
-				limit = { scope:op = 6 }
-				te_io_motion = { M = 3 }
-			}
-			else_if = {
-				limit = { scope:op = 7 }
-				te_io_motion = { M = 5 }
-			}
-			else_if = {
-				limit = { scope:op = 8 }
-				te_io_motion = { M = 6 }
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				if = {
+					limit = { scope:op = 3 }
+					te_io_motion = { M = 1 }
+				}
+				else_if = {
+					limit = { scope:op = 5 }
+					te_io_motion = { M = 2 }
+				}
+				else_if = {
+					limit = { scope:op = 6 }
+					te_io_motion = { M = 3 }
+				}
 			}
 			root = { te_io_window = yes }
 		}
@@ -147,7 +132,8 @@ te_io_act_sgui = {
 }
 
 # A row's button, about the country of te_io_rw, the row, in the organization the
-# row was drawn for (its te_io_ro). op: 1 propose to admit, 2 propose to expel.
+# row was drawn for (its te_io_ro). op: 1 propose to admit, 2 propose to expel, 3
+# propose to act against.
 te_io_row_sgui = {
 	scope = country
 	saved_scopes = { op te_io_c te_io_rw }
@@ -177,6 +163,13 @@ te_io_row_sgui = {
 				scope:te_io_rw.var:te_io_rs >= te_io_join_at
 			}
 		}
+		trigger_else_if = {
+			limit = { scope:op = 3 }
+			custom_tooltip = {
+				text = te_io_need_free
+				scope:te_io_rw.var:te_io_ro ?= { var:te_io_am <= 0 }
+			}
+		}
 		trigger_else = {
 			custom_tooltip = {
 				text = te_io_need_other
@@ -196,11 +189,20 @@ te_io_row_sgui = {
 			scope:te_io_rw.var:te_io_rx = { save_scope_as = te_io_subj }
 			scope:te_io_rw.var:te_io_ro = { save_scope_as = te_io_o }
 			if = {
-				limit = { scope:op = 1 }
-				te_io_motion = { M = 1 }
-			}
-			else = {
-				te_io_motion = { M = 4 }
+				limit = {
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				if = {
+					limit = { scope:op = 1 }
+					te_io_motion = { M = 1 }
+				}
+				else_if = {
+					limit = { scope:op = 3 }
+					te_io_motion = { M = 5 }
+				}
+				else = {
+					te_io_motion = { M = 4 }
+				}
 			}
 			root = { te_io_window = yes }
 		}
@@ -227,8 +229,8 @@ te_io_view_sgui = {
 	}
 }
 
-# The founding page's choices. op: 1 opens the page; 11 to 14 the purpose, 21 to
-# 25 who it is for, 31 to 36 the good.
+# The founding page's choices. op: 1 opens the page; 11 to 13 the purpose, 21 to
+# 25 who it is for.
 te_io_pick_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -246,19 +248,8 @@ te_io_pick_sgui = {
 				limit = { NOT = { has_variable = te_io_pk } }
 				set_variable = { name = te_io_pk value = 3 }
 				set_variable = { name = te_io_pb value = 1 }
-				set_variable = { name = te_io_pg value = 1 }
 			}
 			if = {
-				limit = { scope:op > 30 }
-				set_variable = {
-					name = te_io_pg
-					value = {
-						value = scope:op
-						subtract = 30
-					}
-				}
-			}
-			else_if = {
 				limit = { scope:op > 20 }
 				set_variable = {
 					name = te_io_pb
@@ -315,10 +306,6 @@ te_io_found_sgui = {
 		custom_tooltip = {
 			text = te_io_need_members
 			scope:te_io_o.var:te_io_wn >= te_io_found_min
-		}
-		custom_tooltip = {
-			text = te_io_need_room
-			te_io_room = yes
 		}
 	}
 

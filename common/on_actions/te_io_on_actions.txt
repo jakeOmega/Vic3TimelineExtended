@@ -55,11 +55,16 @@ te_io_play_opened = {
 		save_scope_as = te_io_play
 		scope:initiator = { save_scope_as = te_io_att }
 		scope:target = { save_scope_as = te_io_target }
-		te_io_call = yes
+		if = {
+			limit = { NOT = { te_io_play_unifies = yes } }
+			te_io_attacked_fellow = yes
+			te_io_call = yes
+		}
 	}
 }
 
-# Root = the play.
+# Root = the play. Who opened it lost its seats beside the target then; those that
+# go to war on its side lose theirs now.
 on_diplo_play_war_start = {
 	on_actions = { te_io_war_opened }
 }
@@ -68,19 +73,27 @@ te_io_war_opened = {
 		te_io_on = yes
 		has_global_variable = te_io_store
 		global_var:te_io_store = { has_variable_list = te_io_all }
-		initiator ?= { has_variable = te_io_v_seat }
+		NOT = { te_io_play_unifies = yes }
+		initiator ?= {
+			is_revolutionary = no
+			is_secessionist = no
+		}
 	}
 	effect = {
 		save_scope_as = te_io_play
-		initiator = { save_scope_as = te_io_att }
 		every_scope_play_involved = {
 			limit = {
 				has_variable = te_io_v_seat
-				NOT = { this = scope:te_io_att }
+				save_temporary_scope_as = te_io_tc
+				scope:te_io_play = { target_is = scope:te_io_tc }
 			}
 			save_scope_as = te_io_target
-			if = {
-				limit = { scope:te_io_play = { target_is = scope:te_io_target } }
+		}
+		if = {
+			limit = { exists = scope:te_io_target }
+			every_scope_initiator_ally = {
+				limit = { has_variable = te_io_v_seat }
+				save_scope_as = te_io_att
 				te_io_attacked_fellow = yes
 			}
 		}

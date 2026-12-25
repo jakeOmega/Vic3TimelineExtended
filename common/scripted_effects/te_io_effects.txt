@@ -5,32 +5,32 @@
 # THE STORE. Global te_io_store, a container whose list te_io_all holds every
 # organization.
 # AN ORGANIZATION is a container tagged te_io_org, with
-#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation, 4 producers
+#   te_io_k    purpose: 1 defense, 2 trade, 3 consultation
 #   te_io_b    who it is for: 1 a region, 2 a heritage, 3 a former empire, 4
 #              countries outside any bloc, 5 anyone
 #   te_io_rg   the region (te_io_region), read when te_io_b is 1
-#   te_io_g    the good of a producers' one (1 oil, 2 rubber, 3 coffee, 4 tea,
-#              5 sugar, 6 copper), 0 for the others
 #   te_io_f    the founder, whose heritage or empire it is
 #   te_io_nm   its name's code (te_io_name_pick)
 #   te_io_d    the charter's level, 1 to 3
-#   te_io_q    the agreed export duty, 0 to 3
 #   te_io_m    list: the members, the one record of who sits where
 #   te_io_n, te_io_sh, te_io_pw   members, share of world GDP, strength
 #   te_io_y0   the year it was founded
+#   te_io_ad, te_io_am   the country it acts against and for how many months more
 #   te_io_mt   the motion before it: 0 none, 1 admit, 2 deepen, 3 loosen, 4
-#              expel, 5 raise the duty, 6 lower it
-#   te_io_mw, te_io_mb   the country it is about, the country that moved it
+#              expel, 5 act against a country
+#   te_io_mw   the country the motion is about
 #   te_io_ml, te_io_mc   months left to vote, months until the next motion
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
 #   te_io_w, te_io_wn    while a draft: the countries willing to join
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
-# modifiers te_io_mod_<x> were last set to. Those with te_io_v_seat are looked
-# at each month. On a player's: te_io_due (a vote waits), te_io_vo and the list
-# te_io_view (the organization shown), te_io_mine (ours), te_io_rm and te_io_rc (the
-# page's rows, containers tagged te_io_row), te_io_pk, te_io_pb, te_io_pg, te_io_dr and the list te_io_dl (the founding page), te_io_ev_*
-# (what the latest notice or event is about).
+# modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
+# bonus it has, which the rest of the mod asks after (te_io_triggers.txt); te_io_jn
+# for the month after it takes a seat. Those with te_io_v_seat are looked at each
+# month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
+# organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
+# containers tagged te_io_row), te_io_pk, te_io_pb, te_io_dr and the list te_io_dl (the
+# founding page), te_io_ev_* (what the latest notice is about).
 # SCOPES. Every effect here reads scope:te_io_o, the organization; most read
 # scope:te_io_c, the country in hand.
 # ============================================================================
@@ -93,7 +93,7 @@ te_io_month = {
 	}
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
-		te_io_refresh = yes
+		trigger_event = { id = te_io_events.4 }
 	}
 	every_country = {
 		limit = { is_player = yes }
@@ -103,6 +103,20 @@ te_io_month = {
 
 # One organization's month. Scope: organization, saved as te_io_o.
 te_io_org_month = {
+	if = {
+		limit = { var:te_io_am > 0 }
+		change_variable = { name = te_io_am add = -1 }
+		if = {
+			limit = {
+				OR = {
+					var:te_io_am <= 0
+					NOT = { var:te_io_ad ?= { is_country_alive = yes } }
+					is_target_in_variable_list = { name = te_io_m target = var:te_io_ad }
+				}
+			}
+			te_io_act_end = yes
+		}
+	}
 	if = {
 		limit = { var:te_io_mt > 0 }
 		change_variable = { name = te_io_ml add = -1 }
@@ -126,7 +140,7 @@ te_io_org_month = {
 			te_io_is_member = yes
 			scope:te_io_c = {
 				is_player = no
-				te_io_stance <= -15
+				te_io_stance < 0
 			}
 		}
 		random = {
@@ -140,18 +154,21 @@ te_io_org_month = {
 # the rest. The list is copied and refilled: a dead entry can't be named to
 # remove it. Scope: organization, saved as te_io_o.
 te_io_prune = {
-	every_in_list = {
-		variable = te_io_m
-		limit = {
-			is_country_alive = yes
-			te_io_can_act = yes
+	if = {
+		limit = { has_variable_list = te_io_m }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_country_alive = yes
+				te_io_can_act = yes
+			}
+			save_scope_as = te_io_c
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_mm target = scope:te_io_c }
+			}
 		}
-		save_scope_as = te_io_c
-		scope:te_io_o = {
-			add_to_variable_list = { name = te_io_mm target = scope:te_io_c }
-		}
+		clear_variable_list = te_io_m
 	}
-	clear_variable_list = te_io_m
 	if = {
 		limit = { has_variable_list = te_io_mm }
 		every_in_list = {
@@ -162,6 +179,25 @@ te_io_prune = {
 			}
 		}
 		clear_variable_list = te_io_mm
+		# A founder that is no more leaves its place to the first of the members, and
+		# nobody else was once in that one's empire.
+		if = {
+			limit = {
+				NOT = { var:te_io_f ?= { is_country_alive = yes } }
+			}
+			ordered_in_list = {
+				variable = te_io_m
+				order_by = prestige
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_io_c
+			}
+			set_variable = { name = te_io_f value = scope:te_io_c }
+			if = {
+				limit = { var:te_io_b = 3 }
+				set_variable = { name = te_io_b value = 5 }
+			}
+		}
 	}
 	te_io_count = yes
 }
@@ -180,7 +216,7 @@ te_io_count = {
 }
 
 # ---- founding ---------------------------------------------------------------
-# A draft of what the country has chosen (te_io_pk, te_io_pb, te_io_pg), with the AI
+# A draft of what the country has chosen (te_io_pk, te_io_pb), with the AI
 # countries that would join. Not yet in the store: te_io_activate puts it there, and
 # whoever drops it destroys it. A companion mod that starts with an organization
 # makes a draft, fills te_io_w as it likes and activates it.
@@ -196,18 +232,11 @@ te_io_draft = {
 		scope:te_io_o = {
 			set_variable = { name = te_io_k value = scope:te_io_fo.var:te_io_pk }
 			set_variable = { name = te_io_b value = scope:te_io_fo.var:te_io_pb }
-			set_variable = { name = te_io_g value = 0 }
-			if = {
-				limit = { scope:te_io_fo.var:te_io_pk = 4 }
-				set_variable = { name = te_io_b value = 5 }
-				set_variable = { name = te_io_g value = scope:te_io_fo.var:te_io_pg }
-			}
 			set_variable = { name = te_io_rg value = scope:te_io_fo.te_io_region }
 			set_variable = { name = te_io_f value = scope:te_io_fo }
 			set_variable = { name = te_io_d value = 1 }
-			set_variable = { name = te_io_q value = 0 }
+			set_variable = { name = te_io_am value = 0 }
 			set_variable = { name = te_io_n value = 1 }
-			set_variable = { name = te_io_sh value = 0 }
 			set_variable = { name = te_io_pw value = 0 }
 			set_variable = { name = te_io_mt value = 0 }
 			set_variable = { name = te_io_ml value = 0 }
@@ -217,6 +246,7 @@ te_io_draft = {
 			set_variable = { name = te_io_wn value = 0 }
 			set_variable = { name = te_io_y0 value = year }
 			add_to_variable_list = { name = te_io_m target = scope:te_io_fo }
+			set_variable = { name = te_io_sh value = te_io_share_now }
 			te_io_name_pick = yes
 		}
 		every_country = {
@@ -244,10 +274,6 @@ te_io_draft = {
 te_io_name_pick = {
 	set_variable = { name = te_io_nm value = 10 }
 	if = {
-		limit = { var:te_io_k = 4 }
-		set_variable = { name = te_io_nm value = var:te_io_g }
-	}
-	else_if = {
 		limit = { var:te_io_b = 1 }
 		set_variable = { name = te_io_nm value = var:te_io_rg }
 	}
@@ -282,7 +308,6 @@ te_io_name_pick = {
 	}
 	if = {
 		limit = {
-			NOT = { var:te_io_k = 4 }
 			global_var:te_io_store ?= {
 				has_variable_list = te_io_all
 				any_in_list = {
@@ -337,7 +362,6 @@ te_io_activate = {
 				te_io_st_against > -200
 				scope:te_io_o.var:te_io_f.relations:this >= 0
 			}
-			te_io_ev_set = yes
 			trigger_event = { id = te_io_events.1 }
 		}
 		else = {
@@ -356,7 +380,10 @@ te_io_join = {
 		scope:te_io_c = { te_io_seat_mark = yes }
 	}
 }
+# Has the country looked at each month (te_io_month), and keeps it from a second
+# seat before the first is paid for.
 te_io_seat_mark = {
+	set_variable = { name = te_io_jn days = 32 }
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
@@ -378,11 +405,12 @@ te_io_part = {
 			}
 		}
 	}
-	scope:te_io_c = { te_io_refresh = yes }
+	scope:te_io_c = { trigger_event = { id = te_io_events.4 } }
 }
 
 # scope:te_io_o ends.
 te_io_dissolve = {
+	scope:te_io_o = { te_io_act_end = yes }
 	every_country = {
 		limit = { is_player = yes }
 		save_scope_as = te_io_c
@@ -390,6 +418,9 @@ te_io_dissolve = {
 			limit = { te_io_is_member = yes }
 			te_io_tell = { MSG = te_io_msg_ended }
 		}
+	}
+	every_country = {
+		limit = { has_variable = te_io_vo }
 		if = {
 			limit = { var:te_io_vo ?= scope:te_io_o }
 			remove_variable = te_io_vo
@@ -410,27 +441,30 @@ te_io_members_refresh = {
 	scope:te_io_o = {
 		every_in_list = {
 			variable = te_io_m
-			te_io_refresh = yes
+			trigger_event = { id = te_io_events.4 }
 		}
 	}
 }
 
 # Reads the country's seats and puts its modifiers right: the best organization
-# of each purpose, the seats' influence, the charters' authority and the duties.
-# Scope: country.
+# of each purpose, the seats' influence, the charters' authority, and what is done
+# against it. Only from te_io_events.4, whose ROOT is the country, since add_modifier
+# reads its multiplier against ROOT; te_io_teardown, where every figure is 0, may
+# call it too. Scope: country.
 te_io_refresh = {
-	save_scope_as = te_io_rf
+	save_scope_as = te_io_c
+	set_variable = { name = te_io_v_seat value = 0 }
 	set_variable = { name = te_io_v_def value = 0 }
 	set_variable = { name = te_io_v_trd value = 0 }
 	set_variable = { name = te_io_v_con value = 0 }
-	set_variable = { name = te_io_v_seat value = 0 }
+	set_variable = { name = te_io_v_inf value = 0 }
 	set_variable = { name = te_io_v_charter value = 0 }
-	set_variable = { name = te_io_v_oil value = 0 }
-	set_variable = { name = te_io_v_rubber value = 0 }
-	set_variable = { name = te_io_v_coffee value = 0 }
-	set_variable = { name = te_io_v_tea value = 0 }
-	set_variable = { name = te_io_v_sugar value = 0 }
-	set_variable = { name = te_io_v_copper value = 0 }
+	set_variable = { name = te_io_v_xdef value = 0 }
+	set_variable = { name = te_io_v_xtrd value = 0 }
+	set_variable = { name = te_io_v_xcon value = 0 }
+	te_io_forget = { N = def }
+	te_io_forget = { N = trd }
+	te_io_forget = { N = con }
 	if = {
 		limit = {
 			te_io_on = yes
@@ -439,28 +473,31 @@ te_io_refresh = {
 		global_var:te_io_store = {
 			every_in_list = {
 				variable = te_io_all
-				limit = {
-					is_target_in_variable_list = { name = te_io_m target = scope:te_io_rf }
-				}
-				save_scope_as = te_io_ro
-				scope:te_io_rf = {
-					change_variable = { name = te_io_v_seat add = 1 }
-					change_variable = {
-						name = te_io_v_charter
-						add = {
-							value = scope:te_io_ro.var:te_io_d
-							subtract = 1
+				save_scope_as = te_io_o
+				if = {
+					limit = { te_io_is_member = yes }
+					scope:te_io_c = {
+						change_variable = { name = te_io_v_seat add = 1 }
+						change_variable = { name = te_io_v_inf add = te_io_price }
+						change_variable = {
+							name = te_io_v_charter
+							add = {
+								value = scope:te_io_o.var:te_io_d
+								subtract = 1
+							}
 						}
+						te_io_best = { N = def K = 1 }
+						te_io_best = { N = trd K = 2 }
+						te_io_best = { N = con K = 3 }
 					}
-					te_io_best = { N = def K = 1 }
-					te_io_best = { N = trd K = 2 }
-					te_io_best = { N = con K = 3 }
-					te_io_duty = { N = oil G = 1 }
-					te_io_duty = { N = rubber G = 2 }
-					te_io_duty = { N = coffee G = 3 }
-					te_io_duty = { N = tea G = 4 }
-					te_io_duty = { N = sugar G = 5 }
-					te_io_duty = { N = copper G = 6 }
+				}
+				else_if = {
+					limit = { var:te_io_ad ?= scope:te_io_c }
+					scope:te_io_c = {
+						te_io_worst = { N = xdef K = 1 }
+						te_io_worst = { N = xtrd K = 2 }
+						te_io_worst = { N = xcon K = 3 }
+					}
 				}
 			}
 		}
@@ -468,32 +505,44 @@ te_io_refresh = {
 	te_io_apply = { N = def }
 	te_io_apply = { N = trd }
 	te_io_apply = { N = con }
-	te_io_apply = { N = seat }
+	te_io_apply = { N = inf }
 	te_io_apply = { N = charter }
-	te_io_apply = { N = oil }
-	te_io_apply = { N = rubber }
-	te_io_apply = { N = coffee }
-	te_io_apply = { N = tea }
-	te_io_apply = { N = sugar }
-	te_io_apply = { N = copper }
+	te_io_apply = { N = xdef }
+	te_io_apply = { N = xtrd }
+	te_io_apply = { N = xcon }
 	if = {
-		limit = { var:te_io_v_seat <= 0 }
+		limit = {
+			var:te_io_v_seat <= 0
+			var:te_io_v_xdef <= 0
+			var:te_io_v_xtrd <= 0
+			var:te_io_v_xcon <= 0
+		}
 		remove_variable = te_io_v_seat
+	}
+}
+te_io_forget = {
+	if = {
+		limit = { has_variable = te_io_o_$N$ }
+		remove_variable = te_io_o_$N$
 	}
 }
 te_io_best = {
 	if = {
 		limit = {
-			scope:te_io_ro.var:te_io_k = $K$
-			var:te_io_v_$N$ < scope:te_io_ro.var:te_io_pw
+			scope:te_io_o.var:te_io_k = $K$
+			var:te_io_v_$N$ < scope:te_io_o.var:te_io_pw
 		}
-		set_variable = { name = te_io_v_$N$ value = scope:te_io_ro.var:te_io_pw }
+		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.var:te_io_pw }
+		set_variable = { name = te_io_o_$N$ value = scope:te_io_o }
 	}
 }
-te_io_duty = {
+te_io_worst = {
 	if = {
-		limit = { scope:te_io_ro.var:te_io_g = $G$ }
-		set_variable = { name = te_io_v_$N$ value = scope:te_io_ro.var:te_io_q }
+		limit = {
+			scope:te_io_o.var:te_io_k = $K$
+			var:te_io_v_$N$ < scope:te_io_o.var:te_io_pw
+		}
+		set_variable = { name = te_io_v_$N$ value = scope:te_io_o.var:te_io_pw }
 	}
 }
 # Sets a modifier again only when its size changed, or when a civil war's winner
@@ -536,8 +585,8 @@ te_io_motion = {
 }
 te_io_motion_open = {
 	scope:te_io_o = {
+		te_io_votes_clear = yes
 		set_variable = { name = te_io_mw value = scope:te_io_subj }
-		set_variable = { name = te_io_mb value = scope:te_io_mover }
 		set_variable = { name = te_io_ml value = te_io_vote_months }
 		set_variable = { name = te_io_y value = 0 }
 		set_variable = { name = te_io_x value = 0 }
@@ -566,12 +615,11 @@ te_io_motion_open = {
 				}
 			}
 		}
-		# Its own mover votes, where the motion is about the mover (a charter or
-		# a duty) and it sits here.
+		# The mover of a change to the charter is also whom it is about, and votes.
 		if = {
 			limit = {
-				var:te_io_mt > 1
-				NOT = { var:te_io_mt = 4 }
+				var:te_io_mt >= 2
+				var:te_io_mt <= 3
 			}
 			scope:te_io_mover = { save_scope_as = te_io_c }
 			te_io_vote = { L = te_io_vy N = te_io_y }
@@ -605,51 +653,7 @@ te_io_motion_check = {
 	}
 }
 
-# Admitting, loosening and the duties take more votes for than against;
-# deepening and expelling take two for each one against.
-te_io_motion_close = {
-	var:te_io_mw ?= { save_scope_as = te_io_c }
-	if = {
-		limit = { te_io_carried = yes }
-		te_io_tell_members = { MSG = te_io_msg_carried }
-		if = {
-			limit = {
-				var:te_io_mt = 1
-				scope:te_io_c = { te_io_can_act = yes }
-			}
-			te_io_join = yes
-		}
-		else_if = {
-			limit = { var:te_io_mt = 2 }
-			change_variable = { name = te_io_d add = 1 }
-		}
-		else_if = {
-			limit = { var:te_io_mt = 3 }
-			change_variable = { name = te_io_d add = -1 }
-		}
-		else_if = {
-			limit = { var:te_io_mt = 4 }
-			te_io_part = yes
-		}
-		else_if = {
-			limit = { var:te_io_mt = 5 }
-			change_variable = { name = te_io_q add = 1 }
-		}
-		else_if = {
-			limit = { var:te_io_mt = 6 }
-			change_variable = { name = te_io_q add = -1 }
-		}
-		set_variable = { name = te_io_mc value = 1 }
-		if = {
-			limit = { var:te_io_mt > 1 }
-			set_variable = { name = te_io_mc value = 6 }
-		}
-	}
-	else = {
-		te_io_tell_members = { MSG = te_io_msg_failed }
-		set_variable = { name = te_io_mc value = 3 }
-	}
-	set_variable = { name = te_io_mt value = 0 }
+te_io_votes_clear = {
 	if = {
 		limit = { has_variable_list = te_io_vy }
 		clear_variable_list = te_io_vy
@@ -658,8 +662,111 @@ te_io_motion_close = {
 		limit = { has_variable_list = te_io_vn }
 		clear_variable_list = te_io_vn
 	}
+}
+
+# Admitting and loosening take more votes for than against; deepening, expelling
+# and acting against take two for each one against. A motion about a country that
+# is no more, or is no longer where the motion found it, lapses unsaid.
+te_io_motion_close = {
+	set_variable = { name = te_io_mc value = 3 }
+	if = {
+		limit = { var:te_io_mw ?= { is_country_alive = yes } }
+		var:te_io_mw = { save_scope_as = te_io_c }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						var:te_io_mt = 4
+						NOT = { te_io_is_member = yes }
+					}
+					AND = {
+						OR = {
+							var:te_io_mt = 1
+							var:te_io_mt = 5
+						}
+						te_io_is_member = yes
+					}
+				}
+			}
+			set_variable = { name = te_io_mc value = 1 }
+		}
+		else_if = {
+			limit = { te_io_carried = yes }
+			te_io_tell_members = { MSG = te_io_msg_carried }
+			set_variable = { name = te_io_mc value = 6 }
+			if = {
+				limit = { var:te_io_mt = 1 }
+				set_variable = { name = te_io_mc value = 1 }
+				te_io_tell_applicant = { MSG = te_io_msg_carried }
+				if = {
+					limit = { scope:te_io_c = { te_io_can_act = yes } }
+					te_io_join = yes
+				}
+			}
+			else_if = {
+				limit = { var:te_io_mt = 2 }
+				change_variable = { name = te_io_d add = 1 }
+			}
+			else_if = {
+				limit = { var:te_io_mt = 3 }
+				change_variable = { name = te_io_d add = -1 }
+			}
+			else_if = {
+				limit = { var:te_io_mt = 4 }
+				te_io_part = yes
+			}
+			else_if = {
+				limit = { var:te_io_mt = 5 }
+				te_io_act_start = yes
+			}
+		}
+		else = {
+			te_io_tell_members = { MSG = te_io_msg_failed }
+			if = {
+				limit = { var:te_io_mt = 1 }
+				te_io_tell_applicant = { MSG = te_io_msg_failed }
+			}
+		}
+	}
+	set_variable = { name = te_io_mt value = 0 }
+	remove_variable = te_io_mw
+	te_io_votes_clear = yes
 	te_io_count = yes
 	te_io_members_refresh = yes
+}
+
+# ---- acting against a country ------------------------------------------------
+# The members have agreed to act against scope:te_io_c for te_io_act_months: a common
+# defense counts on its members against it (te_io_call_chance) and hems in its
+# diplomacy, a common market shuts its goods out, a council condemns it.
+# Scope: organization.
+te_io_act_start = {
+	te_io_act_end = yes
+	set_variable = { name = te_io_ad value = scope:te_io_c }
+	set_variable = { name = te_io_am value = te_io_act_months }
+	every_in_list = {
+		variable = te_io_m
+		change_relations = { country = scope:te_io_c value = -15 }
+	}
+	scope:te_io_c = {
+		if = {
+			limit = { NOT = { has_variable = te_io_v_seat } }
+			set_variable = { name = te_io_v_seat value = 0 }
+		}
+		trigger_event = { id = te_io_events.4 }
+		if = {
+			limit = { is_player = yes }
+			te_io_tell = { MSG = te_io_msg_against }
+		}
+	}
+}
+te_io_act_end = {
+	if = {
+		limit = { has_variable = te_io_ad }
+		var:te_io_ad ?= { trigger_event = { id = te_io_events.4 days = 1 } }
+		remove_variable = te_io_ad
+	}
+	set_variable = { name = te_io_am value = 0 }
 }
 
 # Whether a vote waits for the player anywhere. Scope: country.
@@ -753,14 +860,17 @@ te_io_ai_move = {
 			}
 			4 = {
 				if = {
-					limit = { var:te_io_k = 4 }
-					scope:te_io_mover = { save_scope_as = te_io_subj }
-					if = {
-						limit = { var:te_io_q < 2 }
-						te_io_motion = { M = 5 }
-					}
-					else = {
-						te_io_motion = { M = 6 }
+					limit = { var:te_io_am <= 0 }
+					scope:te_io_mover = {
+						random_rival_country = {
+							limit = {
+								te_io_outsider = yes
+								is_subject = no
+							}
+							save_scope_as = te_io_c
+							save_scope_as = te_io_subj
+							te_io_motion = { M = 5 }
+						}
 					}
 				}
 			}
@@ -773,10 +883,9 @@ te_io_ai_move = {
 # too few are willing. Scope: country.
 te_io_ai_found = {
 	random_list = {
-		30 = { set_variable = { name = te_io_pk value = 1 } }
-		30 = { set_variable = { name = te_io_pk value = 2 } }
-		25 = { set_variable = { name = te_io_pk value = 3 } }
-		15 = { set_variable = { name = te_io_pk value = 4 } }
+		35 = { set_variable = { name = te_io_pk value = 1 } }
+		35 = { set_variable = { name = te_io_pk value = 2 } }
+		30 = { set_variable = { name = te_io_pk value = 3 } }
 	}
 	random_list = {
 		45 = { set_variable = { name = te_io_pb value = 1 } }
@@ -785,25 +894,22 @@ te_io_ai_found = {
 		10 = { set_variable = { name = te_io_pb value = 4 } }
 		10 = { set_variable = { name = te_io_pb value = 5 } }
 	}
-	random_list = {
-		1 = { set_variable = { name = te_io_pg value = 1 } }
-		1 = { set_variable = { name = te_io_pg value = 2 } }
-		1 = { set_variable = { name = te_io_pg value = 3 } }
-		1 = { set_variable = { name = te_io_pg value = 4 } }
-		1 = { set_variable = { name = te_io_pg value = 5 } }
-		1 = { set_variable = { name = te_io_pg value = 6 } }
-	}
 	if = {
 		limit = {
 			te_io_kind_open = yes
-			influence >= te_io_seat_influence
 			te_io_room = yes
+			# Nobody binds others to its defense without someone to fear.
+			trigger_if = {
+				limit = { var:te_io_pk = 1 }
+				any_rival_country = { is_country_alive = yes }
+			}
 		}
 		te_io_draft = yes
 		if = {
 			limit = {
 				exists = scope:te_io_o
 				te_io_fits = yes
+				influence >= te_io_price
 				scope:te_io_o.var:te_io_wn >= te_io_found_min
 				NOT = { te_io_taken = yes }
 			}
@@ -816,10 +922,10 @@ te_io_ai_found = {
 	}
 	remove_variable = te_io_pk
 	remove_variable = te_io_pb
-	remove_variable = te_io_pg
 }
 
-# Members of a council grow a little friendlier each year. Scope: none.
+# Members of a council grow a little friendlier each year: 1 from each side of a
+# pair, so 2. Scope: none.
 te_io_calm = {
 	global_var:te_io_store ?= {
 		if = {
@@ -849,8 +955,8 @@ te_io_calm = {
 
 # ---- a member is attacked ---------------------------------------------------
 # A play has opened against scope:te_io_target: each organization for defense it
-# sits in asks its other members to stand with it, once each. The one who opened
-# the play is no use to ask, nor is its own organization.
+# sits in asks its other members to stand with it, once each (te_io_callable).
+# te_io_attacked_fellow has already put the attacker out of it.
 # Scopes: te_io_play, te_io_att, te_io_target.
 te_io_call = {
 	global_var:te_io_store = {
@@ -859,22 +965,18 @@ te_io_call = {
 			limit = {
 				var:te_io_k = 1
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_target }
-				NOT = { is_target_in_variable_list = { name = te_io_m target = scope:te_io_att } }
 			}
 			save_scope_as = te_io_o
 			every_in_list = {
 				variable = te_io_m
 				limit = {
-					NOT = { this = scope:te_io_target }
 					NOT = { is_in_list = te_io_asked }
-					NOT = { is_diplomatic_play_involved_with = scope:te_io_target }
-					NOT = { is_subject_of = scope:te_io_att }
+					te_io_callable = yes
 				}
 				add_to_temporary_list = te_io_asked
 				save_scope_as = te_io_c
 				if = {
 					limit = { is_player = yes }
-					te_io_ev_set = yes
 					trigger_event = { id = te_io_events.2 }
 				}
 				else = {
@@ -934,7 +1036,7 @@ te_io_answer = {
 te_io_refuse = {
 	scope:te_io_c = {
 		if = {
-			limit = { scope:te_io_o.var:te_io_d >= 2 }
+			limit = { scope:te_io_o ?= { var:te_io_d >= 2 } }
 			change_relations = { country = scope:te_io_target value = -25 }
 			if = {
 				limit = { has_modifier = te_io_forsaken }
@@ -948,14 +1050,13 @@ te_io_refuse = {
 	}
 }
 
-# scope:te_io_att has gone to war with scope:te_io_target: no organization but a
-# producers' one keeps a member that attacks another.
+# scope:te_io_att has opened a play against scope:te_io_target, or gone to war beside
+# whoever did: no organization keeps a member that attacks another.
 te_io_attacked_fellow = {
 	global_var:te_io_store = {
 		every_in_list = {
 			variable = te_io_all
 			limit = {
-				var:te_io_k < 4
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_target }
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_att }
 			}
@@ -1000,14 +1101,14 @@ te_io_repair_after_civil_war = {
 				}
 				if = {
 					limit = {
-						var:te_io_mt > 0
+						has_variable = te_io_mw
 						var:te_io_mw = scope:te_cw_loser
 					}
 					set_variable = { name = te_io_mw value = scope:te_io_c }
 				}
 			}
 		}
-		te_io_refresh = yes
+		trigger_event = { id = te_io_events.4 }
 	}
 }
 
@@ -1035,7 +1136,13 @@ te_io_teardown = {
 		te_io_refresh = yes
 	}
 	every_country = {
-		limit = { is_player = yes }
+		limit = {
+			OR = {
+				is_player = yes
+				has_variable = te_io_vo
+				has_variable = te_io_dr
+			}
+		}
 		te_io_rows_clear = yes
 		te_io_draft_clear = yes
 		if = {
@@ -1055,13 +1162,13 @@ te_io_teardown = {
 }
 
 # ---- notices ----------------------------------------------------------------
-# What a notice or an event says: its text reads the player's own variables,
-# since no text reaches a container by name. Scope: country, a player.
+# What a notice says: its text reads the player's own variables, since no text
+# reaches a container by name. An event stays open while other notices come, so
+# events .1 and .2 name no organization. Scope: country, a player.
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
 	set_variable = { name = te_io_ev_k value = scope:te_io_o.var:te_io_k }
-	set_variable = { name = te_io_ev_d value = scope:te_io_o.var:te_io_d }
 	set_variable = { name = te_io_ev_mt value = scope:te_io_o.var:te_io_mt }
 	if = {
 		limit = { scope:te_io_o = { has_variable = te_io_mw } }
@@ -1071,6 +1178,15 @@ te_io_ev_set = {
 te_io_tell = {
 	te_io_ev_set = yes
 	post_notification = $MSG$
+}
+# The country a motion to admit was about, which sits in no list to be told from.
+te_io_tell_applicant = {
+	scope:te_io_c = {
+		if = {
+			limit = { is_player = yes }
+			te_io_tell = { MSG = $MSG$ }
+		}
+	}
 }
 te_io_tell_members = {
 	scope:te_io_o = {
@@ -1090,7 +1206,7 @@ te_io_window = {
 	te_io_votes_due = yes
 	if = {
 		limit = {
-			NOT = { has_variable = te_io_vo }
+			NOT = { var:te_io_vo ?= { has_tag = te_io_org } }
 			global_var:te_io_store ?= { has_variable_list = te_io_all }
 		}
 		global_var:te_io_store = {
@@ -1137,7 +1253,8 @@ te_io_window = {
 
 # Draws the page of var:te_io_vo: the organization on a list of one, since only a
 # list's item gives the window a container; a row for each of the twelve largest members, and
-# for a member the eight outsiders it is for that most want in.
+# for a member the eight outsiders it is for that most want in and the six largest
+# that some member is at odds with.
 te_io_show = {
 	save_scope_as = te_io_pl
 	te_io_rows_clear = yes
@@ -1197,6 +1314,19 @@ te_io_show = {
 				}
 				clear_variable_list = te_io_asking
 			}
+			ordered_country = {
+				limit = {
+					is_subject = no
+					te_io_outsider = yes
+					te_io_threat = yes
+				}
+				order_by = prestige
+				min = 0
+				max = 6
+				check_range_bounds = no
+				save_scope_as = te_io_c
+				te_io_row = { L = te_io_rh }
+			}
 			scope:te_io_pl = { save_scope_as = te_io_c }
 		}
 	}
@@ -1250,6 +1380,7 @@ te_io_row = {
 te_io_rows_clear = {
 	te_io_list_empty = { L = te_io_rm }
 	te_io_list_empty = { L = te_io_rc }
+	te_io_list_empty = { L = te_io_rh }
 }
 te_io_list_empty = {
 	if = {

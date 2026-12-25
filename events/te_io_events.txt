@@ -6,7 +6,10 @@
 # .2  a fellow member of an organization for defense is attacked: stand with
 #     it or stay out
 # .3  hidden: the self-check of add_target_backers, once a game
-# Sent to players alone, by te_io_activate, te_io_call and te_io_answer
+# .4  hidden: puts a country's modifiers right (te_io_refresh), with ROOT the
+#     country, which add_modifier reads its multiplier against
+# .5  hidden: draws the window again after .1, whose tooltip would walk it
+# .1 and .2 go to players alone, from te_io_activate and te_io_call
 # (common/scripted_effects/te_io_effects.txt). The AI decides in the effect.
 # ============================================================================
 
@@ -16,7 +19,22 @@ te_io_events.1 = {
 	placement = root
 
 	title = te_io_events.1.t
-	desc = te_io_events.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_io_o ?= { var:te_io_k = 1 } }
+				desc = te_io_events.1.d_def
+			}
+			triggered_desc = {
+				trigger = { scope:te_io_o ?= { var:te_io_k = 2 } }
+				desc = te_io_events.1.d_trd
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_io_events.1.d_con
+			}
+		}
+	}
 	flavor = te_io_events.1.f
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
@@ -26,7 +44,10 @@ te_io_events.1 = {
 
 	option = {
 		name = te_io_events.1.a
-		trigger = { influence >= te_io_seat_influence }
+		trigger = {
+			scope:te_io_o ?= { has_tag = te_io_org }
+			influence >= te_io_price
+		}
 		custom_tooltip = te_io_join_tt
 		hidden_effect = {
 			if = {
@@ -35,7 +56,7 @@ te_io_events.1 = {
 				te_io_join = yes
 				scope:te_io_o = { te_io_count = yes }
 				te_io_members_refresh = yes
-				root = { te_io_window = yes }
+				root = { trigger_event = { id = te_io_events.5 } }
 			}
 		}
 	}
@@ -69,10 +90,7 @@ te_io_events.2 = {
 		custom_tooltip = te_io_answer_tt
 		hidden_effect = {
 			if = {
-				limit = {
-					exists = scope:te_io_play
-					exists = scope:te_io_target
-				}
+				limit = { te_io_call_stands = yes }
 				root = { save_scope_as = te_io_c }
 				te_io_answer = yes
 			}
@@ -82,10 +100,16 @@ te_io_events.2 = {
 	option = {
 		name = te_io_events.2.b
 		default_option = yes
-		custom_tooltip = te_io_refuse_tt
+		if = {
+			limit = { scope:te_io_o ?= { var:te_io_d >= 2 } }
+			custom_tooltip = te_io_refuse_bound_tt
+		}
+		else = {
+			custom_tooltip = te_io_refuse_tt
+		}
 		hidden_effect = {
 			if = {
-				limit = { exists = scope:te_io_target }
+				limit = { te_io_call_stands = yes }
 				root = { save_scope_as = te_io_c }
 				te_io_refuse = yes
 			}
@@ -121,4 +145,18 @@ te_io_events.3 = {
 			}
 		}
 	}
+}
+
+te_io_events.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_refresh = yes }
+}
+
+te_io_events.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_window = yes }
 }
