@@ -8111,7 +8111,7 @@
 #
  te_spr.1.a:0 "Then we had better be good at it."
  te_spr.1.d:0 "Wherever diplomats meet, the first question about a new treaty is now the same: what will [SCOPE.sCountry('te_spr_foe').GetName] say, and what will we? Each of us leads a camp of allies, and neither trusts the other. The government is asked to treat the rivalry as a lasting one, with a staff and a budget of its own."
- te_spr.1.f:0 "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\n\n\"Blue for ours and red for theirs,\" the clerk suggested.\n\n\"And the rest?\"\n\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to ask the embassies about each."
+ te_spr.1.f:0 "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\n\n\"Blue for ours and red for theirs,\" the clerk suggested.\n\n\"And the rest?\"\n\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to write to every embassy for advice."
  te_spr.1.t:0 "Two Powers, Two Camps"
  te_spr.2.a:0 "We will come. Put the difficult questions first."
  te_spr.2.b:0 "Decline politely. They want a photograph, not an agreement."
