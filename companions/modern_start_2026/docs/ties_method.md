@@ -42,8 +42,11 @@ months of war, and Israel and the Palestinians at +23.
 - **How long they last:** an embargo made in play can't be broken for 12 months, but one made by script can, at once. The game's AI
   may end any of its own where relations aren't hostile (-80 or less) or its attitude is conciliatory, and only the American one on
   Iran begins that low. In the eighth test game six of the 14 were gone by March 1, 2026.
-  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with one condition added: the AI keeps the
-  table's 14 while Standing Sanctions lasts, five years. A player may end theirs at any time. An embargo still ends by itself if
-  relations rise above -20 or one side loses its interest in the other. Not played yet.
+  An embargo also ends by itself above relations of -20. In the seventh game, which had none, Russia worked on its relations with the
+  United States from January 7 and brought them from -31 to -17 in a year, some 4.4 hundredths of a point a day. The embargoes made
+  in that game cost 1.2 to 1.4 hundredths a day, so the American one on Russia would have ended early in 2027.
+  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with both rules lifted for the table's 14 while
+  Standing Sanctions lasts, five years. A player may end theirs at any time, and one still ends if its maker loses its interest in
+  the target. Not played yet.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
   self-check `modern_start_embargoes` in March and September 2026 names any that didn't last, for instance for want of an interest in the region.

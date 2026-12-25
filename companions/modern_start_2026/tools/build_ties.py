@@ -143,14 +143,25 @@ def entries(block: dict, depth: int) -> list[str]:
 
 
 def embargo_action() -> str:
-    """The game's embargo, which the AI ends unless the two are hostile, kept by the AI where it is one of the table's."""
+    """The game's embargo, which ends when relations are no longer poor and which the AI ends unless they are hostile. Those of
+    the table outlast better relations, and the AI keeps them."""
     _, action = json.loads(VANILLA_ACTIONS.read_text(encoding="utf-8"))["embargo"]
+    stands = {"te_modern_start_embargo_stands": ["=", "yes"]}
     ai = action["ai"][1]
-    ai["will_break"] = ["=", {"NOT": ["=", {"te_modern_start_embargo_stands": ["=", "yes"]}], **ai["will_break"][1]}]
+    ai["will_break"] = ["=", {"NOT": ["=", stands], **ai["will_break"][1]}]
+    (needs_poor_terms,) = [
+        need for _, need in action["pact"][1]["requirement_to_maintain"] if "relations_threshold:poor" in json.dumps(need["trigger"])
+    ]
+    tooltip = needs_poor_terms["trigger"][1]["custom_tooltip"][1]
+    text = tooltip.pop("text")
+    needs_poor_terms["trigger"][1]["custom_tooltip"][1] = {"text": text, "OR": ["=", {**stands, **tooltip}]}
+    warning = needs_poor_terms["show_about_to_break_warning"]
+    warning[1] = {"NOT": ["=", stands], **warning[1]}
     return "\n".join(
         [
-            HEADER + "# The game's own embargo with one line added, the NOT that opens will_break. An embargo made by script has no",
-            "# minimum duration, and in the eighth test game the AI ended six of the 14 it began with by March 1, 2026",
+            HEADER + "# The game's own embargo, but for the three places that ask te_modern_start_embargo_stands. The AI ended six of the 14 it",
+            "# began with by March 1 in the eighth test game: one made by script has no minimum duration. And one ends by itself above",
+            "# relations of -20, where Russia's efforts would bring it and the United States early in 2027",
             "REPLACE:embargo = {",
             *entries(action, 1),
             "}",
