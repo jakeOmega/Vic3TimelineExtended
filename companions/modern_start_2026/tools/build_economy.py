@@ -95,7 +95,8 @@ PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
-FREIGHT = 150               # what a level of a trade center carries a week
+FREIGHT = 2450              # the goods, at base prices, that a level of a trade center carries a week by its plainest method: ten
+                            # trades of about 245 each. Containers and globalization carry five and nine times as much
 HEADROOM = 1.4              # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
                             # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore
 GRID = "building_grid_transfer_station"
@@ -1073,6 +1074,18 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
     return flows
 
 
+@cache
+def carried(methods: tuple[str, ...]) -> float:
+    """The value of goods that a level of a trade center carries a week with these methods."""
+    more = 0.0
+    for name in methods:
+        block = game()["PMs"][name]
+        for part in (body(block["state_modifiers"]) if "state_modifiers" in block else {}).values():
+            if "state_trade_quantity_mult" in body(part):
+                more += float(body(body(part)["state_trade_quantity_mult"]))
+    return FREIGHT * (1 + more)
+
+
 def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
     """{overlord or independent country: the trade centers that carry what its whole market buys and sells abroad}."""
     net: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -1081,7 +1094,20 @@ def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[
             net[within[tag]][good] += amount
     # One more than these goods fill, since the smallest countries buy most of what they use
     people = countries_people()
-    return {tag: HEADROOM * sum(map(abs, net[tag].values())) / FREIGHT + (people[tag] >= TRADING) for tag in set(within.values())}
+    return {tag: HEADROOM * sum(abs(n) * price(good) for good, n in net[tag].items()) / carried(trade_methods()[tag])
+            + (people[tag] >= TRADING) for tag in set(within.values())}
+
+
+@cache
+def trade_methods() -> dict[str, tuple[str, ...]]:
+    """How each country runs its trade centers."""
+    nations = {r["tag"]: r for g in GROUPS for r in build_nations.read_rows("nations", g)}
+    found = {}
+    for t in territories():
+        known = ways("building_trade_center", frozenset(build_nations.nation_techs(nations[t.owner])),
+                     frozenset(build_nations.nation_laws(nations[t.owner]).values()), t.income)
+        found[t.owner] = known[-1].methods if known else ()
+    return found
 
 
 def shipping(t: Territory) -> float:

@@ -42,7 +42,6 @@ WORKING = 0.25              # the share of people who work, which the game logs 
 WAGE_SHARE = 0.55           # the part of GDP paid as wages; taxes, owners and land take the rest
 PRICE_RANGE = 0.999         # the main mod's defines: how far a price goes from its base,
 AT_MOST = 4                 # and how many times as much is sold as bought, or bought as sold, when it gets there
-TRADE = 150                 # what a level of a trade center carries a week, as build_economy sizes them
 NOT_TRADED = {"construction", "merchant_marine", "gold"}
 TO_HIRE = 0.15              # the profit over costs below which a building stops hiring (a vanilla define)
 WAGES = {"academics": 4, "bureaucrats": 4, "clergymen": 3, "clerks": 1.5, "engineers": 3, "farmers": 2, "laborers": 1,
@@ -195,7 +194,7 @@ class Market:
 
 def carry(books: dict[str, tuple[dict, dict]], capacity: dict[str, float]) -> dict[str, dict[str, float]]:
     """{market: {good: what its traders bring in, or take out if below nothing}}, each good from where it is cheap to
-    where it is dear until the prices meet or the trade centers are full."""
+    where it is dear until the prices meet or the trade centers are full. They carry so much worth of goods, at base prices."""
     flows: dict[str, dict[str, float]] = {tag: defaultdict(float) for tag in books}
     left = dict(capacity)
     goods = {g for sold, bought in books.values() for g in sold.keys() | bought.keys()} - set(model.LOCAL) - NOT_TRADED
@@ -214,11 +213,11 @@ def carry(books: dict[str, tuple[dict, dict]], capacity: dict[str, float]) -> di
                     gaps.append(((high - low) * model.price(good), good, seller, buyer))
         for _, good, seller, buyer in sorted(gaps, reverse=True):
             size = min(max(books[seller][0][good], books[seller][1][good]), max(books[buyer][0][good], books[buyer][1][good]))
-            amount = max(0.0, min(0.1 * size, left[seller], left[buyer]))
+            amount = max(0.0, min(0.1 * size, left[seller] / model.price(good), left[buyer] / model.price(good)))
             flows[seller][good] -= amount
             flows[buyer][good] += amount
-            left[seller] -= amount
-            left[buyer] -= amount
+            left[seller] -= amount * model.price(good)
+            left[buyer] -= amount * model.price(good)
     return flows
 
 
@@ -251,7 +250,7 @@ def estimate(power: bool = True) -> tuple[dict[str, Country], dict[str, Market]]
                 for good, amount in g.goods.items():
                     (sold if amount > 0 else used)[good] += abs(amount) * g.levels * c.filled(g)
                 if g.building == "building_trade_center":
-                    capacity[market] += TRADE * g.levels * c.staffed
+                    capacity[market] += model.carried(g.methods) * g.levels * c.staffed
             for good, amount in armies.get(tag, {}).items():
                 used[good] += amount
         sold_in[market], used_in[market] = sold, used
