@@ -160,7 +160,7 @@ class TestState(unittest.TestCase):
 
     def test_the_end_takes_modifiers_with_a_cost(self):
         for name, body in MODIFIERS.items():
-            timed = re.search(rf"name = {name} (multiplier|months)", ALL_SCRIPT)
+            timed = re.search(rf"name = {name} (multiplier|months|years)", ALL_SCRIPT)
             if timed and re.search(r"country_(expenses|authority_cost)_add", body):
                 self.assertIn(f"MODIFIER = {name} ", EFFECTS["te_ops_close"] + EFFECTS["te_ops_clear_rival"], name)
 
@@ -224,6 +224,15 @@ class TestFigures(unittest.TestCase):
                            ("te_ops_plot_below", "concept_te_party_rival_desc"),
                            ("te_ops_personal_needs", "te_ops_personal_needs_tt")):
             self.assertRegex(self.loc[key], rf"\b{VALUES[value]}\b", key)
+
+    def test_whole_years_are_written_as_years(self):
+        """`months = 60` reads "for 4 years" in a tooltip whose text says five."""
+        self.assertEqual(re.findall(r"add_modifier = \{[^}]*months = (?:12|24|36|48|60)\b[^}]*\}", ALL_SCRIPT), [])
+
+    def test_the_bars_link_to_what_makes_them_up(self):
+        """The game's own tooltip on a bar set by script only says "No progress currently"."""
+        for pillar in ("party", "army", "police"):
+            self.assertIn(f"[concept_te_backing_{pillar}]", self.loc[f"te_ops_{pillar}_bar_desc"])
 
     def test_bars_start_where_the_targets_do(self):
         for pillar in ("party", "police"):

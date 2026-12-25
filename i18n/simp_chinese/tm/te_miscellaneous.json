@@ -48788,8 +48788,8 @@
   "zh": "每位指挥官的忠诚度提高#G 15#!。领导人的军中支持取决于他们的平均忠诚度。每年花费我国GDP的0.4%。"
  },
  "te_ops_rival_costs_tt": {
-  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
-  "zh": "领导人在党、军队或警方中的支持下降，取决于对手立足于哪一方。对手所在的[concept_interest_group]越强，领导人损失越多，从10到35。只有当[concept_te_hold_on_power]低于45时，才可能出现阴谋。"
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 50.",
+  "zh": "领导人在党、军队或警方中的支持下降，取决于对手立足于哪一方。对手所在的[concept_interest_group]越强，领导人损失越多，从10到35。只有当[concept_te_hold_on_power]低于50时，才可能出现阴谋。"
  },
  "te_ops_security_built": {
   "en": "A Stronger Security Service",
@@ -66155,6 +66155,10 @@
   "en": "Stocks Seized",
   "zh": "征用库存"
  },
+ "te_prc_row_level": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_prc_stage_now')|0]#! of #v 2#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_prc_stage_now')|0]#!／#v 2#!"
+ },
  "te_prc_row_state_controls": {
   "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
   "zh": "#title 每年物价涨幅：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n被压住：#G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n释放中的[concept_te_pent_up_prices]：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n民众实际支付：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!，它决定$banking_dash_mon_band_label$\\n\\n规避率为#v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!。[concept_te_pent_up_prices]已达#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!。"
@@ -66176,16 +66180,16 @@
   "zh": "无"
  },
  "te_prc_to_ceilings_tt": {
-  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
-  "zh": "我们改为实行#v $te_prc_ceilings_modifier$#!，它能压住#v 2%#!以上至多#v 5#!点通货膨胀。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n三个月内不能再次调整级别。"
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "zh": "我们改为实行#v $te_prc_ceilings_modifier$#!，它能压住#v 2%#!以上至多#v 5#!点通货膨胀。\\n民众实际支付的价格每年的变动约为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n三个月内不能再次调整级别。"
  },
  "te_prc_to_none_tt": {
-  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
-  "zh": "我们的管制结束，[concept_te_pent_up_prices]释放出来。起初这会增加#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#![concept_tax_waste]。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n一年内不能恢复管制。"
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "zh": "我们的管制结束，[concept_te_pent_up_prices]释放出来。起初这会增加#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#![concept_tax_waste]。\\n民众实际支付的价格每年的变动约为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n一年内不能恢复管制。"
  },
  "te_prc_to_rationing_tt": {
-  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
-  "zh": "我们改为实行#v $te_prc_rationing_modifier$#!，它能压住#v 2%#!以上至多#v 10#!点通货膨胀。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n三个月内不能再次调整级别。"
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would change by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "zh": "我们改为实行#v $te_prc_rationing_modifier$#!，它能压住#v 2%#!以上至多#v 10#!点通货膨胀。\\n民众实际支付的价格每年的变动约为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n三个月内不能再次调整级别。"
  },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
