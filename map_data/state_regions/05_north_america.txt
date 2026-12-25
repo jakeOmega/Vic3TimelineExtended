@@ -1270,6 +1270,11 @@ STATE_QUEBEC = {
     }
 
     resource = {
+        type = "building_lithium_mine"
+        undiscovered_amount = 10
+    }
+
+    resource = {
         type = "building_copper_mine"
         discovered_amount = 9
     }

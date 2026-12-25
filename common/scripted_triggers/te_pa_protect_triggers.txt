@@ -87,7 +87,7 @@ te_pa_pr_cm_slot_ok = {
 		OR = {
 			te_pa_private_ownership_ended = yes
 			te_pa_cn_trade_closed = yes
-			scope:te_pa_home.relations:this <= relations_threshold:poor
+			"relations(scope:te_pa_home)" <= relations_threshold:poor
 		}
 	}
 }
@@ -238,7 +238,7 @@ te_pa_pp_can_protect = {
 	NOT = { has_war_with = scope:te_pa_pp_q_home }
 	NOT = { has_diplomatic_pact = { who = scope:te_pa_pp_q_home type = rivalry } }
 	NOT = { scope:te_pa_pp_q_home = { has_diplomatic_pact = { who = prev type = rivalry } } }
-	scope:te_pa_pp_q_home.relations:this > relations_threshold:poor
+	"relations(scope:te_pa_pp_q_home)" > relations_threshold:poor
 }
 
 # ---------------------------------------------------------------------------

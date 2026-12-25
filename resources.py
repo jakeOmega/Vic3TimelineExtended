@@ -54,6 +54,7 @@ SUBGOOD_TO_BGTYPE = {
     "Chromium": "building_chromium_mine",
     "Specialty Alloys": "building_specialty_alloy_metal_mine",
     "Copper": "building_copper_mine",
+    "Oil": "building_oil_rig",
     "Bauxite": "building_bauxite_mine",
     "Precious & Minor Base Metals": "building_precious_minor_base_metal_mine",
     "Nickel & Cobalt": "building_nickel_cobalt_mine",
@@ -79,6 +80,7 @@ SUBGOOD_TO_SPREAD = {
     "Chromium": 25,
     "Specialty Alloys": 50,
     "Copper": 10,
+    "Oil": 5,
     "Bauxite": 10,
     "Precious & Minor Base Metals": 10,
 }
@@ -96,6 +98,7 @@ SUBGOOD_TO_MAX = {
     "Chromium": 200,
     "Specialty Alloys": 200,
     "Copper": 800,
+    "Oil": 100,
     "Bauxite": 200,
     "Precious & Minor Base Metals": 200,
 }

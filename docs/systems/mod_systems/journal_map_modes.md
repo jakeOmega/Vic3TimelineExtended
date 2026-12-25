@@ -41,6 +41,8 @@ Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's ni
 networks plan) adds Illicit Activity in Politics (§ The Map Room, "The twenty-second pass's one").
 The twenty-third (2026-12-25, the owner's ask: "map modes ... for new systems. For example, political violence?") adds
 Political Violence (107, § The Systems' Maps), on its entry too.
+The twenty-fourth (the same day, the owner's pick from the list offered) adds Refugees (108) in Population, the six skills
+(109-114) in a Skills group of their own (§ The Census's Newer Maps), and Resistance (115, § The Systems' Maps).
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -874,6 +876,7 @@ Each pick shows while its system's rule is on.
 | 105 | Leading Firms | none | Private Actors' map wave 2 (brief item 6, 2026-12-19): each of the viewer's states in the color of the firm with the most holdings there, its headquarters, seat, regional headquarters, laboratories, company towns and foundations each counting one (`te_jmap_lf_store`, below, "Leading Firms"). The six firms leading the most states take `te_jmap_lf_1` to `_6`, most first; a state led by any other firm `te_jmap_lf_other`; the hover names the leader and its count. Stored at the pick and each month while it is the pick, cleared otherwise (`te_jmap_lf_monthly`), as One Firm's. A foreign firm's concession is left to Concessions (92) |
 | 106 | Locals by Stage | none | Each state where an organization keeps a local in its own country (`te_jmap_lc_here`, as 102), by the furthest stage among those organizations (`te_jmap_lc_stage`: each local's `te_pa_st_lc_<MV>_stg`, its organization's `te_pa_stage` as the local's last quarter saved it, `te_pa_lc_save`; saved only, never loaded): Moderate slate, Militant yellow, Underground orange, Armed red (`te_jmap_lcs_*`); the hover gives the stage's word (`te_jmap_lcs_word`). A stage reached since a local's last quarter shows at its next |
 | 107 | Political Violence | `je_te_political_violence` | Each country by its Threat (`te_jmap_ct_here`, `te_jmap_ct_threat`; [`counterterrorism.md`](counterterrorism.md)), pale rose to crimson on a fixed curve (73% of the color by 40), since a point of Threat is the same chance of an attack anywhere; a country whose entry never opened pale. A state attacked in the last year striped by its worst attack: a cell's in blue, darker by size (`te_jmap_ct_struck`, the `te_ct_struck_<size>` marks), an organization's in teal (`te_jmap_ct_org_struck`, Private Actors' `te_pa_org_attacked` and `te_pa_org_sabotaged_infra`). The hover adds Public Fear and every kind of attack the state carries, and leaves out which causes are at work, as another country's card does. No store and no pulse: it reads two country variables and the marks |
+| 115 | Resistance | `je_te_resistance`, `je_te_occupation` | Each occupied country by its Resistance (`te_jmap_ins_here`, `te_jmap_ins_level`; [`proxy_war.md`](proxy_war.md)), pale to deep violet, straight from 0 to 100 on a fixed scale, since 20 and 40 mean something; every other country pale. A country being sent arms by the Send Arms pact striped amber, occupied or not (`te_jmap_ins_armed`, `te_px_backers`): the pact is public, so the map tells no secret, and the arms a decolonization event sends don't stripe. The hover adds the main occupier and the number of backers. Both occupation pages draw it, so it has no map button: the system has no tab. No store and no pulse |
 
 **The viewer.** A paint can't reach the player (`is_player` drew nothing under `owner`, 2026-11-05), so the maps of
 "your" country (19, 20) are drawn for `global_var:te_jmap_viewer`: every pick and map button sets it to the player's
@@ -934,6 +937,20 @@ computed it:
   grids joined only by cable aren't neighbours. Twelve colors run out only around a grid with twelve differently
   colored neighbours, which then keeps its own.
 
+## The Census's Newer Maps
+
+Seven maps of what the census already stores (2026-12-25), so none adds a store or a pulse.
+
+- **Refugees (108)**: those taken in from abroad less those who fled abroad, per 1,000 of the state's people
+  (`te_jmap_rf_net`), split at none, fitted to the world. The figures are the state's last census step's (`te_dg_rf_in`,
+  `te_dg_rf_out`, written by `te_demog_rf_take`, which removes them where a step had none), so a state without either is
+  `te_jmap_none`, not "no data". Only the Full census moves refugees, so the pick waits for `te_demog_effects_run`. It leaves
+  out people displaced inside a country and the engine's own leavers. Its button is on the overview's Net Migration cell.
+- **Letters, Science, Mechanics, Crafts, Commerce, Command (109-114)**: the state's skill (`te_dg_sk_<skill>`), each on the
+  world's range for that skill, in one ramp for all six. The hover adds where the skill is heading (`te_dg_skt_<skill>`).
+  Each skill's cell has a button to its own map: `te_jmap_skill_map_button` in the Demographics tab,
+  `te_jmap_state_skill_map_button` in the state panel, which has no `Country` to guard on.
+
 ## The Banking Map
 
 `je_banking_cycle` (`common/journal_entries/je_banking.txt`) colors each country by its cycle's phase, the panel's own
@@ -953,6 +970,7 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
 - `te_jmap_demog_map_button`, in the Demographics tab's header (`te_demog_window_body`, so the Population panel's tab and
   the Timeline Extended window's), left of the "?": one click picks life expectancy and opens the Map Room.
 - `te_jmap_banking_map_button`, in the Banking tab's header (`te_banking_tab_body`): opens `je_banking_cycle`.
+- `te_jmap_refugees_map_button` and the two skill buttons (§ The Census's Newer Maps), each on the cell its map shows.
 - `te_jmap_ct_map_button`, in the header of the Political Violence card on the National Politics tab, the player's own only (`te_own_country_only`: another
   country's panel draws no control).
 - `te_jmap_<system>_map_button` (gw, nuclear, covert, un, ch, seabed, gm, ce, grid), in each system's tab
@@ -986,7 +1004,7 @@ Every map button clears the see-through flag before it opens a page.
   Current Comfort, Tourism Appeal; Pollution, Emissions; Ocean Basins, Grandeur). Each button keeps its own gate, so a census map
   hides while the census doesn't run and a system's map while its rule is off. A group whose every map is gated hides
   with them, header and all (`te_jmap_cat_<key>_sgui`, generated where a group has no map every player sees: today
-  Families and Ages, and Living Conditions too until #1976 gave it maps of its own), and a row whose maps share a gate hides with it, so a closed census leaves
+  Families and Ages and Skills, and Living Conditions too until #1976 gave it maps of its own), and a row whose maps share a gate hides with it, so a closed census leaves
   no empty row's spacing. Until #1974 the Census header stayed with nothing under it. `test_journal_map_modes.py`'s
   `CategoriesTest` holds every pick to one group; `test_journal_map_picks.py` holds the generator. A map that can't be
   drawn until something is chosen elsewhere names that in its `MAPS` row's `ready` (Firm Holdings: `te_jmap_fp_ready =

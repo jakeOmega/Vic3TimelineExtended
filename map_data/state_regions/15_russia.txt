@@ -872,6 +872,11 @@ STATE_AKMOLINSK = {
     max_cold_effect = 0.65
 
     resource = {
+        type = "building_bauxite_mine"
+        undiscovered_amount = 40
+    }
+
+    resource = {
         type = "building_copper_mine"
         discovered_amount = 5
     }
@@ -1376,6 +1381,11 @@ STATE_CHELYABINSK = {
     }
     min_cold_effect = 0.02
     max_cold_effect = 0.63
+
+    resource = {
+        type = "building_graphite_mine"
+        undiscovered_amount = 40
+    }
 
     resource = {
         type = "building_copper_mine"

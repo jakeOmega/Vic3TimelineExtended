@@ -147,7 +147,7 @@ te_pa_cn_site_factor = {
 		multiply = te_pa_cn_cap_double
 	}
 	if = {
-		limit = { owner = { scope:te_pa_home.relations:this <= relations_threshold:poor } }
+		limit = { owner = { "relations(scope:te_pa_home)" <= relations_threshold:poor } }
 		multiply = te_pa_cn_cap_double
 	}
 	if = {
@@ -873,7 +873,7 @@ te_pa_cn_trouble_value = {
 	value = te_pa_cn_t_unrest
 	if = { limit = { scope:te_pa_cn_host = { te_pa_private_ownership_ended = yes } } add = te_pa_cn_t_law_hostile }
 	else_if = { limit = { scope:te_pa_cn_host = { te_pa_cn_trade_closed = yes } } add = te_pa_cn_t_law_closed }
-	if = { limit = { scope:te_pa_cn_host = { scope:te_pa_home.relations:this <= relations_threshold:poor } } add = te_pa_cn_t_gov }
+	if = { limit = { scope:te_pa_cn_host = { "relations(scope:te_pa_home)" <= relations_threshold:poor } } add = te_pa_cn_t_gov }
 	if = { limit = { var:te_pa_cn_w_rival_on ?= 1 } add = te_pa_cn_t_rival }
 	if = { limit = { te_pa_cn_host_presses = yes } add = te_pa_cn_t_host_firm }
 	if = { limit = { var:te_pa_cn_w_kind ?= 2 } add = te_pa_cn_t_native }
@@ -1142,7 +1142,7 @@ te_pa_ex_law_part = {
 }
 te_pa_ex_gov_part = {
 	value = 0
-	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
+	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_cn_host = { "relations(scope:te_pa_ex_chome)" <= relations_threshold:poor } } value = te_pa_ex_gov_term }
 }
 te_pa_ex_firm_part = {
 	value = 0

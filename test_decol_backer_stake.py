@@ -55,7 +55,7 @@ class TestBackerStake(unittest.TestCase):
         cls.on_actions = _read("common/on_actions/extra_on_actions.txt")
 
     def test_arming_records_the_stake(self):
-        for var in ("decol_iw_stake_in", "decol_iw_stake_metropole", "decol_iw_stake_sent", "decol_iw_stake_state"):
+        for var in ("decol_iw_stake_in", "decol_iw_stake_metropole", "decol_iw_stake_sent", "decol_iw_stake_state", "decol_iw_stake_region"):
             self.assertIn(f"name = {var}", self.begin)
 
     def test_payment_counts_and_end_settles(self):
@@ -70,12 +70,20 @@ class TestBackerStake(unittest.TestCase):
 
     def test_settle_is_hidden_and_clears(self):
         self.assertIn("hidden = yes", self.settle)
-        for var in ("decol_iw_stake_in", "decol_iw_stake_metropole", "decol_iw_stake_state",
+        for var in ("decol_iw_stake_in", "decol_iw_stake_metropole", "decol_iw_stake_state", "decol_iw_stake_region",
                     "decol_iw_stake_sent", "decol_iw_stake_scale"):
             self.assertIn(f"remove_variable = {var}", self.settle)
 
     def test_leak_on_capital_and_neighbours(self):
-        self.assertIn("decol_leave_arms_behind = yes", self.settle)
+        self.assertIn("decol_leave_arms_at = { STATE = decol_iw_stake_state REGION = decol_iw_stake_region }", self.settle)
+        at = _block(_read("common/scripted_effects/decolonization_war_effects.txt"), r"^decol_leave_arms_at\s*=\s*\{")
+        # a state the peace merged away has no owner: a standing part of its region takes the arms
+        self.assertIn("var:$STATE$ ?= { exists = owner }", at)
+        self.assertIn("random_scope_state", at)
+        self.assertEqual(at.count("decol_leave_arms_behind = yes"), 2)
+        proxy = _read("common/scripted_effects/te_proxy_war_effects.txt")
+        self.assertIn("decol_leave_arms_at = { STATE = te_px_state REGION = te_px_region }", proxy)
+        self.assertIn("remove_variable = te_px_region", proxy)
         leak = _block(_read("common/scripted_effects/decolonization_war_effects.txt"),
                       r"^decol_leave_arms_behind\s*=\s*\{")
         self.assertEqual(leak.count("name = decol_arms_leak_modifier"), 2)

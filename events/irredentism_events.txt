@@ -1052,7 +1052,7 @@ irredentism.3 = {
 			NOT = { THIS = ROOT }
 			NOT = { is_country_type = decentralized }
 			irr_target_same_nation = yes
-			ROOT.relations:THIS >= relations_threshold:amicable
+			relations:root >= relations_threshold:amicable
 			any_scope_state = {
 				irr_claimed_populated_home_state = yes
 			}
@@ -1070,7 +1070,7 @@ irredentism.3 = {
 				NOT = { THIS = ROOT }
 				NOT = { is_country_type = decentralized }
 				irr_target_same_nation = yes
-				ROOT.relations:THIS >= relations_threshold:amicable
+				relations:root >= relations_threshold:amicable
 				any_scope_state = {
 					irr_claimed_populated_home_state = yes
 				}

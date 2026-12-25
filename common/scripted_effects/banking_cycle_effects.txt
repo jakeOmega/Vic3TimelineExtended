@@ -2913,7 +2913,7 @@ banking_cycle_spread_contagion = {
 						add = 10
 					}
 					modifier = {
-						trigger = { scope:banking_crash_origin_country.relations:THIS >= relations_threshold:cordial }
+						trigger = { "relations(scope:banking_crash_origin_country)" >= relations_threshold:cordial }
 						add = 1.5
 					}
 					modifier = {
