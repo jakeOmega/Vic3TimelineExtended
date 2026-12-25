@@ -390,6 +390,11 @@ te_ecw.6 = {
 			custom_tooltip = {
 				text = te_ecw_tt_greece_guaranteed
 				te_late_start_give_guarantee = { BY = USA FOR = GRE NAME = te_late_start_treaty_truman_doctrine }
+				# A promise, not a place in America's bloc (docs/ties_method.md)
+				c:GRE ?= {
+					te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
+					add_modifier = { name = te_late_start_no_strings months = 60 }
+				}
 			}
 		}
 		te_ecw_raise_tension = { BY = 10 }
@@ -510,6 +515,11 @@ te_ecw.7 = {
 			custom_tooltip = {
 				text = te_ecw_tt_turkey_guaranteed
 				te_late_start_give_guarantee = { BY = USA FOR = TUR NAME = te_late_start_treaty_truman_doctrine }
+				# A promise, not a place in America's bloc (docs/ties_method.md)
+				c:TUR ?= {
+					te_ecw_drop_modifier = { NAME = te_late_start_no_strings }
+					add_modifier = { name = te_late_start_no_strings months = 60 }
+				}
 			}
 		}
 		if = {

@@ -321,6 +321,7 @@ te_late_start_one_germany = {
 		}
 		hidden_effect = {
 			te_ls_statute_ends = yes
+			te_ls_may_have_army = yes
 			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }

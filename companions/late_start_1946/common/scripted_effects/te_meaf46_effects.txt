@@ -751,7 +751,15 @@ te_meaf46_second_coup = {
 			limit = { has_template = te_meaf46_SYR_husni_al_zaim }
 			save_scope_as = te_meaf46_fallen
 		}
-		te_meaf46_seat_new = { WHO = te_meaf46_SYR_hashim_al_atassi }
+		create_character = {
+			template = te_meaf46_SYR_hashim_al_atassi
+			on_created = {
+				set_as_interest_group_leader = yes
+				set_character_as_ruler = yes
+				# He is 74 by now, and the engine would soon have him dead. From August 1949 to December 5, 1960
+				te_late_start_lives_on = { DAYS = 4130 }
+			}
+		}
 		scope:te_meaf46_fallen ?= { kill_character = yes } # REVIEWED 2026-12-24: only al-Za'im, only in the event that reports it
 	}
 }
