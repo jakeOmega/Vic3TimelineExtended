@@ -32,6 +32,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1978.11.29
 			set_company_state_region = s:STATE_MYSORE
 		}
+		add_company = company_type:company_infosys
+		company:company_infosys = {
+			set_company_establishment_date = 1981.7.2
+			set_company_state_region = s:STATE_MYSORE
+		}
 		add_company = company_type:company_jsw_steel
 		company:company_jsw_steel = {
 			set_company_establishment_date = 1994.3.15
@@ -72,7 +77,24 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_RIO_DE_JANEIRO
 		}
 	}
+	c:CAN ?= {
+		add_company = company_type:company_shopify
+		company:company_shopify = {
+			set_company_establishment_date = 2006.6.2
+			set_company_state_region = s:STATE_ONTARIO
+		}
+	}
 	c:CHI ?= {
+		add_company = company_type:company_alibaba
+		company:company_alibaba = {
+			set_company_establishment_date = 1999.4.4
+			set_company_state_region = s:STATE_ZHEJIANG
+		}
+		add_company = company_type:company_bytedance
+		company:company_bytedance = {
+			set_company_establishment_date = 2012.3.13
+			set_company_state_region = s:STATE_BEIJING
+		}
 		add_company = company_type:company_catl
 		company:company_catl = {
 			set_company_establishment_date = 2011.12.16
@@ -88,6 +110,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1987.9.15
 			set_company_state_region = s:STATE_GUANGDONG
 		}
+		add_company = company_type:company_tencent
+		company:company_tencent = {
+			set_company_establishment_date = 1998.11.11
+			set_company_state_region = s:STATE_GUANGDONG
+		}
 	}
 	c:DEN ?= {
 		add_company = company_type:company_ap_moller
@@ -101,6 +128,13 @@ COUNTRIES = {
 		company:company_suez_company = {
 			set_company_establishment_date = 1956.7.26
 			set_company_state_region = s:STATE_LOWER_EGYPT
+		}
+	}
+	c:FIN ?= {
+		add_company = company_type:company_nokia
+		company:company_nokia = {
+			set_company_establishment_date = 1865.5.12
+			set_company_state_region = s:STATE_UUSIMAA
 		}
 	}
 	c:FRA ?= {
@@ -158,6 +192,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1889.4.13
 			set_company_state_region = s:STATE_NORTH_RHINE
 		}
+		add_company = company_type:company_sap
+		company:company_sap = {
+			set_company_establishment_date = 1972.4.1
+			set_company_state_region = s:STATE_BADEN
+		}
 		add_company = company_type:company_siemens_and_halske
 		company:company_siemens_and_halske = {
 			set_company_establishment_date = 1847.10.12
@@ -214,6 +253,16 @@ COUNTRIES = {
 		add_company = company_type:company_mitsubishi
 		company:company_mitsubishi = {
 			set_company_establishment_date = 1950.1.11
+			set_company_state_region = s:STATE_KANTO
+		}
+		add_company = company_type:company_nintendo
+		company:company_nintendo = {
+			set_company_establishment_date = 1889.9.23
+			set_company_state_region = s:STATE_KYOTO
+		}
+		add_company = company_type:company_softbank
+		company:company_softbank = {
+			set_company_establishment_date = 1981.9.3
 			set_company_state_region = s:STATE_KANTO
 		}
 		add_company = company_type:company_sony
@@ -284,13 +333,6 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_LUZON
 		}
 	}
-	c:ROM ?= {
-		add_company = company_type:company_romanian_star
-		company:company_romanian_star = {
-			set_company_establishment_date = 1997.10.27
-			set_company_state_region = s:STATE_WALLACHIA
-		}
-	}
 	c:RUS ?= {
 		add_company = company_type:company_gazprom
 		company:company_gazprom = {
@@ -359,7 +401,26 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_NORRLAND
 		}
 	}
+	c:TWN ?= {
+		add_company = company_type:company_tsmc
+		company:company_tsmc = {
+			set_company_establishment_date = 1987.2.21
+			set_company_state_region = s:STATE_FORMOSA
+		}
+	}
+	c:UKR ?= {
+		add_company = company_type:company_galician_carpathian_oil
+		company:company_galician_carpathian_oil = {
+			set_company_establishment_date = 1994.3.31
+			set_company_state_region = s:STATE_KIEV
+		}
+	}
 	c:USA ?= {
+		add_company = company_type:company_amazon
+		company:company_amazon = {
+			set_company_establishment_date = 1994.7.5
+			set_company_state_region = s:STATE_WASHINGTON
+		}
 		add_company = company_type:company_apple
 		company:company_apple = {
 			set_company_establishment_date = 1976.4.1
@@ -375,10 +436,25 @@ COUNTRIES = {
 			set_company_establishment_date = 1903.6.16
 			set_company_state_region = s:STATE_MICHIGAN
 		}
+		add_company = company_type:company_google
+		company:company_google = {
+			set_company_establishment_date = 1998.9.4
+			set_company_state_region = s:STATE_CALIFORNIA
+		}
 		add_company = company_type:company_lockheed_martin
 		company:company_lockheed_martin = {
 			set_company_establishment_date = 1995.3.15
 			set_company_state_region = s:STATE_MARYLAND
+		}
+		add_company = company_type:company_microsoft
+		company:company_microsoft = {
+			set_company_establishment_date = 1975.4.4
+			set_company_state_region = s:STATE_WASHINGTON
+		}
+		add_company = company_type:company_nvidia
+		company:company_nvidia = {
+			set_company_establishment_date = 1993.4.5
+			set_company_state_region = s:STATE_CALIFORNIA
 		}
 		add_company = company_type:company_standard_oil
 		company:company_standard_oil = {

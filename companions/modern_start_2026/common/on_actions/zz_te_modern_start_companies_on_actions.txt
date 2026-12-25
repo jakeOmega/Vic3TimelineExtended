@@ -34,6 +34,10 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: BHT company_biocon"
 		}
 		if = {
+			limit = { NOT = { c:BHT ?= { has_company = company_type:company_infosys } } }
+			debug_log = "TE_MODERN_START company gone: BHT company_infosys"
+		}
+		if = {
 			limit = { NOT = { c:BHT ?= { has_company = company_type:company_jsw_steel } } }
 			debug_log = "TE_MODERN_START company gone: BHT company_jsw_steel"
 		}
@@ -62,6 +66,18 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: BRZ company_vale"
 		}
 		if = {
+			limit = { NOT = { c:CAN ?= { has_company = company_type:company_shopify } } }
+			debug_log = "TE_MODERN_START company gone: CAN company_shopify"
+		}
+		if = {
+			limit = { NOT = { c:CHI ?= { has_company = company_type:company_alibaba } } }
+			debug_log = "TE_MODERN_START company gone: CHI company_alibaba"
+		}
+		if = {
+			limit = { NOT = { c:CHI ?= { has_company = company_type:company_bytedance } } }
+			debug_log = "TE_MODERN_START company gone: CHI company_bytedance"
+		}
+		if = {
 			limit = { NOT = { c:CHI ?= { has_company = company_type:company_catl } } }
 			debug_log = "TE_MODERN_START company gone: CHI company_catl"
 		}
@@ -74,12 +90,20 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: CHI company_huawei"
 		}
 		if = {
+			limit = { NOT = { c:CHI ?= { has_company = company_type:company_tencent } } }
+			debug_log = "TE_MODERN_START company gone: CHI company_tencent"
+		}
+		if = {
 			limit = { NOT = { c:DEN ?= { has_company = company_type:company_ap_moller } } }
 			debug_log = "TE_MODERN_START company gone: DEN company_ap_moller"
 		}
 		if = {
 			limit = { NOT = { c:EGY ?= { has_company = company_type:company_suez_company } } }
 			debug_log = "TE_MODERN_START company gone: EGY company_suez_company"
+		}
+		if = {
+			limit = { NOT = { c:FIN ?= { has_company = company_type:company_nokia } } }
+			debug_log = "TE_MODERN_START company gone: FIN company_nokia"
 		}
 		if = {
 			limit = { NOT = { c:FRA ?= { has_company = company_type:company_airbus } } }
@@ -122,6 +146,10 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: GER company_rheinmetall"
 		}
 		if = {
+			limit = { NOT = { c:GER ?= { has_company = company_type:company_sap } } }
+			debug_log = "TE_MODERN_START company gone: GER company_sap"
+		}
+		if = {
 			limit = { NOT = { c:GER ?= { has_company = company_type:company_siemens_and_halske } } }
 			debug_log = "TE_MODERN_START company gone: GER company_siemens_and_halske"
 		}
@@ -160,6 +188,14 @@ te_modern_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_mitsubishi } } }
 			debug_log = "TE_MODERN_START company gone: JAP company_mitsubishi"
+		}
+		if = {
+			limit = { NOT = { c:JAP ?= { has_company = company_type:company_nintendo } } }
+			debug_log = "TE_MODERN_START company gone: JAP company_nintendo"
+		}
+		if = {
+			limit = { NOT = { c:JAP ?= { has_company = company_type:company_softbank } } }
+			debug_log = "TE_MODERN_START company gone: JAP company_softbank"
 		}
 		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_sony } } }
@@ -204,10 +240,6 @@ te_modern_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:PHI ?= { has_company = company_type:company_san_miguel } } }
 			debug_log = "TE_MODERN_START company gone: PHI company_san_miguel"
-		}
-		if = {
-			limit = { NOT = { c:ROM ?= { has_company = company_type:company_romanian_star } } }
-			debug_log = "TE_MODERN_START company gone: ROM company_romanian_star"
 		}
 		if = {
 			limit = { NOT = { c:RUS ?= { has_company = company_type:company_gazprom } } }
@@ -258,6 +290,18 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: SWE company_lkab"
 		}
 		if = {
+			limit = { NOT = { c:TWN ?= { has_company = company_type:company_tsmc } } }
+			debug_log = "TE_MODERN_START company gone: TWN company_tsmc"
+		}
+		if = {
+			limit = { NOT = { c:UKR ?= { has_company = company_type:company_galician_carpathian_oil } } }
+			debug_log = "TE_MODERN_START company gone: UKR company_galician_carpathian_oil"
+		}
+		if = {
+			limit = { NOT = { c:USA ?= { has_company = company_type:company_amazon } } }
+			debug_log = "TE_MODERN_START company gone: USA company_amazon"
+		}
+		if = {
 			limit = { NOT = { c:USA ?= { has_company = company_type:company_apple } } }
 			debug_log = "TE_MODERN_START company gone: USA company_apple"
 		}
@@ -270,8 +314,20 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: USA company_ford_motor"
 		}
 		if = {
+			limit = { NOT = { c:USA ?= { has_company = company_type:company_google } } }
+			debug_log = "TE_MODERN_START company gone: USA company_google"
+		}
+		if = {
 			limit = { NOT = { c:USA ?= { has_company = company_type:company_lockheed_martin } } }
 			debug_log = "TE_MODERN_START company gone: USA company_lockheed_martin"
+		}
+		if = {
+			limit = { NOT = { c:USA ?= { has_company = company_type:company_microsoft } } }
+			debug_log = "TE_MODERN_START company gone: USA company_microsoft"
+		}
+		if = {
+			limit = { NOT = { c:USA ?= { has_company = company_type:company_nvidia } } }
+			debug_log = "TE_MODERN_START company gone: USA company_nvidia"
 		}
 		if = {
 			limit = { NOT = { c:USA ?= { has_company = company_type:company_standard_oil } } }
@@ -286,31 +342,34 @@ te_modern_start_selfcheck_companies = {
 				c:ARA ?= { has_company = company_type:company_saudi_aramco }
 				c:AST ?= { has_company = company_type:company_bhp_group }
 				c:AZB ?= { has_company = company_type:company_branobel }
-				c:BHT ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_biocon has_company = company_type:company_jsw_steel has_company = company_type:company_reliance has_company = company_type:company_tata }
+				c:BHT ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_biocon has_company = company_type:company_infosys has_company = company_type:company_jsw_steel has_company = company_type:company_reliance has_company = company_type:company_tata }
 				c:BOL ?= { has_company = company_type:company_estanifera_llallagua }
 				c:BRZ ?= { has_company = company_type:company_kablin has_company = company_type:company_petrobras has_company = company_type:company_vale }
-				c:CHI ?= { has_company = company_type:company_catl has_company = company_type:company_hanyang_arsenal has_company = company_type:company_huawei }
+				c:CAN ?= { has_company = company_type:company_shopify }
+				c:CHI ?= { has_company = company_type:company_alibaba has_company = company_type:company_bytedance has_company = company_type:company_catl has_company = company_type:company_hanyang_arsenal has_company = company_type:company_huawei has_company = company_type:company_tencent }
 				c:DEN ?= { has_company = company_type:company_ap_moller }
 				c:EGY ?= { has_company = company_type:company_suez_company }
+				c:FIN ?= { has_company = company_type:company_nokia }
 				c:FRA ?= { has_company = company_type:company_airbus has_company = company_type:company_michelin has_company = company_type:company_renault }
 				c:GBR ?= { has_company = company_type:company_bae_systems has_company = company_type:company_bp has_company = company_type:company_rolls_royce has_company = company_type:company_shell }
-				c:GER ?= { has_company = company_type:company_basf has_company = company_type:company_bayer has_company = company_type:company_rheinmetall has_company = company_type:company_siemens_and_halske has_company = company_type:company_thyssen has_company = company_type:company_volkswagen }
+				c:GER ?= { has_company = company_type:company_basf has_company = company_type:company_bayer has_company = company_type:company_rheinmetall has_company = company_type:company_sap has_company = company_type:company_siemens_and_halske has_company = company_type:company_thyssen has_company = company_type:company_volkswagen }
 				c:IDN ?= { has_company = company_type:company_nederlandse_petroleum }
 				c:IRQ ?= { has_company = company_type:company_turkish_petroleum }
 				c:ITA ?= { has_company = company_type:company_eni has_company = company_type:company_fiat has_company = company_type:company_pirelli }
-				c:JAP ?= { has_company = company_type:company_fanuc has_company = company_type:company_mitsubishi has_company = company_type:company_sony has_company = company_type:company_sumitomo has_company = company_type:company_tokyo_electric_light_company has_company = company_type:company_toyota }
+				c:JAP ?= { has_company = company_type:company_fanuc has_company = company_type:company_mitsubishi has_company = company_type:company_nintendo has_company = company_type:company_softbank has_company = company_type:company_sony has_company = company_type:company_sumitomo has_company = company_type:company_tokyo_electric_light_company has_company = company_type:company_toyota }
 				c:MEX ?= { has_company = company_type:company_el_aguila }
 				c:MOR ?= { has_company = company_type:company_office_cherifien_des_phosphates }
 				c:NET ?= { has_company = company_type:company_asml has_company = company_type:company_philips }
 				c:NOR ?= { has_company = company_type:company_norsk_hydro }
 				c:PER ?= { has_company = company_type:company_national_iranian_oil }
 				c:PHI ?= { has_company = company_type:company_san_miguel }
-				c:ROM ?= { has_company = company_type:company_romanian_star }
 				c:RUS ?= { has_company = company_type:company_gazprom has_company = company_type:company_izhevsk_arms_plant has_company = company_type:company_rosatom has_company = company_type:company_roscosmos has_company = company_type:company_sibur has_company = company_type:company_west_ural_petroleum }
 				c:SKO ?= { has_company = company_type:company_hyundai has_company = company_type:company_samsung }
 				c:SPA ?= { has_company = company_type:company_secn }
 				c:SWE ?= { has_company = company_type:company_ericsson has_company = company_type:company_ikea has_company = company_type:company_lkab }
-				c:USA ?= { has_company = company_type:company_apple has_company = company_type:company_boeing has_company = company_type:company_ford_motor has_company = company_type:company_lockheed_martin has_company = company_type:company_standard_oil }
+				c:TWN ?= { has_company = company_type:company_tsmc }
+				c:UKR ?= { has_company = company_type:company_galician_carpathian_oil }
+				c:USA ?= { has_company = company_type:company_amazon has_company = company_type:company_apple has_company = company_type:company_boeing has_company = company_type:company_ford_motor has_company = company_type:company_google has_company = company_type:company_lockheed_martin has_company = company_type:company_microsoft has_company = company_type:company_nvidia has_company = company_type:company_standard_oil }
 				c:VNZ ?= { has_company = company_type:company_caribbean_petroleum }
 			}
 			debug_log = "TE_SELF_CHECK OK modern_start_companies date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -345,6 +404,13 @@ te_modern_start_selfcheck_companies = {
 		}
 		else = {
 			debug_log = "TE_MODERN_START company abroad: BHT owns NO steel_mill of NET"
+		}
+		if = {
+			limit = { c:CAN ?= { any_scope_building = { is_building_type = building_nickel_cobalt_mine levels_owned_by_country = { target = c:BRZ value >= 1 } } } }
+			debug_log = "TE_MODERN_START company abroad: BRZ owns nickel_cobalt_mine of CAN"
+		}
+		else = {
+			debug_log = "TE_MODERN_START company abroad: BRZ owns NO nickel_cobalt_mine of CAN"
 		}
 		if = {
 			limit = { c:GBR ?= { any_scope_building = { is_building_type = building_aerospace_industry levels_owned_by_country = { target = c:FRA value >= 1 } } } }
@@ -483,6 +549,7 @@ te_modern_start_selfcheck_companies = {
 			limit = {
 				c:CHL ?= { any_scope_building = { is_building_type = building_copper_mine levels_owned_by_country = { target = c:AST value >= 1 } } }
 				c:NET ?= { any_scope_building = { is_building_type = building_steel_mill levels_owned_by_country = { target = c:BHT value >= 1 } } }
+				c:CAN ?= { any_scope_building = { is_building_type = building_nickel_cobalt_mine levels_owned_by_country = { target = c:BRZ value >= 1 } } }
 				c:GBR ?= { any_scope_building = { is_building_type = building_aerospace_industry levels_owned_by_country = { target = c:FRA value >= 1 } } }
 				c:GER ?= { any_scope_building = { is_building_type = building_aerospace_industry levels_owned_by_country = { target = c:FRA value >= 1 } } }
 				c:ROM ?= { any_scope_building = { is_building_type = building_automotive_industry levels_owned_by_country = { target = c:FRA value >= 1 } } }
