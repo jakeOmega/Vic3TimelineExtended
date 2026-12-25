@@ -1,5 +1,5 @@
 ﻿# The 2026 start: the checks of the embargoes in March and September 2026, of the nuclear arsenals in April and of the two wars
-# in September, once each, and the hold on first use and the will to fight on each month
+# in September, once each, and the embargoes, the hold on first use and the will to fight on each month
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_forces_month
@@ -38,6 +38,8 @@ te_modern_start_forces_month = {
 			te_modern_start_fronts_check = yes
 			te_modern_start_embargoes_check = yes
 		}
+		# After both checks, which look for a lost embargo
+		te_modern_start_embargoes_keep = yes
 		if = {
 			limit = { game_date < 2028.1.1 }
 			te_modern_start_fronts_resolve = yes

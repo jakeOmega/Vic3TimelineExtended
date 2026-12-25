@@ -125,7 +125,51 @@ def embargo_check() -> str:
             f'\t\t\tdebug_log = "TE_SELF_CHECK BROKEN modern_start_embargoes ({maker} on {target} is gone)"',
             "\t\t}",
         ]
-    return "\n".join([*lines, "\t}", "}", ""])
+    return "\n".join([*lines, "\t}", "}", "", *embargo_keep(pairs)])
+
+
+def embargo_keep(pairs: list[tuple[str, str]]) -> list[str]:
+    """The monthly look for an embargo that the AI gave up to save influence."""
+    return [
+        "# No scope, each month. An AI short of influence ends pacts whatever their will_break says; in the twelfth test game the",
+        "# United States gave up three embargoes in February 2026. Each comes back, with the influence it costs",
+        "te_modern_start_embargoes_keep = {",
+        *(f"\tte_modern_start_embargo_keep = {{ MAKER = {maker} TARGET = {target} }}" for maker, target in pairs),
+        "}",
+        "",
+        "te_modern_start_embargo_keep = {",
+        "\tif = {",
+        "\t\tlimit = {",
+        "\t\t\texists = c:$TARGET$",
+        "\t\t\tc:$MAKER$ ?= {",
+        "\t\t\t\tis_ai = yes",
+        "\t\t\t\thas_modifier = te_modern_start_sanctions",
+        "\t\t\t\tNOT = { has_diplomatic_pact = { who = c:$TARGET$ type = embargo is_initiator = yes } }",
+        "\t\t\t\t# What would end it again, or what the two have agreed on since",
+        "\t\t\t\tis_junior_in_customs_union = no",
+        "\t\t\t\taggressive_diplomatic_plays_permitted = yes",
+        "\t\t\t\tcountry_has_isolationism_or_sakoku = no",
+        "\t\t\t\tNOT = { is_in_same_power_bloc = c:$TARGET$ }",
+        "\t\t\t}",
+        "\t\t\tc:$TARGET$ ?= {",
+        "\t\t\t\tis_junior_in_customs_union = no",
+        "\t\t\t\taggressive_diplomatic_plays_permitted = yes",
+        "\t\t\t\tcountry_has_isolationism_or_sakoku = no",
+        "\t\t\t\tNOR = {",
+        "\t\t\t\t\thas_treaty_trade_privilege_with = { TARGET = c:$MAKER$ }",
+        "\t\t\t\t\thas_treaty_foreign_investment_rights_with = { TARGET = c:$MAKER$ }",
+        "\t\t\t\t}",
+        "\t\t\t}",
+        "\t\t}",
+        "\t\tc:$MAKER$ = {",
+        "\t\t\tcreate_diplomatic_pact = { country = c:$TARGET$ type = embargo }",
+        "\t\t\tadd_modifier = { name = te_modern_start_sanctions_upkeep days = 730 }",
+        "\t\t}",
+        '\t\tdebug_log = "TE_MODERN_START embargo put back: $MAKER$ on $TARGET$"',
+        "\t}",
+        "}",
+        "",
+    ]
 
 
 def entries(block: dict, depth: int) -> list[str]:
