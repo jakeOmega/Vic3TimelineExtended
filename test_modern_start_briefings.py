@@ -1,6 +1,7 @@
 """companions/modern_start_2026: the opening briefings (te_briefing) reach one player each and say what the start sets up."""
 import csv
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -62,8 +63,12 @@ class ModernStartBriefingsTest(unittest.TestCase):
             self.assertNotIn("$", re.sub(r"\$[A-Za-z_]+\$", "", text), key)
 
     def test_every_picture_exists(self):
-        for picture in re.findall(r'texture = "(gfx/[^"]+)"', " ".join(self.events.values())):
-            self.assertTrue((REPO / picture).exists(), picture)
+        # git's list, because CI's checkout leaves gfx/ out
+        kept = set(subprocess.run(["git", "ls-files", "gfx/event_pictures"], cwd=REPO, capture_output=True, text=True,
+                                  check=True).stdout.split("\n"))
+        pictures = set(re.findall(r'texture = "(gfx/[^"]+)"', " ".join(self.events.values())))
+        self.assertTrue(pictures)
+        self.assertLessEqual(pictures, kept)
 
     def test_warheads(self):
         arsenals = dict(re.findall(r"te_modern_start_arsenal = \{ TAG = (\w+) WARHEADS = (\d+)",
