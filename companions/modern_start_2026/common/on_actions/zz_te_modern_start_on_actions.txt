@@ -115,6 +115,7 @@ te_modern_start_month = {
 		if = {
 			limit = { game_date < 2027.1.2 }
 			te_modern_start_log_census = yes
+			te_modern_start_log_cut_off = yes
 		}
 		if = {
 			limit = {
@@ -159,6 +160,13 @@ te_modern_start_month = {
 			c:SLV ?= { te_mon_effect_union_adopt = yes }
 			c:SLO ?= { te_mon_effect_union_adopt = yes }
 			c:SPA ?= { te_mon_effect_union_adopt = yes }
+			if = {
+				limit = { any_country = { te_modern_start_is_cut_off = yes } }
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit (landlocked countries can't trade through a neighbor's ports in February: the cut_off lines name them)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK modern_start_transit"
+			}
 			debug_log = "TE_SELF_CHECK OK modern_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else_if = {
@@ -167,6 +175,13 @@ te_modern_start_month = {
 				game_date >= 2026.4.1
 			}
 			set_global_variable = { name = te_modern_start_checked value = 1 }
+			if = {
+				limit = { any_country = { te_modern_start_is_cut_off = yes } }
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit_holds (landlocked countries can't trade in April: the cut_off lines name them)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK modern_start_transit_holds"
+			}
 			if = {
 				limit = { c:GER ?= { is_in_same_power_bloc = c:FRA is_in_same_power_bloc = c:AUS is_in_same_power_bloc = c:BEL is_in_same_power_bloc = c:BUL is_in_same_power_bloc = c:CRO is_in_same_power_bloc = c:CYP is_in_same_power_bloc = c:CZE is_in_same_power_bloc = c:DEN is_in_same_power_bloc = c:EST is_in_same_power_bloc = c:FIN is_in_same_power_bloc = c:GRE is_in_same_power_bloc = c:HUN is_in_same_power_bloc = c:IRE is_in_same_power_bloc = c:ITA is_in_same_power_bloc = c:LAT is_in_same_power_bloc = c:LIT is_in_same_power_bloc = c:LUX is_in_same_power_bloc = c:MLT is_in_same_power_bloc = c:NET is_in_same_power_bloc = c:POL is_in_same_power_bloc = c:POR is_in_same_power_bloc = c:ROM is_in_same_power_bloc = c:SLV is_in_same_power_bloc = c:SLO is_in_same_power_bloc = c:SPA is_in_same_power_bloc = c:SWE } }
 				debug_log = "TE_SELF_CHECK OK modern_start_eu_holds"
