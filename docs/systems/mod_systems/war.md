@@ -41,6 +41,7 @@ Vanilla 1.14 computes each country's weekly war support change in `common/script
 | Proxy war | root holds the timed `te_px_refused` (six months) naming a client it fights in `scope:war`: that client's backer refused to stop arming it, "Foreign interference" ([proxy_war.md](proxy_war.md)) | +0.25 |
 | Resistance | root occupies `var:te_ins_worst_in`, which fights in `scope:war`: "Resistance in the land we occupy" | −0.75 x its highest Resistance / 100 |
 | Resistance | root has called a People's War and its occupier fights in `scope:war`: "Fighting on under occupation" | +2 x `enemy_occupation` x Resistance / 100 |
+| Strategic air war | root's cities are bombed by `var:te_aw_by`, which fights in `scope:war`: "Our cities are bombed" while the sum is negative, "Hardened by the bombing" once it is positive ([air_war.md](air_war.md)) | national city damage (0 to 1) x (−2 + 0.25 a month, at most +1) |
 | Nuclear | root lacks `nuclear_power`, an enemy in `scope:war` has it, and root has no armed guarantor (`nd_has_armed_guarantor_against`: an in-force `nuclear_guarantee` from a country believed armed, or an overlord's nuclear umbrella, removes the "Enemy nuclear arsenal" line — that is what extended deterrence is for). Strikes themselves already drain through devastation and the one-off in `nuclear_industrial_strike` | −0.25 |
 
 Scale: vanilla's per-beat factors run from −5 (fully occupied) to about +2; the rival boost / taking loans are ±0.25. War support is 0–100, drifts toward 50, red band ≤ 25.
