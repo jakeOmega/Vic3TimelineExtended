@@ -92,7 +92,7 @@ request_influence = {
 				}
 			}
 			if = {
-				limit = { scope:source_country.relations:target_country >= relations_threshold:cordial }
+				limit = { "relations(scope:source_country)" >= relations_threshold:cordial }
 				add = {
 					desc = "AI_CORDIAL_RELATIONS"
 					value = 10
@@ -1614,14 +1614,14 @@ suppress_subject_liberty = {  # REVIEWED 2026-11-03 (involvement): the overlord 
 					}
 				}
 				if = {
-					limit = { scope:source_country.relations:target_country >= relations_threshold:cordial }
+					limit = { "relations(scope:target_country)" >= relations_threshold:cordial }
 					add = {
 						desc = "AI_CORDIAL_RELATIONS"
 						value = 10
 					}
 				}
 				if = {
-					limit = { scope:source_country.relations:target_country >= relations_threshold:friendly }
+					limit = { "relations(scope:target_country)" >= relations_threshold:friendly }
 					add = {
 						desc = "AI_FRIENDLY_RELATIONS"
 						value = 10
@@ -2209,7 +2209,7 @@ nuclear_program_aid = {
 					}
 				}
 				if = {
-					limit = { scope:source_country.relations:target_country >= relations_threshold:cordial }
+					limit = { "relations(scope:target_country)" >= relations_threshold:cordial }
 					add = {
 						desc = "AI_CORDIAL_RELATIONS"
 						value = 25
@@ -2265,7 +2265,7 @@ nuclear_program_aid = {
 					}
 				}
 				if = {
-					limit = { scope:source_country.relations:target_country > relations_threshold:cordial }
+					limit = { "relations(scope:source_country)" > relations_threshold:cordial }
 					add = {
 						desc = "AI_CORDIAL_RELATIONS"
 						value = 25

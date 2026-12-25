@@ -2479,8 +2479,8 @@ nd_ai_would_back = {
 	# The complement of nd_ai_would_withdraw_backing after backing's own
 	# relation changes (target -15, issuer +10), so an AI never backs and
 	# then withdraws at its next roll (final review, 2026-12-01).
-	$TARGET$.relations:this < relations_threshold:cordial
-	scope:nd_ab_issuer.relations:this > relations_threshold:poor
+	"relations($TARGET$)" < relations_threshold:cordial
+	"relations(scope:nd_ab_issuer)" > relations_threshold:poor
 	$TARGET$ = {
 		trigger_if = {
 			limit = { has_variable = nd_ft_reason }
@@ -2516,8 +2516,8 @@ nd_ai_would_withdraw_backing = {
 			ruler_is_cautious = yes
 			scope:nd_aw_issuer = { nd_crisis_stage_at_least = { STAGE = 3 } }
 		}
-		scope:nd_aw_target.relations:this >= relations_threshold:cordial
-		scope:nd_aw_issuer.relations:this <= relations_threshold:poor
+		"relations(scope:nd_aw_target)" >= relations_threshold:cordial
+		"relations(scope:nd_aw_issuer)" <= relations_threshold:poor
 	}
 }
 
@@ -2572,7 +2572,7 @@ nd_proliferation_guarantee_candidate = {
 		# A deployment conceded in a crisis bars a guarantee next to the
 		# country conceded to, as the article's can_ratify does (dispute 7).
 		NOT = { var:nd_crisis_deploy_bar ?= { is_adjacent_to_country = scope:nd_pg_beneficiary } }
-		scope:nd_pg_beneficiary.relations:this > relations_threshold:poor
+		"relations(scope:nd_pg_beneficiary)" > relations_threshold:poor
 		OR = {
 			any_scope_treaty = {
 				binds = scope:nd_pg_beneficiary
