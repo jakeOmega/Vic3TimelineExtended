@@ -1,0 +1,18 @@
+﻿# Cease-fire lines (docs/systems/mod_systems/cease_fire_lines.md). The pulse runs
+# with the switch off too, so a save's lines end. A revolution's winner is
+# handled in te_civil_war_on_won (te_cfl_repair_after_civil_war).
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_cfl_monthly_country
+	}
+}
+
+te_cfl_monthly_country = {
+	effect = {
+		if = {
+			limit = { has_variable = te_cfl_other }
+			te_cfl_month = yes
+		}
+	}
+}

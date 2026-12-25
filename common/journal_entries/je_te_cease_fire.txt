@@ -1,0 +1,68 @@
+﻿# ============================================================================
+# THE CEASE-FIRE LINE (docs/systems/mod_systems/cease_fire_lines.md)
+# Each of the two countries has one. The monthly pulse (te_cease_fire_effects.txt)
+# steps Tension and carries every modifier; the entry shows it and holds the
+# choices. No activation triggers: te_cfl_open_line adds it, and
+# add_journal_entry brings a concluded entry back for a later line.
+# ============================================================================
+je_te_cease_fire_line = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_cease_fire_line_status_divided
+				trigger = { te_cfl_divided = yes }
+			}
+			triggered_desc = {
+				desc = je_te_cease_fire_line_status
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_cease_fire_line_truce_open
+				trigger = { te_cfl_tension_now >= te_cfl_truce_until }
+			}
+			triggered_desc = {
+				desc = je_te_cease_fire_line_truce_holds
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_cease_fire_line_terms
+				trigger = { has_variable = te_cfl_other }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_cfl_tension_bar
+
+	scripted_button = te_cfl_talks_button
+	scripted_button = te_cfl_fortify_button
+	scripted_button = te_cfl_stand_down_button
+	scripted_button = te_cfl_recognize_button
+	scripted_button = te_cfl_reunite_button
+	scripted_button = te_cfl_break_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_cease_fire_line_invalid_conclusion_desc
+		trigger = {
+			te_cfl_stands = no
+		}
+		effect = {
+			te_cfl_clear = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

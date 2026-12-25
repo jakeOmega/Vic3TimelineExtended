@@ -1,0 +1,329 @@
+﻿# ============================================================================
+# CEASE-FIRE LINES AND DIVIDED COUNTRIES - values
+# docs/systems/mod_systems/cease_fire_lines.md. Every number is a first proposal.
+# ============================================================================
+
+# ---- The armistice ----
+te_cfl_min_months = 6
+# Of the infamy a conquest would cost.
+te_cfl_infamy_share = 0.5
+# SCOPE: a country that took land (te_cfl_take_land counts te_cfl_bill).
+te_cfl_bill_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_bill }
+		value = var:te_cfl_bill
+		multiply = te_cfl_infamy_share
+	}
+}
+# What a government of the people's own gives back of it.
+te_cfl_government_infamy = {
+	value = te_cfl_bill_due
+	multiply = -0.5
+}
+te_cfl_government_min_people = 250000
+
+# SCOPE: country at war. Its people behind enemy lines, 0 to 100 percent.
+te_cfl_people_lost = {
+	value = 0
+	save_temporary_scope_as = te_cfl_v_owner
+	every_scope_state = {
+		limit = {
+			is_capital = no
+			controller ?= { has_war_with = scope:te_cfl_v_owner }
+		}
+		add = state_population
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+	multiply = 100
+}
+
+# What weighs on a country the AI plays when an armistice is on the table. The
+# action's accept_score shows each as a line.
+te_cfl_w_base = -60
+te_cfl_w_stalemate = 45
+te_cfl_w_year = 10
+te_cfl_w_order = 25
+te_cfl_w_default = 15
+te_cfl_w_lost = {
+	value = te_cfl_people_lost
+	multiply = -1
+	min = -50
+}
+te_cfl_w_beaten = 20
+te_cfl_w_winning = -60
+
+# SCOPE: an AI country thinking of offering; scope:target_country, the enemy.
+te_cfl_ai_wish = {
+	value = te_cfl_w_base
+	if = {
+		limit = { te_cfl_war_stalled = { OTHER = scope:target_country } }
+		add = te_cfl_w_stalemate
+	}
+	if = {
+		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 12 } }
+		add = te_cfl_w_year
+	}
+	if = {
+		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 24 } }
+		add = te_cfl_w_year
+	}
+	if = {
+		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 36 } }
+		add = te_cfl_w_year
+	}
+	if = {
+		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 48 } }
+		add = te_cfl_w_year
+	}
+	if = {
+		limit = { has_variable = un_cf_order_months }
+		add = te_cfl_w_order
+	}
+	if = {
+		limit = { in_default = yes }
+		add = te_cfl_w_default
+	}
+	if = {
+		limit = { enemy_occupation >= 0.3 }
+		add = te_cfl_w_beaten
+	}
+	if = {
+		limit = { scope:target_country = { enemy_occupation >= 0.4 } }
+		add = te_cfl_w_winning
+	}
+	add = te_cfl_w_lost
+}
+
+# ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
+# ---- reads the same from both sides.
+te_cfl_start_tension = 50
+te_cfl_t_base = 35
+te_cfl_t_relations = {
+	value = 0
+	if = {
+		limit = { exists = var:te_cfl_other }
+		var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_other }
+		add = "relations(scope:te_cfl_v_other)"
+	}
+	divide = -5
+	min = -20
+	max = 20
+}
+te_cfl_t_rivals = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:te_cfl_other
+			save_temporary_scope_as = te_cfl_v_us
+			OR = {
+				has_diplomatic_pact = { who = var:te_cfl_other type = rivalry }
+				var:te_cfl_other = {
+					has_diplomatic_pact = { who = scope:te_cfl_v_us type = rivalry }
+				}
+			}
+		}
+		value = 10
+	}
+}
+te_cfl_t_politics = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:te_cfl_other
+			var:te_cfl_other = {
+				is_country_alive = yes
+				save_temporary_scope_as = te_cfl_v_rival
+			}
+			country_has_opposed_ideology = { TARGET = scope:te_cfl_v_rival }
+		}
+		value = 10
+	}
+}
+te_cfl_t_divided = {
+	value = 0
+	if = {
+		limit = { te_cfl_divided = yes }
+		value = 10
+	}
+}
+te_cfl_t_forts = {
+	value = 0
+	if = {
+		limit = { te_cfl_is_fortified = yes }
+		add = 10
+	}
+	if = {
+		limit = { var:te_cfl_other ?= { te_cfl_is_fortified = yes } }
+		add = 10
+	}
+}
+te_cfl_talks_months = 24
+te_cfl_talks_points = -15
+te_cfl_t_talks = {
+	value = 0
+	if = {
+		limit = { te_cfl_talks_run = yes }
+		value = te_cfl_talks_points
+	}
+}
+te_cfl_t_peacekeepers = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_cfl_has_peacekeepers = yes
+				var:te_cfl_other ?= { te_cfl_has_peacekeepers = yes }
+			}
+		}
+		value = -20
+	}
+}
+# 2 a year, to 20.
+te_cfl_t_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_months }
+		value = var:te_cfl_months
+		divide = -6
+	}
+	min = -20
+}
+te_cfl_target = {
+	value = te_cfl_t_base
+	add = te_cfl_t_relations
+	add = te_cfl_t_rivals
+	add = te_cfl_t_politics
+	add = te_cfl_t_divided
+	add = te_cfl_t_forts
+	add = te_cfl_t_talks
+	add = te_cfl_t_peacekeepers
+	add = te_cfl_t_years
+	min = 0
+	max = 100
+}
+te_cfl_step_max = 3
+te_cfl_tension_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_tension }
+		value = var:te_cfl_tension
+	}
+}
+te_cfl_tension_next = {
+	value = te_cfl_target
+	subtract = te_cfl_tension_now
+	min = {
+		value = te_cfl_step_max
+		multiply = -1
+	}
+	max = te_cfl_step_max
+	add = te_cfl_tension_now
+	min = 0
+	max = 100
+}
+
+# ---- What Tension does ----
+# Below it the truce renews itself.
+te_cfl_truce_until = 75
+# A percent chance a month. SCOPE: a country with a line.
+te_cfl_incident_chance = {
+	value = te_cfl_tension_now
+	divide = 8
+}
+te_cfl_incident_gap = 240
+# So many months at this Tension or below, and the line is an ordinary border.
+te_cfl_quiet_tension = 20
+te_cfl_quiet_months = 120
+te_cfl_quiet_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_quiet }
+		value = var:te_cfl_quiet
+	}
+}
+te_cfl_quiet_years = {
+	value = te_cfl_quiet_months
+	divide = 12
+}
+# Breaking a calm line costs up to 15 infamy, breaking a lapsed truce nothing.
+te_cfl_break_infamy = {
+	value = te_cfl_truce_until
+	subtract = te_cfl_tension_now
+	divide = 5
+	min = 0
+}
+
+# ---- The land and the settlement ----
+te_cfl_held_people = {
+	value = 0
+	every_scope_state = {
+		limit = { te_cfl_state_is_held = yes }
+		add = state_population
+	}
+}
+te_cfl_held_states = {
+	value = 0
+	every_scope_state = {
+		limit = { te_cfl_state_is_held = yes }
+		add = 1
+	}
+}
+# The country that holds more people it took pays the other a share of its own GDP,
+# and at most a share of the other's.
+te_cfl_settlement_rate = 0.005
+te_cfl_settlement_cap = 0.02
+# SCOPE: the payer.
+te_cfl_settlement_pay = {
+	value = gdp
+	multiply = te_cfl_settlement_rate
+	max = {
+		value = 0
+		if = {
+			limit = { exists = var:te_cfl_other }
+			value = var:te_cfl_other.gdp
+			multiply = te_cfl_settlement_cap
+		}
+	}
+}
+te_cfl_posture_days = 365
+te_cfl_asked_days = 730
+
+te_cfl_sol_across = {
+	value = 0
+	if = {
+		limit = { exists = var:te_cfl_other }
+		value = var:te_cfl_other.average_sol
+	}
+}
+te_cfl_gdp_across = {
+	value = 0
+	if = {
+		limit = { exists = var:te_cfl_other }
+		value = var:te_cfl_other.gdp
+	}
+}
+
+# ---- The AI ----
+te_cfl_ai_army_needed = {
+	value = 0
+	if = {
+		limit = { exists = var:te_cfl_other }
+		value = var:te_cfl_other.army_power_projection
+		multiply = 1.5
+	}
+}
+
+# What the other half's standard of living must reach for its neighbors to walk
+# over. SCOPE: a country with a line; reads the other side.
+te_cfl_other_sol_needed = {
+	value = 100
+	if = {
+		limit = { exists = var:te_cfl_other }
+		value = var:te_cfl_other.average_sol
+		add = 3
+	}
+}

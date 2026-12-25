@@ -1,0 +1,206 @@
+﻿# ============================================================================
+# CEASE-FIRE LINES AND DIVIDED COUNTRIES - triggers
+# docs/systems/mod_systems/cease_fire_lines.md
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. always = yes turns it on.
+# A save that ran with it on and is loaded with it off ends every line at the
+# next monthly pulse and leaves the borders where they are.
+te_cease_fire_on = {
+	always = no
+}
+
+# ---------------------------------------------------------------------------
+# The armistice
+# ---------------------------------------------------------------------------
+
+# Scope: diplomatic play. A war that $A$ and $B$ began against each other. Civil
+# wars are never this: script would have to undo what the engine makes of them.
+te_cfl_is_war_of = {
+	is_war = yes
+	NOT = { is_diplomatic_play_type = dp_revolution }
+	NOT = { is_diplomatic_play_type = dp_secession }
+	OR = {
+		AND = {
+			initiator_is = $A$
+			target_is = $B$
+		}
+		AND = {
+			initiator_is = $B$
+			target_is = $A$
+		}
+	}
+}
+
+# Scope: country. It may sign an armistice at all. A colony's war of
+# independence has its own endings (decol_iw_metropole). te_cfl_own_script is
+# for a scripted conflict of another mod that draws its own line.
+te_cfl_may_sign = {
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = decol_iw_metropole }
+	NOT = { has_variable = te_cfl_own_script } # REVIEWED 2026-12-25: set by another mod whose script draws its own line (the 1946 companion); nothing here sets it
+}
+
+# Scope: country. $OWNER$ has a state, not its capital, that $HOLDER$ holds.
+te_cfl_holds_land_of = {
+	$OWNER$ = {
+		any_scope_state = {
+			is_capital = no
+			controller ?= $HOLDER$
+		}
+	}
+}
+
+# Scope: country, at war with $OTHER$ for $MONTHS$ or more.
+te_cfl_war_lasts = {
+	any_scope_war = {
+		is_war_participant = $OTHER$
+		war_duration_months >= $MONTHS$
+	}
+}
+
+te_cfl_war_stalled = {
+	any_scope_war = {
+		is_war_participant = $OTHER$
+		war_is_in_stalemate = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The line
+# ---------------------------------------------------------------------------
+
+# Scope: country. Its line still runs: both countries live, name each other, are
+# at peace with each other, and neither rules the other.
+te_cfl_stands = {
+	te_cease_fire_on = yes
+	has_variable = te_cfl_other
+	has_variable = te_cfl_tension
+	save_temporary_scope_as = te_cfl_t_us
+	var:te_cfl_other ?= {
+		is_country_alive = yes
+		has_variable = te_cfl_tension
+		var:te_cfl_other ?= scope:te_cfl_t_us
+		NOT = { has_war_with = scope:te_cfl_t_us }
+		NOT = { is_subject_of = scope:te_cfl_t_us }
+		save_temporary_scope_as = te_cfl_t_them
+		scope:te_cfl_t_us = {
+			NOT = { is_subject_of = scope:te_cfl_t_them }
+		}
+	}
+}
+
+# Scope: state. Land its owner took at the armistice and still holds.
+te_cfl_state_is_held = {
+	has_variable = te_cfl_held
+	var:te_cfl_held ?= {
+		save_temporary_scope_as = te_cfl_t_holder
+		exists = scope:te_cfl_t_holder
+	}
+	owner ?= scope:te_cfl_t_holder
+}
+
+te_cfl_holds_land = {
+	any_scope_state = { te_cfl_state_is_held = yes }
+}
+
+# Scope: country. The two share a primary culture, so the line divides a people.
+te_cfl_same_people = {
+	any_primary_culture = { is_primary_culture_of = $OTHER$ }
+}
+te_cfl_divided = {
+	has_variable = te_cfl_other
+	exists = var:te_cfl_other
+	# a saved scope: inside the culture iterator, var: would read the culture
+	var:te_cfl_other = {
+		is_country_alive = yes
+		save_temporary_scope_as = te_cfl_t_other
+	}
+	te_cfl_same_people = { OTHER = scope:te_cfl_t_other }
+}
+
+# Scope: country with a line. Is there anything left to quarrel over?
+te_cfl_something_left = {
+	OR = {
+		te_cfl_holds_land = yes
+		var:te_cfl_other ?= { te_cfl_holds_land = yes }
+		te_cfl_divided = yes
+	}
+}
+
+# Scope: country. UN peacekeepers stand somewhere in it.
+te_cfl_has_peacekeepers = {
+	any_scope_state = {
+		var:un_msn_here ?= {
+			has_tag = un_msn_active
+			has_tag = un_msn_peacekeeping
+		}
+	}
+}
+
+te_cfl_talks_run = {
+	has_variable = te_cfl_talks
+	var:te_cfl_talks > 0
+}
+
+te_cfl_is_fortified = {
+	has_variable = te_cfl_fortified
+}
+
+# Scope: country. No foreign government decides for it.
+te_cfl_own_master = {
+	is_subject = no
+}
+
+# Scope: country with a line. It claims a state the other side owns.
+te_cfl_has_claim_across = {
+	save_temporary_scope_as = te_cfl_t_claimer
+	var:te_cfl_other ?= {
+		any_scope_state = { has_claim_by = scope:te_cfl_t_claimer }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The holder's choice, and the AI
+# ---------------------------------------------------------------------------
+
+# Scope: the holder. It can set up a government for $LOSER$'s people in the land
+# it holds: a foreign people, and enough of them.
+te_cfl_can_set_up_government = {
+	NOT = { te_cfl_same_people = { OTHER = $LOSER$ } }
+	te_cfl_held_people >= te_cfl_government_min_people
+}
+
+# Scope: country with a line. Some of the land it took is its own people's.
+te_cfl_has_homeland_there = {
+	save_temporary_scope_as = te_cfl_t_home
+	any_scope_state = {
+		te_cfl_state_is_held = yes
+		is_homeland_of_country_cultures = scope:te_cfl_t_home
+	}
+}
+
+# Scope: an AI country with a line. It would rather fight than wait.
+te_cfl_ai_would_break = {
+	var:te_cfl_tension >= te_cfl_truce_until
+	te_cfl_has_claim_across = yes
+	is_diplomatic_play_committed_participant = no
+	in_default = no
+	infamy < 25
+	army_power_projection > te_cfl_ai_army_needed
+}
+
+# Scope: a country on one side of a divided people. The other half lives better,
+# its own government has little standing, and the line is calm enough to approach.
+te_cfl_crowd_gathers = {
+	te_cfl_divided = yes
+	te_cfl_own_master = yes
+	legitimacy < 35
+	te_cfl_tension_now < 60
+	var:te_cfl_other ?= {
+		te_cfl_own_master = yes
+		average_sol >= te_cfl_other_sol_needed
+	}
+}

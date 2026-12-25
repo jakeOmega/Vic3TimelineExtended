@@ -1,0 +1,178 @@
+﻿# ============================================================================
+# OFFER AN ARMISTICE (docs/systems/mod_systems/cease_fire_lines.md)
+# One of the two countries that began a war offers the other a line where the
+# armies stand. No pact: te_cfl.90 to .92 end the war, move the land and open the
+# line over the next days (te_cease_fire_effects.txt).
+# ============================================================================
+te_cfl_armistice_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
+	groups = {
+		general
+	}
+	requires_approval = yes
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	show_in_lens = no
+	should_notify_third_parties = yes
+
+	selectable = {
+		te_cease_fire_on = yes
+	}
+
+	potential = {
+		te_cease_fire_on = yes
+		has_war_with = scope:target_country
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_need_war_tt
+			save_temporary_scope_as = te_cfl_t_actor
+			te_cfl_may_sign = yes
+			scope:target_country = { te_cfl_may_sign = yes }
+			any_diplomatic_play = {
+				te_cfl_is_war_of = { A = scope:te_cfl_t_actor B = scope:target_country }
+			}
+		}
+		custom_tooltip = {
+			text = te_cfl_need_months_tt
+			te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = te_cfl_min_months }
+		}
+		custom_tooltip = {
+			text = te_cfl_need_land_tt
+			save_temporary_scope_as = te_cfl_t_actor
+			OR = {
+				te_cfl_holds_land_of = { OWNER = scope:target_country HOLDER = scope:te_cfl_t_actor }
+				te_cfl_holds_land_of = { OWNER = scope:te_cfl_t_actor HOLDER = scope:target_country }
+			}
+		}
+		custom_tooltip = {
+			text = te_cfl_need_not_refused_tt
+			NOT = { has_variable = te_cfl_refused }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = te_cfl_armistice_effect_land_tt
+		custom_tooltip = te_cfl_armistice_effect_line_tt
+		hidden_effect = {
+			set_variable = { name = te_cfl_pending value = scope:target_country days = 10 }
+			trigger_event = { id = te_cfl.90 days = 1 }
+		}
+	}
+
+	decline_effect = {
+		custom_tooltip = te_cfl_armistice_declined_tt
+		hidden_effect = {
+			set_variable = { name = te_cfl_refused days = 180 }
+		}
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			te_cfl_ai_wish > 0
+		}
+
+		propose_score = {
+			value = 20
+		}
+
+		accept_score = {
+			value = 0
+			add = {
+				desc = "TE_CFL_ACCEPT_BASE"
+				value = te_cfl_w_base
+			}
+			if = {
+				limit = {
+					te_cfl_war_stalled = { OTHER = scope:actor }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_STALEMATE"
+					value = te_cfl_w_stalemate
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_war_lasts = { OTHER = scope:actor MONTHS = 12 }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_LONG_WAR_1"
+					value = te_cfl_w_year
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_war_lasts = { OTHER = scope:actor MONTHS = 24 }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_LONG_WAR_2"
+					value = te_cfl_w_year
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_war_lasts = { OTHER = scope:actor MONTHS = 36 }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_LONG_WAR_3"
+					value = te_cfl_w_year
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_war_lasts = { OTHER = scope:actor MONTHS = 48 }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_LONG_WAR_4"
+					value = te_cfl_w_year
+				}
+			}
+			if = {
+				limit = {
+					has_variable = un_cf_order_months
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_ORDER"
+					value = te_cfl_w_order
+				}
+			}
+			if = {
+				limit = {
+					in_default = yes
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_DEFAULT"
+					value = te_cfl_w_default
+				}
+			}
+			if = {
+				limit = {
+					enemy_occupation >= 0.3
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_OCCUPIED"
+					value = te_cfl_w_beaten
+				}
+			}
+			if = {
+				limit = {
+					scope:actor = { enemy_occupation >= 0.4 }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_WINNING"
+					value = te_cfl_w_winning
+				}
+			}
+			add = {
+				desc = "TE_CFL_ACCEPT_LAND_LOST"
+				value = te_cfl_w_lost
+			}
+		}
+	}
+}

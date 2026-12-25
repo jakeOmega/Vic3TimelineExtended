@@ -1,0 +1,11 @@
+﻿# Cease-fire lines (docs/systems/mod_systems/cease_fire_lines.md), written by te_cfl_refresh.
+te_cfl_tension_bar = {
+	name = "te_cfl_tension_bar_name"
+	desc = "te_cfl_tension_bar_desc"
+
+	default_bad = yes
+
+	start_value = 50
+	min_value = 0
+	max_value = 100
+}

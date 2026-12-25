@@ -1,0 +1,234 @@
+﻿# Cease-fire lines (docs/systems/mod_systems/cease_fire_lines.md). The AI presses these too.
+
+te_cfl_talks_button = {
+	name = "TE_CFL_TALKS_BUTTON"
+	desc = "TE_CFL_TALKS_BUTTON_DESC"
+
+	visible = { always = yes }
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_cfl_tension_now >= 45
+				te_cfl_ai_would_break = no
+				influence >= 50
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_talks_running_tt
+			te_cfl_talks_run = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_talks_button_tt
+		add_modifier = {
+			name = te_cfl_talks_modifier
+			months = te_cfl_talks_months
+		}
+		hidden_effect = {
+			set_variable = { name = te_cfl_talks value = te_cfl_talks_months }
+			var:te_cfl_other ?= {
+				set_variable = { name = te_cfl_talks value = te_cfl_talks_months }
+			}
+		}
+	}
+}
+
+te_cfl_fortify_button = {
+	name = "TE_CFL_FORTIFY_BUTTON"
+	desc = "TE_CFL_FORTIFY_BUTTON_DESC"
+
+	visible = {
+		te_cfl_is_fortified = no
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_cfl_tension_now >= 60
+				authority >= 100
+				var:te_cfl_other ?= { army_power_projection > 0 }
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_posture_lock_tt
+			NOT = { has_variable = te_cfl_posture_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_fortify_button_tt
+		hidden_effect = {
+			set_variable = te_cfl_fortified
+			set_variable = { name = te_cfl_posture_lock days = te_cfl_posture_days }
+			te_cfl_refresh = yes
+		}
+	}
+}
+
+te_cfl_stand_down_button = {
+	name = "TE_CFL_STAND_DOWN_BUTTON"
+	desc = "TE_CFL_STAND_DOWN_BUTTON_DESC"
+
+	visible = {
+		te_cfl_is_fortified = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					te_cfl_tension_now < 40
+					authority < 0
+				}
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_posture_lock_tt
+			NOT = { has_variable = te_cfl_posture_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_stand_down_button_tt
+		hidden_effect = {
+			remove_variable = te_cfl_fortified
+			set_variable = { name = te_cfl_posture_lock days = te_cfl_posture_days }
+			te_cfl_refresh = yes
+		}
+	}
+}
+
+te_cfl_recognize_button = {
+	name = "TE_CFL_RECOGNIZE_BUTTON"
+	desc = "TE_CFL_RECOGNIZE_BUTTON_DESC"
+
+	visible = { always = yes }
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_cfl_months >= 60
+				te_cfl_tension_now < 50
+				OR = {
+					te_cfl_holds_land = yes
+					var:te_cfl_months >= 180
+				}
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_asked_tt
+			NOT = { has_variable = te_cfl_asked }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_recognize_button_tt
+		custom_tooltip = te_cfl_recognized_effect_tt
+		hidden_effect = {
+			te_cfl_ask = yes
+			var:te_cfl_other ?= {
+				trigger_event = { id = te_cfl.10 days = 3 popup = yes }
+			}
+		}
+	}
+}
+
+te_cfl_reunite_button = {
+	name = "TE_CFL_REUNITE_BUTTON"
+	desc = "TE_CFL_REUNITE_BUTTON_DESC"
+
+	visible = {
+		te_cfl_divided = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_cfl_tension_now < 40
+				var:te_cfl_months >= 60
+				gdp > te_cfl_gdp_across
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_reunite_masters_tt
+			te_cfl_own_master = yes
+			var:te_cfl_other ?= { te_cfl_own_master = yes }
+		}
+		custom_tooltip = {
+			text = te_cfl_asked_tt
+			NOT = { has_variable = te_cfl_asked }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_reunite_button_tt
+		hidden_effect = {
+			te_cfl_ask = yes
+			var:te_cfl_other ?= {
+				trigger_event = { id = te_cfl.12 days = 3 popup = yes }
+			}
+		}
+	}
+}
+
+te_cfl_break_button = {
+	name = "TE_CFL_BREAK_BUTTON"
+	desc = "TE_CFL_BREAK_BUTTON_DESC"
+
+	visible = { always = yes }
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_cfl_ai_would_break = yes }
+			add = 20
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_cfl_break_claim_tt
+			te_cfl_has_claim_across = yes
+		}
+		custom_tooltip = {
+			text = te_cfl_break_busy_tt
+			is_diplomatic_play_committed_participant = no
+			var:te_cfl_other ?= { is_diplomatic_play_committed_participant = no }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_cfl_break_button_tt
+		change_infamy = te_cfl_break_infamy
+		hidden_effect = {
+			te_cfl_break = yes
+		}
+	}
+}
