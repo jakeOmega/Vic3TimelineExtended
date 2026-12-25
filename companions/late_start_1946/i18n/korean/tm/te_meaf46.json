@@ -3,25 +3,173 @@
   "en": "Ghana",
   "ko": "가나"
  },
+ "GHA_ADJ": {
+  "en": "Ghanaian",
+  "ko": "가나"
+ },
+ "dp_te_meaf46_palestine_war": {
+  "en": "War for Palestine",
+  "ko": "팔레스타인을 둘러싼 전쟁"
+ },
+ "dp_te_meaf46_palestine_war_desc": {
+  "en": "Egypt has crossed into Palestine to undo the new state of Israel.",
+  "ko": "이집트가 신생 국가 이스라엘을 없애기 위해 팔레스타인으로 진군했습니다."
+ },
  "je_te_meaf46_algeria": {
   "en": "The War in Algeria",
   "ko": "알제리 전쟁"
+ },
+ "je_te_meaf46_algeria_free_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b independence#! of Algeria!",
+  "ko": "알제리의 #b 독립#!으로 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_algeria_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because we no longer hold #b Algiers#!.",
+  "ko": "우리가 더는 #b 알제#!를 보유하지 않으므로 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_meaf46_algeria_quiet_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the last bands of the #b FLN#! gave up!",
+  "ko": "#b 민족 해방 전선(FLN)#!의 마지막 무리가 항복하며 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_algeria_reason": {
+  "en": "The National Liberation Front, the FLN, is fighting for an independent Algeria. We call it the restoring of order.\\n\\nThe FLN's strength changes each month with what we do and with the help it gets from abroad. France's patience only shrinks, and faster while the FLN is strong or conscripts serve in Algeria. If patience runs low, the generals in Algiers may turn against Paris. If it runs out, we have to talk.",
+  "ko": "민족 해방 전선(FLN)이 알제리의 독립을 위해 싸우고 있습니다. 우리는 이를 질서 회복이라 부릅니다.\\n\\nFLN의 세력은 우리의 대응과 FLN이 해외에서 받는 지원에 따라 매달 변합니다. 프랑스의 인내심은 줄어들기만 하며, FLN이 강하거나 징집병이 알제리에서 복무하면 더 빨리 줄어듭니다. 인내심이 낮아지면 알제의 장군들이 파리에 등을 돌릴 수 있습니다. 인내심이 바닥나면 회담에 나서야 합니다."
+ },
+ "je_te_meaf46_algeria_status": {
+  "en": "Police, paratroops and regulars are fighting the FLN.",
+  "ko": "경찰, 공수부대, 정규군이 민족 해방 전선(FLN)과 싸우고 있습니다."
+ },
+ "je_te_meaf46_algeria_status_choice": {
+  "en": "We have promised the Algerians that they will choose for themselves.",
+  "ko": "우리는 알제리인들이 스스로 선택하게 하겠다고 약속했습니다."
+ },
+ "je_te_meaf46_algeria_status_conscripts": {
+  "en": "Conscripts are fighting the FLN in Algeria.",
+  "ko": "징집병들이 알제리에서 민족 해방 전선(FLN)과 싸우고 있습니다."
+ },
+ "je_te_meaf46_algeria_status_line": {
+  "en": "Conscripts and an electric fence hold the frontier against the FLN's army.",
+  "ko": "징집병과 전기 울타리가 국경에서 민족 해방 전선(FLN)의 군대를 막고 있습니다."
  },
  "je_te_meaf46_canal": {
   "en": "Beside the Canal",
   "ko": "운하 곁에서"
  },
+ "je_te_meaf46_canal_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Britain#! no longer has a base in Egypt.",
+  "ko": "#b 영국#!이 더는 이집트에 기지를 두지 않아 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_meaf46_canal_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the #b British army#! left Egypt!",
+  "ko": "#b 영국군#!이 이집트를 떠나며 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_canal_reason": {
+  "en": "Egypt has torn up the treaty of 1936. The British army is still in its base beside the Suez Canal, without an agreement.\\n\\nEgypt can raid the base. Britain can decide at any time to leave, and will be asked again in the autumn of 1954.",
+  "ko": "이집트가 1936년의 조약을 파기했습니다. 영국군은 합의 없이 수에즈 운하 곁의 기지에 여전히 주둔하고 있습니다.\\n\\n이집트는 기지를 습격할 수 있습니다. 영국은 언제든 철수를 결정할 수 있으며, 1954년 가을에 다시 결정을 요청받습니다."
+ },
+ "je_te_meaf46_canal_status": {
+  "en": "Our base beside the canal is under siege.",
+  "ko": "운하 곁의 우리 기지가 포위되어 있습니다."
+ },
+ "je_te_meaf46_canal_status_egypt": {
+  "en": "British soldiers are still beside the canal.",
+  "ko": "영국 병사들이 아직 운하 곁에 있습니다."
+ },
+ "je_te_meaf46_canal_status_leaving": {
+  "en": "The British army is on its way out and will be gone within twenty months.",
+  "ko": "영국군이 철수 중이며 20개월 안에 떠날 것입니다."
+ },
  "je_te_meaf46_kenya": {
   "en": "The Emergency in Kenya",
   "ko": "케냐 비상사태"
+ },
+ "je_te_meaf46_kenya_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Kenya#! is no longer ours.",
+  "ko": "#b 케냐#!가 더는 우리 것이 아니므로 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_meaf46_kenya_quiet_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the #b forest fighters#! had no strength left!",
+  "ko": "#b 숲속 전사들#!의 세력이 모두 사라져 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_kenya_reason": {
+  "en": "Fighters who have sworn to take back the land and drive out the Europeans live in the forests of Mount Kenya and the Aberdares. We call them the Mau Mau.\\n\\nThe bar shows their strength. It goes up by one point a month if we do nothing, and what we decide in Kenya slows it or turns it back. The emergency is over when it reaches zero. If it reaches 90 we have to choose between terms and more brigades.",
+  "ko": "땅을 되찾고 유럽인을 몰아내겠다고 맹세한 전사들이 케냐산과 애버데어의 숲에 살고 있습니다. 우리는 그들을 마우마우라고 부릅니다.\\n\\n막대는 그들의 세력을 나타냅니다. 아무것도 하지 않으면 매달 1포인트씩 커지며, 우리가 케냐에서 내리는 결정에 따라 성장이 늦춰지거나 되돌려집니다. 0이 되면 비상사태가 끝납니다. 90에 이르면 타협과 증원 여단 중에서 선택해야 합니다."
+ },
+ "je_te_meaf46_kenya_status": {
+  "en": "The strength of the forest fighters is [GetGlobalVariable('te_meaf46_forest').GetValue|0].",
+  "ko": "숲속 전사들의 세력은 [GetGlobalVariable('te_meaf46_forest').GetValue|0]입니다."
+ },
+ "je_te_meaf46_kenya_talks_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b agreement#! in Kenya!",
+  "ko": "케냐에서의 #b 합의#!로 $concept_journal_entry$이 마무리되었습니다!"
  },
  "je_te_meaf46_maghreb": {
   "en": "The Two Protectorates",
   "ko": "두 보호령"
  },
+ "je_te_meaf46_maghreb_france_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the last of the #b protectorates#! left us!",
+  "ko": "마지막 #b 보호령#!이 우리를 떠나며 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_maghreb_free_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our #b independence#!!",
+  "ko": "우리의 #b 독립#!으로 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_maghreb_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b France#! no longer protects us.",
+  "ko": "#b 프랑스#!가 더는 우리를 보호하지 않으므로 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_meaf46_maghreb_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when #b France#! decided to stay!",
+  "ko": "#b 프랑스#!가 남기로 결정하며 $concept_journal_entry$이 마무리되었습니다!"
+ },
+ "je_te_meaf46_maghreb_reason": {
+  "en": "Morocco and Tunisia have their own rulers and are governed by French residents. In both countries people are asking for independence.\\n\\nFrance decides about both in the spring of 1956, or sooner if it wants to. Until then the two protectorates can take their case to the United Nations.",
+  "ko": "모로코와 튀니지에는 각자의 통치자가 있지만 프랑스 통감이 다스립니다. 두 나라 모두에서 사람들이 독립을 요구하고 있습니다.\\n\\n프랑스는 1956년 봄에, 원한다면 그보다 일찍 두 나라에 관해 결정합니다. 그때까지 두 보호령은 국제 연합에 문제를 제기할 수 있습니다."
+ },
+ "je_te_meaf46_maghreb_status": {
+  "en": "We are under French protection.",
+  "ko": "우리는 프랑스의 보호를 받고 있습니다."
+ },
+ "je_te_meaf46_maghreb_status_exile": {
+  "en": "We are under French protection, and our sultan is in exile.",
+  "ko": "우리는 프랑스의 보호를 받고 있으며, 우리 술탄은 망명 중입니다."
+ },
+ "je_te_meaf46_maghreb_status_france": {
+  "en": "We still have to decide what becomes of the protectorates.",
+  "ko": "보호령들의 장래를 아직 결정해야 합니다."
+ },
  "je_te_meaf46_palestine": {
   "en": "The War for Palestine",
   "ko": "팔레스타인을 둘러싼 전쟁"
+ },
+ "je_te_meaf46_palestine_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Egypt or Israel#! is gone.",
+  "ko": "#b 이집트 또는 이스라엘#!이 사라져 $concept_journal_entry$이 종료되었습니다."
+ },
+ "je_te_meaf46_palestine_line_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b armistice#!!",
+  "ko": "$concept_journal_entry$이 #b 휴전 협정#!으로 마무리되었습니다!"
+ },
+ "je_te_meaf46_palestine_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a victory for #b the other side#!!",
+  "ko": "$concept_journal_entry$이 #b 상대편#!의 승리로 마무리되었습니다!"
+ },
+ "je_te_meaf46_palestine_reason": {
+  "en": "Britain's mandate over Palestine is over, Israel has been declared, and Egypt has gone to war with it. We are in that war.\\n\\nAfter four months Egypt or Israel can offer the other an armistice. If it is accepted, each side keeps what its army holds. The war also ends if one side wins it outright.",
+  "ko": "영국의 팔레스타인 위임통치가 끝났고, 이스라엘이 선포되었으며, 이집트가 이스라엘과 전쟁에 들어갔습니다. 우리도 그 전쟁에 참전 중입니다.\\n\\n4개월이 지나면 이집트나 이스라엘이 상대에게 휴전 협정을 제안할 수 있습니다. 받아들여지면 양측은 각자의 군대가 점령한 곳을 가집니다. 어느 한쪽이 완전히 승리해도 전쟁은 끝납니다."
+ },
+ "je_te_meaf46_palestine_status": {
+  "en": "The war has lasted for [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] months.",
+  "ko": "전쟁이 [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0]개월 동안 지속되었습니다."
+ },
+ "je_te_meaf46_palestine_status_asked": {
+  "en": "The war has lasted for [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] months. An armistice was offered lately.",
+  "ko": "전쟁이 [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0]개월 동안 지속되었습니다. 최근에 휴전 협정이 제안되었습니다."
+ },
+ "je_te_meaf46_palestine_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a victory for #b our side#!!",
+  "ko": "$concept_journal_entry$이 #b 우리 편#!의 승리로 마무리되었습니다!"
  },
  "te_meaf46.1.a": {
   "en": "Cross the border. The army goes to Gaza first.",
@@ -95,6 +243,250 @@
   "en": "What Becomes of Palestine",
   "ko": "팔레스타인의 운명"
  },
+ "te_meaf46.110.a": {
+  "en": "Two colleges, sixty seats each.",
+  "ko": "선거인단은 둘, 의석은 60석씩."
+ },
+ "te_meaf46.110.b": {
+  "en": "One list of voters, and one vote each.",
+  "ko": "선거인 명부는 하나, 한 사람에 한 표."
+ },
+ "te_meaf46.110.c": {
+  "en": "No assembly. Algeria is governed from Paris.",
+  "ko": "의회는 없다. 알제리는 파리에서 다스린다."
+ },
+ "te_meaf46.110.d": {
+  "en": "A million Europeans and eight million Muslims live in Algeria, which our law calls three departments of France. The Assembly in Paris has a statute for it: an Algerian Assembly of 120 members, sixty elected by the Europeans and sixty by everyone else. The settlers' deputies call that the end of French Algeria. Ferhat Abbas, who asks for an Algerian republic tied to France, says that it makes one European worth eight Muslims.",
+  "ko": "우리 법이 프랑스의 3개 도라고 부르는 알제리에는 유럽인 100만 명과 무슬림 800만 명이 산다. 파리의 의회는 알제리에 적용할 지위법을 마련했다. 120석의 알제리 의회를 두고, 60석은 유럽인이, 60석은 그 밖의 모든 사람이 뽑는다. 정착민 쪽 의원들은 이것이 프랑스령 알제리의 끝이라고 한다. 프랑스와 결합한 알제리 공화국을 요구하는 페르하트 아바스는 유럽인 한 명이 무슬림 여덟 명 값이 되는 셈이라고 말한다."
+ },
+ "te_meaf46.110.f": {
+  "en": "To the printer at Algiers. Ballots for the first college are to be on white paper. For the second college we had asked for blue, and have now been told that blue suggests a difference. Please print them on white as well, but smaller. The names of Muslim candidates must be checked by somebody who can read them. At the last municipal election a man in Sétif was returned under the name of his street. The bill goes to the prefecture and not, as last time, to the winner.",
+  "ko": "알제의 인쇄업자 앞. 제1선거인단의 투표용지는 흰 종이에 인쇄할 것. 제2선거인단용으로는 파란 종이를 요청했으나, 파란색은 차별을 암시한다는 말을 들었음. 이것도 흰 종이에 인쇄하되 크기를 작게 할 것. 무슬림 후보의 이름은 읽을 줄 아는 사람이 확인할 것. 지난 시의원 선거에서는 세티프의 한 남자가 자기 집 거리 이름으로 당선되었음. 청구서는 지난번처럼 당선자에게 보내지 말고 도청에 보낼 것."
+ },
+ "te_meaf46.110.t": {
+  "en": "The Statute of Algeria",
+  "ko": "알제리 지위법"
+ },
+ "te_meaf46.111.a": {
+  "en": "See that the right men win. Don't tell us how.",
+  "ko": "맞는 사람이 이기게 하라. 방법은 말하지 말고."
+ },
+ "te_meaf46.111.b": {
+  "en": "An honest count, whoever wins.",
+  "ko": "누가 이기든 정직하게 개표하라."
+ },
+ "te_meaf46.111.d": {
+  "en": "The first Algerian Assembly is to be elected this month. In last autumn's town elections Messali Hadj's party, which wants independence, won in most of the large towns. The new governor was sent to see that it doesn't happen again. His prefects have lists of candidates to arrest, and in the villages the army can look after the ballot boxes. He asks only that Paris not ask him how it is done.",
+  "ko": "이번 달에 첫 알제리 의회를 선출한다. 지난가을 시의원 선거에서는 독립을 원하는 메살리 하지의 당이 대도시 대부분에서 이겼다. 새 총독은 그런 일이 되풀이되지 않게 하려고 파견되었다. 그의 도지사들은 체포할 후보 명단을 가지고 있고, 마을에서는 군이 투표함을 지켜 줄 수 있다. 총독이 바라는 것은 어떻게 하는지 파리가 묻지 말아 달라는 것뿐이다."
+ },
+ "te_meaf46.111.f": {
+  "en": "\\\"My uncle went in at eight to vote for Messali's man. The sergeant was sitting on the box. He said the voting had gone very well and was finished, everyone had voted, and he gave my uncle a cigarette. My uncle said that he hadn't voted himself. So the sergeant looked in his list and showed him his name, with a cross beside it. My uncle smoked the cigarette and came home. In the evening we heard that our village had elected a pharmacist from Bône, and we asked each other who he was.\\\"",
+  "ko": "\\\"삼촌은 여덟 시에 메살리 쪽 후보를 찍으러 갔어요. 하사관이 투표함 위에 앉아 있더군요. 투표는 아주 잘 되어 끝났고 모두가 투표했다면서 삼촌에게 담배를 한 개비 줬대요. 삼촌은 자기는 투표하지 않았다고 했지요. 그러자 하사관이 명부를 찾아 삼촌 이름을 보여 주는데, 옆에 가위표가 있었어요. 삼촌은 담배를 피우고 집에 왔습니다. 저녁에 우리 마을에서 본의 약사가 당선되었다는 소식을 듣고, 다들 그게 누구냐고 서로 물었지요.\\\""
+ },
+ "te_meaf46.111.t": {
+  "en": "An Algerian Election",
+  "ko": "알제리의 선거"
+ },
+ "te_meaf46.112.a": {
+  "en": "Algeria is France. Send police and paratroops.",
+  "ko": "알제리는 프랑스다. 경찰과 공수부대를 보낸다."
+ },
+ "te_meaf46.112.b": {
+  "en": "Order first, and then the reforms.",
+  "ko": "먼저 질서를, 그다음에 개혁을."
+ },
+ "te_meaf46.112.c": {
+  "en": "A division into the Aurès, and empty the villages.",
+  "ko": "오레스에 1개 사단을 보내고 마을을 비운다."
+ },
+ "te_meaf46.112.d": {
+  "en": "Between midnight and three this morning there were some seventy attacks across Algeria, on barracks, police posts, farms and a mountain bus. Ten people are dead, a young schoolteacher among them. Leaflets signed by a National Liberation Front that nobody here had heard of demand an independent state. The army thinks there are fewer than a thousand of them, most in the Aurès Mountains. The interior minister wants to answer before the newspapers do.",
+  "ko": "오늘 새벽 0시부터 3시 사이에 알제리 전역에서 병영, 경찰 초소, 농장, 산길의 버스를 상대로 약 일흔 건의 공격이 벌어졌다. 젊은 여교사를 포함해 열 명이 죽었다. 이곳에서는 아무도 들어 본 적 없는 민족 해방 전선의 이름으로 된 전단이 독립 국가를 요구한다. 군은 그 수가 천 명이 안 되고 대부분 오레스 산맥에 있다고 본다. 내무장관은 신문보다 먼저 대응하기를 원한다."
+ },
+ "te_meaf46.112.f": {
+  "en": "Telephone log, prefecture of Constantine, November 1. 1:20, Batna reports shots at the barracks. 1:35, Batna again, two sentries dead. 2:10, Khenchela, line cut while the man was speaking. 3:00, Arris says it is surrounded and asks for cartridges. 3:05, rang Algiers, told that it is a holiday. 3:20, rang Algiers again. 6:45, Arris, still surrounded, asks whether anyone wrote it down. 7:40, the bus from Biskra to Arris has not come in.",
+  "ko": "콩스탕틴 도청 전화 기록, 11월 1일. 1:20, 바트나에서 병영에 총격 보고. 1:35, 다시 바트나, 보초 두 명 사망. 2:10, 켄첼라, 통화 중 전화선 절단. 3:00, 아리스에서 포위되었다며 탄약 요청. 3:05, 알제에 전화, 휴일이라는 답. 3:20, 알제에 다시 전화. 6:45, 아직 포위 중인 아리스에서 누가 받아 적었느냐고 물음. 7:40, 비스크라발 아리스행 버스가 도착하지 않음."
+ },
+ "te_meaf46.112.f_refused": {
+  "en": "Telephone log, prefecture of Constantine, last night. 1:20, Batna reports shots at the barracks. 1:35, Batna again, two sentries dead. 2:10, Khenchela, line cut while the man was speaking. 3:00, Arris says it is surrounded and asks for cartridges. 3:05, rang Algiers, told that everyone has gone home. 3:20, rang Algiers again. 6:45, Arris, still surrounded, asks whether anyone wrote it down. 7:40, the bus from Biskra to Arris has not come in.",
+  "ko": "콩스탕틴 도청 전화 기록, 어젯밤. 1:20, 바트나에서 병영에 총격 보고. 1:35, 다시 바트나, 보초 두 명 사망. 2:10, 켄첼라, 통화 중 전화선 절단. 3:00, 아리스에서 포위되었다며 탄약 요청. 3:05, 알제에 전화, 모두 퇴근했다는 답. 3:20, 알제에 다시 전화. 6:45, 아직 포위 중인 아리스에서 누가 받아 적었느냐고 물음. 7:40, 비스크라발 아리스행 버스가 도착하지 않음."
+ },
+ "te_meaf46.112.t": {
+  "en": "All Saints' Day",
+  "ko": "만성절"
+ },
+ "te_meaf46.112.t_refused": {
+  "en": "Seventy Attacks in One Night",
+  "ko": "하룻밤에 일흔 건의 공격"
+ },
+ "te_meaf46.113.a": {
+  "en": "There is one Republic, and Algeria is in it.",
+  "ko": "공화국은 하나이고, 알제리는 그 안에 있다."
+ },
+ "te_meaf46.113.b": {
+  "en": "An Algerian republic, joined to ours.",
+  "ko": "우리와 결합한 알제리 공화국."
+ },
+ "te_meaf46.113.c": {
+  "en": "Then let it be independent, and a friend.",
+  "ko": "그렇다면 독립시키고, 친구로 삼자."
+ },
+ "te_meaf46.113.d": {
+  "en": "The Algerian Assembly, elected without cheating, has passed a motion for an Algerian republic with a government of its own, joined to France for defense, foreign affairs and money. Even some of the Europeans voted for it. Ferhat Abbas has brought it to Paris himself. There are young men in the Aurès Mountains with rifles buried under their floors, he says, and they are hoping that we refuse.",
+  "ko": "부정 없이 선출된 알제리 의회가 자체 정부를 갖되 국방, 외교, 화폐에서는 프랑스와 결합하는 알제리 공화국을 세우자는 결의안을 통과시켰다. 유럽인 중에도 일부는 찬성표를 던졌다. 페르하트 아바스가 직접 파리로 가져왔다. 그는 오레스 산맥에는 마루 밑에 소총을 묻어 둔 젊은이들이 있고, 그들은 우리가 거절하기를 바라고 있다고 말한다."
+ },
+ "te_meaf46.113.f": {
+  "en": "Ferhat Abbas had been a pharmacist in Sétif for twenty years, and in the minister's waiting room he told the usher, who had a cough, what to take for it and what not to pay for it. He wore a tweed suit. The minister's secretary, coming out to fetch the native delegation, looked past him twice. Inside, the minister read the motion with a pencil in his hand and corrected a subjunctive. Abbas put on his glasses, looked, and said that he was sorry, but the minister had it the wrong way round.",
+  "ko": "페르하트 아바스는 세티프에서 20년 동안 약사로 일했고, 장관의 대기실에서는 기침하는 안내원에게 무슨 약을 먹어야 하며 무엇에는 돈을 쓰지 말아야 하는지 일러 주었다. 그는 트위드 양복을 입고 있었다. 장관의 비서는 원주민 대표단을 데리러 나왔다가 그를 두 번이나 지나쳐 보았다. 안에서 장관은 연필을 손에 들고 결의안을 읽더니 접속법 하나를 고쳤다. 아바스는 안경을 쓰고 들여다본 뒤, 미안하지만 장관께서 거꾸로 아신 것 같다고 말했다."
+ },
+ "te_meaf46.113.t": {
+  "en": "The Deputies from Algiers",
+  "ko": "알제에서 온 의원들"
+ },
+ "te_meaf46.114.a": {
+  "en": "Give the army a free hand around Constantine.",
+  "ko": "콩스탕틴 일대에서 군에 전권을 준다."
+ },
+ "te_meaf46.114.b": {
+  "en": "Courts for the killers. No shooting without a trial.",
+  "ko": "살인자는 법정으로. 재판 없는 총살은 안 된다."
+ },
+ "te_meaf46.114.c": {
+  "en": "Soustelle's reforms, now, and the money for them.",
+  "ko": "수스텔의 개혁을 지금, 그 돈과 함께."
+ },
+ "te_meaf46.114.d": {
+  "en": "At noon on August 20 the FLN sent thousands of peasants with axes and sickles into Philippeville and some thirty other places near Constantine. They killed 123 people, 71 of them Europeans, with whole families of miners at El-Halia. The paratroops came within hours and are shooting men in the streets. The settlers ask for weapons. Governor-General Soustelle, who was sent here to make reforms, has been to see the bodies.",
+  "ko": "8월 20일 정오, 민족 해방 전선(FLN)은 도끼와 낫을 든 농민 수천 명을 필리프빌과 콩스탕틴 인근의 서른 곳 남짓으로 들여보냈다. 그들은 123명을 죽였고, 그중 71명이 유럽인이었으며, 엘할리아에서는 광부 가족이 통째로 희생되었다. 공수부대가 몇 시간 만에 도착해 거리에서 남자들을 쏘고 있다. 정착민들은 무기를 달라고 한다. 개혁을 하라고 파견된 수스텔 총독은 시신들을 보고 왔다."
+ },
+ "te_meaf46.114.f": {
+  "en": "The clock in the foreman's kitchen at El-Halia was still going. A pot of beans had boiled dry. The company's bookkeeper, who had been sent out from Philippeville to identify people, did it from the payroll, standing in each doorway with his pencil and reading the names aloud. Where he had known them he read more quietly. At the end he had two children who weren't on his list, since miners' children aren't on a payroll. He wrote them in at the bottom by hand and left the column for wages empty.",
+  "ko": "엘할리아의 작업반장 집 부엌 시계는 아직 가고 있었다. 콩 냄비는 바짝 졸아 있었다. 신원 확인을 위해 필리프빌에서 파견된 회사의 경리는 임금 대장을 보며 일을 했다. 문간마다 연필을 들고 서서 이름을 소리 내어 읽었다. 아는 사람의 이름은 더 낮은 소리로 읽었다. 마지막에는 명단에 없는 아이가 둘 남았다. 광부의 아이는 임금 대장에 오르지 않으니까. 그는 맨 아래에 손으로 그 이름을 써넣고 임금 칸은 비워 두었다."
+ },
+ "te_meaf46.114.t": {
+  "en": "Philippeville",
+  "ko": "필리프빌"
+ },
+ "te_meaf46.115.a": {
+  "en": "Special powers, and every conscript we can send.",
+  "ko": "특별 권한과, 보낼 수 있는 모든 징집병을."
+ },
+ "te_meaf46.115.b": {
+  "en": "Catroux stays. Nobody governs France with tomatoes.",
+  "ko": "카트루는 남는다. 토마토로 프랑스를 다스릴 수는 없다."
+ },
+ "te_meaf46.115.c": {
+  "en": "Regulars and volunteers. No conscripts for this.",
+  "ko": "정규군과 지원병만. 이 일에 징집병은 안 된다."
+ },
+ "te_meaf46.115.d": {
+  "en": "The prime minister flew to Algiers to install General Catroux, who believes in talking, as minister for Algeria. At the war memorial the settlers threw tomatoes and clods of earth at him for most of an hour. Catroux offers to stand down. A bill is ready that would give the government special powers in Algeria, and with the reservists and conscripts it calls up there would be 400,000 soldiers. Even the Communists would vote for it.",
+  "ko": "총리가 대화를 믿는 카트루 장군을 알제리 담당 장관으로 앉히려고 알제로 날아갔다. 전쟁 기념비 앞에서 정착민들이 거의 한 시간 동안 그에게 토마토와 흙덩이를 던졌다. 카트루는 물러서겠다고 한다. 정부에 알제리에서의 특별 권한을 주는 법안이 준비되어 있으며, 소집되는 예비군과 징집병까지 합치면 병사는 40만 명이 된다. 공산당조차 찬성할 것이다."
+ },
+ "te_meaf46.115.f": {
+  "en": "\\\"Of course I sold them. At nine a gentleman took a whole crate, and he didn't squeeze a single one. That's when I knew. Nobody buys tomatoes in February without squeezing them, not at that price. By ten I had none left, and my brother-in-law had none left, and a lady took the eggplants. I don't throw things myself, I've a nephew in the Zouaves. I shut the shop and went to the corner to look. The prime minister of France was holding his hat in front of his face, and I thought, that's one of mine.\\\"",
+  "ko": "\\\"물론 팔았지요. 아홉 시에 어떤 신사가 한 상자를 통째로 가져갔는데, 하나도 눌러 보지 않더군요. 그때 알았습니다. 2월에, 그 값에 토마토를 눌러 보지도 않고 사는 사람은 없거든요. 열 시가 되니 제 것은 다 나갔고, 처남 것도 다 나갔고, 어떤 부인은 가지를 가져갔습니다. 저는 뭘 던지거나 하지 않아요. 조카가 주아브에 있거든요. 가게 문을 닫고 모퉁이로 구경을 갔지요. 프랑스 총리가 모자로 얼굴을 가리고 있는데, 저건 우리 집 토마토다 싶었어요.\\\""
+ },
+ "te_meaf46.115.t": {
+  "en": "Tomatoes in Algiers",
+  "ko": "알제의 토마토"
+ },
+ "te_meaf46.116.a": {
+  "en": "Bring them down in Algiers.",
+  "ko": "알제에 착륙시켜라."
+ },
+ "te_meaf46.116.b": {
+  "en": "Let them fly on. They are the Sultan's guests.",
+  "ko": "그냥 가게 두라. 그들은 술탄의 손님이다."
+ },
+ "te_meaf46.116.c": {
+  "en": "Let them fly, and have someone meet them in Tunis.",
+  "ko": "가게 두고, 튀니스에서 누군가 맞이하게 하라."
+ },
+ "te_meaf46.116.d": {
+  "en": "Ahmed Ben Bella and four other men of the FLN are on their way from Rabat to Tunis for a conference with the Sultan of Morocco and the prime minister of Tunisia. The Sultan lent them the airplane, and calls them his guests. The crew is French. The army's radio in Algiers has the pilot on the line and could order him to land there. Nobody in the cabinet has been asked. We have about an hour.",
+  "ko": "아메드 벤 벨라와 민족 해방 전선(FLN)의 다른 네 명이 모로코 술탄과 튀니지 총리와의 회의를 위해 라바트에서 튀니스로 가고 있다. 술탄이 비행기를 내주었고, 그들을 자신의 손님이라 부른다. 승무원은 프랑스인이다. 알제의 군 무전이 조종사와 연결되어 있어 그곳에 착륙하라고 명령할 수 있다. 내각에는 아직 아무에게도 묻지 않았다. 남은 시간은 한 시간쯤이다."
+ },
+ "te_meaf46.116.f": {
+  "en": "The stewardess was told in the galley, in four words. Then she went down the aisle and drew the curtains, against the sun, she said, though it had set. She brought more coffee and a second pack of cards. One of the gentlemen asked why they were circling. There was always a wait over Tunis, she said. When the door opened he was the first out. He saw the searchlights and the armored cars, and he turned and told the others that the Tunisians had gone to a great deal of trouble.",
+  "ko": "여승무원은 조리실에서 단 네 마디로 전달받았다. 그러고는 통로를 따라 걸어가며, 해는 이미 졌는데도 햇빛 때문이라면서 커튼을 쳤다. 커피를 더 가져오고 카드 한 벌을 더 내왔다. 신사 한 명이 왜 선회하느냐고 물었다. 튀니스 상공에서는 늘 기다려야 한다고 그녀는 대답했다. 문이 열리자 그가 맨 먼저 나섰다. 탐조등과 장갑차를 본 그는 돌아서서 튀니지 사람들이 수고를 많이 했다고 다른 이들에게 말했다."
+ },
+ "te_meaf46.116.t": {
+  "en": "The Sultan's Airplane",
+  "ko": "술탄의 비행기"
+ },
+ "te_meaf46.117.a": {
+  "en": "The city is Massu's until it is quiet.",
+  "ko": "조용해질 때까지 이 도시는 마쉬의 것이다."
+ },
+ "te_meaf46.117.b": {
+  "en": "The police will do it, within the law.",
+  "ko": "경찰이 법의 테두리 안에서 처리한다."
+ },
+ "te_meaf46.117.c": {
+  "en": "Offer a truce for the week of the strike.",
+  "ko": "파업 주간 동안 휴전을 제안한다."
+ },
+ "te_meaf46.117.d": {
+  "en": "Bombs have gone off in the Milk Bar and the Cafétéria, where the young Europeans of Algiers go after the beach. The police have arrested hundreds of men, and the bombs go on. For the end of the month the FLN has called a strike of eight days, to show who commands in the Casbah. The minister in Algiers would hand the whole city to General Massu and his paratroops, with all the powers of the police, and not ask what they do at night.",
+  "ko": "알제의 젊은 유럽인들이 해변에서 돌아오는 길에 들르는 밀크바와 카페테리아에서 폭탄이 터졌다. 경찰이 수백 명을 체포했지만 폭탄은 계속 터진다. 민족 해방 전선(FLN)은 카스바를 누가 호령하는지 보여 주려고 이달 말에 8일간의 파업을 선언했다. 알제의 장관은 도시 전체를 마쉬 장군과 그의 공수부대에게 경찰의 모든 권한과 함께 넘기고, 밤에 무엇을 하는지는 묻지 않으려 한다."
+ },
+ "te_meaf46.117.f": {
+  "en": "NOTICE to the shopkeepers of the Casbah. A shop that is shut on Monday will be opened with a cable and a truck. Its owner may then come and stand in it. If he doesn't come, the door will be left as it is, and goods taken by passersby are his affair. Barbers are reminded that they are shops. Schools will be open as usual. Children who are not at their desks by half past eight will be fetched. The band of the 9th Zouaves will play in the Place du Gouvernement from ten.",
+  "ko": "카스바의 상인들에게 알림. 월요일에 문을 닫은 가게는 쇠줄과 트럭으로 열 것임. 주인은 그 뒤에 와서 가게에 서 있어도 됨. 오지 않으면 문은 그대로 둘 것이며, 행인이 가져간 물건은 주인이 알아서 할 일임. 이발사도 가게임을 상기할 것. 학교는 평소대로 수업함. 8시 30분까지 자리에 없는 아동은 데리러 감. 제9주아브 연대 군악대가 10시부터 총독부 광장에서 연주함."
+ },
+ "te_meaf46.117.t": {
+  "en": "The Casbah",
+  "ko": "카스바"
+ },
+ "te_meaf46.118.a": {
+  "en": "Build it.",
+  "ko": "세워라."
+ },
+ "te_meaf46.118.b": {
+  "en": "Go after them, over the frontier.",
+  "ko": "국경 너머까지 쫓아가라."
+ },
+ "te_meaf46.118.c": {
+  "en": "No fence. The money is needed elsewhere.",
+  "ko": "울타리는 안 된다. 돈은 다른 곳에 필요하다."
+ },
+ "te_meaf46.118.d": {
+  "en": "The FLN's regular soldiers train beyond the frontier, where we can't follow, and walk back into Algeria at night with rifles and mortars. The defense minister, André Morice, would shut them out with a fence two hundred miles long: 5,000 volts, mines on both sides, guns laid on every yard of it, and patrols to go where the current shows a cut. The air force thinks that it would be simpler to go to the camps.",
+  "ko": "민족 해방 전선(FLN)의 정규 병사들은 우리가 쫓아갈 수 없는 국경 너머에서 훈련하고, 밤에 소총과 박격포를 들고 알제리로 걸어 돌아온다. 국방장관 앙드레 모리스는 200마일 길이의 울타리로 그들을 막으려 한다. 5,000볼트의 전류, 양쪽의 지뢰, 모든 지점을 겨눈 포, 그리고 전류가 끊긴 곳으로 출동하는 순찰대다. 공군은 기지를 치러 가는 편이 더 간단하다고 생각한다."
+ },
+ "te_meaf46.118.f": {
+  "en": "\\\"It's good work, I'm not complaining. Every morning we walk our eight kilometers to see what's touched it in the night. Goats, mostly. A boar. Storks, that's a pity, there was a pair on our roof at the depot. When it's a man the panel shows it just the same as when it's a goat, a light comes on, sector 14, and the guns do sector 14. I was with the electricity company at Limoges. There you got a light on the panel too, and it meant that somebody's icebox had blown a fuse.\\\"",
+  "ko": "\\\"좋은 일거리예요, 불평하는 게 아닙니다. 아침마다 밤사이에 뭐가 닿았는지 보러 8킬로미터를 걷습니다. 대개 염소지요. 멧돼지 한 마리. 황새도 있었는데, 그건 안됐어요. 우리 창고 지붕에 한 쌍이 살았거든요. 사람일 때나 염소일 때나 계기판에는 똑같이 나옵니다. 불이 켜지고, 14구역, 그러면 포가 14구역을 때리지요. 저는 리모주의 전기 회사에 있었어요. 거기서도 계기판에 불이 들어왔는데, 그건 누구네 냉장고 때문에 퓨즈가 나갔다는 뜻이었습니다.\\\""
+ },
+ "te_meaf46.118.t": {
+  "en": "The Morice Line",
+  "ko": "모리스 선"
+ },
+ "te_meaf46.119.a": {
+  "en": "Give them their camps, and the road.",
+  "ko": "야영지와 도로를 내주라."
+ },
+ "te_meaf46.119.b": {
+  "en": "Beds and bread. No rifles.",
+  "ko": "잠자리와 빵만. 소총은 안 된다."
+ },
+ "te_meaf46.119.c": {
+  "en": "Take their rifles away at the frontier.",
+  "ko": "국경에서 소총을 압수하라."
+ },
+ "te_meaf46.119.d": {
+  "en": "The FLN's men come over the frontier from Algeria at night, thin and with ruined feet, and our people feed them. Now their officers ask for more: camps of their own, a hospital, a road for their weapons, and policemen who look the other way. The crowds here would carry them through the streets. There are still French garrisons on our soil, though, and French money in our budget.",
+  "ko": "민족 해방 전선(FLN)의 병사들이 여윈 몸에 발이 다 헌 채 밤마다 알제리에서 국경을 넘어오고, 우리 국민이 그들을 먹인다. 이제 그들의 장교들은 더 많은 것을 요구한다. 자기들의 야영지, 병원, 무기를 나를 도로, 그리고 못 본 척해 주는 경찰이다. 이곳의 군중은 그들을 헹가래 치며 거리를 누빌 것이다. 그러나 우리 땅에는 아직 프랑스 수비대가 있고, 우리 예산에는 프랑스의 돈이 들어 있다."
+ },
+ "te_meaf46.119.f": {
+  "en": "The quartermaster had three farms, a disused mine and a school to give them, and he took the Algerian captain around in his own car. The captain wrote everything down. At the mine he asked how deep it was, and at the school whether there would be lessons, because half of his company couldn't read. On the way back they had to stop for a French convoy. Its sergeant waved them past, and the quartermaster waved back. The captain, with a map of the French camp on his knee, waved as well.",
+  "ko": "병참관에게는 내줄 만한 것으로 농장 셋, 폐광 하나, 학교 하나가 있었고, 그는 자기 차에 알제리인 대위를 태우고 둘러보았다. 대위는 모든 것을 받아 적었다. 광산에서는 깊이가 얼마냐고 물었고, 학교에서는 수업을 할 수 있느냐고 물었다. 중대원의 절반이 글을 읽지 못하기 때문이었다. 돌아오는 길에는 프랑스군 수송대 때문에 멈춰 서야 했다. 수송대 하사관이 손을 흔들며 지나갔고, 병참관도 손을 흔들었다. 프랑스군 진지 지도를 무릎에 펼쳐 놓은 대위도 손을 흔들었다."
+ },
+ "te_meaf46.119.t": {
+  "en": "Guests with Rifles",
+  "ko": "소총을 든 손님"
+ },
  "te_meaf46.12.a": {
   "en": "Peace with all of them, with ambassadors.",
   "ko": "모두와 강화하고 대사를 교환하라."
@@ -119,6 +511,242 @@
   "en": "Cairo Asks for Terms",
   "ko": "카이로가 조건을 청하다"
  },
+ "te_meaf46.120.a": {
+  "en": "Call de Gaulle.",
+  "ko": "드골을 부른다."
+ },
+ "te_meaf46.120.b": {
+  "en": "Parliament governs France. Dismiss the generals.",
+  "ko": "프랑스는 의회가 다스린다. 장군들을 해임하라."
+ },
+ "te_meaf46.120.c": {
+  "en": "Let the generals form the government.",
+  "ko": "장군들이 정부를 구성하게 하라."
+ },
+ "te_meaf46.120.d": {
+  "en": "A crowd that thinks Paris is about to talk to the FLN has stormed the government building in Algiers, and the paratroops let it in. A Committee of Public Safety under General Massu now governs the city, and officers there are planning a landing near Paris. From the balcony General Salan has called out the name of Charles de Gaulle, who lives in retirement at Colombey. The general will come if he is given a new constitution.",
+  "ko": "파리가 곧 민족 해방 전선(FLN)과 대화하리라 여긴 군중이 알제의 정부 청사를 습격했고, 공수부대는 그들을 들여보냈다. 이제 마쉬 장군이 이끄는 공안위원회가 도시를 다스리며, 그곳 장교들은 파리 근교 상륙을 계획하고 있다. 살랑 장군은 발코니에서 콜롱베에 은거 중인 샤를 드골의 이름을 외쳤다. 장군은 새 헌법이 주어진다면 오겠다고 한다."
+ },
+ "te_meaf46.120.e": {
+  "en": "Algeria is independent. The army comes home.",
+  "ko": "알제리는 독립한다. 군은 귀환한다."
+ },
+ "te_meaf46.120.f": {
+  "en": "\\\"I hold myself ready to assume the powers of the Republic.\\\"\\n— Charles de Gaulle",
+  "ko": "\\\"나는 공화국의 권력을 맡을 준비가 되어 있다.\\\"\\n— 샤를 드골"
+ },
+ "te_meaf46.120.t": {
+  "en": "The Balcony in Algiers",
+  "ko": "알제의 발코니"
+ },
+ "te_meaf46.121.a": {
+  "en": "The radio, and the rifles too.",
+  "ko": "라디오도, 소총도 내주라."
+ },
+ "te_meaf46.121.b": {
+  "en": "The radio. Words are cheap.",
+  "ko": "라디오만. 말은 값이 싸니까."
+ },
+ "te_meaf46.121.c": {
+  "en": "Neither. It isn't our war.",
+  "ko": "둘 다 안 된다. 우리 전쟁이 아니다."
+ },
+ "te_meaf46.121.d": {
+  "en": "The first proclamation of Algeria's National Liberation Front was read out on Cairo's radio, and all of North Africa heard it. Its men rent rooms here. They have brought a list: rifles, a small ship to carry them, somewhere to train, and an hour on the radio every evening. The French ambassador has called twice about the radio alone. He mentioned the weapons that France could sell to Israel.",
+  "ko": "알제리 민족 해방 전선의 첫 선언문이 카이로 라디오에서 낭독되었고, 온 북아프리카가 들었다. 그들의 사람들은 이곳에 방을 빌려 산다. 그들은 목록을 가져왔다. 소총, 그것을 실어 나를 작은 배, 훈련할 장소, 그리고 매일 저녁 라디오 한 시간이다. 프랑스 대사는 라디오 문제만으로도 두 번 찾아왔다. 그는 프랑스가 이스라엘에 팔 수 있는 무기 이야기를 꺼냈다."
+ },
+ "te_meaf46.121.d_no_israel": {
+  "en": "The first proclamation of Algeria's National Liberation Front was read out on Cairo's radio, and all of North Africa heard it. Its men rent rooms here. They have brought a list: rifles, a small ship to carry them, somewhere to train, and an hour on the radio every evening. The French ambassador has called twice about the radio alone. The second time he brought a map, on which the canal was marked in red.",
+  "ko": "알제리 민족 해방 전선의 첫 선언문이 카이로 라디오에서 낭독되었고, 온 북아프리카가 들었다. 그들의 사람들은 이곳에 방을 빌려 산다. 그들은 목록을 가져왔다. 소총, 그것을 실어 나를 작은 배, 훈련할 장소, 그리고 매일 저녁 라디오 한 시간이다. 프랑스 대사는 라디오 문제만으로도 두 번 찾아왔다. 두 번째에는 운하가 붉게 표시된 지도를 가져왔다."
+ },
+ "te_meaf46.121.f": {
+  "en": "Studio 4, the evening program for North Africa. 8:00, the Quran, seven minutes. 8:07, communiqué from the mountains. Mr. Ahmed will bring it himself, probably late, and he is not to be corrected on air, his Arabic is his own affair. 8:15, song. Not the one about the Nile again. 8:20, the names of French officers and where their families live has been struck out by the director. Play a second song. 8:28, greetings to listeners in Oran. 8:30, close. The Moroccan gentlemen want equal time and may have Thursday.",
+  "ko": "제4스튜디오, 북아프리카 대상 저녁 방송. 8:00, 코란, 7분. 8:07, 산에서 온 성명. 아흐메드 씨가 직접 가져올 것이며 아마 늦을 것임. 방송 중에 그의 말을 바로잡지 말 것. 그의 아랍어는 그의 사정임. 8:15, 노래. 나일강 노래는 또 틀지 말 것. 8:20, 프랑스 장교의 이름과 그 가족의 거주지는 국장이 삭제함. 두 번째 노래를 틀 것. 8:28, 오랑의 청취자에게 보내는 인사. 8:30, 종료. 모로코 신사분들이 같은 방송 시간을 요구하는데, 목요일을 주어도 됨."
+ },
+ "te_meaf46.121.t": {
+  "en": "The Voice of the Arabs",
+  "ko": "아랍의 목소리"
+ },
+ "te_meaf46.122.a": {
+  "en": "The Algerians shall choose for themselves.",
+  "ko": "알제리인들이 스스로 선택하게 하라."
+ },
+ "te_meaf46.122.b": {
+  "en": "Give the army its summer.",
+  "ko": "군에게 여름을 주라."
+ },
+ "te_meaf46.122.c": {
+  "en": "Keep Oran and Algiers. Give up the rest.",
+  "ko": "오랑과 알제는 지키고 나머지는 내주라."
+ },
+ "te_meaf46.122.d": {
+  "en": "Every spring the army says that it needs one summer more in Algeria. The government has a broadcast to write. It could say, for the first time, that once the country is at peace the Algerians shall choose for themselves: to be French, to govern themselves beside France, or to leave. The generals would never forgive it. A deputy has another plan, with a map, that keeps the coast from Oran to Algiers and gives up the rest.",
+  "ko": "해마다 봄이 되면 군은 알제리에서 여름 한 철만 더 필요하다고 말한다. 정부는 방송 연설문을 써야 한다. 처음으로, 나라가 평화를 되찾으면 알제리인들이 스스로 선택하게 하겠다고 말할 수 있다. 프랑스인이 될지, 프랑스 곁에서 스스로를 다스릴지, 떠날지를. 장군들은 결코 용서하지 않을 것이다. 어느 의원은 지도를 곁들인 다른 안을 내놓았다. 오랑에서 알제까지의 해안은 지키고 나머지는 포기하는 안이다."
+ },
+ "te_meaf46.122.f": {
+  "en": "The third draft came back with one word underlined twice, and the typist, whose brother was at Tizi Ouzou, did the page again. In the first draft the Algerians had been going to be consulted. In the second they were to be heard. Now they were to choose. She made four copies. The colonel who came for them read his standing up, by the window, and asked her if there hadn't been a mistake at the bottom of page two. She said that she had been told to type what was there.",
+  "ko": "세 번째 초안은 단어 하나에 밑줄이 두 번 그어져 돌아왔고, 오빠가 티지우주에 있는 타자수는 그 쪽을 다시 쳤다. 첫 번째 초안에서 알제리인들은 의견을 묻는 대상이었다. 두 번째에서는 목소리를 낼 예정이었다. 이제는 선택할 예정이었다. 그녀는 네 부를 만들었다. 그것을 가지러 온 대령은 창가에 서서 읽더니, 둘째 쪽 아래에 실수가 있지 않느냐고 물었다. 그녀는 적힌 대로 치라는 말을 들었다고 대답했다."
+ },
+ "te_meaf46.122.t": {
+  "en": "Three Choices",
+  "ko": "세 가지 선택"
+ },
+ "te_meaf46.123.a": {
+  "en": "Speak to the soldiers, over their officers' heads.",
+  "ko": "장교들을 건너뛰고 병사들에게 직접 말하라."
+ },
+ "te_meaf46.123.b": {
+  "en": "Give way. Algeria stays French.",
+  "ko": "물러선다. 알제리는 프랑스에 남는다."
+ },
+ "te_meaf46.123.c": {
+  "en": "Say nothing. Blockade Algiers until it is over.",
+  "ko": "아무 말도 하지 말라. 끝날 때까지 알제를 봉쇄한다."
+ },
+ "te_meaf46.123.d": {
+  "en": "Generals Challe, Salan, Jouhaud and Zeller, all retired, took Algiers last night with a regiment of the Foreign Legion. They mean to keep Algeria French, whatever the government has promised. Paris has shut its airfields and parked buses across the runways. Most of our soldiers in Algeria are conscripts with a few months left to serve, though, and by now nearly every barracks room has a transistor radio.",
+  "ko": "모두 퇴역한 샬, 살랑, 주오, 젤레르 장군이 어젯밤 외인부대 1개 연대와 함께 알제를 장악했다. 그들은 정부가 무엇을 약속했든 알제리를 프랑스령으로 지키려 한다. 파리는 공항을 폐쇄하고 활주로를 버스로 가로막았다. 그러나 알제리에 있는 우리 병사 대부분은 복무 기간이 몇 달 남은 징집병이며, 이제 거의 모든 내무반에 트랜지스터라디오가 있다."
+ },
+ "te_meaf46.123.f": {
+  "en": "\\\"I forbid any Frenchman, and first of all any soldier, to execute a single one of their orders.\\\"\\n— Charles de Gaulle, on the radio",
+  "ko": "\\\"나는 모든 프랑스인, 무엇보다 모든 병사에게 그들의 명령을 단 하나도 이행하지 말 것을 명한다.\\\"\\n— 샤를 드골, 라디오에서"
+ },
+ "te_meaf46.123.t": {
+  "en": "Four Retired Generals",
+  "ko": "퇴역 장군 네 사람"
+ },
+ "te_meaf46.124.a": {
+  "en": "Sign. Algeria will be independent.",
+  "ko": "서명한다. 알제리는 독립할 것이다."
+ },
+ "te_meaf46.124.b": {
+  "en": "Give them the east. Oran and Algiers stay French.",
+  "ko": "동부를 주라. 오랑과 알제는 프랑스에 남는다."
+ },
+ "te_meaf46.124.c": {
+  "en": "Break it off. The war goes on.",
+  "ko": "회담을 깨라. 전쟁은 계속된다."
+ },
+ "te_meaf46.124.d": {
+  "en": "In a hotel on Lake Geneva our delegation and the FLN's have a long paper ready. There would be a cease-fire at noon tomorrow, and then a vote in Algeria that nobody doubts. The Europeans could stay, and would have three years to decide which passport they want. We would keep the naval base at Mers el-Kébir for fifteen years, and first call on the oil of the Sahara. In Algiers the settlers have begun to set off bombs of their own to stop it.",
+  "ko": "레만 호숫가의 한 호텔에서 우리 대표단과 민족 해방 전선(FLN) 대표단이 긴 문서를 마련해 놓았다. 내일 정오에 정전하고, 이어서 알제리에서 결과를 아무도 의심하지 않는 투표를 치른다. 유럽인들은 남을 수 있고, 3년 안에 어느 여권을 가질지 정하면 된다. 우리는 메르스엘케비르 해군 기지를 15년간 유지하고 사하라의 석유에 대한 우선권을 갖는다. 알제에서는 정착민들이 이를 막으려고 직접 폭탄을 터뜨리기 시작했다."
+ },
+ "te_meaf46.124.f": {
+  "en": "Hôtel du Parc, Évian, to the Foreign Ministry. Twelve nights, forty-one persons. Coffee, 1,160 cups. One tablecloth, green baize, burnt in two places. One door between salons A and B, taken off its hinges at the request of both delegations, who then asked for a screen. The helicopter has flattened the gardener's tulips, which were just coming up, and he would like it to land on the tennis court. The gentlemen from Tunis came with their own cook and left us his recipe for lamb. We make no charge for the lamb.",
+  "ko": "에비앙의 파르크 호텔에서 외무부 앞. 12박, 41명. 커피 1,160잔. 녹색 모직 탁자보 한 장, 두 군데 탐. A실과 B실 사이의 문 하나, 양측 대표단의 요청으로 경첩에서 떼어 냈더니 그 뒤 가림막을 요청함. 헬리콥터가 막 올라오던 정원사의 튤립을 뭉개 놓았으니, 정원사는 테니스 코트에 착륙해 주기를 바람. 튀니스에서 온 신사분들은 자기 요리사를 데려왔고 양고기 요리법을 남겨 주었음. 양고기 값은 청구하지 않음."
+ },
+ "te_meaf46.124.t": {
+  "en": "Évian",
+  "ko": "에비앙"
+ },
+ "te_meaf46.125.a": {
+  "en": "Ben Bella, and the army behind him.",
+  "ko": "벤 벨라, 그리고 그 뒤의 군대."
+ },
+ "te_meaf46.125.b": {
+  "en": "Ben Khedda. The government stays with civilians.",
+  "ko": "벤 헤다. 정부는 민간인의 손에 둔다."
+ },
+ "te_meaf46.125.c": {
+  "en": "An elected assembly first, and Ferhat Abbas to lead it.",
+  "ko": "먼저 의회를 선출하고, 페르하트 아바스가 이끌게 한다."
+ },
+ "te_meaf46.125.d": {
+  "en": "The French flag is down, and we have two governments. Benyoucef Ben Khedda's came home from Tunis and sits in Algiers. Ahmed Ben Bella has set up at Tlemcen with Colonel Boumédiène, whose army waited out the war beyond the frontier and has tanks and clean boots. The men who fought in the mountains trust neither of them. In the streets of Algiers women walk between the lines of soldiers and shout that it's enough.",
+  "ko": "프랑스 국기가 내려졌고, 우리에게는 정부가 둘이다. 벤유세프 벤 헤다의 정부는 튀니스에서 돌아와 알제에 자리 잡았다. 아메드 벤 벨라는 부메디엔 대령과 함께 틀렘센에 거점을 차렸다. 대령의 군대는 국경 너머에서 전쟁이 끝나기를 기다렸고, 전차와 깨끗한 군화가 있다. 산에서 싸운 사람들은 어느 쪽도 믿지 않는다. 알제의 거리에서는 여인들이 병사들의 대열 사이를 걸으며 이제 그만하라고 외친다."
+ },
+ "te_meaf46.125.f": {
+  "en": "She had a pot lid in each hand, for the noise. On the left were soldiers in new uniforms, and on the right soldiers in no uniform at all, one of whom she had fed for most of a winter. She walked down the middle of the street with about sixty others, and banged, and shouted. An officer told her that this was a military question. She asked him where he had been, all those years, with such a good coat. He began to say. She banged the lids together until he stopped, and then she went on to the next one.",
+  "ko": "그녀는 소리를 내려고 두 손에 냄비 뚜껑을 하나씩 들었다. 왼쪽에는 새 군복을 입은 병사들이, 오른쪽에는 군복이라고는 없는 병사들이 있었는데, 그중 한 명은 그녀가 겨울 거의 내내 먹여 주었다. 그녀는 예순 명쯤 되는 다른 이들과 함께 거리 한가운데를 걸으며 뚜껑을 두드리고 소리쳤다. 한 장교가 이것은 군사 문제라고 말했다. 그녀는 그 좋은 외투를 입고 그 오랜 세월 어디에 있었느냐고 물었다. 그가 대답하기 시작했다. 그녀는 그가 입을 다물 때까지 뚜껑을 부딪치고는, 다음 사람에게로 갔다."
+ },
+ "te_meaf46.125.t": {
+  "en": "Enough",
+  "ko": "이제 그만"
+ },
+ "te_meaf46.126.a": {
+  "en": "Nobody comes to France without orders.",
+  "ko": "명령 없이는 누구도 프랑스에 오지 못한다."
+ },
+ "te_meaf46.126.b": {
+  "en": "Bring them over, and their families.",
+  "ko": "가족과 함께 데려와라."
+ },
+ "te_meaf46.126.d": {
+  "en": "More than 200,000 Muslims carried arms for France in Algeria, as soldiers, policemen or harkis, the village troops hired by the month. The FLN has promised to leave them alone. Already some are being killed, with their families, and their officers write to ask for ships. The minister for Algeria has an order ready: nobody is to be brought to France on an officer's own account, and those who land without papers are to be sent back.",
+  "ko": "20만 명이 넘는 무슬림이 알제리에서 병사, 경찰, 또는 월 단위로 고용하는 마을 부대인 하르키로서 프랑스를 위해 무기를 들었다. 민족 해방 전선(FLN)은 그들을 건드리지 않겠다고 약속했다. 그런데 벌써 일부는 가족과 함께 살해당하고 있으며, 그들의 장교들은 배를 보내 달라고 편지를 쓴다. 알제리 담당 장관은 명령을 준비해 두었다. 장교 개인의 판단으로 누구도 프랑스에 데려와서는 안 되며, 서류 없이 상륙한 자는 돌려보낸다는 것이다."
+ },
+ "te_meaf46.126.f": {
+  "en": "My dear Father, I have done something that I will have to answer for. I had orders to take in my men's rifles and give each of them a paper and some money. I took in the rifles. Then I signed out four trucks, for a football match in Oran, and put forty-three people in them, my nineteen men and the families that would come. The sergeant's mother brought her loom. There is a ship tonight whose captain is from Saint-Malo. Can you find room in the big barn, and not tell the prefect until I write again?",
+  "ko": "아버지께, 책임을 져야 할 일을 저질렀습니다. 저는 부하들의 소총을 거두고 각자에게 증명서 한 장과 돈 얼마를 주라는 명령을 받았습니다. 소총은 거두었습니다. 그런 다음 오랑에서 열리는 축구 시합에 간다며 트럭 넉 대를 빌려, 부하 열아홉 명과 따라나설 가족들까지 마흔세 명을 태웠습니다. 하사의 어머니는 베틀을 가져왔습니다. 오늘 밤 생말로 출신 선장의 배가 있습니다. 큰 헛간에 자리를 마련해 주실 수 있습니까? 제가 다시 편지할 때까지 도지사에게는 말하지 말아 주십시오."
+ },
+ "te_meaf46.126.t": {
+  "en": "The Men Who Fought for Us",
+  "ko": "우리를 위해 싸운 사람들"
+ },
+ "te_meaf46.127.a": {
+  "en": "One vote each, here as in France.",
+  "ko": "프랑스에서처럼 여기서도 한 사람에 한 표."
+ },
+ "te_meaf46.127.b": {
+  "en": "An Algerian republic under our protection.",
+  "ko": "우리의 보호를 받는 알제리 공화국."
+ },
+ "te_meaf46.127.c": {
+  "en": "Algeria goes on as before.",
+  "ko": "알제리는 예전 그대로 간다."
+ },
+ "te_meaf46.127.d": {
+  "en": "The FLN's last bands in the Kabylia Mountains have come down with their hands up, and beyond the frontier its officers blame one another. The army has won its war. Nobody in the villages says so. Whole valleys live behind wire, in places that the army moved them to, and the young men have learned to say nothing at all. What we do with them now will settle whether there is another war in ten years.",
+  "ko": "카빌리 산맥에 남아 있던 민족 해방 전선(FLN)의 마지막 무리가 두 손을 들고 내려왔고, 국경 너머에서는 그 장교들이 서로를 탓하고 있다. 군은 전쟁에서 이겼다. 마을에서는 아무도 그렇게 말하지 않는다. 골짜기마다 사람들은 군이 옮겨 놓은 곳에서 철조망 안에 살고, 젊은이들은 아무 말도 하지 않는 법을 배웠다. 이제 우리가 그들을 어떻게 하느냐에 따라 10년 뒤에 또 전쟁이 날지가 정해진다."
+ },
+ "te_meaf46.127.f": {
+  "en": "Major, 3rd Bureau, to the general commanding at Constantine. Sector 7 reported no incidents in April, as in March. I went to look. In the village of the four fountains the schoolmaster showed me a class of sixty. I asked a boy what he wanted to be, and he said a soldier. I asked for which side. He looked at the schoolmaster, and the schoolmaster looked at the stove. I have marked the sector as quiet, General, since there is no other word for it on the form.",
+  "ko": "제3과 소령이 콩스탕틴 주둔 사령관 장군께. 제7구역은 3월과 마찬가지로 4월에도 사건이 없다고 보고했습니다. 직접 가 보았습니다. 샘이 네 개 있는 마을에서 교사가 예순 명짜리 학급을 보여 주었습니다. 한 소년에게 무엇이 되고 싶으냐고 물으니 군인이라고 했습니다. 어느 편의 군인이냐고 물었습니다. 아이는 교사를 보았고, 교사는 난로를 보았습니다. 장군님, 저는 이 구역을 평온함으로 표시했습니다. 서식에 그것 말고 적을 말이 없기 때문입니다."
+ },
+ "te_meaf46.127.t": {
+  "en": "Quiet in the Mountains",
+  "ko": "조용한 산맥"
+ },
+ "te_meaf46.128.a": {
+  "en": "Seize it.",
+  "ko": "압수하라."
+ },
+ "te_meaf46.128.b": {
+  "en": "Leave it on sale, and find out if it's true.",
+  "ko": "판매를 허용하고, 사실인지 알아보라."
+ },
+ "te_meaf46.128.d": {
+  "en": "Henri Alleg edited a newspaper in Algiers until the paratroops came for him last June. He has written down what they did to him in a house at El-Biar, with electricity and with water. His lawyers carried it out of prison a few pages at a time. A Paris publisher printed it in February, and 60,000 people have bought it. The defense minister wants the remaining copies seized, because the book harms the army's spirits.",
+  "ko": "앙리 알레그는 지난 6월 공수부대가 잡으러 올 때까지 알제에서 신문을 편집했다. 그는 엘비아르의 한 집에서 전기와 물로 당한 일을 글로 썼다. 변호사들이 그 원고를 몇 장씩 감옥 밖으로 가지고 나왔다. 파리의 한 출판사가 2월에 펴냈고, 6만 명이 그 책을 샀다. 국방장관은 이 책이 군의 사기를 해친다며 남은 책을 압수하기를 원한다."
+ },
+ "te_meaf46.128.f": {
+  "en": "Report of the inspector for the 6th district. Entered the premises in the Rue Bernard-Palissy at 9:15 with four men and a van. Seized 7,000 copies, unbound. The publisher offered us chairs. While we were loading, a lady came in to buy the book and was told that the police had them all. She bought another by the same house and asked me to carry it to her taxi. Constable Morel asks whether he must hand in the copy that he was reading before the order came.",
+  "ko": "제6구 감독관 보고. 9시 15분, 경찰 4명과 화물차 1대를 대동하고 베르나르팔리시가의 사업장에 진입. 제본하지 않은 7,000부를 압수함. 출판업자가 의자를 권함. 싣는 동안 한 부인이 그 책을 사러 들어왔다가 경찰이 모두 가져갔다는 말을 들음. 부인은 같은 출판사의 다른 책을 사고는 택시까지 들어다 달라고 본인에게 부탁함. 모렐 순경이 명령이 내려오기 전에 읽던 책도 제출해야 하는지 문의함."
+ },
+ "te_meaf46.128.t": {
+  "en": "The Question",
+  "ko": "심문"
+ },
+ "te_meaf46.129.a": {
+  "en": "Talk to them.",
+  "ko": "그들과 대화하라."
+ },
+ "te_meaf46.129.b": {
+  "en": "More men, for as long as it takes.",
+  "ko": "필요한 만큼 오래, 병력을 더 보낸다."
+ },
+ "te_meaf46.129.d": {
+  "en": "By day the army holds the towns of Algeria and the roads between them, if the convoy is large enough. At night it holds its own barracks. In the villages the FLN collects the taxes, marries people and tries thieves. Whole companies of our Muslim riflemen have gone over with their weapons. The general staff has done its sums and wants a third as many men again. A former minister, just back from Tunis, says that the FLN would talk.",
+  "ko": "낮에는 군이 알제리의 도시들과, 수송대가 충분히 크다면 그 사이의 도로를 장악한다. 밤에는 자기 병영만 장악한다. 마을에서는 민족 해방 전선(FLN)이 세금을 걷고, 혼례를 주관하고, 도둑을 재판한다. 우리 무슬림 소총병 중대들이 통째로 무기를 들고 넘어갔다. 일반 참모는 계산을 마쳤고 병력이 3분의 1 더 필요하다고 한다. 튀니스에서 막 돌아온 전직 장관은 FLN이 대화에 응할 것이라고 말한다."
+ },
+ "te_meaf46.129.f": {
+  "en": "\\\"I'll tell you how we knew. The mail. I was postmaster at Aïn Bessem for eleven years, and people always came to me about their taxes, could they pay in August, could I write to the prefect for them. One spring nobody came. So I asked the baker, are you all rich now? No, he said, it's paid. Paid to whom? He gave me my bread. That week the letters for France started to come in already stamped, very neat, with the French stamps upside down, all of them. I franked them. What else could I do?\\\"",
+  "ko": "\\\"어떻게 알았는지 말씀드리지요. 우편물입니다. 저는 아인베셈에서 11년 동안 우체국장을 했는데, 사람들은 늘 세금 문제로 저를 찾아왔어요. 8월에 내도 되느냐, 도지사에게 편지를 써 줄 수 있느냐 하고요. 어느 해 봄에는 아무도 안 왔습니다. 그래서 빵집 주인에게 물었지요. 다들 부자가 됐소? 아니, 냈대요. 누구한테 냈느냐고 하니, 빵만 내주더군요. 그 주부터 프랑스로 가는 편지가 이미 우표를 붙여서 들어오기 시작했어요. 아주 반듯하게, 프랑스 우표를 거꾸로, 하나같이 말입니다. 소인을 찍었지요. 달리 어쩌겠습니까?\\\""
+ },
+ "te_meaf46.129.t": {
+  "en": "The Night Belongs to Them",
+  "ko": "밤은 그들의 것"
+ },
  "te_meaf46.13.a": {
   "en": "The government goes. Somebody has to.",
   "ko": "정부가 물러난다. 누군가는 책임져야 한다."
@@ -142,6 +770,30 @@
  "te_meaf46.13.t": {
   "en": "The Rifles Didn't Fire",
   "ko": "나가지 않은 총"
+ },
+ "te_meaf46.130.a": {
+  "en": "Stand by the air force. The Americans may mediate.",
+  "ko": "공군 편에 선다. 미국이 중재해도 좋다."
+ },
+ "te_meaf46.130.b": {
+  "en": "Apologize to Tunisia, and pay.",
+  "ko": "튀니지에 사과하고 배상한다."
+ },
+ "te_meaf46.130.c": {
+  "en": "No mediators. This is our own affair.",
+  "ko": "중재자는 필요 없다. 우리 자신의 일이다."
+ },
+ "te_meaf46.130.d": {
+  "en": "Our airplanes had been fired on from Sakiet Sidi Youssef, a village just inside Tunisia. Yesterday the air force destroyed it. It was market day. Some seventy people are dead, many of them children from the school, and Red Cross trucks were hit. Nobody in Paris had given the order. Tunisia has shut our garrisons there into their barracks, and Washington and London offer to mediate. Half the Assembly thinks that an insult.",
+  "ko": "튀니지 국경 바로 안쪽의 마을 사키에트시디유세프에서 우리 비행기가 사격을 받아 왔다. 어제 공군이 그 마을을 파괴했다. 장날이었다. 약 70명이 죽었고 그중 다수가 학교의 아이들이었으며, 적십자 트럭도 피격되었다. 파리에서는 아무도 명령하지 않았다. 튀니지는 자국 내 우리 수비대를 병영에 가둬 놓았고, 워싱턴과 런던은 중재를 제안한다. 의회의 절반은 이를 모욕으로 여긴다."
+ },
+ "te_meaf46.130.f": {
+  "en": "There were eleven B-26s, and they came over at ten past eleven, when the market was at its fullest. The delegate of the Red Cross had been handing out blankets in the square. He counted his trucks, two of them burning, and then he took off his jacket and began on the schoolhouse, passing out bricks to the man behind him. After some time he noticed that the man behind him was the sub-prefect. They had met that morning, about a signature. The blankets were used for something else.",
+  "ko": "B-26 열한 대가 장이 가장 붐비는 11시 10분에 날아왔다. 적십자 대표는 광장에서 담요를 나눠 주던 참이었다. 그는 자기 트럭을 세어 보고, 두 대가 불타는 것을 확인한 뒤, 윗옷을 벗고 학교 건물로 달려들어 뒤에 선 사람에게 벽돌을 넘기기 시작했다. 얼마 뒤 그는 뒤에 선 사람이 부도지사라는 것을 알아차렸다. 두 사람은 그날 아침 서명 문제로 만났었다. 담요는 다른 일에 쓰였다."
+ },
+ "te_meaf46.130.t": {
+  "en": "Market Day at Sakiet",
+  "ko": "사키에트의 장날"
  },
  "te_meaf46.14.a": {
   "en": "Give the United Nations the land, and let it feed them.",
@@ -1443,8 +2095,2536 @@
   "en": "The Other Side Has Asked",
   "ko": "상대측이 청해 왔다"
  },
+ "te_meaf46.90.a": {
+  "en": "Leave it out.",
+  "ko": "그 문장은 빼겠다."
+ },
+ "te_meaf46.90.b": {
+  "en": "Read it as it was passed.",
+  "ko": "통과된 대로 읽는다."
+ },
+ "te_meaf46.90.d": {
+  "en": "Sultan Mohammed is going to Tangier, the first time in fifty years that a sultan has crossed the Spanish zone to visit it. The French have read his speech and passed it. It ends with a sentence thanking France for all that it has done for Morocco. Two days ago Senegalese troops under French command fired into a crowd in Casablanca, and scores of people are dead. The Sultan could leave the sentence out.",
+  "ko": "술탄 무함마드가 탕헤르로 간다. 술탄이 스페인 점령 지구를 지나 그곳을 방문하는 것은 50년 만에 처음이다. 프랑스는 그의 연설문을 읽고 통과시켰다. 연설은 프랑스가 모로코를 위해 해 준 모든 일에 감사한다는 문장으로 끝난다. 이틀 전 프랑스군의 지휘를 받는 세네갈 병사들이 카사블랑카에서 군중에게 발포해 수십 명이 죽었다. 술탄은 그 문장을 빼 버릴 수도 있다."
+ },
+ "te_meaf46.90.f": {
+  "en": "The palace secretary had two copies of the speech, and they had been the same until last night. In the second one the last four lines had a pencil bracket around them, so faint that it might have been the way the paper was folded. \\\"Which shall I put on the desk, Majesty?\\\" he asked. The Sultan was looking at his glasses, and polished them. He said that the French Resident would have the carbon in front of him, and would follow it with a pencil, as he always did. \\\"He is a conscientious man,\\\" said the Sultan. The secretary waited. A radio van had been parked in the courtyard since the morning, with its aerial already up.",
+  "ko": "궁정 비서관은 연설문 두 부를 가지고 있었고, 어젯밤까지만 해도 둘은 똑같았다. 두 번째 것에는 마지막 네 줄에 연필로 괄호가 쳐져 있었는데, 어찌나 희미한지 종이가 접힌 자국이라 해도 믿을 만했다. \\\"폐하, 어느 것을 책상에 올려 두올까요?\\\" 그가 물었다. 술탄은 안경을 들여다보더니 알을 닦았다. 그러고는 프랑스 통감이 사본을 앞에 두고 늘 그랬듯 연필로 따라 읽을 것이라고 말했다. \\\"성실한 사람이지.\\\" 술탄이 말했다. 비서관은 기다렸다. 안뜰에는 아침부터 라디오 방송차가 안테나를 세운 채 서 있었다."
+ },
+ "te_meaf46.90.t": {
+  "en": "The Speech at Tangier",
+  "ko": "탕헤르 연설"
+ },
+ "te_meaf46.91.a": {
+  "en": "Send General Juin.",
+  "ko": "쥐앵 장군을 보낸다."
+ },
+ "te_meaf46.91.b": {
+  "en": "Give Labonne his schools, and another year.",
+  "ko": "라본에게 학교를 짓게 하고, 1년을 더 주자."
+ },
+ "te_meaf46.91.d": {
+  "en": "The Sultan of Morocco stood up in Tangier and spoke of his country's rights and of the Arab League, and he forgot to thank us. Our Resident, Eirik Labonne, had been trying to win him over with schools, mines and a little self-government. The settlers want General Juin, who was born in Algeria and commanded the army in Italy. He would go to Rabat with instructions to make the Sultan sign what is put in front of him, or find another one.",
+  "ko": "모로코 술탄은 탕헤르에서 일어나 자기 나라의 권리와 아랍 연맹을 이야기했고, 우리에게 감사하는 것은 잊었다. 우리의 통감 에리크 라본은 학교와 광산, 약간의 자치로 그의 마음을 얻으려 애써 왔다. 정착민들은 알제리에서 태어나 이탈리아에서 군을 지휘한 쥐앵 장군을 원한다. 그는 술탄에게 앞에 놓인 것에 서명하게 하거나, 아니면 다른 술탄을 찾으라는 지시를 받고 라바트로 가게 될 것이다."
+ },
+ "te_meaf46.91.f": {
+  "en": "Remarks heard in the Café de France in Casablanca.\\n\\n\\\"He built his farm with four mules. You can't tell him it belongs to a sultan.\\\"\\n\\n\\\"Labonne is a poet. You can't have a poet with a general strike on.\\\"\\n\\n\\\"Juin is one of us. My wife's cousin was at school with him at Bône.\\\"\\n\\n\\\"The boy who brought the coffee has been listening for ten minutes. Did you see? He has read every word of my newspaper upside down.\\\"",
+  "ko": "카사블랑카의 카페 드 프랑스에서 들은 말.\\n\\n\\\"그 사람은 노새 네 마리로 농장을 일궜소. 그게 술탄 것이라고는 말 못 하지.\\\"\\n\\n\\\"라본은 시인이야. 총파업이 벌어지는데 시인을 앉혀 둘 수는 없지.\\\"\\n\\n\\\"쥐앵은 우리 사람이야. 아내의 사촌이 본에서 그 사람하고 학교를 같이 다녔어.\\\"\\n\\n\\\"커피 가져온 아이가 10분째 듣고 있어. 봤나? 내 신문을 거꾸로 놓인 채로 한 글자도 안 빼고 다 읽었어.\\\""
+ },
+ "te_meaf46.91.t": {
+  "en": "A Soldier for Rabat",
+  "ko": "라바트로 보낼 군인"
+ },
+ "te_meaf46.92.a": {
+  "en": "Sign it, and send the police for Bourguiba.",
+  "ko": "서명하고, 경찰을 보내 부르기바를 잡는다."
+ },
+ "te_meaf46.92.b": {
+  "en": "Tear it up. They can have their parliament.",
+  "ko": "찢어 버려라. 의회를 가지게 해 주자."
+ },
+ "te_meaf46.92.d": {
+  "en": "Tunisia's ministers, with Mohamed Chenik at their head, came to Paris to ask for a government and a parliament of their own. Our reply is ready to be signed. It speaks of the hundred and fifty thousand French people who live there and of ties that are final, and it means no. Habib Bourguiba, whose party stands behind the ministers, says that he will then have nothing left but the street. The settlers' deputies hold the government's majority in their hands.",
+  "ko": "모하메드 셰니크를 필두로 한 튀니지의 장관들이 파리에 와서 자신들의 정부와 의회를 요청했다. 우리의 답신은 서명만 남았다. 답신은 그곳에 사는 15만 프랑스인과 결정적인 유대를 말하고 있으며, 그 뜻은 거절이다. 장관들 뒤에 선 당의 지도자 하비브 부르기바는 그렇게 되면 자신에게 남는 것은 거리뿐이라고 말한다. 정착민 쪽 의원들은 정부의 과반수를 손에 쥐고 있다."
+ },
+ "te_meaf46.92.f": {
+  "en": "To the prefects of police at Tunis, Sousse and Sfax, by hand, to be opened if you receive the one word that we agreed. The following would be collected from their houses between three and five in the morning. Allow each one a coat and a small bag. Monsieur Bourguiba has weak lungs and is to have a seat inside the vehicle. He will ask to telephone, and he may not. He will then ask for paper, and you may give it to him, since he will only be quiet if he is writing. Kindly don't break the doors. If the word doesn't come by Friday, burn this and say nothing to the ministers, who may by then be your employers.",
+  "ko": "튀니스, 수스, 스팍스의 경찰청장 앞. 인편 전달. 약속한 한 단어를 받으면 개봉할 것. 아래 인물들은 새벽 3시에서 5시 사이에 자택에서 연행한다. 각자 외투 한 벌과 작은 가방 하나를 허용한다. 부르기바 씨는 폐가 약하니 차량 안에 좌석을 마련할 것. 그가 전화를 걸게 해 달라고 하면 안 된다. 그다음에는 종이를 달라고 할 텐데, 주어도 좋다. 글을 쓰는 동안에만 조용할 것이기 때문이다. 부디 문은 부수지 말 것. 금요일까지 그 단어가 오지 않으면 이 문서를 태우고, 장관들에게는 아무 말도 하지 말 것. 그때쯤이면 그들이 귀하의 상관이 되어 있을지도 모른다."
+ },
+ "te_meaf46.92.t": {
+  "en": "A Note for the Bey",
+  "ko": "베이에게 보낼 각서"
+ },
+ "te_meaf46.93.a": {
+  "en": "Everybody out. Not one train moves.",
+  "ko": "모두 거리로. 기차 한 대도 움직이지 않게 하라."
+ },
+ "te_meaf46.93.b": {
+  "en": "No strike. We take it to the United Nations.",
+  "ko": "파업은 안 된다. 국제 연합에 가져간다."
+ },
+ "te_meaf46.93.d": {
+  "en": "Farhat Hached led our trade unions, and with the party's leaders in jail he had led everything else. A car overtook his on the road from Radès this morning and fired into it. He was wounded and got out, and a second car stopped as if to help and finished it. A French group that calls itself the Red Hand is thought to have done it. The police haven't looked for anyone. The unions in Casablanca, Cairo and Detroit have asked what they can do.",
+  "ko": "파르하트 하셰드는 우리의 노동조합을 이끌었고, 당 지도부가 감옥에 갇힌 뒤로는 그 밖의 모든 것을 이끌었다. 오늘 아침 라데스에서 오는 길에 차 한 대가 그의 차를 앞지르며 총을 쏘았다. 그는 부상을 입고 차에서 내렸고, 두 번째 차가 도와주려는 듯 멈춰 서더니 숨통을 끊었다. '붉은 손'을 자칭하는 프랑스인 조직의 소행으로 여겨진다. 경찰은 누구도 찾지 않았다. 카사블랑카, 카이로, 디트로이트의 노동조합들이 무엇을 도울 수 있느냐고 물어 왔다."
+ },
+ "te_meaf46.93.f": {
+  "en": "\\\"I sell oranges at the bend there, every day from six. He used to stop on Fridays. He'd take two kilos, he'd weigh them in his hand and tell me the weight, and he was right, he'd been a clerk with a bus company. This morning I heard a car going too fast. I saw him standing in the road with his hand on his arm. He waved at the next one. I thought, good, they've stopped. I thought they were putting him in the back to take him to the hospital. I was already picking out the oranges.\\\"",
+  "ko": "\\\"저는 거기 길모퉁이에서 매일 여섯 시부터 오렌지를 팝니다. 그분은 금요일마다 들르곤 했어요. 2킬로를 가져가면서 손으로 무게를 가늠해 말해 주었는데 늘 맞았지요. 버스 회사에서 서기로 일한 적이 있었거든요. 오늘 아침에 차가 너무 빨리 달리는 소리를 들었습니다. 그분이 팔에 손을 얹고 길에 서 있는 게 보였어요. 다음 차에 손을 흔들더군요. 잘됐다, 멈춰 줬구나 싶었어요. 병원에 데려가려고 뒷자리에 태우는 줄 알았지요. 저는 벌써 오렌지를 고르고 있었습니다.\\\""
+ },
+ "te_meaf46.93.t": {
+  "en": "The Road to Radès",
+  "ko": "라데스로 가는 길"
+ },
+ "te_meaf46.94.a": {
+  "en": "Put the Sultan on the airplane.",
+  "ko": "술탄을 비행기에 태워라."
+ },
+ "te_meaf46.94.b": {
+  "en": "Tell the Glaoui to go back to Marrakesh.",
+  "ko": "글라위에게 마라케시로 돌아가라고 하라."
+ },
+ "te_meaf46.94.c": {
+  "en": "The Sultan may stay, if he signs the reforms.",
+  "ko": "개혁안에 서명한다면 술탄은 남아도 좋다."
+ },
+ "te_meaf46.94.d": {
+  "en": "Thami el Glaoui, the Pasha of Marrakesh, has brought us a petition with the seals of two hundred and seventy caids and pashas. It says that Sultan Mohammed is leading Morocco to the Communists, and it asks us to remove him. Our own officials collected most of the seals. The settlers and the generals want it done before the feast. They have a new sultan, an old uncle named Ben Arafa who has never asked for anything. The cabinet in Paris hasn't quite been told.",
+  "ko": "마라케시의 파샤 타미 엘 글라위가 270명의 카이드와 파샤의 인장이 찍힌 청원서를 가져왔다. 술탄 무함마드가 모로코를 공산주의자들에게 끌고 가고 있으니 그를 폐위해 달라는 내용이다. 인장의 대부분은 우리 관리들이 모은 것이다. 정착민들과 장군들은 축제 전에 일을 끝내기를 바란다. 새 술탄도 준비되어 있다. 한 번도 무언가를 요구한 적 없는 늙은 숙부 벤 아라파다. 파리의 내각에는 아직 제대로 알리지 않았다."
+ },
+ "te_meaf46.94.f": {
+  "en": "A minister in Paris was reached by telephone at his country house, in the evening.\\n\\n\\\"There are tanks around the palace,\\\" said the voice from Rabat.\\n\\n\\\"Whose?\\\"\\n\\n\\\"Ours, Minister. General Guillaume asked him to abdicate in favor of anyone he liked, and he said no. He has asked if he may dress. The airplane is ready.\\\"\\n\\n\\\"For where?\\\"\\n\\n\\\"Corsica. We thought you had decided it.\\\"\\n\\n\\\"I thought that you had.\\\" The minister could hear engines at the other end. \\\"Is he being treated properly?\\\"\\n\\n\\\"He's in his pajamas, sir. There are two princes. One of them asked me what I was paid.\\\"",
+  "ko": "저녁때, 파리의 한 장관이 시골 별장에서 전화를 받았다.\\n\\n\\\"궁전 주위에 전차가 있습니다.\\\" 라바트에서 온 목소리가 말했다.\\n\\n\\\"누구 전차인가?\\\"\\n\\n\\\"우리 것입니다, 장관님. 기욤 장군이 원하는 사람 누구에게든 양위하라고 요청했는데, 싫다고 했습니다. 옷을 갈아입어도 되느냐고 묻더군요. 비행기는 준비되었습니다.\\\"\\n\\n\\\"어디로 가는 건가?\\\"\\n\\n\\\"코르시카입니다. 장관님께서 결정하신 줄 알았습니다.\\\"\\n\\n\\\"자네가 결정한 줄 알았네.\\\" 수화기 너머로 엔진 소리가 들렸다. \\\"그분을 제대로 대우하고 있나?\\\"\\n\\n\\\"잠옷 차림이십니다. 왕자가 둘 있습니다. 그중 한 명이 저더러 얼마를 받느냐고 묻더군요.\\\""
+ },
+ "te_meaf46.94.t": {
+  "en": "The Pasha's Petition",
+  "ko": "파샤의 청원"
+ },
+ "te_meaf46.95.a": {
+  "en": "Go to Carthage, and take the marshal along.",
+  "ko": "카르타고로 간다. 원수도 데려간다."
+ },
+ "te_meaf46.95.b": {
+  "en": "Paratroops first. Then we'll see.",
+  "ko": "먼저 공수부대를 보낸다. 그다음은 두고 보자."
+ },
+ "te_meaf46.95.c": {
+  "en": "Why stop halfway? Tunisia is independent.",
+  "ko": "왜 중간에서 멈추는가? 튀니지는 독립국이다."
+ },
+ "te_meaf46.95.d": {
+  "en": "We said no to Tunisia, and now there are bands in the hills, farms burning at night and killings by both sides in Tunis. Seventy thousand soldiers can't be everywhere. One proposal is that the prime minister should fly there in person, call on the Bey at his palace at Carthage, and tell him that Tunisia shall govern itself. Marshal Juin would go along, so that nobody could call it a surrender. The army would prefer battalions.",
+  "ko": "우리는 튀니지에 안 된다고 했고, 이제 언덕에는 무장대가 돌아다니고, 밤이면 농장이 불타며, 튀니스에서는 양쪽이 서로를 죽이고 있다. 7만 병사가 모든 곳에 있을 수는 없다. 한 가지 제안은 총리가 직접 날아가 카르타고의 궁전으로 베이를 찾아가서, 튀니지가 스스로를 통치하게 될 것이라고 말하는 것이다. 아무도 항복이라 부르지 못하도록 쥐앵 원수가 동행한다. 군은 대대를 더 보내는 쪽을 선호한다."
+ },
+ "te_meaf46.95.d_mendes": {
+  "en": "We said no to Tunisia, and now there are bands in the hills, farms burning at night and killings by both sides in Tunis. Seventy thousand soldiers can't be everywhere. Prime Minister Mendès France would fly there himself, call on the Bey at his palace at Carthage, and tell him that Tunisia shall govern itself. He would take Marshal Juin along, so that nobody could call it a surrender. The army would prefer battalions.",
+  "ko": "우리는 튀니지에 안 된다고 했고, 이제 언덕에는 무장대가 돌아다니고, 밤이면 농장이 불타며, 튀니스에서는 양쪽이 서로를 죽이고 있다. 7만 병사가 모든 곳에 있을 수는 없다. 피에르 망데스 프랑스 총리가 직접 날아가 카르타고의 궁전으로 베이를 찾아가서, 튀니지가 스스로를 통치하게 될 것이라고 말하려 한다. 아무도 항복이라 부르지 못하도록 쥐앵 원수를 데려갈 것이다. 군은 대대를 더 보내는 쪽을 선호한다."
+ },
+ "te_meaf46.95.f": {
+  "en": "The Bey's gardener had been told to have the terrace swept by nine, and then by eight.\\n\\n\\\"Who is coming?\\\" asked his son.\\n\\n\\\"The Resident, to complain. He complains on Tuesdays.\\\"\\n\\n\\\"It's Saturday.\\\"\\n\\n\\\"Then somebody else.\\\" The gardener emptied the pan over the wall, toward the sea. On the road below there was a line of army trucks, and beyond it a hill was smoking where a farm had been. \\\"In my father's day the French came up those steps with a paper for the Bey to sign,\\\" he said. \\\"He had swept them that morning too.\\\"",
+  "ko": "베이의 정원사는 테라스를 아홉 시까지 쓸어 두라는 말을 들었고, 그다음에는 여덟 시까지라는 말을 들었다.\\n\\n\\\"누가 오는데요?\\\" 아들이 물었다.\\n\\n\\\"통감이지, 따지러. 그 양반은 화요일에 따진다.\\\"\\n\\n\\\"오늘은 토요일인데요.\\\"\\n\\n\\\"그럼 다른 누군가겠지.\\\" 정원사는 쓰레받기를 담 너머 바다 쪽으로 비웠다. 아래 길에는 군용 트럭이 줄지어 있었고, 그 너머에서는 농장이 있던 언덕에서 연기가 올랐다. \\\"내 아버지 때 프랑스인들이 베이가 서명할 서류를 들고 저 계단을 올라왔지.\\\" 그가 말했다. \\\"아버지는 그날 아침에도 거기를 쓸었어.\\\""
+ },
+ "te_meaf46.95.f_mendes": {
+  "en": "\\\"The internal autonomy of the Tunisian state is recognized and proclaimed without reservation by the French government.\\\"\\n— Pierre Mendès France, at Carthage",
+  "ko": "\\\"튀니지 국가의 내부 자치권은 프랑스 정부에 의해 유보 없이 승인되고 선포된다.\\\"\\n— 피에르 망데스 프랑스, 카르타고에서"
+ },
+ "te_meaf46.95.t": {
+  "en": "A Flight to Carthage",
+  "ko": "카르타고로 가는 비행"
+ },
+ "te_meaf46.96.a": {
+  "en": "Take what is offered. The rest will come.",
+  "ko": "주는 것을 받자. 나머지는 따라올 것이다."
+ },
+ "te_meaf46.96.b": {
+  "en": "Half is not freedom. Ben Youssef is right.",
+  "ko": "반쪽은 자유가 아니다. 벤 유세프가 옳다."
+ },
+ "te_meaf46.96.d": {
+  "en": "Under the agreement with France we would govern ourselves at home, and France would keep the army, foreign affairs and the base at Bizerte. Habib Bourguiba, ten years a prisoner of the French, says to take it and ask for the rest later. He is on his way home by sea, and all Tunis is waiting at the harbor. Salah ben Youssef, the party's secretary, is in Cairo. He calls it a step backward, and says that we should fight on beside the Moroccans.",
+  "ko": "프랑스와의 합의에 따르면 국내 문제는 우리가 스스로 다스리고, 군대와 외교, 비제르트 기지는 프랑스가 계속 가진다. 10년을 프랑스의 죄수로 지낸 하비브 부르기바는 이를 받아들이고 나머지는 나중에 요구하자고 한다. 그는 배를 타고 귀국하는 중이며, 온 튀니스가 항구에서 기다리고 있다. 당 서기장 살라 벤 유세프는 카이로에 있다. 그는 이것이 후퇴라며 모로코인들과 함께 계속 싸워야 한다고 말한다."
+ },
+ "te_meaf46.96.f": {
+  "en": "He was on a white horse, because somebody had brought one, and he wasn't a good rider. The street from the harbor was so full that the horse went forward an arm's length at a time. People held up children for him to touch. A man in a railwayman's cap walked the whole way beside the stirrup with a hand flat on the horse's neck, talking to it. From a balcony a woman threw down jasmine, and then, when she had no more, the basket. He caught that. He rode for some time with it on his arm, not knowing where to put it down.",
+  "ko": "그는 누군가 끌고 온 백마를 타고 있었는데, 말을 썩 잘 타지는 못했다. 항구에서 이어지는 거리가 어찌나 붐비던지 말은 팔 길이만큼씩 나아갔다. 사람들은 아이를 들어 올려 그를 만지게 했다. 철도원 모자를 쓴 한 남자가 말의 목에 손바닥을 댄 채 말에게 말을 걸며 끝까지 등자 옆에서 걸었다. 발코니에서 한 여인이 재스민을 던졌고, 더 던질 것이 없자 바구니를 던졌다. 그는 그것을 받았다. 그리고 어디에 내려놓아야 할지 몰라 한동안 팔에 건 채 말을 타고 갔다."
+ },
+ "te_meaf46.96.t": {
+  "en": "The Boat from Marseille",
+  "ko": "마르세유에서 온 배"
+ },
+ "te_meaf46.97.a": {
+  "en": "Take him home. Morocco will be independent.",
+  "ko": "그를 고국으로 데려가라. 모로코는 독립할 것이다."
+ },
+ "te_meaf46.97.b": {
+  "en": "Neither sultan. A council of the throne.",
+  "ko": "어느 술탄도 아니다. 섭정 평의회를 둔다."
+ },
+ "te_meaf46.97.c": {
+  "en": "Send the Legion back to Oued Zem.",
+  "ko": "외인부대를 다시 우에드젬으로 보낸다."
+ },
+ "te_meaf46.97.d": {
+  "en": "We sent Sultan Mohammed to Madagascar, and Morocco has had no peace since. The old man we put in his place has been attacked at prayer. In August tribesmen came down on Oued Zem and killed everyone they found, and the Foreign Legion did the same to the tribesmen. Now the Glaoui himself, who asked us to depose the Sultan, wants him back. The Sultan is in a château at La Celle-Saint-Cloud, waiting to hear what we want to do.",
+  "ko": "우리는 술탄 무함마드를 마다가스카르로 보냈고, 모로코는 그 뒤로 평화를 모른다. 우리가 그 자리에 앉힌 노인은 기도 중에 습격을 받았다. 8월에는 부족민들이 우에드젬에 내려와 눈에 띄는 사람을 모두 죽였고, 외인부대는 부족민들에게 똑같이 했다. 이제는 술탄을 폐위해 달라던 글라위 본인이 그가 돌아오기를 바란다. 술탄은 라셀생클루의 한 성관에서 우리가 어떻게 할지 기다리고 있다."
+ },
+ "te_meaf46.97.f": {
+  "en": "\\\"You are a journalist, so I'll tell you what I saw and no more. I only do the doors. The Pasha of Marrakesh is a big man, very old, he had on white wool. At the end of the carpet he got down on his knees, both, and then on his hands, and he went along like that. It's eleven meters, that room. Nobody helped him. The Sultan was in a chair and he said something, very low, about the past. I couldn't tell you what the Pasha answered. He was speaking to the floor. Then I was told to shut the door, and I shut it.\\\"",
+  "ko": "\\\"기자시니까 본 것만 말씀드리고 더는 안 하겠습니다. 저는 문만 맡습니다. 마라케시의 파샤는 덩치가 크고 아주 늙은 분인데, 흰 모직 옷을 입었더군요. 양탄자 끝에서 두 무릎을 꿇고, 그다음에는 두 손을 짚더니 그렇게 기어갔습니다. 그 방이 11미터예요. 아무도 도와주지 않았지요. 술탄은 의자에 앉아서 아주 낮게 뭔가 말했는데, 지난 일에 관한 것이었어요. 파샤가 뭐라고 대답했는지는 모르겠습니다. 바닥에 대고 말했거든요. 그러고는 문을 닫으라고 해서 닫았습니다.\\\""
+ },
+ "te_meaf46.97.t": {
+  "en": "The Pasha on His Knees",
+  "ko": "무릎 꿇은 파샤"
+ },
+ "te_meaf46.98.a": {
+  "en": "Independence, in friendship.",
+  "ko": "우호 속의 독립."
+ },
+ "te_meaf46.98.b": {
+  "en": "Home rule first. Let the army stay another year.",
+  "ko": "먼저 자치를 준다. 군은 1년 더 머문다."
+ },
+ "te_meaf46.98.c": {
+  "en": "France stays where it is.",
+  "ko": "프랑스는 지금 있는 곳에 남는다."
+ },
+ "te_meaf46.98.d": {
+  "en": "Our treaties with Tunisia, of 1881, and with Morocco, of 1912, put both countries under our protection and left them their rulers and their flags. Neither ruler signs our papers willingly any more. Both ask for independence, in friendship and with our bases left for a time. The army sees Algeria between the two of them, and the frontiers on both sides open. The finance ministry has added up what it would cost to hold all three.",
+  "ko": "1881년 튀니지와, 1912년 모로코와 맺은 조약은 두 나라를 우리의 보호 아래 두되 통치자와 국기는 남겨 두었다. 이제 어느 통치자도 우리의 문서에 기꺼이 서명하지 않는다. 둘 다 우호 관계를 유지하고 우리 기지를 한동안 남겨 두는 조건으로 독립을 요청한다. 군은 알제리가 두 나라 사이에 끼어 양쪽 국경이 열리게 된다고 본다. 재무부는 셋 모두를 붙들고 있는 데 드는 비용을 합산해 놓았다."
+ },
+ "te_meaf46.98.d_one": {
+  "en": "Tunisia and Morocco were both under our protection, and one of the two has left it. The other still has its ruler and its flag, but its ruler no longer signs our papers willingly. It asks why it should wait any longer. It wants independence, in friendship and with our bases left for a time. The army points to the frontier with Algeria, which would be open for its whole length. The finance ministry has added up what it would cost to stay.",
+  "ko": "튀니지와 모로코는 둘 다 우리의 보호 아래 있었고, 그중 하나는 벗어났다. 남은 나라에는 아직 통치자와 국기가 있지만, 그 통치자는 더 이상 우리의 문서에 기꺼이 서명하지 않는다. 왜 더 기다려야 하느냐고 묻는다. 우호 관계를 유지하고 우리 기지를 한동안 남겨 두는 조건으로 독립을 원한다. 군은 알제리와 맞닿은 국경이 전 구간 열리게 된다고 지적한다. 재무부는 남는 데 드는 비용을 합산해 놓았다."
+ },
+ "te_meaf46.98.f": {
+  "en": "To the archivist of the Foreign Ministry, from the protocol department. Please send up the originals of the Treaty of the Bardo and the Treaty of Fez, with their boxes. The minister wishes to have them on the table. We are told that the Fez treaty has a stain on its second page, and we should be glad to know if it is coffee, as the Moroccan delegation is likely to ask. The ribbon on the Bardo treaty has come away and may be pinned. We shall need two pens that work. The last time, one of them had to be borrowed from the Bey's nephew.",
+  "ko": "의전국에서 외무부 문서관리관 앞. 바르도 조약과 페스 조약의 원본을 상자째 올려 보내 주시기 바랍니다. 장관께서 탁자 위에 두기를 원하십니다. 페스 조약 둘째 쪽에 얼룩이 있다고 하는데, 모로코 대표단이 물어볼 듯하니 커피 자국인지 알려 주시면 고맙겠습니다. 바르도 조약의 리본은 떨어졌으니 핀으로 고정해도 됩니다. 잘 나오는 펜 두 자루가 필요합니다. 지난번에는 한 자루를 베이의 조카에게 빌려야 했습니다."
+ },
+ "te_meaf46.98.f_one": {
+  "en": "To the archivist of the Foreign Ministry, from the protocol department. Please send up the original of the treaty of protection, with its box. The minister wishes to have it on the table. We are told that there is a stain on the second page, and we should be glad to know if it is coffee, as the other delegation is likely to ask. The ribbon has come away and may be pinned. We shall need two pens that work. The last time, one of them had to be borrowed from the guests.",
+  "ko": "의전국에서 외무부 문서관리관 앞. 보호 조약의 원본을 상자째 올려 보내 주시기 바랍니다. 장관께서 탁자 위에 두기를 원하십니다. 둘째 쪽에 얼룩이 있다고 하는데, 상대 대표단이 물어볼 듯하니 커피 자국인지 알려 주시면 고맙겠습니다. 리본은 떨어졌으니 핀으로 고정해도 됩니다. 잘 나오는 펜 두 자루가 필요합니다. 지난번에는 한 자루를 손님들에게 빌려야 했습니다."
+ },
+ "te_meaf46.98.t": {
+  "en": "Two Protectorates",
+  "ko": "두 보호령"
+ },
+ "te_meaf46_a_long_war_over": {
+  "en": "The Emergency Over",
+  "ko": "비상사태 종료"
+ },
+ "te_meaf46_a_long_war_over_desc": {
+  "en": "The brigades that fought in Kenya are coming home.",
+  "ko": "케냐에서 싸운 여단들이 귀국하고 있습니다."
+ },
+ "te_meaf46_a_model_colony": {
+  "en": "A Colony That Governs Itself",
+  "ko": "자치를 하는 식민지"
+ },
+ "te_meaf46_a_model_colony_desc": {
+  "en": "The Gold Coast has a government that its people elected.",
+  "ko": "골드코스트에는 주민이 선출한 정부가 있습니다."
+ },
+ "te_meaf46_abbas_in_opposition": {
+  "en": "Abbas in Opposition",
+  "ko": "야당이 된 압바스"
+ },
+ "te_meaf46_abbas_in_opposition_desc": {
+  "en": "The Algerian Assembly has an opposition, and it speaks good French.",
+  "ko": "알제리 의회에는 야당이 있고, 그 야당은 훌륭한 프랑스어를 구사합니다."
+ },
+ "te_meaf46_algeria_bar": {
+  "en": "The FLN's Strength",
+  "ko": "민족 해방 전선(FLN)의 세력"
+ },
+ "te_meaf46_algeria_bar_desc": {
+  "en": "How strong the National Liberation Front is, from 0 to 100. At 0 the war is won. At 95 the countryside is lost.",
+  "ko": "민족 해방 전선의 세력으로, 0에서 100까지입니다. 0이 되면 전쟁에서 승리합니다. 95가 되면 농촌을 잃습니다."
+ },
+ "te_meaf46_algeria_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
+ "te_meaf46_algiers_blockaded": {
+  "en": "Algiers Blockaded",
+  "ko": "알제 봉쇄"
+ },
+ "te_meaf46_algiers_blockaded_desc": {
+  "en": "No ship and no pay goes to Algiers until the mutiny ends.",
+  "ko": "반란이 끝날 때까지 어떤 배도, 어떤 급료도 알제로 가지 않습니다."
+ },
+ "te_meaf46_all_called_up": {
+  "en": "Everyone Called Up",
+  "ko": "총동원 소집"
+ },
+ "te_meaf46_all_called_up_desc": {
+  "en": "Every man and woman who can be spared is in uniform.",
+  "ko": "빠져도 되는 남녀는 모두 군복을 입었습니다."
+ },
+ "te_meaf46_american_rifles": {
+  "en": "American Rifles",
+  "ko": "미국제 소총"
+ },
+ "te_meaf46_american_rifles_desc": {
+  "en": "The United States sells us light arms.",
+  "ko": "미국이 우리에게 경무기를 팝니다."
+ },
+ "te_meaf46_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "ko": "사면 제안"
+ },
+ "te_meaf46_amnesty_button_desc": {
+  "en": "Fighters who come out of the forest with a green branch won't be hanged.",
+  "ko": "푸른 나뭇가지를 들고 숲에서 나오는 전사는 교수형에 처하지 않습니다."
+ },
+ "te_meaf46_armed_in_truce": {
+  "en": "Ships during the Truce",
+  "ko": "휴전 중에 들어온 배"
+ },
+ "te_meaf46_armed_in_truce_desc": {
+  "en": "Arms ordered months ago came in while the guns were quiet.",
+  "ko": "총성이 멎은 동안 몇 달 전에 주문한 무기가 들어왔습니다."
+ },
+ "te_meaf46_armistice_button": {
+  "en": "Offer an Armistice",
+  "ko": "휴전 협정 제안"
+ },
+ "te_meaf46_armistice_button_desc": {
+  "en": "We ask the other side to stop where the armies stand.",
+  "ko": "군대가 대치 중인 곳에서 멈추자고 상대에게 요청합니다."
+ },
+ "te_meaf46_arms_inquiry": {
+  "en": "Inquiry into Army Supplies",
+  "ko": "군수품 조사"
+ },
+ "te_meaf46_arms_inquiry_desc": {
+  "en": "Officers who bought bad shells are before a court.",
+  "ko": "불량 포탄을 사들인 장교들이 재판을 받고 있습니다."
+ },
+ "te_meaf46_army_of_the_frontiers": {
+  "en": "The Army of the Frontiers",
+  "ko": "국경의 군대"
+ },
+ "te_meaf46_army_of_the_frontiers_desc": {
+  "en": "The best-dressed soldiers in Algeria decide who governs it.",
+  "ko": "알제리에서 가장 잘 차려입은 군인들이 누가 나라를 다스릴지 결정합니다."
+ },
+ "te_meaf46_as_before": {
+  "en": "As Before",
+  "ko": "예전 그대로"
+ },
+ "te_meaf46_as_before_desc": {
+  "en": "The mayor is the same, and so is the policeman.",
+  "ko": "시장도 그대로이고, 경찰관도 그대로입니다."
+ },
+ "te_meaf46_assembly_first": {
+  "en": "The Assembly First",
+  "ko": "의회 우선"
+ },
+ "te_meaf46_assembly_first_desc": {
+  "en": "Algeria argues in a parliament, and slowly writes a constitution.",
+  "ko": "알제리는 의회에서 논쟁하며 천천히 헌법을 써 나갑니다."
+ },
+ "te_meaf46_back_channel": {
+  "en": "A Back Channel",
+  "ko": "비밀 교섭 창구"
+ },
+ "te_meaf46_back_channel_desc": {
+  "en": "Someone who isn't there meets someone else who isn't there, in Tunis.",
+  "ko": "그곳에 없는 누군가가, 역시 그곳에 없는 다른 누군가를 튀니스에서 만납니다."
+ },
+ "te_meaf46_back_to_barracks": {
+  "en": "Back to the Barracks",
+  "ko": "병영으로 복귀"
+ },
+ "te_meaf46_back_to_barracks_desc": {
+  "en": "The officers kept their promise to give up power.",
+  "ko": "장교들은 권력을 내놓겠다는 약속을 지켰습니다."
+ },
+ "te_meaf46_base_rent": {
+  "en": "Rent for the Airfields",
+  "ko": "비행장 임대료"
+ },
+ "te_meaf46_base_rent_desc": {
+  "en": "Foreign air forces pay for their bases in our country.",
+  "ko": "외국 공군이 우리 나라의 기지 사용료를 냅니다."
+ },
+ "te_meaf46_beds_and_bread": {
+  "en": "Beds and Bread",
+  "ko": "잠자리와 빵"
+ },
+ "te_meaf46_beds_and_bread_desc": {
+  "en": "We feed Algeria's refugees and wounded.",
+  "ko": "우리는 알제리의 난민과 부상자를 먹여 살립니다."
+ },
+ "te_meaf46_behind_the_wire": {
+  "en": "Behind the Wire",
+  "ko": "철조망 안으로"
+ },
+ "te_meaf46_behind_the_wire_desc": {
+  "en": "Our troops in Egypt keep to their base.",
+  "ko": "이집트에 있는 우리 부대는 기지를 벗어나지 않습니다."
+ },
+ "te_meaf46_betrayed": {
+  "en": "Betrayed by Our Allies",
+  "ko": "동맹국의 배신"
+ },
+ "te_meaf46_betrayed_desc": {
+  "en": "The government blames the other Arab armies for the defeat.",
+  "ko": "정부는 패배의 책임을 다른 아랍 군대에 돌립니다."
+ },
+ "te_meaf46_braves_button": {
+  "en": "Offer the Peace of the Braves",
+  "ko": "용자의 평화 제안"
+ },
+ "te_meaf46_braves_button_desc": {
+  "en": "Fighters who come in with a white flag go home unharmed.",
+  "ko": "백기를 들고 투항하는 전투원은 해를 입지 않고 집으로 돌아갑니다."
+ },
+ "te_meaf46_brigade_button": {
+  "en": "Send Another Battalion",
+  "ko": "1개 대대 증파"
+ },
+ "te_meaf46_brigade_button_desc": {
+  "en": "More troops go up into the forests for a season.",
+  "ko": "한 계절 동안 더 많은 병력이 숲으로 올라갑니다."
+ },
+ "te_meaf46_brotherhood_banned": {
+  "en": "The Brotherhood Banned",
+  "ko": "무슬림 형제단 금지"
+ },
+ "te_meaf46_brotherhood_banned_desc": {
+  "en": "Thousands of members of the Muslim Brotherhood are in prison.",
+  "ko": "무슬림 형제단 단원 수천 명이 감옥에 있습니다."
+ },
+ "te_meaf46_cabinet_resigned": {
+  "en": "The Cabinet Resigned",
+  "ko": "내각 총사퇴"
+ },
+ "te_meaf46_cabinet_resigned_desc": {
+  "en": "The government fell over the war in Palestine.",
+  "ko": "팔레스타인 전쟁 때문에 정부가 무너졌습니다."
+ },
+ "te_meaf46_cairo_burnt": {
+  "en": "Cairo Burned",
+  "ko": "불탄 카이로"
+ },
+ "te_meaf46_cairo_burnt_desc": {
+  "en": "Some seven hundred buildings in the middle of Cairo burned on one day.",
+  "ko": "하루 만에 카이로 중심부의 건물 약 700채가 불탔습니다."
+ },
+ "te_meaf46_call_from_colombey": {
+  "en": "The Call to Colombey",
+  "ko": "콜롱베로 보낸 부름"
+ },
+ "te_meaf46_call_from_colombey_desc": {
+  "en": "General de Gaulle has a new constitution, a large majority and no patience with parties.",
+  "ko": "드골 장군에게는 새 헌법과 압도적 다수가 있으며, 정당들을 참아 줄 마음은 없습니다."
+ },
+ "te_meaf46_called_up": {
+  "en": "Class of 1956",
+  "ko": "1956년 징집 대상"
+ },
+ "te_meaf46_called_up_desc": {
+  "en": "A conscript's service lasts more than two years, and most of it is spent in Algeria.",
+  "ko": "징집병의 복무 기간은 2년이 넘으며, 대부분을 알제리에서 보냅니다."
+ },
+ "te_meaf46_camps": {
+  "en": "Refugee Camps",
+  "ko": "난민촌"
+ },
+ "te_meaf46_camps_desc": {
+  "en": "People who fled Palestine live in tents outside our towns.",
+  "ko": "팔레스타인에서 피란 온 사람들이 우리 도시 바깥의 천막에서 살고 있습니다."
+ },
+ "te_meaf46_canal_garrison": {
+  "en": "The Canal Garrison",
+  "ko": "운하 주둔군"
+ },
+ "te_meaf46_canal_garrison_desc": {
+  "en": "A large British army sits in the desert beside the Suez Canal.",
+  "ko": "대규모 영국군이 수에즈 운하 옆 사막에 주둔하고 있습니다."
+ },
+ "te_meaf46_canal_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
+ "te_meaf46_canal_is_ours": {
+  "en": "The Last Soldier",
+  "ko": "마지막 병사"
+ },
+ "te_meaf46_canal_is_ours_desc": {
+  "en": "The last British soldier has left the canal.",
+  "ko": "마지막 영국군 병사가 운하를 떠났습니다."
+ },
+ "te_meaf46_canal_raids": {
+  "en": "Raids on the Base",
+  "ko": "기지 습격"
+ },
+ "te_meaf46_canal_raids_desc": {
+  "en": "Egyptian volunteers attack the depots beside the canal.",
+  "ko": "이집트 의용병들이 운하 곁의 보급창을 공격합니다."
+ },
+ "te_meaf46_canal_siege": {
+  "en": "Barracks under Siege",
+  "ko": "포위된 병영"
+ },
+ "te_meaf46_canal_siege_desc": {
+  "en": "Our troops surround the police barracks at Ismailia and wait.",
+  "ko": "우리 부대가 이스마일리아의 경찰 병영을 포위하고 기다립니다."
+ },
+ "te_meaf46_canal_struggle": {
+  "en": "The Struggle for the Canal",
+  "ko": "운하를 둘러싼 투쟁"
+ },
+ "te_meaf46_canal_struggle_desc": {
+  "en": "Egyptians refuse to work for the British base and raid it at night.",
+  "ko": "이집트인들은 영국군 기지에서 일하기를 거부하고 밤마다 기지를 습격합니다."
+ },
+ "te_meaf46_case_at_the_un": {
+  "en": "Our Case at the United Nations",
+  "ko": "국제 연합에서의 우리의 명분"
+ },
+ "te_meaf46_case_at_the_un_desc": {
+  "en": "Trade unions and governments abroad ask who killed Farhat Hached.",
+  "ko": "해외의 노동조합과 정부들이 누가 파르하트 하셰드를 죽였는지 묻습니다."
+ },
+ "te_meaf46_catroux_stays": {
+  "en": "Catroux in Algiers",
+  "ko": "알제의 카트루"
+ },
+ "te_meaf46_catroux_stays_desc": {
+  "en": "The minister for Algeria believes in talking, and the settlers don't talk to him.",
+  "ko": "알제리 담당 장관은 대화를 믿지만, 정착민들은 그와 말을 섞지 않습니다."
+ },
+ "te_meaf46_charter_answered": {
+  "en": "An Answer to the Charter",
+  "ko": "헌장에 대한 답변"
+ },
+ "te_meaf46_charter_answered_desc": {
+  "en": "The government is talking with the people who wrote the charter.",
+  "ko": "정부가 헌장을 작성한 사람들과 대화하고 있습니다."
+ },
+ "te_meaf46_charter_read": {
+  "en": "The Freedom Charter",
+  "ko": "자유 헌장"
+ },
+ "te_meaf46_charter_read_desc": {
+  "en": "The charter was read at Kliptown, and nobody was arrested.",
+  "ko": "클립타운에서 헌장이 낭독되었고, 아무도 체포되지 않았습니다."
+ },
+ "te_meaf46_civilians_again": {
+  "en": "Civilians Again",
+  "ko": "다시 민간 정부로"
+ },
+ "te_meaf46_civilians_again_desc": {
+  "en": "The officers have handed the government back to the politicians.",
+  "ko": "장교들이 정치인들에게 정부를 돌려주었습니다."
+ },
+ "te_meaf46_closed_ledgers": {
+  "en": "Closed Ledgers",
+  "ko": "덮인 장부"
+ },
+ "te_meaf46_closed_ledgers_desc": {
+  "en": "Many of Baghdad's bankers and merchants have left with their money.",
+  "ko": "바그다드의 은행가와 상인 상당수가 돈을 가지고 떠났습니다."
+ },
+ "te_meaf46_closed_road": {
+  "en": "The Road Closed",
+  "ko": "닫힌 길"
+ },
+ "te_meaf46_closed_road_desc": {
+  "en": "We have turned back the refugees from Palestine.",
+  "ko": "우리는 팔레스타인에서 온 난민을 돌려보냈습니다."
+ },
+ "te_meaf46_cocoa_fund": {
+  "en": "The Cocoa Fund",
+  "ko": "코코아 기금"
+ },
+ "te_meaf46_cocoa_fund_desc": {
+  "en": "The state keeps part of the cocoa price and builds with it.",
+  "ko": "국가가 코코아 가격의 일부를 떼어 건설에 씁니다."
+ },
+ "te_meaf46_cocoa_paid": {
+  "en": "A Better Price for Cocoa",
+  "ko": "더 나은 코코아 값"
+ },
+ "te_meaf46_cocoa_paid_desc": {
+  "en": "The marketing board pays the farmers more for each load.",
+  "ko": "판매 위원회가 농민에게 짐당 더 많은 값을 치릅니다."
+ },
+ "te_meaf46_colonel_rules": {
+  "en": "A Colonel in Charge",
+  "ko": "대령의 집권"
+ },
+ "te_meaf46_colonel_rules_desc": {
+  "en": "An officer who took power by night governs by decree.",
+  "ko": "밤중에 권력을 잡은 장교가 포고령으로 다스립니다."
+ },
+ "te_meaf46_command_council": {
+  "en": "The Revolutionary Command Council",
+  "ko": "혁명 지휘 평의회"
+ },
+ "te_meaf46_command_council_desc": {
+  "en": "A dozen young officers take every decision that matters.",
+  "ko": "젊은 장교 십여 명이 중요한 결정을 모두 내립니다."
+ },
+ "te_meaf46_constitution_suspended": {
+  "en": "A Constitution Withdrawn",
+  "ko": "철회된 헌법"
+ },
+ "te_meaf46_constitution_suspended_desc": {
+  "en": "We took back the Gold Coast's constitution after its first election.",
+  "ko": "우리는 첫 선거가 끝난 뒤 골드코스트의 헌법을 거두어들였습니다."
+ },
+ "te_meaf46_czech_rifles": {
+  "en": "Rifles from Prague",
+  "ko": "프라하에서 온 소총"
+ },
+ "te_meaf46_czech_rifles_desc": {
+  "en": "Czechoslovakia sells us rifles, machine guns and fighter aircraft.",
+  "ko": "체코슬로바키아가 우리에게 소총과 기관총, 전투기를 팝니다."
+ },
+ "te_meaf46_dam_first": {
+  "en": "A Dam First",
+  "ko": "댐 먼저"
+ },
+ "te_meaf46_dam_first_desc": {
+  "en": "The money for guns goes into preparing a dam at Aswan.",
+  "ko": "무기에 쓸 돈이 아스완 댐 건설 준비에 들어갑니다."
+ },
+ "te_meaf46_deputies_from_algeria": {
+  "en": "A Hundred Muslim Deputies",
+  "ko": "100명의 무슬림 의원"
+ },
+ "te_meaf46_deputies_from_algeria_desc": {
+  "en": "Algeria's deputies hold the balance in the Assembly in Paris.",
+  "ko": "알제리의 의원들이 파리 의회에서 결정권을 쥐고 있습니다."
+ },
+ "te_meaf46_egypt_given_up": {
+  "en": "Out of Egypt",
+  "ko": "이집트 철수"
+ },
+ "te_meaf46_egypt_given_up_desc": {
+  "en": "The army left Egypt after some seventy years.",
+  "ko": "약 70년 만에 군대가 이집트를 떠났습니다."
+ },
+ "te_meaf46_eight_seats": {
+  "en": "Eight Seats",
+  "ko": "8석"
+ },
+ "te_meaf46_eight_seats_desc": {
+  "en": "Africans elect eight members of Kenya's council.",
+  "ko": "아프리카인들이 케냐 의회의 의원 8명을 선출합니다."
+ },
+ "te_meaf46_emergency": {
+  "en": "State of Emergency",
+  "ko": "비상사태"
+ },
+ "te_meaf46_emergency_desc": {
+  "en": "Kenya is at war with the fighters in its forests.",
+  "ko": "케냐는 숲속의 전투원들과 전쟁 중입니다."
+ },
+ "te_meaf46_empty_towns": {
+  "en": "Empty Towns",
+  "ko": "텅 빈 마을"
+ },
+ "te_meaf46_empty_towns_desc": {
+  "en": "The people of Lydda and Ramle were driven out, and new settlers live in their houses.",
+  "ko": "리다와 람라의 주민들은 쫓겨났고, 새로 온 정착민들이 그들의 집에 살고 있습니다."
+ },
+ "te_meaf46_evian_button": {
+  "en": "Send for the FLN",
+  "ko": "민족 해방 전선(FLN) 초청"
+ },
+ "te_meaf46_evian_button_desc": {
+  "en": "A go-between in Switzerland can arrange a meeting.",
+  "ko": "스위스에 있는 중개인이 만남을 주선할 수 있습니다."
+ },
+ "te_meaf46_fair_prices": {
+  "en": "Fair Prices in Accra",
+  "ko": "아크라의 적정 물가"
+ },
+ "te_meaf46_fair_prices_desc": {
+  "en": "Old soldiers are getting their pensions, and the shops' prices are watched.",
+  "ko": "참전 군인들은 연금을 받고 있으며, 상점의 물가는 감시를 받습니다."
+ },
+ "te_meaf46_fight_on": {
+  "en": "One More Push",
+  "ko": "한 번 더 공세"
+ },
+ "te_meaf46_fight_on_desc": {
+  "en": "We would rather take more hills than sign an armistice.",
+  "ko": "우리는 휴전 협정에 서명하느니 고지를 더 차지하고자 합니다."
+ },
+ "te_meaf46_forest_bar": {
+  "en": "Strength of the Forest Fighters",
+  "ko": "숲속 전사들의 세력"
+ },
+ "te_meaf46_forest_bar_desc": {
+  "en": "The strength of the forest fighters in Kenya, from 0 to 100. The emergency is over at 0.",
+  "ko": "케냐 숲속 전사들의 세력으로, 0에서 100까지입니다. 0이 되면 비상사태가 끝납니다."
+ },
+ "te_meaf46_frozen_shops": {
+  "en": "Frozen Property",
+  "ko": "동결된 재산"
+ },
+ "te_meaf46_frozen_shops_desc": {
+  "en": "The shops and accounts of the Jews who left are sealed.",
+  "ko": "떠난 유대인들의 상점과 계좌는 봉인되었습니다."
+ },
+ "te_meaf46_full_cells": {
+  "en": "Full Cells",
+  "ko": "가득 찬 감방"
+ },
+ "te_meaf46_full_cells_desc": {
+  "en": "Thousands of people who broke the apartheid laws are in prison.",
+  "ko": "아파르트헤이트 법을 어긴 사람 수천 명이 감옥에 있습니다."
+ },
+ "te_meaf46_garrison_home": {
+  "en": "The Garrison Comes Home",
+  "ko": "주둔군의 귀환"
+ },
+ "te_meaf46_garrison_home_desc": {
+  "en": "The soldiers who sat beside the canal are needed elsewhere.",
+  "ko": "운하 곁에 주둔하던 병사들은 다른 곳에 필요합니다."
+ },
+ "te_meaf46_general_strike": {
+  "en": "General Strike",
+  "ko": "총파업"
+ },
+ "te_meaf46_general_strike_desc": {
+  "en": "Trains, mines and docks have stopped for Farhat Hached.",
+  "ko": "파르하트 하셰드를 위해 열차와 광산, 부두가 멈췄습니다."
+ },
+ "te_meaf46_generals_obeyed": {
+  "en": "The Generals Obeyed",
+  "ko": "장군들의 뜻대로"
+ },
+ "te_meaf46_generals_obeyed_desc": {
+  "en": "Everyone has seen who gives the orders.",
+  "ko": "누가 명령을 내리는지 모두가 보았습니다."
+ },
+ "te_meaf46_german_goods": {
+  "en": "Goods from Germany",
+  "ko": "독일에서 온 물자"
+ },
+ "te_meaf46_german_goods_desc": {
+  "en": "Germany sends steel, ships and machines to pay for its crimes.",
+  "ko": "독일이 범죄의 대가로 강철과 선박, 기계를 보냅니다."
+ },
+ "te_meaf46_good_offices": {
+  "en": "Good Offices",
+  "ko": "주선"
+ },
+ "te_meaf46_good_offices_desc": {
+  "en": "An American and an Englishman carry messages between Paris and Tunis.",
+  "ko": "미국인 한 명과 영국인 한 명이 파리와 튀니스 사이에서 전갈을 나릅니다."
+ },
+ "te_meaf46_government_from_tunis": {
+  "en": "The Government from Tunis",
+  "ko": "튀니스에서 온 정부"
+ },
+ "te_meaf46_government_from_tunis_desc": {
+  "en": "The men who negotiated the peace have to run it.",
+  "ko": "평화를 협상한 사람들이 그 평화를 꾸려 나가야 합니다."
+ },
+ "te_meaf46_group_areas": {
+  "en": "Group Areas",
+  "ko": "집단 지역"
+ },
+ "te_meaf46_group_areas_desc": {
+  "en": "Every person is registered by race, and whole streets are being moved.",
+  "ko": "모든 사람이 인종별로 등록되고, 거리의 주민들이 통째로 이주당하고 있습니다."
+ },
+ "te_meaf46_guests_with_rifles": {
+  "en": "Guests with Rifles",
+  "ko": "소총을 든 손님"
+ },
+ "te_meaf46_guests_with_rifles_desc": {
+  "en": "An army that isn't ours trains in our hills, and the French fly over it.",
+  "ko": "우리 것이 아닌 군대가 우리 산에서 훈련하고, 프랑스군은 그 위를 날아다닙니다."
+ },
+ "te_meaf46_guns_quiet": {
+  "en": "The Guns Are Quiet",
+  "ko": "멎은 총성"
+ },
+ "te_meaf46_guns_quiet_desc": {
+  "en": "The armistice in Palestine holds.",
+  "ko": "팔레스타인의 휴전 협정이 유지되고 있습니다."
+ },
+ "te_meaf46_harkis_brought": {
+  "en": "The Harkis Brought Home",
+  "ko": "본국으로 데려온 하르키"
+ },
+ "te_meaf46_harkis_brought_desc": {
+  "en": "Families from the Aurès live in army huts in the south, and wait for work.",
+  "ko": "오레스에서 온 가족들이 남부의 군용 막사에 살며 일자리를 기다립니다."
+ },
+ "te_meaf46_harkis_left": {
+  "en": "The Harkis Left Behind",
+  "ko": "버려진 하르키"
+ },
+ "te_meaf46_harkis_left_desc": {
+  "en": "Officers have broken their word to men who trusted it, on orders.",
+  "ko": "장교들은 명령에 따라, 자신들의 약속을 믿은 사람들과의 약속을 어겼습니다."
+ },
+ "te_meaf46_held_in_trust": {
+  "en": "Held in Trust",
+  "ko": "위탁 관리"
+ },
+ "te_meaf46_held_in_trust_desc": {
+  "en": "We hold the west bank until the rest of Palestine is won back.",
+  "ko": "팔레스타인의 나머지를 되찾을 때까지 우리가 서안을 맡아 둡니다."
+ },
+ "te_meaf46_highlands_open": {
+  "en": "The White Highlands Opened",
+  "ko": "백인 고원 개방"
+ },
+ "te_meaf46_highlands_open_desc": {
+  "en": "African farmers may buy land that was kept for settlers.",
+  "ko": "아프리카인 농부가 정착민 몫이던 땅을 살 수 있습니다."
+ },
+ "te_meaf46_hofmeyrs_reforms": {
+  "en": "Hofmeyr’s Reforms",
+  "ko": "호프메이어의 개혁"
+ },
+ "te_meaf46_hofmeyrs_reforms_desc": {
+  "en": "Africans in the cities are getting rights step by step.",
+  "ko": "도시의 아프리카인들이 차츰 권리를 얻고 있습니다."
+ },
+ "te_meaf46_house_searches": {
+  "en": "House Searches",
+  "ko": "가택 수색"
+ },
+ "te_meaf46_house_searches_desc": {
+  "en": "The army is looking for the Haganah's rifles from house to house.",
+  "ko": "군대가 집집마다 돌며 하가나의 소총을 찾고 있습니다."
+ },
+ "te_meaf46_ingathering": {
+  "en": "Tent Cities",
+  "ko": "천막 도시"
+ },
+ "te_meaf46_ingathering_desc": {
+  "en": "Hundreds of thousands of immigrants live in tents while houses are built.",
+  "ko": "집이 지어지는 동안 수십만 명의 이민자가 천막에서 살고 있습니다."
+ },
+ "te_meaf46_inquiry_at_el_biar": {
+  "en": "The Inquiry at El-Biar",
+  "ko": "엘비아르 조사"
+ },
+ "te_meaf46_inquiry_at_el_biar_desc": {
+  "en": "Officers are asked about the cellars, on the record.",
+  "ko": "장교들이 지하실에 관해 공식 기록이 남는 조사를 받습니다."
+ },
+ "te_meaf46_interdependence": {
+  "en": "Independence within Interdependence",
+  "ko": "상호 의존 속의 독립"
+ },
+ "te_meaf46_interdependence_desc": {
+  "en": "Paris has offered both protectorates a phrase that nobody can explain.",
+  "ko": "파리는 두 보호령에 아무도 설명하지 못하는 문구를 제시했습니다."
+ },
+ "te_meaf46_joint_command": {
+  "en": "A Western Command",
+  "ko": "서방 사령부"
+ },
+ "te_meaf46_joint_command_desc": {
+  "en": "Egypt shares its defense with Britain and the United States.",
+  "ko": "이집트는 영국, 미국과 함께 방위를 분담합니다."
+ },
+ "te_meaf46_juin_in_rabat": {
+  "en": "Juin in Rabat",
+  "ko": "라바트의 쥐앵"
+ },
+ "te_meaf46_juin_in_rabat_desc": {
+  "en": "A soldier born in Algeria governs Morocco for France.",
+  "ko": "알제리 태생의 군인이 프랑스를 대신해 모로코를 통치합니다."
+ },
+ "te_meaf46_kenya_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "ko": "#title 타결 조건:\\n#!"
+ },
+ "te_meaf46_king_bargains": {
+  "en": "The King’s Bargain",
+  "ko": "국왕의 거래"
+ },
+ "te_meaf46_king_bargains_desc": {
+  "en": "The king kept his throne by giving the officers ministries.",
+  "ko": "국왕은 장교들에게 장관직을 주고 왕좌를 지켰습니다."
+ },
+ "te_meaf46_king_stays_away": {
+  "en": "The King Stayed Away",
+  "ko": "오지 않은 국왕"
+ },
+ "te_meaf46_king_stays_away_desc": {
+  "en": "King Abdullah didn't dare to pray in Jerusalem.",
+  "ko": "압둘라 국왕은 감히 예루살렘에서 기도하지 못했습니다."
+ },
+ "te_meaf46_kings_cabinets": {
+  "en": "The King’s Cabinets",
+  "ko": "국왕의 내각"
+ },
+ "te_meaf46_kings_cabinets_desc": {
+  "en": "The king appoints one prime minister after another.",
+  "ko": "국왕이 잇따라 내각총리를 임명합니다."
+ },
+ "te_meaf46_land_handed_out": {
+  "en": "Land Handed Out",
+  "ko": "토지 분배"
+ },
+ "te_meaf46_land_handed_out_desc": {
+  "en": "The big estates are being cut into plots for tenants.",
+  "ko": "대토지를 나누어 소작인들에게 분배하고 있습니다."
+ },
+ "te_meaf46_land_tax": {
+  "en": "A Tax on Estates",
+  "ko": "대토지세"
+ },
+ "te_meaf46_land_tax_desc": {
+  "en": "Owners of big estates pay several times more than they did.",
+  "ko": "대지주들은 예전보다 몇 배 많은 세금을 냅니다."
+ },
+ "te_meaf46_leave_button": {
+  "en": "Talk about the Base",
+  "ko": "기지 문제 논의"
+ },
+ "te_meaf46_leave_button_desc": {
+  "en": "We take up the question of the canal base now instead of waiting until 1954.",
+  "ko": "1954년까지 기다리지 않고 지금 운하 기지 문제를 다룹니다."
+ },
+ "te_meaf46_legion_attacks": {
+  "en": "The Legion Goes to the Sea",
+  "ko": "바다로 향하는 아랍 군단"
+ },
+ "te_meaf46_legion_attacks_desc": {
+  "en": "The Arab Legion has orders to reach the coast.",
+  "ko": "아랍 군단은 해안까지 진격하라는 명령을 받았습니다."
+ },
+ "te_meaf46_legion_holds": {
+  "en": "The Legion on the Hills",
+  "ko": "고지의 아랍 군단"
+ },
+ "te_meaf46_legion_holds_desc": {
+  "en": "The Arab Legion has orders to hold the hills and the old city.",
+  "ko": "아랍 군단은 고지와 구시가지를 지키라는 명령을 받았습니다."
+ },
+ "te_meaf46_line_header": {
+  "en": "#title Will end in an armistice when:\\n#!",
+  "ko": "#title 다음 경우 휴전 협정으로 끝남:\\n#!"
+ },
+ "te_meaf46_loud_parliament": {
+  "en": "A Loud Parliament",
+  "ko": "시끄러운 의회"
+ },
+ "te_meaf46_loud_parliament_desc": {
+  "en": "The opposition sits in parliament and asks about everything.",
+  "ko": "야당이 의회에 앉아 온갖 것을 따져 묻습니다."
+ },
+ "te_meaf46_maghreb_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
+ "te_meaf46_mandate_as_before": {
+  "en": "A Mandate as Before",
+  "ko": "예전 그대로의 위임 통치"
+ },
+ "te_meaf46_mandate_as_before_desc": {
+  "en": "We govern South West Africa and send the United Nations no reports.",
+  "ko": "우리는 남서아프리카를 통치하며 국제 연합에 아무 보고서도 보내지 않습니다."
+ },
+ "te_meaf46_mers_el_kebir": {
+  "en": "Mers el-Kébir",
+  "ko": "메르스엘케비르"
+ },
+ "te_meaf46_mers_el_kebir_desc": {
+  "en": "The fleet keeps its harbor near Oran.",
+  "ko": "함대는 오랑 인근의 항구를 계속 보유합니다."
+ },
+ "te_meaf46_name_abbas": {
+  "en": "Abbas",
+  "ko": "압바스"
+ },
+ "te_meaf46_name_abdel_nasser": {
+  "en": "Abdel Nasser",
+  "ko": "압델 나세르"
+ },
+ "te_meaf46_name_ahmed": {
+  "en": "Ahmed",
+  "ko": "아메드"
+ },
+ "te_meaf46_name_ahmed_fuad": {
+  "en": "Ahmed Fuad",
+  "ko": "아흐메드 푸아드"
+ },
+ "te_meaf46_name_al_atassi": {
+  "en": "al-Atassi",
+  "ko": "알아타시"
+ },
+ "te_meaf46_name_al_sadawi": {
+  "en": "al-Sadawi",
+  "ko": "알사다위"
+ },
+ "te_meaf46_name_al_senussi": {
+  "en": "al-Senussi",
+  "ko": "알세누시"
+ },
+ "te_meaf46_name_al_zaim": {
+  "en": "al-Za'im",
+  "ko": "알자임"
+ },
+ "te_meaf46_name_bashir": {
+  "en": "Bashir",
+  "ko": "바시르"
+ },
+ "te_meaf46_name_ben_arafa": {
+  "en": "Ben Arafa",
+  "ko": "벤 아라파"
+ },
+ "te_meaf46_name_ben_bella": {
+  "en": "Ben Bella",
+  "ko": "벤 벨라"
+ },
+ "te_meaf46_name_ben_khedda": {
+  "en": "Ben Khedda",
+  "ko": "벤 케다"
+ },
+ "te_meaf46_name_ben_youssef": {
+  "en": "Ben Youssef",
+  "ko": "벤 유세프"
+ },
+ "te_meaf46_name_benyoucef": {
+  "en": "Benyoucef",
+  "ko": "벤유세프"
+ },
+ "te_meaf46_name_bourguiba": {
+  "en": "Bourguiba",
+  "ko": "부르기바"
+ },
+ "te_meaf46_name_danquah": {
+  "en": "Danquah",
+  "ko": "단콰"
+ },
+ "te_meaf46_name_ferhat": {
+  "en": "Ferhat",
+  "ko": "페르하트"
+ },
+ "te_meaf46_name_gamal": {
+  "en": "Gamal",
+  "ko": "가말"
+ },
  "te_meaf46_name_gold_coast": {
   "en": "Gold Coast",
   "ko": "골드코스트"
+ },
+ "te_meaf46_name_gold_coast_adj": {
+  "en": "Gold Coast",
+  "ko": "골드코스트"
+ },
+ "te_meaf46_name_habib": {
+  "en": "Habib",
+  "ko": "하비브"
+ },
+ "te_meaf46_name_hashim": {
+  "en": "Hashim",
+  "ko": "하심"
+ },
+ "te_meaf46_name_husni": {
+  "en": "Husni",
+  "ko": "후스니"
+ },
+ "te_meaf46_name_hussein": {
+  "en": "Hussein",
+  "ko": "후세인"
+ },
+ "te_meaf46_name_idris": {
+  "en": "Idris",
+  "ko": "이드리스"
+ },
+ "te_meaf46_name_kwame": {
+  "en": "Kwame",
+  "ko": "콰메"
+ },
+ "te_meaf46_name_mohammed": {
+  "en": "Mohammed",
+  "ko": "모하메드"
+ },
+ "te_meaf46_name_muhammad": {
+  "en": "Muhammad",
+  "ko": "무함마드"
+ },
+ "te_meaf46_name_naguib": {
+  "en": "Naguib",
+  "ko": "나기브"
+ },
+ "te_meaf46_name_nkrumah": {
+  "en": "Nkrumah",
+  "ko": "은크루마"
+ },
+ "te_meaf46_name_of_egypt": {
+  "en": "of Egypt",
+  "ko": "이집트"
+ },
+ "te_meaf46_name_of_jordan": {
+  "en": "of Jordan",
+  "ko": "요르단"
+ },
+ "te_meaf46_name_salah": {
+  "en": "Salah",
+  "ko": "살라"
+ },
+ "te_meaf46_names_taken": {
+  "en": "Names Taken",
+  "ko": "적힌 이름들"
+ },
+ "te_meaf46_names_taken_desc": {
+  "en": "The police have a list of everyone who was at Kliptown.",
+  "ko": "경찰은 클립타운에 있던 모든 사람의 명단을 가지고 있습니다."
+ },
+ "te_meaf46_nasser_rules": {
+  "en": "Nasser in Charge",
+  "ko": "나세르의 집권"
+ },
+ "te_meaf46_nasser_rules_desc": {
+  "en": "One party and one man speak for Egypt.",
+  "ko": "하나의 당과 한 사람이 이집트를 대변합니다."
+ },
+ "te_meaf46_national_coalition": {
+  "en": "A National Government",
+  "ko": "거국 내각"
+ },
+ "te_meaf46_national_coalition_desc": {
+  "en": "Malan and Smuts's party share the ministries.",
+  "ko": "말란과 스뫼츠의 당이 장관직을 나눠 가집니다."
+ },
+ "te_meaf46_new_citizens": {
+  "en": "New Citizens",
+  "ko": "새 시민"
+ },
+ "te_meaf46_new_citizens_desc": {
+  "en": "Refugees from Palestine may become citizens and work where they like.",
+  "ko": "팔레스타인 난민은 시민이 되어 원하는 곳에서 일할 수 있습니다."
+ },
+ "te_meaf46_no_half_measures": {
+  "en": "No Half Measures",
+  "ko": "중간은 없다"
+ },
+ "te_meaf46_no_half_measures_desc": {
+  "en": "Ben Youssef's followers won't settle for home rule.",
+  "ko": "벤 유세프의 추종자들은 자치권에 만족하지 않습니다."
+ },
+ "te_meaf46_no_majority_for_change": {
+  "en": "Smuts Holds On",
+  "ko": "버텨 낸 스뫼츠"
+ },
+ "te_meaf46_no_majority_for_change_desc": {
+  "en": "The United Party won with fewer seats and doesn't dare to change much.",
+  "ko": "연합당은 더 적은 의석으로 이겼으며 감히 큰 변화를 꾀하지 못합니다."
+ },
+ "te_meaf46_no_parties": {
+  "en": "No Parties",
+  "ko": "정당 금지"
+ },
+ "te_meaf46_no_parties_desc": {
+  "en": "The king has forbidden political parties.",
+  "ko": "국왕이 정당을 금지했습니다."
+ },
+ "te_meaf46_no_rent": {
+  "en": "No Foreign Bases",
+  "ko": "외국 기지 불허"
+ },
+ "te_meaf46_no_rent_desc": {
+  "en": "We have turned down the rent for our airfields.",
+  "ko": "우리는 비행장 임대료를 거절했습니다."
+ },
+ "te_meaf46_no_single_command": {
+  "en": "No Common Command",
+  "ko": "공동 지휘부 부재"
+ },
+ "te_meaf46_no_single_command_desc": {
+  "en": "Each Arab army fights to a plan of its own.",
+  "ko": "아랍 각국의 군대는 저마다의 계획에 따라 싸웁니다."
+ },
+ "te_meaf46_no_truce": {
+  "en": "The Truce Refused",
+  "ko": "휴전 거부"
+ },
+ "te_meaf46_no_truce_desc": {
+  "en": "We turned down the Security Council's request to stop shooting.",
+  "ko": "우리는 사격을 멈추라는 안전보장이사회의 요청을 거절했습니다."
+ },
+ "te_meaf46_oil_of_the_sahara": {
+  "en": "Oil of the Sahara",
+  "ko": "사하라의 석유"
+ },
+ "te_meaf46_oil_of_the_sahara_desc": {
+  "en": "French companies pump the oil at Hassi Messaoud and pay for it in francs.",
+  "ko": "프랑스 기업들이 하시메사우드에서 석유를 퍼 올리고 프랑으로 대금을 치릅니다."
+ },
+ "te_meaf46_on_guard": {
+  "en": "On Guard",
+  "ko": "경계 태세"
+ },
+ "te_meaf46_on_guard_desc": {
+  "en": "The army comes first, because the neighbors have signed only an armistice.",
+  "ko": "이웃 나라들이 휴전 협정에 서명했을 뿐이므로 군대가 최우선입니다."
+ },
+ "te_meaf46_one_army": {
+  "en": "One Army",
+  "ko": "하나의 군대"
+ },
+ "te_meaf46_one_army_desc": {
+  "en": "The Stern Gang and the Irgun have been disbanded.",
+  "ko": "스턴 갱과 이르군은 해산되었습니다."
+ },
+ "te_meaf46_one_law": {
+  "en": "One Law",
+  "ko": "하나의 법"
+ },
+ "te_meaf46_one_law_desc": {
+  "en": "Everyone here has the same vote and the same courts as in France.",
+  "ko": "이곳의 모든 사람은 프랑스에서와 같은 투표권과 같은 법정을 갖습니다."
+ },
+ "te_meaf46_one_list": {
+  "en": "One List of Voters",
+  "ko": "단일 선거인 명부"
+ },
+ "te_meaf46_one_list_desc": {
+  "en": "Everyone in Algeria votes on the same list, and the settlers' newspapers write of nothing else.",
+  "ko": "알제리의 모든 사람이 같은 명부로 투표하며, 정착민 신문은 온통 그 이야기뿐입니다."
+ },
+ "te_meaf46_one_ministry": {
+  "en": "One Set of Ministries",
+  "ko": "단일 내각 부처"
+ },
+ "te_meaf46_one_ministry_desc": {
+  "en": "The three provinces have lost their own governments.",
+  "ko": "세 지방은 자체 정부를 잃었습니다."
+ },
+ "te_meaf46_one_step_at_a_time": {
+  "en": "One Step at a Time",
+  "ko": "한 걸음씩"
+ },
+ "te_meaf46_one_step_at_a_time_desc": {
+  "en": "Bourguiba took home rule and is asking for the rest.",
+  "ko": "부르기바는 자치권을 받아들였고 나머지를 요구하고 있습니다."
+ },
+ "te_meaf46_open_frontier": {
+  "en": "An Open Frontier",
+  "ko": "열린 국경"
+ },
+ "te_meaf46_open_frontier_desc": {
+  "en": "The FLN's columns come and go over Algeria's borders.",
+  "ko": "민족 해방 전선(FLN)의 부대가 알제리 국경을 드나듭니다."
+ },
+ "te_meaf46_overseas_volunteers": {
+  "en": "Volunteers from Overseas",
+  "ko": "해외에서 온 의용병"
+ },
+ "te_meaf46_overseas_volunteers_desc": {
+  "en": "Pilots and gunners who served in the world war have come to help.",
+  "ko": "세계 대전에서 복무한 조종사와 사수들이 도우러 왔습니다."
+ },
+ "te_meaf46_own_flag": {
+  "en": "Our Own Flag",
+  "ko": "우리의 깃발"
+ },
+ "te_meaf46_own_flag_desc": {
+  "en": "The protectorate is over, and the country governs itself.",
+  "ko": "보호령 시대가 끝났고, 이 나라는 스스로를 다스립니다."
+ },
+ "te_meaf46_own_people_first": {
+  "en": "Our Own People First",
+  "ko": "우리 민족 우선"
+ },
+ "te_meaf46_own_people_first_desc": {
+  "en": "The National Party puts Afrikaners into every office.",
+  "ko": "국민당이 모든 관직에 아프리카너를 앉힙니다."
+ },
+ "te_meaf46_palestine_war_name": {
+  "en": "War for Palestine",
+  "ko": "팔레스타인을 둘러싼 전쟁"
+ },
+ "te_meaf46_palestine_won": {
+  "en": "Palestine Won",
+  "ko": "팔레스타인 전쟁 승리"
+ },
+ "te_meaf46_palestine_won_desc": {
+  "en": "Our army won the war for Palestine.",
+  "ko": "우리 군대는 팔레스타인을 둘러싼 전쟁에서 승리했습니다."
+ },
+ "te_meaf46_pardon": {
+  "en": "The Pardon",
+  "ko": "사면"
+ },
+ "te_meaf46_pardon_desc": {
+  "en": "Nasser pardoned the man who shot at him.",
+  "ko": "나세르는 자신에게 총을 쏜 사람을 사면했습니다."
+ },
+ "te_meaf46_pass_books": {
+  "en": "Pass Books",
+  "ko": "통행증"
+ },
+ "te_meaf46_pass_books_desc": {
+  "en": "Every African has to carry a pass book.",
+  "ko": "모든 아프리카인은 통행증을 지녀야 합니다."
+ },
+ "te_meaf46_patience_bar": {
+  "en": "Patience in France",
+  "ko": "프랑스의 인내심"
+ },
+ "te_meaf46_patience_bar_desc": {
+  "en": "How long France will go on with the war, from 100 down to 0. At 25, or at 50 from May 1958, the generals in Algiers may turn against Paris. At 5 talks begin.",
+  "ko": "프랑스가 전쟁을 얼마나 더 이어 갈지를 나타내며, 100에서 0까지 줄어듭니다. 25 이하, 또는 1958년 5월부터 50 이하가 되면 알제의 장군들이 파리에 등을 돌릴 수 있습니다. 5가 되면 회담이 시작됩니다."
+ },
+ "te_meaf46_plot_stopped": {
+  "en": "The Plot That Failed",
+  "ko": "실패한 음모"
+ },
+ "te_meaf46_plot_stopped_desc": {
+  "en": "Officers who planned a coup are in prison, and the army is being searched for more.",
+  "ko": "쿠데타를 계획한 장교들은 감옥에 있으며, 군 내부에서 가담자를 더 찾고 있습니다."
+ },
+ "te_meaf46_prague_arms": {
+  "en": "Tanks for Cotton",
+  "ko": "면화와 맞바꾼 전차"
+ },
+ "te_meaf46_prague_arms_desc": {
+  "en": "Czechoslovakia sells us tanks and jet aircraft for cotton.",
+  "ko": "체코슬로바키아가 면화를 받고 우리에게 전차와 제트기를 팝니다."
+ },
+ "te_meaf46_protectorates_over": {
+  "en": "The Protectorates Ended",
+  "ko": "보호령의 종식"
+ },
+ "te_meaf46_protectorates_over_desc": {
+  "en": "France has let Morocco and Tunisia go.",
+  "ko": "프랑스는 모로코와 튀니지를 놓아주었습니다."
+ },
+ "te_meaf46_public_safety": {
+  "en": "Committees of Public Safety",
+  "ko": "공안 위원회"
+ },
+ "te_meaf46_public_safety_act": {
+  "en": "The Public Safety Act",
+  "ko": "공공안전법"
+ },
+ "te_meaf46_public_safety_act_desc": {
+  "en": "The government can suspend the law wherever it sees a danger.",
+  "ko": "정부는 위험이 있다고 보는 곳이면 어디서든 법의 효력을 정지할 수 있습니다."
+ },
+ "te_meaf46_public_safety_desc": {
+  "en": "Officers govern the departments, and paratroops guard the radio.",
+  "ko": "장교들이 각 도를 다스리고, 공수부대원들이 방송국을 지킵니다."
+ },
+ "te_meaf46_quiet_inquiry": {
+  "en": "A Slow Inquiry",
+  "ko": "더딘 수사"
+ },
+ "te_meaf46_quiet_inquiry_desc": {
+  "en": "Nobody has been charged with the murder of Count Bernadotte.",
+  "ko": "베르나도테 백작 살해 혐의로 기소된 사람은 아무도 없습니다."
+ },
+ "te_meaf46_raid_button": {
+  "en": "Raid the Base",
+  "ko": "기지 습격"
+ },
+ "te_meaf46_raid_button_desc": {
+  "en": "Volunteers attack the British depots beside the canal by night.",
+  "ko": "지원자들이 밤에 운하 곁의 영국군 보급창을 공격합니다."
+ },
+ "te_meaf46_raided": {
+  "en": "Raids across the Border",
+  "ko": "국경 너머의 습격"
+ },
+ "te_meaf46_raided_desc": {
+  "en": "Volunteers and guns from Egypt cross the border at night.",
+  "ko": "이집트에서 온 의용병과 총기가 밤마다 국경을 넘어옵니다."
+ },
+ "te_meaf46_ration_books": {
+  "en": "Ration Books",
+  "ko": "배급표"
+ },
+ "te_meaf46_ration_books_desc": {
+  "en": "We turned down Germany's money, and food is short.",
+  "ko": "우리는 독일의 돈을 거절했고, 식량은 부족합니다."
+ },
+ "te_meaf46_ready_made_result": {
+  "en": "Ready-Made Results",
+  "ko": "미리 정해진 결과"
+ },
+ "te_meaf46_ready_made_result_desc": {
+  "en": "Everyone in Algeria knows how its assembly was elected.",
+  "ko": "알제리의 모든 사람이 의회가 어떻게 선출되었는지 압니다."
+ },
+ "te_meaf46_recognized": {
+  "en": "Recognized",
+  "ko": "국가 승인"
+ },
+ "te_meaf46_recognized_desc": {
+  "en": "The neighbors have signed a peace and opened their borders.",
+  "ko": "이웃 나라들이 평화 조약에 서명하고 국경을 열었습니다."
+ },
+ "te_meaf46_regency": {
+  "en": "A Regency",
+  "ko": "섭정 체제"
+ },
+ "te_meaf46_regency_desc": {
+  "en": "Regents sign for a king who is still at school.",
+  "ko": "아직 학생인 국왕을 대신해 섭정들이 서명합니다."
+ },
+ "te_meaf46_regions_paid": {
+  "en": "The Regions’ Share",
+  "ko": "지방의 몫"
+ },
+ "te_meaf46_regions_paid_desc": {
+  "en": "Asante and the north keep part of what they earn.",
+  "ko": "아샨티와 북부는 벌어들인 것의 일부를 갖습니다."
+ },
+ "te_meaf46_regulars_only": {
+  "en": "Regulars Only",
+  "ko": "정규병만"
+ },
+ "te_meaf46_regulars_only_desc": {
+  "en": "The war in Algeria is left to those who signed up for it.",
+  "ko": "알제리 전쟁은 자원 입대한 사람들에게 맡겨집니다."
+ },
+ "te_meaf46_republic_beside_ours": {
+  "en": "A Republic Beside Ours",
+  "ko": "우리 곁의 공화국"
+ },
+ "te_meaf46_republic_beside_ours_desc": {
+  "en": "Algeria governs itself in union with France.",
+  "ko": "알제리는 프랑스와 연합한 채 자치를 합니다."
+ },
+ "te_meaf46_republic_declared": {
+  "en": "A Republic",
+  "ko": "공화국"
+ },
+ "te_meaf46_republic_declared_desc": {
+  "en": "Egypt has put an end to its monarchy.",
+  "ko": "이집트는 군주제를 폐지했습니다."
+ },
+ "te_meaf46_republic_defended": {
+  "en": "The Republic Defended",
+  "ko": "지켜 낸 공화국"
+ },
+ "te_meaf46_republic_defended_desc": {
+  "en": "Parliament has faced down its generals, and nobody is sure that they are finished.",
+  "ko": "의회는 장군들에게 맞서 물러서게 했지만, 그들이 끝났다고 확신하는 사람은 없습니다."
+ },
+ "te_meaf46_right_of_return": {
+  "en": "The Right to Come Back",
+  "ko": "복귀할 권리"
+ },
+ "te_meaf46_right_of_return_desc": {
+  "en": "We gave up the canal base and may use it again in a war.",
+  "ko": "우리는 운하 기지를 포기했으며, 전쟁이 나면 다시 사용할 수 있습니다."
+ },
+ "te_meaf46_sebha_airstrip": {
+  "en": "The Airstrip at Sebha",
+  "ko": "세바의 활주로"
+ },
+ "te_meaf46_sebha_airstrip_desc": {
+  "en": "French aircraft may land in the Fezzan for five years.",
+  "ko": "프랑스 항공기는 5년 동안 페잔에 착륙할 수 있습니다."
+ },
+ "te_meaf46_seized_editions": {
+  "en": "Seized Editions",
+  "ko": "압수된 발행본"
+ },
+ "te_meaf46_seized_editions_desc": {
+  "en": "Newspapers appear with white columns, and banned books sell well.",
+  "ko": "신문은 흰 여백을 남긴 채 발행되고, 금서는 잘 팔립니다."
+ },
+ "te_meaf46_seretse_exiled": {
+  "en": "A Chief in Exile",
+  "ko": "망명 중인 족장"
+ },
+ "te_meaf46_seretse_exiled_desc": {
+  "en": "We keep Seretse Khama away from his people because of his marriage.",
+  "ko": "우리는 세레체 카마를 그의 결혼 때문에 동족에게서 떼어 놓고 있습니다."
+ },
+ "te_meaf46_seven_years_over": {
+  "en": "The Conscripts Come Home",
+  "ko": "징집병의 귀향"
+ },
+ "te_meaf46_seven_years_over_desc": {
+  "en": "The army is smaller, and it isn't fighting anywhere.",
+  "ko": "군대는 규모가 줄었고, 어디에서도 싸우고 있지 않습니다."
+ },
+ "te_meaf46_ships_admitted": {
+  "en": "The Ships Let In",
+  "ko": "입항 허가"
+ },
+ "te_meaf46_ships_admitted_desc": {
+  "en": "A hundred thousand Jewish refugees a year may land.",
+  "ko": "해마다 유대인 난민 10만 명이 상륙할 수 있습니다."
+ },
+ "te_meaf46_signs_come_down": {
+  "en": "The Signs Come Down",
+  "ko": "내려지는 팻말"
+ },
+ "te_meaf46_signs_come_down_desc": {
+  "en": "The government has taken the signs for Europeans off the doors.",
+  "ko": "정부가 문에서 '유럽인 전용' 팻말을 떼어 냈습니다."
+ },
+ "te_meaf46_six_arrested": {
+  "en": "The Six in Prison",
+  "ko": "투옥된 6인"
+ },
+ "te_meaf46_six_arrested_desc": {
+  "en": "Six politicians from the Gold Coast were arrested for a riot that they didn't start.",
+  "ko": "골드코스트의 정치인 여섯 명이 자신들이 일으키지도 않은 폭동 때문에 체포되었습니다."
+ },
+ "te_meaf46_slim_majority": {
+  "en": "A Majority of Five",
+  "ko": "5석 차 과반"
+ },
+ "te_meaf46_slim_majority_desc": {
+  "en": "The government can lose any vote if a few members are ill.",
+  "ko": "의원 몇 명만 앓아누워도 정부는 어느 표결에서든 질 수 있습니다."
+ },
+ "te_meaf46_soustelles_plan": {
+  "en": "Soustelle’s Plan",
+  "ko": "수스텔의 계획"
+ },
+ "te_meaf46_soustelles_plan_desc": {
+  "en": "Roads, schools and loans for land, wherever the roads are still open.",
+  "ko": "길이 아직 뚫려 있는 곳이라면 어디든 도로와 학교, 토지 대출이 들어갑니다."
+ },
+ "te_meaf46_statute_of_algeria": {
+  "en": "Two Colleges",
+  "ko": "두 선거인단"
+ },
+ "te_meaf46_statute_of_algeria_desc": {
+  "en": "Algeria's Muslims have their own half of an assembly, and find it a small one.",
+  "ko": "알제리의 무슬림은 의회의 절반을 따로 갖지만, 그 절반이 작다고 여깁니다."
+ },
+ "te_meaf46_stayed_out": {
+  "en": "Out of the War",
+  "ko": "전쟁 불참"
+ },
+ "te_meaf46_stayed_out_desc": {
+  "en": "The government kept out of the war for Palestine while its neighbors went.",
+  "ko": "이웃 나라들이 참전하는 동안 정부는 팔레스타인을 둘러싼 전쟁에 끼어들지 않았습니다."
+ },
+ "te_meaf46_sultan_signs": {
+  "en": "The Sultan Signs",
+  "ko": "술탄의 서명"
+ },
+ "te_meaf46_sultan_signs_desc": {
+  "en": "The Sultan of Morocco signed our reforms with an army outside his palace.",
+  "ko": "모로코 술탄은 궁전 밖에 군대가 버티고 선 가운데 우리의 개혁안에 서명했습니다."
+ },
+ "te_meaf46_sweep_button": {
+  "en": "Launch a Sweep",
+  "ko": "소탕 작전 개시"
+ },
+ "te_meaf46_sweep_button_desc": {
+  "en": "Helicopters and reserves comb one range of mountains after another.",
+  "ko": "헬리콥터와 예비대가 산맥을 하나씩 샅샅이 뒤집니다."
+ },
+ "te_meaf46_talals_constitution": {
+  "en": "Talal’s Constitution",
+  "ko": "탈랄의 헌법"
+ },
+ "te_meaf46_talals_constitution_desc": {
+  "en": "King Talal wants ministers who answer to parliament.",
+  "ko": "탈랄 국왕은 의회에 책임을 지는 장관들을 원합니다."
+ },
+ "te_meaf46_talks_button": {
+  "en": "Settle It Now",
+  "ko": "지금 결판내기"
+ },
+ "te_meaf46_talks_button_desc": {
+  "en": "We take up the question of both protectorates now instead of waiting until 1956.",
+  "ko": "1956년까지 기다리지 않고 지금 두 보호령 문제를 다룹니다."
+ },
+ "te_meaf46_talks_go_on": {
+  "en": "The Talks Go On",
+  "ko": "계속되는 회담"
+ },
+ "te_meaf46_talks_go_on_desc": {
+  "en": "The government is still negotiating with London about the base.",
+  "ko": "정부는 여전히 기지 문제를 두고 런던과 협상하고 있습니다."
+ },
+ "te_meaf46_tangier_speech": {
+  "en": "The Speech at Tangier",
+  "ko": "탕헤르 연설"
+ },
+ "te_meaf46_tangier_speech_desc": {
+  "en": "The Sultan spoke for Morocco and left out the thanks to France.",
+  "ko": "술탄은 모로코를 대변하여 연설하면서 프랑스에 대한 감사 인사를 빼놓았습니다."
+ },
+ "te_meaf46_terms_in_algeria": {
+  "en": "Terms in Algeria",
+  "ko": "알제리의 협상"
+ },
+ "te_meaf46_terms_in_algeria_desc": {
+  "en": "France is talking to men whom it called bandits.",
+  "ko": "프랑스는 도적이라 부르던 사람들과 대화하고 있습니다."
+ },
+ "te_meaf46_terms_in_kenya": {
+  "en": "Terms in Kenya",
+  "ko": "케냐의 합의"
+ },
+ "te_meaf46_terms_in_kenya_desc": {
+  "en": "The government made an agreement with men whom it had called terrorists.",
+  "ko": "정부는 테러리스트라고 부르던 사람들과 합의를 맺었습니다."
+ },
+ "te_meaf46_throne_council": {
+  "en": "A Council of the Throne",
+  "ko": "왕좌 평의회"
+ },
+ "te_meaf46_throne_council_desc": {
+  "en": "Four men whom hardly anyone knows stand in for Morocco's sultan.",
+  "ko": "거의 아무도 모르는 네 사람이 모로코 술탄을 대신합니다."
+ },
+ "te_meaf46_title_deeds": {
+  "en": "Title Deeds",
+  "ko": "토지 권리증"
+ },
+ "te_meaf46_title_deeds_desc": {
+  "en": "Kikuyu families farm one piece of land each and may grow coffee.",
+  "ko": "키쿠유족 가정은 저마다 한 필지를 경작하며 커피를 재배할 수 있습니다."
+ },
+ "te_meaf46_transistor_victory": {
+  "en": "The Transistors’ Victory",
+  "ko": "트랜지스터의 승리"
+ },
+ "te_meaf46_transistor_victory_desc": {
+  "en": "The conscripts listened to Paris and stayed in their barracks.",
+  "ko": "징집병들은 파리의 방송을 듣고 병영에 남았습니다."
+ },
+ "te_meaf46_treaty_libya_GBR": {
+  "en": "Treaty of Friendship with Britain",
+  "ko": "영국과의 우호조약"
+ },
+ "te_meaf46_treaty_libya_USA": {
+  "en": "Agreement on Wheelus Field",
+  "ko": "휠러스 비행장에 관한 협정"
+ },
+ "te_meaf46_truce": {
+  "en": "Four Weeks’ Truce",
+  "ko": "4주간의 휴전"
+ },
+ "te_meaf46_truce_desc": {
+  "en": "The United Nations has asked both sides to hold their fire for four weeks.",
+  "ko": "국제 연합이 양측에 4주 동안 사격을 중지하라고 요청했습니다."
+ },
+ "te_meaf46_tt_abbas": {
+  "en": "Ferhat Abbas governs Algeria.",
+  "ko": "페르하트 아바스가 알제리를 다스립니다."
+ },
+ "te_meaf46_tt_abrogate": {
+  "en": "We and Britain get a journal entry about the British army beside the Suez Canal.",
+  "ko": "우리와 영국에 수에즈 운하 곁의 영국군에 관한 일지 항목이 생깁니다."
+ },
+ "te_meaf46_tt_airlift": {
+  "en": "For a year about 9,500 Jews a month leave Iraq for Israel, as long as the two countries aren't at war.",
+  "ko": "두 나라가 전쟁 중이 아닌 한, 1년 동안 매달 약 9,500명의 유대인이 이라크에서 이스라엘로 떠납니다."
+ },
+ "te_meaf46_tt_alg_a_year": {
+  "en": "The war has gone on for a year.",
+  "ko": "전쟁이 1년 동안 이어짐"
+ },
+ "te_meaf46_tt_alg_autonomy": {
+  "en": "Algeria becomes a country of its own under French protection, and Ferhat Abbas governs it.",
+  "ko": "알제리가 프랑스의 보호를 받는 별개의 국가가 되며, 페르하트 아바스가 다스립니다."
+ },
+ "te_meaf46_tt_alg_begins_12": {
+  "en": "The war in Algeria begins. The FLN's strength is 12 out of 100.",
+  "ko": "알제리 전쟁이 시작됩니다. 민족 해방 전선(FLN)의 세력은 100 중 12입니다."
+ },
+ "te_meaf46_tt_alg_begins_15": {
+  "en": "The war in Algeria begins. The FLN's strength is 15 out of 100.",
+  "ko": "알제리 전쟁이 시작됩니다. 민족 해방 전선(FLN)의 세력은 100 중 15입니다."
+ },
+ "te_meaf46_tt_alg_begins_20": {
+  "en": "The war in Algeria begins. The FLN's strength is 20 out of 100.",
+  "ko": "알제리 전쟁이 시작됩니다. 민족 해방 전선(FLN)의 세력은 100 중 20입니다."
+ },
+ "te_meaf46_tt_alg_choice_dropped": {
+  "en": "The promise of a choice is taken back.",
+  "ko": "선택권 약속이 철회됩니다."
+ },
+ "te_meaf46_tt_alg_conscripts": {
+  "en": "With conscripts in Algeria, the FLN's strength grows by 1 less each month. The war costs more and wears patience down by 0.4 more each month.",
+  "ko": "알제리에 징집병이 있어 민족 해방 전선(FLN)의 세력 증가량이 매달 1 줄어듭니다. 전쟁 비용이 늘고, 인내심이 매달 0.4 더 줄어듭니다."
+ },
+ "te_meaf46_tt_alg_free": {
+  "en": "Algeria becomes independent with all of its land, and the war is over. Most of the settlers leave for France.",
+  "ko": "알제리가 전 영토를 가지고 독립하며 전쟁이 끝납니다. 정착민 대부분이 프랑스로 떠납니다."
+ },
+ "te_meaf46_tt_alg_friend": {
+  "en": "Algeria becomes independent with all of its land, and Ferhat Abbas governs it. Some of the settlers leave for France.",
+  "ko": "알제리가 전 영토를 가지고 독립하며 페르하트 아바스가 다스립니다. 정착민 일부가 프랑스로 떠납니다."
+ },
+ "te_meaf46_tt_alg_grievance": {
+  "en": "Algeria's young nationalists lose faith in elections.",
+  "ko": "알제리의 젊은 민족주의자들이 선거에 대한 믿음을 잃습니다."
+ },
+ "te_meaf46_tt_alg_line": {
+  "en": "The line along the frontier cuts the FLN off from its camps, and its strength grows by 0.8 less each month.",
+  "ko": "국경의 방어선이 민족 해방 전선(FLN)을 기지에서 차단해, 세력 증가량이 매달 0.8 줄어듭니다."
+ },
+ "te_meaf46_tt_alg_no_break": {
+  "en": "No talks were broken off in the last 400 days.",
+  "ko": "최근 400일 동안 결렬된 회담이 없음"
+ },
+ "te_meaf46_tt_alg_no_truce": {
+  "en": "The FLN refuses.",
+  "ko": "민족 해방 전선(FLN)이 거부합니다."
+ },
+ "te_meaf46_tt_alg_not_asked": {
+  "en": "No talks are under way.",
+  "ko": "진행 중인 회담이 없음"
+ },
+ "te_meaf46_tt_alg_offensive": {
+  "en": "Great offensives begin in Algeria. For 22 months the FLN's strength grows by 1.25 less each month.",
+  "ko": "알제리에서 대공세가 시작됩니다. 22개월 동안 민족 해방 전선(FLN)의 세력 증가량이 매달 1.25 줄어듭니다."
+ },
+ "te_meaf46_tt_alg_paras": {
+  "en": "The paratroops have the powers of the police in Algiers.",
+  "ko": "공수부대가 알제에서 경찰 권한을 가집니다."
+ },
+ "te_meaf46_tt_alg_partition": {
+  "en": "Constantine and the eastern Sahara become an independent Algeria, and the war is over. Oran, Algiers and the western Sahara stay French.",
+  "ko": "콩스탕틴과 사하라 동부가 독립 알제리가 되며 전쟁이 끝납니다. 오랑, 알제, 사하라 서부는 프랑스에 남습니다."
+ },
+ "te_meaf46_tt_alg_reforms": {
+  "en": "With reforms under way, the FLN's strength grows by 0.4 less each month.",
+  "ko": "개혁이 진행되어 민족 해방 전선(FLN)의 세력 증가량이 매달 0.4 줄어듭니다."
+ },
+ "te_meaf46_tt_alg_refused": {
+  "en": "Algeria's nationalists give up on us. A rising may follow.",
+  "ko": "알제리의 민족주의자들이 우리를 단념합니다. 봉기가 뒤따를 수 있습니다."
+ },
+ "te_meaf46_tt_alg_self_determination": {
+  "en": "The Algerians are promised the choice. Talks about it begin in 1962 at the latest.",
+  "ko": "알제리인들에게 선택권을 약속합니다. 이에 관한 회담은 늦어도 1962년에 시작됩니다."
+ },
+ "te_meaf46_tt_alg_shelter": {
+  "en": "The FLN has camps on our soil, and its strength in Algeria grows faster.",
+  "ko": "민족 해방 전선(FLN)이 우리 땅에 야영지를 두며, 알제리에서 그 세력이 더 빠르게 커집니다."
+ },
+ "te_meaf46_tt_alg_talks": {
+  "en": "Talks with the FLN about the end of the war begin in ten days.",
+  "ko": "10일 뒤 전쟁 종식에 관한 민족 해방 전선(FLN)과의 회담이 시작됩니다."
+ },
+ "te_meaf46_tt_alg_talks_off": {
+  "en": "There are no more talks for 400 days.",
+  "ko": "400일 동안 더 이상의 회담이 없습니다."
+ },
+ "te_meaf46_tt_alg_terms": {
+  "en": "We keep the naval base at Mers el-Kébir, and if the FLN's strength is below 60, also a share in the oil of the Sahara.",
+  "ko": "메르스엘케비르 해군 기지를 유지하며, 민족 해방 전선(FLN)의 세력이 60 미만이면 사하라 석유의 지분도 가집니다."
+ },
+ "te_meaf46_tt_alg_truce_week": {
+  "en": "The FLN agrees 2 times out of 5.",
+  "ko": "민족 해방 전선(FLN)은 5번 중 2번 동의합니다."
+ },
+ "te_meaf46_tt_algeria_free": {
+  "en": "Algeria, or a part of it, is independent.",
+  "ko": "알제리의 전부 또는 일부가 독립함"
+ },
+ "te_meaf46_tt_algeria_quiet": {
+  "en": "The FLN's strength is 0.",
+  "ko": "민족 해방 전선(FLN)의 세력이 0임"
+ },
+ "te_meaf46_tt_anvil": {
+  "en": "The forest fighters lose 15 points of strength at once and one more point a month.",
+  "ko": "숲속 전사들의 세력이 즉시 15포인트 줄어들고, 매달 1포인트 더 줄어듭니다."
+ },
+ "te_meaf46_tt_apartheid": {
+  "en": "People will organize against the apartheid laws.",
+  "ko": "사람들이 아파르트헤이트 법에 맞서 조직을 결성합니다."
+ },
+ "te_meaf46_tt_asked_lately": {
+  "en": "No armistice was offered in the last 120 days.",
+  "ko": "최근 120일 동안 휴전 협정이 제안되지 않음"
+ },
+ "te_meaf46_tt_base_not_asked": {
+  "en": "We haven't yet decided about the base.",
+  "ko": "아직 기지에 관해 결정하지 않음"
+ },
+ "te_meaf46_tt_base_talks": {
+  "en": "In ten days we decide about the base beside the canal.",
+  "ko": "10일 뒤 운하 곁의 기지에 관해 결정합니다."
+ },
+ "te_meaf46_tt_bases_both": {
+  "en": "Britain and the United States can station troops in Libya under treaties that last ten years.",
+  "ko": "영국과 미국이 10년 기한의 조약에 따라 리비아에 병력을 주둔할 수 있습니다."
+ },
+ "te_meaf46_tt_bases_british": {
+  "en": "Britain can station troops in Libya under a treaty that lasts ten years.",
+  "ko": "영국이 10년 기한의 조약에 따라 리비아에 병력을 주둔할 수 있습니다."
+ },
+ "te_meaf46_tt_ben_bella": {
+  "en": "Ahmed Ben Bella governs Algeria.",
+  "ko": "아메드 벤 벨라가 알제리를 다스립니다."
+ },
+ "te_meaf46_tt_ben_bella_jailed": {
+  "en": "Ahmed Ben Bella and four others go to prison in France.",
+  "ko": "아메드 벤 벨라와 다른 네 명이 프랑스의 감옥에 갇힙니다."
+ },
+ "te_meaf46_tt_ben_khedda": {
+  "en": "Benyoucef Ben Khedda governs Algeria.",
+  "ko": "벤유세프 벤 헤다가 알제리를 다스립니다."
+ },
+ "te_meaf46_tt_ben_youssef": {
+  "en": "Salah ben Youssef leads the intelligentsia, and they enter the government.",
+  "ko": "살라 벤 유세프가 지식인을 이끌며, 지식인이 정부에 들어옵니다."
+ },
+ "te_meaf46_tt_both_free": {
+  "en": "Morocco and Tunisia become independent, if France still protects them.",
+  "ko": "프랑스가 아직 보호하고 있다면, 모로코와 튀니지가 독립합니다."
+ },
+ "te_meaf46_tt_bourguiba": {
+  "en": "Habib Bourguiba leads the intelligentsia, and they enter the government.",
+  "ko": "하비브 부르기바가 지식인을 이끌며, 지식인이 정부에 들어옵니다."
+ },
+ "te_meaf46_tt_british_leave": {
+  "en": "Every British soldier leaves Egypt. The treaty that lets Britain station them there ends.",
+  "ko": "영국 병사가 모두 이집트를 떠납니다. 영국의 주둔을 허용하는 조약은 종료됩니다."
+ },
+ "te_meaf46_tt_brotherhood": {
+  "en": "The devout are very angry for a long time.",
+  "ko": "종교인이 오랫동안 크게 분노합니다."
+ },
+ "te_meaf46_tt_canal_over": {
+  "en": "The British army has left Egypt.",
+  "ko": "영국군이 이집트를 떠남"
+ },
+ "te_meaf46_tt_country_seats": {
+  "en": "The National Party's chance of winning in May goes down to about 47%.",
+  "ko": "5월 선거에서 국민당이 이길 확률이 약 47%로 내려갑니다."
+ },
+ "te_meaf46_tt_danquah_governs": {
+  "en": "The Gold Coast and British Togoland become a colony with a government of its own. J. B. Danquah leads it, and many people there become radicals.",
+  "ko": "골드코스트와 영국령 토골란드가 자체 정부를 가진 식민지가 됩니다. J. B. 단콰가 정부를 이끌며, 그곳의 많은 사람이 급진파가 됩니다."
+ },
+ "te_meaf46_tt_de_gaulle": {
+  "en": "Charles de Gaulle comes to power.",
+  "ko": "샤를 드골이 집권합니다."
+ },
+ "te_meaf46_tt_divide_palestine": {
+  "en": "We annex Israel. Transjordan gets the coast, Galilee and the west bank, and we keep Gaza and the Negev.",
+  "ko": "이스라엘을 병합합니다. 트란스요르단이 해안 지대와 갈릴리, 서안 지구를 가지고, 우리는 가자와 네게브를 차지합니다."
+ },
+ "te_meaf46_tt_egypt_arms": {
+  "en": "The FLN's strength in Algeria grows by 0.25 more each month.",
+  "ko": "알제리에서 민족 해방 전선(FLN)의 세력 증가량이 매달 0.25 늘어납니다."
+ },
+ "te_meaf46_tt_egypt_pays": {
+  "en": "Egypt pays us 3% of its yearly output.",
+  "ko": "이집트가 연간 생산량의 3%를 우리에게 지급합니다."
+ },
+ "te_meaf46_tt_emergency": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 60 and grow by half a point a month.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "ko": "케냐의 전쟁에 관한 일지 항목이 생깁니다. 숲속 전사들의 세력은 60에서 시작해 매달 0.5씩 커집니다.\\n비상사태가 끝날 때까지 케냐의 주에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_emergency_large": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 70 and grow by one point a month.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "ko": "케냐의 전쟁에 관한 일지 항목이 생깁니다. 숲속 전사들의 세력은 70에서 시작해 매달 1씩 커집니다.\\n비상사태가 끝날 때까지 케냐의 주에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_emergency_small": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 40 and don't grow.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "ko": "케냐의 전쟁에 관한 일지 항목이 생깁니다. 숲속 전사들의 세력은 40에서 시작하며 커지지 않습니다.\\n비상사태가 끝날 때까지 케냐의 주에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_fagan": {
+  "en": "The National Party's chance of winning in May goes up to about 65%.",
+  "ko": "5월 선거에서 국민당이 이길 확률이 약 65%로 올라갑니다."
+ },
+ "te_meaf46_tt_fezzan_joins": {
+  "en": "The Fezzan becomes part of Libya on the day that Britain lets Libya go.",
+  "ko": "영국이 리비아를 놓아주는 날, 페잔은 리비아의 일부가 됩니다."
+ },
+ "te_meaf46_tt_fezzan_stays": {
+  "en": "The Fezzan stays French when Libya becomes independent.",
+  "ko": "리비아가 독립해도 페잔은 프랑스령으로 남습니다."
+ },
+ "te_meaf46_tt_flight_less": {
+  "en": "From now on about 20,000 Arabs a month flee Israel, not 50,000.",
+  "ko": "이제부터 이스라엘을 떠나는 아랍인은 매달 5만 명이 아니라 약 2만 명입니다."
+ },
+ "te_meaf46_tt_flight_more": {
+  "en": "About 75,000 Arabs a month flee Israel until eleven months after the war, or until some 160,000 are left.",
+  "ko": "전쟁이 끝나고 11개월이 지나거나 약 16만 명이 남을 때까지, 매달 약 7만 5,000명의 아랍인이 이스라엘을 떠나 피란합니다."
+ },
+ "te_meaf46_tt_flight_same": {
+  "en": "About 50,000 Arabs a month go on fleeing Israel until eleven months after the war, or until some 160,000 are left.",
+  "ko": "전쟁이 끝나고 11개월이 지나거나 약 16만 명이 남을 때까지, 매달 약 5만 명의 아랍인이 계속 이스라엘을 떠나 피란합니다."
+ },
+ "te_meaf46_tt_fln_down_10": {
+  "en": "The FLN's strength falls by 10.",
+  "ko": "민족 해방 전선(FLN)의 세력 10 감소"
+ },
+ "te_meaf46_tt_fln_down_12": {
+  "en": "The FLN's strength falls by 12.",
+  "ko": "민족 해방 전선(FLN)의 세력 12 감소"
+ },
+ "te_meaf46_tt_fln_down_15": {
+  "en": "The FLN's strength falls by 15.",
+  "ko": "민족 해방 전선(FLN)의 세력 15 감소"
+ },
+ "te_meaf46_tt_fln_down_2": {
+  "en": "The FLN's strength falls by 2.",
+  "ko": "민족 해방 전선(FLN)의 세력 2 감소"
+ },
+ "te_meaf46_tt_fln_down_20": {
+  "en": "The FLN's strength falls by 20.",
+  "ko": "민족 해방 전선(FLN)의 세력 20 감소"
+ },
+ "te_meaf46_tt_fln_down_3": {
+  "en": "The FLN's strength falls by 3.",
+  "ko": "민족 해방 전선(FLN)의 세력 3 감소"
+ },
+ "te_meaf46_tt_fln_down_4": {
+  "en": "The FLN's strength falls by 4.",
+  "ko": "민족 해방 전선(FLN)의 세력 4 감소"
+ },
+ "te_meaf46_tt_fln_down_5": {
+  "en": "The FLN's strength falls by 5.",
+  "ko": "민족 해방 전선(FLN)의 세력 5 감소"
+ },
+ "te_meaf46_tt_fln_down_8": {
+  "en": "The FLN's strength falls by 8.",
+  "ko": "민족 해방 전선(FLN)의 세력 8 감소"
+ },
+ "te_meaf46_tt_fln_up_2": {
+  "en": "The FLN's strength rises by 2.",
+  "ko": "민족 해방 전선(FLN)의 세력 2 증가"
+ },
+ "te_meaf46_tt_fln_up_3": {
+  "en": "The FLN's strength rises by 3.",
+  "ko": "민족 해방 전선(FLN)의 세력 3 증가"
+ },
+ "te_meaf46_tt_fln_up_4": {
+  "en": "The FLN's strength rises by 4.",
+  "ko": "민족 해방 전선(FLN)의 세력 4 증가"
+ },
+ "te_meaf46_tt_fln_up_5": {
+  "en": "The FLN's strength rises by 5.",
+  "ko": "민족 해방 전선(FLN)의 세력 5 증가"
+ },
+ "te_meaf46_tt_fln_up_8": {
+  "en": "The FLN's strength rises by 8.",
+  "ko": "민족 해방 전선(FLN)의 세력 8 증가"
+ },
+ "te_meaf46_tt_forest_brigades": {
+  "en": "The forest fighters lose 25 points of strength at once.",
+  "ko": "숲속 전사들의 세력이 즉시 25포인트 줄어듭니다."
+ },
+ "te_meaf46_tt_forest_less": {
+  "en": "The forest fighters lose a little strength at once.",
+  "ko": "숲속 전사들의 세력이 즉시 약간 줄어듭니다."
+ },
+ "te_meaf46_tt_forest_less_6": {
+  "en": "The forest fighters lose 6 points of strength at once.",
+  "ko": "숲속 전사들의 세력이 즉시 6포인트 줄어듭니다."
+ },
+ "te_meaf46_tt_forest_much_less": {
+  "en": "The forest fighters lose 20 points of strength.",
+  "ko": "숲속 전사들의 세력이 20포인트 줄어듭니다."
+ },
+ "te_meaf46_tt_forest_no_change": {
+  "en": "Nobody comes in from the forest.",
+  "ko": "아무도 숲에서 나오지 않습니다."
+ },
+ "te_meaf46_tt_forest_quiet": {
+  "en": "The forest fighters have no strength left.",
+  "ko": "숲속 전사들의 세력이 남아 있지 않음"
+ },
+ "te_meaf46_tt_forest_talked": {
+  "en": "We have come to terms with the forest fighters.",
+  "ko": "우리가 숲속 전사들과 타협함"
+ },
+ "te_meaf46_tt_forest_talks": {
+  "en": "The emergency in Kenya ends with an agreement.",
+  "ko": "케냐의 비상사태가 합의로 끝납니다."
+ },
+ "te_meaf46_tt_four_months": {
+  "en": "The war has lasted for at least 4 months.",
+  "ko": "전쟁이 최소 4개월 동안 이어짐"
+ },
+ "te_meaf46_tt_general_china": {
+  "en": "There is a 50% chance that many of them surrender and the forest fighters lose 20 points of strength. Otherwise nobody comes in.",
+  "ko": "50% 확률로 많은 이가 투항해 숲속 전사들의 세력이 20포인트 줄어듭니다. 그렇지 않으면 아무도 나오지 않습니다."
+ },
+ "te_meaf46_tt_generals_govern": {
+  "en": "The armed forces join the government, and the trade unions and the intelligentsia leave it.",
+  "ko": "군부가 정부에 들어오고, 노동조합과 지식인은 정부를 떠납니다."
+ },
+ "te_meaf46_tt_ghana_dominion": {
+  "en": "The Gold Coast becomes a British dominion.",
+  "ko": "골드코스트가 영국의 자치령이 됩니다."
+ },
+ "te_meaf46_tt_ghana_free": {
+  "en": "The Gold Coast becomes independent under the name of Ghana.",
+  "ko": "골드코스트가 가나라는 이름으로 독립합니다."
+ },
+ "te_meaf46_tt_hached": {
+  "en": "Farhat Hached is dead.",
+  "ko": "파르하트 하셰드가 사망합니다."
+ },
+ "te_meaf46_tt_harkis_brought": {
+  "en": "About 250,000 people, families included, come to France.",
+  "ko": "가족을 포함해 약 25만 명이 프랑스로 옵니다."
+ },
+ "te_meaf46_tt_harkis_left": {
+  "en": "About 90,000 people, families included, reach France all the same.",
+  "ko": "그럼에도 가족을 포함해 약 9만 명이 프랑스에 도착합니다."
+ },
+ "te_meaf46_tt_highlands": {
+  "en": "The forest fighters lose 20 points of strength at once.",
+  "ko": "숲속 전사들의 세력이 즉시 20포인트 줄어듭니다."
+ },
+ "te_meaf46_tt_home_guard": {
+  "en": "The forest fighters lose one more point of strength a month.",
+  "ko": "숲속 전사들의 세력이 매달 1포인트 더 줄어듭니다."
+ },
+ "te_meaf46_tt_honest_count": {
+  "en": "Ferhat Abbas and Messali Hadj have a voice in the Algerian Assembly.",
+  "ko": "페르하트 아바스와 메살리 하지가 알제리 의회에서 발언권을 얻습니다."
+ },
+ "te_meaf46_tt_hussein": {
+  "en": "Hussein, who is fifteen, becomes king.",
+  "ko": "열다섯 살의 후세인이 국왕이 됩니다."
+ },
+ "te_meaf46_tt_idris": {
+  "en": "Idris al-Senussi becomes king.",
+  "ko": "이드리스 알세누시가 국왕이 됩니다."
+ },
+ "te_meaf46_tt_invade": {
+  "en": "Egypt goes to war with Israel. In Syria, Lebanon, Iraq, Saudi Arabia and Transjordan the government decides whether to join.\\nUntil the war is settled, each Arab country in it has:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]\\nIsrael has:\\n[GetStaticModifier('te_meaf46_war_of_survival').GetDesc]",
+  "ko": "이집트가 이스라엘과 전쟁에 들어갑니다. 시리아, 레바논, 이라크, 사우디아라비아, 트란스요르단에서는 정부가 참전 여부를 결정합니다.\\n전쟁이 마무리될 때까지 참전한 각 아랍 국가에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]\\n이스라엘에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_war_of_survival').GetDesc]"
+ },
+ "te_meaf46_tt_ismailia": {
+  "en": "The barracks are taken by force. Cairo hears of it tomorrow.",
+  "ko": "병영을 무력으로 점령합니다. 카이로는 내일 그 소식을 듣습니다."
+ },
+ "te_meaf46_tt_join": {
+  "en": "We join the war against Israel on Egypt's side. Until it is settled we have:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]",
+  "ko": "우리는 이집트 편에서 이스라엘과의 전쟁에 참전합니다. 전쟁이 마무리될 때까지 우리에게는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]"
+ },
+ "te_meaf46_tt_joint_command": {
+  "en": "Egypt belongs to a Western command. We won't be offered arms by Czechoslovakia.",
+  "ko": "이집트가 서방의 사령부에 속하게 됩니다. 체코슬로바키아는 우리에게 무기를 제안하지 않습니다."
+ },
+ "te_meaf46_tt_king_goes": {
+  "en": "There is a 75% chance that the king is shot dead. Otherwise 5% of our people become loyalists.",
+  "ko": "국왕이 총에 맞아 숨질 확률이 75%입니다. 그렇지 않으면 우리 국민의 5%가 충성파가 됩니다."
+ },
+ "te_meaf46_tt_king_guarded": {
+  "en": "There is a 25% chance that the king is shot dead. Otherwise 2% of our people become radicals.",
+  "ko": "국왕이 총에 맞아 숨질 확률이 25%입니다. 그렇지 않으면 우리 국민의 2%가 급진파가 됩니다."
+ },
+ "te_meaf46_tt_king_safe": {
+  "en": "The king comes home safely.",
+  "ko": "국왕이 무사히 돌아옵니다."
+ },
+ "te_meaf46_tt_king_sails": {
+  "en": "King Farouk goes into exile, and his infant son Fuad becomes king. General Naguib leads the armed forces.",
+  "ko": "파루크 국왕이 망명하고, 갓난 아들 푸아드가 국왕이 됩니다. 나기브 장군이 군부를 이끕니다."
+ },
+ "te_meaf46_tt_king_shot": {
+  "en": "The king is shot dead.",
+  "ko": "국왕이 총에 맞아 숨집니다."
+ },
+ "te_meaf46_tt_libya_free": {
+  "en": "Libya becomes an independent country, with the Fezzan if France agreed to that.",
+  "ko": "리비아가 독립국이 됩니다. 프랑스가 동의했다면 페잔도 포함됩니다."
+ },
+ "te_meaf46_tt_libya_grant": {
+  "en": "We pay Libya a grant of 0.04% of our yearly output.",
+  "ko": "리비아에 우리 연간 생산량의 0.04%를 보조금으로 지급합니다."
+ },
+ "te_meaf46_tt_libya_kept": {
+  "en": "Libya stays under British rule and gets no date.",
+  "ko": "리비아는 영국의 통치 아래 남으며 독립 날짜를 받지 못합니다."
+ },
+ "te_meaf46_tt_libya_promised": {
+  "en": "We decide about Libya's independence in December 1951. Until then France is asked about the Fezzan.",
+  "ko": "1951년 12월에 리비아의 독립을 결정합니다. 그때까지 프랑스에 페잔에 관해 묻습니다."
+ },
+ "te_meaf46_tt_libya_split": {
+  "en": "Tripolitania goes to Italy, and half of its people become radicals. Cyrenaica stays British.",
+  "ko": "트리폴리타니아가 이탈리아로 넘어가고 그곳 주민의 절반이 급진파가 됩니다. 키레나이카는 영국령으로 남습니다."
+ },
+ "te_meaf46_tt_line_holds": {
+  "en": "The war ends. Israel and Egypt each keep what they hold in Palestine, and Gaza goes to Egypt.\\nAny part of the west bank that Israel's army holds goes to Israel.\\nIf Israel's whole territory there is occupied, it has lost the war.",
+  "ko": "전쟁이 끝납니다. 이스라엘과 이집트는 팔레스타인에서 각자 점령한 곳을 가지며, 가자는 이집트가 차지합니다.\\n서안 지구에서 이스라엘군이 점령한 곳은 이스라엘이 가집니다.\\n그곳의 이스라엘 영토 전부가 점령된 상태라면 이스라엘은 전쟁에 패한 것입니다."
+ },
+ "te_meaf46_tt_maghreb_free": {
+  "en": "Our country is independent.",
+  "ko": "우리 나라가 독립국임"
+ },
+ "te_meaf46_tt_maghreb_kept": {
+  "en": "France has decided to stay for good.",
+  "ko": "프랑스가 영구히 남기로 결정함"
+ },
+ "te_meaf46_tt_maghreb_later": {
+  "en": "We are asked again in about a year.",
+  "ko": "약 1년 뒤에 다시 결정을 요청받습니다."
+ },
+ "te_meaf46_tt_maghreb_never": {
+  "en": "Morocco and Tunisia stay under French protection and get no date.",
+  "ko": "모로코와 튀니지는 프랑스의 보호 아래 남으며 독립 날짜를 받지 못합니다."
+ },
+ "te_meaf46_tt_maghreb_not_asked": {
+  "en": "We haven't been asked about the protectorates in the last 100 days.",
+  "ko": "최근 100일 동안 보호령에 관한 결정을 요청받지 않음"
+ },
+ "te_meaf46_tt_maghreb_not_later": {
+  "en": "We haven't put the question off.",
+  "ko": "이 문제를 미루지 않음"
+ },
+ "te_meaf46_tt_maghreb_over": {
+  "en": "Neither Morocco nor Tunisia is under French protection.",
+  "ko": "모로코와 튀니지 모두 프랑스의 보호를 받지 않음"
+ },
+ "te_meaf46_tt_maghreb_talks": {
+  "en": "In two days we decide about the independence of Morocco and Tunisia.",
+  "ko": "이틀 뒤 모로코와 튀니지의 독립에 관해 결정합니다."
+ },
+ "te_meaf46_tt_malan": {
+  "en": "The National Party's supporters, the petty bourgeoisie and the rural folk, enter the government. The industrialists and the intelligentsia leave it.",
+  "ko": "국민당의 지지층인 소시민과 전원 주민이 정부에 들어옵니다. 기업가와 지식인은 정부를 떠납니다."
+ },
+ "te_meaf46_tt_nasser": {
+  "en": "Gamal Abdel Nasser becomes our ruler.",
+  "ko": "가말 압델 나세르가 우리의 통치자가 됩니다."
+ },
+ "te_meaf46_tt_nkrumah_governs": {
+  "en": "The Gold Coast and British Togoland become a colony with a government of its own. Kwame Nkrumah leads it.",
+  "ko": "골드코스트와 영국령 토골란드가 자체 정부를 가진 식민지가 됩니다. 콰메 은크루마가 정부를 이끕니다."
+ },
+ "te_meaf46_tt_nkrumah_jailed": {
+  "en": "Kwame Nkrumah goes to prison and can run for the assembly from there.",
+  "ko": "콰메 은크루마가 투옥되며, 옥중에서 의회 선거에 출마할 수 있습니다."
+ },
+ "te_meaf46_tt_no_commission": {
+  "en": "There is no commission. The Gold Coast will still ask for a constitution.",
+  "ko": "위원회는 없습니다. 그래도 골드코스트는 헌법을 요구할 것입니다."
+ },
+ "te_meaf46_tt_nothing_changes": {
+  "en": "The National Party's chance of winning in May goes down to about 58%.",
+  "ko": "5월 선거에서 국민당이 이길 확률이 약 58%로 내려갑니다."
+ },
+ "te_meaf46_tt_offers_line": {
+  "en": "We offer the other side an armistice on the line where the armies stand.",
+  "ko": "군대가 대치 중인 선을 기준으로 상대에게 휴전 협정을 제안합니다."
+ },
+ "te_meaf46_tt_officers_bargain": {
+  "en": "The king keeps his throne, and the Free Officers get seats in the government.",
+  "ko": "국왕은 왕좌를 지키고, 자유 장교단은 정부에서 자리를 얻습니다."
+ },
+ "te_meaf46_tt_officers_caught": {
+  "en": "The Free Officers are arrested, and the king keeps his throne.",
+  "ko": "자유 장교단이 체포되고 국왕은 왕좌를 지킵니다."
+ },
+ "te_meaf46_tt_officers_leave": {
+  "en": "The officers leave the government, and Egypt keeps its king.",
+  "ko": "장교들이 정부에서 물러나고, 이집트는 국왕을 유지합니다."
+ },
+ "te_meaf46_tt_officers_tried": {
+  "en": "The army is less likely to rise against the government over the lost war.",
+  "ko": "패전을 이유로 군이 정부에 맞서 봉기할 가능성이 낮아집니다."
+ },
+ "te_meaf46_tt_once_a_year": {
+  "en": "We haven't done this in the last year.",
+  "ko": "최근 1년 동안 이 조치를 하지 않음"
+ },
+ "te_meaf46_tt_one_list": {
+  "en": "Every adult in Algeria has the same vote.",
+  "ko": "알제리의 모든 성인이 동등한 한 표를 가집니다."
+ },
+ "te_meaf46_tt_one_palestine": {
+  "en": "We annex Israel and set up an independent Palestine there.",
+  "ko": "이스라엘을 병합하고 그곳에 독립 팔레스타인을 세웁니다."
+ },
+ "te_meaf46_tt_patience_down_15": {
+  "en": "Patience in France falls by 15.",
+  "ko": "프랑스의 인내심 15 감소"
+ },
+ "te_meaf46_tt_patience_down_2": {
+  "en": "Patience in France falls by 2.",
+  "ko": "프랑스의 인내심 2 감소"
+ },
+ "te_meaf46_tt_patience_down_20": {
+  "en": "Patience in France falls by 20.",
+  "ko": "프랑스의 인내심 20 감소"
+ },
+ "te_meaf46_tt_patience_down_3": {
+  "en": "Patience in France falls by 3.",
+  "ko": "프랑스의 인내심 3 감소"
+ },
+ "te_meaf46_tt_patience_down_4": {
+  "en": "Patience in France falls by 4.",
+  "ko": "프랑스의 인내심 4 감소"
+ },
+ "te_meaf46_tt_patience_down_5": {
+  "en": "Patience in France falls by 5.",
+  "ko": "프랑스의 인내심 5 감소"
+ },
+ "te_meaf46_tt_patience_down_6": {
+  "en": "Patience in France falls by 6.",
+  "ko": "프랑스의 인내심 6 감소"
+ },
+ "te_meaf46_tt_patience_down_7": {
+  "en": "Patience in France falls by 7.",
+  "ko": "프랑스의 인내심 7 감소"
+ },
+ "te_meaf46_tt_patience_down_8": {
+  "en": "Patience in France falls by 8.",
+  "ko": "프랑스의 인내심 8 감소"
+ },
+ "te_meaf46_tt_patience_up_12": {
+  "en": "Patience in France rises by 12.",
+  "ko": "프랑스의 인내심 12 증가"
+ },
+ "te_meaf46_tt_patience_up_2": {
+  "en": "Patience in France rises by 2.",
+  "ko": "프랑스의 인내심 2 증가"
+ },
+ "te_meaf46_tt_patience_up_20": {
+  "en": "Patience in France rises by 20.",
+  "ko": "프랑스의 인내심 20 증가"
+ },
+ "te_meaf46_tt_patience_up_3": {
+  "en": "Patience in France rises by 3.",
+  "ko": "프랑스의 인내심 3 증가"
+ },
+ "te_meaf46_tt_patience_up_35": {
+  "en": "Patience in France rises by 35.",
+  "ko": "프랑스의 인내심 35 증가"
+ },
+ "te_meaf46_tt_patience_up_55": {
+  "en": "Patience in France rises by 55.",
+  "ko": "프랑스의 인내심 55 증가"
+ },
+ "te_meaf46_tt_patience_up_6": {
+  "en": "Patience in France rises by 6.",
+  "ko": "프랑스의 인내심 6 증가"
+ },
+ "te_meaf46_tt_patience_up_8": {
+  "en": "Patience in France rises by 8.",
+  "ko": "프랑스의 인내심 8 증가"
+ },
+ "te_meaf46_tt_pays_homes": {
+  "en": "We pay 2% of our yearly output for their homes.",
+  "ko": "그들의 집에 대한 대가로 우리 연간 생산량의 2%를 지급합니다."
+ },
+ "te_meaf46_tt_plot_stopped": {
+  "en": "The army's plot against the government is over.",
+  "ko": "정부를 노린 군의 음모가 끝납니다."
+ },
+ "te_meaf46_tt_raid": {
+  "en": "For eight months Britain has:\\n[GetStaticModifier('te_meaf46_canal_raids').GetDesc]\\nAfter our second raid Britain decides about its base, if it hasn't yet.",
+  "ko": "8개월 동안 영국에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_canal_raids').GetDesc]\\n우리의 두 번째 습격 뒤에는, 아직 결정하지 않았다면 영국이 기지에 관해 결정합니다."
+ },
+ "te_meaf46_tt_raided_lately": {
+  "en": "We haven't raided the base in the last 240 days.",
+  "ko": "최근 240일 동안 우리가 기지를 습격하지 않음"
+ },
+ "te_meaf46_tt_reparations": {
+  "en": "Germany pays us now, and the two countries get on better.",
+  "ko": "지금 독일이 우리에게 배상금을 지급하고, 두 나라의 관계가 나아집니다."
+ },
+ "te_meaf46_tt_republic": {
+  "en": "Egypt becomes a republic. The royal family goes into exile, and General Naguib becomes president.",
+  "ko": "이집트가 공화국이 됩니다. 왕실은 망명하고 나기브 장군이 대통령이 됩니다."
+ },
+ "te_meaf46_tt_sadawi": {
+  "en": "Bashir al-Sadawi becomes president.",
+  "ko": "바시르 알사다위가 대통령이 됩니다."
+ },
+ "te_meaf46_tt_small_israel": {
+  "en": "Israel keeps the coast and Galilee. We take Gaza and the Negev.",
+  "ko": "이스라엘은 해안 지대와 갈릴리를 유지합니다. 우리는 가자와 네게브를 차지합니다."
+ },
+ "te_meaf46_tt_some_return": {
+  "en": "No more Arabs leave Israel. About 100,000 come home from the west bank and Lebanon.",
+  "ko": "더 이상 아랍인이 이스라엘을 떠나지 않습니다. 약 10만 명이 서안 지구와 레바논에서 집으로 돌아옵니다."
+ },
+ "te_meaf46_tt_south_west": {
+  "en": "South West Africa becomes part of our country. 20% of its people become radicals.",
+  "ko": "남서아프리카가 우리 나라의 일부가 됩니다. 그곳 주민의 20%가 급진파가 됩니다."
+ },
+ "te_meaf46_tt_sudan_chooses": {
+  "en": "In December 1955 the Sudan chooses between Egypt and independence.",
+  "ko": "1955년 12월에 수단이 이집트와 독립 중 하나를 선택합니다."
+ },
+ "te_meaf46_tt_sudan_dominion": {
+  "en": "The Sudan becomes a British dominion.",
+  "ko": "수단이 영국의 자치령이 됩니다."
+ },
+ "te_meaf46_tt_sudan_free": {
+  "en": "The Sudan becomes independent.",
+  "ko": "수단이 독립합니다."
+ },
+ "te_meaf46_tt_sudan_kept": {
+  "en": "The Sudan stays under British rule and gets no date.",
+  "ko": "수단은 영국의 통치 아래 남으며 독립 날짜를 받지 못합니다."
+ },
+ "te_meaf46_tt_sudan_union": {
+  "en": "The Sudan leaves Britain and becomes a protectorate of Egypt.",
+  "ko": "수단이 영국을 떠나 이집트의 피보호국이 됩니다."
+ },
+ "te_meaf46_tt_sultan_exiled": {
+  "en": "Sultan Mohammed goes into exile, and his relative Ben Arafa becomes sultan of Morocco.",
+  "ko": "술탄 무함마드가 망명하고, 그의 친척 벤 아라파가 모로코 술탄이 됩니다."
+ },
+ "te_meaf46_tt_sultan_returns": {
+  "en": "Mohammed V comes back from exile and rules Morocco again.",
+  "ko": "무함마드 5세가 망명에서 돌아와 다시 모로코를 다스립니다."
+ },
+ "te_meaf46_tt_tangier": {
+  "en": "France will decide who represents it in Morocco.",
+  "ko": "프랑스가 모로코에서 자국을 대표할 사람을 정합니다."
+ },
+ "te_meaf46_tt_truce": {
+  "en": "For 28 days every country in the war has:\\n[GetStaticModifier('te_meaf46_truce').GetDesc]\\nIsrael uses the time to bring in arms. For six months it has:\\n[GetStaticModifier('te_meaf46_armed_in_truce').GetDesc]",
+  "ko": "28일 동안 참전한 모든 국가에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_truce').GetDesc]\\n이스라엘은 그사이 무기를 들여옵니다. 6개월 동안 이스라엘에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_armed_in_truce').GetDesc]"
+ },
+ "te_meaf46_tt_tunis_free": {
+  "en": "Tunisia becomes independent.",
+  "ko": "튀니지가 독립합니다."
+ },
+ "te_meaf46_tt_tunis_home_rule": {
+  "en": "Tunisia is promised home rule. Its government is formed in June 1955.",
+  "ko": "튀니지에 자치권을 약속합니다. 튀니지 정부는 1955년 6월에 구성됩니다."
+ },
+ "te_meaf46_tt_tunis_refused": {
+  "en": "Tunisia is refused a government of its own, and its nationalists turn to other means.",
+  "ko": "튀니지는 자체 정부를 거부당하고, 튀니지의 민족주의자들은 다른 수단으로 돌아섭니다."
+ },
+ "te_meaf46_tt_twenty_months": {
+  "en": "The British army leaves Egypt in twenty months.",
+  "ko": "영국군이 20개월 안에 이집트를 떠납니다."
+ },
+ "te_meaf46_tt_two_banks": {
+  "en": "The west bank becomes an incorporated state, and 10% of its people become loyalists.",
+  "ko": "서안 지구가 편입 주가 되고, 그곳 주민의 10%가 충성파가 됩니다."
+ },
+ "te_meaf46_tt_two_colleges": {
+  "en": "Europeans and Muslims each elect half of the Algerian Assembly, in April 1948.",
+  "ko": "1948년 4월, 유럽인과 무슬림이 알제리 의회의 절반씩을 선출합니다."
+ },
+ "te_meaf46_tt_un_case": {
+  "en": "For six months France has:\\n[GetStaticModifier('te_meaf46_un_debate').GetDesc]",
+  "ko": "6개월 동안 프랑스에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_un_debate').GetDesc]"
+ },
+ "te_meaf46_tt_villages": {
+  "en": "The forest fighters lose one more point of strength a month.",
+  "ko": "숲속 전사들의 세력이 매달 1포인트 더 줄어듭니다."
+ },
+ "te_meaf46_tt_volunteers": {
+  "en": "For a year Israel has:\\n[GetStaticModifier('te_meaf46_raided').GetDesc]",
+  "ko": "1년 동안 이스라엘에는 다음이 적용됩니다:\\n[GetStaticModifier('te_meaf46_raided').GetDesc]"
+ },
+ "te_meaf46_tt_war_line": {
+  "en": "The war for Palestine has ended with an armistice.",
+  "ko": "팔레스타인을 둘러싼 전쟁이 휴전 협정으로 끝남"
+ },
+ "te_meaf46_tt_war_lost": {
+  "en": "Our side has lost the war for Palestine.",
+  "ko": "우리 편이 팔레스타인을 둘러싼 전쟁에서 패배함"
+ },
+ "te_meaf46_tt_war_won": {
+  "en": "Our side has won the war for Palestine.",
+  "ko": "우리 편이 팔레스타인을 둘러싼 전쟁에서 승리함"
+ },
+ "te_meaf46_tt_watson": {
+  "en": "A commission reports on the Gold Coast. An African committee drafts a constitution, and there will be an election in 1951.",
+  "ko": "위원회가 골드코스트에 관해 보고합니다. 아프리카인 위원회가 헌법 초안을 작성하고, 1951년에 선거가 실시됩니다."
+ },
+ "te_meaf46_tt_west_bank": {
+  "en": "We take the west bank from Transjordan. Half of its Arabs become radicals.",
+  "ko": "트란스요르단에게서 서안 지구를 가져옵니다. 그곳 아랍인의 절반이 급진파가 됩니다."
+ },
+ "te_meaf46_tt_zaim": {
+  "en": "Colonel Husni al-Za'im becomes our ruler.",
+  "ko": "후스니 알자임 대령이 우리의 통치자가 됩니다."
+ },
+ "te_meaf46_tt_zaim_shot": {
+  "en": "Husni al-Za'im is shot. Hashim al-Atassi becomes our ruler.",
+  "ko": "후스니 알자임이 총살됩니다. 하심 알아타시가 우리의 통치자가 됩니다."
+ },
+ "te_meaf46_tunis_garrison": {
+  "en": "Troops for the Protectorates",
+  "ko": "보호령 주둔군"
+ },
+ "te_meaf46_tunis_garrison_desc": {
+  "en": "Tens of thousands of soldiers guard farms and railways in North Africa.",
+  "ko": "수만 명의 군인이 북아프리카의 농장과 철도를 지킵니다."
+ },
+ "te_meaf46_two_banks": {
+  "en": "Two Banks, One Kingdom",
+  "ko": "두 강안, 하나의 왕국"
+ },
+ "te_meaf46_two_banks_desc": {
+  "en": "The west bank of the Jordan has joined the kingdom.",
+  "ko": "요르단강 서안이 왕국에 합류했습니다."
+ },
+ "te_meaf46_two_capitals": {
+  "en": "Two Capitals",
+  "ko": "두 개의 수도"
+ },
+ "te_meaf46_two_capitals_desc": {
+  "en": "The government moves between Tripoli and Benghazi.",
+  "ko": "정부가 트리폴리와 벵가지를 오갑니다."
+ },
+ "te_meaf46_two_heads": {
+  "en": "A Government with Two Heads",
+  "ko": "머리가 둘인 정부"
+ },
+ "te_meaf46_two_heads_desc": {
+  "en": "Naguib and Nasser both give orders.",
+  "ko": "나기브와 나세르가 모두 명령을 내립니다."
+ },
+ "te_meaf46_two_peoples": {
+  "en": "Two Peoples, One State",
+  "ko": "두 민족, 한 국가"
+ },
+ "te_meaf46_two_peoples_desc": {
+  "en": "The Jewish towns have their own schools and guards inside a federation.",
+  "ko": "유대인 도시들은 연방 안에서 자체 학교와 경비대를 둡니다."
+ },
+ "te_meaf46_un_button": {
+  "en": "Go to the United Nations",
+  "ko": "국제 연합에 호소"
+ },
+ "te_meaf46_un_button_desc": {
+  "en": "Friendly delegations put our case before the General Assembly.",
+  "ko": "우호국 대표단이 우리의 사정을 총회에 제기합니다."
+ },
+ "te_meaf46_un_debate": {
+  "en": "A Debate at the United Nations",
+  "ko": "국제 연합의 토론"
+ },
+ "te_meaf46_un_debate_desc": {
+  "en": "The General Assembly is discussing France's rule in North Africa.",
+  "ko": "총회에서 프랑스의 북아프리카 통치를 논의하고 있습니다."
+ },
+ "te_meaf46_un_reports": {
+  "en": "Reports to the Trustees",
+  "ko": "신탁 통치 이사회 보고"
+ },
+ "te_meaf46_un_reports_desc": {
+  "en": "United Nations inspectors visit South West Africa.",
+  "ko": "국제 연합 조사관들이 남서아프리카를 방문합니다."
+ },
+ "te_meaf46_voice_of_the_arabs": {
+  "en": "The Voice of the Arabs",
+  "ko": "아랍의 목소리"
+ },
+ "te_meaf46_voice_of_the_arabs_desc": {
+  "en": "From Morocco to Iraq, people listen to Cairo in the evening.",
+  "ko": "모로코에서 이라크까지, 사람들은 저녁이면 카이로 방송을 듣습니다."
+ },
+ "te_meaf46_volunteers": {
+  "en": "Volunteers for Palestine",
+  "ko": "팔레스타인 의용병"
+ },
+ "te_meaf46_volunteers_desc": {
+  "en": "The country has sent volunteers and money, and has kept its army at home.",
+  "ko": "이 나라는 의용병과 자금을 보냈고, 군대는 본국에 남겨 두었습니다."
+ },
+ "te_meaf46_war_given_up": {
+  "en": "A War Given Up",
+  "ko": "포기한 전쟁"
+ },
+ "te_meaf46_war_given_up_desc": {
+  "en": "A million settlers and half an army ask what it was all for.",
+  "ko": "100만 정착민과 군대의 절반이 대체 무엇을 위한 것이었느냐고 묻습니다."
+ },
+ "te_meaf46_war_lost": {
+  "en": "The War for Palestine Lost",
+  "ko": "팔레스타인을 둘러싼 전쟁 패배"
+ },
+ "te_meaf46_war_lost_desc": {
+  "en": "Our side lost the war for Palestine.",
+  "ko": "우리 편이 팔레스타인을 둘러싼 전쟁에서 패배했습니다."
+ },
+ "te_meaf46_war_of_survival": {
+  "en": "A War for Existence",
+  "ko": "생존을 건 전쟁"
+ },
+ "te_meaf46_war_of_survival_desc": {
+  "en": "Israel's people have nowhere to go if they lose.",
+  "ko": "이스라엘 사람들은 패배하면 갈 곳이 없습니다."
+ },
+ "te_meaf46_war_without_a_name": {
+  "en": "Events in Algeria",
+  "ko": "알제리 사태"
+ },
+ "te_meaf46_war_without_a_name_desc": {
+  "en": "Farms burn, roads are cut and villages are searched. Officially there is no war here.",
+  "ko": "농장이 불타고, 도로가 끊기고, 마을이 수색당합니다. 공식적으로 이곳에 전쟁은 없습니다."
+ },
+ "te_meaf46_war_won": {
+  "en": "The War for Palestine Won",
+  "ko": "팔레스타인을 둘러싼 전쟁 승리"
+ },
+ "te_meaf46_war_won_desc": {
+  "en": "Our side won the war for Palestine.",
+  "ko": "우리 편이 팔레스타인을 둘러싼 전쟁에서 승리했습니다."
+ },
+ "te_meaf46_wind_from_accra": {
+  "en": "News from Accra",
+  "ko": "아크라에서 온 소식"
+ },
+ "te_meaf46_wind_from_accra_desc": {
+  "en": "We let the Gold Coast go in friendship, and other countries noticed.",
+  "ko": "우리는 우호 속에 골드코스트를 떠나보냈고, 다른 나라들이 이를 눈여겨보았습니다."
+ },
+ "te_meaf46_wire_and_huts": {
+  "en": "Behind Wire",
+  "ko": "철조망 너머"
+ },
+ "te_meaf46_wire_and_huts_desc": {
+  "en": "Tens of thousands of Kikuyu are held in camps.",
+  "ko": "수만 명의 키쿠유족이 수용소에 갇혀 있습니다."
+ },
+ "war_goal_te_meaf46_hold_palestine": {
+  "en": "Peace on Israel's terms, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ko": "이스라엘의 조건에 따른 평화, [WAR_GOAL_DRAFT.GetTarget.GetName]에게서"
+ },
+ "war_goal_te_meaf46_hold_palestine_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] sets the terms of the peace.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 평화의 조건을 정합니다."
+ },
+ "war_goal_te_meaf46_hold_palestine_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to keep Israel.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 이스라엘을 지켜 내도록 도와 우리 편에 합류하도록 설득합니다."
+ },
+ "war_goal_te_meaf46_hold_palestine_type_desc": {
+  "en": "The winner can ask for recognition, the west bank or a payment.",
+  "ko": "승자는 승인, 서안 지구 또는 지급금을 요구할 수 있습니다."
+ },
+ "war_goal_te_meaf46_hold_palestine_type_name": {
+  "en": "Israel Survives",
+  "ko": "이스라엘 존속"
+ },
+ "war_goal_te_meaf46_take_palestine": {
+  "en": "Palestine, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "ko": "팔레스타인, [WAR_GOAL_DRAFT.GetTarget.GetName]에게서"
+ },
+ "war_goal_te_meaf46_take_palestine_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] decides what becomes of [WAR_GOAL_DRAFT.GetTarget.GetName].",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 [WAR_GOAL_DRAFT.GetTarget.GetName]의 장래를 결정합니다."
+ },
+ "war_goal_te_meaf46_take_palestine_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Palestine.",
+  "ko": "[WAR_GOAL_DRAFT.GetHolder.GetName](이)가 팔레스타인을 차지하도록 도와 우리 편에 합류하도록 설득합니다."
+ },
+ "war_goal_te_meaf46_take_palestine_type_desc": {
+  "en": "The winner decides whether Israel is annexed, divided or cut down.",
+  "ko": "승자가 이스라엘을 병합할지, 분할할지, 축소할지 결정합니다."
+ },
+ "war_goal_te_meaf46_take_palestine_type_name": {
+  "en": "Take Palestine",
+  "ko": "팔레스타인 점령"
  }
 }

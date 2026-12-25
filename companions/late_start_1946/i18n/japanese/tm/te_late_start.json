@@ -680,12 +680,12 @@
   "ja": "占領地区は現状のままです。我が地区のドイツ人は急進派になります。"
  },
  "te_late_start_germany_west": {
-  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
-  "ja": "イギリスとフランスの占領地区がアメリカの地区と合併して西ドイツとなり、我が国の保護下に入ります。ソ連占領地区は東ドイツになります。"
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ja": "イギリスとフランスの占領地区がアメリカの地区と合併して西ドイツとなります。ソ連占領地区は東ドイツになります。西ドイツは自らを統治しますが、[concept_diplomatic_play]の開始、[concept_power_bloc]への加盟、原子爆弾の製造はできません。我が国、イギリス、フランスはその独立を保障し、同地に軍を駐留させる権利を保持します。"
  },
  "te_late_start_germany_west_some": {
-  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
-  "ja": "まだイギリスかフランスの手にある西側の占領地区がアメリカの地区と合併して西ドイツとなり、我が国の保護下に入ります。ソ連がまだ占領地区を保持していれば、そこは東ドイツになります。"
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ja": "まだイギリスかフランスの手にある西側の占領地区がアメリカの地区と合併して西ドイツとなります。ソ連がまだ占領地区を保持していれば、そこは東ドイツになります。西ドイツは自らを統治しますが、[concept_diplomatic_play]の開始、[concept_power_bloc]への加盟、原子爆弾の製造はできません。我が国、イギリス、フランスはその独立を保障し、同地に軍を駐留させる権利を保持します。"
  },
  "te_late_start_germany_whole": {
   "en": "The occupation zones become one independent Germany. We lose ours.",
@@ -835,6 +835,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "ja": "ニューファンドランドはイギリスの植民地にとどまります。"
  },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "ja": "保護はあれど加盟はなし"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "ja": "より強い国がこの国の防衛を約束し、見返りに勢力ブロックへの加盟を求めていない。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ja": "アメリカとの協定はありません。"
@@ -947,6 +955,10 @@
   "en": "The American Defense Pact",
   "ja": "アメリカ防衛協定"
  },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "ja": "アメリカ政府との了解"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "ja": "イギリス・エジプト条約"
@@ -970,6 +982,10 @@
  "te_late_start_treaty_bolivian_transit": {
   "en": "The Treaty of Peace and Friendship of 1904",
   "ja": "1904年の平和友好条約"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "ja": "イギリスとの了解"
  },
  "te_late_start_treaty_bulgarian_armistice": {
   "en": "The Bulgarian Armistice",
@@ -1003,6 +1019,10 @@
   "en": "British Aid to Greece",
   "ja": "イギリスの対ギリシャ援助"
  },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "ja": "ギリシャに関する宣言"
+ },
  "te_late_start_treaty_hungarian_armistice": {
   "en": "The Hungarian Armistice",
   "ja": "ハンガリー休戦協定"
@@ -1023,9 +1043,17 @@
   "en": "The Tripartite Treaty of Alliance with Iran",
   "ja": "イランとの三国同盟条約"
  },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ja": "イランとの三国同盟条約"
+ },
  "te_late_start_treaty_italian_armistice": {
   "en": "The Italian Armistice",
   "ja": "イタリア休戦協定"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "ja": "イタリアへのアメリカの約束"
  },
  "te_late_start_treaty_luxembourg_transit": {
   "en": "The Belgium-Luxembourg Economic Union",
@@ -1034,6 +1062,10 @@
  "te_late_start_treaty_mongolian_transit": {
   "en": "The Soviet-Mongolian Trade Agreement",
   "ja": "ソ連・モンゴル貿易協定"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "ja": "オーストリアに関するモスクワ宣言"
  },
  "te_late_start_treaty_paraguayan_transit": {
   "en": "The Freedom of the Rivers",
@@ -1059,6 +1091,10 @@
   "en": "The Soviet-Polish Treaty",
   "ja": "ソ連・ポーランド条約"
  },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "ja": "ソ連の保護"
+ },
  "te_late_start_treaty_soviet_yugoslav": {
   "en": "The Soviet-Yugoslav Treaty",
   "ja": "ソ連・ユーゴスラビア条約"
@@ -1067,9 +1103,17 @@
   "en": "The Sterling Area",
   "ja": "スターリング地域"
  },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "ja": "スイス商船隊"
+ },
  "te_late_start_treaty_swiss_transit": {
   "en": "The Swiss Transit Agreement",
   "ja": "スイス通過協定"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "ja": "トルーマン・ドクトリン"
  },
  "te_late_start_trieste_free": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",

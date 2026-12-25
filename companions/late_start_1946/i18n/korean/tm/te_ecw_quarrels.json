@@ -1,4 +1,8 @@
 {
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "ko": "한국 전쟁"
+ },
  "dp_te_ecw_korean_war_desc": {
   "en": "North and South Korea each say that they are the only government of the whole country.",
   "ko": "북한과 대한민국은 저마다 자신이 나라 전체의 유일한 정부라고 주장합니다."
@@ -727,6 +731,10 @@
   "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
   "ko": "안동의 다리는 가운데가 폭격당했으므로, 그들은 항공기에 보이지 않게 수면 한 뼘 아래에 놓은 부교로 건넜다. 저마다 앞사람의 배낭을 붙들었다. 모자의 휘장은 떼어 냈고, 햇볕이 닿지 않았던 천 위에는 작고 짙은 별 자국이 남아 있었다. 취사병 하나가 등에 달빛을 받는 솥을 지고 있었다. 부사관이 대열을 따라 내려오더니 자기 목도리를 풀어 솥을 덮어 묶었다."
  },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "ko": "압록강 너머"
+ },
  "te_ecw.58.a": {
   "en": "Fight on. We did not come this far for a line.",
   "ko": "계속 싸운다. 선 하나 얻으려고 여기까지 온 것이 아니다."
@@ -1199,6 +1207,10 @@
   "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
   "ko": "벽보와 종이, 트럭의 비용을 댑니다. 인민 전선이 승리할 가능성이 낮아집니다."
  },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "ko": "선거 운동은 우리 없이 진행됩니다."
+ },
  "te_ecw_tt_italy_soviet_money": {
   "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
   "ko": "벽보와 종이, 트럭의 비용을 댑니다. 인민 전선이 승리할 가능성이 높아집니다."
@@ -1307,6 +1319,10 @@
   "en": "North Korea may attack within weeks, without our help.",
   "ko": "북한이 우리의 도움 없이 몇 주 안에 공격할 수 있습니다."
  },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "ko": "우리의 독립에 대한 미국의 보장을 포기합니다."
+ },
  "te_ecw_tt_north_asks": {
   "en": "The Soviet Union decides whether we may attack South Korea.",
   "ko": "우리가 대한민국을 공격해도 되는지 소련이 결정합니다."
@@ -1323,6 +1339,10 @@
   "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
   "ko": "북한이 공산당이 통치하는 독립국이 되며, 우리가 세력 블록을 이끌고 있으면 가입합니다."
  },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "ko": "올해에는 공격이 없습니다."
+ },
  "te_ecw_tt_north_infiltrates": {
   "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
   "ko": "1년 반 동안 대한민국이 다음 효과를 받음:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
@@ -1330,6 +1350,10 @@
  "te_ecw_tt_north_kept": {
   "en": "North Korea stays under our army.",
   "ko": "북한은 우리 군의 통치 아래 남습니다."
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ko": "3년 동안 체코슬로바키아가 다음 효과를 받음:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
  },
  "te_ecw_tt_prague_patched": {
   "en": "The twelve go back to their ministries.",
@@ -1407,6 +1431,10 @@
   "en": "Yugoslavia receives our letter, and decides how to answer.",
   "ko": "유고슬라비아가 우리 편지를 받고, 대응을 결정합니다."
  },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "ko": "유고슬라비아와 맺은 1945년의 조약을 파기하며, 더는 유고슬라비아를 방위할 의무가 없습니다. 6년간의 휴전이 적용됩니다."
+ },
  "te_ecw_tt_tito_offered": {
   "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
   "ko": "유고슬라비아에 연간 GDP의 1%에 해당하는 무상 원조를 제안하며, 비용은 우리가 냅니다."
@@ -1466,6 +1494,10 @@
  "te_ecw_vote_set_aside_desc": {
   "en": "The winners of an election were kept out of office.",
   "ko": "선거의 승자가 집권에서 배제되었습니다."
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "ko": "미국산 밀"
  },
  "te_ecw_wheat_for_tito_desc": {
   "en": "American wheat and credits are keeping our cities fed.",

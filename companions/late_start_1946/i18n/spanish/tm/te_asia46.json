@@ -7,6 +7,10 @@
   "en": "Malayan",
   "es": "malayo"
  },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "es": "Guerra por Cachemira"
+ },
  "dp_te_asia46_kashmir_war_desc": {
   "en": "India and Pakistan each say that Kashmir is theirs.",
   "es": "India y Pakistán afirman cada uno que Cachemira es suya."
@@ -122,6 +126,10 @@
  "je_te_asia46_occupation_status_rebuild": {
   "en": "The occupation is there to get Japan's industry going again.",
   "es": "La ocupación está para volver a poner en marcha la industria de Japón."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "es": "La ocupación sigue con sus reformas y desmembra las grandes compañías."
  },
  "je_te_asia46_occupation_status_signed": {
   "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
@@ -1623,9 +1631,17 @@
   "en": "Chin",
   "es": "Chin"
  },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "es": "Khan"
+ },
  "te_asia46_name_osman_ali": {
   "en": "Osman Ali",
   "es": "Osman Ali"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "es": "Peng"
  },
  "te_asia46_name_tunku": {
   "en": "Tunku",

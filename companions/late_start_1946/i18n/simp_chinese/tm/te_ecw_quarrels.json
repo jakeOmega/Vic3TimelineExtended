@@ -1,4 +1,8 @@
 {
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "zh": "朝鲜战争"
+ },
  "dp_te_ecw_korean_war_desc": {
   "en": "North and South Korea each say that they are the only government of the whole country.",
   "zh": "朝鲜和韩国都自称是全国唯一的政府。"
@@ -727,6 +731,10 @@
   "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
   "zh": "安东的大桥中段被炸断了，于是他们走浮桥过江，浮桥没在水下一掌深，飞机看不见。每个人都抓着前面那人的背包。他们摘掉了帽子上的帽徽，布面上留着一个个太阳没晒到的深色小星印。一个炊事员背上的锅映着月光。班长顺着队列走过来，解下自己的围巾，把锅蒙上扎好。"
  },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "zh": "越过鸭绿江"
+ },
  "te_ecw.58.a": {
   "en": "Fight on. We did not come this far for a line.",
   "zh": "继续打。我们走到今天不是为了一条线。"
@@ -1199,6 +1207,10 @@
   "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
   "zh": "我们出钱提供海报、纸张和卡车。人民阵线获胜的可能性降低。"
  },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "zh": "竞选照常进行，与我们无关。"
+ },
  "te_ecw_tt_italy_soviet_money": {
   "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
   "zh": "我们出钱提供海报、纸张和卡车。人民阵线获胜的可能性提高。"
@@ -1307,6 +1319,10 @@
   "en": "North Korea may attack within weeks, without our help.",
   "zh": "朝鲜可能在没有我们帮助的情况下于数周内发动进攻。"
  },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "zh": "我们放弃美国对我国独立的保证。"
+ },
  "te_ecw_tt_north_asks": {
   "en": "The Soviet Union decides whether we may attack South Korea.",
   "zh": "苏联决定我们能否进攻韩国。"
@@ -1323,6 +1339,10 @@
   "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
   "zh": "朝鲜在其共产党领导下成为独立国家，如果我们领导着一个国家集团，它将加入其中。"
  },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "zh": "今年不会发动进攻。"
+ },
  "te_ecw_tt_north_infiltrates": {
   "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
   "zh": "在一年半内，韩国拥有：\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
@@ -1330,6 +1350,10 @@
  "te_ecw_tt_north_kept": {
   "en": "North Korea stays under our army.",
   "zh": "朝鲜仍处于我军管辖之下。"
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "zh": "在三年内，捷克斯洛伐克拥有：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
  },
  "te_ecw_tt_prague_patched": {
   "en": "The twelve go back to their ministries.",
@@ -1407,6 +1431,10 @@
   "en": "Yugoslavia receives our letter, and decides how to answer.",
   "zh": "南斯拉夫收到我们的信，并决定如何答复。"
  },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "zh": "我们废除1945年与南斯拉夫签订的条约，不再有保卫它的义务。双方停战六年。"
+ },
  "te_ecw_tt_tito_offered": {
   "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
   "zh": "向南斯拉夫提供一笔价值相当于其年度GDP的1%的赠款，由我们支付。"
@@ -1466,6 +1494,10 @@
  "te_ecw_vote_set_aside_desc": {
   "en": "The winners of an election were kept out of office.",
   "zh": "选举的胜者被挡在政府门外。"
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "zh": "美国小麦"
  },
  "te_ecw_wheat_for_tito_desc": {
   "en": "American wheat and credits are keeping our cities fed.",

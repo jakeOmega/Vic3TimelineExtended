@@ -35,6 +35,10 @@
   "en": "The Road to Berlin",
   "ru": "Дорога на Берлин"
  },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ru": "$concept_journal_entry$ завершена: дороги в Берлин #b открыты#!"
+ },
  "je_te_ecw_blockade_reason": {
   "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
   "ru": "Запад Берлина отрезан, и западные державы снабжают его по воздуху. Если его запасы иссякнут, им придётся уйти. Наши истребители могут замедлить воздушный мост. Зима делает это сама.\\n\\nМы можем снять блокаду, когда захотим. Чем дольше она не даёт результата, тем больше это на руку другой стороне."
@@ -46,6 +50,10 @@
  "je_te_ecw_blockade_status_counter": {
   "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
   "ru": "Воздушный мост: ступень [GetGlobalVariable('te_ecw_lift').GetValue|0] из 4. Товары с запада больше не доходят до нашей зоны Германии, и она получает:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ru": "$concept_journal_entry$ завершена: западные державы #b ушли из Берлина#!"
  },
  "je_te_ecw_greek_war": {
   "en": "War in the Mountains",
@@ -819,6 +827,14 @@
   "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
   "ru": "Значительная часть денег, которые мы даём Европе, тратится на товары наших же заводов."
  },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ru": "#title По завершении:#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ru": "#title Завершится, когда:\\n#!"
+ },
  "te_ecw_aid_to_debts": {
   "en": "Aid for the Debt",
   "ru": "Помощь на долги"
@@ -1062,6 +1078,10 @@
  "te_ecw_more_aircraft_button_desc": {
   "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
   "ru": "Расширить воздушный мост на одну ступень, что даёт ещё 4 пункта запасов в месяц. Мы платим за каждую ступень, пока длится блокада."
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "ru": "Новая марка"
  },
  "te_ecw_new_money_desc": {
   "en": "The new mark has brought goods out of the cellars and into the shops.",
@@ -1355,6 +1375,10 @@
   "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
   "ru": "Мы перестаём платить за греческую армию. Соединённые Штаты попросят помочь вместо нас."
  },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "ru": "Мы берём назад данное в 1939 году обещание защищать независимость Греции."
+ },
  "te_ecw_tt_british_stay": {
   "en": "We go on paying for the Greek army each month. The United States is not asked.",
   "ru": "Мы продолжаем ежемесячно платить за греческую армию. Соединённые Штаты ни о чём не просят."
@@ -1406,6 +1430,10 @@
  "te_ecw_tt_greece_alone": {
   "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
   "ru": "Мы сами платим за войну. Наш контроль растёт на 1 в месяц."
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "ru": "Мы гарантируем независимость Греции не менее пяти лет. Если на неё нападут, она сможет призвать нас на помощь."
  },
  "te_ecw_tt_greece_lost_effect": {
   "en": "A Communist government takes over.",
@@ -1594,6 +1622,10 @@
  "te_ecw_tt_turkey_asked": {
   "en": "Turkey is offered a grant for its army, which we pay.",
   "ru": "Турции предлагают субсидию на армию, которую платим мы."
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "ru": "Соединённые Штаты гарантируют нашу независимость не менее пяти лет. Если на нас нападут, мы сможем призвать их на помощь."
  },
  "te_ecw_tt_turkish_grant": {
   "en": "The United States pays us a grant worth 2% of our yearly GDP.",

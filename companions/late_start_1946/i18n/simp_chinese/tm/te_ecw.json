@@ -35,6 +35,10 @@
   "en": "The Road to Berlin",
   "zh": "通往柏林之路"
  },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "zh": "该$concept_journal_entry$以通往柏林的道路#b 开放#!告终"
+ },
  "je_te_ecw_blockade_reason": {
   "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
   "zh": "柏林西区被切断，西方列强靠空运补给它。如果储备耗尽，他们就必须离开。我们的战斗机可以拖慢空运。冬天自会起同样的作用。\\n\\n我们可以随时解除封锁。它拖得越久而不见效，对另一方就越有利。"
@@ -46,6 +50,10 @@
  "je_te_ecw_blockade_status_counter": {
   "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
   "zh": "空运为第[GetGlobalVariable('te_ecw_lift').GetValue|0]级，共4级。西方货物已无法运抵我们的德国占领区，该区目前受到：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "zh": "该$concept_journal_entry$以西方列强#b 撤出柏林#!告终"
  },
  "je_te_ecw_greek_war": {
   "en": "War in the Mountains",
@@ -819,6 +827,14 @@
   "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
   "zh": "我们给欧洲的钱，有很大一部分花在了购买本国工厂的商品上。"
  },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "zh": "#title 结束时：#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
  "te_ecw_aid_to_debts": {
   "en": "Aid for the Debt",
   "zh": "偿债援助"
@@ -1062,6 +1078,10 @@
  "te_ecw_more_aircraft_button_desc": {
   "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
   "zh": "将空运提升一级，每月多带来4点储备。封锁期间，我们为每一级付费。"
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "zh": "新马克"
  },
  "te_ecw_new_money_desc": {
   "en": "The new mark has brought goods out of the cellars and into the shops.",
@@ -1355,6 +1375,10 @@
   "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
   "zh": "我们停止为希腊军队付款。合众国将被请求接替我们提供援助。"
  },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "zh": "我们收回1939年关于保卫希腊独立的承诺。"
+ },
  "te_ecw_tt_british_stay": {
   "en": "We go on paying for the Greek army each month. The United States is not asked.",
   "zh": "我们继续每月为希腊军队付款。不向合众国提出请求。"
@@ -1406,6 +1430,10 @@
  "te_ecw_tt_greece_alone": {
   "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
   "zh": "我们自己承担战费。我们的控制每月提高1。"
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "zh": "我们保证希腊的独立，为期至少五年。如果它遭到进攻，可以向我们求援。"
  },
  "te_ecw_tt_greece_lost_effect": {
   "en": "A Communist government takes over.",
@@ -1594,6 +1622,10 @@
  "te_ecw_tt_turkey_asked": {
   "en": "Turkey is offered a grant for its army, which we pay.",
   "zh": "向土耳其提供一笔军事拨款，由我们支付。"
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "zh": "合众国保证我国的独立，为期至少五年。如果我国遭到进攻，可以向其求援。"
  },
  "te_ecw_tt_turkish_grant": {
   "en": "The United States pays us a grant worth 2% of our yearly GDP.",

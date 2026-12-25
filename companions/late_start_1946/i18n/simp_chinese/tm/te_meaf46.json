@@ -3,25 +3,173 @@
   "en": "Ghana",
   "zh": "加纳"
  },
+ "GHA_ADJ": {
+  "en": "Ghanaian",
+  "zh": "加纳"
+ },
+ "dp_te_meaf46_palestine_war": {
+  "en": "War for Palestine",
+  "zh": "巴勒斯坦战争"
+ },
+ "dp_te_meaf46_palestine_war_desc": {
+  "en": "Egypt has crossed into Palestine to undo the new state of Israel.",
+  "zh": "埃及已越境进入巴勒斯坦，要抹掉新生的以色列国。"
+ },
  "je_te_meaf46_algeria": {
   "en": "The War in Algeria",
   "zh": "阿尔及利亚战争"
+ },
+ "je_te_meaf46_algeria_free_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the #b independence#! of Algeria!",
+  "zh": "$concept_journal_entry$以阿尔及利亚的#b 独立#!告终！"
+ },
+ "je_te_meaf46_algeria_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because we no longer hold #b Algiers#!.",
+  "zh": "由于我们已不再控制#b 阿尔及尔#!，$concept_journal_entry$结束。"
+ },
+ "je_te_meaf46_algeria_quiet_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the last bands of the #b FLN#! gave up!",
+  "zh": "随着#b 民族解放阵线#!最后几支队伍放弃抵抗，$concept_journal_entry$结束！"
+ },
+ "je_te_meaf46_algeria_reason": {
+  "en": "The National Liberation Front, the FLN, is fighting for an independent Algeria. We call it the restoring of order.\\n\\nThe FLN's strength changes each month with what we do and with the help it gets from abroad. France's patience only shrinks, and faster while the FLN is strong or conscripts serve in Algeria. If patience runs low, the generals in Algiers may turn against Paris. If it runs out, we have to talk.",
+  "zh": "民族解放阵线（FLN）正在为阿尔及利亚独立而战。我们称之为恢复秩序。\\n\\n民族解放阵线的实力每月随我们的举措和它所获外援而变化。法国的耐心只减不增，当民族解放阵线强大或应征兵在阿尔及利亚服役时消耗更快。如果耐心所剩无几，阿尔及尔的将军们可能倒戈反对巴黎。如果耐心耗尽，我们就只能谈判。"
+ },
+ "je_te_meaf46_algeria_status": {
+  "en": "Police, paratroops and regulars are fighting the FLN.",
+  "zh": "警察、伞兵和正规军正在与民族解放阵线作战。"
+ },
+ "je_te_meaf46_algeria_status_choice": {
+  "en": "We have promised the Algerians that they will choose for themselves.",
+  "zh": "我们已向阿尔及利亚人承诺由他们自行抉择。"
+ },
+ "je_te_meaf46_algeria_status_conscripts": {
+  "en": "Conscripts are fighting the FLN in Algeria.",
+  "zh": "应征兵正在阿尔及利亚与民族解放阵线作战。"
+ },
+ "je_te_meaf46_algeria_status_line": {
+  "en": "Conscripts and an electric fence hold the frontier against the FLN's army.",
+  "zh": "应征兵和电网在边境上抵挡着民族解放阵线的军队。"
  },
  "je_te_meaf46_canal": {
   "en": "Beside the Canal",
   "zh": "运河之畔"
  },
+ "je_te_meaf46_canal_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Britain#! no longer has a base in Egypt.",
+  "zh": "由于#b 英国#!在埃及已没有基地，$concept_journal_entry$结束。"
+ },
+ "je_te_meaf46_canal_left_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the #b British army#! left Egypt!",
+  "zh": "随着#b 英军#!撤出埃及，$concept_journal_entry$结束！"
+ },
+ "je_te_meaf46_canal_reason": {
+  "en": "Egypt has torn up the treaty of 1936. The British army is still in its base beside the Suez Canal, without an agreement.\\n\\nEgypt can raid the base. Britain can decide at any time to leave, and will be asked again in the autumn of 1954.",
+  "zh": "埃及撕毁了1936年的条约。英军仍驻在苏伊士运河畔的基地里，而双方并无协议。\\n\\n埃及可以袭击基地。英国可以随时决定撤离，并将在1954年秋天再次面对这一问题。"
+ },
+ "je_te_meaf46_canal_status": {
+  "en": "Our base beside the canal is under siege.",
+  "zh": "我们在运河之畔的基地正被围困。"
+ },
+ "je_te_meaf46_canal_status_egypt": {
+  "en": "British soldiers are still beside the canal.",
+  "zh": "英国士兵仍在运河之畔。"
+ },
+ "je_te_meaf46_canal_status_leaving": {
+  "en": "The British army is on its way out and will be gone within twenty months.",
+  "zh": "英军正在撤离，二十个月内将全部撤走。"
+ },
  "je_te_meaf46_kenya": {
   "en": "The Emergency in Kenya",
   "zh": "肯尼亚紧急状态"
+ },
+ "je_te_meaf46_kenya_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Kenya#! is no longer ours.",
+  "zh": "由于#b 肯尼亚#!已不再属于我们，$concept_journal_entry$结束。"
+ },
+ "je_te_meaf46_kenya_quiet_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the #b forest fighters#! had no strength left!",
+  "zh": "随着#b 丛林战士#!实力耗尽，$concept_journal_entry$结束！"
+ },
+ "je_te_meaf46_kenya_reason": {
+  "en": "Fighters who have sworn to take back the land and drive out the Europeans live in the forests of Mount Kenya and the Aberdares. We call them the Mau Mau.\\n\\nThe bar shows their strength. It goes up by one point a month if we do nothing, and what we decide in Kenya slows it or turns it back. The emergency is over when it reaches zero. If it reaches 90 we have to choose between terms and more brigades.",
+  "zh": "肯尼亚山和阿伯德尔山脉的丛林里生活着一批战士，他们宣誓要夺回土地、赶走欧洲人。我们称他们为茅茅。\\n\\n进度条显示他们的实力。若我们毫无作为，它每月上升1点；我们在肯尼亚作出的决定可使它放缓或回落。实力降至零时紧急状态结束。若达到90，我们必须在接受条件与增派旅团之间作出选择。"
+ },
+ "je_te_meaf46_kenya_status": {
+  "en": "The strength of the forest fighters is [GetGlobalVariable('te_meaf46_forest').GetValue|0].",
+  "zh": "丛林战士的实力为[GetGlobalVariable('te_meaf46_forest').GetValue|0]。"
+ },
+ "je_te_meaf46_kenya_talks_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b agreement#! in Kenya!",
+  "zh": "$concept_journal_entry$以在肯尼亚达成#b 协议#!告终！"
  },
  "je_te_meaf46_maghreb": {
   "en": "The Two Protectorates",
   "zh": "两个保护国"
  },
+ "je_te_meaf46_maghreb_france_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when the last of the #b protectorates#! left us!",
+  "zh": "随着最后一个#b 保护国#!离我们而去，$concept_journal_entry$结束！"
+ },
+ "je_te_meaf46_maghreb_free_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with our #b independence#!!",
+  "zh": "$concept_journal_entry$以我们的#b 独立#!告终！"
+ },
+ "je_te_meaf46_maghreb_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b France#! no longer protects us.",
+  "zh": "由于#b 法国#!不再保护我们，$concept_journal_entry$结束。"
+ },
+ "je_te_meaf46_maghreb_kept_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded when #b France#! decided to stay!",
+  "zh": "随着#b 法国#!决定留下，$concept_journal_entry$结束！"
+ },
+ "je_te_meaf46_maghreb_reason": {
+  "en": "Morocco and Tunisia have their own rulers and are governed by French residents. In both countries people are asking for independence.\\n\\nFrance decides about both in the spring of 1956, or sooner if it wants to. Until then the two protectorates can take their case to the United Nations.",
+  "zh": "摩洛哥和突尼斯各有自己的君主，由法国总驻扎官治理。两国人民都在要求独立。\\n\\n法国将在1956年春天就两国作出决定，如果愿意也可提早。在此之前，两个保护国可以将此事提交联合国。"
+ },
+ "je_te_meaf46_maghreb_status": {
+  "en": "We are under French protection.",
+  "zh": "我们受法国保护。"
+ },
+ "je_te_meaf46_maghreb_status_exile": {
+  "en": "We are under French protection, and our sultan is in exile.",
+  "zh": "我们受法国保护，我们的苏丹流亡在外。"
+ },
+ "je_te_meaf46_maghreb_status_france": {
+  "en": "We still have to decide what becomes of the protectorates.",
+  "zh": "我们仍须决定这些保护国的前途。"
+ },
  "je_te_meaf46_palestine": {
   "en": "The War for Palestine",
   "zh": "巴勒斯坦战争"
+ },
+ "je_te_meaf46_palestine_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended because #b Egypt or Israel#! is gone.",
+  "zh": "由于#b 埃及或以色列#!已不复存在，$concept_journal_entry$结束。"
+ },
+ "je_te_meaf46_palestine_line_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with an #b armistice#!!",
+  "zh": "该$concept_journal_entry$以#b 停战协定#!告终！"
+ },
+ "je_te_meaf46_palestine_lost_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a victory for #b the other side#!!",
+  "zh": "$concept_journal_entry$以#b 对方#!胜利告终！"
+ },
+ "je_te_meaf46_palestine_reason": {
+  "en": "Britain's mandate over Palestine is over, Israel has been declared, and Egypt has gone to war with it. We are in that war.\\n\\nAfter four months Egypt or Israel can offer the other an armistice. If it is accepted, each side keeps what its army holds. The war also ends if one side wins it outright.",
+  "zh": "英国对巴勒斯坦的委任统治已经结束，以色列宣告成立，埃及已对它开战。我们身在这场战争之中。\\n\\n四个月后，埃及或以色列可以向对方提议停战协定。如获接受，双方各自保有其军队所控制的地区。若有一方彻底取胜，战争也会结束。"
+ },
+ "je_te_meaf46_palestine_status": {
+  "en": "The war has lasted for [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] months.",
+  "zh": "战争已持续[GetGlobalVariable('te_meaf46_palestine_months').GetValue|0]个月。"
+ },
+ "je_te_meaf46_palestine_status_asked": {
+  "en": "The war has lasted for [GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] months. An armistice was offered lately.",
+  "zh": "战争已持续[GetGlobalVariable('te_meaf46_palestine_months').GetValue|0]个月。最近有人提议过停战。"
+ },
+ "je_te_meaf46_palestine_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with a victory for #b our side#!!",
+  "zh": "$concept_journal_entry$以#b 我方#!胜利告终！"
  },
  "te_meaf46.1.a": {
   "en": "Cross the border. The army goes to Gaza first.",
@@ -95,6 +243,250 @@
   "en": "What Becomes of Palestine",
   "zh": "巴勒斯坦何去何从"
  },
+ "te_meaf46.110.a": {
+  "en": "Two colleges, sixty seats each.",
+  "zh": "两个选举团，各六十席。"
+ },
+ "te_meaf46.110.b": {
+  "en": "One list of voters, and one vote each.",
+  "zh": "一份选民名册，一人一票。"
+ },
+ "te_meaf46.110.c": {
+  "en": "No assembly. Algeria is governed from Paris.",
+  "zh": "不设议会。阿尔及利亚由巴黎治理。"
+ },
+ "te_meaf46.110.d": {
+  "en": "A million Europeans and eight million Muslims live in Algeria, which our law calls three departments of France. The Assembly in Paris has a statute for it: an Algerian Assembly of 120 members, sixty elected by the Europeans and sixty by everyone else. The settlers' deputies call that the end of French Algeria. Ferhat Abbas, who asks for an Algerian republic tied to France, says that it makes one European worth eight Muslims.",
+  "zh": "阿尔及利亚生活着一百万欧洲人和八百万穆斯林，我国法律称之为法国的三个省。巴黎的国民议会为它拟了一部章程：设立120名议员的阿尔及利亚议会，欧洲人选出六十名，其他所有人选出六十名。移民的众议员们说这是法属阿尔及利亚的末日。要求建立与法国联合的阿尔及利亚共和国的费尔哈特·阿巴斯则说，这等于一个欧洲人抵八个穆斯林。"
+ },
+ "te_meaf46.110.f": {
+  "en": "To the printer at Algiers. Ballots for the first college are to be on white paper. For the second college we had asked for blue, and have now been told that blue suggests a difference. Please print them on white as well, but smaller. The names of Muslim candidates must be checked by somebody who can read them. At the last municipal election a man in Sétif was returned under the name of his street. The bill goes to the prefecture and not, as last time, to the winner.",
+  "zh": "致阿尔及尔印刷商：第一选举团的选票用白纸印。第二选举团的选票我们原先要求用蓝纸，现在接到通知说蓝色暗示有别。请也用白纸印，但尺寸小一些。穆斯林候选人的姓名必须请识得这些名字的人校对。上次市政选举，塞提夫有位男子是以他所住街道的名字当选的。账单请寄省政府，不要像上次那样寄给当选人。"
+ },
+ "te_meaf46.110.t": {
+  "en": "The Statute of Algeria",
+  "zh": "阿尔及利亚章程"
+ },
+ "te_meaf46.111.a": {
+  "en": "See that the right men win. Don't tell us how.",
+  "zh": "务必让合适的人当选。别告诉我们怎么办的。"
+ },
+ "te_meaf46.111.b": {
+  "en": "An honest count, whoever wins.",
+  "zh": "如实计票，谁赢都行。"
+ },
+ "te_meaf46.111.d": {
+  "en": "The first Algerian Assembly is to be elected this month. In last autumn's town elections Messali Hadj's party, which wants independence, won in most of the large towns. The new governor was sent to see that it doesn't happen again. His prefects have lists of candidates to arrest, and in the villages the army can look after the ballot boxes. He asks only that Paris not ask him how it is done.",
+  "zh": "首届阿尔及利亚议会将于本月选举。在去年秋天的市镇选举中，主张独立的梅萨利·哈吉一派在大多数大城镇获胜。派新总督来，就是为了不让这种事重演。他的省长们手里有应予逮捕的候选人名单，在乡村，军队可以代为看管票箱。他只求巴黎别问他是怎么办的。"
+ },
+ "te_meaf46.111.f": {
+  "en": "\\\"My uncle went in at eight to vote for Messali's man. The sergeant was sitting on the box. He said the voting had gone very well and was finished, everyone had voted, and he gave my uncle a cigarette. My uncle said that he hadn't voted himself. So the sergeant looked in his list and showed him his name, with a cross beside it. My uncle smoked the cigarette and came home. In the evening we heard that our village had elected a pharmacist from Bône, and we asked each other who he was.\\\"",
+  "zh": "“我叔叔八点钟进去，要投梅萨利的人。中士坐在票箱上。他说投票进行得很顺利，已经结束了，人人都投过了，还递给我叔叔一支香烟。我叔叔说他自己还没投呢。中士就翻了翻名册，把他的名字指给他看，旁边画着个叉。我叔叔抽完烟就回家了。晚上我们听说村里选出了一个博讷来的药剂师，大家互相打听他是谁。”"
+ },
+ "te_meaf46.111.t": {
+  "en": "An Algerian Election",
+  "zh": "阿尔及利亚的一次选举"
+ },
+ "te_meaf46.112.a": {
+  "en": "Algeria is France. Send police and paratroops.",
+  "zh": "阿尔及利亚就是法国。派警察和伞兵。"
+ },
+ "te_meaf46.112.b": {
+  "en": "Order first, and then the reforms.",
+  "zh": "先恢复秩序，再搞改革。"
+ },
+ "te_meaf46.112.c": {
+  "en": "A division into the Aurès, and empty the villages.",
+  "zh": "派一个师进奥雷斯，清空村庄。"
+ },
+ "te_meaf46.112.d": {
+  "en": "Between midnight and three this morning there were some seventy attacks across Algeria, on barracks, police posts, farms and a mountain bus. Ten people are dead, a young schoolteacher among them. Leaflets signed by a National Liberation Front that nobody here had heard of demand an independent state. The army thinks there are fewer than a thousand of them, most in the Aurès Mountains. The interior minister wants to answer before the newspapers do.",
+  "zh": "今天午夜到凌晨三点之间，阿尔及利亚各地发生了约七十起袭击，目标有兵营、警察哨所、农场和一辆山区公共汽车。十人死亡，其中有一位年轻的女教师。署名“民族解放阵线”的传单要求建立独立国家，这里没人听说过这个组织。军队认为他们不到一千人，大部分在奥雷斯山区。内政部长想抢在报纸前面作出回应。"
+ },
+ "te_meaf46.112.f": {
+  "en": "Telephone log, prefecture of Constantine, November 1. 1:20, Batna reports shots at the barracks. 1:35, Batna again, two sentries dead. 2:10, Khenchela, line cut while the man was speaking. 3:00, Arris says it is surrounded and asks for cartridges. 3:05, rang Algiers, told that it is a holiday. 3:20, rang Algiers again. 6:45, Arris, still surrounded, asks whether anyone wrote it down. 7:40, the bus from Biskra to Arris has not come in.",
+  "zh": "君士坦丁省政府电话记录，11月1日。1:20，巴特纳报告兵营遭枪击。1:35，巴特纳再报，两名哨兵身亡。2:10，汉舍莱，通话中线路被切断。3:00，阿里斯称被包围，请求弹药。3:05，致电阿尔及尔，答复说今天是节日。3:20，再次致电阿尔及尔。6:45，阿里斯仍被包围，问是否有人记下了此事。7:40，比斯克拉开往阿里斯的公共汽车尚未抵达。"
+ },
+ "te_meaf46.112.f_refused": {
+  "en": "Telephone log, prefecture of Constantine, last night. 1:20, Batna reports shots at the barracks. 1:35, Batna again, two sentries dead. 2:10, Khenchela, line cut while the man was speaking. 3:00, Arris says it is surrounded and asks for cartridges. 3:05, rang Algiers, told that everyone has gone home. 3:20, rang Algiers again. 6:45, Arris, still surrounded, asks whether anyone wrote it down. 7:40, the bus from Biskra to Arris has not come in.",
+  "zh": "君士坦丁省政府电话记录，昨夜。1:20，巴特纳报告兵营遭枪击。1:35，巴特纳再报，两名哨兵身亡。2:10，汉舍莱，通话中线路被切断。3:00，阿里斯称被包围，请求弹药。3:05，致电阿尔及尔，答复说人都回家了。3:20，再次致电阿尔及尔。6:45，阿里斯仍被包围，问是否有人记下了此事。7:40，比斯克拉开往阿里斯的公共汽车尚未抵达。"
+ },
+ "te_meaf46.112.t": {
+  "en": "All Saints' Day",
+  "zh": "诸圣节"
+ },
+ "te_meaf46.112.t_refused": {
+  "en": "Seventy Attacks in One Night",
+  "zh": "一夜七十起袭击"
+ },
+ "te_meaf46.113.a": {
+  "en": "There is one Republic, and Algeria is in it.",
+  "zh": "共和国只有一个，阿尔及利亚在其中。"
+ },
+ "te_meaf46.113.b": {
+  "en": "An Algerian republic, joined to ours.",
+  "zh": "建立阿尔及利亚共和国，与我们联合。"
+ },
+ "te_meaf46.113.c": {
+  "en": "Then let it be independent, and a friend.",
+  "zh": "那就让它独立，做朋友。"
+ },
+ "te_meaf46.113.d": {
+  "en": "The Algerian Assembly, elected without cheating, has passed a motion for an Algerian republic with a government of its own, joined to France for defense, foreign affairs and money. Even some of the Europeans voted for it. Ferhat Abbas has brought it to Paris himself. There are young men in the Aurès Mountains with rifles buried under their floors, he says, and they are hoping that we refuse.",
+  "zh": "未经舞弊选出的阿尔及利亚议会通过了一项动议，要求建立拥有自己政府的阿尔及利亚共和国，在国防、外交和货币方面与法国联合。连一些欧洲人也投了赞成票。费尔哈特·阿巴斯亲自把它带到了巴黎。他说，奥雷斯山区有些年轻人在地板下埋着步枪，他们正盼着我们拒绝。"
+ },
+ "te_meaf46.113.f": {
+  "en": "Ferhat Abbas had been a pharmacist in Sétif for twenty years, and in the minister's waiting room he told the usher, who had a cough, what to take for it and what not to pay for it. He wore a tweed suit. The minister's secretary, coming out to fetch the native delegation, looked past him twice. Inside, the minister read the motion with a pencil in his hand and corrected a subjunctive. Abbas put on his glasses, looked, and said that he was sorry, but the minister had it the wrong way round.",
+  "zh": "费尔哈特·阿巴斯在塞提夫当了二十年药剂师，在部长的候见室里，他告诉咳嗽的门房该吃什么药、别花多少冤枉钱。他穿一身花呢西装。部长秘书出来领土著代表团，两次都从他身上看了过去。屋里，部长手拿铅笔读那份动议，改了一处虚拟式。阿巴斯戴上眼镜看了看，说很抱歉，部长改反了。"
+ },
+ "te_meaf46.113.t": {
+  "en": "The Deputies from Algiers",
+  "zh": "阿尔及尔来的议员"
+ },
+ "te_meaf46.114.a": {
+  "en": "Give the army a free hand around Constantine.",
+  "zh": "在君士坦丁一带放手让军队去干。"
+ },
+ "te_meaf46.114.b": {
+  "en": "Courts for the killers. No shooting without a trial.",
+  "zh": "凶手交法庭。不经审判不得枪决。"
+ },
+ "te_meaf46.114.c": {
+  "en": "Soustelle's reforms, now, and the money for them.",
+  "zh": "立即推行苏斯戴尔的改革，并拨足经费。"
+ },
+ "te_meaf46.114.d": {
+  "en": "At noon on August 20 the FLN sent thousands of peasants with axes and sickles into Philippeville and some thirty other places near Constantine. They killed 123 people, 71 of them Europeans, with whole families of miners at El-Halia. The paratroops came within hours and are shooting men in the streets. The settlers ask for weapons. Governor-General Soustelle, who was sent here to make reforms, has been to see the bodies.",
+  "zh": "8月20日中午，民族解放阵线驱使数千名手持斧头和镰刀的农民涌入菲利普维尔和君士坦丁附近的约三十个地点。他们杀死123人，其中71名欧洲人，哈利亚有整户整户的矿工家庭遇害。伞兵数小时内赶到，正在街头枪杀男子。移民要求发给武器。派来推行改革的总督苏斯戴尔已经去看过尸体了。"
+ },
+ "te_meaf46.114.f": {
+  "en": "The clock in the foreman's kitchen at El-Halia was still going. A pot of beans had boiled dry. The company's bookkeeper, who had been sent out from Philippeville to identify people, did it from the payroll, standing in each doorway with his pencil and reading the names aloud. Where he had known them he read more quietly. At the end he had two children who weren't on his list, since miners' children aren't on a payroll. He wrote them in at the bottom by hand and left the column for wages empty.",
+  "zh": "哈利亚工头家厨房里的钟还在走。一锅豆子已经烧干。公司的记账员从菲利普维尔被派来认尸，他照着工资册辨认，拿着铅笔站在一个个门口念出名字。遇到相熟的，他念得轻一些。末了还有两个孩子不在他的名单上，因为矿工的孩子不上工资册。他在底下亲手把他们添上，工资那一栏空着。"
+ },
+ "te_meaf46.114.t": {
+  "en": "Philippeville",
+  "zh": "菲利普维尔"
+ },
+ "te_meaf46.115.a": {
+  "en": "Special powers, and every conscript we can send.",
+  "zh": "特别权力，能派的应征兵全派去。"
+ },
+ "te_meaf46.115.b": {
+  "en": "Catroux stays. Nobody governs France with tomatoes.",
+  "zh": "卡特鲁留任。法国不能由西红柿来治理。"
+ },
+ "te_meaf46.115.c": {
+  "en": "Regulars and volunteers. No conscripts for this.",
+  "zh": "派正规军和志愿兵。这事不用应征兵。"
+ },
+ "te_meaf46.115.d": {
+  "en": "The prime minister flew to Algiers to install General Catroux, who believes in talking, as minister for Algeria. At the war memorial the settlers threw tomatoes and clods of earth at him for most of an hour. Catroux offers to stand down. A bill is ready that would give the government special powers in Algeria, and with the reservists and conscripts it calls up there would be 400,000 soldiers. Even the Communists would vote for it.",
+  "zh": "总理飞抵阿尔及尔，为主张谈判的卡特鲁将军出任阿尔及利亚事务部长主持就职。在阵亡将士纪念碑前，移民们朝他扔了将近一个钟头的西红柿和土块。卡特鲁主动提出辞职。一项授予政府在阿尔及利亚特别权力的法案已经拟好，加上依法征召的预备役和应征兵，兵力将达40万。连共产党人都会投赞成票。"
+ },
+ "te_meaf46.115.f": {
+  "en": "\\\"Of course I sold them. At nine a gentleman took a whole crate, and he didn't squeeze a single one. That's when I knew. Nobody buys tomatoes in February without squeezing them, not at that price. By ten I had none left, and my brother-in-law had none left, and a lady took the eggplants. I don't throw things myself, I've a nephew in the Zouaves. I shut the shop and went to the corner to look. The prime minister of France was holding his hat in front of his face, and I thought, that's one of mine.\\\"",
+  "zh": "“我当然卖了。九点钟，一位先生买走了整整一箱，一个也没捏。那时我就明白了。二月里买西红柿不捏一捏，还是那个价钱，没这样的人。到十点我的卖光了，我内兄的也卖光了，还有位太太把茄子买走了。我自己不扔东西，我有个侄子在祖阿夫团。我关了铺子，走到街角去看。法国总理正拿帽子挡着脸，我心想，那个是我家的。”"
+ },
+ "te_meaf46.115.t": {
+  "en": "Tomatoes in Algiers",
+  "zh": "阿尔及尔的西红柿"
+ },
+ "te_meaf46.116.a": {
+  "en": "Bring them down in Algiers.",
+  "zh": "让他们降落在阿尔及尔。"
+ },
+ "te_meaf46.116.b": {
+  "en": "Let them fly on. They are the Sultan's guests.",
+  "zh": "让他们继续飞。他们是苏丹的客人。"
+ },
+ "te_meaf46.116.c": {
+  "en": "Let them fly, and have someone meet them in Tunis.",
+  "zh": "让他们飞，派人在突尼斯市接他们。"
+ },
+ "te_meaf46.116.d": {
+  "en": "Ahmed Ben Bella and four other men of the FLN are on their way from Rabat to Tunis for a conference with the Sultan of Morocco and the prime minister of Tunisia. The Sultan lent them the airplane, and calls them his guests. The crew is French. The army's radio in Algiers has the pilot on the line and could order him to land there. Nobody in the cabinet has been asked. We have about an hour.",
+  "zh": "艾哈迈德·本·贝拉和民族解放阵线的另外四人正从拉巴特飞往突尼斯市，同摩洛哥苏丹和突尼斯总理会谈。飞机是苏丹借给他们的，苏丹称他们是他的客人。机组是法国人。阿尔及尔的军方电台正与机长通话，可以命令他在当地降落。内阁里还没有任何人被请示过。我们大约有一个小时。"
+ },
+ "te_meaf46.116.f": {
+  "en": "The stewardess was told in the galley, in four words. Then she went down the aisle and drew the curtains, against the sun, she said, though it had set. She brought more coffee and a second pack of cards. One of the gentlemen asked why they were circling. There was always a wait over Tunis, she said. When the door opened he was the first out. He saw the searchlights and the armored cars, and he turned and told the others that the Tunisians had gone to a great deal of trouble.",
+  "zh": "女乘务员在备餐间里得知了消息，只有四个字。然后她沿过道走去，拉上窗帘，说是遮太阳，可太阳早已落山。她又送来咖啡和第二副扑克牌。一位先生问为什么在兜圈子。她说，突尼斯市上空总是要排队。舱门打开时，他第一个走出去。他看见了探照灯和装甲车，回过头告诉其他人，突尼斯人可真是费了大力气。"
+ },
+ "te_meaf46.116.t": {
+  "en": "The Sultan's Airplane",
+  "zh": "苏丹的飞机"
+ },
+ "te_meaf46.117.a": {
+  "en": "The city is Massu's until it is quiet.",
+  "zh": "全城归马絮，直到平静为止。"
+ },
+ "te_meaf46.117.b": {
+  "en": "The police will do it, within the law.",
+  "zh": "由警察依法处理。"
+ },
+ "te_meaf46.117.c": {
+  "en": "Offer a truce for the week of the strike.",
+  "zh": "提议在罢工那一周停火休战。"
+ },
+ "te_meaf46.117.d": {
+  "en": "Bombs have gone off in the Milk Bar and the Cafétéria, where the young Europeans of Algiers go after the beach. The police have arrested hundreds of men, and the bombs go on. For the end of the month the FLN has called a strike of eight days, to show who commands in the Casbah. The minister in Algiers would hand the whole city to General Massu and his paratroops, with all the powers of the police, and not ask what they do at night.",
+  "zh": "炸弹在“牛奶吧”和“自助餐厅”爆炸了，阿尔及尔的年轻欧洲人从海滩回来常去这两处。警方已逮捕数百人，爆炸仍在继续。民族解放阵线号召在月底罢工八天，以显示卡斯巴归谁号令。驻阿尔及尔的部长打算把整座城市交给马絮将军和他的伞兵，授予全部警察权力，并且不过问他们夜里干什么。"
+ },
+ "te_meaf46.117.f": {
+  "en": "NOTICE to the shopkeepers of the Casbah. A shop that is shut on Monday will be opened with a cable and a truck. Its owner may then come and stand in it. If he doesn't come, the door will be left as it is, and goods taken by passersby are his affair. Barbers are reminded that they are shops. Schools will be open as usual. Children who are not at their desks by half past eight will be fetched. The band of the 9th Zouaves will play in the Place du Gouvernement from ten.",
+  "zh": "告卡斯巴各店主。星期一关门的店铺，将用钢缆和卡车拉开。店主届时可以来店里站着。如果不来，店门就保持原状，过路人拿走货物由店主自负。理发师须知，理发店也是店铺。学校照常上课。八点半仍未到座位上的儿童，将派人去接。第9祖阿夫团军乐队自十时起在政府广场演奏。"
+ },
+ "te_meaf46.117.t": {
+  "en": "The Casbah",
+  "zh": "卡斯巴"
+ },
+ "te_meaf46.118.a": {
+  "en": "Build it.",
+  "zh": "修吧。"
+ },
+ "te_meaf46.118.b": {
+  "en": "Go after them, over the frontier.",
+  "zh": "越过边境去追剿他们。"
+ },
+ "te_meaf46.118.c": {
+  "en": "No fence. The money is needed elsewhere.",
+  "zh": "不修铁丝网。钱另有急用。"
+ },
+ "te_meaf46.118.d": {
+  "en": "The FLN's regular soldiers train beyond the frontier, where we can't follow, and walk back into Algeria at night with rifles and mortars. The defense minister, André Morice, would shut them out with a fence two hundred miles long: 5,000 volts, mines on both sides, guns laid on every yard of it, and patrols to go where the current shows a cut. The air force thinks that it would be simpler to go to the camps.",
+  "zh": "民族解放阵线的正规军在我们追不过去的边境那边受训，夜里带着步枪和迫击炮走回阿尔及利亚。国防部长安德烈·莫里斯要用一道二百英里长的铁丝网把他们挡在外面：5,000伏电压，两侧埋雷，火炮瞄准每一码地段，电流显示哪里有缺口，巡逻队就赶往哪里。空军认为直接去打营地更省事。"
+ },
+ "te_meaf46.118.f": {
+  "en": "\\\"It's good work, I'm not complaining. Every morning we walk our eight kilometers to see what's touched it in the night. Goats, mostly. A boar. Storks, that's a pity, there was a pair on our roof at the depot. When it's a man the panel shows it just the same as when it's a goat, a light comes on, sector 14, and the guns do sector 14. I was with the electricity company at Limoges. There you got a light on the panel too, and it meant that somebody's icebox had blown a fuse.\\\"",
+  "zh": "“这活儿不错，我没什么可抱怨的。每天早上我们走八公里，看看夜里什么东西碰过它。多半是山羊。一头野猪。鹳，那可惜了，我们站房顶上原来住着一对。要是个人，仪表板上显示的跟山羊一模一样，灯一亮，14区，火炮就打14区。我从前在利摩日的电力公司干。那儿仪表板上也亮灯，意思是谁家冰箱把保险丝烧了。”"
+ },
+ "te_meaf46.118.t": {
+  "en": "The Morice Line",
+  "zh": "莫里斯防线"
+ },
+ "te_meaf46.119.a": {
+  "en": "Give them their camps, and the road.",
+  "zh": "给他们营地，还有道路。"
+ },
+ "te_meaf46.119.b": {
+  "en": "Beds and bread. No rifles.",
+  "zh": "给床铺和面包。不给步枪。"
+ },
+ "te_meaf46.119.c": {
+  "en": "Take their rifles away at the frontier.",
+  "zh": "在边境收缴他们的步枪。"
+ },
+ "te_meaf46.119.d": {
+  "en": "The FLN's men come over the frontier from Algeria at night, thin and with ruined feet, and our people feed them. Now their officers ask for more: camps of their own, a hospital, a road for their weapons, and policemen who look the other way. The crowds here would carry them through the streets. There are still French garrisons on our soil, though, and French money in our budget.",
+  "zh": "民族解放阵线的人夜里从阿尔及利亚越境而来，个个消瘦，两脚溃烂，我们的百姓给他们饭吃。如今他们的军官提出更多要求：要自己的营地、一所医院、一条运武器的道路，还要警察睁一只眼闭一只眼。这里的民众巴不得抬着他们游街。可是我们的国土上仍有法国驻军，我们的预算里仍有法国的钱。"
+ },
+ "te_meaf46.119.f": {
+  "en": "The quartermaster had three farms, a disused mine and a school to give them, and he took the Algerian captain around in his own car. The captain wrote everything down. At the mine he asked how deep it was, and at the school whether there would be lessons, because half of his company couldn't read. On the way back they had to stop for a French convoy. Its sergeant waved them past, and the quartermaster waved back. The captain, with a map of the French camp on his knee, waved as well.",
+  "zh": "军需官有三处农场、一座废矿和一所学校可以给他们，他开着自己的车带阿尔及利亚上尉去看。上尉什么都记下来。在矿上他问矿井有多深，在学校他问会不会开课，因为他连里一半人不识字。回来路上，他们不得不停车给一支法国车队让路。车队的中士挥手示意他们过去，军需官也挥手回礼。上尉膝上摊着法军营地的地图，也挥了挥手。"
+ },
+ "te_meaf46.119.t": {
+  "en": "Guests with Rifles",
+  "zh": "带枪的客人"
+ },
  "te_meaf46.12.a": {
   "en": "Peace with all of them, with ambassadors.",
   "zh": "同他们全部议和，互派大使。"
@@ -119,6 +511,242 @@
   "en": "Cairo Asks for Terms",
   "zh": "开罗请求和谈"
  },
+ "te_meaf46.120.a": {
+  "en": "Call de Gaulle.",
+  "zh": "请戴高乐出山。"
+ },
+ "te_meaf46.120.b": {
+  "en": "Parliament governs France. Dismiss the generals.",
+  "zh": "法国由议会治理。将那些将军撤职。"
+ },
+ "te_meaf46.120.c": {
+  "en": "Let the generals form the government.",
+  "zh": "让将军们组阁。"
+ },
+ "te_meaf46.120.d": {
+  "en": "A crowd that thinks Paris is about to talk to the FLN has stormed the government building in Algiers, and the paratroops let it in. A Committee of Public Safety under General Massu now governs the city, and officers there are planning a landing near Paris. From the balcony General Salan has called out the name of Charles de Gaulle, who lives in retirement at Colombey. The general will come if he is given a new constitution.",
+  "zh": "一群认定巴黎即将同民族解放阵线谈判的民众冲进了阿尔及尔的政府大楼，伞兵放他们进去。以马絮将军为首的公安委员会现在统治着这座城市，那里的军官正策划在巴黎附近空降。萨朗将军在阳台上高呼夏尔·戴高乐的名字，戴高乐正在科隆贝隐居。只要授予他一部新宪法，将军就愿意出山。"
+ },
+ "te_meaf46.120.e": {
+  "en": "Algeria is independent. The army comes home.",
+  "zh": "阿尔及利亚独立。军队回国。"
+ },
+ "te_meaf46.120.f": {
+  "en": "\\\"I hold myself ready to assume the powers of the Republic.\\\"\\n— Charles de Gaulle",
+  "zh": "“我随时准备担起共和国的权力。”\\n——夏尔·戴高乐"
+ },
+ "te_meaf46.120.t": {
+  "en": "The Balcony in Algiers",
+  "zh": "阿尔及尔的阳台"
+ },
+ "te_meaf46.121.a": {
+  "en": "The radio, and the rifles too.",
+  "zh": "给广播，也给步枪。"
+ },
+ "te_meaf46.121.b": {
+  "en": "The radio. Words are cheap.",
+  "zh": "给广播。说话不花什么钱。"
+ },
+ "te_meaf46.121.c": {
+  "en": "Neither. It isn't our war.",
+  "zh": "两样都不给。这不是我们的战争。"
+ },
+ "te_meaf46.121.d": {
+  "en": "The first proclamation of Algeria's National Liberation Front was read out on Cairo's radio, and all of North Africa heard it. Its men rent rooms here. They have brought a list: rifles, a small ship to carry them, somewhere to train, and an hour on the radio every evening. The French ambassador has called twice about the radio alone. He mentioned the weapons that France could sell to Israel.",
+  "zh": "阿尔及利亚民族解放阵线的第一份宣言是在开罗电台宣读的，整个北非都听到了。它的人在本地租房住下。他们带来一张清单：步枪、一艘运枪的小船、受训的场地，以及每天晚上一个小时的广播时间。单是广播一事，法国大使已经两次上门。他还提到了法国可以卖给以色列的武器。"
+ },
+ "te_meaf46.121.d_no_israel": {
+  "en": "The first proclamation of Algeria's National Liberation Front was read out on Cairo's radio, and all of North Africa heard it. Its men rent rooms here. They have brought a list: rifles, a small ship to carry them, somewhere to train, and an hour on the radio every evening. The French ambassador has called twice about the radio alone. The second time he brought a map, on which the canal was marked in red.",
+  "zh": "阿尔及利亚民族解放阵线的第一份宣言是在开罗电台宣读的，整个北非都听到了。它的人在本地租房住下。他们带来一张清单：步枪、一艘运枪的小船、受训的场地，以及每天晚上一个小时的广播时间。单是广播一事，法国大使已经两次上门。第二次他带来一张地图，上面的运河用红笔标了出来。"
+ },
+ "te_meaf46.121.f": {
+  "en": "Studio 4, the evening program for North Africa. 8:00, the Quran, seven minutes. 8:07, communiqué from the mountains. Mr. Ahmed will bring it himself, probably late, and he is not to be corrected on air, his Arabic is his own affair. 8:15, song. Not the one about the Nile again. 8:20, the names of French officers and where their families live has been struck out by the director. Play a second song. 8:28, greetings to listeners in Oran. 8:30, close. The Moroccan gentlemen want equal time and may have Thursday.",
+  "zh": "4号播音室，北非晚间节目。8:00，《古兰经》，七分钟。8:07，山区战报。艾哈迈德先生会亲自送来，多半迟到，播出时不要纠正他，他的阿拉伯语是他自己的事。8:15，歌曲。别再放那首唱尼罗河的。8:20，法国军官姓名及其家属住址，已被台长划掉。再放一首歌。8:28，向奥兰听众问好。8:30，结束。摩洛哥的先生们要求同等时长，可给他们星期四。"
+ },
+ "te_meaf46.121.t": {
+  "en": "The Voice of the Arabs",
+  "zh": "阿拉伯之声"
+ },
+ "te_meaf46.122.a": {
+  "en": "The Algerians shall choose for themselves.",
+  "zh": "由阿尔及利亚人自行抉择。"
+ },
+ "te_meaf46.122.b": {
+  "en": "Give the army its summer.",
+  "zh": "给军队这个夏天。"
+ },
+ "te_meaf46.122.c": {
+  "en": "Keep Oran and Algiers. Give up the rest.",
+  "zh": "保住奥兰和阿尔及尔。放弃其余。"
+ },
+ "te_meaf46.122.d": {
+  "en": "Every spring the army says that it needs one summer more in Algeria. The government has a broadcast to write. It could say, for the first time, that once the country is at peace the Algerians shall choose for themselves: to be French, to govern themselves beside France, or to leave. The generals would never forgive it. A deputy has another plan, with a map, that keeps the coast from Oran to Algiers and gives up the rest.",
+  "zh": "每年春天军队都说，在阿尔及利亚还需要再打一个夏天。政府要起草一篇广播讲话。讲话可以第一次表明：一旦当地恢复和平，阿尔及利亚人将自行抉择——做法国人，在法国身边自治，还是脱离。将军们绝不会原谅这一点。一位议员另有一个附带地图的方案：保住从奥兰到阿尔及尔的沿海地带，放弃其余。"
+ },
+ "te_meaf46.122.f": {
+  "en": "The third draft came back with one word underlined twice, and the typist, whose brother was at Tizi Ouzou, did the page again. In the first draft the Algerians had been going to be consulted. In the second they were to be heard. Now they were to choose. She made four copies. The colonel who came for them read his standing up, by the window, and asked her if there hadn't been a mistake at the bottom of page two. She said that she had been told to type what was there.",
+  "zh": "第三稿退回来时，有个词下面画了两道线，打字员的兄弟就在提济乌祖，她把那一页重打了一遍。第一稿里写的是将征询阿尔及利亚人的意见。第二稿里是将听取他们的呼声。现在是他们将自行抉择。她打了四份。来取稿的上校站在窗边读完自己那份，问她第二页末尾是不是打错了。她说，上头让她照打。"
+ },
+ "te_meaf46.122.t": {
+  "en": "Three Choices",
+  "zh": "三条出路"
+ },
+ "te_meaf46.123.a": {
+  "en": "Speak to the soldiers, over their officers' heads.",
+  "zh": "越过军官，直接向士兵喊话。"
+ },
+ "te_meaf46.123.b": {
+  "en": "Give way. Algeria stays French.",
+  "zh": "让步。阿尔及利亚仍属法国。"
+ },
+ "te_meaf46.123.c": {
+  "en": "Say nothing. Blockade Algiers until it is over.",
+  "zh": "一言不发。封锁阿尔及尔，直到事情了结。"
+ },
+ "te_meaf46.123.d": {
+  "en": "Generals Challe, Salan, Jouhaud and Zeller, all retired, took Algiers last night with a regiment of the Foreign Legion. They mean to keep Algeria French, whatever the government has promised. Paris has shut its airfields and parked buses across the runways. Most of our soldiers in Algeria are conscripts with a few months left to serve, though, and by now nearly every barracks room has a transistor radio.",
+  "zh": "昨夜，沙勒、萨朗、茹奥和泽勒四位将军（均已退役）率外籍军团的一个团占领了阿尔及尔。无论政府许下过什么，他们都要让阿尔及利亚继续属于法国。巴黎已关闭机场，用公共汽车横堵在跑道上。不过，我们在阿尔及利亚的士兵大多是只剩几个月服役期的应征兵，如今几乎每间营房都有一台晶体管收音机。"
+ },
+ "te_meaf46.123.f": {
+  "en": "\\\"I forbid any Frenchman, and first of all any soldier, to execute a single one of their orders.\\\"\\n— Charles de Gaulle, on the radio",
+  "zh": "“我禁止任何法国人，首先是任何士兵，执行他们的任何一道命令。”\\n——夏尔·戴高乐广播讲话"
+ },
+ "te_meaf46.123.t": {
+  "en": "Four Retired Generals",
+  "zh": "四名退役将军"
+ },
+ "te_meaf46.124.a": {
+  "en": "Sign. Algeria will be independent.",
+  "zh": "签字。阿尔及利亚将要独立。"
+ },
+ "te_meaf46.124.b": {
+  "en": "Give them the east. Oran and Algiers stay French.",
+  "zh": "把东部给他们。奥兰和阿尔及尔仍属法国。"
+ },
+ "te_meaf46.124.c": {
+  "en": "Break it off. The war goes on.",
+  "zh": "中止谈判。战争继续。"
+ },
+ "te_meaf46.124.d": {
+  "en": "In a hotel on Lake Geneva our delegation and the FLN's have a long paper ready. There would be a cease-fire at noon tomorrow, and then a vote in Algeria that nobody doubts. The Europeans could stay, and would have three years to decide which passport they want. We would keep the naval base at Mers el-Kébir for fifteen years, and first call on the oil of the Sahara. In Algiers the settlers have begun to set off bombs of their own to stop it.",
+  "zh": "在日内瓦湖畔的一家旅馆里，我方代表团与民族解放阵线代表团备好了一份长长的文件。明天中午停火，随后在阿尔及利亚举行一次结果毫无悬念的公投。欧洲人可以留下，有三年时间决定要哪国护照。我们保留米尔斯克比尔海军基地十五年，并对撒哈拉石油享有优先权。在阿尔及尔，移民们已开始自己引爆炸弹来阻挠。"
+ },
+ "te_meaf46.124.f": {
+  "en": "Hôtel du Parc, Évian, to the Foreign Ministry. Twelve nights, forty-one persons. Coffee, 1,160 cups. One tablecloth, green baize, burnt in two places. One door between salons A and B, taken off its hinges at the request of both delegations, who then asked for a screen. The helicopter has flattened the gardener's tulips, which were just coming up, and he would like it to land on the tennis court. The gentlemen from Tunis came with their own cook and left us his recipe for lamb. We make no charge for the lamb.",
+  "zh": "埃维昂公园旅馆致外交部：十二晚，四十一人。咖啡1,160杯。绿呢台布一块，两处烧洞。A、B两厅之间的门一扇，应双方代表团要求卸下，随后他们又要了一架屏风。直升机把园丁刚出土的郁金香吹倒了，他希望直升机改降网球场。突尼斯市来的先生们自带厨师，给我们留下了他的羊肉菜谱。羊肉不另收费。"
+ },
+ "te_meaf46.124.t": {
+  "en": "Évian",
+  "zh": "埃维昂"
+ },
+ "te_meaf46.125.a": {
+  "en": "Ben Bella, and the army behind him.",
+  "zh": "支持本·贝拉和他背后的军队。"
+ },
+ "te_meaf46.125.b": {
+  "en": "Ben Khedda. The government stays with civilians.",
+  "zh": "支持本·赫达。政府仍归文职人员。"
+ },
+ "te_meaf46.125.c": {
+  "en": "An elected assembly first, and Ferhat Abbas to lead it.",
+  "zh": "先选出议会，由费尔哈特·阿巴斯领导。"
+ },
+ "te_meaf46.125.d": {
+  "en": "The French flag is down, and we have two governments. Benyoucef Ben Khedda's came home from Tunis and sits in Algiers. Ahmed Ben Bella has set up at Tlemcen with Colonel Boumédiène, whose army waited out the war beyond the frontier and has tanks and clean boots. The men who fought in the mountains trust neither of them. In the streets of Algiers women walk between the lines of soldiers and shout that it's enough.",
+  "zh": "法国国旗降下了，而我们有了两个政府。本优素福·本·赫达的政府从突尼斯市回国，坐镇阿尔及尔。艾哈迈德·本·贝拉与布迈丁上校在特莱姆森另立门户，布迈丁的军队在境外熬过了战争，有坦克，靴子锃亮。在山里打过仗的人对这两边都不信任。在阿尔及尔街头，妇女们走到对峙的士兵之间高喊：够了！"
+ },
+ "te_meaf46.125.f": {
+  "en": "She had a pot lid in each hand, for the noise. On the left were soldiers in new uniforms, and on the right soldiers in no uniform at all, one of whom she had fed for most of a winter. She walked down the middle of the street with about sixty others, and banged, and shouted. An officer told her that this was a military question. She asked him where he had been, all those years, with such a good coat. He began to say. She banged the lids together until he stopped, and then she went on to the next one.",
+  "zh": "她两手各拿一个锅盖，好弄出响声。左边是穿新军装的士兵，右边是根本没有军装的士兵，其中一个她喂养了大半个冬天。她和另外六十来人走在街道中央，敲着，喊着。一名军官告诉她这是军事问题。她问他，这些年都上哪儿去了，还穿着这么好一件大衣。他开口解释。她把锅盖敲个不停，直到他住口，然后走向下一个。"
+ },
+ "te_meaf46.125.t": {
+  "en": "Enough",
+  "zh": "够了"
+ },
+ "te_meaf46.126.a": {
+  "en": "Nobody comes to France without orders.",
+  "zh": "无令任何人不得前往法国。"
+ },
+ "te_meaf46.126.b": {
+  "en": "Bring them over, and their families.",
+  "zh": "把他们和家人接过来。"
+ },
+ "te_meaf46.126.d": {
+  "en": "More than 200,000 Muslims carried arms for France in Algeria, as soldiers, policemen or harkis, the village troops hired by the month. The FLN has promised to leave them alone. Already some are being killed, with their families, and their officers write to ask for ships. The minister for Algeria has an order ready: nobody is to be brought to France on an officer's own account, and those who land without papers are to be sent back.",
+  "zh": "在阿尔及利亚，20多万穆斯林曾为法国拿起武器，他们当过士兵、警察或哈基——按月雇用的乡村武装。民族解放阵线答应不动他们。已经有人连同家人遇害，他们的军官来信请求派船。阿尔及利亚事务部长备好了一道命令：任何人不得由军官自行带往法国，无证件登陆者一律遣返。"
+ },
+ "te_meaf46.126.f": {
+  "en": "My dear Father, I have done something that I will have to answer for. I had orders to take in my men's rifles and give each of them a paper and some money. I took in the rifles. Then I signed out four trucks, for a football match in Oran, and put forty-three people in them, my nineteen men and the families that would come. The sergeant's mother brought her loom. There is a ship tonight whose captain is from Saint-Malo. Can you find room in the big barn, and not tell the prefect until I write again?",
+  "zh": "亲爱的父亲：我做了一件日后必须交代的事。我奉命收缴部下的步枪，发给每人一张证明和一点钱。步枪我收了。然后我以去奥兰看足球赛的名义领出四辆卡车，装上四十三个人，是我的十九个部下和愿意走的家属。中士的母亲把织布机也带上了。今晚有条船，船长是圣马洛人。您能在大谷仓里腾出地方吗？在我再写信之前，别告诉省长。"
+ },
+ "te_meaf46.126.t": {
+  "en": "The Men Who Fought for Us",
+  "zh": "为我们打过仗的人"
+ },
+ "te_meaf46.127.a": {
+  "en": "One vote each, here as in France.",
+  "zh": "一人一票，这里和法国一样。"
+ },
+ "te_meaf46.127.b": {
+  "en": "An Algerian republic under our protection.",
+  "zh": "一个受我们保护的阿尔及利亚共和国。"
+ },
+ "te_meaf46.127.c": {
+  "en": "Algeria goes on as before.",
+  "zh": "阿尔及利亚一切照旧。"
+ },
+ "te_meaf46.127.d": {
+  "en": "The FLN's last bands in the Kabylia Mountains have come down with their hands up, and beyond the frontier its officers blame one another. The army has won its war. Nobody in the villages says so. Whole valleys live behind wire, in places that the army moved them to, and the young men have learned to say nothing at all. What we do with them now will settle whether there is another war in ten years.",
+  "zh": "民族解放阵线在卡比利亚山区的最后几支队伍已经举手下山，边境那边，它的军官们在互相指责。军队打赢了它的战争。村子里没有人这么说。整片整片的山谷住在铁丝网后面，住在军队把他们迁去的地方，年轻人学会了一言不发。我们现在如何对待他们，将决定十年后会不会再起一场战争。"
+ },
+ "te_meaf46.127.f": {
+  "en": "Major, 3rd Bureau, to the general commanding at Constantine. Sector 7 reported no incidents in April, as in March. I went to look. In the village of the four fountains the schoolmaster showed me a class of sixty. I asked a boy what he wanted to be, and he said a soldier. I asked for which side. He looked at the schoolmaster, and the schoolmaster looked at the stove. I have marked the sector as quiet, General, since there is no other word for it on the form.",
+  "zh": "第三处少校呈君士坦丁指挥将军：第7区4月与3月一样，未报告任何事件。我亲自去看过。在四泉村，校长带我看了一个六十人的班级。我问一个男孩长大想做什么，他说当兵。我问为哪一边当兵。他看看校长，校长看看炉子。将军，我把该区标为平静，因为表格上没有别的词可填。"
+ },
+ "te_meaf46.127.t": {
+  "en": "Quiet in the Mountains",
+  "zh": "群山寂静"
+ },
+ "te_meaf46.128.a": {
+  "en": "Seize it.",
+  "zh": "查封。"
+ },
+ "te_meaf46.128.b": {
+  "en": "Leave it on sale, and find out if it's true.",
+  "zh": "照常出售，并查清是否属实。"
+ },
+ "te_meaf46.128.d": {
+  "en": "Henri Alleg edited a newspaper in Algiers until the paratroops came for him last June. He has written down what they did to him in a house at El-Biar, with electricity and with water. His lawyers carried it out of prison a few pages at a time. A Paris publisher printed it in February, and 60,000 people have bought it. The defense minister wants the remaining copies seized, because the book harms the army's spirits.",
+  "zh": "亨利·阿莱格原在阿尔及尔主编一份报纸，直到去年六月伞兵找上他。他把自己在比亚尔一所房子里遭受的电刑和水刑写了下来。他的律师每次带出几页，把手稿带出监狱。二月，巴黎一家出版社将其付印，已有6万人买了这本书。国防部长要求查封余下的书，理由是它损害军队士气。"
+ },
+ "te_meaf46.128.f": {
+  "en": "Report of the inspector for the 6th district. Entered the premises in the Rue Bernard-Palissy at 9:15 with four men and a van. Seized 7,000 copies, unbound. The publisher offered us chairs. While we were loading, a lady came in to buy the book and was told that the police had them all. She bought another by the same house and asked me to carry it to her taxi. Constable Morel asks whether he must hand in the copy that he was reading before the order came.",
+  "zh": "第6区督察报告。9时15分率四人及货车一辆进入贝尔纳-帕利西街的场所。查封未装订书籍7,000册。出版商给我们搬了椅子。装车期间，一位女士进来买该书，被告知书都在警察手里。她另买了同一家出版的一本书，请我帮她拿到出租车上。莫雷尔警员问，命令下达前他已在看的那一本是否必须上缴。"
+ },
+ "te_meaf46.128.t": {
+  "en": "The Question",
+  "zh": "拷问"
+ },
+ "te_meaf46.129.a": {
+  "en": "Talk to them.",
+  "zh": "同他们谈。"
+ },
+ "te_meaf46.129.b": {
+  "en": "More men, for as long as it takes.",
+  "zh": "增兵，打多久都行。"
+ },
+ "te_meaf46.129.d": {
+  "en": "By day the army holds the towns of Algeria and the roads between them, if the convoy is large enough. At night it holds its own barracks. In the villages the FLN collects the taxes, marries people and tries thieves. Whole companies of our Muslim riflemen have gone over with their weapons. The general staff has done its sums and wants a third as many men again. A former minister, just back from Tunis, says that the FLN would talk.",
+  "zh": "白天，军队控制着阿尔及利亚的城镇和城镇之间的道路，前提是车队规模够大。夜里，它只控制自己的兵营。在乡村，民族解放阵线征税、主持婚礼、审判窃贼。我们的穆斯林步兵整连整连地携械投敌。总参谋部算了账，要求兵力再增加三分之一。一位刚从突尼斯市回来的前部长说，民族解放阵线愿意谈。"
+ },
+ "te_meaf46.129.f": {
+  "en": "\\\"I'll tell you how we knew. The mail. I was postmaster at Aïn Bessem for eleven years, and people always came to me about their taxes, could they pay in August, could I write to the prefect for them. One spring nobody came. So I asked the baker, are you all rich now? No, he said, it's paid. Paid to whom? He gave me my bread. That week the letters for France started to come in already stamped, very neat, with the French stamps upside down, all of them. I franked them. What else could I do?\\\"",
+  "zh": "“我告诉你我们是怎么知道的。靠邮件。我在艾因贝桑当了十一年邮政局长，乡亲们总为税的事来找我，能不能八月再缴，能不能替他们给省长写封信。有一年春天没人来了。我就问面包师，你们现在都发财了？他说不是，是缴过了。缴给谁了？他把面包递给我。那个星期，寄往法国的信交来时都已经贴好邮票，整整齐齐，法国邮票全是倒贴的，一张不落。我给盖了戳。我还能怎么办？”"
+ },
+ "te_meaf46.129.t": {
+  "en": "The Night Belongs to Them",
+  "zh": "黑夜属于他们"
+ },
  "te_meaf46.13.a": {
   "en": "The government goes. Somebody has to.",
   "zh": "政府下台。总得有人负责。"
@@ -142,6 +770,30 @@
  "te_meaf46.13.t": {
   "en": "The Rifles Didn't Fire",
   "zh": "打不响的枪"
+ },
+ "te_meaf46.130.a": {
+  "en": "Stand by the air force. The Americans may mediate.",
+  "zh": "力挺空军。可以让美国人调停。"
+ },
+ "te_meaf46.130.b": {
+  "en": "Apologize to Tunisia, and pay.",
+  "zh": "向突尼斯道歉并赔偿。"
+ },
+ "te_meaf46.130.c": {
+  "en": "No mediators. This is our own affair.",
+  "zh": "不要调停人。这是我们自己的事。"
+ },
+ "te_meaf46.130.d": {
+  "en": "Our airplanes had been fired on from Sakiet Sidi Youssef, a village just inside Tunisia. Yesterday the air force destroyed it. It was market day. Some seventy people are dead, many of them children from the school, and Red Cross trucks were hit. Nobody in Paris had given the order. Tunisia has shut our garrisons there into their barracks, and Washington and London offer to mediate. Half the Assembly thinks that an insult.",
+  "zh": "我们的飞机曾在突尼斯境内紧靠边境的萨基特西迪优素福村遭到射击。昨天空军摧毁了它。那天是赶集日。约七十人死亡，其中许多是学校里的孩子，红十字会的卡车也被击中。巴黎没有任何人下过这道命令。突尼斯把我们在当地的驻军封锁在兵营里，华盛顿和伦敦提出调停。国民议会中有一半人认为这是侮辱。"
+ },
+ "te_meaf46.130.f": {
+  "en": "There were eleven B-26s, and they came over at ten past eleven, when the market was at its fullest. The delegate of the Red Cross had been handing out blankets in the square. He counted his trucks, two of them burning, and then he took off his jacket and began on the schoolhouse, passing out bricks to the man behind him. After some time he noticed that the man behind him was the sub-prefect. They had met that morning, about a signature. The blankets were used for something else.",
+  "zh": "来的是十一架B-26，十一点十分飞临，正是集市最热闹的时候。红十字会代表当时正在广场上分发毯子。他数了数自己的卡车，两辆在燃烧，然后脱下外套，开始清理校舍，把砖头一块块递给身后的人。过了一阵，他发现身后那人是副省长。两人当天早上刚为一个签字打过交道。毯子派了别的用场。"
+ },
+ "te_meaf46.130.t": {
+  "en": "Market Day at Sakiet",
+  "zh": "萨基特的赶集日"
  },
  "te_meaf46.14.a": {
   "en": "Give the United Nations the land, and let it feed them.",
@@ -1443,8 +2095,2536 @@
   "en": "The Other Side Has Asked",
   "zh": "对方提出来了"
  },
+ "te_meaf46.90.a": {
+  "en": "Leave it out.",
+  "zh": "把那句略去。"
+ },
+ "te_meaf46.90.b": {
+  "en": "Read it as it was passed.",
+  "zh": "照放行的原文念。"
+ },
+ "te_meaf46.90.d": {
+  "en": "Sultan Mohammed is going to Tangier, the first time in fifty years that a sultan has crossed the Spanish zone to visit it. The French have read his speech and passed it. It ends with a sentence thanking France for all that it has done for Morocco. Two days ago Senegalese troops under French command fired into a crowd in Casablanca, and scores of people are dead. The Sultan could leave the sentence out.",
+  "zh": "苏丹穆罕默德即将前往丹吉尔，这是五十年来第一次有苏丹穿过西班牙占领区去访问这座城市。法国人已经看过他的讲稿，并予以放行。讲稿末尾有一句话，感谢法国为摩洛哥所做的一切。两天前，法军指挥下的塞内加尔士兵在卡萨布兰卡向人群开枪，数十人丧生。苏丹可以略去这句话。"
+ },
+ "te_meaf46.90.f": {
+  "en": "The palace secretary had two copies of the speech, and they had been the same until last night. In the second one the last four lines had a pencil bracket around them, so faint that it might have been the way the paper was folded. \\\"Which shall I put on the desk, Majesty?\\\" he asked. The Sultan was looking at his glasses, and polished them. He said that the French Resident would have the carbon in front of him, and would follow it with a pencil, as he always did. \\\"He is a conscientious man,\\\" said the Sultan. The secretary waited. A radio van had been parked in the courtyard since the morning, with its aerial already up.",
+  "zh": "宫廷秘书手里有两份讲稿，直到昨天夜里它们还一模一样。第二份的最后四行外面多了一道铅笔括线，淡得像是纸张折过的印子。“陛下，桌上放哪一份？”他问。苏丹正看着自己的眼镜，然后擦了起来。他说，法国总驻扎官面前会摆着那份复写本，并且会像往常一样拿铅笔逐行对着看。“他是个认真的人。”苏丹说。秘书等着。一辆广播车从早上起就停在庭院里，天线已经架起来了。"
+ },
+ "te_meaf46.90.t": {
+  "en": "The Speech at Tangier",
+  "zh": "丹吉尔的演说"
+ },
+ "te_meaf46.91.a": {
+  "en": "Send General Juin.",
+  "zh": "派朱安将军去。"
+ },
+ "te_meaf46.91.b": {
+  "en": "Give Labonne his schools, and another year.",
+  "zh": "让拉博纳办他的学校，再给他一年。"
+ },
+ "te_meaf46.91.d": {
+  "en": "The Sultan of Morocco stood up in Tangier and spoke of his country's rights and of the Arab League, and he forgot to thank us. Our Resident, Eirik Labonne, had been trying to win him over with schools, mines and a little self-government. The settlers want General Juin, who was born in Algeria and commanded the army in Italy. He would go to Rabat with instructions to make the Sultan sign what is put in front of him, or find another one.",
+  "zh": "摩洛哥苏丹在丹吉尔起身讲话，谈到他国家的权利和阿拉伯联盟，却忘了感谢我们。我们的总驻扎官埃里克·拉博纳一直想用学校、矿场和些许自治来争取他。移民们要的是朱安将军，他生在阿尔及利亚，曾在意大利统率军队。他将带着指令前往拉巴特：让苏丹在摆到他面前的文件上签字，否则就另找一个苏丹。"
+ },
+ "te_meaf46.91.f": {
+  "en": "Remarks heard in the Café de France in Casablanca.\\n\\n\\\"He built his farm with four mules. You can't tell him it belongs to a sultan.\\\"\\n\\n\\\"Labonne is a poet. You can't have a poet with a general strike on.\\\"\\n\\n\\\"Juin is one of us. My wife's cousin was at school with him at Bône.\\\"\\n\\n\\\"The boy who brought the coffee has been listening for ten minutes. Did you see? He has read every word of my newspaper upside down.\\\"",
+  "zh": "在卡萨布兰卡法兰西咖啡馆里听到的话。\\n\\n“他靠四头骡子建起了农场。你没法跟他说那地归苏丹。”\\n\\n“拉博纳是个诗人。总罢工当头，可用不得诗人。”\\n\\n“朱安是自己人。我妻子的表亲在博讷跟他同过学。”\\n\\n“端咖啡的那个小子已经听了十分钟。你看见没有？他倒着把我报纸上的字全读完了。”"
+ },
+ "te_meaf46.91.t": {
+  "en": "A Soldier for Rabat",
+  "zh": "派一位军人去拉巴特"
+ },
+ "te_meaf46.92.a": {
+  "en": "Sign it, and send the police for Bourguiba.",
+  "zh": "签字，派警察去抓布尔吉巴。"
+ },
+ "te_meaf46.92.b": {
+  "en": "Tear it up. They can have their parliament.",
+  "zh": "撕掉它。让他们有自己的议会。"
+ },
+ "te_meaf46.92.d": {
+  "en": "Tunisia's ministers, with Mohamed Chenik at their head, came to Paris to ask for a government and a parliament of their own. Our reply is ready to be signed. It speaks of the hundred and fifty thousand French people who live there and of ties that are final, and it means no. Habib Bourguiba, whose party stands behind the ministers, says that he will then have nothing left but the street. The settlers' deputies hold the government's majority in their hands.",
+  "zh": "突尼斯的大臣们在穆罕默德·舍尼克率领下来到巴黎，要求建立自己的政府和议会。我们的答复已经拟好，只待签字。答复里提到生活在那里的十五万法国人，提到不可更改的纽带，意思就是不行。哈比卜·布尔吉巴的政党是这些大臣的后盾，他说那样一来，他就只剩下街头可走了。移民的众议员们握着政府的多数席位。"
+ },
+ "te_meaf46.92.f": {
+  "en": "To the prefects of police at Tunis, Sousse and Sfax, by hand, to be opened if you receive the one word that we agreed. The following would be collected from their houses between three and five in the morning. Allow each one a coat and a small bag. Monsieur Bourguiba has weak lungs and is to have a seat inside the vehicle. He will ask to telephone, and he may not. He will then ask for paper, and you may give it to him, since he will only be quiet if he is writing. Kindly don't break the doors. If the word doesn't come by Friday, burn this and say nothing to the ministers, who may by then be your employers.",
+  "zh": "致突尼斯市、苏塞和斯法克斯的警察局长：专人递送，收到约定的那一个词后方可开启。下列人员应于凌晨三点至五点之间从其住所带走。每人准许携带一件大衣和一只小包。布尔吉巴先生肺部虚弱，应在车厢内给他安排座位。他会要求打电话，不可准许。随后他会要纸，可以给他，因为他只有在写东西时才会安静。请勿砸门。如果到星期五那个词还没有来，就把此件烧掉，对大臣们只字不提，到那时他们也许已经是诸位的上司了。"
+ },
+ "te_meaf46.92.t": {
+  "en": "A Note for the Bey",
+  "zh": "给贝伊的照会"
+ },
+ "te_meaf46.93.a": {
+  "en": "Everybody out. Not one train moves.",
+  "zh": "全体罢工。一列火车也不许动。"
+ },
+ "te_meaf46.93.b": {
+  "en": "No strike. We take it to the United Nations.",
+  "zh": "不罢工。我们把此事提交联合国。"
+ },
+ "te_meaf46.93.d": {
+  "en": "Farhat Hached led our trade unions, and with the party's leaders in jail he had led everything else. A car overtook his on the road from Radès this morning and fired into it. He was wounded and got out, and a second car stopped as if to help and finished it. A French group that calls itself the Red Hand is thought to have done it. The police haven't looked for anyone. The unions in Casablanca, Cairo and Detroit have asked what they can do.",
+  "zh": "法尔哈特·哈谢德领导着我们的工会，党的领导人入狱之后，其他一切也由他领导。今天早上，一辆汽车在从拉代斯来的路上超过他的车，朝车内开枪。他受伤下车，第二辆车停下来，像是要帮忙，却结果了他的性命。据认为是一个自称“红手”的法国团体干的。警方根本没有追查任何人。卡萨布兰卡、开罗和底特律的工会都来问他们能做些什么。"
+ },
+ "te_meaf46.93.f": {
+  "en": "\\\"I sell oranges at the bend there, every day from six. He used to stop on Fridays. He'd take two kilos, he'd weigh them in his hand and tell me the weight, and he was right, he'd been a clerk with a bus company. This morning I heard a car going too fast. I saw him standing in the road with his hand on his arm. He waved at the next one. I thought, good, they've stopped. I thought they were putting him in the back to take him to the hospital. I was already picking out the oranges.\\\"",
+  "zh": "“我在那个弯道卖橙子，每天六点开始。他星期五总会停一停。他要两公斤，放在手里掂一掂，报出分量，回回都准，他在公共汽车公司当过办事员。今天早上我听见一辆车开得太快。我看见他站在路上，手捂着胳膊。他朝后面那辆车招手。我想，好了，他们停下了。我以为他们把他抬进后座，是要送他去医院。我当时已经在挑橙子了。”"
+ },
+ "te_meaf46.93.t": {
+  "en": "The Road to Radès",
+  "zh": "通往拉代斯的路"
+ },
+ "te_meaf46.94.a": {
+  "en": "Put the Sultan on the airplane.",
+  "zh": "把苏丹送上飞机。"
+ },
+ "te_meaf46.94.b": {
+  "en": "Tell the Glaoui to go back to Marrakesh.",
+  "zh": "叫格拉维回马拉喀什去。"
+ },
+ "te_meaf46.94.c": {
+  "en": "The Sultan may stay, if he signs the reforms.",
+  "zh": "只要签署改革法令，苏丹可以留下。"
+ },
+ "te_meaf46.94.d": {
+  "en": "Thami el Glaoui, the Pasha of Marrakesh, has brought us a petition with the seals of two hundred and seventy caids and pashas. It says that Sultan Mohammed is leading Morocco to the Communists, and it asks us to remove him. Our own officials collected most of the seals. The settlers and the generals want it done before the feast. They have a new sultan, an old uncle named Ben Arafa who has never asked for anything. The cabinet in Paris hasn't quite been told.",
+  "zh": "马拉喀什的帕夏塔米·格拉维给我们送来一份请愿书，上面盖着二百七十位卡伊德和帕夏的印章。请愿书说苏丹穆罕默德正把摩洛哥引向共产党人，要求我们废黜他。大部分印章是我们自己的官员收集来的。移民和将军们要求在节日前办妥。他们已经有了一位新苏丹，一个名叫本·阿拉法的老叔公，此人从来什么都没要过。巴黎的内阁还没有完全得到通知。"
+ },
+ "te_meaf46.94.f": {
+  "en": "A minister in Paris was reached by telephone at his country house, in the evening.\\n\\n\\\"There are tanks around the palace,\\\" said the voice from Rabat.\\n\\n\\\"Whose?\\\"\\n\\n\\\"Ours, Minister. General Guillaume asked him to abdicate in favor of anyone he liked, and he said no. He has asked if he may dress. The airplane is ready.\\\"\\n\\n\\\"For where?\\\"\\n\\n\\\"Corsica. We thought you had decided it.\\\"\\n\\n\\\"I thought that you had.\\\" The minister could hear engines at the other end. \\\"Is he being treated properly?\\\"\\n\\n\\\"He's in his pajamas, sir. There are two princes. One of them asked me what I was paid.\\\"",
+  "zh": "傍晚时分，电话接通了正在乡间别墅的一位巴黎部长。\\n\\n“王宫四周都是坦克。”拉巴特那头的声音说。\\n\\n“谁的？”\\n\\n“我们的，部长。纪尧姆将军请他退位，让给他中意的任何人，他说不。他问能不能换件衣服。飞机备好了。”\\n\\n“飞哪儿？”\\n\\n“科西嘉。我们以为是您定的。”\\n\\n“我以为是你们定的。”部长能听见电话那头的引擎声。“对他还客气吧？”\\n\\n“他穿着睡衣，先生。还有两位王子。其中一位问我拿多少薪水。”"
+ },
+ "te_meaf46.94.t": {
+  "en": "The Pasha's Petition",
+  "zh": "帕夏的请愿书"
+ },
+ "te_meaf46.95.a": {
+  "en": "Go to Carthage, and take the marshal along.",
+  "zh": "去迦太基，带上元帅。"
+ },
+ "te_meaf46.95.b": {
+  "en": "Paratroops first. Then we'll see.",
+  "zh": "先派伞兵。然后再看。"
+ },
+ "te_meaf46.95.c": {
+  "en": "Why stop halfway? Tunisia is independent.",
+  "zh": "何必半途而止？突尼斯独立了。"
+ },
+ "te_meaf46.95.d": {
+  "en": "We said no to Tunisia, and now there are bands in the hills, farms burning at night and killings by both sides in Tunis. Seventy thousand soldiers can't be everywhere. One proposal is that the prime minister should fly there in person, call on the Bey at his palace at Carthage, and tell him that Tunisia shall govern itself. Marshal Juin would go along, so that nobody could call it a surrender. The army would prefer battalions.",
+  "zh": "我们拒绝了突尼斯，现在山里有了武装团伙，农场在夜里起火，突尼斯市里双方都在杀人。七万士兵无法处处兼顾。有人建议总理亲自飞去，到贝伊的迦太基宫殿拜访他，告诉他突尼斯将自己治理自己。朱安元帅同去，这样谁也不能说这是投降。军队则宁可多要几个营。"
+ },
+ "te_meaf46.95.d_mendes": {
+  "en": "We said no to Tunisia, and now there are bands in the hills, farms burning at night and killings by both sides in Tunis. Seventy thousand soldiers can't be everywhere. Prime Minister Mendès France would fly there himself, call on the Bey at his palace at Carthage, and tell him that Tunisia shall govern itself. He would take Marshal Juin along, so that nobody could call it a surrender. The army would prefer battalions.",
+  "zh": "我们拒绝了突尼斯，现在山里有了武装团伙，农场在夜里起火，突尼斯市里双方都在杀人。七万士兵无法处处兼顾。孟戴斯-弗朗斯总理要亲自飞去，到贝伊的迦太基宫殿拜访他，告诉他突尼斯将自己治理自己。他要带上朱安元帅，这样谁也不能说这是投降。军队则宁可多要几个营。"
+ },
+ "te_meaf46.95.f": {
+  "en": "The Bey's gardener had been told to have the terrace swept by nine, and then by eight.\\n\\n\\\"Who is coming?\\\" asked his son.\\n\\n\\\"The Resident, to complain. He complains on Tuesdays.\\\"\\n\\n\\\"It's Saturday.\\\"\\n\\n\\\"Then somebody else.\\\" The gardener emptied the pan over the wall, toward the sea. On the road below there was a line of army trucks, and beyond it a hill was smoking where a farm had been. \\\"In my father's day the French came up those steps with a paper for the Bey to sign,\\\" he said. \\\"He had swept them that morning too.\\\"",
+  "zh": "贝伊的园丁接到吩咐，九点前要把露台扫干净，后来又改成八点。\\n\\n“谁要来？”他儿子问。\\n\\n“总驻扎官，来发牢骚。他每逢星期二发牢骚。”\\n\\n“今天是星期六。”\\n\\n“那就是别人。”园丁把簸箕里的土朝海的方向倒过墙头。下面的公路上是一长列军用卡车，再远处有座山丘冒着烟，那里原本是个农场。“我父亲那会儿，法国人拿着一份要贝伊签字的文件走上这些台阶，”他说，“那天早上他也扫过这些台阶。”"
+ },
+ "te_meaf46.95.f_mendes": {
+  "en": "\\\"The internal autonomy of the Tunisian state is recognized and proclaimed without reservation by the French government.\\\"\\n— Pierre Mendès France, at Carthage",
+  "zh": "“法国政府承认并毫无保留地宣布突尼斯国家的内部自治。”\\n——皮埃尔·孟戴斯-弗朗斯于迦太基"
+ },
+ "te_meaf46.95.t": {
+  "en": "A Flight to Carthage",
+  "zh": "飞往迦太基"
+ },
+ "te_meaf46.96.a": {
+  "en": "Take what is offered. The rest will come.",
+  "zh": "先接受给出的。其余的会来的。"
+ },
+ "te_meaf46.96.b": {
+  "en": "Half is not freedom. Ben Youssef is right.",
+  "zh": "半个自由不是自由。本·优素福说得对。"
+ },
+ "te_meaf46.96.d": {
+  "en": "Under the agreement with France we would govern ourselves at home, and France would keep the army, foreign affairs and the base at Bizerte. Habib Bourguiba, ten years a prisoner of the French, says to take it and ask for the rest later. He is on his way home by sea, and all Tunis is waiting at the harbor. Salah ben Youssef, the party's secretary, is in Cairo. He calls it a step backward, and says that we should fight on beside the Moroccans.",
+  "zh": "按照同法国达成的协议，我们在内部事务上自治，法国则保留军队、外交事务和比塞大基地。哈比卜·布尔吉巴当了十年法国人的囚徒，他说先拿到手，余下的以后再要。他正乘船回国，整个突尼斯市都在港口等着。党的总书记萨拉赫·本·优素福人在开罗。他称之为倒退，说我们应当与摩洛哥人并肩继续战斗。"
+ },
+ "te_meaf46.96.f": {
+  "en": "He was on a white horse, because somebody had brought one, and he wasn't a good rider. The street from the harbor was so full that the horse went forward an arm's length at a time. People held up children for him to touch. A man in a railwayman's cap walked the whole way beside the stirrup with a hand flat on the horse's neck, talking to it. From a balcony a woman threw down jasmine, and then, when she had no more, the basket. He caught that. He rode for some time with it on his arm, not knowing where to put it down.",
+  "zh": "他骑着一匹白马，因为有人牵了一匹来，而他骑术并不好。从港口出来的街上挤得水泄不通，马每次只能往前挪一臂之距。人们举起孩子让他摸。一个戴铁路工人帽的男子一路走在马镫旁，一只手平贴在马脖子上，对马说着话。阳台上一个女人撒下茉莉花，花撒完了，就把篮子也扔了下来。他接住了。他挎着篮子骑了好一阵，不知道该放到哪里。"
+ },
+ "te_meaf46.96.t": {
+  "en": "The Boat from Marseille",
+  "zh": "从马赛来的船"
+ },
+ "te_meaf46.97.a": {
+  "en": "Take him home. Morocco will be independent.",
+  "zh": "接他回国。摩洛哥将要独立。"
+ },
+ "te_meaf46.97.b": {
+  "en": "Neither sultan. A council of the throne.",
+  "zh": "两位苏丹都不要。设摄政会议。"
+ },
+ "te_meaf46.97.c": {
+  "en": "Send the Legion back to Oued Zem.",
+  "zh": "把军团派回瓦迪泽姆。"
+ },
+ "te_meaf46.97.d": {
+  "en": "We sent Sultan Mohammed to Madagascar, and Morocco has had no peace since. The old man we put in his place has been attacked at prayer. In August tribesmen came down on Oued Zem and killed everyone they found, and the Foreign Legion did the same to the tribesmen. Now the Glaoui himself, who asked us to depose the Sultan, wants him back. The Sultan is in a château at La Celle-Saint-Cloud, waiting to hear what we want to do.",
+  "zh": "我们把苏丹穆罕默德送去了马达加斯加，摩洛哥从此再无宁日。我们扶上位的那个老人在礼拜时遇袭。八月里，部落民扑向瓦迪泽姆，见人就杀，外籍军团也如法炮制对付了部落民。如今，当初要求我们废黜苏丹的格拉维本人也想请他回来。苏丹正在拉塞勒圣克卢的一座城堡里，等着听我们的打算。"
+ },
+ "te_meaf46.97.f": {
+  "en": "\\\"You are a journalist, so I'll tell you what I saw and no more. I only do the doors. The Pasha of Marrakesh is a big man, very old, he had on white wool. At the end of the carpet he got down on his knees, both, and then on his hands, and he went along like that. It's eleven meters, that room. Nobody helped him. The Sultan was in a chair and he said something, very low, about the past. I couldn't tell you what the Pasha answered. He was speaking to the floor. Then I was told to shut the door, and I shut it.\\\"",
+  "zh": "“您是记者，那我就只说我亲眼看见的。我只管开关门。马拉喀什的帕夏是个大块头，年纪很大，穿一身白羊毛。走到地毯尽头，他双膝跪下，然后双手撑地，就那样往前挪。那间屋子有十一米长。没人扶他。苏丹坐在椅子上，说了句什么，声音很低，是关于过去的事。帕夏回答了什么，我说不上来。他是对着地板说的。然后有人叫我关门，我就关上了。”"
+ },
+ "te_meaf46.97.t": {
+  "en": "The Pasha on His Knees",
+  "zh": "跪下的帕夏"
+ },
+ "te_meaf46.98.a": {
+  "en": "Independence, in friendship.",
+  "zh": "独立，保持友好。"
+ },
+ "te_meaf46.98.b": {
+  "en": "Home rule first. Let the army stay another year.",
+  "zh": "先行自治。军队再留一年。"
+ },
+ "te_meaf46.98.c": {
+  "en": "France stays where it is.",
+  "zh": "法国就留在原地。"
+ },
+ "te_meaf46.98.d": {
+  "en": "Our treaties with Tunisia, of 1881, and with Morocco, of 1912, put both countries under our protection and left them their rulers and their flags. Neither ruler signs our papers willingly any more. Both ask for independence, in friendship and with our bases left for a time. The army sees Algeria between the two of them, and the frontiers on both sides open. The finance ministry has added up what it would cost to hold all three.",
+  "zh": "我们在1881年同突尼斯、1912年同摩洛哥签订的条约把两国置于我们的保护之下，保留了它们的君主和国旗。如今两位君主都不再心甘情愿地在我们的文件上签字。两国都要求独立，愿保持友好，我们的基地可暂时保留。军队看到的是夹在两国之间的阿尔及利亚，两侧边境洞开。财政部算了一笔账：三地都要守住得花多少钱。"
+ },
+ "te_meaf46.98.d_one": {
+  "en": "Tunisia and Morocco were both under our protection, and one of the two has left it. The other still has its ruler and its flag, but its ruler no longer signs our papers willingly. It asks why it should wait any longer. It wants independence, in friendship and with our bases left for a time. The army points to the frontier with Algeria, which would be open for its whole length. The finance ministry has added up what it would cost to stay.",
+  "zh": "突尼斯和摩洛哥原先都受我们保护，如今其中一个已经离去。另一个仍保有君主和国旗，但它的君主不再心甘情愿地在我们的文件上签字。它问为什么还要再等。它要求独立，愿保持友好，我们的基地可暂时保留。军队指出，同阿尔及利亚接壤的边境将全线洞开。财政部算了一笔账：留下去得花多少钱。"
+ },
+ "te_meaf46.98.f": {
+  "en": "To the archivist of the Foreign Ministry, from the protocol department. Please send up the originals of the Treaty of the Bardo and the Treaty of Fez, with their boxes. The minister wishes to have them on the table. We are told that the Fez treaty has a stain on its second page, and we should be glad to know if it is coffee, as the Moroccan delegation is likely to ask. The ribbon on the Bardo treaty has come away and may be pinned. We shall need two pens that work. The last time, one of them had to be borrowed from the Bey's nephew.",
+  "zh": "礼宾司致外交部档案保管员：请将《巴尔杜条约》和《非斯条约》的原本连同匣子送上来。部长希望把它们摆在桌上。据告《非斯条约》第二页有一块污渍，烦请查明是否为咖啡，因为摩洛哥代表团很可能会问起。《巴尔杜条约》上的缎带已经脱落，可以用别针别上。我们需要两支能写的笔。上一回，其中一支还是向贝伊的侄子借的。"
+ },
+ "te_meaf46.98.f_one": {
+  "en": "To the archivist of the Foreign Ministry, from the protocol department. Please send up the original of the treaty of protection, with its box. The minister wishes to have it on the table. We are told that there is a stain on the second page, and we should be glad to know if it is coffee, as the other delegation is likely to ask. The ribbon has come away and may be pinned. We shall need two pens that work. The last time, one of them had to be borrowed from the guests.",
+  "zh": "礼宾司致外交部档案保管员：请将保护条约的原本连同匣子送上来。部长希望把它摆在桌上。据告第二页上有一块污渍，烦请查明是否为咖啡，因为对方代表团很可能会问起。缎带已经脱落，可以用别针别上。我们需要两支能写的笔。上一回，其中一支还是向客人借的。"
+ },
+ "te_meaf46.98.t": {
+  "en": "Two Protectorates",
+  "zh": "两个保护国"
+ },
+ "te_meaf46_a_long_war_over": {
+  "en": "The Emergency Over",
+  "zh": "紧急状态结束"
+ },
+ "te_meaf46_a_long_war_over_desc": {
+  "en": "The brigades that fought in Kenya are coming home.",
+  "zh": "曾在肯尼亚作战的各旅正在返国。"
+ },
+ "te_meaf46_a_model_colony": {
+  "en": "A Colony That Governs Itself",
+  "zh": "自治的殖民地"
+ },
+ "te_meaf46_a_model_colony_desc": {
+  "en": "The Gold Coast has a government that its people elected.",
+  "zh": "黄金海岸有了一个由当地人民选出的政府。"
+ },
+ "te_meaf46_abbas_in_opposition": {
+  "en": "Abbas in Opposition",
+  "zh": "在野的阿巴斯"
+ },
+ "te_meaf46_abbas_in_opposition_desc": {
+  "en": "The Algerian Assembly has an opposition, and it speaks good French.",
+  "zh": "阿尔及利亚议会有了一个反对派，而且说得一口好法语。"
+ },
+ "te_meaf46_algeria_bar": {
+  "en": "The FLN's Strength",
+  "zh": "民族解放阵线的实力"
+ },
+ "te_meaf46_algeria_bar_desc": {
+  "en": "How strong the National Liberation Front is, from 0 to 100. At 0 the war is won. At 95 the countryside is lost.",
+  "zh": "民族解放阵线的实力，范围0至100。降至0时战争获胜。达到95时乡村失守。"
+ },
+ "te_meaf46_algeria_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
+ "te_meaf46_algiers_blockaded": {
+  "en": "Algiers Blockaded",
+  "zh": "封锁阿尔及尔"
+ },
+ "te_meaf46_algiers_blockaded_desc": {
+  "en": "No ship and no pay goes to Algiers until the mutiny ends.",
+  "zh": "兵变结束之前，不向阿尔及尔发一艘船、一分饷。"
+ },
+ "te_meaf46_all_called_up": {
+  "en": "Everyone Called Up",
+  "zh": "全民征召"
+ },
+ "te_meaf46_all_called_up_desc": {
+  "en": "Every man and woman who can be spared is in uniform.",
+  "zh": "每一个能抽得出身的男女都穿上了军装。"
+ },
+ "te_meaf46_american_rifles": {
+  "en": "American Rifles",
+  "zh": "美国步枪"
+ },
+ "te_meaf46_american_rifles_desc": {
+  "en": "The United States sells us light arms.",
+  "zh": "美国向我们出售轻武器。"
+ },
+ "te_meaf46_amnesty_button": {
+  "en": "Offer an Amnesty",
+  "zh": "宣布大赦"
+ },
+ "te_meaf46_amnesty_button_desc": {
+  "en": "Fighters who come out of the forest with a green branch won't be hanged.",
+  "zh": "手持绿枝走出丛林的战士不会被绞死。"
+ },
+ "te_meaf46_armed_in_truce": {
+  "en": "Ships during the Truce",
+  "zh": "停战期间到港的船只"
+ },
+ "te_meaf46_armed_in_truce_desc": {
+  "en": "Arms ordered months ago came in while the guns were quiet.",
+  "zh": "数月前订购的军火，趁着枪炮沉默时运到了。"
+ },
+ "te_meaf46_armistice_button": {
+  "en": "Offer an Armistice",
+  "zh": "提议停战"
+ },
+ "te_meaf46_armistice_button_desc": {
+  "en": "We ask the other side to stop where the armies stand.",
+  "zh": "我们要求对方在两军当前位置停下。"
+ },
+ "te_meaf46_arms_inquiry": {
+  "en": "Inquiry into Army Supplies",
+  "zh": "军需供应调查"
+ },
+ "te_meaf46_arms_inquiry_desc": {
+  "en": "Officers who bought bad shells are before a court.",
+  "zh": "购入劣质炮弹的军官正在法庭受审。"
+ },
+ "te_meaf46_army_of_the_frontiers": {
+  "en": "The Army of the Frontiers",
+  "zh": "边境军"
+ },
+ "te_meaf46_army_of_the_frontiers_desc": {
+  "en": "The best-dressed soldiers in Algeria decide who governs it.",
+  "zh": "阿尔及利亚军装最整齐的士兵决定由谁掌权。"
+ },
+ "te_meaf46_as_before": {
+  "en": "As Before",
+  "zh": "一切照旧"
+ },
+ "te_meaf46_as_before_desc": {
+  "en": "The mayor is the same, and so is the policeman.",
+  "zh": "市长还是那个市长，警察还是那个警察。"
+ },
+ "te_meaf46_assembly_first": {
+  "en": "The Assembly First",
+  "zh": "议会优先"
+ },
+ "te_meaf46_assembly_first_desc": {
+  "en": "Algeria argues in a parliament, and slowly writes a constitution.",
+  "zh": "阿尔及利亚在议会里争论，慢慢地写出一部宪法。"
+ },
+ "te_meaf46_back_channel": {
+  "en": "A Back Channel",
+  "zh": "秘密渠道"
+ },
+ "te_meaf46_back_channel_desc": {
+  "en": "Someone who isn't there meets someone else who isn't there, in Tunis.",
+  "zh": "在突尼斯市，一个不在场的人会见另一个不在场的人。"
+ },
+ "te_meaf46_back_to_barracks": {
+  "en": "Back to the Barracks",
+  "zh": "返回兵营"
+ },
+ "te_meaf46_back_to_barracks_desc": {
+  "en": "The officers kept their promise to give up power.",
+  "zh": "军官们信守承诺，交出了权力。"
+ },
+ "te_meaf46_base_rent": {
+  "en": "Rent for the Airfields",
+  "zh": "机场租金"
+ },
+ "te_meaf46_base_rent_desc": {
+  "en": "Foreign air forces pay for their bases in our country.",
+  "zh": "外国空军为在我国的基地付费。"
+ },
+ "te_meaf46_beds_and_bread": {
+  "en": "Beds and Bread",
+  "zh": "床铺与面包"
+ },
+ "te_meaf46_beds_and_bread_desc": {
+  "en": "We feed Algeria's refugees and wounded.",
+  "zh": "我们供养阿尔及利亚的难民和伤员。"
+ },
+ "te_meaf46_behind_the_wire": {
+  "en": "Behind the Wire",
+  "zh": "铁丝网后"
+ },
+ "te_meaf46_behind_the_wire_desc": {
+  "en": "Our troops in Egypt keep to their base.",
+  "zh": "我们驻埃及的部队留在基地内不出。"
+ },
+ "te_meaf46_betrayed": {
+  "en": "Betrayed by Our Allies",
+  "zh": "遭盟友背弃"
+ },
+ "te_meaf46_betrayed_desc": {
+  "en": "The government blames the other Arab armies for the defeat.",
+  "zh": "政府把战败归咎于其他阿拉伯军队。"
+ },
+ "te_meaf46_braves_button": {
+  "en": "Offer the Peace of the Braves",
+  "zh": "提出勇者的和平"
+ },
+ "te_meaf46_braves_button_desc": {
+  "en": "Fighters who come in with a white flag go home unharmed.",
+  "zh": "打着白旗前来投诚的战士，可以安然回家。"
+ },
+ "te_meaf46_brigade_button": {
+  "en": "Send Another Battalion",
+  "zh": "再派一个营"
+ },
+ "te_meaf46_brigade_button_desc": {
+  "en": "More troops go up into the forests for a season.",
+  "zh": "更多部队开进丛林，为期一季。"
+ },
+ "te_meaf46_brotherhood_banned": {
+  "en": "The Brotherhood Banned",
+  "zh": "取缔兄弟会"
+ },
+ "te_meaf46_brotherhood_banned_desc": {
+  "en": "Thousands of members of the Muslim Brotherhood are in prison.",
+  "zh": "数千名穆斯林兄弟会成员身陷囹圄。"
+ },
+ "te_meaf46_cabinet_resigned": {
+  "en": "The Cabinet Resigned",
+  "zh": "内阁辞职"
+ },
+ "te_meaf46_cabinet_resigned_desc": {
+  "en": "The government fell over the war in Palestine.",
+  "zh": "政府因巴勒斯坦战争而倒台。"
+ },
+ "te_meaf46_cairo_burnt": {
+  "en": "Cairo Burned",
+  "zh": "火烧开罗"
+ },
+ "te_meaf46_cairo_burnt_desc": {
+  "en": "Some seven hundred buildings in the middle of Cairo burned on one day.",
+  "zh": "一天之内，开罗市中心约七百栋建筑被焚毁。"
+ },
+ "te_meaf46_call_from_colombey": {
+  "en": "The Call to Colombey",
+  "zh": "召唤科隆贝"
+ },
+ "te_meaf46_call_from_colombey_desc": {
+  "en": "General de Gaulle has a new constitution, a large majority and no patience with parties.",
+  "zh": "戴高乐将军有了一部新宪法、一个庞大的多数，对政党却毫无耐心。"
+ },
+ "te_meaf46_called_up": {
+  "en": "Class of 1956",
+  "zh": "1956年兵"
+ },
+ "te_meaf46_called_up_desc": {
+  "en": "A conscript's service lasts more than two years, and most of it is spent in Algeria.",
+  "zh": "义务兵服役超过两年，大部分时间在阿尔及利亚度过。"
+ },
+ "te_meaf46_camps": {
+  "en": "Refugee Camps",
+  "zh": "难民营"
+ },
+ "te_meaf46_camps_desc": {
+  "en": "People who fled Palestine live in tents outside our towns.",
+  "zh": "逃离巴勒斯坦的人们住在我们城镇外的帐篷里。"
+ },
+ "te_meaf46_canal_garrison": {
+  "en": "The Canal Garrison",
+  "zh": "运河驻军"
+ },
+ "te_meaf46_canal_garrison_desc": {
+  "en": "A large British army sits in the desert beside the Suez Canal.",
+  "zh": "一支庞大的英国军队驻扎在苏伊士运河畔的沙漠中。"
+ },
+ "te_meaf46_canal_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
+ "te_meaf46_canal_is_ours": {
+  "en": "The Last Soldier",
+  "zh": "最后一名士兵"
+ },
+ "te_meaf46_canal_is_ours_desc": {
+  "en": "The last British soldier has left the canal.",
+  "zh": "最后一名英国士兵已经离开运河。"
+ },
+ "te_meaf46_canal_raids": {
+  "en": "Raids on the Base",
+  "zh": "袭击基地"
+ },
+ "te_meaf46_canal_raids_desc": {
+  "en": "Egyptian volunteers attack the depots beside the canal.",
+  "zh": "埃及志愿者袭击运河畔的军需库。"
+ },
+ "te_meaf46_canal_siege": {
+  "en": "Barracks under Siege",
+  "zh": "围困兵营"
+ },
+ "te_meaf46_canal_siege_desc": {
+  "en": "Our troops surround the police barracks at Ismailia and wait.",
+  "zh": "我军包围了伊斯梅利亚的警察营房，静待其变。"
+ },
+ "te_meaf46_canal_struggle": {
+  "en": "The Struggle for the Canal",
+  "zh": "争夺运河的斗争"
+ },
+ "te_meaf46_canal_struggle_desc": {
+  "en": "Egyptians refuse to work for the British base and raid it at night.",
+  "zh": "埃及人拒绝为英军基地做工，并在夜间袭击基地。"
+ },
+ "te_meaf46_case_at_the_un": {
+  "en": "Our Case at the United Nations",
+  "zh": "向联合国申诉"
+ },
+ "te_meaf46_case_at_the_un_desc": {
+  "en": "Trade unions and governments abroad ask who killed Farhat Hached.",
+  "zh": "国外的工会和政府都在追问是谁杀害了法尔哈特·哈谢德。"
+ },
+ "te_meaf46_catroux_stays": {
+  "en": "Catroux in Algiers",
+  "zh": "坐镇阿尔及尔的卡特鲁"
+ },
+ "te_meaf46_catroux_stays_desc": {
+  "en": "The minister for Algeria believes in talking, and the settlers don't talk to him.",
+  "zh": "阿尔及利亚事务部长相信对话，移民却不同他对话。"
+ },
+ "te_meaf46_charter_answered": {
+  "en": "An Answer to the Charter",
+  "zh": "回应宪章"
+ },
+ "te_meaf46_charter_answered_desc": {
+  "en": "The government is talking with the people who wrote the charter.",
+  "zh": "政府正与起草宪章的人会谈。"
+ },
+ "te_meaf46_charter_read": {
+  "en": "The Freedom Charter",
+  "zh": "自由宪章"
+ },
+ "te_meaf46_charter_read_desc": {
+  "en": "The charter was read at Kliptown, and nobody was arrested.",
+  "zh": "宪章在克利普敦宣读，无人被捕。"
+ },
+ "te_meaf46_civilians_again": {
+  "en": "Civilians Again",
+  "zh": "文官复归"
+ },
+ "te_meaf46_civilians_again_desc": {
+  "en": "The officers have handed the government back to the politicians.",
+  "zh": "军官们把政府交还给了政客。"
+ },
+ "te_meaf46_closed_ledgers": {
+  "en": "Closed Ledgers",
+  "zh": "合上的账簿"
+ },
+ "te_meaf46_closed_ledgers_desc": {
+  "en": "Many of Baghdad's bankers and merchants have left with their money.",
+  "zh": "巴格达的许多银行家和商人带着钱走了。"
+ },
+ "te_meaf46_closed_road": {
+  "en": "The Road Closed",
+  "zh": "道路封闭"
+ },
+ "te_meaf46_closed_road_desc": {
+  "en": "We have turned back the refugees from Palestine.",
+  "zh": "我们已将来自巴勒斯坦的难民拒之门外。"
+ },
+ "te_meaf46_cocoa_fund": {
+  "en": "The Cocoa Fund",
+  "zh": "可可基金"
+ },
+ "te_meaf46_cocoa_fund_desc": {
+  "en": "The state keeps part of the cocoa price and builds with it.",
+  "zh": "国家扣留部分可可价款，用来搞建设。"
+ },
+ "te_meaf46_cocoa_paid": {
+  "en": "A Better Price for Cocoa",
+  "zh": "提高可可收购价"
+ },
+ "te_meaf46_cocoa_paid_desc": {
+  "en": "The marketing board pays the farmers more for each load.",
+  "zh": "营销局为每担可可付给农民更高的价钱。"
+ },
+ "te_meaf46_colonel_rules": {
+  "en": "A Colonel in Charge",
+  "zh": "上校掌权"
+ },
+ "te_meaf46_colonel_rules_desc": {
+  "en": "An officer who took power by night governs by decree.",
+  "zh": "一名夜间夺权的军官以法令治国。"
+ },
+ "te_meaf46_command_council": {
+  "en": "The Revolutionary Command Council",
+  "zh": "革命指导委员会"
+ },
+ "te_meaf46_command_council_desc": {
+  "en": "A dozen young officers take every decision that matters.",
+  "zh": "十几名青年军官决定着每一件要事。"
+ },
+ "te_meaf46_constitution_suspended": {
+  "en": "A Constitution Withdrawn",
+  "zh": "撤回宪法"
+ },
+ "te_meaf46_constitution_suspended_desc": {
+  "en": "We took back the Gold Coast's constitution after its first election.",
+  "zh": "首次选举之后，我们收回了黄金海岸的宪法。"
+ },
+ "te_meaf46_czech_rifles": {
+  "en": "Rifles from Prague",
+  "zh": "布拉格的步枪"
+ },
+ "te_meaf46_czech_rifles_desc": {
+  "en": "Czechoslovakia sells us rifles, machine guns and fighter aircraft.",
+  "zh": "捷克斯洛伐克向我们出售步枪、机枪和战斗机。"
+ },
+ "te_meaf46_dam_first": {
+  "en": "A Dam First",
+  "zh": "先建水坝"
+ },
+ "te_meaf46_dam_first_desc": {
+  "en": "The money for guns goes into preparing a dam at Aswan.",
+  "zh": "买枪的钱转而用于筹建阿斯旺的水坝。"
+ },
+ "te_meaf46_deputies_from_algeria": {
+  "en": "A Hundred Muslim Deputies",
+  "zh": "一百名穆斯林议员"
+ },
+ "te_meaf46_deputies_from_algeria_desc": {
+  "en": "Algeria's deputies hold the balance in the Assembly in Paris.",
+  "zh": "阿尔及利亚议员在巴黎的议会中举足轻重。"
+ },
+ "te_meaf46_egypt_given_up": {
+  "en": "Out of Egypt",
+  "zh": "撤出埃及"
+ },
+ "te_meaf46_egypt_given_up_desc": {
+  "en": "The army left Egypt after some seventy years.",
+  "zh": "军队在驻扎大约七十年后离开了埃及。"
+ },
+ "te_meaf46_eight_seats": {
+  "en": "Eight Seats",
+  "zh": "八个议席"
+ },
+ "te_meaf46_eight_seats_desc": {
+  "en": "Africans elect eight members of Kenya's council.",
+  "zh": "非洲人选举肯尼亚议会的八名议员。"
+ },
+ "te_meaf46_emergency": {
+  "en": "State of Emergency",
+  "zh": "紧急状态"
+ },
+ "te_meaf46_emergency_desc": {
+  "en": "Kenya is at war with the fighters in its forests.",
+  "zh": "肯尼亚正与林中的武装人员交战。"
+ },
+ "te_meaf46_empty_towns": {
+  "en": "Empty Towns",
+  "zh": "空城"
+ },
+ "te_meaf46_empty_towns_desc": {
+  "en": "The people of Lydda and Ramle were driven out, and new settlers live in their houses.",
+  "zh": "吕大和拉姆拉的居民被赶走，新移民住进了他们的房屋。"
+ },
+ "te_meaf46_evian_button": {
+  "en": "Send for the FLN",
+  "zh": "请民族解放阵线来谈"
+ },
+ "te_meaf46_evian_button_desc": {
+  "en": "A go-between in Switzerland can arrange a meeting.",
+  "zh": "瑞士的一位中间人可以安排一次会面。"
+ },
+ "te_meaf46_fair_prices": {
+  "en": "Fair Prices in Accra",
+  "zh": "阿克拉的公道价格"
+ },
+ "te_meaf46_fair_prices_desc": {
+  "en": "Old soldiers are getting their pensions, and the shops' prices are watched.",
+  "zh": "老兵领到了抚恤金，商店的物价受到监督。"
+ },
+ "te_meaf46_fight_on": {
+  "en": "One More Push",
+  "zh": "再攻一次"
+ },
+ "te_meaf46_fight_on_desc": {
+  "en": "We would rather take more hills than sign an armistice.",
+  "zh": "我们宁可再多拿几座山头，也不愿签署停战协定。"
+ },
+ "te_meaf46_forest_bar": {
+  "en": "Strength of the Forest Fighters",
+  "zh": "丛林战士的实力"
+ },
+ "te_meaf46_forest_bar_desc": {
+  "en": "The strength of the forest fighters in Kenya, from 0 to 100. The emergency is over at 0.",
+  "zh": "肯尼亚丛林战士的实力，范围0至100。降至0时紧急状态结束。"
+ },
+ "te_meaf46_frozen_shops": {
+  "en": "Frozen Property",
+  "zh": "冻结财产"
+ },
+ "te_meaf46_frozen_shops_desc": {
+  "en": "The shops and accounts of the Jews who left are sealed.",
+  "zh": "离境犹太人的商铺和账户已被查封。"
+ },
+ "te_meaf46_full_cells": {
+  "en": "Full Cells",
+  "zh": "人满为患的牢房"
+ },
+ "te_meaf46_full_cells_desc": {
+  "en": "Thousands of people who broke the apartheid laws are in prison.",
+  "zh": "数千名违反种族隔离法律的人身陷囹圄。"
+ },
+ "te_meaf46_garrison_home": {
+  "en": "The Garrison Comes Home",
+  "zh": "驻军回国"
+ },
+ "te_meaf46_garrison_home_desc": {
+  "en": "The soldiers who sat beside the canal are needed elsewhere.",
+  "zh": "驻守运河畔的士兵另有用武之地。"
+ },
+ "te_meaf46_general_strike": {
+  "en": "General Strike",
+  "zh": "总罢工"
+ },
+ "te_meaf46_general_strike_desc": {
+  "en": "Trains, mines and docks have stopped for Farhat Hached.",
+  "zh": "火车、矿山和码头为法尔哈特·哈谢德而停摆。"
+ },
+ "te_meaf46_generals_obeyed": {
+  "en": "The Generals Obeyed",
+  "zh": "将军得逞"
+ },
+ "te_meaf46_generals_obeyed_desc": {
+  "en": "Everyone has seen who gives the orders.",
+  "zh": "谁在发号施令，大家都看清了。"
+ },
+ "te_meaf46_german_goods": {
+  "en": "Goods from Germany",
+  "zh": "德国货物"
+ },
+ "te_meaf46_german_goods_desc": {
+  "en": "Germany sends steel, ships and machines to pay for its crimes.",
+  "zh": "德国运来钢铁、船只和机器，为自己的罪行赔偿。"
+ },
+ "te_meaf46_good_offices": {
+  "en": "Good Offices",
+  "zh": "斡旋"
+ },
+ "te_meaf46_good_offices_desc": {
+  "en": "An American and an Englishman carry messages between Paris and Tunis.",
+  "zh": "一个美国人和一个英国人在巴黎和突尼斯市之间传话。"
+ },
+ "te_meaf46_government_from_tunis": {
+  "en": "The Government from Tunis",
+  "zh": "来自突尼斯市的政府"
+ },
+ "te_meaf46_government_from_tunis_desc": {
+  "en": "The men who negotiated the peace have to run it.",
+  "zh": "谈成和平的人如今得治理和平。"
+ },
+ "te_meaf46_group_areas": {
+  "en": "Group Areas",
+  "zh": "分区居住"
+ },
+ "te_meaf46_group_areas_desc": {
+  "en": "Every person is registered by race, and whole streets are being moved.",
+  "zh": "人人按种族登记，整条整条街道的居民被迫搬迁。"
+ },
+ "te_meaf46_guests_with_rifles": {
+  "en": "Guests with Rifles",
+  "zh": "带枪的客人"
+ },
+ "te_meaf46_guests_with_rifles_desc": {
+  "en": "An army that isn't ours trains in our hills, and the French fly over it.",
+  "zh": "一支不属于我们的军队在我国山区受训，法国人的飞机从它头顶飞过。"
+ },
+ "te_meaf46_guns_quiet": {
+  "en": "The Guns Are Quiet",
+  "zh": "枪炮沉寂"
+ },
+ "te_meaf46_guns_quiet_desc": {
+  "en": "The armistice in Palestine holds.",
+  "zh": "巴勒斯坦的停战协定仍然有效。"
+ },
+ "te_meaf46_harkis_brought": {
+  "en": "The Harkis Brought Home",
+  "zh": "接回哈基兵"
+ },
+ "te_meaf46_harkis_brought_desc": {
+  "en": "Families from the Aurès live in army huts in the south, and wait for work.",
+  "zh": "来自奥雷斯的家庭住在南方的军营棚屋里，等着找活干。"
+ },
+ "te_meaf46_harkis_left": {
+  "en": "The Harkis Left Behind",
+  "zh": "被抛下的哈基兵"
+ },
+ "te_meaf46_harkis_left_desc": {
+  "en": "Officers have broken their word to men who trusted it, on orders.",
+  "zh": "军官们奉命对信赖他们的人食了言。"
+ },
+ "te_meaf46_held_in_trust": {
+  "en": "Held in Trust",
+  "zh": "代为托管"
+ },
+ "te_meaf46_held_in_trust_desc": {
+  "en": "We hold the west bank until the rest of Palestine is won back.",
+  "zh": "在收复巴勒斯坦其余土地之前，西岸由我们代管。"
+ },
+ "te_meaf46_highlands_open": {
+  "en": "The White Highlands Opened",
+  "zh": "开放白人高地"
+ },
+ "te_meaf46_highlands_open_desc": {
+  "en": "African farmers may buy land that was kept for settlers.",
+  "zh": "非洲农民可以购买原先留给移民的土地。"
+ },
+ "te_meaf46_hofmeyrs_reforms": {
+  "en": "Hofmeyr’s Reforms",
+  "zh": "霍夫迈尔改革"
+ },
+ "te_meaf46_hofmeyrs_reforms_desc": {
+  "en": "Africans in the cities are getting rights step by step.",
+  "zh": "城市里的非洲人正逐步获得权利。"
+ },
+ "te_meaf46_house_searches": {
+  "en": "House Searches",
+  "zh": "挨户搜查"
+ },
+ "te_meaf46_house_searches_desc": {
+  "en": "The army is looking for the Haganah's rifles from house to house.",
+  "zh": "军队正挨家挨户搜查哈加纳的步枪。"
+ },
+ "te_meaf46_ingathering": {
+  "en": "Tent Cities",
+  "zh": "帐篷城"
+ },
+ "te_meaf46_ingathering_desc": {
+  "en": "Hundreds of thousands of immigrants live in tents while houses are built.",
+  "zh": "房屋还在兴建，数十万移民暂住在帐篷里。"
+ },
+ "te_meaf46_inquiry_at_el_biar": {
+  "en": "The Inquiry at El-Biar",
+  "zh": "比亚尔调查"
+ },
+ "te_meaf46_inquiry_at_el_biar_desc": {
+  "en": "Officers are asked about the cellars, on the record.",
+  "zh": "军官们被正式问及那些地窖里的事。"
+ },
+ "te_meaf46_interdependence": {
+  "en": "Independence within Interdependence",
+  "zh": "相互依存中的独立"
+ },
+ "te_meaf46_interdependence_desc": {
+  "en": "Paris has offered both protectorates a phrase that nobody can explain.",
+  "zh": "巴黎向两个保护国提出了一个谁也解释不清的说法。"
+ },
+ "te_meaf46_joint_command": {
+  "en": "A Western Command",
+  "zh": "西方联合司令部"
+ },
+ "te_meaf46_joint_command_desc": {
+  "en": "Egypt shares its defense with Britain and the United States.",
+  "zh": "埃及与英国和美国共担防务。"
+ },
+ "te_meaf46_juin_in_rabat": {
+  "en": "Juin in Rabat",
+  "zh": "朱安坐镇拉巴特"
+ },
+ "te_meaf46_juin_in_rabat_desc": {
+  "en": "A soldier born in Algeria governs Morocco for France.",
+  "zh": "一位生于阿尔及利亚的军人代表法国治理摩洛哥。"
+ },
+ "te_meaf46_kenya_talks_header": {
+  "en": "#title Will be settled when:\\n#!",
+  "zh": "#title 将在以下情况下解决：\\n#!"
+ },
+ "te_meaf46_king_bargains": {
+  "en": "The King’s Bargain",
+  "zh": "国王的交易"
+ },
+ "te_meaf46_king_bargains_desc": {
+  "en": "The king kept his throne by giving the officers ministries.",
+  "zh": "国王把部长职位交给军官，保住了王位。"
+ },
+ "te_meaf46_king_stays_away": {
+  "en": "The King Stayed Away",
+  "zh": "国王缺席"
+ },
+ "te_meaf46_king_stays_away_desc": {
+  "en": "King Abdullah didn't dare to pray in Jerusalem.",
+  "zh": "阿卜杜拉国王不敢去耶路撒冷礼拜。"
+ },
+ "te_meaf46_kings_cabinets": {
+  "en": "The King’s Cabinets",
+  "zh": "国王的内阁"
+ },
+ "te_meaf46_kings_cabinets_desc": {
+  "en": "The king appoints one prime minister after another.",
+  "zh": "国王一个接一个地任命首相。"
+ },
+ "te_meaf46_land_handed_out": {
+  "en": "Land Handed Out",
+  "zh": "分发土地"
+ },
+ "te_meaf46_land_handed_out_desc": {
+  "en": "The big estates are being cut into plots for tenants.",
+  "zh": "大地产正被分成小块交给佃农。"
+ },
+ "te_meaf46_land_tax": {
+  "en": "A Tax on Estates",
+  "zh": "地产税"
+ },
+ "te_meaf46_land_tax_desc": {
+  "en": "Owners of big estates pay several times more than they did.",
+  "zh": "大地产主缴的税是过去的数倍。"
+ },
+ "te_meaf46_leave_button": {
+  "en": "Talk about the Base",
+  "zh": "商谈基地问题"
+ },
+ "te_meaf46_leave_button_desc": {
+  "en": "We take up the question of the canal base now instead of waiting until 1954.",
+  "zh": "我们现在就处理运河基地问题，而不等到1954年。"
+ },
+ "te_meaf46_legion_attacks": {
+  "en": "The Legion Goes to the Sea",
+  "zh": "军团向海进军"
+ },
+ "te_meaf46_legion_attacks_desc": {
+  "en": "The Arab Legion has orders to reach the coast.",
+  "zh": "阿拉伯军团奉命打到海岸。"
+ },
+ "te_meaf46_legion_holds": {
+  "en": "The Legion on the Hills",
+  "zh": "山头上的军团"
+ },
+ "te_meaf46_legion_holds_desc": {
+  "en": "The Arab Legion has orders to hold the hills and the old city.",
+  "zh": "阿拉伯军团奉命守住山地和老城。"
+ },
+ "te_meaf46_line_header": {
+  "en": "#title Will end in an armistice when:\\n#!",
+  "zh": "#title 将在以下情况下以停战协定告终：\\n#!"
+ },
+ "te_meaf46_loud_parliament": {
+  "en": "A Loud Parliament",
+  "zh": "喧闹的议会"
+ },
+ "te_meaf46_loud_parliament_desc": {
+  "en": "The opposition sits in parliament and asks about everything.",
+  "zh": "反对派坐在议会里，事事质问。"
+ },
+ "te_meaf46_maghreb_header": {
+  "en": "#title Will end when:\\n#!",
+  "zh": "#title 将在以下情况下结束：\\n#!"
+ },
+ "te_meaf46_mandate_as_before": {
+  "en": "A Mandate as Before",
+  "zh": "托管一如既往"
+ },
+ "te_meaf46_mandate_as_before_desc": {
+  "en": "We govern South West Africa and send the United Nations no reports.",
+  "zh": "我们照旧治理西南非洲，不向联合国提交任何报告。"
+ },
+ "te_meaf46_mers_el_kebir": {
+  "en": "Mers el-Kébir",
+  "zh": "米尔斯克比尔"
+ },
+ "te_meaf46_mers_el_kebir_desc": {
+  "en": "The fleet keeps its harbor near Oran.",
+  "zh": "舰队保留奥兰附近的军港。"
+ },
+ "te_meaf46_name_abbas": {
+  "en": "Abbas",
+  "zh": "阿巴斯"
+ },
+ "te_meaf46_name_abdel_nasser": {
+  "en": "Abdel Nasser",
+  "zh": "阿卜杜勒·纳赛尔"
+ },
+ "te_meaf46_name_ahmed": {
+  "en": "Ahmed",
+  "zh": "艾哈迈德"
+ },
+ "te_meaf46_name_ahmed_fuad": {
+  "en": "Ahmed Fuad",
+  "zh": "艾哈迈德·福阿德"
+ },
+ "te_meaf46_name_al_atassi": {
+  "en": "al-Atassi",
+  "zh": "阿塔西"
+ },
+ "te_meaf46_name_al_sadawi": {
+  "en": "al-Sadawi",
+  "zh": "萨达维"
+ },
+ "te_meaf46_name_al_senussi": {
+  "en": "al-Senussi",
+  "zh": "赛努西"
+ },
+ "te_meaf46_name_al_zaim": {
+  "en": "al-Za'im",
+  "zh": "扎伊姆"
+ },
+ "te_meaf46_name_bashir": {
+  "en": "Bashir",
+  "zh": "巴希尔"
+ },
+ "te_meaf46_name_ben_arafa": {
+  "en": "Ben Arafa",
+  "zh": "本·阿拉法"
+ },
+ "te_meaf46_name_ben_bella": {
+  "en": "Ben Bella",
+  "zh": "本·贝拉"
+ },
+ "te_meaf46_name_ben_khedda": {
+  "en": "Ben Khedda",
+  "zh": "本·赫达"
+ },
+ "te_meaf46_name_ben_youssef": {
+  "en": "Ben Youssef",
+  "zh": "本·优素福"
+ },
+ "te_meaf46_name_benyoucef": {
+  "en": "Benyoucef",
+  "zh": "本优素福"
+ },
+ "te_meaf46_name_bourguiba": {
+  "en": "Bourguiba",
+  "zh": "布尔吉巴"
+ },
+ "te_meaf46_name_danquah": {
+  "en": "Danquah",
+  "zh": "丹夸"
+ },
+ "te_meaf46_name_ferhat": {
+  "en": "Ferhat",
+  "zh": "费尔哈特"
+ },
+ "te_meaf46_name_gamal": {
+  "en": "Gamal",
+  "zh": "贾迈勒"
+ },
  "te_meaf46_name_gold_coast": {
   "en": "Gold Coast",
   "zh": "黄金海岸"
+ },
+ "te_meaf46_name_gold_coast_adj": {
+  "en": "Gold Coast",
+  "zh": "黄金海岸"
+ },
+ "te_meaf46_name_habib": {
+  "en": "Habib",
+  "zh": "哈比卜"
+ },
+ "te_meaf46_name_hashim": {
+  "en": "Hashim",
+  "zh": "哈希姆"
+ },
+ "te_meaf46_name_husni": {
+  "en": "Husni",
+  "zh": "胡斯尼"
+ },
+ "te_meaf46_name_hussein": {
+  "en": "Hussein",
+  "zh": "侯赛因"
+ },
+ "te_meaf46_name_idris": {
+  "en": "Idris",
+  "zh": "伊德里斯"
+ },
+ "te_meaf46_name_kwame": {
+  "en": "Kwame",
+  "zh": "克瓦米"
+ },
+ "te_meaf46_name_mohammed": {
+  "en": "Mohammed",
+  "zh": "穆罕默德"
+ },
+ "te_meaf46_name_muhammad": {
+  "en": "Muhammad",
+  "zh": "穆罕默德"
+ },
+ "te_meaf46_name_naguib": {
+  "en": "Naguib",
+  "zh": "纳吉布"
+ },
+ "te_meaf46_name_nkrumah": {
+  "en": "Nkrumah",
+  "zh": "恩克鲁玛"
+ },
+ "te_meaf46_name_of_egypt": {
+  "en": "of Egypt",
+  "zh": "埃及"
+ },
+ "te_meaf46_name_of_jordan": {
+  "en": "of Jordan",
+  "zh": "（约旦）"
+ },
+ "te_meaf46_name_salah": {
+  "en": "Salah",
+  "zh": "萨拉赫"
+ },
+ "te_meaf46_names_taken": {
+  "en": "Names Taken",
+  "zh": "记下姓名"
+ },
+ "te_meaf46_names_taken_desc": {
+  "en": "The police have a list of everyone who was at Kliptown.",
+  "zh": "警方掌握了克利普敦到场所有人的名单。"
+ },
+ "te_meaf46_nasser_rules": {
+  "en": "Nasser in Charge",
+  "zh": "纳赛尔掌权"
+ },
+ "te_meaf46_nasser_rules_desc": {
+  "en": "One party and one man speak for Egypt.",
+  "zh": "一个党、一个人代表埃及发声。"
+ },
+ "te_meaf46_national_coalition": {
+  "en": "A National Government",
+  "zh": "民族政府"
+ },
+ "te_meaf46_national_coalition_desc": {
+  "en": "Malan and Smuts's party share the ministries.",
+  "zh": "马兰与史末资的党分掌各部。"
+ },
+ "te_meaf46_new_citizens": {
+  "en": "New Citizens",
+  "zh": "新公民"
+ },
+ "te_meaf46_new_citizens_desc": {
+  "en": "Refugees from Palestine may become citizens and work where they like.",
+  "zh": "来自巴勒斯坦的难民可以成为公民，随意择业。"
+ },
+ "te_meaf46_no_half_measures": {
+  "en": "No Half Measures",
+  "zh": "绝不折中"
+ },
+ "te_meaf46_no_half_measures_desc": {
+  "en": "Ben Youssef's followers won't settle for home rule.",
+  "zh": "本·优素福的追随者不会满足于自治。"
+ },
+ "te_meaf46_no_majority_for_change": {
+  "en": "Smuts Holds On",
+  "zh": "史末资守住了"
+ },
+ "te_meaf46_no_majority_for_change_desc": {
+  "en": "The United Party won with fewer seats and doesn't dare to change much.",
+  "zh": "统一党以较少的席位获胜，不敢做多大改变。"
+ },
+ "te_meaf46_no_parties": {
+  "en": "No Parties",
+  "zh": "禁止政党"
+ },
+ "te_meaf46_no_parties_desc": {
+  "en": "The king has forbidden political parties.",
+  "zh": "国王已禁止组建政党。"
+ },
+ "te_meaf46_no_rent": {
+  "en": "No Foreign Bases",
+  "zh": "不设外国基地"
+ },
+ "te_meaf46_no_rent_desc": {
+  "en": "We have turned down the rent for our airfields.",
+  "zh": "我们拒绝了机场的租金。"
+ },
+ "te_meaf46_no_single_command": {
+  "en": "No Common Command",
+  "zh": "没有统一指挥"
+ },
+ "te_meaf46_no_single_command_desc": {
+  "en": "Each Arab army fights to a plan of its own.",
+  "zh": "每支阿拉伯军队都按自己的计划作战。"
+ },
+ "te_meaf46_no_truce": {
+  "en": "The Truce Refused",
+  "zh": "拒绝停战"
+ },
+ "te_meaf46_no_truce_desc": {
+  "en": "We turned down the Security Council's request to stop shooting.",
+  "zh": "我们拒绝了安全理事会的停火要求。"
+ },
+ "te_meaf46_oil_of_the_sahara": {
+  "en": "Oil of the Sahara",
+  "zh": "撒哈拉石油"
+ },
+ "te_meaf46_oil_of_the_sahara_desc": {
+  "en": "French companies pump the oil at Hassi Messaoud and pay for it in francs.",
+  "zh": "法国公司在哈西迈萨乌德开采石油，以法郎付款。"
+ },
+ "te_meaf46_on_guard": {
+  "en": "On Guard",
+  "zh": "严阵以待"
+ },
+ "te_meaf46_on_guard_desc": {
+  "en": "The army comes first, because the neighbors have signed only an armistice.",
+  "zh": "军队优先，因为邻国签的只是一纸停战协定。"
+ },
+ "te_meaf46_one_army": {
+  "en": "One Army",
+  "zh": "一支军队"
+ },
+ "te_meaf46_one_army_desc": {
+  "en": "The Stern Gang and the Irgun have been disbanded.",
+  "zh": "斯特恩帮和伊尔贡已被解散。"
+ },
+ "te_meaf46_one_law": {
+  "en": "One Law",
+  "zh": "一视同仁"
+ },
+ "te_meaf46_one_law_desc": {
+  "en": "Everyone here has the same vote and the same courts as in France.",
+  "zh": "这里人人享有与法国本土相同的选票和法庭。"
+ },
+ "te_meaf46_one_list": {
+  "en": "One List of Voters",
+  "zh": "单一选民名册"
+ },
+ "te_meaf46_one_list_desc": {
+  "en": "Everyone in Algeria votes on the same list, and the settlers' newspapers write of nothing else.",
+  "zh": "阿尔及利亚人人在同一名册上投票，移民的报纸不谈别的。"
+ },
+ "te_meaf46_one_ministry": {
+  "en": "One Set of Ministries",
+  "zh": "一套部门"
+ },
+ "te_meaf46_one_ministry_desc": {
+  "en": "The three provinces have lost their own governments.",
+  "zh": "三个省失去了各自的政府。"
+ },
+ "te_meaf46_one_step_at_a_time": {
+  "en": "One Step at a Time",
+  "zh": "步步为营"
+ },
+ "te_meaf46_one_step_at_a_time_desc": {
+  "en": "Bourguiba took home rule and is asking for the rest.",
+  "zh": "布尔吉巴接受了自治，正在争取其余的部分。"
+ },
+ "te_meaf46_open_frontier": {
+  "en": "An Open Frontier",
+  "zh": "敞开的边境"
+ },
+ "te_meaf46_open_frontier_desc": {
+  "en": "The FLN's columns come and go over Algeria's borders.",
+  "zh": "民族解放阵线的队伍在阿尔及利亚边境上来去自如。"
+ },
+ "te_meaf46_overseas_volunteers": {
+  "en": "Volunteers from Overseas",
+  "zh": "海外志愿者"
+ },
+ "te_meaf46_overseas_volunteers_desc": {
+  "en": "Pilots and gunners who served in the world war have come to help.",
+  "zh": "在世界大战中服过役的飞行员和炮手前来助战。"
+ },
+ "te_meaf46_own_flag": {
+  "en": "Our Own Flag",
+  "zh": "自己的旗帜"
+ },
+ "te_meaf46_own_flag_desc": {
+  "en": "The protectorate is over, and the country governs itself.",
+  "zh": "保护国时代已经结束，国家实现了自治。"
+ },
+ "te_meaf46_own_people_first": {
+  "en": "Our Own People First",
+  "zh": "自己人优先"
+ },
+ "te_meaf46_own_people_first_desc": {
+  "en": "The National Party puts Afrikaners into every office.",
+  "zh": "国民党把阿非利卡人安插进各个职位。"
+ },
+ "te_meaf46_palestine_war_name": {
+  "en": "War for Palestine",
+  "zh": "巴勒斯坦战争"
+ },
+ "te_meaf46_palestine_won": {
+  "en": "Palestine Won",
+  "zh": "赢得巴勒斯坦"
+ },
+ "te_meaf46_palestine_won_desc": {
+  "en": "Our army won the war for Palestine.",
+  "zh": "我军赢得了巴勒斯坦战争。"
+ },
+ "te_meaf46_pardon": {
+  "en": "The Pardon",
+  "zh": "赦免"
+ },
+ "te_meaf46_pardon_desc": {
+  "en": "Nasser pardoned the man who shot at him.",
+  "zh": "纳赛尔赦免了向他开枪的人。"
+ },
+ "te_meaf46_pass_books": {
+  "en": "Pass Books",
+  "zh": "通行证"
+ },
+ "te_meaf46_pass_books_desc": {
+  "en": "Every African has to carry a pass book.",
+  "zh": "每个非洲人都必须随身携带通行证。"
+ },
+ "te_meaf46_patience_bar": {
+  "en": "Patience in France",
+  "zh": "法国的耐心"
+ },
+ "te_meaf46_patience_bar_desc": {
+  "en": "How long France will go on with the war, from 100 down to 0. At 25, or at 50 from May 1958, the generals in Algiers may turn against Paris. At 5 talks begin.",
+  "zh": "法国还愿意将战争打多久，从100降到0。降至25时（自1958年5月起为50），阿尔及尔的将军们可能倒戈反对巴黎。降至5时开始会谈。"
+ },
+ "te_meaf46_plot_stopped": {
+  "en": "The Plot That Failed",
+  "zh": "失败的密谋"
+ },
+ "te_meaf46_plot_stopped_desc": {
+  "en": "Officers who planned a coup are in prison, and the army is being searched for more.",
+  "zh": "密谋政变的军官已经入狱，军队中正在搜捕更多同党。"
+ },
+ "te_meaf46_prague_arms": {
+  "en": "Tanks for Cotton",
+  "zh": "棉花换坦克"
+ },
+ "te_meaf46_prague_arms_desc": {
+  "en": "Czechoslovakia sells us tanks and jet aircraft for cotton.",
+  "zh": "捷克斯洛伐克向我们出售坦克和喷气式飞机，以棉花偿付。"
+ },
+ "te_meaf46_protectorates_over": {
+  "en": "The Protectorates Ended",
+  "zh": "保护国时代终结"
+ },
+ "te_meaf46_protectorates_over_desc": {
+  "en": "France has let Morocco and Tunisia go.",
+  "zh": "法国放手让摩洛哥和突尼斯独立。"
+ },
+ "te_meaf46_public_safety": {
+  "en": "Committees of Public Safety",
+  "zh": "救国委员会"
+ },
+ "te_meaf46_public_safety_act": {
+  "en": "The Public Safety Act",
+  "zh": "公共安全法"
+ },
+ "te_meaf46_public_safety_act_desc": {
+  "en": "The government can suspend the law wherever it sees a danger.",
+  "zh": "凡政府认为有危险之处，均可中止法律。"
+ },
+ "te_meaf46_public_safety_desc": {
+  "en": "Officers govern the departments, and paratroops guard the radio.",
+  "zh": "军官治理各省，伞兵把守电台。"
+ },
+ "te_meaf46_quiet_inquiry": {
+  "en": "A Slow Inquiry",
+  "zh": "缓慢的调查"
+ },
+ "te_meaf46_quiet_inquiry_desc": {
+  "en": "Nobody has been charged with the murder of Count Bernadotte.",
+  "zh": "贝纳多特伯爵遇害一案，至今无人被起诉。"
+ },
+ "te_meaf46_raid_button": {
+  "en": "Raid the Base",
+  "zh": "袭击基地"
+ },
+ "te_meaf46_raid_button_desc": {
+  "en": "Volunteers attack the British depots beside the canal by night.",
+  "zh": "志愿者趁夜袭击运河之畔的英军仓库。"
+ },
+ "te_meaf46_raided": {
+  "en": "Raids across the Border",
+  "zh": "越境袭击"
+ },
+ "te_meaf46_raided_desc": {
+  "en": "Volunteers and guns from Egypt cross the border at night.",
+  "zh": "来自埃及的志愿者和枪支趁夜越过边境。"
+ },
+ "te_meaf46_ration_books": {
+  "en": "Ration Books",
+  "zh": "配给簿"
+ },
+ "te_meaf46_ration_books_desc": {
+  "en": "We turned down Germany's money, and food is short.",
+  "zh": "我们拒绝了德国的钱，而粮食短缺。"
+ },
+ "te_meaf46_ready_made_result": {
+  "en": "Ready-Made Results",
+  "zh": "内定的结果"
+ },
+ "te_meaf46_ready_made_result_desc": {
+  "en": "Everyone in Algeria knows how its assembly was elected.",
+  "zh": "阿尔及利亚人人都清楚议会是怎么选出来的。"
+ },
+ "te_meaf46_recognized": {
+  "en": "Recognized",
+  "zh": "获得承认"
+ },
+ "te_meaf46_recognized_desc": {
+  "en": "The neighbors have signed a peace and opened their borders.",
+  "zh": "邻国签署了和约，开放了边境。"
+ },
+ "te_meaf46_regency": {
+  "en": "A Regency",
+  "zh": "摄政"
+ },
+ "te_meaf46_regency_desc": {
+  "en": "Regents sign for a king who is still at school.",
+  "zh": "国王还在上学，由摄政代为签署。"
+ },
+ "te_meaf46_regions_paid": {
+  "en": "The Regions’ Share",
+  "zh": "地区分成"
+ },
+ "te_meaf46_regions_paid_desc": {
+  "en": "Asante and the north keep part of what they earn.",
+  "zh": "阿散蒂和北方保留一部分自己的收入。"
+ },
+ "te_meaf46_regulars_only": {
+  "en": "Regulars Only",
+  "zh": "只用正规军"
+ },
+ "te_meaf46_regulars_only_desc": {
+  "en": "The war in Algeria is left to those who signed up for it.",
+  "zh": "阿尔及利亚的战争交给自愿从军的人去打。"
+ },
+ "te_meaf46_republic_beside_ours": {
+  "en": "A Republic Beside Ours",
+  "zh": "并肩的共和国"
+ },
+ "te_meaf46_republic_beside_ours_desc": {
+  "en": "Algeria governs itself in union with France.",
+  "zh": "阿尔及利亚在与法国的联合中实行自治。"
+ },
+ "te_meaf46_republic_declared": {
+  "en": "A Republic",
+  "zh": "共和国"
+ },
+ "te_meaf46_republic_declared_desc": {
+  "en": "Egypt has put an end to its monarchy.",
+  "zh": "埃及废除了君主制。"
+ },
+ "te_meaf46_republic_defended": {
+  "en": "The Republic Defended",
+  "zh": "捍卫共和国"
+ },
+ "te_meaf46_republic_defended_desc": {
+  "en": "Parliament has faced down its generals, and nobody is sure that they are finished.",
+  "zh": "议会压服了自己的将军们，但谁也不敢说他们就此罢休。"
+ },
+ "te_meaf46_right_of_return": {
+  "en": "The Right to Come Back",
+  "zh": "重返的权利"
+ },
+ "te_meaf46_right_of_return_desc": {
+  "en": "We gave up the canal base and may use it again in a war.",
+  "zh": "我们放弃了运河基地，一旦开战仍可重新使用。"
+ },
+ "te_meaf46_sebha_airstrip": {
+  "en": "The Airstrip at Sebha",
+  "zh": "塞卜哈的简易机场"
+ },
+ "te_meaf46_sebha_airstrip_desc": {
+  "en": "French aircraft may land in the Fezzan for five years.",
+  "zh": "法国飞机可在五年内于费赞降落。"
+ },
+ "te_meaf46_seized_editions": {
+  "en": "Seized Editions",
+  "zh": "查扣的版面"
+ },
+ "te_meaf46_seized_editions_desc": {
+  "en": "Newspapers appear with white columns, and banned books sell well.",
+  "zh": "报纸开着天窗出版，禁书却很畅销。"
+ },
+ "te_meaf46_seretse_exiled": {
+  "en": "A Chief in Exile",
+  "zh": "流亡的酋长"
+ },
+ "te_meaf46_seretse_exiled_desc": {
+  "en": "We keep Seretse Khama away from his people because of his marriage.",
+  "zh": "因为塞雷茨·卡马的婚姻，我们不让他回到族人身边。"
+ },
+ "te_meaf46_seven_years_over": {
+  "en": "The Conscripts Come Home",
+  "zh": "义务兵回家"
+ },
+ "te_meaf46_seven_years_over_desc": {
+  "en": "The army is smaller, and it isn't fighting anywhere.",
+  "zh": "军队缩小了，而且哪里都不用打仗。"
+ },
+ "te_meaf46_ships_admitted": {
+  "en": "The Ships Let In",
+  "zh": "放船入港"
+ },
+ "te_meaf46_ships_admitted_desc": {
+  "en": "A hundred thousand Jewish refugees a year may land.",
+  "zh": "每年可有十万名犹太难民登岸。"
+ },
+ "te_meaf46_signs_come_down": {
+  "en": "The Signs Come Down",
+  "zh": "摘下标牌"
+ },
+ "te_meaf46_signs_come_down_desc": {
+  "en": "The government has taken the signs for Europeans off the doors.",
+  "zh": "政府已将门上的“欧洲人专用”标牌摘下。"
+ },
+ "te_meaf46_six_arrested": {
+  "en": "The Six in Prison",
+  "zh": "狱中六人"
+ },
+ "te_meaf46_six_arrested_desc": {
+  "en": "Six politicians from the Gold Coast were arrested for a riot that they didn't start.",
+  "zh": "黄金海岸的六名政治人物因一场并非由他们挑起的骚乱而被捕。"
+ },
+ "te_meaf46_slim_majority": {
+  "en": "A Majority of Five",
+  "zh": "五席多数"
+ },
+ "te_meaf46_slim_majority_desc": {
+  "en": "The government can lose any vote if a few members are ill.",
+  "zh": "只要几名议员病倒，政府就可能输掉任何一次表决。"
+ },
+ "te_meaf46_soustelles_plan": {
+  "en": "Soustelle’s Plan",
+  "zh": "苏斯戴尔计划"
+ },
+ "te_meaf46_soustelles_plan_desc": {
+  "en": "Roads, schools and loans for land, wherever the roads are still open.",
+  "zh": "修路、办学、发放购地贷款，但凡道路还通的地方都办。"
+ },
+ "te_meaf46_statute_of_algeria": {
+  "en": "Two Colleges",
+  "zh": "两个选举团"
+ },
+ "te_meaf46_statute_of_algeria_desc": {
+  "en": "Algeria's Muslims have their own half of an assembly, and find it a small one.",
+  "zh": "阿尔及利亚的穆斯林在议会中拥有自己的一半席位，却觉得这一半太小。"
+ },
+ "te_meaf46_stayed_out": {
+  "en": "Out of the War",
+  "zh": "置身战争之外"
+ },
+ "te_meaf46_stayed_out_desc": {
+  "en": "The government kept out of the war for Palestine while its neighbors went.",
+  "zh": "邻国纷纷参战时，政府没有卷入巴勒斯坦战争。"
+ },
+ "te_meaf46_sultan_signs": {
+  "en": "The Sultan Signs",
+  "zh": "苏丹签字"
+ },
+ "te_meaf46_sultan_signs_desc": {
+  "en": "The Sultan of Morocco signed our reforms with an army outside his palace.",
+  "zh": "摩洛哥苏丹在宫外大军压境之下签署了我们的改革方案。"
+ },
+ "te_meaf46_sweep_button": {
+  "en": "Launch a Sweep",
+  "zh": "发动扫荡"
+ },
+ "te_meaf46_sweep_button_desc": {
+  "en": "Helicopters and reserves comb one range of mountains after another.",
+  "zh": "直升机和预备役部队逐一梳篦一座又一座山脉。"
+ },
+ "te_meaf46_talals_constitution": {
+  "en": "Talal’s Constitution",
+  "zh": "塔拉勒的宪法"
+ },
+ "te_meaf46_talals_constitution_desc": {
+  "en": "King Talal wants ministers who answer to parliament.",
+  "zh": "塔拉勒国王希望大臣对议会负责。"
+ },
+ "te_meaf46_talks_button": {
+  "en": "Settle It Now",
+  "zh": "现在解决"
+ },
+ "te_meaf46_talks_button_desc": {
+  "en": "We take up the question of both protectorates now instead of waiting until 1956.",
+  "zh": "我们现在就处理两个保护国的问题，而不等到1956年。"
+ },
+ "te_meaf46_talks_go_on": {
+  "en": "The Talks Go On",
+  "zh": "会谈继续"
+ },
+ "te_meaf46_talks_go_on_desc": {
+  "en": "The government is still negotiating with London about the base.",
+  "zh": "政府仍在与伦敦就基地问题谈判。"
+ },
+ "te_meaf46_tangier_speech": {
+  "en": "The Speech at Tangier",
+  "zh": "丹吉尔的演说"
+ },
+ "te_meaf46_tangier_speech_desc": {
+  "en": "The Sultan spoke for Morocco and left out the thanks to France.",
+  "zh": "苏丹为摩洛哥发声，却略去了对法国的致谢。"
+ },
+ "te_meaf46_terms_in_algeria": {
+  "en": "Terms in Algeria",
+  "zh": "阿尔及利亚的和谈条件"
+ },
+ "te_meaf46_terms_in_algeria_desc": {
+  "en": "France is talking to men whom it called bandits.",
+  "zh": "法国正在同曾被它称作土匪的人会谈。"
+ },
+ "te_meaf46_terms_in_kenya": {
+  "en": "Terms in Kenya",
+  "zh": "肯尼亚的和谈条件"
+ },
+ "te_meaf46_terms_in_kenya_desc": {
+  "en": "The government made an agreement with men whom it had called terrorists.",
+  "zh": "政府与曾被它称作恐怖分子的人达成了协议。"
+ },
+ "te_meaf46_throne_council": {
+  "en": "A Council of the Throne",
+  "zh": "王位委员会"
+ },
+ "te_meaf46_throne_council_desc": {
+  "en": "Four men whom hardly anyone knows stand in for Morocco's sultan.",
+  "zh": "四个几乎无人认识的人代行摩洛哥苏丹之职。"
+ },
+ "te_meaf46_title_deeds": {
+  "en": "Title Deeds",
+  "zh": "地契"
+ },
+ "te_meaf46_title_deeds_desc": {
+  "en": "Kikuyu families farm one piece of land each and may grow coffee.",
+  "zh": "基库尤家庭各自耕种一块土地，并可种植咖啡。"
+ },
+ "te_meaf46_transistor_victory": {
+  "en": "The Transistors’ Victory",
+  "zh": "晶体管的胜利"
+ },
+ "te_meaf46_transistor_victory_desc": {
+  "en": "The conscripts listened to Paris and stayed in their barracks.",
+  "zh": "义务兵听从了巴黎的广播，留在营房里。"
+ },
+ "te_meaf46_treaty_libya_GBR": {
+  "en": "Treaty of Friendship with Britain",
+  "zh": "与英国的友好条约"
+ },
+ "te_meaf46_treaty_libya_USA": {
+  "en": "Agreement on Wheelus Field",
+  "zh": "惠勒斯机场协定"
+ },
+ "te_meaf46_truce": {
+  "en": "Four Weeks’ Truce",
+  "zh": "四周停战"
+ },
+ "te_meaf46_truce_desc": {
+  "en": "The United Nations has asked both sides to hold their fire for four weeks.",
+  "zh": "联合国要求双方停火四周。"
+ },
+ "te_meaf46_tt_abbas": {
+  "en": "Ferhat Abbas governs Algeria.",
+  "zh": "费尔哈特·阿巴斯治理阿尔及利亚。"
+ },
+ "te_meaf46_tt_abrogate": {
+  "en": "We and Britain get a journal entry about the British army beside the Suez Canal.",
+  "zh": "我们和英国获得一个关于苏伊士运河畔英军的日志条目。"
+ },
+ "te_meaf46_tt_airlift": {
+  "en": "For a year about 9,500 Jews a month leave Iraq for Israel, as long as the two countries aren't at war.",
+  "zh": "一年内，只要伊拉克与以色列两国未处于战争状态，每月约有9,500名犹太人离开伊拉克前往以色列。"
+ },
+ "te_meaf46_tt_alg_a_year": {
+  "en": "The war has gone on for a year.",
+  "zh": "战争已持续一年。"
+ },
+ "te_meaf46_tt_alg_autonomy": {
+  "en": "Algeria becomes a country of its own under French protection, and Ferhat Abbas governs it.",
+  "zh": "阿尔及利亚成为受法国保护的单独国家，由费尔哈特·阿巴斯治理。"
+ },
+ "te_meaf46_tt_alg_begins_12": {
+  "en": "The war in Algeria begins. The FLN's strength is 12 out of 100.",
+  "zh": "阿尔及利亚战争爆发。民族解放阵线的实力为12（满分100）。"
+ },
+ "te_meaf46_tt_alg_begins_15": {
+  "en": "The war in Algeria begins. The FLN's strength is 15 out of 100.",
+  "zh": "阿尔及利亚战争爆发。民族解放阵线的实力为15（满分100）。"
+ },
+ "te_meaf46_tt_alg_begins_20": {
+  "en": "The war in Algeria begins. The FLN's strength is 20 out of 100.",
+  "zh": "阿尔及利亚战争爆发。民族解放阵线的实力为20（满分100）。"
+ },
+ "te_meaf46_tt_alg_choice_dropped": {
+  "en": "The promise of a choice is taken back.",
+  "zh": "自行抉择的承诺被收回。"
+ },
+ "te_meaf46_tt_alg_conscripts": {
+  "en": "With conscripts in Algeria, the FLN's strength grows by 1 less each month. The war costs more and wears patience down by 0.4 more each month.",
+  "zh": "应征兵进驻阿尔及利亚后，民族解放阵线的实力每月增长减少1。战争花费更高，耐心每月额外消耗0.4。"
+ },
+ "te_meaf46_tt_alg_free": {
+  "en": "Algeria becomes independent with all of its land, and the war is over. Most of the settlers leave for France.",
+  "zh": "阿尔及利亚带着全部领土独立，战争结束。大部分移民离开前往法国。"
+ },
+ "te_meaf46_tt_alg_friend": {
+  "en": "Algeria becomes independent with all of its land, and Ferhat Abbas governs it. Some of the settlers leave for France.",
+  "zh": "阿尔及利亚带着全部领土独立，由费尔哈特·阿巴斯治理。部分移民离开前往法国。"
+ },
+ "te_meaf46_tt_alg_grievance": {
+  "en": "Algeria's young nationalists lose faith in elections.",
+  "zh": "阿尔及利亚的青年民族主义者对选举失去信心。"
+ },
+ "te_meaf46_tt_alg_line": {
+  "en": "The line along the frontier cuts the FLN off from its camps, and its strength grows by 0.8 less each month.",
+  "zh": "边境防线切断了民族解放阵线与其营地的联系，它的实力每月增长减少0.8。"
+ },
+ "te_meaf46_tt_alg_no_break": {
+  "en": "No talks were broken off in the last 400 days.",
+  "zh": "过去400天内没有会谈破裂。"
+ },
+ "te_meaf46_tt_alg_no_truce": {
+  "en": "The FLN refuses.",
+  "zh": "民族解放阵线拒绝。"
+ },
+ "te_meaf46_tt_alg_not_asked": {
+  "en": "No talks are under way.",
+  "zh": "目前没有正在进行的会谈。"
+ },
+ "te_meaf46_tt_alg_offensive": {
+  "en": "Great offensives begin in Algeria. For 22 months the FLN's strength grows by 1.25 less each month.",
+  "zh": "阿尔及利亚展开大规模攻势。22个月内，民族解放阵线的实力每月增长减少1.25。"
+ },
+ "te_meaf46_tt_alg_paras": {
+  "en": "The paratroops have the powers of the police in Algiers.",
+  "zh": "伞兵在阿尔及尔拥有警察权力。"
+ },
+ "te_meaf46_tt_alg_partition": {
+  "en": "Constantine and the eastern Sahara become an independent Algeria, and the war is over. Oran, Algiers and the western Sahara stay French.",
+  "zh": "君士坦丁和撒哈拉东部成为独立的阿尔及利亚，战争结束。奥兰、阿尔及尔和撒哈拉西部仍属法国。"
+ },
+ "te_meaf46_tt_alg_reforms": {
+  "en": "With reforms under way, the FLN's strength grows by 0.4 less each month.",
+  "zh": "随着改革推行，民族解放阵线的实力每月增长减少0.4。"
+ },
+ "te_meaf46_tt_alg_refused": {
+  "en": "Algeria's nationalists give up on us. A rising may follow.",
+  "zh": "阿尔及利亚的民族主义者对我们不再抱希望。可能随之爆发起义。"
+ },
+ "te_meaf46_tt_alg_self_determination": {
+  "en": "The Algerians are promised the choice. Talks about it begin in 1962 at the latest.",
+  "zh": "阿尔及利亚人获得自行抉择的承诺。相关谈判最迟于1962年开始。"
+ },
+ "te_meaf46_tt_alg_shelter": {
+  "en": "The FLN has camps on our soil, and its strength in Algeria grows faster.",
+  "zh": "民族解放阵线在我国领土上设有营地，它在阿尔及利亚的实力增长更快。"
+ },
+ "te_meaf46_tt_alg_talks": {
+  "en": "Talks with the FLN about the end of the war begin in ten days.",
+  "zh": "同民族解放阵线的停战会谈将在十天后开始。"
+ },
+ "te_meaf46_tt_alg_talks_off": {
+  "en": "There are no more talks for 400 days.",
+  "zh": "400天内不再举行会谈。"
+ },
+ "te_meaf46_tt_alg_terms": {
+  "en": "We keep the naval base at Mers el-Kébir, and if the FLN's strength is below 60, also a share in the oil of the Sahara.",
+  "zh": "我们保留米尔斯克比尔海军基地；如果民族解放阵线的实力低于60，还可分享撒哈拉的石油。"
+ },
+ "te_meaf46_tt_alg_truce_week": {
+  "en": "The FLN agrees 2 times out of 5.",
+  "zh": "民族解放阵线有五分之二的几率同意。"
+ },
+ "te_meaf46_tt_algeria_free": {
+  "en": "Algeria, or a part of it, is independent.",
+  "zh": "阿尔及利亚或其一部分已经独立。"
+ },
+ "te_meaf46_tt_algeria_quiet": {
+  "en": "The FLN's strength is 0.",
+  "zh": "民族解放阵线的实力为0。"
+ },
+ "te_meaf46_tt_anvil": {
+  "en": "The forest fighters lose 15 points of strength at once and one more point a month.",
+  "zh": "丛林战士立即失去15点实力，此后每月额外失去1点。"
+ },
+ "te_meaf46_tt_apartheid": {
+  "en": "People will organize against the apartheid laws.",
+  "zh": "人们将组织起来反对种族隔离法律。"
+ },
+ "te_meaf46_tt_asked_lately": {
+  "en": "No armistice was offered in the last 120 days.",
+  "zh": "过去120天内没有提出过停战协定。"
+ },
+ "te_meaf46_tt_base_not_asked": {
+  "en": "We haven't yet decided about the base.",
+  "zh": "我们尚未就基地作出决定。"
+ },
+ "te_meaf46_tt_base_talks": {
+  "en": "In ten days we decide about the base beside the canal.",
+  "zh": "十天后我们将就运河之畔的基地作出决定。"
+ },
+ "te_meaf46_tt_bases_both": {
+  "en": "Britain and the United States can station troops in Libya under treaties that last ten years.",
+  "zh": "英国和美国可依据为期十年的条约在利比亚驻军。"
+ },
+ "te_meaf46_tt_bases_british": {
+  "en": "Britain can station troops in Libya under a treaty that lasts ten years.",
+  "zh": "英国可依据为期十年的条约在利比亚驻军。"
+ },
+ "te_meaf46_tt_ben_bella": {
+  "en": "Ahmed Ben Bella governs Algeria.",
+  "zh": "艾哈迈德·本·贝拉治理阿尔及利亚。"
+ },
+ "te_meaf46_tt_ben_bella_jailed": {
+  "en": "Ahmed Ben Bella and four others go to prison in France.",
+  "zh": "艾哈迈德·本·贝拉和另外四人在法国入狱。"
+ },
+ "te_meaf46_tt_ben_khedda": {
+  "en": "Benyoucef Ben Khedda governs Algeria.",
+  "zh": "本优素福·本·赫达治理阿尔及利亚。"
+ },
+ "te_meaf46_tt_ben_youssef": {
+  "en": "Salah ben Youssef leads the intelligentsia, and they enter the government.",
+  "zh": "萨拉赫·本·优素福领导知识分子，他们进入政府。"
+ },
+ "te_meaf46_tt_both_free": {
+  "en": "Morocco and Tunisia become independent, if France still protects them.",
+  "zh": "如果法国仍对摩洛哥和突尼斯实行保护，两国将独立。"
+ },
+ "te_meaf46_tt_bourguiba": {
+  "en": "Habib Bourguiba leads the intelligentsia, and they enter the government.",
+  "zh": "哈比卜·布尔吉巴领导知识分子，他们进入政府。"
+ },
+ "te_meaf46_tt_british_leave": {
+  "en": "Every British soldier leaves Egypt. The treaty that lets Britain station them there ends.",
+  "zh": "所有英国士兵撤出埃及。允许英国在当地驻军的条约终止。"
+ },
+ "te_meaf46_tt_brotherhood": {
+  "en": "The devout are very angry for a long time.",
+  "zh": "虔信者长期极为愤怒。"
+ },
+ "te_meaf46_tt_canal_over": {
+  "en": "The British army has left Egypt.",
+  "zh": "英军已撤出埃及。"
+ },
+ "te_meaf46_tt_country_seats": {
+  "en": "The National Party's chance of winning in May goes down to about 47%.",
+  "zh": "国民党五月获胜的几率降至约47%。"
+ },
+ "te_meaf46_tt_danquah_governs": {
+  "en": "The Gold Coast and British Togoland become a colony with a government of its own. J. B. Danquah leads it, and many people there become radicals.",
+  "zh": "黄金海岸和英属多哥兰成为一个拥有自己政府的殖民地。由J·B·丹夸领导，当地许多人成为激进派。"
+ },
+ "te_meaf46_tt_de_gaulle": {
+  "en": "Charles de Gaulle comes to power.",
+  "zh": "夏尔·戴高乐上台执政。"
+ },
+ "te_meaf46_tt_divide_palestine": {
+  "en": "We annex Israel. Transjordan gets the coast, Galilee and the west bank, and we keep Gaza and the Negev.",
+  "zh": "我们吞并以色列。外约旦得到沿海地区、加利利和约旦河西岸，我们保有加沙和内盖夫。"
+ },
+ "te_meaf46_tt_egypt_arms": {
+  "en": "The FLN's strength in Algeria grows by 0.25 more each month.",
+  "zh": "民族解放阵线在阿尔及利亚的实力每月增长增加0.25。"
+ },
+ "te_meaf46_tt_egypt_pays": {
+  "en": "Egypt pays us 3% of its yearly output.",
+  "zh": "埃及向我们支付其年产值的3%。"
+ },
+ "te_meaf46_tt_emergency": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 60 and grow by half a point a month.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "zh": "我们获得一个关于肯尼亚战事的日志条目。丛林战士的初始实力为60，每月增长0.5点。\\n紧急状态结束之前，肯尼亚的各地区拥有：\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_emergency_large": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 70 and grow by one point a month.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "zh": "我们获得一个关于肯尼亚战事的日志条目。丛林战士的初始实力为70，每月增长1点。\\n紧急状态结束之前，肯尼亚的各地区拥有：\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_emergency_small": {
+  "en": "We get a journal entry about the war in Kenya. The forest fighters start at a strength of 40 and don't grow.\\nUntil the emergency is over, Kenya's states have:\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]",
+  "zh": "我们获得一个关于肯尼亚战事的日志条目。丛林战士的初始实力为40，且不增长。\\n紧急状态结束之前，肯尼亚的各地区拥有：\\n[GetStaticModifier('te_meaf46_emergency').GetDesc]"
+ },
+ "te_meaf46_tt_fagan": {
+  "en": "The National Party's chance of winning in May goes up to about 65%.",
+  "zh": "国民党五月获胜的几率升至约65%。"
+ },
+ "te_meaf46_tt_fezzan_joins": {
+  "en": "The Fezzan becomes part of Libya on the day that Britain lets Libya go.",
+  "zh": "在英国放手利比亚之日，费赞成为利比亚的一部分。"
+ },
+ "te_meaf46_tt_fezzan_stays": {
+  "en": "The Fezzan stays French when Libya becomes independent.",
+  "zh": "利比亚独立时，费赞仍归法国。"
+ },
+ "te_meaf46_tt_flight_less": {
+  "en": "From now on about 20,000 Arabs a month flee Israel, not 50,000.",
+  "zh": "从现在起，每月约有20,000名阿拉伯人逃离以色列，而非50,000名。"
+ },
+ "te_meaf46_tt_flight_more": {
+  "en": "About 75,000 Arabs a month flee Israel until eleven months after the war, or until some 160,000 are left.",
+  "zh": "直到战后十一个月，或直到只剩约160,000人为止，每月约有75,000名阿拉伯人逃离以色列。"
+ },
+ "te_meaf46_tt_flight_same": {
+  "en": "About 50,000 Arabs a month go on fleeing Israel until eleven months after the war, or until some 160,000 are left.",
+  "zh": "直到战后十一个月，或直到只剩约160,000人为止，每月仍有约50,000名阿拉伯人逃离以色列。"
+ },
+ "te_meaf46_tt_fln_down_10": {
+  "en": "The FLN's strength falls by 10.",
+  "zh": "民族解放阵线的实力下降10。"
+ },
+ "te_meaf46_tt_fln_down_12": {
+  "en": "The FLN's strength falls by 12.",
+  "zh": "民族解放阵线的实力下降12。"
+ },
+ "te_meaf46_tt_fln_down_15": {
+  "en": "The FLN's strength falls by 15.",
+  "zh": "民族解放阵线的实力下降15。"
+ },
+ "te_meaf46_tt_fln_down_2": {
+  "en": "The FLN's strength falls by 2.",
+  "zh": "民族解放阵线的实力下降2。"
+ },
+ "te_meaf46_tt_fln_down_20": {
+  "en": "The FLN's strength falls by 20.",
+  "zh": "民族解放阵线的实力下降20。"
+ },
+ "te_meaf46_tt_fln_down_3": {
+  "en": "The FLN's strength falls by 3.",
+  "zh": "民族解放阵线的实力下降3。"
+ },
+ "te_meaf46_tt_fln_down_4": {
+  "en": "The FLN's strength falls by 4.",
+  "zh": "民族解放阵线的实力下降4。"
+ },
+ "te_meaf46_tt_fln_down_5": {
+  "en": "The FLN's strength falls by 5.",
+  "zh": "民族解放阵线的实力下降5。"
+ },
+ "te_meaf46_tt_fln_down_8": {
+  "en": "The FLN's strength falls by 8.",
+  "zh": "民族解放阵线的实力下降8。"
+ },
+ "te_meaf46_tt_fln_up_2": {
+  "en": "The FLN's strength rises by 2.",
+  "zh": "民族解放阵线的实力上升2。"
+ },
+ "te_meaf46_tt_fln_up_3": {
+  "en": "The FLN's strength rises by 3.",
+  "zh": "民族解放阵线的实力上升3。"
+ },
+ "te_meaf46_tt_fln_up_4": {
+  "en": "The FLN's strength rises by 4.",
+  "zh": "民族解放阵线的实力上升4。"
+ },
+ "te_meaf46_tt_fln_up_5": {
+  "en": "The FLN's strength rises by 5.",
+  "zh": "民族解放阵线的实力上升5。"
+ },
+ "te_meaf46_tt_fln_up_8": {
+  "en": "The FLN's strength rises by 8.",
+  "zh": "民族解放阵线的实力上升8。"
+ },
+ "te_meaf46_tt_forest_brigades": {
+  "en": "The forest fighters lose 25 points of strength at once.",
+  "zh": "丛林战士立即失去25点实力。"
+ },
+ "te_meaf46_tt_forest_less": {
+  "en": "The forest fighters lose a little strength at once.",
+  "zh": "丛林战士立即失去少量实力。"
+ },
+ "te_meaf46_tt_forest_less_6": {
+  "en": "The forest fighters lose 6 points of strength at once.",
+  "zh": "丛林战士立即失去6点实力。"
+ },
+ "te_meaf46_tt_forest_much_less": {
+  "en": "The forest fighters lose 20 points of strength.",
+  "zh": "丛林战士失去20点实力。"
+ },
+ "te_meaf46_tt_forest_no_change": {
+  "en": "Nobody comes in from the forest.",
+  "zh": "没有人走出丛林投降。"
+ },
+ "te_meaf46_tt_forest_quiet": {
+  "en": "The forest fighters have no strength left.",
+  "zh": "丛林战士的实力已耗尽。"
+ },
+ "te_meaf46_tt_forest_talked": {
+  "en": "We have come to terms with the forest fighters.",
+  "zh": "我们已同丛林战士达成和解。"
+ },
+ "te_meaf46_tt_forest_talks": {
+  "en": "The emergency in Kenya ends with an agreement.",
+  "zh": "肯尼亚紧急状态以一项协议告终。"
+ },
+ "te_meaf46_tt_four_months": {
+  "en": "The war has lasted for at least 4 months.",
+  "zh": "战争已持续至少4个月。"
+ },
+ "te_meaf46_tt_general_china": {
+  "en": "There is a 50% chance that many of them surrender and the forest fighters lose 20 points of strength. Otherwise nobody comes in.",
+  "zh": "有50%的几率其中许多人投降，丛林战士失去20点实力。否则没有人出来。"
+ },
+ "te_meaf46_tt_generals_govern": {
+  "en": "The armed forces join the government, and the trade unions and the intelligentsia leave it.",
+  "zh": "军队进入政府，工会和知识分子退出政府。"
+ },
+ "te_meaf46_tt_ghana_dominion": {
+  "en": "The Gold Coast becomes a British dominion.",
+  "zh": "黄金海岸成为英国的自治领。"
+ },
+ "te_meaf46_tt_ghana_free": {
+  "en": "The Gold Coast becomes independent under the name of Ghana.",
+  "zh": "黄金海岸独立，定名加纳。"
+ },
+ "te_meaf46_tt_hached": {
+  "en": "Farhat Hached is dead.",
+  "zh": "法尔哈特·哈谢德死了。"
+ },
+ "te_meaf46_tt_harkis_brought": {
+  "en": "About 250,000 people, families included, come to France.",
+  "zh": "约250,000人（含家属）来到法国。"
+ },
+ "te_meaf46_tt_harkis_left": {
+  "en": "About 90,000 people, families included, reach France all the same.",
+  "zh": "仍有约90,000人（含家属）抵达法国。"
+ },
+ "te_meaf46_tt_highlands": {
+  "en": "The forest fighters lose 20 points of strength at once.",
+  "zh": "丛林战士立即失去20点实力。"
+ },
+ "te_meaf46_tt_home_guard": {
+  "en": "The forest fighters lose one more point of strength a month.",
+  "zh": "丛林战士每月额外失去1点实力。"
+ },
+ "te_meaf46_tt_honest_count": {
+  "en": "Ferhat Abbas and Messali Hadj have a voice in the Algerian Assembly.",
+  "zh": "费尔哈特·阿巴斯和梅萨利·哈吉在阿尔及利亚议会中有发言权。"
+ },
+ "te_meaf46_tt_hussein": {
+  "en": "Hussein, who is fifteen, becomes king.",
+  "zh": "年仅十五岁的侯赛因成为国王。"
+ },
+ "te_meaf46_tt_idris": {
+  "en": "Idris al-Senussi becomes king.",
+  "zh": "伊德里斯·赛努西成为国王。"
+ },
+ "te_meaf46_tt_invade": {
+  "en": "Egypt goes to war with Israel. In Syria, Lebanon, Iraq, Saudi Arabia and Transjordan the government decides whether to join.\\nUntil the war is settled, each Arab country in it has:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]\\nIsrael has:\\n[GetStaticModifier('te_meaf46_war_of_survival').GetDesc]",
+  "zh": "埃及对以色列开战。叙利亚、黎巴嫩、伊拉克、沙特阿拉伯和外约旦政府自行决定是否参战。\\n战争解决之前，参战的每个阿拉伯国家拥有：\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]\\n以色列拥有：\\n[GetStaticModifier('te_meaf46_war_of_survival').GetDesc]"
+ },
+ "te_meaf46_tt_ismailia": {
+  "en": "The barracks are taken by force. Cairo hears of it tomorrow.",
+  "zh": "营房被武力攻占。开罗明天就会得知。"
+ },
+ "te_meaf46_tt_join": {
+  "en": "We join the war against Israel on Egypt's side. Until it is settled we have:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]",
+  "zh": "我们站在埃及一边加入对以色列的战争。战争解决之前，我们拥有：\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]"
+ },
+ "te_meaf46_tt_joint_command": {
+  "en": "Egypt belongs to a Western command. We won't be offered arms by Czechoslovakia.",
+  "zh": "埃及加入西方联合司令部。捷克斯洛伐克不会向我们提供武器。"
+ },
+ "te_meaf46_tt_king_goes": {
+  "en": "There is a 75% chance that the king is shot dead. Otherwise 5% of our people become loyalists.",
+  "zh": "国王有75%的几率中枪身亡。否则，我国5%的人民成为效忠派。"
+ },
+ "te_meaf46_tt_king_guarded": {
+  "en": "There is a 25% chance that the king is shot dead. Otherwise 2% of our people become radicals.",
+  "zh": "国王有25%的几率中枪身亡。否则，我国2%的人民成为激进派。"
+ },
+ "te_meaf46_tt_king_safe": {
+  "en": "The king comes home safely.",
+  "zh": "国王平安归来。"
+ },
+ "te_meaf46_tt_king_sails": {
+  "en": "King Farouk goes into exile, and his infant son Fuad becomes king. General Naguib leads the armed forces.",
+  "zh": "法鲁克国王流亡国外，他尚在襁褓的儿子福阿德即位。纳吉布将军领导军队。"
+ },
+ "te_meaf46_tt_king_shot": {
+  "en": "The king is shot dead.",
+  "zh": "国王中枪身亡。"
+ },
+ "te_meaf46_tt_libya_free": {
+  "en": "Libya becomes an independent country, with the Fezzan if France agreed to that.",
+  "zh": "利比亚成为独立国家；如果法国同意，则包括费赞。"
+ },
+ "te_meaf46_tt_libya_grant": {
+  "en": "We pay Libya a grant of 0.04% of our yearly output.",
+  "zh": "我们向利比亚支付相当于我国年产值0.04%的补助金。"
+ },
+ "te_meaf46_tt_libya_kept": {
+  "en": "Libya stays under British rule and gets no date.",
+  "zh": "利比亚仍受英国统治，且没有确定日期。"
+ },
+ "te_meaf46_tt_libya_promised": {
+  "en": "We decide about Libya's independence in December 1951. Until then France is asked about the Fezzan.",
+  "zh": "我们将在1951年12月就利比亚的独立作出决定。在那之前，会就费赞问题征询法国。"
+ },
+ "te_meaf46_tt_libya_split": {
+  "en": "Tripolitania goes to Italy, and half of its people become radicals. Cyrenaica stays British.",
+  "zh": "的黎波里塔尼亚归意大利，当地一半人民成为激进派。昔兰尼加仍归英国。"
+ },
+ "te_meaf46_tt_line_holds": {
+  "en": "The war ends. Israel and Egypt each keep what they hold in Palestine, and Gaza goes to Egypt.\\nAny part of the west bank that Israel's army holds goes to Israel.\\nIf Israel's whole territory there is occupied, it has lost the war.",
+  "zh": "战争结束。以色列和埃及各自保有在巴勒斯坦所控制的地区，加沙归埃及。\\n以色列军队控制的约旦河西岸任何部分归以色列。\\n如果以色列在当地的全部领土都被占领，则它战败。"
+ },
+ "te_meaf46_tt_maghreb_free": {
+  "en": "Our country is independent.",
+  "zh": "我国已经独立。"
+ },
+ "te_meaf46_tt_maghreb_kept": {
+  "en": "France has decided to stay for good.",
+  "zh": "法国已决定永久留下。"
+ },
+ "te_meaf46_tt_maghreb_later": {
+  "en": "We are asked again in about a year.",
+  "zh": "大约一年后我们会再次面对这一问题。"
+ },
+ "te_meaf46_tt_maghreb_never": {
+  "en": "Morocco and Tunisia stay under French protection and get no date.",
+  "zh": "摩洛哥和突尼斯仍受法国保护，且没有确定日期。"
+ },
+ "te_meaf46_tt_maghreb_not_asked": {
+  "en": "We haven't been asked about the protectorates in the last 100 days.",
+  "zh": "过去100天内没有就保护国问题征询过我们。"
+ },
+ "te_meaf46_tt_maghreb_not_later": {
+  "en": "We haven't put the question off.",
+  "zh": "我们没有搁置过这个问题。"
+ },
+ "te_meaf46_tt_maghreb_over": {
+  "en": "Neither Morocco nor Tunisia is under French protection.",
+  "zh": "摩洛哥和突尼斯均已不受法国保护。"
+ },
+ "te_meaf46_tt_maghreb_talks": {
+  "en": "In two days we decide about the independence of Morocco and Tunisia.",
+  "zh": "两天后我们将就摩洛哥和突尼斯的独立作出决定。"
+ },
+ "te_meaf46_tt_malan": {
+  "en": "The National Party's supporters, the petty bourgeoisie and the rural folk, enter the government. The industrialists and the intelligentsia leave it.",
+  "zh": "国民党的支持者——小资产阶级和乡村民众——进入政府。实业家和知识分子退出政府。"
+ },
+ "te_meaf46_tt_nasser": {
+  "en": "Gamal Abdel Nasser becomes our ruler.",
+  "zh": "贾迈勒·阿卜杜勒·纳赛尔成为我们的统治者。"
+ },
+ "te_meaf46_tt_nkrumah_governs": {
+  "en": "The Gold Coast and British Togoland become a colony with a government of its own. Kwame Nkrumah leads it.",
+  "zh": "黄金海岸和英属多哥兰成为一个拥有自己政府的殖民地。由克瓦米·恩克鲁玛领导。"
+ },
+ "te_meaf46_tt_nkrumah_jailed": {
+  "en": "Kwame Nkrumah goes to prison and can run for the assembly from there.",
+  "zh": "克瓦米·恩克鲁玛入狱，但可以在狱中竞选议会席位。"
+ },
+ "te_meaf46_tt_no_commission": {
+  "en": "There is no commission. The Gold Coast will still ask for a constitution.",
+  "zh": "不派委员会。黄金海岸仍会要求制定宪法。"
+ },
+ "te_meaf46_tt_nothing_changes": {
+  "en": "The National Party's chance of winning in May goes down to about 58%.",
+  "zh": "国民党五月获胜的几率降至约58%。"
+ },
+ "te_meaf46_tt_offers_line": {
+  "en": "We offer the other side an armistice on the line where the armies stand.",
+  "zh": "我们向对方提议，以两军当前所在位置为界订立停战协定。"
+ },
+ "te_meaf46_tt_officers_bargain": {
+  "en": "The king keeps his throne, and the Free Officers get seats in the government.",
+  "zh": "国王保住王位，自由军官组织在政府中获得席位。"
+ },
+ "te_meaf46_tt_officers_caught": {
+  "en": "The Free Officers are arrested, and the king keeps his throne.",
+  "zh": "自由军官组织成员被捕，国王保住王位。"
+ },
+ "te_meaf46_tt_officers_leave": {
+  "en": "The officers leave the government, and Egypt keeps its king.",
+  "zh": "军官们退出政府，埃及保留国王。"
+ },
+ "te_meaf46_tt_officers_tried": {
+  "en": "The army is less likely to rise against the government over the lost war.",
+  "zh": "军队因战败而起事反对政府的可能性降低。"
+ },
+ "te_meaf46_tt_once_a_year": {
+  "en": "We haven't done this in the last year.",
+  "zh": "过去一年内我们没有这样做过。"
+ },
+ "te_meaf46_tt_one_list": {
+  "en": "Every adult in Algeria has the same vote.",
+  "zh": "阿尔及利亚每个成年人的选票分量相同。"
+ },
+ "te_meaf46_tt_one_palestine": {
+  "en": "We annex Israel and set up an independent Palestine there.",
+  "zh": "我们吞并以色列，并在当地建立一个独立的巴勒斯坦。"
+ },
+ "te_meaf46_tt_patience_down_15": {
+  "en": "Patience in France falls by 15.",
+  "zh": "法国的耐心下降15。"
+ },
+ "te_meaf46_tt_patience_down_2": {
+  "en": "Patience in France falls by 2.",
+  "zh": "法国的耐心下降2。"
+ },
+ "te_meaf46_tt_patience_down_20": {
+  "en": "Patience in France falls by 20.",
+  "zh": "法国的耐心下降20。"
+ },
+ "te_meaf46_tt_patience_down_3": {
+  "en": "Patience in France falls by 3.",
+  "zh": "法国的耐心下降3。"
+ },
+ "te_meaf46_tt_patience_down_4": {
+  "en": "Patience in France falls by 4.",
+  "zh": "法国的耐心下降4。"
+ },
+ "te_meaf46_tt_patience_down_5": {
+  "en": "Patience in France falls by 5.",
+  "zh": "法国的耐心下降5。"
+ },
+ "te_meaf46_tt_patience_down_6": {
+  "en": "Patience in France falls by 6.",
+  "zh": "法国的耐心下降6。"
+ },
+ "te_meaf46_tt_patience_down_7": {
+  "en": "Patience in France falls by 7.",
+  "zh": "法国的耐心下降7。"
+ },
+ "te_meaf46_tt_patience_down_8": {
+  "en": "Patience in France falls by 8.",
+  "zh": "法国的耐心下降8。"
+ },
+ "te_meaf46_tt_patience_up_12": {
+  "en": "Patience in France rises by 12.",
+  "zh": "法国的耐心上升12。"
+ },
+ "te_meaf46_tt_patience_up_2": {
+  "en": "Patience in France rises by 2.",
+  "zh": "法国的耐心上升2。"
+ },
+ "te_meaf46_tt_patience_up_20": {
+  "en": "Patience in France rises by 20.",
+  "zh": "法国的耐心上升20。"
+ },
+ "te_meaf46_tt_patience_up_3": {
+  "en": "Patience in France rises by 3.",
+  "zh": "法国的耐心上升3。"
+ },
+ "te_meaf46_tt_patience_up_35": {
+  "en": "Patience in France rises by 35.",
+  "zh": "法国的耐心上升35。"
+ },
+ "te_meaf46_tt_patience_up_55": {
+  "en": "Patience in France rises by 55.",
+  "zh": "法国的耐心上升55。"
+ },
+ "te_meaf46_tt_patience_up_6": {
+  "en": "Patience in France rises by 6.",
+  "zh": "法国的耐心上升6。"
+ },
+ "te_meaf46_tt_patience_up_8": {
+  "en": "Patience in France rises by 8.",
+  "zh": "法国的耐心上升8。"
+ },
+ "te_meaf46_tt_pays_homes": {
+  "en": "We pay 2% of our yearly output for their homes.",
+  "zh": "我们为他们的家园支付年产值的2%。"
+ },
+ "te_meaf46_tt_plot_stopped": {
+  "en": "The army's plot against the government is over.",
+  "zh": "军队反对政府的密谋到此终结。"
+ },
+ "te_meaf46_tt_raid": {
+  "en": "For eight months Britain has:\\n[GetStaticModifier('te_meaf46_canal_raids').GetDesc]\\nAfter our second raid Britain decides about its base, if it hasn't yet.",
+  "zh": "八个月内，英国拥有：\\n[GetStaticModifier('te_meaf46_canal_raids').GetDesc]\\n我们第二次袭击之后，英国将就其基地作出决定（如果尚未决定）。"
+ },
+ "te_meaf46_tt_raided_lately": {
+  "en": "We haven't raided the base in the last 240 days.",
+  "zh": "过去240天内我们没有袭击过基地。"
+ },
+ "te_meaf46_tt_reparations": {
+  "en": "Germany pays us now, and the two countries get on better.",
+  "zh": "德国立即向我们付款，两国关系改善。"
+ },
+ "te_meaf46_tt_republic": {
+  "en": "Egypt becomes a republic. The royal family goes into exile, and General Naguib becomes president.",
+  "zh": "埃及成为共和国。王室流亡国外，纳吉布将军出任总统。"
+ },
+ "te_meaf46_tt_sadawi": {
+  "en": "Bashir al-Sadawi becomes president.",
+  "zh": "巴希尔·萨达维成为总统。"
+ },
+ "te_meaf46_tt_small_israel": {
+  "en": "Israel keeps the coast and Galilee. We take Gaza and the Negev.",
+  "zh": "以色列保有沿海地区和加利利。我们取得加沙和内盖夫。"
+ },
+ "te_meaf46_tt_some_return": {
+  "en": "No more Arabs leave Israel. About 100,000 come home from the west bank and Lebanon.",
+  "zh": "不再有阿拉伯人离开以色列。约100,000人从约旦河西岸和黎巴嫩返回家园。"
+ },
+ "te_meaf46_tt_south_west": {
+  "en": "South West Africa becomes part of our country. 20% of its people become radicals.",
+  "zh": "西南非洲成为我国的一部分。当地20%的人民成为激进派。"
+ },
+ "te_meaf46_tt_sudan_chooses": {
+  "en": "In December 1955 the Sudan chooses between Egypt and independence.",
+  "zh": "1955年12月，苏丹将在并入埃及与独立之间作出选择。"
+ },
+ "te_meaf46_tt_sudan_dominion": {
+  "en": "The Sudan becomes a British dominion.",
+  "zh": "苏丹成为英国的自治领。"
+ },
+ "te_meaf46_tt_sudan_free": {
+  "en": "The Sudan becomes independent.",
+  "zh": "苏丹成为独立国家。"
+ },
+ "te_meaf46_tt_sudan_kept": {
+  "en": "The Sudan stays under British rule and gets no date.",
+  "zh": "苏丹仍受英国统治，且没有确定日期。"
+ },
+ "te_meaf46_tt_sudan_union": {
+  "en": "The Sudan leaves Britain and becomes a protectorate of Egypt.",
+  "zh": "苏丹脱离英国，成为埃及的保护国。"
+ },
+ "te_meaf46_tt_sultan_exiled": {
+  "en": "Sultan Mohammed goes into exile, and his relative Ben Arafa becomes sultan of Morocco.",
+  "zh": "苏丹穆罕默德流亡国外，他的亲戚本·阿拉法成为摩洛哥苏丹。"
+ },
+ "te_meaf46_tt_sultan_returns": {
+  "en": "Mohammed V comes back from exile and rules Morocco again.",
+  "zh": "穆罕默德五世结束流亡，重新统治摩洛哥。"
+ },
+ "te_meaf46_tt_tangier": {
+  "en": "France will decide who represents it in Morocco.",
+  "zh": "法国将决定由谁在摩洛哥代表它。"
+ },
+ "te_meaf46_tt_truce": {
+  "en": "For 28 days every country in the war has:\\n[GetStaticModifier('te_meaf46_truce').GetDesc]\\nIsrael uses the time to bring in arms. For six months it has:\\n[GetStaticModifier('te_meaf46_armed_in_truce').GetDesc]",
+  "zh": "28天内，参战各国拥有：\\n[GetStaticModifier('te_meaf46_truce').GetDesc]\\n以色列利用这段时间运入武器。六个月内，它拥有：\\n[GetStaticModifier('te_meaf46_armed_in_truce').GetDesc]"
+ },
+ "te_meaf46_tt_tunis_free": {
+  "en": "Tunisia becomes independent.",
+  "zh": "突尼斯成为独立国家。"
+ },
+ "te_meaf46_tt_tunis_home_rule": {
+  "en": "Tunisia is promised home rule. Its government is formed in June 1955.",
+  "zh": "突尼斯得到自治承诺。其政府于1955年6月组成。"
+ },
+ "te_meaf46_tt_tunis_refused": {
+  "en": "Tunisia is refused a government of its own, and its nationalists turn to other means.",
+  "zh": "突尼斯建立自己政府的要求遭到拒绝，它的民族主义者转而诉诸其他手段。"
+ },
+ "te_meaf46_tt_twenty_months": {
+  "en": "The British army leaves Egypt in twenty months.",
+  "zh": "英军将在二十个月后撤出埃及。"
+ },
+ "te_meaf46_tt_two_banks": {
+  "en": "The west bank becomes an incorporated state, and 10% of its people become loyalists.",
+  "zh": "约旦河西岸成为已整合地区，当地10%的人民成为效忠派。"
+ },
+ "te_meaf46_tt_two_colleges": {
+  "en": "Europeans and Muslims each elect half of the Algerian Assembly, in April 1948.",
+  "zh": "1948年4月，欧洲人和穆斯林各选出阿尔及利亚议会的一半议员。"
+ },
+ "te_meaf46_tt_un_case": {
+  "en": "For six months France has:\\n[GetStaticModifier('te_meaf46_un_debate').GetDesc]",
+  "zh": "六个月内，法国拥有：\\n[GetStaticModifier('te_meaf46_un_debate').GetDesc]"
+ },
+ "te_meaf46_tt_villages": {
+  "en": "The forest fighters lose one more point of strength a month.",
+  "zh": "丛林战士每月额外失去1点实力。"
+ },
+ "te_meaf46_tt_volunteers": {
+  "en": "For a year Israel has:\\n[GetStaticModifier('te_meaf46_raided').GetDesc]",
+  "zh": "一年内，以色列拥有：\\n[GetStaticModifier('te_meaf46_raided').GetDesc]"
+ },
+ "te_meaf46_tt_war_line": {
+  "en": "The war for Palestine has ended with an armistice.",
+  "zh": "巴勒斯坦战争已以停战协定告终。"
+ },
+ "te_meaf46_tt_war_lost": {
+  "en": "Our side has lost the war for Palestine.",
+  "zh": "我方输掉了巴勒斯坦战争。"
+ },
+ "te_meaf46_tt_war_won": {
+  "en": "Our side has won the war for Palestine.",
+  "zh": "我方赢得了巴勒斯坦战争。"
+ },
+ "te_meaf46_tt_watson": {
+  "en": "A commission reports on the Gold Coast. An African committee drafts a constitution, and there will be an election in 1951.",
+  "zh": "一个委员会就黄金海岸提出报告。一个非洲人委员会起草宪法，1951年将举行选举。"
+ },
+ "te_meaf46_tt_west_bank": {
+  "en": "We take the west bank from Transjordan. Half of its Arabs become radicals.",
+  "zh": "我们从外约旦手中取得约旦河西岸。当地一半的阿拉伯人成为激进派。"
+ },
+ "te_meaf46_tt_zaim": {
+  "en": "Colonel Husni al-Za'im becomes our ruler.",
+  "zh": "胡斯尼·扎伊姆上校成为我们的统治者。"
+ },
+ "te_meaf46_tt_zaim_shot": {
+  "en": "Husni al-Za'im is shot. Hashim al-Atassi becomes our ruler.",
+  "zh": "胡斯尼·扎伊姆被枪决。哈希姆·阿塔西成为我们的统治者。"
+ },
+ "te_meaf46_tunis_garrison": {
+  "en": "Troops for the Protectorates",
+  "zh": "保护国驻军"
+ },
+ "te_meaf46_tunis_garrison_desc": {
+  "en": "Tens of thousands of soldiers guard farms and railways in North Africa.",
+  "zh": "数以万计的士兵守卫着北非的农场和铁路。"
+ },
+ "te_meaf46_two_banks": {
+  "en": "Two Banks, One Kingdom",
+  "zh": "两岸一国"
+ },
+ "te_meaf46_two_banks_desc": {
+  "en": "The west bank of the Jordan has joined the kingdom.",
+  "zh": "约旦河西岸已并入王国。"
+ },
+ "te_meaf46_two_capitals": {
+  "en": "Two Capitals",
+  "zh": "两个首都"
+ },
+ "te_meaf46_two_capitals_desc": {
+  "en": "The government moves between Tripoli and Benghazi.",
+  "zh": "政府在的黎波里和班加西之间来回迁移。"
+ },
+ "te_meaf46_two_heads": {
+  "en": "A Government with Two Heads",
+  "zh": "双头政府"
+ },
+ "te_meaf46_two_heads_desc": {
+  "en": "Naguib and Nasser both give orders.",
+  "zh": "纳吉布和纳赛尔都在发号施令。"
+ },
+ "te_meaf46_two_peoples": {
+  "en": "Two Peoples, One State",
+  "zh": "两个民族，一个国家"
+ },
+ "te_meaf46_two_peoples_desc": {
+  "en": "The Jewish towns have their own schools and guards inside a federation.",
+  "zh": "在联邦之内，犹太城镇有自己的学校和卫队。"
+ },
+ "te_meaf46_un_button": {
+  "en": "Go to the United Nations",
+  "zh": "提交联合国"
+ },
+ "te_meaf46_un_button_desc": {
+  "en": "Friendly delegations put our case before the General Assembly.",
+  "zh": "友好国家的代表团向联合国大会陈述我方的案由。"
+ },
+ "te_meaf46_un_debate": {
+  "en": "A Debate at the United Nations",
+  "zh": "联合国辩论"
+ },
+ "te_meaf46_un_debate_desc": {
+  "en": "The General Assembly is discussing France's rule in North Africa.",
+  "zh": "联合国大会正在讨论法国在北非的统治。"
+ },
+ "te_meaf46_un_reports": {
+  "en": "Reports to the Trustees",
+  "zh": "向托管机构报告"
+ },
+ "te_meaf46_un_reports_desc": {
+  "en": "United Nations inspectors visit South West Africa.",
+  "zh": "联合国视察员到访西南非洲。"
+ },
+ "te_meaf46_voice_of_the_arabs": {
+  "en": "The Voice of the Arabs",
+  "zh": "阿拉伯之声"
+ },
+ "te_meaf46_voice_of_the_arabs_desc": {
+  "en": "From Morocco to Iraq, people listen to Cairo in the evening.",
+  "zh": "从摩洛哥到伊拉克，人们在晚间收听开罗的广播。"
+ },
+ "te_meaf46_volunteers": {
+  "en": "Volunteers for Palestine",
+  "zh": "赴巴勒斯坦的志愿军"
+ },
+ "te_meaf46_volunteers_desc": {
+  "en": "The country has sent volunteers and money, and has kept its army at home.",
+  "zh": "我国派出了志愿者和资金，军队则留在国内。"
+ },
+ "te_meaf46_war_given_up": {
+  "en": "A War Given Up",
+  "zh": "放弃的战争"
+ },
+ "te_meaf46_war_given_up_desc": {
+  "en": "A million settlers and half an army ask what it was all for.",
+  "zh": "一百万移民和半数军人都在问：这一切究竟为了什么。"
+ },
+ "te_meaf46_war_lost": {
+  "en": "The War for Palestine Lost",
+  "zh": "输掉巴勒斯坦战争"
+ },
+ "te_meaf46_war_lost_desc": {
+  "en": "Our side lost the war for Palestine.",
+  "zh": "我方输掉了巴勒斯坦战争。"
+ },
+ "te_meaf46_war_of_survival": {
+  "en": "A War for Existence",
+  "zh": "生存之战"
+ },
+ "te_meaf46_war_of_survival_desc": {
+  "en": "Israel's people have nowhere to go if they lose.",
+  "zh": "以色列人民若是战败，便无处可去。"
+ },
+ "te_meaf46_war_without_a_name": {
+  "en": "Events in Algeria",
+  "zh": "阿尔及利亚事件"
+ },
+ "te_meaf46_war_without_a_name_desc": {
+  "en": "Farms burn, roads are cut and villages are searched. Officially there is no war here.",
+  "zh": "农场被焚，道路被截断，村庄遭到搜查。按官方说法，这里并没有战争。"
+ },
+ "te_meaf46_war_won": {
+  "en": "The War for Palestine Won",
+  "zh": "赢得巴勒斯坦战争"
+ },
+ "te_meaf46_war_won_desc": {
+  "en": "Our side won the war for Palestine.",
+  "zh": "我方赢得了巴勒斯坦战争。"
+ },
+ "te_meaf46_wind_from_accra": {
+  "en": "News from Accra",
+  "zh": "阿克拉的消息"
+ },
+ "te_meaf46_wind_from_accra_desc": {
+  "en": "We let the Gold Coast go in friendship, and other countries noticed.",
+  "zh": "我们友好地放黄金海岸独立，别的国家都看在眼里。"
+ },
+ "te_meaf46_wire_and_huts": {
+  "en": "Behind Wire",
+  "zh": "铁丝网内"
+ },
+ "te_meaf46_wire_and_huts_desc": {
+  "en": "Tens of thousands of Kikuyu are held in camps.",
+  "zh": "数以万计的基库尤人被关在营地里。"
+ },
+ "war_goal_te_meaf46_hold_palestine": {
+  "en": "Peace on Israel's terms, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "按以色列的条件议和，对象为[WAR_GOAL_DRAFT.GetTarget.GetName]"
+ },
+ "war_goal_te_meaf46_hold_palestine_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] sets the terms of the peace.",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]决定和平条件。"
+ },
+ "war_goal_te_meaf46_hold_palestine_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to keep Israel.",
+  "zh": "尝试通过帮助[WAR_GOAL_DRAFT.GetHolder.GetName]保住以色列，说服其加入我方。"
+ },
+ "war_goal_te_meaf46_hold_palestine_type_desc": {
+  "en": "The winner can ask for recognition, the west bank or a payment.",
+  "zh": "胜者可以要求得到承认、约旦河西岸或一笔赔款。"
+ },
+ "war_goal_te_meaf46_hold_palestine_type_name": {
+  "en": "Israel Survives",
+  "zh": "以色列存续"
+ },
+ "war_goal_te_meaf46_take_palestine": {
+  "en": "Palestine, from [WAR_GOAL_DRAFT.GetTarget.GetName]",
+  "zh": "从[WAR_GOAL_DRAFT.GetTarget.GetName]手中夺取巴勒斯坦"
+ },
+ "war_goal_te_meaf46_take_palestine_desc": {
+  "en": "[WAR_GOAL_DRAFT.GetHolder.GetName] decides what becomes of [WAR_GOAL_DRAFT.GetTarget.GetName].",
+  "zh": "[WAR_GOAL_DRAFT.GetHolder.GetName]决定[WAR_GOAL_DRAFT.GetTarget.GetName]的命运。"
+ },
+ "war_goal_te_meaf46_take_palestine_sway_desc": {
+  "en": "Try to convince [WAR_GOAL_DRAFT.GetHolder.GetName] to join our side by helping them to take Palestine.",
+  "zh": "尝试通过帮助[WAR_GOAL_DRAFT.GetHolder.GetName]夺取巴勒斯坦，说服其加入我方。"
+ },
+ "war_goal_te_meaf46_take_palestine_type_desc": {
+  "en": "The winner decides whether Israel is annexed, divided or cut down.",
+  "zh": "胜者决定以色列是被吞并、分割还是削减。"
+ },
+ "war_goal_te_meaf46_take_palestine_type_name": {
+  "en": "Take Palestine",
+  "zh": "夺取巴勒斯坦"
  }
 }

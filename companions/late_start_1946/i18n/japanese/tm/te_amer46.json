@@ -2115,6 +2115,10 @@
   "en": "Studios and broadcasters no longer hire anyone whose name has come up.",
   "ja": "映画会社や放送局は、名前の挙がった者をもう雇いません。"
  },
+ "te_amer46_bogota_burned": {
+  "en": "The Ninth of April",
+  "ja": "4月9日"
+ },
  "te_amer46_bogota_burned_desc": {
   "en": "The middle of our capital burned in one afternoon.",
   "ja": "首都の中心部が、たった一日の午後のうちに焼け落ちました。"
@@ -2126,6 +2130,10 @@
  "te_amer46_borrowed_presses_desc": {
   "en": "We lent one candidate our trains and our presses.",
   "ja": "我々は一人の候補者に列車と印刷機を貸しました。"
+ },
+ "te_amer46_bread_rationed": {
+  "en": "Bread Units",
+  "ja": "パン配給単位"
  },
  "te_amer46_bread_rationed_desc": {
   "en": "We put bread on the ration for the first time, so that others could have wheat.",
@@ -2170,6 +2178,10 @@
  "te_amer46_clean_air_desc": {
   "en": "We pay for new grates in the cities where coal smoke is banned.",
   "ja": "石炭の煙が禁じられた都市で、新しい炉の費用を負担しています。"
+ },
+ "te_amer46_clear_air": {
+  "en": "The Fear Has Passed",
+  "ja": "恐怖は去った"
  },
  "te_amer46_clear_air_desc": {
   "en": "People say what they think at work again.",
@@ -2246,6 +2258,10 @@
  "te_amer46_dealt_with_juntas_desc": {
   "en": "We recognized a junta within days of its taking power.",
   "ja": "軍事政権の権力掌握から数日のうちに、これを承認しました。"
+ },
+ "te_amer46_decree_900": {
+  "en": "Decree 900",
+  "ja": "布告900号"
  },
  "te_amer46_decree_900_desc": {
   "en": "We gave the idle land of the great estates to those who farm it.",
@@ -2687,9 +2703,17 @@
   "en": "Batista",
   "ja": "バティスタ"
  },
+ "te_amer46_name_carlos": {
+  "en": "Carlos",
+  "ja": "カルロス"
+ },
  "te_amer46_name_castillo_armas": {
   "en": "Castillo Armas",
   "ja": "カスティージョ・アルマス"
+ },
+ "te_amer46_name_eduardo": {
+  "en": "Eduardo",
+  "ja": "エドゥアルド"
  },
  "te_amer46_name_felix": {
   "en": "Félix",
@@ -2710,6 +2734,10 @@
  "te_amer46_name_gustavo": {
   "en": "Gustavo",
   "ja": "グスタボ"
+ },
+ "te_amer46_name_jose": {
+  "en": "José",
+  "ja": "ホセ"
  },
  "te_amer46_name_lonardi": {
   "en": "Lonardi",
@@ -3367,11 +3395,19 @@
   "en": "Chibás dies of his wound.",
   "ja": "チバスはこの傷がもとで死亡します。"
  },
+ "te_amer46_tt_chibas_dies2": {
+  "en": "Chibás dies of his wound.",
+  "ja": "チバスはこの傷がもとで死亡します。"
+ },
  "te_amer46_tt_chibas_surgeon": {
   "en": "One time in three he lives.",
   "ja": "3回に1回の確率で助かります。"
  },
  "te_amer46_tt_clm_front": {
+  "en": "Both parties sit in every government from now on.",
+  "ja": "今後はすべての政府に両党が加わります。"
+ },
+ "te_amer46_tt_clm_front2": {
   "en": "Both parties sit in every government from now on.",
   "ja": "今後はすべての政府に両党が加わります。"
  },
@@ -3495,6 +3531,10 @@
   "en": "Gaitán has made enemies, and nobody is guarding him.",
   "ja": "ガイタンには敵がいますが、彼を守る者は誰もいません。"
  },
+ "te_amer46_tt_gaitan_open2": {
+  "en": "Gaitán has made enemies, and nobody is guarding him.",
+  "ja": "ガイタンには敵がいますが、彼を守る者は誰もいません。"
+ },
  "te_amer46_tt_gaitan_shares": {
   "en": "Gaitán becomes president and shares his government with the Liberals of the old school.",
   "ja": "ガイタンが大統領になり、旧来派の自由党員と政権を分け合います。"
@@ -3524,6 +3564,10 @@
   "ja": "1年間、ドイツのイギリス占領地区に次の効果：\\n[GetStaticModifier('te_amer46_hungry_zone').GetDesc]"
  },
  "te_amer46_tt_king_dies": {
+  "en": "King George VI is dead, and Elizabeth succeeds him.",
+  "ja": "国王ジョージ6世が崩御し、エリザベスが王位を継ぎます。"
+ },
+ "te_amer46_tt_king_dies2": {
   "en": "King George VI is dead, and Elizabeth succeeds him.",
   "ja": "国王ジョージ6世が崩御し、エリザベスが王位を継ぎます。"
  },
@@ -3600,6 +3644,10 @@
   "ja": "最高裁判所は4回に3回の確率で製鉄所を返還させ、ストライキが始まります。その場合、3か月間：\\n[GetStaticModifier('te_amer46_steel_strike').GetDesc]\\n4年間：\\n[GetStaticModifier('te_amer46_court_said_no').GetDesc]\\nそれ以外の場合、2年間：\\n[GetStaticModifier('te_amer46_mills_seized').GetDesc]"
  },
  "te_amer46_tt_steel_sold": {
+  "en": "The steel corporation is broken up.",
+  "ja": "鉄鋼公社は解体されます。"
+ },
+ "te_amer46_tt_steel_sold2": {
   "en": "The steel corporation is broken up.",
   "ja": "鉄鋼公社は解体されます。"
  },

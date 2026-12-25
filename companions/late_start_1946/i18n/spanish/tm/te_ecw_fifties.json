@@ -532,16 +532,16 @@
   "es": "Dejen las cosas como están."
  },
  "te_ecw.84.d": {
-  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has had its own government for some years under our protection, with a police force and no army. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
-  "es": "Hemos prometido a nuestros aliados que defenderemos Europa en el Elba, y no tenemos los hombres. Los alemanes sí. Alemania Occidental tiene desde hace algunos años gobierno propio bajo nuestra protección, con policía y sin ejército. Los franceses propusieron un ejército europeo común y luego se arrepintieron. Los británicos sugieren que Alemania Occidental pase sin más a ser soberana, ingrese en la OTAN y forme doce divisiones propias. Muchos alemanes están en contra."
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "es": "Hemos prometido a nuestros aliados que defenderemos Europa en el Elba, y no tenemos los hombres. Los alemanes sí. Alemania Occidental lleva algunos años gobernándose. Tiene policía y no tiene ejército, y según el estatuto de 1949 su política exterior necesita nuestro consentimiento. Los franceses propusieron un ejército europeo común y luego se arrepintieron. Los británicos sugieren que Alemania Occidental pase sin más a ser soberana, ingrese en la OTAN y forme doce divisiones propias. Muchos alemanes están en contra."
  },
  "te_ecw.84.d_again": {
-  "en": "Two years ago we left West Germany as it was, with a government of its own, our protection and no army. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
-  "es": "Hace dos años dejamos a Alemania Occidental como estaba, con gobierno propio, nuestra protección y sin ejército. Seguimos teniendo prometido a nuestros aliados que defenderemos Europa en el Elba, y seguimos sin tener los hombres. Los británicos han vuelto a sacar su plan: una Alemania Occidental soberana que ingrese en la OTAN y forme doce divisiones. Muchos alemanes siguen en contra. El gobierno de Bonn ha pedido una respuesta por escrito, y no volverá a pedirla."
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "es": "Hace dos años dejamos a Alemania Occidental como estaba, con gobierno propio, sin ejército y sometida al estatuto de 1949. Seguimos teniendo prometido a nuestros aliados que defenderemos Europa en el Elba, y seguimos sin tener los hombres. Los británicos han vuelto a sacar su plan: una Alemania Occidental soberana que ingrese en la OTAN y forme doce divisiones. Muchos alemanes siguen en contra. El gobierno de Bonn ha pedido una respuesta por escrito, y no volverá a pedirla."
  },
  "te_ecw.84.d_alone": {
-  "en": "West Germany has had its own government for some years under our protection, with a police force and no army. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
-  "es": "Alemania Occidental tiene desde hace algunos años gobierno propio bajo nuestra protección, con policía y sin ejército. Ahora pide ser soberana. No hay ninguna alianza occidental en la que pueda ingresar. El Departamento de Estado la dejaría marchar de todos modos, desarmada y sin ataduras con nadie. El Estado Mayor Conjunto quiere doce divisiones alemanas, y firmaría un tratado solo con Bonn para conseguirlas. Muchos alemanes no quieren que haya ninguna."
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "es": "Alemania Occidental lleva algunos años gobernándose. Tiene policía y no tiene ejército, y según el estatuto de 1949 su política exterior necesita nuestro consentimiento. Ahora pide ser soberana. No hay ninguna alianza occidental en la que pueda ingresar. El Departamento de Estado la dejaría marchar de todos modos, desarmada y sin ataduras con nadie. El Estado Mayor Conjunto quiere doce divisiones alemanas, y firmaría un tratado solo con Bonn para conseguirlas. Muchos alemanes no quieren que haya ninguna."
  },
  "te_ecw.84.e": {
   "en": "Make them sovereign, and sign a pact with them alone.",
@@ -715,6 +715,10 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "es": "Nuestra misión asiste a las conversaciones sobre el carbón y el acero y no firma nada."
  },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "es": "Austria es libre"
+ },
  "te_ecw_austria_is_free_desc": {
   "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
   "es": "El último soldado extranjero se ha ido, y hemos jurado permanecer neutrales."
@@ -806,6 +810,10 @@
  "te_ecw_economy_without_oil_desc": {
   "en": "The government pays its way with bonds, carpets and dried fruit.",
   "es": "El Gobierno se sostiene con bonos, alfombras y fruta seca."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "es": "Primer relámpago"
  },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
@@ -970,6 +978,10 @@
  "te_ecw_oil_half_button_desc": {
   "en": "Take half of the profits, and let the British company run the wells.",
   "es": "Tomar la mitad de los beneficios y dejar que la compañía británica explote los pozos."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "es": "El petróleo es nuestro"
  },
  "te_ecw_oil_is_ours_desc": {
   "en": "The flag of Iran flies over the refinery at Abadan.",
@@ -1196,20 +1208,20 @@
   "es": "Los estadounidenses se enteran por nosotros."
  },
  "te_ecw_tt_bonn_army": {
-  "en": "West Germany becomes independent in about six months, raises an army and is asked to join NATO, unless France objects to that.",
-  "es": "Alemania Occidental se independiza en unos seis meses, forma un ejército y es invitada a entrar en la OTAN, salvo que Francia se oponga."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "es": "El Estatuto de Ocupación termina en unos seis meses. Alemania Occidental forma un ejército y es invitada a entrar en la OTAN, salvo que Francia se oponga."
  },
  "te_ecw_tt_bonn_no_army": {
-  "en": "West Germany becomes independent in about six months. It raises no army and joins no alliance.",
-  "es": "Alemania Occidental se independiza en unos seis meses. No forma ejército ni entra en ninguna alianza."
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "es": "El Estatuto de Ocupación termina en unos seis meses. Alemania Occidental no forma ejército ni entra en ninguna alianza."
  },
  "te_ecw_tt_bonn_pact": {
-  "en": "West Germany becomes independent in about six months, raises an army and signs a defensive pact with us for ten years.",
-  "es": "Alemania Occidental se independiza en unos seis meses, forma un ejército y firma con nosotros un pacto de defensa por diez años."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "es": "El Estatuto de Ocupación termina en unos seis meses. Alemania Occidental forma un ejército y firma con nosotros un pacto de defensa por diez años."
  },
  "te_ecw_tt_bonn_waits": {
-  "en": "West Germany stays under our protection. Its people had hoped for more.",
-  "es": "Alemania Occidental sigue bajo nuestra protección. Su pueblo esperaba algo más."
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "es": "El Estatuto de Ocupación sigue en vigor. El pueblo de Alemania Occidental esperaba algo más."
  },
  "te_ecw_tt_control_agreed": {
   "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
@@ -1258,6 +1270,10 @@
  "te_ecw_tt_oil_broker": {
   "en": "Iran is asked again whether to settle for half of the profits.",
   "es": "Se vuelve a preguntar a Irán si acepta la mitad de los beneficios."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "es": "Termina la disputa por nuestro petróleo. Durante diez años, Irán tiene:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
  },
  "te_ecw_tt_oil_coup": {
   "en": "We pay for a coup in Tehran.",
@@ -1351,6 +1367,10 @@
   "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
   "es": "Durante quince años, cada miembro tiene:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
  },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "es": "Durante quince años, cada miembro tiene:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
  "te_ecw_tt_pool_refused": {
   "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
   "es": "No hay mercado común del carbón y el acero. Durante tres años, Francia tiene:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
@@ -1358,6 +1378,10 @@
  "te_ecw_tt_pool_ruhr": {
   "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
   "es": "No hay mercado común del carbón y el acero. Durante cinco años, Alemania tiene:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "es": "Durante quince años, cada miembro tiene:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
  },
  "te_ecw_tt_rhine_bonn_pays": {
   "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",

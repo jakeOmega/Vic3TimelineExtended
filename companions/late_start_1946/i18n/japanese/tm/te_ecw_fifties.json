@@ -532,16 +532,16 @@
   "ja": "現状のままにしておこう。"
  },
  "te_ecw.84.d": {
-  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has had its own government for some years under our protection, with a police force and no army. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
-  "ja": "我々は同盟国にエルベ川でヨーロッパを守ると約束しましたが、兵が足りません。ドイツ人にはいます。西ドイツは我が国の保護の下で数年前から自らの政府を持ち、警察はあっても軍はありません。フランスは欧州共通の軍を提案しながら、考え直しました。イギリスは、西ドイツをあっさり主権国家にし、NATOに加盟させて自前の12個師団を編成させるべきだと提案しています。多くのドイツ人はこれに反対しています。"
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "ja": "我々は同盟国にエルベ川でヨーロッパを守ると約束しましたが、兵が足りません。ドイツ人にはいます。西ドイツは数年前から自らの政府を持っています。警察はあっても軍はなく、1949年の占領条例により、その外交政策には我が国の同意が必要です。フランスは欧州共通の軍を提案しながら、考え直しました。イギリスは、西ドイツをあっさり主権国家にし、NATOに加盟させて自前の12個師団を編成させるべきだと提案しています。多くのドイツ人はこれに反対しています。"
  },
  "te_ecw.84.d_again": {
-  "en": "Two years ago we left West Germany as it was, with a government of its own, our protection and no army. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
-  "ja": "2年前、我々は西ドイツを、自らの政府と我が国の保護を持ち、軍はないまま据え置きました。それでも同盟国にはエルベ川でヨーロッパを守ると約束したままで、兵は今も足りません。イギリスは例の案、主権を持つ西ドイツがNATOに加盟して12個師団を編成するという案を再び持ち出しました。多くのドイツ人は今も反対しています。ボンの政府は書面での回答を求めており、二度と求めることはありません。"
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "ja": "2年前、我々は西ドイツを、自らの政府を持ち、軍はなく、1949年の占領条例の下に置いたまま据え置きました。それでも同盟国にはエルベ川でヨーロッパを守ると約束したままで、兵は今も足りません。イギリスは例の案、主権を持つ西ドイツがNATOに加盟して12個師団を編成するという案を再び持ち出しました。多くのドイツ人は今も反対しています。ボンの政府は書面での回答を求めており、二度と求めることはありません。"
  },
  "te_ecw.84.d_alone": {
-  "en": "West Germany has had its own government for some years under our protection, with a police force and no army. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
-  "ja": "西ドイツは我が国の保護の下で数年前から自らの政府を持ち、警察はあっても軍はありません。今、主権を求めています。加盟できる西側の同盟はありません。国務省はそれでも、武装させず誰にも縛らないまま独り立ちさせたいと考えています。統合参謀本部はドイツの12個師団を欲しがっており、それを得るためならボンと単独で条約を結ぶつもりです。多くのドイツ人は、軍を持つこと自体に反対しています。"
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "ja": "西ドイツは数年前から自らの政府を持っています。警察はあっても軍はなく、1949年の占領条例により、その外交政策には我が国の同意が必要です。今、主権を求めています。加盟できる西側の同盟はありません。国務省はそれでも、武装させず誰にも縛らないまま独り立ちさせたいと考えています。統合参謀本部はドイツの12個師団を欲しがっており、それを得るためならボンと単独で条約を結ぶつもりです。多くのドイツ人は、軍を持つこと自体に反対しています。"
  },
  "te_ecw.84.e": {
   "en": "Make them sovereign, and sign a pact with them alone.",
@@ -715,6 +715,10 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "ja": "我が国の代表団は石炭と鉄鋼の協議に同席し、何にも署名しません。"
  },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "ja": "オーストリアは自由だ"
+ },
  "te_ecw_austria_is_free_desc": {
   "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
   "ja": "最後の外国兵が去り、我々は中立を守ると誓った。"
@@ -806,6 +810,10 @@
  "te_ecw_economy_without_oil_desc": {
   "en": "The government pays its way with bonds, carpets and dried fruit.",
   "ja": "政府は国債と絨毯と干し果物で支払いをまかなっている。"
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "ja": "最初の稲妻"
  },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
@@ -970,6 +978,10 @@
  "te_ecw_oil_half_button_desc": {
   "en": "Take half of the profits, and let the British company run the wells.",
   "ja": "利益の半分を受け取り、イギリスの会社に油井を運営させます。"
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "ja": "石油は我々のもの"
  },
  "te_ecw_oil_is_ours_desc": {
   "en": "The flag of Iran flies over the refinery at Abadan.",
@@ -1196,20 +1208,20 @@
   "ja": "アメリカは我々の口から知ることになります。"
  },
  "te_ecw_tt_bonn_army": {
-  "en": "West Germany becomes independent in about six months, raises an army and is asked to join NATO, unless France objects to that.",
-  "ja": "西ドイツは約6か月で独立して軍を編成し、フランスが反対しない限り、NATOへの加盟を打診されます。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成し、フランスが反対しない限り、NATOへの加盟を打診されます。"
  },
  "te_ecw_tt_bonn_no_army": {
-  "en": "West Germany becomes independent in about six months. It raises no army and joins no alliance.",
-  "ja": "西ドイツは約6か月で独立します。軍は編成せず、どの同盟にも加わりません。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成せず、どの同盟にも加わりません。"
  },
  "te_ecw_tt_bonn_pact": {
-  "en": "West Germany becomes independent in about six months, raises an army and signs a defensive pact with us for ten years.",
-  "ja": "西ドイツは約6か月で独立して軍を編成し、我が国と10年間の防衛協定を結びます。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "ja": "約6か月で占領条例が終了します。西ドイツは軍を編成し、我が国と10年間の防衛協定を結びます。"
  },
  "te_ecw_tt_bonn_waits": {
-  "en": "West Germany stays under our protection. Its people had hoped for more.",
-  "ja": "西ドイツは我が国の保護下にとどまります。国民はそれ以上を望んでいました。"
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "ja": "占領条例は効力を保ちます。西ドイツの国民はそれ以上を望んでいました。"
  },
  "te_ecw_tt_control_agreed": {
   "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
@@ -1258,6 +1270,10 @@
  "te_ecw_tt_oil_broker": {
   "en": "Iran is asked again whether to settle for half of the profits.",
   "ja": "利益の折半で決着するかどうかを、イランに改めて打診します。"
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "ja": "石油をめぐる争いが終わります。10年間、イランに以下の効果があります：\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
  },
  "te_ecw_tt_oil_coup": {
   "en": "We pay for a coup in Tehran.",
@@ -1351,6 +1367,10 @@
   "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
   "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
  },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
  "te_ecw_tt_pool_refused": {
   "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
   "ja": "石炭鉄鋼プールは存在しません。3年間、フランスに以下の効果があります：\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
@@ -1358,6 +1378,10 @@
  "te_ecw_tt_pool_ruhr": {
   "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
   "ja": "石炭鉄鋼プールは存在しません。5年間、ドイツに以下の効果があります：\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "ja": "15年間、すべての加盟国に以下の効果があります：\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
  },
  "te_ecw_tt_rhine_bonn_pays": {
   "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",

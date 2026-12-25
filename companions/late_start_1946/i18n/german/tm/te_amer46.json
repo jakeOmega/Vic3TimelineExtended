@@ -2115,6 +2115,10 @@
   "en": "Studios and broadcasters no longer hire anyone whose name has come up.",
   "de": "Studios und Sender stellen niemanden mehr ein, dessen Name einmal gefallen ist."
  },
+ "te_amer46_bogota_burned": {
+  "en": "The Ninth of April",
+  "de": "Der 9. April"
+ },
  "te_amer46_bogota_burned_desc": {
   "en": "The middle of our capital burned in one afternoon.",
   "de": "Die Mitte unserer Hauptstadt ist an einem einzigen Nachmittag niedergebrannt."
@@ -2126,6 +2130,10 @@
  "te_amer46_borrowed_presses_desc": {
   "en": "We lent one candidate our trains and our presses.",
   "de": "Wir haben einem Kandidaten unsere Züge und Druckerpressen geliehen."
+ },
+ "te_amer46_bread_rationed": {
+  "en": "Bread Units",
+  "de": "Broteinheiten"
  },
  "te_amer46_bread_rationed_desc": {
   "en": "We put bread on the ration for the first time, so that others could have wheat.",
@@ -2170,6 +2178,10 @@
  "te_amer46_clean_air_desc": {
   "en": "We pay for new grates in the cities where coal smoke is banned.",
   "de": "Wir bezahlen neue Feuerroste in den Städten, in denen Kohlenrauch verboten ist."
+ },
+ "te_amer46_clear_air": {
+  "en": "The Fear Has Passed",
+  "de": "Die Angst ist vorüber"
  },
  "te_amer46_clear_air_desc": {
   "en": "People say what they think at work again.",
@@ -2246,6 +2258,10 @@
  "te_amer46_dealt_with_juntas_desc": {
   "en": "We recognized a junta within days of its taking power.",
   "de": "Wir haben eine Junta wenige Tage nach ihrer Machtübernahme anerkannt."
+ },
+ "te_amer46_decree_900": {
+  "en": "Decree 900",
+  "de": "Dekret 900"
  },
  "te_amer46_decree_900_desc": {
   "en": "We gave the idle land of the great estates to those who farm it.",
@@ -2687,9 +2703,17 @@
   "en": "Batista",
   "de": "Batista"
  },
+ "te_amer46_name_carlos": {
+  "en": "Carlos",
+  "de": "Carlos"
+ },
  "te_amer46_name_castillo_armas": {
   "en": "Castillo Armas",
   "de": "Castillo Armas"
+ },
+ "te_amer46_name_eduardo": {
+  "en": "Eduardo",
+  "de": "Eduardo"
  },
  "te_amer46_name_felix": {
   "en": "Félix",
@@ -2710,6 +2734,10 @@
  "te_amer46_name_gustavo": {
   "en": "Gustavo",
   "de": "Gustavo"
+ },
+ "te_amer46_name_jose": {
+  "en": "José",
+  "de": "José"
  },
  "te_amer46_name_lonardi": {
   "en": "Lonardi",
@@ -3367,11 +3395,19 @@
   "en": "Chibás dies of his wound.",
   "de": "Chibás erliegt seiner Verletzung."
  },
+ "te_amer46_tt_chibas_dies2": {
+  "en": "Chibás dies of his wound.",
+  "de": "Chibás erliegt seiner Verletzung."
+ },
  "te_amer46_tt_chibas_surgeon": {
   "en": "One time in three he lives.",
   "de": "In einem von drei Fällen überlebt er."
  },
  "te_amer46_tt_clm_front": {
+  "en": "Both parties sit in every government from now on.",
+  "de": "Von nun an sitzen beide Parteien in jeder Regierung."
+ },
+ "te_amer46_tt_clm_front2": {
   "en": "Both parties sit in every government from now on.",
   "de": "Von nun an sitzen beide Parteien in jeder Regierung."
  },
@@ -3495,6 +3531,10 @@
   "en": "Gaitán has made enemies, and nobody is guarding him.",
   "de": "Gaitán hat sich Feinde gemacht, und niemand bewacht ihn."
  },
+ "te_amer46_tt_gaitan_open2": {
+  "en": "Gaitán has made enemies, and nobody is guarding him.",
+  "de": "Gaitán hat sich Feinde gemacht, und niemand bewacht ihn."
+ },
  "te_amer46_tt_gaitan_shares": {
   "en": "Gaitán becomes president and shares his government with the Liberals of the old school.",
   "de": "Gaitán wird Präsident und teilt seine Regierung mit den Liberalen der alten Schule."
@@ -3524,6 +3564,10 @@
   "de": "Ein Jahr lang hat die Britische Zone in Deutschland:\\n[GetStaticModifier('te_amer46_hungry_zone').GetDesc]"
  },
  "te_amer46_tt_king_dies": {
+  "en": "King George VI is dead, and Elizabeth succeeds him.",
+  "de": "König Georg VI. ist tot, und Elisabeth folgt ihm auf den Thron."
+ },
+ "te_amer46_tt_king_dies2": {
   "en": "King George VI is dead, and Elizabeth succeeds him.",
   "de": "König Georg VI. ist tot, und Elisabeth folgt ihm auf den Thron."
  },
@@ -3600,6 +3644,10 @@
   "de": "In drei von vier Fällen gibt der Oberste Gerichtshof sie zurück, und der Streik beginnt. Drei Monate lang:\\n[GetStaticModifier('te_amer46_steel_strike').GetDesc]\\nVier Jahre lang:\\n[GetStaticModifier('te_amer46_court_said_no').GetDesc]\\nAndernfalls zwei Jahre lang:\\n[GetStaticModifier('te_amer46_mills_seized').GetDesc]"
  },
  "te_amer46_tt_steel_sold": {
+  "en": "The steel corporation is broken up.",
+  "de": "Die Stahlgesellschaft wird zerschlagen."
+ },
+ "te_amer46_tt_steel_sold2": {
   "en": "The steel corporation is broken up.",
   "de": "Die Stahlgesellschaft wird zerschlagen."
  },

@@ -680,12 +680,12 @@
   "zh": "各占领区维持现状。我方占领区内的德国人转为激进。"
  },
  "te_late_start_germany_west": {
-  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
-  "zh": "英占区和法占区与美占区合并为西德，置于我国保护之下。苏占区成为东德。"
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "zh": "英占区和法占区与美占区合并为西德。苏占区成为东德。西德自己治理自己，但不得发起[concept_diplomatic_play]、加入[concept_power_bloc]或制造原子弹。我国与英国、法国保证其独立，并保留在那里驻军的权利。"
  },
  "te_late_start_germany_west_some": {
-  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
-  "zh": "仍在英国或法国手中的各西部占领区与美占区合并为西德，置于我国保护之下。如果苏联仍控制其占领区，该区成为东德。"
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "zh": "仍在英国或法国手中的各西部占领区与美占区合并为西德。如果苏联仍控制其占领区，该区成为东德。西德自己治理自己，但不得发起[concept_diplomatic_play]、加入[concept_power_bloc]或制造原子弹。我国与英国、法国保证其独立，并保留在那里驻军的权利。"
  },
  "te_late_start_germany_whole": {
   "en": "The occupation zones become one independent Germany. We lose ours.",
@@ -835,6 +835,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "zh": "纽芬兰仍是英国的殖民地。"
  },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "zh": "受保护而不结盟"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "zh": "一个更强大的国家承诺保卫该国，且没有要求它以加入国家集团作为回报。"
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "zh": "与合众国之间没有订立条约。"
@@ -947,6 +955,10 @@
   "en": "The American Defense Pact",
   "zh": "美国防御条约"
  },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "zh": "与华盛顿的谅解"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "zh": "英埃条约"
@@ -970,6 +982,10 @@
  "te_late_start_treaty_bolivian_transit": {
   "en": "The Treaty of Peace and Friendship of 1904",
   "zh": "1904年和平友好条约"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "zh": "与英国的谅解"
  },
  "te_late_start_treaty_bulgarian_armistice": {
   "en": "The Bulgarian Armistice",
@@ -1003,6 +1019,10 @@
   "en": "British Aid to Greece",
   "zh": "英国对希援助"
  },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "zh": "关于希腊的宣言"
+ },
  "te_late_start_treaty_hungarian_armistice": {
   "en": "The Hungarian Armistice",
   "zh": "匈牙利停战协定"
@@ -1023,9 +1043,17 @@
   "en": "The Tripartite Treaty of Alliance with Iran",
   "zh": "与伊朗的三国同盟条约"
  },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "zh": "与伊朗的三国同盟条约"
+ },
  "te_late_start_treaty_italian_armistice": {
   "en": "The Italian Armistice",
   "zh": "意大利停战协定"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "zh": "美国对意大利的承诺"
  },
  "te_late_start_treaty_luxembourg_transit": {
   "en": "The Belgium-Luxembourg Economic Union",
@@ -1034,6 +1062,10 @@
  "te_late_start_treaty_mongolian_transit": {
   "en": "The Soviet-Mongolian Trade Agreement",
   "zh": "苏蒙贸易协定"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "zh": "关于奥地利的莫斯科宣言"
  },
  "te_late_start_treaty_paraguayan_transit": {
   "en": "The Freedom of the Rivers",
@@ -1059,6 +1091,10 @@
   "en": "The Soviet-Polish Treaty",
   "zh": "苏波条约"
  },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "zh": "苏联的保护"
+ },
  "te_late_start_treaty_soviet_yugoslav": {
   "en": "The Soviet-Yugoslav Treaty",
   "zh": "苏南条约"
@@ -1067,9 +1103,17 @@
   "en": "The Sterling Area",
   "zh": "英镑区"
  },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "zh": "瑞士商船队"
+ },
  "te_late_start_treaty_swiss_transit": {
   "en": "The Swiss Transit Agreement",
   "zh": "瑞士过境协定"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "zh": "杜鲁门主义"
  },
  "te_late_start_trieste_free": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",

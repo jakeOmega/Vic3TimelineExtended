@@ -42,6 +42,10 @@
   "de": "von Malaya",
   "base": "MLY"
  },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "de": "Krieg um Kaschmir"
+ },
  "dp_te_asia46_kashmir_war_desc": {
   "en": "India and Pakistan each say that Kashmir is theirs.",
   "de": "Indien und Pakistan erklären jeweils, Kaschmir gehöre ihnen."
@@ -157,6 +161,10 @@
  "je_te_asia46_occupation_status_rebuild": {
   "en": "The occupation is there to get Japan's industry going again.",
   "de": "Die Besatzung soll Japans Industrie wieder in Gang bringen."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "de": "Die Besatzung setzt ihre Reformen fort und zerschlägt die großen Konzerne."
  },
  "je_te_asia46_occupation_status_signed": {
   "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
@@ -1658,9 +1666,17 @@
   "en": "Chin",
   "de": "Chin"
  },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "de": "Khan"
+ },
  "te_asia46_name_osman_ali": {
   "en": "Osman Ali",
   "de": "Osman Ali"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "de": "Peng"
  },
  "te_asia46_name_tunku": {
   "en": "Tunku",

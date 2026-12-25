@@ -35,6 +35,10 @@
   "en": "The Road to Berlin",
   "de": "Der Weg nach Berlin"
  },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "de": "Der $concept_journal_entry$ wurde mit #b offenen#! Straßen nach Berlin abgeschlossen"
+ },
  "je_te_ecw_blockade_reason": {
   "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
   "de": "Der Westen Berlins ist abgeschnitten, und die Westmächte versorgen ihn aus der Luft. Gehen seine Vorräte aus, müssen sie abziehen. Unsere Jäger können die Luftbrücke bremsen. Der Winter tut das von selbst.\\n\\nWir können die Blockade aufheben, wann immer wir wollen. Je länger sie ohne Erfolg bleibt, desto mehr nützt sie der anderen Seite."
@@ -46,6 +50,10 @@
  "je_te_ecw_blockade_status_counter": {
   "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
   "de": "Die Luftbrücke steht auf Stufe [GetGlobalVariable('te_ecw_lift').GetValue|0] von 4. Waren aus dem Westen erreichen unsere Zone Deutschlands nicht mehr, die nun Folgendes hat:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "de": "Der $concept_journal_entry$ wurde mit den Westmächten #b außerhalb Berlins#! abgeschlossen"
  },
  "je_te_ecw_greek_war": {
   "en": "War in the Mountains",
@@ -819,6 +827,14 @@
   "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
   "de": "Ein großer Teil des Geldes, das wir Europa geben, wird für Waren aus unseren eigenen Fabriken ausgegeben."
  },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "de": "#title Beim Ende:#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "de": "#title Endet, wenn:\\n#!"
+ },
  "te_ecw_aid_to_debts": {
   "en": "Aid for the Debt",
   "de": "Hilfe gegen die Schulden"
@@ -1062,6 +1078,10 @@
  "te_ecw_more_aircraft_button_desc": {
   "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
   "de": "Die Luftbrücke um eine Stufe ausbauen, die 4 Punkte Vorräte mehr pro Monat bringt. Wir bezahlen jede Stufe, solange die Blockade dauert."
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "de": "Die neue Mark"
  },
  "te_ecw_new_money_desc": {
   "en": "The new mark has brought goods out of the cellars and into the shops.",
@@ -1355,6 +1375,10 @@
   "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
   "de": "Wir bezahlen die griechische Armee nicht länger. Die Vereinigten Staaten werden gebeten, an unserer Stelle zu helfen."
  },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "de": "Wir nehmen unser Versprechen von 1939 zurück, Griechenlands Unabhängigkeit zu verteidigen."
+ },
  "te_ecw_tt_british_stay": {
   "en": "We go on paying for the Greek army each month. The United States is not asked.",
   "de": "Wir bezahlen die griechische Armee weiterhin jeden Monat. Die Vereinigten Staaten werden nicht gefragt."
@@ -1406,6 +1430,10 @@
  "te_ecw_tt_greece_alone": {
   "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
   "de": "Wir bezahlen den Krieg selbst. Unser Rückhalt steigt um 1 pro Monat."
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "de": "Wir garantieren Griechenlands Unabhängigkeit für mindestens fünf Jahre. Wird es angegriffen, kann es uns um Beistand rufen."
  },
  "te_ecw_tt_greece_lost_effect": {
   "en": "A Communist government takes over.",
@@ -1594,6 +1622,10 @@
  "te_ecw_tt_turkey_asked": {
   "en": "Turkey is offered a grant for its army, which we pay.",
   "de": "Der Türkei wird ein Zuschuss für ihre Armee angeboten, den wir bezahlen."
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "de": "Die Vereinigten Staaten garantieren unsere Unabhängigkeit für mindestens fünf Jahre. Werden wir angegriffen, können wir sie um Beistand rufen."
  },
  "te_ecw_tt_turkish_grant": {
   "en": "The United States pays us a grant worth 2% of our yearly GDP.",

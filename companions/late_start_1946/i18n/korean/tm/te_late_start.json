@@ -680,12 +680,12 @@
   "ko": "점령 지구는 그대로 남습니다. 우리 지구의 독일인들이 급진화합니다."
  },
  "te_late_start_germany_west": {
-  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
-  "ko": "영국과 프랑스 점령 지구가 미국 점령 지구와 합쳐 우리의 보호 아래 서독이 됩니다. 소련 점령 지구는 동독이 됩니다."
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ko": "영국과 프랑스 점령 지구가 미국 점령 지구와 합쳐 서독이 됩니다. 소련 점령 지구는 동독이 됩니다. 서독은 스스로 통치하지만, [concept_diplomatic_play]을 시작하거나 [concept_power_bloc]에 가입하거나 원자 폭탄을 만들 수 없습니다. 우리와 영국, 프랑스는 서독의 독립을 보장하며, 그곳에 군대를 주둔시킬 권리를 가집니다."
  },
  "te_late_start_germany_west_some": {
-  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
-  "ko": "아직 영국이나 프랑스의 손에 있는 서부 점령 지구가 각각 미국 점령 지구와 합쳐 우리의 보호 아래 서독이 됩니다. 소련이 아직 점령 지구를 쥐고 있으면, 그곳은 동독이 됩니다."
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "ko": "아직 영국이나 프랑스의 손에 있는 서부 점령 지구가 각각 미국 점령 지구와 합쳐 서독이 됩니다. 소련이 아직 점령 지구를 쥐고 있으면, 그곳은 동독이 됩니다. 서독은 스스로 통치하지만, [concept_diplomatic_play]을 시작하거나 [concept_power_bloc]에 가입하거나 원자 폭탄을 만들 수 없습니다. 우리와 영국, 프랑스는 서독의 독립을 보장하며, 그곳에 군대를 주둔시킬 권리를 가집니다."
  },
  "te_late_start_germany_whole": {
   "en": "The occupation zones become one independent Germany. We lose ours.",
@@ -835,6 +835,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "ko": "뉴펀들랜드는 영국의 식민지로 남습니다."
  },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "ko": "보호받되 가담하지 않음"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "ko": "더 강한 국가가 이 나라를 방위하겠다고 약속하면서, 그 대가로 세력 블록에 가입하라고 요구하지는 않았습니다."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "ko": "미국과의 조약은 없습니다."
@@ -947,6 +955,10 @@
   "en": "The American Defense Pact",
   "ko": "미국 방위 조약"
  },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "ko": "미국과의 양해"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "ko": "영국-이집트 조약"
@@ -970,6 +982,10 @@
  "te_late_start_treaty_bolivian_transit": {
   "en": "The Treaty of Peace and Friendship of 1904",
   "ko": "1904년 평화 우호 조약"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "ko": "영국과의 양해"
  },
  "te_late_start_treaty_bulgarian_armistice": {
   "en": "The Bulgarian Armistice",
@@ -1003,6 +1019,10 @@
   "en": "British Aid to Greece",
   "ko": "영국의 그리스 원조"
  },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "ko": "그리스에 관한 선언"
+ },
  "te_late_start_treaty_hungarian_armistice": {
   "en": "The Hungarian Armistice",
   "ko": "헝가리 휴전 협정"
@@ -1023,9 +1043,17 @@
   "en": "The Tripartite Treaty of Alliance with Iran",
   "ko": "이란과의 삼국 동맹 조약"
  },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ko": "이란과의 삼국 동맹 조약"
+ },
  "te_late_start_treaty_italian_armistice": {
   "en": "The Italian Armistice",
   "ko": "이탈리아 휴전 협정"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "ko": "이탈리아에 대한 미국의 약속"
  },
  "te_late_start_treaty_luxembourg_transit": {
   "en": "The Belgium-Luxembourg Economic Union",
@@ -1034,6 +1062,10 @@
  "te_late_start_treaty_mongolian_transit": {
   "en": "The Soviet-Mongolian Trade Agreement",
   "ko": "소련-몽골 무역 협정"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "ko": "오스트리아에 관한 모스크바 선언"
  },
  "te_late_start_treaty_paraguayan_transit": {
   "en": "The Freedom of the Rivers",
@@ -1059,6 +1091,10 @@
   "en": "The Soviet-Polish Treaty",
   "ko": "소련-폴란드 조약"
  },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "ko": "소련의 보호"
+ },
  "te_late_start_treaty_soviet_yugoslav": {
   "en": "The Soviet-Yugoslav Treaty",
   "ko": "소련-유고슬라비아 조약"
@@ -1067,9 +1103,17 @@
   "en": "The Sterling Area",
   "ko": "스털링 지역"
  },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "ko": "스위스 상선대"
+ },
  "te_late_start_treaty_swiss_transit": {
   "en": "The Swiss Transit Agreement",
   "ko": "스위스 통과 협정"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "ko": "트루먼 독트린"
  },
  "te_late_start_trieste_free": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",

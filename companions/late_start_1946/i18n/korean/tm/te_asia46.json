@@ -7,6 +7,10 @@
   "en": "Malayan",
   "ko": "말라야"
  },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "ko": "카슈미르 전쟁"
+ },
  "dp_te_asia46_kashmir_war_desc": {
   "en": "India and Pakistan each say that Kashmir is theirs.",
   "ko": "인도와 파키스탄은 저마다 카슈미르가 자기 땅이라고 주장합니다."
@@ -122,6 +126,10 @@
  "je_te_asia46_occupation_status_rebuild": {
   "en": "The occupation is there to get Japan's industry going again.",
   "ko": "점령의 목적은 일본의 산업을 다시 일으키는 것입니다."
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "ko": "점령 당국은 개혁을 계속하며 대기업들을 해체합니다."
  },
  "je_te_asia46_occupation_status_signed": {
   "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
@@ -1623,9 +1631,17 @@
   "en": "Chin",
   "ko": "친"
  },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "ko": "칸"
+ },
  "te_asia46_name_osman_ali": {
   "en": "Osman Ali",
   "ko": "오스만 알리"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "ko": "펑"
  },
  "te_asia46_name_tunku": {
   "en": "Tunku",

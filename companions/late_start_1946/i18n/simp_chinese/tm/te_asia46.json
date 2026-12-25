@@ -7,6 +7,10 @@
   "en": "Malayan",
   "zh": "马来亚"
  },
+ "dp_te_asia46_kashmir_war": {
+  "en": "War over Kashmir",
+  "zh": "克什米尔战争"
+ },
  "dp_te_asia46_kashmir_war_desc": {
   "en": "India and Pakistan each say that Kashmir is theirs.",
   "zh": "印度和巴基斯坦都声称克什米尔是自己的。"
@@ -122,6 +126,10 @@
  "je_te_asia46_occupation_status_rebuild": {
   "en": "The occupation is there to get Japan's industry going again.",
   "zh": "占领当局的任务是让日本工业重新运转起来。"
+ },
+ "je_te_asia46_occupation_status_reform": {
+  "en": "The occupation goes on with its reforms and breaks up the great companies.",
+  "zh": "占领当局继续推行改革，并解散大公司。"
  },
  "je_te_asia46_occupation_status_signed": {
   "en": "The peace treaty is signed. It takes effect when enough governments have ratified it, about seven months after the signing.",
@@ -1623,9 +1631,17 @@
   "en": "Chin",
   "zh": "陈"
  },
+ "te_asia46_name_khan": {
+  "en": "Khan",
+  "zh": "汗"
+ },
  "te_asia46_name_osman_ali": {
   "en": "Osman Ali",
   "zh": "奥斯曼·阿里"
+ },
+ "te_asia46_name_peng": {
+  "en": "Peng",
+  "zh": "彭"
  },
  "te_asia46_name_tunku": {
   "en": "Tunku",

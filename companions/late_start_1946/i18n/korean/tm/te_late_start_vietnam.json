@@ -1,4 +1,8 @@
 {
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "ko": "인도차이나 전쟁"
+ },
  "dp_te_vietnam_war_desc": {
   "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
   "ko": "개시 [concept_war_goal]를 프랑스를 베트남에서 몰아내는 것으로 설정합니다."
@@ -631,6 +635,10 @@
   "en": "The Treaty Is Ready",
   "ko": "조약이 준비되다"
  },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "ko": "미국의 무기"
+ },
  "te_vietnam_american_arms_desc": {
   "en": "The United States equips our army in Indochina.",
   "ko": "미국이 인도차이나에 있는 우리 군대를 무장시킵니다."
@@ -638,6 +646,10 @@
  "te_vietnam_bao_dai_first": {
   "en": "Bao Dai",
   "ko": "바오다이"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "ko": "응우옌"
  },
  "te_vietnam_bollaert": {
   "en": "Bollaert",
@@ -714,6 +726,10 @@
  "te_vietnam_name_state": {
   "en": "State of Vietnam",
   "ko": "베트남국"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "ko": "베트남"
  },
  "te_vietnam_national_army": {
   "en": "A Vietnamese National Army",
@@ -910,6 +926,10 @@
  "te_vietnam_tt_refuse_independence": {
   "en": "The treaty isn't signed, and the talks go on.",
   "ko": "조약은 서명되지 않고, 회담은 계속됩니다."
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "ko": "회의는 끝나고 전쟁은 계속됩니다. 어느 쪽도 1년 동안 다시 제안할 수 없습니다."
  },
  "te_vietnam_tt_refuse_ships": {
   "en": "The French land against our wishes, and there is no truce.",

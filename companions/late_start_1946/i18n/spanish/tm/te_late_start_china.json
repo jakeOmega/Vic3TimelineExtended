@@ -1,4 +1,8 @@
 {
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "es": "Guerra civil china"
+ },
  "dp_te_china_1946_civil_war_desc": {
   "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
   "es": "La tregua entre los dos gobiernos de China se ha roto. Cada uno reclama el derecho a gobernar todo el país."
@@ -130,6 +134,10 @@
  "je_te_china_1946_war_communists_tt": {
   "en": "The Nationalists are defeated",
   "es": "Los nacionalistas son derrotados"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "es": "Uno de los dos gobiernos ya no se sostiene por sí mismo."
  },
  "je_te_china_1946_war_nationalists": {
   "en": "The Nationalists win",
@@ -774,6 +782,10 @@
  "te_china_1946.9.t": {
   "en": "A Line on the Map",
   "es": "Una línea en el mapa"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "es": "Armas estadounidenses"
  },
  "te_china_1946_american_arms_desc": {
   "en": "The United States is supplying our armies.",

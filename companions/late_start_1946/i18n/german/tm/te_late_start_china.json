@@ -1,4 +1,8 @@
 {
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "de": "Chinesischer Bürgerkrieg"
+ },
  "dp_te_china_1946_civil_war_desc": {
   "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
   "de": "Die Waffenruhe zwischen den beiden Regierungen Chinas ist zerbrochen. Jede beansprucht das Recht, das ganze Land zu regieren."
@@ -130,6 +134,10 @@
  "je_te_china_1946_war_communists_tt": {
   "en": "The Nationalists are defeated",
   "de": "Die Nationalisten sind besiegt"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "de": "Eine der beiden Regierungen steht nicht mehr auf eigenen Füßen."
  },
  "je_te_china_1946_war_nationalists": {
   "en": "The Nationalists win",
@@ -774,6 +782,10 @@
  "te_china_1946.9.t": {
   "en": "A Line on the Map",
   "de": "Eine Linie auf der Karte"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "de": "Amerikanische Waffen"
  },
  "te_china_1946_american_arms_desc": {
   "en": "The United States is supplying our armies.",

@@ -532,16 +532,16 @@
   "zh": "一切照旧。"
  },
  "te_ecw.84.d": {
-  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has had its own government for some years under our protection, with a police force and no army. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
-  "zh": "我们向盟国许诺要在易北河保卫欧洲，可我们没有那么多人。德国人有。西德在我方保护下已有了几年自己的政府，有警察，没有军队。法国人曾提议建一支欧洲联军，后来又改了主意。英国人建议干脆让西德成为主权国家，加入北约，组建自己的十二个师。许多德国人表示反对。"
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "zh": "我们向盟国许诺要在易北河保卫欧洲，可我们没有那么多人。德国人有。西德自己治理自己已有几年了。它有警察，没有军队，而且根据1949年的占领法规，它的外交政策需要我方同意。法国人曾提议建一支欧洲联军，后来又改了主意。英国人建议干脆让西德成为主权国家，加入北约，组建自己的十二个师。许多德国人表示反对。"
  },
  "te_ecw.84.d_again": {
-  "en": "Two years ago we left West Germany as it was, with a government of its own, our protection and no army. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
-  "zh": "两年前我们让西德保持原状：有自己的政府，受我方保护，没有军队。我们向盟国许诺在易北河保卫欧洲的话还算数，人手还是不够。英国人又拿出了他们的方案：一个拥有主权的西德，加入北约并组建十二个师。许多德国人仍然反对。波恩政府要求书面答复，并且不会再问第二次。"
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "zh": "两年前我们让西德保持原状：有自己的政府，没有军队，头上还压着1949年的占领法规。我们向盟国许诺在易北河保卫欧洲的话还算数，人手还是不够。英国人又拿出了他们的方案：一个拥有主权的西德，加入北约并组建十二个师。许多德国人仍然反对。波恩政府要求书面答复，并且不会再问第二次。"
  },
  "te_ecw.84.d_alone": {
-  "en": "West Germany has had its own government for some years under our protection, with a police force and no army. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
-  "zh": "西德在我方保护下已有了几年自己的政府，有警察，没有军队。如今它要求拥有主权。它没有可以加入的西方同盟。国务院愿意照样放手，让它没有武装、不受任何约束。参谋长联席会议想要十二个德国师，为此愿意单独与波恩签订条约。许多德国人根本反对建军。"
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "zh": "西德自己治理自己已有几年了。它有警察，没有军队，而且根据1949年的占领法规，它的外交政策需要我方同意。如今它要求拥有主权。它没有可以加入的西方同盟。国务院愿意照样放手，让它没有武装、不受任何约束。参谋长联席会议想要十二个德国师，为此愿意单独与波恩签订条约。许多德国人根本反对建军。"
  },
  "te_ecw.84.e": {
   "en": "Make them sovereign, and sign a pact with them alone.",
@@ -715,6 +715,10 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "zh": "我国代表团列席煤钢会谈，但什么也不签。"
  },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "zh": "奥地利自由了"
+ },
  "te_ecw_austria_is_free_desc": {
   "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
   "zh": "最后一名外国士兵走了，我们也宣誓保持中立。"
@@ -806,6 +810,10 @@
  "te_ecw_economy_without_oil_desc": {
   "en": "The government pays its way with bonds, carpets and dried fruit.",
   "zh": "政府靠债券、地毯和干果维持开支。"
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "zh": "第一道闪电"
  },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
@@ -970,6 +978,10 @@
  "te_ecw_oil_half_button_desc": {
   "en": "Take half of the profits, and let the British company run the wells.",
   "zh": "拿一半利润，让英国公司经营油井。"
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "zh": "石油是我们的"
  },
  "te_ecw_oil_is_ours_desc": {
   "en": "The flag of Iran flies over the refinery at Abadan.",
@@ -1196,20 +1208,20 @@
   "zh": "美国人从我们这里得知此事。"
  },
  "te_ecw_tt_bonn_army": {
-  "en": "West Germany becomes independent in about six months, raises an army and is asked to join NATO, unless France objects to that.",
-  "zh": "西德约六个月后独立，组建军队，并受邀加入北约，除非法国反对。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "zh": "占领法规约六个月后终止。西德组建军队，并受邀加入北约，除非法国反对。"
  },
  "te_ecw_tt_bonn_no_army": {
-  "en": "West Germany becomes independent in about six months. It raises no army and joins no alliance.",
-  "zh": "西德约六个月后独立。它不组建军队，也不加入任何同盟。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "zh": "占领法规约六个月后终止。西德不组建军队，也不加入任何同盟。"
  },
  "te_ecw_tt_bonn_pact": {
-  "en": "West Germany becomes independent in about six months, raises an army and signs a defensive pact with us for ten years.",
-  "zh": "西德约六个月后独立，组建军队，并与我国签订为期十年的共同防御条约。"
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "zh": "占领法规约六个月后终止。西德组建军队，并与我国签订为期十年的共同防御条约。"
  },
  "te_ecw_tt_bonn_waits": {
-  "en": "West Germany stays under our protection. Its people had hoped for more.",
-  "zh": "西德继续受我国保护。其人民原本期望更多。"
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "zh": "占领法规继续生效。西德人民原本期望更多。"
  },
  "te_ecw_tt_control_agreed": {
   "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
@@ -1258,6 +1270,10 @@
  "te_ecw_tt_oil_broker": {
   "en": "Iran is asked again whether to settle for half of the profits.",
   "zh": "再次询问伊朗是否愿意以分得一半利润和解。"
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "zh": "围绕我国石油的争端结束。在十年内，伊朗有：\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
  },
  "te_ecw_tt_oil_coup": {
   "en": "We pay for a coup in Tehran.",
@@ -1351,6 +1367,10 @@
   "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
   "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
  },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
  "te_ecw_tt_pool_refused": {
   "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
   "zh": "不会成立煤钢联营。在三年内，法国有：\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
@@ -1358,6 +1378,10 @@
  "te_ecw_tt_pool_ruhr": {
   "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
   "zh": "不会成立煤钢联营。在五年内，德国有：\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "zh": "在十五年内，每个成员国都有：\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
  },
  "te_ecw_tt_rhine_bonn_pays": {
   "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",

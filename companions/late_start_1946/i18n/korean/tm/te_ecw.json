@@ -35,6 +35,10 @@
   "en": "The Road to Berlin",
   "ko": "베를린으로 가는 길"
  },
+ "je_te_ecw_blockade_lifted_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the roads to Berlin #b open#!",
+  "ko": "$concept_journal_entry$이 베를린으로 가는 길이 #b 열린#! 채 종료되었습니다"
+ },
  "je_te_ecw_blockade_reason": {
   "en": "The west of Berlin is cut off, and the western powers supply it by air. If its stocks run out, they have to leave. Our fighters can slow the airlift down. The winter does so by itself.\\n\\nWe can lift the blockade whenever we like. The longer it fails, the more it does for the other side.",
   "ko": "베를린 서부가 고립되었고, 서방 열강이 공중으로 보급하고 있습니다. 비축량이 바닥나면 그들은 떠나야 합니다. 우리 전투기는 공수를 늦출 수 있습니다. 겨울은 저절로 공수를 늦춥니다.\\n\\n우리는 원할 때 언제든 봉쇄를 해제할 수 있습니다. 봉쇄가 실패한 채 길어질수록 상대편에 이득이 됩니다."
@@ -46,6 +50,10 @@
  "je_te_ecw_blockade_status_counter": {
   "en": "The airlift is at step [GetGlobalVariable('te_ecw_lift').GetValue|0] of 4. Goods from the west no longer reach our zone of Germany, which has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
   "ko": "공수는 4단계 중 [GetGlobalVariable('te_ecw_lift').GetValue|0]단계입니다. 서쪽의 상품이 더 이상 우리의 독일 점령 지구에 들어오지 않으며, 다음이 적용됩니다:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
+ },
+ "je_te_ecw_blockade_won_conclusion_desc": {
+  "en": "The $concept_journal_entry$ concluded with the western powers #b out of Berlin#!",
+  "ko": "$concept_journal_entry$이 서방 열강의 #b 베를린 철수#!로 종료되었습니다"
  },
  "je_te_ecw_greek_war": {
   "en": "War in the Mountains",
@@ -819,6 +827,14 @@
   "en": "Much of the money that we give to Europe is spent on goods from our own factories.",
   "ko": "우리가 유럽에 주는 돈의 상당 부분은 우리 공장의 물품을 사는 데 쓰입니다."
  },
+ "te_ecw_aid_over_effect_header": {
+  "en": "#title When it ends:#!\\n$EFFECT$",
+  "ko": "#title 종료 시:#!\\n$EFFECT$"
+ },
+ "te_ecw_aid_over_header": {
+  "en": "#title Will end when:\\n#!",
+  "ko": "#title 종료 조건:\\n#!"
+ },
  "te_ecw_aid_to_debts": {
   "en": "Aid for the Debt",
   "ko": "부채를 위한 원조"
@@ -1062,6 +1078,10 @@
  "te_ecw_more_aircraft_button_desc": {
   "en": "Raise the airlift by one step, which brings 4 more points of stocks a month. We pay for each step while the blockade lasts.",
   "ko": "공수를 한 단계 올려 비축량이 매달 4포인트 더 늘어나게 합니다. 봉쇄가 이어지는 동안 각 단계의 비용을 냅니다."
+ },
+ "te_ecw_new_money": {
+  "en": "The New Mark",
+  "ko": "새 마르크"
  },
  "te_ecw_new_money_desc": {
   "en": "The new mark has brought goods out of the cellars and into the shops.",
@@ -1355,6 +1375,10 @@
   "en": "We stop paying for the Greek army. The United States will be asked to help in our place.",
   "ko": "우리는 그리스 군대에 대한 지급을 중단합니다. 미국에 우리 대신 도와 달라고 요청합니다."
  },
+ "te_ecw_tt_british_promise_ends": {
+  "en": "We take back our promise of 1939 to defend Greece's independence.",
+  "ko": "그리스의 독립을 지키겠다던 1939년의 약속을 철회합니다."
+ },
  "te_ecw_tt_british_stay": {
   "en": "We go on paying for the Greek army each month. The United States is not asked.",
   "ko": "우리는 그리스 군대의 비용을 매달 계속 냅니다. 미국에는 요청하지 않습니다."
@@ -1406,6 +1430,10 @@
  "te_ecw_tt_greece_alone": {
   "en": "We pay for the war ourselves. Our hold rises by 1 a month.",
   "ko": "전쟁 비용을 우리가 직접 냅니다. 우리 장악력이 매달 1 오릅니다."
+ },
+ "te_ecw_tt_greece_guaranteed": {
+  "en": "We guarantee Greece's independence for at least five years. If it is attacked, it can call on us.",
+  "ko": "최소 5년 동안 그리스의 독립을 보장합니다. 그리스가 공격받으면 우리에게 도움을 요청할 수 있습니다."
  },
  "te_ecw_tt_greece_lost_effect": {
   "en": "A Communist government takes over.",
@@ -1594,6 +1622,10 @@
  "te_ecw_tt_turkey_asked": {
   "en": "Turkey is offered a grant for its army, which we pay.",
   "ko": "튀르키예에 군대를 위한 무상 원조를 제안하며, 비용은 우리가 냅니다."
+ },
+ "te_ecw_tt_turkey_guaranteed": {
+  "en": "The United States guarantees our independence for at least five years. If we are attacked, we can call on it.",
+  "ko": "미국이 최소 5년 동안 우리의 독립을 보장합니다. 우리가 공격받으면 미국에 도움을 요청할 수 있습니다."
  },
  "te_ecw_tt_turkish_grant": {
   "en": "The United States pays us a grant worth 2% of our yearly GDP.",

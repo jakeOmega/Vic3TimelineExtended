@@ -1,4 +1,8 @@
 {
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "zh": "印度支那战争"
+ },
  "dp_te_vietnam_war_desc": {
   "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
   "zh": "将发起方的[concept_war_goal]设为把法国赶出越南。"
@@ -631,6 +635,10 @@
   "en": "The Treaty Is Ready",
   "zh": "条约已备妥"
  },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "zh": "美式武器"
+ },
  "te_vietnam_american_arms_desc": {
   "en": "The United States equips our army in Indochina.",
   "zh": "合众国为我们在印度支那的军队提供装备。"
@@ -638,6 +646,10 @@
  "te_vietnam_bao_dai_first": {
   "en": "Bao Dai",
   "zh": "保大"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "zh": "阮"
  },
  "te_vietnam_bollaert": {
   "en": "Bollaert",
@@ -714,6 +726,10 @@
  "te_vietnam_name_state": {
   "en": "State of Vietnam",
   "zh": "越南国"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "zh": "越南"
  },
  "te_vietnam_national_army": {
   "en": "A Vietnamese National Army",
@@ -910,6 +926,10 @@
  "te_vietnam_tt_refuse_independence": {
   "en": "The treaty isn't signed, and the talks go on.",
   "zh": "条约未签，会谈继续。"
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "zh": "会议结束，战争继续。一年内双方都不能再次提议。"
  },
  "te_vietnam_tt_refuse_ships": {
   "en": "The French land against our wishes, and there is no truce.",

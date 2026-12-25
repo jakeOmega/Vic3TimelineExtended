@@ -1,4 +1,8 @@
 {
+ "dp_te_vietnam_war": {
+  "en": "Indochina War",
+  "ru": "Индокитайская война"
+ },
  "dp_te_vietnam_war_desc": {
   "en": "Sets the initiating [concept_war_goal] to drive France out of Vietnam.",
   "ru": "Задаёт начальную [Concept('concept_war_goal','цель войны')]: изгнать Францию из Вьетнама."
@@ -631,6 +635,10 @@
   "en": "The Treaty Is Ready",
   "ru": "Договор готов"
  },
+ "te_vietnam_american_arms": {
+  "en": "American Arms",
+  "ru": "Американское оружие"
+ },
  "te_vietnam_american_arms_desc": {
   "en": "The United States equips our army in Indochina.",
   "ru": "Соединённые Штаты вооружают нашу армию в Индокитае."
@@ -638,6 +646,10 @@
  "te_vietnam_bao_dai_first": {
   "en": "Bao Dai",
   "ru": "Бао Дай"
+ },
+ "te_vietnam_bao_dai_last": {
+  "en": "Nguyen",
+  "ru": "Нгуен"
  },
  "te_vietnam_bollaert": {
   "en": "Bollaert",
@@ -714,6 +726,10 @@
  "te_vietnam_name_state": {
   "en": "State of Vietnam",
   "ru": "Государство Вьетнам"
+ },
+ "te_vietnam_name_state_adj": {
+  "en": "Vietnamese",
+  "ru": "вьетнамский"
  },
  "te_vietnam_national_army": {
   "en": "A Vietnamese National Army",
@@ -910,6 +926,10 @@
  "te_vietnam_tt_refuse_independence": {
   "en": "The treaty isn't signed, and the talks go on.",
   "ru": "Договор не подписан, и переговоры продолжаются."
+ },
+ "te_vietnam_tt_refuse_line": {
+  "en": "The conference ends and the war goes on. Neither side can propose another for a year.",
+  "ru": "Конференция закрывается, и война продолжается. Целый год ни одна из сторон не может предложить новую."
  },
  "te_vietnam_tt_refuse_ships": {
   "en": "The French land against our wishes, and there is no truce.",

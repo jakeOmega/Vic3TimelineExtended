@@ -1,4 +1,8 @@
 {
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "ru": "Гражданская война в Китае"
+ },
  "dp_te_china_1946_civil_war_desc": {
   "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
   "ru": "Перемирие между двумя правительствами Китая нарушено. Каждое заявляет о праве управлять всей страной."
@@ -130,6 +134,10 @@
  "je_te_china_1946_war_communists_tt": {
   "en": "The Nationalists are defeated",
   "ru": "Гоминьдановцы разгромлены"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ru": "Одно из двух правительств больше не существует самостоятельно."
  },
  "je_te_china_1946_war_nationalists": {
   "en": "The Nationalists win",
@@ -774,6 +782,10 @@
  "te_china_1946.9.t": {
   "en": "A Line on the Map",
   "ru": "Черта на карте"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "ru": "Американское оружие"
  },
  "te_china_1946_american_arms_desc": {
   "en": "The United States is supplying our armies.",

@@ -532,16 +532,16 @@
   "de": "Alles so lassen, wie es ist."
  },
  "te_ecw.84.d": {
-  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has had its own government for some years under our protection, with a police force and no army. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
-  "de": "Wir haben unseren Verbündeten versprochen, Europa an der Elbe zu verteidigen, und uns fehlen die Männer. Die Deutschen haben sie. Westdeutschland hat seit einigen Jahren unter unserem Schutz eine eigene Regierung, mit Polizei und ohne Armee. Die Franzosen haben eine gemeinsame europäische Armee vorgeschlagen und dann Bedenken bekommen. Die Briten regen an, Westdeutschland solle einfach souverän werden, der NATO beitreten und zwölf eigene Divisionen aufstellen. Viele Deutsche sind dagegen."
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "de": "Wir haben unseren Verbündeten versprochen, Europa an der Elbe zu verteidigen, und uns fehlen die Männer. Die Deutschen haben sie. Westdeutschland regiert sich seit einigen Jahren selbst. Es hat eine Polizei und keine Armee, und nach dem Statut von 1949 braucht seine Außenpolitik unsere Zustimmung. Die Franzosen haben eine gemeinsame europäische Armee vorgeschlagen und dann Bedenken bekommen. Die Briten regen an, Westdeutschland solle einfach souverän werden, der NATO beitreten und zwölf eigene Divisionen aufstellen. Viele Deutsche sind dagegen."
  },
  "te_ecw.84.d_again": {
-  "en": "Two years ago we left West Germany as it was, with a government of its own, our protection and no army. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
-  "de": "Vor zwei Jahren haben wir Westdeutschland gelassen, wie es war, mit eigener Regierung, unserem Schutz und ohne Armee. Wir haben unseren Verbündeten noch immer versprochen, Europa an der Elbe zu verteidigen, und uns fehlen noch immer die Männer. Die Briten haben ihren Plan wieder vorgelegt: ein souveränes Westdeutschland, das der NATO beitritt und zwölf Divisionen aufstellt. Viele Deutsche sind noch immer dagegen. Die Regierung in Bonn hat um eine schriftliche Antwort gebeten und wird nicht noch einmal fragen."
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "de": "Vor zwei Jahren haben wir Westdeutschland gelassen, wie es war, mit eigener Regierung, ohne Armee und unter dem Statut von 1949. Wir haben unseren Verbündeten noch immer versprochen, Europa an der Elbe zu verteidigen, und uns fehlen noch immer die Männer. Die Briten haben ihren Plan wieder vorgelegt: ein souveränes Westdeutschland, das der NATO beitritt und zwölf Divisionen aufstellt. Viele Deutsche sind noch immer dagegen. Die Regierung in Bonn hat um eine schriftliche Antwort gebeten und wird nicht noch einmal fragen."
  },
  "te_ecw.84.d_alone": {
-  "en": "West Germany has had its own government for some years under our protection, with a police force and no army. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
-  "de": "Westdeutschland hat seit einigen Jahren unter unserem Schutz eine eigene Regierung, mit Polizei und ohne Armee. Jetzt verlangt es die Souveränität. Es gibt kein westliches Bündnis, dem es beitreten könnte. Das State Department würde es trotzdem ziehen lassen, unbewaffnet und an niemanden gebunden. Die Vereinigten Stabschefs wollen zwölf deutsche Divisionen und würden einen Vertrag mit Bonn allein unterzeichnen, um sie zu bekommen. Viele Deutsche sind dagegen, überhaupt welche zu haben."
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "de": "Westdeutschland regiert sich seit einigen Jahren selbst. Es hat eine Polizei und keine Armee, und nach dem Statut von 1949 braucht seine Außenpolitik unsere Zustimmung. Jetzt verlangt es die Souveränität. Es gibt kein westliches Bündnis, dem es beitreten könnte. Das State Department würde es trotzdem ziehen lassen, unbewaffnet und an niemanden gebunden. Die Vereinigten Stabschefs wollen zwölf deutsche Divisionen und würden einen Vertrag mit Bonn allein unterzeichnen, um sie zu bekommen. Viele Deutsche sind dagegen, überhaupt welche zu haben."
  },
  "te_ecw.84.e": {
   "en": "Make them sovereign, and sign a pact with them alone.",
@@ -715,6 +715,10 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "de": "Unsere Delegation sitzt bei den Gesprächen über Kohle und Stahl dabei und unterzeichnet nichts."
  },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "de": "Österreich ist frei"
+ },
  "te_ecw_austria_is_free_desc": {
   "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
   "de": "Der letzte fremde Soldat ist fort, und wir haben geschworen, neutral zu bleiben."
@@ -806,6 +810,10 @@
  "te_ecw_economy_without_oil_desc": {
   "en": "The government pays its way with bonds, carpets and dried fruit.",
   "de": "Die Regierung bestreitet ihre Ausgaben mit Anleihen, Teppichen und Trockenfrüchten."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "de": "Erster Blitz"
  },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
@@ -970,6 +978,10 @@
  "te_ecw_oil_half_button_desc": {
   "en": "Take half of the profits, and let the British company run the wells.",
   "de": "Die Hälfte der Gewinne nehmen und die britische Gesellschaft die Quellen betreiben lassen."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "de": "Das Öl ist unser"
  },
  "te_ecw_oil_is_ours_desc": {
   "en": "The flag of Iran flies over the refinery at Abadan.",
@@ -1196,20 +1208,20 @@
   "de": "Die Amerikaner erfahren es von uns."
  },
  "te_ecw_tt_bonn_army": {
-  "en": "West Germany becomes independent in about six months, raises an army and is asked to join NATO, unless France objects to that.",
-  "de": "Westdeutschland wird in etwa sechs Monaten unabhängig, stellt eine Armee auf und wird zum Beitritt zur NATO eingeladen, sofern Frankreich nicht widerspricht."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt eine Armee auf und wird zum Beitritt zur NATO eingeladen, sofern Frankreich nicht widerspricht."
  },
  "te_ecw_tt_bonn_no_army": {
-  "en": "West Germany becomes independent in about six months. It raises no army and joins no alliance.",
-  "de": "Westdeutschland wird in etwa sechs Monaten unabhängig. Es stellt keine Armee auf und tritt keinem Bündnis bei."
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt keine Armee auf und tritt keinem Bündnis bei."
  },
  "te_ecw_tt_bonn_pact": {
-  "en": "West Germany becomes independent in about six months, raises an army and signs a defensive pact with us for ten years.",
-  "de": "Westdeutschland wird in etwa sechs Monaten unabhängig, stellt eine Armee auf und unterzeichnet mit uns einen Verteidigungspakt für zehn Jahre."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "de": "Das Besatzungsstatut endet in etwa sechs Monaten. Westdeutschland stellt eine Armee auf und unterzeichnet mit uns einen Verteidigungspakt für zehn Jahre."
  },
  "te_ecw_tt_bonn_waits": {
-  "en": "West Germany stays under our protection. Its people had hoped for more.",
-  "de": "Westdeutschland bleibt unter unserem Schutz. Seine Bevölkerung hatte sich mehr erhofft."
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "de": "Das Besatzungsstatut bleibt in Kraft. Die Bevölkerung Westdeutschlands hatte sich mehr erhofft."
  },
  "te_ecw_tt_control_agreed": {
   "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
@@ -1258,6 +1270,10 @@
  "te_ecw_tt_oil_broker": {
   "en": "Iran is asked again whether to settle for half of the profits.",
   "de": "Der Iran wird erneut gefragt, ob er sich mit der Hälfte der Gewinne zufriedengibt."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "de": "Der Streit um unser Öl endet. Zehn Jahre lang hat der Iran:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
  },
  "te_ecw_tt_oil_coup": {
   "en": "We pay for a coup in Tehran.",
@@ -1351,6 +1367,10 @@
   "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
   "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
  },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
  "te_ecw_tt_pool_refused": {
   "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
   "de": "Es gibt keine Montanunion. Drei Jahre lang hat Frankreich:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
@@ -1358,6 +1378,10 @@
  "te_ecw_tt_pool_ruhr": {
   "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
   "de": "Es gibt keine Montanunion. Fünf Jahre lang hat Deutschland:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "de": "Fünfzehn Jahre lang hat jedes Mitglied:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
  },
  "te_ecw_tt_rhine_bonn_pays": {
   "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",

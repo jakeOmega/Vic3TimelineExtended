@@ -2115,6 +2115,10 @@
   "en": "Studios and broadcasters no longer hire anyone whose name has come up.",
   "es": "Los estudios y las emisoras ya no contratan a nadie cuyo nombre haya salido a relucir."
  },
+ "te_amer46_bogota_burned": {
+  "en": "The Ninth of April",
+  "es": "El 9 de abril"
+ },
  "te_amer46_bogota_burned_desc": {
   "en": "The middle of our capital burned in one afternoon.",
   "es": "El centro de nuestra capital ardió en una tarde."
@@ -2126,6 +2130,10 @@
  "te_amer46_borrowed_presses_desc": {
   "en": "We lent one candidate our trains and our presses.",
   "es": "Prestamos a un candidato nuestros trenes y nuestras imprentas."
+ },
+ "te_amer46_bread_rationed": {
+  "en": "Bread Units",
+  "es": "Unidades de pan"
  },
  "te_amer46_bread_rationed_desc": {
   "en": "We put bread on the ration for the first time, so that others could have wheat.",
@@ -2170,6 +2178,10 @@
  "te_amer46_clean_air_desc": {
   "en": "We pay for new grates in the cities where coal smoke is banned.",
   "es": "Pagamos parrillas nuevas en las ciudades donde se ha prohibido el humo de carbón."
+ },
+ "te_amer46_clear_air": {
+  "en": "The Fear Has Passed",
+  "es": "El miedo ha pasado"
  },
  "te_amer46_clear_air_desc": {
   "en": "People say what they think at work again.",
@@ -2246,6 +2258,10 @@
  "te_amer46_dealt_with_juntas_desc": {
   "en": "We recognized a junta within days of its taking power.",
   "es": "Reconocimos a una junta a los pocos días de que tomara el poder."
+ },
+ "te_amer46_decree_900": {
+  "en": "Decree 900",
+  "es": "El Decreto 900"
  },
  "te_amer46_decree_900_desc": {
   "en": "We gave the idle land of the great estates to those who farm it.",
@@ -2687,9 +2703,17 @@
   "en": "Batista",
   "es": "Batista"
  },
+ "te_amer46_name_carlos": {
+  "en": "Carlos",
+  "es": "Carlos"
+ },
  "te_amer46_name_castillo_armas": {
   "en": "Castillo Armas",
   "es": "Castillo Armas"
+ },
+ "te_amer46_name_eduardo": {
+  "en": "Eduardo",
+  "es": "Eduardo"
  },
  "te_amer46_name_felix": {
   "en": "Félix",
@@ -2710,6 +2734,10 @@
  "te_amer46_name_gustavo": {
   "en": "Gustavo",
   "es": "Gustavo"
+ },
+ "te_amer46_name_jose": {
+  "en": "José",
+  "es": "José"
  },
  "te_amer46_name_lonardi": {
   "en": "Lonardi",
@@ -3367,11 +3395,19 @@
   "en": "Chibás dies of his wound.",
   "es": "Chibás muere a causa de la herida."
  },
+ "te_amer46_tt_chibas_dies2": {
+  "en": "Chibás dies of his wound.",
+  "es": "Chibás muere a causa de la herida."
+ },
  "te_amer46_tt_chibas_surgeon": {
   "en": "One time in three he lives.",
   "es": "Una de cada tres veces, sobrevive."
  },
  "te_amer46_tt_clm_front": {
+  "en": "Both parties sit in every government from now on.",
+  "es": "En adelante, ambos partidos están presentes en todos los gobiernos."
+ },
+ "te_amer46_tt_clm_front2": {
   "en": "Both parties sit in every government from now on.",
   "es": "En adelante, ambos partidos están presentes en todos los gobiernos."
  },
@@ -3495,6 +3531,10 @@
   "en": "Gaitán has made enemies, and nobody is guarding him.",
   "es": "Gaitán tiene enemigos, y nadie lo protege."
  },
+ "te_amer46_tt_gaitan_open2": {
+  "en": "Gaitán has made enemies, and nobody is guarding him.",
+  "es": "Gaitán tiene enemigos, y nadie lo protege."
+ },
  "te_amer46_tt_gaitan_shares": {
   "en": "Gaitán becomes president and shares his government with the Liberals of the old school.",
   "es": "Gaitán se convierte en presidente y comparte su gobierno con los liberales de la vieja escuela."
@@ -3524,6 +3564,10 @@
   "es": "Durante un año, la zona británica de Alemania tiene:\\n[GetStaticModifier('te_amer46_hungry_zone').GetDesc]"
  },
  "te_amer46_tt_king_dies": {
+  "en": "King George VI is dead, and Elizabeth succeeds him.",
+  "es": "El rey Jorge VI ha muerto, e Isabel le sucede."
+ },
+ "te_amer46_tt_king_dies2": {
   "en": "King George VI is dead, and Elizabeth succeeds him.",
   "es": "El rey Jorge VI ha muerto, e Isabel le sucede."
  },
@@ -3600,6 +3644,10 @@
   "es": "Tres de cada cuatro veces el Tribunal Supremo las devuelve y empieza la huelga. Durante tres meses:\\n[GetStaticModifier('te_amer46_steel_strike').GetDesc]\\nDurante cuatro años:\\n[GetStaticModifier('te_amer46_court_said_no').GetDesc]\\nEn caso contrario, durante dos años:\\n[GetStaticModifier('te_amer46_mills_seized').GetDesc]"
  },
  "te_amer46_tt_steel_sold": {
+  "en": "The steel corporation is broken up.",
+  "es": "La corporación del acero se disuelve."
+ },
+ "te_amer46_tt_steel_sold2": {
   "en": "The steel corporation is broken up.",
   "es": "La corporación del acero se disuelve."
  },

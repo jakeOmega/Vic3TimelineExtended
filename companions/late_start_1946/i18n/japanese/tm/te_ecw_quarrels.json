@@ -1,4 +1,8 @@
 {
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "ja": "朝鮮戦争"
+ },
  "dp_te_ecw_korean_war_desc": {
   "en": "North and South Korea each say that they are the only government of the whole country.",
   "ja": "北朝鮮と韓国はそれぞれ、自らが全土の唯一の政府だと主張しています。"
@@ -727,6 +731,10 @@
   "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
   "ja": "安東の橋は中ほどを爆撃されていたので、彼らは水面下手の幅ひとつ分に沈めた浮き橋を渡った。飛行機からは見えない。各人が前の者の背嚢をつかんでいた。帽子の徽章は外してあり、日に焼けていない布の部分に小さな濃い星が残っていた。一人の炊事兵が背負った鍋が月を映していた。軍曹が列を下ってきて、自分の襟巻きを外し、鍋に結びつけた。"
  },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "ja": "鴨緑江を越えて"
+ },
  "te_ecw.58.a": {
   "en": "Fight on. We did not come this far for a line.",
   "ja": "戦い続けよ。一本の線のためにここまで来たのではない。"
@@ -1199,6 +1207,10 @@
   "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
   "ja": "ポスター、紙、トラックの費用を出します。人民戦線が勝つ可能性は下がります。"
  },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "ja": "選挙戦は我々抜きで進みます。"
+ },
  "te_ecw_tt_italy_soviet_money": {
   "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
   "ja": "ポスター、紙、トラックの費用を出します。人民戦線が勝つ可能性は上がります。"
@@ -1307,6 +1319,10 @@
   "en": "North Korea may attack within weeks, without our help.",
   "ja": "北朝鮮は我々の支援なしに、数週間以内に攻撃する可能性があります。"
  },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "ja": "アメリカによる我が国の独立保障を放棄します。"
+ },
  "te_ecw_tt_north_asks": {
   "en": "The Soviet Union decides whether we may attack South Korea.",
   "ja": "ソビエト連邦は、我々が韓国を攻撃してよいかを決定します。"
@@ -1323,6 +1339,10 @@
   "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
   "ja": "北朝鮮は共産党の下で独立国となり、我々が勢力ブロックを率いている場合はそれに加盟します。"
  },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "ja": "今年は攻撃しません。"
+ },
  "te_ecw_tt_north_infiltrates": {
   "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
   "ja": "1年半の間、韓国に以下の効果：\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
@@ -1330,6 +1350,10 @@
  "te_ecw_tt_north_kept": {
   "en": "North Korea stays under our army.",
   "ja": "北朝鮮は我が軍の統治下に留まります。"
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ja": "3年間、チェコスロバキアに以下の効果：\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
  },
  "te_ecw_tt_prague_patched": {
   "en": "The twelve go back to their ministries.",
@@ -1407,6 +1431,10 @@
   "en": "Yugoslavia receives our letter, and decides how to answer.",
   "ja": "ユーゴスラビアは我々の手紙を受け取り、回答を決定します。"
  },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "ja": "ユーゴスラビアと結んだ1945年の条約を破棄し、同国を防衛する義務はなくなります。6年間の停戦協定を結びます。"
+ },
  "te_ecw_tt_tito_offered": {
   "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
   "ja": "ユーゴスラビアに、同国の年間GDPの1%に相当する贈与を申し出ます。費用は我々が負担します。"
@@ -1466,6 +1494,10 @@
  "te_ecw_vote_set_aside_desc": {
   "en": "The winners of an election were kept out of office.",
   "ja": "選挙の勝者は政権から締め出されました。"
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "ja": "アメリカの小麦"
  },
  "te_ecw_wheat_for_tito_desc": {
   "en": "American wheat and credits are keeping our cities fed.",

@@ -532,16 +532,16 @@
   "ru": "Оставить всё как есть."
  },
  "te_ecw.84.d": {
-  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has had its own government for some years under our protection, with a police force and no army. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
-  "ru": "Мы обещали союзникам защищать Европу на Эльбе, а людей у нас нет. У немцев есть. Западная Германия уже несколько лет живёт под нашей защитой с собственным правительством, с полицией и без армии. Французы предложили общую европейскую армию, а потом передумали. Британцы считают, что Западная Германия должна просто стать суверенной, вступить в НАТО и выставить двенадцать собственных дивизий. Многие немцы против."
+  "en": "We have promised our allies that we will defend Europe at the Elbe, and we don't have the men. The Germans do. West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. The French proposed a common European one and then had second thoughts. The British suggest that West Germany should simply become sovereign, join NATO and raise twelve divisions of its own. Many Germans are against it.",
+  "ru": "Мы обещали союзникам защищать Европу на Эльбе, а людей у нас нет. У немцев есть. Западная Германия уже несколько лет управляет собой сама. У неё есть полиция и нет армии, а по статуту 1949 года её внешней политике требуется наше согласие. Французы предложили общую европейскую армию, а потом передумали. Британцы считают, что Западная Германия должна просто стать суверенной, вступить в НАТО и выставить двенадцать собственных дивизий. Многие немцы против."
  },
  "te_ecw.84.d_again": {
-  "en": "Two years ago we left West Germany as it was, with a government of its own, our protection and no army. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
-  "ru": "Два года назад мы оставили Западную Германию как есть: с собственным правительством, под нашей защитой и без армии. Мы по-прежнему обещали союзникам защищать Европу на Эльбе, и людей у нас по-прежнему нет. Британцы вернулись со своим планом: суверенная Западная Германия вступает в НАТО и выставляет двенадцать дивизий. Многие немцы всё ещё против. Правительство в Бонне попросило письменный ответ и повторять просьбу не будет."
+  "en": "Two years ago we left West Germany as it was, with a government of its own, no army, and the statute of 1949 over it. We have still promised our allies that we will defend Europe at the Elbe, and we still don't have the men. The British have brought back their plan, a sovereign West Germany that joins NATO and raises twelve divisions. Many Germans are still against it. The government in Bonn has asked for an answer in writing, and will not ask again.",
+  "ru": "Два года назад мы оставили Западную Германию как есть: с собственным правительством, без армии и под действием статута 1949 года. Мы по-прежнему обещали союзникам защищать Европу на Эльбе, и людей у нас по-прежнему нет. Британцы вернулись со своим планом: суверенная Западная Германия вступает в НАТО и выставляет двенадцать дивизий. Многие немцы всё ещё против. Правительство в Бонне попросило письменный ответ и повторять просьбу не будет."
  },
  "te_ecw.84.d_alone": {
-  "en": "West Germany has had its own government for some years under our protection, with a police force and no army. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
-  "ru": "Западная Германия уже несколько лет живёт под нашей защитой с собственным правительством, с полицией и без армии. Теперь она просит суверенитета. Западного союза, в который она могла бы вступить, нет. Государственный департамент всё равно отпустил бы её, безоружную и ни с кем не связанную. Объединённый комитет начальников штабов хочет двенадцать немецких дивизий и готов ради них подписать договор с одним Бонном. Многие немцы против всяких дивизий."
+  "en": "West Germany has governed itself for some years. It has a police force and no army, and under the statute of 1949 its foreign policy needs our consent. It now asks to be sovereign. There is no western alliance for it to join. The State Department would let it go all the same, unarmed and bound to nobody. The Joint Chiefs want twelve German divisions, and would sign a treaty with Bonn alone to get them. Many Germans are against having any.",
+  "ru": "Западная Германия уже несколько лет управляет собой сама. У неё есть полиция и нет армии, а по статуту 1949 года её внешней политике требуется наше согласие. Теперь она просит суверенитета. Западного союза, в который она могла бы вступить, нет. Государственный департамент всё равно отпустил бы её, безоружную и ни с кем не связанную. Объединённый комитет начальников штабов хочет двенадцать немецких дивизий и готов ради них подписать договор с одним Бонном. Многие немцы против всяких дивизий."
  },
  "te_ecw.84.e": {
   "en": "Make them sovereign, and sign a pact with them alone.",
@@ -715,6 +715,10 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "ru": "Наша миссия присутствует на переговорах об угле и стали и ничего не подписывает."
  },
+ "te_ecw_austria_is_free": {
+  "en": "Austria Is Free",
+  "ru": "Австрия свободна"
+ },
  "te_ecw_austria_is_free_desc": {
   "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
   "ru": "Последний иностранный солдат ушёл, и мы поклялись сохранять нейтралитет."
@@ -806,6 +810,10 @@
  "te_ecw_economy_without_oil_desc": {
   "en": "The government pays its way with bonds, carpets and dried fruit.",
   "ru": "Правительство сводит концы с концами за счёт облигаций, ковров и сухофруктов."
+ },
+ "te_ecw_first_lightning": {
+  "en": "First Lightning",
+  "ru": "Первая молния"
  },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
@@ -970,6 +978,10 @@
  "te_ecw_oil_half_button_desc": {
   "en": "Take half of the profits, and let the British company run the wells.",
   "ru": "Взять половину прибыли и оставить управление скважинами британской компании."
+ },
+ "te_ecw_oil_is_ours": {
+  "en": "The Oil Is Ours",
+  "ru": "Нефть наша"
  },
  "te_ecw_oil_is_ours_desc": {
   "en": "The flag of Iran flies over the refinery at Abadan.",
@@ -1196,20 +1208,20 @@
   "ru": "Американцы узнают об этом от нас."
  },
  "te_ecw_tt_bonn_army": {
-  "en": "West Germany becomes independent in about six months, raises an army and is asked to join NATO, unless France objects to that.",
-  "ru": "Западная Германия примерно через полгода становится независимой, создаёт армию и получает приглашение в НАТО, если Франция не возражает."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and is asked to join NATO, unless France objects to that.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия создаёт армию и получает приглашение в НАТО, если Франция не возражает."
  },
  "te_ecw_tt_bonn_no_army": {
-  "en": "West Germany becomes independent in about six months. It raises no army and joins no alliance.",
-  "ru": "Западная Германия примерно через полгода становится независимой. Она не создаёт армию и не вступает ни в какие союзы."
+  "en": "The Occupation Statute ends in about six months. West Germany raises no army and joins no alliance.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия не создаёт армию и не вступает ни в какие союзы."
  },
  "te_ecw_tt_bonn_pact": {
-  "en": "West Germany becomes independent in about six months, raises an army and signs a defensive pact with us for ten years.",
-  "ru": "Западная Германия примерно через полгода становится независимой, создаёт армию и подписывает с нами оборонительный пакт на десять лет."
+  "en": "The Occupation Statute ends in about six months. West Germany raises an army and signs a defensive pact with us for ten years.",
+  "ru": "Примерно через полгода действие Оккупационного статута прекращается. Западная Германия создаёт армию и подписывает с нами оборонительный пакт на десять лет."
  },
  "te_ecw_tt_bonn_waits": {
-  "en": "West Germany stays under our protection. Its people had hoped for more.",
-  "ru": "Западная Германия остаётся под нашей защитой. Её народ надеялся на большее."
+  "en": "The Occupation Statute stays in force. West Germany's people had hoped for more.",
+  "ru": "Оккупационный статут остаётся в силе. Народ Западной Германии надеялся на большее."
  },
  "te_ecw_tt_control_agreed": {
   "en": "For ten years both of us have:\\n[GetStaticModifier('te_ecw_inspectors').GetDesc]",
@@ -1258,6 +1270,10 @@
  "te_ecw_tt_oil_broker": {
   "en": "Iran is asked again whether to settle for half of the profits.",
   "ru": "Ирану снова предлагают согласиться на половину прибыли."
+ },
+ "te_ecw_tt_oil_consortium": {
+  "en": "The quarrel over our oil ends. For ten years Iran has:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]",
+  "ru": "Спор из-за нашей нефти окончен. Десять лет Иран имеет:\\n[GetStaticModifier('te_ecw_consortium').GetDesc]"
  },
  "te_ecw_tt_oil_coup": {
   "en": "We pay for a coup in Tehran.",
@@ -1351,6 +1367,10 @@
   "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
   "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
  },
+ "te_ecw_tt_pool_political": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]",
+  "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_steel').GetDesc]"
+ },
  "te_ecw_tt_pool_refused": {
   "en": "There is no coal and steel pool. For three years France has:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]",
   "ru": "Объединения угля и стали не будет. Три года Франция имеет:\\n[GetStaticModifier('te_ecw_no_takers').GetDesc]"
@@ -1358,6 +1378,10 @@
  "te_ecw_tt_pool_ruhr": {
   "en": "There is no coal and steel pool. For five years Germany has:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]",
   "ru": "Объединения угля и стали не будет. Пять лет Германия имеет:\\n[GetStaticModifier('te_ecw_ruhr_held').GetDesc]"
+ },
+ "te_ecw_tt_pool_vetoes": {
+  "en": "For fifteen years every member has:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]",
+  "ru": "Пятнадцать лет каждый участник имеет:\\n[GetStaticModifier('te_ecw_coal_and_vetoes').GetDesc]"
  },
  "te_ecw_tt_rhine_bonn_pays": {
   "en": "West Germany may join NATO, and pays us 0.5% of its yearly GDP. For four years France has:\\n[GetStaticModifier('te_ecw_paris_agreements').GetDesc]",

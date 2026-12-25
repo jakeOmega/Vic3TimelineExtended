@@ -1,4 +1,8 @@
 {
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "es": "Guerra de Corea"
+ },
  "dp_te_ecw_korean_war_desc": {
   "en": "North and South Korea each say that they are the only government of the whole country.",
   "es": "Corea del Norte y Corea del Sur dicen ser cada una el único gobierno de todo el país."
@@ -727,6 +731,10 @@
   "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
   "es": "El puente de Andong había sido bombardeado por el centro, así que cruzaron por uno flotante a un palmo bajo el agua, donde los aviones no podían verlo. Cada hombre iba agarrado a la mochila del de delante. Se habían quitado las insignias de las gorras, y en la tela quedaban estrellitas oscuras donde no había dado el sol. Un cocinero llevaba a la espalda una cazuela que reflejaba la luna. El sargento recorrió la fila, se quitó la bufanda y la ató sobre la cazuela."
  },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "es": "Al otro lado del Yalu"
+ },
  "te_ecw.58.a": {
   "en": "Fight on. We did not come this far for a line.",
   "es": "A seguir luchando. No hemos llegado hasta aquí por una línea."
@@ -1199,6 +1207,10 @@
   "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
   "es": "Pagamos carteles, papel y camiones. Es menos probable que gane el Frente Popular."
  },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "es": "La campaña sigue sin nosotros."
+ },
  "te_ecw_tt_italy_soviet_money": {
   "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
   "es": "Pagamos carteles, papel y camiones. Es más probable que gane el Frente Popular."
@@ -1307,6 +1319,10 @@
   "en": "North Korea may attack within weeks, without our help.",
   "es": "Corea del Norte puede atacar en cuestión de semanas, sin nuestra ayuda."
  },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "es": "Renunciamos a la garantía estadounidense de nuestra independencia."
+ },
  "te_ecw_tt_north_asks": {
   "en": "The Soviet Union decides whether we may attack South Korea.",
   "es": "La Unión Soviética decide si podemos atacar Corea del Sur."
@@ -1323,6 +1339,10 @@
   "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
   "es": "Corea del Norte se convierte en un país independiente bajo su partido comunista, y entra en nuestro bloque de poder si lideramos uno."
  },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "es": "Este año no hay ataque."
+ },
  "te_ecw_tt_north_infiltrates": {
   "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
   "es": "Durante un año y medio, Corea del Sur tiene:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
@@ -1330,6 +1350,10 @@
  "te_ecw_tt_north_kept": {
   "en": "North Korea stays under our army.",
   "es": "Corea del Norte sigue bajo nuestro ejército."
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "es": "Durante tres años, Checoslovaquia tiene:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
  },
  "te_ecw_tt_prague_patched": {
   "en": "The twelve go back to their ministries.",
@@ -1407,6 +1431,10 @@
   "en": "Yugoslavia receives our letter, and decides how to answer.",
   "es": "Yugoslavia recibe nuestra carta, y decide cómo responder."
  },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "es": "Denunciamos nuestro tratado de 1945 con Yugoslavia y ya no tenemos que defenderla. Tenemos una tregua de seis años."
+ },
  "te_ecw_tt_tito_offered": {
   "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
   "es": "Se ofrece a Yugoslavia una subvención equivalente al 1% de su PIB anual, que pagamos nosotros."
@@ -1466,6 +1494,10 @@
  "te_ecw_vote_set_aside_desc": {
   "en": "The winners of an election were kept out of office.",
   "es": "Los ganadores de unas elecciones fueron apartados del poder."
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "es": "Trigo estadounidense"
  },
  "te_ecw_wheat_for_tito_desc": {
   "en": "American wheat and credits are keeping our cities fed.",

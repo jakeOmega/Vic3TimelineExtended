@@ -680,12 +680,12 @@
   "es": "Las zonas siguen como están. Los alemanes de la nuestra se radicalizan."
  },
  "te_late_start_germany_west": {
-  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
-  "es": "Las zonas británica y francesa se unen a la estadounidense como Alemania Occidental, bajo nuestra protección. La zona soviética pasa a ser Alemania Oriental."
+  "en": "The British and French zones join the American one as West Germany. The Soviet zone becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "es": "Las zonas británica y francesa se unen a la estadounidense como Alemania Occidental. La zona soviética pasa a ser Alemania Oriental. Alemania Occidental se gobierna sola, pero no puede iniciar una [concept_diplomatic_play|l], unirse a un [concept_power_bloc|l] ni fabricar bombas atómicas. Nosotros, el Reino Unido y Francia garantizamos su independencia y conservamos el derecho de estacionar tropas en ella."
  },
  "te_late_start_germany_west_some": {
-  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
-  "es": "Cada zona occidental que siga en manos británicas o francesas se une a la estadounidense como Alemania Occidental, bajo nuestra protección. Si los soviéticos conservan todavía su zona, esta pasa a ser Alemania Oriental."
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany. If the Soviets still hold their zone, it becomes East Germany. West Germany governs itself, but may not start a [concept_diplomatic_play], join a [concept_power_bloc] or build atomic bombs. We, Britain and France guarantee its independence and keep the right to station troops there.",
+  "es": "Cada zona occidental que siga en manos británicas o francesas se une a la estadounidense como Alemania Occidental. Si los soviéticos conservan todavía su zona, esta pasa a ser Alemania Oriental. Alemania Occidental se gobierna sola, pero no puede iniciar una [concept_diplomatic_play|l], unirse a un [concept_power_bloc|l] ni fabricar bombas atómicas. Nosotros, el Reino Unido y Francia garantizamos su independencia y conservamos el derecho de estacionar tropas en ella."
  },
  "te_late_start_germany_whole": {
   "en": "The occupation zones become one independent Germany. We lose ours.",
@@ -835,6 +835,14 @@
   "en": "Newfoundland stays a colony of Britain.",
   "es": "Terranova sigue siendo una colonia de Gran Bretaña."
  },
+ "te_late_start_no_strings": {
+  "en": "Protected, Not Enlisted",
+  "es": "Protegido, no alistado"
+ },
+ "te_late_start_no_strings_desc": {
+  "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
+  "es": "Un país más fuerte ha prometido defender a este, y no le ha pedido a cambio que se una a un bloque de poder."
+ },
  "te_late_start_pact_declined": {
   "en": "There is no pact with the United States.",
   "es": "No hay ningún pacto con Estados Unidos."
@@ -947,6 +955,10 @@
   "en": "The American Defense Pact",
   "es": "Pacto de Defensa Estadounidense"
  },
+ "te_late_start_treaty_american_understanding": {
+  "en": "An Understanding with Washington",
+  "es": "Un entendimiento con Washington"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "es": "Tratado anglo-egipcio"
@@ -970,6 +982,10 @@
  "te_late_start_treaty_bolivian_transit": {
   "en": "The Treaty of Peace and Friendship of 1904",
   "es": "Tratado de Paz y Amistad de 1904"
+ },
+ "te_late_start_treaty_british_understanding": {
+  "en": "An Understanding with Britain",
+  "es": "Un entendimiento con el Reino Unido"
  },
  "te_late_start_treaty_bulgarian_armistice": {
   "en": "The Bulgarian Armistice",
@@ -1003,6 +1019,10 @@
   "en": "British Aid to Greece",
   "es": "Ayuda británica a Grecia"
  },
+ "te_late_start_treaty_greek_declaration": {
+  "en": "The Declaration on Greece",
+  "es": "La declaración sobre Grecia"
+ },
  "te_late_start_treaty_hungarian_armistice": {
   "en": "The Hungarian Armistice",
   "es": "Armisticio húngaro"
@@ -1023,9 +1043,17 @@
   "en": "The Tripartite Treaty of Alliance with Iran",
   "es": "Tratado Tripartito de Alianza con Irán"
  },
+ "te_late_start_treaty_iran_soviet": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "es": "Tratado Tripartito de Alianza con Irán"
+ },
  "te_late_start_treaty_italian_armistice": {
   "en": "The Italian Armistice",
   "es": "Armisticio italiano"
+ },
+ "te_late_start_treaty_italian_understanding": {
+  "en": "America's Word to Italy",
+  "es": "La palabra de Estados Unidos a Italia"
  },
  "te_late_start_treaty_luxembourg_transit": {
   "en": "The Belgium-Luxembourg Economic Union",
@@ -1034,6 +1062,10 @@
  "te_late_start_treaty_mongolian_transit": {
   "en": "The Soviet-Mongolian Trade Agreement",
   "es": "Acuerdo comercial soviético-mongol"
+ },
+ "te_late_start_treaty_moscow_declaration": {
+  "en": "The Moscow Declaration on Austria",
+  "es": "La Declaración de Moscú sobre Austria"
  },
  "te_late_start_treaty_paraguayan_transit": {
   "en": "The Freedom of the Rivers",
@@ -1059,6 +1091,10 @@
   "en": "The Soviet-Polish Treaty",
   "es": "Tratado soviético-polaco"
  },
+ "te_late_start_treaty_soviet_protection": {
+  "en": "Soviet Protection",
+  "es": "Protección soviética"
+ },
  "te_late_start_treaty_soviet_yugoslav": {
   "en": "The Soviet-Yugoslav Treaty",
   "es": "Tratado soviético-yugoslavo"
@@ -1067,9 +1103,17 @@
   "en": "The Sterling Area",
   "es": "El área de la libra esterlina"
  },
+ "te_late_start_treaty_swiss_fleet": {
+  "en": "The Swiss Merchant Fleet",
+  "es": "La flota mercante suiza"
+ },
  "te_late_start_treaty_swiss_transit": {
   "en": "The Swiss Transit Agreement",
   "es": "Acuerdo de tránsito suizo"
+ },
+ "te_late_start_treaty_truman_doctrine": {
+  "en": "The Truman Doctrine",
+  "es": "La doctrina Truman"
  },
  "te_late_start_trieste_free": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",

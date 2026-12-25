@@ -1,4 +1,8 @@
 {
+ "dp_te_china_1946_civil_war": {
+  "en": "Chinese Civil War",
+  "ja": "国共内戦"
+ },
  "dp_te_china_1946_civil_war_desc": {
   "en": "The truce between the two governments of China has broken down. Each claims the right to govern the whole country.",
   "ja": "中国の二つの政府の停戦は破れました。双方が全土を統治する権利を主張しています。"
@@ -130,6 +134,10 @@
  "je_te_china_1946_war_communists_tt": {
   "en": "The Nationalists are defeated",
   "ja": "国民党が敗北する"
+ },
+ "je_te_china_1946_war_gone_conclusion": {
+  "en": "One of the two governments no longer stands on its own.",
+  "ja": "二つの政府の一方は、もはや独立して存続していません。"
  },
  "je_te_china_1946_war_nationalists": {
   "en": "The Nationalists win",
@@ -774,6 +782,10 @@
  "te_china_1946.9.t": {
   "en": "A Line on the Map",
   "ja": "地図の上の線"
+ },
+ "te_china_1946_american_arms": {
+  "en": "American Arms",
+  "ja": "アメリカの兵器"
  },
  "te_china_1946_american_arms_desc": {
   "en": "The United States is supplying our armies.",

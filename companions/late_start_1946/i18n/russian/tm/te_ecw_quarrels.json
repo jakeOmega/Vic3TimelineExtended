@@ -1,4 +1,8 @@
 {
+ "dp_te_ecw_korean_war": {
+  "en": "Korean War",
+  "ru": "Корейская война"
+ },
  "dp_te_ecw_korean_war_desc": {
   "en": "North and South Korea each say that they are the only government of the whole country.",
   "ru": "И Северная Корея, и Южная Корея заявляют, что именно они — единственное правительство всей страны."
@@ -727,6 +731,10 @@
   "en": "The bridge at Andong had been bombed in the middle, so they went over on a floating one a hand's breadth under the water, where the aircraft could not see it. Each man had hold of the pack in front. They had taken the badges off their caps, and there were small dark stars on the cloth where the sun had not got at it. A cook was carrying a pan on his back that caught the moon. The sergeant came down the line, took off his own scarf and tied it over the pan.",
   "ru": "Мост в Аньдуне разбомбили посередине, поэтому они шли по наплавному, притопленному на ладонь под водой, где его не видно с самолётов. Каждый держался за вещмешок идущего впереди. Значки с фуражек сняли, и на ткани остались маленькие тёмные звёзды, там, где она не выгорела. Повар нёс на спине котёл, поблёскивавший под луной. Сержант прошёл вдоль колонны, снял с себя шарф и обвязал им котёл."
  },
+ "te_ecw.57.t": {
+  "en": "Across the Yalu",
+  "ru": "За Ялуцзян"
+ },
  "te_ecw.58.a": {
   "en": "Fight on. We did not come this far for a line.",
   "ru": "Сражаться дальше. Мы шли так далеко не ради черты."
@@ -1199,6 +1207,10 @@
   "en": "We pay for posters, paper and trucks. The Popular Front is less likely to win.",
   "ru": "Мы оплачиваем плакаты, бумагу и грузовики. Победа Народного фронта становится менее вероятной."
  },
+ "te_ecw_tt_italy_no_soviet_money": {
+  "en": "The campaign goes on without us.",
+  "ru": "Кампания идёт своим чередом без нас."
+ },
  "te_ecw_tt_italy_soviet_money": {
   "en": "We pay for posters, paper and trucks. The Popular Front is more likely to win.",
   "ru": "Мы оплачиваем плакаты, бумагу и грузовики. Победа Народного фронта становится более вероятной."
@@ -1307,6 +1319,10 @@
   "en": "North Korea may attack within weeks, without our help.",
   "ru": "Северная Корея может напасть в ближайшие недели, без нашей помощи."
  },
+ "te_ecw_tt_no_american_protection": {
+  "en": "We give up the American guarantee of our independence.",
+  "ru": "Мы отказываемся от американской гарантии нашей независимости."
+ },
  "te_ecw_tt_north_asks": {
   "en": "The Soviet Union decides whether we may attack South Korea.",
   "ru": "Советский Союз решает, можно ли нам напасть на Южную Корею."
@@ -1323,6 +1339,10 @@
   "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
   "ru": "Северная Корея становится независимой страной во главе со своей коммунистической партией и вступает в наш силовой блок, если мы его возглавляем."
  },
+ "te_ecw_tt_north_holds": {
+  "en": "There is no attack this year.",
+  "ru": "В этом году нападения не будет."
+ },
  "te_ecw_tt_north_infiltrates": {
   "en": "For a year and a half South Korea has:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]",
   "ru": "В течение полутора лет Южная Корея получает:\\n[GetStaticModifier('te_ecw_southern_rising').GetDesc]"
@@ -1330,6 +1350,10 @@
  "te_ecw_tt_north_kept": {
   "en": "North Korea stays under our army.",
   "ru": "Северная Корея остаётся под управлением нашей армии."
+ },
+ "te_ecw_tt_prague_goods_stopped": {
+  "en": "For three years Czechoslovakia has:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]",
+  "ru": "В течение трёх лет Чехословакия получает:\\n[GetStaticModifier('te_ecw_goods_stopped').GetDesc]"
  },
  "te_ecw_tt_prague_patched": {
   "en": "The twelve go back to their ministries.",
@@ -1407,6 +1431,10 @@
   "en": "Yugoslavia receives our letter, and decides how to answer.",
   "ru": "Югославия получает наше письмо и решает, как ответить."
  },
+ "te_ecw_tt_tito_no_ally": {
+  "en": "We renounce our treaty of 1945 with Yugoslavia, and no longer have to defend it. We have a truce of six years.",
+  "ru": "Мы расторгаем наш договор 1945 года с Югославией и больше не обязаны её защищать. У нас перемирие на шесть лет."
+ },
  "te_ecw_tt_tito_offered": {
   "en": "Yugoslavia is offered a grant worth 1% of its yearly GDP, which we pay.",
   "ru": "Югославии предлагают дотацию в размере 1% её годового ВВП, которую выплачиваем мы."
@@ -1466,6 +1494,10 @@
  "te_ecw_vote_set_aside_desc": {
   "en": "The winners of an election were kept out of office.",
   "ru": "Победителей выборов не допустили к власти."
+ },
+ "te_ecw_wheat_for_tito": {
+  "en": "American Wheat",
+  "ru": "Американская пшеница"
  },
  "te_ecw_wheat_for_tito_desc": {
   "en": "American wheat and credits are keeping our cities fed.",
