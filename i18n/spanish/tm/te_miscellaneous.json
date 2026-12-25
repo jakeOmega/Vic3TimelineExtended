@@ -3791,6 +3791,110 @@
   "en": "warheads",
   "es": "ojivas"
  },
+ "TE_CFL_ACCEPT_BASE": {
+  "en": "We have not given up on this war",
+  "es": "No hemos renunciado a esta guerra"
+ },
+ "TE_CFL_ACCEPT_DEFAULT": {
+  "en": "We are in default",
+  "es": "Estamos en suspensión de pagos"
+ },
+ "TE_CFL_ACCEPT_INFAMY": {
+  "en": "The land would make us an outcast",
+  "es": "Quedarnos con la tierra nos convertiría en parias"
+ },
+ "TE_CFL_ACCEPT_LAND_LOST": {
+  "en": "Our people would be left behind the line",
+  "es": "Parte de nuestro pueblo quedaría al otro lado de la línea"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_1": {
+  "en": "The war has lasted a year",
+  "es": "La guerra dura ya un año"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_2": {
+  "en": "The war has lasted two years",
+  "es": "La guerra dura ya dos años"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_3": {
+  "en": "The war has lasted three years",
+  "es": "La guerra dura ya tres años"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_4": {
+  "en": "The war has lasted four years",
+  "es": "La guerra dura ya cuatro años"
+ },
+ "TE_CFL_ACCEPT_MOVEMENT": {
+  "en": "Our people are demonstrating against war",
+  "es": "Nuestro pueblo se manifiesta contra la guerra"
+ },
+ "TE_CFL_ACCEPT_OCCUPIED": {
+  "en": "The enemy occupies much of our country",
+  "es": "El enemigo ocupa buena parte de nuestro país"
+ },
+ "TE_CFL_ACCEPT_ORDER": {
+  "en": "The United Nations has ordered a cease-fire",
+  "es": "Las Naciones Unidas han ordenado un alto el fuego"
+ },
+ "TE_CFL_ACCEPT_STALEMATE": {
+  "en": "The war is not moving",
+  "es": "La guerra no avanza"
+ },
+ "TE_CFL_ACCEPT_WEARY": {
+  "en": "Our war support is low",
+  "es": "Nuestro respaldo a la guerra es bajo"
+ },
+ "TE_CFL_ACCEPT_WINNING": {
+  "en": "We occupy much of the enemy's country",
+  "es": "Ocupamos buena parte del país enemigo"
+ },
+ "TE_CFL_ASK_BACK_BUTTON": {
+  "en": "Ask for the Other Half",
+  "es": "Pedir la otra mitad"
+ },
+ "TE_CFL_ASK_BACK_BUTTON_DESC": {
+  "en": "Ask the country that protects the other half of our people to give it up.",
+  "es": "Pedir al país que protege a la otra mitad de nuestro pueblo que renuncie a ella."
+ },
+ "TE_CFL_BREAK_BUTTON": {
+  "en": "Break the Cease-Fire",
+  "es": "Romper el alto el fuego"
+ },
+ "TE_CFL_BREAK_BUTTON_DESC": {
+  "en": "End the truce today and demand our land back.",
+  "es": "Poner fin hoy a la tregua y exigir que se nos devuelva nuestra tierra."
+ },
+ "TE_CFL_EXTEND_BUTTON": {
+  "en": "Offer to Extend the Truce",
+  "es": "Ofrecer prorrogar la tregua"
+ },
+ "TE_CFL_EXTEND_BUTTON_DESC": {
+  "en": "Propose that the truce start again from today.",
+  "es": "Proponer que la tregua vuelva a empezar desde hoy."
+ },
+ "TE_CFL_FORTIFY_BUTTON": {
+  "en": "Fortify the Line",
+  "es": "Fortificar la línea"
+ },
+ "TE_CFL_FORTIFY_BUTTON_DESC": {
+  "en": "Dig in along the line and keep the army there.",
+  "es": "Atrincherarse a lo largo de la línea y mantener allí al ejército."
+ },
+ "TE_CFL_RECOGNIZE_BUTTON": {
+  "en": "Offer to Recognize the Line",
+  "es": "Ofrecer reconocer la línea"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON_DESC": {
+  "en": "Propose that both countries accept the line as their border.",
+  "es": "Proponer que ambos países acepten la línea como frontera."
+ },
+ "TE_CFL_STAND_DOWN_BUTTON": {
+  "en": "Stand Down",
+  "es": "Retirarse"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON_DESC": {
+  "en": "Send the garrison of the line back to its barracks.",
+  "es": "Devolver a sus cuarteles a la guarnición de la línea."
+ },
  "TE_CLIMATE_HUMIDITY_0": {
   "en": "Dry",
   "es": "Seca"
@@ -4615,6 +4719,102 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "es": "Esta enmienda depende de las demás leyes y de los líderes del país, y no puede derogarse mientras estos la requieran"
  },
+ "TE_NZ_NOTICE_BUTTON": {
+  "en": "Give Notice to an Owner",
+  "es": "Notificar a un propietario"
+ },
+ "TE_NZ_NOTICE_BUTTON_DESC": {
+  "en": "Tell the government of one foreign owner that we mean to take its property here.",
+  "es": "Comunicar al gobierno de un propietario extranjero que pretendemos quedarnos con sus bienes aquí."
+ },
+ "TE_NZ_SETTLE_BUTTON": {
+  "en": "Pay the Claim",
+  "es": "Pagar la reclamación"
+ },
+ "TE_NZ_SETTLE_BUTTON_DESC": {
+  "en": "Agree to pay the owners everything they claim.",
+  "es": "Acceder a pagar a los propietarios todo lo que reclaman."
+ },
+ "TE_NZ_WITHDRAW_BUTTON": {
+  "en": "Withdraw the Decree",
+  "es": "Retirar el decreto"
+ },
+ "TE_NZ_WITHDRAW_BUTTON_DESC": {
+  "en": "Give up the takeover we have signed.",
+  "es": "Renunciar a la expropiación que hemos firmado."
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON": {
+  "en": "Strengthen the Security Service",
+  "es": "Reforzar el servicio de seguridad"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON_DESC": {
+  "en": "Give the police more agents and a freer hand, for as long as we choose.",
+  "es": "Dar a la policía más agentes y más libertad de acción, durante el tiempo que queramos."
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON": {
+  "en": "Give the Rival an Office",
+  "es": "Dar un cargo al rival"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON_DESC": {
+  "en": "Offer [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] a high office for 5 years.",
+  "es": "Ofrecer a [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] un alto cargo durante 5 años."
+ },
+ "TE_OPS_ORDINARY_BUTTON": {
+  "en": "Return to Party Rule",
+  "es": "Volver al Gobierno del partido"
+ },
+ "TE_OPS_ORDINARY_BUTTON_DESC": {
+  "en": "End the present style of leadership and govern by the party's ordinary rules.",
+  "es": "Poner fin al estilo de dirección actual y gobernar según las reglas ordinarias del partido."
+ },
+ "TE_OPS_PERSONAL_BUTTON": {
+  "en": "Take Personal Rule",
+  "es": "Asumir el Gobierno personal"
+ },
+ "TE_OPS_PERSONAL_BUTTON_DESC": {
+  "en": "Have the leader decide alone. The state obeys faster, and nobody is ready to follow when the leader dies.",
+  "es": "El líder decide solo. El Estado obedece más deprisa, y nadie está preparado para tomar el relevo cuando muera el líder."
+ },
+ "TE_OPS_PURGE_BUTTON": {
+  "en": "Open a Purge",
+  "es": "Abrir una purga"
+ },
+ "TE_OPS_PURGE_BUTTON_DESC": {
+  "en": "Move against [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]. We then choose how far the purge goes.",
+  "es": "Actuar contra [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]. Luego elegimos hasta dónde llega la purga."
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON": {
+  "en": "Reward the Generals",
+  "es": "Recompensar a los generales"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON_DESC": {
+  "en": "Pay the commanders well for their loyalty, for as long as we choose.",
+  "es": "Pagar bien a los comandantes por su lealtad, durante el tiempo que queramos."
+ },
+ "TE_OPS_SHARED_BUTTON": {
+  "en": "Adopt Shared Leadership",
+  "es": "Adoptar la Dirección compartida"
+ },
+ "TE_OPS_SHARED_BUTTON_DESC": {
+  "en": "Have the senior leadership decide together. The leader gives up some control over the police, and the party grows calmer.",
+  "es": "La cúpula decide de forma conjunta. El líder cede parte del control sobre la policía, y el partido se calma."
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON": {
+  "en": "Stop Rewarding the Generals",
+  "es": "Dejar de recompensar a los generales"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON_DESC": {
+  "en": "End the payments to our commanders.",
+  "es": "Poner fin a los pagos a nuestros comandantes."
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON": {
+  "en": "Rein In the Security Service",
+  "es": "Frenar al servicio de seguridad"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
+  "en": "Return the police to their ordinary size and powers.",
+  "es": "Devolver a la policía su tamaño y sus poderes ordinarios."
+ },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
   "es": "Multiplicador"
@@ -4990,6 +5190,30 @@
  "TE_TECHNOCRATIC_MODEL_ABROAD": {
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "es": "Proporción del modelo $ch_model_technocratic$ en la cultura mundial"
+ },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "es": "Futuro"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "es": "Paneles de cristal oscuro, un mar nocturno y una mesa negra, para el siglo XXI en adelante"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "es": "Mediados de siglo"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "es": "Paneles esmaltados con cantos de latón, un mar de atlas y una mesa de teca, para mediados del siglo XX"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "es": "Moderno"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "es": "Paneles de pizarra, una carta náutica sencilla y una mesa oscura, para finales del siglo XX en adelante"
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
@@ -11327,6 +11551,18 @@
   "en": "Static Estimate",
   "es": "Estimación estática"
  },
+ "concept_te_backing_army": {
+  "en": "Backing in the Army",
+  "es": "Apoyo en el ejército"
+ },
+ "concept_te_backing_party": {
+  "en": "Backing in the Party",
+  "es": "Apoyo en el partido"
+ },
+ "concept_te_backing_police": {
+  "en": "Backing in the Police",
+  "es": "Apoyo en la policía"
+ },
  "concept_te_construction_market": {
   "en": "Construction Market",
   "es": "Mercado de la construcción"
@@ -11390,6 +11626,10 @@
  "concept_te_fai_control_gap": {
   "en": "Control Gap",
   "es": "Brecha de control"
+ },
+ "concept_te_hold_on_power": {
+  "en": "Hold on Power",
+  "es": "Control del poder"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -11859,9 +12099,33 @@
   "en": "Unlocated",
   "es": "Sin localizar"
  },
+ "concept_te_party_rival": {
+  "en": "Rival",
+  "es": "Rival"
+ },
+ "concept_te_pent_up_prices": {
+  "en": "Pent-up Prices",
+  "es": "Precios contenidos"
+ },
+ "concept_te_price_controls": {
+  "en": "Price Controls",
+  "es": "Control de precios"
+ },
  "concept_te_rb_cohesion": {
   "en": "Regional Cohesion",
   "es": "Cohesión regional"
+ },
+ "concept_te_reb_campaign": {
+  "en": "Long Campaign",
+  "es": "Campaña larga"
+ },
+ "concept_te_reb_ground": {
+  "en": "Ground Held",
+  "es": "Terreno controlado"
+ },
+ "concept_te_reb_reach": {
+  "en": "Army's Reach",
+  "es": "Alcance del ejército"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -20515,6 +20779,30 @@
   "en": "Green Technology Stimulus",
   "es": "Estímulo a la tecnología verde"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "es": "Futuro"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "es": "Paneles de cristal oscuro con esquinas cortadas y finas líneas cian"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "es": "Mediados de siglo"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "es": "Paneles verde oscuro, cantos de latón y esquinas redondeadas"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "es": "Moderno"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "es": "Paneles lisos de pizarra y botones sencillos"
+ },
  "gw_aerosol_adopt_goal_tt": {
   "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
   "es": "Elegimos el calentamiento que queremos mantener, empezando por el objetivo más cálido que quede por debajo del actual. El coste de funcionamiento de arriba corresponde al esfuerzo máximo: solo pagamos la parte de nuestra flota que vuela. Los países a los que la bruma deje al menos #v 0,5 °C#! más fríos de lo que les conviene pierden relaciones con nosotros cada enero."
@@ -26967,6 +27255,30 @@
   "en": "One-Party Consolidation",
   "es": "Consolidación del partido único"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "es": "Carta nocturna"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "es": "Un mar azul oscuro con una tenue cuadrícula"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "es": "Atlas de mediados de siglo"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "es": "El mar pálido de un atlas escolar impreso"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "es": "Carta náutica moderna"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "es": "Un mar azul liso con una cuadrícula ligera"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "es": "Fronteras aceptadas"
@@ -32851,6 +33163,30 @@
   "en": "Massive Surveillance Expansion",
   "es": "Expansión masiva de la vigilancia"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "es": "Mesa de cristal"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "es": "Una mesa negra con un borde cian"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "es": "Mesa de mediados de siglo"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "es": "Una mesa de teca con un borde de latón"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "es": "Mesa moderna"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "es": "Una mesa oscura sin vetas"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "es": "por su [concept_rivalry|l]"
@@ -33386,6 +33722,142 @@
  "te_cede_colony_ai_worth_lost": {
   "en": "What the colony is worth to us",
   "es": "Lo que vale la colonia para nosotros"
+ },
+ "te_cfl_armistice_action": {
+  "en": "Offer an Armistice",
+  "es": "Ofrecer un armisticio"
+ },
+ "te_cfl_armistice_action_action_notification_name": {
+  "en": "Armistice",
+  "es": "Armisticio"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_name": {
+  "en": "Armistice",
+  "es": "Armisticio"
+ },
+ "te_cfl_armistice_action_action_propose_name": {
+  "en": "Offer an Armistice",
+  "es": "Ofrecer un armisticio"
+ },
+ "te_cfl_armistice_declined_tt": {
+  "en": "The country that made the offer can't offer this country an armistice again for six months",
+  "es": "El país que hizo la oferta no puede volver a ofrecer un armisticio a este país durante seis meses"
+ },
+ "te_cfl_armistice_effect_land_tt": {
+  "en": "The war ends for everyone in it, and no war goal is enforced.\\nEach of the two countries takes the states of the other that it occupies, except the capital state. States that belong to an ally, or that an ally occupies, go back to their owners. Where each country occupies the other's part of the same state, both parts go back.\\nThe country that loses a state keeps a [concept_claim] on it. Taking a state costs the full [concept_infamy] of a conquest.\\nIf the United Nations has ordered one of the two to cease its attack on the other, that country gives back what it occupies.",
+  "es": "La guerra termina para todos los participantes y no se impone ningún objetivo de guerra.\\nCada uno de los dos países se queda con los estados del otro que ocupa, salvo el estado de la capital. Los estados que pertenezcan a un aliado, o que ocupe un aliado, vuelven a sus dueños. Donde cada país ocupe la parte del otro de un mismo estado, ambas partes se devuelven.\\nEl país que pierde un estado conserva una [concept_claim|l] sobre él. Quedarse con un estado cuesta toda la [concept_infamy|l] de una conquista.\\nSi las Naciones Unidas han ordenado a uno de los dos cesar su ataque contra el otro, ese país devuelve lo que ocupa."
+ },
+ "te_cfl_armistice_effect_line_tt": {
+  "en": "A [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins, and a cease-fire line divides the two countries.",
+  "es": "Comienza una [concept_truce|l] de [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] meses, y una línea de alto el fuego separa a los dos países."
+ },
+ "te_cfl_ask_back_button_tt": {
+  "en": "The protector decides whether to accept. If it does, the other half joins us and we owe the protector an [concept_obligation].\\nWhatever the answer, neither side of the line can make another offer for a year.\\nIf the other half were independent, we could ask it for a $voluntary_union$ instead.",
+  "es": "El protector decide si acepta. Si lo hace, la otra mitad se une a nosotros y le debemos al protector una [concept_obligation|l].\\nSea cual sea la respuesta, ningún lado de la línea puede hacer otra oferta durante un año.\\nSi la otra mitad fuera independiente, podríamos pedirle en su lugar una $voluntary_union$."
+ },
+ "te_cfl_asked_tt": {
+  "en": "No offer has crossed the line in the last year",
+  "es": "Ninguna oferta ha cruzado la línea en el último año"
+ },
+ "te_cfl_break_button_tt": {
+  "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
+  "es": "$te_cfl_demand_tt$\\nRomper la tregua cuesta además más [concept_infamy|l], y cuanto más tranquila está la línea, más cuesta."
+ },
+ "te_cfl_break_claim_tt": {
+  "en": "We have a [concept_claim] on a state across the line, we are allowed to start a [concept_diplomatic_play], neither side is in one already, and our relations with the other side are below cordial. If it has an overlord, our relations with the overlord are below cordial too, and we have no [concept_truce] with it",
+  "es": "Tenemos una [concept_claim|l] sobre un estado al otro lado de la línea, podemos iniciar una [concept_diplomatic_play|l], ninguno de los dos está ya en una y nuestras relaciones con el otro bando están por debajo de cordiales. Si tiene un soberano, nuestras relaciones con el soberano también están por debajo de cordiales y no tenemos una [concept_truce|l] con él"
+ },
+ "te_cfl_break_wait_tt": {
+  "en": "The armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old",
+  "es": "El armisticio tiene al menos [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] meses"
+ },
+ "te_cfl_demand_tt": {
+  "en": "The [concept_truce] ends today, and we open a [concept_diplomatic_play] against [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] for a state that we claim, at the play's usual cost in [concept_infamy]. Tension rises to #R 100#! and our relations fall by #R 30#!.",
+  "es": "La [concept_truce|l] termina hoy, y abrimos una [concept_diplomatic_play|l] contra [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] por un estado que reivindicamos, con el coste habitual de la jugada en [concept_infamy|l]. La Tensión sube a #R 100#! y nuestras relaciones bajan #R 30#!."
+ },
+ "te_cfl_extend_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. If it does, the [concept_truce] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months and Tension falls by #G 20#!. If it refuses, Tension rises by #R 10#!.\\nWhatever the answer, neither side can make another offer for a year.",
+  "es": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decide si acepta. Si lo hace, la [concept_truce|l] vuelve a empezar, con [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] meses, y la Tensión baja #G 20#!. Si se niega, la Tensión sube #R 10#!.\\nSea cual sea la respuesta, ningún bando puede hacer otra oferta durante un año."
+ },
+ "te_cfl_fortified_modifier": {
+  "en": "Fortified Line",
+  "es": "Línea fortificada"
+ },
+ "te_cfl_fortify_button_tt": {
+  "en": "Our armies gain #G +15%#! defense on our own land, and the fortifications use #R 100#! [concept_authority].\\nTension on the line moves toward a level #R 10#! points higher.\\nWe can't stand down for a year.",
+  "es": "Nuestros ejércitos ganan #G +15%#! de defensa en nuestra propia tierra, y las fortificaciones consumen #R 100#! de [concept_authority|l].\\nLa Tensión en la línea avanza hacia un nivel #R 10#! puntos más alto.\\nNo podremos retirar las tropas durante un año."
+ },
+ "te_cfl_fresh_tt": {
+  "en": "Our [concept_truce] has a year or less left to run, or has run out",
+  "es": "A nuestra [concept_truce|l] le queda un año o menos, o ya ha vencido"
+ },
+ "te_cfl_held_land_modifier": {
+  "en": "Taken at the Armistice",
+  "es": "Tomado en el armisticio"
+ },
+ "te_cfl_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "es": "Las cosas han cambiado desde que se nos planteó la cuestión, así que esto queda en nada."
+ },
+ "te_cfl_need_land_tt": {
+  "en": "One of the two armies occupies a state of the other country that is not its capital",
+  "es": "Uno de los dos ejércitos ocupa un estado del otro país que no es el de su capital"
+ },
+ "te_cfl_need_months_tt": {
+  "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
+  "es": "La guerra ha durado al menos [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] meses"
+ },
+ "te_cfl_need_not_refused_tt": {
+  "en": "The target has not refused an armistice in the last six months",
+  "es": "El objetivo no ha rechazado un armisticio en los últimos seis meses"
+ },
+ "te_cfl_need_war_tt": {
+  "en": "We and the target began this war, and neither of us is the other's [concept_subject] or a people rising against its rulers",
+  "es": "Nosotros y el objetivo empezamos esta guerra, y ninguno es [concept_subject|l] del otro ni un pueblo alzado contra sus gobernantes"
+ },
+ "te_cfl_posture_lock_tt": {
+  "en": "We have not fortified the line or stood down in the last year",
+  "es": "No hemos fortificado la línea ni retirado las tropas en el último año"
+ },
+ "te_cfl_recognize_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. Whatever the answer, neither side can make another offer for a year.",
+  "es": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decide si acepta. Sea cual sea la respuesta, ningún bando puede hacer otra oferta durante un año."
+ },
+ "te_cfl_recognized_effect_tt": {
+  "en": "If the line is recognized:\\n• Both countries give up every [concept_claim] on the other's states.\\n• The country that took land with more people pays the other [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1] of its [concept_gdp], and at most [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0] of the other's.\\n• The two are under a [concept_truce] for 10 years.\\n• The cease-fire line ends.",
+  "es": "Si se reconoce la línea:\\n• Ambos países renuncian a toda [concept_claim|l] sobre los estados del otro.\\n• El país que tomó la tierra con más habitantes paga al otro el [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1] de su [concept_gdp|l], y como máximo el [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0] del otro.\\n• Los dos quedan bajo una [concept_truce|l] durante 10 años.\\n• La línea de alto el fuego desaparece."
+ },
+ "te_cfl_sign_infamy_tt": {
+  "en": "[THIS.GetCountry.GetName] gains at most #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! [concept_infamy].",
+  "es": "[THIS.GetCountry.GetName] gana como máximo #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! de [concept_infamy|l]."
+ },
+ "te_cfl_stand_down_button_tt": {
+  "en": "We lose the defense bonus and get the [concept_authority] back.\\nTension on the line moves toward a level #G 10#! points lower.\\nWe can't fortify the line again for a year.",
+  "es": "Perdemos la bonificación de defensa y recuperamos la [concept_authority|l].\\nLa Tensión en la línea avanza hacia un nivel #G 10#! puntos más bajo.\\nNo podremos volver a fortificar la línea durante un año."
+ },
+ "te_cfl_state_goes_tt": {
+  "en": "[THIS.GetState.GetName] passes from [THIS.GetState.GetOwner.GetName] to the country that occupies it.",
+  "es": "[THIS.GetState.GetName] pasa de [THIS.GetState.GetOwner.GetName] al país que lo ocupa."
+ },
+ "te_cfl_tension_add_10": {
+  "en": "Tension on the line rises by #R 10#!",
+  "es": "La Tensión en la línea sube #R 10#!"
+ },
+ "te_cfl_tension_add_20": {
+  "en": "Tension on the line rises by #R 20#!",
+  "es": "La Tensión en la línea sube #R 20#!"
+ },
+ "te_cfl_tension_bar_name": {
+  "en": "Tension",
+  "es": "Tensión"
+ },
+ "te_cfl_tension_subtract_10": {
+  "en": "Tension on the line falls by #G 10#!",
+  "es": "La Tensión en la línea baja #G 10#!"
+ },
+ "te_cfl_tension_subtract_20": {
+  "en": "Tension on the line falls by #G 20#!",
+  "es": "La Tensión en la línea baja #G 20#!"
  },
  "te_chart_open_tt": {
   "en": "See this chart at full size.",
@@ -41979,6 +42451,578 @@
   "en": "Fighting the Resistance",
   "es": "Lucha contra la Resistencia"
  },
+ "te_io_acts_1": {
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "es": "Tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! de [concept_diplomatic_maneuvers|l], y los miembros están más dispuestos a responder cuando ataca a uno de ellos."
+ },
+ "te_io_acts_2": {
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
+  "es": "Los miembros cierran el paso a sus bienes: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de [concept_trade_advantage|l]."
+ },
+ "te_io_acts_3": {
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
+  "es": "Se condena su conducta: tiene #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! de [concept_prestige|l]."
+ },
+ "te_io_answer_tt": {
+  "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
+  "es": "Nos sumamos a la jugada diplomática del lado de [SCOPE.sCountry('te_io_target').GetName], o a su guerra si ya ha empezado, y nuestras relaciones con ese país mejoran en #positive_value 15#!."
+ },
+ "te_io_binds_0": {
+  "en": "It asks nothing of its members when one of them is attacked.",
+  "es": "No exige nada a sus miembros cuando uno de ellos es atacado."
+ },
+ "te_io_binds_1": {
+  "en": "A member that stays out of another's defense loses a little goodwill.",
+  "es": "Un miembro que se mantiene al margen de la defensa de otro pierde un poco de buena voluntad."
+ },
+ "te_io_binds_2": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
+  "es": "Un miembro que se mantiene al margen de la defensa de otro pierde mucha buena voluntad, y tiene #negative_value -10%#! de [concept_prestige|l] durante cinco años."
+ },
+ "te_io_btn_act": {
+  "en": "Act Against",
+  "es": "Actuar contra"
+ },
+ "te_io_btn_act_tt": {
+  "en": "Moves that the members act against this country for five years. Their relations with it fall by #negative_value 15#!. For defense, it loses [concept_diplomatic_maneuvers] and members answer more readily when it attacks; for trade, it loses [concept_trade_advantage]; for consultation, it loses [concept_prestige].",
+  "es": "Propone que los miembros actúen contra este país durante cinco años. Las relaciones de estos con él bajan #negative_value 15#!. En defensa, pierde [concept_diplomatic_maneuvers|l] y los miembros responden con más facilidad cuando ataca; en comercio, pierde [concept_trade_advantage|l]; en consulta, pierde [concept_prestige|l]."
+ },
+ "te_io_btn_admit": {
+  "en": "Propose",
+  "es": "Proponer"
+ },
+ "te_io_btn_admit_tt": {
+  "en": "Moves that the members admit this country.",
+  "es": "Propone que los miembros admitan a este país."
+ },
+ "te_io_btn_against": {
+  "en": "Vote Against",
+  "es": "Votar en contra"
+ },
+ "te_io_btn_against_tt": {
+  "en": "Votes against the motion.",
+  "es": "Vota en contra de la moción."
+ },
+ "te_io_btn_apply": {
+  "en": "Apply",
+  "es": "Solicitar"
+ },
+ "te_io_btn_apply_tt": {
+  "en": "Asks the members to admit us. They vote, each by its relations with us.",
+  "es": "Pide a los miembros que nos admitan. Votan, cada uno según sus relaciones con nosotros."
+ },
+ "te_io_btn_deepen": {
+  "en": "Deepen Charter",
+  "es": "Profundizar la carta"
+ },
+ "te_io_btn_deepen_tt": {
+  "en": "Moves that the charter go up a level: a stronger bonus, and more asked of every member.",
+  "es": "Propone que la carta suba un nivel: una bonificación mayor y más exigencias para cada miembro."
+ },
+ "te_io_btn_expel": {
+  "en": "Expel",
+  "es": "Expulsar"
+ },
+ "te_io_btn_expel_tt": {
+  "en": "Moves that the members expel this country. It has no vote on it.",
+  "es": "Propone que los miembros expulsen a este país. Este no tiene voto."
+ },
+ "te_io_btn_for": {
+  "en": "Vote For",
+  "es": "Votar a favor"
+ },
+ "te_io_btn_for_tt": {
+  "en": "Votes for the motion.",
+  "es": "Vota a favor de la moción."
+ },
+ "te_io_btn_found": {
+  "en": "Found It",
+  "es": "Fundarla"
+ },
+ "te_io_btn_found_tt": {
+  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
+  "es": "Funda la organización con los países de la lista como miembros. El que no quiera sentarse con otro de la lista se queda fuera."
+ },
+ "te_io_btn_leave": {
+  "en": "Leave",
+  "es": "Abandonar"
+ },
+ "te_io_btn_leave_tt": {
+  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
+  "es": "Renunciamos a nuestro puesto de inmediato, y cada miembro nos tiene en algo menos de estima (#negative_value -10#! de relaciones)."
+ },
+ "te_io_btn_loosen": {
+  "en": "Loosen Charter",
+  "es": "Relajar la carta"
+ },
+ "te_io_btn_loosen_tt": {
+  "en": "Moves that the charter go down a level.",
+  "es": "Propone que la carta baje un nivel."
+ },
+ "te_io_btn_new": {
+  "en": "Found an Organization",
+  "es": "Fundar una organización"
+ },
+ "te_io_btn_new_tt": {
+  "en": "Choose a purpose and whom it is for, and see who would come.",
+  "es": "Elige un propósito y a quién va dirigida, y mira quién vendría."
+ },
+ "te_io_draft_gives": {
+  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
+  "es": "[ScriptContainer.GetCustom('te_io_offers_t')] Es para [ScriptContainer.GetCustom('te_io_for_t')]."
+ },
+ "te_io_draft_willing": {
+  "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
+  "es": "Se unirían hoy: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
+ },
+ "te_io_draft_willing_tt": {
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
+  "es": "#header Se unirían#!\\nPaíses a los que va dirigida cuyas relaciones con nosotros, necesidades y demás adhesiones invitan a unirse. Al menos dos deben estar dispuestos. A los jugadores se les pregunta una vez fundada."
+ },
+ "te_io_ev_nm_110": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "es": "Organización del Tratado [GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_ev_nm_210": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "es": "Consorcio Comercial [GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_ev_nm_307": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "es": "Mancomunidad de ámbito [GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_ev_nm_310": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "es": "Consejo [GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_ev_what_0": {
+  "en": "on a motion",
+  "es": "una moción"
+ },
+ "te_io_ev_what_1": {
+  "en": "to admit [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "es": "admitir a [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_ev_what_2": {
+  "en": "to deepen the charter",
+  "es": "profundizar la carta"
+ },
+ "te_io_ev_what_3": {
+  "en": "to loosen the charter",
+  "es": "relajar la carta"
+ },
+ "te_io_ev_what_4": {
+  "en": "to expel [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "es": "expulsar a [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_ev_what_5": {
+  "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "es": "actuar contra [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_for_any": {
+  "en": "any country",
+  "es": "cualquier país"
+ },
+ "te_io_for_empire": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName] and the countries that were once its own",
+  "es": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName] y los países que antes le pertenecieron"
+ },
+ "te_io_for_heritage": {
+  "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
+  "es": "países que comparten una herencia con [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]"
+ },
+ "te_io_for_region_1": {
+  "en": "countries in Europe",
+  "es": "países de Europa"
+ },
+ "te_io_for_region_2": {
+  "en": "countries in the Americas",
+  "es": "países de América"
+ },
+ "te_io_for_region_3": {
+  "en": "countries in Africa",
+  "es": "países de África"
+ },
+ "te_io_for_region_4": {
+  "en": "countries in Asia",
+  "es": "países de Asia"
+ },
+ "te_io_for_region_5": {
+  "en": "countries in Oceania",
+  "es": "países de Oceanía"
+ },
+ "te_io_for_unaligned": {
+  "en": "countries outside any [concept_power_bloc]",
+  "es": "países ajenos a todo [concept_power_bloc|l]"
+ },
+ "te_io_found_for": {
+  "en": "Whom is it for?",
+  "es": "¿Para quién es?"
+ },
+ "te_io_found_purpose": {
+  "en": "What is it for?",
+  "es": "¿Para qué es?"
+ },
+ "te_io_found_title": {
+  "en": "Found an Organization",
+  "es": "Fundar una organización"
+ },
+ "te_io_gives_1": {
+  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "es": "Las unidades de cada miembro defienden con un #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! más, y este tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! de [concept_diplomatic_maneuvers|l]. Cuando un miembro es atacado, se pide a los demás que se pongan de su lado."
+ },
+ "te_io_gives_2": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
+  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de [concept_trade_advantage|l] y #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! de capacidad comercial."
+ },
+ "te_io_gives_3": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
+  "es": "Cada miembro tiene #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! de [concept_prestige|l], su [concept_infamy|l] se desvanece un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! más rápido y sus relaciones mejoran un #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! más rápido. Los miembros se vuelven más amistosos cada año."
+ },
+ "te_io_item_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
+  "es": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] miembros"
+ },
+ "te_io_join_tt": {
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
+  "es": "Pasamos a ser miembros. El puesto consume [concept_influence|l] mientras permanezcamos: #negative_value 100#! en defensa y 5 más por cada miembro a partir del tercero, #negative_value 75#! en comercio, #negative_value 50#! en consulta, y el doble para una gran potencia."
+ },
+ "te_io_kind_1": {
+  "en": "Defense",
+  "es": "Defensa"
+ },
+ "te_io_kind_2": {
+  "en": "Trade",
+  "es": "Intercambio"
+ },
+ "te_io_kind_3": {
+  "en": "Consultation",
+  "es": "Consulta"
+ },
+ "te_io_mod_charter": {
+  "en": "Deeper Charters",
+  "es": "Cartas profundizadas"
+ },
+ "te_io_mod_con": {
+  "en": "Standing Consultation",
+  "es": "Consulta permanente"
+ },
+ "te_io_mod_def": {
+  "en": "Common Defense",
+  "es": "Defensa común"
+ },
+ "te_io_mod_inf": {
+  "en": "Seats in Organizations",
+  "es": "Puestos en organizaciones"
+ },
+ "te_io_mod_trd": {
+  "en": "Common Trade",
+  "es": "Comercio común"
+ },
+ "te_io_mod_xcon": {
+  "en": "Condemned by a Council",
+  "es": "Condenado por un consejo"
+ },
+ "te_io_mod_xdef": {
+  "en": "Marked as a Threat",
+  "es": "Señalado como amenaza"
+ },
+ "te_io_mod_xtrd": {
+  "en": "Shut Out of a Common Market",
+  "es": "Excluido de un mercado común"
+ },
+ "te_io_motion_1": {
+  "en": "Motion: admit [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "es": "Moción: admitir a [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_motion_2": {
+  "en": "Motion: deepen the charter",
+  "es": "Moción: profundizar la carta"
+ },
+ "te_io_motion_3": {
+  "en": "Motion: loosen the charter",
+  "es": "Moción: relajar la carta"
+ },
+ "te_io_motion_4": {
+  "en": "Motion: expel [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "es": "Moción: expulsar a [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_motion_5": {
+  "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "es": "Moción: actuar contra [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_nation_row_tt": {
+  "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
+  "es": "#header $te_io_title$#!\\nDe cuántas es miembro este país. Cada adhesión consume [concept_influence|l], sea cual sea el bloque del país."
+ },
+ "te_io_need_deep": {
+  "en": "The charter is above its lowest level",
+  "es": "La carta está por encima de su nivel más bajo"
+ },
+ "te_io_need_depth_tech": {
+  "en": "We have the technology for a closer charter: [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName] for the second level, [GetTechnology('intergovernmental_organizations').GetName] for the third",
+  "es": "Tenemos la tecnología para una carta más estrecha: [GetTechnology('multilateral_alliances').GetName] o [GetTechnology('international_exchange_standards').GetName] para el segundo nivel, [GetTechnology('intergovernmental_organizations').GetName] para el tercero"
+ },
+ "te_io_need_fit": {
+  "en": "The organization would be meant for us too",
+  "es": "La organización estaría pensada también para nosotros"
+ },
+ "te_io_need_free": {
+  "en": "The members are acting against nobody yet",
+  "es": "Los miembros todavía no actúan contra nadie"
+ },
+ "te_io_need_idle": {
+  "en": "No motion is before the members, and the last was settled some months ago",
+  "es": "No hay ninguna moción ante los miembros, y la última se resolvió hace unos meses"
+ },
+ "te_io_need_influence": {
+  "en": "We have the [concept_influence] for a seat",
+  "es": "Tenemos la [concept_influence|l] necesaria para un puesto"
+ },
+ "te_io_need_member": {
+  "en": "We are a member",
+  "es": "Somos miembros"
+ },
+ "te_io_need_members": {
+  "en": "At least two countries would join",
+  "es": "Se unirían al menos dos países"
+ },
+ "te_io_need_other": {
+  "en": "The country is not our own",
+  "es": "El país no es el nuestro"
+ },
+ "te_io_need_outside": {
+  "en": "We are not a member",
+  "es": "No somos miembros"
+ },
+ "te_io_need_shallow": {
+  "en": "The charter is below its highest level",
+  "es": "La carta está por debajo de su nivel más alto"
+ },
+ "te_io_need_sovereign": {
+  "en": "We conduct our own foreign policy",
+  "es": "Dirigimos nuestra propia política exterior"
+ },
+ "te_io_need_tech": {
+  "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
+  "es": "Tenemos la tecnología para este propósito: [GetTechnology('international_exchange_standards').GetName] para comercio, [GetTechnology('multilateral_alliances').GetName] para defensa y consulta"
+ },
+ "te_io_need_untaken": {
+  "en": "We are in no other organization for this purpose",
+  "es": "No estamos en ninguna otra organización con este propósito"
+ },
+ "te_io_need_vote": {
+  "en": "A motion waits for our vote",
+  "es": "Una moción espera nuestro voto"
+ },
+ "te_io_need_willing": {
+  "en": "The country wants to join",
+  "es": "El país quiere unirse"
+ },
+ "te_io_nm_101": {
+  "en": "European Defense Community",
+  "es": "Comunidad Europea de Defensa"
+ },
+ "te_io_nm_102": {
+  "en": "Inter-American Defense Treaty",
+  "es": "Tratado Interamericano de Defensa"
+ },
+ "te_io_nm_103": {
+  "en": "African Defense Pact",
+  "es": "Pacto Africano de Defensa"
+ },
+ "te_io_nm_104": {
+  "en": "Asian Treaty Organization",
+  "es": "Organización del Tratado Asiático"
+ },
+ "te_io_nm_105": {
+  "en": "Pacific Security Treaty",
+  "es": "Tratado de Seguridad del Pacífico"
+ },
+ "te_io_nm_110": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "es": "Organización del Tratado [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_nm_201": {
+  "en": "European Economic Community",
+  "es": "Comunidad Económica Europea"
+ },
+ "te_io_nm_202": {
+  "en": "Inter-American Trade Association",
+  "es": "Asociación Comercial Interamericana"
+ },
+ "te_io_nm_203": {
+  "en": "African Economic Community",
+  "es": "Comunidad Económica Africana"
+ },
+ "te_io_nm_204": {
+  "en": "Asian Economic Community",
+  "es": "Comunidad Económica Asiática"
+ },
+ "te_io_nm_205": {
+  "en": "Pacific Economic Community",
+  "es": "Comunidad Económica del Pacífico"
+ },
+ "te_io_nm_210": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "es": "Consorcio Comercial [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_nm_301": {
+  "en": "European Congress",
+  "es": "Congreso Europeo"
+ },
+ "te_io_nm_302": {
+  "en": "Pan-American Union",
+  "es": "Unión Panamericana"
+ },
+ "te_io_nm_303": {
+  "en": "Pan-African Congress",
+  "es": "Congreso Panafricano"
+ },
+ "te_io_nm_304": {
+  "en": "Asian Congress",
+  "es": "Congreso Asiático"
+ },
+ "te_io_nm_305": {
+  "en": "Pacific Council",
+  "es": "Consejo del Pacífico"
+ },
+ "te_io_nm_306": {
+  "en": "Arab League",
+  "es": "Liga Árabe"
+ },
+ "te_io_nm_307": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "es": "Mancomunidad de ámbito [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_nm_308": {
+  "en": "Non-Aligned Movement",
+  "es": "Movimiento No Alineado"
+ },
+ "te_io_nm_310": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "es": "Consejo [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]"
+ },
+ "te_io_offers_1": {
+  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
+  "es": "Las unidades de los miembros defienden mejor, y cuando uno es atacado se pide a los demás que se pongan de su lado."
+ },
+ "te_io_offers_2": {
+  "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
+  "es": "Los miembros comercian con ventaja, tanto mayor cuanto más peso tengan en la economía mundial."
+ },
+ "te_io_offers_3": {
+  "en": "Members gain [concept_prestige], lose [concept_infamy] sooner and grow friendlier, the more so the more of them there are.",
+  "es": "Los miembros ganan [concept_prestige|l], pierden antes la [concept_infamy|l] y se vuelven más amistosos, tanto más cuantos más son."
+ },
+ "te_io_open_tt": {
+  "en": "#header $te_io_title$#!\\nThe world's organizations for defense, trade and consultation: join, vote, or found one.",
+  "es": "#header $te_io_title$#!\\nLas organizaciones mundiales de defensa, comercio y consulta: únete, vota o funda una."
+ },
+ "te_io_page_acts": {
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
+  "es": "Actúan contra [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] durante #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! meses más. [ScriptContainer.GetCustom('te_io_acts_t')]"
+ },
+ "te_io_page_charter": {
+  "en": "Charter: level #v [ScriptContainer.GetVariableValue('te_io_d')|0]#! of 3. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "es": "Carta: nivel #v [ScriptContainer.GetVariableValue('te_io_d')|0]#! de 3. [ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_charter_tt": {
+  "en": "#header Charter#!\\nEach level strengthens the bonus and takes another 25 [concept_authority] from every member, [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0] now.",
+  "es": "#header Carta#!\\nCada nivel refuerza la bonificación y toma otros 25 de [concept_authority|l] a cada miembro, [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0] ahora."
+ },
+ "te_io_page_gives_tt": {
+  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
+  "es": "#header Qué ofrece#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nUn país que esté en varias organizaciones con el mismo propósito solo tiene la bonificación de la mejor. Un puesto consume #negative_value 100#! de [concept_influence|l] en defensa y 5 más por cada miembro a partir del tercero, #negative_value 75#! en comercio y #negative_value 50#! en consulta, el doble para una gran potencia."
+ },
+ "te_io_page_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
+  "es": "[ScriptContainer.GetCustom('te_io_kind_t')], para [ScriptContainer.GetCustom('te_io_for_t')]. Fundada en [ScriptContainer.GetVariableValue('te_io_y0')|0] por [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Sus [ScriptContainer.GetVariableValue('te_io_n')|0] miembros suman el [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% del [concept_gdp|l] mundial."
+ },
+ "te_io_page_votes": {
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "es": "A favor: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   En contra: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Meses restantes: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+ },
+ "te_io_page_votes_tt": {
+  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
+  "es": "#header La votación#!\\nCada miembro tiene un voto. Admitir a un país y relajar la carta requieren más votos a favor que en contra. Profundizar la carta, expulsar a un miembro y actuar contra un país requieren dos votos a favor por cada uno en contra."
+ },
+ "te_io_pick_for_1": {
+  "en": "Our Part of the World",
+  "es": "Nuestra parte del mundo"
+ },
+ "te_io_pick_for_2": {
+  "en": "Our Heritage",
+  "es": "Nuestra herencia"
+ },
+ "te_io_pick_for_3": {
+  "en": "Our Former Empire",
+  "es": "Nuestro antiguo imperio"
+ },
+ "te_io_pick_for_4": {
+  "en": "The Unaligned",
+  "es": "Los no alineados"
+ },
+ "te_io_pick_for_5": {
+  "en": "Anyone",
+  "es": "Cualquiera"
+ },
+ "te_io_refuse_bound_tt": {
+  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "es": "La carta nos obliga. Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 25#!, y tenemos #negative_value -10%#! de [concept_prestige|l] durante cinco años."
+ },
+ "te_io_refuse_tt": {
+  "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
+  "es": "Nuestras relaciones con [SCOPE.sCountry('te_io_target').GetName] bajan #negative_value 5#!."
+ },
+ "te_io_row_odds_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
+  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nUn miembro lo tiene como rival o está en guerra con él."
+ },
+ "te_io_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "es": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nCuánto desea un puesto aquí: [ScriptContainer.GetVariableValue('te_io_rs')|0]. Con $te_io_join_at_n$ se uniría.\\n• Relaciones con los miembros: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Si la organización está pensada para él: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• Lo que necesita: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• Lo que lo mantiene alejado: [ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+ },
+ "te_io_row_view": {
+  "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "es": "Quiere entrar: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_sec_members": {
+  "en": "Members",
+  "es": "Miembros"
+ },
+ "te_io_sec_odds": {
+  "en": "At Odds with Members",
+  "es": "Enfrentados con miembros"
+ },
+ "te_io_sec_ours": {
+  "en": "Ours",
+  "es": "Nuestros"
+ },
+ "te_io_sec_outside": {
+  "en": "Could Join",
+  "es": "Podrían unirse"
+ },
+ "te_io_sec_world": {
+  "en": "All Organizations",
+  "es": "Todas las organizaciones"
+ },
+ "te_io_stay_tt": {
+  "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
+  "es": "Nada cambia. Aún podremos solicitar el ingreso más tarde, en la ventana de $te_io_title$."
+ },
+ "te_io_voted_against": {
+  "en": "#negative_value Against#!",
+  "es": "#negative_value En contra#!"
+ },
+ "te_io_voted_for": {
+  "en": "#positive_value For#!",
+  "es": "#positive_value A favor#!"
+ },
+ "te_io_voted_not": {
+  "en": "Not yet",
+  "es": "Aún no"
+ },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
   "es": "La situación de bloque de [SCOPE.sCountry('target_country').GetName] permite esta unión cuando se cumple cualquiera de estas condiciones:\\n• El país no está en un [concept_power_bloc|l]\\n• El país lidera uno\\n• El bloque del país es un Marco diplomático\\n• El país pertenece a un bloque que lideramos\\n• El [Concept('concept_power_bloc_leader', 'líder de bloque')] del país ha bendecido la unión"
@@ -47187,9 +48231,301 @@
   "en": "Effects",
   "es": "Efectos"
  },
+ "te_nz_boycott_kept": {
+  "en": "Keeping a Boycott Together",
+  "es": "Sostener un boicot"
+ },
+ "te_nz_investor_distrust": {
+  "en": "Investor Distrust",
+  "es": "Desconfianza de los inversores"
+ },
+ "te_nz_law_broken": {
+  "en": "Decree Against the Law",
+  "es": "Decreto contrario a la ley"
+ },
+ "te_nz_law_broken_tt": {
+  "en": "Our laws forbid taking property without paying its full value. If we do it anyway, it costs us more [concept_infamy], which is counted above, and #R 10#! [concept_legitimacy] for five years.",
+  "es": "Nuestras leyes prohíben tomar bienes sin pagar su valor íntegro. Si lo hacemos de todos modos, nos cuesta más [concept_infamy|l], ya contada arriba, y #R 10#! de [concept_legitimacy|l] durante cinco años."
+ },
+ "te_nz_need_independence_tt": {
+  "en": "We are independent",
+  "es": "Somos independientes"
+ },
+ "te_nz_need_law_tt": {
+  "en": "Our laws allow [Concept('concept_nationalize', '$concept_nationalization|q$')]",
+  "es": "Nuestras leyes permiten la [Concept('concept_nationalize', '$concept_nationalization|q$')|l]"
+ },
+ "te_nz_need_no_claim_tt": {
+  "en": "No claim against us is open from an earlier takeover",
+  "es": "No hay abierta contra nosotros ninguna reclamación por una expropiación anterior"
+ },
+ "te_nz_need_no_deal_tt": {
+  "en": "No foreign owner is sharing its profits with us under an agreement",
+  "es": "Ningún propietario extranjero comparte sus beneficios con nosotros en virtud de un acuerdo"
+ },
+ "te_nz_need_no_order_tt": {
+  "en": "We have given no other owner notice",
+  "es": "No hemos notificado a ningún otro propietario"
+ },
+ "te_nz_need_owner_tt": {
+  "en": "One of the three largest owners holds at least 2% of our economy, is independent, has no [concept_truce] with us, and has no right to invest here through a shared [concept_power_bloc]",
+  "es": "Uno de los tres mayores propietarios posee al menos el 2% de nuestra economía, es independiente, no tiene una [concept_truce|l] con nosotros y no tiene derecho a invertir aquí por un [concept_power_bloc|l] común"
+ },
+ "te_nz_need_paid_tt": {
+  "en": "We have paid all the compensation we owe",
+  "es": "Hemos pagado toda la indemnización que debemos"
+ },
+ "te_nz_need_peace_tt": {
+  "en": "We are not at war with the claimant",
+  "es": "No estamos en guerra con el reclamante"
+ },
+ "te_nz_need_rest_tt": {
+  "en": "We have taken no foreign property in the last five years, and withdrawn no notice in the last two",
+  "es": "No hemos tomado propiedad extranjera en los últimos cinco años ni retirado ninguna notificación en los últimos dos"
+ },
+ "te_nz_notice_button_tt": {
+  "en": "We choose one of the three largest owners next. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers within a week or two. If the demand for nationalization is below #v 50#!, it may think that we are bluffing. Only then do we decide whether to take anything.",
+  "es": "A continuación elegimos a uno de los tres mayores propietarios. Nuestras [concept_relations|l] con él bajan #R 10#!, y los prestamistas desconfiarán de nosotros durante un año. Su gobierno responde en una o dos semanas. Si la demanda de nacionalización está por debajo de #v 50#!, puede pensar que vamos de farol. Solo entonces decidimos si tomamos algo."
+ },
+ "te_nz_pressure_bar_name": {
+  "en": "Demand for Nationalization",
+  "es": "Demanda de nacionalización"
+ },
+ "te_nz_question_all_tt": {
+  "en": "Our government takes everything that [SCOPE.sCountry('biggest_foreign_owner').GetName] owns here and pays nothing. That country will claim the value of the property from us.",
+  "es": "Nuestro gobierno se queda con todo lo que [SCOPE.sCountry('biggest_foreign_owner').GetName] posee aquí y no paga nada. Ese país nos reclamará el valor de los bienes."
+ },
+ "te_nz_question_some_tt": {
+  "en": "We give [SCOPE.sCountry('biggest_foreign_owner').GetName], the largest foreign owner, notice that we mean to take its property. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers before we decide.",
+  "es": "Notificamos a [SCOPE.sCountry('biggest_foreign_owner').GetName], el mayor propietario extranjero, que pretendemos quedarnos con sus bienes. Nuestras [concept_relations|l] con él bajan #R 10#!, y los prestamistas desconfiarán de nosotros durante un año. Su gobierno responde antes de que decidamos."
+ },
+ "te_nz_settle_button_tt": {
+  "en": "We pay #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#! over the next five years. The claim ends, and so does any boycott. Our [concept_relations] with the claimant improve by #G 30#!.",
+  "es": "Pagamos #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#! a lo largo de los próximos cinco años. La reclamación termina, y también cualquier boicot. Nuestras [concept_relations|l] con el reclamante mejoran en #G 30#!."
+ },
+ "te_nz_withdraw_button_tt": {
+  "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
+  "es": "Retiramos el decreto y no se toma nada. Podremos volver a notificar dentro de dos años. Si ya hemos puesto fin a un tratado por ello, igualmente ganamos #R 5#! de [concept_infamy|l]."
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "es": "Cuerpo de oficiales de academia"
+ },
+ "te_ops_army_bar_name": {
+  "en": "Backing in the Army",
+  "es": "Apoyo en el ejército"
+ },
+ "te_ops_army_called": {
+  "en": "In the Generals’ Debt",
+  "es": "En deuda con los generales"
+ },
+ "te_ops_army_guard": {
+  "en": "Troops Loyal to the Leader",
+  "es": "Tropas leales al líder"
+ },
+ "te_ops_army_risk": {
+  "en": "Troops Cool to the Leader",
+  "es": "Tropas frías con el líder"
+ },
+ "te_ops_build_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #G 15#! higher. Meanwhile we pay #R 50#! [concept_authority].",
+  "es": "El apoyo al líder en la policía avanza hacia un nivel #G 15#! más alto. Mientras tanto pagamos #R 50#! de [concept_authority|l]."
+ },
+ "te_ops_busy_tt": {
+  "en": "No coup, plot or change of leader is being settled",
+  "es": "No se está resolviendo ningún golpe, complot ni relevo del líder"
+ },
+ "te_ops_call_army_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#! chance that the army defeats the plot. This is the leader's backing in the army. If the plot succeeds, the rival takes over. If the army wins, the generals expect something for 2 years:\\n[GetStaticModifier('te_ops_army_called').GetDesc]",
+  "es": "Hay un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#! de probabilidad de que el ejército derrote el complot. Es el apoyo al líder en el ejército. Si el complot tiene éxito, el rival toma el poder. Si el ejército vence, los generales esperan algo durante 2 años:\\n[GetStaticModifier('te_ops_army_called').GetDesc]"
+ },
+ "te_ops_call_party_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#! chance that the Central Committee defeats the plot. This is the leader's backing in the party. If the plot succeeds, the rival takes over.",
+  "es": "Hay un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#! de probabilidad de que el Comité Central derrote el complot. Es el apoyo al líder en el partido. Si el complot tiene éxito, el rival toma el poder."
+ },
+ "te_ops_call_police_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police defeats the plot. This is the leader's backing in the police. If the plot succeeds, the rival takes over.",
+  "es": "Hay un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! de probabilidad de que la policía derrote el complot. Es el apoyo al líder en la policía. Si el complot tiene éxito, el rival toma el poder."
+ },
+ "te_ops_defied_congress": {
+  "en": "A Congress Defied",
+  "es": "Un congreso desafiado"
+ },
+ "te_ops_defy_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#! chance that the old leader stays. This is the old leader's [concept_te_hold_on_power]. Otherwise the old leader goes into exile, and the new one takes over at most 35 of each backing.",
+  "es": "Hay un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#! de probabilidad de que el antiguo líder se quede. Es el [concept_te_hold_on_power|l] del antiguo líder. En caso contrario, el antiguo líder se exilia y el nuevo asume como máximo 35 de cada apoyo."
+ },
+ "te_ops_exile_rival_tt": {
+  "en": "No new [concept_te_party_rival] appears for 2 years.",
+  "es": "No aparece ningún [concept_te_party_rival|l] nuevo durante 2 años."
+ },
+ "te_ops_firm_hand": {
+  "en": "Firm Hold on Power",
+  "es": "Firme control del poder"
+ },
+ "te_ops_forgive_rival_tt": {
+  "en": "The rival stays in a high office for 5 years. During that time the rival takes half as much backing from the leader. No plot can come for 2 years.",
+  "es": "El rival permanece en un alto cargo durante 5 años. Durante ese tiempo, el rival le quita al líder la mitad de apoyo. No puede surgir ningún complot durante 2 años."
+ },
+ "te_ops_generals_paid": {
+  "en": "Rewards for the Generals",
+  "es": "Recompensas para los generales"
+ },
+ "te_ops_give_office_tt": {
+  "en": "For 5 years the rival takes half as much backing from the leader, and a plot is half as likely.",
+  "es": "Durante 5 años el rival le quita al líder la mitad de apoyo, y un complot es la mitad de probable."
+ },
+ "te_ops_group_honored": {
+  "en": "A Friend in High Office",
+  "es": "Un amigo en un alto cargo"
+ },
+ "te_ops_group_purged": {
+  "en": "Purged from the Leadership",
+  "es": "Purgado de la dirección"
+ },
+ "te_ops_high_office": {
+  "en": "A Rival in High Office",
+  "es": "Un rival en un alto cargo"
+ },
+ "te_ops_office_lock_tt": {
+  "en": "The rival does not hold a high office already",
+  "es": "El rival no ocupa ya un alto cargo"
+ },
+ "te_ops_open_congress": {
+  "en": "An Open Congress",
+  "es": "Un congreso abierto"
+ },
+ "te_ops_open_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 5 lower.",
+  "es": "Durante 4 años el apoyo al líder en el partido avanza hacia un nivel 5 más bajo."
+ },
+ "te_ops_ordinary_tt": {
+  "en": "The present style of leadership ends, with all its effects. The style can't change again for 5 years.",
+  "es": "El estilo de dirección actual termina, con todos sus efectos. El estilo no puede volver a cambiar durante 5 años."
+ },
+ "te_ops_packed_congress": {
+  "en": "A Packed Congress",
+  "es": "Un congreso amañado"
+ },
+ "te_ops_packed_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 10 higher.",
+  "es": "Durante 4 años el apoyo al líder en el partido avanza hacia un nivel 10 más alto."
+ },
+ "te_ops_party_bar_name": {
+  "en": "Backing in the Party",
+  "es": "Apoyo en el partido"
+ },
+ "te_ops_personal_needs_tt": {
+  "en": "[concept_te_hold_on_power] is at least #v 60#!",
+  "es": "El [concept_te_hold_on_power|l] es de al menos #v 60#!"
+ },
+ "te_ops_personal_no_council_tt": {
+  "en": "We do not have $law_direct_democracy$",
+  "es": "No tenemos $law_direct_democracy$"
+ },
+ "te_ops_personal_rule": {
+  "en": "Personal Rule",
+  "es": "Gobierno personal"
+ },
+ "te_ops_personal_tt": {
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "es": "El apoyo al líder en la policía avanza hacia un nivel 10 más alto. A partir de los 70, la edad del líder cuesta el doble de apoyo. Cuando muera el líder, el siguiente conservará como máximo 30 de cada apoyo, y perderemos 15 de [concept_legitimacy|l], efecto que se desvanece en 2 años. Renunciar al Gobierno personal cuesta 10 de [concept_legitimacy|l], que también se desvanece en 2 años. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+ },
+ "te_ops_police_bar_name": {
+  "en": "Backing in the Police",
+  "es": "Apoyo en la policía"
+ },
+ "te_ops_purge_all_tt": {
+  "en": "For 5 years the leader's backing in the party, the army and the police moves toward a level 15 higher. No new [concept_te_party_rival] appears for 2 years. There can be no other purge for 5 years.",
+  "es": "Durante 5 años el apoyo al líder en el partido, el ejército y la policía avanza hacia un nivel 15 más alto. No aparece ningún [concept_te_party_rival|l] nuevo durante 2 años. No puede haber otra purga durante 5 años."
+ },
+ "te_ops_purge_lock_tt": {
+  "en": "The police are ready for another purge: 5 years after the last, or 2 after calling one off",
+  "es": "La policía está lista para otra purga: 5 años después de la última, o 2 después de suspender una"
+ },
+ "te_ops_purge_off_tt": {
+  "en": "Word of the lists gets out. There can be no purge for 2 years.",
+  "es": "Se corre la voz sobre las listas. No puede haber ninguna purga durante 2 años."
+ },
+ "te_ops_purge_one_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police arrest the rival, who goes into exile. This is the leader's backing in the police. No new [concept_te_party_rival] then appears for 2 years, and the rival's [concept_interest_group] has #R 4#! less [concept_approval], fading over 5 years.\\n\\nOtherwise the rival is warned and strikes at once, with a plot or a coup.",
+  "es": "Hay un #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! de probabilidad de que la policía detenga al rival, que se exilia. Es el apoyo al líder en la policía. Entonces no aparece ningún [concept_te_party_rival|l] nuevo durante 2 años, y el [concept_interest_group|l] del rival tiene #R 4#! menos de [concept_approval|l], efecto que se desvanece en 5 años.\\n\\nEn caso contrario, el rival queda sobre aviso y ataca de inmediato, con un complot o un golpe de Estado."
+ },
+ "te_ops_purge_tt": {
+  "en": "We choose between moving against the rival alone and purging the whole apparatus.",
+  "es": "Elegimos entre actuar solo contra el rival o purgar toda la maquinaria."
+ },
+ "te_ops_reward_generals_tt": {
+  "en": "Every commander gains #G 15#! loyalty. The leader's backing in the army follows their average loyalty. This costs 0.4% of our GDP a year.",
+  "es": "Cada comandante gana #G 15#! de lealtad. El apoyo al líder en el ejército depende de su lealtad media. Cuesta el 0,4% de nuestro PIB al año."
+ },
+ "te_ops_rival_costs_tt": {
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
+  "es": "El líder pierde apoyo en el partido, el ejército o la policía, según en cuál se apoye el rival. Cuanto más fuerte sea el [concept_interest_group|l] del rival, más pierde el líder, de 10 a 35. Un complot solo puede surgir mientras el [concept_te_hold_on_power|l] esté por debajo de 45."
+ },
+ "te_ops_security_built": {
+  "en": "A Stronger Security Service",
+  "es": "Un servicio de seguridad reforzado"
+ },
+ "te_ops_shared_leadership": {
+  "en": "Shared Leadership",
+  "es": "Dirección compartida"
+ },
+ "te_ops_shared_succession_tt": {
+  "en": "We then adopt Shared Leadership for at least 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "es": "Adoptamos entonces la Dirección compartida durante al menos 5 años.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_shared_tt": {
+  "en": "The leader's backing moves toward a level 10 higher in the party and 10 lower in the police. The chance of a plot is halved. When the leader dies, the next leader keeps up to 55 of each backing. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "es": "El apoyo al líder avanza hacia un nivel 10 más alto en el partido y 10 más bajo en la policía. La probabilidad de un complot se reduce a la mitad. Cuando muera el líder, el siguiente conservará hasta 55 de cada apoyo. El estilo no puede volver a cambiar durante 5 años.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_show_trial": {
+  "en": "A Show Trial",
+  "es": "Un juicio espectáculo"
+ },
+ "te_ops_start_30_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 30#! of the last one's backing.",
+  "es": "En el partido, el ejército y la policía, el nuevo líder asume como máximo #v 30#! del apoyo del anterior."
+ },
+ "te_ops_start_40_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 40#! of the last one's backing.",
+  "es": "En el partido, el ejército y la policía, el nuevo líder asume como máximo #v 40#! del apoyo del anterior."
+ },
+ "te_ops_start_45_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 45#! of the last one's backing.",
+  "es": "En el partido, el ejército y la policía, el nuevo líder asume como máximo #v 45#! del apoyo del anterior."
+ },
+ "te_ops_start_55_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 55#! of the last one's backing.",
+  "es": "En el partido, el ejército y la policía, el nuevo líder asume como máximo #v 55#! del apoyo del anterior."
+ },
+ "te_ops_stop_rewards_tt": {
+  "en": "Every commander loses the #R 15#! loyalty that the rewards gave, and we no longer pay for it.",
+  "es": "Cada comandante pierde los #R 15#! de lealtad que daban las recompensas, y ya no las pagamos."
+ },
+ "te_ops_stop_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #R 15#! lower. We no longer pay #G 50#! [concept_authority].",
+  "es": "El apoyo al líder en la policía avanza hacia un nivel #R 15#! más bajo. Ya no pagamos #G 50#! de [concept_authority|l]."
+ },
+ "te_ops_style_lock_tt": {
+  "en": "The style of leadership has not changed in the last 5 years",
+  "es": "El estilo de dirección no ha cambiado en los últimos 5 años"
+ },
+ "te_ops_takes_over_tt": {
+  "en": "The rival becomes our leader and takes over at most #v 35#! of each backing. The rival's own following adds #G 20#! to one of them. No new [concept_te_party_rival] appears for 2 years.",
+  "es": "El rival pasa a ser nuestro líder y asume como máximo #v 35#! de cada apoyo. Los propios seguidores del rival añaden #G 20#! a uno de ellos. No aparece ningún [concept_te_party_rival|l] nuevo durante 2 años."
+ },
+ "te_ops_war_lost": {
+  "en": "Defeat Blamed on the Leader",
+  "es": "Derrota atribuida al líder"
+ },
+ "te_ops_war_won": {
+  "en": "Victory Credited to the Leader",
+  "es": "Victoria atribuida al líder"
+ },
+ "te_ops_weak_hand": {
+  "en": "Weak Hold on Power",
+  "es": "Débil control del poder"
  },
  "te_orbit_moratorium_tt": {
   "en": "#header Moratorium on Destructive Anti-Satellite Tests#!\\n[Country.GetCustom('te_asat_moratorium_detail')]",
@@ -64523,6 +65859,90 @@
   "en": "Who your people are: their ages, how many children they have, how long they live, how wealth is held and where they live, from the yearly census.",
   "es": "Quién es tu gente: sus edades, cuántos hijos tienen, cuánto viven, cómo se reparte la riqueza y dónde viven, a partir del censo anual."
  },
+ "te_prc_below_rationing_tt": {
+  "en": "We are not at $te_prc_rationing_modifier$, the strictest stage",
+  "es": "No estamos en $te_prc_rationing_modifier$, la fase más estricta"
+ },
+ "te_prc_ceilings_modifier": {
+  "en": "Price Ceilings",
+  "es": "Precios máximos"
+ },
+ "te_prc_empty_shelves_modifier": {
+  "en": "Goods Held Back",
+  "es": "Bienes retenidos"
+ },
+ "te_prc_have_controls_tt": {
+  "en": "We have [concept_te_price_controls]",
+  "es": "Tenemos [concept_te_price_controls]"
+ },
+ "te_prc_inflation_tt": {
+  "en": "Our inflation is above #v 2%#! and below #v 50%#!, where controls can hold it back",
+  "es": "Nuestra inflación está por encima del #v 2%#! y por debajo del #v 50%#!, donde los controles pueden frenarla"
+ },
+ "te_prc_leak_down_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #G 15%#! lower for two years.",
+  "es": "La evasión de nuestro [concept_te_price_controls|l] es hasta un #G 15%#! menor durante dos años."
+ },
+ "te_prc_leak_up_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #R 15%#! higher for two years.",
+  "es": "La evasión de nuestro [concept_te_price_controls|l] es hasta un #R 15%#! mayor durante dos años."
+ },
+ "te_prc_left_alone_modifier": {
+  "en": "Traders Left Alone",
+  "es": "Comerciantes dejados en paz"
+ },
+ "te_prc_lock_tt": {
+  "en": "We have not changed the stage of controls in the last three months, or ended controls in the last year",
+  "es": "No hemos cambiado la fase de los controles en los últimos tres meses ni les hemos puesto fin en el último año"
+ },
+ "te_prc_raids_modifier": {
+  "en": "Raids on Traders",
+  "es": "Redadas contra comerciantes"
+ },
+ "te_prc_rationing_modifier": {
+  "en": "Rationing",
+  "es": "Racionamiento"
+ },
+ "te_prc_release_modifier": {
+  "en": "Pent-up Prices Coming Out",
+  "es": "Afloran los precios contenidos"
+ },
+ "te_prc_requisition_modifier": {
+  "en": "Stocks Seized",
+  "es": "Existencias requisadas"
+ },
+ "te_prc_row_state_controls": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "es": "#title Subida de precios al año:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nFrenada: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] que afloran: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nLo que paga la gente: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, que fija la $banking_dash_mon_band_label$\\n\\nLa evasión es del #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. Los [concept_te_pent_up_prices|l] han alcanzado el #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!."
+ },
+ "te_prc_row_state_none": {
+  "en": "The country has no controls and no [concept_te_pent_up_prices].",
+  "es": "El país no tiene controles ni [concept_te_pent_up_prices|l]."
+ },
+ "te_prc_row_state_release": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\n[concept_te_pent_up_prices] are down to #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "es": "#title Subida de precios al año:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices] que afloran: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nLo que paga la gente: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, que fija la $banking_dash_mon_band_label$\\n\\nLos [concept_te_pent_up_prices|l] han bajado al #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!."
+ },
+ "te_prc_row_tt": {
+  "en": "#header Price Controls#!\\nLegal limits on prices. What they hold back comes out later.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]",
+  "es": "#header Control de precios#!\\nLímites legales a los precios. Lo que frenan aflora más tarde.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]"
+ },
+ "te_prc_stage_none": {
+  "en": "None",
+  "es": "Ninguna"
+ },
+ "te_prc_to_ceilings_tt": {
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "es": "Pasamos a #v $te_prc_ceilings_modifier$#!, que frenan hasta #v 5#! puntos de inflación por encima del #v 2%#!.\\nLo que paga la gente subiría en torno a un #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! al año, frente al #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! actual. La $banking_dash_mon_band_label$ sería #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, y ahora es #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nNo podremos volver a cambiar de fase durante tres meses."
+ },
+ "te_prc_to_none_tt": {
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "es": "Nuestros controles terminan y afloran los [concept_te_pent_up_prices|l]. Al principio, esto añade un #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! de [concept_tax_waste|l].\\nLo que paga la gente subiría en torno a un #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! al año, frente al #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! actual. La $banking_dash_mon_band_label$ sería #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, y ahora es #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!.\\nNo podremos restablecer los controles durante un año."
+ },
+ "te_prc_to_rationing_tt": {
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "es": "Pasamos a #v $te_prc_rationing_modifier$#!, que frena hasta #v 10#! puntos de inflación por encima del #v 2%#!.\\nLo que paga la gente subiría en torno a un #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! al año, frente al #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! actual. La $banking_dash_mon_band_label$ sería #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, y ahora es #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nNo podremos volver a cambiar de fase durante tres meses."
+ },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "es": "Nadie se distingue por su aspecto. Cada mes, la [concept_acceptance|l] por un rasgo de herencia compartido, un grupo de rasgos de herencia compartido y ninguna herencia compartida se eleva a la más alta de las tres, de modo que todo [concept_pop|l] recibe la misma cifra de herencia. A diferencia de $law_clade_citizenship$, no se suma nada encima. La cifra es la más alta que ya dan nuestra ley de ciudadanía y nuestras tecnologías"
@@ -65814,6 +67234,174 @@
  "te_rc_technology_embargoed": {
   "en": "Technology Embargo",
   "es": "Embargo tecnológico"
+ },
+ "te_reb_abroad_known": {
+  "en": "Help from abroad",
+  "es": "Ayuda extranjera"
+ },
+ "te_reb_abroad_unknown": {
+  "en": "Help from abroad, some of it from a source we do not know",
+  "es": "Ayuda extranjera, en parte de una fuente que desconocemos"
+ },
+ "te_reb_anger_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
+  "es": "El [Concept('concept_activism','Activismo')|l] del movimiento. Al 100% inicia una [concept_civil_war|l], y los rebeldes se llevan a ella el terreno que controlan.\\n\\nEsta [concept_te_rebellion|l] y nuestra respuesta a ella lo modifican en un #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!."
+ },
+ "te_reb_anger_value": {
+  "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",
+  "es": "[Concept('concept_activism','Activismo')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war|l] al 100%"
+ },
+ "te_reb_answer_columns": {
+  "en": "Columns",
+  "es": "Columnas"
+ },
+ "te_reb_answer_columns_tt": {
+  "en": "#b Columns#!\\nThe army searches the countryside. This takes #G 24#! to #G 55#! off the [concept_te_reb_ground] the rebellion is heading for, by our [concept_te_reb_reach].\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 6%#! at once and by #R 18%#! after two years. It costs up to 1% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "es": "#b Columnas#!\\nEl ejército registra el campo. Esto quita de #G 24#! a #G 55#! al [concept_te_reb_ground|l] hacia el que se dirige la rebelión, según nuestro [concept_te_reb_reach|l].\\n\\nEl [Concept('concept_activism','Activismo')|l] del movimiento sube un #R 6%#! de inmediato y un #R 18%#! al cabo de dos años. Cuesta hasta un 1% del [concept_gdp|l] al año. El coste depende de la parte de nuestra población que vive en los estados en rebelión. También inicia una [concept_te_reb_campaign|l]."
+ },
+ "te_reb_answer_hold": {
+  "en": "Hold Towns",
+  "es": "Mantener las ciudades"
+ },
+ "te_reb_answer_hold_tt": {
+  "en": "#b Hold the Towns#!\\nSoldiers keep to the towns and the roads. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and costs nothing.",
+  "es": "#b Mantener las ciudades#!\\nLos soldados se quedan en las ciudades y las carreteras. Esto quita #G 10#! al [concept_te_reb_ground|l] hacia el que se dirige la rebelión, y no cuesta nada."
+ },
+ "te_reb_answer_relief": {
+  "en": "Relief",
+  "es": "Ayuda"
+ },
+ "te_reb_answer_relief_tt": {
+  "en": "#b Relief#!\\nWe take up what the movement's people complain of. Its [Concept('concept_activism','Activism')] falls by #G 5%#! at once and by #G 25%#! after two years, and the Grievance of its organization falls by #G 1#! a year. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for.\\n\\nIt costs #R 50#! [concept_authority] and up to 1.5% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion.",
+  "es": "#b Ayuda#!\\nAtendemos aquello de lo que se queja la gente del movimiento. Su [Concept('concept_activism','Activismo')|l] baja un #G 5%#! de inmediato y un #G 25%#! al cabo de dos años, y el Agravio de su organización baja #G 1#! al año. Esto quita #G 10#! al [concept_te_reb_ground|l] hacia el que se dirige la rebelión.\\n\\nCuesta #R 50#! de [concept_authority|l] y hasta un 1,5% del [concept_gdp|l] al año. El coste depende de la parte de nuestra población que vive en los estados en rebelión."
+ },
+ "te_reb_answer_villages": {
+  "en": "Villages",
+  "es": "Aldeas"
+ },
+ "te_reb_answer_villages_tt": {
+  "en": "#b Guarded Villages#!\\nPeople move into fenced villages under guard, which takes ten months. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and then #G 28#! to #G 70#!, by our [concept_te_reb_reach]. They also halve what comes from abroad.\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 3%#! at once and by #R 10%#! after two years. Farms there produce #R 20%#! less. It costs up to 2% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "es": "#b Aldeas vigiladas#!\\nLa población se traslada a aldeas valladas y vigiladas, lo que lleva diez meses. Esto quita #G 10#! al [concept_te_reb_ground|l] hacia el que se dirige la rebelión, y luego de #G 28#! a #G 70#!, según nuestro [concept_te_reb_reach|l]. También reducen a la mitad lo que llega del extranjero.\\n\\nEl [Concept('concept_activism','Activismo')|l] del movimiento sube un #R 3%#! de inmediato y un #R 10%#! al cabo de dos años. Las granjas de allí producen un #R 20%#! menos. Cuesta hasta un 2% del [concept_gdp|l] al año. El coste depende de la parte de nuestra población que vive en los estados en rebelión. También inicia una [concept_te_reb_campaign|l]."
+ },
+ "te_reb_bill_label": {
+  "en": "Cost per week",
+  "es": "Coste semanal"
+ },
+ "te_reb_bill_tt": {
+  "en": "What our answers cost. The cost grows with our [concept_gdp] and with the share of our people who live in the states in rebellion.",
+  "es": "Lo que cuestan nuestras respuestas. El coste aumenta con nuestro [concept_gdp|l] y con la parte de nuestra población que vive en los estados en rebelión."
+ },
+ "te_reb_calmed_modifier": {
+  "en": "Relief in the Countryside",
+  "es": "Ayuda en el campo"
+ },
+ "te_reb_campaign_modifier": {
+  "en": "A Long Campaign",
+  "es": "Una campaña larga"
+ },
+ "te_reb_campaign_tt": {
+  "en": "Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Columns and Guarded Villages raise it, and it fades by 0.6 a month once we use neither.",
+  "es": "Cada punto reduce la [concept_legitimacy|l] en 1 y atrae un 4% más de gente al movimiento pacifista. Las Columnas y las Aldeas vigiladas lo aumentan, y disminuye 0,6 al mes cuando no usamos ninguna."
+ },
+ "te_reb_campaign_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, toward #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, hacia #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!"
+ },
+ "te_reb_cost_modifier": {
+  "en": "Answering a Rebellion",
+  "es": "Responder a una rebelión"
+ },
+ "te_reb_courts_modifier": {
+  "en": "Rebels on Trial",
+  "es": "Rebeldes ante los tribunales"
+ },
+ "te_reb_escorts_modifier": {
+  "en": "Escorted Convoys",
+  "es": "Convoyes escoltados"
+ },
+ "te_reb_ground_tt": {
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "es": "#b [concept_te_reb_ground]#!\\nAvanza hacia #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, como máximo 2,5 al mes al alza y 1,5 a la baja.\\n\\n[Concept('concept_activism','Activismo')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nSus combatientes: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nTerreno difícil: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArmas de una guerra anterior: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nDura más de tres años: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nNuestra respuesta: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+ },
+ "te_reb_ground_value": {
+  "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
+  "es": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, hacia #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!"
+ },
+ "te_reb_home_heading": {
+  "en": "At Home",
+  "es": "En casa"
+ },
+ "te_reb_how_answers": {
+  "en": "Hold the Towns costs nothing and waits.\\n\\nColumns work at once, best with a large army, and suit a rebellion that one campaign can end.\\n\\nGuarded Villages take ten months to build and cost the most. They can end a rebellion that Columns cannot.\\n\\nRelief lowers the movement's [Concept('concept_activism','Activism')] and suits a movement that can still be calmed.\\n\\nColumns and Guarded Villages raise [Concept('concept_activism','Activism')] and start a [concept_te_reb_campaign]. When we change our answer, what the old one did to the movement fades slowly.",
+  "es": "Mantener las ciudades no cuesta nada y espera.\\n\\nLas Columnas actúan de inmediato, funcionan mejor con un ejército grande y convienen a una rebelión que una sola campaña pueda acabar.\\n\\nLas Aldeas vigiladas tardan diez meses en construirse y son lo más caro. Pueden acabar con una rebelión que las Columnas no pueden.\\n\\nLa Ayuda reduce el [Concept('concept_activism','Activismo')|l] del movimiento y conviene a un movimiento al que aún se puede calmar.\\n\\nLas Columnas y las Aldeas vigiladas aumentan el [Concept('concept_activism','Activismo')|l] e inician una [concept_te_reb_campaign|l]. Cuando cambiamos de respuesta, lo que la anterior causó al movimiento se desvanece despacio."
+ },
+ "te_reb_how_end": {
+  "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
+  "es": "El ejército ha derrotado una rebelión de un año o más cuando su [concept_te_reb_ground|l] ha estado en 10 o menos durante tres meses. Su organización pasa entonces a ser Clandestina y pierde su brazo armado durante cinco años.\\n\\nUna rebelión también termina cuando el [Concept('concept_activism','Activismo')|l] de su movimiento ha estado por debajo del 40% durante seis meses, o cuando una organización que estaba armada deja de estarlo.\\n\\nCon un 100% de [Concept('concept_activism','Activismo')|l], el movimiento inicia una [concept_civil_war|l]. Cuanto más terreno controlaban sus rebeldes, mejor luchan sus soldados."
+ },
+ "te_reb_how_ground": {
+  "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
+  "es": "El [concept_te_reb_ground|l] de los rebeldes se desplaza cada mes hacia la cifra que sostienen su [Concept('concept_activism','Activismo')|l], sus combatientes, el terreno y la ayuda extranjera, menos lo que quita nuestra respuesta. Los combatientes son el brazo armado de la organización, así que una redada o un proceso judicial también debilitan la rebelión.\\n\\nAl llegar a 40 puede extenderse a un estado vecino. Pasados tres años, los rebeldes empiezan a cansarse."
+ },
+ "te_reb_how_header": {
+  "en": "How Rebellions Work",
+  "es": "Cómo funcionan las rebeliones"
+ },
+ "te_reb_how_rise": {
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "es": "Un [concept_political_movement|l] puede iniciar una [concept_te_rebellion|l] cuando tiene al menos un 65% de [Concept('concept_activism','Activismo')|l]. Si tiene una organización, basta el 50%, pero solo una vez que la organización esté armada. Una organización que no esté armada impide que su movimiento se rebele.\\n\\nPueden rebelarse los movimientos de pueblos y confesiones, y también los que luchan por la tierra, por la revolución o por un rey. Un país tiene como máximo dos rebeliones a la vez, y un movimiento que se ha rebelado espera cinco años antes de poder volver a hacerlo."
+ },
+ "te_reb_how_sub_answers": {
+  "en": "Our Answers",
+  "es": "Nuestras respuestas"
+ },
+ "te_reb_how_sub_end": {
+  "en": "How One Ends",
+  "es": "Cómo termina una"
+ },
+ "te_reb_how_sub_rise": {
+  "en": "How One Starts",
+  "es": "Cómo empieza una"
+ },
+ "te_reb_officers_tried_modifier": {
+  "en": "Officers on Trial",
+  "es": "Oficiales ante los tribunales"
+ },
+ "te_reb_other_answer_tt": {
+  "en": "Another answer is in force",
+  "es": "Hay otra respuesta en vigor"
+ },
+ "te_reb_pardons_modifier": {
+  "en": "Pardons for Rebels",
+  "es": "Indultos a los rebeldes"
+ },
+ "te_reb_reach_tt": {
+  "en": "How much of the states in rebellion our soldiers can hold. Columns and Guarded Villages work in proportion to it.",
+  "es": "La parte de los estados en rebelión que nuestros soldados pueden dominar. Las Columnas y las Aldeas vigiladas funcionan en proporción a ella."
+ },
+ "te_reb_relief_modifier": {
+  "en": "Relief in Rebel States",
+  "es": "Ayuda en los estados rebeldes"
+ },
+ "te_reb_rising_modifier": {
+  "en": "Rebellion",
+  "es": "Rebelión"
+ },
+ "te_reb_seat_tt": {
+  "en": "The [concept_te_rebellion] started here. States in rebellion: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!",
+  "es": "La [concept_te_rebellion|l] empezó aquí. Estados en rebelión: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!"
+ },
+ "te_reb_stirred_modifier": {
+  "en": "Rebellion in the Countryside",
+  "es": "Rebelión en el campo"
+ },
+ "te_reb_veterans_modifier": {
+  "en": "Fighters from the Rebellion",
+  "es": "Combatientes de la rebelión"
+ },
+ "te_reb_villages_modifier": {
+  "en": "Guarded Villages",
+  "es": "Aldeas vigiladas"
  },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
@@ -69538,6 +71126,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "es": "Participante en una resolución de la Asamblea General"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "es": "La mayoría de los miembros de la ONU reconoce a este gobierno"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",

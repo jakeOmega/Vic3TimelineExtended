@@ -491,6 +491,50 @@
   "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
   "de": "Führt einen taktischen [concept_nuclear_strike] gegen ein militärisches Ziel aus."
  },
+ "te_cfl_armistice_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat unser Waffenstillstandsangebot angenommen."
+ },
+ "te_cfl_armistice_action_proposal_accepted_name": {
+  "en": "Armistice Accepted",
+  "de": "Waffenstillstand angenommen"
+ },
+ "te_cfl_armistice_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our offer of an armistice. The war goes on.",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat unser Waffenstillstandsangebot abgelehnt. Der Krieg geht weiter."
+ },
+ "te_cfl_armistice_action_proposal_declined_name": {
+  "en": "Armistice Refused",
+  "de": "Waffenstillstand abgelehnt"
+ },
+ "te_cfl_armistice_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice, with a cease-fire line where the armies stand.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bietet [TARGET_COUNTRY.GetAltName('DAT')] einen Waffenstillstand an, mit einer Waffenstillstandslinie dort, wo die Armeen stehen."
+ },
+ "te_cfl_armistice_action_proposal_notification_effects_desc": {
+  "en": "If we accept, the war ends and each side takes the states it occupies.",
+  "de": "Nehmen wir an, endet der Krieg, und jede Seite übernimmt die Staaten, die sie besetzt hält."
+ },
+ "te_cfl_armistice_action_proposal_notification_name": {
+  "en": "Armistice Offered",
+  "de": "Waffenstillstand angeboten"
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat einen Waffenstillstand angenommen, den [INITIATOR_COUNTRY.GetAltName('NOM')] angeboten hat."
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_name": {
+  "en": "Armistice Signed",
+  "de": "Waffenstillstand unterzeichnet"
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "de": "[TARGET_COUNTRY.GetAltName('NOM')|U] hat einen Waffenstillstand abgelehnt, den [INITIATOR_COUNTRY.GetAltName('NOM')] angeboten hat."
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_name": {
+  "en": "Armistice Refused",
+  "de": "Waffenstillstand abgelehnt"
+ },
  "te_diplomacy_tab_un": {
   "en": "UN",
   "de": "UN"

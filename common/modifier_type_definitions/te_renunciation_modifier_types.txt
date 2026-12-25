@@ -1,0 +1,8 @@
+﻿# The mark of a country bound by Renunciation of War (common/treaty_articles/128_renunciation_of_war.txt).
+# Script only: te_has_renounced_plays reads it, for the two rules of diplomatic plays in
+# common/scripted_rules/00_scripted_rules.txt and for the plays the mod's own script starts.
+country_te_renounced_plays_bool = {
+	color = bad
+	boolean = yes
+	script_only = yes
+}

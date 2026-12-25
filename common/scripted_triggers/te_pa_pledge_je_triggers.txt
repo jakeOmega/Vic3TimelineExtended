@@ -109,6 +109,10 @@ te_pa_pje_can_demand = {
 		}
 	}
 	custom_tooltip = {
+		text = te_renounced_plays_tt
+		te_has_renounced_plays = no
+	}
+	custom_tooltip = {
 		text = te_pa_gp_free_tt
 		is_diplomatic_play_committed_participant = no
 	}
