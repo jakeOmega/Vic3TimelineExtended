@@ -15,8 +15,9 @@ revenue less spending by rounding or by source.
   quarter the game gives everybody.
 - `treasury` overrides the rule, from -80 (a debt) to 100 (full gold).
 
-The treasuries are set as the campaign opens and once more in February, because both limits follow GDP, which reads too low
-until prices settle. A player keeps what January cost or brought: only the difference between the two shares is added.
+The treasuries are set as the campaign opens and again on February 1 and April 1, because both limits follow GDP, which reads too low
+until prices settle. In the sixth test game China's credit more than doubled in between, and its debt fell from 12% of it to 6%. A player
+keeps what the months before cost or brought: only the difference between the old share and the new is added.
 
 The script trigger `credit` is a 32-bit number, though the game keeps the whole one: past 2.1 billion it reads negative, and America
 opened the fifth test game with gold for its debt. `te_modern_start_budget_credit` puts it right with the help of GDP.
