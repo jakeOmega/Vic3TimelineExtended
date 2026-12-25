@@ -104,6 +104,13 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
 DUG = {"coal": {"building_coal_mine": 1.0}, "iron": {"building_iron_mine": 1.0}, "copper": {"building_copper_mine": 1.0},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
+# Factories whose places data/industry.csv has, by the good they make. AT_HOME of each country's own use is made at home whatever
+# the table says, so that no industry leans on trade alone
+MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",)),
+        "automobiles": ("building_automotive_industry", ("motor_vehicles",)),
+        "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth")),
+        "motor_ships": ("building_shipyard", ("ships",)), "fertilizer": ("building_chemical_plant", ("fertilizer_nitrogen",))}
+AT_HOME = 0.5
 DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of its income, that such mines may take
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
@@ -779,10 +786,12 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 few = max(few, MILLS * sum(targets[3 * j + 1] for j in ours) / max(work[:, i].sum() for i in own))
             if own and few:
                 floors.append((own, min(few, sum(members[j].cap(building) for j in ours if lists[j]))))
-    mined, dug = members[0].mined, lil_matrix((len(members[0].mined), n))
+    mined, dug = dict(members[0].mined), lil_matrix((len(members[0].mined), n))
     for k, (building, levels) in enumerate(mined.items()):
         own = [i for lists in kinds[building] for i in lists]
         dug[k, own] = 1
+        few = build_companies.needed()[members[0].owner, building.removeprefix("building_")]
+        mined[building] = max(levels, few)      # a company's own works count
         floors.append((own, 0.9 * levels))
     kept = lil_matrix((len(floors), n))
     for k, (own, _) in enumerate(floors):
@@ -836,6 +845,12 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         bounds = [(least[i], v) for i, v in enumerate(top)] + [(0.65, 1.1)] * m + [(0, v) for v in bearable] \
             + [(0, None)] * (2 * rows) + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
         answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
+        for part in (0.6, 0.3, 0.0):        # a country that can't hold all its real industries holds part of each
+            if not answer.success and mined:
+                eased = ceilings.copy()
+                eased[-2 * len(mined):-len(mined)] *= part
+                answer = linprog(cost, below.tocsr(), eased, equal.tocsr(), -imports, bounds, method="highs")
+                print(f"{members[0].owner}: {part:.0%} of its real industries", file=sys.stderr)
         if not answer.success:
             raise ValueError(f"{members[0].owner}'s market has no solution: {answer.message}")
         x, living = answer.x[:n], answer.x[n:n + m]
@@ -890,7 +905,7 @@ def dug_shares() -> dict[str, dict[str, float]]:
 
 
 def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
-    """Share out the world's mines by who really digs, as far as their land, workers and incomes allow, and return {good: {country:
+    """Share out the world's mines, and the factories of MADE, by who really has them, as far as their land, workers and incomes allow, and return {good: {country:
     what its mines make}}. What one can't dig goes to the others in proportion."""
     made: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for members in found.values():
@@ -922,6 +937,21 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 if any(r.building == mine for t in members for r in t.recipes):
                     members[0].mined[mine] = got[tag] / best[tag] if tag in best else 0.0
                     made[good][tag] += got[tag]
+    for good, (factory, products) in MADE.items():
+        home = {tag: book[good][1] for tag, book in books.items() if good in book}
+        real = {tag: sum(industry()[tag][p] for p in products) for tag in found if tag in industry()}
+        for tag, members in found.items():
+            known = [r for t in members for r in t.recipes if r.building == factory and r.goods.get(good, 0) > 0]
+            if not known or tag not in home:
+                continue
+            r = max(known, key=lambda r: r.goods[good])
+            worth = sum(a * price(g) for g, a in r.goods.items())
+            wish = AT_HOME * home[tag] + (1 - AT_HOME) * sum(home.values()) * real.get(tag, 0) / sum(real.values())
+            levels = min(wish / r.goods[good], DIGGERS / 2 * sum(t.workforce for t in members) / r.jobs,
+                         DIGGING / 2 * sum(t.output for t in members) / max(worth, 1.0),
+                         sum(t.cap(factory) for t in members))
+            members[0].mined[factory] = levels
+            made[good][tag] = levels * r.goods[good]
     return made
 
 
@@ -929,13 +959,13 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
           dug: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
     """What each market would buy from the others (positive) and sell to them, for goods tied to land."""
     flows: dict[str, dict[str, float]] = defaultdict(dict)
-    for good in TRADED:
+    for good in (*TRADED, *MADE):
         short, spare = {}, {}
         for tag, members in found.items():
             made, _ = books[tag].get(good, (0.0, 0.0))
             if good in dug:
                 made = dug[good][tag] + sum(r.goods.get(good, 0) * x for t in members for r, x in zip(t.recipes, t.levels)
-                                            if r.building not in DUG[good] and r.goods.get(good, 0) > 0)
+                                            if r.building not in DUG.get(good, MADE.get(good, ())) and r.goods.get(good, 0) > 0)
             wish = sum(wants(t, {}).get(good, 0) * t.living - t.garden.get(good, 0) for t in members)
             use = sum(-r.goods.get(good, 0) * x for t in members for r, x in zip(t.recipes, t.levels)
                       if r.goods.get(good, 0) < 0)
