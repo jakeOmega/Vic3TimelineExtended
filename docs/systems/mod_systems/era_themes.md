@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Proposal (three eras, loading screens, music): https://claude.ai/artifact/4x9P25ZYk8HseSFqLrwEc3. Built so far: the interface, map and table of all three, Mid-Century, Modern and Future.
+Proposal (three eras, loading screens, music): https://claude.ai/artifact/4x9P25ZYk8HseSFqLrwEc3. Built so far: the interface, map and table of all three, Mid-Century, Modern and Future; eleven loading screens.
 
 ## Era Themes
 
@@ -32,6 +32,13 @@ A theme nobody can read for an hour is not worth its looks (owner, 2026-12-24). 
 - **The paper map's land is not the theme's.** `coloroverlay.fxh` (`ApplyDynamicFlatmap`) replaces land with a fixed near-white and multiplies the country's color in, so a theme only sets the sea, the coast and lakes, and can't muddy country colors. `FlatmapOverlay`'s channels are folds (white), lines (black), the equator band and relief stains; an empty one turns all four off.
 
 - `ui_paus_frame` is the edge round the whole screen while the game is paused, sliced at 600 and 400, so it can be far smaller than vanilla's 3840x2160 (44 MB). Every DLC skin has its own.
+
+### Loading screens
+
+- `scripts/image_pipeline/gen_loading_screens.py` holds each scene's description, the picked render and the lettering painted out of it (`PATCHES`), and writes `gfx/loadingscreens/te_load_<name>.dds`: 2560x1440, DXT1 with mips, 2.4 MB each. Four scenes are mid-century, three modern, four future.
+- The game shows any picture in `gfx/loadingscreens` at random, so nothing else is wired. No theme, year or country picks one (owner, 2026-12-24: random is fine if they are roughly in the game's style). Don't override `loadingscreen_settings.txt`.
+- What two rounds of FLUX.1-schnell taught: asking for "no text" brings signatures, so `LOOSE` doesn't mention text; shop fronts and modern farm machines come out lettered or badged however they are described (`wheat_harvest` has no pick); "oil painting" turns yellow, "gouache" pale.
+- The raw renders are not in the repository; the picks' are in the branch history of the pull request that added them. Not seen in game.
 
 ### Seen in game
 

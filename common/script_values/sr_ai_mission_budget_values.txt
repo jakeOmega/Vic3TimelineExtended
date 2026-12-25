@@ -243,7 +243,7 @@ sr_ai_mission_tier_current = {
 	}
 }
 
-# The ceiling the program carries now, as its tier (0 on Any Mission).
+# The Mission Limit the program carries now, as its tier (0 on Any Mission).
 sr_ai_mission_ceiling_tier_active = {
 	value = 0
 	if = {
@@ -603,13 +603,13 @@ sr_ai_mission_share_current_pct = {
 	}
 }
 
-# The self-check's reads, as gaps (0: they agree): the ceiling active against
-# the one the pass set; the mission running against the one it set (the review
+# The self-check's reads, as gaps (0: they agree): the Mission Limit active
+# against the one the pass set, its mission's; the mission running against the one it set (the review
 # reads it too, after setting the new one: over 0 is a step down); and the
 # mission running against the ceiling the pass set (over 0: past it).
 sr_ai_mission_ceiling_gap = {
 	value = sr_ai_mission_ceiling_tier_active
-	subtract = var:sr_ai_mission_ceiling
+	subtract = var:sr_ai_mission_target
 }
 
 sr_ai_mission_target_gap = {
