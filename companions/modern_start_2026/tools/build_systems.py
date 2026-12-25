@@ -63,6 +63,7 @@ def problems() -> list[str]:
             if not row["sources"]:
                 found.append(f"{row[key]}: no source")
     found += [f"transit: {tag} is no country" for row in transit() for tag in (row["tag"], *row["through"].split()) if tag not in known]
+    found += [f"transit: {row['tag']} has no source" for row in transit() if not row["sources"]]
     for name in ("un_outsiders", "fallen_incomes"):
         found += [f"{name}: {row['tag']} is no country" for row in build_map.read_table(TABLES / f"{name}.csv")
                   if row["tag"] not in known]

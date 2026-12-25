@@ -179,24 +179,24 @@ TREATIES = {
 	}
 	create_treaty = {
 		name = te_modern_start_treaty_transit
-		first_country = c:TRC
+		first_country = c:KAZ
 		second_country = c:TJI
 		is_draft = no
 		entered_into_force_on = 2016.1.1
 		binding_period = { years = 30 }
 		articles_to_create = {
-			{ article = transit_rights source_country = c:TRC target_country = c:TJI }
+			{ article = transit_rights source_country = c:KAZ target_country = c:TJI }
 		}
 	}
 	create_treaty = {
 		name = te_modern_start_treaty_transit
-		first_country = c:PER
+		first_country = c:RUS
 		second_country = c:TJI
 		is_draft = no
 		entered_into_force_on = 2016.1.1
 		binding_period = { years = 30 }
 		articles_to_create = {
-			{ article = transit_rights source_country = c:PER target_country = c:TJI }
+			{ article = transit_rights source_country = c:RUS target_country = c:TJI }
 		}
 	}
 	create_treaty = {
