@@ -48,3 +48,51 @@ te_modern_start_nations.2 = {
 		set_global_variable = te_modern_start_governments_settled
 	}
 }
+
+# February 2: Honduras
+te_modern_start_nations.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:HON ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_HON_xiomara_castro
+				NEW = te_modern_start_HON_nasry_asfura
+				GROUP = petty_bourgeoisie
+			}
+		}
+	}
+}
+
+# February 23: the Netherlands
+te_modern_start_nations.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:NET ?= {
+			te_modern_start_hand_over_ministry = {
+				OLD = te_modern_start_NET_dick_schoof
+				NEW = te_modern_start_NET_rob_jetten
+				GROUP = intelligentsia
+			}
+		}
+	}
+}
+
+# March 11: Chile
+te_modern_start_nations.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:CHL ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_CHL_gabriel_boric
+				NEW = te_modern_start_CHL_jose_antonio_kast
+				GROUP = petty_bourgeoisie
+			}
+		}
+	}
+}

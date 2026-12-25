@@ -63,9 +63,10 @@ the Rapid Support Forces, there is no one else.
 - All belong to the armed forces, are moderates and have no traits. Officers of a navy are admirals. The others lead their country's
   largest army, and rank follows its size.
 - Names come from Wikipedia's page on each post as it stood that day (`wp_chiefs`), corrected from the source in the row where it was
-  out of date. Birth dates are Wikidata's. For 70, mostly in small countries, none is published: they are 60 years old, and their
+  out of date. Birth dates are Wikidata's. For 64, mostly in small countries, none is published: they are 60 years old, and their
   notes say so.
-- Not checked beyond those pages: smaller countries' pages can lag behind a change of command. Kyrgyzstan's is the least certain.
+- Those pages can lag years behind a change of command: 13 chiefs were replaced from news and official sources. The least certain are
+  El Salvador's, Eswatini's, Paraguay's, Turkmenistan's, Laos's, Tonga's, Burundi's and Northern Cyprus's, which rest on that page alone.
 
 ## Keeping them in office
 
@@ -94,6 +95,12 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
   within weeks: 59 of the start's 90 people over 70 were gone by the end of 2026. The average is 84 here, and those of 75 or more on
   January 1 get a further 4 to 15 years by age. `TE_SELF_CHECK OK|BROKEN modern_start_elders` on April 1.
 - **Votes and deaths** still change rulers. Portugal votes on January 18 and Costa Rica on February 1, so theirs may go in the first month.
+
+- **Elected in 2025, in office in 2026.** Honduras (Nasry Asfura, January 27), the Netherlands (Rob Jetten, February 23) and Chile
+  (José Antonio Kast, March 11) had voted before January 1. An AI country gets its new leader on that date, Honduras on February 2, after
+  the count of rulers. A new president brings their own interest group, with the parties it belongs to, and the lock on the government closes
+  again for 600 days (`te_modern_start_successors.txt`). A player keeps their own leader until the next election.
+  `TE_SELF_CHECK OK|BROKEN modern_start_handovers` on May 1. Not seen in the game.
 
 The log for February 1 has a `TE_LATE_START ruler lost` or `ruler voted out` line for each one gone, a `law lost` line for each
 country's law on government, power, citizenship, church or speech that is gone, and
