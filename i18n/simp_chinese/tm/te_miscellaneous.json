@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "zh": "援助等级，范围从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "zh": "每年援助额，以受援国GDP的基点计，从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!（100即1%）"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "zh": "贷款金额，以借款国GDP的基点计，从#v [ArticleDraft.GetMinValidQuantity]#!到#v [ArticleDraft.GetMaxValidQuantity]#!（100即1%）"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "zh": "全额担保中承保的比例，范围从百分之#v [ArticleDraft.GetMinValidQuantity]#!到百分之#v [ArticleDraft.GetMaxValidQuantity]#!"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "zh": "此修正案随国家的其他法律和领导人而定，在它们仍要求时无法废除"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "zh": "还清贷款"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "zh": "一次性偿还我们尚欠的全部款项。"
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "zh": "拒不承认债务"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "zh": "拒绝继续还款。其他贷款国会将其视同违约。"
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "zh": "请求更优条件"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "zh": "请求贷款国让贷款更易偿还。每笔贷款我们只能请求一次。"
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "zh": "向业主国发出通知"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "zh": "放弃我们已签署的接管。"
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "zh": "索要撤离日期"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "zh": "要求占领国说明何时撤离。"
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "zh": "维持占领"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "zh": "让驻军留在那里，其余事务交给该国自己的政府。"
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "zh": "立即撤离"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "zh": "不经通告，召回驻军。"
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "zh": "宣布撤离日期"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "zh": "告知该国我们何时撤离。"
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "zh": "查看另一个国家"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "zh": "显示下一个被我们占领的国家。"
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "zh": "惩罚该国"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "zh": "拿走工厂和钱财，充作战争赔偿。"
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "zh": "重建该国"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "zh": "出资修建道路、房屋和发电站。"
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "zh": "让警方恢复到正常的规模和权力。"
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "zh": "一项义务值得拥有"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "zh": "其政府属于对立阵营"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "zh": "我们对他们抱有敌意"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "zh": "我们支持其民族的另一半"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "zh": "他们夺走了我国投资者的财产且未作赔偿"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "zh": "我们关系良好"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "zh": "他们的政变终止了选举"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "zh": "放弃不结盟"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "zh": "终止我们的[concept_te_non_alignment]，以便自由选边。"
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "zh": "提议峰会"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "zh": "邀请另一个超级大国会谈。任何一方每3年可提议一次峰会。\\n\\n当以下各项之和达到#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#!或更高时，AI政府会出席。目前总和为#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!：\\n基础值：#v 10#!\\n两国关系值的一半：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\n对抗年数，至多20：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\n对立度超过50的部分：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\n过去3年内两国间有过未导致战争即告结束的核危机：#v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -11527,6 +11659,10 @@
   "en": "Static Estimate",
   "zh": "静态估算"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "zh": "军队政变"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "zh": "军中支持"
@@ -11610,6 +11746,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "zh": "吸引力"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "zh": "新政府"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "zh": "不结盟"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12102,6 +12246,10 @@
  "concept_te_reb_reach": {
   "en": "Army's Reach",
   "zh": "军队触及范围"
+ },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "zh": "对立度"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -33611,6 +33759,18 @@
   "en": "What the colony is worth to us",
   "zh": "该殖民地对我们的价值"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "[THIS.GetCountry.GetName]须在一个月内同意：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "须得到[THIS.GetCountry.GetName]同意，而它今天#G 会同意#!：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "zh": "须得到[THIS.GetCountry.GetName]同意，而它今天#R 会拒绝#!：它有自己的战争目标，且其国际地位不低于代表其一方签字的国家。"
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "zh": "提议停战"
@@ -33646,6 +33806,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "zh": "过去一年内没有提议越过停火线"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "zh": "我们与其防御组织成员之间的任何[concept_truce]也随之终止，因此他们可以自由前来援助它。"
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33694,6 +33858,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "zh": "战争已至少持续[GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]个月"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "zh": "过去六个月内我方或对方的盟友都没有拒绝同意我们之间的停战，或者联合国已下令停火"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "zh": "这不是一场世界大战"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -35591,6 +35763,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "zh": "太阳系殖民的进度变为两个半殖民地的目标"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "zh": "宣布援助计划"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "zh": "一次性向多个较贫穷国家提供兴办新产业的资金。每个接受的国家都会签署一项包含$te_economic_aid$的条约，该条约约束我们四年。"
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "zh": "我们选择计划面向哪些国家。整个计划每年的花费至多为我们[concept_gdp]的#v 1%#!。"
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "zh": "关闭南极科考站"
@@ -35814,6 +35998,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居仍然空闲的地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。此类地点全部被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "zh": "宣布不结盟"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -42667,6 +42855,10 @@
   "en": "We are not a member",
   "zh": "我们不是成员"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "zh": "我们在过去三天内获得的席位所带来的[concept_influence]已计入"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "zh": "宪章低于最高级别"
@@ -42893,7 +43085,7 @@
  },
  "te_io_voted_not": {
   "en": "Not yet",
-  "zh": "尚未投票"
+  "zh": "尚未开始"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45346,6 +45538,90 @@
  "te_leg_whip_effect_tt": {
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "zh": "执政的每个团体对这项法律的支持倾向再提高#v 40#!点。"
+ },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "zh": "曾拒不承认某笔贷款"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "zh": "把我们的钱白送出去"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "zh": "黄金储备不足"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "zh": "把我们的钱借出去"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "zh": "与本国利率相比的利率"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "zh": "款项数额"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "zh": "我们尚未就这笔贷款请求过更优条件"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "zh": "我们的[concept_gold_reserves]足以偿清欠款"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "zh": "援助国未处于[concept_default]状态，且其债务低于上限的#v 25%#!"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "zh": "政府间援助已启用"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "zh": "贷款国依然存在"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "zh": "贷款国对他国政府的贷款（含本笔）至多为其[concept_gdp]的#v 5%#!"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "zh": "贷款国未处于[concept_default]状态"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "zh": "贷款国不欠借款国$te_government_loan$"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "zh": "我们未与贷款国交战"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "zh": "过去十年内我们没有拒不承认过对某国政府的债务"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "zh": "我们向贷款国支付尚欠的#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!，贷款随即结束。"
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "zh": "借款国不欠其他政府的钱，或者这笔贷款足以还清它欠另一贷款国的债务且那两国并未交战"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "zh": "过去十年内我们没有宣布过援助计划"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "zh": "我们不再欠那#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!。十年内，AI控制的国家不会借钱给我们，我们也不能再拒不承认另一笔债务。"
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "zh": "由贷款国选择。它可以多给我们五年还款期、减免债务的25%，或者拒绝。"
  },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
@@ -48263,6 +48539,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "zh": "我们撤回法令，什么都不收归。两年后可以再次发出通知。若我们已为此终止过某项条约，仍会增加#R 5#![concept_infamy]。"
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "zh": "我们要求[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离。如果它拒绝，认同度下降#R 10#!，这会拖慢我们的新政府，但占领国也要付出代价。"
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "zh": "过去一年内我们没有提出过要求"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "zh": "当地认同度下降#R 10#!"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "zh": "过去#v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#!天内方针未曾改变"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "zh": "占领当局"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "zh": "我们对该国既不索取，也不给予。驻军每年花费我们相当于其[concept_gdp]的#R 0.5%#!至#R 1.5%#!，认同度越高花费越少。"
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "zh": "认同度"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "zh": "自问题摆到我们面前以来情况已经变化，因此此事不了了之。"
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "zh": "占领今天结束。身后留下什么，取决于新政府扎根的程度。"
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "zh": "我们在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离，且不能反悔。在此之前，认同度移向的目标值提高#G 10#!。"
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "zh": "我们在#v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!个月后撤离。在此之前，当地认同度移向的目标值提高#G 10#!。"
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "zh": "本条目及其按钮将转向另一个被我们占领的国家。"
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "zh": "处于占领之下"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "zh": "新秩序垮台"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "zh": "新秩序站稳"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "zh": "认同度"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "zh": "认同度移向的目标值降低#R 25#!。该国每年向我们支付相当于其[concept_gdp]#G 3%#!的款项，其工厂运转效率降低#R 5%#!。"
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "zh": "工厂遭拆解"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "zh": "认同度移向的目标值提高#G 20#!。我们每年向该国支付相当于其[concept_gdp]#R 2%#!的款项，至多为我们自身的#R 1%#!。该国建造效率提高#G 10%#!，其[concept_devastation]恢复速度加快#G 50%#!。"
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "zh": "基业长青"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "zh": "由占领国重建"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "zh": "占领区动荡"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "zh": "徒劳的占领"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "zh": "军官学院军官团"
@@ -48342,6 +48710,10 @@
  "te_ops_high_office": {
   "en": "A Rival in High Office",
   "zh": "身居高位的对手"
+ },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "zh": "签字割让的土地"
  },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
@@ -67239,6 +67611,90 @@
   "en": "Guarded Villages",
   "zh": "设防村庄"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "zh": "请求承认"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "zh": "政府获得承认"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "zh": "政府获得承认"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "zh": "请求承认"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]继续拒绝承认我国政府。一年后我们可以再次请求。"
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]不再拒绝承认我国政府，且不能再次拒绝。"
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "zh": "我们承认这个政府，且不能再次拒绝承认它。"
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "zh": "[SCOPE.sCountry('target_country').GetName]拒绝承认我国政府至少已有一年"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "zh": "[SCOPE.sCountry('target_country').GetName]政府是一个[concept_te_new_government]，或有一条停火线分隔其民族"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]不欠我们[concept_obligation]"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "zh": "我们尚未承认这个政府，也没有出资支持产生它的政变"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "zh": "[SCOPE.sCountry('target_country').GetName]在过去一年内没有回绝过我们"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "zh": "拒绝承认新政府"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "zh": "承认该政府"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "zh": "我国政府获得承认"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "zh": "我国政府遭拒绝承认"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "zh": "新政府获得承认"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "zh": "新政府遭拒绝承认"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "zh": "拒绝承认新政府"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "zh": "从下月起，[SCOPE.sCountry('target_country').GetName]政府损失[concept_legitimacy]。如果我们是列强，它损失#v 3#!；如果我们是主要政权，损失#v 2#!；否则损失#v 1#!。"
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "zh": "当我们承认该政府、它欠我们一项[concept_obligation]，或该政府执政满5年时，拒绝承认即告结束。对于分裂民族的任何一半，拒绝承认与停火线存续时间相同。此后我们不能再拒绝承认这个政府。"
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "zh": "接收国设有国家银行，且国际地位高于债务国或经济规模更大——并且债务国#R 已违约#!。政府资不抵债是提出此要求的唯一理由。"
@@ -68323,6 +68779,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "zh": "对两国而言，来自[concept_te_ct_network]的[concept_te_ct_threat]降低#G 25%#!，[concept_te_ct_foil]增加#G 3%#!。最多计入三个伙伴"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "zh": "背弃独立承诺"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "zh": "承诺撤回。\\n• 我们损失#R 10#![concept_colonial_stability]。\\n• 我们在#v 5#!年内不能向任何一方作出日期承诺，对这块领地或附属国则在#v 10#!年内不能。\\n• 若是领地，许多人口成为激进派，其[concept_political_movement]的[concept_activism]提高#R 15%#!，持续#v 5#!年。\\n• 若是附属国，其[concept_liberty_desire]增加#R 30#!。"
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "zh": "我们必须是拥有有效席位的联合国成员"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "zh": "它今天独立。通往独立的路越长，其政府起步时的[concept_legitimacy]越高。"
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "zh": "过去#v 10#!年内我们不得在此违背过承诺"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "zh": "我们必须尚未向其承诺独立"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "zh": "该日期此前必须没有推迟过"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "zh": "不得处于联合国托管之下"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "zh": "为自治做好准备"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 10#!年后独立。在最后五年里，领地由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +10#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 15#!年后独立。在最后五年里，领地由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +15#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "zh": "#v 5#!年后独立。领地自即日起由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n得到承诺的附属国每周降低[concept_liberty_desire]。\\n\\n新国家起步时获得#G +5#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "zh": "该领地交由联合国托管，#v 10#!年后独立。自即日起由本地部长执政，其人民偏低的[concept_acceptance]不再拖累[concept_colonial_stability]。\\n我们可以提前放手。我们不能推迟日期，也不能撤回承诺。\\n承诺有效期间，它不会宣布独立，其人民的[concept_political_movement]的[concept_activism]降低#G 10%#!。\\n\\n新国家起步时获得#G +10#![concept_legitimacy]，该加成在十年内逐渐消退。"
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "zh": "独立承诺"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "zh": "日期推后#v 2#!年。承诺只能推迟一次。\\n我们损失#R 5#![concept_colonial_stability]。附属国的[concept_liberty_desire]增加#R 10#!。"
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "zh": "已承诺在#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!个月后独立，与[SCOPE.sState('te_sg_shown').GetName]一同独立。当地设有立法会议。"
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "zh": "已承诺在#v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!个月后独立，与[SCOPE.sState('te_sg_shown').GetName]一同独立。当地由本地部长执政。"
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "zh": "过去#v 5#!年内我们不得违背过独立承诺"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "zh": "我们将在制定过程中第一个未停滞的后续检查点，从[concept_government]中的其他政党里作出选择。"
@@ -68766,6 +69294,78 @@
  "te_spacers_class_edo": {
   "en": "Space Forces",
   "zh": "太空部队"
+ },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "zh": "我们在[GetGlobalVariable('te_spr_a').GetCountry.GetName]与[GetGlobalVariable('te_spr_b').GetCountry.GetName]之间奉行[concept_te_non_alignment]。其收益随我们在两国中较弱的那一个地位而增长，显示在$je_te_superpowers$[concept_journal_entry]中。"
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "zh": "我们不再是两个超级大国之一。"
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "zh": "我们不再是不结盟国家。#R 10#!年内不能重新采取这一立场。"
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "zh": "如果我们与另一个敌对列强是世界上两个最主要的[Concept('concept_power_bloc','国家集团')]领袖，我们之间的$je_te_superpowers$将在数月内开启，而非一年之后。"
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "zh": "[SCOPE.sCountry('te_spr_n').GetName]获得这笔钱。"
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "zh": "[SCOPE.sCountry('te_spr_n').GetName]政府必须作出选择。如果它屈服，它与[SCOPE.sCountry('te_spr_ahead').GetName]的关系下降#G 20#!，与我们的关系提升#G 15#!。如果它顶住，它与我们的关系下降#R 25#!。"
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "zh": "没有任何变化。"
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "zh": "我们是独立国家，且不是起义政权"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "zh": "我们不在任何[concept_power_bloc]中"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "zh": "两个超级大国之间没有核危机"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "zh": "过去10年内我们没有放弃过不结盟"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "zh": "两个超级大国彼此没有交战"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "zh": "我们获得$je_te_superpowers$[concept_journal_entry]。作为两个超级大国之一，我们因[concept_te_spr_strain]而有得有失。"
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "zh": "我们邀请[ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]。如果其政府出席，对立度最多下降#G 10#!，关系提升#G 10#!。如果它拒绝，关系下降#R 5#!。"
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "zh": "顶住超级大国"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "zh": "对立度"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "zh": "[concept_te_spr_strain]最多下降#G 10#!。"
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "zh": "食言弃诺"
  },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
@@ -70450,6 +71050,14 @@
  "treaty_name_strategic_arms_limitation_treaty": {
   "en": "Strategic Arms Limitation Treaty",
   "zh": "限制战略武器条约"
+ },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "zh": "$SIGNING_LOCATION$援助协定"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "zh": "$SIGNING_LOCATION$贷款协定"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

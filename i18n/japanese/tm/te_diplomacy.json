@@ -492,8 +492,8 @@
   "ja": "軍事目標に戦術[concept_nuclear_strike]を行います。"
  },
  "te_cfl_armistice_action_proposal_accepted_desc": {
-  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
-  "ja": "[TARGET_COUNTRY.GetName]は我が国の休戦の申し入れを受け入れました。"
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ja": "[TARGET_COUNTRY.GetName]は我が国の休戦の申し入れを受け入れました。同意が必要なすべての同盟国が同意し次第、調印されます。"
  },
  "te_cfl_armistice_action_proposal_accepted_name": {
   "en": "Armistice Accepted",
@@ -512,8 +512,8 @@
   "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に、両軍の現在位置を停戦ラインとする休戦を申し入れました。"
  },
  "te_cfl_armistice_action_proposal_notification_effects_desc": {
-  "en": "If we accept, the war ends and each side takes the states it occupies.",
-  "ja": "受け入れると戦争は終わり、双方は占領している州を獲得します。"
+  "en": "If we accept, and every ally that must agree does so too, the war ends and each side takes the states it occupies.",
+  "ja": "我が国が受け入れ、同意が必要なすべての同盟国も同意すれば、戦争は終わり、双方は占領している州を獲得します。"
  },
  "te_cfl_armistice_action_proposal_notification_name": {
   "en": "Armistice Offered",
@@ -524,8 +524,8 @@
   "ja": "[TARGET_COUNTRY.GetName]は[INITIATOR_COUNTRY.GetName]が申し入れた休戦を受け入れました。"
  },
  "te_cfl_armistice_action_proposal_third_party_accepted_name": {
-  "en": "Armistice Signed",
-  "ja": "休戦協定の締結"
+  "en": "Armistice Agreed",
+  "ja": "休戦の合意"
  },
  "te_cfl_armistice_action_proposal_third_party_declined_desc": {
   "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
@@ -583,6 +583,54 @@
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に技術禁輸を課しました。"
  },
+ "te_rec_ask_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepts our government. We owe it an obligation.",
+  "ja": "[TARGET_COUNTRY.GetName]が我が国の政府を認めました。我が国には同国への恩義があります。"
+ },
+ "te_rec_ask_action_proposal_accepted_name": {
+  "en": "Our Government Is Accepted",
+  "ja": "我が国の政府が承認された"
+ },
+ "te_rec_ask_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses our government.",
+  "ja": "[TARGET_COUNTRY.GetName]は依然として我が国の政府を認めていません。"
+ },
+ "te_rec_ask_action_proposal_declined_name": {
+  "en": "Still Refused",
+  "ja": "依然として不承認"
+ },
+ "te_rec_ask_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to accept its government, and offers to owe us an obligation for it.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が自国の政府を認めるよう求め、その見返りに我が国への恩義を負うと申し出ています。"
+ },
+ "te_rec_ask_action_proposal_notification_effects_desc": {
+  "en": "If we agree, we stop refusing its government, and it owes us an obligation.",
+  "ja": "同意すれば、我が国は同国政府を認めないことをやめ、同国は我が国に恩義を負います。"
+ },
+ "te_rec_ask_action_proposal_notification_name": {
+  "en": "A Government Asks to Be Accepted",
+  "ja": "承認を求める政府"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ja": "[TARGET_COUNTRY.GetName]は[INITIATOR_COUNTRY.GetName]の政府を認めました。"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_name": {
+  "en": "Government Accepted",
+  "ja": "政府の承認"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName].",
+  "ja": "[TARGET_COUNTRY.GetName]は依然として[INITIATOR_COUNTRY.GetName]の政府を認めていません。"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_name": {
+  "en": "Still Refused",
+  "ja": "依然として不承認"
+ },
+ "te_rec_refuse_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の政府を認めていない。"
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の海底権益を管理しています"
@@ -594,6 +642,26 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ja": "その国が引き続き我が国の直接の従属国であること"
+ },
+ "te_sg_row_subject_tt": {
+  "en": "Promised independence in #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months.",
+  "ja": "#v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!か月後の独立を約束済み。"
+ },
+ "te_sg_subject_promised_modifier": {
+  "en": "Promised Independence",
+  "ja": "約束された独立"
+ },
+ "te_sg_subject_promised_modifier_desc": {
+  "en": "Our overlord has set the date on which we will be independent.",
+  "ja": "宗主国は、我が国が独立する日を定めました。"
+ },
+ "te_spr_need_no_pact_tt": {
+  "en": "We have no alliance or defensive pact with either superpower",
+  "ja": "どちらの超大国とも同盟や防衛協定を結んでいない"
+ },
+ "te_spr_need_no_proposal_tt": {
+  "en": "No summit has been proposed in the last 3 years",
+  "ja": "過去3年以内に首脳会談が提案されていない"
  },
  "te_wage_pact_drain_tt": {
   "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",

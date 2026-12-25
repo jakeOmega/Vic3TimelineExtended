@@ -5335,6 +5335,14 @@
   "en": "\\\"Our district officers in [SCOPE.sState('decol_offer_state').GetName] have been asked the same question in every village for months,\\\" the head of the colonial administration told the council. \\\"When. They have run out of ways to say that the capital has not decided.\\\"\\n\\n\\\"Then the capital should decide on its own timetable, not the villages'. A date given because people shouted for it teaches them to shout for the next thing.\\\"\\n\\n\\\"A date given late teaches them that shouting is all that works. I have their leaders' letters here. They are still polite, and I would like to answer them while they are.\\\"\\n\\n\\\"Answer them, then. Tell them the government will decide within the month, and that whatever it decides, their leaders will hear it from us before they read it anywhere else.\\\"",
   "ja": "「[SCOPE.sState('decol_offer_state').GetName]の郡の役人たちは、何か月も前からあらゆる村で同じ質問を受けています」と植民地行政府の長官は評議会に言った。「いつか、と。首都がまだ決めていないという言い訳も尽きました」\\n\\n「ならば首都は、村々の日程ではなく自らの日程で決めるべきだ。人々が叫んだから与えられた日付は、次の要求にも叫べばよいと教えることになる」\\n\\n「遅れて与えられた日付は、叫ぶことだけが効くと教えることになります。彼らの指導者たちからの手紙がここにあります。まだ礼儀正しい文面です。礼儀正しいうちに返事をしたいのです」\\n\\n「では返事をするがよい。政府は1か月以内に決定すると伝えなさい。どう決まるにせよ、指導者たちはほかのどこで読むより先に、我々から聞くことになると」"
  },
+ "decolonization_events.402.g": {
+  "en": "Promise it a date, and prepare it for the day.",
+  "ja": "独立の日を約束し、その日に備えさせる。"
+ },
+ "decolonization_events.402.g_tt": {
+  "en": "We choose the date next, or look at the promise already made.",
+  "ja": "次に日取りを選ぶか、すでに交わした約束を確認します。"
+ },
  "decolonization_events.402.t": {
   "en": "The Future of [SCOPE.sState('decol_offer_state').GetName]",
   "ja": "[SCOPE.sState('decol_offer_state').GetName]の将来"
@@ -5354,6 +5362,10 @@
  "decolonization_events.403.d": {
   "en": "The government of [SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] already runs most of its own affairs, and its delegates now ask only when it will have the rest. We can sign it over in full, with its own army, its own foreign policy and its own seat among the nations, and part with it on good terms.",
   "ja": "[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting]の政府はすでに内政の大半を自ら運営しており、代表団は残りをいつ手にできるのかだけを尋ねています。我々は独自の軍、独自の外交政策、国々の間での独自の議席を含めて全面的に譲渡し、円満に別れることができます。"
+ },
+ "decolonization_events.403.e": {
+  "en": "Promise it a date.",
+  "ja": "独立の日を約束する。"
  },
  "decolonization_events.403.f": {
   "en": "\\\"As our government's resident here, my work is to read what the local government has already decided and to tell its ministers, when they ask, what our government would have preferred. They ask less often than they did. Their army is commanded by their own officers, their schools teach from their own books, and the customs officers at the frontier wear their uniform, not ours. What remains to us is their dealings with other countries and my signature at the foot of their treaties. I have drafted the letter that would hand both over, and I have left the date blank for the government to fill in.\\\"",
@@ -23795,6 +23807,34 @@
   "en": "One Country Again",
   "ja": "再び一つの国へ"
  },
+ "te_cfl.13.a": {
+  "en": "Agree. We will stop when they stop.",
+  "ja": "同意する。向こうがやめれば、こちらもやめる。"
+ },
+ "te_cfl.13.a_tt": {
+  "en": "The war ends once every ally that must agree has done so. None of our war goals is enforced, land that we occupy goes back to its owners and so does ours, and a [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins with every country we fought.",
+  "ja": "同意が必要なすべての同盟国が同意し次第、戦争は終わります。我が国の戦争目標はいずれも実現されず、我が国が占領した土地は持ち主に返り、我が国の土地も返ります。戦ったすべての国との間に[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]か月の[concept_truce]が始まります。"
+ },
+ "te_cfl.13.b": {
+  "en": "No. We have war aims of our own.",
+  "ja": "断る。我々には我々の戦争目的がある。"
+ },
+ "te_cfl.13.b_tt": {
+  "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
+  "ja": "戦争は続き、[SCOPE.sCountry('te_cfl_us').GetName]と[SCOPE.sCountry('te_cfl_enemy').GetName]は6か月間、互いに休戦を申し入れられません。"
+ },
+ "te_cfl.13.d": {
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
+  "ja": "[SCOPE.sCountry('te_cfl_us').GetName]は[SCOPE.sCountry('te_cfl_enemy').GetName]と、両軍の現在位置で戦争を止めることに合意しました。両国は合意した時点で保持していた相手の土地を、それぞれ手元に残すことになります。我が国は独自の戦争目標のために[SCOPE.sCountry('te_cfl_us').GetName]と共に戦っているため、我が国抜きでは調印できません。しかも文書には、その目標について一言も触れられていません。回答の期限は1か月です。"
+ },
+ "te_cfl.13.f": {
+  "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
+  "ja": "草案の末尾には、我が国の署名欄が一行だけあった。他の国々には二行ずつ、政府用と軍用があった。\\n\\n「これは誰が書いたのか」と将軍が尋ねた。\\n\\n「あの二国が一緒にです。我々には清書が送られてきました」\\n\\n「地図は付いているのか」\\n\\n書記官は地図を広げ、四隅を押さえた。将軍は我が軍のいる場所を見つけて指を置いた。地図上の線はそこから少し離れた、他の二国の軍の間を走っていた。\\n\\n「裏に我々についての注記があります」と書記官が言った。「我が軍は、来た道を通って帰国する、と」"
+ },
+ "te_cfl.13.t": {
+  "en": "A Paper We Did Not Write",
+  "ja": "我々が書かなかった文書"
+ },
  "te_cfl.2.a": {
   "en": "No. We took it and we will govern it.",
   "ja": "断る。我々が奪った土地は我々が治める。"
@@ -23808,8 +23848,8 @@
   "ja": "彼らに官庁と国璽、そして我々の保護を与えよう。"
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "ja": "奪った州のうち、[SCOPE.sCountry('te_cfl_them').GetName]の人々の[Concept('concept_homeland','$concept_homelands|q$')]である州は、独立した国として我が国の[concept_puppet]になります。それ以外の土地は保持します。休戦で生じた[concept_infamy]の半分が戻ります。\\nその後、停戦ラインは新国家と[SCOPE.sCountry('te_cfl_them').GetName]の間に引かれ、同国は傀儡国を手放すよう我が国に求めることができます。"
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ja": "奪った州のうち、[SCOPE.sCountry('te_cfl_them').GetName]の人々の[Concept('concept_homeland','$concept_homelands|q$')]である州は、独立した国として我が国の[concept_puppet]になります。それ以外の土地は保持します。これらの州を奪ったことで生じた[concept_infamy]の半分が戻ります。\\nその後、停戦ラインは新国家と[SCOPE.sCountry('te_cfl_them').GetName]の間に引かれ、同国は傀儡国を手放すよう我が国に求めることができます。"
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -23894,6 +23934,42 @@
  "te_cfl.7.t": {
   "en": "Five More Years",
   "ja": "さらに五年"
+ },
+ "te_coup.1.a": {
+  "en": "Hold the ministries. Find out who is still with us.",
+  "ja": "省庁を固めよ。誰がまだ味方か確かめるのだ。"
+ },
+ "te_coup.1.b": {
+  "en": "Let them through. I will not have the army fire on itself.",
+  "ja": "通してやれ。軍同士に撃ち合いはさせない。"
+ },
+ "te_coup.1.d_campaign": {
+  "en": "The troops fighting the rebellion have heard talk of concessions, and their officers say that they will not be the last to die for land the government means to give away. [SCOPE.sCharacter('te_coup_leader').GetFullName] speaks for them now. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] has stopped answering the government's orders and is giving orders of [SCOPE.sCharacter('te_coup_leader').GetHerHis] own.",
+  "ja": "反乱と戦っている部隊の間に譲歩の噂が広まり、将校たちは、政府が手放すつもりの土地のために最後に死ぬのはごめんだと言っています。今や[SCOPE.sCharacter('te_coup_leader').GetFullName]が彼らを代弁しています。[SCOPE.sCharacter('te_coup_leader').GetSheHe|U]は政府の命令に応じなくなり、[SCOPE.sCharacter('te_coup_leader').GetHerHis]独自の命令を出しています。"
+ },
+ "te_coup.1.d_default": {
+  "en": "The treasury has stopped paying its debts, and the army does not expect to be paid either. [SCOPE.sCharacter('te_coup_leader').GetFullName] has told the officers that a government which cannot pay soldiers cannot command them. Several units have put themselves under [SCOPE.sCharacter('te_coup_leader').GetHerHis] orders.",
+  "ja": "国庫は債務の返済を停止しており、軍も給与が支払われるとは考えていません。[SCOPE.sCharacter('te_coup_leader').GetFullName]は将校たちに、兵士に給与を払えない政府に兵士を指揮する資格はないと告げました。いくつかの部隊が[SCOPE.sCharacter('te_coup_leader').GetHerHis]指揮下に入りました。"
+ },
+ "te_coup.1.d_paid": {
+  "en": "Officers with no private means have been settling their debts, and none of them will say who is paying. Most of them serve under [SCOPE.sCharacter('te_coup_leader').GetFullName], who has now refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving without orders from us.",
+  "ja": "財産のないはずの将校たちが借金を返し始め、誰が金を出しているのかを誰も語ろうとしません。その大半は[SCOPE.sCharacter('te_coup_leader').GetFullName]の部下であり、当人は政府の召喚を拒否しました。[SCOPE.sCharacter('te_coup_leader').GetHerHis]指揮下の部隊が、我々の命令なしに動いています。"
+ },
+ "te_coup.1.d_revolution": {
+  "en": "[SCOPE.sCharacter('te_coup_leader').GetFullName] has sent word that the army will not wait for the revolution. The message says that the government has let it grow and that soldiers will now do what ministers have not. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving, and none of them has orders from us.",
+  "ja": "[SCOPE.sCharacter('te_coup_leader').GetFullName]は、軍は革命を待たないと伝えてきました。政府は革命が広がるのを放置した、閣僚がしなかったことを兵士がする、というのです。[SCOPE.sCharacter('te_coup_leader').GetHerHis]指揮下の部隊が動いており、どれも我々の命令を受けていません。"
+ },
+ "te_coup.1.d_war": {
+  "en": "The officers have settled among themselves who lost the war, and they have settled on us. [SCOPE.sCharacter('te_coup_leader').GetFullName] has refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are leaving their barracks, and commanders elsewhere are being asked which side they will take.",
+  "ja": "将校たちは、誰のせいで戦争に負けたのかを内々で結論づけ、その矛先は我々に向けられました。[SCOPE.sCharacter('te_coup_leader').GetFullName]は政府の召喚を拒否しました。[SCOPE.sCharacter('te_coup_leader').GetHerHis]指揮下の部隊は兵営を出つつあり、各地の指揮官はどちらに付くのか問われています。"
+ },
+ "te_coup.1.f": {
+  "en": "\\\"We counted them as they went by, because my brother said that somebody would want to know. He gave up when it got dark. They were very quiet. One of them asked us for water, and I brought him some, and I asked where they were going. He said that he had been told it was a parade. I said that it was a strange hour for one, and he gave me back the cup and thanked me.\\\"",
+  "ja": "「通り過ぎるのを数えていたんです。兄が、きっと誰かが知りたがるだろうと言うので。暗くなると兄は数えるのをやめました。兵隊たちはとても静かでした。一人が水をくれと言うので持っていき、どこへ行くのかと聞きました。パレードだと聞いている、と言うのです。パレードにしては妙な時間ですね、と言うと、カップを返して礼を言いました」"
+ },
+ "te_coup.1.t": {
+  "en": "Orders From Someone Else",
+  "ja": "別の誰かの命令"
  },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
@@ -28859,6 +28935,106 @@
   "en": "The Long Debate",
   "ja": "長い討論"
  },
+ "te_ln.1.a": {
+  "en": "Give them five more years.",
+  "ja": "さらに5年の猶予を与える。"
+ },
+ "te_ln.1.a_tt": {
+  "en": "The debt is repaid over five more years, in smaller monthly payments. The interest rate stays the same.",
+  "ja": "負債はさらに5年かけて、毎月の返済額を減らして返済されます。利子率は変わりません。"
+ },
+ "te_ln.1.b": {
+  "en": "Write off part of it.",
+  "ja": "一部を帳消しにする。"
+ },
+ "te_ln.1.b_tt": {
+  "en": "We give up #R 25%#! of what we are owed.",
+  "ja": "我が国が受け取るはずの額の#R 25%#!を放棄します。"
+ },
+ "te_ln.1.c": {
+  "en": "They signed the first schedule.",
+  "ja": "彼らは最初の返済計画に署名したのだ。"
+ },
+ "te_ln.1.c_tt": {
+  "en": "The terms of the loan stay as they are.",
+  "ja": "借款の条件は変わりません。"
+ },
+ "te_ln.1.d": {
+  "en": "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] has asked us to change the terms of its loan. It still owes us @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K], and says that the monthly payments are more than its budget can carry. It may ask this only once.",
+  "ja": "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting]が借款の条件変更を求めてきました。同国はなお@money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K]を我が国に負っており、毎月の返済は予算の負担できる額を超えていると述べています。この要請は一度しかできません。"
+ },
+ "te_ln.1.f": {
+  "en": "The clerk laid two sheets side by side on the desk. The first was the schedule both governments had signed. The second was the same schedule with smaller figures and more rows.\\n\\n\\\"They have filled in the new totals themselves,\\\" the clerk said. \\\"I checked the addition. It is correct.\\\"\\n\\n\\\"And the last row?\\\"\\n\\n\\\"Later than ours. They have left the space for our signature blank.\\\"",
+  "ja": "書記官は机の上に二枚の紙を並べた。一枚目は両政府が署名した返済計画だった。二枚目は同じ計画だが、金額が小さく、行が多かった。\\n\\n「新しい合計は向こうで書き込んでいます」と書記官は言った。「足し算は確かめました。合っています」\\n\\n「最後の行は？」\\n\\n「我々のものより後の日付です。我々の署名欄は空けてあります」"
+ },
+ "te_ln.1.t": {
+  "en": "The Repayment Schedule",
+  "ja": "返済計画"
+ },
+ "te_ln.10.a": {
+  "en": "Help the countries that are worst off.",
+  "ja": "最も苦しい国々を助ける。"
+ },
+ "te_ln.10.a_tt": {
+  "en": "We offer #v 2.5%#! of their [concept_gdp] a year, for four years, to countries that have [concept_devastation] or large debts.",
+  "ja": "[concept_devastation]を受けた国や多額の負債を抱える国に、4年間、毎年相手の[concept_gdp]の#v 2.5%#!を申し出ます。"
+ },
+ "te_ln.10.b": {
+  "en": "Help our friends.",
+  "ja": "友好国を助ける。"
+ },
+ "te_ln.10.b_tt": {
+  "en": "We offer #v 1.5%#! of their [concept_gdp] a year, for four years, to members of our [concept_power_bloc] and to countries with good relations with us.",
+  "ja": "我が国の[concept_power_bloc]の加盟国と我が国と良好な関係にある国に、4年間、毎年相手の[concept_gdp]の#v 1.5%#!を申し出ます。"
+ },
+ "te_ln.10.c": {
+  "en": "We will keep the money.",
+  "ja": "資金は手元に残そう。"
+ },
+ "te_ln.10.c_tt": {
+  "en": "No program is announced. We can announce one later.",
+  "ja": "計画は発表されません。後で発表することもできます。"
+ },
+ "te_ln.10.d": {
+  "en": "Our government is ready to pay for new industry in poorer countries. We must decide who will be invited. The poorest are asked first, and we stop once the offers would cost us 1% of our output a year. Each government may accept or refuse.",
+  "ja": "我が政府には、貧しい国々の新しい産業に資金を出す用意があります。招待する国を決めなければなりません。最も貧しい国から順に声をかけ、申し出の費用が我が国の年間生産高の1%に達した時点で打ち切ります。各国政府は受け入れることも断ることもできます。"
+ },
+ "te_ln.10.f": {
+  "en": "From the instructions to the drafting office:\\n\\nPrepare one letter for all of them. Change only the name and the sum.\\nState the sum for one year, and state for how many years.\\nDo not describe what the money should buy. Their own investors will decide.\\nLeave room at the bottom for an answer.",
+  "ja": "起草室への指示：\\n\\n全員宛ての手紙を一通用意すること。変えるのは国名と金額だけ。\\n1年分の金額と、何年間かを明記すること。\\n資金で何を買うべきかは書かないこと。決めるのは先方の投資家である。\\n返事を書く余白を末尾に残すこと。"
+ },
+ "te_ln.10.t": {
+  "en": "Money for Other Countries",
+  "ja": "他国のための資金"
+ },
+ "te_ln.11.a": {
+  "en": "We accept the money.",
+  "ja": "資金を受け入れる。"
+ },
+ "te_ln.11.a_tt": {
+  "en": "We sign a treaty with $te_economic_aid$ that binds the donor for four years.",
+  "ja": "供与国を4年間拘束する$te_economic_aid$の条約に調印します。"
+ },
+ "te_ln.11.b": {
+  "en": "We will manage without it.",
+  "ja": "援助なしでやっていく。"
+ },
+ "te_ln.11.b_tt": {
+  "en": "We sign no treaty and receive no money.",
+  "ja": "条約には調印せず、資金は受け取りません。"
+ },
+ "te_ln.11.d": {
+  "en": "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us.",
+  "ja": "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting]が、我が国の新しい産業に資金を出すと申し出ています。資金は4年間毎月届き、返済の必要はありません。条約が続く間、[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting]は我が国への影響力を得ます。"
+ },
+ "te_ln.11.f": {
+  "en": "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\\n\\n\\\"Is there a second page?\\\"\\n\\n\\\"No. I looked in the envelope.\\\"\\n\\n\\\"Then read me the last paragraph again.\\\"\\n\\n\\\"They ask for a reply. They say the first payment follows the signature.\\\"",
+  "ja": "手紙は1枚で、紙面の大半は表だった。一人の代議士が数字を読み上げ、別の一人が黒板に書き写した。\\n\\n「2枚目はあるのか」\\n\\n「ありません。封筒の中も見ました」\\n\\n「では最後の段落をもう一度読んでくれ」\\n\\n「返事を求めています。最初の支払いは署名の後だそうです」"
+ },
+ "te_ln.11.t": {
+  "en": "An Offer of Aid",
+  "ja": "援助の申し出"
+ },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
   "ja": "我々は約束した。支払おう。"
@@ -29438,6 +29614,110 @@
  "te_nationalization.3.t": {
   "en": "The Price of It",
   "ja": "その代価"
+ },
+ "te_occ.1.a": {
+  "en": "The army stays until the work is done.",
+  "ja": "仕事が終わるまで軍は駐留する。"
+ },
+ "te_occ.1.a_tt": {
+  "en": "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. A journal entry holds our choices.",
+  "ja": "[SCOPE.sCountry('te_occ_l').GetName]を最長#v 10#!年間占領します。同国は[concept_diplomatic_play]を起こせませんが、我が国の[concept_subject]である場合の独立は例外です。駐留軍の費用は、その規模に応じて、毎年同国の[concept_gdp]の#R 0.5%#!から#R 1.5%#!と、最大#R 100#!の[concept_authority]です。選べる行動はジャーナル記事にまとめられます。"
+ },
+ "te_occ.1.b": {
+  "en": "We have done what we came for. Bring them home.",
+  "ja": "目的は果たした。兵を帰還させよ。"
+ },
+ "te_occ.1.b_tt": {
+  "en": "The new government is left to itself.",
+  "ja": "新政府は自力でやっていくことになります。"
+ },
+ "te_occ.1.d": {
+  "en": "The war has given [SCOPE.sCountry('te_occ_l').GetName] a government that we chose, and the peace has been made. Our officers there report that the new ministers have few friends and are asking whether our army will stay. If we go home now, they will have to manage alone. If we stay, we can hold the country, punish it or rebuild it, until the new government can stand without us.",
+  "ja": "戦争の結果、[SCOPE.sCountry('te_occ_l').GetName]には我々が選んだ政府ができ、講和も成立しました。現地の将校たちは、新しい閣僚には味方がほとんどおらず、我が軍が残るのかと尋ねていると報告しています。今帰国すれば、彼らは自分たちだけでやっていくしかありません。残れば、新政府が我々なしで立てるようになるまで、その国を維持することも、懲罰することも、復興することもできます。"
+ },
+ "te_occ.1.f": {
+  "en": "From the report of an officer in the capital:\\n\\nThe new minister received me in his predecessor's office. The clerks were still carrying the old files down to the yard. He asked how many of my men would be here in the spring, and I told him that I had not been told.\\n\\nHe asked me to write to you and find out. He has a budget to draw up and says that he can't do it without knowing.",
+  "ja": "首都の将校の報告より：\\n\\n新しい大臣は、前任者の執務室で私を迎えた。事務官たちはまだ古い書類を中庭へ運んでいた。大臣は、春に私の部下が何人ここにいるのかと尋ね、私は聞かされていないと答えた。\\n\\n大臣は、本国に手紙を書いて確かめてほしいと私に頼んだ。予算を組まねばならず、それが分からなければできないというのである。"
+ },
+ "te_occ.1.t": {
+  "en": "Who Governs the Beaten?",
+  "ja": "敗者を治めるのは誰か"
+ },
+ "te_occ.3.a": {
+  "en": "Give them the date, and put our name to it.",
+  "ja": "日取りを伝え、我が国の名で約束する。"
+ },
+ "te_occ.3.b": {
+  "en": "It is too soon to say.",
+  "ja": "まだ時期尚早だ。"
+ },
+ "te_occ.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_occ_l').GetName] asks when our army will leave. Its ministers say that they are taken for our servants as long as nobody can name the day. They propose that we go in a year, and want the date in writing so that they can show it to their people.",
+  "ja": "[SCOPE.sCountry('te_occ_l').GetName]政府が、我が軍はいつ去るのかと尋ねています。閣僚たちは、日取りを示せない限り、自分たちは我が国の召使いと見なされると言っています。彼らは1年後の撤退を提案し、国民に示せるよう日付を文書にしてほしいと望んでいます。"
+ },
+ "te_occ.3.f": {
+  "en": "Heard in the corridor outside the meeting:\\n\\n\\\"They want a date.\\\"\\n\\n\\\"They want it in writing.\\\"\\n\\n\\\"They have brought a calendar with them. The holidays are marked on it, and the weeks when the roads are bad.\\\"",
+  "ja": "会議室の外の廊下で耳にした会話：\\n\\n「日取りがほしいそうだ」\\n\\n「文書でほしいそうだ」\\n\\n「カレンダーを持ってきている。祝日と、道が悪くなる週に印がつけてある」"
+ },
+ "te_occ.3.t": {
+  "en": "They Ask for a Day",
+  "ja": "彼らは日取りを求めている"
+ },
+ "te_occ.4.a": {
+  "en": "We govern ourselves again.",
+  "ja": "我々は再び自らを治める。"
+ },
+ "te_occ.4.d_falls": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them has lost the only people who defended it. Its officials are being called collaborators to their faces, and several have resigned.",
+  "ja": "占領軍の最後の兵士が我が国を去りました。占領下で作られた政府は、自らを守ってくれる唯一の存在を失いました。官僚たちは面と向かって協力者と呼ばれ、何人かは辞職しました。"
+ },
+ "te_occ.4.d_open": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is in office, and the opposition has let it stay there for now. Both sides say that the laws of the settlement will have to be argued over again.",
+  "ja": "占領軍の最後の兵士が我が国を去りました。占領下で作られた政府は政権にあり、野党は今のところそのままにしています。双方とも、戦後体制の法律は改めて議論することになると述べています。"
+ },
+ "te_occ.4.d_stands": {
+  "en": "The last soldiers of the occupation have left our country. The government that was made under them is still at its desks, and the laws of the settlement are in force. Many people who fought against the foreign army now call that government their own.",
+  "ja": "占領軍の最後の兵士が我が国を去りました。占領下で作られた政府は今も執務を続け、戦後体制の法律は効力を保っています。外国の軍隊と戦った多くの人々が、今ではその政府を自分たちの政府と呼んでいます。"
+ },
+ "te_occ.4.f": {
+  "en": "From a letter by a householder near the barracks:\\n\\nThey swept the yard before they went. The keys were left on a nail inside the gate, each with a label, and the boy next door has been trying them in the doors all morning.\\n\\nThe officer who was quartered with us left the rent on the kitchen table and a note about the stove. Your aunt has put the money in the tin and says that the room needs airing.",
+  "ja": "兵営の近くに住むある世帯主の手紙より：\\n\\n彼らは去る前に中庭を掃いていった。鍵は門の内側の釘に、一本ずつ札を付けて掛けてあった。隣の坊やは朝からずっと、あちこちの戸に差して試している。\\n\\nうちに宿営していた将校は、台所の机に家賃を置き、かまどについての書き置きを残していった。おばさんはお金を缶にしまって、部屋に風を通さなくては、と言っている。"
+ },
+ "te_occ.4.t": {
+  "en": "The Garrison Goes Home",
+  "ja": "駐留軍の帰国"
+ },
+ "te_occ.5.a": {
+  "en": "Welcome the garrison home.",
+  "ja": "駐留軍を温かく迎えよう。"
+ },
+ "te_occ.5.b": {
+  "en": "Let the country go its own way.",
+  "ja": "あの国には好きな道を歩ませる。"
+ },
+ "te_occ.5.c": {
+  "en": "The garrison goes, but the country stays under our protection.",
+  "ja": "駐留軍は引き揚げるが、その国は引き続き我が国の保護下に置く。"
+ },
+ "te_occ.5.d_falls": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has little support, and people jeered at our garrison as it left.",
+  "ja": "[SCOPE.sCountry('te_occ_l').GetName]の占領は終わりました。我々がそこで作った政府は支持が乏しく、人々は去っていく我が駐留軍に罵声を浴びせました。"
+ },
+ "te_occ.5.d_open": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there is still in office. Our officials don't agree on how long it will last without us.",
+  "ja": "[SCOPE.sCountry('te_occ_l').GetName]の占領は終わりました。我々がそこで作った政府は今も政権にあります。我々なしでどれほど持ちこたえるかについて、我が国の官僚の意見は分かれています。"
+ },
+ "te_occ.5.d_stands": {
+  "en": "Our occupation of [SCOPE.sCountry('te_occ_l').GetName] is over. The government we made there has its own people behind it now, and its ministers saw our garrison off with a parade.",
+  "ja": "[SCOPE.sCountry('te_occ_l').GetName]の占領は終わりました。我々がそこで作った政府は今や自国民の支持を得ており、閣僚たちはパレードで我が駐留軍を見送りました。"
+ },
+ "te_occ.5.f": {
+  "en": "From the quartermaster's last return:\\n\\nBlankets and stoves were handed to the town hospital against a receipt. The horses that were hired have gone back to their owners, and two claims for lameness are enclosed. The barracks was found to be short of eleven window panes, which have been paid for.\\n\\nThe garrison band asks whether it may keep the piano.",
+  "ja": "補給係将校の最後の報告より：\\n\\n毛布とかまどは受領書と引き換えに町の病院へ引き渡した。雇っていた馬は持ち主に返し、跛行に関する請求2件を同封する。兵営の窓ガラスは11枚不足していることが判明したが、代金は支払い済みである。\\n\\n駐留軍の軍楽隊から、ピアノを持ち帰ってよいかとの問い合わせがある。"
+ },
+ "te_occ.5.t": {
+  "en": "Our Army Comes Home",
+  "ja": "我が軍の帰還"
  },
  "te_one_party.1.a": {
   "en": "Call the Central Committee together tonight, all of it.",
@@ -31579,6 +31859,78 @@
   "en": "Bubbles Over the Slope",
   "ja": "斜面の上の泡"
  },
+ "te_self_government.1.a": {
+  "en": "In five years.",
+  "ja": "5年後に。"
+ },
+ "te_self_government.1.b": {
+  "en": "In ten years.",
+  "ja": "10年後に。"
+ },
+ "te_self_government.1.c": {
+  "en": "In fifteen years.",
+  "ja": "15年後に。"
+ },
+ "te_self_government.1.d": {
+  "en": "Our colonial administration proposes a promised date for [SCOPE.sState('te_sg_place').GetName]. A legislative council would sit there first. For the last five years ministers chosen by the council would govern, and on the day the territory would become independent.\\n\\nA longer road leaves the new government better prepared. A shorter one brings its own ministers in sooner.",
+  "ja": "植民地統治当局が、[SCOPE.sState('te_sg_place').GetName]の独立を約束する日取りを提案しています。まず立法評議会が置かれます。最後の5年間は評議会が選んだ大臣が統治し、約束の日にその領土は独立します。\\n\\n道のりが長いほど、新政府の準備は整います。短ければ、その土地の大臣がより早く政権に就きます。"
+ },
+ "te_self_government.1.d_kept": {
+  "en": "The date is set and has been published. Our officials there work to it, and so do the parties that expect to govern afterward. We can let the promise stand, or withdraw it.",
+  "ja": "日取りは定められ、公表されています。現地の官僚はそれに向けて働き、独立後の政権を担うつもりの政党も同様です。約束をそのままにすることも、撤回することもできます。"
+ },
+ "te_self_government.1.d_subject": {
+  "en": "The government of [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] asks for the date on which it will be independent. It has its own ministers already. A date would settle the matter for its people, and it would bind us.\\n\\nA longer road leaves the new government better prepared.",
+  "ja": "[SCOPE.sCountry('te_sg_land').GetNameNoFormatting]政府が、いつ独立できるのか日取りを求めています。同国にはすでに独自の大臣がいます。日取りが定まれば国民にとって問題は解決し、我が国はそれに拘束されます。\\n\\n道のりが長いほど、新政府の準備は整います。"
+ },
+ "te_self_government.1.e": {
+  "en": "In ten years, under the United Nations.",
+  "ja": "国際連合の下で、10年後に。"
+ },
+ "te_self_government.1.f": {
+  "en": "Memorandum for the council, from the head of the colonial administration.\\n\\n1. A clerk trained this year can run a district office in five years and a ministry in fifteen. We have trained few.\\n\\n2. The roll of voters has to be drawn up village by village. The survey department asks for two dry seasons.\\n\\n3. The police and the courts should pass to local officers before the treasury does.\\n\\n4. Whatever date is chosen should be announced there and here on the same morning. I attach a draft of the announcement in both languages, with the year left open.",
+  "ja": "植民地統治長官から評議会への覚書。\\n\\n1．今年訓練した事務官は、5年で地方事務所を、15年で省庁を運営できるようになる。訓練した者はまだ少ない。\\n\\n2．有権者名簿は村ごとに作成しなければならない。測量局は乾季2回分を求めている。\\n\\n3．国庫より先に、警察と裁判所を現地の官吏に引き渡すべきである。\\n\\n4．いかなる日取りを選ぶにせよ、現地と本国で同じ朝に発表すべきである。年を空欄にした両言語の発表文案を添付する。"
+ },
+ "te_self_government.1.g": {
+  "en": "Withdraw the promise.",
+  "ja": "約束を撤回する。"
+ },
+ "te_self_government.1.h": {
+  "en": "Leave matters as they are.",
+  "ja": "現状のままにする。"
+ },
+ "te_self_government.1.t": {
+  "en": "The Road to Self-Government",
+  "ja": "自治への道"
+ },
+ "te_self_government.2.a": {
+  "en": "Lower the flag.",
+  "ja": "旗を降ろせ。"
+ },
+ "te_self_government.2.b": {
+  "en": "Ask for two more years.",
+  "ja": "あと2年待ってもらおう。"
+ },
+ "te_self_government.2.c": {
+  "en": "Refuse to go.",
+  "ja": "撤退は拒否する。"
+ },
+ "te_self_government.2.d": {
+  "en": "The date we promised [SCOPE.sState('te_sg_place').GetName] has come. Its ministers have a constitution ready, and its people expect the flag to change. Our governor asks for instructions.",
+  "ja": "[SCOPE.sState('te_sg_place').GetName]に約束した日が来ました。大臣たちは憲法を用意し、人々は旗が替わることを期待しています。総督が指示を求めています。"
+ },
+ "te_self_government.2.d_subject": {
+  "en": "The date we promised [SCOPE.sCountry('te_sg_land').GetNameNoFormatting] has come. Its government has invited delegations from abroad and expects our representative to sign the transfer. Our resident asks for instructions.",
+  "ja": "[SCOPE.sCountry('te_sg_land').GetNameNoFormatting]に約束した日が来ました。同国政府は各国の代表団を招き、我が国の代表が権限移譲に署名することを期待しています。我が国の駐在官が指示を求めています。"
+ },
+ "te_self_government.2.f": {
+  "en": "The order of the day has been printed. The troops parade at four. At sunset our flag is lowered and folded, and the governor's band plays our anthem for the last time as the anthem of this country. The new flag goes up at once, on the same mast. The new head of government speaks first, then the governor. The governor's household leaves for the harbor the next morning. The archives stay, except for the personal files, and a receipt will be signed for the keys of the treasury.",
+  "ja": "当日の式次第が印刷された。部隊は4時に分列行進を行う。日没に我が国の旗は降ろされて畳まれ、総督の軍楽隊は、この国の国歌としての我が国の国歌を最後に演奏する。新しい旗はただちに同じ旗竿に掲げられる。まず新政府の首班が演説し、次に総督が演説する。総督の家族と使用人は翌朝、港へ向けて発つ。公文書は個人の書類を除いて残し、国庫の鍵には受領の署名がなされる。"
+ },
+ "te_self_government.2.t": {
+  "en": "The Promised Day",
+  "ja": "約束の日"
+ },
  "te_single_party_state.1.a": {
   "en": "The [SCOPE.sParty('sps_green_party').GetName].",
   "ja": "[SCOPE.sParty('sps_green_party').GetName]。"
@@ -31606,6 +31958,110 @@
  "te_single_party_state.1.t": {
   "en": "The Sole Legal Party",
   "ja": "唯一の合法政党"
+ },
+ "te_spr.1.a": {
+  "en": "Then we had better be good at it.",
+  "ja": "ならば、うまくやるしかない。"
+ },
+ "te_spr.1.d": {
+  "en": "Wherever diplomats meet, the first question about a new treaty is now the same: what will [SCOPE.sCountry('te_spr_foe').GetName] say, and what will we? Each of us leads a camp of allies, and neither trusts the other. The government is asked to treat the rivalry as a lasting one, with a staff and a budget of its own.",
+  "ja": "外交官が顔を合わせるどの場でも、新しい条約についての最初の問いは今や同じです。[SCOPE.sCountry('te_spr_foe').GetName]は何と言い、我が国は何と言うのか。両国はそれぞれ同盟国の陣営を率い、互いに相手を信用していません。政府は、この対立を長く続くものと捉え、専任の職員と予算を充てるよう求められています。"
+ },
+ "te_spr.1.f": {
+  "en": "The new section has been given two rooms at the end of the corridor and a map of the world. Its head spent the first morning deciding on the pins.\\n\\n\\\"Blue for ours and red for theirs,\\\" the clerk suggested.\\n\\n\\\"And the rest?\\\"\\n\\nThe clerk looked through the box. There were a great many white ones, and nobody had yet written down what a white pin meant. They agreed to put the white ones in first, since those would take the longest, and to write to every embassy for advice.",
+  "ja": "新しい部署には、廊下の突き当たりの二部屋と世界地図が与えられた。部長は最初の午前を、ピンの決め方に費やした。\\n\\n「青が我が方、赤が先方でどうでしょう」と書記官が提案した。\\n\\n「残りは？」\\n\\n書記官は箱の中を調べた。白いピンが大量にあったが、白が何を意味するのかは、まだ誰も書き留めていなかった。時間が一番かかるだろうから白から刺し、全大使館に手紙を出して助言を求めることで、二人の意見は一致した。"
+ },
+ "te_spr.1.t": {
+  "en": "Two Powers, Two Camps",
+  "ja": "二つの大国、二つの陣営"
+ },
+ "te_spr.2.a": {
+  "en": "We will come. Put the difficult questions first.",
+  "ja": "出席する。難しい問題を最初に取り上げよう。"
+ },
+ "te_spr.2.b": {
+  "en": "Decline politely. They want a photograph, not an agreement.",
+  "ja": "丁重に断る。彼らが欲しいのは合意ではなく写真だ。"
+ },
+ "te_spr.2.d": {
+  "en": "[SCOPE.sCountry('te_spr_host').GetName] proposes a meeting of the two heads of government. The agenda is short: the places where our allies face each other, the weapons we both keep, and a way to reach one another quickly when something goes wrong. Our allies have already asked whether anything will be agreed about them without them.",
+  "ja": "[SCOPE.sCountry('te_spr_host').GetName]が両国の首脳会談を提案しています。議題は短いものです。両国の同盟国が向き合っている地域、双方が保有する兵器、そして何か問題が起きた際に速やかに連絡を取り合う方法です。同盟国はすでに、自分たち抜きで自分たちのことが決められるのではないかと尋ねてきています。"
+ },
+ "te_spr.2.f": {
+  "en": "Notes of the advance party on the arrangements, for approval.\\n\\nThe table is to be round, since neither side would accept the other at its head. Each delegation will bring its own interpreters, and both will be in the room for every session. The two leaders will enter by separate doors at the same moment. We rehearsed this twice, and the doors are not the same width. The other side has offered to have theirs altered. We have accepted, and have promised in return to move the flags closer together.",
+  "ja": "先遣隊による手配の覚書、承認を乞う。\\n\\n机は丸いものとする。どちらの側も相手が上座に着くことを認めないためである。各代表団は自前の通訳を連れ、すべての会合に双方の通訳が同席する。両首脳は別々の扉から同時に入室する。二度予行演習をしたが、二つの扉は幅が同じではない。先方は自国側の扉を改修すると申し出た。我々はこれを受け入れ、見返りに旗の間隔を詰めると約束した。"
+ },
+ "te_spr.2.t": {
+  "en": "An Invitation to Talk",
+  "ja": "会談への招待"
+ },
+ "te_spr.3.a": {
+  "en": "Send them an engineer, and the money to build with.",
+  "ja": "技師と、建設のための資金を送る。"
+ },
+ "te_spr.3.b": {
+  "en": "Tell them that neutrality has two sides.",
+  "ja": "中立には二つの側があると伝えよ。"
+ },
+ "te_spr.3.c": {
+  "en": "Leave them be. They may come round.",
+  "ja": "放っておけばいい。いずれ考えを変えるかもしれない。"
+ },
+ "te_spr.3.d": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] calls itself non-aligned, but it stands closer to [SCOPE.sCountry('te_spr_ahead').GetName] than to us. It is the largest of the neutral countries that lean that way, and others will take note of how we answer. We can offer more than we have, tell its government plainly that we are displeased, or leave it to make up its own mind.",
+  "ja": "[SCOPE.sCountry('te_spr_n').GetName]は非同盟を称していますが、我が国よりも[SCOPE.sCountry('te_spr_ahead').GetName]に近い立場を取っています。そちらに傾く中立国の中では最大の国であり、我が国がどう応じるかに他の国々も注目するでしょう。今以上のものを申し出ることも、不満を政府にはっきり伝えることも、自分で決めるに任せることもできます。"
+ },
+ "te_spr.3.f": {
+  "en": "\\\"You ask why they prefer the others,\\\" the ambassador said. \\\"I have been posted there long enough to tell you. When their minister wanted a dam, he asked us, and we sent a questionnaire. It was a good questionnaire. I helped to write it. [SCOPE.sCountry('te_spr_ahead').GetName] sent an engineer who walked the valley for a week and ate with the minister's family. They have not promised anything yet either. But the minister knows the engineer's name, and he could not tell you the name of anyone here, apart from mine.\\\"",
+  "ja": "「なぜ向こうを好むのかとお尋ねですね」と大使は言った。「赴任が長いのでお話しできます。あちらの大臣がダムを欲しがった時、我が国に頼み、我が国は調査票を送りました。よい調査票でした。私も作成を手伝いました。[SCOPE.sCountry('te_spr_ahead').GetName]は技師を一人送り、その技師は一週間谷を歩き、大臣の家族と食事をしました。向こうもまだ何も約束してはいません。しかし大臣はその技師の名前を知っていますが、我が国の人間の名前は、私を除いて誰一人言えないでしょう」"
+ },
+ "te_spr.3.t": {
+  "en": "Drifting Toward the Other Side",
+  "ja": "相手側へ傾く国"
+ },
+ "te_spr.4.a": {
+  "en": "We can see a little less of [SCOPE.sCountry('te_spr_ahead').GetName].",
+  "ja": "[SCOPE.sCountry('te_spr_ahead').GetName]との付き合いは少し控えよう。"
+ },
+ "te_spr.4.b": {
+  "en": "We choose our own friends. Show the ambassador out.",
+  "ja": "友人は自分で選ぶ。大使にはお引き取り願おう。"
+ },
+ "te_spr.4.d": {
+  "en": "The ambassador of [SCOPE.sCountry('te_spr_presser').GetName] has asked us to explain our friendship with [SCOPE.sCountry('te_spr_ahead').GetName]. The ambassador's government does not believe that a neutral country would have so much to do with its rival, and it expects us to have less. It has not said what will follow if we refuse.",
+  "ja": "[SCOPE.sCountry('te_spr_presser').GetName]の大使が、我が国と[SCOPE.sCountry('te_spr_ahead').GetName]の友好関係について説明を求めています。大使の政府は、中立国がそのライバルとこれほど深く付き合うはずはないと考えており、付き合いを減らすことを期待しています。拒んだ場合どうなるかは述べていません。"
+ },
+ "te_spr.4.f": {
+  "en": "Three opinions, collected in the ministry on the same afternoon:\\n\\n\\\"We could cancel the trade delegation. It has nothing to sell this season, and they would see that we had done something.\\\"\\n\\n\\\"If we cancel for one of them today, the other will be at the door tomorrow with a list of its own.\\\"\\n\\n\\\"My cousin works at the customs house. Clerks from both embassies come for their parcels on the same day, and they have lunch together afterward.\\\"",
+  "ja": "同じ日の午後、省内で集めた三つの意見：\\n\\n「通商代表団を中止すればいい。今季は売る物もないし、先方は我々が何か手を打ったと見るだろう」\\n\\n「今日、一方のために中止すれば、明日はもう一方が自分の要求一覧を持って戸口に立つぞ」\\n\\n「私の従兄は税関に勤めています。両大使館の事務官は同じ日に荷物を取りに来て、その後一緒に昼食をとるそうです」"
+ },
+ "te_spr.4.t": {
+  "en": "Neutral Against Whom?",
+  "ja": "誰に対する中立か"
+ },
+ "te_spr.5.a": {
+  "en": "Close the section, and thank its staff.",
+  "ja": "部署を閉じ、職員に感謝する。"
+ },
+ "te_spr.5.d_fell": {
+  "en": "We can no longer keep up the place we held. The rivalry took two powers of nearly equal weight, and the world has stopped counting us as one of them. Our embassies report that they are asked fewer questions than before.",
+  "ja": "我が国は、もはやかつての地位を保てません。この対立はほぼ同じ重みを持つ二つの大国によるものでしたが、世界は我が国をその一方と数えなくなりました。各大使館は、以前ほど意見を求められなくなったと報告しています。"
+ },
+ "te_spr.5.d_settled": {
+  "en": "For years there has been nothing between us and the other superpower that a letter could not settle. The staff that was set up to watch them reports that it has little left to watch, and theirs has said the same to us. Both governments are ready to say in public that the rivalry is over.",
+  "ja": "もう何年も、我が国ともう一方の超大国の間には、手紙一通で解決できない問題はありません。相手を監視するために置かれた部署は、監視するものがほとんどなくなったと報告し、先方の部署も同じことを伝えてきました。両政府は、対立は終わったと公に宣言する用意があります。"
+ },
+ "te_spr.5.d_won": {
+  "en": "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc.",
+  "ja": "もう一方の超大国は、もはや我が国に太刀打ちできません。大使たちがまず気づきました。我が国が何を望むかは尋ねられますが、相手が何と言うかを尋ねられることはめったにありません。我が国は依然として自らのブロックの先頭に立っています。"
+ },
+ "te_spr.5.f": {
+  "en": "Inventory of the end rooms, on closing the section.\\n\\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in.",
+  "ja": "部署閉鎖に際しての、突き当たりの部屋の目録。\\n\\n板に貼った世界地図1枚、穴あき。色別に分けたピン4箱。書類整理棚2台、開けずに公文書館へ送る。誰も座っていない丸テーブルの写真1枚。ダイヤルのない電話機1台、鳴らす先は別の机一つだけ。技師は回線を切るべきかと尋ねたが、庁舎内に決定権を持つ者はいない。電話機は線をつないだまま窓台に置かれている。"
+ },
+ "te_spr.5.t": {
+  "en": "The End of the Rivalry",
+  "ja": "対立の終わり"
  },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",

@@ -5942,6 +5942,24 @@
  TEMPERATURE_ANOMALY_1.5:0 "Global warming has reached 1.5°C above pre-industrial levels."
 
 #
+# TE_AW
+#
+ te_aw.1.a:0 "Dig shelters in every city."
+ te_aw.1.a_tt:0 "For two years, raids kill #G 50%#! fewer of our people"
+ te_aw.1.b:0 "Call our own bombers home."
+ te_aw.1.b_tt:0 "Our raids stop, and all our aircraft move to $TE_AW_HOME_BUTTON$"
+ te_aw.1.c:0 "Ask the people to carry on."
+ te_aw.1.d:0 "Bombers from [SCOPE.sCountry('te_aw_a').GetName] have passed over our armies and struck far behind them. Some of our own aircraft and guns answered, too late to stop the raid. More will come, and people are asking the government where they should go when the sirens sound."
+ te_aw.1.f:0 "The warden's report ran to four pages. It listed the streets that were closed, the wells that were safe, and the school where families could sleep until something better was found. At the bottom, under Remarks, the warden had written that the sirens began after the first bombs fell. Nobody had told the man who worked them that the telephone line ran past the rail yard. A bicycle has been requested, with a boy to ride it, and a second line that goes the long way round."
+ te_aw.1.t:0 "The First Air Raid"
+ te_aw.2.a:0 "Aim at their factories instead."
+ te_aw.2.a_tt:0 "Our bombers turn from the enemy's cities to its industry"
+ te_aw.2.b:0 "Keep going until they give in."
+ te_aw.2.d:0 "For six months our bombers have struck the cities of [SCOPE.sCountry('te_aw_e').GetName]. Photographs of the burned streets have reached our own newspapers, and professors and clergy have signed a letter asking what these raids are for. The air staff answers that a few more months will end the war."
+ te_aw.2.f:0 "The photographs were taken from a great height, and at first they showed very little. An officer had to explain them to the committee. These pale squares were houses without roofs. This dark line was the river. One member asked where the arms works stood, and the officer laid a finger on a spot near the edge, well away from the pale squares. The member asked whether it had been hit. The officer said that it had been hit twice in the spring, and that the city had been easier to find."
+ te_aw.2.t:0 "What the Photographs Show"
+
+#
 # TE_CC
 #
  te_cc.1.a:0 "Pay its creditors."

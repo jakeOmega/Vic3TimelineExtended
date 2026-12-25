@@ -58,6 +58,8 @@ SYSTEM_MAPS = (
      "gui/journal_entry_widgets/grand_monuments_widget.gui", "gm_system_enabled = yes"),
     (25, "common/journal_entries/je_colonial_empire.txt", "je_colonial_empire", "colonies", "ce",
      "gui/journal_entry_widgets/colonial_empire_widget.gui", "has_game_rule = decolonization_enabled"),
+    (107, "common/journal_entries/je_te_political_violence.txt", "je_te_political_violence", "political_violence", "ct",
+     "gui/te_national_politics_tab.gui", "te_ct_on = yes"),
     # Power Grids have no entry and no game rule, as their tab has none.
     (31, None, None, "power_grids", "grid", "gui/te_grid_widgets.gui", "is_player = yes"),
 )
@@ -292,7 +294,11 @@ class CauseColorsTest(unittest.TestCase):
                          [f"te_jmap_selector = 103 te_jmap_in_area = yes te_jmap_rbs_second = {n}"
                           for n in range(2, 6)] +
                          # Illicit Activity: a state a task force has located (2026-12-11)
-                         ["te_jmap_selector = 104 te_jmap_in_area = yes has_variable = te_crim_loc_m"])
+                         ["te_jmap_selector = 104 te_jmap_in_area = yes has_variable = te_crim_loc_m"] +
+                         # Political Violence: a state attacked in the last year, the worst first (2026-12-25)
+                         [f"te_jmap_selector = 107 te_jmap_in_area = yes {struck}" for struck in (
+                             "te_jmap_ct_struck = { SIZE = major }", "te_jmap_ct_struck = { SIZE = serious }",
+                             "te_jmap_ct_org_struck = yes", "te_jmap_ct_struck = { SIZE = minor }")])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -333,8 +339,8 @@ class MapRoomTest(unittest.TestCase):
         # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10); 95-99 the climate maps and
         # 100-103 Regional Diversity, Cultural Distance, Organizations' Locals and Bloc Status (2026-12-11)
         # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
-        # Actors' map wave 2, 2026-12-19)
-        self.assertEqual(sorted(picks.values()), list(range(1, 107)), "one pick per selector")
+        # Actors' map wave 2, 2026-12-19); 107 Political Violence (2026-12-25)
+        self.assertEqual(sorted(picks.values()), list(range(1, 108)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1476,7 +1482,7 @@ class CategoriesTest(unittest.TestCase):
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
                         "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "cultural_distance", "org_locals",
-                         "local_stages", "illicit_activity", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
+                         "local_stages", "illicit_activity", "political_violence", "political_models", "united_nations", "colonies", "regional_blocs", "bloc_status",
                          "regional_diversity"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
                          "networks"),
@@ -1586,9 +1592,9 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 24)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        self.assertEqual(len(stripes), 28)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
         # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
-        # Bloc Status's four and a criminal network's located state
+        # Bloc Status's four, a criminal network's located state and Political Violence's four attacks
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)
