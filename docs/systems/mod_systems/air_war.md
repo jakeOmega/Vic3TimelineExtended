@@ -50,11 +50,25 @@ raid on cities does 30% of its damage to industry. City damage kills up to 0.6% 
 halved by the shelters of `te_aw.1`. The kill effect is only known to take a literal, so `te_aw_kill_people` takes the
 nearest of five steps, and tells Demographics first (`te_demog_note_kills`).
 
+## Air Bases
+
+`building_air_base` (Bombing Aircraft; hidden while the rule is off) employs 800 soldiers and 200 officers a level and
+grants `state_te_aw_base_add`, five battalions of aircraft served a staffed level. `te_aw_base_mult` runs from 0.5 with
+none served to 1 with all, and multiplies the force sent, its cost and its losses. A base has no part in the home
+defense. The AI builds levels for all its aircraft at war and half of them in peace, never more
+(`te_aw_may_build_base`).
+
+`te_aw_kill_crews` kills 100 people a month for each battalion times the loss rate, four soldiers to one officer, shared
+among the states by what their bases serve, or by barracks levels in a country with no staffed base, at most half a base
+in a month. The kill effects choose by profession, never by workplace, so some of the dead come from barracks beside a
+base; a pop type of its own is issue #3118. The dead count as war dead in the census. Its icon is the Military Base's for
+now.
+
 ## What It Costs
 
 £7,800 a month for each point of strength sent; more aeroplanes bought by the barracks for losses, which grow with the
 defense met (`te_aw_losses_modifier`); and 20% of the aircraft's offense and defense in battle for each step of effort.
-No effect takes men from a battalion, so losses are goods and money. Raids on cities add 0.35 infamy a month for each
+No effect takes men from a battalion, so people die through the bases (above). Raids on cities add 0.35 infamy a month for each
 step of effort and a UN aggression record. Limited War, Humanitarian Regulations and War Crimes Forbidden each forbid
 them.
 
@@ -72,6 +86,7 @@ War, 1 when short of six months' cost in gold.
 
 ## What Was Left Out
 
-- Men lost from battalions (no effect does it).
+- Men lost from battalions (no effect does it), and Airmen as a pop type (#3118).
+- Air Bases as a target.
 - Choosing single states as targets: the raids pick the best in reach.
 - Bombing a country we are not at war with.

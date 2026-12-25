@@ -23,3 +23,8 @@ Logged once a game to `debug.log`.
 5. **The end.** After the peace, and after switching the rule off mid-war: no entry, no Bombers Away, no barracks with
    Aircraft Lost. Damaged states recover within about a year, at once with the rule off.
 6. **Speed.** Month ticks in a world war with most great powers bombing, against the same save with the rule off.
+7. **The dead.** At effort 3 against a strong defense, the entry's count of our own dead rises each month, and soldiers and
+   officers in the Air Base states fall by about as many. An Air Base is never emptied for long: it hires a tenth of its
+   jobs a week.
+8. **The AI's bases.** In an unattended run with the rule on, AI countries with aircraft hold about one level for each ten
+   battalions in peace, and stop there.

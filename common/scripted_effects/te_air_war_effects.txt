@@ -11,6 +11,8 @@
 #   te_aw_through   the share that got through   te_aw_met  the defense they met
 #   te_aw_hits      states hit last month        te_aw_s1 to te_aw_s3  which
 #   te_aw_city_run  months in a row it has bombed cities
+#   te_aw_dead_due  people the raids have still to kill, under a hundred
+#   te_aw_crew_dead our dead of this war's raids
 #   te_aw_told_home te_aw.2 has been fired for this war
 #   te_aw_spare     timed: the AI spares cities, having said so in te_aw.2
 # On the country it bombs or could bomb:
@@ -220,6 +222,7 @@ te_aw_raid = {
 			value = te_aw_sortie_cost
 			multiply = -1
 		}
+		te_aw_kill_crews = yes
 		scope:te_aw_e = {
 			set_variable = { name = te_aw_by value = scope:te_aw_a days = 100 }
 			if = {
@@ -369,6 +372,126 @@ te_aw_kill_share = {
 			set_variable = { name = te_aw_dead value = 0 }
 		}
 		change_variable = { name = te_aw_dead add = local_var:te_aw_n }
+	}
+}
+
+# ---- Our own dead ----
+
+# The month's lost aircraft take their people with them, in hundreds: eighty
+# soldiers and twenty officers, as an Air Base employs. The kill effects choose by
+# profession and never by workplace, so other soldiers in the state die too
+# (issue #3118). State by state, each takes its share of the hundreds still to
+# place, as sr_pers_kill_step does; one with nobody left to take drops its own.
+# Scope: country, the raids flown and te_aw_through written.
+te_aw_kill_crews = {
+	if = {
+		limit = { NOT = { has_variable = te_aw_dead_due } }
+		set_variable = { name = te_aw_dead_due value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_aw_crew_dead } }
+		set_variable = { name = te_aw_crew_dead value = 0 }
+	}
+	change_variable = { name = te_aw_dead_due add = te_aw_crew_dead_now }
+	if = {
+		limit = { var:te_aw_dead_due >= 100 }
+		set_local_variable = {
+			name = te_aw_left
+			value = {
+				value = var:te_aw_dead_due
+				divide = 100
+				floor = yes
+				max = 1000
+			}
+		}
+		change_variable = {
+			name = te_aw_dead_due
+			subtract = {
+				value = local_var:te_aw_left
+				multiply = 100
+			}
+		}
+		set_local_variable = {
+			name = te_aw_weight_left
+			value = {
+				value = 0
+				every_scope_state = { add = te_aw_crew_weight }
+			}
+		}
+		every_scope_state = {
+			limit = { te_aw_crew_weight > 0 }
+			if = {
+				limit = {
+					local_var:te_aw_left > 0
+					local_var:te_aw_weight_left > 0
+				}
+				set_local_variable = {
+					name = te_aw_here
+					value = {
+						value = te_aw_crew_weight
+						divide = local_var:te_aw_weight_left
+						max = 1
+						multiply = local_var:te_aw_left
+						round = yes
+					}
+				}
+				change_local_variable = { name = te_aw_weight_left subtract = te_aw_crew_weight }
+				change_local_variable = { name = te_aw_left subtract = local_var:te_aw_here }
+				# At most half the people of its base, or of its barracks.
+				if = {
+					limit = {
+						local_var:te_aw_here > {
+							value = te_aw_crew_weight
+							round = yes
+						}
+					}
+					set_local_variable = {
+						name = te_aw_here
+						value = {
+							value = te_aw_crew_weight
+							round = yes
+						}
+					}
+				}
+				if = {
+					limit = { local_var:te_aw_here >= 1 }
+					te_aw_kill_crews_here = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: state; local_var:te_aw_here the hundreds.
+te_aw_kill_crews_here = {
+	set_local_variable = {
+		name = te_aw_people
+		value = {
+			value = local_var:te_aw_here
+			multiply = 100
+		}
+	}
+	while = {
+		count = local_var:te_aw_here
+		kill_population_in_state = { value = 80 pop_type = soldiers }
+		kill_population_in_state = { value = 20 pop_type = officers }
+	}
+	scope:te_aw_a = {
+		change_variable = { name = te_aw_crew_dead add = local_var:te_aw_people }
+	}
+	# War dead, not known kills, so the census takes them from the ages that serve
+	# (as sr_pers_kill_step does).
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+			te_demog_has_census = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_dg_war_in } }
+			set_variable = { name = te_dg_war_in value = 0 }
+		}
+		change_variable = { name = te_dg_war_in add = local_var:te_aw_people }
+		owner = { te_demog_history_note_war = { VALUE = local_var:te_aw_people } }
 	}
 }
 
@@ -660,6 +783,8 @@ te_aw_end = {
 	remove_variable = te_aw_threat_by
 	remove_variable = te_aw_by
 	remove_variable = te_aw_dead
+	remove_variable = te_aw_dead_due
+	remove_variable = te_aw_crew_dead
 	remove_variable = te_aw_terror
 	remove_variable = te_aw_terror_months
 	remove_variable = te_aw_told
