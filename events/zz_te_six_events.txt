@@ -12,6 +12,22 @@ te_six.1 = {
 				is_diplomatic_play_type = dp_humiliation
 				is_war = no
 			}
+			# Bolivia gets an ally with a war goal of its own, so an armistice needs that ally's consent
+			if = {
+				limit = {
+					ROOT = { this = c:ARG }
+					target ?= c:BOL
+					exists = c:CHL
+				}
+				add_target_backers = { c:CHL }
+				add_war_goal = {
+					holder = c:CHL
+					type = humiliation
+					target_country = c:ARG
+				}
+				c:CHL = { debug_log = "TE_SIX staged_ally [THIS.GetCountry.GetTagName] with BOL against ARG date=[TimeKeeper.GetCurrentDate.GetString]" }
+				c:BOL = { debug_log = "TE_SIX staged_ally [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
+			}
 			set_war = yes
 		}
 	}
