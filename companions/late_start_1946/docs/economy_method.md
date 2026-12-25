@@ -31,7 +31,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
    people have cotton mills whatever the balance says (`floors`). Every country also has the builders for all the new building
    it asks for (`BUILDERS`). Both Chinas had three fifths of theirs, building cost 40% over its base price there, and in the
-   twenty-fourth test game neither economy grew after 1948. Indonesia, South Africa and Venezuela were short too. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
+   twenty-fourth test game neither economy grew after 1948. The war was the greater part of it: in the twenty-fifth, where it ended in May
+   1948, China's income a head grew 24% by 1955 and was 0.054 of America's (about 0.053 really, Maddison, from memory), without these builders. Indonesia, South Africa and Venezuela were short too. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
    behind their newest method, which gives more people work for the same output.
    The balance is struck twice. The first shows how many buildings of a kind stand together in each state, and the
    second counts what economies of scale add to them (1% for each level past the first, up to 20 to 50) and what war
@@ -155,6 +156,8 @@ Soviet Union from 11.6% to 13.7%, but American mills fall from 5% over their cos
 small countries, and Norway loses 9% of its income beside America's, New Zealand 6%. A mill hires at 15% over its costs, and pay is
 only a tenth of what it sells, so no method helps: steel has to cost some 10% more than its base price. It does in small countries,
 and doesn't in America, which has mills to spare. More mills there would only stand emptier.
+In the twenty-fifth test game American steel stood at its base price from 1948 to 1955, with iron and coal under theirs, while
+factories lacked workers: `te_late_start_home_and_college` fades sooner since.
 
 What is left and why: Britain's and Canada's power can't cross a border, and the game has no rivers to make it from. More
 coal and steel in America takes the workers who grow its grain. The trade needs 1,028 trade centers instead of 848, and by the

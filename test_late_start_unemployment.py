@@ -73,9 +73,9 @@ class TestBuilders(unittest.TestCase):
 
 class TestAmericanWorkforce(unittest.TestCase):
     def test_it_fades_before_jobs_outrun_people(self):
-        """Over twenty years, America had run out of workers by 1954 in the twenty-fourth test game."""
+        """Over twenty years, America had run out of workers by 1954 in two test games."""
         effect = text(COMMON / "scripted_effects" / "te_late_start_land.txt")
-        self.assertIn("name = te_late_start_home_and_college months = 120 is_decaying = yes", effect)
+        self.assertIn("name = te_late_start_home_and_college months = 96 is_decaying = yes", effect)
 
 
 class TestSharedLand(unittest.TestCase):

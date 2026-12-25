@@ -40,13 +40,14 @@ had stopped looking, found 6% and 7%.
 Its peasants are not idle workers without land. Two things make them grow. Its people grow, and the main mod's census draws the share who
 work from 30 in 100 toward 33.9, within a few years of 1947. Counting the armed forces, the real share went from about 43 in
 100 of all people in 1946 to about 41 in 1954. So `te_late_start_home_and_college` takes 4 points off on the first day,
-fading over ten years: the census then heads for 30 at first, 31.5 in 1950 and 33 in 1954.
+fading over eight years: the census then heads for 30 at first, 32 in 1950 and 33.9 from 1954.
 
 It faded over twenty years at first, because peasants were expected at 17% in 1954 with it and 23.5% without. The
 twenty-fourth test game had 14% in 1948, but 1% in 1954 and 0% to 2% without work: jobs had grown faster than people, and
-America had run out of workers. Really about 4% lived off small farms and 4% to 5.5% were out of work. Over ten years there
-are 1% more workers in 1948, 3% more in 1950 and 5% more in 1954. If the jobs stay as they were, some 7% are peasants or
-out of work in 1954. Without the modifier it would be some 10%, and too little is better than too much (the owner).
+America had run out of workers. The twenty-fifth had 11% in 1948, 2% in 1951 and 0.6% in 1955, nobody without work, and 7% of its
+factories' places empty. Really about 4% lived off small farms and 4% to 5.5% were out of work. Over eight years there
+are 2% more workers in 1948, 5% more in 1951 and 7% more in 1954 and 1955. Empty factories take some of them, so expect 5% to 8%
+as peasants or out of work from 1951 on. Too little is better than too much (the owner).
 
 Sweden (34.8), Norway, Denmark, Australia and Canada head up in the same way and have no such hold.
 
