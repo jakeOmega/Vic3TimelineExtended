@@ -1970,6 +1970,13 @@ covert_regime_change_action = {
 				limit = { ruler_is_aggressive = yes }
 				add = 8
 			}
+			# It took our investors' property and has not paid (te_nz_on, docs/systems/mod_systems/nationalization.md).
+			if = {
+				limit = {
+					scope:target_country = { var:te_nz_claimant ?= root }
+				}
+				add = 10
+			}
 		}
 	}
 }

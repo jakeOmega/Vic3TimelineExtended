@@ -1,0 +1,169 @@
+"""Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): the switch is one trigger on a rule
+that is off by default, property moves only by vanilla's own play, every way in goes through te_nz_order, the mod's other
+answers to a nationalization stand back for the claim, and the teardown clears what the system leaves on a country."""
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+EFFECTS = "common/scripted_effects/te_nz_effects.txt"
+TRIGGERS = "common/scripted_triggers/te_nz_triggers.txt"
+EVENTS = "events/te_nationalization_events.txt"
+DECOL = "events/decolonization_events.txt"
+PROTECT = "common/scripted_effects/te_pa_protect_effects.txt"
+RULE = "te_nationalization_rule"
+
+
+def code(rel):
+	"""A script file without its comments."""
+	text = (ROOT / rel).read_text(encoding="utf-8-sig")
+	return re.sub(r"#[^\n\"]*(?=\n)", "", text)
+
+
+def body(text, name):
+	"""The body of the top-level `name = { ... }`."""
+	match = re.search(rf"(?m)^{re.escape(name)} = \{{", text)
+	if match is None:
+		raise AssertionError(f"{name} not found")
+	depth, index = 1, match.end()
+	while depth:
+		depth += {"{": 1, "}": -1}.get(text[index], 0)
+		index += 1
+	return text[match.end():index - 1]
+
+
+class SwitchTest(unittest.TestCase):
+	def test_the_rule_is_off_by_default(self):
+		rule = body(code("common/game_rules/extra_game_rules.txt"), RULE)
+		self.assertIn("default = te_nationalization_basic", rule)
+		self.assertIn("te_nationalization_enabled = {", rule)
+
+	def test_one_trigger_reads_the_rule(self):
+		self.assertEqual(body(code(TRIGGERS), "te_nz_on").split(), "has_game_rule = te_nationalization_enabled".split())
+		readers = [
+			path.relative_to(ROOT).as_posix()
+			for folder in ("common", "events", "gui")
+			for path in (ROOT / folder).rglob("*.*")
+			if path.suffix in (".txt", ".gui") and b"te_nationalization_enabled" in path.read_bytes()
+		]
+		self.assertEqual(sorted(readers), ["common/game_rules/extra_game_rules.txt", TRIGGERS])
+
+	def test_both_pulses_ask_the_switch(self):
+		pulses = code("common/on_actions/te_nz_on_actions.txt")
+		self.assertIn("te_nz_on = yes", body(pulses, "te_nz_monthly_country"))
+		self.assertIn("te_nz_is_host = yes", body(pulses, "te_nz_yearly_country"))
+		self.assertIn("te_nz_on = yes", body(code(TRIGGERS), "te_nz_is_host"))
+
+	def test_the_nationalization_question_asks_the_switch(self):
+		question = body(code(DECOL), "decolonization_events.15")
+		for call, more in (("te_nz_question_seize", r"\s*te_nz_may_seize = yes"), ("te_nz_question_notice", "")):
+			self.assertRegex(question, r"limit = \{\s*te_nz_on = yes\s*te_nz_question_open = yes" + more
+				+ r"\s*\}\s*custom_tooltip = \{[^{}]*hidden_effect = \{ te_nz_from_question = \{ DO = " + call)
+
+
+class OrderTest(unittest.TestCase):
+	def test_only_vanillas_play_moves_property(self):
+		"""The review of 2026-12-25: no second way of moving levels beside the engine's own."""
+		effects = code(EFFECTS)
+		for effect in ("remove_building", "create_building", "add_ownership", "te_pa_gen_pz_gov_write"):
+			self.assertNotIn(effect, effects)
+		self.assertIn("dp_force_nationalization", body(effects, "te_nz_run_play"))
+
+	def test_every_order_asks_the_law(self):
+		order = body(code(EFFECTS), "te_nz_order")
+		self.assertIn("te_nz_may_take = yes", order)
+		self.assertEqual(code(EFFECTS).count("name = te_nz_terms value = $TERMS$"), 1)
+
+	def test_a_law_against_seizure_is_a_price_not_a_ban(self):
+		self.assertIn("te_nz_may_seize = no", body(code("common/script_values/te_nz_values.txt"), "te_nz_inf_none"))
+		self.assertIn("te_nz_law_broken", body(code(EFFECTS), "te_nz_consequences"))
+		event = body(code(EVENTS), "te_nationalization.3")
+		self.assertEqual(event.count("trigger = { te_nz_may_take = yes }"), 2)
+		self.assertEqual(event.count("te_nz_law_broken_tt"), 2)
+
+	def test_notice_asks_every_gate_itself(self):
+		"""Two copies of the owner's list can be open at once, and a second takeover would overwrite the first one's bill."""
+		self.assertIn("te_nz_can_give_notice = yes", body(code(EFFECTS), "te_nz_give_notice"))
+		self.assertEqual(body(code(EVENTS), "te_nationalization.1").count("te_nz_can_give_notice = yes"), 3)
+		self.assertIn("te_nz_owes = no", body(code(EFFECTS), "te_nz_watch"))
+
+	def test_only_the_plays_own_infamy_is_given_back(self):
+		"""The review of 2026-12-25: a target figure read days later also refunded whatever else had been charged."""
+		play = body(code(EFFECTS), "te_nz_run_play")
+		self.assertLess(play.index("resolve_play_for"), play.index("te_nz_inf1"))
+		fix = body(code("common/script_values/te_nz_values.txt"), "te_nz_infamy_fix")
+		self.assertNotRegex(fix, r"\binfamy\b")
+
+	def test_delayed_events_have_no_trigger(self):
+		"""The engine drops a delayed event whose trigger is false on the day it is queued."""
+		effects, events = code(EFFECTS), code(EVENTS)
+		delayed = set(re.findall(r"trigger_event = \{ id = (te_nationalization\.\d+) days", effects))
+		self.assertEqual(delayed, {f"te_nationalization.{n}" for n in (2, 3, 10, 11, 12, 90, 91)})
+		for event in delayed:
+			self.assertNotRegex(body(events, event), r"(?m)^\ttrigger = \{")
+
+	def test_a_choice_cancels_by_default(self):
+		"""An event a player lets lapse takes nothing."""
+		events = code(EVENTS)
+		for event, option in (("1", "e"), ("3", "g")):
+			text = body(events, f"te_nationalization.{event}")
+			default = [part for part in text.split("\n\toption = {")[1:] if "default_option = yes" in part]
+			self.assertEqual(len(default), 1)
+			self.assertIn(f"name = te_nationalization.{event}.{option}", default[0])
+			self.assertNotIn("te_nz_order", default[0])
+
+
+class ClaimTest(unittest.TestCase):
+	def test_a_settled_claim_brings_no_boycott_and_no_war(self):
+		effects, events = code(EFFECTS), body(code(EVENTS), "te_nationalization.10")
+		for effect in ("te_nz_threaten", "te_nz_call_boycott"):
+			self.assertIn("te_nz_claim_stands = yes", body(effects, effect))
+		self.assertIn("te_nz_claim_stands = yes", body(code(TRIGGERS), "te_nz_can_threaten"))
+		self.assertEqual(events.count("te_nz_claim_stands = yes"), 4)  # its picture of the boycott, three options
+		self.assertEqual(events.count("te_nz_claim_stands = no"), 1)
+
+	def test_a_boycott_never_turns_into_a_bonus(self):
+		now = body(code("common/script_values/te_nz_values.txt"), "te_nz_boycott_now")
+		self.assertRegex(now, r"\n\tmin = 0\n")
+
+	def test_a_revolutions_winner_takes_over_claims_and_debts(self):
+		repair = body(code(EFFECTS), "te_nz_repair_after_civil_war")
+		for name in ("te_nz_who", "te_nz_payee", "te_nz_claimant"):
+			self.assertIn(f"te_nz_repoint = {{ VAR = {name} }}", repair)
+		won = code("common/on_actions/te_civil_war_on_actions.txt")
+		self.assertLess(won.index("te_civil_war_resolve_sides = yes"), won.index("te_nz_repair_after_civil_war = yes"))
+		self.assertLess(won.index("te_nz_repair_after_civil_war = yes"), won.index("te_civil_war_clear = yes"))
+
+
+class OneQuarrelTest(unittest.TestCase):
+	def test_the_crisis_leaves_the_owner_to_its_claim(self):
+		crisis = body(code(DECOL), "decolonization_events.19")
+		self.assertEqual(crisis.count("NOT = { te_nz_quarrel_with = { OWNER = root } }"), 2)
+		self.assertIn("NOT = { te_nz_quarrel_with = { OWNER = root } }", code("common/on_actions/extra_on_actions.txt"))
+
+	def test_private_actors_leave_the_owner_to_its_claim(self):
+		effects = code(PROTECT)
+		self.assertIn("te_nz_quarrel_with", body(effects, "te_pa_pr_nat_petition"))
+		month = body(effects, "te_pa_gp_avenge_month")
+		self.assertLess(month.index("te_nz_squared"), month.index("te_pa_gp_break"))
+		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
+
+
+class TeardownTest(unittest.TestCase):
+	# Timers that run out by themselves.
+	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared", "te_nz_promised"}
+
+	def test_the_entry_ends_with_its_debts_and_claims(self):
+		effects = code(EFFECTS)
+		cleared = set()
+		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt"):
+			cleared |= set(re.findall(r"te_pa_drop = \{ VAR = (te_nz_\w+) \}", body(effects, name)))
+		removed = set(re.findall(r"remove_variable = (te_nz_\w+)", effects))
+		written = set(re.findall(r"set_variable = \{\s*name = (te_nz_\w+)(?![\w$])", effects))
+		numbered = {"te_nz_o", "te_nz_g", "te_nz_w", "te_nz_wr", "te_nz_wc"}  # te_nz_clear_owner, each survey
+		self.assertEqual(written - cleared - removed - self.KEPT - numbered, set())
+
+
+if __name__ == "__main__":
+	unittest.main()
