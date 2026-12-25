@@ -1021,7 +1021,7 @@
  notification_te_cfl_broken_notice_desc:0 "[SCOPE.sCountry('te_cfl_x').GetName] has ended the truce and demands land from us."
  notification_te_cfl_broken_notice_name:0 "The Cease-Fire Is Broken"
  notification_te_cfl_broken_notice_tooltip:0 "#header $notification_te_cfl_broken_notice_name$#!\n$notification_te_cfl_broken_notice_desc$"
- notification_te_cfl_faded_notice_desc:0 "The cease-fire line is gone. Either it has been quiet for long enough, or the land it was drawn over has changed hands, or one side has signed an armistice with somebody else."
+ notification_te_cfl_faded_notice_desc:0 "The cease-fire line is gone. Either it has been quiet for long enough, the land it was drawn over has changed hands, one side has signed an armistice with somebody else, or a new government has taken over one side of the line."
  notification_te_cfl_faded_notice_name:0 "An Ordinary Border"
  notification_te_cfl_faded_notice_tooltip:0 "#header $notification_te_cfl_faded_notice_name$#!\n$notification_te_cfl_faded_notice_desc$"
  notification_te_cfl_government_notice_desc:0 "[SCOPE.sCountry('te_cfl_patron').GetName] has set up a government in the land it took from us, under the name of [SCOPE.sCountry('te_cfl_new').GetName]. The cease-fire line now runs between that government and ours. It claims our capital, and we claim its land."

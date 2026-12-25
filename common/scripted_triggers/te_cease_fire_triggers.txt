@@ -328,7 +328,8 @@ te_cfl_near_war = {
 }
 
 # Scope: country with a line, ROOT. It may open dp_return_state across it: the tests are
-# vanilla's for that play. A puppet may not.
+# vanilla's for that play, and a truce with the other side's protector binds it too. A
+# puppet may not.
 te_cfl_can_demand = {
 	te_cfl_has_claim_across = yes
 	aggressive_diplomatic_plays_permitted = yes
@@ -339,7 +340,10 @@ te_cfl_can_demand = {
 				is_subject = yes
 				exists = overlord
 			}
-			overlord = { relations:root < relations_threshold:cordial }
+			overlord = {
+				relations:root < relations_threshold:cordial
+				NOT = { has_truce_with = root }
+			}
 		}
 	}
 	is_diplomatic_play_committed_participant = no

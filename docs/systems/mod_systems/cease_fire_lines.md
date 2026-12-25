@@ -67,7 +67,8 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 - **At 60 or more, and from 24 months, an incident is a pretext** (`te_cfl.3.c`): the truce ends at no price and a play for a
   claimed state opens, at the play's own infamy. This is the only way the AI breaks a truce (`te_cfl_ai_would_break`: 1.5
   times the army of the other side and its protector together, no truce with that protector, solvent). Only who vanilla lets
-  open the play can use it or the button (`te_cfl_can_demand`), so a puppet can't.
+  open the play can use it or the button (`te_cfl_can_demand`), so a puppet can't, nor can
+  a country in a truce with the other side's protector.
 - **At 20 or less for 60 months in all**, the line is an ordinary border.
 - **`je_te_cease_fire_line`** shows it and holds the buttons, which the AI presses too: Offer to Extend the Truce, Fortify the
   Line / Stand Down, Offer to Recognize the Line, Ask for the Other Half, and Break the Cease-Fire (players only, from 24

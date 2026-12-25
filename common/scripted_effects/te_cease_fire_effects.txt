@@ -296,7 +296,10 @@ te_cfl_open_side = {
 		set_variable = { name = te_cfl_months value = 0 }
 		set_variable = { name = te_cfl_quiet value = 0 }
 		set_variable = { name = te_cfl_fresh days = te_cfl_truce_fresh_days }
-		add_journal_entry = { type = je_te_cease_fire_line }
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_cease_fire_line } }
+			add_journal_entry = { type = je_te_cease_fire_line }
+		}
 	}
 }
 
@@ -479,17 +482,23 @@ te_cfl_drop_modifiers = {
 	}
 }
 
-# Scope: country with a line. Tension moves by $N$ now, on both sides. $WAY$ is add
-# or subtract; a text exists for 10 and 20 (te_cfl_tension_add_10 and so on).
+# Scope: country, in an event option; scope:te_cfl_them, the other side when it opened.
+# Tension moves by $N$ now, on both sides, if that line still stands. $WAY$ is add or
+# subtract; a text exists for 10 and 20 (te_cfl_tension_add_10 and so on).
 te_cfl_shift = {
-	custom_tooltip = te_cfl_tension_$WAY$_$N$
-	hidden_effect = {
-		if = {
-			limit = { has_variable = te_cfl_tension }
+	if = {
+		limit = {
+			te_cfl_line_with = { THEM = scope:te_cfl_them }
+		}
+		custom_tooltip = te_cfl_tension_$WAY$_$N$
+		hidden_effect = {
 			change_variable = { name = te_cfl_tension $WAY$ = $N$ }
 			clamp_variable = { name = te_cfl_tension min = 0 max = 100 }
 			te_cfl_mirror_tension = yes
 		}
+	}
+	else = {
+		custom_tooltip = te_cfl_lapsed_tt
 	}
 }
 
