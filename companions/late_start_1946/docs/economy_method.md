@@ -13,7 +13,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 2. **Countries.** Each country is balanced by itself, subjects too, though in the game a subject trades in its overlord's
    market. Balanced as one market, an empire got each industry wholly in one of its parts: all of Britain's builders went
    to India and Japan had no coal mines, and when India left in the sixth test game its GDP halved within weeks.
-   Territories of one owner with similar incomes are balanced together and shared out by state afterwards.
+   Territories of one owner with similar incomes are balanced together and shared out by state afterwards. Bolivia, both
+   Chinas, India, Japan and the Philippines have a row for each state or region, with its own work and income (`BY_STATE`):
+   each is balanced as one, because split by income Japan's textiles all went to Kyushu and Shanghai had a quarter of its
+   factories.
 3. **Buildings.** A linear program picks how many levels of each building, and which production methods, make every
    country produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
@@ -52,10 +55,15 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    could not pay their staff, and the clerks count among the workers a country has.
    Gold is known by country too (`data/gold.csv`), since the mints buy any amount at one price. Vanilla's gold fields,
    the Rand's among them, are used up and turned into mines as the game is set up.
+   `data/works.csv` lists works known to have run that no balance would ask for, by state: Bolivia's tin (as lead), Kuwait's
+   first well, Japan's silk, the steel of Yawata and Jamshedpur, and the mills of Calcutta, Bombay and Ahmedabad. They are
+   built whatever the balance says, within what the land allows, and what such a mine or farm makes beyond its market's use is the first
+   to be sold abroad.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where people are left over from them and
    from the free land (`spare_hands`): shared by population alone, half of Hamburg's and Berlin's workers stood idle.
+   In the countries of `BY_STATE` they go by the industrial workers in the tables, less the state's miners.
    Government offices follow what the country's services need, less what economies of scale add: without that China made
    almost twice the bureaucracy it used, on a third of its GDP. Universities, railways, power plants and ports follow population and what the state's buildings
    use. A country without a coast trades through a neighbor's ports, by a transit rights article in
@@ -83,8 +91,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 ## What it leaves rough
 
-- Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
-  have their real populations and an estimated industry.
+- Factories follow population, not real industrial districts, except in the countries of `BY_STATE`, which go by the
+  tables' industrial workers. American states have their real populations and an estimated industry.
 - Railways are sized for infrastructure, so transportation is cheap in rich countries.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
 - The game works out wealth and literacy again when a new game starts. Wealth comes out much lower in rich countries, and

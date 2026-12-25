@@ -401,10 +401,10 @@ POPS = {
 	}
 	s:STATE_FEZ = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 1890000 }
-			create_pop = { culture = berber size = 1400000 }
-			create_pop = { culture = french size = 140000 }
-			create_pop = { culture = sephardic size = 70000 }
+			create_pop = { culture = maghrebi size = 1325700 }
+			create_pop = { culture = berber size = 982000 }
+			create_pop = { culture = french size = 98200 }
+			create_pop = { culture = sephardic size = 49100 }
 		}
 	}
 	s:STATE_GREATER_CAUCASUS = {
@@ -501,10 +501,10 @@ POPS = {
 	}
 	s:STATE_INNER_MOROCCO = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 675000 }
-			create_pop = { culture = berber size = 500000 }
-			create_pop = { culture = french size = 50000 }
-			create_pop = { culture = sephardic size = 25000 }
+			create_pop = { culture = maghrebi size = 925020 }
+			create_pop = { culture = berber size = 685200 }
+			create_pop = { culture = french size = 68520 }
+			create_pop = { culture = sephardic size = 34260 }
 		}
 		region_state:SPA = {
 			create_pop = { culture = bambara size = 2122 }
@@ -741,10 +741,10 @@ POPS = {
 	}
 	s:STATE_MARRAKECH = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 1998000 }
-			create_pop = { culture = berber size = 1480000 }
-			create_pop = { culture = french size = 148000 }
-			create_pop = { culture = sephardic size = 74000 }
+			create_pop = { culture = maghrebi size = 2312280 }
+			create_pop = { culture = berber size = 1712800 }
+			create_pop = { culture = french size = 171280 }
+			create_pop = { culture = sephardic size = 85640 }
 		}
 	}
 	s:STATE_MATRUH = {

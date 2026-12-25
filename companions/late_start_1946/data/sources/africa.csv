@@ -71,6 +71,15 @@ ethiopia_army,Wikipedia: Army of the Ethiopian Empire,https://en.wikipedia.org/w
 liberia_army,Wikipedia: Armed Forces of Liberia,https://en.wikipedia.org/wiki/Armed_Forces_of_Liberia
 south_africa_army_1946,"Greymouth Evening Star, April 20, 1946: South African forces",https://paperspast.natlib.govt.nz/newspapers/GEST19460420.2.23
 south_africa_navy_1946,"Ditsong National Museum of Military History: The South African Navy, 1946-1994",https://ditsong.org.za/en/the-south-african-navy-1946-1994-illustrated-using-items-in-the-collection-of-the-ditsong-national-museum-of-military-history/
+kontur_population,"Kontur population dataset: people by 3 km hexagon, 2023, used to spread a province's count over the game's states",https://data.humdata.org/dataset/kontur-population-dataset-22km
+statoids_nigeria,"Statoids: provinces of Nigeria, 1952-53 and 1931 censuses",https://statoids.com/ung.html
+statoids_kenya,"Statoids: provinces of Kenya, 1948 census",https://statoids.com/uke.html
+statoids_tanzania,"Statoids: provinces of Tanganyika and Zanzibar, 1948 census",https://statoids.com/utz.html
+statoids_congo,"Statoids: provinces of the Belgian Congo, 1938",https://statoids.com/ucd.html
+statoids_angola,"Statoids: districts of Angola, 1950 census",https://statoids.com/uao.html
+statoids_mozambique,"Statoids: districts of Mozambique, 1950 census",https://statoids.com/umz.html
+statoids_cameroon,"Statoids: regions of French Cameroon, 1946",https://statoids.com/ucm.html
+statoids_south_africa,"Statoids: provinces of South Africa, 1946 census",https://statoids.com/uza.html
 wikipedia_people,"English Wikipedia: each person's own page, read December 24 and 25, 2026",https://en.wikipedia.org/wiki/Main_Page
 xuma_saho,South African History Online: Alfred Bitini Xuma,https://sahistory.org.za/node/9245
 cow_personnel,"Our World in Data, from the Correlates of War project: military personnel by country and year, 1946 to 1948",https://ourworldindata.org/grapher/military-personnel
