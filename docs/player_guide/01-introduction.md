@@ -329,7 +329,7 @@ theme or the year.
 
 ### Game rules
 
-The mod adds thirty-one game rules to the game setup screen. Each one turns a
+The mod adds thirty-two game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 

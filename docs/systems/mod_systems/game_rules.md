@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Game Rules
 
-Thirty rules in `common/game_rules/extra_game_rules.txt` toggle or set the mod's systems at game setup; a rule can also be changed mid-game, from the change-country screen.
+Thirty-two rules in `common/game_rules/extra_game_rules.txt` toggle or set the mod's systems at game setup; a rule can also be changed mid-game, from the change-country screen.
 
 | Rule | Flag (enabled) | Default | Systems Gated |
 |---|---|---|---|
