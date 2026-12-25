@@ -363,8 +363,8 @@ te_nz_distrust_now = {
 
 # --- vanilla's Nationalize button ----------------------------------------------------------------------------------
 # Country scope (a player's; scope:te_nz_who one of its three largest owners, slot N in te_nz_watch): what the owner
-# lost since last month, and how far relations fell with it. The button costs 1 or 2 a level with compensation,
-# 3 or 6 without.
+# lost since last month, and how far relations must have fallen with it. The button costs 1 or 2 a level with
+# compensation, 3 or 6 without, and vanilla caps neither: a cap here would charge a claim for a large takeover paid in full.
 te_nz_seen_lost = {
 	value = var:te_nz_wl
 	subtract = te_nz_who_levels
@@ -372,5 +372,10 @@ te_nz_seen_lost = {
 te_nz_seen_unpaid = {
 	value = te_nz_seen_lost
 	multiply = 2.5
-	max = 40
+}
+# Relations that have reached −100 can fall no further: then it is enough that they fell by more than paying ever costs.
+te_nz_seen_floor = {
+	value = te_nz_seen_lost
+	multiply = 2
+	add = 5
 }

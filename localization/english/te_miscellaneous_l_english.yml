@@ -12520,6 +12520,7 @@
  te_io_need_members:0 "At least two countries would join"
  te_io_need_other:0 "The country is not our own"
  te_io_need_outside:0 "We are not a member"
+ te_io_need_settled:0 "The [concept_influence] for a seat we took in the last three days has been counted"
  te_io_need_shallow:0 "The charter is below its highest level"
  te_io_need_sovereign:0 "We conduct our own foreign policy"
  te_io_need_tech:0 "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation"

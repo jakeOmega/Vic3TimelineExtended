@@ -339,7 +339,8 @@ te_io_name_pick = {
 }
 
 # The draft scope:te_io_o opens, its willing countries with it. Each looks again at
-# who has sat down before it, so two that are rivals don't both join.
+# who has sat down before it, so two that are rivals don't both join. A player's
+# draft can be a month old, so a country annexed or subjected since stays out.
 te_io_activate = {
 	scope:te_io_o = {
 		if = {
@@ -349,6 +350,8 @@ te_io_activate = {
 				save_scope_as = te_io_c
 				if = {
 					limit = {
+						is_country_alive = yes
+						te_io_can_act = yes
 						influence >= te_io_price
 						te_io_seat_clear = yes
 					}
@@ -401,7 +404,14 @@ te_io_join = {
 # Has the country looked at each month (te_io_month), and keeps it from a second
 # seat before the first is paid for.
 te_io_seat_mark = {
-	set_variable = { name = te_io_jn days = 32 }
+	# An AI looks at seats once a month; a player waits only for the figure.
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { name = te_io_jn value = 1 days = 32 }
+	}
+	else = {
+		set_variable = { name = te_io_jn value = 1 days = 3 }
+	}
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
@@ -846,6 +856,7 @@ te_io_ai_move = {
 							scope:te_io_o.var:te_io_d < 3
 							te_io_depth_open = yes
 							te_io_deepen_view >= 0
+							authority >= 0
 						}
 						te_io_motion = { M = 2 }
 					}
@@ -1167,6 +1178,10 @@ te_io_teardown = {
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
+	}
+	every_country = {
+		limit = { has_modifier = te_io_forsaken }
+		remove_modifier = te_io_forsaken
 	}
 	every_country = {
 		limit = {
