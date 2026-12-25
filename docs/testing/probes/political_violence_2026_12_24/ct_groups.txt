@@ -1,0 +1,15 @@
+# Our organizations go Underground, the most supported one Armed; the entry opens at the next monthly pulse. Run after a
+# month has passed, so that Private Actors has founded them. te_ct.1's first picture wants the technology absent.
+every_political_movement = {
+	limit = { te_ct_mv_is_org = yes }
+	set_variable = { name = te_pa_stage value = 3 }
+	debug_log = "TE_QA_CT org underground"
+}
+ordered_political_movement = {
+	limit = { te_ct_mv_is_org = yes }
+	order_by = political_movement_support
+	max = 1
+	set_variable = { name = te_pa_stage value = 4 }
+	debug_log = "TE_QA_CT org armed"
+}
+debug_log = "TE_QA_CT groups done"

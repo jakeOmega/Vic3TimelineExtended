@@ -166,6 +166,15 @@ class ColdWarTest(unittest.TestCase):
         self.assertIn("ruler ?= { has_template = te_late_start_RUS_joseph_stalin }", self.events["te_ecw.78"])
         self.assertIn("kill_character", self.text["effects"].split("te_ecw_stalin_dies = {")[1].split("\n}")[0])
 
+    def test_old_age_waits_for_stalins_stroke(self):
+        """The engine draws the day a character dies as he is made: Stalin's was March 4, 1950 in a test game."""
+        start = (MOD / "common/on_actions/zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("set_character_immortal = yes", start)
+        dies = self.text["effects"].split("te_ecw_stalin_dies = {")[1].split("\n}")[0]
+        self.assertLess(dies.index("set_character_immortal = no"), dies.index("kill_character"))
+        self.assertIn("set_character_immortal = no",
+                      self.text["effects"].split("te_ecw_stalin_rules_no_more = {")[1].split("\n}")[0])
+
     def test_the_italian_vote_follows_the_campaign(self):
         real = self.front_wins("italy_american", "italy_soviet", "campaign ?= 1", "te_ecw_prague", "te_ecw_joined")
         alone = self.front_wins("campaign ?= 3")

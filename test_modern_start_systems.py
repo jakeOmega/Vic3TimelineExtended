@@ -1,4 +1,5 @@
 """companions/modern_start_2026: the UN, climate, space and the other systems fit their tables and the main mod."""
+import csv
 import re
 import subprocess
 import sys
@@ -67,7 +68,21 @@ class ModernStartSystemsTest(unittest.TestCase):
         pairs = re.findall(r"name = (\w+)\s+first_country = c:(\w+)\s+second_country = c:(\w+)", treaties)
         self.assertEqual(treaties.count("create_treaty"), len(pairs))
         self.assertEqual(len(pairs), len({frozenset(p[1:]) for p in pairs}))
-        self.assertEqual({p[0] for p in pairs}, set(re.findall(r"^ (\w+):", loc, re.M)))
+        self.assertEqual({p[0] for p in pairs} | {"te_modern_start_treaty_transit"}, set(re.findall(r"^ (\w+):", loc, re.M)))
+
+    def test_landlocked_countries_have_a_way_to_the_sea(self):
+        with (MOD / "data/systems/transit.csv").open(encoding="utf-8", newline="") as f:
+            rows = {row["tag"]: row["through"].split() for row in csv.DictReader(f)}
+        bloc = read(next((MOD / "common/history/power_blocs").glob("*.txt")))
+        junior = set(re.findall(r"member = c:(\w+)", bloc)) - {"GER"}
+        self.assertGreater(len(junior), 20)
+        for tag, through in rows.items():
+            self.assertNotIn(through[-1], rows, f"{tag}'s route ends in a landlocked country")
+            self.assertFalse(junior & {tag, *through}, f"{tag}: the game refuses transit through a junior of a customs union")
+            for near, far in zip(through, through[1:]):
+                self.assertIn(far, rows[near], f"{near} can't pass {tag}'s goods on to {far}")
+        treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_transit.txt")
+        self.assertEqual(sum(map(len, rows.values())), treaties.count("article = transit_rights"))
 
 
 if __name__ == "__main__":

@@ -960,6 +960,9 @@ already have the technology for them:
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
 
+Nor may it take in a whole country of its own nation, by a voluntary union or by a war
+to reunify the two. West Germany leaves Austria alone, for example.
+
 West Germany and East Germany still appear in 1949, because an event makes them. One
 neutral Germany can still come from an event too.
 

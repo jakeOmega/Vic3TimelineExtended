@@ -1,41 +1,114 @@
 ﻿namespace = minor_events_timelineextended
 
+# Arable land from state_arable_land_mult: once a year for every country, and a
+# day after it gets a technology. add_arable_land adds to the whole state
+# region, so the amount due is worked out for the region: each part's land times
+# its own owner's multiplier (state_arable_land_add_script_value). A region
+# several countries share is refreshed by each of them, and all but the first
+# find nothing due. Until 2026-12-25 a shared region got nothing.
 minor_events_timelineextended.1 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		every_scope_state = {
-			limit = {
-				NOT = {
-					state_region = {
-						any_scope_state = {
-							NOT = { owner = ROOT.owner }
+			state_region = {
+				if = {
+					limit = {
+						NOT = { has_variable = te_arable_land_added }
+					}
+					set_variable = {
+						name = te_arable_land_added
+						value = te_region_arable_land_added
+					}
+					# The late start companion mod gives land to each part of a shared region without this
+					# variable (te_late_start_add_split_land): with it on every part, it adds nothing twice.
+					every_scope_state = {
+						limit = {
+							NOT = { has_variable = arable_land_added }
+						}
+						set_variable = {
+							name = arable_land_added
+							value = 0
 						}
 					}
 				}
 			}
-			if = {
-				limit = {
-					NOT = { has_variable = arable_land_added }
-				}
-				set_variable = {
-					name = arable_land_added
-					value = 0
-				}
-			}
 			set_variable = {
-				name = cached_amount
+				name = te_arable_land_due
 				value = state_arable_land_add_script_value
 			}
-			state_region = {
-				add_arable_land = PREV.state_arable_land_add_script_value
+			if = {
+				limit = {
+					OR = {
+						var:te_arable_land_due > 0
+						var:te_arable_land_due < te_arable_land_removal_slack
+					}
+				}
+				# Self-check, once a game (minor_events_timelineextended.11): land added to a shared region reaches
+				# its parts, so the region's base land reads the same a week later
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_arable_shared_check_done }
+						var:te_arable_land_due >= 20
+						state_region = { te_region_arable_land_parts > 1 }
+					}
+					set_global_variable = { name = te_arable_shared_check_done value = yes }
+					state_region = {
+						set_global_variable = { name = te_arable_shared_check_region value = THIS }
+						set_variable = { name = te_arable_shared_check_base value = te_region_arable_land_base }
+					}
+					ROOT = { trigger_event = { id = minor_events_timelineextended.11 days = 7 } }
+				}
+				set_local_variable = {
+					name = te_arable_land_step
+					value = var:te_arable_land_due
+				}
+				state_region = {
+					add_arable_land = PREV.te_arable_land_due_value
+					change_variable = {
+						name = te_arable_land_added
+						add = local_var:te_arable_land_step
+					}
+				}
 			}
-			change_variable = {
-				name = arable_land_added
-				add = var:cached_amount
-			}
+			remove_variable = te_arable_land_due
 		}
+	}
+}
+
+# The self-check's second half. OK: the parts' land rose by what was added to their region. BROKEN: it didn't, so a
+# shared region would be given land again every year (or none arrives); put back the condition that one country holds the
+# region (docs/testing/arable-land-playtest.md).
+minor_events_timelineextended.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		global_var:te_arable_shared_check_region ?= {
+			set_variable = {
+				name = te_arable_shared_check_gap
+				value = {
+					value = te_region_arable_land_base
+					subtract = var:te_arable_shared_check_base
+				}
+			}
+			if = {
+				limit = { var:te_arable_shared_check_gap < 0 }
+				change_variable = { name = te_arable_shared_check_gap multiply = -1 }
+			}
+			if = {
+				limit = { var:te_arable_shared_check_gap <= te_region_arable_land_parts }
+				debug_log = "TE_SELF_CHECK OK arable_shared_region gap=[THIS.Var('te_arable_shared_check_gap').GetValue|2] base_before=[THIS.Var('te_arable_shared_check_base').GetValue|2] added=[THIS.Var('te_arable_land_added').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN arable_shared_region gap=[THIS.Var('te_arable_shared_check_gap').GetValue|2] base_before=[THIS.Var('te_arable_shared_check_base').GetValue|2] added=[THIS.Var('te_arable_land_added').GetValue|2] (the parts of a shared state region did not gain what add_arable_land gave it; docs/testing/arable-land-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log_scopes = yes
+			remove_variable = te_arable_shared_check_gap
+			remove_variable = te_arable_shared_check_base
+		}
+		remove_global_variable = te_arable_shared_check_region
 	}
 }
 

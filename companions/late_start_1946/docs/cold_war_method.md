@@ -100,9 +100,11 @@ Beria may offer East Germany for sale. Either Korea offers and takes an armistic
 Eastern bloc's hold of 1946 (`te_late_start_red_army`) begins to fade when he stops ruling, over five years, and so does
 the quiet inside the Soviet Union (`te_late_start_stalins_order`: 0.4 off every movement's anger and 25 legitimacy). Without it the sixteenth test game had a Soviet civil war in 1949.
 
-An election campaign can seat another man, though the party is the only one: that of March 1950 did in the twenty-second and
-twenty-third test games, and in the second he could no longer be found to be put back. So the Soviet Union's first election is
-that of March 14, 1954. Should he lose office some other way before March 1953, he is put back within the month, unless the Soviet Union has had a revolution or has given up the
+The engine draws a character's day of natural death when the game is made. Stalin's was March 4, 1950 in the twenty-third test
+game, and a man the game made up ruled for a month until the heirs were asked. So he can't die of old age while he rules
+before his stroke, and the question of te_ecw.78 comes back every March until it is settled. An election campaign can seat
+another man too, though the party is the only one, so the Soviet Union's first election is that of March 14, 1954. Should he
+lose office some other way before March 1953, he is put back within the month, unless the Soviet Union has had a revolution or has given up the
 council republic or single-party rule.
 
 **1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through

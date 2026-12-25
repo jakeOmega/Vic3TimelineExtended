@@ -89,6 +89,21 @@ defense treaties, one a pair, in the same form:
 
 Russia's alliance is treaties and not a bloc because a country can be in only one bloc, and its members trade freely with others.
 
+## Landlocked countries
+
+A market without a port or a neighbor's leave to use one trades nothing with the world. In the fourth test game (January 2027 save) 38
+countries were in that state, and the larger economies among them had 0.62 of February's output left in April (the median). `data/systems/transit.csv` gives
+each landlocked country outside the EU a transit rights treaty with the country its goods really pass through, as vanilla gives
+Switzerland in 1836. It joins no market and costs no independence. The table has the sources; rows marked "Unchecked" are
+from memory.
+
+- Behind two or three countries, there is a treaty with each. The game wants a border with the other country, or with one that
+  already lets the goods through.
+- The game refuses transit through a junior member of a customs union, so of the EU only Germany can give it. North
+  Macedonia, Bosnia and Moldova use a neighbor outside the EU instead of the port they really use.
+- Not played yet. `te_modern_start_is_cut_off` counts those still without a way out: `modern_start_transit` checks in February and
+  `_transit_holds` in April, and `cut_off` lines name them each month of 2026.
+
 ## Sources
 
 1. WMO: https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record

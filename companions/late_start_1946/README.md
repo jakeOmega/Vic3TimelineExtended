@@ -11,8 +11,8 @@ lacks, so the build copies the English into the ten other languages every time. 
 commit another language's folder. A translation waits until the events are settled.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. Twenty-three test games (December 23 and 24, 2026)
-played it without a crash, the longest to January 1954.
+events for the settlements that were still open and for NATO. Twenty-four test games (December 23 to 25, 2026)
+played it without a crash, the longest to January 1956.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -46,8 +46,8 @@ played it without a crash, the longest to January 1954.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
 
 `data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
-[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
-from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land technology brings to states
+shared by two countries, and what holds America's workforce near its size of 1946.
 
 ## Public services, debt and gold
 
@@ -146,8 +146,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
   event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland, French
   Indochina and the four of `te_ls_indep`. And
-  it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
-  colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
+  it keeps the AI from uniting India, Indonesia, China or Germany and from taking in a country of its own nation (Austria,
+  say) before 1966 (`te_ai_may_found_unions`), and from freeing all its colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
   Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
   the blocs of the first day carry the years of their real founding.
 - `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
