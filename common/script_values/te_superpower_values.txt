@@ -180,10 +180,31 @@ te_spr_lower_standing = {
 	max = te_spr_standing_b
 }
 
-# Scope: a non-aligned country, its standings read this month. 0 to 1
+# Scope: a non-aligned country. This month's standings, 0 before they are read: the
+# tooltip of the decision walks te_spr_measure without writing them.
+te_spr_st_a_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_a }
+		add = var:te_spr_st_a
+	}
+}
+te_spr_st_b_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_b }
+		add = var:te_spr_st_b
+	}
+}
+# Which of the two it stands closer to: over 0, te_spr_a
+te_spr_lean_calc = {
+	value = te_spr_st_a_now
+	subtract = te_spr_st_b_now
+}
+# Its Weight, 0 to 1
 te_spr_weight_calc = {
-	value = var:te_spr_st_a
-	max = var:te_spr_st_b
+	value = te_spr_st_a_now
+	max = te_spr_st_b_now
 	divide = 50
 	max = 1
 	multiply = {

@@ -341,8 +341,7 @@ te_spr_neutrals = {
 te_spr_measure = {
 	set_variable = { name = te_spr_st_a value = te_spr_standing_a }
 	set_variable = { name = te_spr_st_b value = te_spr_standing_b }
-	set_variable = { name = te_spr_lean value = var:te_spr_st_a }
-	change_variable = { name = te_spr_lean subtract = var:te_spr_st_b }
+	set_variable = { name = te_spr_lean value = te_spr_lean_calc }
 	set_variable = { name = te_spr_w value = te_spr_weight_calc }
 }
 
