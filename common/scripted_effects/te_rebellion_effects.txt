@@ -69,10 +69,12 @@ te_reb_look_over = {
 				NOT = { has_variable = te_reb_ready }
 				te_reb_has_org = no
 			}
-			# without an organization, anger has to last from one look to the next
-			set_variable = { name = te_reb_ready days = 200 }
+			# without an organization, anger has to last from one look to the next (a
+			# look can fall a month late)
+			set_variable = { name = te_reb_ready days = 250 }
 		}
 		else = {
+			set_variable = { name = te_reb_ready days = 250 }
 			te_reb_consider = yes
 		}
 	}
@@ -273,6 +275,12 @@ te_reb_seat_month = {
 		# disbanded, or gone with a revolution's loser
 		limit = { NOT = { exists = var:te_reb_mv } }
 		te_reb_ends = { WHY = 3 }
+	}
+	else_if = {
+		# lost to an uprising or a war and back again: its movement has moved on since
+		limit = { var:te_reb_mv = { NOT = { var:te_reb_seat ?= scope:te_reb_seat } } }
+		te_reb_draw_back = yes
+		te_reb_leave = yes
 	}
 	else_if = {
 		limit = { var:te_reb_mv = { te_reb_in_civil_war = yes } }

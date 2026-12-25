@@ -264,6 +264,59 @@ types te_reb_widget_types
 			}
 		}
 	}
+
+	### The Help page, in te_popups (gui/te_popups.gui). Reads no country, so it
+	### opens from any host (test_te_help_pages.py).
+	type te_rebellions_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_rise"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_rise"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_ground"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_ground"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_answers"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_answers"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_end"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_end"
+		}
+	}
+
+	type te_rebellions_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_rebellions')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_reb_how_header"
+		}
+		blockoverride "popup_list" {
+			te_rebellions_help_body = {}
+		}
+	}
 }
 
 flowcontainer = {
@@ -272,6 +325,13 @@ flowcontainer = {
 	direction = vertical
 	parentanchor = hcenter
 	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_rebellions')]"
+		}
+	}
 
 	te_je_country = {
 		te_reb_panel = {}

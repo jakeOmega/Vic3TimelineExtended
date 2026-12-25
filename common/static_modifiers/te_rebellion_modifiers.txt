@@ -41,6 +41,7 @@ te_reb_veterans_modifier = {
 te_reb_cost_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+	country_te_budget_expense_covert_add = 1
 }
 # x the rebellions we answer with Relief.
 te_reb_relief_modifier = {
