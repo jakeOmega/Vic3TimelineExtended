@@ -151,7 +151,8 @@ class Country:
 
     def __init__(self, fixed_income, surplus, price=1250.0, reserves=0.0, debt=0.0, bureaucracy=50.0, queued=1,
                  weekly_max=20.0, paused=False, at_war=False, bubble=None, income=None, rate=None, era=2.5,
-                 credit=None, crisis=False, constants=None):
+                 credit=None, crisis=False, constants=None, gdp=0.0,
+                 real_credit=None):
         self.fixed_income = float(fixed_income)
         self.surplus = float(surplus)  # net_fixed_income
         self.price = float(price)  # var:te_construction_market_price_stabilizer
@@ -164,7 +165,9 @@ class Country:
         # income in the 1925-1947 run; a financial crisis (te_mon_in_financial_crisis).
         self.rate, self.era, self.crisis = rate, era, crisis
         self.credit = 320.0 * self.fixed_income if credit is None else float(credit)
+        self.real_credit = self.credit if real_credit is None else float(real_credit)
         self.constants = constants
+        self.gdp = float(gdp)  # half of it is the least the ceiling can be (te_credit_limit); 0: `credit` as read
         self.vars = {"te_construction_market_price_stabilizer": self.price}
         if bubble is not None:
             self.vars["bubble_pressure"] = bubble
@@ -182,6 +185,8 @@ class Country:
             "construction_queue_num_queued_government_levels": float(self.queued),
             "modifier:country_max_weekly_construction_progress_add": self.weekly_max,
             "credit": self.credit,
+            "gdp": self.gdp,
+            "principal": self.debt * self.real_credit,
             "construction_cost_medium": UNIVERSITY_POINTS,
             "construction_cost_very_low": ADMINISTRATION_POINTS,
             "construction_cost_very_high": RAILWAY_POINTS,
@@ -1104,6 +1109,17 @@ class TheRate(unittest.TestCase):
                     calm = Country(75817.0, 20000.0, 1256.0, reserves, debt, rate=2.5 + spread)
                     hit = Country(75817.0, 20000.0, 1256.0, reserves, debt, rate=2.5 + spread, crisis=True)
                     self.assertLessEqual(hit.script(), calm.script() + STEP)
+
+    def test_a_wrapped_credit_reads_as_the_engines_floor(self):
+        # A ceiling of 2.6 billion reads 2.6e9 - 2^32; of 5.74 billion, 5.74e9 - 2^32. Half of GDP stands in for both.
+        for ceiling in (2.6e9, 5.74e9):
+            c = Country(1e7, 1e6, credit=ceiling - 2 ** 32, gdp=5e9)
+            self.assertEqual(c.env().value("te_credit_limit"), 2.5e9 + 100000)
+        # With a debt, the real ceiling, though the wrapped figure (6.28e9 - 2^32) is past the floor.
+        c = Country(1e7, 1e6, credit=6.28e9 - 2 ** 32, real_credit=6.28e9, gdp=3e9, debt=0.05)
+        self.assertAlmostEqual(c.env().value("te_credit_limit"), 6.28e9, delta=1e6)
+        c = Country(1e7, 1e6, credit=2e9, gdp=1e9)
+        self.assertEqual(c.env().value("te_credit_limit"), 2e9)
 
     def test_no_credit_at_war_or_in_a_bubble(self):
         # Where the war brake and the banking brake hold the purchase back, no credit offsets them.

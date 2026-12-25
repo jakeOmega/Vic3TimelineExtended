@@ -145,9 +145,20 @@ te_pa_pz_pay_value = {
 }
 
 # Country scope: how much more the treasury holds before the engine drops money over its gold reserve limit
-# (te_pa_pz_pay_in). A treasury in debt has room for the whole debt and the limit.
+# (te_pa_pz_pay_in). A treasury in debt has room for the whole debt and the limit. The limit is about half of GDP and
+# may wrap past 2,147,483,647 as `credit` does (scripting_best_practices.md), which would leave no room and send all the
+# money to the pool: a country with a GDP of 2 billion reads it from its gold and the engine's own ratio, where it holds 1% of it.
 te_pa_pz_treasury_room = {
 	value = gold_reserves_limit
+	if = {
+		limit = {
+			gdp >= 2000000000
+			gold_reserves > 0
+			scaled_gold_reserves >= 0.01
+		}
+		value = gold_reserves
+		divide = scaled_gold_reserves
+	}
 	subtract = gold_reserves
 	min = 0
 }

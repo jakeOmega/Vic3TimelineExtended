@@ -59,7 +59,7 @@ The toggleable subset of these (banking cycle, world war, etc.) is gated on per-
 
 ## Game rules (toggleable systems)
 
-The mod's thirty rules turn its systems on or off at game setup, and can be changed mid-game from the change-country screen. Defaults below; full list in `common/game_rules/extra_game_rules.txt`. Disabled systems hide their journal entry, bypass their on-actions, and skip their events — but baseline content (laws, techs, buildings, modifiers) still applies.
+The mod's thirty-two rules turn its systems on or off at game setup, and can be changed mid-game from the change-country screen. Defaults below; full list in `common/game_rules/extra_game_rules.txt`. Disabled systems hide their journal entry, bypass their on-actions, and skip their events — but baseline content (laws, techs, buildings, modifiers) still applies.
 
 | Rule | Default | What it gates |
 |---|---|---|
@@ -94,6 +94,7 @@ The mod's thirty rules turn its systems on or off at game setup, and can be chan
 | `te_political_violence_rule` | enabled | Political violence: once an extremist group hides or is armed, a journal entry with Threat, Public Fear and Resentment, attacks by small cells, four security doctrines to answer them and the Security Cooperation treaty article. *Disabled*: organizations and their own attacks stay |
 | `te_nationalization_rule` | **disabled** | **Untested.** A country where foreigners own much of the economy gets a Foreign Property journal entry: it can give one owner's government notice, hear its answer (a price, a share in the profits or a refusal), and take its property for the full price, a third or nothing. An owner who isn't paid in full presses a claim, organizes a boycott or threatens war. Disabled: nationalization as in the base game, and the Nationalization Question for new countries |
 | `te_batch_investment_rule` | enabled | A late-game speed measure. Once a country's investors queue hundreds of building levels a week, each building they pick at home is queued as a batch (a tenth of its size, a hundred levels at most; a fiftieth and ten for a building that makes a local good), so the engine's weekly investment pass makes a small fraction of its decisions. Investment abroad stays a level at a time, so less of it goes abroad. Disabled: one level at a time, as in the base game |
+| `te_organizations_rule` | disabled | International organizations beside the power blocs: countries found and join standing bodies for defense, trade or consultation, several at once, and vote on members, on how closely they are bound and on whom they act against. New and not yet played much |
 
 Every rule but `banking_system_rule`, `free_market_construction_rule`,
 `internal_resettlement_rule`, `demographics_rule`, `te_tax_code_rule`, `te_small_economy_construction_rule` and

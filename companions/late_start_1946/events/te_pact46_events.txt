@@ -904,7 +904,6 @@ te_pact46.40 = {
 		default_option = yes
 		custom_tooltip = {
 			text = te_pact46_tt_ankara_offered
-			set_variable = te_pact46_balkan_asks
 			c:TUR ?= { trigger_event = { id = te_pact46.41 days = 8 popup = yes } }
 			c:GRE ?= { trigger_event = { id = te_pact46.42 days = 8 popup = yes } }
 		}

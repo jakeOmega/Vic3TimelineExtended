@@ -21,6 +21,7 @@ te_nation_refresh_source_flags = {
 	set_variable = { name = te_nation_src_monetary value = te_nation_src_monetary_count }
 	set_variable = { name = te_nation_src_inflation value = te_nation_src_inflation_count }
 	set_variable = { name = te_nation_src_sanctions value = te_nation_src_sanctions_count }
+	set_variable = { name = te_nation_src_organizations value = te_nation_src_organizations_count }
 	set_variable = { name = te_nation_src_inheritance value = te_nation_src_inheritance_count }
 	set_variable = { name = te_nation_src_custom_religion value = te_nation_src_custom_religion_count }
 	set_variable = { name = te_nation_src_tax_relief value = te_nation_src_tax_relief_count }
@@ -37,5 +38,5 @@ te_nation_refresh_source_flags = {
 	set_variable = { name = te_nation_src_foreign value = te_nation_src_foreign_count }
 	set_variable = { name = te_nation_src_treaty_aid value = te_nation_src_treaty_aid_count }
 	# Every flag above is set (_ready_limit)
-	set_variable = te_nation_src_set_9ea9c3a9
+	set_variable = te_nation_src_set_c486358f
 }

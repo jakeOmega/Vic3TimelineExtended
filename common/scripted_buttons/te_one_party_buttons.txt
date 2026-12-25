@@ -1,0 +1,360 @@
+﻿# One-party leadership (docs/systems/mod_systems/one_party_leadership.md). The AI presses these too.
+
+te_ops_reward_generals_button = {
+	name = "TE_OPS_REWARD_GENERALS_BUTTON"
+	desc = "TE_OPS_REWARD_GENERALS_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_army
+		NOT = { has_variable = te_ops_rewarding }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_odds_army < 38
+				in_default = no
+				gold_reserves > 0
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		in_default = no
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_reward_generals_tt
+			set_variable = te_ops_rewarding
+			te_ops_reward_commanders = yes
+		}
+	}
+}
+
+te_ops_stop_rewards_button = {
+	name = "TE_OPS_STOP_REWARDS_BUTTON"
+	desc = "TE_OPS_STOP_REWARDS_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_rewarding
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					te_ops_odds_army > 70
+					in_default = yes
+				}
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_stop_rewards_tt
+			te_ops_stop_rewards = yes
+		}
+	}
+}
+
+te_ops_build_security_button = {
+	name = "TE_OPS_BUILD_SECURITY_BUTTON"
+	desc = "TE_OPS_BUILD_SECURITY_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_police
+		NOT = { has_variable = te_ops_policing }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_odds_police < 38
+				authority > 75
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_build_security_tt
+			set_variable = te_ops_policing
+		}
+	}
+}
+
+te_ops_stop_security_button = {
+	name = "TE_OPS_STOP_SECURITY_BUTTON"
+	desc = "TE_OPS_STOP_SECURITY_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_policing
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { authority < 0 }
+			add = 40
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_stop_security_tt
+			remove_variable = te_ops_policing
+		}
+	}
+}
+
+te_ops_give_office_button = {
+	name = "TE_OPS_GIVE_OFFICE_BUTTON"
+	desc = "TE_OPS_GIVE_OFFICE_BUTTON_DESC"
+
+	visible = {
+		te_ops_rival_stands = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_hold < 38
+				authority > 75
+			}
+			add = 30
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ops_office_lock_tt
+			NOT = { has_modifier = te_ops_high_office }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
+	}
+}
+
+te_ops_purge_button = {
+	name = "TE_OPS_PURGE_BUTTON"
+	desc = "TE_OPS_PURGE_BUTTON_DESC"
+
+	visible = {
+		te_ops_rival_stands = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_hold < 45
+				te_ops_odds_police > 45
+				is_at_war = no
+			}
+			add = 15
+			if = {
+				limit = {
+					ruler ?= {
+						OR = {
+							has_trait = cruel
+							has_trait = ruthless
+							has_trait = wrathful
+						}
+					}
+				}
+				add = 30
+			}
+			if = {
+				limit = { var:te_ops_style ?= 2 }
+				add = 20
+			}
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
+		custom_tooltip = {
+			text = te_ops_purge_lock_tt
+			NOT = { has_variable = te_ops_purge_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_purge_tt
+			te_ops_plot_opens = yes
+		}
+		trigger_event = { id = te_one_party.4 popup = yes }
+	}
+}
+
+# The styles of rule. The one in force is named in the status, so its button is hidden.
+
+te_ops_shared_button = {
+	name = "TE_OPS_SHARED_BUTTON"
+	desc = "TE_OPS_SHARED_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_style
+		NOT = { var:te_ops_style ?= 1 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_hold < 45
+				authority > 75
+			}
+			add = 10
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ops_style_lock_tt
+			NOT = { has_variable = te_ops_style_lock }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
+	}
+
+	effect = {
+		te_ops_leave_personal_rule = yes
+		custom_tooltip = {
+			text = te_ops_shared_tt
+			set_variable = { name = te_ops_style value = 1 }
+			set_variable = { name = te_ops_style_lock days = 1825 }
+		}
+	}
+}
+
+te_ops_personal_button = {
+	name = "TE_OPS_PERSONAL_BUTTON"
+	desc = "TE_OPS_PERSONAL_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_style
+		NOT = { var:te_ops_style ?= 2 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ops_hold >= 65
+				ruler ?= {
+					OR = {
+						has_trait = imperious
+						has_trait = ambitious
+						has_trait = cruel
+						has_trait = arrogant
+					}
+				}
+			}
+			add = 15
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ops_personal_needs_tt
+			te_ops_hold >= te_ops_personal_needs
+		}
+		# Its amendment, Collective Leadership, is the opposite.
+		custom_tooltip = {
+			text = te_ops_personal_no_council_tt
+			NOT = { has_law_or_variant = law_type:law_direct_democracy }
+		}
+		custom_tooltip = {
+			text = te_ops_style_lock_tt
+			NOT = { has_variable = te_ops_style_lock }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ops_personal_tt
+			set_variable = { name = te_ops_style value = 2 }
+			set_variable = { name = te_ops_style_lock days = 1825 }
+		}
+	}
+}
+
+te_ops_ordinary_button = {
+	name = "TE_OPS_ORDINARY_BUTTON"
+	desc = "TE_OPS_ORDINARY_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ops_style
+		NOT = { var:te_ops_style ?= 0 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_ops_style ?= 1
+				te_ops_hold >= 65
+			}
+			add = 5
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ops_style_lock_tt
+			NOT = { has_variable = te_ops_style_lock }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
+	}
+
+	effect = {
+		te_ops_leave_personal_rule = yes
+		custom_tooltip = {
+			text = te_ops_ordinary_tt
+			set_variable = { name = te_ops_style value = 0 }
+			set_variable = { name = te_ops_style_lock days = 1825 }
+		}
+	}
+}

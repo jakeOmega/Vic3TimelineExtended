@@ -43,7 +43,7 @@ te_late_start_add_farmland = {
 	s:STATE_CAMPANIA = { add_arable_land = 7 }
 	s:STATE_CAPE_VERDE = { add_arable_land = 1 }
 	s:STATE_CEARA = { add_arable_land = 42 }
-	s:STATE_CELEBES = { add_arable_land = 41 }
+	s:STATE_CELEBES = { add_arable_land = 42 }
 	s:STATE_CENTRAL_HUNGARY = { add_arable_land = 23 }
 	s:STATE_CENTRAL_JAVA = { add_arable_land = 435 }
 	s:STATE_CENTRAL_PROVINCES = { add_arable_land = 95 }
@@ -71,7 +71,7 @@ te_late_start_add_farmland = {
 	s:STATE_EAST_HAUSALAND = { add_arable_land = 36 }
 	s:STATE_EAST_JAVA = { add_arable_land = 182 }
 	s:STATE_EAST_SAHARA = { add_arable_land = 5 }
-	s:STATE_ECUADOR = { add_arable_land = 33 }
+	s:STATE_ECUADOR = { add_arable_land = 32 }
 	s:STATE_ELBE = { add_arable_land = 43 }
 	s:STATE_EQUATEUR = { add_arable_land = 24 }
 	s:STATE_EQUATORIA = { add_arable_land = 32 }
@@ -235,7 +235,8 @@ te_late_start_add_farmland = {
 	s:STATE_WURTTEMBERG = { add_arable_land = 13 }
 	s:STATE_XIAN = { add_arable_land = 10 }
 	s:STATE_YANGHO = { add_arable_land = 10 }
-	s:STATE_YEMEN = { add_arable_land = 142 }
+	s:STATE_YEMEN = { add_arable_land = 157 }
+	s:STATE_YORKSHIRE = { add_arable_land = 1 }
 	s:STATE_YORUBA_STATES = { add_arable_land = 14 }
 	s:STATE_YUNNAN = { add_arable_land = 51 }
 	s:STATE_ZAMBEZI = { add_arable_land = 16 }

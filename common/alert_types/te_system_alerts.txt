@@ -289,3 +289,20 @@ te_lum_leaving = {
 	type = alert
 	color = yellow
 }
+
+# ---- International organizations (organizations.md) -------------------------
+# A motion before one of ours waits for our vote. te_io_votes_due keeps the
+# variable, so nothing here walks a list.
+te_io_vote_open = {
+	script_context = player_country
+	texture = "gfx/interface/icons/luminaries_icons/world.dds"
+
+	valid = {
+		te_io_on = yes
+		var:te_io_due ?= 1
+	}
+
+	open_panel = politics|default
+	type = alert
+	color = yellow
+}
