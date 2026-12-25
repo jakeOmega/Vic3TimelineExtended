@@ -36,6 +36,7 @@ te_late_start_price_fertilizer = { value = market.mg:fertilizer.market_goods_pri
 te_late_start_price_explosives = { value = market.mg:explosives.market_goods_pricier }
 te_late_start_price_dye = { value = market.mg:dye.market_goods_pricier }
 te_late_start_price_porcelain = { value = market.mg:porcelain.market_goods_pricier }
+te_late_start_price_steamers = { value = market.mg:steamers.market_goods_pricier }
 te_late_start_price_merchant_marine = { value = market.mg:merchant_marine.market_goods_pricier }
 te_late_start_price_consumer_appliances = { value = market.mg:consumer_appliances.market_goods_pricier }
 te_late_start_price_small_arms = { value = market.mg:small_arms.market_goods_pricier }
@@ -223,6 +224,42 @@ te_late_start_staffed_trade = {
 			multiply = occupancy
 		}
 	}
+}
+
+# What te_late_start_log_ports prints: a country's port levels, those with staff, and those in ports short of an input
+te_late_start_ports_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_port }
+		add = level
+	}
+}
+
+te_late_start_ports_staffed = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_port }
+		add = {
+			value = level
+			multiply = occupancy
+		}
+	}
+}
+
+te_late_start_ports_short = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_building_type = building_port
+			building_has_goods_shortage = yes
+		}
+		add = level
+	}
+}
+
+te_late_start_ports_quarter = {
+	value = te_late_start_ports_levels
+	divide = 4
 }
 
 te_late_start_levels_infrastructure = {

@@ -56,6 +56,12 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    made no returns of ships, so theirs stay as they are (`UNKNOWN`). A country delivers what it sells of these goods, oil and
    grain before its own people have enough (`FIRM`). Where a country is in both tables, `real_output.csv` decides the goods it
    lists and `exports.csv` the rest.
+   Every country with a port and 140,000 industrial workers (`YARD`) gets a shipyard of its own, and so do five subjects
+   that leave their overlord's market by 1952 (`APART`). The plan had Britain sell steamers to all of them, but in the
+   twenty-fourth test game a dozen got none: a port without any gives a quarter of its ships and hires nobody, and then
+   buys no steamers either. A yard makes far more than a small country's ports use, so it will stand partly idle.
+   Norway's ports follow its merchant fleet (`data/works.csv`), and the ships they sail for others count as sold abroad
+   (`freight`). The calculator doesn't trade ships, so it reads Norway about a tenth too poor.
    Eight small countries sell what they really sold (`data/exports.csv`: Swiss machines, Finnish paper, Uruguayan wool)
    until it pays for all they buy (`paid_for`). Before that the plan let Denmark buy goods for a fifth of its income and
    sell almost nothing. Their centers are sized to four fifths of that trade (`SELLERS`), because the calculator says more

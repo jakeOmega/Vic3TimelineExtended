@@ -549,6 +549,18 @@ class EconomyTest(unittest.TestCase):
             self.assertGreater(levels[tag, maker], 0, f"{tag} {maker}")
             self.assertGreater(levels[tag, "trade_center"], 0, tag)
 
+    def test_ports_have_a_shipyard_behind_them(self):
+        """Without any steamers a port hires nobody and buys none: a dozen countries' ports stood idle for years."""
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                name = re.search(r'building = "building_(\w+)"', part)[1]
+                levels[owner, name] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        for tag in ("NOR", "GRE", "BUL", "CLM", "CUB", "IRE", "POL", "POR", "SIA", "SKO", "GUK", "PHI", "JAP"):
+            self.assertGreater(levels[tag, "port"], 0, tag)
+            self.assertGreater(levels[tag, "shipyard"], 0, tag)
+        self.assertGreaterEqual(levels["NOR", "port"], 12)
+
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
         built = defaultdict(set)
