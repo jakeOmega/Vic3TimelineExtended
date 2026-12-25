@@ -278,7 +278,7 @@ te_cm_chk_conversion = {
 	# ---- cm_conversion_merges_pops: stage 0, a state to watch ----
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v5 }
 			te_cm_system_enabled = yes
 			NOT = { has_global_variable = te_cm_chk_conv_stage }
 		}
@@ -310,7 +310,7 @@ te_cm_chk_conversion = {
 	# A part can sit in two merges (Scottish in British and in Anglophone), so the result is matched as well as the part.
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v5 }
 			te_cm_system_enabled = yes
 			has_global_variable = te_cm_chk_conv_stage
 			global_var:te_cm_chk_conv_stage = 2
@@ -362,6 +362,7 @@ te_cm_chk_conversion_clear = {
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_sum }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_twice }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_exp }
+	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_new }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_pre2 }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_part_first }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_part_second }
@@ -386,14 +387,17 @@ te_cm_chk_conversion_clear = {
 # (te_cm_chk_conv_exp): a part with more pops makes more result pops under either behaviour, and a merge's figure is at
 # least before + that. A game from 1946 read BROKEN at 0, 21, 14, 31 with the part at 28 then 37 pops: a merge predicts
 # 28 and a split 42, not 21 and 35.
-#   no verdict  kept below 3: the predictions are too close, the sample starts over.
+# Since 2026-12-25 (_v5) a part whose new pops (part_second - part_first) are as many as a pass is expected to make
+# gives no verdict: each may be a workplace the first pass never converted, where a merge makes a pop too. Guangxi,
+# September 1947, 63, 73, 76, 98 with the part at 24 then 54 pops, read BROKEN on 22 new pops from 30 new sources.
+#   no verdict  kept below 3, or the part's new pops as above: the predictions are too close, the sample starts over.
 #   OK          after_second is nearer the merge's prediction: twice it is below the two predictions' sum.
 #   BROKEN      nearer the split's prediction or above it: every pass splits off a new pop beside the old one, so the
 #               pops multiply for as long as the merge runs.
 te_cm_chk_conversion_monthly = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v5 }
 			te_cm_system_enabled = yes
 			has_global_variable = te_cm_chk_conv_stage
 			NOT = { has_global_variable = te_cm_chk_conv_wait }
@@ -427,22 +431,30 @@ te_cm_chk_conversion_monthly = {
 			# the result pops that outlived the year beyond the starting count: what the two predictions differ by
 			set_global_variable = { name = te_cm_chk_conv_kept value = global_var:te_cm_chk_conv_pre2 }
 			change_global_variable = { name = te_cm_chk_conv_kept subtract = global_var:te_cm_chk_conv_before }
+			# the part's pops new since the first pass, against what that pass made scaled by the same growth
+			set_global_variable = { name = te_cm_chk_conv_new value = global_var:te_cm_chk_conv_part_second }
+			change_global_variable = { name = te_cm_chk_conv_new subtract = global_var:te_cm_chk_conv_part_first }
+			# the pops a pass makes from nothing: the first pass's, scaled up where the part has more pops now
+			set_global_variable = { name = te_cm_chk_conv_exp value = global_var:te_cm_chk_conv_inc1 }
 			if = {
-				limit = { global_var:te_cm_chk_conv_kept < 3 }
+				limit = {
+					global_var:te_cm_chk_conv_part_first > 0
+					global_var:te_cm_chk_conv_new > 0
+				}
+				change_global_variable = { name = te_cm_chk_conv_exp multiply = global_var:te_cm_chk_conv_part_second }
+				change_global_variable = { name = te_cm_chk_conv_exp divide = global_var:te_cm_chk_conv_part_first }
+			}
+			if = {
+				limit = {
+					OR = {
+						global_var:te_cm_chk_conv_kept < 3
+						global_var:te_cm_chk_conv_new >= global_var:te_cm_chk_conv_exp
+					}
+				}
 				te_cm_chk_conversion_clear = yes
 			}
 			else = {
-				set_global_variable = { name = te_cm_chk_conversion_merges_pops_done_v4 value = yes }
-				# the pops a pass makes from nothing: the first pass's, scaled up where the part has more pops now
-				set_global_variable = { name = te_cm_chk_conv_exp value = global_var:te_cm_chk_conv_inc1 }
-				if = {
-					limit = {
-						global_var:te_cm_chk_conv_part_first > 0
-						global_var:te_cm_chk_conv_part_second > global_var:te_cm_chk_conv_part_first
-					}
-					change_global_variable = { name = te_cm_chk_conv_exp multiply = global_var:te_cm_chk_conv_part_second }
-					change_global_variable = { name = te_cm_chk_conv_exp divide = global_var:te_cm_chk_conv_part_first }
-				}
+				set_global_variable = { name = te_cm_chk_conversion_merges_pops_done_v5 value = yes }
 				# a merge's prediction: the largest of the counts after the first pass and before the second, and the
 				# starting count plus what a pass makes
 				set_global_variable = { name = te_cm_chk_conv_merge value = global_var:te_cm_chk_conv_mid }

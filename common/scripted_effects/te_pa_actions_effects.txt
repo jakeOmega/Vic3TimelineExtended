@@ -916,6 +916,8 @@ te_pa_actions_clear = {
 	te_pa_drop = { VAR = te_pa_move_why }
 	te_pa_drop = { VAR = te_pa_posture_hand }
 	save_scope_as = te_pa_cleared_firm
+	# A petition for protection or investment rights has a state for its target, and the engine logs a comparison of a
+	# state with a company. So a target is asked for a firm's record first (te_pa_init, still on the cleared firm here).
 	scope:te_pa_home = {
 		if = {
 			limit = {
@@ -927,15 +929,19 @@ te_pa_actions_clear = {
 		# The suit petition's end event, open on this firm: its Grant hover's target goes.
 		if = {
 			limit = {
-				has_variable = te_pa_suit_view
-				var:te_pa_suit_view = scope:te_pa_cleared_firm
+				var:te_pa_suit_view ?= {
+					has_variable = te_pa_init
+					this = scope:te_pa_cleared_firm
+				}
 			}
 			remove_variable = te_pa_suit_view
 		}
 		if = {
 			limit = {
-				has_variable = te_pa_move_target
-				var:te_pa_move_target = scope:te_pa_cleared_firm
+				var:te_pa_move_target ?= {
+					has_variable = te_pa_init
+					this = scope:te_pa_cleared_firm
+				}
 			}
 			te_pa_move_lapse = { VERB = 18 }
 		}
@@ -948,8 +954,10 @@ te_pa_actions_clear = {
 		}
 		if = {
 			limit = {
-				has_variable = te_pa_move_cand_target
-				var:te_pa_move_cand_target = scope:te_pa_cleared_firm
+				var:te_pa_move_cand_target ?= {
+					has_variable = te_pa_init
+					this = scope:te_pa_cleared_firm
+				}
 			}
 			te_pa_move_cand_clear = yes
 		}

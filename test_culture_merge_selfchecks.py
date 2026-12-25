@@ -69,7 +69,7 @@ RULE_GATED = tuple(n for n in SELFCHECKS if n not in UNGATED)
 
 
 # A check whose rule changed has its latch renamed, so a game that logged the old verdict logs the new one once.
-RENAMED_LATCHES = {"cm_conversion_merges_pops": "te_cm_chk_conversion_merges_pops_done_v4"}   # #2427
+RENAMED_LATCHES = {"cm_conversion_merges_pops": "te_cm_chk_conversion_merges_pops_done_v5"}   # #2427
 
 
 def latch(name):
@@ -360,7 +360,7 @@ class LatchTest(unittest.TestCase):
     def test_a_check_that_has_spoken_does_not_wake_again(self):
         # Every pass's first limit clause is the cheap once-guard, so a check that has spoken costs one read.
         for name, start in (
-            ("te_cm_chk_conversion_monthly", "NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }"),
+            ("te_cm_chk_conversion_monthly", "NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v5 }"),
             ("te_cm_chk_switch_monthly", "NOT = { has_global_variable = te_cm_chk_switch_homeland_done }"),
             ("te_cm_chk_formation_monthly", "NOT = { has_global_variable = te_cm_chk_formation_keeps_primary_done }"),
         ):
@@ -429,7 +429,8 @@ class LatchTest(unittest.TestCase):
         # #2427: a merge predicts the larger of after_first and before_second, a split before_second + first_pass; no verdict while they are within 3
         self.assertIn("name = te_cm_chk_conv_kept value = global_var:te_cm_chk_conv_pre2 } change_global_variable = "
                       "{ name = te_cm_chk_conv_kept subtract = global_var:te_cm_chk_conv_before }", monthly)
-        self.assertIn("if = { limit = { global_var:te_cm_chk_conv_kept < 3 } te_cm_chk_conversion_clear = yes }", monthly)
+        self.assertIn("if = { limit = { OR = { global_var:te_cm_chk_conv_kept < 3 "
+                      "global_var:te_cm_chk_conv_new >= global_var:te_cm_chk_conv_exp } } te_cm_chk_conversion_clear = yes }", monthly)
         self.assertIn("name = te_cm_chk_conv_split value = global_var:te_cm_chk_conv_pre2 } change_global_variable = "
                       "{ name = te_cm_chk_conv_split add = global_var:te_cm_chk_conv_exp }", monthly)
         self.assertIn("name = te_cm_chk_conv_sum add = global_var:te_cm_chk_conv_merge", monthly)
@@ -439,19 +440,21 @@ class LatchTest(unittest.TestCase):
         self.assertIn("global_var:te_cm_chk_conv_twice < global_var:te_cm_chk_conv_sum", monthly)
         # the latch is set only with a verdict, so a sample too close to call starts over
         self.assertLess(monthly.index("global_var:te_cm_chk_conv_kept < 3"),
-                        monthly.index("name = te_cm_chk_conversion_merges_pops_done_v4 value = yes"))
+                        monthly.index("name = te_cm_chk_conversion_merges_pops_done_v5 value = yes"))
         self.assertNotIn("te_cm_chk_conv_half", text)
 
         # the recorded readings (before, after_first, before_second, after_second) under that rule
         def verdict(before, mid, pre2, now, part1=1, part2=1):
-            if mid - before < 3 or pre2 - before < 3:
-                return None
             made = (mid - before) * max(1, part2 / part1)
+            if mid - before < 3 or pre2 - before < 3 or part2 - part1 >= made:
+                return None
             return "OK" if 2 * now < max(mid, pre2, before + made) + (pre2 + made) else "BROKEN"
         self.assertIn("name = te_cm_chk_conv_exp multiply = global_var:te_cm_chk_conv_part_second", monthly)
         self.assertIn("name = te_cm_chk_conv_exp divide = global_var:te_cm_chk_conv_part_first", monthly)
         self.assertEqual(verdict(0, 21, 14, 31, 28, 37), "OK")  # a 1946 start: the part grew by a third
         self.assertEqual(verdict(0, 21, 14, 41, 28, 37), "BROKEN")
+        self.assertIsNone(verdict(63, 73, 76, 98, 24, 54))  # Guangxi, September 1947: 30 new pops of the part
+        self.assertIn("global_var:te_cm_chk_conv_new >= global_var:te_cm_chk_conv_exp", monthly)
         self.assertEqual(verdict(0, 28, 9, 28), "OK")       # Luebeck, December 1856: the lost pops remade
         self.assertEqual(verdict(0, 5, 4, 15), "BROKEN")    # the QA fixture of April 1862
         self.assertIsNone(verdict(0, 2, 0, 1))              # April 1865: nothing survived the year

@@ -404,3 +404,5 @@ te_pa_sc_pb_med_ratio = {
 te_pa_sc_wk_in_tries = 5
 # The largest rise that still reads as the headquarters' input: 10 times it.
 te_pa_sc_wk_in_most = { value = global_var:te_pa_sc_wk_in_want multiply = 10 }
+# The largest market, in construction buy orders, the check is armed in: an input is some 8 to 18 a week.
+te_pa_sc_wk_in_market = 500
