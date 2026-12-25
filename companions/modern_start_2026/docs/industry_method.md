@@ -1,7 +1,7 @@
 # Industry, 2026: the method
 
-`data/industry.csv` says what each country makes, one row for each country and product, for tuning the economy. Nothing in the
-game reads it. Sources are in `data/sources/industry.csv`. Every figure was looked up on December 25, 2026; one that had to be
+`data/industry.csv` says what each country makes, one row for each country and product, for tuning the economy.
+`build_economy.py` places power plants and nine industries by it ([economy_method.md](economy_method.md)). Sources are in `data/sources/industry.csv`. Every figure was looked up on December 25, 2026; one that had to be
 worked out says "Estimate" in its note. A country the sources leave out has no row, which doesn't mean it makes nothing.
 
 `tools/read_industry.py` writes the products marked * from Our World in Data's tables. The other rows were entered by hand.

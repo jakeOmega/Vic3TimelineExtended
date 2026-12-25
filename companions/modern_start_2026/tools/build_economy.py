@@ -1,4 +1,4 @@
-"""Turn data/economy into the 1946 start's populations and buildings. The method is in docs/economy_method.md.
+"""Turn data/economy into the 2026 start's populations and buildings. The method is in docs/economy_method.md.
 
     build_economy.py            write the game files
     build_economy.py --check    say whether the game files are out of date
@@ -199,25 +199,6 @@ class Recipe:
 
 
 @cache
-def eras() -> dict[str, str]:
-    """{technology: its era}."""
-    import vanilla_parsed
-    from paradox_file_parser import ParadoxFileParser
-    sources = [vanilla_parsed.parsed_entities(("Technologies",))["Technologies"]]
-    for path in sorted((REPO / "common" / "technology" / "technologies").glob("*.txt")):
-        parser = ParadoxFileParser()
-        parser.parse_file(str(path))
-        sources.append(parser.data)
-    return {name.split(":")[-1]: str(body(block["era"])) for source in sources for name, entry in source.items()
-            if isinstance(block := body(entry), dict) and "era" in block}
-
-
-def era(tech: str) -> int:
-    """The number of a technology's era. As text, era_10 would sort before era_2."""
-    return int(eras().get(tech, "era_0").removeprefix("era_"))
-
-
-@cache
 def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
     """The ways a country can run a building: its best base method, with each kind of product it can add. All but the
     richest may run farms, mines and factories a step behind that too, which takes more hands for the same output."""
@@ -357,7 +338,7 @@ def regions() -> dict[str, dict]:
                 caps[kind] = caps.get(kind, 0) + amount
                 if "undiscovered_amount" in item:
                     hidden.add(kind)
-            # The rushes were over by 1946: a gold field still in the ground in 1836 is a mine
+            # The rushes are long over: a gold field still in the ground in 1836 is a mine
             fields = caps.pop("building_gold_field", 0)
             hidden.discard("building_gold_field")
             caps["building_gold_mine"] = caps.get("building_gold_mine", 0) + fields
@@ -890,7 +871,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
 
 @cache
 def wells() -> dict[str, float]:
-    """{country: the oil it pumped in 1946}, from data/oil.csv. One not in it pumped none."""
+    """{country: the oil it pumps}, from data/oil.csv. One not in it pumped none."""
     return defaultdict(float, {r["tag"]: BARREL * float(r["kbd"]) for r in build_map.read_table(DATA / "oil.csv")})
 
 
@@ -910,7 +891,7 @@ def measured() -> dict[str, float]:
 
 @cache
 def gold() -> dict[str, int]:
-    """{country: the gold mines it worked in 1946}, from data/gold.csv. The game turns gold into money, so no buyer asks
+    """{country: the gold mines it works}, from data/gold.csv. The game turns gold into money, so no buyer asks
     for it."""
     return {r["tag"]: round(float(r["tonnes"]) / BULLION) for r in build_map.read_table(DATA / "gold.csv")}
 

@@ -160,3 +160,15 @@ te_modern_start_only_party = {
 		set_variable = te_modern_start_party_named
 	}
 }
+
+# No scope: names the countries near the main mod's State Collapse, which opens under 4 and takes a country down a year later.
+# In run 4 ten were on the way at the end of 2026, small islands and landlocked countries most of them
+te_modern_start_log_poor = {
+	every_country = {
+		limit = {
+			total_population > 0
+			average_sol < 5
+		}
+		debug_log = "TE_MODERN_START poor [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2]"
+	}
+}

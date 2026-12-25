@@ -607,10 +607,10 @@ te_modern_start_power_on = {
 	s:STATE_ASSAM.region_state:BHT ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 	}
-	s:STATE_HYDERABAD.region_state:BHT ?= {
+	s:STATE_CIRCARS.region_state:BHT ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 	}
-	s:STATE_MALWA.region_state:BHT ?= {
+	s:STATE_HYDERABAD.region_state:BHT ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 	}
 	s:STATE_ORISSA.region_state:BHT ?= {
@@ -697,6 +697,8 @@ te_modern_start_power_on = {
 	c:BRD ?= {
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 		te_activate_production_method = { BUILDING = building_graphite_mine PM = pm_settling_ponds }
+		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_mechanized_feeding_lines }
+		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 	}
 	c:BRU ?= {
 		te_activate_production_method = { BUILDING = building_urban_center PM = pm_remote_work }
@@ -1056,11 +1058,11 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_electrics_industry_radio PM = pm_automated_assembly_lines }
 		te_activate_production_method = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
 		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_automated_assembly_lines }
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_massed_produced_plastics }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_3d_printed_porcelain }
 		te_activate_production_method = { BUILDING = building_government_administration PM = pm_internet_communications }
 		te_activate_production_method = { BUILDING = building_graphite_mine PM = pm_tailings_treatment }
@@ -1106,99 +1108,95 @@ te_modern_start_power_on = {
 	}
 	s:STATE_BEIJING.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_CHONGQING.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_DZUNGARIA.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_EASTERN_HUBEI.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_FUJIAN.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
+	}
+	s:STATE_GUANGDONG.region_state:CHI ?= {
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_GUANGXI.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_GUIZHOU.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_HENAN.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_HINGGAN.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 		te_activate_production_method = { BUILDING = building_lead_mine PM = pm_tailings_treatment }
 	}
 	s:STATE_HUNAN.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_JIANGXI.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 	}
 	s:STATE_LHASA.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_copper_mine PM = pm_settling_ponds }
 	}
 	s:STATE_NINGXIA.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_NORTHERN_ANHUI.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 	}
 	s:STATE_NORTHERN_MANCHURIA.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
-	}
-	s:STATE_SHANDONG.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_SHANXI.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-	}
-	s:STATE_SHAOZHOU.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
-	}
-	s:STATE_SHENGJING.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 	}
 	s:STATE_SICHUAN.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 		te_activate_production_method = { BUILDING = building_sulfur_mine PM = pm_tailings_treatment }
 	}
 	s:STATE_SOUTHERN_ANHUI.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_SOUTHERN_MANCHURIA.region_state:CHI ?= {
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 		te_activate_production_method = { BUILDING = building_lead_mine PM = pm_tailings_treatment }
 	}
 	s:STATE_TIANSHAN.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
 	}
 	s:STATE_XIAN.region_state:CHI ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_tailings_treatment }
 		te_activate_production_method = { BUILDING = building_sulfur_mine PM = pm_tailings_treatment }
 	}
+	s:STATE_YUNNAN.region_state:CHI ?= {
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
+	}
 	s:STATE_ZHEJIANG.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 	}
 	s:STATE_ZHILI.region_state:CHI ?= {
-		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
-		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 		te_activate_production_method = { BUILDING = building_sulfur_mine PM = pm_tailings_treatment }
 	}
 	c:CHL ?= {
@@ -1330,8 +1328,8 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_electric_arc_process }
 	}
 	c:CMO ?= {
+		te_activate_production_method = { BUILDING = building_electrics_industry PM = pm_twisted_pair_copper_cables }
 		te_activate_production_method = { BUILDING = building_synthetics_plant_silk PM = pm_elastomeric_blends }
-		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_ventilation_systems }
 	}
 	c:CMR ?= {
 		te_activate_production_method = { BUILDING = building_art_academy PM = pm_broadcast_television }
@@ -3413,15 +3411,16 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_university PM = pm_academic_computing }
 	}
 	c:MWI ?= {
-		te_activate_production_method = { BUILDING = building_arms_industry PM = pm_ventilation_systems }
 		te_activate_production_method = { BUILDING = building_electrics_industry_appliances PM = pm_television }
+		te_activate_production_method = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
-		te_activate_production_method = { BUILDING = building_graphite_mine PM = pm_settling_ponds }
+		te_activate_production_method = { BUILDING = building_graphite_mine PM = pm_tailings_treatment }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_mechanized_feeding_lines }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_activate_production_method = { BUILDING = building_manganese_mine PM = pm_settling_ponds }
+		te_activate_production_method = { BUILDING = building_manganese_mine PM = pm_tailings_treatment }
 		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_aluminum_substitution }
+		te_activate_production_method = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_ventilation_systems }
 	}
 	c:NEP ?= {
@@ -3716,18 +3715,22 @@ te_modern_start_power_on = {
 	}
 	s:STATE_PASHTUNISTAN.region_state:PAK ?= {
 		te_activate_production_method = { BUILDING = building_chemical_plant PM = pm_closed_loop_synthesis }
+		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_basic_oxygen_steelmaking }
 	}
 	s:STATE_QUETTA.region_state:PAK ?= {
 		te_activate_production_method = { BUILDING = building_chemical_plant PM = pm_closed_loop_synthesis }
 	}
 	s:STATE_SINDH.region_state:PAK ?= {
 		te_activate_production_method = { BUILDING = building_chemical_plant PM = pm_closed_loop_synthesis }
-		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_basic_oxygen_steelmaking }
 	}
 	c:PAL ?= {
+		te_activate_production_method = { BUILDING = building_chemical_plant PM = pm_basic_fume_scrubbers }
+		te_activate_production_method = { BUILDING = building_electrics_industry_appliances PM = pm_television }
+		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_integrated_circuits }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
 		te_activate_production_method = { BUILDING = building_logging_camp PM = pm_debarkers_and_chippers }
+		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_basic_oxygen_steelmaking }
 		te_activate_production_method = { BUILDING = building_synthetics_plant_rubber PM = pm_ziegler_natta_catalyzation }
 		te_activate_production_method = { BUILDING = building_synthetics_plant_silk PM = pm_elastomeric_blends }
 		te_activate_production_method = { BUILDING = building_university PM = pm_national_labs }
@@ -4227,9 +4230,11 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_vineyard PM = GMO_plantation_building_vineyard }
 	}
 	s:STATE_AMUR.region_state:RUS ?= {
+		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
 	}
 	s:STATE_ASTRAKHAN.region_state:RUS ?= {
+		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
 	}
 	s:STATE_CHELYABINSK.region_state:RUS ?= {
@@ -4243,7 +4248,6 @@ te_modern_start_power_on = {
 	s:STATE_CRIMEA.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 	}
 	s:STATE_DAGESTAN.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
@@ -4254,7 +4258,6 @@ te_modern_start_power_on = {
 	s:STATE_IRKUTSK.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 	}
 	s:STATE_NORTH_CAUCASUS.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
@@ -4273,6 +4276,9 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
+	}
+	s:STATE_ROSTOV.region_state:RUS ?= {
+		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 	}
 	s:STATE_RYAZAN.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
@@ -4298,9 +4304,6 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
-	}
-	s:STATE_TAURIDA.region_state:RUS ?= {
-		te_activate_production_method = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
 	}
 	s:STATE_TULA.region_state:RUS ?= {
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_computerized_cutting }
@@ -4343,6 +4346,7 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
 		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_automated_assembly_lines }
 		te_activate_production_method = { BUILDING = building_electronic_components_and_semiconductor_industry PM = pm_multicore_processors }
+		te_activate_production_method = { BUILDING = building_explosives_factory PM = pm_ammonium_nitrate_explosives }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_fume_extraction }
@@ -5380,10 +5384,17 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
+	s:STATE_ARKANSAS.region_state:USA ?= {
+		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
+	}
 	s:STATE_CONNECTICUT.region_state:USA ?= {
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
+	s:STATE_DELAWARE.region_state:USA ?= {
+		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
+	}
 	s:STATE_HAWAIIAN_ISLANDS.region_state:USA ?= {
+		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_IDAHO.region_state:USA ?= {
@@ -5394,9 +5405,6 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_IOWA.region_state:USA ?= {
-		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
-	}
-	s:STATE_MAINE.region_state:USA ?= {
 		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 	}
 	s:STATE_MASSACHUSETTS.region_state:USA ?= {
@@ -5412,6 +5420,7 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_HAMPSHIRE.region_state:USA ?= {
+		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_MEXICO.region_state:USA ?= {
@@ -5431,7 +5440,6 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_RHODE_ISLAND.region_state:USA ?= {
-		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_SOUTH_DAKOTA.region_state:USA ?= {
@@ -5445,9 +5453,6 @@ te_modern_start_power_on = {
 	}
 	s:STATE_WASHINGTON.region_state:USA ?= {
 		te_activate_production_method = { BUILDING = building_coal_mine PM = pm_high_pressure_hydraulic_pump_building_coal_mine }
-	}
-	s:STATE_WEST_VIRGINIA.region_state:USA ?= {
-		te_activate_production_method = { BUILDING = building_synthetics_plant PM = pm_distributed_control_systems }
 	}
 	s:STATE_WISCONSIN.region_state:USA ?= {
 		te_activate_production_method = { BUILDING = building_tooling_workshop PM = pm_robotic_assembly_lines_building_tooling_workshop }

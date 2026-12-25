@@ -1133,7 +1133,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 33 region = "STATE_ANTIOQUIA" }
+					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 32 region = "STATE_ANTIOQUIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "GMO_plantation_building_coffee_plantation" "coffee_plantation_mechanical_drying" "default_labour" "pm_steam_rail_transport" "pm_mechanical_harvesters_plantation" }
@@ -2411,7 +2411,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -4438,7 +4438,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ARG" levels = 40 region = "STATE_BUENOS_AIRES" }
+					building = { type = "building_financial_district" country = "c:ARG" levels = 39 region = "STATE_BUENOS_AIRES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_microfiber_blends" "pm_manual_batch_processing" "pm_maintenance" }
@@ -5281,7 +5281,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 4268 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4267 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_3" "pm_maintenance_light" }
@@ -5313,7 +5313,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 21 region = "STATE_CAUCA" }
+					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 22 region = "STATE_CAUCA" }
 				}
 				reserves = 1
 				activate_production_methods = { "GMO_plantation_building_coffee_plantation" "coffee_plantation_mechanical_drying" "default_labour" "pm_steam_rail_transport" "pm_mechanical_harvesters_plantation" }
@@ -5441,7 +5441,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CLM" levels = 8 region = "STATE_ANTIOQUIA" }
+					building = { type = "building_financial_district" country = "c:CLM" levels = 9 region = "STATE_ANTIOQUIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_automation_disabled" "pm_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -5973,7 +5973,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:ARG" levels = 2 region = "STATE_CHACO" }
+					building = { type = "building_cotton_plantation" country = "c:ARG" levels = 1 region = "STATE_CHACO" }
 				}
 				reserves = 1
 				activate_production_methods = { "factory_farm_building_cotton_plantation" "default_labour" "pm_steam_rail_transport" "pm_mechanical_harvesters_plantation" }
@@ -6080,7 +6080,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ARG" levels = 1 region = "STATE_BUENOS_AIRES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_microfiber_blends" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -7418,7 +7418,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:COS" levels = 10 region = "STATE_COSTA_RICA" }
+					building = { type = "building_financial_district" country = "c:COS" levels = 11 region = "STATE_COSTA_RICA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -8001,7 +8001,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -8054,7 +8054,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_predictive_maintenance_systems" "pm_maintenance_heavy" }
@@ -8062,7 +8062,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 16 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 17 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -9224,8 +9224,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_network_infrastructure"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_CALIFORNIA" }
-					company = { type = company_amazon country = "c:USA" levels = 37 }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_CALIFORNIA" }
+					company = { type = company_amazon country = "c:USA" levels = 38 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_bandwidth" "pm_predictive_maintenance_systems" "pm_maintenance_heavy" }
@@ -10324,7 +10324,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 16 region = "STATE_GUAVIARE" }
+					building = { type = "building_coffee_plantation" country = "c:CLM" levels = 15 region = "STATE_GUAVIARE" }
 				}
 				reserves = 1
 				activate_production_methods = { "coffee_plantation_wet_process_mechanical" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -10356,7 +10356,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rice_farm"
 				add_ownership = {
-					building = { type = "building_rice_farm" country = "c:CLM" levels = 30 region = "STATE_GUAVIARE" }
+					building = { type = "building_rice_farm" country = "c:CLM" levels = 31 region = "STATE_GUAVIARE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_herring_meal_farming_building_rice_farm" "pm_no_secondary" "pm_tools_disabled" "pm_improved_crop_rotation" }
@@ -11351,7 +11351,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_cleanroom_fabs" "pm_maintenance" }
+				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
@@ -11431,7 +11431,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -14532,7 +14532,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ARG" levels = 2 region = "STATE_BUENOS_AIRES" }
+					building = { type = "building_financial_district" country = "c:ARG" levels = 3 region = "STATE_BUENOS_AIRES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -15787,7 +15787,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_cleanroom_fabs" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
@@ -15867,7 +15867,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -19495,7 +19495,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_cleanroom_fabs" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
@@ -20306,7 +20306,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_cleanroom_fabs" "pm_maintenance" }
+				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
@@ -20386,7 +20386,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
+				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -26674,7 +26674,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -28540,7 +28540,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ARG" levels = 5 region = "STATE_BUENOS_AIRES" }
+					building = { type = "building_financial_district" country = "c:ARG" levels = 6 region = "STATE_BUENOS_AIRES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -29922,7 +29922,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1134 region = "STATE_SAO_PAULO" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1135 region = "STATE_SAO_PAULO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_3" "pm_maintenance_light" }
@@ -30549,7 +30549,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
@@ -34599,7 +34599,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_biotech_dyes" "pm_distributed_control_systems" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_production" "pm_continuous_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"

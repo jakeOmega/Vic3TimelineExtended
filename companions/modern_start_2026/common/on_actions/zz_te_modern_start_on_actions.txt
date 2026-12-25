@@ -116,6 +116,7 @@ te_modern_start_month = {
 			limit = { game_date < 2027.1.2 }
 			te_modern_start_log_census = yes
 			te_modern_start_log_cut_off = yes
+			te_modern_start_log_poor = yes
 		}
 		if = {
 			limit = {

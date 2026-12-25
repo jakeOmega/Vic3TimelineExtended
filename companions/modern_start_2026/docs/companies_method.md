@@ -18,10 +18,10 @@ and `hand_over()` are those of the 1946 start, in `../../late_start_1946/docs/co
 
 ## Those that wait for their buildings
 
-`build_economy.py` doesn't build software, networks, chips, robots or modern mines yet, and hardly any aircraft in the richest
-countries. In a trial run with this table, 64 companies were founded in 29 countries and 21 got fewer than five levels and were left
-out by themselves: Amazon, Microsoft, Alphabet, Nvidia, Apple, Boeing, Tencent, Alibaba, TSMC, Siemens and others. Once their buildings
-are in, the next run of `build_economy.py` founds them, with no change here. `build_companies.py wanted` lists them.
+`build_economy.py` founds a company once its country has enough of its buildings, and gives it at least its own works. Those of the
+modern industries came in when the economy was rebuilt: Amazon, TSMC and others. `build_companies.py wanted` lists what is still
+missing, mostly works that the map or the plan has no place for: Eni's Egyptian wells, Romania's oil and the advanced materials of a
+later age. Roche, Novo Nordisk and OMV Petrom aren't founded for that reason. The other 82 are.
 
 The files that found the companies (`zz_te_modern_start_companies*` and the names) are written by the same run and have to be committed
 with the building files: companies founded without buildings are closed by the game.

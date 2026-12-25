@@ -88,7 +88,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 2 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -1319,7 +1319,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -1375,7 +1375,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -1400,6 +1400,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_automated_assembly_lines" "pm_maintenance" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_emulsion_explosives" "pm_advanced_process_control_explosives_factory" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -1440,6 +1448,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_global_ports" "pm_modern_cruise_ships" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_chromium_substitution" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -1484,7 +1500,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 12 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 14 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -1547,7 +1563,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -1680,7 +1696,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GER" levels = 8 region = "STATE_BAVARIA" }
+					building = { type = "building_financial_district" country = "c:GER" levels = 9 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3793,7 +3809,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:SPA" levels = 2 region = "STATE_BALEARIC_ISLANDS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
+				activate_production_methods = { "pm_recombinant_growth_hormones" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
 			}
 			create_building = {
 				building = "building_logging_camp"
@@ -4150,7 +4166,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 12 region = "STATE_BASQUE_COUNTRY" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 11 region = "STATE_BASQUE_COUNTRY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -6862,7 +6878,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electrics_industry_appliances"
@@ -7663,7 +7679,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_gold_mine"
@@ -7682,9 +7698,17 @@ BUILDINGS = {
 				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 1 }
+					country = { country = "c:RUS" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_advanced_construction" "pm_computer_aided_design" "pm_construction_no_effect" "pm_maintenance" }
@@ -7696,6 +7720,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
+			}
+			create_building = {
+				building = "building_furniture_manufactory"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -7756,7 +7788,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 7 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -7867,7 +7899,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -8672,7 +8704,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 15 region = "STATE_CATALONIA" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 16 region = "STATE_CATALONIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -9505,7 +9537,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_copper_mine"
@@ -9558,7 +9590,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -9638,7 +9670,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_gas_turbine_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -9694,7 +9726,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -9734,7 +9766,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 22 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 20 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -10212,6 +10244,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+			}
+			create_building = {
+				building = "building_glassworks"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_blow_molding" "pm_modern_design_porcelain" "pm_massed_produced_plastics" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -10799,7 +10839,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -10887,7 +10927,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_chromium_substitution" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_no_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_silk"
@@ -12757,7 +12797,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 18 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 17 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_watertube_boiler_building_paper_mill" "pm_effluent_filtration" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
@@ -13381,7 +13421,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -13482,7 +13522,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -14379,7 +14419,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -16171,7 +16211,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 6 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electrics_industry_appliances"
@@ -16336,7 +16376,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GER" levels = 18 region = "STATE_BAVARIA" }
+					building = { type = "building_financial_district" country = "c:GER" levels = 19 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -16896,7 +16936,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 14 region = "STATE_GALICIA" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 13 region = "STATE_GALICIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -19348,7 +19388,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 45 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 46 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_watertube_boiler_building_paper_mill" "pm_effluent_filtration" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
@@ -20157,7 +20197,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 8 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 7 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_calendered_and_coated_paper" "pm_rotary_valve_engine_building_paper_mill" "pm_waste_fiber_recovery" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
@@ -20396,7 +20436,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -20476,7 +20516,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_chromium_substitution" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_no_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_silk"
@@ -20529,7 +20569,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 11 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 13 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -20600,7 +20640,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 1 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -21284,7 +21324,7 @@ BUILDINGS = {
 					building = { type = "building_wheat_farm" country = "c:RUS" levels = 8 region = "STATE_KALMYKIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_modern_farming" "pm_modern_citrus_orchards" "pm_automated_mechanical_harvesters" "pm_no_precision_environmental_management" }
+				activate_production_methods = { "pm_fertilization" "pm_sugar_beets" "pm_tractors" "pm_no_precision_environmental_management" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -22421,7 +22461,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_gold_mine"
@@ -22442,7 +22482,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -22799,7 +22839,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_enzymatic_processing" "pm_flexible_packaging" "pm_engineered_yeast" "pm_mass_produced_packaged_food" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_enzymatic_processing" "pm_vacuum_canning" "pm_engineered_yeast" "pm_mass_produced_packaged_food" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -22906,9 +22946,17 @@ BUILDINGS = {
 				activate_production_methods = { "pm_medium_bandwidth" "pm_predictive_maintenance_systems" "pm_maintenance_heavy" }
 			}
 			create_building = {
+				building = "building_hydro_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
+			}
+			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 22 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 16 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -24154,8 +24202,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ITA" levels = 9 region = "STATE_LOMBARDY" }
-					company = { type = company_eni country = "c:ITA" levels = 11 }
+					building = { type = "building_financial_district" country = "c:ITA" levels = 10 region = "STATE_LOMBARDY" }
+					company = { type = company_eni country = "c:ITA" levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -24459,7 +24507,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 10 region = "STATE_LEON" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 11 region = "STATE_LEON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -25573,7 +25621,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 18 region = "STATE_LOWER_ANDALUSIA" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 19 region = "STATE_LOWER_ANDALUSIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -26175,7 +26223,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 15 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 16 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -27346,7 +27394,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -27487,7 +27535,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GER" levels = 5 region = "STATE_BAVARIA" }
+					building = { type = "building_financial_district" country = "c:GER" levels = 6 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -27832,7 +27880,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 39 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 40 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -27896,7 +27944,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 4 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 5 region = "STATE_HOME_COUNTIES" }
 					company = { type = company_rolls_royce country = "c:GBR" levels = 27 }
 				}
 				reserves = 1
@@ -29227,7 +29275,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 87 }
+					country = { country = "c:RUS" levels = 86 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_advanced_construction" "pm_computer_aided_design" "pm_construction_no_effect" "pm_maintenance" }
@@ -29243,7 +29291,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_appliances"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 15 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 16 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_personal_electronics" "pm_manual_assembly" "pm_maintenance" }
@@ -29283,7 +29331,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 43 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 42 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
@@ -29388,7 +29436,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 56 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 58 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -29912,7 +29960,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -29965,7 +30013,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -29977,7 +30025,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 14 region = "STATE_NEW_CASTILE" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 13 region = "STATE_NEW_CASTILE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -30336,7 +30384,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -30384,7 +30432,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_enzymatic_processing" "pm_vacuum_canning" "pm_engineered_yeast" "pm_mass_produced_packaged_food" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_enzymatic_processing" "pm_flexible_packaging" "pm_engineered_yeast" "pm_mass_produced_packaged_food" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -30499,17 +30547,9 @@ BUILDINGS = {
 				activate_production_methods = { "pm_medium_bandwidth" "pm_predictive_maintenance_systems" "pm_maintenance_heavy" }
 			}
 			create_building = {
-				building = "building_hydro_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
-			}
-			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 17 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 22 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -31279,7 +31319,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ROM" levels = 1 region = "STATE_WALLACHIA" }
+					building = { type = "building_financial_district" country = "c:ROM" levels = 2 region = "STATE_WALLACHIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -31490,7 +31530,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -31551,7 +31591,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 12 }
+					country = { country = "c:RUS" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_advanced_construction" "pm_computer_aided_design" "pm_construction_no_effect" "pm_maintenance" }
@@ -31567,7 +31607,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_appliances"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_personal_electronics" "pm_manual_assembly" "pm_maintenance" }
@@ -31695,7 +31735,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 7 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 6 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -31735,7 +31775,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 38 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 37 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -32060,7 +32100,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -32085,14 +32125,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
-			}
-			create_building = {
-				building = "building_glassworks"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_modern_design_porcelain" "pm_massed_produced_plastics" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -32153,7 +32185,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 4 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -32180,7 +32212,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_logging_camp"
@@ -32233,7 +32265,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 6 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -32290,7 +32322,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_highway"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 5 }
+					country = { country = "c:RUS" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_highway" "pm_maintenance_heavy" }
@@ -32761,7 +32793,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -32846,7 +32878,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 5 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 6 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -33417,7 +33449,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -36055,7 +36087,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -36243,7 +36275,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -36339,7 +36371,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_no_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
+				activate_production_methods = { "pm_chromium_substitution" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_silk"
@@ -36380,6 +36412,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_internet_communications" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
+			}
+			create_building = {
+				building = "building_railway"
+				add_ownership = {
+					country = { country = "c:RUS" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_network_infrastructure"
@@ -36759,7 +36799,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -36791,7 +36831,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -36858,14 +36898,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_electric_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
 			}
 			create_building = {
-				building = "building_paper_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_calendered_and_coated_paper" "pm_rotary_valve_engine_building_paper_mill" "pm_waste_fiber_recovery" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
-			}
-			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
@@ -36916,7 +36948,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 12 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 10 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -37151,7 +37183,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:FRA" levels = 2 region = "STATE_SAVOY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_fertilization" "pm_sugar_beets" "pm_tractors" "pm_improved_crop_rotation" }
+				activate_production_methods = { "pm_modern_farming" "pm_modern_citrus_orchards" "pm_automated_mechanical_harvesters" "pm_improved_crop_rotation" }
 			}
 			create_building = {
 				building = "building_automotive_industry"
@@ -37853,7 +37885,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 5 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_electrics_industry_appliances"
@@ -38026,7 +38058,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GER" levels = 21 region = "STATE_BAVARIA" }
+					building = { type = "building_financial_district" country = "c:GER" levels = 19 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -39379,7 +39411,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -39699,7 +39731,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 1 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -39768,7 +39800,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:ITA" levels = 4 region = "STATE_LOMBARDY" }
+					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -39859,7 +39891,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -39884,6 +39916,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_automated_assembly_lines" "pm_maintenance" }
+			}
+			create_building = {
+				building = "building_explosives_factory"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_emulsion_explosives" "pm_advanced_process_control_explosives_factory" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -39968,7 +40008,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 19 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 20 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -40224,7 +40264,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -40291,6 +40331,22 @@ BUILDINGS = {
 				activate_production_methods = { "pm_electric_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
 			}
 			create_building = {
+				building = "building_paper_mill"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_calendered_and_coated_paper" "pm_rotary_valve_engine_building_paper_mill" "pm_waste_fiber_recovery" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_no_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
+			}
+			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
@@ -40341,7 +40397,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 18 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 21 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -40587,7 +40643,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SWE" levels = 10 region = "STATE_SVEALAND" }
+					building = { type = "building_financial_district" country = "c:SWE" levels = 11 region = "STATE_SVEALAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_permanent_press" "pm_customized_clothing" "pm_mechanized_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -41274,7 +41330,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -41423,7 +41479,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 17 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 18 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -41487,7 +41543,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -41554,7 +41610,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -41579,14 +41635,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_automated_assembly_lines" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_explosives_factory"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_emulsion_explosives" "pm_advanced_process_control_explosives_factory" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -41627,14 +41675,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_global_ports" "pm_modern_cruise_ships" "pm_no_emissions_control" "pm_maintenance_graded_light" }
-			}
-			create_building = {
-				building = "building_steel_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_chromium_substitution" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -41679,7 +41719,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 12 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 9 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -42374,7 +42414,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 9 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 8 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_calendered_and_coated_paper" "pm_rotary_valve_engine_building_paper_mill" "pm_waste_fiber_recovery" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
@@ -42932,7 +42972,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 3 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -42964,7 +43004,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -42989,14 +43029,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_automated_assembly_lines" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_explosives_factory"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_emulsion_explosives" "pm_advanced_process_control_explosives_factory" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -43029,14 +43061,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_gas_turbine_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
-			}
-			create_building = {
-				building = "building_steel_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_no_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -43081,7 +43105,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 14 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 9 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -43392,7 +43416,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -43445,7 +43469,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -43684,7 +43708,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_iron_mine"
@@ -43753,7 +43777,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 6 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 7 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -43929,7 +43953,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 24 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 25 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -43992,7 +44016,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_fiber_optics" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -44077,7 +44101,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 5 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -44254,7 +44278,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_LOMBARDY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_houseware_plastics" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -44834,7 +44858,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_copper_mine"
@@ -45584,7 +45608,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SPA" levels = 15 region = "STATE_VALENCIA" }
+					building = { type = "building_manor_house" country = "c:SPA" levels = 16 region = "STATE_VALENCIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_simple_ranch" "pm_mechanized_feeding_lines" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -46326,7 +46350,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_highway"
 				add_ownership = {
-					country = { country = "c:RUS" levels = 1 }
+					country = { country = "c:RUS" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_highway" "pm_maintenance_heavy" }
@@ -46671,7 +46695,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -46711,7 +46735,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -46780,7 +46804,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -49968,7 +49992,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GER" levels = 9 region = "STATE_BAVARIA" }
+					building = { type = "building_financial_district" country = "c:GER" levels = 10 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_automated_assembly_lines" "pm_maintenance" }
@@ -50256,7 +50280,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+				activate_production_methods = { "pm_polymerization_processes" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -50349,7 +50373,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:RUS" levels = 7 region = "STATE_MOSCOW" }
+					building = { type = "building_financial_district" country = "c:RUS" levels = 6 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -50521,7 +50545,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 21 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 20 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_watertube_boiler_building_paper_mill" "pm_effluent_filtration" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }

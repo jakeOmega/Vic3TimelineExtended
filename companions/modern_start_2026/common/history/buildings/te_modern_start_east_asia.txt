@@ -979,7 +979,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 23 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -987,7 +987,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 203 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 207 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2011,7 +2011,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -2043,7 +2043,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -2115,7 +2115,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 14 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -2160,7 +2160,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -2168,7 +2168,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 35 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 39 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2527,7 +2527,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -2575,7 +2575,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 17 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -2607,7 +2607,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -2679,7 +2679,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 23 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -2700,7 +2700,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 11 }
+					country = { country = "c:CHI" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -2724,7 +2724,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -2732,7 +2732,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 74 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 79 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2811,7 +2811,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -2859,7 +2859,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -2867,7 +2867,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -2875,7 +2875,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -3000,7 +3000,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 19 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3420,7 +3420,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -3468,7 +3468,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -3484,7 +3484,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -3492,7 +3492,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -3580,7 +3580,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -3633,7 +3633,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 19 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3724,7 +3724,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_hydrogen_fuel_cell_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
+				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -3761,7 +3761,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4101,7 +4101,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 20 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 19 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -4109,7 +4109,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 166 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 169 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4360,7 +4360,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 33 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -4381,7 +4381,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 35 }
+					country = { country = "c:CHI" levels = 34 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -4413,7 +4413,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 154 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 153 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4652,15 +4652,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 64 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
-			}
-			create_building = {
-				building = "building_tourism_industry"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_modern_tourism" "pm_maintenance" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -4681,7 +4673,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 25 }
+					country = { country = "c:CHI" levels = 22 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -4713,7 +4705,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 18 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 17 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -4721,7 +4713,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 157 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 158 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4805,7 +4797,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 81 region = "STATE_HENAN" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 80 region = "STATE_HENAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
@@ -4912,7 +4904,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 14 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -4984,7 +4976,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 45 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -5005,7 +4997,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 36 }
+					country = { country = "c:CHI" levels = 38 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -5037,7 +5029,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 17 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 18 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -5045,7 +5037,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 159 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 160 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -5120,7 +5112,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -5168,7 +5160,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 16 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -5200,7 +5192,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -5272,7 +5264,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -5317,7 +5309,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -5325,7 +5317,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 100 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 96 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -5992,7 +5984,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 14 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -6040,7 +6032,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -6072,7 +6064,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -6144,7 +6136,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 21 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -6165,7 +6157,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 24 }
+					country = { country = "c:CHI" levels = 22 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -6189,7 +6181,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -6197,7 +6189,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 95 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 85 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -6332,7 +6324,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -6340,7 +6332,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -6348,7 +6340,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -6473,7 +6465,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_hydro_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -6489,7 +6481,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -6628,7 +6620,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -6676,7 +6668,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -6692,7 +6684,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -6700,7 +6692,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -6772,7 +6764,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -6825,7 +6817,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 56 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 54 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -8201,7 +8193,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sugar_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:LAO" levels = 2 region = "STATE_LAOS" }
+					building = { type = "building_manor_house" country = "c:LAO" levels = 3 region = "STATE_LAOS" }
 				}
 				reserves = 1
 				activate_production_methods = { "factory_farm_building_sugar_plantation" "centrifugal_machine_sugar" "default_labour" "pm_partial_bulk_transport" "pm_hand_harvesting" "pm_no_carbon_capture_refinement_building_sugar_plantation" }
@@ -9297,7 +9289,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -9305,7 +9297,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -9313,7 +9305,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -9329,7 +9321,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
+				activate_production_methods = { "pm_hydrogen_fuel_cell_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
 			}
 			create_building = {
 				building = "building_paper_mill"
@@ -9406,7 +9398,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 7 }
+					country = { country = "c:CHI" levels = 8 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -9430,7 +9422,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -9438,7 +9430,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -9485,7 +9477,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -9533,7 +9525,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -9541,7 +9533,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -9549,7 +9541,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -9621,7 +9613,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -9642,7 +9634,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 4 }
+					country = { country = "c:CHI" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -9674,7 +9666,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -9929,7 +9921,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 47 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -9950,7 +9942,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 23 }
+					country = { country = "c:CHI" levels = 21 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -9982,7 +9974,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 110 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 108 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -10073,7 +10065,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -10121,7 +10113,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -10153,7 +10145,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -10225,7 +10217,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 18 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -10246,7 +10238,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 11 }
+					country = { country = "c:CHI" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -10278,7 +10270,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 44 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 35 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -10310,7 +10302,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 1 region = "STATE_MOSCOW" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_ore_sorting_and_separation_technology_coal_mine" "pm_rail_transport_mine" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
 				building = "building_fishing_wharf"
@@ -10748,7 +10740,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -10780,7 +10772,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -10788,7 +10780,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -10804,7 +10796,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
+				activate_production_methods = { "pm_hydrogen_fuel_cell_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
 			}
 			create_building = {
 				building = "building_paper_mill"
@@ -10881,7 +10873,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_hydro_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -10889,7 +10881,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -10897,7 +10889,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 16 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -11217,7 +11209,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_fishing_wharf" country = "c:NKO" levels = 7 region = "STATE_SARIWON" }
+					building = { type = "building_fishing_wharf" country = "c:NKO" levels = 8 region = "STATE_SARIWON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_flash_freezing_building_fishing_wharf" }
@@ -11783,7 +11775,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tea_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 96 region = "STATE_SHANDONG" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 97 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tea_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -11939,7 +11931,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 200 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 198 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -11964,7 +11956,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 120 }
+					country = { country = "c:CHI" levels = 121 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_global_ports" "pm_modern_cruise_ships" "pm_basic_emissions_control" "pm_maintenance_graded_light" }
@@ -12109,7 +12101,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 9380 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 9383 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_3" "pm_maintenance_light" }
@@ -12200,7 +12192,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -12248,7 +12240,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -12280,7 +12272,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -12352,7 +12344,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -12405,7 +12397,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 68 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 63 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -12683,7 +12675,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 79 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 80 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_hydrogen_direct_reduction" "pm_continuous_casting" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
@@ -12691,7 +12683,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant_rubber"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 41 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 40 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_neodymium_catalyzation" "pm_advanced_process_control" "pm_maintenance" }
@@ -12772,7 +12764,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 314 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 316 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -13063,7 +13055,15 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 62 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+			}
+			create_building = {
+				building = "building_tourism_industry"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_modern_tourism" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_university"
@@ -13084,7 +13084,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 33 }
+					country = { country = "c:CHI" levels = 36 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -13116,7 +13116,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 21 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 20 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -13124,7 +13124,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 173 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 179 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -13467,7 +13467,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -13515,7 +13515,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -13547,7 +13547,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -13619,7 +13619,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 18 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -13664,7 +13664,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -13672,7 +13672,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 50 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 56 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -13767,7 +13767,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -13815,7 +13815,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -13823,7 +13823,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -13831,7 +13831,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -13847,7 +13847,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_hydrogen_fuel_cell_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
+				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
 			}
 			create_building = {
 				building = "building_paper_mill"
@@ -13924,7 +13924,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 7 }
+					country = { country = "c:CHI" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -13948,7 +13948,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -13956,7 +13956,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -14211,7 +14211,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 47 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -14232,7 +14232,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 25 }
+					country = { country = "c:CHI" levels = 27 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -14264,7 +14264,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 133 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 135 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -14359,7 +14359,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 13 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -14407,7 +14407,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 13 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -14439,7 +14439,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -14527,7 +14527,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 19 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -14548,7 +14548,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 15 }
+					country = { country = "c:CHI" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -14572,7 +14572,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -14580,7 +14580,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 53 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 60 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -14627,7 +14627,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -14675,7 +14675,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
+				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -14707,7 +14707,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -14776,10 +14776,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 16 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -14800,7 +14800,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 1 }
+					country = { country = "c:CHI" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -14824,7 +14824,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 56 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 49 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -15822,7 +15822,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MGL" levels = 14 region = "STATE_URGA" }
+					building = { type = "building_financial_district" country = "c:MGL" levels = 15 region = "STATE_URGA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -15850,14 +15850,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_engines" "pm_rotary_valve_engine_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
-			}
-			create_building = {
-				building = "building_textile_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MGL" levels = 1 region = "STATE_URGA" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_electric_sewing_machines" "pm_no_luxury_clothes" "pm_mechanized_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -15929,7 +15921,7 @@ BUILDINGS = {
 					building = { type = "building_wheat_farm" country = "c:RUS" levels = 1 region = "STATE_URGA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_fertilization" "pm_sugar_beets" "pm_tractors" "pm_no_precision_environmental_management" }
+				activate_production_methods = { "pm_modern_farming" "pm_modern_citrus_orchards" "pm_automated_mechanical_harvesters" "pm_no_precision_environmental_management" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -16096,7 +16088,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MGL" levels = 5 region = "STATE_URGA" }
+					building = { type = "building_financial_district" country = "c:MGL" levels = 6 region = "STATE_URGA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_sewing_machines" "pm_no_luxury_clothes" "pm_mechanized_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -16279,7 +16271,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -16287,7 +16279,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_made_to_order_furniture" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -16295,7 +16287,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -16404,7 +16396,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_hydro_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -16412,7 +16404,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -16420,7 +16412,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -16511,7 +16503,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_electric_cars" "pm_no_tank_production" "pm_robotic_assembly_lines" "pm_basic_emissions_control" "pm_maintenance" "pm_carbon_capture_na_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -16559,7 +16551,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 12 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_integrated_circuits" "pm_manual_assembly" "pm_maintenance" }
+				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_explosives_factory"
@@ -16591,7 +16583,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -16663,7 +16655,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 17 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -16716,7 +16708,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 44 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 52 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -17172,10 +17164,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_glassworks"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 14 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 13 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_blow_molding" "pm_3d_printed_porcelain" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
+				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_highway"
@@ -17247,7 +17239,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 43 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -17268,7 +17260,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 16 }
+					country = { country = "c:CHI" levels = 14 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automated_loading_and_unloading" "pm_maglev_trains" "pm_maintenance_graded_light" }
@@ -17300,7 +17292,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 95 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 91 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -17496,7 +17488,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 100 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 99 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -17552,7 +17544,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant_rubber"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 23 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 24 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_neodymium_catalyzation" "pm_advanced_process_control" "pm_maintenance" }
@@ -17844,7 +17836,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_glassworks"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 29 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 28 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_leaded_glass" "pm_3d_printed_porcelain" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
@@ -17932,7 +17924,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 85 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 86 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_robotics" "pm_robotic_assembly_lines_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -17996,7 +17988,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_renewable_energy_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 23 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_renewable_power" "pm_power_integrated_smart_systems" "pm_maintenance_heavy" }
@@ -18004,7 +17996,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 210 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 214 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_integrated_smart_systems" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }

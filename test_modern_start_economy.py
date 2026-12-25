@@ -267,5 +267,62 @@ class ServicesTest(unittest.TestCase):
         self.assertEqual({""}, {row["treasury"] for row in self.tool.rows().values()})
 
 
+class ModernEconomyTest(EconomyTest):
+    """The building files fit the tables of what countries really make (docs/economy_method.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.levels, cls.places = Counter(), Counter()
+        for path in sorted((MOD / "common" / "history" / "buildings").glob("*.txt")):
+            tag = state = ""
+            for part in re.split(r"(?=s:STATE_\w+ = \{|region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
+                if m := re.match(r"s:STATE_(\w+)", part):
+                    state = m[1]
+                elif m := re.match(r"region_state:(\w+)", part):
+                    tag = m[1]
+                elif m := re.match(r'create_building = \{\s*building = "?building_(\w+)', part):
+                    n = sum(int(x) for x in re.findall(r"levels = (\d+)", part))
+                    cls.levels[tag, m[1]] += n
+                    cls.places[state, m[1]] += n
+
+    def most(self, building, among=6):
+        """The countries with the most levels of a building, largest first."""
+        found = Counter({tag: n for (tag, b), n in self.levels.items() if b == building})
+        return [tag for tag, _ in found.most_common(among)]
+
+    def test_industries_lead_where_they_really_do(self):
+        self.assertEqual("CHI", self.most("steel_mill")[0])
+        self.assertLessEqual({"CHI", "SKO", "JAP"}, set(self.most("shipyard")))
+        self.assertIn("USA", self.most("aerospace_industry", 3))
+        self.assertLessEqual({"CHI", "USA", "JAP", "SKO"}, set(self.most("electronic_components_and_semiconductor_industry", 8)))
+
+    def test_ores_are_dug_where_they_really_are(self):
+        self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine")))
+        self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine")))
+        self.assertLessEqual({"AST", "CHL"}, set(self.most("lithium_mine")))
+        self.assertEqual("CHI", self.most("rare_earth_metals_mine")[0])
+
+    def test_power_follows_each_countrys_own_mix(self):
+        self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)
+        self.assertGreater(self.levels["NOR", "hydro_plant"], self.levels["NOR", "power_plant"])
+        self.assertEqual(0, self.levels["AST", "nuclear_plant"])
+        self.assertEqual(0, self.levels["ITA", "nuclear_plant"])
+
+    def test_dams_stand_on_rivers(self):
+        rivers = {r["state"] for r in table("rivers.csv")}
+        self.assertEqual(set(), {s for (s, b), n in self.places.items() if b == "hydro_plant" and n} - rivers)
+
+    def test_small_countries_can_trade(self):
+        for tag in ("CMO", "TNG", "VCT", "MLD", "BST"):
+            self.assertGreater(self.levels[tag, "trade_center"], 0, tag)
+
+    def test_credit_is_only_read_where_it_is_put_right(self):
+        # The trigger wraps past 2^31 (docs/budgets_method.md)
+        for path in (MOD / "common").rglob("*.txt"):
+            if "te_modern_start_budget_credit = {" not in (text := path.read_text(encoding="utf-8-sig")):
+                self.assertNotRegex(text, r"(?m)^[^#\n]*(= credit\b|\bcredit [<>])", path.name)
+
+
 if __name__ == "__main__":
     unittest.main()
