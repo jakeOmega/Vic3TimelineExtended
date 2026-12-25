@@ -7,8 +7,8 @@
     python3 scripts/image_pipeline/gen_loading_screens.py write                           # the picked ones
 
 `render` loads the model once and skips what is up to date. Set a scene's `seed`
-to the render you picked; `write` makes gfx/loadingscreens/te_load_<name>.dds
-of every scene that has one. The game shows any picture in that folder at
+to the render you picked; `write` covers any lettering in it (PATCHES) and makes
+gfx/loadingscreens/te_load_<name>.dds of every scene that has one. The game shows any picture in that folder at
 random, so nothing else is wired.
 
 The scenes follow the base game's own screens: a painted moment of ordinary
@@ -40,22 +40,22 @@ LOOSE = ("loose gouache concept painting, broad visible brush strokes, soft edge
 SCENES = {
     # Mid-century
     "assembly_line": ("midcentury", "A 1950s car factory, a line of rounded pale green car bodies on a conveyor, a few "
-                      "workers in blue overalls fitting doors, tall windows with dusty sunbeams", None),
+                      "workers in blue overalls fitting doors, tall windows with dusty sunbeams", 0),
     "suburb": ("midcentury", "A new American suburb in 1955 seen from a low hill, curving streets of identical small box "
                "houses with smooth pastel painted walls and low gray shingle roofs, some still bare wooden frames, two "
                "carpenters nailing a roof frame in the foreground, thin young trees, a rounded turquoise car", None, LOOSE),
     "container_port": ("midcentury", "A 1960s harbor at dawn, dockers in flat caps standing on the quay watching a crane "
-                       "lift a plain steel container onto a cargo ship, older sail-rigged barges behind, gulls", None),
+                       "lift a plain steel container onto a cargo ship, older sail-rigged barges behind, gulls", 0),
     "launch_steppe": ("midcentury", "A dry grass steppe in the 1950s, a small group of engineers in long coats seen from "
-                      "behind beside a parked truck, a distant white rocket climbing on a column of flame", None),
+                      "behind beside a parked truck, a distant white rocket climbing on a column of flame", 0),
     # Modern
     "wheat_harvest": ("modern", "Three plain green combine harvesters seen from behind and far off, cutting a huge wheat field "
                       "side by side, dust trailing from them, a farmer and a child standing in the stubble in the "
                       "foreground with their backs to us, white wind turbines on the horizon", None, LOOSE),
     "tower_builders": ("modern", "Construction workers in hard hats and harnesses standing on steel beams high above a "
-                       "hazy modern city of glass towers at sunrise, a tower crane beside them", None),
+                       "hazy modern city of glass towers at sunrise, a tower crane beside them", 2),
     "offshore_wind": ("modern", "A work boat with a crew in orange survival suits approaching tall white wind turbines "
-                      "on a green choppy sea, broken clouds and sun shafts", None),
+                      "on a green choppy sea, broken clouds and sun shafts", 0),
     "night_market": ("modern", "A riverside park at dusk with open food stalls under plain striped canvas awnings and strings of "
                      "round paper lanterns, cooks at steaming pans, families eating at long wooden tables, a skyline of "
                      "tall glass towers across the water", None, LOOSE),
@@ -64,17 +64,47 @@ SCENES = {
                 "horizon, gray sea on one side, on the other a futuristic city far below the water line, slender white "
                 "towers with gardens on every floor, elevated maglev tracks, small flying craft", None, LOOSE),
     "lunar_base": ("future", "The gray surface of the Moon in hard sunlight, three astronauts in white suits unloading "
-                   "crates from a squat lander, low domes half buried in dust, the blue Earth in a black sky", None),
+                   "crates from a squat lander, low domes half buried in dust, the blue Earth in a black sky", 2),
     "mars_greenhouse": ("future", "Inside a long arched greenhouse on Mars, settlers in work clothes tending rows of "
-                        "green crops, red desert and pale pink sky beyond the clear panels", None),
+                        "green crops, red desert and pale pink sky beyond the clear panels", 2),
     "shipyard_orbit": ("future", "Three astronauts in bulky white space suits and round helmets welding the bare metal ribs of a "
                        "huge unfinished spaceship, blue sparks, the curve of a cloudy blue planet below them, black sky, "
                        "hard sunlight from one side", None, LOOSE),
 }
 
+# Lettering the model painted into a pick (signatures, a ship's name, a plate), covered by a nearby piece of
+# the same picture: name: [(box to cover, box to take)], in the render's own pixels.
+PATCHES = {
+    "assembly_line": [((389, 433, 429, 455), (389, 416, 429, 432))],
+    "container_port": [((1270, 702, 1340, 742), (1270, 660, 1340, 700)), ((122, 410, 180, 430), (122, 432, 180, 452)),
+                       ((660, 205, 697, 295), (660, 297, 697, 321))],
+    "launch_steppe": [((1232, 730, 1288, 768), (1168, 730, 1224, 768)), ((1316, 757, 1344, 768), (1288, 757, 1316, 768))],
+    "lunar_base": [((36, 736, 70, 768), (68, 736, 86, 768)), ((0, 736, 48, 768), (44, 736, 86, 768))],
+    "mars_greenhouse": [((1322, 754, 1344, 768), (1322, 740, 1344, 754))],
+    "offshore_wind": [((1276, 753, 1344, 768), (1276, 738, 1344, 753))],
+}
+
 
 def prompts() -> dict[str, str]:
     return {name: f"{scene}, {(*style, STYLE)[0]}" for name, (_, scene, _, *style) in SCENES.items()}
+
+
+def patch(im, name: str):
+    """The picture with its PATCHES laid over it, each with a soft edge."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = im.convert("RGB")
+    for (x0, y0, x1, y1), source in PATCHES.get(name, []):
+        # A side on the picture's border stays hard: there is nothing beyond it to blend with.
+        left, top = 0 if x0 == 0 else 3, 0 if y0 == 0 else 3
+        right, bottom = 0 if x1 == im.width else 3, 0 if y1 == im.height else 3
+        size = (x1 - x0, y1 - y0)
+        mask = Image.new("L", (size[0] + 40, size[1] + 40), 0)
+        ImageDraw.Draw(mask).rectangle((20 + left if left else 0, 20 + top if top else 0,
+                                        19 + size[0] - right if right else mask.width,
+                                        19 + size[1] - bottom if bottom else mask.height), fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(1.5)).crop((20, 20, 20 + size[0], 20 + size[1]))
+        im.paste(im.crop(source).resize(size, Image.LANCZOS), (x0, y0), mask)
+    return im
 
 
 def fit(im):
@@ -123,7 +153,7 @@ def write(names) -> None:
         if seed is None:
             continue
         with Image.open(WORK / "raw" / f"{name}__s{seed}.png") as im:
-            write_dxt(fit(im), OUT / f"te_load_{name}.dds")
+            write_dxt(fit(patch(im, name)), OUT / f"te_load_{name}.dds")
         print(f"te_load_{name}.dds")
 
 

@@ -3371,7 +3371,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_nanobot_assemblers": {"subject": "a swarm of tiny nanobots assembling a big wrench", "seed": 3},
         "pm_nanorobots": {"subject": "a cloud of tiny glowing nanorobots forming the shape of a hand", "seed": 0},
         "pm_consciousness_network_open": {"subject": "a ring of human heads in profile linked by glowing lines, an open hand at the centre", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
-        "pm_consciousness_network_communion": {"subject": "one tall thick solid candle with a big solid flame, with five human heads in profile in a ring around it linked by glowing lines", "seed": None, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
+        # Its flame came out yellow, which compose drops: it was painted black in the raw render before compose.
+        "pm_consciousness_network_communion": {"subject": "one tall thick solid candle with a big solid flame, with five human heads in profile in a ring around it linked by glowing lines", "seed": 1, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_consciousness_network_social_control": {"subject": "one big open eye above a ring of human heads linked by glowing lines", "seed": 1, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_programmable_fibers": {"subject": "a spool of thread whose loose end dissolves into a cloud of small cubes", "seed": 3},
         "pm_programmable_food_synthesis": {"subject": "a dinner plate with a meal half dissolved into a cloud of small cubes", "seed": 1},
