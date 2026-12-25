@@ -109,14 +109,14 @@ te_nz_ai_from = 50
 te_nz_ai_chance = {
 	value = var:te_nz_pressure
 	subtract = 40
-	divide = 4
-	# Taking on a great power the country is close to is not worth it.
+	divide = 3
+	# Taking on a great power the country is close to is seldom worth it.
 	if = {
 		limit = { var:te_nz_o1 ?= { relations:root >= relations_threshold:friendly } }
-		multiply = 0.25
+		multiply = 0.5
 	}
 	min = 0
-	max = 15
+	max = 20
 }
 
 # --- the terms -----------------------------------------------------------------------------------------------------

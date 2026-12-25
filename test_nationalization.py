@@ -111,6 +111,13 @@ class OrderTest(unittest.TestCase):
 		reply = body(code(EFFECTS), "te_nz_reply_with")
 		self.assertIn("set_variable = { name = te_nz_notice value = 1 days = 100 }", reply)
 
+	def test_a_country_not_yet_surveyed_has_a_pressure_to_weigh(self):
+		"""The Question comes on independence day: te_nationalization.3 read te_nz_pressure unset (2026-12-25)."""
+		price = body(code(EFFECTS), "te_nz_price_up")
+		self.assertLess(price.index("te_nz_survey = yes"), price.index("name = te_nz_pressure value = te_nz_pressure_value"))
+		for event in ("te_nationalization.2", "te_nationalization.3"):
+			self.assertRegex(body(code(EVENTS), event), r"immediate = \{[^=]*(?:save_scope_as = te_nz_who\s*scope:te_nz_host = \{ )?te_nz_price_up = yes")
+
 	def test_a_choice_cancels_by_default(self):
 		"""An event a player lets lapse takes nothing."""
 		events = code(EVENTS)
