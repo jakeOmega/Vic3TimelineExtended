@@ -2202,6 +2202,25 @@ owner's game of 2026-12-19). A check that a script switch stayed, or anything th
 building that was already at `level >= 1` when the switch was made, so from the second review that finds it open, and a
 pass that must set a method sets it again once the building opens.
 
+## `activate_production_method` on a Method the Building Already Runs Adds a Second Copy
+
+The effect does not check. Called with the method a building already runs, it leaves that method listed twice in the
+save (`production_methods={ "pm_maintenance" "pm_monument_revolution" "pm_monument_revolution" }`), and the building
+buys, makes and employs double for it. Seen on a Grand Monument (2026-10-08) and, on 2026-12-25, in the saves of the
+2026 start's games. Nothing is logged, and script can't see it: `has_active_production_method` reads yes for one copy
+or two.
+
+`te_activate_production_method` therefore does nothing where a building of the type already runs the method. Before that
+guard the calls that could double were the ones that put a method back on a rebuilt building, since the engine starts
+it on the methods most of its owner's others run, usually the same one (the AI's Naval Administration trim, the
+tactical strike, the city strike's razing); the Overspill's Planned Towns, for a Settlement Authority already on them;
+and the AI's orbital batteries. The last shows the other half of the rule: **from country scope the effect reaches
+every building of the type**, those already on the method included, so loop over the states and call the wrapper in
+each.
+
+To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Not known:
+whether switching a doubled building to another method of the group replaces both copies or one.
+
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 
 The switch-all control over a building type's group (the Building Registry and the Buildings panel,

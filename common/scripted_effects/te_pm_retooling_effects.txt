@@ -29,11 +29,29 @@ te_mark_script_pm_switch = {
 # this scope's building of type BUILDING onto PM, marked first
 # (te_mark_script_pm_switch). Every switch the mod makes goes through here:
 # test_pm_switch_wrappers.py fails on a raw activate_production_method.
+# Nothing happens where a building of the type already runs PM: activating a
+# method a building has adds a second copy, and it then buys, makes and employs
+# double for that method (scripting_best_practices.md § "`activate_production_method`
+# on a Method the Building Already Runs Adds a Second Copy"). The guard asks "none
+# runs it", not "one doesn't", so a building made earlier in the same effect is
+# still switched if triggers can't see it yet. So from country scope name only a
+# type that stands once in a country (the Space Program); for any other, loop over
+# the states and call this in each (sr_fl_ai_batteries).
 te_activate_production_method = {
-	te_mark_script_pm_switch = yes
-	activate_production_method = {
-		building_type = $BUILDING$
-		production_method = $PM$
+	if = {
+		limit = {
+			NOT = {
+				any_scope_building = {
+					is_building_type = $BUILDING$
+					has_active_production_method = $PM$
+				}
+			}
+		}
+		te_mark_script_pm_switch = yes
+		activate_production_method = {
+			building_type = $BUILDING$
+			production_method = $PM$
+		}
 	}
 }
 

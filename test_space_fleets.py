@@ -2021,8 +2021,13 @@ class EarthOrbitAiAndConsoleTest(unittest.TestCase):
         ai = _block(_strip(_raw(EARTH_EFFECTS)), "sr_fl_ai_batteries")
         self.assertIn("has_technology_researched = directed_energy_weapons", ai)
         self.assertRegex(ai, r"OR = \{\s*is_at_war = yes\s*te_debris_index >= te_debris_tier_cluttered\s*\}")
-        self.assertIn("production_method = pm_orbital_battery_lasers", ai)
-        self.assertIn("production_method = pm_orbital_battery_kinetic", ai)
+        self.assertRegex(ai, r"te_debris_tier_cluttered\s*\}\s*\}\s*sr_fl_ai_batteries_onto = \{ PM = pm_orbital_battery_lasers \}"
+                             r"\s*\}\s*else = \{\s*sr_fl_ai_batteries_onto = \{ PM = pm_orbital_battery_kinetic \}")
+        # State by state: a call from the country would double the method of a battery already on it.
+        onto = _block(_strip(_raw(EARTH_EFFECTS)), "sr_fl_ai_batteries_onto")
+        self.assertRegex(onto, r"^\s*(?:\{\s*)?every_scope_state = \{")
+        self.assertIn("NOT = { has_active_production_method = $PM$ }", onto)
+        self.assertIn("te_activate_production_method = {", onto)
 
     def test_the_console_options(self):
         event = _block(_strip(_raw(DEBUG_EVENTS)), "te_debug_space_race.6")
