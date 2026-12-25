@@ -154,7 +154,7 @@ Several of the main mod's systems open with a history behind them.
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
 | Culture merges | The American, German, Italian and French merges are complete |
-| Companies | Eighty-four companies stand in 40 countries, and each of those countries has a slot free |
+| Companies | More than eighty companies stand in 40 countries, and each of those countries has a slot free |
 
 The base game's journal entries and events about the nineteenth century are
 closed.
