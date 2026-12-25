@@ -114,6 +114,19 @@ te_modern_start_forces_opening = {
 		limit = { has_variable = te_modern_start_arsenal }
 		set_variable = { name = nd_survivability value = nd_survivability_target }
 	}
+	# The AI strikes first with nuclear weapons in no war before 2036, though it may still answer a strike. In the fifth test game
+	# Russia struck on February 1. The main mod counts both variables down by the month: the first shuts the event in which a country
+	# at war with an unarmed one may strike, the second every other first use the AI decides on. The AI also keeps its doctrine of
+	# January 1 for two years, which it otherwise draws anew in the first month. A player's country is held to none of this
+	every_country = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			is_ai = yes
+		}
+		set_variable = { name = nd_monopoly_window_months value = te_modern_start_no_first_use_months }
+		set_variable = { name = nd_first_use_cooldown value = te_modern_start_no_first_use_months }
+		set_variable = { name = nd_doctrine_months value = 0 }
+	}
 	if = {
 		limit = {
 			c:USA ?= { var:nuclear_weapon_stockpile = 3700 has_modifier = nuclear_power }
@@ -175,6 +188,31 @@ te_modern_start_forces_check = {
 	}
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_arsenals_kept (a country gave up or used warheads within three months: is nd_taboo_ai_reduce_line_value the companion's?)"
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					OR = {
+						has_variable = nd_has_used
+						AND = {
+							has_variable = te_modern_start_arsenal
+							is_ai = yes
+							NOT = {
+								AND = {
+									has_variable = nd_monopoly_window_months
+									has_variable = nd_first_use_cooldown
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_no_nuclear_use"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_no_nuclear_use (a country has used a nuclear weapon, or an AI country lost the hold on striking first)"
 	}
 	if = {
 		limit = {

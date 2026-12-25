@@ -30,8 +30,8 @@ What is in it:
 - **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
   ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front.
 - **Nuclear weapons:** the nine arsenals as SIPRI counts them, with missile fields and submarines
-  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, and no other AI country builds a bomb before 2036
-  (`common/script_values/zz_te_modern_start_forces_values.txt`).
+  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them and never strikes first before 2036, and no other AI
+  country builds a bomb before then (`common/script_values/zz_te_modern_start_forces_values.txt`).
 - **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
   whose euro members adopt the shared currency in February, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
@@ -52,7 +52,7 @@ What is in it:
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (seven
 as the campaign opens, one in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
-(the armies at the front) and three in April (arsenals kept, no new nuclear countries, missile fields).
+(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields).
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
