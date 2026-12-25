@@ -91,6 +91,7 @@ te_aw_used_now = {
 	value = te_aw_force_now
 	multiply = te_aw_effort_now
 	divide = 3
+	multiply = te_aw_base_mult
 }
 # The share of the bombers that gets through. scope:te_aw_e, the enemy.
 te_aw_defense_weight = 0.8
@@ -275,6 +276,7 @@ te_aw_loss_rate = {
 	add = 0.1
 	multiply = te_aw_effort_now
 	divide = 3
+	multiply = te_aw_base_mult
 }
 te_aw_through_stored = {
 	value = 0
@@ -422,5 +424,89 @@ te_aw_rail_shown = {
 }
 te_aw_city_shown = {
 	value = te_aw_city_now
+	multiply = 100
+}
+
+# ---- Air Bases. SCOPE: country ----
+# Battalions of aircraft, whatever their type.
+te_aw_battalions = {
+	value = 0
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_bomber_aircraft)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_jet_powered_fighters)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_stealth_aircraft)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_tactical_vehicles)"
+	add = "country_army_unit_type_fraction(unit_type:combat_unit_type_orbital_weapons_platforms)"
+	multiply = army_size_including_raised_conscripts
+}
+# Battalions the staffed bases serve, five a level (pm_air_base).
+te_aw_per_level = 5
+te_aw_base_capacity = {
+	value = 0
+	every_scope_state = {
+		add = modifier:state_te_aw_base_add
+	}
+}
+# What the bases let the raids fly at: 1 with every battalion served, 0.5 with
+# none.
+te_aw_unbased_mult = 0.5
+te_aw_base_mult = {
+	value = te_aw_base_capacity
+	divide = {
+		value = te_aw_battalions
+		min = 0.1
+	}
+	max = 1
+	multiply = {
+		value = 1
+		subtract = te_aw_unbased_mult
+	}
+	add = te_aw_unbased_mult
+}
+# People lost for each battalion if every aircraft it sent were lost.
+te_aw_dead_per_battalion = 100
+te_aw_crew_dead_now = {
+	value = te_aw_battalions
+	multiply = te_aw_loss_rate
+	multiply = te_aw_dead_per_battalion
+}
+# What the AI has still to build: levels for half its aircraft in peace and all
+# of them at war, less those standing or queued.
+te_aw_ai_bases_wanted = {
+	value = te_aw_battalions
+	divide = te_aw_per_level
+	if = {
+		limit = { is_at_war = no }
+		divide = 2
+	}
+	every_scope_state = {
+		limit = { exists = b:building_air_base }
+		subtract = b:building_air_base.level_after_queued_constructions
+	}
+}
+
+# SCOPE: state. Its share of the dead: by what its Air Base serves, or by its
+# barracks in a country with no staffed base.
+te_aw_crew_weight = {
+	value = 0
+	if = {
+		limit = { owner ?= { te_aw_base_capacity > 0 } }
+		value = modifier:state_te_aw_base_add
+	}
+	else_if = {
+		limit = { exists = b:building_barrack }
+		value = b:building_barrack.level
+	}
+}
+
+# Display. SCOPE: country
+te_aw_crew_dead_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_crew_dead }
+		value = var:te_aw_crew_dead
+	}
+}
+te_aw_base_mult_shown = {
+	value = te_aw_base_mult
 	multiply = 100
 }
