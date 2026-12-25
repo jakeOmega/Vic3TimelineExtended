@@ -86,6 +86,7 @@ Reference for the gameplay systems the mod adds, one file per system in [`mod_sy
 | [Cease-Fire Lines and Divided Countries](mod_systems/cease_fire_lines.md) | Ending a long war where the armies stand (behind a switch, off): the armistice offer, the line and its Tension, rival governments, reunification, recognition | The armistice<br>The line<br>Two governments, one people<br>How it ends<br>For another script<br>What the adversarial reviews changed (2026-12-25)<br>Before switching it on |
 | [Price Controls and Rationing](mod_systems/price_controls.md) | Holding inflation down by law (behind a switch, off): the two stages, Pent-up Prices, Evasion, the AI, how the 1946 start could use it | Price Controls and Rationing |
 | [Proxy and Asymmetric Warfare](mod_systems/proxy_war.md) | Arming a country at war from outside it (behind a switch, on): the pact, Foreign Arms, what the client owes afterwards, the demand to stop; Resistance in occupied land, People's War, the occupier's three postures, Bitter Peace | Send Arms<br>Resistance |
+| [Rebellions](mod_systems/rebellions.md) | A political movement angry enough to fight and short of a civil war (behind a switch, off): how one starts, Ground Held, the four answers and what they do to the movement, how one ends, the Long Campaign at home, its hooks in Private Actors and other systems | The Record<br>How One Starts<br>Ground Held<br>The Answers<br>How One Ends<br>At Home<br>Hooks in Other Systems<br>Starting One From a Script |
 
 ## Colonies, space and the global commons
 

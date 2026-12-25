@@ -128,6 +128,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/scripted_effects/te_cred_monopoly_ladder_generated.txt",
     "common/scripted_triggers/te_cred_monopoly_ladder_generated.txt",
     "common/scripted_effects/te_region_area_generated.txt",
+    "common/scripted_triggers/te_reb_ground_generated.txt",
     "common/scripted_effects/te_demog_generated_effects.txt",
     "common/scripted_effects/te_demog_capital_generated.txt",
     "common/scripted_effects/nuclear_raze_generated.txt",
