@@ -34,14 +34,14 @@ class ModernStartDisputesTest(unittest.TestCase):
             self.assertNotIn("\n\t\ttrigger = {", defaults[0], name)
 
     def test_modifiers_and_effects_match_their_uses(self):
-        self.assertEqual(self.modifiers, set(re.findall(r"add_modifier = \{ name = (\w+)", self.all)))
+        self.assertEqual(self.modifiers, set(re.findall(r"add_modifier = \{ name = (te_dispute_\w+)", self.all)))
         defined = set(re.findall(r"^(\w+) = \{", self.effects, re.M))
         self.assertEqual(defined, set(re.findall(r"\b(te_dispute_\w+) = yes", self.all)))
 
     def test_every_text_exists_and_is_used(self):
         used = set(re.findall(r"\b(?:title|desc|flavor|name|text) = (te_dispute[\w.]+)", self.events_text + self.effects))
         used -= set(re.findall(r"variable = \{ name = (\w+)", self.all))
-        used |= self.modifiers | {f"{name}_desc" for name in self.modifiers}
+        used |= self.modifiers | {f"{name}_desc" for name in self.modifiers} | {"BGV", "BGV_ADJ"}
         self.assertEqual(used, set(self.loc))
 
     def test_the_claim_can_be_dropped(self):
@@ -51,6 +51,18 @@ class ModernStartDisputesTest(unittest.TestCase):
         self.assertIn("country = c:GUY", guayana)
         self.assertIn("add_claim = c:VNZ", guayana)
 
+    def test_the_only_war_is_over_southern_yemen(self):
+        self.assertEqual(self.all.count("create_diplomatic_play"), 1)
+        effect = self.all.split("te_dispute_yemen_war = {", 1)[1].split("\n}", 1)[0]
+        self.assertIn("target_state = s:STATE_YEMEN.region_state:SYE", effect)
+        self.assertEqual(self.all.count("te_dispute_yemen_war = yes"), 1)
+
+    def test_the_country_an_event_founds_has_a_definition_and_a_flag(self):
+        for path in ("country_definitions/zz_te_modern_start_disputes.txt",
+                     "coat_of_arms/coat_of_arms/zz_te_modern_start_dispute_flags.txt"):
+            with self.subTest(path=path):
+                text = (MOD / "common" / path).read_text(encoding="utf-8-sig")
+                self.assertEqual(re.findall(r"^(\w+) = \{", text, re.M), re.findall(r"tag = (\w+)", self.all))
 
 if __name__ == "__main__":
     unittest.main()

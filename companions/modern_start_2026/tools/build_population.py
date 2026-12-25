@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import re
 import sys
 from collections import defaultdict
@@ -205,7 +206,7 @@ def filled(row: dict[str, str]) -> dict[str, str]:
     owner = row["owner"].rstrip("*")
     held = {s: people().get((s, owner), 0) / 1000 for s in build_map.tags(row["states"])}
     figures = {s: f"{n:.1f}" if n >= 0.05 else f"{n:.3f}" for s, n in held.items()}
-    total = sum(map(float, figures.values()))
+    total = math.fsum(map(float, figures.values()))  # sum() rounds differently before Python 3.12
     return {**row, "population": f"{total:.0f}" if total >= 1000 else f"{total:.1f}",
             "state_pops": ";".join(f"{s}={n}" for s, n in figures.items()), "cultures": "",
             "note": f"{NOTE} {OLD_NOTES.sub('', row['note']).removeprefix(NOTE).strip()}".strip()}

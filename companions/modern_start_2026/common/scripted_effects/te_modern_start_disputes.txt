@@ -125,3 +125,54 @@ te_dispute_grant_road = {
 		}
 	}
 }
+
+# No scope. Yemen's government fights South Yemen for all of its land
+te_dispute_yemen_war = {
+	if = {
+		limit = {
+			exists = c:YEM
+			exists = s:STATE_YEMEN.region_state:SYE
+		}
+		c:YEM = {
+			create_diplomatic_play = {
+				target_state = s:STATE_YEMEN.region_state:SYE
+				war = yes # REVIEWED 2026-12-24: create_diplomatic_play parameter, effects.log 1.14.5 section create_diplomatic_play
+				type = dp_return_state
+			}
+		}
+	}
+}
+
+# No scope. South Yemen gives up its independence
+te_dispute_yemen_joins = {
+	if = {
+		limit = {
+			exists = c:YEM
+			exists = c:SYE
+		}
+		c:YEM = {
+			trigger_event = { id = te_dispute.32 days = 5 popup = yes }
+			annex = c:SYE
+		}
+	}
+}
+
+# No scope. Bougainville leaves Papua New Guinea
+te_dispute_free_bougainville = {
+	set_global_variable = te_dispute_bougainville_over
+	if = {
+		limit = {
+			NOT = { exists = c:BGV }
+			exists = s:STATE_BOUGAINVILLE.region_state:PPU
+		}
+		create_country = {
+			tag = BGV
+			origin = c:PPU
+			state = s:STATE_BOUGAINVILLE.region_state:PPU
+		}
+		if = {
+			limit = { exists = c:BGV }
+			c:PPU = { change_relations = { country = c:BGV value = 40 } }
+		}
+	}
+}
