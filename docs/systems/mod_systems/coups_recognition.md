@@ -97,6 +97,6 @@ clears who settled with the last one. The 1946 companion's nine takeovers would 
 3. Run `scripts/run_audits.py` with the switch at `always = yes`: the text audits skip what sits behind `always = no`.
 4. The player guide: a paragraph in the politics chapter (the army's reasons), one in the diplomacy chapter (refusing a government,
    what it costs, the obligation), and the two actions in the reference.
-5. Translate the new text (`i18n/README.md`).
+5. Translate what has changed since #3122 (`i18n/README.md`).
 6. Icons of their own for the two actions, which borrow two of the mod's.
 7. Take `shown_in_encyclopedia = no` off the two concepts (`test_hidden_while_off.py`).

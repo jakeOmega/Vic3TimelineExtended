@@ -119,7 +119,7 @@ Proposal "Decolonization 4"; D8 of the 2026-10-24 wars spec. A territory can lea
 
 ### The Road to Self-Government (2026-12-25, switched off)
 
-A promise of independence in 5, 10 or 15 years, to a territory or a colonial subject. **The switch** is `te_sg_on` (`common/scripted_triggers/te_self_government_triggers.txt`), `always = no` until the owner turns it on; every hook below reads it first. Design, reasons and the review: `docs/superpowers/specs/2026-12-25-self-government-design.md`. Before turning it on: `docs/testing/self-government-playtest.md`, the player guide text kept there, and the translations.
+A promise of independence in 5, 10 or 15 years, to a territory or a colonial subject. **The switch** is `te_sg_on` (`common/scripted_triggers/te_self_government_triggers.txt`), `always = no` until the owner turns it on; every hook below reads it first. Design, reasons and the review: `docs/superpowers/specs/2026-12-25-self-government-design.md`. Before turning it on: `docs/testing/self-government-playtest.md`, the player guide text kept there, and translations of what has changed since #3122.
 
 - **Files:** `te_self_government_*` in triggers, effects, values, static modifiers and on-actions; `events/te_self_government_events.txt` (`.1` the promise, `.2` the day). Tests: `test_self_government.py`.
 - **Record:** the months left are on the seat (the promised state) or the subject; each state that leaves with it names the seat and the empire (`te_sg_seat`, `te_sg_by`), so land that changes hands isn't its new owner's promise. The effects file's header lists every variable. `te_sg_month` counts down, clears states whose seat is gone, and opens at most one `.2` a month.

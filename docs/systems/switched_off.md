@@ -13,7 +13,7 @@ A proposal still in an open pull request isn't here. It gets its row when it mer
 Whole systems, built and merged, that no person has played yet. Each needs its play-test and the owner's word. The system's doc says how it works and what else its switch needs.
 
 - **Test games so far.** The first six systems (#3068 to #3071, #3075, #3076) ran in two observed games from January 1946, one to April 1948 and one to January 1956 (2026-12-25). Neither crashed. The test script staged much of what happened, so four things are still unseen: an armistice that the AI offers by itself, an AI nationalization carried through, an organization's member answering a call to arms, and the later fixes of that day (#3106, #3112, #3119). The five other systems haven't been in a game.
-- **Translation.** The texts of those six were translated into the six languages in #3088. The five others aren't translated yet. Before a switch goes on, translate what is missing or has changed since: `python3 scripts/i18n/translate_loc.py --language <language> status` counts it.
+- **Translation.** All eleven systems' texts are translated into the six languages (#3088, #3122), but no native speaker has read them. Before a switch goes on, translate what has changed since: `python3 scripts/i18n/translate_loc.py --language <language> status` counts it.
 - **Audits.** For a system behind `always = no`, run them on a scratch copy with the switch on, since the text audits skip what stands behind it.
 - **The 1946 start** is a companion mod, still in an open pull request (#2961). It has scripts of its own for some of what these systems do, and most of these docs say what has to change there when the system goes on.
 
