@@ -132,12 +132,14 @@ PAGES = [
                      "GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'TE_CM_HOW_IT_WORKS', 'TE_DC_HOW_IT_WORKS' )]\""),
     # a card on the National Politics tab, not a tab of its own
     Page("political_violence", "te_ct_how_header", (), (), ("je_te_political_violence",)),
+    # the entry is its only panel (rebellions.md)
+    Page("rebellions", "te_reb_how_header", (), (), ("je_te_rebellions",)),
 ]
 
 # The pages of systems with no Timeline Extended window tab of their own: a vanilla
 # panel's section hosts the "?" (Page.headers), or the system's journal entry does
 # (Page.entries; Political Violence's card on the National Politics tab has one too).
-NO_TAB = {"construction_market", "political_violence"}
+NO_TAB = {"construction_market", "political_violence", "rebellions"}
 
 # Each section that hosts a "?" in its header, and the gate it shows under: the
 # "?" shows only where the section does. The construction market's section
@@ -284,6 +286,10 @@ TOPICS = {
         "te_ct_how_sub_doctrine", "te_ct_how_doctrine",
         "te_ct_how_sub_network", "te_ct_how_network",
         "te_ct_how_sub_orgs", "te_ct_how_orgs",
+    ],
+    "rebellions": [
+        "te_reb_how_sub_rise", "te_reb_how_rise", "te_reb_how_sub_ground", "te_reb_how_ground",
+        "te_reb_how_sub_answers", "te_reb_how_answers", "te_reb_how_sub_end", "te_reb_how_end",
     ],
     # the section's intro, then the old How section's five numbered topics
     "construction_market": [

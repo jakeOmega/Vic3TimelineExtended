@@ -59,6 +59,18 @@ class ModernStartForcesTest(unittest.TestCase):
             number = re.search(rf"^{name} = ([\d.]+)", taboo, flags=re.M)[1]
             self.assertRegex(self.values, rf"{name} = \{{\n\tvalue = {re.escape(number)}\n")
 
+    def test_ai_does_not_strike_first(self):
+        """The hold rests on the main mod's countdowns: their names, and where the AI's judgment and the event read them."""
+        opening = self.script.split("te_modern_start_forces_opening = {")[1].split("\n}")[0]
+        effects = read(REPO / "common" / "scripted_effects" / "nuclear_deterrence_effects.txt")
+        triggers = read(REPO / "common" / "scripted_triggers" / "nuclear_deterrence_triggers.txt")
+        for name, reader in (("nd_monopoly_window_months", "nd_monopoly_window_eligible"),
+                             ("nd_first_use_cooldown", "nd_ai_nuclear_use_justified")):
+            self.assertIn(f"set_variable = {{ name = {name} value = te_modern_start_no_first_use_months }}", opening)
+            self.assertIn(f"nd_tick_countdown = {{ VAR = {name} }}", effects)
+            body = re.search(rf"^{reader} = \{{\n(.*?)^\}}", triggers, flags=re.M | re.S)[1]
+            self.assertRegex(body, rf"NOT = \{{\s*has_variable = {name}\s*\}}")
+
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
         for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):

@@ -1874,9 +1874,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "je_colonial_empire": {"subject": "an empty tan pith helmet resting on a rolled sepia-brown map tied with red cord", "seed": 0},
         "je_covert_warfare": {"subject": "a black-handled dagger lying across a folded dark grey fedora hat", "seed": 0},
         "je_cultural_hegemony": {"subject": "a pair of gold and deep-blue theatre masks, one smiling and one sad, side by side", "seed": 1},
-        # On Covert Warfare's icon until rendered.
-        "je_te_political_violence": {"subject": "a cracked grey stone police shield standing upright behind a single lit red hand lantern", "seed": None,
-                                     "now": f"{_GI}/event_icons/je_covert_warfare.dds"},
+        "je_te_political_violence": {"subject": "a green glass bottle with a burning rag stuffed in its neck, big orange flame, standing in front of a grey stone wall fragment with a jagged hole", "seed": 1},
         "je_digital_rights": {"subject": "a grey box security camera on a metal wall bracket, beside a closed brass padlock", "seed": 1},
         "je_global_warming": {"subject": "a tall glass thermometer with a bright red liquid column rising to its top and plain unlabelled tick marks, beside a small melting block of pale blue ice", "seed": 0},
         "je_grand_monuments": {"subject": "a tall grey stone obelisk with a golden pyramid tip on a stepped stone base", "seed": 0},
@@ -3371,7 +3369,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_nanobot_assemblers": {"subject": "a swarm of tiny nanobots assembling a big wrench", "seed": 3},
         "pm_nanorobots": {"subject": "a cloud of tiny glowing nanorobots forming the shape of a hand", "seed": 0},
         "pm_consciousness_network_open": {"subject": "a ring of human heads in profile linked by glowing lines, an open hand at the centre", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
-        "pm_consciousness_network_communion": {"subject": "one tall thick solid candle with a big solid flame, with five human heads in profile in a ring around it linked by glowing lines", "seed": None, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
+        # Its flame came out yellow, which compose drops: it was painted black in the raw render before compose.
+        "pm_consciousness_network_communion": {"subject": "one tall thick solid candle with a big solid flame, with five human heads in profile in a ring around it linked by glowing lines", "seed": 1, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_consciousness_network_social_control": {"subject": "one big open eye above a ring of human heads linked by glowing lines", "seed": 1, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_programmable_fibers": {"subject": "a spool of thread whose loose end dissolves into a cloud of small cubes", "seed": 3},
         "pm_programmable_food_synthesis": {"subject": "a dinner plate with a meal half dissolved into a cloud of small cubes", "seed": 1},

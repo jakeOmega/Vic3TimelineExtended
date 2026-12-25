@@ -47,6 +47,9 @@ nuclear_ai_stockpile_cap = {
 	}
 }
 
+# Months from the start in which the AI does not strike first (te_modern_start_forces_opening)
+te_modern_start_no_first_use_months = 120
+
 # How many launchers the AI wants in its missile fields: with a start arsenal, as many as it has plus one for each warhead added
 nd_mf_ai_capacity_wanted = {
 	value = nd_stockpile

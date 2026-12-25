@@ -48,8 +48,13 @@ OUT_DIR = REPO_ROOT / "build" / "flat"
 # Names used from outside the mod's own script, kept as effects: the QA harness's setups, the console and the companion
 # mods. A companion in this checkout is read as well (`companion_uses`), but its players' main mod is built from `main`,
 # which may not hold the companion yet, so what it uses stands here too: the first is called by
-# companions/late_start_1946, which replaces the file of the second, and the third is called by companions/modern_start_2026.
-KEEP: frozenset[str] = frozenset({"te_demog_rf_move", "te_demog_start_ring", "sr_restore_milestone_rewards"})
+# companions/late_start_1946, which replaces the file of the second, and the others by companions/modern_start_2026.
+KEEP: frozenset[str] = frozenset({
+    "te_demog_rf_move",
+    "te_demog_start_ring",
+    "sr_restore_milestone_rewards",
+    "gw_snapshot_country_emissions_effect",
+})
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
 _PARAM = re.compile(r"\$([A-Za-z0-9_]+)(?:\|([^$]*))?\$")

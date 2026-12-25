@@ -81,6 +81,8 @@ te_crim_o_trade_now = {
 te_crim_o_ban_now = {
 	value = te_crim_banned_n
 	multiply = te_crim_w_ban_each
+	# Price controls make a black market too (te_price_controls_values.txt).
+	add = te_prc_crime
 	max = te_crim_w_ban_max
 	min = 0
 }

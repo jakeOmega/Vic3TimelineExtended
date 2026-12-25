@@ -153755,6 +153755,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_arm_known } } set_variable = { name = te_pa_mam_org_arm_known_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_arm_known } }
 		else_if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_rebel_month } } set_variable = { name = te_pa_mam_org_rebel_month_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_rebel_month } }
+		else_if = { limit = { has_variable = te_pa_mam_org_rebel_month_$MV$ } remove_variable = te_pa_mam_org_rebel_month_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_pv_pat } } set_variable = { name = te_pa_mam_pv_pat_$MV$ value = scope:te_pa_mam_actor.var:te_pa_pv_pat } }
 		else_if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_pv_ovo } } set_variable = { name = te_pa_mam_pv_ovo_$MV$ value = scope:te_pa_mam_actor.var:te_pa_pv_ovo } }
@@ -154215,6 +154217,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_cell_known } remove_variable = te_pa_org_cell_known }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_arm_known_$MV$ } } set_variable = { name = te_pa_org_arm_known value = scope:te_pa_home.var:te_pa_mam_org_arm_known_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_arm_known } remove_variable = te_pa_org_arm_known }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_rebel_month_$MV$ } } set_variable = { name = te_pa_org_rebel_month value = scope:te_pa_home.var:te_pa_mam_org_rebel_month_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_org_rebel_month } remove_variable = te_pa_org_rebel_month }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_pv_pat_$MV$ } } set_variable = { name = te_pa_pv_pat value = scope:te_pa_home.var:te_pa_mam_pv_pat_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_pv_pat } remove_variable = te_pa_pv_pat }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_pv_ovo_$MV$ } } set_variable = { name = te_pa_pv_ovo value = scope:te_pa_home.var:te_pa_mam_pv_ovo_$MV$ } }
@@ -154579,6 +154583,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_immune_until_$MV$ } remove_variable = te_pa_mam_org_immune_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_org_rebel_month_$MV$ } remove_variable = te_pa_mam_org_rebel_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_pv_ovo_$MV$ } remove_variable = te_pa_mam_pv_ovo_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_pv_media_$MV$ } remove_variable = te_pa_mam_pv_media_$MV$ }
@@ -154935,6 +154940,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_cell_known_$MV$ } remove_variable = te_pa_mam_org_cell_known_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_arm_known_$MV$ } } set_variable = { name = te_pa_mam_org_arm_known_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_arm_known_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_arm_known_$MV$ } remove_variable = te_pa_mam_org_arm_known_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_rebel_month_$MV$ } } set_variable = { name = te_pa_mam_org_rebel_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_rebel_month_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_org_rebel_month_$MV$ } remove_variable = te_pa_mam_org_rebel_month_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_pv_pat_$MV$ } } set_variable = { name = te_pa_mam_pv_pat_$MV$ value = scope:te_cw_loser.var:te_pa_mam_pv_pat_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_pv_pat_$MV$ } remove_variable = te_pa_mam_pv_pat_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_pv_ovo_$MV$ } } set_variable = { name = te_pa_mam_pv_ovo_$MV$ value = scope:te_cw_loser.var:te_pa_mam_pv_ovo_$MV$ } }
@@ -155551,6 +155558,13 @@ te_pa_gen_ma_stamps_shift = {
 			scope:te_pa_home = { has_variable = te_pa_ma_gap }
 		}
 		change_variable = { name = te_pa_org_arm_known add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_org_rebel_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_org_rebel_month add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
 	if = {
 		limit = {

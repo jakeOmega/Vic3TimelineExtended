@@ -301,6 +301,8 @@ ORG_RECORD_LASTING: tuple = (
 ORG_RECORD_READ: tuple = (
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
     "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
+    # the month the army beat its movement's rebellion (te_pa_org_rebellion_lost, rebellions.md)
+    "te_pa_org_rebel_month",
 )
 # The privileges spec (§ 4.3, § 16): an organization's own grants, each the month it began, mirrored so they survive a
 # disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
@@ -497,6 +499,7 @@ MA_MONTH_STAMPS: tuple = (
     # (test_private_actors_resume.py holds the list to names some te_pa_ file stamps).
     "te_pa_stage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
     "te_pa_org_deal_until", "te_pa_org_convict_month", "te_pa_org_cell_known", "te_pa_org_arm_known",
+    "te_pa_org_rebel_month",
     # organizations (A1b): the stamps its slice writes, the ban's, recognition's, a lost case's immunity and the last
     # harm's month (a broken pledge's outrage) among them, and every one of ORG_RECORD_STATE but its two flags
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_immune_until", "te_pa_org_outrage_month",

@@ -119,7 +119,7 @@
 ###                      budget_breakdown, united_nations, demographics,
 ###                      tax_code, space_race, global_warming,
 ###                      power_grids, private_actors, political_violence,
-###                      construction_market (the
+###                      rebellions, construction_market (the
 ###                      construction panel's market section; its types in
 ###                      gui/construction_panel.gui)
 ###                      (test_te_help_pages.py's PAGES).
@@ -192,6 +192,7 @@ widget = {
 	te_power_grids_help_popup = {}
 	te_private_actors_help_popup = {}
 	te_political_violence_help_popup = {}
+	te_rebellions_help_popup = {}
 	te_construction_market_help_popup = {}
 	### --- end Help pages ---------------------------------------------------
 }
