@@ -5,6 +5,9 @@
 
 # At or under it the two are in a détente
 te_spr_detente_line = 30
+# The part of the stronger's prestige the other needs for a rivalry to open. In a 1946
+# game the Soviet Union had 39.98% of America's, so a line at 40% opened it four months late.
+te_spr_open_share = 0.33
 # Months of a fitting pair before a rivalry opens, and without one before it ends
 te_spr_months_needed = 12
 # At or under this Strain for te_spr_calm_needed months the quarrel is settled

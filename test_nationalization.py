@@ -114,6 +114,8 @@ class OrderTest(unittest.TestCase):
 	def test_a_country_not_yet_surveyed_has_a_pressure_to_weigh(self):
 		"""The Question comes on independence day: te_nationalization.3 read te_nz_pressure unset (2026-12-25)."""
 		price = body(code(EFFECTS), "te_nz_price_up")
+		# A survey from before the country lost its independence is no better than none.
+		self.assertNotIn("has_variable = te_nz_share", price)
 		self.assertLess(price.index("te_nz_survey = yes"), price.index("name = te_nz_pressure value = te_nz_pressure_value"))
 		for event in ("te_nationalization.2", "te_nationalization.3"):
 			self.assertRegex(body(code(EVENTS), event), r"immediate = \{[^=]*(?:save_scope_as = te_nz_who\s*scope:te_nz_host = \{ )?te_nz_price_up = yes")

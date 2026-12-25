@@ -3,9 +3,9 @@
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
 **The switch.** `te_coup_on` (`common/scripted_triggers/te_coups_triggers.txt`) turns the whole system on, and is `always = no`:
-a proposal of 2026-12-25 that the owner hasn't picked, never seen in game. With it off nothing starts, neither action shows, and
+merged off on 2026-12-25. With it off nothing starts, neither action shows, and
 no country gets a variable. A save that ran with it on loses its refusals within days (their `requirement_to_maintain`) and
-the modifier within two months. Every number is a first proposal, in `common/script_values/te_coups_values.txt`. Play-test list:
+the modifier within two months. The numbers are in `common/script_values/te_coups_values.txt`. Play-test list:
 `docs/testing/coups-recognition-playtest.md`.
 
 **What it adds to what exists.** Two things: reasons for the base game's own coup to begin, and what other countries make of a
@@ -23,7 +23,7 @@ government that came by force.
 
 ## The army's reasons
 
-`te_coup_monthly` rolls `te_coup_chance`, 1% a month for each reason and 3% at most, in a country where a commander passes the base
+`te_coup_monthly` rolls `te_coup_chance`, 5% a month for each reason and 15% at most, in a country where a commander passes the base
 game's own tests (`te_coup_commander`, from `ip4_coup.1`) and the base game's waits have passed (`te_coup_may_start`: five years
 after a coup, no election pending, no coup open).
 
@@ -67,9 +67,9 @@ is the base game's.
 - **An election ends nothing by itself.** The base game calls one three months after a coup wherever people still vote. What counts
   is a vote that is gone (`te_rec_vote_gone`) and comes back.
 
-**The AI** refuses above 0 on `te_rec_wish` and lifts below -12: base -35, hostile attitude +20, a council republic against anything
-else +25, its coup ended the vote and we vote +20, it holds our investors' property unpaid +25, we stand by the other half +45,
-cordial relations -40, same power bloc -30. It wants 200 influence in hand. So any two causes
+**The AI** refuses above 0 on `te_rec_wish` and lifts below -12: base -35, a hostile attitude or poor relations +20, a council republic against anything
+else +25, it came by force and nobody votes there while we vote +20, it holds our investors' property unpaid +25, we stand by the other half +45,
+cordial relations -40, same power bloc -30. It wants 100 influence in hand, and one below a major power refuses only where it is on bad terms. So any two causes
 are enough and one isn't. An AI government under 50 legitimacy asks a great or major power that it isn't hostile to. An AI that is
 asked agrees with two causes against it and refuses with three, or when it stands by the other half.
 

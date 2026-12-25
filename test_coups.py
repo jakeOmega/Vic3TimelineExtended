@@ -86,8 +86,9 @@ class TestCoup(unittest.TestCase):
         self.assertEqual(len(re.findall(r"desc = te_coup\.1\.d_", EVENTS["te_coup.1"])), 5)
 
     def test_the_text_gives_the_chance(self):
-        self.assertIn("1% a month to move, up to 3%", _loc("concept_te_army_coup_desc"))
-        self.assertRegex(VALUES["te_coup_chance"], r"max = 3\b")
+        self.assertIn("5% a month to move, up to 15%", _loc("concept_te_army_coup_desc"))
+        self.assertRegex(VALUES["te_coup_chance"], r"max = 15\b")
+        self.assertEqual(set(re.findall(r"add = (\d+)", VALUES["te_coup_chance"])), {"5"})
 
 
 class TestRecognition(unittest.TestCase):
@@ -118,7 +119,7 @@ class TestRecognition(unittest.TestCase):
 
 
 class TestAI(unittest.TestCase):
-    CAUSES = ("te_rec_hostile_to", "te_rec_other_camp", "te_rec_misses_vote", "te_rec_owed_property")
+    CAUSES = ("te_rec_on_bad_terms", "te_rec_other_camp", "te_rec_misses_vote", "te_rec_owed_property")
     HALF = "te_rec_backs_other_half"
 
     def _weight(self, body, trigger):

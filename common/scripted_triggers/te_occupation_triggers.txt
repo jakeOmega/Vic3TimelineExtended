@@ -113,7 +113,7 @@ te_occ_ai_can_stay = {
 te_occ_ai_can_pay = {
 	in_default = no
 	is_at_war = no
-	weekly_net_fixed_income > 0
+	net_fixed_income > 0
 }
 
 # Scope: country, an occupier looking at var:te_occ_focus. It means to punish: an

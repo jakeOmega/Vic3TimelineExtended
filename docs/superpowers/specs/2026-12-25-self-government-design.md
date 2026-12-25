@@ -44,7 +44,7 @@ No journal entry, meter, panel or yearly popup: one decision at the start and on
 
 ## 4. The AI
 
-An AI empire that isn't illiberal, runs the entry and isn't a player's subject **takes the road instead of the three release buttons**, which weigh 0 for it. While it feels pressure (bar under 65, a condemning great power, or the UN's declaration) it promises one country or territory at a time, so spaced that it has promised every territory within about eight years (2 to 12 months apart). The most literate go first and the lands its own people settled go last, with 15 years; the rest get 10, or 5 with the bar under 40. A subject gets its date at 60 liberty desire if no dominion is open to it.
+An AI empire that isn't illiberal, runs the entry and isn't a player's subject **takes the road instead of the three release buttons**, which weigh 0 for it. While it feels pressure (bar under 65, a condemning great power, or the UN's declaration) it promises one country or territory at a time, so spaced that it has promised every territory within about eight years (2 to 12 months apart). Once it has begun it goes on when the pressure ends, at a third of the pace. The most literate go first and the lands its own people settled go last, with 15 years; the rest get 10. With the bar under 40 those ten are a UN trusteeship, whose ministers govern at once, or a five-year road for an empire outside the UN. A subject gets its date at 60 liberty desire if no dominion is open to it.
 
 From 1946 that gives independence between 1956 and 1964, and to about 1969 for settler lands. Britain and France did most of theirs from 1956 to 1968. Illiberal empires (Portugal, Spain) keep today's behavior, and their colonies leave by war or collapse.
 
@@ -81,3 +81,5 @@ Save the territory as `scope:te_sg_place` on the empire and call `te_sg_promise_
 | Round Table terms for every road | only where the Round Table's own test passes on the day |
 
 The second review read the script. Fixed: a promised colony could be annexed in peace; every promise added its own interest group approval; a civil war could erase promises or adopt another empire's; home rule for a neighbor could take a promised territory with it; old marks on conquered land started a clock of their own; and the renewed modifiers could stack when an AI answered on the day.
+
+The first game (1946 to January 1956) changed two rules of the AI. Britain stopped promising in 1948 with 45 colonies left, since nothing pressed it, so a begun empire now goes on at a third of the pace. France, with the bar low, gave five-year roads and had freed twelve colonies by 1955, so a shaken empire now uses the UN's trusteeship. The pace also ran a month or two slow and was mended.

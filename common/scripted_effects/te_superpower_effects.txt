@@ -64,7 +64,7 @@ te_spr_look = {
 				has_technology_researched = multilateral_alliances
 				prestige >= {
 					value = scope:te_spr_ca.prestige
-					multiply = 0.4
+					multiply = te_spr_open_share
 				}
 				te_spr_facing = { TARGET = scope:te_spr_ca }
 				# Two that settled a rivalry don't open another while that is remembered
@@ -548,7 +548,7 @@ te_spr_clear_pole = {
 }
 
 # Everything off. The entries end on te_spr_in and take their modifiers along.
-# Also the teardown when the switch goes off. Scope: none.
+# te_spr_switched_off is the teardown when the switch goes off. Scope: none.
 te_spr_clear = {
 	# By name first: every_country may pass over one that is gone, and a country
 	# released later could bring its place back with it
@@ -581,6 +581,27 @@ te_spr_clear = {
 	remove_global_variable = te_spr_scare
 	remove_global_variable = te_spr_met
 	remove_global_variable = te_spr_courting
+}
+
+# The switch went off: also the timed modifiers, which would run on for up to ten
+# years. The end of a rivalry leaves them, since they are what it left behind.
+# Scope: none.
+te_spr_switched_off = {
+	te_spr_clear = yes
+	every_country = {
+		limit = {
+			OR = {
+				has_modifier = te_spr_went_over
+				has_modifier = te_spr_stood_firm
+				has_modifier = te_spr_outlasted
+				has_modifier = te_spr_settled
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_spr_went_over }
+		remove_modifier_if_exists_effect = { MODIFIER = te_spr_stood_firm }
+		remove_modifier_if_exists_effect = { MODIFIER = te_spr_outlasted }
+		remove_modifier_if_exists_effect = { MODIFIER = te_spr_settled }
+	}
 }
 
 # ---- other systems --------------------------------------------------------------------------------

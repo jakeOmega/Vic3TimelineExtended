@@ -102,20 +102,25 @@ great powers aren't asked, since that system sorts them into sides itself.
 ## The AI
 
 - **Founding** (`te_io_ai_found`): 3% a month for a great power, 2% for a major, 1% for a minor. It picks a purpose and
-  a circle, draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
+  a circle, unless it already sits in one for that purpose or would gather the unaligned from inside a bloc
+  (`te_io_pick_open`), draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
 - **Relations** are read as `"relations(scope:X)"`, from the one country to the other. `scope:X.relations:this` is X with
   itself, always 0, and every figure below ran on it until 2026-12-25.
 - **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
-  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`); for trade it is the members' share of world GDP, up to 25.
+  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
+  beside those already seated is below 0, since the draft weighed the founder alone; for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes no closer charter, and counts 60 against one.
 - One with a single member left ends.
+- **Camps** split over defense, and are meant to meet elsewhere: another bloc's leader counts against a common defense, not
+  against trade or consultation. In the 1946 game of 2026-12-25 the Soviet Union and France each led a defense of their
+  own, and both sat in Britain's council.
 
 ## State and Pulses
 
