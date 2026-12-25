@@ -2517,6 +2517,45 @@ low-Standing bloc shields it, lowering its Exposure unless your task force has
 it located. A cooperative bloc of high Standing helps you instead: more
 Exposure, and harder raids.
 
+## Foreign property
+
+This system is off by default, under the Nationalization of Foreign Property
+rule. The Foreign Property journal entry opens for an independent country once
+foreigners own 5% of its GDP. Its bar shows how strongly your people and
+government want that property back.
+
+From the entry you give one of the three largest owners notice, which costs 10
+relations with it and makes lenders wary of you for a year. Its government
+answers within a week or two with a price, a share in the profits or a refusal.
+An owner is likely to refuse when the bar is below 50. Then you decide:
+
+| Decision | Infamy | Relations | What the owner can still claim |
+|---|---|---|---|
+| Accept the share, if offered: the owner keeps its property and pays you 4% a year of the GDP it owns here, for ten years | 0 | 0 | Nothing |
+| Take it for the full value, with interest, over five years | 0 | −5 to −25, or 0 if the owner agreed to sell | Nothing |
+| Take it for a third, over five years | 2.5 to 7.5 | −15 to −50 | The rest |
+| Take it for nothing | 5 to 15 | −30 to −80 | The full value |
+| Withdraw the notice | 0 | 0 | Nothing |
+
+A takeover covers everything that country owns in yours. It ends the treaty that
+gave its investors rights, with 5 more infamy unless the owner agreed to sell.
+The decree waits while you are at war or either of you is in a diplomatic play,
+for two years at most. Laissez-Faire bars any takeover. Most other market laws
+forbid taking property for less than the full value. You can do it anyway, for up
+to 5 more infamy and 10 less legitimacy for five years.
+
+If you don't pay in full, the owner's government can let the matter go, press
+its claim, organize a boycott that cuts your trade advantage, or open a
+diplomatic play to humiliate you. You can pay the claim, offer half of it or
+refuse. If you are humiliated, you owe all of it. If the play fails, you owe
+nothing. A claim nobody settles lapses after ten years, and until then lenders
+charge you more.
+
+The base game's Nationalize button still works once an owner has no investment
+rights, but taking several of its levels without compensation brings the same
+claim. You can give the next notice five years after a takeover, once the claim
+is closed and the compensation is paid.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

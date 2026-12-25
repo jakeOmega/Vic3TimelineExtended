@@ -2851,6 +2851,7 @@ decolonization_events_on_action = {
 							has_variable = recently_decolonized
 							is_subject = no
 							has_modifier = independence_nationalization_modifier
+							NOT = { te_nz_quarrel_with = { OWNER = root } }
 						}
 					}
 					trigger_event = { id = decolonization_events.19 }

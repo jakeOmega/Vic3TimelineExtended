@@ -93,5 +93,6 @@ Reference for the gameplay systems the mod adds, one file per system in [`mod_sy
 | System | Covers | `##` sections |
 |---|---|---|
 | [Decolonization](mod_systems/decolonization.md) | The colonial empire entry, the colony test, wars of independence, nationalization, colonial collapse | Decolonization System (`je_colonial_empire`)<br>Independence Nationalization Event (`decolonization_events.15`)<br>Colonial Collapse (`colonial_collapse_effect`) |
+| [Nationalization of Foreign Property](mod_systems/nationalization.md) | Notice to a foreign owner, its answer, a takeover by vanilla's own Force Nationalization play, compensation, and the owner's claim, boycott or ultimatum; behind `te_nz_on`, off by default | The Switch and the Files<br>The Entry<br>Notice and the Owner's Answer<br>The Takeover<br>Vanilla's Button and War Goal<br>The Quarrel<br>The AI<br>Ordering a Takeover from Other Script<br>What Was Left Out |
 | [Space Race](mod_systems/space_race.md) | Milestones, the space program, colonies and their fleets, Space Command, orbital debris | Space Race (`je_space_race_*`) |
 | [Global Commons](mod_systems/global_commons.md) | Seabed licences and claims, and the UN's Law of the Sea, Antarctica and anti-satellite terms | Global Commons (`global_commons_rule`): seabed licences<br>Global Commons: the UN layer |
