@@ -137,7 +137,7 @@ accepting of laws yet. No Regime Change has been enforced in a test, so how one 
 3. Reword the refusals that Renunciation of War gives ("Not bound by a Renunciation of War"), which an occupied country will see
    too. They are translated, so change them in every language at once.
 4. Write the player guide's part: the war chapter gets "After a Regime Change".
-5. Translate the new text (`i18n/README.md`).
+5. Translate what has changed since #3122 (`i18n/README.md`).
 6. Give the two journal entries an icon of their own; they borrow vanilla's `event_military.dds`.
 7. After a game patch, compare `zz_te_regime_change.txt` with vanilla's `20_regime_change.txt` (`test_occupation.py` does it where the
    game's files are at hand).
