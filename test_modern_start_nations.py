@@ -116,14 +116,10 @@ class ModernStartNations(unittest.TestCase):
         self.assertNotIn("USA", days)
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
 
-    def test_history_notes_every_government_for_the_tenth_day(self):
+    def test_history_notes_every_government_for_the_opening(self):
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
         wanted = sum(len([g for g in row["ruling"].split(";") if g]) for row in self.nations.values())
         self.assertEqual(wanted, text.count("name = te_modern_start_government target = ig:"))
-
-
-if __name__ == "__main__":
-    unittest.main()
 
     def test_everyone_has_a_faith_of_today(self):
         """Left out, it would be the culture's of 1836: Kenya's and Zambia's presidents were animists."""
@@ -135,3 +131,16 @@ if __name__ == "__main__":
         for name, wanted in (("KEN_william_ruto", "protestant"), ("ZMB_hakainde_hichilema", "protestant"),
                              ("NIG_bola_tinubu", "sunni"), ("TTO_kamla_persad_bissessar", "hindu")):
             self.assertEqual([wanted], faith[f"te_modern_start_{name}"])
+
+    def test_governments_stand_from_the_first_day(self):
+        """The game seats others as it forms the parties: put back in the opening, before the rulers, and forgotten only at the end."""
+        opening = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        opening = opening.split("te_modern_start_nations_opening = {")[1].split("\n}\n")[0]
+        self.assertLess(opening.index("te_modern_start_seat_governments = yes"), opening.index("te_modern_start_restore_rulers = yes"))
+        self.assertLess(opening.index("te_modern_start_restore_rulers = yes"), opening.index("te_modern_start_nations_opened"))
+        order = (MOD / "common/on_actions/zz_te_modern_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertLess(order.index("te_modern_start_join_parties = yes"), order.index("te_modern_start_nations_opening = yes"))
+
+
+if __name__ == "__main__":
+    unittest.main()

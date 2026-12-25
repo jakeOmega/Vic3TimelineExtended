@@ -74,9 +74,10 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
 - **Monarchs.** The AI has a monarch of 75 or more abdicate once their interest group is weak. For the monarchs of January 2026
   it no longer does (`common/character_interactions/zz_te_modern_start_abdication.txt`). A player still can.
 - **Prime ministers.** As parties form on the first day, the game drops their members from the governments of `data/nations/`. What was
-  left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. Ten days in, each AI
-  country gets its government back (`te_modern_start_seat_governments`, as in the 1946 start) and its ruler, and any law begun by
-  the other government is dropped. Parliamentary governments then stay until the country's election, or for two years where that is
+  left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. As the
+  campaign opens, before the player can look, each country gets its government back (`te_modern_start_seat_governments`) and its
+  ruler. The AI's get them again a day and nine days in if they changed, and any law begun by the other government is dropped.
+  `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 2 says whether they lasted. Parliamentary governments then stay until the country's election, or for two years where that is
   further off, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
 - **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once.
 - **Votes and deaths** still change rulers. Portugal votes on January 18 and Costa Rica on February 1, so theirs may go in the first month.
