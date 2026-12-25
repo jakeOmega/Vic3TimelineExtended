@@ -55,10 +55,6 @@ te_ops_stop_rewards_button = {
 		}
 	}
 
-	possible = {
-		always = yes
-	}
-
 	effect = {
 		custom_tooltip = {
 			text = te_ops_stop_rewards_tt
@@ -87,10 +83,6 @@ te_ops_build_security_button = {
 		}
 	}
 
-	possible = {
-		always = yes
-	}
-
 	effect = {
 		custom_tooltip = {
 			text = te_ops_build_security_tt
@@ -113,10 +105,6 @@ te_ops_stop_security_button = {
 			limit = { authority < 0 }
 			add = 40
 		}
-	}
-
-	possible = {
-		always = yes
 	}
 
 	effect = {

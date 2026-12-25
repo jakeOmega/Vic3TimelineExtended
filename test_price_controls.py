@@ -131,7 +131,7 @@ class RecordTests(unittest.TestCase):
 
     def test_every_event_modifier_has_a_term(self):
         for line in re.findall(r"add_modifier = \{[^}]*\}", EVENTS):
-            self.assertIn("months = ", line)
+            self.assertRegex(line, r"years = \d")
 
 
 class AuthorityTests(unittest.TestCase):

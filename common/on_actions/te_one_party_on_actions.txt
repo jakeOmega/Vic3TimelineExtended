@@ -76,7 +76,7 @@ te_ops_won_war_on_action = {
 	}
 	effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
-		add_modifier = { name = te_ops_war_won months = 36 }
+		add_modifier = { name = te_ops_war_won years = 3 }
 	}
 }
 
@@ -92,6 +92,6 @@ te_ops_lost_war_on_action = {
 	}
 	effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_lost }
-		add_modifier = { name = te_ops_war_lost months = 36 }
+		add_modifier = { name = te_ops_war_lost years = 3 }
 	}
 }
