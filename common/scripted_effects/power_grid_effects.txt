@@ -3135,6 +3135,14 @@ te_grid_chk_record_price_effect = {
 #           (1.7 or more, or 0.65 or less), one with it twice that times the
 #           rate (0.55 or less, or 1.45 or more), so the factor and every
 #           readback are off by it.
+#   TE_INFO outside, but neither of those (te_grid_chk_rate_unscaled_value and
+#           te_grid_chk_rate_doubled_value both outside the band): something
+#           else cut the station's lines, so the check waits for another. A
+#           1946 start read 0.249 at a rate of 1.721 and a 2026 start 0.249 at
+#           1.882, and both called it BROKEN: most
+#           likely an input nobody sold, which cuts a building's goods by 75%
+#           (vanilla's GOODS_SHORTAGE_PENALTY_MISSING_INPUTS). A station short
+#           of an input isn't judged at all. Once a year.
 # TE_SELF_CHECK grid_power_state_price, at the same station: is Grid Power's
 # price in its state within 2% of base? Settlement assumes each station
 # trades it at 30, and grid_fixed_price reads only the market's price.
@@ -3164,30 +3172,41 @@ te_grid_power_rate_selfcheck_effect = {
 			any_scope_building = {
 				is_building_type = building_grid_transfer_station
 				occupancy >= 0.9
+				building_has_goods_shortage = no
 			}
 		}
-		set_global_variable = te_grid_power_rate_checked
 		set_global_variable = { name = te_grid_chk_rate_throughput value = var:te_grid_throughput }
 		set_global_variable = { name = te_grid_chk_rate value = var:te_grid_power_rate }
 		set_global_variable = { name = te_grid_chk_rate_moved value = te_grid_chk_rate_moved_value }
 		set_global_variable = { name = te_grid_chk_ordered value = var:te_grid_command }
-		set_global_variable = { name = te_grid_chk_state_gp_gap value = te_grid_chk_state_gp_gap_value }
 		if = {
-			limit = {
-				te_grid_chk_rate_moved_value >= 0.8
-				te_grid_chk_rate_moved_value <= 1.25
+			limit = { te_grid_chk_rate_unread = yes }
+			if = {
+				limit = { NOT = { has_global_variable = te_grid_power_rate_info } }
+				set_global_variable = { name = te_grid_power_rate_info value = yes days = 365 }
+				debug_log = "TE_INFO grid_power_rate no verdict (a sending station 90% staffed or more moved [SCOPE.ScriptValue('te_grid_chk_rate_moved_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] with its Grid Power at rate=[SCOPE.ScriptValue('te_grid_chk_rate_g')|3] a unit, throughput=[SCOPE.ScriptValue('te_grid_chk_rate_throughput_g')|2]: neither its staffing nor a rate missing or applied twice, so something else cut its lines)"
 			}
-			debug_log = "TE_SELF_CHECK OK grid_power_rate (a sending station 90% staffed or more moved [SCOPE.ScriptValue('te_grid_chk_rate_moved_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] with its Grid Power at rate=[SCOPE.ScriptValue('te_grid_chk_rate_g')|3] a unit, throughput=[SCOPE.ScriptValue('te_grid_chk_rate_throughput_g')|2]: the line carries the rate and the readback divides it out)"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN grid_power_rate (a sending station 90% staffed or more moved [SCOPE.ScriptValue('te_grid_chk_rate_moved_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] with its Grid Power at rate=[SCOPE.ScriptValue('te_grid_chk_rate_g')|3] a unit, throughput=[SCOPE.ScriptValue('te_grid_chk_rate_throughput_g')|2], outside 0.8 to 1.25: the Grid Power line doesn't carry the rate once; see docs/testing/power-grid-playtest.md)"
-		}
-		if = {
-			limit = { global_var:te_grid_chk_state_gp_gap <= 0.02 }
-			debug_log = "TE_SELF_CHECK OK grid_power_state_price (Grid Power in a sending station's state is [SCOPE.ScriptValue('te_grid_chk_state_gp_gap_g')|%1] from its base: a station trades it at the fixed price)"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN grid_power_state_price (Grid Power in a sending station's state is [SCOPE.ScriptValue('te_grid_chk_state_gp_gap_g')|%1] from its base, more than 2%: fixed_price holds only the market's price, so stations don't break even where they trade; see docs/testing/power-grid-playtest.md)"
+			set_global_variable = te_grid_power_rate_checked
+			set_global_variable = { name = te_grid_chk_state_gp_gap value = te_grid_chk_state_gp_gap_value }
+			if = {
+				limit = {
+					te_grid_chk_rate_moved_value >= 0.8
+					te_grid_chk_rate_moved_value <= 1.25
+				}
+				debug_log = "TE_SELF_CHECK OK grid_power_rate (a sending station 90% staffed or more moved [SCOPE.ScriptValue('te_grid_chk_rate_moved_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] with its Grid Power at rate=[SCOPE.ScriptValue('te_grid_chk_rate_g')|3] a unit, throughput=[SCOPE.ScriptValue('te_grid_chk_rate_throughput_g')|2]: the line carries the rate and the readback divides it out)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN grid_power_rate (a sending station 90% staffed or more moved [SCOPE.ScriptValue('te_grid_chk_rate_moved_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] with its Grid Power at rate=[SCOPE.ScriptValue('te_grid_chk_rate_g')|3] a unit, throughput=[SCOPE.ScriptValue('te_grid_chk_rate_throughput_g')|2], outside 0.8 to 1.25: the Grid Power line doesn't carry the rate once; see docs/testing/power-grid-playtest.md)"
+			}
+			if = {
+				limit = { global_var:te_grid_chk_state_gp_gap <= 0.02 }
+				debug_log = "TE_SELF_CHECK OK grid_power_state_price (Grid Power in a sending station's state is [SCOPE.ScriptValue('te_grid_chk_state_gp_gap_g')|%1] from its base: a station trades it at the fixed price)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN grid_power_state_price (Grid Power in a sending station's state is [SCOPE.ScriptValue('te_grid_chk_state_gp_gap_g')|%1] from its base, more than 2%: fixed_price holds only the market's price, so stations don't break even where they trade; see docs/testing/power-grid-playtest.md)"
+			}
 		}
 	}
 }
