@@ -12,7 +12,7 @@ commit another language's folder. A translation waits until the events are settl
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
 events for the settlements that were still open and for NATO. Twenty-four test games (December 23 to 25, 2026)
-played it without a crash, the longest to January 1954.
+played it without a crash, the longest to January 1956.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
