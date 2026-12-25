@@ -107,6 +107,11 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
+   A method given to a building that already runs it is listed twice, and the building then works, sells and employs twice over. In a
+   save of the 2026 start, whose files began as copies of these, 738 of 743 town centers had one so, with about 8,100 workers a level
+   instead of 4,000. So no history file sets a method any more, and every switch by script asks first (`te_late_start_run_on`). The town
+   centers get theirs on the first day (`te_late_start_run_towns`). `data/measured.csv` comes from games that had the doubles: measure it
+   again from the first game without them.
 
 ## What it leaves rough
 

@@ -312,16 +312,37 @@ te_late_start_train_armies = {
 		limit = { any_scope_state = { has_building = building_barrack } }
 		if = {
 			limit = { has_technology_researched = mobile_armor }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_mobile_warfare_tactics }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_mobile_warfare_tactics }
 		}
 		else_if = {
 			limit = { has_technology_researched = nco_training }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_nco_incorporation }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_nco_incorporation }
 		}
 		else_if = {
 			limit = { has_technology_researched = general_staff }
-			te_activate_production_method = { BUILDING = building_barrack PM = pm_general_training }
+			te_late_start_run_on = { BUILDING = building_barrack PM = pm_general_training }
 		}
+	}
+}
+
+# Country scope: every building of type BUILDING goes over to PM, unless it runs it already. To give a building a method it runs
+# lists it twice, and it then works, sells and employs twice over. Found in the saves of a mod that shares these files
+te_late_start_run_on = {
+	every_scope_state = {
+		te_late_start_run_on_here = { BUILDING = $BUILDING$ PM = $PM$ }
+	}
+}
+
+# State scope: the same for one state
+te_late_start_run_on_here = {
+	if = {
+		limit = {
+			any_scope_building = {
+				is_building_type = $BUILDING$
+				NOT = { has_active_production_method = $PM$ }
+			}
+		}
+		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
 	}
 }
 

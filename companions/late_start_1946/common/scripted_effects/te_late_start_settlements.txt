@@ -179,10 +179,7 @@ te_late_start_trading_houses = {
 				add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
 				reserves = 1
 			}
-			activate_production_method = {
-				building_type = building_trade_center
-				production_method = pm_trade_center_trade_quantity_very_high
-			}
+			te_late_start_run_on_here = { BUILDING = building_trade_center PM = pm_trade_center_trade_quantity_very_high }
 		}
 	}
 }

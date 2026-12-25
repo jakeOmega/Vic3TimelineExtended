@@ -94,6 +94,11 @@ Game C, the same six systems with those fixes (build b5202a54, to January 1956, 
   `TE_LATE_START China month=` lines now give the land each side has lost and its army: read them before changing the balance again.
 - **`late_start_superpowers_apart`** said nothing: no civil war had both powers in it.
 
+**Methods given twice** (from the 2026 start's save of its first month; to be measured in ours). A building that is given a method it already
+runs lists it twice, and works and employs double. Nearly every town center did, and some factories. Since then switches ask first. In
+the first game without the doubles, look in a save for a method named twice in one building's `production_methods`, expect more
+people without work and fewer town services, and measure `data/measured.csv` again.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -145,6 +150,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
+| `late_start_towns` | On January 28, town centers in ten French states or more run trams | `te_late_start_run_towns` found no town centers, or can't read their methods, on the first day: call it from `te_late_start.20` instead |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | The main mod's `minor_events_timelineextended.1` (PR 3050); see its own check, `arable_shared_region` |

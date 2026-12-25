@@ -1327,7 +1327,8 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
                 group = next(g for g in plain(game()["Buildings"][site.building], "production_method_groups")
                              if name in plain(game()["PM Groups"][g], "production_methods"))
                 wanted[tag][f"{site.building} {group}"][name].add(state)
-    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run", "te_late_start_power_on = {"]
+    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run. Only where a building doesn't",
+             "# run the method (te_late_start_run_on)", "te_late_start_power_on = {"]
     for tag, groups in sorted(wanted.items()):
         lines.append(f"\tc:{tag} ?= {{")
         apart: dict[str, list[tuple[str, str]]] = defaultdict(list)
@@ -1335,20 +1336,20 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
             building = key.split()[0]
             for i, (name, states) in enumerate(sorted(methods.items(), key=lambda e: (-len(e[1]), e[0]))):
                 if i == 0:
-                    lines.append(f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}")
+                    lines.append(f"\t\tte_late_start_run_on = {{ BUILDING = {building} PM = {name} }}")
                 else:
                     for state in states:
                         apart[state].append((building, name))
         lines.append("\t}")
         for state, pairs in sorted(apart.items()):
             lines.append(f"\ts:STATE_{state}.region_state:{tag} ?= {{")
-            lines += [f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
+            lines += [f"\t\tte_late_start_run_on_here = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
             lines.append("\t}")
     for zone in sorted(places, key=lambda z: -z.population):
         if zone.owner in wanted:
             for name in filter(electric, town_methods(zone)):
                 at = lines.index(f"\tc:{zone.owner} ?= {{") + 1
-                lines.insert(at, f"\t\tte_activate_production_method = {{ BUILDING = building_urban_center PM = {name} }}")
+                lines.insert(at, f"\t\tte_late_start_run_on = {{ BUILDING = building_urban_center PM = {name} }}")
             wanted.pop(zone.owner)
     return [*lines, "}", ""]
 
@@ -1511,8 +1512,7 @@ def outputs() -> dict[Path, str]:
             continue
         seen.add(zone.owner)
         towns.append(f"\tc:{zone.owner} ?= {{")
-        for name in town_methods(zone):
-            towns.append(f"\t\tactivate_production_method = {{ building_type = building_urban_center production_method = {name} }}")
+        towns += [f"\t\tte_late_start_run_on = {{ BUILDING = building_urban_center PM = {name} }}" for name in town_methods(zone) if not electric(name)]
         towns.append("\t}")
     found = {}
     history = ROOT / "common" / "history"
@@ -1522,12 +1522,16 @@ def outputs() -> dict[Path, str]:
             for s, inner in sorted(made[group].items()):
                 lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
             found[history / folder / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
-    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([
+        STAMP, "# Empty: a method set here comes on top of the same one that the town center already runs. See te_late_start_run_towns",
+        "PRODUCTION_METHODS = {", "}", ""])
     lines = [STAMP, "", "# Land for the states whose farmers have multiplied since 1836. Before the land technology adds",
              "te_late_start_add_farmland = {",
              *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more_land(acres).items()), "}", ""]
     found[ROOT / "common" / "scripted_effects" / "te_late_start_farmland.txt"] = "\n".join(lines)
-    found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
+    found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([
+        STAMP, "", "# Global scope, as the campaign opens: how each country's town centers run. The methods that need electricity come ten days later",
+        "te_late_start_run_towns = {", *towns, "}", "", *power_on(places, everything)])
     return build_companies.hand_over(found)
 
 

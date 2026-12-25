@@ -457,6 +457,26 @@ class EconomyTest(unittest.TestCase):
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
 
+    def test_no_building_is_given_a_method_twice(self):
+        """A method given to a building that runs it is listed twice, and the building works and employs twice over. So every
+        switch goes through te_late_start_run_on_here, which asks first, and no history file makes one."""
+        found = []
+        for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
+            text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+            found += [path.name for _ in re.finditer(r"\b(?:te_)?activate_production_method = \{", text)]
+        self.assertEqual(["te_late_start_effects.txt"], found)
+        effects = (MOD / "common" / "scripted_effects" / "te_late_start_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(effects, r"te_late_start_run_on_here = \{\s+if = \{\s+limit = \{\s+any_scope_building = \{\s+"
+                                  r"is_building_type = \$BUILDING\$\s+NOT = \{ has_active_production_method = \$PM\$ \}")
+
+    def test_every_country_with_towns_says_how_they_run(self):
+        power = (MOD / "common" / "scripted_effects" / "te_late_start_power.txt").read_text(encoding="utf-8-sig")
+        towns = power.partition("te_late_start_power_on = {")[0]
+        self.assertGreater(len(re.findall(r"^\tc:\w+ \?= \{", towns, re.M)), 90)
+        methods = self.game.get_data("PMs")
+        for name in set(re.findall(r"PM = ([\w-]+)", towns)):
+            self.assertNotIn("required_input_goods", methods[name][1])
+
     def test_oil_is_where_it_was_in_1946(self):
         levels = Counter()
         for _, owner, text in blocks("buildings"):

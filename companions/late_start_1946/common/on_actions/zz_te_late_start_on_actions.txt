@@ -50,6 +50,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
+		te_late_start_run_towns = yes
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
@@ -297,6 +298,23 @@ te_late_start_selfcheck_month = {
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_power (textile mills with electric sewing machines in fewer than 10 American states: the game turned the methods that need electricity off as the campaign opened, and te_late_start_power_on did not put them back)"
+			}
+			if = {
+				limit = {
+					c:FRA ?= {
+						any_scope_state = {
+							count >= 10
+							any_scope_building = {
+								is_building_type = building_urban_center
+								has_active_production_method = pm_public_trams
+							}
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_towns"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_towns (trams in the town centers of fewer than 10 French states: te_late_start_run_towns did nothing on the first day)"
 			}
 			if = {
 				limit = { te_demog_cohorts_run = yes }

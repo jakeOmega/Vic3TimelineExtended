@@ -270,8 +270,8 @@ te_ecw_oil_month = {
 						state_region = s:STATE_KHUZESTAN
 						has_building = building_oil_rig
 					}
-					te_activate_production_method = { BUILDING = building_oil_rig PM = pm_combustion_derricks }
-					te_activate_production_method = { BUILDING = building_oil_rig PM = pm_medium_well }
+					te_late_start_run_on_here = { BUILDING = building_oil_rig PM = pm_combustion_derricks }
+					te_late_start_run_on_here = { BUILDING = building_oil_rig PM = pm_medium_well }
 				}
 			}
 		}

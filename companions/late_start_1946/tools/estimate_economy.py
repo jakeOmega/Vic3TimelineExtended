@@ -4,7 +4,7 @@
     .venv/bin/python companions/late_start_1946/tools/estimate_economy.py [TAG]... [--no-power] [--apart] [--game <debug.log>...]
     .venv/bin/python companions/late_start_1946/tools/estimate_economy.py --real [GOOD]...
 
-It reads common/history/buildings and common/history/production_methods as the game would, so it checks what
+It reads common/history/buildings and common/scripted_effects/te_late_start_power.txt as the game would, so it checks what
 build_economy.py wrote rather than what it meant. For each market:
 
 1. What the buildings make and use comes from their levels and production methods; what people buy, from the wealth in
@@ -156,9 +156,12 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
                     elif owner.startswith("company_"):      # its headquarters employs half as many as a financial district
                         add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2, 0.0)
                 urban[tag][state] += levels * model.urbanization(building)
-    text = (HISTORY / "production_methods" / "te_late_start_towns.txt").read_text(encoding="utf-8-sig")
-    for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
-        methods = tuple(re.findall(r"building_type = building_urban_center production_method = ([\w-]+)", m[2]))
+    text = (HISTORY.parent / "scripted_effects" / "te_late_start_power.txt").read_text(encoding="utf-8-sig")
+    first, _, later = text.partition("te_late_start_power_on = {")
+    town = re.compile(r"BUILDING = building_urban_center PM = ([\w-]+)")
+    electric = {m[1]: town.findall(m[2]) for m in re.finditer(r"\n\tc:(\w+) \?= \{(.*?)\n\t\}", later, re.S)}
+    for m in re.finditer(r"\n\tc:(\w+) \?= \{(.*?)\n\t\}", first, re.S):
+        methods = (*town.findall(m[2]), *(electric.get(m[1], ()) if power else ()))
         for state, amount in urban[m[1]].items() if methods else ():
             add(m[1], "building_urban_center", methods, amount / model.town_size(m[1]), losses[state])
     countries: dict[str, list[Group]] = defaultdict(list)
