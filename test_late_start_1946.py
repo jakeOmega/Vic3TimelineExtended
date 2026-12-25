@@ -39,7 +39,7 @@ BY_HAND = (
     "localization/english/te_late_start_l_english.yml",
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
-    "localization/english/te_ls_indep_l_english.yml",
+    "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
@@ -959,7 +959,7 @@ class SettlementsTest(unittest.TestCase):
 class FormationsTest(unittest.TestCase):
     """The unions the AI has to wait for are copies of vanilla's, so a patch that changes vanilla's has to reach them."""
 
-    def test_only_the_ai_line_differs_from_vanilla(self):
+    def test_only_the_lines_for_the_ai_differ_from_vanilla(self):
         vanilla = json.loads((REPO / "vanilla_parsed" / "common" / "country_formation.json").read_text(encoding="utf-8"))
         parser = ParadoxFileParser()
         parser.parse_file(str(MOD / "common" / "country_formation" / "zz_te_late_start_formations.txt"))
@@ -968,6 +968,11 @@ class FormationsTest(unittest.TestCase):
             with self.subTest(tag):
                 mine, theirs = dict(ours[tag][1]), dict(vanilla[tag][1])
                 self.assertNotEqual(mine.pop("ai_will_do"), theirs.pop("ai_will_do"))
+                candidate = mine["can_be_formation_candidate"][1]
+                if tag == "SCA":
+                    self.assertEqual(["=", "no"], candidate.pop("is_ai"))
+                else:
+                    self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
                 self.assertEqual(theirs, mine)
 
 

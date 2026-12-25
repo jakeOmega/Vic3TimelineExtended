@@ -114,7 +114,7 @@ te_ecw_germany_can_be_one = {
 	c:GUS ?= {
 		has_variable = te_late_start_divided_germany
 		OR = {
-			is_subject_of = c:USA
+			te_ls_answers_to_america = yes
 			AND = {
 				is_subject = no
 				NOT = { is_in_same_power_bloc = c:USA }
@@ -123,11 +123,11 @@ te_ecw_germany_can_be_one = {
 	}
 }
 
-# Any scope: West Germany is still a protectorate, and there is a NATO for it to join
+# Any scope: West Germany still has a statute over it
 te_ecw_west_germany_waits = {
 	te_ecw_powers_at_war = no
 	c:GUS ?= {
-		is_subject_of = c:USA
+		te_ls_answers_to_america = yes
 		has_variable = te_late_start_divided_germany
 	}
 }
