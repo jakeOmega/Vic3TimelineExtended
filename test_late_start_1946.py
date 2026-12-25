@@ -49,6 +49,7 @@ BY_HAND = (
     "common/country_definitions/te_asia46_countries.txt",
     "localization/english/te_asia46_l_english.yml",
     "localization/english/te_amer46_l_english.yml",
+    "localization/english/te_pact46_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (

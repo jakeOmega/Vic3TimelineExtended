@@ -141,6 +141,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   the two Koreas and their war, the Soviet bomb, coal and steel, Iran's oil, Stalin's death, 1955, and the tension between the two powers that NATO and one Germany depend on. Seven journal
   entries, in a section of their own (`je_group_te_late_start`) that any other chain may use.
   [docs/cold_war_method.md](docs/cold_war_method.md) has the checks, the figures and the sources.
+- The `te_pact46` files: the treaties of Dunkirk, Rio, Brussels, ANZUS and the Balkans, 1947 to 1955, and the question that
+  comes when a country that signed one is attacked. [docs/pacts_method.md](docs/pacts_method.md) says who is bound to what,
+  and has the sources.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
