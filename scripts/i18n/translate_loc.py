@@ -185,10 +185,13 @@ def is_glossary_entry(entry: Entry) -> bool:
 
 def is_country_name(entry: Entry) -> bool:
     """A formable tag (`AFU`) or dynamic country name (`dyn_c_...`); a
-    language that declines them (German) needs its forms of each."""
-    if not os.path.basename(entry.file).startswith("te_formable_countries"):
-        return False
+    language that declines them (German) needs its forms of each. So does a
+    warlord state's name that vanilla forgot and the mod defines."""
     if re.search(r"_(adj|ADJ)$", entry.key):
+        return False
+    if entry.key.startswith("rus_warlord_"):
+        return True
+    if not os.path.basename(entry.file).startswith("te_formable_countries"):
         return False
     return bool(re.fullmatch(r"[A-Z][A-Z0-9]{2}", entry.key)) or entry.key.startswith("dyn_c_")
 

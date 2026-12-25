@@ -228,6 +228,7 @@ The twenty-first update pass (2026-12-25, later the same day) brought all six la
 
 - **Two gauges with near-synonyms for names need two words.** The cease-fire line has a Tension and the superpowers a Strain, and most languages would call both the same. Settle such a pair side by side before dispatch, and grep every line that names the gauge afterward.
 - **German `GetHerHis` takes the ending outside the call** (`[X.GetHerHis]em Befehl`), as in the base game's own lines.
+- **A country name outside `te_formable_countries` needs its German forms too.** The two Russian warlord states vanilla forgot to name (`rus_warlord_*`, two more keys from `main` during the pass) sit in the override file; `is_country_name` now counts them.
 
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 
