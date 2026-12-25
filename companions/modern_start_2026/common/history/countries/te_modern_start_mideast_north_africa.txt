@@ -82,6 +82,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:orthodox
 		set_next_election_date = 2030.4.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -165,6 +166,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -253,6 +255,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
@@ -339,6 +342,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.9.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
@@ -444,6 +448,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -539,6 +544,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:oriental_orthodox
 		set_next_election_date = 2026.6.7
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -635,6 +641,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:shiite
 		set_next_election_date = 2031.2.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -722,6 +729,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -808,6 +816,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:mahayana
 		set_next_election_date = 2029.1.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -896,6 +905,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:orthodox
 		set_next_election_date = 2028.2.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
@@ -982,6 +992,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2026.4.10
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
@@ -1078,6 +1089,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.12.15
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
@@ -1175,6 +1187,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -1257,6 +1270,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:oriental_orthodox
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
@@ -1352,6 +1366,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:orthodox
 		set_next_election_date = 2028.10.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -1435,6 +1450,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:shiite
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
@@ -1521,6 +1537,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:shiite
 		set_next_election_date = 2029.12.15
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -1614,6 +1631,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:jewish
 		set_next_election_date = 2026.10.27
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
@@ -1713,6 +1731,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -1799,6 +1818,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:LBY ?= {
@@ -1884,6 +1904,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
@@ -1980,6 +2001,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:shiite
 		set_next_election_date = 2028.5.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -2069,6 +2091,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:MOR ?= {
@@ -2164,6 +2187,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -2249,6 +2273,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.6.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -2335,6 +2360,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:hindu
 		set_next_election_date = 2026.3.5
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -2424,6 +2450,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:OMA ?= {
@@ -2526,6 +2553,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:ibadi
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -2621,6 +2649,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.2.28
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -2722,6 +2751,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
@@ -2812,6 +2842,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:shiite
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
@@ -2915,6 +2946,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 	}
@@ -2997,6 +3029,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:SAH ?= {
@@ -3084,6 +3117,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
@@ -3172,6 +3206,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:SDS ?= {
@@ -3253,6 +3288,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:catholic
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
@@ -3341,6 +3377,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:SYE ?= {
@@ -3422,6 +3459,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:SYR ?= {
@@ -3506,6 +3544,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
@@ -3594,6 +3633,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.5.15
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
@@ -3690,6 +3730,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2030.10.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
@@ -3777,6 +3818,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2029.10.15
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
@@ -3885,6 +3927,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		set_next_election_date = 2028.5.14
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
@@ -3968,6 +4011,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
+		set_state_religion = rel:sunni
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}

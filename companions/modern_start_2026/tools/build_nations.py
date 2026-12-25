@@ -8,6 +8,7 @@ docs/nations_method.md.
 """
 from __future__ import annotations
 
+import math
 import re
 import sys
 from functools import cache
@@ -110,6 +111,23 @@ def nation_laws(row: dict[str, str]) -> dict[str, str]:
     for name in build_map.tags(row["laws"]):
         held[laws()[f"law_{name}"]["group"]] = f"law_{name}"
     return held
+
+
+@cache
+def state_religions() -> dict[str, str]:
+    """{country: its state religion}. The faith most of its people hold, those with none left out, unless
+    data/state_religions.csv names another. The game's own answer is the usual faith of the first culture of 1836's
+    definition, which made Kenya and South Africa animist and Saudi Arabia Shiite."""
+    import build_people         # both read this module
+    import build_population
+    sizes: dict[str, dict[str, list[float]]] = {}
+    for (state, owner), mix in build_population.mixes().items():
+        for (culture, faith), share in mix.items():
+            faith = faith or build_people.entries("Cultures", "cultures")[culture]["religion"][1]
+            if faith != "atheist":
+                sizes.setdefault(owner, {}).setdefault(faith, []).append(share * build_population.people()[state, owner])
+    largest = {tag: min(faiths, key=lambda f: (-round(math.fsum(faiths[f])), f)) for tag, faiths in sizes.items()}
+    return largest | {row["tag"]: row["religion"] for row in build_map.read_table(DATA / "state_religions.csv")}
 
 
 def law_problems(held: dict[str, str]) -> list[str]:
@@ -292,6 +310,8 @@ def render(group: str) -> str:
         if row["tag"] == "JAP":     # vanilla starts it with the samurai order, whose laws bar half of the modern ones
             lines.append("\t\tset_social_hierarchy = default_social_hierarchy")
         lines += [f"\t\tactivate_law = law_type:{law}" for law in nation_laws(row).values()]
+        if "law_state_atheism" not in nation_laws(row).values():        # that law sets its own
+            lines.append(f"\t\tset_state_religion = rel:{state_religions()[row['tag']]}")
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")
         lines += [f"\t\tig:ig_{i} ?= {{ add_ruling_interest_group = yes }}" for i in build_map.tags(row["ruling"])]

@@ -159,6 +159,20 @@ te_modern_start_month = {
 				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_holds (a member left the EU within three months)"
 			}
 			if = {
+				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_members <= 27 } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_closed"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_closed (a country joined the EU within three months: see leverage_threshold_to_invite)"
+			}
+			if = {
+				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_target >= 40 } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_cohesion"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_cohesion (the EU heads for a cohesion under 40: the lines 'TE_MODERN_START eu' name the causes)"
+			}
+			if = {
 				limit = { c:FRA ?= { te_mon_is_union_adopter = yes } c:ITA ?= { te_mon_is_union_adopter = yes } }
 				debug_log = "TE_SELF_CHECK OK modern_start_euro"
 			}

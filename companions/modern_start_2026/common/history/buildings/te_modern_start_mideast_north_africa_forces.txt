@@ -40,16 +40,6 @@ BUILDINGS = {
 			}
 		}
 	}
-	s:STATE_AZERBAIJAN = {
-		region_state:AZB = {
-			create_building = {
-				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:AZB" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
 	s:STATE_HEDJAZ = {
 		region_state:ARA = {
 			create_building = {

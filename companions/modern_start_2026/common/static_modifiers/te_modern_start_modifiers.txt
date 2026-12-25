@@ -1,8 +1,9 @@
 ﻿# Modifiers of the 2026 start.
 
 # On the EU for 20 years (common/history/power_blocs). A trade league heads for a cohesion of 15, plus half its share of the
-# world's output and its leading producers, less one a member and five for each good its market runs short of
+# world's output and its leading producers, less one a member and five for each good its market runs short of, and less up to 35 when some member hardly depends on
+# the leader's economy. With 60 here it fell from 39 to 31 between January 8 and April 2, 2026 (third test game)
 te_modern_start_eu_treaties = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	power_bloc_cohesion_add = 60
+	power_bloc_cohesion_add = 90
 }

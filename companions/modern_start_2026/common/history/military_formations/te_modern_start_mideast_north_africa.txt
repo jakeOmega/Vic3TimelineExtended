@@ -632,22 +632,13 @@ MILITARY_FORMATIONS = {
 			save_scope_as = te_modern_start_ARA_45
 		}
 	}
-	c:AZB ?= {
-		create_military_formation = {
-			type = fleet
-			hq_region = sr:region_greater_persia
-			name = te_modern_start_navy
-			ship = { type = ship_type:ship_type_submarine count = 1 }
-			save_scope_as = te_modern_start_AZB_46
-		}
-	}
 	c:BHN ?= {
 		create_military_formation = {
 			type = fleet
 			hq_region = sr:region_arabia
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
-			save_scope_as = te_modern_start_BHN_47
+			save_scope_as = te_modern_start_BHN_46
 		}
 	}
 	c:EGY ?= {
@@ -657,10 +648,10 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
-			save_scope_as = te_modern_start_EGY_48
+			save_scope_as = te_modern_start_EGY_47
 		}
-		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_48 name = te_modern_start_gamal_abdel_nasser }
-		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_48 name = te_modern_start_anwar_el_sadat }
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_47 name = te_modern_start_gamal_abdel_nasser }
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_EGY_47 name = te_modern_start_anwar_el_sadat }
 	}
 	c:ISR ?= {
 		create_military_formation = {
@@ -669,7 +660,7 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
-			save_scope_as = te_modern_start_ISR_49
+			save_scope_as = te_modern_start_ISR_48
 		}
 	}
 	c:MOR ?= {
@@ -678,7 +669,7 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_north_africa
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
-			save_scope_as = te_modern_start_MOR_50
+			save_scope_as = te_modern_start_MOR_49
 		}
 	}
 	c:OMA ?= {
@@ -687,7 +678,7 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_arabia
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
-			save_scope_as = te_modern_start_OMA_51
+			save_scope_as = te_modern_start_OMA_50
 		}
 	}
 	c:PAK ?= {
@@ -697,7 +688,7 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
-			save_scope_as = te_modern_start_PAK_52
+			save_scope_as = te_modern_start_PAK_51
 		}
 	}
 	c:PER ?= {
@@ -707,7 +698,7 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 6 }
-			save_scope_as = te_modern_start_PER_53
+			save_scope_as = te_modern_start_PER_52
 		}
 	}
 	c:QTR ?= {
@@ -716,7 +707,7 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_arabia
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 1 }
-			save_scope_as = te_modern_start_QTR_54
+			save_scope_as = te_modern_start_QTR_53
 		}
 	}
 	c:TUR ?= {
@@ -726,8 +717,8 @@ MILITARY_FORMATIONS = {
 			name = te_modern_start_navy
 			ship = { type = ship_type:ship_type_asw_destroyer count = 4 }
 			ship = { type = ship_type:ship_type_submarine count = 4 }
-			save_scope_as = te_modern_start_TUR_55
+			save_scope_as = te_modern_start_TUR_54
 		}
-		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_TUR_55 name = te_modern_start_anadolu }
+		create_ship = { type = ship_type:ship_type_marine_assault_ship fleet = scope:te_modern_start_TUR_54 name = te_modern_start_anadolu }
 	}
 }

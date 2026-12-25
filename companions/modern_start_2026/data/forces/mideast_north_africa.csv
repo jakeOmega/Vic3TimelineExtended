@@ -45,7 +45,6 @@ SAH,Armed Forces,army,WEST_SAHARA,5,artillery=5,,,,Akeik,wp_sahrawi_army,"Wikipe
 ABU,Navy,fleet,ABU_DHABI,,,escort=11,,,,gfp_2026_corvettes,
 ALD,Navy,fleet,ALGIERS,,,escort=16;submarine=6,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
 ARA,Navy,fleet,HEDJAZ,,,escort=16,,,,gfp_2026_frigates;gfp_2026_corvettes,
-AZB,Navy,fleet,AZERBAIJAN,,,submarine=4,,,,gfp_2026_submarines,
 BHN,Navy,fleet,ABU_DHABI,,,escort=4,,,,gfp_2026_frigates;gfp_2026_corvettes,
 EGY,Navy,fleet,LOWER_EGYPT,,,assault_ship=2;escort=20;submarine=8,,,,gfp_2026_helicopter_carriers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
 ISR,Navy,fleet,PALESTINE,,,escort=7;submarine=6,,,,gfp_2026_corvettes;gfp_2026_submarines,

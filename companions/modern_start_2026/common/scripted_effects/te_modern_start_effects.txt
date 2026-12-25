@@ -135,6 +135,12 @@ te_modern_start_merged_culture = {
 }
 
 te_modern_start_log_census = {
+	c:GER ?= {
+		if = {
+			limit = { is_in_power_bloc = yes }
+			debug_log = "TE_MODERN_START eu [TimeKeeper.GetCurrentDate.GetString] | cohesion=[THIS.ScriptValue('te_modern_start_eu_cohesion')|1] heading_for=[THIS.ScriptValue('te_modern_start_eu_target')|1] members=[THIS.ScriptValue('te_modern_start_eu_members')|0] shortages=[THIS.ScriptValue('te_modern_start_eu_shortages')|0] least_dependent=[THIS.ScriptValue('te_modern_start_eu_least_dependent')|2] worst_relations=[THIS.ScriptValue('te_modern_start_eu_worst_relations')|0]"
+		}
+	}
 	every_country = {
 		limit = { total_population > 0 }
 		debug_log = "TE_MODERN_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_modern_start_census_gdp')|0] pop=[THIS.ScriptValue('te_modern_start_census_people')|0] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2] wealth=[THIS.ScriptValue('te_modern_start_census_wealth')|2] idle=[THIS.ScriptValue('te_modern_start_census_idle')|3] peasants=[THIS.ScriptValue('te_modern_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_modern_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"

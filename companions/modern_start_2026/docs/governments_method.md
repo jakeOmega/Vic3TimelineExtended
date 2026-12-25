@@ -24,6 +24,7 @@ an oligarchy.
 |---|---|
 | Republic or monarchy | As the constitution says. Parliamentary republics follow Wikipedia's list, plus those whose president is chosen by parliament (Botswana, Kiribati and South Africa among them). Semi-presidential states count as presidential |
 | Religion | Secular state: total separation. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
+| State religion | The largest faith among the country's people, those with none left out. `data/state_religions.csv` holds the exceptions: Bahrain and Oman go by their rulers' faith, and the Houthis' government by its movement's. State atheism sets its own. It is the game's label, so secular states have one too |
 | Regions | Federations are federal; Spain and the United Kingdom are devolved |
 | Army | Conscription in force: mass conscription. Otherwise a professional army |
 | Speech | V-Dem's freedom of expression: 0.70 and Freedom House's Free, protected speech; 0.50, right of assembly; 0.25, censorship; lower, outlawed dissent. Small states that V-Dem leaves out go by Freedom House |
