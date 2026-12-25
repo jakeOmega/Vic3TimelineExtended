@@ -52,3 +52,10 @@ te_ai_may_free_whole_empire = {
 te_ai_may_found_power_blocs = {
 	always = yes
 }
+
+# Any scope. Are the pill, second-wave feminism, the sexual revolution and globalization still news? The events that greet
+# them (society_technology_events.1 to .5, .9 and .10) have no other guard than their technologies, which every country
+# of a late start holds from its first day. A campaign that begins after them says no, and none of the seven ever fires.
+te_society_changes_are_news = {
+	always = yes
+}

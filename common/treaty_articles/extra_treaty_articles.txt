@@ -2776,6 +2776,14 @@ join_united_nations = {  # REVIEWED 2026-11-03 (involvement): an imposed obligat
 		scope:other_country = {
 			NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
 			has_technology_researched = intergovernmental_organizations
+			# The obligation would never enroll it (un_membership_triggers.txt).
+			trigger_if = {
+				limit = { un_government_unrecognized = yes }
+				custom_tooltip = {
+					text = un_government_recognized_tt
+					un_government_unrecognized = no
+				}
+			}
 		}
 	}
 
