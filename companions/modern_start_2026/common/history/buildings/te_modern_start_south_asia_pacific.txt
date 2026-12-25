@@ -7591,7 +7591,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_lead_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MLY" levels = 19 region = "STATE_MALAYA" }
+					building = { type = "building_financial_district" country = "c:MLY" levels = 18 region = "STATE_MALAYA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_lead_mine" "pm_dynamite_building_lead_mine" "pm_steam_donkey_mine" "pm_rail_transport_mine" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_no_carbon_capture_steam_automation_building_lead_mine" }
@@ -7671,7 +7671,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MLY" levels = 17 region = "STATE_MALAYA" }
+					building = { type = "building_financial_district" country = "c:MLY" levels = 18 region = "STATE_MALAYA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -9729,7 +9729,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:MLY" levels = 28 }
+					country = { country = "c:MLY" levels = 29 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -9831,7 +9831,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:BRU" levels = 3 }
+					country = { country = "c:BRU" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }

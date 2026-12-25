@@ -2107,7 +2107,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:AFC" levels = 17 }
+					country = { country = "c:AFC" levels = 18 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_military_bureaucrats" "pm_secular_bureaucrats" }
@@ -2147,7 +2147,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:BEN" levels = 10 region = "STATE_DAHOMEY" }
+					building = { type = "building_banana_plantation" country = "c:BEN" levels = 9 region = "STATE_DAHOMEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -2163,7 +2163,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:BEN" levels = 14 region = "STATE_DAHOMEY" }
+					building = { type = "building_cotton_plantation" country = "c:BEN" levels = 13 region = "STATE_DAHOMEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_cotton_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -2187,7 +2187,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_millet_farm"
 				add_ownership = {
-					building = { type = "building_millet_farm" country = "c:BEN" levels = 16 region = "STATE_DAHOMEY" }
+					building = { type = "building_millet_farm" country = "c:BEN" levels = 17 region = "STATE_DAHOMEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_fig_orchards" "pm_tools" }
@@ -2339,7 +2339,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:BEN" levels = 46 }
+					country = { country = "c:BEN" levels = 47 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -4287,7 +4287,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_millet_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:GIN" levels = 1 region = "STATE_GUINEA" }
+					building = { type = "building_manor_house" country = "c:GIN" levels = 2 region = "STATE_GUINEA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_fig_orchards" "pm_tools" "pm_no_precision_environmental_management" }
@@ -4311,7 +4311,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:GIN" levels = 4 region = "STATE_GUINEA" }
+					building = { type = "building_manor_house" country = "c:GIN" levels = 3 region = "STATE_GUINEA" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "radio_stations_tobacco" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -4343,7 +4343,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:GIN" levels = 14 }
+					country = { country = "c:GIN" levels = 13 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -4391,10 +4391,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_glassworks"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GIN" levels = 12 region = "STATE_GUINEA" }
+					building = { type = "building_financial_district" country = "c:GIN" levels = 10 region = "STATE_GUINEA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_crystal_glass" "pm_disabled_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_crystal_glass" "pm_bone_china" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -4479,7 +4479,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:GIN" levels = 39 }
+					country = { country = "c:GIN" levels = 40 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_military_bureaucrats" "pm_secular_bureaucrats" }
@@ -4487,7 +4487,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:GIN" levels = 23 }
+					country = { country = "c:GIN" levels = 22 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -7212,7 +7212,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:MWI" levels = 54 }
+					country = { country = "c:MWI" levels = 55 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -9893,7 +9893,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GMB" levels = 2 region = "STATE_SENEGAL" }
+					building = { type = "building_financial_district" country = "c:GMB" levels = 3 region = "STATE_SENEGAL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_automation_disabled" "pm_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -9949,7 +9949,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:GMB" levels = 11 }
+					country = { country = "c:GMB" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
@@ -12600,7 +12600,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SAF" levels = 29 region = "STATE_TRANSVAAL" }
+					building = { type = "building_financial_district" country = "c:SAF" levels = 30 region = "STATE_TRANSVAAL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -12632,7 +12632,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SAF" levels = 39 region = "STATE_TRANSVAAL" }
+					building = { type = "building_financial_district" country = "c:SAF" levels = 40 region = "STATE_TRANSVAAL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
@@ -12656,7 +12656,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SAF" levels = 44 region = "STATE_TRANSVAAL" }
+					building = { type = "building_financial_district" country = "c:SAF" levels = 43 region = "STATE_TRANSVAAL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_watertube_boiler_building_paper_mill" "pm_effluent_filtration" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
@@ -12720,7 +12720,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
-					country = { country = "c:SAF" levels = 131 }
+					country = { country = "c:SAF" levels = 132 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_switch_boards" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }

@@ -5,6 +5,7 @@ te_modern_start_power_on = {
 	c:ABK ?= {
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
+		te_activate_production_method = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 	}
 	c:ABU ?= {
 		te_activate_production_method = { BUILDING = building_urban_center PM = pm_electric_streetlights }

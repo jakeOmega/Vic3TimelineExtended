@@ -14,7 +14,7 @@ te_modern_start_add_farmland = {
 	s:STATE_BALKH = { add_arable_land = 92 }
 	s:STATE_BALUCHISTAN = { add_arable_land = 46 }
 	s:STATE_BANGKOK = { add_arable_land = 5 }
-	s:STATE_BASRA = { add_arable_land = 29 }
+	s:STATE_BASRA = { add_arable_land = 28 }
 	s:STATE_BAS_CONGO = { add_arable_land = 348 }
 	s:STATE_BENIN = { add_arable_land = 13 }
 	s:STATE_BLUE_NILE = { add_arable_land = 290 }
@@ -33,7 +33,7 @@ te_modern_start_add_farmland = {
 	s:STATE_DELHI = { add_arable_land = 9 }
 	s:STATE_DISTRICT_OF_COLUMBIA = { add_arable_land = 2 }
 	s:STATE_DIYARBAKIR = { add_arable_land = 6 }
-	s:STATE_DONGOLA = { add_arable_land = 13 }
+	s:STATE_DONGOLA = { add_arable_land = 12 }
 	s:STATE_EASTERN_MALI = { add_arable_land = 57 }
 	s:STATE_EASTERN_NEW_GUINEA = { add_arable_land = 19 }
 	s:STATE_EASTERN_THRACE = { add_arable_land = 4 }
@@ -43,7 +43,7 @@ te_modern_start_add_farmland = {
 	s:STATE_EQUATEUR = { add_arable_land = 95 }
 	s:STATE_EQUATORIA = { add_arable_land = 74 }
 	s:STATE_ERITREA = { add_arable_land = 15 }
-	s:STATE_FERGANA = { add_arable_land = 10 }
+	s:STATE_FERGANA = { add_arable_land = 6 }
 	s:STATE_GOLD_COAST = { add_arable_land = 134 }
 	s:STATE_GONDER = { add_arable_land = 245 }
 	s:STATE_GUATEMALA = { add_arable_land = 41 }
@@ -82,14 +82,14 @@ te_modern_start_add_farmland = {
 	s:STATE_MEKONG = { add_arable_land = 46 }
 	s:STATE_MIDDLE_EGYPT = { add_arable_land = 74 }
 	s:STATE_MINDANAO = { add_arable_land = 31 }
-	s:STATE_MOCAMBIQUE = { add_arable_land = 848 }
+	s:STATE_MOCAMBIQUE = { add_arable_land = 847 }
 	s:STATE_MOSUL = { add_arable_land = 19 }
 	s:STATE_NAKHON_RATCHASIMA = { add_arable_land = 4 }
 	s:STATE_NEJD = { add_arable_land = 26 }
 	s:STATE_NIGERIA = { add_arable_land = 106 }
 	s:STATE_NIGER_DELTA = { add_arable_land = 176 }
 	s:STATE_NORTH_ANGOLA = { add_arable_land = 6 }
-	s:STATE_NORTH_BORNEO = { add_arable_land = 2 }
+	s:STATE_NORTH_BORNEO = { add_arable_land = 1 }
 	s:STATE_NORTH_CAMEROON = { add_arable_land = 28 }
 	s:STATE_NORTH_MADAGASCAR = { add_arable_land = 164 }
 	s:STATE_OMAN = { add_arable_land = 7 }

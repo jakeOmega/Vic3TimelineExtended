@@ -1697,7 +1697,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 85 region = "STATE_CHONGQING" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 84 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -1721,7 +1721,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 415 region = "STATE_CHONGQING" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 416 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -4029,7 +4029,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 85 region = "STATE_HENAN" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 84 region = "STATE_HENAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -4069,7 +4069,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 31 region = "STATE_HENAN" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 32 region = "STATE_HENAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "radio_stations_tobacco" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -5493,7 +5493,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 101 region = "STATE_JIANGXI" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 102 region = "STATE_JIANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -5525,7 +5525,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 37 region = "STATE_JIANGXI" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 36 region = "STATE_JIANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "radio_stations_tobacco" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -5693,7 +5693,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CHI" levels = 121 }
+					country = { country = "c:CHI" levels = 120 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
