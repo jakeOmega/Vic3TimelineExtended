@@ -462,7 +462,9 @@ The AI adopts a policy once the will reaches the threshold, if it has the
 authority and the policy's technology; for Carbon Removal Support it also needs
 a Carbon Conversion Works. It repeals a policy only once the will falls more
 than 15 points below the threshold, or while its authority is negative, and it
-also drops Carbon Removal Support when it has no works. It climbs the Capture
+also drops Carbon Removal Support when it has no works. It takes on Renewable
+Investment or Carbon Removal Support only while its debt is under a quarter of
+its credit limit, and drops either past half or in default. It climbs the Capture
 Standard one tier at a time: Tier I at a will of 55, II at 70 and III at 85,
 each needing its technology, and steps down a tier when the will falls 15 below
 the tier it holds. Because capture is paid at home and helps everyone, a country

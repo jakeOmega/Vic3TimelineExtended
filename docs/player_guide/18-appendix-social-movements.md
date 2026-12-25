@@ -181,8 +181,8 @@ measure (95% loyalists and no radicals take 33 points off), its group in
 government, its movement wanting no further law (−15), recognition (−15),
 patronage appointments (−15), a
 deal with you, Favor, and a recent defeat or conviction. An organization that wins its movement's
-revolution comes back Moderate, its Grievance cleared; one that loses is driven
-underground.
+revolution comes back Moderate, its Grievance and any conviction cleared; one
+that loses is driven underground.
 
 ### What a Union's acts do
 
@@ -353,7 +353,7 @@ years, or 10 under Publicly Funded Elections.
 ### Talks over terms
 
 The Union states up to three asks, largest first: the ban lifted, its Demand's
-pledge, recognition, an amnesty for its convicted leaders, and the Restrained
+pledge (never a law barred by your No), recognition, an amnesty for its convicted leaders, and the Restrained
 posture dropped. Each round you accept them all, drop one, or break off. A drop
 costs 10 Favor, or counts further against acceptance if its Favor is short, and
 each drop makes it likelier to refuse; breaking off costs a point of Grievance

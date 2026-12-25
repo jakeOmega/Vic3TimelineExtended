@@ -365,6 +365,39 @@ Reprisals suit a war you expect to end soon, and Pacification one that will last
 States taken from a country whose Resistance is 40 or more carry **Bitter Peace**
 for five years: less tax and worse turmoil, fading with time.
 
+## Strategic air war
+
+This system is experimental and off by default; switch on the Strategic Air War
+game rule to play with it. While you are at war with a country your aircraft can
+reach, or one whose aircraft can reach you, the Air War journal entry shows both
+sides' strength, the states hit last month and a map of the damage.
+
+You choose what your aircraft do. An order counts from the next month's raids.
+
+| Order | What it does |
+|---|---|
+| Home Defense | All your aircraft defend your own states. This is the default. |
+| Bomb Industry | Lowers the throughput of manufacturing in the states hit, by up to 50%. |
+| Bomb Railways | Lowers infrastructure in the states hit, by up to 60%. |
+| Bomb Cities | Kills civilians and lowers standard of living and taxes. It costs infamy, and the United Nations can hold it against you. |
+
+Effort runs from 1 to 3. Each step raids one more state a month, costs more
+money and aeroplanes, and leaves fewer aircraft for your own defense and your
+battles. Enemy aircraft, Radar and Military Bases stop bombers, and a Missile
+Defense System halves the damage in its state.
+
+The Air Base, a government building from Bombing Aircraft, employs 800 soldiers
+and 200 officers a level and serves five battalions of aircraft. Aircraft
+without a base raid at half strength. Soldiers and officers die with the
+aircraft you lose, in the states where your Air Bases stand.
+
+Before jets, your aircraft reach only states near land that you or your allies
+hold. Damage repairs itself once the raids stop.
+
+Bombed cities lower a country's war support for about eight months. After that
+its people harden, and the raids raise its war support instead. The Limited War,
+Humanitarian Regulations and War Crimes Forbidden laws forbid bombing cities.
+
 ## Ammunition and mobilization
 
 Mobilization quadruples a battalion's ammunition use, even for a diplomatic play

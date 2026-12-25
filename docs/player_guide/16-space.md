@@ -516,7 +516,7 @@ its drive, then its target.
 |---|---|
 | Fusion torch | The full transit |
 | Antimatter | 25% shorter transit, and a 10% chance the probe is lost in flight |
-| International | The full transit; every spacefaring nation you have relations with gets the result at half strength |
+| International | The full transit; every spacefaring nation you have relations with gets the result at half strength, until its own probe earns the same one in full |
 
 | Target | Transit | Dead worlds | Astrophysical wonders | Biological discovery | Intelligence detected |
 |---|---|---|---|---|---|
@@ -921,7 +921,8 @@ the People view sums it up for all of them.
 The Focus button sets the goal: Self-Sufficiency (100%), Balanced (70%) or Export
 (40%). The People view sets every colony at once. On chemical rockets Export pays on
 Mercury, Venus and Mars, and from Jupiter out a colony costs less looking after
-itself. The AI chooses the same way.
+itself. The AI sets a colony to Self-Sufficiency where freight takes more than 30%
+of the price, to Balanced everywhere else, and never to Export.
 
 **Cut off.** A colony neither exports nor imports while it is blockaded or
 occupied, or while you can't launch. The less it makes for itself, the more its
@@ -2176,7 +2177,7 @@ only while at war with a country that has fleets, up to five, and runs
 Ground Lasers at war, and in peace once debris is Cluttered. An AI in default,
 or in deficit while at peace, pauses Space Command's construction, and resumes
 once out of default with a surplus, or at war, after six months at least. It
-also pauses while more than six months' construction waits for crews with no
+also switches its debris removal off in default. It pauses construction while more than six months' work waits for crews with no
 base level queued. It places no orders: it builds in Full by the mix alone.
 
 ## After the space race
