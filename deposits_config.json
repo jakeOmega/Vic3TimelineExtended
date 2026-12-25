@@ -9,7 +9,8 @@
     "Manganese": 8
   },
   "STATE_GUANGXI": {
-    "Manganese": 8
+    "Manganese": 8,
+    "Bauxite": 7
   },
   "STATE_NORTHERN_TERRITORY": {
     "Manganese": 9
@@ -29,7 +30,8 @@
   "STATE_ORISSA": {
     "Manganese": 6,
     "Chromium": 7,
-    "Bauxite": 6
+    "Bauxite": 6,
+    "Graphite": 1
   },
   "STATE_ANNAM": {
     "Bauxite": 8
@@ -113,7 +115,8 @@
   },
   "STATE_QUEBEC": {
     "Specialty Alloys": 7,
-    "Nickel & Cobalt": 5
+    "Nickel & Cobalt": 5,
+    "Lithium": 4
   },
   "STATE_SICHUAN": {
     "Specialty Alloys": 7,
@@ -221,7 +224,8 @@
     "Bauxite": 10
   },
   "STATE_PARA": {
-    "Bauxite": 9
+    "Bauxite": 9,
+    "Manganese": 5
   },
   "STATE_QUEENSLAND": {
     "Bauxite": 9
@@ -311,7 +315,8 @@
   },
   "STATE_MINAS_GERAIS": {
     "Rare Earth Elements": 7,
-    "Specialty Alloys": 10
+    "Specialty Alloys": 10,
+    "Lithium": 5
   },
   "STATE_CALIFORNIA": {
     "Rare Earth Elements": 9,
@@ -373,7 +378,8 @@
     "Phosphate": 7
   },
   "STATE_GUIZHOU": {
-    "Phosphate": 7
+    "Phosphate": 7,
+    "Bauxite": 5
   },
   "STATE_TOGO": {
     "Phosphate": 5
@@ -465,5 +471,50 @@
   },
   "STATE_TONKIN": {
     "Rare Earth Elements": 9
+  },
+  "STATE_SHANXI": {
+    "Bauxite": 7
+  },
+  "STATE_HENAN": {
+    "Bauxite": 5
+  },
+  "STATE_WEST_BORNEO": {
+    "Bauxite": 6
+  },
+  "STATE_URAL": {
+    "Bauxite": 4
+  },
+  "STATE_AKMOLINSK": {
+    "Bauxite": 4
+  },
+  "STATE_NEJD": {
+    "Bauxite": 4
+  },
+  "STATE_GOLD_COAST": {
+    "Manganese": 8
+  },
+  "STATE_IVORY_COAST": {
+    "Manganese": 3
+  },
+  "STATE_CHELYABINSK": {
+    "Graphite": 1
+  },
+  "STATE_EASTERN_MALI": {
+    "Lithium": 5
+  },
+  "STATE_GOIAS": {
+    "Nickel & Cobalt": 4
+  },
+  "STATE_WESTERN_NORWAY": {
+    "Oil": 8
+  },
+  "STATE_NORTH_ANGOLA": {
+    "Oil": 8
+  },
+  "STATE_SINAI": {
+    "Oil": 3
+  },
+  "STATE_MATRUH": {
+    "Oil": 2
   }
 }
