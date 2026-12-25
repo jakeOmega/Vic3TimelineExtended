@@ -43,12 +43,13 @@ SCENES = {
                       "workers in blue overalls fitting doors, tall windows with dusty sunbeams", 0),
     "suburb": ("midcentury", "A new American suburb in 1955 seen from a low hill, curving streets of identical small box "
                "houses with smooth pastel painted walls and low gray shingle roofs, some still bare wooden frames, two "
-               "carpenters nailing a roof frame in the foreground, thin young trees, a rounded turquoise car", None, LOOSE),
+               "carpenters nailing a roof frame in the foreground, thin young trees, a rounded turquoise car", 2, LOOSE),
     "container_port": ("midcentury", "A 1960s harbor at dawn, dockers in flat caps standing on the quay watching a crane "
                        "lift a plain steel container onto a cargo ship, older sail-rigged barges behind, gulls", 0),
     "launch_steppe": ("midcentury", "A dry grass steppe in the 1950s, a small group of engineers in long coats seen from "
                       "behind beside a parked truck, a distant white rocket climbing on a column of flame", 0),
     # Modern
+    # Not used: in eight tries every harvester carries a maker's badge.
     "wheat_harvest": ("modern", "Three plain green combine harvesters seen from behind and far off, cutting a huge wheat field "
                       "side by side, dust trailing from them, a farmer and a child standing in the stubble in the "
                       "foreground with their backs to us, white wind turbines on the horizon", None, LOOSE),
@@ -58,18 +59,18 @@ SCENES = {
                       "on a green choppy sea, broken clouds and sun shafts", 0),
     "night_market": ("modern", "A riverside park at dusk with open food stalls under plain striped canvas awnings and strings of "
                      "round paper lanterns, cooks at steaming pans, families eating at long wooden tables, a skyline of "
-                     "tall glass towers across the water", None, LOOSE),
+                     "tall glass towers across the water", 1, LOOSE),
     # Future
     "seawall": ("future", "Workers in light gray coveralls resting on top of a colossal smooth white sea wall that curves to the "
                 "horizon, gray sea on one side, on the other a futuristic city far below the water line, slender white "
-                "towers with gardens on every floor, elevated maglev tracks, small flying craft", None, LOOSE),
+                "towers with gardens on every floor, elevated maglev tracks, small flying craft", 2, LOOSE),
     "lunar_base": ("future", "The gray surface of the Moon in hard sunlight, three astronauts in white suits unloading "
                    "crates from a squat lander, low domes half buried in dust, the blue Earth in a black sky", 2),
     "mars_greenhouse": ("future", "Inside a long arched greenhouse on Mars, settlers in work clothes tending rows of "
                         "green crops, red desert and pale pink sky beyond the clear panels", 2),
     "shipyard_orbit": ("future", "Three astronauts in bulky white space suits and round helmets welding the bare metal ribs of a "
                        "huge unfinished spaceship, blue sparks, the curve of a cloudy blue planet below them, black sky, "
-                       "hard sunlight from one side", None, LOOSE),
+                       "hard sunlight from one side", 3, LOOSE),
 }
 
 # Lettering the model painted into a pick (signatures, a ship's name, a plate), covered by a nearby piece of
@@ -81,8 +82,13 @@ PATCHES = {
     "launch_steppe": [((1232, 730, 1288, 768), (1168, 730, 1224, 768)), ((1316, 757, 1344, 768), (1288, 757, 1316, 768))],
     "lunar_base": [((36, 736, 70, 768), (68, 736, 86, 768)), ((0, 736, 48, 768), (44, 736, 86, 768))],
     "mars_greenhouse": [((1322, 754, 1344, 768), (1322, 740, 1344, 754))],
+    "night_market": [((130, 700, 168, 752), (96, 700, 130, 752))],
     "offshore_wind": [((1276, 753, 1344, 768), (1276, 738, 1344, 753))],
+    "shipyard_orbit": [((26, 755, 62, 768), (70, 755, 106, 768))],
 }
+
+# A picture brighter than vanilla's is a glare on a full screen: name: share of its light kept.
+DIMMED = {"seawall": 0.82}
 
 
 def prompts() -> dict[str, str]:
@@ -90,8 +96,8 @@ def prompts() -> dict[str, str]:
 
 
 def patch(im, name: str):
-    """The picture with its PATCHES laid over it, each with a soft edge."""
-    from PIL import Image, ImageDraw, ImageFilter
+    """The picture with its PATCHES laid over it, each with a soft edge, and DIMMED."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
     im = im.convert("RGB")
     for (x0, y0, x1, y1), source in PATCHES.get(name, []):
         # A side on the picture's border stays hard: there is nothing beyond it to blend with.
@@ -104,7 +110,7 @@ def patch(im, name: str):
                                         19 + size[1] - bottom if bottom else mask.height), fill=255)
         mask = mask.filter(ImageFilter.GaussianBlur(1.5)).crop((20, 20, 20 + size[0], 20 + size[1]))
         im.paste(im.crop(source).resize(size, Image.LANCZOS), (x0, y0), mask)
-    return im
+    return ImageEnhance.Brightness(im).enhance(DIMMED.get(name, 1))
 
 
 def fit(im):
