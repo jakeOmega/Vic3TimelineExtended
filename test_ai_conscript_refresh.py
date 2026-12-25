@@ -196,16 +196,20 @@ class ThePass(unittest.TestCase):
                       _norm(_block(code, "on_monthly_pulse_country")))
         self.assertNotIn("on_yearly_pulse_country", code)
         effect = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
-        self.assertTrue(effect.startswith("if = { limit = { NOT = { has_variable = te_ai_conscript_refresh_year } "
-                                          "te_ai_conscript_refresh_may = yes } "
-                                          "set_variable = { name = te_ai_conscript_refresh_year years = 1 }"))
+        self.assertIn("if = { limit = { NOT = { has_variable = te_ai_conscript_refresh_year } "
+                      "te_ai_conscript_refresh_may = yes } "
+                      "set_variable = { name = te_ai_conscript_refresh_year years = 1 }", effect)
         self.assertEqual(_norm(_block(code, "te_ai_conscript_refresh_on_action")),
                          "trigger = { is_ai = yes } effect = { te_ai_conscript_refresh_effect = yes }")
 
     def test_the_whole_pass_sits_behind_the_peace_test(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
-        self.assertTrue(effect.startswith("if = { limit = { NOT = { has_variable = te_ai_conscript_refresh_year } "
-                                          "te_ai_conscript_refresh_may = yes }"))
+        gate = effect.index("if = { limit = { NOT = { has_variable = te_ai_conscript_refresh_year } "
+                            "te_ai_conscript_refresh_may = yes }")
+        # Before it stands only the trial's verdict, which removes no building.
+        self.assertNotIn("remove_building", effect[:gate])
+        self.assertTrue(effect.startswith("if = { limit = { has_variable = te_ai_conscript_trial "))
+        effect = effect[gate:]
         # The outer if's block runs to the effect's end: nothing sits outside the gate.
         self.assertEqual(len(_body(effect, len("if = {"))) + len("if = {") + 1, len(effect))
         self.assertTrue(effect.endswith("} }"))
@@ -221,6 +225,23 @@ class ThePass(unittest.TestCase):
         at = [effect.index(step) for step in steps]
         self.assertEqual(at, sorted(at), "sample the self-check, then remove, then mark the five years")
         self.assertEqual(effect.count("remove_building"), 1)
+
+    def test_it_tries_one_center_before_the_rest(self):
+        # San Marco, 1946: 6 stale battalions of 19 became 32 of 32, its formation defaults being out of date.
+        effect = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
+        self.assertIn("OR = { has_variable = te_ai_conscript_pick owner = { has_variable = te_ai_conscript_trusted } }",
+                      effect[effect.index("every_scope_state = { limit = {"):effect.index("remove_building")])
+        pick = effect[effect.index("if = { limit = { NOT = { has_variable = te_ai_conscript_trusted } }"):
+                      effect.index("every_scope_state = { limit = {")]
+        self.assertIn("order_by = te_ai_conscript_center_order max = 1 ", pick)
+        self.assertIn("set_variable = { name = te_ai_conscript_trial_wait days = 90 }", pick)
+        verdict = effect[:effect.index("set_variable = { name = te_ai_conscript_refresh_year")]
+        self.assertIn("any_combat_unit = { always = yes } } te_ai_conscript_center_stale = no } } "
+                      "set_variable = { name = te_ai_conscript_trusted years = 5 }", verdict)
+        # A trial that failed leaves the year's mark, so the next one waits for the next year.
+        self.assertTrue(verdict.count("remove_variable = te_ai_conscript_refresh_year") == 1
+                        and verdict.index("remove_variable = te_ai_conscript_refresh_year")
+                        < verdict.index("remove_variable = te_ai_conscript_trial }"))
 
 
 class TheSelfCheck(unittest.TestCase):
