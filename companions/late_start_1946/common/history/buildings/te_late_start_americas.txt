@@ -4303,7 +4303,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:ECU" levels = 2 region = "STATE_ECUADOR" }
+					building = { type = "building_manor_house" country = "c:ECU" levels = 3 region = "STATE_ECUADOR" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
@@ -8538,7 +8538,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -12659,7 +12659,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 22 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 23 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -17742,7 +17742,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_maize_farm"
 				add_ownership = {
-					building = { type = "building_maize_farm" country = "c:USA" levels = 68 region = "STATE_TEXAS" }
+					building = { type = "building_maize_farm" country = "c:USA" levels = 67 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }

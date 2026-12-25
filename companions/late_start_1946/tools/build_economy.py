@@ -82,6 +82,7 @@ WORKING = 0.30              # the share of people who work on day one (WORKING_A
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 OUT = 0.04                  # and the part the land leaves without work, where data/unemployment.csv has no figure
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
+PER_PORT = 400_000          # the people for each level of ports, at the most. Britain, with 81, has 580,000
 FREIGHT = 150               # what a level of a trade center carries a week
 CLERKS = 1000               # the jobs in it
 SELLERS = 0.8               # the part of its trade a country in data/exports.csv gets centers for: more could not pay their staff
@@ -393,7 +394,13 @@ class Territory:
         if building == "building_art_academy":      # few buy art, and it is no place to count spare workers
             return self.population / 1e7 * min(1.0, self.gdp / 3000)
         if building in ("building_port", "building_shipyard"):
-            return math.inf if any(regions()[s]["port"] for s in self.people) else 0
+            if not any(regions()[s]["port"] for s in self.people):
+                return 0
+            if building == "building_shipyard":
+                return math.inf
+            # Yemen had 91 ports, since one that needs neither oil nor ships gives work wherever there is little else
+            fleet = sum(n for (_, built, s), n in works().items() if built == building and s in self.people)
+            return max(1.0, self.population / PER_PORT, fleet)
         return math.inf
 
 

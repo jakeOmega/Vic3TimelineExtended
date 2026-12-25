@@ -1142,7 +1142,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:DEI" levels = 7 region = "STATE_CELEBES" }
+					building = { type = "building_financial_district" country = "c:DEI" levels = 6 region = "STATE_CELEBES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -1848,7 +1848,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:MLD" levels = 10 }
+					country = { country = "c:MLD" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_anchorage" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
