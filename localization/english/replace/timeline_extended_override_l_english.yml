@@ -166,6 +166,11 @@
  # read "France started a war_goal_treaty_article_type_name Diplomatic Play" (Corporate Concessions, 2026-12-15).
  # Remove once vanilla defines the key (test_vanilla_treaty_article_play_name.py).
  war_goal_treaty_article_type_name:0 "Treaty Enforcement"
+ # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla names two Green warlord states of the Russian
+ # Civil War with keys it never defines, so the country read "rus_warlord_komi_peasant_republic" (2026-12-25).
+ # Remove once vanilla defines the keys (test_vanilla_russian_warlord_names.py).
+ rus_warlord_komi_peasant_republic:0 "Komi Peasant Republic"
+ rus_warlord_orenburg_peasant_republic:0 "Orenburg Peasant Republic"
  # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla's two royalist movement types put a data
  # call in their type names ("[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement"), and the engine draws a
  # type's name as plain text, so wherever it names the type it printed the call: the header of an effect tooltip that
