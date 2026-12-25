@@ -58,7 +58,9 @@ Players are not held back.
 draw a new doctrine in the first month, and at war with a country that can't answer, the two boldest doctrines open an event
 (`nuclear_incident.50`, 8 percent a month) in which the AI may strike. The opening script sets the main mod's own waiting times for
 that event and for first use to ten years, and has the AI keep its doctrine of January 1 for two. The AI may still answer a strike,
-and a launch by mistake in a crisis stays possible. A country a player starts with has none of these limits.
+and a launch by mistake in a crisis stays possible. A country a player starts with has none of these limits. Each month until 2035
+the script puts the two waiting times back to a year where one is shorter or missing: the main mod cuts the second to six months
+after any use, and a country that a player leaves to the AI had neither.
 
 ## Known limits
 

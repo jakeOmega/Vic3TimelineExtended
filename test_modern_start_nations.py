@@ -111,12 +111,12 @@ class ModernStartNations(unittest.TestCase):
         text = (MOD / "common/scripted_effects/te_modern_start_checks.txt").read_text(encoding="utf-8-sig")
         block = text.split("te_modern_start_settle_governments = {")[1].split("\n}\n")[0]
         days = {tag: int(n) for tag, n in re.findall(r"c:(\w+) \?=.*?days = (\d+)", block, re.S)}
-        self.assertEqual(730, days["BHT"])      # votes in 2029
         self.assertEqual(90, days["HUN"])       # April 12, 2026, counted from January 12
-        self.assertEqual(730, days["RUS"])      # votes in 2030
-        self.assertEqual(730, days["ARA"])      # never votes
+        for tag in ("BHT", "RUS", "ARA"):       # vote in 2029, in 2030 and never
+            self.assertTrue(365 <= days[tag] <= 730, tag)
         self.assertEqual(len(days), block.count("add_modifier"))
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
+        self.assertLessEqual(max(list(days.values()).count(n) for n in days.values() if n > 365), 4)    # no wave on one day
 
     def test_a_variant_of_a_law_is_asked_for_by_name(self):
         """has_law_or_variant takes a parent law only: ten checks for the People of the Book failed with an error in the fifth test game."""

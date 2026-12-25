@@ -87,6 +87,7 @@ te_dispute.2 = {
 		add_modifier = { name = te_dispute_claim_kept months = 24 }
 		if = {
 			limit = { exists = c:GUY }
+			c:GUY = { post_notification = te_dispute_offer_refused }
 			change_relations = { country = c:GUY value = -10 }
 		}
 		ai_chance = { base = 15 }
@@ -373,6 +374,7 @@ te_dispute.7 = {
 		add_modifier = { name = te_dispute_land_held months = 60 }
 		if = {
 			limit = { exists = c:VNZ }
+			c:VNZ = { post_notification = te_dispute_terms_refused }
 			change_relations = { country = c:VNZ value = -20 }
 		}
 		ai_chance = { base = 12 }
@@ -383,6 +385,7 @@ te_dispute.7 = {
 		custom_tooltip = {
 			text = te_dispute_tt_settled_guy
 			te_dispute_settle_essequibo = yes
+			c:VNZ ?= { post_notification = te_dispute_terms_accepted }
 		}
 		add_modifier = { name = te_dispute_terms_taken months = 60 }
 		ai_chance = { base = 6 }

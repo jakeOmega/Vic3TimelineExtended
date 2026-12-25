@@ -173,6 +173,36 @@ te_modern_start_to_front = {
 	}
 }
 
+# No scope, monthly. Until the end of 2035 the AI's hold on striking first never falls under a year. It would be lost after a use, even in
+# answer to a strike (the main mod sets nd_first_use_cooldown to 6), and a country that a player leaves to the AI never had it
+te_modern_start_keep_nuclear_hold = {
+	every_country = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			is_ai = yes
+			OR = {
+				NOT = { has_variable = nd_monopoly_window_months }
+				NOT = { has_variable = nd_first_use_cooldown }
+				AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months < 12 }
+				AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown < 12 }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months >= 12 } }
+			}
+			set_variable = { name = nd_monopoly_window_months value = 12 }
+		}
+		if = {
+			limit = {
+				NOT = { AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown >= 12 } }
+			}
+			set_variable = { name = nd_first_use_cooldown value = 12 }
+		}
+		debug_log = "TE_MODERN_START nuclear hold put back [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
 # No scope. Once, in April 2026: has the AI kept the arsenals, and has nobody else started one or been handed missiles?
 te_modern_start_forces_check = {
 	if = {

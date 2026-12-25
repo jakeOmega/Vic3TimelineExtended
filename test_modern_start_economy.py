@@ -323,6 +323,12 @@ class ModernEconomyTest(EconomyTest):
             if "te_modern_start_budget_credit = {" not in (text := path.read_text(encoding="utf-8-sig")):
                 self.assertNotRegex(text, r"(?m)^[^#\n]*(= credit\b|\bcredit [<>])", path.name)
 
+    def test_a_player_keeps_what_january_brought(self):
+        text = (MOD / "common/scripted_effects/te_modern_start_budgets.txt").read_text(encoding="utf-8-sig")
+        player = text.split("is_player = yes")[1].split("\t\telse = {")[0]
+        self.assertIn("subtract = var:te_modern_start_budget_opened", player)
+        self.assertNotIn("principal", player)
+
     def test_credit_is_put_right_at_the_opening_and_later(self):
         """Millions, from the fifth test game's logs and saves: GDP, what the trigger read, and the real credit (the opening's by the
         months after). GDP reads low on January 1, and counting by GDP alone took a whole 2^32 off China's."""
