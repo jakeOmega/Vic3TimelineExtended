@@ -33,8 +33,8 @@ te_mark_script_pm_switch = {
 # method a building has adds a second copy, and it then buys, makes and employs
 # double for that method (scripting_best_practices.md § "`activate_production_method`
 # on a Method the Building Already Runs Adds a Second Copy"). The guard asks "none
-# runs it", not "one doesn't", so a building made earlier in the same effect is
-# still switched if triggers can't see it yet. So from country scope name only a
+# runs it", not "one doesn't", and triggers see a building made earlier in the
+# same effect, with its methods (read in game 2026-12-25). So from country scope name only a
 # type that stands once in a country (the Space Program); for any other, loop over
 # the states and call this in each (sr_fl_ai_batteries).
 te_activate_production_method = {

@@ -2225,7 +2225,8 @@ already on the method included, so loop over the states and call the wrapper in 
 To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Switching
 a doubled building to another method of the group clears both copies, and switching it back leaves one, so a player can
 repair one by hand (read in game 2026-12-25, `docs/testing/probes/doubled_methods_2026_12_25/`). The wrapper's guard was
-read working on a method already running; on a building made earlier in the same effect it is unproven.
+read working on a method already running. It covers a building made earlier in the same effect too: `create_building`
+sets the methods at once and triggers see them (read 12 times out of 12 in a 1946 start game's log, 2026-12-25).
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 

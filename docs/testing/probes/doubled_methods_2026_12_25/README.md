@@ -12,8 +12,9 @@ at 51.5 of 55.3 GB):
 | Lowlands, West Country | 1 | 0 | No verdict on rebuilds: Lowlands came out single without the guard |
 
 Both `rebuilt` lines said NO. Lowlands did not double, so its rebuilt workshop did not start on pig iron, though most
-of the country's workshops ran it. Whether triggers see a building made in the same effect is still open: test it with
-a method the rebuilt building does start on. The commands below are as run, except that the save is read with
+of the country's workshops ran it. The rebuild question was answered the same
+day by the 1946 start's own game: a trigger right after `create_building` saw the new building with its method 12 times
+out of 12 (its `TE_LATE_START new_building` log line), so the guard covers rebuilds and nothing more is to do. The commands below are as run, except that the save is read with
 `save_world_report.py`, since `save_country_probe.py --buildings` can't read a plain-text save.
 
 One launch on the laptop, about 15 minutes. Nothing is deployed. It answers:
