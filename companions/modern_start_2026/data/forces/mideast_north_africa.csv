@@ -10,12 +10,12 @@ IRQ,Armed Forces,army,BAGHDAD,193,armor=6;artillery=5;aircraft=1,,BAGHDAD=10;MOS
 SYR,Armed Forces,army,SYRIA,100,armor=2;artillery=5;aircraft=1,,SYRIA=10;ALEPPO=8;DEIR_EZ_ZOR=1;HAIL=1,,al-Naasan,national_syria_army_2025;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,"Recruited by June 2025, half of the 200,000 planned"
 EOT,Armed Forces,army,TRANSJORDAN,100,armor=6;artillery=5;aircraft=1,,TRANSJORDAN=10;HAIL=1;HEDJAZ=1,,Huneiti,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 LEB,Armed Forces,army,LEBANON,60,armor=6;artillery=5,,LEBANON=10,,Haykal,wp_military_personnel;gfp_2026_tanks;gfp_2026_attack,
-KUW,Armed Forces,army,BASRA,18,armor=6;artillery=5;aircraft=5,,,,Al-Muzayan,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+KUW,Armed Forces,army,BASRA,18,armor=6;artillery=5;aircraft=5,,,,Al-Shuraian,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 QTR,Armed Forces,army,ABU_DHABI,16,armor=4;artillery=5;aircraft=6,,,,Al Mannai,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 OMA,Armed Forces,army,OMAN,43,armor=6;artillery=5;aircraft=2,,,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 ALD,Armed Forces,army,ALGIERS,139,armor=6;artillery=5;aircraft=2,,CONSTANTINE=10;ALGIERS=9;ORAN=6;EAST_SAHARA=2;SAHARA=1,,Chengriha,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 MOR,Armed Forces,army,FEZ,196,armor=6;artillery=5;aircraft=1,,MARRAKECH=10;FEZ=9;AL_RIF=4;INNER_MOROCCO=4;WEST_SAHARA=1,,Berrid,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
-TUN,Armed Forces,army,TUNISIA,36,armor=4;artillery=5;aircraft=1,,,,Belati,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+TUN,Armed Forces,army,TUNISIA,36,armor=4;artillery=5;aircraft=1,,,,El Ghoul,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 LBY,Armed Forces,army,TRIPOLI,20,artillery=5,,,,al-Namroush,globalmilitary_libya,Units on the side of the government in Tripoli
 LBE,Armed Forces,army,LIBYA,60,armor=1;artillery=5,,,,,globalmilitary_libya;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,"The middle of an estimate of 35,000 to 85,000 for the Libyan National Army"
 SUD,Armed Forces,army,BLUE_NILE,200,armor=5;artillery=5;aircraft=1,,BLUE_NILE=10;DONGOLA=5;KORDOFAN=3;DARFUR=1,yes,al-Hussein,africacenter_sudan_2026;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,"The army alone, without the militias on its side"
@@ -36,7 +36,7 @@ YEM,Armed Forces,army,YEMEN,50,artillery=5,,,,bin Aziz,,From memory: no publishe
 SDF,Armed Forces,army,DEIR_EZ_ZOR,65,artillery=5,,,,,euaa_syria_sdf_2026,"The middle of the 50,000 to 80,000 of late January 2026. Other estimates of 2025 say 100,000"
 ABK,Armed Forces,army,GREATER_CAUCASUS,3,artillery=5,,,,Lunev,wp_abkhaz_forces,"The high end of 2,500 to 3,000"
 TNC,Armed Forces,army,CYPRUS,15,artillery=5,,,,Görgülü,wp_trnc_forces,With conscripts. The Turkish soldiers on the island count in Turkey
-CYP,Armed Forces,army,CYPRUS,12,artillery=5,,,,Tsitsikostas,wp_military_personnel,
+CYP,Armed Forces,army,CYPRUS,12,artillery=5,,,,Theodorou,wp_military_personnel,
 MRT,Armed Forces,army,MAURITANIA,16,armor=3;artillery=5;aircraft=1,,,,Ould Rayess,wp_military_personnel;gfp_2026_tanks;gfp_2026_attack,
 BHN,Armed Forces,army,ABU_DHABI,8.2,armor=6;artillery=5;aircraft=6,,,,Al Noaimi,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 BHU,Armed Forces,army,EASTERN_HIMALAYAS,16,artillery=5,,,,Tshering,wp_military_personnel,

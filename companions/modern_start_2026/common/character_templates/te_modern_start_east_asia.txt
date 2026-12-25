@@ -319,7 +319,7 @@ te_modern_start_SKO_jae_myung_lee = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_liberal_leader
 	home_region = STATE_YANGHO
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_SKO_min_seok_kim = {
 	first_name = te_modern_start_min_seok

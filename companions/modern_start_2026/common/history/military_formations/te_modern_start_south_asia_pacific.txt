@@ -225,8 +225,6 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_NEW_GUINEA count = 1 }
 			save_scope_as = te_modern_start_PPU_15
 		}
-		create_character = { template = te_modern_start_PPU_gilbert_toropo save_scope_as = te_modern_start_PPU_15_commander }
-		scope:te_modern_start_PPU_15_commander = { transfer_to_formation = scope:te_modern_start_PPU_15 }
 	}
 	c:BHT ?= {
 		create_military_formation = {

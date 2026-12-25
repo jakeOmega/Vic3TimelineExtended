@@ -400,7 +400,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SIERRA_LEONE count = 2 }
 			save_scope_as = te_modern_start_SIL_33
 		}
-		create_character = { template = te_modern_start_SIL_sullay_ibrahim_sesay save_scope_as = te_modern_start_SIL_33_commander }
+		create_character = { template = te_modern_start_SIL_amara_idara_bangura save_scope_as = te_modern_start_SIL_33_commander }
 		scope:te_modern_start_SIL_33_commander = { transfer_to_formation = scope:te_modern_start_SIL_33 }
 	}
 	c:TGO ?= {

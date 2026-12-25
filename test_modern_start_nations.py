@@ -176,6 +176,27 @@ class ModernStartNations(unittest.TestCase):
         self.assertIn("has_global_variable = te_modern_start_first_day_over", triggers)
         self.assertIn("has_variable = te_modern_start_own_government", triggers)
 
+    def test_elected_successors_take_office(self):
+        """Honduras, the Netherlands and Chile voted in 2025; the winners take over after the count of rulers on February 1."""
+        def read(path):
+            return (MOD / path).read_text(encoding="utf-8-sig")
+        templates = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/character_templates").glob("*.txt"))
+        opening = read("common/scripted_effects/te_modern_start_nations.txt").split("te_modern_start_nations_opening = {")[1].split("\n}\n")[0]
+        events = read("events/te_modern_start_nations_events.txt")
+        names = read("localization/english/te_modern_start_successors_l_english.yml")
+        for number, tag, day in ((5, "HON", 32), (6, "NET", 53), (7, "CHL", 69)):
+            self.assertIn(f"id = te_modern_start_nations.{number} days = {day} ", opening)
+            event = events.split(f"te_modern_start_nations.{number} = {{")[1].split("\n}\n")[0]
+            self.assertIn(f"c:{tag} ?=", event)
+            old, new = (re.search(rf"{side} = (\w+)", event)[1] for side in ("OLD", "NEW"))
+            group = re.search(r"GROUP = (\w+)", event)[1]
+            for name in (old, new):
+                self.assertEqual(1, len(re.findall(rf"^{name} = ", templates, re.M)), name)
+            body = templates.split(f"\n{new} = {{")[1].split("\n}\n")[0]
+            self.assertIn(f"interest_group = ig_{group}\n", body)
+            for part in ("first", "last"):
+                self.assertIn(f" {new}_{part}:0 ", names)
+
     def vanilla_copy(self, kind, name, path):
         """(vanilla's entry, ours without the lines marked MOD)."""
         vanilla = json.loads((REPO / f"vanilla_parsed/common/{kind}.json").read_text(encoding="utf-8"))

@@ -125,7 +125,7 @@ CHARACTERS = {
 	c:STP ?= {
 		create_character = { template = te_modern_start_STP_carlos_vila_nova }
 		create_character = { template = te_modern_start_STP_americo_ramos }
-		create_character = { template = te_modern_start_STP_idalecio_pachire }
+		create_character = { template = te_modern_start_STP_joao_pedro_cravid }
 	}
 	c:SWZ ?= {
 		create_character = { template = te_modern_start_SWZ_king_mswati_iii }

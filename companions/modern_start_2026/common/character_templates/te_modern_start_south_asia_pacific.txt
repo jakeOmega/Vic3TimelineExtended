@@ -540,12 +540,12 @@ te_modern_start_PPU_james_marape = {
 	home_region = STATE_EASTERN_NEW_GUINEA
 	traits = { experienced_political_operator }
 }
-te_modern_start_PPU_gilbert_toropo = {
-	first_name = te_modern_start_gilbert
-	last_name = te_modern_start_toropo
+te_modern_start_PPU_philip_polewara = {
+	first_name = te_modern_start_philip
+	last_name = te_modern_start_polewara
 	historical = yes
 	birth_date = 1965.7.1
-	is_general = yes
+	is_admiral = yes
 	commander_rank = commander_rank_2
 	hq = region_indonesia
 	culture = cu:melanesian

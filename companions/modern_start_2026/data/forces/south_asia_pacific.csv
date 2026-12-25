@@ -14,7 +14,7 @@ UWS,Armed Forces,army,SHAN_STATES,30,artillery=5,,,,,wp_wa_state,
 BRU,Armed Forces,army,NORTH_BORNEO,7.2,artillery=5,,,,Bol Hassan,wp_military_personnel,
 FJI,Armed Forces,army,FIJI,4,artillery=5,,,,Kalouniwai,wp_military_personnel,
 MLD,Armed Forces,army,CEYLON,4,artillery=5,,,,Hilmy,wp_military_personnel,
-PPU,Armed Forces,army,EASTERN_NEW_GUINEA,4,artillery=5,,,,Toropo,wp_military_personnel,
+PPU,Armed Forces,army,EASTERN_NEW_GUINEA,4,artillery=5,,,,,wp_military_personnel,
 BHT,Western Naval Command,fleet,BOMBAY,,,carrier=1;guided_missile_destroyer=7;escort=20;submarine=9,,,,gfp_2026_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;gfp_2026_carriers,The split between the two commands is a round one from memory
 BHT,Eastern Naval Command,fleet,CIRCARS,,,carrier=1;guided_missile_destroyer=6;escort=19;submarine=7;nuclear_submarine=2,,,,gfp_2026_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;gfp_2026_carriers;aerocorner_nuclear_submarines,As the Western Command's. Two missile submarines: the third joined in April 2026
 AST,Navy,fleet,NEW_SOUTH_WALES,,,assault_ship=2;guided_missile_destroyer=3;escort=7;submarine=6,,,,gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_submarines,
