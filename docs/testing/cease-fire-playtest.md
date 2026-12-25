@@ -9,7 +9,7 @@ The first logs once a game, the others at each armistice, to `debug.log`.
 
 | Self-check | OK means | BROKEN means | Fallback |
 |---|---|---|---|
-| `cfl_controller_read` | a state of a country 40% occupied has an enemy as its controller, so the armistice can be offered | `controller` on a state reads the owner | count provinces (`gm_state_tr_holds_half`) |
+| `cfl_controller_read` | a state of a country 40% occupied has an enemy as its controller, so the armistice can be offered | a country with five states, 70% occupied, has none: `controller` on a state reads the owner. (The first game's BROKEN, October 1946, came from an older test that a small country could fail) | count provinces (`gm_state_tr_holds_half`) |
 | `cfl_war_stopped` | (never logged OK) | the two were still at war the day after `end_play` | drop every war goal first, as the companion's Vietnam armistice does |
 | `cfl_land_moved` | a signer has a state it took | the marks or `set_state_owner` failed | transfer before `end_play`, as vanilla's Russian Civil War does |
 | `cfl_rival_government` | the new country is the taker's puppet, three days on | `create_dynamic_country` made nothing, or the pact was refused | release an existing tag of that culture, or test the refused rule in `te_cfl_can_set_up_government` |
