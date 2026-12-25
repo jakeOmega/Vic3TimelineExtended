@@ -72,6 +72,11 @@ class ModernStartSystemsTest(unittest.TestCase):
         for name in ("var:gw_disp_country_emis", "global_var:gw_g_global_emis"):
             self.assertIn(name, share)
         self.assertNotIn("greenhouse_gas_emissions", counted, "this must not warm the world")
+        # GDP reads low in the opening months, so the cost is counted again up to the day it is checked
+        month = block(read(MOD / "common/on_actions/zz_te_modern_start_systems_on_actions.txt"), "te_modern_start_systems_month")
+        self.assertIn("game_date < 2026.4.15", month)
+        self.assertLess(month.index("te_modern_start_count_emissions = yes"), month.index("te_modern_start_selfcheck_emissions = yes"))
+        self.assertRegex(month, r"has_game_rule = global_warming_enabled\s+game_date >= 2026\.4\.1\s")
 
     def test_each_treaty_has_a_name_and_two_countries(self):
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_other.txt")
