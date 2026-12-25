@@ -283,7 +283,11 @@ te_sg_independence = {
 	else = {
 		scope:te_sg_new_country ?= { add_modifier = { name = te_sg_prepared_modifier multiplier = 1 days = long_modifier_time is_decaying = yes } }
 	}
-	debug_log = "TE_SG independence country=[SCOPE.sCountry('te_sg_new_country').GetNameNoFormatting] empire=[ROOT.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	# Each named from its own scope: a saved scope's name and ROOT's print empty in debug_log
+	debug_log = "TE_SG independence empire=[THIS.GetCountry.GetNameNoFormatting] (its colony on the next line) date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_new_country ?= {
+		debug_log = "TE_SG independence country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	te_sg_refresh = yes
 	te_sg_show = yes
 }
@@ -481,6 +485,17 @@ te_sg_ai_month = {
 			limit = { scope:te_sg_place = { colonial_territory_primary_share_value >= 0.05 } }
 			te_sg_promise_territory = { MONTHS = 180 }
 		}
+		# A shaken empire needs the relief now. Under the UN's trusteeship the ministers govern
+		# at once and the territory still stays ten years; without the UN it is a five-year road.
+		# On five-year roads France had freed twelve colonies by 1955 (a 1946 game, 2026-12-25).
+		else_if = {
+			limit = {
+				decol_iw_bar_below_40 = yes
+				te_sg_can_use_trust = yes
+			}
+			scope:te_sg_place = { set_variable = te_sg_trust_asked }
+			te_sg_promise_territory = { MONTHS = 120 }
+		}
 		else_if = {
 			limit = { decol_iw_bar_below_40 = yes }
 			te_sg_promise_territory = { MONTHS = 60 }
@@ -488,7 +503,10 @@ te_sg_ai_month = {
 		else = {
 			te_sg_promise_territory = { MONTHS = 120 }
 		}
-		debug_log = "TE_SG ai_promise empire=[THIS.GetCountry.GetNameNoFormatting] territory=[SCOPE.sState('te_sg_place').GetName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SG ai_promise empire=[THIS.GetCountry.GetNameNoFormatting] (its territory on the next line) date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:te_sg_place = {
+			debug_log = "TE_SG ai_promise territory=[THIS.GetState.GetNameNoFormatting] months=[THIS.Var('te_sg_total').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 		set_variable = { name = te_sg_ai_wait value = te_sg_ai_interval }
 	}
 }
