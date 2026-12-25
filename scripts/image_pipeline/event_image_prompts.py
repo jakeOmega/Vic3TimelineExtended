@@ -2519,7 +2519,7 @@ IMAGES = {
     "strategic_bombing_ruins": {
         "prompt": "A city devastated by strategic bombing: entire blocks reduced to rubble, fires still burning, civilians picking through the ruins. A cathedral standing skeletal against a smoke-filled sky. The deliberate destruction of civilization from the air.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.11"],
+        "events": ["world_war_events.11", "te_aw.1", "te_aw.2"],
     },
     "resistance_underground": {
         "prompt": "An underground resistance cell meeting in a basement: radio transmitter, hidden weapons, forged documents spread on a table. Faces lit by a single bulb. Outside, occupation forces patrol. The secret war behind enemy lines.",

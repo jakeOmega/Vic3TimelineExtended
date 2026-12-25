@@ -254,6 +254,24 @@ types te_map_widgets
 		}
 	}
 
+	type te_jmap_ct_map_button = widget {
+		size = { 29 29 }
+		parentanchor = right|vcenter
+		position = { -45 0 }
+		using = te_own_country_only
+
+		### The Political Violence card on the National Politics tab (te_np_card_violence), the player's own: another country's
+		### card draws no control (test_te_system_tab_bodies.py).
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_ct_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_political_violence_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
 	### One Firm (93; 2026-12-07, idea 2 of F5): a firm's page in the Private Actors window (te_pa_page_header, at the
 	### right of the firm's name). One click makes the page's firm the map's, picks the map and opens the Map Room on it
 	### (te_jmap_fp_choose_sgui, rooted on the player with the page's row as te_pa_row, as the page's other buttons are),

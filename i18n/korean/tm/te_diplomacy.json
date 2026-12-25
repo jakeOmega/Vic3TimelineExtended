@@ -492,8 +492,8 @@
   "ko": "군사 목표에 전술 [concept_nuclear_strike]을 가합니다."
  },
  "te_cfl_armistice_action_proposal_accepted_desc": {
-  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
-  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 정전 협정 제안을 수락했습니다."
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리의 정전 협정 제안을 수락했습니다. 동의해야 하는 모든 동맹국이 동의하는 즉시 서명됩니다."
  },
  "te_cfl_armistice_action_proposal_accepted_name": {
   "en": "Armistice Accepted",
@@ -512,8 +512,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 정전 협정을 제안합니다. 휴전선은 군대가 서 있는 자리입니다."
  },
  "te_cfl_armistice_action_proposal_notification_effects_desc": {
-  "en": "If we accept, the war ends and each side takes the states it occupies.",
-  "ko": "수락하면 전쟁이 끝나고, 양측은 각자 점령한 주를 가집니다."
+  "en": "If we accept, and every ally that must agree does so too, the war ends and each side takes the states it occupies.",
+  "ko": "우리가 수락하고 동의해야 하는 모든 동맹국도 동의하면, 전쟁이 끝나고 양측은 각자 점령한 주를 가집니다."
  },
  "te_cfl_armistice_action_proposal_notification_name": {
   "en": "Armistice Offered",
@@ -524,8 +524,8 @@
   "ko": "[TARGET_COUNTRY.GetName](이)가 [INITIATOR_COUNTRY.GetName]의 정전 협정 제안을 수락했습니다."
  },
  "te_cfl_armistice_action_proposal_third_party_accepted_name": {
-  "en": "Armistice Signed",
-  "ko": "정전 협정 체결"
+  "en": "Armistice Agreed",
+  "ko": "정전 협정 합의"
  },
  "te_cfl_armistice_action_proposal_third_party_declined_desc": {
   "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
@@ -583,6 +583,54 @@
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 기술 금수를 부과했습니다."
  },
+ "te_rec_ask_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepts our government. We owe it an obligation.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 우리 정부를 인정합니다. 우리는 특약을 빚졌습니다."
+ },
+ "te_rec_ask_action_proposal_accepted_name": {
+  "en": "Our Government Is Accepted",
+  "ko": "우리 정부가 인정받다"
+ },
+ "te_rec_ask_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses our government.",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 여전히 우리 정부를 인정하지 않습니다."
+ },
+ "te_rec_ask_action_proposal_declined_name": {
+  "en": "Still Refused",
+  "ko": "여전한 불인정"
+ },
+ "te_rec_ask_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to accept its government, and offers to owe us an obligation for it.",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 자국 정부를 인정해 달라고 요청하며, 그 대가로 우리에게 특약을 빚지겠다고 제안합니다."
+ },
+ "te_rec_ask_action_proposal_notification_effects_desc": {
+  "en": "If we agree, we stop refusing its government, and it owes us an obligation.",
+  "ko": "우리가 동의하면 그 정부에 대한 불인정을 거두고, 상대는 우리에게 특약을 빚집니다."
+ },
+ "te_rec_ask_action_proposal_notification_name": {
+  "en": "A Government Asks to Be Accepted",
+  "ko": "인정을 요청하는 정부"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 이제 [INITIATOR_COUNTRY.GetName]의 정부를 인정합니다."
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_name": {
+  "en": "Government Accepted",
+  "ko": "정부 승인"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName].",
+  "ko": "[TARGET_COUNTRY.GetName](이)가 여전히 [INITIATOR_COUNTRY.GetName]의 정부를 인정하지 않습니다."
+ },
+ "te_rec_ask_action_proposal_third_party_declined_name": {
+  "en": "Still Refused",
+  "ko": "여전한 불인정"
+ },
+ "te_rec_refuse_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 정부를 인정하지 않습니다."
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]의 해저 청구권을 관리합니다"
@@ -594,6 +642,26 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ko": "해당 국가가 여전히 우리의 직속 종속국임"
+ },
+ "te_sg_row_subject_tt": {
+  "en": "Promised independence in #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months.",
+  "ko": "#v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!개월 후 독립을 약속함."
+ },
+ "te_sg_subject_promised_modifier": {
+  "en": "Promised Independence",
+  "ko": "약속받은 독립"
+ },
+ "te_sg_subject_promised_modifier_desc": {
+  "en": "Our overlord has set the date on which we will be independent.",
+  "ko": "지배국이 우리가 독립할 날짜를 정했습니다."
+ },
+ "te_spr_need_no_pact_tt": {
+  "en": "We have no alliance or defensive pact with either superpower",
+  "ko": "어느 초강대국과도 동맹이나 방위 조약을 맺지 않음"
+ },
+ "te_spr_need_no_proposal_tt": {
+  "en": "No summit has been proposed in the last 3 years",
+  "ko": "최근 3년 이내에 제안된 정상회담이 없음"
  },
  "te_wage_pact_drain_tt": {
   "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",

@@ -2149,6 +2149,26 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 107. Political Violence (counterterrorism.md): each country by its Threat, pale to crimson on a fixed curve
+		# (te_jmap_ct_factor), a state attacked in the last year striped (map_color_second). A country whose entry has never
+		# opened te_jmap_none. je_te_political_violence draws the same map on its own page.
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_ct_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ct_low"
+				max_color = "te_jmap_ct_high"
+				factor = te_jmap_ct_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -3244,6 +3264,39 @@ je_te_map_room = {
 				has_variable = te_crim_loc_m
 			}
 			value = "te_jmap_crim_located"
+		}
+		# 107. Political Violence: a state attacked in the last year, by the worst attack: a cell's by its size, an organization's.
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_in_area = yes
+				te_jmap_ct_struck = { SIZE = major }
+			}
+			value = "te_jmap_ct_major"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_in_area = yes
+				te_jmap_ct_struck = { SIZE = serious }
+			}
+			value = "te_jmap_ct_serious"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_in_area = yes
+				te_jmap_ct_org_struck = yes
+			}
+			value = "te_jmap_ct_org"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_in_area = yes
+				te_jmap_ct_struck = { SIZE = minor }
+			}
+			value = "te_jmap_ct_minor"
 		}
 		else_if = {
 			limit = {
@@ -4628,6 +4681,36 @@ je_te_map_room = {
 				te_jmap_selector = 104
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_crim_none
+		}
+		# 107. Political Violence: the state, its country's Threat and Public Fear, and each kind of attack in the last year.
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+				te_jmap_ct_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ct
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = major } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_major
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = serious } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_serious
+			}
+			if = {
+				limit = { te_jmap_ct_org_struck = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_org
+			}
+			if = {
+				limit = { te_jmap_ct_struck = { SIZE = minor } }
+				custom_tooltip_no_bullet = te_jmap_tt_ct_minor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 107
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ct_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

@@ -10655,6 +10655,30 @@
   "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
   "ja": "外国人が我が国の経済の#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!を所有しています。最大の所有者は[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]で、#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!を占めます。"
  },
+ "je_te_government_loans": {
+  "en": "Loans Between Governments",
+  "ja": "政府間借款"
+ },
+ "je_te_government_loans_invalid_conclusion_desc": {
+  "en": "We owe no other government money, and none owes us.",
+  "ja": "我が国はどの政府にも借款がなく、どの政府も我が国に借款はありません。"
+ },
+ "je_te_government_loans_lent": {
+  "en": "Other governments owe us #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!.",
+  "ja": "他国政府は我が国に#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_lent').GetValue|K]#!を負っています。"
+ },
+ "je_te_government_loans_owed": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! at #v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#! interest a year. Our next monthly payment is #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!, and the debt is paid in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#! years. We pay nothing while we are in [concept_default] or at war with the lender.",
+  "ja": "我が国は[ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]に#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!を年利#v [ROOT.GetCountry.MakeScope.Var('te_ln_rate').GetValue|1]%#!で負っています。次の月々の返済額は#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_ln_due_now')|K]#!で、負債は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ln_years_left')|1]#!年で完済されます。我が国が[concept_default]の間や貸し手と戦争中の間は、返済はありません。"
+ },
+ "je_te_government_loans_reason": {
+  "en": "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay.",
+  "ja": "政府は$te_government_loan$を定めた条約によって互いに資金を貸します。借り手は負債がなくなるまで毎月貸し手に返済します。早期返済、条件の改善の要請、支払いの拒否も可能です。"
+ },
+ "je_te_government_loans_waits": {
+  "en": "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then.",
+  "ja": "我が国は[ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName]に#R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!を負っています。返済は#v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#!か月後に始まり、それまで利子はかかりません。"
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "ja": "地図室"
@@ -10662,6 +10686,82 @@
  "je_te_map_room_reason": {
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it.",
   "ja": "国勢調査と国家の状態から作成した世界地図です。上のボタンで地図を選びます。州にカーソルを合わせると数値が表示されます。地図はこのページを開いている間だけ表示されます。左上の目のアイコンでページが透けて、背後の地図が見えます。"
+ },
+ "je_te_occ_land": {
+  "en": "Under Foreign Occupation",
+  "ja": "外国の占領下"
+ },
+ "je_te_occ_land_broken": {
+  "en": "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted.",
+  "ja": "統治者や投票者を定める戦後体制の法律を我が国が差し替えたため、新政府は毎月#R 4#!ポイントを失っています。定着度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!です。"
+ },
+ "je_te_occ_land_holds": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.",
+  "ja": "新政府の定着度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_step')|1]#!ポイント増えています。#v 75%#!に達していれば占領国が去っても存続し、#v 40%#!未満では守る者はほとんどいません。"
+ },
+ "je_te_occ_land_invalid_conclusion_desc": {
+  "en": "The occupation is over.",
+  "ja": "占領は終わりました。"
+ },
+ "je_te_occ_land_reason": {
+  "en": "A foreign army is in our country, and our government was made by it. How far our people accept that is Consent. The higher it is, the faster the new government takes root.",
+  "ja": "外国の軍隊が我が国におり、我が国の政府はその軍隊によって作られました。人々がそれをどこまで受け入れているかが同意度です。高いほど、新政府は早く定着します。"
+ },
+ "je_te_occ_land_status": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and has not said when it will leave. It leaves after #v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#! months at the latest, and has been here for #v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]が我が国を占領しており、撤退の時期を示していません。遅くとも#v [GetPlayer.MakeScope.ScriptValue('te_occ_longest_months')|0]#!か月で撤退し、駐留はすでに#v [ROOT.GetCountry.MakeScope.Var('te_occ_months').GetValue|0]#!か月になります。"
+ },
+ "je_te_occ_land_status_day": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] occupies our country and will leave in #v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#! months.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]が我が国を占領しており、#v [ROOT.GetCountry.MakeScope.Var('te_occ_left').GetValue|0]#!か月後に撤退します。"
+ },
+ "je_te_occ_land_terms": {
+  "en": "Consent is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]",
+  "ja": "同意度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_target')|0]#!に向けて変化しています。\\n• 占領：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府の[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_standing')|+=0]\\n• 方針：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_course')|+=0]\\n• 撤退日が定められている：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_day')|+=0]\\n• 戦争の遺恨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_war')|+=0]\\n• 占領の年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_years')|+=0]"
+ },
+ "je_te_occ_power": {
+  "en": "The Countries We Occupy",
+  "ja": "我が国が占領する国々"
+ },
+ "je_te_occ_power_broken": {
+  "en": "It has replaced the laws of the settlement on who governs or who votes, so its government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted.",
+  "ja": "同国は統治者や投票者を定める戦後体制の法律を差し替えたため、その政府は毎月#R 4#!ポイントを失っています。定着度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!です。"
+ },
+ "je_te_occ_power_day": {
+  "en": "We leave in #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#! months.",
+  "ja": "我が国は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_left_now')|0]#!か月後に撤退します。"
+ },
+ "je_te_occ_power_invalid_conclusion_desc": {
+  "en": "We occupy nobody.",
+  "ja": "我が国はどの国も占領していません。"
+ },
+ "je_te_occ_power_no_day": {
+  "en": "We have been there for #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#! months and have not named a day to leave.",
+  "ja": "駐留は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_months_now')|0]#!か月になりますが、撤退日は定めていません。"
+ },
+ "je_te_occ_power_reason": {
+  "en": "We changed the government of a beaten country and stayed. A government that its people accept takes root and will stand when we leave. Few will defend one that they don't accept.",
+  "ja": "我が国は敗れた国の政府を替え、駐留を続けています。人々が受け入れる政府は定着し、我が国が去っても存続します。受け入れられない政府を守る者はほとんどいません。"
+ },
+ "je_te_occ_power_status_hold": {
+  "en": "We hold [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName] and leave its economy alone.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]を維持し、その経済には手を付けていません。"
+ },
+ "je_te_occ_power_status_punish": {
+  "en": "We are punishing [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]: its factories are taken apart and it pays us.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]を懲罰しています。工場は解体され、同国は我が国に支払っています。"
+ },
+ "je_te_occ_power_status_rebuild": {
+  "en": "We are paying to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName].",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]の復興費用を支払っています。"
+ },
+ "je_te_occ_power_status_unpaid": {
+  "en": "We have promised to rebuild [ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName], but we are in [concept_default] and pay nothing.",
+  "ja": "[ROOT.GetCountry.MakeScope.Var('te_occ_focus').GetCountry.GetName]の復興を約束しましたが、我が国は[concept_default]にあり、何も支払っていません。"
+ },
+ "je_te_occ_power_terms": {
+  "en": "The new government is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#! rooted, and gains #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#! points a month. At #v 75%#! it stands when the occupier leaves, and under #v 40%#! few people will defend it.\\n\\nConsent is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#! and moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!.\\n• Occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• Government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• The course: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• A day to leave is named: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• Bitterness from the war: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• Years of occupation: [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]",
+  "ja": "新政府の定着度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_now')|0]%#!で、毎月#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_rooted_step')|1]#!ポイント増えています。#v 75%#!に達していれば占領国が去っても存続し、#v 40%#!未満では守る者はほとんどいません。\\n\\n同意度は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_consent_now')|0]#!で、#v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_target')|0]#!に向けて変化しています。\\n• 占領：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_t_base')|+=0]\\n• 政府の[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_standing')|+=0]\\n• 方針：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_course')|+=0]\\n• 撤退日が定められている：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_day')|+=0]\\n• 戦争の遺恨：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_war')|+=0]\\n• 占領の年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_occ_focus_t_years')|+=0]"
  },
  "je_te_occupation": {
   "en": "Occupied Land",
@@ -11026,6 +11126,42 @@
  "je_te_resistance_terms": {
   "en": "Resistance is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!. It rises by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0] a month and falls by up to [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0].\\n• Occupied land: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• The larger army of [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• Foreign Arms: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• Our government's [concept_legitimacy]: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• The occupier's posture: [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\nA People's War multiplies the first four by 1.5. Past reprisals keep Resistance from falling below [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0].",
   "ja": "レジスタンスは#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_target')|0]#!へ向かっています。毎月、最大[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_rise_max')|0]上昇し、最大[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_fall_max')|0]低下します。\\n• 占領地：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_occupation')|+=0]\\n• [ROOT.GetCountry.MakeScope.Var('te_ins_occupier').GetCountry.GetName]の大きな軍：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_outmatched')|+=0]\\n• 外国の兵器：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_arms')|+=0]\\n• 我が政府の[concept_legitimacy]：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_standing')|+=0]\\n• 占領者の姿勢：[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_t_posture')|+=0]\\n人民戦争は最初の4つを1.5倍にします。過去の報復により、レジスタンスは[ROOT.GetCountry.MakeScope.ScriptValue('te_ins_floor_now')|0]を下回りません。"
+ },
+ "je_te_superpowers": {
+  "en": "Superpower Rivalry",
+  "ja": "超大国の対立"
+ },
+ "je_te_superpowers_detente": {
+  "en": "\\n\\nThe two are in a #G détente#!. Neither can start a world war against the other.",
+  "ja": "\\n\\n両国は#G 緊張緩和#!の状態にあります。どちらも相手に対して世界大戦を始められません。"
+ },
+ "je_te_superpowers_hot": {
+  "en": "\\n\\nStrain doesn't fall by itself while a nuclear crisis between the two goes on, or while one of them arms or fights the other's friends.",
+  "ja": "\\n\\n両国間の核危機が続いている間や、一方が他方の友好国に武器を供与したり戦ったりしている間は、対立度は自然には下がりません。"
+ },
+ "je_te_superpowers_invalid_conclusion_desc": {
+  "en": "The rivalry no longer concerns us.",
+  "ja": "この対立はもはや我が国に関係ありません。"
+ },
+ "je_te_superpowers_reason": {
+  "en": "Two powers stand at the head of the two great camps, and each sees the other as its main opponent. [concept_te_spr_strain] measures how badly they get along. Countries in neither camp can take up [concept_te_non_alignment].\\n\\nThe rivalry is settled when Strain stays at #v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#! or less for #v 5#! years. It also ends if one of the two is no longer an independent [concept_great_power] at the head of a [concept_power_bloc], or has less than 25% of the other's [concept_prestige], for about a year.",
+  "ja": "二つの大国が二大陣営の頂点に立ち、互いを最大の敵と見なしています。[concept_te_spr_strain]は両国の仲がどれほど悪いかを表します。どちらの陣営にも属さない国は[concept_te_non_alignment]を掲げることができます。\\n\\n対立度が#v [GetPlayer.MakeScope.ScriptValue('te_spr_calm_line')|0]#!以下の状態が#v 5#!年続くと、対立は決着します。また、一方が[concept_power_bloc]を率いる独立した[concept_great_power]でなくなるか、[concept_prestige]が相手の25%未満である状態が約1年続いた場合にも終わります。"
+ },
+ "je_te_superpowers_status_neutral": {
+  "en": "We are non-aligned between #v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#! and #v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!.\\n\\nStanding with [GetGlobalVariable('te_spr_a').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\nStanding with [GetGlobalVariable('te_spr_b').GetCountry.GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\nWeight: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!",
+  "ja": "我が国は#v [GetGlobalVariable('te_spr_a').GetCountry.GetName]#!と#v [GetGlobalVariable('te_spr_b').GetCountry.GetName]#!の間で非同盟の立場です。\\n\\n[GetGlobalVariable('te_spr_a').GetCountry.GetName]に対する立場：#v [ROOT.GetCountry.MakeScope.Var('te_spr_st_a').GetValue|0]#!\\n[GetGlobalVariable('te_spr_b').GetCountry.GetName]に対する立場：#v [ROOT.GetCountry.MakeScope.Var('te_spr_st_b').GetValue|0]#!\\n比重：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_weight_pct')|0]%#!"
+ },
+ "je_te_superpowers_status_over": {
+  "en": "The rivalry is over.",
+  "ja": "対立は終わりました。"
+ },
+ "je_te_superpowers_status_power": {
+  "en": "The other superpower is #v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!.\\n\\nNon-aligned people closer to us: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!",
+  "ja": "もう一方の超大国は#v [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]#!です。\\n\\n我が国に近い非同盟の人口：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_spr_share_pct')|0]%#!"
+ },
+ "je_te_superpowers_strain": {
+  "en": "\\n\\n[concept_te_spr_strain] moves by 1 a month to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!, the sum of these:\\nBase: #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\nRelations between the two: #v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\nOpposed ideologies: #v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\nNuclear agreements: #v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!",
+  "ja": "\\n\\n[concept_te_spr_strain]は毎月1ずつ、次の合計である#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!に向けて変化します：\\n基本値：#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_base')|0]#!\\n両国の関係：#v [GetGlobalVariable('te_spr_l_rel').GetValue|0]#!\\n対立するイデオロギー：#v [GetGlobalVariable('te_spr_l_ideo').GetValue|0]#!\\n核に関する合意：#v [GetGlobalVariable('te_spr_l_pact').GetValue|0]#!"
  },
  "je_te_wp_row_tt": {
   "en": "#header [Country.GetCustom('te_wp_name')]#!\\n[concept_te_world_prize] goes to one person every two years: a scientist, then an artist, then a ruler who worked for peace.",
@@ -16410,6 +16546,10 @@
  "je_world_war_brink_renounced_unmet": {
   "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
   "ja": "\\n  @red_cross! 我々を拘束する$te_renunciation_of_war$がない"
+ },
+ "je_world_war_brink_rival_detente": {
+  "en": "\\n  @red_cross! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]: we are in a détente with ours, with [concept_te_spr_strain] at #v 30#! or less",
+  "ja": "\\n  @red_cross! 我が国が[Concept('concept_rivalry','$concept_rival|q$')]と宣言した対立陣営の列強：我が国は自国の相手と緊張緩和の状態にあり、[concept_te_spr_strain]は#v 30#!以下"
  },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",

@@ -1,0 +1,151 @@
+﻿# ============================================================================
+# THE STRATEGIC AIR WAR (docs/systems/mod_systems/air_war.md)
+# Each country that can bomb an enemy, or be bombed, has one. The monthly pulse
+# (te_air_war_effects.txt) adds it, flies the raids and carries every modifier;
+# the entry shows it and holds the orders. Its invalid outcome reads the war, the
+# rule and the variable the pulse clears, so it never outlives any of them.
+# ============================================================================
+je_te_air_war = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_industry
+				trigger = { te_aw_aims_at = { KIND = 1 } }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_rail
+				trigger = { te_aw_aims_at = { KIND = 2 } }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_cities
+				trigger = { te_aw_aims_at = { KIND = 3 } }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_home
+				trigger = { te_aw_can_bomb = yes }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_no_reach
+				trigger = { te_aw_has_bombers = yes }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_no_bombers
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_forces
+				trigger = { has_variable = te_aw_met }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_strength
+				trigger = { te_aw_has_bombers = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_bases_short
+				trigger = { te_aw_has_bombers = yes te_aw_base_mult < 0.99 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_hit_3
+				trigger = { has_variable = te_aw_s3 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_hit_2
+				trigger = { has_variable = te_aw_s2 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_hit_1
+				trigger = { has_variable = te_aw_s1 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_crews
+				trigger = { te_aw_crew_dead_shown > 0 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_raided
+				trigger = { has_variable = te_aw_by }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_threat
+				trigger = { has_variable = te_aw_threat_by }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_terror_down
+				trigger = { has_variable = te_aw_by te_aw_terror_support < 0 }
+			}
+			triggered_desc = {
+				desc = je_te_air_war_terror_up
+				trigger = { has_variable = te_aw_by te_aw_terror_support > 0 }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_aw_control_bar
+
+	scripted_button = te_aw_industry_button
+	scripted_button = te_aw_rail_button
+	scripted_button = te_aw_cities_button
+	scripted_button = te_aw_home_button
+	scripted_button = te_aw_more_button
+	scripted_button = te_aw_less_button
+	scripted_button = te_aw_next_enemy_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_air_war_invalid_conclusion_desc
+		trigger = {
+			te_aw_stands = no
+		}
+		effect = {
+			te_aw_end = yes
+		}
+	}
+
+	weight = 250
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	# Every bombed state in the world, by its worst damage. Root: the state being
+	# painted (docs/systems/mod_systems/journal_map_modes.md).
+	map_color = {
+		if = {
+			limit = { te_aw_state_damaged = yes }
+			lerp = {
+				min_color = "te_jmap_devastation_low"
+				max_color = "te_jmap_devastation_high"
+				factor = te_aw_damage_max
+			}
+		}
+		else = {
+			value = "te_jmap_none"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { te_aw_state_damaged = yes }
+			custom_tooltip_no_bullet = te_aw_map_tt
+		}
+		else = {
+			custom_tooltip_no_bullet = te_aw_map_none_tt
+		}
+	}
+}

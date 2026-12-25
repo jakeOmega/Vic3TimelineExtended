@@ -492,8 +492,8 @@
   "zh": "对一处军事目标发动战术[concept_nuclear_strike]。"
  },
  "te_cfl_armistice_action_proposal_accepted_desc": {
-  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
-  "zh": "[TARGET_COUNTRY.GetName]接受了我们的停战提议。"
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice. It is signed as soon as every ally that must agree has done so.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的停战提议。待所有必须同意的盟友都表示同意后，停战协定即告签署。"
  },
  "te_cfl_armistice_action_proposal_accepted_name": {
   "en": "Armistice Accepted",
@@ -512,8 +512,8 @@
   "zh": "[INITIATOR_COUNTRY.GetName]向[TARGET_COUNTRY.GetName]提议停战，以两军现有位置划定停火线。"
  },
  "te_cfl_armistice_action_proposal_notification_effects_desc": {
-  "en": "If we accept, the war ends and each side takes the states it occupies.",
-  "zh": "若我们接受，战争结束，双方各自取得所占领的地区。"
+  "en": "If we accept, and every ally that must agree does so too, the war ends and each side takes the states it occupies.",
+  "zh": "若我们接受，且所有必须同意的盟友也都同意，战争结束，双方各自取得所占领的地区。"
  },
  "te_cfl_armistice_action_proposal_notification_name": {
   "en": "Armistice Offered",
@@ -524,8 +524,8 @@
   "zh": "[TARGET_COUNTRY.GetName]接受了[INITIATOR_COUNTRY.GetName]提出的停战协定。"
  },
  "te_cfl_armistice_action_proposal_third_party_accepted_name": {
-  "en": "Armistice Signed",
-  "zh": "停战协定签署"
+  "en": "Armistice Agreed",
+  "zh": "停战已达成一致"
  },
  "te_cfl_armistice_action_proposal_third_party_declined_desc": {
   "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
@@ -583,6 +583,54 @@
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]已对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]实施科技禁运。"
  },
+ "te_rec_ask_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepts our government. We owe it an obligation.",
+  "zh": "[TARGET_COUNTRY.GetName]承认了我国政府。我们欠它一项义务。"
+ },
+ "te_rec_ask_action_proposal_accepted_name": {
+  "en": "Our Government Is Accepted",
+  "zh": "我国政府获得承认"
+ },
+ "te_rec_ask_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses our government.",
+  "zh": "[TARGET_COUNTRY.GetName]仍然拒绝承认我国政府。"
+ },
+ "te_rec_ask_action_proposal_declined_name": {
+  "en": "Still Refused",
+  "zh": "仍遭拒绝"
+ },
+ "te_rec_ask_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to accept its government, and offers to owe us an obligation for it.",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们承认其政府，并愿意为此欠我们一项义务。"
+ },
+ "te_rec_ask_action_proposal_notification_effects_desc": {
+  "en": "If we agree, we stop refusing its government, and it owes us an obligation.",
+  "zh": "若我们同意，我们将不再拒绝承认其政府，而它欠我们一项义务。"
+ },
+ "te_rec_ask_action_proposal_notification_name": {
+  "en": "A Government Asks to Be Accepted",
+  "zh": "一个政府请求获得承认"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]现在承认[INITIATOR_COUNTRY.GetName]的政府。"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_name": {
+  "en": "Government Accepted",
+  "zh": "政府获得承认"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]仍然拒绝承认[INITIATOR_COUNTRY.GetName]的政府。"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_name": {
+  "en": "Still Refused",
+  "zh": "仍遭拒绝"
+ },
+ "te_rec_refuse_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]拒绝承认[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]政府。"
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]管理[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的海床主张"
@@ -594,6 +642,26 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "zh": "该国仍是我们的直接附属国"
+ },
+ "te_sg_row_subject_tt": {
+  "en": "Promised independence in #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months.",
+  "zh": "已承诺在#v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!个月后独立。"
+ },
+ "te_sg_subject_promised_modifier": {
+  "en": "Promised Independence",
+  "zh": "独立承诺"
+ },
+ "te_sg_subject_promised_modifier_desc": {
+  "en": "Our overlord has set the date on which we will be independent.",
+  "zh": "宗主国已经定下我们独立的日期。"
+ },
+ "te_spr_need_no_pact_tt": {
+  "en": "We have no alliance or defensive pact with either superpower",
+  "zh": "我们与两个超级大国都没有同盟或共同防御条约"
+ },
+ "te_spr_need_no_proposal_tt": {
+  "en": "No summit has been proposed in the last 3 years",
+  "zh": "过去3年内没有人提议过峰会"
  },
  "te_wage_pact_drain_tt": {
   "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",

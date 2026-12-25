@@ -883,8 +883,15 @@ world_war_events.11 = {
 	trigger = {
 		country_is_ww_belligerent = yes
 		is_at_war = yes
-		# The bombers are the enemy's: someone we are at war with must have them
-		any_enemy_in_war = { has_technology_researched = bombing_aircraft }
+		# The bombers are the enemy's: someone we are at war with must have them, and
+		# must have sent them where the strategic air war is played (te_aw_by).
+		trigger_if = {
+			limit = { te_air_war_on = yes }
+			has_variable = te_aw_by
+		}
+		trigger_else = {
+			any_enemy_in_war = { has_technology_researched = bombing_aircraft }
+		}
 	}
 
 	cooldown = { days = normal_modifier_time }
@@ -919,6 +926,18 @@ world_war_events.11 = {
 	option = {
 		name = world_war_events.11.b
 		trigger = { has_technology_researched = bombing_aircraft }
+		# With the strategic air war on, the order is a real one.
+		if = {
+			limit = {
+				te_air_war_on = yes
+				te_aw_can_bomb = yes
+				te_aw_cities_forbidden = no
+			}
+			custom_tooltip = {
+				text = te_aw_retaliate_tt
+				te_aw_order = { KIND = 3 }
+			}
+		}
 		ai_chance = {
 			base = 3
 			modifier = {
