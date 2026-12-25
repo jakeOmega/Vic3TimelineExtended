@@ -1,4 +1,4 @@
-﻿# The 2026 start's disputes. Each chain opens once, near its date, and only while both countries are there, free and not at
+﻿# The 2026 start's disputes. Each chain opens once, near its date, and only while its countries are there, free and not at
 # war with each other. docs/disputes_method.md
 on_monthly_pulse = {
 	on_actions = {
@@ -8,8 +8,8 @@ on_monthly_pulse = {
 
 te_modern_start_disputes_month = {
 	trigger = {
-		game_date >= 2026.5.1
-		game_date < 2036.1.1
+		game_date >= 2026.1.1
+		game_date < 2061.1.1
 	}
 	effect = {
 		# The World Court heard Guyana's case from May 4, 2026
@@ -128,6 +128,136 @@ te_modern_start_disputes_month = {
 			}
 			set_global_variable = te_dispute_sent_20
 			c:ARM = { trigger_event = { id = te_dispute.20 days = 11 popup = yes } }
+		}
+
+		# Yemen's government marched on the south on January 2, 2026
+		if = {
+			limit = {
+				game_date >= 2026.1.1
+				game_date < 2026.6.1
+				c:YEM ?= {
+					is_subject = no
+					is_revolutionary = no
+					NOT = { has_war_with = c:SYE }
+				}
+				c:SYE ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				NOT = { has_global_variable = te_dispute_sent_30 }
+			}
+			set_global_variable = te_dispute_sent_30
+			c:YEM = { trigger_event = { id = te_dispute.30 days = 1 popup = yes } }
+		}
+
+		# Artemis II flew around the Moon in April 2026. China's date for its own landing is 2030
+		if = {
+			limit = {
+				game_date >= 2026.4.1
+				game_date < 2027.4.1
+				sr_space_race_on = yes
+				c:USA ?= {
+					is_subject = no
+					is_revolutionary = no
+					NOT = { has_war_with = c:CHI }
+				}
+				c:CHI ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				c:USA = { has_variable = sr_completed_moon_landing }
+				c:CHI = { NOT = { has_variable = sr_completed_moon_landing } }
+				NOT = { has_global_variable = te_dispute_sent_40 }
+			}
+			set_global_variable = te_dispute_sent_40
+			c:USA = { trigger_event = { id = te_dispute.40 days = 11 popup = yes } }
+			c:CHI = { trigger_event = { id = te_dispute.41 days = 45 popup = yes } }
+		}
+
+		# Whoever gets there first: China on the Moon, or an American base on it
+		if = {
+			limit = {
+				game_date >= 2026.5.1
+				game_date < 2061.1.1
+				sr_space_race_on = yes
+				c:USA ?= {
+					is_subject = no
+					is_revolutionary = no
+					NOT = { has_war_with = c:CHI }
+				}
+				c:CHI ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				has_global_variable = te_dispute_sent_40
+				OR = {
+					c:CHI = { has_variable = sr_completed_moon_landing }
+					c:USA = { has_variable = sr_completed_moon_base }
+				}
+				NOT = { has_global_variable = te_dispute_sent_42 }
+			}
+			set_global_variable = te_dispute_sent_42
+			if = {
+				limit = { c:CHI = { has_variable = sr_completed_moon_landing } }
+				c:USA = { trigger_event = { id = te_dispute.42 days = 5 popup = yes } }
+			}
+			else = {
+				c:CHI = { trigger_event = { id = te_dispute.43 days = 5 popup = yes } }
+			}
+		}
+
+		# Papua New Guinea's parliament voted on December 2, 2026
+		if = {
+			limit = {
+				game_date >= 2026.12.1
+				game_date < 2027.6.1
+				c:PPU ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				exists = s:STATE_BOUGAINVILLE.region_state:PPU
+				NOT = { has_global_variable = te_dispute_bougainville_over }
+				NOT = { has_global_variable = te_dispute_sent_50 }
+			}
+			set_global_variable = te_dispute_sent_50
+			c:PPU = { trigger_event = { id = te_dispute.50 days = 1 popup = yes } }
+		}
+
+		# Bougainville's own dates: self-government on September 1, 2027
+		if = {
+			limit = {
+				game_date >= 2027.9.1
+				game_date < 2028.9.1
+				c:PPU ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				exists = s:STATE_BOUGAINVILLE.region_state:PPU
+				NOT = { has_global_variable = te_dispute_bougainville_over }
+				has_global_variable = te_dispute_sent_50
+				NOT = { has_global_variable = te_dispute_bougainville_promised }
+				NOT = { has_global_variable = te_dispute_sent_51 }
+			}
+			set_global_variable = te_dispute_sent_51
+			c:PPU = { trigger_event = { id = te_dispute.51 days = 1 popup = yes } }
+		}
+
+		# and independence on September 1, 2030
+		if = {
+			limit = {
+				game_date >= 2030.9.1
+				game_date < 2032.9.1
+				c:PPU ?= {
+					is_subject = no
+					is_revolutionary = no
+				}
+				exists = s:STATE_BOUGAINVILLE.region_state:PPU
+				NOT = { has_global_variable = te_dispute_bougainville_over }
+				has_global_variable = te_dispute_sent_50
+				NOT = { has_global_variable = te_dispute_sent_52 }
+			}
+			set_global_variable = te_dispute_sent_52
+			c:PPU = { trigger_event = { id = te_dispute.52 days = 1 popup = yes } }
 		}
 	}
 }

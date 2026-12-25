@@ -37,12 +37,13 @@ What is in it:
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
   outside NATO, Russia's alliance among them ([docs/systems_method.md](docs/systems_method.md)).
-- **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, and the treaty of Armenia and Azerbaijan
+- **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
+  southern Yemen, the return to the Moon, and Bougainville
   ([docs/disputes_method.md](docs/disputes_method.md)).
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
-  Turkestan, and `common/defines/` keeps members from leaving a bloc over trifles
-  and the AI from founding blocs of its own. Players may form them at any time.
+  Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
+  Players may form them at any time.
 - **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
   content of the 1800s, with `common/journal_entries/`.
 

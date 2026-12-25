@@ -61,3 +61,9 @@ te_ai_may_count_bloc_years = {
 te_ai_may_free_whole_empire = {
 	game_date >= 1956.1.1
 }
+
+# Any scope. The main mod asks this before the AI may found a power bloc. Yes until a test game shows blocs that make no sense:
+# whether the rule also stops the create_power_bloc effect, which founds the first blocs and NATO, isn't known.
+te_ai_may_found_power_blocs = {
+	always = yes
+}

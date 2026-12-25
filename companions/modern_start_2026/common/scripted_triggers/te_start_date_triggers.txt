@@ -31,3 +31,9 @@ te_ai_may_count_bloc_years = {
 te_ai_may_free_whole_empire = {
 	game_date >= 2046.1.1
 }
+
+# Any scope. Many countries qualify at once here: in the second test game Mexico, Iran, Brazil, India and Vietnam each led a
+# bloc of one by February 1, 2026. The year is the one for regional unions.
+te_ai_may_found_power_blocs = {
+	game_date >= 2036.1.1
+}
