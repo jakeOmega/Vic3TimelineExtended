@@ -158,7 +158,9 @@ hold it now:
 - From its founding in 1949 West Germany is its own country with obligations, not America's subject (the owner's idea).
   The United States, Britain and France each guarantee it and may station troops there, by treaties that bind for ten
   years. `te_ls_occupation_statute` lets it start no diplomatic play, join no bloc and run no atomic program until
-  `te_ecw.84` ends it. The Occupation Statute of September 21, 1949 kept disarmament, foreign affairs and atomic research
+  `te_ecw.84` ends it. `country_disallow_aggressive_plays_bool` also ends alliances, defensive pacts, investment rights,
+  rivalries and embargoes, but not guarantees or military access. Vanilla's plays for German unity don't ask for it, so
+  `can_be_formation_candidate` does. The Occupation Statute of September 21, 1949 kept disarmament, foreign affairs and atomic research
   for the three; on September 19, 1950 they declared in New York that an attack on West Germany would be one on them.
   After 1955 the treaties go on, except that an American pact replaces America's guarantee.
 - Until America lets it have an army, the AI wants no more than five battalions in the western zones and West Germany
