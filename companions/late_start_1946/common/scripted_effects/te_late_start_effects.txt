@@ -221,7 +221,8 @@ te_late_start_log_ports = {
 		}
 		debug_log = "TE_LATE_START ports [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_ports_levels')|0] staffed=[THIS.ScriptValue('te_late_start_ports_staffed')|1] short=[THIS.ScriptValue('te_late_start_ports_short')|0] steamers=[THIS.ScriptValue('te_late_start_price_steamers')|2] merchant_marine=[THIS.ScriptValue('te_late_start_price_merchant_marine')|2]"
 	}
-	# Once, in January 1948: do the shipyards data gives nearly every coast keep the ports at work?
+	# Once, in January 1948: do the shipyards data gives nearly every coast keep the ports at work? Every coastal state has a
+	# port, so many stand idle where ships are cheap, as they were nearly everywhere in the twenty-fifth game. That is no harm
 	if = {
 		limit = {
 			game_date >= 1948.1.1
@@ -234,9 +235,10 @@ te_late_start_log_ports = {
 					market.owner ?= this
 					te_late_start_ports_levels >= 3
 					te_late_start_ports_staffed < te_late_start_ports_quarter
+					te_late_start_price_merchant_marine > 0.25
 				}
 			}
-			debug_log = "TE_SELF_CHECK BROKEN late_start_ports (over three countries with three ports or more have less than a quarter of them staffed: see the TE_LATE_START ports lines)"
+			debug_log = "TE_SELF_CHECK BROKEN late_start_ports (over three countries with three ports or more have less than a quarter of them staffed, though ships cost a quarter over base: see the TE_LATE_START ports lines)"
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK OK late_start_ports"

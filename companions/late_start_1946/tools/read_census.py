@@ -88,6 +88,8 @@ def main() -> int:
     for path in sys.argv[1:]:
         for m in PORTS.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):
             c = {k: float(v) for k, v in FIELD.findall(m[3])}
+            if len(c) < 5:  # the log can break off within a line
+                continue
             if c["short"] or c["staffed"] < c["levels"] / 4:
                 print(f"{m[1]:18} {m[2]} {c['staffed']:.1f} of {c['levels']:.0f} staffed, {c['short']:.0f} short, "
                       f"steamers {c['steamers']:+.0%}, merchant marine {c['merchant_marine']:+.0%}")

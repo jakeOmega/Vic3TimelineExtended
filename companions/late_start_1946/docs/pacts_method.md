@@ -27,6 +27,8 @@ treaties didn't. Dunkirk named Germany alone, Rio let no country be made to send
   would send Britain and France to Java.
 - **NATO** has Defensive Cooperation III, so its members can call each other. From December 1950, when it took over the
   Western Union's staffs, it ends the guarantees for each of the three that is in it.
+- A Dunkirk treaty against anyone already binds Britain and France, and Brussels goes ahead all the same
+  (`te_pact46_france_and_britain_get_on`).
 - `te_late_start_no_strings` keeps the guarantees from drawing the three into Britain's bloc.
 - Influence: 150 each for Britain and France, 200 for Yugoslavia, 100 each for Greece and Turkey. Nothing for America, which is
   short of it.
@@ -48,7 +50,7 @@ The first weight is what happened.
 | 23 Senator Vandenberg's Paragraph | United States | June 1948 | Pass 20, stay out 2, quiet talks 4 |
 | 30 The Price of a Soft Peace | Australia | February 1951 | Treaty 20, the president's word 3, Britain 2 |
 | 31 Across the Tasman | New Zealand | 5 days later | Treaty 20, word 4, Britain 2 |
-| 32 Three for the Pacific | United States | 120 days after 30 | Three 20, Manila too 3, a statement 2 |
+| 32 Three for the Pacific | United States | 195 days after 30: signed on September 1, 1951 | Three 20, Manila too 3, a statement 2 |
 | 33 Not Invited | Britain | 6 days later | An observer 20, protest 5, relief 3 |
 | 40 The Roads to Athens and Ankara | Yugoslavia | January 1953 | Sign 20, weapons only 4, neither 3 |
 | 41, 42 A Communist at the Table, Old Neighbors | Turkey, Greece | 8 days later | Sign 20, by halves 5, refuse 2 |

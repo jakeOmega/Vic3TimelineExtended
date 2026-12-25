@@ -208,15 +208,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_crystal_glass" "pm_disabled_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:GBR" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+				activate_production_methods = { "pm_leaded_glass" "pm_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_university"
@@ -233,6 +225,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
+			}
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:GBR" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -598,7 +598,7 @@ BUILDINGS = {
 					building = { type = "building_tobacco_plantation" country = "c:FRA" levels = 5 region = "STATE_DAHOMEY" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -607,14 +607,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:FRA" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_university"
@@ -631,6 +623,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
+			}
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:FRA" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -799,15 +799,23 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:POR" levels = 13 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_financial_district" country = "c:POR" levels = 12 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
+				building = "building_coffee_plantation"
+				add_ownership = {
+					building = { type = "building_manor_house" country = "c:POR" levels = 1 region = "STATE_EAST_ANGOLA" }
+				}
+				reserves = 1
+				activate_production_methods = { "coffee_plantation_wet_process_manual" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
+			}
+			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:POR" levels = 2 region = "STATE_EAST_ANGOLA" }
+					building = { type = "building_manor_house" country = "c:POR" levels = 3 region = "STATE_EAST_ANGOLA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_butchering_tools" "pm_simple_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -879,7 +887,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:POR" levels = 4 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_financial_district" country = "c:POR" levels = 3 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -887,7 +895,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:POR" levels = 7 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_financial_district" country = "c:POR" levels = 6 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pig_iron" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -931,7 +939,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 16 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 15 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -1270,7 +1278,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 9 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 8 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -1310,7 +1318,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 8 }
+					country = { country = "c:GBR" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -1342,7 +1350,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -1535,7 +1543,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_leaded_glass" "pm_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
+				activate_production_methods = { "pm_crystal_glass" "pm_disabled_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -1644,7 +1652,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:FRA" levels = 2 region = "STATE_IVORY_COAST" }
+					building = { type = "building_banana_plantation" country = "c:FRA" levels = 3 region = "STATE_IVORY_COAST" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -1652,7 +1660,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_coffee_plantation" country = "c:FRA" levels = 4 region = "STATE_IVORY_COAST" }
+					building = { type = "building_coffee_plantation" country = "c:FRA" levels = 3 region = "STATE_IVORY_COAST" }
 				}
 				reserves = 1
 				activate_production_methods = { "coffee_plantation_wet_process_manual" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -1954,6 +1962,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_picks_and_shovels_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_carbon_capture_na_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
+				building = "building_livestock_ranch"
+				add_ownership = {
+					building = { type = "building_manor_house" country = "c:LIB" levels = 1 region = "STATE_LIBERIA" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_butchering_tools" "pm_simple_ranch" "pm_barbed_wire_fences" "pm_unrefrigerated" "pm_plain_feed" }
+			}
+			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
 					building = { type = "building_manor_house" country = "c:LIB" levels = 1 region = "STATE_LIBERIA" }
@@ -1988,7 +2004,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:LIB" levels = 2 }
+					country = { country = "c:LIB" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_anchorage" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -2012,7 +2028,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:LIB" levels = 3 }
+					country = { country = "c:LIB" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_early_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -2192,7 +2208,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:POR" levels = 2 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_manor_house" country = "c:POR" levels = 1 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
 				activate_production_methods = { "coffee_plantation_wet_process_manual" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -2230,14 +2246,6 @@ BUILDINGS = {
 				activate_production_methods = { "automatic_irrigation_building_tea_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:POR" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
-			}
-			create_building = {
 				building = "building_university"
 				add_ownership = {
 					country = { country = "c:POR" levels = 1 }
@@ -2252,6 +2260,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
+			}
+			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:POR" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -2542,7 +2558,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 6 }
+					country = { country = "c:GBR" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -2574,7 +2590,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 3 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2749,7 +2765,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:FRA" levels = 5 region = "STATE_NORTH_MADAGASCAR" }
+					building = { type = "building_banana_plantation" country = "c:FRA" levels = 4 region = "STATE_NORTH_MADAGASCAR" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -2768,7 +2784,7 @@ BUILDINGS = {
 					building = { type = "building_tobacco_plantation" country = "c:FRA" levels = 8 region = "STATE_NORTH_MADAGASCAR" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -3149,7 +3165,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coffee_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:POR" levels = 2 region = "STATE_SOUTH_ANGOLA" }
+					building = { type = "building_manor_house" country = "c:POR" levels = 1 region = "STATE_SOUTH_ANGOLA" }
 				}
 				reserves = 1
 				activate_production_methods = { "coffee_plantation_wet_process_manual" "coffee_plantation_mechanical_drying" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -3171,6 +3187,14 @@ BUILDINGS = {
 				activate_production_methods = { "automatic_irrigation_building_sugar_plantation" "ox_driven_rollers_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_carbon_capture_na_refinement_building_sugar_plantation" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					company = { type = company_uniao_fabril country = "c:POR" levels = 1 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_artificial_fertilizers" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_port"
 				add_ownership = {
 					country = { country = "c:POR" levels = 1 }
@@ -3181,15 +3205,15 @@ BUILDINGS = {
 			create_building = {
 				building = "building_textile_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:POR" levels = 1 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_financial_district" country = "c:POR" levels = 2 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:POR" levels = 2 region = "STATE_MOCAMBIQUE" }
+					building = { type = "building_financial_district" country = "c:POR" levels = 3 region = "STATE_MOCAMBIQUE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pig_iron" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -3291,7 +3315,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:FRA" levels = 5 region = "STATE_SOUTH_MADAGASCAR" }
+					building = { type = "building_banana_plantation" country = "c:FRA" levels = 4 region = "STATE_SOUTH_MADAGASCAR" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -3319,7 +3343,7 @@ BUILDINGS = {
 					building = { type = "building_tobacco_plantation" country = "c:FRA" levels = 8 region = "STATE_SOUTH_MADAGASCAR" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -3494,20 +3518,20 @@ BUILDINGS = {
 				activate_production_methods = { "default_building_sugar_plantation" "ox_driven_rollers_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_carbon_capture_na_refinement_building_sugar_plantation" }
 			}
 			create_building = {
-				building = "building_government_administration"
-				add_ownership = {
-					country = { country = "c:FRA" levels = 7 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
-			}
-			create_building = {
 				building = "building_port"
 				add_ownership = {
 					country = { country = "c:FRA" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
+				building = "building_government_administration"
+				add_ownership = {
+					country = { country = "c:FRA" levels = 7 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
 			}
 		}
 	}
@@ -3700,7 +3724,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:FRA" levels = 2 region = "STATE_UBANGI_SHARI" }
+					building = { type = "building_banana_plantation" country = "c:FRA" levels = 1 region = "STATE_UBANGI_SHARI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -3965,7 +3989,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:FRA" levels = 3 region = "STATE_WINDWARD_COAST" }
+					building = { type = "building_banana_plantation" country = "c:FRA" levels = 4 region = "STATE_WINDWARD_COAST" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -3981,10 +4005,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_tobacco_plantation" country = "c:FRA" levels = 6 region = "STATE_WINDWARD_COAST" }
+					building = { type = "building_tobacco_plantation" country = "c:FRA" levels = 7 region = "STATE_WINDWARD_COAST" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4001,6 +4025,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
+				building = "building_power_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
 			}
 		}
 	}
@@ -4065,7 +4097,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 2 }
+					country = { country = "c:GBR" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -4217,7 +4249,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:POR" levels = 3 region = "STATE_ZAMBEZIA" }
+					building = { type = "building_manor_house" country = "c:POR" levels = 4 region = "STATE_ZAMBEZIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_butchering_tools" "pm_simple_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }

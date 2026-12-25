@@ -63,6 +63,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    that leave their overlord's market by 1952 (`APART`). The plan had Britain sell steamers to all of them, but in the
    twenty-fourth test game a dozen got none: a port without any gives a quarter of its ships and hires nobody, and then
    buys no steamers either. A yard makes far more than a small country's ports use, so it will stand partly idle.
+   In the twenty-fifth game about half of all ports had staff in 1948 to 1955, with ships cheap nearly everywhere, so a
+   country in `data/ports.csv` gets at most 1.3 times what had staff there (`PORT_ROOM`), and one for each coastal state.
    Norway's ports follow its merchant fleet (`data/works.csv`), and the ships they sail for others count as sold abroad
    (`freight`). The calculator doesn't trade ships, so it reads Norway about a tenth too poor.
    Eight small countries sell what they really sold (`data/exports.csv`: Swiss machines, Finnish paper, Uruguayan wool)

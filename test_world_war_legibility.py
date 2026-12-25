@@ -174,6 +174,7 @@ class BrinkConditionsTest(unittest.TestCase):
             "ww_brink_world_clear = yes",
             "any_rival_country = { ww_brink_rival_qualifies = yes }",
             "ww_brink_three_great_powers = yes",
+            "te_has_renounced_plays = no",
         }
         # The entry ends without the rank or the technology (its failure and invalid outcomes), and the list shows
         # only outside our own world war and its peace (ww_brink_list_shown).
@@ -196,6 +197,7 @@ class BrinkConditionsTest(unittest.TestCase):
             "je_world_war_brink_rival_named": "has_variable = ww_brink_rival any_rival_country = { this = root.var:ww_brink_rival ww_brink_rival_qualifies = yes }",
             "je_world_war_brink_powers_met": "ww_brink_three_great_powers = yes",
             "je_world_war_brink_clear_met": "ww_brink_world_clear = yes",
+            "je_world_war_brink_renounced_unmet": "te_has_renounced_plays = yes",
             "je_world_war_brink_cooldown_unmet": "has_variable = ww_brink_recent",
         }
         for key, test in pairs.items():

@@ -83,6 +83,7 @@ IDLE = 0.10                 # the part of them the buildings leave free: about 4
 OUT = 0.04                  # and the part the land leaves without work, where data/unemployment.csv has no figure
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 PER_PORT = 400_000          # the people for each level of ports, at the most. Britain, with 81, has 580,000
+PORT_ROOM = 1.3             # how many more ports to build than were staffed in the test game of data/ports.csv
 FREIGHT = 150               # what a level of a trade center carries a week
 CLERKS = 1000               # the jobs in it
 SELLERS = 0.8               # the part of its trade a country in data/exports.csv gets centers for: more could not pay their staff
@@ -401,7 +402,10 @@ class Territory:
                 return math.inf
             # Yemen had 91 ports, since one that needs neither oil nor ships gives work wherever there is little else
             fleet = sum(n for (_, built, s), n in works().items() if built == building and s in self.people)
-            return max(1.0, self.population / PER_PORT, fleet)
+            most = self.population / PER_PORT
+            if self.owner in staffed_ports():
+                most = min(most, PORT_ROOM * staffed_ports()[self.owner] * self.population / citizens()[self.owner])
+            return max(1.0, most, fleet)
         return math.inf
 
 
@@ -789,6 +793,22 @@ def works() -> dict[tuple[str, str, str], int]:
     """{(country, building, state): levels}: works known to have run in 1946 that no sum over a market would build, such as
     a mine that sold all it dug abroad, from data/works.csv."""
     return {(r["tag"], f"building_{r['building']}", r["state"]): int(r["levels"]) for r in build_map.read_table(DATA / "works.csv")}
+
+
+@cache
+def staffed_ports() -> dict[str, float]:
+    """{country: the ports that had staff in the twenty-fifth test game}, for those with many idle ones (data/ports.csv).
+    The game's trade fills about half the ships that the balance asks for."""
+    return {r["tag"]: float(r["staffed"]) for r in build_map.read_table(DATA / "ports.csv")}
+
+
+@cache
+def citizens() -> dict[str, float]:
+    """{country: its people}."""
+    found: dict[str, float] = defaultdict(float)
+    for t in territories():
+        found[t.owner] += t.population
+    return found
 
 
 @cache

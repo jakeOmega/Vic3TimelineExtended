@@ -40,6 +40,16 @@ class PactsTest(unittest.TestCase):
     def test_every_event_is_sent(self):
         self.assertEqual(set(self.events), set(re.findall(r"\bid = (te_pact46\.\d+)", self.all)))
 
+    def test_brussels_follows_a_dunkirk_against_anyone(self):
+        """That Dunkirk is a real pact, so the test for being bound already must not shut France out of Brussels."""
+        for name in ("te_pact46.20", "te_pact46.22", "te_pact46.24"):
+            self.assertIn("te_pact46_france_and_britain_get_on = yes", self.events[name])
+            self.assertNotIn("te_pact46_france_and_britain_can_sign", self.events[name])
+        self.assertNotIn("is_bound_to", entry(self.text["triggers"], "te_pact46_france_and_britain_get_on"))
+
+    def test_nato_takes_over_the_promise_still_due(self):
+        self.assertIn("remove_variable = te_pact46_promise_due", entry(self.text["effects"], "te_pact46_hand_over"))
+
     def test_every_event_has_a_default_and_three_open_options(self):
         for name, body in self.shown.items():
             options = re.findall(r"^\toption = \{(.*?)^\t\}", body, re.M | re.S)
