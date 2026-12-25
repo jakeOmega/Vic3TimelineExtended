@@ -113,8 +113,10 @@ class DoctrineTest(unittest.TestCase):
                 state["ready"] = value("te_ct_ready_next", **state)
             return state["ready"]
         self.assertAlmostEqual(after(8, doctrine=PROTECTION, effort=1, ready=0), 32)
-        self.assertAlmostEqual(after(12, doctrine=PROTECTION, effort=1, ready=0), 33.333)
-        self.assertAlmostEqual(after(10, doctrine=POWERS, effort=3, ready=0), 99.999)
+        self.assertAlmostEqual(after(12, doctrine=PROTECTION, effort=1, ready=0), 100 / 3)
+        # the panel cuts decimals off, so full Readiness must be 100 and no less
+        self.assertEqual(after(40, doctrine=PROTECTION, effort=3, ready=0), 100)
+        self.assertAlmostEqual(after(10, doctrine=POWERS, effort=3, ready=0), 100)
         self.assertAlmostEqual(after(5, doctrine=POWERS, effort=0, ready=100), 80)
         self.assertEqual(after(30, doctrine=POWERS, effort=0, ready=100), 0)
 
