@@ -1,0 +1,97 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY (docs/systems/mod_systems/superpower_rivalry.md)
+# The two superpowers have it, and every non-aligned country. The monthly pulse
+# (te_superpower_effects.txt) keeps every figure in variables; the entry shows
+# them and carries the modifiers. No activation triggers: te_spr_add_entry adds
+# it, and brings it back.
+# ============================================================================
+je_te_superpowers = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_spr_strain_bar
+
+	scripted_button = te_spr_summit_button
+	scripted_button = te_spr_leave_button
+
+	scaling_modifiers_while_active = {
+		modifier = te_spr_footing
+		value = { value = te_spr_footing_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_spr_dividend
+		value = { value = te_spr_dividend_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_spr_following
+		value = { value = te_spr_following_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_spr_vow
+		value = { value = te_spr_vow_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_spr_courted
+		value = { value = te_spr_courted_now }
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_superpowers_status_power
+				trigger = {
+					has_variable = te_spr_is
+					has_variable = te_spr_foe
+				}
+			}
+			triggered_desc = {
+				desc = je_te_superpowers_status_neutral
+				trigger = { te_spr_in = yes }
+			}
+			triggered_desc = {
+				desc = je_te_superpowers_status_over
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_superpowers_strain
+				trigger = { te_spr_runs = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_superpowers_detente
+				trigger = {
+					te_spr_runs = yes
+					te_spr_strain_value <= te_spr_detente_line
+					te_spr_at_peace = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_superpowers_hot
+				trigger = {
+					te_spr_runs = yes
+					te_spr_hot = yes
+				}
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_superpowers_invalid_conclusion_desc
+		trigger = {
+			te_spr_in = no
+		}
+	}
+
+	weight = 250
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	should_update_on_player_command = yes
+}

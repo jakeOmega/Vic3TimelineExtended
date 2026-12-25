@@ -1,0 +1,13 @@
+﻿# Superpower rivalry (docs/systems/mod_systems/superpower_rivalry.md): what became of our proposal.
+te_spr_summit_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+te_spr_no_summit_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

@@ -1,0 +1,634 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY AND NON-ALIGNMENT: effects
+# (docs/systems/mod_systems/superpower_rivalry.md)
+# ============================================================================
+# GLOBALS
+#   te_spr_a, te_spr_b   the two, the stronger first; set and cleared together
+#   te_spr_strain        0 to 100
+#   te_spr_wait          months a fitting pair has stood, up and down (no rivalry)
+#   te_spr_age, te_spr_fail, te_spr_calm   months it has run, that the pair no
+#                        longer fits (up and down), that Strain has been low
+#   te_spr_rel, te_spr_l_rel, te_spr_l_ideo, te_spr_l_pact   relations between
+#                        them and the parts of the level Strain moves to
+#   te_spr_f_crisis      a nuclear crisis between them has been counted
+#   te_spr_scare         one ended without war (timed, 3 years)
+#   te_spr_met           a summit was proposed (timed, 3 years)
+#   te_spr_courting      a neutral was courted by event (timed, 2 years)
+# ON THE TWO
+#   te_spr_is, te_spr_foe   1 or 2; the other one
+#   te_spr_f_arms, _war, _spying   counted once while it lasts
+#   te_spr_share         the part of the non-aligned that stands closer to it
+# ON A NON-ALIGNED COUNTRY
+#   te_spr_na            it has taken the stance
+#   te_spr_st_a, te_spr_st_b, te_spr_lean, te_spr_w   standing with each, the
+#                        first less the second, its Weight
+# ON ANY: te_spr_barred (timed, 10 years) it gave the stance up; te_spr_out
+#   (timed, past the event's three months) how it ended for it, read by te_spr.5: 1 settled, 2 it
+#   outlasted the other, 3 it fell out.
+# SCOPES. te_spr_scopes saves scope:te_spr_a and scope:te_spr_b.
+# ============================================================================
+
+# ---- the month --------------------------------------------------------------
+# From te_spr_month_on_action. Scope: none.
+te_spr_month = {
+	if = {
+		limit = { te_spr_runs = yes }
+		te_spr_run_month = yes
+	}
+	else = {
+		te_spr_look = yes
+	}
+}
+
+# No rivalry: is there a pair for one? Scope: none.
+te_spr_look = {
+	if = {
+		limit = { NOT = { has_global_variable = te_spr_wait } }
+		set_global_variable = { name = te_spr_wait value = 0 }
+	}
+	ordered_country = {
+		limit = {
+			te_spr_pole = yes
+			has_technology_researched = multilateral_alliances
+		}
+		order_by = prestige
+		max = 1
+		save_scope_as = te_spr_ca
+	}
+	if = {
+		limit = { exists = scope:te_spr_ca }
+		ordered_country = {
+			limit = {
+				NOT = { this = scope:te_spr_ca }
+				te_spr_pole = yes
+				has_technology_researched = multilateral_alliances
+				prestige >= {
+					value = scope:te_spr_ca.prestige
+					multiply = 0.4
+				}
+				te_spr_facing = { TARGET = scope:te_spr_ca }
+				# Two that settled a rivalry don't open another while that is remembered
+				NAND = {
+					has_modifier = te_spr_settled
+					scope:te_spr_ca = { has_modifier = te_spr_settled }
+				}
+			}
+			order_by = prestige
+			max = 1
+			save_scope_as = te_spr_cb
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:te_spr_cb
+			ww_brink_world_clear = yes
+			scope:te_spr_ca = { NOT = { has_war_with = scope:te_spr_cb } }
+		}
+		change_global_variable = { name = te_spr_wait add = 1 }
+		if = {
+			limit = { global_var:te_spr_wait >= te_spr_months_needed }
+			te_spr_begin = yes
+		}
+	}
+	else_if = {
+		limit = { global_var:te_spr_wait > 0 }
+		change_global_variable = { name = te_spr_wait add = -1 }
+	}
+}
+
+# Opens a rivalry between scope:te_spr_ca and scope:te_spr_cb. A scenario may call
+# it, with te_spr_strain set first if it wants its own figure. Scope: none.
+te_spr_begin = {
+	set_global_variable = { name = te_spr_a value = scope:te_spr_ca }
+	set_global_variable = { name = te_spr_b value = scope:te_spr_cb }
+	set_global_variable = { name = te_spr_age value = 0 }
+	set_global_variable = { name = te_spr_fail value = 0 }
+	set_global_variable = { name = te_spr_calm value = 0 }
+	remove_global_variable = te_spr_wait
+	scope:te_spr_ca = {
+		set_variable = { name = te_spr_is value = 1 }
+		set_variable = { name = te_spr_foe value = scope:te_spr_cb }
+		set_variable = { name = te_spr_share value = 0 }
+	}
+	scope:te_spr_cb = {
+		set_variable = { name = te_spr_is value = 2 }
+		set_variable = { name = te_spr_foe value = scope:te_spr_ca }
+		set_variable = { name = te_spr_share value = 0 }
+	}
+	te_spr_scopes = yes
+	te_spr_read_level = yes
+	if = {
+		limit = { NOT = { has_global_variable = te_spr_strain } }
+		set_global_variable = { name = te_spr_strain value = te_spr_level_calc }
+	}
+	debug_log = "TE_SPR: a rivalry opens between [GetGlobalVariable('te_spr_a').GetCountry.GetNameNoFormatting] and [GetGlobalVariable('te_spr_b').GetCountry.GetNameNoFormatting], strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_spr_ca = { trigger_event = { id = te_spr.1 } }
+	scope:te_spr_cb = { trigger_event = { id = te_spr.1 } }
+	te_spr_show = yes
+}
+
+te_spr_scopes = {
+	global_var:te_spr_a = { save_scope_as = te_spr_a }
+	global_var:te_spr_b = { save_scope_as = te_spr_b }
+}
+
+# Scope: none, both saved.
+te_spr_read_level = {
+	scope:te_spr_b = { save_scope_as = te_spr_foe }
+	scope:te_spr_a = {
+		set_global_variable = { name = te_spr_rel value = "relations(scope:te_spr_foe)" }
+		set_global_variable = { name = te_spr_l_rel value = te_spr_l_rel_calc }
+		set_global_variable = { name = te_spr_l_ideo value = te_spr_l_ideo_calc }
+		set_global_variable = { name = te_spr_l_pact value = te_spr_l_pact_calc }
+	}
+}
+
+# A rivalry's month. Scope: none.
+te_spr_run_month = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { global_var:te_spr_a ?= { is_country_alive = yes } }
+				NOT = { global_var:te_spr_b ?= { is_country_alive = yes } }
+				global_var:te_spr_fail >= te_spr_months_needed
+			}
+		}
+		te_spr_fell = yes
+	}
+	else_if = {
+		limit = { global_var:te_spr_calm >= te_spr_calm_needed }
+		te_spr_settle = yes
+	}
+	else = {
+		te_spr_scopes = yes
+		change_global_variable = { name = te_spr_age add = 1 }
+		te_spr_count_fit = yes
+		te_spr_read_level = yes
+		te_spr_shocks = yes
+		te_spr_drift = yes
+		te_spr_neutrals = yes
+		te_spr_court = yes
+		te_spr_ai_summit = yes
+		te_spr_show = yes
+	}
+}
+
+# Both still bloc leaders and great powers, and the second not far behind?
+te_spr_count_fit = {
+	if = {
+		limit = {
+			scope:te_spr_a = { te_spr_pole = yes }
+			scope:te_spr_b = {
+				te_spr_pole = yes
+				prestige >= {
+					value = scope:te_spr_a.prestige
+					multiply = 0.25
+				}
+			}
+			scope:te_spr_a = {
+				prestige >= {
+					value = scope:te_spr_b.prestige
+					multiply = 0.25
+				}
+			}
+		}
+		if = {
+			limit = { global_var:te_spr_fail > 0 }
+			change_global_variable = { name = te_spr_fail add = -1 }
+		}
+	}
+	else = {
+		change_global_variable = { name = te_spr_fail add = 1 }
+	}
+}
+
+# What each does to the other, counted once while it lasts. Scope: none.
+te_spr_shocks = {
+	if = {
+		limit = {
+			scope:te_spr_a = { var:nd_crisis_opponent ?= scope:te_spr_b }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_spr_f_crisis } }
+			set_global_variable = te_spr_f_crisis
+			te_spr_add_strain = { N = 15 }
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_spr_f_crisis }
+		remove_global_variable = te_spr_f_crisis
+		# Over, and nobody went to war: both are readier to talk
+		if = {
+			limit = {
+				scope:te_spr_a = { NOT = { has_war_with = scope:te_spr_b } }
+			}
+			set_global_variable = { name = te_spr_scare days = 1095 }
+		}
+	}
+	scope:te_spr_b = { save_scope_as = te_spr_foe }
+	scope:te_spr_a = { te_spr_shocks_of = yes }
+	scope:te_spr_a = { save_scope_as = te_spr_foe }
+	scope:te_spr_b = { te_spr_shocks_of = yes }
+}
+
+te_spr_shocks_of = {
+	te_spr_shock = { KIND = arms N = 8 }
+	te_spr_shock = { KIND = war N = 10 }
+	te_spr_shock = { KIND = spying N = 5 }
+}
+
+te_spr_shock = {
+	if = {
+		limit = { te_spr_does_$KIND$ = yes }
+		if = {
+			limit = { NOT = { has_variable = te_spr_f_$KIND$ } }
+			set_variable = te_spr_f_$KIND$
+			te_spr_add_strain = { N = $N$ }
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_spr_f_$KIND$ }
+		remove_variable = te_spr_f_$KIND$
+	}
+}
+
+te_spr_add_strain = {
+	change_global_variable = { name = te_spr_strain add = $N$ }
+	clamp_global_variable = { name = te_spr_strain min = 0 max = 100 }
+}
+
+# One point a month toward the level; two points up while they are at war with each
+# other, when nothing is settled either.
+te_spr_drift = {
+	if = {
+		limit = {
+			scope:te_spr_a = { NOT = { has_war_with = scope:te_spr_b } }
+		}
+		if = {
+			limit = {
+				global_var:te_spr_strain <= {
+					value = te_spr_level_calc
+					subtract = 1
+				}
+			}
+			te_spr_add_strain = { N = 1 }
+		}
+		else_if = {
+			limit = {
+				global_var:te_spr_strain >= {
+					value = te_spr_level_calc
+					add = 1
+				}
+				te_spr_hot = no
+			}
+			te_spr_add_strain = { N = -1 }
+		}
+	}
+	else = {
+		te_spr_add_strain = { N = 2 }
+	}
+	if = {
+		limit = {
+			global_var:te_spr_strain <= te_spr_calm_line
+			te_spr_at_peace = yes
+		}
+		change_global_variable = { name = te_spr_calm add = 1 }
+	}
+	else = {
+		set_global_variable = { name = te_spr_calm value = 0 }
+	}
+}
+
+# ---- Non-Alignment --------------------------------------------------------------
+
+# The month of every non-aligned country, the AI's choice to become one, and what
+# the two get. Scope: none, both saved.
+te_spr_neutrals = {
+	every_country = {
+		limit = { has_variable = te_spr_na }
+		if = {
+			limit = { te_spr_free = yes }
+			te_spr_measure = yes
+		}
+		# Taken by force is no choice of its own
+		else_if = {
+			limit = { is_subject = yes }
+			te_spr_clear_neutral = yes
+		}
+		else = {
+			te_spr_go_over = yes
+		}
+	}
+	every_country = {
+		limit = {
+			is_player = no
+			country_rank < rank_value:great_power
+			te_spr_can_declare = yes
+		}
+		random = {
+			chance = 10
+			random = {
+				chance = te_spr_declare_permille
+				te_spr_declare = yes
+			}
+		}
+	}
+	scope:te_spr_a = { set_variable = { name = te_spr_share value = te_spr_share_a } }
+	scope:te_spr_b = { set_variable = { name = te_spr_share value = te_spr_share_b } }
+}
+
+# Scope: a non-aligned country, both saved.
+te_spr_measure = {
+	set_variable = { name = te_spr_st_a value = te_spr_standing_a }
+	set_variable = { name = te_spr_st_b value = te_spr_standing_b }
+	set_variable = { name = te_spr_lean value = te_spr_lean_calc }
+	set_variable = { name = te_spr_w value = te_spr_weight_calc }
+}
+
+# Scope: country, te_spr_can_declare. The decision, two events and the AI.
+te_spr_declare = {
+	custom_tooltip = {
+		text = te_spr_declare_tt
+		set_variable = te_spr_na
+		te_spr_scopes = yes
+		te_spr_measure = yes
+		te_spr_add_entry = yes
+	}
+}
+
+# Scope: a non-aligned country that gives the stance up, by its button, a bloc or a
+# pact. One price whatever the reason.
+te_spr_go_over = {
+	custom_tooltip = {
+		text = te_spr_go_over_tt
+		te_spr_clear_neutral = yes
+		set_variable = { name = te_spr_barred days = 3650 }
+	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_spr_went_over }
+	add_modifier = { name = te_spr_went_over months = 60 }
+}
+
+te_spr_clear_neutral = {
+	remove_variable = te_spr_na
+	remove_variable = te_spr_st_a
+	remove_variable = te_spr_st_b
+	remove_variable = te_spr_lean
+	remove_variable = te_spr_w
+}
+
+# ---- courting ----------------------------------------------------------------------
+
+# The largest neutral that leans to one of the two: the other is asked.
+te_spr_court = {
+	if = {
+		limit = {
+			global_var:te_spr_strain >= te_spr_court_line
+			NOT = { has_global_variable = te_spr_courting }
+		}
+		ordered_country = {
+			limit = {
+				has_variable = te_spr_lean
+				OR = {
+					var:te_spr_lean >= te_spr_lean_line
+					var:te_spr_lean <= te_spr_lean_line_b
+				}
+			}
+			order_by = total_population
+			max = 1
+			save_scope_as = te_spr_n
+		}
+		if = {
+			limit = { exists = scope:te_spr_n }
+			set_global_variable = { name = te_spr_courting days = 730 }
+			if = {
+				limit = { scope:te_spr_n.var:te_spr_lean > 0 }
+				scope:te_spr_a = { save_scope_as = te_spr_ahead }
+				scope:te_spr_b = { trigger_event = { id = te_spr.3 } }
+			}
+			else = {
+				scope:te_spr_b = { save_scope_as = te_spr_ahead }
+				scope:te_spr_a = { trigger_event = { id = te_spr.3 } }
+			}
+		}
+	}
+}
+
+# ---- a summit --------------------------------------------------------------------------
+
+te_spr_ai_summit = {
+	if = {
+		limit = {
+			te_spr_talks >= te_spr_talks_line
+			global_var:te_spr_strain > te_spr_detente_line
+			te_spr_can_meet = yes
+		}
+		if = {
+			limit = { scope:te_spr_a = { is_player = no } }
+			random = {
+				chance = 5
+				scope:te_spr_a = { te_spr_propose = yes }
+			}
+		}
+		else_if = {
+			limit = { scope:te_spr_b = { is_player = no } }
+			random = {
+				chance = 5
+				scope:te_spr_b = { te_spr_propose = yes }
+			}
+		}
+	}
+}
+
+# Scope: one of the two.
+te_spr_propose = {
+	set_global_variable = { name = te_spr_met days = 1095 }
+	save_scope_as = te_spr_host
+	var:te_spr_foe ?= { trigger_event = { id = te_spr.2 } }
+}
+
+# Scope: the one that was asked, scope:te_spr_host the one that asked.
+te_spr_summit_held = {
+	custom_tooltip = {
+		text = te_spr_summit_held_tt
+		te_spr_add_strain = { N = -10 }
+	}
+	change_relations = { country = scope:te_spr_host value = 10 }
+	save_scope_as = te_spr_guest
+	hidden_effect = {
+		scope:te_spr_host = { post_notification = te_spr_summit_notice }
+		te_spr_show = yes
+	}
+}
+te_spr_summit_refused = {
+	change_relations = { country = scope:te_spr_host value = -5 }
+	save_scope_as = te_spr_guest
+	hidden_effect = {
+		scope:te_spr_host = { post_notification = te_spr_no_summit_notice }
+	}
+}
+
+# ---- the entry ------------------------------------------------------------------------------
+
+# Scope: country. Also brings it back for a revolution's winner.
+te_spr_add_entry = {
+	if = {
+		limit = { NOT = { has_journal_entry = je_te_superpowers } }
+		add_journal_entry = { type = je_te_superpowers }
+	}
+	je:je_te_superpowers ?= {
+		set_bar_progress = { name = te_spr_strain_bar value = te_spr_strain_value }
+	}
+}
+te_spr_show = {
+	every_country = {
+		limit = { te_spr_in = yes }
+		te_spr_add_entry = yes
+	}
+}
+
+# ---- the end ----------------------------------------------------------------------------------
+
+te_spr_settle = {
+	te_spr_scopes = yes
+	scope:te_spr_a = { set_variable = { name = te_spr_out value = 1 days = 180 } }
+	scope:te_spr_b = { set_variable = { name = te_spr_out value = 1 days = 180 } }
+	te_spr_tell_end = yes
+	te_spr_clear = yes
+}
+
+# One of the two has gone, or has fallen out of the first rank.
+te_spr_fell = {
+	global_var:te_spr_a ?= {
+		if = {
+			limit = { is_country_alive = yes }
+			save_scope_as = te_spr_a
+			set_variable = { name = te_spr_out value = 3 days = 180 }
+		}
+	}
+	global_var:te_spr_b ?= {
+		if = {
+			limit = { is_country_alive = yes }
+			save_scope_as = te_spr_b
+			set_variable = { name = te_spr_out value = 3 days = 180 }
+		}
+	}
+	# The one still a great power at the head of a bloc has outlasted the other;
+	# if both are, the stronger has
+	if = {
+		limit = {
+			scope:te_spr_a ?= { te_spr_pole = yes }
+			OR = {
+				NOT = { scope:te_spr_b ?= { te_spr_pole = yes } }
+				scope:te_spr_a.prestige >= scope:te_spr_b.prestige
+			}
+		}
+		scope:te_spr_a = { set_variable = { name = te_spr_out value = 2 days = 180 } }
+	}
+	else_if = {
+		limit = { scope:te_spr_b ?= { te_spr_pole = yes } }
+		scope:te_spr_b = { set_variable = { name = te_spr_out value = 2 days = 180 } }
+	}
+	te_spr_tell_end = yes
+	te_spr_clear = yes
+}
+
+te_spr_tell_end = {
+	debug_log = "TE_SPR: the rivalry ends after [GetGlobalVariable('te_spr_age').GetValue|0] months, strain [GetGlobalVariable('te_spr_strain').GetValue|0], date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_spr_a ?= { trigger_event = { id = te_spr.5 } }
+	scope:te_spr_b ?= { trigger_event = { id = te_spr.5 } }
+}
+
+te_spr_clear_pole = {
+	remove_variable = te_spr_is
+	remove_variable = te_spr_foe
+	remove_variable = te_spr_share
+	remove_variable = te_spr_f_arms
+	remove_variable = te_spr_f_war
+	remove_variable = te_spr_f_spying
+}
+
+# Everything off. The entries end on te_spr_in and take their modifiers along.
+# Also the teardown when the switch goes off. Scope: none.
+te_spr_clear = {
+	# By name first: every_country may pass over one that is gone, and a country
+	# released later could bring its place back with it
+	global_var:te_spr_a ?= { te_spr_clear_pole = yes }
+	global_var:te_spr_b ?= { te_spr_clear_pole = yes }
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_spr_is
+				has_variable = te_spr_na
+				has_variable = te_spr_barred
+			}
+		}
+		te_spr_clear_neutral = yes
+		te_spr_clear_pole = yes
+		remove_variable = te_spr_barred
+	}
+	remove_global_variable = te_spr_a
+	remove_global_variable = te_spr_b
+	remove_global_variable = te_spr_strain
+	remove_global_variable = te_spr_wait
+	remove_global_variable = te_spr_age
+	remove_global_variable = te_spr_fail
+	remove_global_variable = te_spr_calm
+	remove_global_variable = te_spr_rel
+	remove_global_variable = te_spr_l_rel
+	remove_global_variable = te_spr_l_ideo
+	remove_global_variable = te_spr_l_pact
+	remove_global_variable = te_spr_f_crisis
+	remove_global_variable = te_spr_scare
+	remove_global_variable = te_spr_met
+	remove_global_variable = te_spr_courting
+}
+
+# ---- other systems --------------------------------------------------------------------------------
+
+# ROOT = the winner of a civil war (te_civil_war_on_won). A revolution's winner takes
+# the old government's place among the two. A non-aligned winner has te_spr_na
+# from the merge, and te_spr_show brings its entry back.
+te_spr_repair_after_civil_war = {
+	if = {
+		limit = {
+			te_spr_runs = yes
+			var:te_cw_rebels_won ?= 1
+			exists = scope:te_cw_loser
+		}
+		# Nothing shows that an inherited timed variable still runs out
+		remove_variable = te_spr_barred
+		if = {
+			limit = { global_var:te_spr_a ?= scope:te_cw_loser }
+			set_global_variable = { name = te_spr_a value = ROOT }
+			te_spr_take_place = { SEAT = 1 FOE = te_spr_b }
+		}
+		else_if = {
+			limit = { global_var:te_spr_b ?= scope:te_cw_loser }
+			set_global_variable = { name = te_spr_b value = ROOT }
+			te_spr_take_place = { SEAT = 2 FOE = te_spr_a }
+		}
+	}
+}
+te_spr_take_place = {
+	te_spr_clear_neutral = yes
+	set_variable = { name = te_spr_is value = $SEAT$ }
+	set_variable = { name = te_spr_share value = 0 }
+	set_variable = { name = te_spr_foe value = global_var:$FOE$ }
+	global_var:$FOE$ ?= { set_variable = { name = te_spr_foe value = ROOT } }
+}
+
+# From world_war_events.105, where an ally of the last war becomes the next rival,
+# for a country that can be one of the two: a pair needn't stand for a year first.
+te_spr_hasten = {
+	if = {
+		limit = {
+			te_spr_on = yes
+			te_spr_runs = no
+			te_spr_pole = yes
+		}
+		custom_tooltip = {
+			text = te_spr_hasten_tt
+			set_global_variable = { name = te_spr_wait value = 11 }
+		}
+	}
+}

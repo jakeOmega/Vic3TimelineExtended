@@ -1,0 +1,177 @@
+﻿# ============================================================================
+# SUPERPOWER RIVALRY AND NON-ALIGNMENT: triggers
+# (docs/systems/mod_systems/superpower_rivalry.md)
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. Off until the owner turns it
+# on; a save that ran with it on clears up at its next monthly pulse.
+te_spr_on = {
+	always = no
+}
+
+# ---- the pair ---------------------------------------------------------------
+
+# Scope: country. It can be one of the two: an independent great power that leads
+# a power bloc.
+te_spr_pole = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	country_rank >= rank_value:great_power
+	is_power_bloc_leader = yes
+}
+
+# Scope: country. Hostile to $TARGET$, a saved scope.
+te_spr_facing = {
+	OR = {
+		has_diplomatic_pact = { who = $TARGET$ type = rivalry }
+		country_has_ideological_opposition = { TARGET = $TARGET$ }
+		$TARGET$.relations:this < relations_threshold:poor
+	}
+}
+
+# Scope: any. A rivalry is running. The two globals are set and cleared together.
+te_spr_runs = {
+	te_spr_on = yes
+	has_global_variable = te_spr_a
+	has_global_variable = te_spr_b
+}
+
+# Scope: country. The entry's own test: one of the two, or non-aligned.
+te_spr_in = {
+	te_spr_runs = yes
+	OR = {
+		has_variable = te_spr_is
+		has_variable = te_spr_na
+	}
+}
+
+# Scope: country. It and $TARGET$ are the two, and Strain is at the détente line or
+# under it. Read by the World War entry (ww_brink_rival_qualifies). With the
+# switch off no country has te_spr_foe.
+te_spr_detente_with = {
+	has_variable = te_spr_foe
+	var:te_spr_foe ?= $TARGET$
+	has_global_variable = te_spr_strain
+	global_var:te_spr_strain <= te_spr_detente_line
+}
+
+# ---- what one of the two is doing to the other --------------------------------
+# Scope: one of the two, with scope:te_spr_foe the other.
+
+te_spr_does_arms = {
+	has_variable = te_px_client
+	var:te_px_enemy ?= {
+		OR = {
+			this = scope:te_spr_foe
+			te_px_stands_with = { US = scope:te_spr_foe }
+		}
+	}
+}
+
+te_spr_does_war = {
+	any_enemy_in_war = {
+		NOT = { this = scope:te_spr_foe }
+		is_in_same_power_bloc = scope:te_spr_foe
+	}
+}
+
+# The other runs a covert operation here that we have caught.
+te_spr_does_spying = {
+	nd_dispute_covert_ops_by = { TARGET = scope:te_spr_foe }
+}
+
+# Scope: any. A crisis, arms or a war of theirs is going on: Strain doesn't fall.
+te_spr_hot = {
+	OR = {
+		has_global_variable = te_spr_f_crisis
+		global_var:te_spr_a ?= {
+			OR = {
+				has_variable = te_spr_f_arms
+				has_variable = te_spr_f_war
+			}
+		}
+		global_var:te_spr_b ?= {
+			OR = {
+				has_variable = te_spr_f_arms
+				has_variable = te_spr_f_war
+			}
+		}
+	}
+}
+
+# ---- Non-Alignment --------------------------------------------------------------
+
+# Scope: country. Nothing ties it to either of the two or to a bloc.
+te_spr_free = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+	is_in_power_bloc = no
+	te_spr_no_pact = yes
+}
+
+te_spr_no_pact = {
+	NOR = {
+		has_treaty_alliance_with = { TARGET = global_var:te_spr_a }
+		has_treaty_defensive_pact_with = { TARGET = global_var:te_spr_a }
+		has_treaty_alliance_with = { TARGET = global_var:te_spr_b }
+		has_treaty_defensive_pact_with = { TARGET = global_var:te_spr_b }
+	}
+}
+
+# Scope: country. It may take the stance: the decision, decolonization_events.21
+# and the AI ask this.
+te_spr_can_declare = {
+	te_spr_runs = yes
+	NOT = { has_variable = te_spr_is }
+	NOT = { has_variable = te_spr_na }
+	NOT = { has_variable = te_spr_barred }
+	te_spr_free = yes
+}
+
+# Scope: country. A treaty in force with $TARGET$, a saved scope, carries something:
+# aid, capital, trade or arms. However many, they count once (te_spr_standing_*).
+te_spr_has_tie_with = {
+	any_scope_treaty = {
+		binds = $TARGET$
+		any_scope_article = {
+			OR = {
+				has_type = money_transfer
+				has_type = goods_transfer
+				has_type = foreign_investment_rights
+				has_type = military_assistance
+				has_type = trade_privilege
+				has_type = education_aid
+				has_type = healthcare_aid
+				has_type = security_aid
+				has_type = development_assistance
+				has_type = science_aid
+				has_type = te_security_cooperation
+			}
+		}
+	}
+}
+
+# Scope: country. A seat in a council of countries outside the blocs
+# (organizations.md: te_io_b 4). False while that system is off.
+te_spr_has_council = {
+	has_variable = te_io_o_con
+	var:te_io_o_con ?= { var:te_io_b ?= 4 }
+}
+
+# ---- a summit --------------------------------------------------------------------
+
+# Scope: any, a rivalry running. The two could sit down together.
+te_spr_can_meet = {
+	NOT = { has_global_variable = te_spr_met }
+	NOT = { has_global_variable = te_spr_f_crisis }
+	te_spr_at_peace = yes
+}
+te_spr_at_peace = {
+	NOT = {
+		global_var:te_spr_a ?= { has_war_with = global_var:te_spr_b }
+	}
+}
