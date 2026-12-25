@@ -747,6 +747,24 @@ colonial_ai_holds_colonies_in_civil_war = {
 	colonial_in_own_civil_war = yes
 }
 
+# An AI that may not release a colony has one answer to decolonization_events.3,
+# a crackdown the colony meets with a war of independence. In default, or beside
+# a war with a great power or a civil war, the draw that would bring the event
+# postpones it once, by decol_struggle_postpone_days (extra_on_actions.txt); it
+# then comes whatever the AI's state. Country scope (the empire).
+decol_ai_postpones_struggle = {
+	is_ai = yes
+	OR = {
+		decol_overlord_decides = yes
+		colonial_ai_holds_colonies_in_civil_war = yes
+	}
+	OR = {
+		in_default = yes
+		decol_iw_at_war_with_great_power = yes
+		colonial_in_own_civil_war = yes
+	}
+}
+
 # The AI's monthly review of its colonial subjects (decol_ai_review_subjects):
 # not within the wait after its last change, not for a player's AI subject,
 # whose overlord decides (it lets none go on its own), and not through our own

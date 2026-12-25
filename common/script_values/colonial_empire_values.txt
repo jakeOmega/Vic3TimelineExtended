@@ -132,6 +132,10 @@ colonial_round_table_authority = 200
 # so the marks outlast it; each answer clears them sooner.
 decol_overlord_answer_days = 120
 
+# How long an AI that can neither release a colony nor bear a war over it puts
+# off decolonization_events.3, once (decol_ai_postpones_struggle).
+decol_struggle_postpone_days = 730
+
 # Count of great powers with anti-colonial stance (set via event 14).
 # Self-exclusion is `this = prev`, not `this = ROOT`: the bar reads these
 # through `owner.` from journal-entry scope, where ROOT is not guaranteed to be

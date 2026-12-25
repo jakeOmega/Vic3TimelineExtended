@@ -69,6 +69,11 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
   times the army of the other side and its protector together, no truce with that protector, solvent). Only who vanilla lets
   open the play can use it or the button (`te_cfl_can_demand`), so a puppet can't, nor can
   a country in a truce with the other side's protector.
+- **Breaking a line frees the victim's allies** (Jake, 2026-12-25). `te_cfl_break` also ends every truce between the breaker and the
+  members of the victim's organization for defense, before the play opens, since an organization asks no member that has one with the
+  attacker (`te_io_callable`) and the armistice gave one to all who fought. A truce such a member had from another war ends with it.
+  The AI counts half of those members' armies before it breaks a line (`te_cfl_ai_army_needed`), as they may stay out.
+- **An armistice that cost a side more people than it brought** counts as half a defeat for a one-party leader (`te_ops_land_given_up`).
 - **At 20 or less for 60 months in all**, the line is an ordinary border.
 - **`je_te_cease_fire_line`** shows it and holds the buttons, which the AI presses too: Offer to Extend the Truce, Fortify the
   Line / Stand Down, Offer to Recognize the Line, Ask for the Other Half, and Break the Cease-Fire (players only, from 24

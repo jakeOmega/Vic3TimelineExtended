@@ -228,6 +228,17 @@ irredentism.1 = {
 				trigger = { irredentist_pressure_score >= 8 }
 				add = 3
 			}
+			# A refusal opens a play: not in default, at war, or against a stronger army.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						is_at_war = yes
+						scope:target_country = { irr_demander_army_ratio < irr_ai_demand_min_army_ratio }
+					}
+				}
+				factor = 0
+			}
 		}
 		trigger = {
 			# Can only demand a state if we have one to demand AND we're
@@ -437,6 +448,13 @@ irredentism.2 = {
 			modifier = {
 				trigger = { irr_demander_army_ratio <= 0.5 }
 				add = -3
+			}
+			# Never its last state: that would end the country without a fight.
+			modifier = {
+				trigger = {
+					num_states < 2
+				}
+				factor = 0
 			}
 		}
 		# Another country's subject agrees, but its overlord must consent: the

@@ -171,6 +171,10 @@ Vanilla's `on_diplo_play_subject_backstab_overlord` (from code: a subject fighti
 - A civil war in the overlord counts as its play too: in May 1838 of the 2026-12-23 run the Dutch East Indies' uprising fired the pair for six subjects at once, and the pacts were gone when the options ran. The options change liberty desire only on a country still a subject.
 - `TE_SELF_CHECK decol_backstab_scopes` checks, once a game, that `scope:actor` and `scope:overlord` arrive.
 
+### An AI That Can Neither Release nor Fight (2026-12-25)
+
+Where the release options of `.3` weigh 0 (a player's subject, an empire holding through its civil war), its AI has only the crackdown, which the colony answers with a war of independence. In default, or beside a war with a great power or a civil war, the draw postpones the event once by `decol_struggle_postpone_days` (730) instead (`decol_ai_postpones_struggle`, `extra_on_actions.txt`). Nothing is set on the colony, and the postponed event comes whatever the AI's state is by then.
+
 ### A Player's Subject Asks First (2026-12-04)
 
 The owner's play-test note: "Subjects losing land to decolonization, being annexed without player say is annoying." A subject ran the entry as if it were independent: its AI released states through the three AI-only buttons and the crisis events' release options, and conceded declarations, and its overlord heard of it only through the contagion notice, with a year of Colonial Crisis for its trouble. Now, while an AI subject's overlord is a player (`decol_overlord_decides` in `colonial_empire_triggers.txt`: `is_ai`, `is_subject`, `overlord ?= { is_player = yes }`; the AI and player tests decide only who answers), the overlord decides:
