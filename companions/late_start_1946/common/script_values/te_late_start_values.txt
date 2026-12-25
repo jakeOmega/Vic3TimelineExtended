@@ -24,6 +24,39 @@ te_late_start_punjab_pakistan_people = {
 	}
 }
 
+# The people Amritsar still lacks after the partition, and its farmers whom the province's fields don't hold
+# (te_late_start_people_amritsar)
+te_late_start_amritsar_room = {
+	value = 700000
+	subtract = te_late_start_punjab_india_people
+	min = 0
+}
+te_late_start_amritsar_farmers = { value = 700000 }
+
+# State scope, Pakistan's Punjab: the people who may cross, at least one
+te_late_start_punjab_may_cross = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			OR = {
+				religion = rel:hindu
+				religion = rel:sikh
+			}
+		}
+		add = total_size
+	}
+	min = 1
+}
+
+# Pop scope, one of theirs: its part of local te_ls_to_cross, at most half the pop
+te_late_start_punjab_pop_part = {
+	value = local_var:te_ls_to_cross
+	divide = local_var:te_ls_may_cross
+	max = 0.5
+	multiply = total_size
+	floor = yes
+}
+
 # Country scope: what te_late_start_log_census prints
 
 te_late_start_census_gdp = { value = gdp }

@@ -399,6 +399,19 @@ class EconomyTest(unittest.TestCase):
             self.assertGreater(levels[tag], 0, tag)
         self.assertGreater(levels["USA"], sum(levels.values()) / 2)
 
+    def test_the_known_works_stand(self):
+        """data/works.csv: each names a real country, state, building and source, and is in the files."""
+        built = Counter()
+        for state, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                building = re.search(r'building = "building_(\w+)"', part)[1]
+                built[owner, building, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "works.csv")}
+        for row in self.build.read_table(MOD / "data" / "works.csv"):
+            place = row["tag"], row["building"], row["state"]
+            self.assertGreaterEqual(built[place], int(row["levels"]), place)
+            self.assertLessEqual(set(self.build.tags(row["sources"])), keys, place)
+
     def test_real_output_is_sourced_and_adds_up(self):
         rows = self.build.read_table(MOD / "data" / "real_output.csv")
         keys = [r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "real_output.csv")]
@@ -1106,6 +1119,16 @@ class ScriptTest(unittest.TestCase):
     def setUpClass(cls):
         files = [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]
         cls.text = {f.name: re.sub(r"#.*", "", f.read_text(encoding="utf-8-sig")) for f in files}
+
+    def test_modifiers_given_by_name_exist(self):
+        """A parameter hides the name from the engine's own check: the first Asian events gave one that nobody had made."""
+        def text(root: Path, pattern: str) -> str:
+            return "\n".join(f.read_text(encoding="utf-8-sig") for f in sorted(root.glob(pattern)))
+        made = {name for root in (MOD, MOD.parents[1])
+                for name in re.findall(r"^(\w+) = \{", text(root, "common/static_modifiers/*.txt"), re.M)}
+        given = set(re.findall(r"\bMODIFIER = (\w+)", text(MOD, "events/*.txt") + text(MOD, "common/**/*.txt")))
+        self.assertTrue(given)
+        self.assertEqual(set(), given - made)
 
     def test_geographic_regions_exist(self):
         known = set(json.loads((REPO / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")))

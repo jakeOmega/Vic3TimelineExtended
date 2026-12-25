@@ -1,5 +1,5 @@
-﻿# The start date, in one place, so that a companion mod with another start date (companions/late_start_1946) can replace
-# this file and leave the rules that read it alone.
+﻿# What depends on the start date, in one place, so that a companion mod with another start date (companions/late_start_1946)
+# can replace this file (same path, every trigger here defined) and leave the rules that read it alone.
 # Any scope. True after the day the game starts on. History's activate_law lines fire the law hooks on that day, so a rule
 # about laws enacted in play tests this first. Vanilla tells the start apart the same way (01_character_ideologies.txt).
 te_past_start_date = {
@@ -36,5 +36,12 @@ te_ai_may_count_bloc_years = {
 # (decolonization_events.9 and .13), its Colonial Stability doesn't fall under 20 (colonial_stability_drift_floor), and
 # players may do as they like.
 te_ai_may_free_whole_empire = {
+	always = yes
+}
+
+# Any scope. May the AI found power blocs (can_form_power_bloc, common/scripted_rules/00_scripted_rules.txt)? A campaign
+# that begins late, when many countries qualify at once, says no for its first years: game_date >= <the day it may>. Blocs
+# that already stand are untouched, and players may found one at any time.
+te_ai_may_found_power_blocs = {
 	always = yes
 }

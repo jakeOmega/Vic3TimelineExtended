@@ -40,6 +40,13 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_WALLONIA
 		}
 	}
+	c:BOL ?= {
+		add_company = company_type:company_estanifera_llallagua
+		company:company_estanifera_llallagua = {
+			set_company_establishment_date = 1924.7.5
+			set_company_state_region = s:STATE_POTOSI
+		}
+	}
 	c:BRZ ?= {
 		add_company = company_type:company_estaleiro_maua
 		company:company_estaleiro_maua = {
