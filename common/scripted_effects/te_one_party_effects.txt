@@ -144,6 +144,15 @@ te_ops_month_rival = {
 	if = {
 		# Nothing new while a plot, a coup or a change of leader is open.
 		limit = { te_ops_busy = yes }
+		# An event that was cancelled ran no option to close the plot.
+		if = {
+			limit = {
+				has_variable = te_ops_plot_open
+				te_ops_rival_here = no
+			}
+			te_ops_plot_done = yes
+			te_ops_clear_rival = yes
+		}
 	}
 	else_if = {
 		limit = { te_ops_rival_stands = yes }

@@ -530,7 +530,10 @@ te_one_party.7 = {
 
 	option = { # The rival
 		name = te_one_party.7.b
-		trigger = { te_ops_rival_stands = yes }
+		trigger = {
+			te_ops_rival_stands = yes
+			te_ops_coup_on = no
+		}
 		var:te_ops_rival ?= {
 			save_scope_as = te_ops_new
 			set_character_as_ruler = yes

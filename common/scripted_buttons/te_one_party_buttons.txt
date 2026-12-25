@@ -246,6 +246,10 @@ te_ops_shared_button = {
 			text = te_ops_style_lock_tt
 			NOT = { has_variable = te_ops_style_lock }
 		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
+		}
 	}
 
 	effect = {
@@ -293,9 +297,18 @@ te_ops_personal_button = {
 			text = te_ops_personal_needs_tt
 			te_ops_hold >= te_ops_personal_needs
 		}
+		# Its amendment, Collective Leadership, is the opposite.
+		custom_tooltip = {
+			text = te_ops_personal_no_council_tt
+			NOT = { has_law_or_variant = law_type:law_direct_democracy }
+		}
 		custom_tooltip = {
 			text = te_ops_style_lock_tt
 			NOT = { has_variable = te_ops_style_lock }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
 		}
 	}
 
@@ -335,6 +348,10 @@ te_ops_ordinary_button = {
 		custom_tooltip = {
 			text = te_ops_style_lock_tt
 			NOT = { has_variable = te_ops_style_lock }
+		}
+		custom_tooltip = {
+			text = te_ops_busy_tt
+			te_ops_busy = no
 		}
 	}
 
