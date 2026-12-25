@@ -19,8 +19,8 @@ cease-fire order and peacekeepers (`docs/systems/un_redesign_design.md`) feed it
 
 **Offer an Armistice** (`te_cfl_armistice_action`, `common/diplomatic_actions/te_cease_fire_actions.txt`): an action with
 approval and no pact, between the two countries that began a war, after 6 months, where one occupies a state of the other
-that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vanilla's Russian factions, secessions, wars of independence, colonial wars),
-nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
+that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vanilla's Russian factions and Balkan League war,
+secessions, wars of independence, colonial wars), nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
 the 1946 companion).
 
 - **It takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
@@ -33,7 +33,8 @@ the 1946 companion).
   part, both parts go back.
 - **The loser keeps a claim** on each state. **The taker pays the full infamy** of a conquest (`state_infamy_value`). States come
   unincorporated, as after any conquest.
-- **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim (`te_cfl_ordered_out_of`), so
+- **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim, or of a
+  country that defends beside it in the same war (`te_cfl_ordered_out_of`), so
   signing is a way to comply: the UN then sends its peacekeepers as for any kept order. If nothing is left to divide, there is
   peace and no line.
 - **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -40, +20 when the war is not moving
@@ -102,7 +103,7 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 | War between the two, by any route | the line ends |
 
 A revolution's winner inherits the variables. `te_cfl_repair_after_civil_war` (`te_civil_war_on_won`) points the other side's record at
-it, and its own pulse brings the entry back.
+it and removes the timed locks, and its own pulse brings the entry back.
 
 ## For another script
 

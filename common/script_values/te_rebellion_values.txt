@@ -187,24 +187,32 @@ te_reb_next = {
 }
 
 # ---- What it does to its movement, in hundredths of activism (seat) ----
+# The months under the answer of today: none if it was changed since the month was read.
+te_reb_since_now = {
+	value = 0
+	if = {
+		limit = { var:te_reb_answer_was ?= var:te_reb_answer }
+		value = var:te_reb_since
+	}
+}
 # Where the answer is taking it: a part at once, the rest over two years.
 te_reb_act_goal = {
 	value = 0
 	if = {
 		limit = { te_reb_columns = yes }
-		value = var:te_reb_since
+		value = te_reb_since_now
 		multiply = 0.5
 		add = 6
 	}
 	else_if = {
 		limit = { te_reb_villages = yes }
-		value = var:te_reb_since
+		value = te_reb_since_now
 		multiply = 0.292
 		add = 3
 	}
 	else_if = {
 		limit = { te_reb_relieves = yes }
-		value = var:te_reb_since
+		value = te_reb_since_now
 		multiply = -0.833
 		subtract = 5
 	}

@@ -44,6 +44,7 @@ te_cfl_is_rising = {
 		is_diplomatic_play_type = dp_native_uprising
 		is_diplomatic_play_type = dp_taiping_rebellion
 		is_diplomatic_play_type = dp_unify_russia
+		is_diplomatic_play_type = dp_balkan_war
 		is_diplomatic_play_type = dp_te_independence_war
 		is_diplomatic_play_type = dp_te_colonial_war
 		is_diplomatic_play_type = dp_te_colonial_uprising
@@ -152,12 +153,25 @@ te_cfl_anti_war_movement = {
 	any_political_movement = { is_political_movement_type = movement_anti_war }
 }
 
-# Scope: country. A UN cease-fire order names it as the attacker of $VICTIM$, so an
-# armistice gives back what it holds there (un_order_effects.txt counts any gain as
-# defiance).
+# Scope: country. A UN cease-fire order names it as the attacker of $VICTIM$, or as the
+# attacker in a war $VICTIM$ defends beside the country the order names, so an armistice
+# gives back what it holds there. un_order_effects.txt counts any gain from the named
+# country as defiance and looks at no other, so land kept from another would go unseen.
 te_cfl_ordered_out_of = {
 	has_variable = un_cf_order_months
-	var:un_cf_victim ?= $VICTIM$
+	save_temporary_scope_as = te_cfl_t_ordered
+	OR = {
+		var:un_cf_victim ?= $VICTIM$
+		var:un_cf_victim ?= {
+			save_temporary_scope_as = te_cfl_t_named
+			any_scope_war = {
+				is_war_participant = scope:te_cfl_t_ordered
+				NOT = { is_on_defending_side = scope:te_cfl_t_ordered }
+				is_on_defending_side = scope:te_cfl_t_named
+				is_on_defending_side = $VICTIM$
+			}
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------

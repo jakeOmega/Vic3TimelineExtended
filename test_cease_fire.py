@@ -93,6 +93,9 @@ class RecordTests(unittest.TestCase):
     def test_a_civil_wars_winner_is_repaired_before_the_uprisings(self):
         won = _block(_read("common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_won")
         self.assertIn("te_cfl_repair_after_civil_war = yes", won)
+        repair = _block(EFFECTS, "te_cfl_repair_after_civil_war")
+        for name in ("te_cfl_gap", "te_cfl_fresh", "te_cfl_asked", "te_cfl_posture_lock"):
+            self.assertIn(f"remove_variable = {name}\n", repair)
 
 
 class ArmisticeTests(unittest.TestCase):
@@ -114,7 +117,10 @@ class ArmisticeTests(unittest.TestCase):
 
     def test_a_un_order_gives_the_land_back(self):
         self.assertIn("te_cfl_ordered_out_of", _block(TRIGGERS, "te_cfl_state_would_go"))
-        self.assertIn("un_cf_victim", _block(TRIGGERS, "te_cfl_ordered_out_of"))
+        ordered = _block(TRIGGERS, "te_cfl_ordered_out_of")
+        self.assertIn("var:un_cf_victim ?= $VICTIM$", ordered)
+        # and what it took from another defender in that war, which the UN's own test doesn't see
+        self.assertIn("is_on_defending_side = $VICTIM$", ordered)
 
     def test_what_is_shown_weighed_and_moved_is_one_test(self):
         for text, name in ((EFFECTS, "te_cfl_mark_land"), (EFFECTS, "te_cfl_show_trade"),
@@ -173,7 +179,7 @@ class ArmisticeTests(unittest.TestCase):
         self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))
         rising = _block(TRIGGERS, "te_cfl_is_rising")
         for play in ("dp_revolution", "dp_secession", "dp_independence", "dp_te_independence_war",
-                     "dp_unify_russia",
+                     "dp_unify_russia", "dp_balkan_war",
                      "dp_te_colonial_uprising"):
             self.assertRegex(rising, rf"\b{play}\b")
 

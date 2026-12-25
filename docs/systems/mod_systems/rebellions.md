@@ -12,7 +12,7 @@ Files: `te_rebellion_*` in triggers, values (every figure), effects, modifiers, 
 
 The record is on the seat, a state, with the movement stored beside it (`te_reb_mv`); the header of `te_rebellion_effects.txt` lists every variable. A rising state holds `te_reb_in`, its seat, and the movement holds `te_reb_seat`. The country holds `te_reb_open`, which the entry stands on, the bill and the Long Campaign. The panel's list `te_reb_list` is drawn again from living states each month.
 
-The movement is matched itself, never by type. A month that finds it gone closes the record. A seat that goes to another country moves to the largest of its other states with us, at 25, or closes (`te_reb_move_seats`).
+The movement is matched itself, never by type. A month that finds it gone closes the record. A revolution's winner inherits the country's variables: `te_reb_repair_after_civil_war` (`te_civil_war_on_won`) drops its timed waits and starts its rests again. A seat that goes to another country moves to the largest of its other states with us, at 25, or closes (`te_reb_move_seats`).
 
 ## How One Starts
 
@@ -45,7 +45,7 @@ At 40 it has a 10% chance a month to reach a neighboring state where its people 
 | 2 Guarded Villages | 10, and after ten months 60 × Reach more and half of what comes from abroad | +3%, +10% | 4% of GDP; farms and plantations there −20% |
 | 3 Relief | 10 | −5%, −25%; its organization's Grievance −1 a year | 3% of GDP; 50 authority |
 
-**One sum on the movement.** The answer's part (`te_reb_act`) and the ground's (15% at 100) are one step, placed as a timed modifier from a ladder of literals, since a movement modifier's multiplier is read in ROOT (`te_reb_stir`). A part earned under an earlier answer fades by 0.75% a month, so a burst of force is never free. What events did is kept apart (`te_reb_act_event`), since the month writes the answer's part anew, and fades by 0.25% a month.
+**One sum on the movement.** The answer's part (`te_reb_act`) and the ground's (15% at 100) are one step, placed as a timed modifier from a ladder of literals, since a movement modifier's multiplier is read in ROOT (`te_reb_stir`). A part earned under an earlier answer fades by 0.75% a month, so a burst of force is never free. The months under an answer start again in the monthly step, and only if the answer is not last month's (`te_reb_answer_was`), so switching it off and on saves nothing. What events did is kept apart (`te_reb_act_event`), since the month writes the answer's part anew, and fades by 0.25% a month.
 
 **The Army's Reach** (30% to 100%) sets half the army against 20 soldiers for every 1,000 people in all our rebel states, and a war elsewhere halves it. The share of our people is held to 5% to 50%.
 
@@ -57,7 +57,7 @@ The AI waits until the third month and then keeps an answer three years (`te_reb
 |---|---|
 | Beaten | 10 or less for three months, after a year. Its organization is defeated in its next month (`te_pa_org_rebellion_lost`): Underground, no armed wing for five years, half its network |
 | Its people go home | activism under 40% for six months, or an organization that was Armed in this rebellion no longer is |
-| Civil war | its movement's war begins. The start's hook (`te_reb_on_uprising`) closes the record and gives the uprising `te_reb_veterans_modifier` × 1 to 3 by the ground held, until the war ends |
+| Civil war | its movement's war begins. The start's hook (`te_reb_on_uprising`) closes the record and gives the uprising `te_reb_veterans_modifier` × 1 to 3 by the ground held, until the war ends. Its states, its movement and its kind rest five years as after any end |
 | A colony declares independence | the same, when the seat is found with the new country |
 | The movement is gone | the month closes it |
 

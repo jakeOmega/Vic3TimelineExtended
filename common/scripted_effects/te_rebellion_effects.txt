@@ -8,6 +8,7 @@
 #   te_reb_held      Ground Held, 0 to 100  te_reb_ground   its cover: 0, 5, 10 or 15
 #   te_reb_answer    0 Hold the Towns, 1 Columns, 2 Guarded Villages, 3 Relief
 #   te_reb_since     months under this answer, to 24
+#   te_reb_answer_was  the answer those months count: last month's
 #   te_reb_built     0 to 10, the guarded villages
 #   te_reb_act       what the answers did to its movement, in hundredths of activism
 #   te_reb_act_event what events did to it, the same; it fades by itself
@@ -138,6 +139,7 @@ te_reb_start = {
 	set_variable = { name = te_reb_in value = scope:te_reb_seat }
 	set_variable = { name = te_reb_against value = scope:te_reb_us }
 	set_variable = { name = te_reb_answer value = 0 }
+	set_variable = { name = te_reb_answer_was value = 0 }
 	set_variable = { name = te_reb_since value = 0 }
 	set_variable = { name = te_reb_built value = 0 }
 	set_variable = { name = te_reb_act value = 0 }
@@ -313,6 +315,10 @@ te_reb_seat_month = {
 te_reb_seat_step = {
 	var:te_reb_mv = { save_scope_as = te_reb_mv }
 	change_variable = { name = te_reb_months add = 1 }
+	# the months start again here and not where the answer is given, or switching it off
+	# and on would keep force at its first month's cost
+	set_variable = { name = te_reb_since value = te_reb_since_now }
+	set_variable = { name = te_reb_answer_was value = var:te_reb_answer }
 	change_variable = { name = te_reb_since add = 1 }
 	clamp_variable = { name = te_reb_since min = 0 max = 24 }
 	# Guarded Villages take ten months to build, and ten to empty.
@@ -661,13 +667,10 @@ te_reb_unmark_state = {
 # The government's choices. The panel's controls and the AI call this.
 # ---------------------------------------------------------------------------
 
-# $N$: 0 Hold the Towns, 1 Columns, 2 Guarded Villages, 3 Relief. The months start
-# again; what an earlier answer did to the movement fades by the month. Scope: seat.
+# $N$: 0 Hold the Towns, 1 Columns, 2 Guarded Villages, 3 Relief. An answer that
+# lasts to the next month starts its months again (te_reb_seat_step); what an earlier one
+# did to the movement fades by the month. Scope: seat.
 te_reb_set_answer = {
-	if = {
-		limit = { NOT = { te_reb_d_answer = $N$ } }
-		set_variable = { name = te_reb_since value = 0 }
-	}
 	set_variable = { name = te_reb_answer value = $N$ }
 	owner = { set_variable = { name = te_reb_bill value = te_reb_bill_share_now } }
 }
@@ -758,26 +761,7 @@ te_reb_clear = {
 			set_variable = { name = te_reb_quiet days = 1825 }
 		}
 	}
-	# read from the seat: a movement that disbanded can't say its kind, and may form again
-	if = {
-		limit = {
-			has_variable = te_reb_kind
-			var:te_reb_kind > 0
-		}
-		owner = {
-			if = {
-				limit = { NOT = { has_variable = te_reb_rest_1 } }
-				set_variable = { name = te_reb_rest_1 value = scope:te_reb_cleared.var:te_reb_kind days = 1825 }
-			}
-			else_if = {
-				limit = { NOT = { has_variable = te_reb_rest_2 } }
-				set_variable = { name = te_reb_rest_2 value = scope:te_reb_cleared.var:te_reb_kind days = 1825 }
-			}
-			else = {
-				set_variable = { name = te_reb_rest_3 value = scope:te_reb_cleared.var:te_reb_kind days = 1825 }
-			}
-		}
-	}
+	te_reb_rest = { WHO = owner }
 	owner = {
 		every_scope_state = {
 			limit = { var:te_reb_in ?= scope:te_reb_cleared }
@@ -787,6 +771,31 @@ te_reb_clear = {
 		te_reb_draw_list = yes
 	}
 	debug_log = "TE_REB end state=[THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# $WHO$ has had a rebellion of this kind: no other for five years. Read from the seat: a
+# movement that disbanded can't say its kind, and may form again. Scope: seat.
+te_reb_rest = {
+	if = {
+		limit = {
+			has_variable = te_reb_kind
+			var:te_reb_kind > 0
+		}
+		save_scope_as = te_reb_resting
+		$WHO$ = {
+			if = {
+				limit = { NOT = { has_variable = te_reb_rest_1 } }
+				set_variable = { name = te_reb_rest_1 value = scope:te_reb_resting.var:te_reb_kind days = 1825 }
+			}
+			else_if = {
+				limit = { NOT = { has_variable = te_reb_rest_2 } }
+				set_variable = { name = te_reb_rest_2 value = scope:te_reb_resting.var:te_reb_kind days = 1825 }
+			}
+			else = {
+				set_variable = { name = te_reb_rest_3 value = scope:te_reb_resting.var:te_reb_kind days = 1825 }
+			}
+		}
+	}
 }
 
 # Scope: political movement. Nothing of a rebellion stays on it.
@@ -809,6 +818,7 @@ te_reb_leave = {
 		remove_variable = te_reb_against
 		remove_variable = te_reb_answer
 		remove_variable = te_reb_since
+		remove_variable = te_reb_answer_was
 		remove_variable = te_reb_built
 		remove_variable = te_reb_act
 		remove_variable = te_reb_act_event
@@ -877,19 +887,50 @@ te_reb_joins_uprising = {
 		debug_log = "TE_SELF_CHECK OK reb_civil_war_handover seat=[THIS.GetState.GetName] held=[THIS.GetState.MakeScope.Var('te_reb_held').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_reb_hand_to_rebels = { WHO = scope:target HELD = var:te_reb_held }
 		save_scope_as = te_reb_seat
-		var:te_reb_mv = { te_reb_let_go = yes }
+		var:te_reb_mv = {
+			te_reb_let_go = yes
+			set_variable = { name = te_reb_quiet days = 1825 }
+		}
+		te_reb_rest = { WHO = scope:te_reb_us }
 		# its states lie on both sides now
 		scope:te_reb_us = {
 			every_scope_state = {
 				limit = { var:te_reb_in ?= scope:te_reb_seat }
 				te_reb_leave = yes
+				set_variable = { name = te_reb_quiet days = 1825 }
 			}
 		}
 		scope:target = {
 			every_scope_state = {
 				limit = { var:te_reb_in ?= scope:te_reb_seat }
 				te_reb_leave = yes
+				set_variable = { name = te_reb_quiet days = 1825 }
 			}
+		}
+	}
+}
+
+# From te_civil_war_on_won, while the winner still says who won. A revolution's winner has
+# the old government's variables, and nobody has seen whether a timed one goes on counting
+# there, so none is left to block for good: the waits go and the rests start again.
+# Scope: country.
+te_reb_repair_after_civil_war = {
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		remove_variable = te_reb_look
+		remove_variable = te_reb_event_wait
+		remove_variable = te_reb_campaign_asked
+		if = {
+			limit = { has_variable = te_reb_rest_1 }
+			set_variable = { name = te_reb_rest_1 value = var:te_reb_rest_1 days = 1825 }
+		}
+		if = {
+			limit = { has_variable = te_reb_rest_2 }
+			set_variable = { name = te_reb_rest_2 value = var:te_reb_rest_2 days = 1825 }
+		}
+		if = {
+			limit = { has_variable = te_reb_rest_3 }
+			set_variable = { name = te_reb_rest_3 value = var:te_reb_rest_3 days = 1825 }
 		}
 	}
 }

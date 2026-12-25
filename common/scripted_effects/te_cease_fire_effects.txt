@@ -786,6 +786,15 @@ te_cfl_repair_after_civil_war = {
 			set_variable = { name = te_cfl_held value = scope:te_cfl_x }
 		}
 	}
+	# Nobody has seen whether an inherited timed variable goes on counting: none is left
+	# to block a button, or the incidents, for good.
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		remove_variable = te_cfl_gap
+		remove_variable = te_cfl_fresh
+		remove_variable = te_cfl_asked
+		remove_variable = te_cfl_posture_lock
+	}
 }
 
 # Scope: country with much of its land occupied (te_cfl_monthly_country, once a game).

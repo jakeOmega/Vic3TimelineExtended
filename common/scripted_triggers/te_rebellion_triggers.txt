@@ -116,9 +116,19 @@ te_reb_may_rise = {
 }
 
 # Scope: political movement. Its revolution or secession has broken out: one that only
-# organizes reads below 1.
+# organizes reads below 1. By either link, as te_pa_org_in_uprising: its own, or its
+# country's civil war that names it.
 te_reb_in_civil_war = {
-	civil_war ?= { civil_war_progress >= 1 }
+	save_temporary_scope_as = te_reb_t_mv
+	OR = {
+		civil_war ?= { civil_war_progress >= 1 }
+		owner ?= {
+			any_civil_war = {
+				civil_war_progress >= 1
+				political_movement ?= { this = scope:te_reb_t_mv }
+			}
+		}
+	}
 }
 
 # Scope: political movement; the hooks Private Actors reads. It has a rebellion, and

@@ -71,7 +71,7 @@ class RecordTests(unittest.TestCase):
         timed = set(re.findall(r"variable = \{ name = (te_reb_\w+)(?: value = [\w.:]+)? days = \d+ \}", code))
         # looks, quiet years and the census's wait outlive a record on purpose, and end by themselves
         self.assertEqual(written - cleared - timed, set())
-        self.assertEqual(written - cleared, {"te_reb_look", "te_reb_census_wait",
+        self.assertEqual(written - cleared, {"te_reb_census_wait",
                                              "te_reb_rest_1", "te_reb_rest_2", "te_reb_rest_3",
                                              # read and dropped by te_pa_org_month
                                              "te_reb_org_beaten"})
@@ -116,7 +116,32 @@ class RecordTests(unittest.TestCase):
     def test_a_kind_rests_when_its_movement_is_gone(self):
         clear = _block(EFFECTS, "te_reb_clear")
         self.assertNotIn("te_pa_gen_mv_n", clear)
-        self.assertLess(clear.index("te_reb_rest_1"), clear.index("te_reb_leave = yes"))
+        self.assertLess(clear.index("te_reb_rest = {"), clear.index("te_reb_leave = yes"))
+        self.assertNotIn("te_pa_gen_mv_n", _block(EFFECTS, "te_reb_rest"))
+
+    def test_a_civil_war_brings_the_five_years_too(self):
+        joins = _block(EFFECTS, "te_reb_joins_uprising")
+        self.assertLess(joins.index("te_reb_rest = { WHO = scope:te_reb_us }"), joins.index("te_reb_leave = yes"))
+        # its movement, and its states on both sides
+        self.assertEqual(joins.count("name = te_reb_quiet days = 1825"), 3)
+
+    def test_switching_an_answer_off_and_on_keeps_its_months(self):
+        """Force costs more the longer it lasts, so only an answer that lasts a month may start the count again."""
+        self.assertNotIn("te_reb_since", _block(EFFECTS, "te_reb_set_answer"))
+        self.assertNotIn("var:te_reb_since", _block(VALUES, "te_reb_act_goal"))
+        step = _block(EFFECTS, "te_reb_seat_step")
+        order = ["value = te_reb_since_now", "name = te_reb_answer_was", "name = te_reb_since add = 1", "te_reb_ai_month"]
+        self.assertEqual(sorted(order, key=step.index), order)
+
+    def test_a_revolution_s_winner_is_not_left_with_a_stopped_clock(self):
+        """An inherited timed variable may never run out, so none of the country's is left as it was."""
+        won = _block(_read("common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_won")
+        self.assertLess(won.index("te_reb_repair_after_civil_war = yes"), won.index("te_civil_war_clear = yes"))
+        repair = _block(EFFECTS, "te_reb_repair_after_civil_war")
+        for name in ("te_reb_look", "te_reb_event_wait", "te_reb_campaign_asked"):
+            self.assertIn(f"remove_variable = {name}\n", repair)
+        for n in (1, 2, 3):
+            self.assertIn(f"name = te_reb_rest_{n} value = var:te_reb_rest_{n} days = 1825", repair)
 
     def test_a_timed_modifier_is_dropped_before_it_is_added(self):
         for text in (EFFECTS, EVENTS):
@@ -179,6 +204,10 @@ class HookTests(unittest.TestCase):
         for hook in ("on_civil_war_won", "on_secession_end"):
             self.assertIn("te_reb_civil_war_over", _block(PULSE, hook))
         self.assertIn("te_reb_veterans_modifier", _block(PULSE, "te_reb_civil_war_over"))
+        # a secession's war may be found only from its country's side
+        in_war = _block(TRIGGERS, "te_reb_in_civil_war")
+        self.assertIn("civil_war ?= {", in_war)
+        self.assertIn("political_movement ?= { this = scope:te_reb_t_mv }", in_war)
         # a colony's war of independence ends in its own record
         self.assertIn("remove_modifier = te_reb_veterans_modifier",
                       _block(_read("common/scripted_effects/decolonization_war_effects.txt"), "decol_iw_clear_slot"))
