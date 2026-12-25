@@ -3,6 +3,10 @@
   "en": "Imamate of Oman",
   "de": "Imamat Oman"
  },
+ "IMO_ADJ": {
+  "en": "Omani",
+  "de": "Omanisch"
+ },
  "IMO_AKK": {
   "en": "Imamate of Oman",
   "de": "das Imamat Oman",
@@ -41,6 +45,10 @@
  "QTR": {
   "en": "Qatar",
   "de": "Katar"
+ },
+ "QTR_ADJ": {
+  "en": "Qatari",
+  "de": "Katarisch"
  },
  "QTR_AKK": {
   "en": "Qatar",

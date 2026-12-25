@@ -23,6 +23,1426 @@
   "en": "The War for Palestine",
   "ja": "パレスチナをめぐる戦争"
  },
+ "te_meaf46.1.a": {
+  "en": "Cross the border. The army goes to Gaza first.",
+  "ja": "国境を越えよ。軍はまずガザへ向かう。"
+ },
+ "te_meaf46.1.b": {
+  "en": "Money and volunteers, but not the army.",
+  "ja": "金と義勇兵は出すが、軍は出さない。"
+ },
+ "te_meaf46.1.c": {
+  "en": "Palestine is not ours to fight for.",
+  "ja": "パレスチナは我々が戦うべき土地ではない。"
+ },
+ "te_meaf46.1.d": {
+  "en": "Britain's mandate over Palestine is over, and a state of Israel has been declared in Tel Aviv. The Arab League wants its members to cross the border together. The king has all but promised it. The prime minister says that the army has rifles for a parade and shells for a week. The generals say that it would be a march of a few days, and that Transjordan will take the whole of Palestine if we stay at home.",
+  "ja": "イギリスのパレスチナ委任統治は終わり、テルアビブでイスラエル国の建国が宣言されました。アラブ連盟は加盟国がそろって国境を越えることを望んでいます。国王はほとんど約束したも同然です。首相は、軍には閲兵式に足りる小銃と1週間分の砲弾があると言います。将軍たちは、数日の行軍で済むうえ、我が国が動かなければトランスヨルダンがパレスチナ全土を手にすると言っています。"
+ },
+ "te_meaf46.1.f": {
+  "en": "To the quartermaster at El Arish, from the officer commanding the transport. We have twenty-one trucks that run and nine that will run if we are sent tires. The maps are British and are marked for tourists, with the hotels in red. I have put in for tents, and I am told that there will be houses. The men ask how long to pack for. I have said two weeks, since that is what I was told, and I have written to my wife to send the winter coat. Please confirm the water point at Rafah.",
+  "ja": "エル・アリーシュの補給担当将校殿、輸送隊指揮官より。動くトラックが21台、タイヤが届けば動くものが9台あります。地図はイギリス製の観光客向けで、ホテルが赤で示されています。天幕を申請しましたが、家屋があるとのことです。兵たちは何日分の支度をすればよいかと尋ねます。2週間と答えました。そう聞かされたからです。妻には冬の外套を送るよう手紙を書きました。ラファの給水地点の確認をお願いします。"
+ },
+ "te_meaf46.1.t": {
+  "en": "The Mandate Ends",
+  "ja": "委任統治の終わり"
+ },
+ "te_meaf46.10.a": {
+  "en": "Let them all in. We'll put up tents.",
+  "ja": "全員を受け入れる。天幕を張ろう。"
+ },
+ "te_meaf46.10.b": {
+  "en": "A hundred thousand may come home. That's the peace we want.",
+  "ja": "10万人は帰ってよい。それが我々の望む平和だ。"
+ },
+ "te_meaf46.10.c": {
+  "en": "The army first. This is only an armistice.",
+  "ja": "まず軍だ。これは休戦にすぎない。"
+ },
+ "te_meaf46.10.d": {
+  "en": "The armistices are signed, one with each neighbor, and the fighting is over. Ships are bringing people from the camps in Europe, and whole towns want to come from Yemen, Iraq and Morocco. There are no houses for them, and little to eat. Across the lines several hundred thousand Arabs are living in tents and caves and asking to go home. The Americans want us to take back a hundred thousand. The army would rather spend the money on itself.",
+  "ja": "近隣諸国それぞれと休戦協定が結ばれ、戦闘は終わりました。船はヨーロッパの収容所から人々を運んでおり、イエメン、イラク、モロッコからは町ごと移住を望んでいます。彼らに与える家はなく、食べ物もわずかです。境界線の向こうでは数十万のアラブ人が天幕や洞窟で暮らし、帰郷を求めています。アメリカは、我が国に10万人の帰還を受け入れるよう望んでいます。軍はその金を軍に使いたがっています。"
+ },
+ "te_meaf46.10.f": {
+  "en": "Rules of the reception camp, read out in five languages at the evening meal:\\n\\nA tent is for two families. The rope down the middle is the wall.\\nWhoever has a trade is to say so at the first table. There is no table for lawyers this week.\\nBread is given for the number of heads and not for the number of names.\\nThe doctors' powder is for everybody, whatever you were before.\\nChildren may keep the blankets.\\nThe bus for the north leaves at five in the morning. Nobody knows yet where it stops.",
+  "ja": "受け入れキャンプの規則、夕食時に5か国語で読み上げる：\\n\\n天幕は1張りにつき2家族。中央に張った綱が壁である。\\n手に職のある者は最初の卓で申し出ること。今週、弁護士向けの卓はない。\\nパンは名前の数ではなく、頭の数に応じて配る。\\n医者の粉薬は、以前の身分にかかわらず全員が受ける。\\n毛布は子供が持っていてよい。\\n北行きのバスは朝5時に出る。どこで停まるかは、まだ誰も知らない。"
+ },
+ "te_meaf46.10.t": {
+  "en": "Tents and Boats",
+  "ja": "天幕と船"
+ },
+ "te_meaf46.11.a": {
+  "en": "One Palestine, governed by Palestinians.",
+  "ja": "パレスチナは一つ。パレスチナ人が治める。"
+ },
+ "te_meaf46.11.b": {
+  "en": "The south for us. The king in Amman may have the rest.",
+  "ja": "南部は我々に。残りはアンマンの国王にやってよい。"
+ },
+ "te_meaf46.11.c": {
+  "en": "Leave them the coast and Galilee, and keep the desert.",
+  "ja": "海岸とガリラヤは彼らに残し、砂漠は我々が持つ。"
+ },
+ "te_meaf46.11.d": {
+  "en": "Israel's army has stopped fighting and its government has asked for terms. It is ours to say what they are. The Mufti's men want one Palestinian state from the river to the sea. Transjordan wants the north and proposes that we keep the south. The Americans ask us to leave the Jews a small state on the coast, and promise to see that it stays small. There are more than half a million of them there, and nowhere that will take them.",
+  "ja": "イスラエル軍は戦闘を停止し、同国政府は条件を求めています。それを決めるのは我々です。ムフティーの支持者は、川から海までの単一のパレスチナ国家を望んでいます。トランスヨルダンは北部を欲し、我が国には南部を持つよう提案しています。アメリカは、ユダヤ人に海岸の小さな国を残すよう求め、それが小さいままになるようにすると約束しています。そこには50万人を超えるユダヤ人がおり、彼らを受け入れる場所はどこにもありません。"
+ },
+ "te_meaf46.11.f": {
+  "en": "The clerk had been sent to take an inventory of the office on the Tel Aviv seafront, and he began with the front room. Desks, eleven. A map of the coast with pins in it. A calendar, on which somebody had gone on crossing off the days as far as Tuesday. In the back room there was an old man at a typewriter who said that he was the caretaker. He wasn't typing. The clerk wrote down one typewriter and asked if there was a key to the safe. The old man looked in three drawers, found it, and laid it on the blotter. Outside a loudspeaker truck was going along the beach, telling people in two languages to stay indoors.",
+  "ja": "書記はテルアビブの海岸通りの事務所の財産目録を作りに送られ、表の部屋から始めた。机、11。ピンを刺した海岸の地図。カレンダー、誰かが火曜日まで日付を消し続けている。奥の部屋ではタイプライターの前に老人がいて、管理人だと名乗った。タイプは打っていなかった。書記はタイプライター1台と書き留め、金庫の鍵はあるかと尋ねた。老人は引き出しを三つ探して鍵を見つけ、吸い取り紙の台の上に置いた。外では拡声器を積んだトラックが浜沿いを走り、屋内に留まるよう二つの言葉で呼びかけていた。"
+ },
+ "te_meaf46.11.t": {
+  "en": "What Becomes of Palestine",
+  "ja": "パレスチナの行方"
+ },
+ "te_meaf46.12.a": {
+  "en": "Peace with all of them, with ambassadors.",
+  "ja": "全ての国と講和し、大使を交換する。"
+ },
+ "te_meaf46.12.b": {
+  "en": "We'll have the hills as far as the river.",
+  "ja": "川までの丘陵はもらう。"
+ },
+ "te_meaf46.12.c": {
+  "en": "They started it. They can pay for it.",
+  "ja": "始めたのは向こうだ。償ってもらう。"
+ },
+ "te_meaf46.12.d": {
+  "en": "Egypt has given up the war and asks what we want. Its allies are going home with it. The foreign ministry wants a proper peace with each of them, with borders, ambassadors and open roads, and says that such a chance won't come twice. The army has its eye on the hills along the Jordan. The treasury would like Egypt to pay.",
+  "ja": "エジプトは戦争を断念し、我が国の要求を尋ねています。同盟国も共に引き揚げます。外務省は、国境と大使と開かれた道を備えた正式な講和を各国と結ぶことを望み、このような機会は二度とないと言っています。軍はヨルダン川沿いの丘陵に目を付けています。大蔵省はエジプトに支払わせたがっています。"
+ },
+ "te_meaf46.12.f": {
+  "en": "\\\"Seventy years I've farmed next to them, my father before that, and this is the first morning that nobody asked me whose side of the field I'm on. I have a cousin in the government, so you can tell him that I said this. Get it on paper. I don't care if they like us. My neighbor over the wadi doesn't like me and we've shared a pump since 1929. We have it written down, who has the pump on which day. When we quarrel we go and get the paper.\\\"",
+  "ja": "「70年、あの人たちの隣で畑をやってきた。父の代もそうだ。畑のどちら側の人間かと誰にも聞かれない朝は、今日が初めてだ。身内が政府にいるんだから、私がこう言ったと伝えてくれ。紙に書かせるんだ。好かれるかどうかはどうでもいい。涸れ谷の向こうの隣人は私を嫌っているが、1929年から一つのポンプを一緒に使っている。どの日に誰がポンプを使うか、書いたものがある。けんかになったら、紙を取りに行くんだ。」"
+ },
+ "te_meaf46.12.t": {
+  "en": "Cairo Asks for Terms",
+  "ja": "カイロが条件を求める"
+ },
+ "te_meaf46.13.a": {
+  "en": "The government goes. Somebody has to.",
+  "ja": "政府は退く。誰かが責任を取らねば。"
+ },
+ "te_meaf46.13.b": {
+  "en": "Put the officers who bought the shells on trial.",
+  "ja": "砲弾を買った将校たちを裁判にかけろ。"
+ },
+ "te_meaf46.13.c": {
+  "en": "Our allies failed us. Say so.",
+  "ja": "同盟国が我々を見捨てた。そう言え。"
+ },
+ "te_meaf46.13.d": {
+  "en": "The war for Palestine is over and Israel is still there. Our army's columns are coming home, and the soldiers talk. They say that the shells were the wrong size, that orders came from three headquarters at once, and that somebody made money out of it. The newspapers have started to print names. The prime minister has offered to go. The army would like it known that it was never given what it asked for.",
+  "ja": "パレスチナをめぐる戦争は終わり、イスラエルはなお存在しています。我が軍の縦隊は帰国の途にあり、兵士たちは口を開いています。砲弾の口径が合わなかった、三つの司令部から同時に命令が来た、誰かがそれで儲けた、と。新聞は実名を載せ始めました。首相は辞任を申し出ています。軍は、求めたものが一度も与えられなかったことを知ってほしいと考えています。"
+ },
+ "te_meaf46.13.f": {
+  "en": "From the evidence of a lieutenant of artillery to the committee on supplies: \\\"We had four guns and shells for two of them. They had been bought in a hurry, from a dealer, and I was told he had been a dealer in bathtubs. The first grenade that my sergeant threw went off in his hand. He was a careful man. I wrote it down the same night with the number that was on the case, and I sent it up. Nobody asked me about it until today. I have the number here.\\\"",
+  "ja": "補給に関する委員会における砲兵中尉の証言：「砲は4門、砲弾があるのは2門分だけでした。急いで業者から買ったもので、その男は浴槽を商っていたと聞きました。部下の軍曹が最初に投げた手榴弾は、手の中で爆発しました。慎重な男でした。その晩のうちに、箱にあった番号を添えて書き留め、上へ送りました。今日まで、誰にも何も聞かれませんでした。番号はここにあります。」"
+ },
+ "te_meaf46.13.t": {
+  "en": "The Rifles Didn't Fire",
+  "ja": "撃てなかった銃"
+ },
+ "te_meaf46.14.a": {
+  "en": "Give the United Nations the land, and let it feed them.",
+  "ja": "国際連合に土地を与え、彼らを養ってもらう。"
+ },
+ "te_meaf46.14.b": {
+  "en": "Whoever wants to stay may be a citizen.",
+  "ja": "留まりたい者は市民になってよい。"
+ },
+ "te_meaf46.14.c": {
+  "en": "Close the road. We have poor of our own.",
+  "ja": "道を閉じろ。自国の貧しい者がいる。"
+ },
+ "te_meaf46.14.d": {
+  "en": "The people who fled from Palestine came for a week or two, with the keys of their houses. They are still here. Few of them have been let back, and they sleep in tents, in mosques and in old army huts outside our towns. The United Nations will feed them if we give it the land for the camps. Some of our own people say that they should be citizens, like anyone who stays. Others count their votes and their faiths, and want them gone.",
+  "ja": "パレスチナから逃れてきた人々は、家の鍵を持ち、1、2週間のつもりでやってきました。彼らはまだここにいます。帰還を許された者はわずかで、町の外の天幕やモスク、古い軍の小屋で寝ています。キャンプ用地を提供すれば、国際連合が彼らに食糧を与えます。国内には、ここに留まる者は誰でも市民とすべきだと言う者もいます。彼らの票と信仰を数え、出ていってほしいと言う者もいます。"
+ },
+ "te_meaf46.14.f": {
+  "en": "A teacher in the camp, writing to a brother abroad: We have a school. It is two tents with the side between them taken out, and I have a hundred and forty in the morning and the same again after noon. They write on the backs of the flour sacks' labels, because the paper is good. I teach them the rivers and the towns of the country as they were on my own map. Yesterday one asked me which tent row our town was in. She was two when they left. Send pencils if you can, the soft ones, and a ball.",
+  "ja": "キャンプの教師が、国外の兄弟に宛てて：学校ができました。天幕二つの間の幕を外したもので、午前に140人、午後にも同じだけ来ます。子供たちは小麦粉袋の札の裏に書きます。紙が良いのです。私は、自分の地図にあったとおりの故国の川と町を教えています。昨日、一人の子が、私たちの町はどの天幕の列にあるのかと尋ねました。故郷を出たとき、あの子は2歳でした。できれば鉛筆を、柔らかいものを、それからボールを一つ送ってください。"
+ },
+ "te_meaf46.14.t": {
+  "en": "The Camps",
+  "ja": "難民キャンプ"
+ },
+ "te_meaf46.15.a": {
+  "en": "One kingdom, and a passport for everyone in it.",
+  "ja": "王国は一つ。住む者すべてに旅券を。"
+ },
+ "te_meaf46.15.b": {
+  "en": "We hold it in trust, and we say so.",
+  "ja": "この地は信託として預かり、そう明言する。"
+ },
+ "te_meaf46.15.c": {
+  "en": "One kingdom, and everyone in it votes.",
+  "ja": "王国は一つ。住む者すべてが投票する。"
+ },
+ "te_meaf46.15.d": {
+  "en": "Our army has held the hills west of the Jordan since the British left, with Nablus, Hebron and the old city of Jerusalem. More people live there than east of the river. King Abdullah means to join the two in one kingdom and to give everyone in it a passport, the refugees too. Egypt wants us thrown out of the Arab League for it. The League would accept our holding the land in trust until the rest of Palestine is won back.",
+  "ja": "我が軍はイギリスが去って以来、ナーブルス、ヘブロン、エルサレム旧市街を含むヨルダン川西側の丘陵を保持しています。そこには川の東側より多くの人が住んでいます。アブドゥッラー国王は両岸を一つの王国にまとめ、難民を含む全住民に旅券を与えるつもりです。エジプトはそれを理由に、我が国をアラブ連盟から追放したがっています。連盟は、パレスチナの残りが取り戻されるまで、我が国がこの地を信託として預かることは認めるでしょう。"
+ },
+ "te_meaf46.15.f": {
+  "en": "Two brothers were repainting the sign over the post office in Nablus. The older one held the ladder.\\n\\n\\\"What do I put after the name?\\\"\\n\\n\\\"Leave it. They're voting in Amman today.\\\"\\n\\n\\\"I've got the brush wet now.\\\"\\n\\n\\\"Then do the border.\\\" He looked up at the wall, where Turkish letters still showed under the English ones. \\\"Grandfather had a passport from Istanbul. Father had one from the Mandate, brown. They tell me ours will be green.\\\"\\n\\n\\\"Green I have,\\\" said the younger one, and climbed down to look for the tin.",
+  "ja": "二人の兄弟がナーブルスの郵便局の看板を塗り直していた。兄が梯子を押さえていた。\\n\\n「名前の後には何と書くんだ？」\\n\\n「そのままにしておけ。今日アンマンで投票だ。」\\n\\n「もう筆を濡らしたんだ。」\\n\\n「じゃあ縁を塗れ。」彼は壁を見上げた。英語の文字の下から、まだトルコ語の文字が透けて見えた。「じいさんはイスタンブールの旅券を持っていた。親父は委任統治の、茶色いやつだ。俺たちのは緑になるそうだ。」\\n\\n「緑ならある」と弟は言い、缶を探しに梯子を下りた。"
+ },
+ "te_meaf46.15.t": {
+  "en": "Both Banks of the River",
+  "ja": "川の両岸"
+ },
+ "te_meaf46.16.a": {
+  "en": "The colonel has the keys. Let him try.",
+  "ja": "鍵は大佐にある。やらせてみよう。"
+ },
+ "te_meaf46.16.b": {
+  "en": "We knew by midnight. Arrest the colonel in his bed.",
+  "ja": "真夜中には分かっていた。寝床の大佐を逮捕しろ。"
+ },
+ "te_meaf46.16.c": {
+  "en": "Offer them a new cabinet and an honest inquiry.",
+  "ja": "新内閣と公正な調査を提案する。"
+ },
+ "te_meaf46.16.d": {
+  "en": "Officers who came back from Palestine say that the politicians sent them out with bad rifles and then blamed them for losing. The president's men have been asking questions about the army's cooking fat, which was made of bones. Colonel Husni al-Za'im, the chief of staff, took that personally. There are armored cars tonight outside the president's house and the bank. He promises votes for women, a treaty for the American pipeline and an end to talk.",
+  "ja": "パレスチナから戻った将校たちは、政治家が粗悪な小銃を持たせて送り出し、そのうえ敗北を自分たちのせいにしたと言います。大統領の側近は、軍の料理油が骨から作られていた件を調べ回っていました。参謀総長のフスニー・ザイーム大佐は、これを個人的な侮辱と受け取りました。今夜、大統領公邸と銀行の外に装甲車がいます。彼は女性への投票権、アメリカの石油パイプラインの条約、そして空論の終わりを約束しています。"
+ },
+ "te_meaf46.16.f": {
+  "en": "What the armored car's crew was told to do, as its corporal wrote it on his sleeve:\\n\\nLights off after the barracks bridge.\\nThe telephone exchange first. The girl on duty is somebody's sister, be civil.\\nPrime minister's house. He'll be asleep.\\nThe president is ill and has a doctor with him. The doctor may come too.\\nNo shooting unless somebody shoots.\\nThe baker by the station opens at three. Stop for bread.\\nBack at the bridge by five, for the communiqué.",
+  "ja": "装甲車の乗員への指示、伍長が袖に書き留めたもの：\\n\\n兵営の橋を過ぎたら消灯。\\nまず電話交換局。当直の娘は誰かの妹だ、礼儀正しくせよ。\\n首相公邸。就寝中のはず。\\n大統領は病気で医者が付いている。医者も連れてきてよい。\\n撃たれないかぎり撃つな。\\n駅のそばのパン屋は3時に開く。パンを買うために停まれ。\\n声明発表のため、5時までに橋に戻れ。"
+ },
+ "te_meaf46.16.t": {
+  "en": "Half Past Two in Damascus",
+  "ja": "ダマスカス、午前2時半"
+ },
+ "te_meaf46.17.a": {
+  "en": "Send for old al-Atassi. The marshal is finished.",
+  "ja": "老アターシーを呼べ。元帥はもう終わりだ。"
+ },
+ "te_meaf46.17.b": {
+  "en": "The guard stands by the marshal.",
+  "ja": "近衛隊は元帥を支える。"
+ },
+ "te_meaf46.17.c": {
+  "en": "He may keep the baton, if he calls elections.",
+  "ja": "選挙を行うなら、元帥杖は持っていてよい。"
+ },
+ "te_meaf46.17.d": {
+  "en": "Husni al-Za'im has made himself a marshal, had a baton designed, and handed a guest who had asked for refuge over to a firing squad in Beirut. The officers who put him in power are ashamed of it. Six armored cars from the southern front are on the road to Damascus. Their commander says that he wants nothing for himself, and he has an old president in mind, Hashim al-Atassi, to call elections.",
+  "ja": "フスニー・ザイームは自ら元帥となり、元帥杖を意匠させ、庇護を求めていた客人をベイルートの銃殺隊に引き渡しました。彼を権力の座に就けた将校たちは、それを恥じています。南部戦線から6台の装甲車がダマスカスへの道を進んでいます。その指揮官は自分のためには何も望まないと言い、選挙を行わせるために、元大統領の老ハーシム・アル・アターシーを念頭に置いています。"
+ },
+ "te_meaf46.17.f": {
+  "en": "They drove in from the south with the dust still on them and stopped where they had stopped in the spring. It was a warm night, and some of the crews had taken off their boots. An officer went up the steps and knocked, and waited, and then used the butt of a pistol. A light came on upstairs. In the street a watermelon seller, asleep under his cart, woke up, saw the cars, moved the cart ten yards to the corner, and lay down again. A man in pajamas was brought out. He was talking quickly and nobody answered him. The door of the house was left open, with the light on in the hall.",
+  "ja": "彼らは埃をかぶったまま南から乗り込んできて、春に停まった場所に停まった。暖かい夜で、乗員の中には長靴を脱いでいる者もいた。一人の将校が階段を上がって扉を叩き、待ち、それから拳銃の台尻を使った。二階に明かりがついた。通りでは、荷車の下で眠っていた西瓜売りが目を覚まし、装甲車を見ると、荷車を角まで10ヤード動かして、また横になった。寝間着姿の男が連れ出された。男は早口で喋り続けたが、誰も答えなかった。家の扉は開いたまま、玄関の明かりはついたままだった。"
+ },
+ "te_meaf46.17.t": {
+  "en": "The Colonel's Colonels",
+  "ja": "大佐の大佐たち"
+ },
+ "te_meaf46.18.a": {
+  "en": "They may go. Their property stays.",
+  "ja": "出国は認める。財産は置いていかせる。"
+ },
+ "te_meaf46.18.b": {
+  "en": "They may go, and take what is theirs.",
+  "ja": "出国を認め、持ち物は持っていかせる。"
+ },
+ "te_meaf46.18.c": {
+  "en": "They are Iraqis. Nobody is leaving.",
+  "ja": "彼らはイラク人だ。誰も出ていかせない。"
+ },
+ "te_meaf46.18.d": {
+  "en": "There were Jews in Iraq a thousand years before there were Arabs. Most of the city's bankers, half of its merchants and its best-known musicians are Jews, and since Israel was founded they have been dismissed, searched and spat at. Thousands have paid smugglers to take them over the border to Iran. The prime minister proposes to let them leave by air if they give up their citizenship. He would have their shops and bank accounts frozen once the lists are full.",
+  "ja": "イラクには、アラブ人より千年も前からユダヤ人がいました。首都の銀行家の大半、商人の半数、そして最も名高い音楽家たちはユダヤ人ですが、イスラエル建国以来、彼らは解雇され、家宅捜索を受け、唾を吐きかけられています。何千人もが密航業者に金を払い、国境を越えてイランへ逃れました。首相は、市民権を放棄するなら空路での出国を認めると提案しています。名簿がそろった時点で、彼らの店と銀行口座を凍結するつもりです。"
+ },
+ "te_meaf46.18.f": {
+  "en": "\\\"One suitcase each. I packed four times. My mother-in-law wanted the samovar, and I said, they have tea there, and she said, how do you know? At the airport they opened everything out on a long table. The officer took my ring off, he had to use soap. He was from our street, he used to come for sweets at the holiday. He didn't look at me. My husband had the shop from his grandfather, forty-one years, and he gave the man the key and the man gave him a receipt. He has it still. He keeps it with the birth certificates.\\\"",
+  "ja": "「一人につき鞄は一つ。私は4回詰め直しました。姑はサモワールを持っていきたがりました。あちらにもお茶はありますよと言うと、どうして分かるのと言うのです。空港では長い台の上に全部広げられました。係官は私の指輪を抜き取りました。石鹸を使わないと抜けませんでした。うちの通りの人で、祭りの日にはお菓子をもらいに来ていたのです。私の顔は見ませんでした。夫は祖父の代からの店を41年やってきて、その男に鍵を渡し、男は受領書を渡しました。夫は今も持っています。出生証明書と一緒にしまっています。」"
+ },
+ "te_meaf46.18.t": {
+  "en": "The Jews of Baghdad",
+  "ja": "バグダードのユダヤ人"
+ },
+ "te_meaf46.2.a": {
+  "en": "The army goes tonight.",
+  "ja": "軍は今夜出る。"
+ },
+ "te_meaf46.2.b": {
+  "en": "Let whoever wants to go, go. We will find them rifles.",
+  "ja": "行きたい者は行かせろ。小銃は用意する。"
+ },
+ "te_meaf46.2.c": {
+  "en": "This border stays closed.",
+  "ja": "この国境は閉じたままだ。"
+ },
+ "te_meaf46.2.d": {
+  "en": "Egypt's army has crossed into Palestine. The Arab League counts on every member to follow it, and the crowds outside our ministries want to know why the trucks haven't left. Our staff has no plan drawn up with the other armies. Each of them means to choose its own road. We could send the army, or let volunteers go with our money and our rifles, or keep out of it.",
+  "ja": "エジプト軍がパレスチナに越境しました。アラブ連盟は全加盟国が後に続くものと考えており、省庁の外の群衆は、なぜトラックが出発していないのかと問うています。我が参謀部には、他国の軍と共同で立てた作戦がありません。各国はそれぞれ自分の道を選ぶつもりです。軍を送るか、義勇兵に我が国の金と小銃を持たせて行かせるか、関わらないでいるかです。"
+ },
+ "te_meaf46.2.f": {
+  "en": "Remarks heard near the barracks gate on the night the war began.\\n\\n\\\"They gave my son a rifle this morning and five rounds to learn it with.\\\"\\n\\n\\\"My uncle sold oranges in Jaffa for thirty years. He came to us last week with a suitcase and the key.\\\"\\n\\n\\\"Who commands? The Egyptians say it is them. The radio said it was somebody else.\\\"\\n\\n\\\"The baker is open all night, for the army. The rest of us can have what is left at six.\\\"",
+  "ja": "開戦の夜、兵営の門のそばで聞かれた声。\\n\\n「今朝、息子は小銃と、扱いを覚えるための弾を5発渡されました。」\\n\\n「おじは30年、ヤッファでオレンジを売っていました。先週、鞄と鍵を持ってうちに来ました。」\\n\\n「指揮するのは誰だ？エジプト人は自分たちだと言う。ラジオは別の誰かだと言っていた。」\\n\\n「パン屋は軍のために夜通し開いています。私たちは6時に残り物をいただきます。」"
+ },
+ "te_meaf46.2.t": {
+  "en": "The Border Tonight",
+  "ja": "今夜の国境"
+ },
+ "te_meaf46.20.a": {
+  "en": "He goes as he always does.",
+  "ja": "陛下はいつものとおりお出ましになる。"
+ },
+ "te_meaf46.20.b": {
+  "en": "Clear the courtyard, whatever he says.",
+  "ja": "何と仰せられようと、中庭を空にせよ。"
+ },
+ "te_meaf46.20.c": {
+  "en": "There is a mosque in Amman.",
+  "ja": "モスクならアンマンにもある。"
+ },
+ "te_meaf46.20.d": {
+  "en": "King Abdullah is in Jerusalem and means to say his Friday prayers at al-Aqsa, where his father is buried. A former prime minister of Lebanon was shot in Amman on Monday. The Mufti's people in Cairo call the king a traitor for taking the west bank and for talking to Israel. The guard wants to clear the courtyard, and the king says that he won't walk to prayer through a hedge of soldiers. His grandson is going with him, in uniform.",
+  "ja": "アブドゥッラー国王はエルサレムに滞在しており、父が眠るアル・アクサー・モスクで金曜礼拝を行うおつもりです。月曜日には、レバノンの元首相がアンマンで撃たれました。カイロのムフティー派は、西岸を併合しイスラエルと交渉している国王を裏切り者と呼んでいます。護衛隊は中庭から人を退去させたがっていますが、国王は兵士の垣根の間を通って礼拝に向かうつもりはないと仰せです。お孫様も軍服姿でお供されます。"
+ },
+ "te_meaf46.20.f": {
+  "en": "\\\"He told me to put on the uniform. I'd left it in Amman, so a car was sent for it. He never explained things. At breakfast he said to somebody that when he died he'd like it to be quick, in the head, by a nobody. He was in a good temper, he was teasing the minister of something about his weight. I was fifteen. I had a medal on that he'd pinned on me himself the week before, and I kept touching it to see that it was straight. Then he looked at the clock and we got up from the table.\\\"",
+  "ja": "「おじいさまは軍服を着なさいと言った。アンマンに置いてきていたので、車を取りにやらせた。理由を説明する人ではなかった。朝食のとき、誰かにこう言っていた。死ぬときは、一瞬で、頭を撃たれて、名もない者の手にかかるのがいい、と。上機嫌で、何とか大臣の体重のことをからかっていた。私は十五歳だった。前の週におじいさま自ら胸につけてくれた勲章があって、曲がっていないかと何度も触っていた。それからおじいさまは時計を見て、私たちは食卓を立った。」"
+ },
+ "te_meaf46.20.t": {
+  "en": "Friday at Al-Aqsa",
+  "ja": "アル・アクサーの金曜日"
+ },
+ "te_meaf46.21.a": {
+  "en": "Talal is the heir. Bring him home.",
+  "ja": "世継ぎはタラールだ。帰国させよ。"
+ },
+ "te_meaf46.21.b": {
+  "en": "The boy, with regents until he is of age.",
+  "ja": "少年を立て、成人まで摂政を置く。"
+ },
+ "te_meaf46.21.d": {
+  "en": "King Abdullah is dead, shot at the door of al-Aqsa by a tailor's apprentice, who was killed on the spot. His son Talal is in a clinic abroad. He is liked, he doesn't care for the British, and he has long spells in which he knows nobody. Talal's own son Hussein was beside the king when he fell. A medal on his chest turned the second bullet. He is still at school.",
+  "ja": "アブドゥッラー国王が崩御されました。アル・アクサーの入口で仕立屋の見習いに撃たれ、犯人はその場で射殺されました。王子タラールは国外の療養所にいます。人望があり、イギリスを好まず、そして誰の顔も分からなくなる長い時期があります。タラールの息子フセインは、国王が倒れたときそばにいました。胸の勲章が二発目の弾をそらしました。彼はまだ学生です。"
+ },
+ "te_meaf46.21.f": {
+  "en": "To the cabinet, from the doctors at the clinic. We have been asked to say whether the prince can travel, and he can. We have been asked whether he can reign, and that is not a question that we can put in a certificate. He is well for weeks at a time. In those weeks he is kind, reads a great deal, and has strong opinions about the constitution. He was told of his father's death this morning by a nurse, before we could prevent it. He asked for the newspapers. Then he asked who was looking after his son.",
+  "ja": "内閣御中、療養所の医師団より。殿下が移動に耐えられるかとのお尋ねですが、耐えられます。国王の務めを果たせるかとのお尋ねもありましたが、これは診断書に記せる類の問いではありません。殿下は何週間も続けてご健康でおられます。その間は親切で、よく読書をされ、憲法について強い意見をお持ちです。父君の逝去は、今朝、私どもが止める間もなく看護婦がお伝えしました。殿下は新聞を所望されました。それから、息子は誰が見ているのかとお尋ねになりました。"
+ },
+ "te_meaf46.21.t": {
+  "en": "The Throne in Amman",
+  "ja": "アンマンの王座"
+ },
+ "te_meaf46.22.a": {
+  "en": "Negotiate. They shall not inherit as well.",
+  "ja": "交渉する。相続まではさせない。"
+ },
+ "te_meaf46.22.b": {
+  "en": "Not from them. Not for any sum.",
+  "ja": "彼らからは受け取らない。いくらであろうと。"
+ },
+ "te_meaf46.22.c": {
+  "en": "Goods only, and no embassy.",
+  "ja": "物資のみ受け取り、大使館は置かない。"
+ },
+ "te_meaf46.22.d": {
+  "en": "Germany's chancellor has said that he will pay for what was taken from the Jews of Europe, and for the cost of settling those who lived. We have the largest share of them, and no dollars left to buy grain with. The government wants to negotiate. Menachem Begin has told a crowd in Zion Square that this is a war of life and death, and part of the crowd is on its way to the Knesset with stones.",
+  "ja": "ドイツの首相は、ヨーロッパのユダヤ人から奪われたものと、生き延びた人々の定住にかかった費用を支払うと表明しました。その最も多くを受け入れたのは我が国であり、穀物を買うドルはもう残っていません。政府は交渉を望んでいます。メナヘム・ベギンはシオン広場の群衆に、これは生死をかけた戦いだと訴え、群衆の一部は石を手にクネセトへ向かっています。"
+ },
+ "te_meaf46.22.f": {
+  "en": "Heard on the stairs of the Knesset, while the glass was being swept up.\\n\\n\\\"What is my grandmother worth? You tell me the figure. Is she more than a crane?\\\"\\n\\n\\\"They murdered, and now they should keep the furniture as well?\\\"\\n\\n\\\"I voted for, and I went out and was sick, and then I came back and sat down.\\\"\\n\\n\\\"We've got flour for nine days. I'm in the ministry of supply. That's all I came to say.\\\"\\n\\n\\\"My brother is out there with the ones who are throwing. I can hear him.\\\"",
+  "ja": "割れたガラスが掃き集められるなか、クネセトの階段で聞かれた声。\\n\\n「祖母にはいくらの値がつくんだ？　金額を言ってみろ。クレーン一台より高いのか？」\\n\\n「殺しておいて、家具まで持ったままにさせるのか？」\\n\\n「賛成票を入れて、外に出て吐いて、それから戻って席に着いた。」\\n\\n「小麦粉はあと九日分だ。私は供給省の者だ。それを言いに来ただけだ。」\\n\\n「弟はあそこで石を投げている連中の中にいる。声が聞こえる。」"
+ },
+ "te_meaf46.22.t": {
+  "en": "Blood Money",
+  "ja": "血の代償"
+ },
+ "te_meaf46.23.a": {
+  "en": "A federation. Let them keep their own guards.",
+  "ja": "連邦にする。自衛組織は持たせておけ。"
+ },
+ "te_meaf46.23.b": {
+  "en": "One state, one army. Collect the rifles.",
+  "ja": "一つの国に一つの軍。小銃を回収せよ。"
+ },
+ "te_meaf46.23.c": {
+  "en": "Let the ships in, a hundred thousand people a year.",
+  "ja": "船を入れ、年に十万人を受け入れる。"
+ },
+ "te_meaf46.23.d": {
+  "en": "The British left Palestine to its majority. The new government in Jerusalem speaks for two in three of its people, and the third has thirty thousand men and women in the Haganah, with officers, workshops and a radio station. Its leaders say that they won't be a minority in anybody's Arab state after what happened in Europe. They might live in a federation that left them their towns and guards. Our own side wants the rifles collected. Ships full of refugees are standing off Haifa.",
+  "ja": "イギリスはパレスチナを多数派に委ねて去りました。エルサレムの新政府は住民の3人に2人を代表していますが、残る1人の側には、将校も工場も放送局も備えたハガナーに三万人の男女がいます。その指導者たちは、ヨーロッパであのようなことがあった以上、誰のアラブ国家であれ少数派にはならないと言っています。町と自衛組織が残されるなら、連邦の中で暮らすことには応じるかもしれません。味方の側は小銃の回収を求めています。難民を満載した船がハイファ沖に停泊しています。"
+ },
+ "te_meaf46.23.f": {
+  "en": "Minutes of the municipal council of Haifa, the first since the British left. Present: nine Arab members, eight Jewish members, and the engineer. The engineer reported that the pumping station is guarded by two parties, who have each asked the other to leave. He asked which of them he should send the bill for the fence to. The council agreed that both would be paid for guarding until the end of the month. The question of the street names was put off. A member asked about the three ships in the bay. It was agreed to send out bread and water, and to meet again on Thursday.",
+  "ja": "イギリス軍撤退後、初となるハイファ市議会の議事録。出席者はアラブ人議員九名、ユダヤ人議員八名、および市技師。技師の報告によれば、揚水場は二つの勢力が警備しており、双方が相手に立ち退きを求めている。柵の代金はどちらに請求すべきかと技師は尋ねた。議会は、月末までは双方に警備料を支払うことで合意した。通りの名称の件は先送りとなった。一議員が湾内の三隻の船について質問した。パンと水を送り、木曜に再び集まることを決定した。"
+ },
+ "te_meaf46.23.t": {
+  "en": "Two Armies in One State",
+  "ja": "一つの国に二つの軍"
+ },
+ "te_meaf46.3.a": {
+  "en": "Hold the hills and the old city, and go no farther.",
+  "ja": "丘陵と旧市街を押さえ、それより先へは行くな。"
+ },
+ "te_meaf46.3.b": {
+  "en": "To the sea, with the others.",
+  "ja": "他国と共に、海まで。"
+ },
+ "te_meaf46.3.c": {
+  "en": "The Legion stays on this side of the river.",
+  "ja": "軍団は川のこちら側に留まる。"
+ },
+ "te_meaf46.3.d": {
+  "en": "The Arab Legion is the best army in the Arab world, and it is about to go to war. King Abdullah has met the Zionists' envoys in secret, twice, and he would settle for the hills around Nablus and Hebron. The League expects the Legion to go on to the sea. Jerusalem lies between the two plans. The Legion's senior officers are British, its shells come from Britain, and there are not many of them.",
+  "ja": "アラブ軍団はアラブ世界最強の軍であり、今まさに戦争に向かおうとしています。アブドゥッラー国王はシオニストの使者と二度、密かに会っており、ナーブルスとヘブロン周辺の丘陵で手を打つつもりです。連盟は軍団が海まで進むと期待しています。エルサレムは二つの構想の間にあります。軍団の上級将校はイギリス人で、砲弾はイギリスから来ますが、その数は多くありません。"
+ },
+ "te_meaf46.3.f": {
+  "en": "The king stood at the end of the Allenby Bridge in the wind, with the officers a little way behind him. The trucks were drawn up nose to tail along the road to the river, and they had been there since noon with their engines off. People had walked down from Salt to look at them. A boy asked a corporal if it was tonight. The corporal said that he had been told to fill the radiators, and that this was all he had been told. The king looked at the far bank for some time, where there was one light. Then he asked an officer what the time was in Jerusalem, and the officer said that it was the same as here.",
+  "ja": "国王は風の中、アレンビー橋のたもとに立ち、将校たちは少し後ろに控えていた。トラックは川へ下る道に鼻と尾を接して並び、昼からエンジンを切ったままそこにあった。サルトからは人々がそれを見に歩いて下りてきていた。少年が伍長に、今夜なのかと尋ねた。伍長は、ラジエーターを満たせと言われた、言われたのはそれだけだと答えた。国王は対岸をしばらく眺めた。そこには明かりが一つあった。それから将校に、エルサレムは今何時かと尋ねた。ここと同じです、と将校は答えた。"
+ },
+ "te_meaf46.3.t": {
+  "en": "The King and the Legion",
+  "ja": "国王と軍団"
+ },
+ "te_meaf46.30.a": {
+  "en": "Leave the cities. Keep the canal.",
+  "ja": "都市からは退く。運河は守る。"
+ },
+ "te_meaf46.30.b": {
+  "en": "Bring them all home, from the canal as well.",
+  "ja": "全員帰国させる。運河からもだ。"
+ },
+ "te_meaf46.30.c": {
+  "en": "We stay where we are, the Citadel included.",
+  "ja": "城塞も含め、今いる場所にとどまる。"
+ },
+ "te_meaf46.30.d": {
+  "en": "British soldiers have been in Cairo since 1882. The treaty of 1936 lets us keep an army beside the Suez Canal until 1956, and we still have barracks in the middle of the city as well. The Egyptians want us out altogether, and they want the Sudan. The chiefs of staff say that they can't defend the Middle East without a base in Egypt, and no other base would be half as large.",
+  "ja": "イギリス兵は1882年からカイロにいます。1936年の条約により、我が国は1956年までスエズ運河のかたわらに軍を置くことができ、今も市の中心部に兵営を持っています。エジプト側は我々の完全な撤退と、スーダンを求めています。参謀総長らは、エジプトに基地がなければ中東は守れず、ほかのどの基地もその半分の規模にも及ばないと言っています。"
+ },
+ "te_meaf46.30.f": {
+  "en": "Estimate for the marching-out of the Citadel, made at the brigadier's request and marked as theoretical:\\n\\nKeys, two hundred and eleven. Locks, fewer.\\nOne bronze gun, said to be Napoleon's. It is on nobody's list.\\nWindows broken by football in the mosque courtyard: one, in 1937, and never admitted.\\nNames of soldiers cut into the parapet, from 1882 onward. It isn't clear if this counts as damage.\\nThe clock doesn't go. The Egyptians say that it didn't go before we came, either.\\nCats, the quartermaster's, about forty. They would stay.",
+  "ja": "城塞撤収見積書。准将の依頼により作成、「仮定のもの」と付記。\\n\\n鍵、二百十一本。錠はそれより少ない。\\n青銅砲一門、ナポレオンのものとされる。どの台帳にも載っていない。\\nモスクの中庭でのサッカーで割れた窓、一枚。1937年のことで、一度も認めていない。\\n胸壁に刻まれた兵士の名前、1882年以降。これが損傷にあたるかは不明。\\n時計は動かない。エジプト人によれば、我々が来る前から動かなかった。\\n猫、補給係将校の管理、約四十匹。これは残るだろう。"
+ },
+ "te_meaf46.30.t": {
+  "en": "The Citadel Above Cairo",
+  "ja": "カイロを見下ろす城塞"
+ },
+ "te_meaf46.31.a": {
+  "en": "Tear it up. For Egypt he signed it.",
+  "ja": "破棄せよ。署名もエジプトのためだった。"
+ },
+ "te_meaf46.31.b": {
+  "en": "Talk once more. We can't put eighty thousand men on a ship.",
+  "ja": "もう一度話し合う。八万人を船に積むことはできない。"
+ },
+ "te_meaf46.31.c": {
+  "en": "Join the command. A shared base is no occupation.",
+  "ja": "司令部に加わる。共同の基地は占領ではない。"
+ },
+ "te_meaf46.31.d": {
+  "en": "The treaty of 1936 has eighteen articles, and the British army beside the canal rests on them. The prime minister, Mustafa el-Nahas, signed it himself. Now he proposes to tear it up in parliament and to proclaim the king ruler of Egypt and the Sudan. The British would then have no right to be here and eighty thousand soldiers here all the same. Britain and the United States have suggested that we join a Middle East command, which would share the base.",
+  "ja": "1936年の条約は十八か条からなり、運河沿いのイギリス軍はこれを根拠にしています。ムスタファ・ナッハース首相は自らこの条約に署名しました。その首相が今、議会で条約を破棄し、国王をエジプトとスーダンの支配者と宣言しようとしています。そうなればイギリス軍はここにいる権利を失いますが、八万の兵士がここにいることに変わりはありません。イギリスとアメリカは、基地を共同で使う中東司令部への参加を提案しています。"
+ },
+ "te_meaf46.31.f": {
+  "en": "\\\"For Egypt I signed the treaty of 1936, and for Egypt I call on you today to abrogate it.\\\"\\n— Mustafa el-Nahas, prime minister of Egypt",
+  "ja": "「エジプトのために私は1936年の条約に署名した。そしてエジプトのために、今日、諸君にその破棄を求める。」\\n――エジプト首相ムスタファ・ナッハース"
+ },
+ "te_meaf46.31.t": {
+  "en": "Eighteen Articles",
+  "ja": "十八か条"
+ },
+ "te_meaf46.32.a": {
+  "en": "Tell General Erskine to go ahead.",
+  "ja": "アースキン将軍に、やれと伝えよ。"
+ },
+ "te_meaf46.32.b": {
+  "en": "Surround them and wait. They'll run out of bread.",
+  "ja": "包囲して待つ。いずれパンが尽きる。"
+ },
+ "te_meaf46.32.c": {
+  "en": "Pull the tanks back to the base.",
+  "ja": "戦車を基地へ下げる。"
+ },
+ "te_meaf46.32.d": {
+  "en": "Our soldiers on the canal are being sniped at, and the shops won't sell to them. Sixty thousand Egyptian laborers have walked out of the depots. The auxiliary police in Ismailia help the guerrillas at night. General Erskine wants them disarmed and out of the city, and there are tanks around their barracks. The police have rifles and very few rounds. Their minister in Cairo has told them by telephone to fight.",
+  "ja": "運河の我が兵は狙撃を受け、商店は彼らに物を売りません。六万人のエジプト人労働者が補給廠から去りました。イスマイリアの補助警察は夜になるとゲリラに手を貸しています。アースキン将軍は彼らを武装解除して市から追い出すことを望み、警察の兵舎は戦車に囲まれています。警察には小銃があるものの、弾はごくわずかです。カイロの大臣は電話で彼らに戦えと命じました。"
+ },
+ "te_meaf46.32.f": {
+  "en": "\\\"We've sent in the terms twice. Come out without your arms and you may go home. The captain in there is called Raafat, a boy, he speaks French, and he came out himself with his collar done up and told me that he couldn't and that he was sorry for the trouble. I said, look at what I have here. He'd looked. He said that he had had his orders on the telephone and that the line was very clear. Then he saluted, and I saluted, and he walked back in. That was twenty minutes ago. I should like somebody to ring me up now.\\\"",
+  "ja": "「条件は二度伝えました。武器を置いて出てくれば、家に帰れると。中の指揮官はラアファトという大尉で、まだ若造です。フランス語を話し、襟をきちんと留めて自ら出てきて、それはできない、ご面倒をかけて申し訳ないと言いました。こちらの装備を見ろと言うと、もう見たと。命令は電話で受けた、電話はとてもよく聞こえた、と言うのです。それから彼は敬礼し、私も敬礼して、彼は中へ戻りました。二十分前のことです。今、誰かに電話をかけてきてほしいのですが。」"
+ },
+ "te_meaf46.32.t": {
+  "en": "The Governor's Telephone",
+  "ja": "知事の電話"
+ },
+ "te_meaf46.33.a": {
+  "en": "Curfew. And the king dismisses the government.",
+  "ja": "外出禁止令を出す。そして国王が政府を罷免する。"
+ },
+ "te_meaf46.33.b": {
+  "en": "The government stays. Send the British ambassador home.",
+  "ja": "政府はとどまる。イギリス大使を送り返せ。"
+ },
+ "te_meaf46.33.c": {
+  "en": "Order first. Then we talk to London again.",
+  "ja": "まず秩序。それからロンドンと再び話す。"
+ },
+ "te_meaf46.33.d": {
+  "en": "Fifty policemen were killed at Ismailia yesterday. This morning their colleagues in Cairo marched to the prime minister's office instead of holding the crowds back. By noon the opera's café was burning, then Shepheard's Hotel, the Turf Club, Barclays Bank, the cinemas and the department stores. Men went from street to street with paraffin and lists. The army had orders to wait, because the king had six hundred officers to lunch. It is on the streets now, and seven hundred buildings are gone.",
+  "ja": "昨日、イスマイリアで五十人の警察官が殺されました。今朝、カイロの同僚たちは群衆を抑える代わりに首相府へ行進しました。正午にはオペラ広場のカフェが燃え、続いてシェファーズ・ホテル、ターフ・クラブ、バークレイズ銀行、映画館や百貨店に火が回りました。男たちが灯油と名簿を手に通りから通りへと回っていました。国王が将校六百人を昼食に招いていたため、軍は待機を命じられていました。軍は今ようやく街に出ましたが、七百の建物が失われました。"
+ },
+ "te_meaf46.33.f": {
+  "en": "Claims received at the insurance office on Kasr el-Nil Street, in the order they came:\\n\\nA cinema, with the film that was in it.\\nTwo hundred and six hats.\\nThe hotel. The manager says that he can't list the contents, and asks if we would accept the guest book, which he carried out.\\nOne piano, thrown from a second floor. The owner asks if that counts as fire.\\nA bank's front doors. The vault is warm but shut.\\nA grocer's whole stock of whisky. He believes that it helped.\\nThe insurance office opposite ours, which wishes to know if we have a spare room.",
+  "ja": "カスル・アン・ニール通りの保険会社に届いた請求、受付順。\\n\\n映画館一軒、上映中のフィルムも含む。\\n帽子二百六個。\\nホテル。支配人は、中身の一覧は作れないので、自分が持ち出した宿帳を受け取ってもらえないかと言っている。\\nピアノ一台、三階から投げ落とされた。持ち主は、これは火災扱いになるかと尋ねている。\\n銀行の正面扉。金庫室は温かいが閉まっている。\\n食料品店のウイスキー全在庫。店主は、これが火の手を助けたと考えている。\\n当社の向かいの保険会社。空き部屋はないかとのこと。"
+ },
+ "te_meaf46.33.t": {
+  "en": "Black Saturday",
+  "ja": "黒い土曜日"
+ },
+ "te_meaf46.34.a": {
+  "en": "The king sails tonight. His son is king.",
+  "ja": "国王は今夜出航する。王子が国王となる。"
+ },
+ "te_meaf46.34.b": {
+  "en": "He sails, and we'll have no more kings.",
+  "ja": "国王は出航し、もう王はいらない。"
+ },
+ "te_meaf46.34.c": {
+  "en": "They were betrayed last night. Arrest them all.",
+  "ja": "彼らは昨夜、密告されていた。全員を逮捕する。"
+ },
+ "te_meaf46.34.d": {
+  "en": "At seven this morning a lieutenant colonel named Anwar el-Sadat read a statement on the radio in the name of General Naguib. The army has purged itself, it said, and Egypt will hear the news with joy. The men behind it are fewer than a hundred officers, who have met in secret for years. They hold Cairo. The king is in Alexandria with his yacht, and his own guards are divided. The Americans have been asked to advise him to leave.",
+  "ja": "今朝七時、アンワル・サーダート中佐がナギブ将軍の名でラジオ声明を読み上げました。軍は自らを粛正した、エジプトはこの知らせを喜びをもって聞くだろう、と。背後にいるのは、何年も秘密裏に会合を重ねてきた百人足らずの将校です。彼らはカイロを押さえました。国王はヨットのあるアレクサンドリアにいますが、近衛隊は割れています。アメリカは国王に退去を勧めるよう求められています。"
+ },
+ "te_meaf46.34.e": {
+  "en": "The king keeps his throne. The officers get the ministries.",
+  "ja": "国王は王座にとどまる。省は将校らが握る。"
+ },
+ "te_meaf46.34.f": {
+  "en": "Sixty-six trunks had been standing in the corridor of the Ras el-Tin palace since the morning, and nobody would say who had ordered them packed. The king sat in the garden in an admiral's white uniform. The queen had the baby. Every half hour a servant went to the end of the terrace to see whether the yacht had steam up, and came back and said that it had.\\n\\n\\\"And at the gate?\\\" asked the king.\\n\\n\\\"Tanks, Majesty. Ours.\\\"\\n\\n\\\"They're all ours,\\\" the king said. He sent for the guard's list and began to go down it with a gold pencil, putting a mark beside each name that he was sure of. The servant could see the page. It was very clean.",
+  "ja": "朝からラアス・エッ・ティーン宮殿の廊下には六十六個のトランクが並んでいたが、誰が荷造りを命じたのか、誰も言おうとしなかった。国王は提督の白い軍服を着て庭に座っていた。王妃は赤ん坊を抱いていた。三十分ごとに召使いがテラスの端まで行き、ヨットの蒸気が上がっているかを確かめ、戻っては上がっておりますと告げた。\\n\\n「門のほうは？」と国王が尋ねた。\\n\\n「戦車でございます、陛下。我が軍の。」\\n\\n「全部、我が軍だ」と国王は言った。近衛隊の名簿を持ってこさせ、金の鉛筆で上から順に、確かだと思う名前の横に印をつけ始めた。召使いにはそのページが見えた。ひどくきれいなままだった。"
+ },
+ "te_meaf46.34.t": {
+  "en": "Tanks at the Broadcasting House",
+  "ja": "放送局の戦車"
+ },
+ "te_meaf46.35.a": {
+  "en": "Two hundred feddans, and not one more.",
+  "ja": "二百フェッダーンまで。それ以上は一つも認めない。"
+ },
+ "te_meaf46.35.b": {
+  "en": "Tax the estates. Don't break them up.",
+  "ja": "農園には課税する。分割はしない。"
+ },
+ "te_meaf46.35.c": {
+  "en": "Leave the land alone while the cotton is in.",
+  "ja": "綿花の収穫が済むまで土地には手をつけない。"
+ },
+ "te_meaf46.35.d": {
+  "en": "Two thousand families own a fifth of Egypt's farmland, and eleven million people have none. The new government means to let nobody keep more than two hundred feddans, which is about as many acres, and to sell the rest in small plots over thirty years. Rents would come down too. The prime minister, Ali Maher, would rather tax the big estates than cut them up. A landowner in Minya has already ridden out with armed men to stop the surveyors.",
+  "ja": "二千の家族がエジプトの農地の5分の1を所有し、千百万人は土地を持ちません。新政府は、誰にも二百フェッダーン（エーカーにしてほぼ同じ数）を超える保有を認めず、残りは小区画に分けて三十年払いで売る考えです。小作料も下がります。アリー・マーヘル首相は、大農園は分割するより課税したいと考えています。ミニヤーのある地主は早くも武装した手下を連れ、測量士を阻止しに出ています。"
+ },
+ "te_meaf46.35.f": {
+  "en": "\\\"You have written that I am a farmer, sir, but I have never had land to be a farmer of. I am a man with a hoe. Since my father's time we rent from the pasha three feddans, and we have never seen the pasha, we see his agent. The agent has a gray donkey. When the donkey is outside your house it is the end of the season. Now a boy comes from the ministry with a chain and says, this is yours from here to the canal, sign. I put my thumb. I asked him, and the agent? He said there is no agent. I still look for the donkey.\\\"",
+  "ja": "「旦那様は私が農民だと書かれましたが、私は農民になれる土地を持ったことがありません。鍬を持つだけの男です。父の代からパシャに三フェッダーンを借りていますが、パシャの顔は見たことがなく、見るのは差配だけです。差配は灰色のロバを持っています。そのロバが家の前にいれば、季節の終わりです。今、役所から若者が鎖を持ってきて、ここから運河まではあなたのものだ、署名しろと言います。私は親指を押しました。差配はどうなるのかと聞くと、差配はもういないと言います。私はまだロバを探してしまいます。」"
+ },
+ "te_meaf46.35.t": {
+  "en": "Two Hundred Feddans",
+  "ja": "二百フェッダーン"
+ },
+ "te_meaf46.36.a": {
+  "en": "A republic, and General Naguib is its president.",
+  "ja": "共和国とし、ナギブ将軍を大統領にする。"
+ },
+ "te_meaf46.36.b": {
+  "en": "The officers go back to barracks. Call the election.",
+  "ja": "将校は兵営へ戻る。選挙を行え。"
+ },
+ "te_meaf46.36.d": {
+  "en": "King Fuad is a year and a half old and lives in Italy with his father. Three regents sign for him. The officers who sent the old king away hold all the ministries that matter, and they see no reason to go on striking coins with a baby on them. General Naguib is the best-liked man in the country and could be president tomorrow. The old politicians say that the officers promised to go back to their barracks.",
+  "ja": "フアード国王は一歳半で、父とともにイタリアで暮らしています。三人の摂政が代わりに署名しています。前国王を追放した将校たちは重要な省をすべて握っており、赤ん坊の顔の入った貨幣を造り続ける理由はないと考えています。ナギブ将軍は国内で最も人気があり、明日にも大統領になれるでしょう。旧来の政治家たちは、将校は兵営に戻ると約束したはずだと言っています。"
+ },
+ "te_meaf46.36.f": {
+  "en": "From the director of the mint to the ministry. We have copper blanks for the autumn, and I must know what goes on them. The portrait of the infant king has been cut from a photograph in which somebody is holding him, and we had to take out the hand. He will have grown before the coins are dry. The engraver who did his father and his grandfather asks if he may do something that keeps still, such as a sphinx or an eagle. I have told him to wait. I should also be glad to know how the date is to be given, since it has always been counted by the reign as well.",
+  "ja": "造幣局長より省へ。秋に使う銅の円形板は届いており、何を刻むかを知る必要があります。幼王の肖像は、誰かが陛下を抱いている写真から切り抜いたもので、その手を消さねばなりませんでした。貨幣が乾く前に陛下は大きくなられるでしょう。父君と祖父君の肖像を手がけた彫刻師は、スフィンクスか鷲のような、じっとしているものを彫らせてもらえないかと申しております。待つように言いました。また、年号はどう記すのかもお教えいただきたい。これまでは治世の年でも数えてきましたので。"
+ },
+ "te_meaf46.36.t": {
+  "en": "The Child King",
+  "ja": "幼き国王"
+ },
+ "te_meaf46.37.a": {
+  "en": "Colonel Nasser and the council. One party is enough.",
+  "ja": "ナセル大佐と評議会だ。政党は一つで足りる。"
+ },
+ "te_meaf46.37.b": {
+  "en": "The general is right. Parliament, and the officers go home.",
+  "ja": "将軍が正しい。議会を開き、将校は帰れ。"
+ },
+ "te_meaf46.37.c": {
+  "en": "Let them share it a while longer.",
+  "ja": "もうしばらく二人で分け合わせる。"
+ },
+ "te_meaf46.37.d": {
+  "en": "President Naguib wants parliament back, the parties allowed and the officers in their barracks. He has resigned once, and a crowd brought him back. Lieutenant Colonel Nasser, who runs the officers' council, thinks that this would bring back the pashas. This week the transport workers struck for the council, with some help, and carried Nasser around the streets on their shoulders. The cavalry is for Naguib, and the rest of the army isn't. The two of them sit in the same room every morning.",
+  "ja": "ナギブ大統領は、議会の復活と政党の容認、そして将校の兵営への復帰を望んでいます。一度は辞任しましたが、群衆が彼を連れ戻しました。将校評議会を率いるナセル中佐は、それではパシャたちが返り咲くと考えています。今週、運輸労働者はいくらかの後押しを受けて評議会支持のストを打ち、ナセルを肩に担いで街を練り歩きました。騎兵隊はナギブ側ですが、軍の残りはそうではありません。二人は毎朝、同じ部屋に座っています。"
+ },
+ "te_meaf46.37.f": {
+  "en": "Overheard in Cairo in the week of the transport strike.\\n\\n\\\"Naguib is like my uncle. You'd lend him money. I don't know that I'd want him to run the shop.\\\"\\n\\n\\\"I drive the number eleven tram. I was told I was on strike. I said, for what? They said, against democracy, get down.\\\"\\n\\n\\\"The tall one never smiles in the photographs. I like that. The other one is always smiling.\\\"\\n\\n\\\"My father had a vote and sold it at every election, and he says it was the only thing he owned that ever went up.\\\"",
+  "ja": "運輸ストの週にカイロで聞かれた声。\\n\\n「ナギブは伯父さんみたいなもんだ。金なら貸すよ。でも店を任せたいかは分からんな。」\\n\\n「俺は十一番の市電を運転してる。お前はストライキ中だと言われた。何のためだと聞いたら、民主主義に反対するためだ、降りろ、だと。」\\n\\n「背の高いほうは写真で一度も笑わない。そこがいい。もう一人はいつも笑ってる。」\\n\\n「親父は一票を持ってて、選挙のたびに売ってた。持ち物で値上がりしたのはあれだけだったそうだ。」"
+ },
+ "te_meaf46.37.t": {
+  "en": "A General with a Pipe",
+  "ja": "パイプをくわえた将軍"
+ },
+ "te_meaf46.38.a": {
+  "en": "Break the Brotherhood. Hang the ones who planned it.",
+  "ja": "同胞団をつぶせ。首謀者は絞首刑だ。"
+ },
+ "te_meaf46.38.b": {
+  "en": "Try the man who fired. The law can manage that.",
+  "ja": "撃った男を裁判にかける。法で足りる。"
+ },
+ "te_meaf46.38.c": {
+  "en": "Pardon him, on the radio.",
+  "ja": "ラジオで赦免を告げる。"
+ },
+ "te_meaf46.38.d": {
+  "en": "Colonel Nasser was speaking to a crowd in Manshiya Square in Alexandria when a tinsmith in the front row stood up and fired at him eight times. All eight missed. He belongs to the Muslim Brotherhood, whose leaders say that they gave no such order. Nasser went on with his speech. The council wants to use the moment to be rid of the Brotherhood for good, and to ask what General Naguib knew of it.",
+  "ja": "ナセル大佐がアレクサンドリアのマンシーヤ広場で群衆に演説していたところ、最前列のブリキ職人が立ち上がり、八発の銃弾を撃ちました。八発とも外れました。男はムスリム同胞団の団員ですが、同胞団の指導部はそのような命令は出していないと言っています。ナセルは演説を続けました。評議会はこの機に同胞団を完全に排除し、ナギブ将軍が何を知っていたかも問いたいと考えています。"
+ },
+ "te_meaf46.38.d_shared": {
+  "en": "Prime Minister Nasser was speaking to a crowd in Manshiya Square in Alexandria when a tinsmith in the front row stood up and fired at him eight times. All eight missed. He belongs to the Muslim Brotherhood, whose leaders say that they gave no such order. Nasser went on with his speech. The council wants to use the moment to be rid of the Brotherhood for good, and to ask what President Naguib knew of it.",
+  "ja": "ナセル首相がアレクサンドリアのマンシーヤ広場で群衆に演説していたところ、最前列のブリキ職人が立ち上がり、八発の銃弾を撃ちました。八発とも外れました。男はムスリム同胞団の団員ですが、同胞団の指導部はそのような命令は出していないと言っています。ナセルは演説を続けました。評議会はこの機に同胞団を完全に排除し、ナギブ大統領が何を知っていたかも問いたいと考えています。"
+ },
+ "te_meaf46.38.f": {
+  "en": "\\\"I do the sound for all the big speeches, so I had the earphones on, and I heard it before I saw it, eight, quite even, like somebody knocking. I turned the level down. It's a habit. When I looked up everyone near him was on the floor and he was on his feet. He'd lost his place in the paper. Then he began again, and he was shouting, let them kill me, I've put pride in you, over and over, and his voice was breaking. I turned the level back up. It went out all over the country like that. People ask me if it was arranged. I was there, I had my hand on the dial.\\\"",
+  "ja": "「大きな演説の音響は全部私がやってるんで、ヘッドホンをしてました。だから見るより先に聞こえたんです。八つ、きれいに間をあけて、誰かが戸を叩くみたいに。私は音量を下げました。癖なんです。顔を上げると、そばの人はみんな床に伏せて、あの人だけ立っていた。原稿のどこを読んでいたか分からなくなっていました。それからまた始めて、叫んでいました。殺すなら殺せ、私は諸君に誇りを植えつけた、と何度も何度も。声がかれていた。私は音量を戻しました。そのまま全国に流れました。仕組まれたのかと聞かれます。私はあの場にいて、つまみに手をかけていたんです。」"
+ },
+ "te_meaf46.38.t": {
+  "en": "Eight Shots in Manshiya",
+  "ja": "マンシーヤの八発"
+ },
+ "te_meaf46.39.a": {
+  "en": "Out in twenty months, with the right to come back.",
+  "ja": "二十か月で撤退する。戻る権利つきで。"
+ },
+ "te_meaf46.39.b": {
+  "en": "Go now, and take the boots.",
+  "ja": "今すぐ撤退だ。長靴も持っていけ。"
+ },
+ "te_meaf46.39.c": {
+  "en": "The canal is why we're a great power. We stay.",
+  "ja": "運河あってこその列強だ。とどまる。"
+ },
+ "te_meaf46.39.d": {
+  "en": "We keep some seventy thousand soldiers beside the Suez Canal, in a base larger than some English counties. The Egyptians won't work in it and they steal from it. One hydrogen bomb would be the end of it. The Egyptians propose that we leave in twenty months. Contractors would look after the stores, and for seven years we could come back if somebody attacked an Arab country or Turkey. A group of our own members of Parliament calls it a scuttle.",
+  "ja": "我が国はスエズ運河のかたわら、イングランドのいくつかの州より広い基地に約七万の兵士を置いています。エジプト人はそこで働こうとせず、物を盗んでいきます。水素爆弾が一発落ちれば、それで終わりです。エジプト側は二十か月での撤退を提案しています。物資は請負業者が管理し、アラブの国かトルコが攻撃された場合、七年間は我々が戻れます。与党の一部の議員はこれを敗走と呼んでいます。"
+ },
+ "te_meaf46.39.d_again": {
+  "en": "We said that we would stay beside the Suez Canal, and some seventy thousand soldiers have been guarding their own stores there ever since. The base has no labor but what we bring to it. The chiefs of staff no longer say that they can't do without it. The Egyptians have made the same offer again. We would leave in twenty months, contractors would look after the stores, and for seven years we could come back if somebody attacked an Arab country or Turkey. They say that they won't make it a third time.",
+  "ja": "我々はスエズ運河のかたわらにとどまると言い、以来、約七万の兵士がそこで自分たちの物資の番をしています。基地には我々が連れてくる以外の労働力がありません。参謀総長らはもはや、基地がなくては立ち行かないとは言いません。エジプト側は同じ提案をもう一度出してきました。二十か月で撤退し、物資は請負業者が管理し、アラブの国かトルコが攻撃された場合、七年間は戻れます。三度目の提案はないと彼らは言っています。"
+ },
+ "te_meaf46.39.f": {
+  "en": "Two members of Parliament were waiting for the division bell with their coats on.\\n\\n\\\"My father was at Tel-el-Kebir,\\\" said the older one. \\\"He had a camel bell from it on his desk.\\\"\\n\\n\\\"I was at Tel-el-Kebir last year. It's nine miles of sheds. There's a shed with nothing in it but left boots.\\\"\\n\\n\\\"We could hold it.\\\"\\n\\n\\\"We are holding it, Charles. That's what the seventy thousand are doing. They're holding it.\\\"\\n\\n\\\"And what do you tell the Australians?\\\"\\n\\n\\\"That we've got the right to go back.\\\" The bell rang, and they went in by different doors.",
+  "ja": "二人の議員がコートを着たまま採決の鐘を待っていた。\\n\\n「父はテル・エル・ケビールで戦った」と年長のほうが言った。「机の上に、あそこで手に入れたラクダの鈴を置いていた。」\\n\\n「私は去年テル・エル・ケビールに行きました。倉庫が九マイル続いています。左の長靴しか入っていない倉庫もある。」\\n\\n「持ちこたえることはできる。」\\n\\n「持ちこたえていますよ、チャールズ。七万人はそれをやっているんです。持ちこたえているんです。」\\n\\n「で、オーストラリア人には何と言う？」\\n\\n「戻る権利はある、と。」鐘が鳴り、二人は別々の扉から入っていった。"
+ },
+ "te_meaf46.39.t": {
+  "en": "The Largest Base in the World",
+  "ja": "世界最大の基地"
+ },
+ "te_meaf46.4.a": {
+  "en": "Buy whatever Prague will sell, and pay in dollars.",
+  "ja": "プラハが売るものは何でも買い、ドルで払う。"
+ },
+ "te_meaf46.4.b": {
+  "en": "Write to our friends overseas. They have pilots.",
+  "ja": "海外の友人に手紙を書け。彼らには操縦士がいる。"
+ },
+ "te_meaf46.4.c": {
+  "en": "Call up everyone who can carry a stretcher.",
+  "ja": "担架を運べる者は全員召集する。"
+ },
+ "te_meaf46.4.d": {
+  "en": "The war that we expected has begun, and we have more soldiers than rifles, a handful of light aircraft and no field guns to speak of. The Americans have an embargo on. The Czechs have plenty left over from the Germans and will sell it for dollars. Friends overseas are sending pilots, old transport planes and crates marked as farm machinery. The general staff wants every man and woman it can call up, and says it cannot wait for the harvest.",
+  "ja": "予期していた戦争が始まりましたが、我が方には小銃より多くの兵士と、ひと握りの軽飛行機があり、野砲と呼べるものはありません。アメリカは禁輸を敷いています。チェコ人はドイツ軍の残した兵器を大量に抱えており、ドルなら売ります。海外の友人たちは、操縦士と古い輸送機、そして農業機械と記した木箱を送ってきています。参謀本部は召集できる男女をすべて求めており、収穫まで待てないと言っています。"
+ },
+ "te_meaf46.4.f": {
+  "en": "Received at the airfield after dark, by the clerk who signed for it:\\n\\nTwo hundred rifles, German pattern, in grease. The crates have the old eagle on them, planed off.\\nForty light machine guns.\\nAn airplane in four pieces, with a mechanic who speaks no language that any of us has.\\nRounds, a hundred and sixty thousand.\\nA box of coffee, not on the list. It was entered as spares.\\nThe lamps on the runway are to be lit for ten minutes only, and the next one is due at three.",
+  "ja": "日没後に飛行場で受領、署名した事務官の記録：\\n\\nドイツ式小銃200挺、防錆油漬け。木箱には古い鷲の紋章があり、削り取られている。\\n軽機関銃40挺。\\n4つに分解された飛行機1機。整備士付きだが、その言葉は我々の誰にも分からない。\\n弾薬16万発。\\nコーヒー1箱、目録になし。予備部品として記入した。\\n滑走路の灯は10分間のみ点灯すること。次の便は3時の予定。"
+ },
+ "te_meaf46.4.t": {
+  "en": "Rifles by the Crate",
+  "ja": "木箱の小銃"
+ },
+ "te_meaf46.40.a": {
+  "en": "Three years of their own government. Then they choose.",
+  "ja": "三年の自治。そのあと彼らが選ぶ。"
+ },
+ "te_meaf46.40.b": {
+  "en": "Why wait? Independence now, and a treaty.",
+  "ja": "なぜ待つ？　直ちに独立させ、条約を結ぶ。"
+ },
+ "te_meaf46.40.c": {
+  "en": "The Sudan isn't ready, and it isn't Cairo's.",
+  "ja": "スーダンはまだ準備ができていないし、カイロのものでもない。"
+ },
+ "te_meaf46.40.d": {
+  "en": "On paper Britain and Egypt rule the Sudan together. In practice our governor-general does, with eight hundred officials. Sayyid Abd al-Rahman al-Mahdi's followers want independence, and Sayyid Ali al-Mirghani's lean toward Egypt. Cairo has always claimed the country for itself. Now it says that it would let the Sudanese choose for themselves, if we do too: three years of their own government and then a vote. The district officers say that nobody has asked the south, which is afraid of both.",
+  "ja": "書類の上では、スーダンはイギリスとエジプトが共同で統治しています。実際に統治しているのは、八百人の官吏を抱える我が総督です。サイイド・アブドッラフマーン・マフディーの支持者は独立を望み、サイイド・アリー・ミルガニーの支持者はエジプトに傾いています。カイロは以前からスーダンを自国領だと主張してきました。今では、我が国も同意するならスーダン人自身に選ばせると言っています。三年間の自治ののちに投票を行うのです。地方行政官らは、南部の意向を誰も尋ねておらず、南部は両国を恐れていると言っています。"
+ },
+ "te_meaf46.40.f": {
+  "en": "A district commissioner's last report, from a station on the White Nile: The election went off well. We used symbols for the candidates, and the man with the elephant won, partly, I think, because people here respect elephants. An old chief walked four days to ask me who would come after me. I said that he would be a Sudanese. He asked from where, and I said from the north, most likely. He thought about that and asked if I would leave him the shotgun. The accounts are balanced and the key of the safe is with my clerk. The roof of the rest house wants doing before the rains.",
+  "ja": "白ナイル川沿いの駐在地から送られた、ある地方行政官の最後の報告。選挙は順調に済みました。候補者には記号を使い、象の男が勝ちましたが、一つには、当地の人々が象を敬っているためと思われます。老首長が四日歩いて、私の後任は誰かと尋ねに来ました。スーダン人だと答えました。どこの者かと聞くので、おそらく北部の者だと答えました。首長はしばらく考え、猟銃を置いていってくれないかと言いました。帳簿は締め、金庫の鍵は書記に預けました。宿泊所の屋根は雨季の前に直す必要があります。"
+ },
+ "te_meaf46.40.t": {
+  "en": "The Governor's Successor",
+  "ja": "総督の後任"
+ },
+ "te_meaf46.41.a": {
+  "en": "Independent, of both of them.",
+  "ja": "独立だ。どちらからも。"
+ },
+ "te_meaf46.41.b": {
+  "en": "One Nile, one country. We join Egypt.",
+  "ja": "一つのナイル、一つの国。エジプトに合流する。"
+ },
+ "te_meaf46.41.c": {
+  "en": "We're not in such a hurry. A dominion, for now.",
+  "ja": "そう急ぐことはない。当面は自治領だ。"
+ },
+ "te_meaf46.41.d": {
+  "en": "Our parliament was elected to choose between Egypt and independence, and the party that was for Egypt won. Its leader, Ismail al-Azhari, has since been to Cairo and has changed his mind. The Egyptians spent a good deal on that election and they feel cheated. The garrison at Torit in the south has mutinied and is hiding in the bush. The British are packing. There is no time for the vote that was promised, and parliament could simply declare us independent.",
+  "ja": "我が議会はエジプトか独立かを選ぶために選ばれ、エジプト派の政党が勝ちました。その党首イスマーイール・アズハリーは、その後カイロを訪れて考えを変えました。エジプトはあの選挙に大金を投じており、だまされたと感じています。南部のトリトでは守備隊が反乱を起こし、叢林に潜んでいます。イギリス人は荷造り中です。約束された投票をしている時間はなく、議会はそのまま独立を宣言することもできます。"
+ },
+ "te_meaf46.41.f": {
+  "en": "The teacher in Omdurman had sewn it for her school play, blue for the river, yellow for the desert and green for the fields. Now a man from parliament had come to ask if he could borrow it.\\n\\n\\\"Is it the flag?\\\" she asked.\\n\\n\\\"There isn't one yet. There are eleven drawings, and four of them have a camel.\\\"\\n\\n\\\"And the others?\\\"\\n\\n\\\"Two of them are Egypt's.\\\" He held it up by the corners against the window. The seam at one end had come loose, and she took it back and bit off a thread. He said that it might not be needed, or not this year, or it might be needed on Monday. She said that he would have it by Sunday, and that she wanted it returned.",
+  "ja": "オムドゥルマンの女性教師は、学芸会のためにそれを縫った。青は川、黄色は砂漠、緑は畑。そこへ議会の人がやって来て、借りられないかと尋ねた。\\n\\n「これが国旗になるんですか？」と彼女は聞いた。\\n\\n「まだ国旗はないんです。図案は十一あって、そのうち四つにはラクダがいます。」\\n\\n「ほかのは？」\\n\\n「二つはエジプトのです。」彼は両端をつまんで窓にかざした。片端の縫い目がほつれていたので、彼女はそれを取り戻し、糸を嚙み切った。必要にならないかもしれない、今年ではないかもしれない、あるいは月曜に必要になるかもしれない、と彼は言った。日曜までには仕上げます、でも返してくださいね、と彼女は言った。"
+ },
+ "te_meaf46.41.t": {
+  "en": "Neither the One nor the Other",
+  "ja": "どちらでもなく"
+ },
+ "te_meaf46.42.a": {
+  "en": "Take the Czech guns. We'll pay in cotton.",
+  "ja": "チェコの武器をもらう。代金は綿花だ。"
+ },
+ "te_meaf46.42.b": {
+  "en": "Take what Washington offers, and be patient.",
+  "ja": "ワシントンの提示を受け、辛抱する。"
+ },
+ "te_meaf46.42.c": {
+  "en": "A dam first. Guns don't grow anything.",
+  "ja": "まずダムだ。大砲は何も育てない。"
+ },
+ "te_meaf46.42.d": {
+  "en": "Israel's army raided Gaza in February and killed thirty-eight soldiers, and ours had nothing to answer with. The Americans will sell us light arms for cash. The British and the French sell to both sides, a little at a time. The Soviet ambassador says that the Czechs could sell tanks, jet fighters and bombers to us now, and that they would take cotton for them, which nobody else is buying this year. The finance ministry would like to spend whatever there is on a dam.",
+  "ja": "二月、イスラエル軍がガザを襲撃して兵士三十八人を殺しましたが、我が軍には応戦する手立てがありませんでした。アメリカは現金払いなら軽火器を売るでしょう。イギリスとフランスは双方に少しずつ売っています。ソ連大使は、チェコが今すぐ戦車、ジェット戦闘機、爆撃機を売ることができ、代金は今年ほかに買い手のない綿花で受け取るだろうと言っています。大蔵省は、金があるならダムに使いたいと考えています。"
+ },
+ "te_meaf46.42.d_quiet": {
+  "en": "Our army has the tanks that the British left in the desert in 1943, and it has been promised better ones every year since. The Americans will sell us light arms for cash. The British and the French sell to both sides, a little at a time. The Soviet ambassador says that the Czechs could sell tanks, jet fighters and bombers to us now, and that they would take cotton for them, which nobody else is buying this year. The finance ministry would like to spend whatever there is on a dam.",
+  "ja": "我が軍の戦車はイギリス軍が1943年に砂漠に残していったもので、それ以来、毎年もっと良い戦車を約束されてきました。アメリカは現金払いなら軽火器を売るでしょう。イギリスとフランスは双方に少しずつ売っています。ソ連大使は、チェコが今すぐ戦車、ジェット戦闘機、爆撃機を売ることができ、代金は今年ほかに買い手のない綿花で受け取るだろうと言っています。大蔵省は、金があるならダムに使いたいと考えています。"
+ },
+ "te_meaf46.42.d_west": {
+  "en": "Our army has the tanks that the British left in the desert in 1943, and it has been promised better ones every year since. The Americans will sell us light arms for cash. The British and the French sell to both sides, a little at a time. The finance ministry would like to spend whatever there is on a dam.",
+  "ja": "我が軍の戦車はイギリス軍が1943年に砂漠に残していったもので、それ以来、毎年もっと良い戦車を約束されてきました。アメリカは現金払いなら軽火器を売るでしょう。イギリスとフランスは双方に少しずつ売っています。大蔵省は、金があるならダムに使いたいと考えています。"
+ },
+ "te_meaf46.42.f": {
+  "en": "State of the battery's guns, as asked for by the ministry:\\n\\nNumber one is sound.\\nNumber two fires, but its sight is from another make of gun, and the crew aim a little to the left of what they want.\\nNumber three is the one from the parades. The shells beside it are wood.\\nThe breech of number four went to Alexandria for repair in the spring, and we have a receipt.\\nThe shells with the green band were condemned in 1949. We have eleven hundred of them.\\nThe men ask if the new guns, when they come, will have the numbers on the dial written in something that we can read.",
+  "ja": "省の求めによる、当中隊の火砲の現状。\\n\\n一番砲は良好。\\n二番砲は撃てるが、照準器が別の型の砲のものなので、砲員は狙いたい所より少し左を狙っている。\\n三番砲はパレードに出る砲。脇の砲弾は木製。\\n四番砲の尾栓は春に修理のためアレクサンドリアへ送った。受領証はある。\\n緑帯の砲弾は1949年に廃棄処分とされた。当隊に千百発ある。\\n兵らは、新しい砲が来るなら、目盛盤の数字は我々に読める文字で書かれるのかと尋ねている。"
+ },
+ "te_meaf46.42.t": {
+  "en": "Guns for Cotton",
+  "ja": "綿花と引き換えの武器"
+ },
+ "te_meaf46.5.a": {
+  "en": "Accept. The men need water and sleep.",
+  "ja": "受け入れる。兵には水と睡眠が必要だ。"
+ },
+ "te_meaf46.5.b": {
+  "en": "No truce. We don't stop with the coast in sight.",
+  "ja": "停戦はしない。海岸を目前にして止まれるか。"
+ },
+ "te_meaf46.5.d": {
+  "en": "The Security Council asks both sides to stop shooting for four weeks. Nobody would be allowed to bring in arms, and nobody believes that it could be prevented. Our columns are short of shells and water, and the officers in the field want the rest. Others at headquarters say that the Zionists need it more than we do, and that they have ships on the way.",
+  "ja": "安全保障理事会は双方に4週間の射撃停止を求めています。その間は誰も武器を持ち込めないことになっていますが、それを防げると思う者はいません。我が方の縦隊は砲弾と水が不足し、前線の将校は休息を望んでいます。本部には、シオニストのほうが我々より停戦を必要としており、彼らの船が向かっていると言う者もいます。"
+ },
+ "te_meaf46.5.f": {
+  "en": "\\\"I am the doctor here, so I will give you my count, and you may give it to the minister. I have ninety men in a school that has beds for thirty. The wounds I can do something about. It is the water. They drink from the wells beside the road, and then they lie on the floor and can't stand up to be shot at. Give me four weeks and a truck of chlorine and you will have eighty of the ninety back. I don't know anything about the ships that you talk of. I have never seen a ship.\\\"",
+  "ja": "「ここの医者は私ですから、私の数を申し上げます。大臣に伝えてくださって結構です。30床の学校に90人います。傷のほうは手の打ちようがあります。問題は水です。道端の井戸の水を飲み、そのまま床に倒れて、撃たれに立つこともできません。4週間と塩素をトラック1台分ください。そうすれば90人のうち80人はお返しします。おっしゃる船のことは何も知りません。船というものを見たことがないのです。」"
+ },
+ "te_meaf46.5.t": {
+  "en": "Four Weeks",
+  "ja": "4週間"
+ },
+ "te_meaf46.50.a": {
+  "en": "One Libya, free by January 1952.",
+  "ja": "一つのリビアを、1952年1月までに独立させる。"
+ },
+ "te_meaf46.50.b": {
+  "en": "Our corner for us, and Tripoli for the Italians.",
+  "ja": "我が国の取り分は我が国に、トリポリはイタリアに。"
+ },
+ "te_meaf46.50.c": {
+  "en": "The bases matter more than the Assembly does.",
+  "ja": "総会より基地のほうが大事だ。"
+ },
+ "te_meaf46.50.d": {
+  "en": "We took Tripolitania and Cyrenaica from Italy in the war, and the French took the Fezzan. Most of it is desert, and it lives on scrap metal from the battlefields. Last spring we agreed with Rome to split it in three for ten years, and that failed at the United Nations by a single vote, Haiti's. The Assembly now proposes one independent Libya by January 1, 1952. We promised the Emir of Cyrenaica in the war that the Italians would never come back.",
+  "ja": "我が国は大戦でトリポリタニアとキレナイカをイタリアから、フランスはフェザーンを奪いました。大部分は砂漠で、戦場の屑鉄で暮らしを立てています。昨春、我が国はローマと、十年間これを三分割することで合意しましたが、国際連合でわずか一票、ハイチの票によって否決されました。今、総会は1952年1月1日までに統一された独立リビアを樹立することを提案しています。大戦中、我々はキレナイカのアミールに、イタリア人は二度と戻らせないと約束しました。"
+ },
+ "te_meaf46.50.f": {
+  "en": "\\\"I'm the delegate you are looking for. My government had told me one thing on Monday and I voted another way on Tuesday, and yes, I have been recalled, it's in the papers. An old man had come to see me at the hotel. A Libyan. He had no appointment. He showed me on the hotel map where his village was, and there was nothing printed there, so he drew it in. He said the Italians had taken the well. I come from a country that was told for a hundred years that it wasn't ready. I didn't make a speech. I raised my hand when they read the name out.\\\"",
+  "ja": "「お探しの代表は私です。月曜に本国政府の指示を受け、火曜に違う投票をしました。ええ、召還されましたよ、新聞に出ています。ホテルに老人が訪ねてきたのです。リビア人でした。約束もなしに。ホテルの地図で自分の村の場所を示そうとしたが、何も印刷されていなかったので、書き込んだ。イタリア人に井戸を取られたと言いました。私の国は百年のあいだ、まだ準備ができていないと言われ続けてきました。演説はしませんでした。名前が読み上げられたとき、手を挙げただけです。」"
+ },
+ "te_meaf46.50.t": {
+  "en": "Half a Vote from Haiti",
+  "ja": "ハイチの半票"
+ },
+ "te_meaf46.51.a": {
+  "en": "It goes to Libya with the rest.",
+  "ja": "ほかの地域とともにリビアに渡す。"
+ },
+ "te_meaf46.51.b": {
+  "en": "The Fezzan stays French. It's the road to Chad.",
+  "ja": "フェザーンはフランス領のままだ。チャドへの道だ。"
+ },
+ "te_meaf46.51.c": {
+  "en": "Hand it over, and keep the airstrip for five years.",
+  "ja": "引き渡すが、飛行場は五年間確保する。"
+ },
+ "te_meaf46.51.d": {
+  "en": "General Leclerc's column took the Fezzan in the winter of 1943, and our officers have governed it since from the fort at Sebha. It has fifty thousand people, some hundred thousand date palms, and the best road from Algeria to Chad. The United Nations wants it handed to the new Libya with the rest. Ahmad Sayf al-Nasr, whom we made its governor, would go along with it. The army in Algiers says that rebels could use the oases as easily as we do.",
+  "ja": "ルクレール将軍の部隊は1943年の冬にフェザーンを占領し、以来、我が将校がセブハの要塞から統治してきました。住民は五万人、ナツメヤシは十万本ほどあり、アルジェリアからチャドへ向かう最良の道が通っています。国際連合は、ここもほかの地域とともに新生リビアに引き渡すことを求めています。我々が知事に任命したアフマド・サイフ・アンナスルは、これに従うでしょう。アルジェの軍は、反乱者も我々と同じくらいたやすくオアシスを利用できると言っています。"
+ },
+ "te_meaf46.51.f": {
+  "en": "A captain of the Saharan companies to the officer relieving him, at Sebha fort: \\\"The well inside the wall is good. The one outside is better, but it belongs to three families and you have to ask each time, and it's quicker to ask the grandmother. The garden is ours, my predecessor's predecessor planted it. The lemons are for the infirmary. The bey comes on Thursdays and we play cards. He cheats, and so should you. If a paper comes from Paris that says we're leaving, take the garden tools down to the grandmother. I gave her my word on that.\\\"",
+  "ja": "サハラ中隊の大尉から後任の将校へ、セブハ要塞にて。「壁の内側の井戸は良い。外の井戸はもっと良いが、三つの家族のもので、そのつど頼まねばならん。婆さまに頼むほうが早い。庭は我々のものだ。前任者の前任者が植えた。レモンは医務室用だ。ベイは木曜に来るのでカードをやる。あいつはいかさまをするから、君もやれ。パリから撤退の書類が来たら、庭の道具は婆さまのところへ持っていってくれ。そう約束してある。」"
+ },
+ "te_meaf46.51.t": {
+  "en": "The Oases of the Fezzan",
+  "ja": "フェザーンのオアシス"
+ },
+ "te_meaf46.52.a": {
+  "en": "Hand it over, with a grant every year.",
+  "ja": "引き渡し、毎年補助金を出す。"
+ },
+ "te_meaf46.52.b": {
+  "en": "Hand it over. They'll manage.",
+  "ja": "引き渡す。何とかやるだろう。"
+ },
+ "te_meaf46.52.c": {
+  "en": "The country isn't ready. Tell the Assembly so.",
+  "ja": "この国はまだ準備ができていない。総会にそう伝えよ。"
+ },
+ "te_meaf46.52.d": {
+  "en": "The date that the United Nations set for Libya has come. An assembly has written a constitution, and the Emir of Cyrenaica has agreed to be king of the whole country, which he doesn't much want. The country has sixteen university graduates and no money. If we paid the difference between what it earns and what it needs, it would come to about what we spend on one cruiser, and we could expect to keep our airfields.",
+  "ja": "国際連合がリビアに定めた期日が来ました。制憲議会は憲法を起草し、キレナイカのアミールは、本人はあまり望んでいないものの、全土の国王となることに同意しました。この国には大学卒業者が十六人しかおらず、金もありません。収入と必要額の差を我が国が負担すれば、巡洋艦一隻にかける費用ほどになり、飛行場は維持できる見込みです。"
+ },
+ "te_meaf46.52.f": {
+  "en": "Expenses of the new state for its first day, whenever that is, as put down in advance by a British finance officer:\\n\\nBunting, three colors. The black was dyed locally and has run.\\nRepairs to the balcony of the Manar palace, on which the king would stand.\\nOne microphone, borrowed from the army.\\nSweets for the schools.\\nCotton for the ears of the king, who doesn't like guns. He would get twenty-one.\\nPostage stamps with the emir's portrait, overprinted, since the new ones haven't come.\\nThe balance is carried forward. It isn't a large balance.",
+  "ja": "新国家の初日の経費。その日がいつになるにせよ、イギリスの財務官があらかじめ書き出したもの。\\n\\n飾り旗、三色。黒は現地で染めたため色がにじんだ。\\n国王が立つマナール宮殿のバルコニーの修理。\\nマイク一本、軍より借用。\\n学校に配る菓子。\\n大砲嫌いの国王の耳に詰める綿。礼砲は二十一発。\\nアミールの肖像入りの郵便切手。新しいものが届かないため加刷。\\n残高は繰り越し。大した残高ではない。"
+ },
+ "te_meaf46.52.t": {
+  "en": "Christmas Eve in Benghazi",
+  "ja": "ベンガジのクリスマス・イヴ"
+ },
+ "te_meaf46.53.a": {
+  "en": "A federation of provinces, with two capitals.",
+  "ja": "州の連邦とし、首都は二つ置く。"
+ },
+ "te_meaf46.53.b": {
+  "en": "One kingdom with one ministry of everything.",
+  "ja": "一つの王国、何もかも一つの省で。"
+ },
+ "te_meaf46.53.c": {
+  "en": "Send for al-Sadawi. We'll be a republic.",
+  "ja": "サアダーウィーを呼べ。共和国にする。"
+ },
+ "te_meaf46.53.d": {
+  "en": "Libya is independent, and we are its first government. Our king, Idris, is the head of the Senussi order. Two in three of our people live in Tripolitania and would govern the rest if every head counted the same. The constitution gives each province its own government and its own budget, and the ministries would move between Tripoli and Benghazi every two years. Bashir al-Sadawi, in Tripoli, wants one country with one parliament.",
+  "ja": "リビアは独立し、我々がその最初の政府です。国王イドリースはサヌーシー教団の長です。国民の3人に2人はトリポリタニアに住んでおり、一人ひとりが同じ重みを持つなら、残りを統治することになります。憲法は各州に独自の政府と予算を与え、各省は二年ごとにトリポリとベンガジの間を移ります。トリポリのバシール・サアダーウィーは、一つの議会を持つ一つの国を望んでいます。"
+ },
+ "te_meaf46.53.f": {
+  "en": "\\\"I am the driver for the ministry of justice. That's a good post, I've no complaint. When the ministry moves to Benghazi I drive the ministry to Benghazi. It's a thousand kilometers. The files go in the back, tied with rope, and the minister goes by air. Last time a box came open by Sirte and we were an hour in the dunes, running after the land register. I caught most of it. In two years I'll drive it back again. My wife says I should ask which one is the capital. I did ask. They said, wherever you've parked.\\\"",
+  "ja": "「私は司法省の運転手です。いい勤め口で、不満はありません。省がベンガジに移るときは、私が省をベンガジへ運びます。千キロです。書類は縄で縛って荷台に積み、大臣は飛行機で行きます。前回はシルトのあたりで箱が一つ開いて、一時間、砂丘で土地台帳を追いかけ回しました。だいたいは捕まえました。二年たてばまた運んで帰ります。女房は、どっちが首都か聞いてこいと言います。聞きましたよ。車を停めたほうだ、と言われました。」"
+ },
+ "te_meaf46.53.t": {
+  "en": "Two Capitals and a King",
+  "ja": "二つの首都と一人の王"
+ },
+ "te_meaf46.54.a": {
+  "en": "Put al-Sadawi over the border, and no more parties.",
+  "ja": "サアダーウィーを国外に追い出し、政党はもう認めない。"
+ },
+ "te_meaf46.54.b": {
+  "en": "Count Misrata again, and let them have their seats.",
+  "ja": "ミスラタを数え直し、彼らに議席を与える。"
+ },
+ "te_meaf46.54.d": {
+  "en": "We have held our first election. In the countryside people voted in front of an official who wrote the name down for them, and the government's men won. In Tripoli the vote was secret, and Bashir al-Sadawi's National Congress won. His followers say that the rest was stolen. They have cut the telephone lines and stormed offices in Misrata, and some are dead. Al-Sadawi travels on a Saudi passport. The king never liked parties.",
+  "ja": "我が国は最初の選挙を行いました。地方では、有権者は係官の前で投票し、係官が代わりに名前を書き込み、政府側が勝ちました。トリポリでは秘密投票が行われ、バシール・サアダーウィーの国民会議が勝利しました。その支持者は、残りの議席は盗まれたと言っています。彼らはミスラタで電話線を切り、役所を襲い、死者も出ています。サアダーウィーはサウジアラビアの旅券で旅をしています。国王はもともと政党を好みません。"
+ },
+ "te_meaf46.54.f": {
+  "en": "Report of the presiding officer at a polling tent south of Misrata. Voters on the list, six hundred and twelve. Votes cast by three in the afternoon, five hundred and ninety. I had the box on a card table with my back to the tent pole. At ten past three a group of men came in and asked to see inside it. I said that it would be opened at six. They said that they didn't think it needed to be opened, since everyone knew what was in it. They took it with them. I kept the lid, which I enclose, and the pencil.",
+  "ja": "ミスラタ南方の投票所テントにおける投票管理者の報告。名簿上の有権者、六百十二名。午後三時までの投票数、五百九十。私はテントの支柱を背に、投票箱をカード卓の上に置いていた。三時十分、男の一団が入ってきて、中を見せろと求めた。六時に開けると答えた。何が入っているかは皆知っているのだから、開ける必要はないと思う、と彼らは言った。箱は持ち去られた。蓋は確保したので、鉛筆とともに同封する。"
+ },
+ "te_meaf46.54.t": {
+  "en": "The First Ballot",
+  "ja": "最初の投票"
+ },
+ "te_meaf46.55.a": {
+  "en": "Let to both, and at a good price.",
+  "ja": "両国に貸す。それも良い値で。"
+ },
+ "te_meaf46.55.b": {
+  "en": "The British may stay. One tenant is enough.",
+  "ja": "イギリスは残ってよい。店子は一人で足りる。"
+ },
+ "te_meaf46.55.c": {
+  "en": "No foreign soldiers, and no foreign rent.",
+  "ja": "外国の兵士も、外国の家賃もいらない。"
+ },
+ "te_meaf46.55.d": {
+  "en": "The British want to keep their garrison and their airfields for twenty years. The Americans have an airfield outside Tripoli that they call Wheelus, with a bowling alley and four thousand airmen, and want it until 1970. Between them they would pay more than all our taxes bring in. Egypt's radio calls it selling the country by the acre. The finance minister has pointed out that nobody else wants the acres.",
+  "ja": "イギリスは駐留軍と飛行場を二十年間維持することを望んでいます。アメリカはトリポリ郊外にホイーラスと呼ぶ飛行場を持ち、そこにはボウリング場と四千人の航空兵があり、1970年まで使いたいと言っています。両国の支払いを合わせれば、我が国の全税収を上回ります。エジプトのラジオは、国をエーカー単位で切り売りしていると呼んでいます。大蔵大臣は、ほかにそのエーカーを欲しがる者はいないと指摘しました。"
+ },
+ "te_meaf46.55.f": {
+  "en": "Two sisters did the ironing in the laundry behind the airfield, and they had the door open for the heat.\\n\\n\\\"This one has a hole in the elbow.\\\"\\n\\n\\\"Leave it. They throw them out.\\\"\\n\\n\\\"My boy says they're only here until the treaty is voted down. He heard it on the Cairo station.\\\"\\n\\n\\\"Then who'll have shirts?\\\" The older one spat on the iron to test it. A plane went over low, and both of them waited, with their mouths a little open, until they could hear again. \\\"Does your boy want this one? It's good cloth. I can turn the sleeve.\\\"",
+  "ja": "飛行場の裏の洗濯場で、二人の姉妹がアイロンをかけていた。暑いので戸は開けてあった。\\n\\n「これ、肘に穴があいてる。」\\n\\n「ほっときな。捨てるんだから。」\\n\\n「うちの子は、あの人たちがいるのは条約が否決されるまでだって。カイロの放送で聞いたんだって。」\\n\\n「じゃあ、誰がシャツを着るのさ？」姉はアイロンに唾を飛ばして熱さをみた。飛行機が低く飛び過ぎ、二人は少し口を開けたまま、また耳が聞こえるようになるまで待った。「あんたの子、これ欲しがる？　いい生地だよ。袖は裏返してあげる。」"
+ },
+ "te_meaf46.55.t": {
+  "en": "Rent",
+  "ja": "家賃"
+ },
+ "te_meaf46.6.a": {
+  "en": "They are to go, all of them, east into the hills.",
+  "ja": "全員、東の丘陵へ立ち去らせる。"
+ },
+ "te_meaf46.6.b": {
+  "en": "We give no order. The commanders will manage.",
+  "ja": "命令は出さない。指揮官たちが何とかする。"
+ },
+ "te_meaf46.6.c": {
+  "en": "Nobody is to be driven from a house. That is the order.",
+  "ja": "誰一人、家から追い立ててはならない。それが命令だ。"
+ },
+ "te_meaf46.6.d": {
+  "en": "Our troops have taken Lydda and Ramle, on the road from Tel Aviv to the airfield and to Jerusalem. Fifty thousand people live there, and many more have come in from villages that we took before. The commanders want the towns empty and the roads into the hills open for whoever walks. In the cabinet, the minister of agriculture has asked what we would call it if others did it to us.",
+  "ja": "我が軍は、テルアビブから飛行場とエルサレムへ至る道沿いの町、リッダとラムラを占領しました。そこには5万人が住んでおり、さらに以前占領した村々から多くの人が流れ込んでいます。指揮官たちは町を空にし、歩いて出る者には丘陵への道を開けることを望んでいます。閣議では農業大臣が、他の者が我々に同じことをしたら何と呼ぶだろうか、と問いました。"
+ },
+ "te_meaf46.6.f": {
+  "en": "\\\"There are three taps in the square and they're all dry. I have a company to hold two towns, and I've put half of it on the mosque, because that's where the men have been told to sit. The old ones ask me for water and the young ones don't ask me for anything. A woman wanted to know if she should lock her house. I said yes. Then I thought about it and I didn't know why I had said it. The road east goes past my post and it is thirty-five degrees in the shade of the truck. I'd like it in writing, whatever it is. Send up the water cart in any case.\\\"",
+  "ja": "「広場に水道の栓が3つありますが、どれも出ません。2つの町を押さえるのに1個中隊で、その半分はモスクに張りつけています。男たちはそこに座れと言われているからです。年寄りは水をくれと言い、若い者は何も言いません。ある女が、家に鍵をかけたほうがいいかと聞きました。かけろと答えました。あとで考えてみて、なぜそう言ったのか分かりませんでした。東へ向かう道は私の哨所の前を通っていて、トラックの日陰でも35度あります。どういう命令であれ、書面でいただきたい。いずれにせよ給水車を寄こしてください。」"
+ },
+ "te_meaf46.6.t": {
+  "en": "The Road from Lydda",
+  "ja": "リッダからの道"
+ },
+ "te_meaf46.60.a": {
+  "en": "Govern it as before, and send no more reports.",
+  "ja": "これまで通り統治し、報告書はもう送らない。"
+ },
+ "te_meaf46.60.b": {
+  "en": "Annex it. Nobody will send an army over it.",
+  "ja": "併合する。軍を送ってくる者などいない。"
+ },
+ "te_meaf46.60.c": {
+  "en": "Put it under the trustees, like everyone else.",
+  "ja": "ほかの国と同じく信託統治に移す。"
+ },
+ "te_meaf46.60.d": {
+  "en": "South West Africa was German until 1915. We have governed it since under a mandate of the League of Nations, which is no longer there. Prime Minister Smuts asked the United Nations for leave to annex it, and he helped to write the United Nations' charter himself. The Assembly has refused. The Indian delegate asked him why his own country's African citizens can't vote on it. Every other mandate has gone to the new trusteeship council, which sends inspectors.",
+  "ja": "南西アフリカは1915年までドイツ領でした。以来、我が国は国際連盟の委任統治として治めてきましたが、その連盟はもうありません。スマッツ首相は併合の承認を国際連合に求めました。国際連合憲章の起草を自ら手伝った人物でもあります。総会はこれを拒否しました。インドの代表は首相に、なぜ自国のアフリカ人市民がこの件に投票できないのかと問いました。ほかの委任統治領はすべて新しい信託統治理事会に移り、理事会は視察団を送っています。"
+ },
+ "te_meaf46.60.f": {
+  "en": "From a chief of the Herero, in exile, to the Assembly, by the hand of a priest: They asked my people if we wished to be joined to the Union. They called us together by districts, and a magistrate explained it. We asked if we might be put under the king in England, and he said that it wasn't on the paper. We asked who else had been asked and what they had said. He told us that the count would be published. My father's grave is at Okahandja, and I may visit it once a year with a permit. I should like someone from your council to come and see it.",
+  "ja": "亡命中のヘレロ族の首長より、司祭の筆を借りて総会へ。当局は我が民に、連邦への併合を望むかと尋ねました。地区ごとに人々を集め、治安判事が説明しました。私たちがイングランドの国王の下に置いてもらえるかと聞くと、紙には書いていないと言われました。ほかに誰が聞かれ、何と答えたのかと尋ねました。集計は公表されるとのことでした。父の墓はオカハンジャにあり、私は許可証を得て年に一度だけ参ることができます。皆様の理事会のどなたかに、見に来ていただきたいのです。"
+ },
+ "te_meaf46.60.t": {
+  "en": "A Mandate from a Dead League",
+  "ja": "消えた連盟の委任統治"
+ },
+ "te_meaf46.61.a": {
+  "en": "Stand by Judge Fagan's report.",
+  "ja": "フェイガン判事の報告を支持する。"
+ },
+ "te_meaf46.61.b": {
+  "en": "Promise that nothing will change.",
+  "ja": "何も変わらないと約束する。"
+ },
+ "te_meaf46.61.c": {
+  "en": "Leave the reports. It's the country seats that count.",
+  "ja": "報告書は放っておけ。大事なのは地方の議席だ。"
+ },
+ "te_meaf46.61.d": {
+  "en": "We asked Judge Fagan to look into the laws that govern where Africans may live and work. He says that they are in the cities to stay, that industry can't do without them, and that the pass laws should be eased. The National Party asked Paul Sauer the same question. He says that Africans belong in homelands and should be in the city only while somebody employs them. They have a word for it, apartheid. There is an election in May.",
+  "ja": "我々はフェイガン判事に、アフリカ人の居住と就労を定める法律の調査を依頼しました。判事は、アフリカ人は都市に定着しており、産業は彼らなしには成り立たず、パス法は緩和すべきだと述べています。国民党は同じ問いをパウル・ザウアーに投げかけました。ザウアーは、アフリカ人はホームランドに属し、都市には誰かに雇われている間だけいるべきだと述べています。彼らはこれをアパルトヘイトと呼んでいます。五月には選挙があります。"
+ },
+ "te_meaf46.61.f": {
+  "en": "Prime Minister Smuts's agent in a country town was going through the voters' roll with a ruler under the names.\\n\\n\\\"The Venters. All five were ours in forty-three.\\\"\\n\\n\\\"Not now,\\\" said the shopkeeper. \\\"There were two years without white bread, and their boy came back from Italy and can't find a place.\\\"\\n\\n\\\"The general won the war.\\\"\\n\\n\\\"He did. They'd like to hear what he's going to do about the farm labor. It's gone to Johannesburg.\\\"\\n\\nThe agent moved the ruler down. \\\"Botha, J. Botha, P.\\\"\\n\\n\\\"No,\\\" said the shopkeeper. \\\"No. And don't go up there, he has a dog.\\\"",
+  "ja": "スマッツ首相の地方町の運動員が、名前の下に定規を当てながら有権者名簿をたどっていた。\\n\\n「フェンター家。四十三年は五人とも我々の票だった。」\\n\\n「今は違う」と店の主人が言った。「二年も白いパンがなかったし、息子はイタリアから帰っても働き口がない。」\\n\\n「将軍は戦争に勝った。」\\n\\n「勝ったとも。あの家が聞きたいのは、農場の人手をどうするのかだ。みんなヨハネスブルグへ行っちまった。」\\n\\n運動員は定規を下へずらした。「ボータ、J。ボータ、P。」\\n\\n「だめだ」と主人は言った。「だめだ。それに、あそこへは行くな。犬を飼ってる。」"
+ },
+ "te_meaf46.61.t": {
+  "en": "Two Reports",
+  "ja": "二つの報告書"
+ },
+ "te_meaf46.62.a": {
+  "en": "South Africa is our own. Dr. Malan forms his government.",
+  "ja": "南アフリカは我々のものだ。マラン博士が組閣する。"
+ },
+ "te_meaf46.62.b": {
+  "en": "He governs, with five seats. He had better go slowly.",
+  "ja": "彼が政権を握るが、差は五議席だ。慎重に進むがいい。"
+ },
+ "te_meaf46.62.c": {
+  "en": "Ask Smuts's party into a national government.",
+  "ja": "スマッツの党に挙国一致内閣への参加を求める。"
+ },
+ "te_meaf46.62.d": {
+  "en": "Smuts's United Party won a hundred thousand more votes and lost the election. A seat in the country needs fewer voters than a seat in town, and the country went to Dr. Malan's National Party. Smuts lost his own seat at Standerton. Dr. Malan is a minister of the church, seventy-four years old, and he has promised apartheid. With Havenga's Afrikaner Party he has a majority of five, or of eight, depending on who is counting. No cabinet before this was all Afrikaners.",
+  "ja": "スマッツの統一党は十万票も多く得ながら、選挙に敗れました。地方の議席は都市の議席より少ない有権者で決まり、地方はマラン博士の国民党に流れたのです。スマッツ自身もスタンダートンで議席を失いました。マラン博士は教会の牧師で、七十四歳、アパルトヘイトを公約しています。ハーヴェンガのアフリカーナー党と合わせて過半数を五議席上回ります。数え方によっては八議席です。全員がアフリカーナーの内閣は、これが初めてです。"
+ },
+ "te_meaf46.62.f": {
+  "en": "\\\"Today South Africa belongs to us once more. For the first time since Union, South Africa is our own. May God grant that it always remains our own.\\\"\\n— Dr. D. F. Malan",
+  "ja": "「今日、南アフリカは再び我々のものとなった。連邦成立以来初めて、南アフリカは我々自身のものである。神よ、これがいつまでも我々自身のものであり続けますように。」\\n――D・F・マラン博士"
+ },
+ "te_meaf46.62.t": {
+  "en": "The Country Seats",
+  "ja": "地方の議席"
+ },
+ "te_meaf46.63.a": {
+  "en": "Carry on as before, and mend the roads in the country.",
+  "ja": "これまで通りにやり、地方の道路を直す。"
+ },
+ "te_meaf46.63.b": {
+  "en": "Let Hofmeyr begin. A little at a time.",
+  "ja": "ホフマイヤーに始めさせる。少しずつ。"
+ },
+ "te_meaf46.63.d": {
+  "en": "The count went on until the second morning. The United Party has fewer seats than before, and enough. Smuts kept Standerton by a few hundred votes. He is seventy-eight. His deputy, Jan Hofmeyr, says aloud that Africans will have to be represented in Parliament one day, and Dr. Malan's people won thirty country seats by quoting him. Part of the party would like Hofmeyr to be quieter. Others think that the next election will be lost if nothing is done before it.",
+  "ja": "開票は二日目の朝まで続きました。統一党は議席を減らしましたが、足りる数は確保しました。スマッツは数百票差でスタンダートンを守りました。七十八歳です。副党首のヤン・ホフマイヤーは、アフリカ人はいつか議会に代表を持たねばならないと公言しており、マラン博士の陣営はその言葉を引いて地方で三十議席を獲得しました。党の一部はホフマイヤーにもう少し静かにしてほしいと思っています。次の選挙までに何かしなければ負ける、と考える人々もいます。"
+ },
+ "te_meaf46.63.f": {
+  "en": "Heard on the station platform at Pretoria, the morning after the count.\\n\\n\\\"My old man voted for Malan and my mother didn't, and there was no breakfast.\\\"\\n\\n\\\"They say Hofmeyr will let them into our schools. He's never said so. I've read the speech.\\\"\\n\\n\\\"I carry the general's bags when he comes through. He asks about my daughter. No, I don't have a vote. I have a daughter.\\\"\\n\\n\\\"Five years more, that's all it is. They'll be back with the same posters.\\\"",
+  "ja": "開票の翌朝、プレトリア駅のホームで聞かれた声。\\n\\n「親父はマランに入れて、おふくろは入れなかった。で、朝飯はなしだ。」\\n\\n「ホフマイヤーはあいつらをうちの学校に入れるって話だ。そんなことは一言も言ってないよ。演説は読んだ。」\\n\\n「将軍がここを通るときは、私が荷物を運ぶんです。娘は元気かと聞いてくださる。いえ、私に投票権はありません。娘がいるだけです。」\\n\\n「あと五年、それだけのことさ。あの連中はまた同じポスターで戻ってくる。」"
+ },
+ "te_meaf46.63.t": {
+  "en": "Smuts Holds On",
+  "ja": "スマッツ、踏みとどまる"
+ },
+ "te_meaf46.64.a": {
+  "en": "All of it, as fast as Parliament can sit.",
+  "ja": "全部通す。議会が開ける限り急いで。"
+ },
+ "te_meaf46.64.b": {
+  "en": "The register and the passes. Leave the streets alone.",
+  "ja": "登録簿とパスだけだ。通りには手をつけない。"
+ },
+ "te_meaf46.64.c": {
+  "en": "Put the bills away. The country works as it is.",
+  "ja": "法案はしまえ。この国は今のままで回っている。"
+ },
+ "te_meaf46.64.d": {
+  "en": "The National Party's government has its bills ready. One forbids marriages between whites and everyone else. One enters every person in a register as White, Colored or Native. A third marks out each street in each town for one group and moves the others. More are being drafted, on schools, on trains and on who may be called a Communist. The opposition says that the courts will throw some of it out.",
+  "ja": "国民党政府の法案が出そろいました。一つは白人とそれ以外の者との結婚を禁じます。一つは全国民を白人、カラード、原住民のいずれかとして登録簿に記載します。三つ目は、すべての町のすべての通りを一つの集団に割り当て、ほかの者を移住させます。学校、列車、そして誰を共産主義者と呼べるかについての法案もさらに起草中です。野党は、その一部は裁判所が無効にするだろうと言っています。"
+ },
+ "te_meaf46.64.f": {
+  "en": "From the notes of a clerk at the classification board, first week:\\n\\nTwo brothers, one White and one Colored. Both have appealed.\\nA teacher, who asked what she was yesterday.\\nA man whose neighbor had written in. The neighbor didn't sign.\\nThe pencil. It is put in the hair, and we note if it falls. The chairman says that this isn't an instruction, and that he has seen it work.\\nA baby. Put down as the mother.\\nA couple married nineteen years. She didn't sit.\\nForms are short. We ask for two thousand more, and another chair.",
+  "ja": "人種分類委員会の書記の覚書、第一週。\\n\\n兄弟二人、一人は白人、一人はカラード。二人とも異議申し立て。\\n教師一人、昨日は何だったのかと質問。\\n隣人から投書のあった男一人。投書に署名はなし。\\n鉛筆。髪に挿し、落ちるかどうかを記録する。委員長は、これは指示ではないが、効き目があるのを見たことがあると言う。\\n赤ん坊一人。母親と同じ分類で記載。\\n結婚十九年の夫婦一組。妻は座らなかった。\\n用紙が足りない。二千枚と椅子をもう一脚請求する。"
+ },
+ "te_meaf46.64.t": {
+  "en": "A Card for Everyone",
+  "ja": "全員にカードを"
+ },
+ "te_meaf46.65.a": {
+  "en": "Arrest them all. There are more jails.",
+  "ja": "全員を逮捕する。牢屋はまだある。"
+ },
+ "te_meaf46.65.b": {
+  "en": "Emergency powers, and the whip for a second offense.",
+  "ja": "非常権限を持ち、再犯者には鞭打ちだ。"
+ },
+ "te_meaf46.65.c": {
+  "en": "Take the signs down, and ask Mr. Luthuli to come and talk.",
+  "ja": "標識を外し、ルツーリ氏を話し合いに招く。"
+ },
+ "te_meaf46.65.d": {
+  "en": "On June 26 people in Johannesburg and Port Elizabeth began to break the apartheid laws on purpose. They go in through the door marked for Europeans at the station, sit down, and wait to be arrested. They sing. They tell the police beforehand where they will be. The African National Congress and the Indian Congress run it together, and there are more volunteers every week than the magistrates can sentence. Our supporters want to know why it is allowed to go on.",
+  "ja": "6月26日、ヨハネスブルグとポート・エリザベスで、人々がアパルトヘイト法を故意に破り始めました。駅でヨーロッパ人用と書かれた入口から入り、腰を下ろし、逮捕を待つのです。彼らは歌います。どこに現れるかを前もって警察に知らせます。アフリカ民族会議とインド人会議が共同で運営しており、治安判事が裁ききれないほどの志願者が毎週集まっています。支持者たちは、なぜこれを放置しているのかと問うています。"
+ },
+ "te_meaf46.65.f": {
+  "en": "\\\"They were thirty of them, magistrate, and one of me. I said, you can't come in at this door. The one in front, a lady, a nurse I think, she says, good morning, constable, we know, will you take us all or shall we come in two lots? I said I'd only the one van. So they waited. They'd brought sandwiches. One of them asked how my wife was, he delivers for the pharmacy, he knew she'd been poorly. I wrote down thirty names on the back of the roster. That's the list. I had to ask them how to spell some of it.\\\"",
+  "ja": "「判事さん、向こうは三十人で、こっちは私一人でした。この戸口からは入れないと言うと、先頭のご婦人が、看護婦だと思いますが、おはようございます、巡査さん、承知しています、全員連れていきますか、それとも二組に分けて来ましょうか、と言うんです。護送車は一台しかないと言いました。それで彼らは待っていました。サンドイッチを持参していました。一人は家内の具合はどうかと聞いてきました。薬局の配達をしている男で、家内が寝込んでいたのを知っていたんです。勤務表の裏に三十人の名前を書きました。それがその名簿です。綴りは本人に聞かなきゃならないのもありました。」"
+ },
+ "te_meaf46.65.t": {
+  "en": "Europeans Only",
+  "ja": "ヨーロッパ人専用"
+ },
+ "te_meaf46.66.a": {
+  "en": "Take every name, and every piece of paper.",
+  "ja": "全員の名前と、紙切れ一枚残らず押収せよ。"
+ },
+ "te_meaf46.66.b": {
+  "en": "Let them finish. It's a field and a loudspeaker.",
+  "ja": "最後までやらせる。原っぱと拡声器だけだ。"
+ },
+ "te_meaf46.66.c": {
+  "en": "Send for a copy, and answer it.",
+  "ja": "写しを取り寄せ、回答する。"
+ },
+ "te_meaf46.66.d": {
+  "en": "Three thousand people from every part of the country have met on a football field at Kliptown, outside Johannesburg. For a year volunteers have asked people what they would want written in a charter. It is being read out clause by clause and approved by a show of hands. It says that the land and the mines belong to those who work them. The Special Branch has the field surrounded and believes that it is treason.",
+  "ja": "国じゅうから三千人が、ヨハネスブルグ郊外クリップタウンのサッカー場に集まりました。一年のあいだ、志願者たちは人々に、憲章に何を書いてほしいかを聞いて回りました。その憲章が一条ずつ読み上げられ、挙手で承認されています。土地と鉱山はそこで働く者のものである、とあります。公安部は会場を包囲し、これは反逆罪だと考えています。"
+ },
+ "te_meaf46.66.f": {
+  "en": "\\\"We, the People of South Africa, declare for all our country and the world to know: that South Africa belongs to all who live in it, black and white, and that no government can justly claim authority unless it is based on the will of all the people.\\\"\\n— The Freedom Charter",
+  "ja": "「我ら南アフリカの人民は、国と世界のすべての人々に宣言する。南アフリカは、黒人も白人も、そこに住むすべての者のものであり、いかなる政府も、全人民の意思に基づかないかぎり、正当に権威を主張することはできない。」\\n――自由憲章"
+ },
+ "te_meaf46.66.t": {
+  "en": "A Field at Kliptown",
+  "ja": "クリップタウンの原っぱ"
+ },
+ "te_meaf46.67.a": {
+  "en": "Keep them in London for five years, and say little about it.",
+  "ja": "五年間ロンドンに留め置き、多くは語らない。"
+ },
+ "te_meaf46.67.b": {
+  "en": "His people want them both. That settles it.",
+  "ja": "部族は二人を望んでいる。それで決まりだ。"
+ },
+ "te_meaf46.67.d": {
+  "en": "Seretse Khama is heir to the chieftainship of the Bamangwato in our protectorate of Bechuanaland. He read law in London and married Ruth Williams, a clerk at Lloyd's. His uncle was against it, and his people, after long assemblies, have accepted her. South Africa has just made such marriages a crime, and Bechuanaland is next door. Dr. Malan's government has told London what it thinks. We buy its uranium and its gold, and it has asked before now when it may have the protectorates.",
+  "ja": "セレツェ・カーマは、我が保護領ベチュアナランドのバマングワト族の首長位継承者です。ロンドンで法律を学び、ロイズの事務員ルース・ウィリアムズと結婚しました。叔父は反対し、部族の人々は長い集会を重ねた末、彼女を受け入れました。南アフリカはこうした結婚を犯罪としたばかりで、ベチュアナランドはその隣です。マラン博士の政府はロンドンに考えを伝えてきました。我が国は同国のウランと金を買っており、同国はこれまでにも、保護領をいつ引き渡してもらえるのかと尋ねてきました。"
+ },
+ "te_meaf46.67.f": {
+  "en": "Kept by a typist at the Commonwealth Relations Office, from the day the couple were seen: The minister had them in for twenty minutes. I was asked to bring tea and then asked not to. The report of the inquiry says that he is fit to be chief, it is on page fourteen, and it is not going to be published. I typed page fourteen. He was offered eleven hundred pounds a year to live in London and never mention it. He said that it was kind of them. She has a good gray coat, and is expecting. They went home on the 19 bus, and I know because I was on it.",
+  "ja": "連邦関係省のタイピストが、二人を見かけた日から書き留めたもの。大臣は二人を二十分間通した。私はお茶を頼まれ、それから持ってこなくていいと言われた。調査報告には、彼は首長にふさわしいとある。十四ページに書いてあるが、公表はされない。十四ページは私が打った。彼は、ロンドンに住んでこの話を一切口にしなければ年千百ポンドを出すと言われた。ご親切にどうも、と彼は答えた。彼女は上等の灰色のコートを着ていて、おめでたらしい。二人は19番のバスで帰った。私も乗っていたので知っている。"
+ },
+ "te_meaf46.67.t": {
+  "en": "The Chief's Wife",
+  "ja": "首長の妻"
+ },
+ "te_meaf46.7.a": {
+  "en": "Disband them tonight. This state has one army.",
+  "ja": "今夜のうちに解散させろ。この国の軍は一つだ。"
+ },
+ "te_meaf46.7.b": {
+  "en": "Open an inquiry, and don't hurry it.",
+  "ja": "調査を始め、急がせるな。"
+ },
+ "te_meaf46.7.c": {
+  "en": "He left a plan. Tell the Egyptians that we'll talk.",
+  "ja": "彼は調停案を残した。エジプトに話し合うと伝えろ。"
+ },
+ "te_meaf46.7.d": {
+  "en": "Count Folke Bernadotte, the United Nations' mediator, was shot in his car in Jerusalem this afternoon, and a French colonel died beside him. The killers wore our army's uniform and belong to the Stern Gang. The count had sent his plan off the day before. It would give the Negev to the Arabs, put Jerusalem under the United Nations and let the refugees go home. There are still two armed organizations in the country that don't take the government's orders.",
+  "ja": "国際連合の調停官フォルケ・ベルナドッテ伯爵が今日の午後、エルサレムで車内にいるところを撃たれ、傍らにいたフランス軍の大佐も死亡しました。犯人は我が軍の制服を着た、シュテルン・ギャングの者たちです。伯爵はその前日に調停案を送付していました。それはネゲヴをアラブ側に与え、エルサレムを国際連合の管理下に置き、難民を帰還させるものでした。国内にはなお、政府の命令に従わない武装組織が二つあります。"
+ },
+ "te_meaf46.7.f": {
+  "en": "\\\"I was the driver of the second car. They had a jeep across the road, and I thought it was one more checkpoint, we'd had four that day. Everybody reached for his papers. One of them came along the line of cars, looking in at each window, politely, the way a conductor does. Then he put the barrel through. The count had been telling us about the Red Cross and the buses he got out of Germany, all painted white. We drove to the hospital with the door open. I'm told it took six minutes.\\\"",
+  "ja": "「私は2台目の車の運転手でした。ジープが道を塞いでいたので、また検問かと思いました。その日は4回ありましたから。みんな書類に手を伸ばしました。一人が車の列に沿ってやってきて、窓を一つずつ、丁寧に、車掌のように覗いていきました。それから銃身を差し入れたのです。伯爵は、赤十字のこと、ドイツから人々を連れ出した、全部真っ白に塗ったバスのことを話してくれていました。私たちはドアを開けたまま病院へ走りました。6分だったそうです。」"
+ },
+ "te_meaf46.7.t": {
+  "en": "Three Men in a Jeep",
+  "ja": "ジープの三人"
+ },
+ "te_meaf46.70.a": {
+  "en": "Arrest the six, and send a commission.",
+  "ja": "六人を逮捕し、調査委員会を送る。"
+ },
+ "te_meaf46.70.b": {
+  "en": "Pay the pensions, and ask them to help write a constitution.",
+  "ja": "年金を払い、憲法の起草に協力を求める。"
+ },
+ "te_meaf46.70.c": {
+  "en": "An emergency, and troops from Nigeria. No commission.",
+  "ja": "非常事態を宣し、ナイジェリアから兵を送る。委員会はなしだ。"
+ },
+ "te_meaf46.70.d": {
+  "en": "The Gold Coast is our richest colony in Africa and we thought it our quietest. Prices have doubled, and there has been a boycott of the European shops. On Saturday old soldiers marched on the governor's castle with a petition about their pensions. A police superintendent ordered his men to fire, they were slow, and he took a rifle and shot three of them dead himself. The shops of Accra burned for two days. The governor says that six lawyers and politicians are behind it.",
+  "ja": "ゴールドコーストはアフリカで最も豊かな植民地で、最も静かだと我々は思っていました。物価は倍になり、ヨーロッパ人商店の不買運動が起きました。土曜日、退役兵たちが年金の請願書を携えて総督の城へ行進しました。警視が部下に発砲を命じ、部下がためらうと、自ら小銃を取って三人を射殺しました。アクラの商店は二日間燃えました。総督は、背後には六人の弁護士と政治家がいると言っています。"
+ },
+ "te_meaf46.70.f": {
+  "en": "\\\"I was at Myohaung with the Eighty-first Division, in Burma, sir, I have my discharge here. I have two medals and I owe for the roof. We weren't shouting. We were in step. Sergeant Adjetey had the petition because he has the best hand. At the crossroads the white officer said halt, and we halted. He said go by the other road, and somebody at the back said, this is the road. Then I was on the ground, it comes back to you, you go down before you know. When I got up I went to look for the petition. It had been in his left hand.\\\"",
+  "ja": "「私は第八十一師団で、ビルマのミョーハウンにおりました。除隊証はここにあります。勲章は二つ、屋根の借金があります。騒いでなどいません。足並みをそろえていました。アジェテイ軍曹が一番字がうまいので請願書を持っていました。十字路で白人の将校が止まれと言い、私たちは止まりました。別の道を行けと言うので、後ろの誰かが、道はここだ、と言いました。気づいたら地面に伏せていました。体が覚えているんです、考える前に伏せる。起き上がって請願書を探しに行きました。あの人の左手にありました。」"
+ },
+ "te_meaf46.70.t": {
+  "en": "The Crossroads at Christiansborg",
+  "ja": "クリスチャンボーの十字路"
+ },
+ "te_meaf46.71.a": {
+  "en": "Arrest Nkrumah. The law is the law.",
+  "ja": "エンクルマを逮捕せよ。法は法だ。"
+ },
+ "te_meaf46.71.b": {
+  "en": "Ask him what he'd change in the constitution.",
+  "ja": "憲法のどこを変えたいのか聞く。"
+ },
+ "te_meaf46.71.d": {
+  "en": "A committee of Africans has drawn up a new constitution for the Gold Coast, with an elected assembly. Kwame Nkrumah, who came home from America and London to work for the lawyers' party and has started his own, says that it is a fraud and that he wants self-government now. He has called a general strike. The trains have stopped. The governor can lock him up for sedition, and he will probably win the election from there.",
+  "ja": "アフリカ人の委員会が、公選議会を持つゴールドコーストの新憲法を起草しました。アメリカとロンドンから帰国して弁護士たちの党のために働き、その後自分の党を立ち上げたクワメ・エンクルマは、これはまやかしであり、今すぐ自治を望むと言っています。彼はゼネストを呼びかけました。列車は止まっています。総督は扇動罪で彼を投獄できますが、彼はおそらく獄中から選挙に勝つでしょう。"
+ },
+ "te_meaf46.71.f": {
+  "en": "Instructions found by the police at the party's office in Accra, typed, with corrections in ink: Read this to your section and then eat it. No sticks. No stones. If you are struck you may sit down. The market women will cook, and the yam has been paid for. Railwaymen, bring the fireboxes down slowly, those are our engines. If the leader is arrested the vice chairman will speak, and after him the treasurer, and after him whoever has the loudest voice. Don't insult the governor's wife, who runs the clinic. Wear the white cap.",
+  "ja": "警察がアクラの党事務所で発見した指示書。タイプ打ちで、インクの訂正あり。これを班に読み聞かせたら食べること。棒は持つな。石も持つな。殴られたら座ってよい。市場の女たちが炊き出しをする。ヤムの代金は支払い済み。鉄道員はかまの火をゆっくり落とせ、機関車は我々のものだ。指導者が逮捕されたら副議長が演説し、次は会計係、その次は一番声の大きい者が話す。総督夫人は診療所をやっているので、悪く言うな。白い帽子をかぶれ。"
+ },
+ "te_meaf46.71.t": {
+  "en": "Positive Action",
+  "ja": "積極的行動"
+ },
+ "te_meaf46.72.a": {
+  "en": "Let him form a government.",
+  "ja": "彼に組閣させる。"
+ },
+ "te_meaf46.72.b": {
+  "en": "Ask Dr. Danquah and the chiefs instead.",
+  "ja": "代わりにダンクワ博士と首長らに頼む。"
+ },
+ "te_meaf46.72.c": {
+  "en": "Suspend the constitution. It was a mistake.",
+  "ja": "憲法を停止する。あれは誤りだった。"
+ },
+ "te_meaf46.72.d": {
+  "en": "The Gold Coast has voted for its first assembly. Nkrumah's party has nearly every seat that was open to election, and he won his own in Accra with twenty-two thousand votes of twenty-three. The governor, Sir Charles Arden-Clarke, says that the constitution won't work for a day without him. The alternative is a cabinet of chiefs and lawyers under Dr. Danquah, whom hardly anyone voted for. The territory would govern itself at home, and we would keep defense and foreign affairs.",
+  "ja": "ゴールドコーストで最初の議会選挙が行われました。エンクルマの党は公選議席のほぼすべてを獲得し、彼自身もアクラで二万三千票中二万二千票を得て当選しました。総督のサー・チャールズ・アーデン＝クラークは、彼なしでは憲法は一日も機能しないと言っています。もう一つの道は、ほとんど誰も投票しなかったダンクワ博士の下で、首長と弁護士による内閣をつくることです。領土は内政を自治し、防衛と外交は我が国が握ります。"
+ },
+ "te_meaf46.72.d_again": {
+  "en": "Two years ago we suspended the Gold Coast's constitution. The strikes and the boycott of our shops have cost more since then than any assembly would have, so the governor let the country vote again. Nkrumah's party has nearly every seat, and by more votes than the last time. Sir Charles Arden-Clarke says that he will not fill the same prison twice. The alternative is still a cabinet of chiefs and lawyers under Dr. Danquah. The territory would govern itself at home, and we would keep defense and foreign affairs.",
+  "ja": "二年前、我々はゴールドコーストの憲法を停止しました。それ以来のストライキと我が国商店の不買運動は、どんな議会よりも高くついたため、総督はこの国に再び投票させました。エンクルマの党はほぼ全議席を獲得し、得票は前回を上回りました。サー・チャールズ・アーデン＝クラークは、同じ牢を二度満たすつもりはないと言っています。もう一つの道は今も、ダンクワ博士の下で首長と弁護士による内閣をつくることです。領土は内政を自治し、防衛と外交は我が国が握ります。"
+ },
+ "te_meaf46.72.f": {
+  "en": "Sir Charles, the governor, had meant to have something ready to say about the last few years, in case it came to that, and he had got as far as a card. He read it to his secretary.\\n\\n\\\"'I expect that you know more about me than I do about you.'\\\"\\n\\n\\\"They say that he has read all your speeches, sir.\\\"\\n\\n\\\"In prison?\\\"\\n\\n\\\"There was very little else to read, sir.\\\"\\n\\nThe secretary asked which chairs should be put out. A cabinet of chiefs would need the large ones, for the robes. The other man owned one suit, by all accounts, and would very likely stand. Sir Charles looked out at the sea, where a line of surfboats was coming in with cargo, and put the card into a book.",
+  "ja": "総督のサー・チャールズは、この数年のことが話題になった場合に備えて何か言葉を用意しておくつもりで、カード一枚分までは書き上げていた。それを秘書に読んで聞かせた。\\n\\n「『私があなたを知る以上に、あなたは私のことをご存じでしょう。』」\\n\\n「閣下の演説はすべて読んでいるそうでございます。」\\n\\n「獄中で？」\\n\\n「ほかに読むものがほとんどございませんでしたので。」\\n\\n秘書は、どの椅子を出すべきかと尋ねた。首長の内閣なら、長衣のために大きい椅子が要る。もう一人の男はどうやら背広を一着しか持たず、おそらく立ったままだろう。サー・チャールズは、荷を積んだ波乗り舟の列が入ってくる海を眺め、カードを本にはさんだ。"
+ },
+ "te_meaf46.72.t": {
+  "en": "The Member for Accra Central",
+  "ja": "アクラ中央区選出議員"
+ },
+ "te_meaf46.73.a": {
+  "en": "Keep the price fixed. Schools don't build themselves.",
+  "ja": "価格は据え置く。学校はひとりでには建たない。"
+ },
+ "te_meaf46.73.b": {
+  "en": "A federation. Let Asante spend what Asante earns.",
+  "ja": "連邦制だ。アシャンティの稼ぎはアシャンティに使わせる。"
+ },
+ "te_meaf46.73.c": {
+  "en": "Pay the farmers more. They're not wrong.",
+  "ja": "農家への支払いを増やす。彼らの言い分ももっともだ。"
+ },
+ "te_meaf46.73.d": {
+  "en": "Cocoa sells in London for more than it ever has. Our marketing board buys it from the farmers at a fixed price, and the government in Accra wants to keep that price for four years and spend the difference on schools, roads and a harbor. In Asante, where the cocoa grows, they say that the coast is spending their money. They have started a movement, the chiefs are for it, and they want a federation. Houses have been blown up in Kumasi.",
+  "ja": "ロンドンでのカカオの値は、かつてないほど高くなっています。我が国の販売局は農家から固定価格で買い上げており、アクラの政府はその価格を四年間据え置き、差額を学校、道路、港に使いたいと考えています。カカオの産地アシャンティでは、沿岸部が自分たちの金を使っていると言われています。彼らは運動を起こし、首長らもこれを支持し、連邦制を求めています。クマシでは家々が爆破されました。"
+ },
+ "te_meaf46.73.f": {
+  "en": "Asante farmers waiting at the buying station, with the scale not yet open.\\n\\n\\\"The board man gets a bicycle, and the board man's brother gets a bicycle.\\\"\\n\\n\\\"My daughter is in the school that they built. I won't hear a word against the school.\\\"\\n\\n\\\"Seventy-two shillings a load. In Ivory Coast it's more, and it's one night's walk.\\\"\\n\\n\\\"The chief has sworn the oath. So that's me sworn.\\\"\\n\\n\\\"If it rains on this we'll be arguing about mold.\\\"",
+  "ja": "買い付け所で秤が開くのを待つアシャンティの農民たち。\\n\\n「局の役人は自転車をもらう。役人の兄弟も自転車をもらう。」\\n\\n「うちの娘はあの人らの建てた学校に通ってる。学校の悪口は聞きたくないね。」\\n\\n「一荷で七十二シリング。象牙海岸ならもっと高い。夜通し歩けば着く。」\\n\\n「首長が誓いを立てた。だから俺も誓ったことになる。」\\n\\n「こいつに雨がかかったら、かびの話で揉めることになるぞ。」"
+ },
+ "te_meaf46.73.t": {
+  "en": "The Price of a Load",
+  "ja": "一荷の値段"
+ },
+ "te_meaf46.74.a": {
+  "en": "Name the day. The first of many.",
+  "ja": "期日を示す。これが多くの独立の最初となる。"
+ },
+ "te_meaf46.74.b": {
+  "en": "A dominion, with the governor's advice for a few years yet.",
+  "ja": "自治領とし、数年は総督の助言を残す。"
+ },
+ "te_meaf46.74.c": {
+  "en": "No date. Look at Kumasi.",
+  "ja": "期日は示さない。クマシを見よ。"
+ },
+ "te_meaf46.74.d": {
+  "en": "The Gold Coast's assembly has voted for independence, and its prime minister asks us to name the day. It would be the first of our African colonies to go, and the others are watching. It has a university, a balanced budget and two hundred million pounds in London. It also has a quarrel between the coast and Asante that isn't over. It would take the name of Ghana, an empire of the Middle Ages. South Africa has written to ask if we know what we are doing.",
+  "ja": "ゴールドコーストの議会は独立を可決し、首相は期日を示すよう求めています。我が国のアフリカ植民地で最初に独立することになり、ほかの植民地も注視しています。大学と均衡予算を持ち、ロンドンには二億ポンドがあります。沿岸部とアシャンティの争いは、まだ終わっていません。国名は中世の帝国にちなむガーナとなります。南アフリカは、自分たちが何をしているか分かっているのかと書き送ってきました。"
+ },
+ "te_meaf46.74.f": {
+  "en": "The harbor clock is a minute and a half slow. The tide-table man had reported it in March, and in June, and he went up again with a lamp and the oil can to see if it had mended itself. From the platform he could see the polo ground, where they were building a stand. Nobody had told the carpenters what it was for.\\n\\n\\\"They'll all be looking up here, if it comes,\\\" he said to the boy who carried the lamp. \\\"Midnight. It'll be midnight, they like that.\\\"\\n\\n\\\"When?\\\"\\n\\n\\\"That's what they're asking London.\\\"\\n\\nHe put his hand on the long hand of the clock, and thought better of it, and wrote it down in the book for the third time.",
+  "ja": "港の時計は一分半遅れている。潮汐表の係は三月にも六月にもそれを報告していたが、ひとりでに直っていないかと、ランプと油差しを持ってまた登っていった。足場からはポロ競技場が見え、観覧席を建てているところだった。何のためのものか、大工たちは誰にも聞かされていなかった。\\n\\n「もしその日が来たら、みんなここを見上げるぞ」と彼はランプ持ちの少年に言った。「真夜中だ。真夜中になる。連中はそういうのが好きだからな。」\\n\\n「いつ？」\\n\\n「それを今ロンドンに聞いてるのさ。」\\n\\n彼は時計の長針に手をかけたが、思い直して、帳面に三度目の記入をした。"
+ },
+ "te_meaf46.74.t": {
+  "en": "A Name from an Older Empire",
+  "ja": "いにしえの帝国の名"
+ },
+ "te_meaf46.8.a": {
+  "en": "Book the rooms.",
+  "ja": "部屋を予約せよ。"
+ },
+ "te_meaf46.8.b": {
+  "en": "One more push first.",
+  "ja": "まず、もうひと押しだ。"
+ },
+ "te_meaf46.8.d": {
+  "en": "The war costs more than we can pay, and the front hardly moves. The United Nations' acting mediator, an American named Ralph Bunche, has taken a wing of a hotel on the island of Rhodes. He offers both sides a floor each and says that nobody will have to shake hands. If we ask for terms, the line would run about where the soldiers are standing now. The army says that one more push might change where that is.",
+  "ja": "戦費は支払える額を超え、前線はほとんど動きません。国際連合の調停官代行であるラルフ・バンチというアメリカ人が、ロードス島のホテルの一翼を借りました。彼は双方に一階ずつを提供し、誰も握手をする必要はないと言っています。我が方が条件を尋ねれば、境界線はおおむね今兵士が立っている位置になるでしょう。軍は、もうひと押しすればその位置が変わるかもしれないと言っています。"
+ },
+ "te_meaf46.8.f": {
+  "en": "To the delegations, from the manager of the Hôtel des Roses. Dinner is at eight for the second floor and at nine for the first, as Dr. Bunche has asked, so that the gentlemen need not meet on the stairs. The billiard room is to be shared. We regret that there is no heating in this wing. The kitchen can do lamb, which I am told suits everyone. Dr. Bunche has ordered plates from the pottery in town with the words Rhodes Armistice Talks on them. He says that if you agree you may each take one home, and that if you don't he will break them over your heads.",
+  "ja": "各代表団の皆様へ、オテル・デ・ローズ支配人より。夕食は、バンチ博士のご要望により、皆様が階段で顔を合わせずに済むよう、二階の方々は8時、一階の方々は9時といたします。撞球室は共用です。この棟に暖房がないことをお詫びいたします。厨房では羊肉をご用意できます。どなたのお口にも合うと聞いております。バンチ博士は町の窯元に「ロードス休戦会談」の文字入りの皿を注文されました。博士いわく、合意されれば一枚ずつお持ち帰りいただけますが、合意されなければ皆様の頭で割るとのことです。"
+ },
+ "te_meaf46.8.t": {
+  "en": "A Hotel on Rhodes",
+  "ja": "ロードス島のホテル"
+ },
+ "te_meaf46.80.a": {
+  "en": "Declare the emergency, and arrest Kenyatta tonight.",
+  "ja": "非常事態を宣言し、今夜ケニヤッタを逮捕せよ。"
+ },
+ "te_meaf46.80.b": {
+  "en": "Send the land commission, and hear them out.",
+  "ja": "土地委員会を送り、言い分を聞く。"
+ },
+ "te_meaf46.80.c": {
+  "en": "It's a matter for the police.",
+  "ja": "これは警察の仕事だ。"
+ },
+ "te_meaf46.80.d": {
+  "en": "In the reserves around Mount Kenya people are being made to swear an oath at night, with goat's blood and a strip of hide, to drive the Europeans out and to kill anyone who betrays it. The best of the Kikuyu's hills was taken for settlers forty years ago. Senior Chief Waruhiu, who called the oath a crime, was shot dead in his car this month. The new governor, Sir Evelyn Baring, wants an emergency. The police want to arrest Jomo Kenyatta.",
+  "ja": "ケニア山周辺の居留地では、人々が夜、山羊の血と皮ひもを使い、ヨーロッパ人を追い出し、裏切る者は殺すという誓いを立てさせられています。キクユ族の丘陵の最良の土地は、四十年前に入植者のために奪われました。この誓いを犯罪と呼んだ上級首長ワルヒウは、今月、車の中で射殺されました。新総督のサー・イヴリン・ベアリングは非常事態の宣言を望んでいます。警察はジョモ・ケニヤッタの逮捕を求めています。"
+ },
+ "te_meaf46.80.f": {
+  "en": "Inventory of the hut at Karuri, taken by daylight by an assistant superintendent of police:\\n\\nAn arch made of banana stems, tied, about five feet high. One goes through it seven times.\\nThe skin of a goat, twisted.\\nA gourd with earth in it.\\nOne lamp. One exercise book, first page torn out.\\nSixty-two cents in a tin.\\nThe marks of many bare feet, and of one pair of shoes.\\nThe owner says that it was a wedding. We asked whose, and he said that he hadn't been told.",
+  "ja": "カルリの小屋の押収品目録。日中、警察の警視補が作成。\\n\\nバナナの茎を束ねて作ったアーチ、高さ約五フィート。これを七回くぐる。\\n山羊の皮、ねじったもの。\\n土の入ったひょうたん。\\nランプ一個。練習帳一冊、最初のページは破り取られている。\\n缶に入った六十二セント。\\n多数の裸足の足跡と、靴の跡が一組。\\n家の主は結婚式だったと言っている。誰のかと尋ねると、聞かされていないとのこと。"
+ },
+ "te_meaf46.80.t": {
+  "en": "The Oath",
+  "ja": "誓い"
+ },
+ "te_meaf46.81.a": {
+  "en": "Arm the home guards properly, and build them posts.",
+  "ja": "郷土防衛隊に十分な武器を与え、詰所を建てる。"
+ },
+ "te_meaf46.81.b": {
+  "en": "Court-martial whoever did the shooting in the morning.",
+  "ja": "朝の発砲に加わった者を軍法会議にかける。"
+ },
+ "te_meaf46.81.d": {
+  "en": "On the night of the twenty-sixth the forest fighters came down on Lari, where families loyal to us live. They barred the doors of the huts and set fire to the thatch. More than seventy people are dead, women and children for the most part. Before it was light the home guards went out with rifles, and by noon there were about twice as many dead again. The officers on the spot know what happened that morning, and it isn't in their report.",
+  "ja": "二十六日の夜、森の戦士たちが、我が方に忠実な家族の住むラリを襲いました。彼らは小屋の戸を塞ぎ、茅葺きの屋根に火を放ちました。死者は七十人を超え、大半は女性と子供です。夜明け前に郷土防衛隊が小銃を持って出動し、正午までに死者はさらにその二倍ほどになりました。現地の将校はその朝に何が起きたかを知っていますが、報告書には書かれていません。"
+ },
+ "te_meaf46.81.f": {
+  "en": "\\\"I'm the missionary's driver, I took the ambulance up. You could smell it from the ridge. I carried eleven people. The doctor said, only the ones who will live, and I didn't know how to tell, so I took the ones who looked at me. There was a second lot in the afternoon, from the other side of the valley, and those weren't burned. Those were shot. I asked the sergeant, are these the ones who did it? He said, they are now. I washed the ambulance out in the river. I'd like not to go up there again, if there's somebody else who can drive.\\\"",
+  "ja": "「宣教師の運転手をしてまして、私が救急車を出しました。尾根からもうにおいました。十一人運びました。先生は、助かる者だけだと言いましたが、見分け方が分からないので、私を見た人を乗せました。午後には谷の向こう側から二組目が来ました。こっちは火傷じゃない。撃たれていたんです。これがやった連中なのかと軍曹に聞くと、今はそうだ、と言いました。救急車は川で洗いました。ほかに運転できる人がいるなら、もうあそこへは行きたくありません。」"
+ },
+ "te_meaf46.81.t": {
+  "en": "Lari",
+  "ja": "ラリ"
+ },
+ "te_meaf46.82.a": {
+  "en": "Seal the city, and go through it street by street.",
+  "ja": "市を封鎖し、通りごとに捜索せよ。"
+ },
+ "te_meaf46.82.b": {
+  "en": "Let General China write to his friends.",
+  "ja": "チャイナ将軍に仲間へ手紙を書かせる。"
+ },
+ "te_meaf46.82.c": {
+  "en": "Hold what we have. The city must work.",
+  "ja": "今あるものを守る。市は動かし続けねばならない。"
+ },
+ "te_meaf46.82.d": {
+  "en": "The gangs in the forest get their money, their recruits and their ammunition from Nairobi. The army has twenty-five thousand men ready to close the city off before dawn, go through it street by street, and send every Kikuyu it doubts to a camp behind wire. In January we caught one of the forest leaders, who calls himself General China, and he has offered to write to the others and ask if they would come in. A few have written back.",
+  "ja": "森の武装団は、資金も新兵も弾薬もナイロビから得ています。軍には二万五千の兵が待機しており、夜明け前に市を封鎖し、通りごとに捜索して、疑わしいキクユ族は全員、鉄条網の収容所へ送る用意があります。一月には、チャイナ将軍を名乗る森の指導者の一人を捕らえました。彼はほかの者に手紙を書き、投降する気はないか尋ねようと申し出ています。何人かは返事をよこしました。"
+ },
+ "te_meaf46.82.f": {
+  "en": "A Kikuyu clerk at the Nairobi railway workshops, to his wife in the reserve: They say that the army will come for all of us, street by street, and others say that it is only talk. I have put one bag by the door. Kamau has sold his bed. The landlord came for the rent and took it a month ahead, which he hasn't done before. At work the inspector asked to see my card, and he looked at it for so long that I began to read it again myself, upside down. If you have no letter by the end of the month, don't sell the bicycle. It is with my cousin at Pumwani, and he has the other key.",
+  "ja": "ナイロビの鉄道工場で働くキクユ族の事務員から、居留地の妻へ。軍が通りを一本ずつ回って全員を連れに来るという人もいれば、ただの噂だという人もいる。戸口に鞄を一つ置いてある。カマウは寝台を売った。家主は家賃を取りに来て、ひと月分前払いで持っていった。こんなことは初めてだ。職場では監督が身分証を見せろと言い、あまり長く眺めているので、私も逆さまから読み直し始めた。月末までに手紙がなくても、自転車は売るな。プムワニのいとこに預けてある。もう一つの鍵は彼が持っている。"
+ },
+ "te_meaf46.82.t": {
+  "en": "Operation Anvil",
+  "ja": "アンヴィル作戦"
+ },
+ "te_meaf46.83.a": {
+  "en": "Villages now, and title deeds after.",
+  "ja": "まず村へ移し、権利証は後だ。"
+ },
+ "te_meaf46.83.b": {
+  "en": "Open the White Highlands.",
+  "ja": "ホワイト・ハイランドを開放する。"
+ },
+ "te_meaf46.83.c": {
+  "en": "Neither. More patrols, and more bombs on the forest.",
+  "ja": "どちらもしない。巡回を増やし、森への爆撃を増やす。"
+ },
+ "te_meaf46.83.d": {
+  "en": "The fighters still eat, because their families feed them. The army would move a million Kikuyu into eight hundred villages with a ditch and stakes around each, and a curfew. An agricultural officer named Roger Swynnerton has a plan for afterward. It would gather each family's scattered strips into one farm with a title deed and let Africans grow coffee. The other way to go about it would be to open the White Highlands, where a few thousand families farm what the Kikuyu say was theirs.",
+  "ja": "戦士たちがまだ食べていけるのは、家族が食べ物を運ぶからです。軍は百万のキクユ族を、堀と杭で囲み夜間外出禁止を敷いた八百の村に移そうとしています。ロジャー・スウィナートンという農業官には、その後の計画があります。各家族の散らばった細長い畑を権利証つきの一つの農場にまとめ、アフリカ人にコーヒー栽培を認めるというものです。もう一つの道は、ホワイト・ハイランドを開放することです。そこでは数千の家族が、キクユ族が自分たちのものだったと言う土地を耕しています。"
+ },
+ "te_meaf46.83.f": {
+  "en": "The surveyor and the headman stood at the edge of the terrace with the map between them, and it wouldn't stay flat.\\n\\n\\\"He has eleven pieces now,\\\" said the surveyor. \\\"One by the stream, two up there, this, and so on. We add them all up and he has one, here. It's the same size.\\\"\\n\\n\\\"It isn't the same ground. That one has the fig tree.\\\"\\n\\n\\\"We'll give him a paper for it.\\\"\\n\\n\\\"He's at the camp at Manyani. Who shall I give the paper to?\\\"\\n\\nThe surveyor looked at the list. \\\"Has he a brother?\\\" he asked. \\\"One who stayed?\\\"",
+  "ja": "測量技師と村長は段々畑の端に立ち、二人で地図を持っていたが、地図はどうしても平らにならなかった。\\n\\n「彼は今、十一か所持っている」と技師は言った。「小川のそばに一つ、あの上に二つ、ここ、というふうに。全部足して、ここに一つにする。広さは同じだ。」\\n\\n「同じ土地ではありません。あそこにはいちじくの木がある。」\\n\\n「その分の書類を渡すよ。」\\n\\n「彼はマニャニの収容所です。書類は誰に渡せばいいんで？」\\n\\n技師は名簿を見た。「兄弟はいるか？」と彼は尋ねた。「残っているのが？」"
+ },
+ "te_meaf46.83.t": {
+  "en": "Fences and Title Deeds",
+  "ja": "柵と権利証"
+ },
+ "te_meaf46.84.a": {
+  "en": "Give Africans seats, and settlers seats. It's a start.",
+  "ja": "アフリカ人にも入植者にも議席を与える。まずは一歩だ。"
+ },
+ "te_meaf46.84.b": {
+  "en": "End the emergency, and open the camps.",
+  "ja": "非常事態を終わらせ、収容所を開放する。"
+ },
+ "te_meaf46.84.c": {
+  "en": "Keep the powers. We've only just finished.",
+  "ja": "権限は保つ。終わったばかりだ。"
+ },
+ "te_meaf46.84.d": {
+  "en": "The patrols on Mount Kenya find old camps and no one in them. The last leaders are taken or dead, and the settlers have stopped wearing pistols to dinner. The dead are counted in thousands, and nearly all of them were Kikuyu. Many thousands of men are still in camps, being taught to confess. The colony needs a government that both Africans and settlers will sit in. Some of the staff would rather keep the emergency's powers a while longer.",
+  "ja": "ケニア山の巡回隊が見つけるのは古い野営地ばかりで、そこには誰もいません。最後の指導者たちは捕らえられるか死亡し、入植者は夕食の席に拳銃を帯びて行くのをやめました。死者は何千人という単位で数えられ、そのほぼ全員がキクユ族でした。何千何万もの男たちが今も収容所にいて、自白するよう教え込まれています。植民地には、アフリカ人と入植者の双方が加わる政府が必要です。一部の幕僚は、非常事態の権限をもうしばらく残したいと考えています。"
+ },
+ "te_meaf46.84.f": {
+  "en": "Return of stores from the forward camp at Nyeri, on closing:\\n\\nTents, forty-one. Nine have been cut up, and we have the shirts that they became.\\nWire, all of it. It isn't worth rolling.\\nDog, one. Has been struck off strength and taken by the cook.\\nLeaflets, asking the enemy to come in, sixty thousand. They were dropped over the wrong ridge in March and brought back by schoolchildren at a penny a hundred.\\nThe stretcher, washed.\\nThe visitors' book, kept for the regiment.",
+  "ja": "ニエリ前進基地の閉鎖にともなう備品返納書。\\n\\n天幕、四十一張。九張は裁断されており、できあがったシャツを保管。\\n鉄条網、全量。巻き取るに値しない。\\n犬、一頭。定員名簿から抹消し、炊事兵が引き取った。\\n敵に投降を呼びかけるビラ、六万枚。三月に違う尾根に投下され、児童が百枚一ペニーで持ち帰った。\\n担架、洗浄済み。\\n来訪者名簿、連隊で保管。"
+ },
+ "te_meaf46.84.t": {
+  "en": "Quiet on the Mountain",
+  "ja": "静かな山"
+ },
+ "te_meaf46.85.a": {
+  "en": "Talk to Kenyatta, and then to all of them.",
+  "ja": "ケニヤッタと話し、次いで全員と話す。"
+ },
+ "te_meaf46.85.b": {
+  "en": "Send the brigades. We finish it.",
+  "ja": "旅団を送る。これで片をつける。"
+ },
+ "te_meaf46.85.d": {
+  "en": "The gangs come down from the forest when they like, and last week they were in the suburbs of Nairobi. Farms are standing empty. The Kikuyu guards that we armed have begun to sell their rifles. The commander asks for three more brigades and promises nothing. In Parliament a member read out the number of men hanged this year for carrying a cartridge. The governor says that Kenyatta, in his cell, might be able to stop it, and that he would want the country for it.",
+  "ja": "武装団は好きなときに森から下りてきて、先週はナイロビの郊外にまで現れました。農場は空き家になっています。我々が武器を与えたキクユ族の防衛隊は、小銃を売り始めました。司令官はさらに三個旅団を求め、何も約束しません。議会ではある議員が、弾薬一発を所持していたために今年絞首刑になった人数を読み上げました。総督は、獄中のケニヤッタなら止められるかもしれないが、その見返りに国を求めるだろうと言っています。"
+ },
+ "te_meaf46.85.f": {
+  "en": "\\\"He was nineteen. They sent back his watch and a pipe, and he didn't smoke. I had a very decent letter from the major. What I want to ask is quite simple, and you're my member, so I've come to you. I looked it up. It's four thousand miles. The letter says that he was guarding a sawmill. I don't mind his having guarded it. I'd like to know whose it is.\\\"",
+  "ja": "「あの子は十九でした。時計とパイプが送り返されてきましたが、煙草は吸わない子でした。少佐からはとても丁寧な手紙をいただきました。お聞きしたいことは簡単で、先生は私の選挙区の議員ですから、こうして伺ったのです。調べました。四千マイルあります。手紙には、製材所を警備していたとあります。警備していたことに文句はありません。それが誰の製材所なのかを知りたいのです。」"
+ },
+ "te_meaf46.85.t": {
+  "en": "What It Costs",
+  "ja": "かかる代償"
+ },
+ "te_meaf46.9.a": {
+  "en": "Draw the line where we stand, and sign.",
+  "ja": "今いる位置に線を引き、署名する。"
+ },
+ "te_meaf46.9.b": {
+  "en": "Not yet. There are hills we want.",
+  "ja": "まだだ。欲しい丘がある。"
+ },
+ "te_meaf46.9.d": {
+  "en": "A message has come through the United Nations. The other side will talk about an armistice at Rhodes, with Dr. Ralph Bunche in the chair. Each army would keep what it holds now, with a line drawn on the map in green pencil, and no one would call it a border. Our officers have a list of hills that they would like to take before the pencil comes out.",
+  "ja": "国際連合を通じて伝言が届きました。相手側は、ラルフ・バンチ博士を議長としてロードス島で休戦を話し合う用意があります。各軍は現在保持している地をそのまま持ち、地図に緑の鉛筆で線が引かれます。それを国境と呼ぶ者はいません。我が方の将校は、鉛筆が出てくる前に取っておきたい丘の一覧を持っています。"
+ },
+ "te_meaf46.9.f": {
+  "en": "The two majors had been sent out to mark where their own men stood, and they met at a cistern, each with a white cloth on a stick.\\n\\n\\\"My map has you four hundred meters farther back,\\\" said the first.\\n\\n\\\"Your map is wrong. I've slept here for five weeks.\\\"\\n\\n\\\"Then so is yours. It has my kitchen on your side.\\\"\\n\\nThey laid the two maps on the wall of the cistern and put stones on the corners. The second major sharpened a pencil with his knife and offered it handle first. They were still at it when the light went.",
+  "ja": "二人の少佐は、それぞれの兵がどこにいるかを記すために送り出され、棒の先に白い布を結んで、ある貯水槽のそばで出会った。\\n\\n「私の地図では、君の位置は400メートル後ろだ」と一人目が言った。\\n\\n「君の地図が間違っている。私はここで5週間寝ているんだ。」\\n\\n「なら君のもだ。私の炊事場が君の側になっている。」\\n\\n二人は二枚の地図を貯水槽の縁に広げ、四隅に石を置いた。二人目の少佐はナイフで鉛筆を削り、柄の側を向けて差し出した。日が暮れても、二人はまだ続けていた。"
+ },
+ "te_meaf46.9.t": {
+  "en": "The Other Side Has Asked",
+  "ja": "相手側からの申し出"
+ },
  "te_meaf46_name_gold_coast": {
   "en": "Gold Coast",
   "ja": "ゴールドコースト"

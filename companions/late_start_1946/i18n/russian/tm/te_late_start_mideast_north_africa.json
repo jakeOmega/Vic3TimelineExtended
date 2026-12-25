@@ -3,8 +3,16 @@
   "en": "Imamate of Oman",
   "ru": "Имамат Оман"
  },
+ "IMO_ADJ": {
+  "en": "Omani",
+  "ru": "оманский"
+ },
  "QTR": {
   "en": "Qatar",
   "ru": "Катар"
+ },
+ "QTR_ADJ": {
+  "en": "Qatari",
+  "ru": "катарский"
  }
 }
