@@ -122,6 +122,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1904.4.16
 			set_company_state_region = s:STATE_ZEALAND
 		}
+		add_company = company_type:company_novo_nordisk
+		company:company_novo_nordisk = {
+			set_company_establishment_date = 1923.12.21
+			set_company_state_region = s:STATE_ZEALAND
+		}
 	}
 	c:EGY ?= {
 		add_company = company_type:company_suez_company
@@ -404,6 +409,13 @@ COUNTRIES = {
 		company:company_lkab = {
 			set_company_establishment_date = 1890.12.18
 			set_company_state_region = s:STATE_NORRLAND
+		}
+	}
+	c:SWI ?= {
+		add_company = company_type:company_roche
+		company:company_roche = {
+			set_company_establishment_date = 1896.10.1
+			set_company_state_region = s:STATE_WEST_SWITZERLAND
 		}
 	}
 	c:TWN ?= {
