@@ -16,9 +16,9 @@
 #
 # Involvement. should_be_involved takes every country, decentralized nations
 # and a revolution's rebels included, as je_global_warming did (it has no
-# country gate). Whether the engine re-checks should_be_involved for a
-# country created after activation (a revolution's winner, a release, a
-# formable) is unprobed, so the monthly pulse adds any country it misses,
+# country gate). The engine doesn't re-check should_be_involved for a country
+# created after activation (read in a game, 2026-12-25: Pakistan, a month after
+# its creation), so the monthly pulse adds any country it misses,
 # vanilla je_global_test's fallback (add_involved_country). A revolution's
 # winner gets the modifier back by being involved: it needs no inherited
 # entry, and the entry can't be inherited.

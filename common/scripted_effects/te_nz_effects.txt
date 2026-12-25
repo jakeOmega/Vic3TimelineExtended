@@ -311,14 +311,11 @@ te_nz_reply_with = {
 # Country scope: what the owner holds here (scope:te_nz_who).
 te_nz_price_up = {
 	save_scope_as = te_nz_host
-	# The Question comes on the day of independence, before the first survey and the entry's first month: both sides weigh
-	# their answers by the pressure.
+	# The Question comes on the day of independence, before the entry's first month and with no survey yet, or one from
+	# before the country lost its independence: both sides weigh their answers by the pressure.
 	if = {
 		limit = { NOT = { has_variable = te_nz_pressure } }
-		if = {
-			limit = { NOT = { has_variable = te_nz_share } }
-			te_nz_survey = yes
-		}
+		te_nz_survey = yes
 		set_variable = { name = te_nz_pressure value = te_nz_pressure_value }
 	}
 	var:te_nz_who ?= { save_scope_as = te_nz_who }

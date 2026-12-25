@@ -109,8 +109,7 @@ te_occ_open = {
 				remove_variable = te_occ_new_bitter
 			}
 			set_variable = { name = te_occ_consent value = te_occ_start_consent }
-			set_variable = { name = te_occ_law_rule value = active_law:lawgroup_governance_principles.type }
-			set_variable = { name = te_occ_law_vote value = active_law:lawgroup_distribution_of_power.type }
+			te_occ_note_laws = yes
 			set_variable = { name = te_occ_unseen value = 0 }
 			remove_variable = te_occ_course
 			remove_variable = te_occ_left
@@ -123,6 +122,12 @@ te_occ_open = {
 		}
 		$LAND$ = { post_notification = te_occ_begun_notice }
 	}
+}
+
+# Scope: an occupied country. Its laws of today are the settlement.
+te_occ_note_laws = {
+	set_variable = { name = te_occ_law_rule value = active_law:lawgroup_governance_principles.type }
+	set_variable = { name = te_occ_law_vote value = active_law:lawgroup_distribution_of_power.type }
 }
 
 te_occ_add_entry = {
@@ -332,6 +337,14 @@ te_occ_set_course = {
 		set_variable = { name = te_occ_course value = $N$ }
 		set_variable = { name = te_occ_course_lock days = te_occ_course_days }
 	}
+}
+
+# Scope: an occupied country that has replaced the settlement's laws, from its occupier's
+# button. The new laws are the settlement, and its government starts again from less.
+te_occ_accept_laws = {
+	te_occ_note_laws = yes
+	change_variable = { name = te_occ_rooted subtract = te_occ_accept_cost }
+	clamp_variable = { name = te_occ_rooted min = 0 max = 100 }
 }
 
 # Scope: an occupied country. It is over in a year; the occupier can't take it back.

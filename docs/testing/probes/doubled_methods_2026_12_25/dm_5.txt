@@ -1,0 +1,20 @@
+# Does Pig Iron still read active on 2 and 3 after the switch? Then 3 back onto it.
+s:STATE_LANCASHIRE.region_state:GBR ?= {
+	if = {
+		limit = { any_scope_building = { is_building_type = building_tooling_workshop has_active_production_method = pm_pig_iron } }
+		debug_log = "TE_QA_DM switched LANCASHIRE pig_iron YES"
+	}
+	else = {
+		debug_log = "TE_QA_DM switched LANCASHIRE pig_iron NO"
+	}
+}
+s:STATE_MIDLANDS.region_state:GBR ?= {
+	if = {
+		limit = { any_scope_building = { is_building_type = building_tooling_workshop has_active_production_method = pm_pig_iron } }
+		debug_log = "TE_QA_DM switched MIDLANDS pig_iron YES"
+	}
+	else = {
+		debug_log = "TE_QA_DM switched MIDLANDS pig_iron NO"
+	}
+	activate_production_method = { building_type = building_tooling_workshop production_method = pm_pig_iron }
+}

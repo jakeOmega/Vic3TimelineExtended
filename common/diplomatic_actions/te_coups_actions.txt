@@ -120,8 +120,13 @@ te_rec_refuse_action = {
 
 		will_propose = {
 			te_rec_wish > 0
+			# A small country leaves alone what doesn't touch it.
+			OR = {
+				country_rank >= rank_value:major_power
+				te_rec_on_bad_terms = { TARGET = scope:target_country }
+			}
 			can_afford_diplomatic_action = { target = scope:target_country type = te_rec_refuse_action }
-			influence >= 200
+			influence >= 100
 		}
 
 		will_break = {
@@ -225,7 +230,7 @@ te_rec_ask_action = {
 				value = 60
 			}
 			if = {
-				limit = { te_rec_hostile_to = { TARGET = scope:actor } }
+				limit = { te_rec_on_bad_terms = { TARGET = scope:actor } }
 				add = {
 					desc = "TE_REC_ACCEPT_HOSTILE"
 					value = -30

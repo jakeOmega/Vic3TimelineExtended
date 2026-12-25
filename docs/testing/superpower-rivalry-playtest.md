@@ -1,6 +1,6 @@
 # Superpower Rivalry: play-test
 
-Strain between the two strongest hostile bloc leaders, and Non-Alignment (`docs/systems/mod_systems/superpower_rivalry.md`). Ships off: set `te_spr_on` to `always = yes` in the test copy first. Nothing here has been seen in game.
+Strain between the two strongest hostile bloc leaders, and Non-Alignment (`docs/systems/mod_systems/superpower_rivalry.md`). Ships off: set `te_spr_on` to `always = yes` in the test copy first. Seen once, in a 1946 start played to January 1956 (2026-12-25): the rivalry opened on May 1, 1947, between the United States and the Soviet Union, Strain ran from 53 to 98 in January 1951 and back to about 60, and 19 countries turned non-aligned, two of which gave it up. What that game changed: the prestige needed fell from 40% to 33%, and switching off now also ends the timed modifiers.
 
 One observed game from 1836 past the first Multilateral Alliances, or the 1946 start for ten years, covers the log lines.
 
@@ -8,7 +8,7 @@ One observed game from 1836 past the first Multilateral Alliances, or the 1946 s
 
 | Line in `debug.log` | When | Good | Bad | Fallback |
 |---|---|---|---|---|
-| `TE_SPR: a rivalry opens between … and …` | a hostile pair has stood for 12 months | two countries a player would name, once in a game or a few times | never by 1950, or a new pair every few years | lower or raise the 40% of prestige, or `te_spr_months_needed` |
+| `TE_SPR: a rivalry opens between … and …` | a hostile pair has stood for 12 months | two countries a player would name, once in a game or a few times | never by 1950, or a new pair every few years | lower or raise `te_spr_open_share`, or `te_spr_months_needed` |
 | `TE_SPR: the rivalry ends after … months` | the pair no longer fits, or it is settled | after decades | after 12 to 24 months | raise `te_spr_months_needed` for the end alone |
 
 ## Look for
@@ -21,4 +21,4 @@ One observed game from 1836 past the first Multilateral Alliances, or the 1946 s
 - **Leaving.** Join a bloc as a non-aligned country: the stance ends at the next monthly pulse with its one price. Become a subject by force: it ends without one.
 - **Leverage.** Whether +50% resistance keeps a small neutral out of both blocs, or only slows them.
 - **A revolution in one of the two.** The winner has the entry a month later and the other's entry names it.
-- **Switching off.** Load the save with `te_spr_on` at `no`: after a month nobody has the entry.
+- **Switching off.** Load the save with `te_spr_on` at `no`: after a month nobody has the entry or a modifier named `te_spr_…`.
