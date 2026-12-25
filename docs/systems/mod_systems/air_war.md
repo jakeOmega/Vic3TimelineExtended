@@ -1,5 +1,7 @@
 # Strategic Air War (`je_te_air_war`)
 
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
 A country at war sends its aircraft against an enemy's industry, railways or cities, or keeps them at home. Behind the
 `te_air_war_rule` game rule, off by default until it has been played; every reader goes through `te_air_war_on`.
 
