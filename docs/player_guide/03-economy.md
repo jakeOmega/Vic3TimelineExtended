@@ -2524,29 +2524,35 @@ rule. The Foreign Property journal entry opens for an independent country once
 foreigners own 5% of its GDP. Its bar shows how strongly your people and
 government want that property back.
 
-You can take one industry, every building of it that is mostly foreign, or
-everything one country owns here. You then choose what to pay, over five years:
+From the entry you give one of the three largest owners notice. Its government
+answers within a week or two with a price, a share in the profits or a refusal.
+Then you decide:
 
-| Terms | Infamy | Relations with the owners | What the owners can still claim |
+| Decision | Infamy | Relations | What the owner can still claim |
 |---|---|---|---|
-| Full value | 0 | −10 | Nothing |
-| A third | 3 | −30 | The other two thirds |
-| Nothing | 8 | −60 | The full value |
+| Accept the share, if offered: the owner keeps its property and pays you 4% a year of the GDP it owns here, for ten years | 0 | +10 | Nothing |
+| Take it for the full value, with interest, over five years | 0 | −5 to −25, or 0 if the owner agreed to sell | Nothing |
+| Take it for a third, over five years | 2.5 to 7.5 | −15 to −50 | The rest |
+| Take it for nothing | 5 to 15 | −30 to −80 | The full value |
+| Withdraw the notice | 0 | 0 | Nothing |
 
-Breaking a treaty that grants investment rights adds 5 infamy. Laissez-Faire
-bars any takeover, and most market laws bar taking property without paying.
-Lenders charge you more afterward, for up to five years.
+A takeover covers everything that country owns in yours. It ends the treaty that
+gave its investors rights, with 5 more infamy unless the owner agreed to sell.
+The decree waits while either of you is at war or in a diplomatic play.
+Laissez-Faire bars any takeover, and most market laws bar taking property for
+less than the full value.
 
-If you don't pay in full, the country that lost the most can let the matter go,
-press its claim, organize a boycott that cuts your trade advantage, or open a
-diplomatic play to humiliate you. You can pay the claim or offer half of it from
-the entry. If you are humiliated, you owe all of it. If the play fails, you owe
-nothing, and a claim nobody settles lapses after ten years. You can order the
-next takeover five years after the last, once the claim is closed and the
-compensation is paid.
+If you don't pay in full, the owner's government can let the matter go, press
+its claim, organize a boycott that cuts your trade advantage, or open a
+diplomatic play to humiliate you. You can pay the claim, offer half of it or
+refuse. If you are humiliated, you owe all of it. If the play fails, you owe
+nothing. A claim nobody settles lapses after ten years, and until then lenders
+charge you more.
 
-If you would rather attract investors, guarantee foreign property: for ten years
-you can't take any, and you gain influence and cheaper loans.
+The base game's Nationalize button still works once an owner has no investment
+rights, but taking several of its levels without compensation brings the same
+claim. You can give the next notice five years after a takeover, once the claim
+is closed and the compensation is paid.
 
 ## Tariffs for all goods at once
 

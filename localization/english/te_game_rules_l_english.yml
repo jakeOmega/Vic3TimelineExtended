@@ -148,7 +148,7 @@
  setting_te_nationalization_basic:0 "Basic Nationalization"
  setting_te_nationalization_basic_desc:0 "Foreign property is nationalized as in the base game, one building at a time. A newly independent country still faces the Nationalization Question."
  setting_te_nationalization_enabled:0 "Expanded Nationalization"
- setting_te_nationalization_enabled_desc:0 "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can take over a whole industry, or everything one country owns, and choose how much to pay. The owners may press a claim, organize a boycott or threaten war. Untested."
+ setting_te_nationalization_enabled_desc:0 "A country where foreigners own much of the economy gets a [concept_journal_entry]. It can give one owner's government notice, hear its answer, and take the property for its full price, a part of it or nothing. An owner who isn't paid in full may press a claim, organize a boycott or threaten war. Untested."
  setting_te_political_violence_disabled:0 "Political Violence Disabled"
  setting_te_political_violence_disabled_desc:0 "The Political Violence [concept_journal_entry], its attacks and its events are disabled. Extremist organizations and their own attacks stay. Turned off mid-game, the entry closes and its modifiers go with it."
  setting_te_political_violence_enabled:0 "Political Violence Enabled"

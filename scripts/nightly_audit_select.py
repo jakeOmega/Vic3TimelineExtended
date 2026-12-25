@@ -131,8 +131,6 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/scripted_effects/te_demog_generated_effects.txt",
     "common/scripted_effects/te_demog_capital_generated.txt",
     "common/scripted_effects/nuclear_raze_generated.txt",
-    "common/scripted_effects/te_nz_generated_effects.txt",
-    "common/scripted_triggers/te_nz_generated_triggers.txt",
     "common/scripted_effects/te_batch_investment_generated.txt",
     "common/scripted_triggers/te_batch_investment_generated_triggers.txt",
     "common/scripted_effects/te_gdpg_generated_effects.txt",

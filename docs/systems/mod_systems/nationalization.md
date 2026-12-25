@@ -2,55 +2,61 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Widens two things that were there before: vanilla's nationalization, which takes one building at a time (or a whole country's by a war goal), and the mod's Nationalization Question (`decolonization_events.15`), which moved no property. A country in which foreigners own much of the economy gets the Foreign Property entry, can take an industry or one owner's property, chooses what to pay, and answers for it.
+Builds on two things that were there before: vanilla's nationalization, which has no other side to it (withdraw from the investment treaty, press the button, and the owner's government never answers), and the mod's Nationalization Question (`decolonization_events.15`), which moved no property. The system moves nothing by itself. Property changes hands through vanilla's Force Nationalization play or its Nationalize button; the mod adds notice, the owner's answer, the terms, and what its government does afterward.
 
 ## The Switch and the Files
 
-**The switch** is the Nationalization of Foreign Property game rule (`te_nationalization_rule`, **off by default**, 2026-12-25, until it has been played), read only through `te_nz_on` (`common/scripted_triggers/te_nz_triggers.txt`), which tests for the enabled setting, so a game begun before the rule plays as it did. Off: no entry, no pulse, no event, and `.15`, the AI's strategy and the covert action read variables nothing sets. Vanilla's Nationalize button, `dp_force_nationalization` and the Question's own effects are never changed.
+**The switch** is the Nationalization of Foreign Property game rule (`te_nationalization_rule`, **off by default**, 2026-12-25, until it has been played), read only through `te_nz_on` (`common/scripted_triggers/te_nz_triggers.txt`), which tests for the enabled setting, so a game begun before the rule plays as it did. Off: no entry, no pulse, no event, and the readers elsewhere (`decolonization_events.15` and `.19`, Private Actors' petition and pledge, the AI's strategy, the covert action) test variables nothing sets.
 
-Files, all `te_nz_*`: triggers, `common/script_values/te_nz_values.txt` (every figure), `common/scripted_effects/te_nz_effects.txt` (its header lists every variable), buttons, messages, modifiers, on-actions, the bar, a custom loc for the industry's name, `events/te_nationalization_events.txt` and the entry `je_te_foreign_property`. `te_nz_generated_effects.txt` and `te_nz_generated_triggers.txt` come from `scripts/generators/gen_nationalization.py`: which of six industries a building belongs to, and its production methods. Tests: `test_nationalization.py`. Play-test list: `docs/testing/nationalization-playtest.md`.
+Files, all `te_nz_*`: triggers, `common/script_values/te_nz_values.txt` (every figure), `common/scripted_effects/te_nz_effects.txt` (its header lists every variable), buttons, messages, modifiers, on-actions, the bar, `events/te_nationalization_events.txt` and the entry `je_te_foreign_property`. Tests: `test_nationalization.py`. Play-test list: `docs/testing/nationalization-playtest.md`.
 
 ## The Entry
 
-- **Who.** An independent country, not decentralized, in which countries of minor power rank and up own 5% of GDP (`te_nz_share_open`). It stays down to 3%, and as long as a claim, a debt, an order or a guarantee is left (`te_nz_stands`, which both adds and ends it).
-- **The survey** (`te_nz_survey`, yearly and after a takeover): the foreign share, the three largest owners, and for each industry the foreign levels a takeover would get and their price. The price is vanilla's own for nationalizing with compensation: `NATIONALIZATION_PER_LEVEL_COST` for each point of construction, doubled under Traditionalism and halved under a Command Economy.
-- **Pressure** (`te_nz_pressure_value`, 0 to 100, the bar): the foreign share, the economic law, who is in government, radicals, Nationalism, Socialism and the decolonization era. At 60 a player's public asks for a takeover (`te_nationalization.20`, at most every eight years).
+An independent country, not decentralized, in which foreigners own 5% of GDP (`te_nz_share_open`) gets the Foreign Property entry. It stays down to 3%, and as long as a claim, a debt, a notice or an agreement is left, even for a country that has since become a subject (`te_nz_stands`, which both adds and ends it). A yearly survey ranks the three largest owners. **Pressure** (`te_nz_pressure_value`, 0 to 100, the bar) adds up the foreign share, the economic law, who is in government, radicals, Nationalism, Socialism and the decolonization era. At 60 a player's public asks for something to be done (`te_nationalization.20`, at most every eight years).
+
+## Notice and the Owner's Answer
+
+1. **Notice** (the entry's button and `.1`, the AI's yearly turn, or the Question's second option): one of the three largest owners holding 2% of GDP or more. Not a subject, and not a bloc member whose principle gives it investment rights here, since no treaty of the host's could end those. One matter at a time, and none while a claim is open, a bill unpaid or an agreement running.
+2. **The answer** (`.2`, to the owner's government): a fair price, a share in the profits, or a refusal.
+3. **The decision** (`.3`):
+
+| Decision | Paid over five years | Infamy | Relations | Claim |
+|---|---|---|---|---|
+| Accept the share (only if offered) | The owner keeps its property and pays 4% a year of the GDP it owns here, for ten years | 0 | +10 | none, and no notice to anyone while it runs |
+| Full value | vanilla's price plus 15% interest | 0 | −5 to −25 by levels, none if the owner agreed to sell | none |
+| A third | a third of the price | half of the next line's | −15 to −50 | the rest |
+| Nothing | nothing | 5 to 15 by the share of the economy taken | −30 to −80 | all of it |
+| Withdraw the notice | | | | none, and no new notice for two years |
+
+The last two need a law without `country_disable_nationalization_without_compensation_bool`, as vanilla's button does; `te_nz_order`, the one way in, checks the law again.
 
 ## The Takeover
 
-Ordered in two choices, what and on what terms, and carried out a day later in the hidden `te_nationalization.90`; `.91` reads the result three days on.
+`te_nationalization.90` ends the treaty that gives the owner's investors rights here (vanilla's `foreign_investment_rights` article bars its button and its war goal alike), for 5 infamy unless the owner agreed to sell. A day later it opens `dp_force_nationalization` and resolves it for the host in the same effect (`te_nz_run_play`), so the engine moves every level, staff, methods and companies' limits as it would after a war. A decree waits, asked again each month, while either side is at war or in a play or a truce stands between them.
 
-| What | How it moves |
-|---|---|
-| One industry (`te_nz_kind` 1, `te_nz_pick` 1 to 6: oil, mines, plantations, transport, utilities, manufacturing) | Each building of it that is mostly foreign is removed and raised again at its level and on its methods, all of it the government's (`te_nz_take_b`, through Private Actors' `te_pa_gen_pz_gov_write`). A building half or more in home hands is left alone. Its staff are hired afresh |
-| One owner's property (`te_nz_kind` 2, `te_nz_who`) | A `dp_force_nationalization` play against the owner, resolved in our favor in the same effect (`te_nz_transfer`), so the engine moves every level and the buildings stand as they were. Where the play can't run (either side at war or in a play, a truce), or `.91` finds the levels still theirs, the rebuild takes what the owner holds half of |
+`.91` reads the result three days on: the truce the play left and vanilla's `recently_won_war` mark go, and the infamy the engine charged is corrected to the table's (`te_nz_infamy_fix`). If the play moved nothing (self-check `te_nz_transfer`), nothing is owed. The owner has no rights left here, so vanilla's Nationalize button is open, and the notice says so.
 
-| Terms (`te_nz_terms`) | Paid, over five years, into the owners' investment pools | Infamy | Relations | Claim |
-|---|---|---|---|---|
-| 1 In full | all | 0 | −10 | none |
-| 2 A third | a third | 3 | −30 | two thirds |
-| 3 Nothing | nothing | 8 | −60 | all of it |
+## Vanilla's Button and War Goal
 
-Five more infamy if a treaty promised the owner investment rights (`te_nz_treaty_broken`). Terms 3 need a law without `country_disable_nationalization_without_compensation_bool`, and any takeover one without `country_disable_nationalization_bool`. Lenders ask up to 20% more interest for up to five years (`te_nz_investor_distrust`). One takeover at a time: none while a claim is open or a bill unpaid, and none for five years after the last (ten for an AI).
-
-With Private Actors on, the foreign concessions a takeover reaches end through `te_pa_cn_nationalize_close`, as they do in the Nationalization Question.
+- **The Nationalize button** works as before. No on-action tells script about it, but it costs 1 relation a level with compensation and 3 without. So for a player with nothing under way, `te_nz_watch` compares each month what the three largest owners held and how relations stood: five levels gone and relations down by twice as many means property taken without pay, and its government claims it as it would after a decree. Paid nationalization by the button answers itself. The first month after each yearly survey is not compared.
+- **A real Force Nationalization war** settles the matter by itself, so nothing follows from it.
 
 ## The Quarrel
 
-Unless paid in full, the owner that lost the most speaks for all (`te_nationalization.10`). It can let the matter go, press its claim, organize a boycott (major powers and up: `state_trade_advantage_mult` −25%, wearing off over ten years, and 50 influence of its own for five) or open a `dp_humiliation` play. The country then pays, offers half (`.12` lets the claimant answer) or refuses, in `.11` or later from the entry's buttons. Humiliated, it owes the whole claim; if the play or its war ends otherwise, the claim is void. A claim nobody settles lapses after ten years. An unpaid claimant's AI is also likelier to choose regime change in the covert actions.
+Unless paid in full, the owner's government gets `.10`: let the matter go, press its claim, organize a boycott (`state_trade_advantage_mult` up to −25% by the claimant's rank, wearing off over ten years, at 50 influence of its own for five) or open a `dp_humiliation` play. The host pays, offers half (`.12`) or refuses in `.11`, or pays later from the entry. Humiliated, it owes the whole claim; if the play or its war ends otherwise, the claim is void. An open claim keeps lenders' distrust (`te_nz_investor_distrust`, up to 20% more interest) from fading, comes back to the claimant after three and six years, and lapses after ten. A claimant that becomes a subject leaves its claim to its overlord. An unpaid claimant's AI is also likelier to choose regime change in the covert actions.
 
-**Guarantee Foreign Property** is the other way: for ten years no takeover, 10% less interest, 25 influence and better relations with the three largest owners.
+**One quarrel over one taking.** `te_nz_quarrel_with` is read by the systems that answered a nationalization before: The Crisis (`decolonization_events.19`) doesn't come from that owner, its firms don't petition for protection (`te_pa_pr_nat_petition`), and a pledge to protect a concession waits on the claim, honored once it is paid (`te_pa_gp_avenge_month`). A takeover ends the concessions of that owner's firms only.
 
 ## The AI
 
-Once a year from pressure 50 up, with a chance of 15% at most (`te_nz_ai_chance`). It aims at one owner that holds a tenth of the economy and isn't on amicable terms with it, otherwise at the industry with the most at stake. A Command Economy, Council Republic or Cooperative Ownership seizes outright where the law allows it. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took (`edited_default_strategy.txt`).
+A host gives notice once a year at most, from pressure 50 up, with a chance of 15% at most (`te_nz_ai_chance`), and rests ten years after a takeover. It decides in `.3` by weight: a share first, full value only where a month's payment is under 15% of its income, seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took (`edited_default_strategy.txt`).
 
 ## Ordering a Takeover from Other Script
 
-Set `te_nz_kind`, then `te_nz_pick` or `te_nz_who`, on a country where `te_nz_on` holds, and call `te_nz_order = { TERMS = 1 | 2 | 3 }`. `te_nz_quiet` leaves out the infamy, relations and public reaction when the caller has its own, as the Nationalization Question does: seizing everything takes all the largest owner holds unpaid, and the strategic sectors take the industry with the most at stake (`te_nz_pick` 0) for a third.
+Set `te_nz_who` on a country where `te_nz_on` holds and call `te_nz_order = { TERMS = 1 | 2 | 3 }` (full value, a third, nothing), or `te_nz_give_notice = { OWNER = <country> }` to start with the talks. `te_nz_quiet` leaves out the infamy, relations and public reaction when the caller has its own, as the Nationalization Question does: its first option decrees the largest owner's property unpaid, its second gives that owner notice.
 
-The 1946 companion's stand-ins (British coal, Iran's oil, Bolivia's tin, Argentina's railways) can move over with one such call each once this is on by default. Until then they stay as they are.
+The 1946 companion's stand-ins for Iran's oil and Argentina's railways, both mostly British property, can move over with one such call each once this is on by default. Britain's coal and Bolivia's tin can't: the first was domestic property and the second one industry, and this system takes all that one country owns.
 
-## Script Cost
+## What Was Left Out
 
-About 100,000 tokens expanded at load on 2026-12-25 (172.06 to 172.16 million, `expansion_cost.py --deployed`). A production method list is written once a building, in the generated file, and one level writer is shared with Private Actors, so a new industry costs what its buildings' methods do.
+The first version could take a whole industry by removing and rebuilding each building. A review dropped it (2026-12-25): it took home investors' and third countries' shares with it, could close a foreign company by taking its last levels, and was nine tenths of the script's load. Vanilla's own button takes chosen buildings once the treaty is gone. A Guarantee Foreign Property button went too, as a free bonus beside vanilla's investment rights treaty.

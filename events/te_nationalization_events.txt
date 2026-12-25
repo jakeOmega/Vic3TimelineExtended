@@ -1,26 +1,26 @@
 ﻿namespace = te_nationalization
 
-# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): a player's choices, the owners'
-# answers, and the hidden events that do the work. Everything here is behind te_nz_on, off by default.
+# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): the talks before a takeover, the
+# owner's government after it, and the hidden events that do the work. Everything here is behind te_nz_on, off by default.
 #
-# te_nationalization.1   which industry (the Nationalize an Industry button, .20)
-# te_nationalization.2   which owner (the Nationalize One Country's Property button)
-# te_nationalization.3   on what terms
-# te_nationalization.10  to the claimant: property was taken, and not paid for in full (te_nz_consequences)
-# te_nationalization.11  to the country that took it: the claimant's answer
+# te_nationalization.1   a player: which owner is given notice (the Give Notice button, .20)
+# te_nationalization.2   to the owner: it has been given notice, and answers
+# te_nationalization.3   to the host: the owner's answer, and the decision
+# te_nationalization.10  to the claimant: property was taken and not paid for in full (again after three and six years)
+# te_nationalization.11  to the host: the claimant's move
 # te_nationalization.12  to the claimant: half its claim is offered
-# te_nationalization.20  the public demands a takeover (te_nz_step, a player's only)
-# te_nationalization.90  hidden: the takeover (te_nz_order)
+# te_nationalization.20  to a player: the public demands that something be done (te_nz_step)
+# te_nationalization.90  hidden: the takeover (te_nz_order), again each month while the play can't open
 # te_nationalization.91  hidden: its result, three days later
 #
-# .10 and .12 reach players and AI countries. A delayed event drops for good if its trigger is false when it is queued,
-# so none has one: what their options do checks that the matter still stands.
+# .2, .3, .10, .11 and .12 reach players and AI countries. A delayed event drops for good if its trigger is false when it
+# is queued, so none has one: what their options do checks that the matter still stands.
 
 te_nationalization.1 = {
 	type = country_event
 	placement = root
 
-	event_image = { video = "southamerica_factory_opening" }
+	event_image = { video = "europenorthamerica_london_center" }
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -35,98 +35,50 @@ te_nationalization.1 = {
 		te_nz_survey = yes
 	}
 
-	# oil
 	option = {
 		name = te_nationalization.1.a
-		trigger = { te_nz_has_ind = { N = 1 } }
+		trigger = { te_nz_has_owner = { N = 1 } }
 		custom_tooltip = {
 			text = te_nationalization.1.a_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 1 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o1 } }
 		}
 		ai_chance = { base = 1 }
 	}
 
-	# mines
 	option = {
 		name = te_nationalization.1.b
-		trigger = { te_nz_has_ind = { N = 2 } }
+		trigger = { te_nz_has_owner = { N = 2 } }
 		custom_tooltip = {
 			text = te_nationalization.1.b_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 2 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o2 } }
 		}
 		ai_chance = { base = 1 }
 	}
 
-	# plantations
 	option = {
 		name = te_nationalization.1.c
-		trigger = { te_nz_has_ind = { N = 3 } }
+		trigger = { te_nz_has_owner = { N = 3 } }
 		custom_tooltip = {
 			text = te_nationalization.1.c_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 3 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_give_notice = { OWNER = var:te_nz_o3 } }
 		}
 		ai_chance = { base = 1 }
 	}
 
-	# transport
 	option = {
-		name = te_nationalization.1.d
-		trigger = { te_nz_has_ind = { N = 4 } }
-		custom_tooltip = {
-			text = te_nationalization.1.d_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 4 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
-		}
-		ai_chance = { base = 1 }
-	}
-
-	# utilities
-	option = {
+		# REVIEWED 2026-12-25 (no_effect_option): giving no notice is the choice; the tooltip says nobody is told
 		name = te_nationalization.1.e
-		trigger = { te_nz_has_ind = { N = 5 } }
-		custom_tooltip = {
-			text = te_nationalization.1.e_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 5 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
-		}
-		ai_chance = { base = 1 }
-	}
-
-	# manufacturing
-	option = {
-		name = te_nationalization.1.g
-		trigger = { te_nz_has_ind = { N = 6 } }
-		custom_tooltip = {
-			text = te_nationalization.1.g_tt
-			set_variable = { name = te_nz_kind value = 1 }
-			set_variable = { name = te_nz_pick value = 6 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
-		}
-		ai_chance = { base = 1 }
-	}
-
-	option = {
-		# REVIEWED 2026-12-25 (no_effect_option): calling the takeover off is the choice; the tooltip says nothing is taken
-		name = te_nationalization.1.h
 		default_option = yes
-		custom_tooltip = te_nz_no_takeover_tt
+		custom_tooltip = te_nationalization.1.e_tt
 		ai_chance = { base = 1 }
 	}
 }
 
 te_nationalization.2 = {
 	type = country_event
-	placement = root
+	placement = scope:te_nz_host
 
-	event_image = { video = "europenorthamerica_london_center" }
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -138,51 +90,64 @@ te_nationalization.2 = {
 	duration = 3
 
 	immediate = {
-		te_nz_survey = yes
+		save_scope_as = te_nz_who
+		scope:te_nz_host = { te_nz_price_up = yes }
 	}
 
+	# A fair price
 	option = {
 		name = te_nationalization.2.a
-		trigger = { te_nz_has_owner = { N = 1 } }
+		default_option = yes
 		custom_tooltip = {
 			text = te_nationalization.2.a_tt
-			set_variable = { name = te_nz_kind value = 2 }
-			set_variable = { name = te_nz_who value = var:te_nz_o1 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_reply_with = { REPLY = 1 } }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { scope:te_nz_host.relations:root >= relations_threshold:cordial }
+				add = 20
+			}
+			modifier = {
+				trigger = { scope:te_nz_host = { te_nz_may_seize = yes } }
+				add = 10
+			}
+		}
 	}
 
+	# A share in the profits
 	option = {
 		name = te_nationalization.2.b
-		trigger = { te_nz_has_owner = { N = 2 } }
 		custom_tooltip = {
 			text = te_nationalization.2.b_tt
-			set_variable = { name = te_nz_kind value = 2 }
-			set_variable = { name = te_nz_who value = var:te_nz_o2 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_reply_with = { REPLY = 2 } }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = { base = 45 }
 	}
 
+	# A refusal
 	option = {
 		name = te_nationalization.2.c
-		trigger = { te_nz_has_owner = { N = 3 } }
 		custom_tooltip = {
 			text = te_nationalization.2.c_tt
-			set_variable = { name = te_nz_kind value = 2 }
-			set_variable = { name = te_nz_who value = var:te_nz_o3 }
-			hidden_effect = { trigger_event = { id = te_nationalization.3 } }
+			hidden_effect = { te_nz_reply_with = { REPLY = 3 } }
 		}
-		ai_chance = { base = 1 }
-	}
-
-	option = {
-		# REVIEWED 2026-12-25 (no_effect_option): calling the takeover off is the choice; the tooltip says nothing is taken
-		name = te_nationalization.2.e
-		default_option = yes
-		custom_tooltip = te_nz_no_takeover_tt
-		ai_chance = { base = 1 }
+		change_relations = { country = scope:te_nz_host value = -10 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					country_rank >= rank_value:great_power
+					scope:te_nz_host = { country_rank < rank_value:major_power }
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = { ruler_is_aggressive = yes }
+				add = 10
+			}
+		}
 	}
 }
 
@@ -199,12 +164,16 @@ te_nationalization.3 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { var:te_nz_kind ?= 2 }
-				desc = te_nationalization.3.d_owner
+				trigger = { var:te_nz_reply ?= 1 }
+				desc = te_nationalization.3.d_price
+			}
+			triggered_desc = {
+				trigger = { var:te_nz_reply ?= 2 }
+				desc = te_nationalization.3.d_share
 			}
 			triggered_desc = {
 				trigger = { always = yes }
-				desc = te_nationalization.3.d_industry
+				desc = te_nationalization.3.d_refusal
 			}
 		}
 	}
@@ -216,42 +185,107 @@ te_nationalization.3 = {
 		te_nz_price_up = yes
 	}
 
+	# The share in the profits
 	option = {
 		name = te_nationalization.3.a
+		trigger = { var:te_nz_reply ?= 2 }
 		custom_tooltip = {
 			text = te_nationalization.3.a_tt
-			hidden_effect = { te_nz_order = { TERMS = 1 } }
+			hidden_effect = { te_nz_make_deal = yes }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { te_nz_ai_radical = yes }
+				factor = 0.4
+			}
+		}
 	}
 
+	# The full value
 	option = {
 		name = te_nationalization.3.b
-		custom_tooltip = {
-			text = te_nationalization.3.b_tt
-			hidden_effect = { te_nz_order = { TERMS = 2 } }
+		if = {
+			limit = { var:te_nz_reply ?= 1 }
+			custom_tooltip = te_nationalization.3.b_agreed_tt
 		}
-		ai_chance = { base = 1 }
+		else = {
+			custom_tooltip = te_nationalization.3.b_tt
+		}
+		hidden_effect = { te_nz_order = { TERMS = 1 } }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { var:te_nz_reply ?= 1 }
+				add = 30
+			}
+			modifier = {
+				trigger = { te_nz_can_afford = no }
+				factor = 0
+			}
+		}
 	}
 
+	# A third
 	option = {
 		name = te_nationalization.3.c
 		trigger = { te_nz_may_seize = yes }
 		custom_tooltip = {
 			text = te_nationalization.3.c_tt
-			hidden_effect = { te_nz_order = { TERMS = 3 } }
+			hidden_effect = { te_nz_order = { TERMS = 2 } }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { var:te_nz_pressure >= 65 }
+				add = 15
+			}
+			modifier = {
+				trigger = { var:te_nz_reply ?= 3 }
+				add = 10
+			}
+		}
 	}
 
+	# Nothing
 	option = {
 		name = te_nationalization.3.e
+		trigger = { te_nz_may_seize = yes }
+		custom_tooltip = {
+			text = te_nationalization.3.e_tt
+			hidden_effect = { te_nz_order = { TERMS = 3 } }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_nz_ai_radical = yes }
+				add = 40
+			}
+			modifier = {
+				trigger = { var:te_nz_pressure >= 75 }
+				add = 15
+			}
+		}
+	}
+
+	# Think better of it
+	option = {
+		name = te_nationalization.3.g
 		default_option = yes
 		custom_tooltip = {
-			text = te_nz_no_takeover_tt
-			hidden_effect = { te_nz_clear_order = yes }
+			text = te_nationalization.3.g_tt
+			hidden_effect = { te_nz_withdraw_notice = yes }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 15
+			modifier = {
+				trigger = {
+					var:te_nz_reply ?= 3
+					scope:te_nz_who ?= { country_rank >= rank_value:great_power }
+				}
+				add = 25
+			}
+		}
 	}
 }
 
@@ -265,7 +299,18 @@ te_nationalization.10 = {
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 
 	title = te_nationalization.10.t
-	desc = te_nationalization.10.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:te_nz_host = { var:te_nz_claim_age >= 12 } }
+				desc = te_nationalization.10.d_again
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_nationalization.10.d
+			}
+		}
+	}
 	flavor = te_nationalization.10.f
 
 	duration = 3
@@ -277,8 +322,11 @@ te_nationalization.10 = {
 			text = te_nationalization.10.a_tt
 			hidden_effect = {
 				scope:te_nz_host = {
-					te_nz_end_claim = yes
-					post_notification = te_nz_claim_dropped
+					if = {
+						limit = { var:te_nz_claimant ?= root }
+						te_nz_end_claim = yes
+						post_notification = te_nz_claim_dropped
+					}
 				}
 			}
 		}
@@ -311,11 +359,12 @@ te_nationalization.10 = {
 	# A boycott
 	option = {
 		name = te_nationalization.10.c
-		trigger = { country_rank >= rank_value:major_power }
+		trigger = { scope:te_nz_host = { NOT = { has_variable = te_nz_boycott_str } } }
 		custom_tooltip = {
 			text = te_nationalization.10.c_tt
 			hidden_effect = {
-				scope:te_nz_host = { set_variable = { name = te_nz_boycott_str value = 1 } }
+				save_scope_as = te_nz_who
+				scope:te_nz_host = { set_variable = { name = te_nz_boycott_str value = scope:te_nz_who.te_nz_boycott_from } }
 				te_nz_answer_with = { ANSWER = 3 }
 			}
 		}
@@ -324,12 +373,12 @@ te_nationalization.10 = {
 		ai_chance = {
 			base = 25
 			modifier = {
-				trigger = { scope:te_nz_host.relations:root >= relations_threshold:cordial }
-				factor = 0
+				trigger = { country_rank < rank_value:major_power }
+				factor = 0.3
 			}
 			modifier = {
-				trigger = { scope:te_nz_host = { var:te_nz_terms ?= 3 } }
-				add = 15
+				trigger = { scope:te_nz_host.relations:root >= relations_threshold:cordial }
+				factor = 0
 			}
 		}
 	}
@@ -404,7 +453,7 @@ te_nationalization.11 = {
 		trigger = { te_nz_disputed = yes }
 		custom_tooltip = {
 			text = te_nz_settle_button_tt
-			hidden_effect = { te_nz_settle = { SHARE = 1 RELATIONS = 30 } }
+			hidden_effect = { te_nz_settle = { SUM = te_nz_settle_all RELATIONS = 30 } }
 		}
 		ai_chance = {
 			base = 10
@@ -424,7 +473,7 @@ te_nationalization.11 = {
 		name = te_nationalization.11.b
 		trigger = { te_nz_disputed = yes }
 		custom_tooltip = {
-			text = te_nz_offer_button_tt
+			text = te_nationalization.11.b_tt
 			hidden_effect = { te_nz_offer_half = yes }
 		}
 		ai_chance = {
@@ -473,7 +522,7 @@ te_nationalization.12 = {
 							te_nz_disputed = yes
 							te_nz_at_blows = no
 						}
-						te_nz_settle = { SHARE = 0.5 RELATIONS = 20 }
+						te_nz_settle = { SUM = te_nz_settle_half RELATIONS = 20 }
 						post_notification = te_nz_offer_taken
 					}
 				}
@@ -555,12 +604,11 @@ te_nationalization.90 = {
 		if = {
 			limit = {
 				te_nz_is_host = yes
+				has_variable = te_nz_who
 				has_variable = te_nz_terms
+				NOT = { has_variable = te_nz_got }
 			}
 			te_nz_execute = yes
-		}
-		else = {
-			te_nz_clear_order = yes
 		}
 	}
 }
@@ -572,14 +620,14 @@ te_nationalization.91 = {
 	immediate = {
 		if = {
 			limit = {
-				te_nz_is_host = yes
-				has_variable = te_nz_terms
+				te_nz_on = yes
+				has_variable = te_nz_who
 				has_variable = te_nz_got
 			}
 			te_nz_result = yes
 		}
 		else = {
-			te_nz_clear_order = yes
+			te_nz_clear_matter = yes
 		}
 	}
 }

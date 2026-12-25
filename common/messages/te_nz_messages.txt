@@ -47,3 +47,9 @@ te_nz_offer_refused = {
 	notification_type = feed
 	color = bad
 }
+te_nz_deal_made = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

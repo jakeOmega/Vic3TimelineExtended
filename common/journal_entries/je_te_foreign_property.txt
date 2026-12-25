@@ -21,7 +21,14 @@ je_te_foreign_property = {
 		first_valid = {
 			triggered_desc = {
 				desc = je_te_foreign_property_status_order
-				trigger = { has_variable = te_nz_terms }
+				trigger = {
+					has_variable = te_nz_terms
+					has_variable = te_nz_who
+				}
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_status_notice
+				trigger = { has_variable = te_nz_who }
 			}
 			triggered_desc = {
 				desc = je_te_foreign_property_status_owners
@@ -60,19 +67,19 @@ je_te_foreign_property = {
 		}
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_foreign_property_guaranteed
-				trigger = { has_variable = te_nz_guarantee }
+				desc = je_te_foreign_property_deal
+				trigger = {
+					has_variable = te_nz_deal
+					has_variable = te_nz_deal_now
+				}
 			}
 		}
 	}
 
 	scripted_progress_bar = te_nz_pressure_bar
 
-	scripted_button = te_nz_industry_button
-	scripted_button = te_nz_owner_button
+	scripted_button = te_nz_notice_button
 	scripted_button = te_nz_settle_button
-	scripted_button = te_nz_offer_button
-	scripted_button = te_nz_guarantee_button
 
 	scaling_modifiers_while_active = {
 		modifier = te_nz_boycott
@@ -81,10 +88,6 @@ je_te_foreign_property = {
 	scaling_modifiers_while_active = {
 		modifier = te_nz_investor_distrust
 		value = { value = te_nz_distrust_now }
-	}
-	scaling_modifiers_while_active = {
-		modifier = te_nz_property_guaranteed
-		value = { value = te_nz_guarantee_now }
 	}
 
 	on_monthly_pulse = {
