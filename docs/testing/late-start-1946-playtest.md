@@ -86,7 +86,9 @@ Game C, the same six systems with those fixes (build b5202a54, to January 1956, 
   wars of independence while America owns them.
 - **A Soviet civil war** ran from June 30, 1948 to March 2, 1949, 8.7 million people in 11 states, and the government won. The log doesn't
   give a cause. One in a game may be chance; if the next game has one too, find out why.
-- **America's gold** fell in 1952 and it owed 113 to 162 million by 1955, where the game before stayed in gold. The logs don't show why.
+- **America's gold** went on the main mod's Asset Relief: about 47 million within weeks of April 1952, and again in May 1954, when its debt rose from
+  40 to 113 million. It ran a deficit of 0.8 million a week besides. That is the banking cycle at work, not a fault of the start.
+- **Argentina** became an American protectorate by treaty in May 1952 and was freed in June 1954. Its AI signed it with a full treasury.
 - **China:** the Nationalists won again, in August 1948. The Communists have won none of the wars played.
   They gave in to the war goal itself after 25 months, before our own rule for a beaten side applied. The monthly
   `TE_LATE_START China month=` lines now give the land each side has lost and its army: read them before changing the balance again.

@@ -1100,7 +1100,7 @@ War. These things were off in that game:
   United States owns it.
 - Turkey, Mongolia and the Soviet Union changed rulers too early or without a clear reason. Turkey's case is
   fixed.
-- The United States went into debt after 1952.
+- The United States spent its gold on rescuing its banks in 1952 and 1954 and went into debt.
 - The Communists have won China's civil war in no test game that ran past 1948.
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
 
