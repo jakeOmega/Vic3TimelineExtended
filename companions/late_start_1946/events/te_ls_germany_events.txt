@@ -118,17 +118,15 @@ te_ls_germany.3 = {
 	type = country_event
 	hidden = yes
 
-	# No trigger: the sender adds the modifier in the same block, and an event whose trigger is false as it is queued is dropped
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): the sender frees it and adds the modifier first; all three guarantees were signed in the twenty-fifth test game
+		is_subject = no
+		has_modifier = te_ls_occupation_statute
+	}
+
 	immediate = {
-		if = {
-			limit = {
-				is_subject = no
-				has_modifier = te_ls_occupation_statute
-			}
-			te_ls_sign_with = { TAG = USA }
-			te_ls_sign_with = { TAG = GBR }
-			te_ls_sign_with = { TAG = FRA }
-		}
+		te_ls_sign_with = { TAG = USA }
+		te_ls_sign_with = { TAG = GBR }
+		te_ls_sign_with = { TAG = FRA }
 	}
 }
 

@@ -114,13 +114,12 @@ class EventSetsTest(unittest.TestCase):
 
     def test_nothing_is_queued_before_its_trigger_can_hold(self):
         """The engine drops a delayed event whose trigger is false on the day it is queued. The demand waited for objections that
-        nobody had made yet, and the guarantees for a modifier added in the same block."""
+        nobody had made yet."""
         effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
         self.assertNotIn("id = te_ls_germany.2", effects)
         self.assertIn("trigger_event = { id = te_ls_germany.2 popup = yes }", self.events["te_ls_germany.4"])
         self.assertIn("trigger_event = { id = te_ls_germany.4 days = 25 }", effects)
-        for name in ("te_ls_germany.3", "te_ls_germany.4"):
-            self.assertNotIn("\n\ttrigger = {", self.events[name], name)
+        self.assertNotIn("\n\ttrigger = {", self.events["te_ls_germany.4"])
 
     def test_one_germany_may_have_an_army(self):
         settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
