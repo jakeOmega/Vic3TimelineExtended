@@ -436,7 +436,7 @@ decolonization_events.3 = {
 
 	cooldown = { days = long_modifier_time }
 
-	trigger = {
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): cancels: a postponed draw (decol_ai_postpones_struggle) comes two years on only if a colony still strains to leave
 		has_journal_entry = je_colonial_empire
 		NOR = {
 			has_modifier = colonial_war_exhaustion_modifier

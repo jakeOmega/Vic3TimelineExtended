@@ -233,6 +233,10 @@ te_ops_t_measures_party = {
 		limit = { has_modifier = te_ops_war_lost }
 		subtract = 20
 	}
+	else_if = {
+		limit = { has_modifier = te_ops_land_lost }
+		subtract = 10
+	}
 }
 
 te_ops_t_measures_army = {
@@ -252,6 +256,10 @@ te_ops_t_measures_army = {
 	if = {
 		limit = { has_modifier = te_ops_war_lost }
 		subtract = 20
+	}
+	else_if = {
+		limit = { has_modifier = te_ops_land_lost }
+		subtract = 10
 	}
 }
 
