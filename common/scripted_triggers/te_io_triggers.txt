@@ -6,7 +6,7 @@
 # The system's one switch. Off by default, so it is read as the enabled
 # setting: a game begun before the rule existed doesn't run it.
 te_io_on = {
-	has_game_rule = te_organizations_enabled
+	NOT = { has_global_variable = te_six_off }
 }
 
 # The country has a foreign policy of its own, so it may join, unless it is a civil

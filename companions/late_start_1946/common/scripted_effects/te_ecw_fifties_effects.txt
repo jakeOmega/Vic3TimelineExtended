@@ -376,6 +376,7 @@ te_ecw_stalin_month = {
 			NOT = { has_global_variable = te_ecw_stalin_settled }
 			game_date >= 1946.3.1
 			game_date < 1953.3.1
+			NOT = { c:RUS ?= { ruler ?= { has_variable = te_ops_leads } } }
 			c:RUS ?= {
 				is_revolutionary = no
 				has_law_or_variant = law_type:law_council_republic
