@@ -1,9 +1,13 @@
-﻿# The EU's leader and its members on January 1, 2026, and a truce. Written by hand; other relations are in te_modern_start_ties.txt. The EU's cohesion follows its leader's worst
+﻿# The EU's leader and its members on January 1, 2026, and two truces. Written by hand; other relations are in te_modern_start_ties.txt. The EU's cohesion follows its leader's worst
 # relations with a member.
 DIPLOMACY = {
 	# The ceasefire of December 27, 2025
 	c:SIA ?= {
 		create_bidirectional_truce = { country = c:CAM months = 12 }
+	}
+	# Neither has won ground in Western Sahara for decades. In the sixth test game Morocco took all of it in September 2026
+	c:MOR ?= {
+		create_bidirectional_truce = { country = c:SAH months = 120 }
 	}
 	c:GER ?= {
 		set_relations = { country = c:FRA value = 60 }

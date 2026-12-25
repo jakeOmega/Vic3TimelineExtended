@@ -94,8 +94,13 @@ FARMHANDS, FACTORY_HANDS = 0.10, 0.40
 PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
+TIGHT = {"TWN": 0.20}        # the same where no peasants stand by either. In the ninth test game Taiwan had neither from
+                            # April on, pay tripled, and in three games its trade centers then lost their clerks and its chips stayed home
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
-FREIGHT = 150               # what a level of a trade center carries a week
+UNIONS = 0.1                # what trade unions that approve of their government add to factories (vanilla), twice over if influential
+FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
+                            # trades of about 245 each. Its method gives it 10, and laws and the rest made that 14 to 17 for
+                            # the world in the sixth test game. Containers and globalization carry five and nine times as much
 HEADROOM = 1.4              # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
                             # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore
 GRID = "building_grid_transfer_station"
@@ -627,7 +632,7 @@ def at_scale(t: Territory) -> None:
             bonus[building] += n * scale(t.owner, building, n)
     for i, r in enumerate(t.recipes):
         n = levels[r.building]
-        throughput = 1 + (bonus[r.building] / n if n else 0.0) - t.damage
+        throughput = 1 + (bonus[r.building] / n if n else 0.0) + extra(t.owner, r.building) - t.damage
         plain_one = next(x for x in kinds_of(t, r.building) if x.methods == r.methods)
         t.recipes[i] = replace(r, goods={g: x * throughput for g, x in plain_one.goods.items()})
     # A capitalist or two in every financial district
@@ -859,7 +864,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
-        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - t.traders
+        workers[j] = max(0.3 * t.workforce, (1 - TIGHT.get(t.owner, IDLE)) * t.workforce - t.soldiers - t.traders
                          - sum(x * r.jobs for _, x, r in offices(t)))
         for i, r in enumerate(t.recipes, starts[j]):
             staff[j, i] = r.jobs + staff_of_owners(r.building, t.laws)
@@ -1073,6 +1078,18 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
     return flows
 
 
+@cache
+def carried(methods: tuple[str, ...]) -> float:
+    """The value of goods that a level of a trade center carries a week with these methods."""
+    more = 0.0
+    for name in methods:
+        block = game()["PMs"][name]
+        for part in (body(block["state_modifiers"]) if "state_modifiers" in block else {}).values():
+            if "state_trade_quantity_mult" in body(part):
+                more += float(body(body(part)["state_trade_quantity_mult"]))
+    return FREIGHT * (1 + more)
+
+
 def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
     """{overlord or independent country: the trade centers that carry what its whole market buys and sells abroad}."""
     net: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -1081,7 +1098,20 @@ def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[
             net[within[tag]][good] += amount
     # One more than these goods fill, since the smallest countries buy most of what they use
     people = countries_people()
-    return {tag: HEADROOM * sum(map(abs, net[tag].values())) / FREIGHT + (people[tag] >= TRADING) for tag in set(within.values())}
+    return {tag: HEADROOM * sum(abs(n) * price(good) for good, n in net[tag].items()) / carried(trade_methods()[tag])
+            + (people[tag] >= TRADING) for tag in set(within.values())}
+
+
+@cache
+def trade_methods() -> dict[str, tuple[str, ...]]:
+    """How each country runs its trade centers."""
+    nations = {r["tag"]: r for g in GROUPS for r in build_nations.read_rows("nations", g)}
+    found = {}
+    for t in territories():
+        known = ways("building_trade_center", frozenset(build_nations.nation_techs(nations[t.owner])),
+                     frozenset(build_nations.nation_laws(nations[t.owner]).values()), t.income)
+        found[t.owner] = known[-1].methods if known else ()
+    return found
 
 
 def shipping(t: Territory) -> float:
@@ -1289,11 +1319,39 @@ def scale(tag: str, building: str, levels: float) -> float:
     return SCALE * max(0.0, min(levels - 1, most_scale(tag))) if scales(building) else 0.0
 
 
+@cache
+def groups_of(building: str) -> tuple[str, ...]:
+    """A building's group and those it belongs to."""
+    from_group(building, "urbanization")        # loads the groups
+    found, name = [], str(body(game()["Buildings"][building]["building_group"]))
+    while name:
+        found.append(name)
+        block = game()["Building Groups"][name]
+        name = str(body(block["parent_group"])) if "parent_group" in block else ""
+    return tuple(found)
+
+
+@cache
+def unions() -> dict[str, float]:
+    """{country: what content trade unions add to its factories' output}, from data/unions.csv."""
+    return {r["tag"]: UNIONS * (2 if r["influential"] == "yes" else 1) for r in build_map.read_table(DATA / "unions.csv")}
+
+
+@cache
+def extra(tag: str, building: str) -> float:
+    """What a country's technology and its trade unions add to a building's output and inputs. Without these the seventh
+    test game's power plants made half as much again as planned, and most factories a fifth more."""
+    known = build_nations.nation_techs(build_services.nations()[tag])
+    kinds = [building, *(f"building_group_{g}" for g in groups_of(building))]
+    found = sum(n for kind in kinds for tech, n in growth(f"{kind}_throughput_add").items() if tech in known)
+    return found + (unions().get(tag, 0.0) if "bg_manufacturing" in groups_of(building) else 0.0)
+
+
 def plants_for(tag: str, building: str, amount: float) -> float:
     """The levels in one state that make as much as `amount` of them would without economies of scale."""
     levels = amount
     for _ in range(20):
-        levels = amount / (1 + scale(tag, building, levels))
+        levels = amount / (1 + scale(tag, building, levels) + extra(tag, building))
     return levels
 
 
@@ -1446,7 +1504,7 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
                 levels = round(plants_for(zone.owner, building, levels)) if levels > 1 else levels
                 if levels:
                     found[s].append(Site(building, levels, recipe.methods))
-                    clean[s] += levels * recipe.goods["electricity"] * (1 + scale(zone.owner, building, levels))
+                    clean[s] += levels * recipe.goods["electricity"] * (1 + scale(zone.owner, building, levels) + extra(zone.owner, building))
     grid = "electrical_capacitors" in zone.techs and zone.gdp >= GRID_INCOME
     over = max(0.0, sum(clean.values()) - sum(min(clean[s], need[s]) for s in states)) if grid else 0.0
     open_ = {s: max(0.0, need[s] - clean[s]) for s in states}
@@ -1479,7 +1537,10 @@ def town_methods(zone: Territory) -> tuple[str, ...]:
 
 def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) -> list[str]:
     """The effect that puts back the methods that need electricity. As the campaign opens no power plant has run yet, so the
-    game puts each building on the first method of its group instead (the fifth test game's prices show it)."""
+    game puts each building on the first method of its group instead (the fifth test game's prices show it). It also gives
+    towns all of theirs, in case history came before there were any. te_modern_start_switch_on leaves alone a building that
+    has a method already: the game gives it a second one instead, and it makes, uses and employs double (the seventh test
+    game had 2,796 of these, nearly every town center among them)."""
     wanted: dict[str, dict[str, dict[str, set[str]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
     for (tag, state), rows in sites.items():
         for site in rows:
@@ -1493,22 +1554,22 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
         apart: dict[str, list[tuple[str, str]]] = defaultdict(list)
         for key, methods in sorted(groups.items()):
             building = key.split()[0]
-            for i, (name, states) in enumerate(sorted(methods.items(), key=lambda e: (-len(e[1]), e[0]))):
-                if i == 0:
-                    lines.append(f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}")
+            for name, states in sorted(methods.items()):
+                if len(methods) == 1:
+                    lines.append(f"\t\tte_modern_start_switch_on = {{ BUILDING = {building} PM = {name} }}")
                 else:
                     for state in states:
                         apart[state].append((building, name))
         lines.append("\t}")
         for state, pairs in sorted(apart.items()):
             lines.append(f"\ts:STATE_{state}.region_state:{tag} ?= {{")
-            lines += [f"\t\tte_activate_production_method = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
+            lines += [f"\t\tte_modern_start_switch_on_here = {{ BUILDING = {building} PM = {name} }}" for building, name in pairs]
             lines.append("\t}")
     for zone in sorted(places, key=lambda z: -z.population):
         if zone.owner in wanted:
-            for name in filter(electric, town_methods(zone)):
+            for name in town_methods(zone):
                 at = lines.index(f"\tc:{zone.owner} ?= {{") + 1
-                lines.insert(at, f"\t\tte_activate_production_method = {{ BUILDING = building_urban_center PM = {name} }}")
+                lines.insert(at, f"\t\tte_modern_start_switch_on = {{ BUILDING = building_urban_center PM = {name} }}")
             wanted.pop(zone.owner)
     return [*lines, "}", ""]
 
@@ -1657,7 +1718,9 @@ def outputs() -> dict[Path, str]:
         seen.add(zone.owner)
         towns.append(f"\tc:{zone.owner} ?= {{")
         for name in town_methods(zone):
-            towns.append(f"\t\tactivate_production_method = {{ building_type = building_urban_center production_method = {name} }}")
+            towns += ["\t\tevery_scope_state = {",
+                      f"\t\t\tlimit = {{ b:building_urban_center ?= {{ NOT = {{ has_active_production_method = {name} }} }} }}",
+                      f"\t\t\tactivate_production_method = {{ building_type = building_urban_center production_method = {name} }}", "\t\t}"]
         towns.append("\t}")
     found = {}
     history = ROOT / "common" / "history"

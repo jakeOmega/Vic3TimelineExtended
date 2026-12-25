@@ -28,10 +28,36 @@
   Mexico's in Texas). A hidden event tries again on January 2 and 4 and checks on January 6. Not yet seen in the game.
 
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
-  game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. Ukraine was down
-  to 48,000 men and the RSF to 6,600. The armies above already count the men drafted for the war, so the four countries
-  draft a fifth of what their law allows for five years (`te_modern_start_men_already_called`). Other countries at war later still
-  draft on the game's scale. Not yet seen in the game: `modern_start_fronts` checks in September.
+  game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies
+  above already count the men drafted for the war, so the four countries draft a fifth for five years
+  (`te_modern_start_men_already_called`). The first version cut too little, because the modifier adds to the technologies' bonus.
+  Other countries at war later still draft on the game's scale.
+
+### What ended them early, and what holds them now
+
+In the fifth and sixth test games both wars were lost or nearly so within a year. In the sixth, Ukraine's men fell from 173,000 on April 1
+to 13,400 on September 1, its war ended by October 1 with the rest of Taurida in Russian hands, and the RSF annexed Sudan's government in
+August. None of what follows has been played.
+
+- **Losses.** One battle takes in most of an army, and the game kills at least five men in each battalion every six hours. The battle for
+  Taurida in January 2026 of the fifth game lasted 54 days, and none of the 133,000 Ukrainians in it was fit to fight at the end. Lethality is now a
+  fifth of vanilla's, for every war in this start (`common/defines/`).
+- **Goals that enforce themselves.** Vanilla hands over what a goal asks for after 20 weeks of holding half of it. In the sixth game the RSF
+  was at 90 of 100 when Sudan's government signed a peace that ended it, and Russia at 20 on September 1. It now takes about two years, for
+  every goal that names no pace of its own.
+- **Fronts.** The four have half again as much defense for two years (`te_modern_start_static_front`).
+- **Resolve.** Until 2028 an AI at war in these two gets 20 war support back each month it stands below 75. Ukraine had 42 on
+  September 1 of the sixth game. The next save has no peace treaty for that war, only the land lost, so it most likely capitulated.
+- **The check** in September (`modern_start_fronts`) now reads strength as well as battalions: an army under half of what it had on
+  the first monthly pulse is reported.
+
+### Wars that shouldn't start
+
+- **Western Sahara:** Morocco took all of it in the sixth game, in a war from August 20 to September. The two now have a truce of ten years.
+  The real ceasefire ended in 2020, but no land has changed hands since.
+- **Zulia:** Colombia, which shares Venezuela's culture, got it by treaty in August of the same game, through the main mod's events
+  on kin across a border. The AI now waits with those until 2046, as with its unions (`00_a_te_modern_start_irredentism_triggers.txt`).
+- **South Yemen** disappears by design: [disputes_method.md](disputes_method.md) follows what happened there in January 2026.
 
 ## Navies
 

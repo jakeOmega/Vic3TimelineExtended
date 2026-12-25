@@ -96,3 +96,28 @@ te_modern_start_nations.7 = {
 		}
 	}
 }
+
+# January 2 to 5, 9 and 16: until February 1, as it was in the seventh test game, countries set up a month of imports that they stopped
+# needing as their factories came on, and prices collapsed
+te_modern_start_nations.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_power_on = yes
+	}
+}
+
+# Each day of January: the world's output, to date the jump the monthly figures show
+te_modern_start_nations.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_log_day = yes
+		if = {
+			limit = { game_date < 2026.2.1 }
+			trigger_event = { id = te_modern_start_nations.9 days = 1 }
+		}
+	}
+}

@@ -107,6 +107,17 @@ class ModernStartBriefingsTest(unittest.TestCase):
             if re.search(r"[Nn]o country is bound by treaty to defend us", self.whole(n)):
                 self.assertEqual(partners[tag], set(), tag)
 
+    def test_embargoes(self):
+        names = {"USA": "United States", "GER": "European Union", "GBR": "Britain", "CAN": "Canada", "JAP": "Japan",
+                 "AST": "Australia", "NOR": "Norway", "RUS": "Russia", "PER": "Iran", "NKO": "North Korea", "CUB": "Cuba"}
+        pairs = [(row["maker"], row["target"]) for row in csv.DictReader((MOD / "data/ties/embargoes.csv").open(encoding="utf-8-sig"))]
+
+        def told(tag, pattern):
+            return {t for t, name in names.items() if name in re.search(pattern, self.whole(self.number(tag)))[1]}
+        for tag in ("RUS", "PER"):
+            self.assertEqual(told(tag, r"Trade:#! (.*?) keep embargoes on us"), {m for m, t in pairs if t == tag}, tag)
+        self.assertEqual(told("USA", r"we keep embargoes on (.*?)\."), {t for m, t in pairs if m == "USA"})
+
     def test_claims(self):
         def claims(state):
             for path in (MOD / "common/history/states").glob("*.txt"):

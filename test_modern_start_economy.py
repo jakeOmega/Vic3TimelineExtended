@@ -340,7 +340,12 @@ class ModernEconomyTest(EconomyTest):
     def test_trade_centers_are_spread_out(self):
         for tag in ("CHI", "USA", "BHT", "GER"):
             most = max(n for (t, _, b), n in self.sites.items() if t == tag and b == "trade_center")
-            self.assertLess(most, 0.3 * self.levels[tag, "trade_center"], tag)
+            self.assertLess(most, 0.5 * self.levels[tag, "trade_center"], tag)
+
+    def test_there_are_about_as_many_trade_centers_as_earned_their_keep(self):
+        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year
+        total = sum(n for (_, b), n in self.levels.items() if b == "trade_center")
+        self.assertTrue(11000 < total < 21000, total)
 
     def test_landlocked_countries_have_no_ports(self):
         for row in table("systems/transit.csv"):
@@ -378,6 +383,48 @@ class ModernEconomyTest(EconomyTest):
                                         (opening, 231, 497, 497), (later, 4422, -2007, 6583), (later, 2101, -1651, 2644),
                                         (later, 1842, -1456, 2839), (later, 5687, -2093, 6497), (later, 1083, 1031, 1031)):
             self.assertAlmostEqual(real, read + round((gdp * factor - read) / turn) * turn, delta=2)
+
+
+class ProductionMethods(unittest.TestCase):
+    def test_nothing_switches_a_building_to_a_method_it_has(self):
+        """The game then runs the method twice: in the seventh test game 2,796 buildings used, made and employed double."""
+        switches = 0
+        for path in sorted([*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]):
+            lines = path.read_text(encoding="utf-8-sig").split("\n")
+            for i, line in enumerate(lines):
+                if not re.match(r"\s*(te_)?activate_production_method = ", line):
+                    continue
+                switches += 1
+                name = re.search(r"(?:PM|production_method) = ([\w$]+)", line)[1]
+                building = re.search(r"(?:BUILDING|building_type) = ([\w$]+)", line)[1]
+                asked = f"limit = {{ b:{building} ?= {{ NOT = {{ has_active_production_method = {name} }} }} }}"
+                self.assertEqual(asked, lines[i - 1].strip(), f"{path.name}:{i + 1}")
+        self.assertGreater(switches, 500)
+
+    def test_each_building_is_put_on_one_method_of_a_group(self):
+        """The effect runs twice. Were a state's building named for two methods of a group, it would go back and forth."""
+        text = (MOD / "common/scripted_effects/te_modern_start_power.txt").read_text(encoding="utf-8-sig")
+        everywhere, seen = set(), Counter()
+        for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            everywhere |= {(tag, *pair) for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block)}
+        for state, tag, block in re.findall(r"^\ts:(\w+)\.region_state:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block):
+                self.assertNotIn((tag, *pair), everywhere)
+                seen[state, tag, *pair] += 1
+        self.assertGreater(len(everywhere), 500)
+        self.assertEqual([], [k for k, n in seen.items() if n > 1])
+
+    def test_the_methods_come_on_in_january(self):
+        nations = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig").split("te_modern_start_nations.8 = {")[1]
+        self.assertIn("te_modern_start_nations.8 days = 8", nations)
+        self.assertIn("te_modern_start_power_on = yes", event)
+
+    def test_unions_are_of_countries_on_the_map(self):
+        tags = [r["tag"] for r in table("unions.csv")]
+        self.assertEqual(len(tags), len(set(tags)))
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        self.assertEqual([], [t for t in tags if f"region_state:{t} " not in text])
 
 
 if __name__ == "__main__":

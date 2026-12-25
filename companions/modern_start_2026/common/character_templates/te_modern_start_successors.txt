@@ -38,7 +38,7 @@ te_modern_start_NET_rob_jetten = {
 	culture = cu:dutch
 	religion = rel:catholic
 	interest_group = ig_intelligentsia
-	ideology = ideology_liberal
+	ideology = ideology_liberal_leader
 	home_region = STATE_HOLLAND
 	traits = { experienced_political_operator }
 }

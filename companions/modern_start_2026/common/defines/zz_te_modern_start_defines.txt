@@ -25,10 +25,33 @@ NAI = {
 	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 0.99		# vanilla 0.8, and the game takes nothing from 1 up: above this share of its sailors needed, the AI scraps at once
 }
 
+# How many rounds of trade the game runs before the first day. Each adds a few trades to a trade center, and after vanilla's ten
+# the world of 2026 was still far from done: in the sixth test game Chile had 39 trades of copper on February 1 and 611 on April 1.
+# Until then copper sold for nothing in Chile, Mexico and Australia, and the mines paid their workers out of their savings.
+# Sonora's had none left by April and kept 6 of its 99 levels
+NEconomy = {
+	NUM_TIMES_TO_UPDATE_TRADE_DURING_INITIALIZATION = 40		# vanilla 10
+}
+
 # The game draws for each character an age to die at: vanilla's is 75 on average, 60 to 90 at most, so anyone past theirs
 # dies within weeks. In the fourth test game 59 of the start's 90 people in their seventies and eighties were gone by the end of 2026,
 # Trump, Modi and Lula among them. People with good care now live to about 84. Those over 75 as the campaign opens get more
 # (te_modern_start_long_lives)
 NCharacters = {
 	CHARACTER_LIFE_EXPECTANCY_BASE_YEARS = 84	# vanilla 75
+}
+
+# A battalion here stands for 5,000 men, and the game fights with thousands at a time: in the fifth test game one battle for
+# Taurida, 54 days long, cost Ukraine all 133,000 men in it. In the sixth Ukraine had 13,400 left by September 2026, of 173,000 in April.
+# Real losses in Ukraine have been a few percent of an army a month. A fifth of vanilla's
+NMilitary = {
+	BATTLE_LETHALITY_MIN = 0.0002		# vanilla 0.001
+	BATTLE_LETHALITY_MAX = 0.001		# vanilla 0.005
+	MIN_MANPOWER_CASUALTY_PER_ROUND = 1	# vanilla 5: four rounds a day, for each battalion, whatever the lethality
+}
+
+# Vanilla enforces a goal by itself after 20 weeks of holding what it asks for: half of one state, or of a country's states. In the
+# sixth test game the RSF was at 90 of 100 when Sudan's government gave in, and Russia at 20 in September. Two years instead
+NWar = {
+	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 1	# vanilla 5
 }

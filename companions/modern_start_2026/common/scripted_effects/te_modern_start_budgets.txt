@@ -2,7 +2,7 @@
 
 # TAG's treasury becomes SHARE of its LIMIT: its credit, put right past 2^31, for a debt (SHARE is below zero), `gold_reserves_limit` for gold.
 # A share, because both limits follow GDP, which history files can't read. Credit is a little more than a year of it.
-# The second time, in February, a player keeps what January brought and gets only the difference between the two shares.
+# On February 1 and April 1 a player keeps what the months before brought, and gets only the difference between the old share and the new.
 te_modern_start_budget_treasury = {
 	c:$TAG$ ?= {
 		if = {
@@ -25,7 +25,7 @@ te_modern_start_budget_treasury = {
 			}
 		}
 		if = {
-			limit = { game_date < 2026.1.15 }
+			limit = { game_date < 2026.3.15 }
 			set_variable = { name = te_modern_start_budget_opened value = { value = $LIMIT$ multiply = $SHARE$ } }
 		}
 		else_if = {

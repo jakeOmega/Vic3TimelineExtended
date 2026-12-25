@@ -7,9 +7,9 @@ start sets up for it in the game. Fifteen countries have their own (`te_briefing
 - **Who and when:** `te_modern_start_briefings_opening` sends it to players only, one day in, as a popup. It comes once, and its
   one option does nothing. The AI never gets it.
 - **Two parts.** The first paragraph is the real world, with figures of 2025. The list under "In the game" says only what this start
-  sets up, and says so where something in the first part has no counterpart (tariffs, sanctions, allies' grants).
+  sets up, and says so where something in the first part has no counterpart (tariffs, export controls, allies' grants).
 - **Game rules:** a line about a system shows only while its rule is on.
-- **When the start changes, change the text:** warheads, treaties, claims, election dates and opening interest rates are typed in.
+- **When the start changes, change the text:** warheads, treaties, embargoes, claims, election dates and opening interest rates are typed in.
   `test_modern_start_briefings.py` compares them with the files.
 - **People:** no text names a living person. Disputed matters say who claims or counts what.
 - **The 1946 start has no such briefing**, so there was nothing to reuse from it.

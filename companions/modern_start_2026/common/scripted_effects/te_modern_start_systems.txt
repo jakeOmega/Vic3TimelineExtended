@@ -179,10 +179,12 @@ te_modern_start_expect_todays_living = {
 	}
 }
 
-# No scope, once in February 2026: a year's emissions for every country and the world, from January's industry. The main mod
-# takes each country's on its capital's day of the year and the world's only in January, so until 2027 the AI would find no
-# emissions to weigh a carbon capture law by. The same call estimates the law's cost as a share of GDP, for which January 1 is
-# too early: Germany's GDP read 152M that day and 297M on February 1. Warming doesn't change: that is added up on the capitals' days alone
+# No scope, on February 1, March 1 and April 1, 2026: a year's emissions for every country and the world, from the industry of
+# the day. The main mod takes each country's on its capital's day of the year and the world's only in January, so until 2027
+# the AI would find no emissions to weigh a carbon capture law by. The same call estimates the law's cost as a share of GDP, for which January 1 is
+# too early: in the fourth test game Germany's GDP read 152M that day and 297M on February 1. In the sixth February 1 was too
+# early as well: Germany's read 273M, 566M on March 1 and 655M on April 1, and its cost came out at 12.5% instead of 5 to 8%.
+# Hence the two recounts. Warming doesn't change: that is added up on the capitals' days alone
 te_modern_start_count_emissions = {
 	set_global_variable = { name = gw_g_global_emis value = 0 }
 	set_global_variable = { name = gw_g_gross_emis value = 0 }
@@ -196,8 +198,8 @@ te_modern_start_count_emissions = {
 	}
 }
 
-# Any scope, in March 2026. In the fourth test game's first year China had 18% of the world's, India 12% and the United
-# States 6%, so the United States is asked to be among the three largest
+# Any scope, in April 2026, after the last count. In the fourth test game's first year China had 18% of the world's,
+# India 12% and the United States 6%, so the United States is asked to be among the three largest
 te_modern_start_selfcheck_emissions = {
 	if = {
 		limit = {

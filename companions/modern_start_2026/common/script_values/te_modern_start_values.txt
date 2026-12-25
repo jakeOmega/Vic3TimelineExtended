@@ -13,7 +13,7 @@ te_modern_start_budget_debt = { value = principal }
 # The trigger `credit` gives a 32-bit number, though the game itself keeps the whole one (China's was 5.7 billion in a save of
 # run 4). Past 2,147,483,647 it came out negative, and America opened run 5 with gold for its debt. GDP says how many times 2^32
 # are missing, but only while it puts credit within half of that. In run 5 the largest countries' credit was about 2 times their GDP on
-# January 1, when GDP still reads low, and 1.0 to 1.5 times from February on. Divided and multiplied by 65,536 twice, because a
+# January 1, when GDP still reads low, and 1.0 to 1.5 times from February on (China's 1.1 to 1.3 in run 6). Divided and multiplied by 65,536 twice, because a
 # literal of 2^32 may not be read whole either
 te_modern_start_budget_credit = {
 	value = gdp
@@ -21,7 +21,7 @@ te_modern_start_budget_credit = {
 		limit = { game_date < 2026.1.15 }
 		multiply = 2
 	}
-	else = { multiply = 1.25 }
+	else = { multiply = 1.15 }
 	subtract = credit
 	divide = 65536
 	divide = 65536
@@ -138,4 +138,24 @@ te_modern_start_money_cycle = {
 te_modern_start_devastation_points = {
 	value = devastation
 	multiply = 100
+}
+
+# No scope: what te_modern_start_log_day prints. GDP in millions, and states whose ranches or workshops run a method that needs electricity
+te_modern_start_day_gdp = {
+	value = 0
+	every_country = { add = { value = gdp divide = 1000000 } }
+}
+te_modern_start_day_electric = {
+	value = 0
+	every_country = {
+		every_scope_state = {
+			limit = {
+				OR = {
+					b:building_livestock_ranch ?= { has_active_production_method = pm_mechanized_feeding_lines }
+					b:building_tooling_workshop ?= { has_active_production_method = pm_ventilation_systems }
+				}
+			}
+			add = 1
+		}
+	}
 }

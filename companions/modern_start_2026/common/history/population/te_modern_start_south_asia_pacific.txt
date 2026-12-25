@@ -80,7 +80,7 @@ POPULATION = {
 	}
 	s:STATE_INDIAN_OCEAN_TERRITORY = {
 		region_state:FRA = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
-		region_state:MUS = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.94 } }
+		region_state:MUS = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.94 } }
 		region_state:SYC = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.94 } }
 	}
 	s:STATE_KACHIN = {
@@ -104,7 +104,7 @@ POPULATION = {
 	}
 	s:STATE_MALAYA = {
 		region_state:MLY = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.96 } }
-		region_state:SGP = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }
+		region_state:SGP = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
 	}
 	s:STATE_MALWA = {
 		region_state:BHT = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.78 } }
@@ -135,7 +135,7 @@ POPULATION = {
 		region_state:BRU = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.96 } }
 	}
 	s:STATE_NORTH_ISLAND = {
-		region_state:NZL = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:NZL = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
 	}
 	s:STATE_NORTH_SUMATRA = {
 		region_state:IDN = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.96 } }
@@ -171,7 +171,7 @@ POPULATION = {
 		region_state:AST = { te_modern_start_people = { WEALTH = 21 LITERACY = 0.98 } }
 	}
 	s:STATE_SOUTH_ISLAND = {
-		region_state:NZL = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
+		region_state:NZL = { te_modern_start_people = { WEALTH = 20 LITERACY = 0.98 } }
 	}
 	s:STATE_SOUTH_SUMATRA = {
 		region_state:IDN = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.96 } }

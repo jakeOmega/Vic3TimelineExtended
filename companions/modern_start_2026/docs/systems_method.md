@@ -6,8 +6,8 @@ Where the main mod's systems stand on January 1, 2026. The script is
 
 Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
 modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
-`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space`, `_empires` and `_emissions` are written in March 2026 and
-`_expectations` in October. Each system stays off when its game rule is off.
+`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026,
+`_emissions` in April and `_expectations` in October. Each system stays off when its game rule is off.
 
 ## United Nations
 
@@ -34,8 +34,8 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   from 1901, that gives 0.91 and 0.98. The gap of 0.45 costs about 2% of throughput and 7% of farm output, which fades only
   if warming slows.
 - **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3]. Other policies are left to the AI.
-- **First-year emissions:** counted once in February 2026 for every country and the world. The main mod takes each country's on
-  its own day of the year and the world's only in January, so the AI had no shares to weigh a carbon capture law by until
+- **First-year emissions:** counted on February 1, March 1 and April 1, 2026 for every country and the world. The main
+  mod takes each country's on its own day of the year and the world's only in January, so the AI had no shares to weigh a carbon capture law by until
   2027. Every country counts as a negligible emitter without them (10 points off its score). In the fourth test
   game's save of January 2027 China had 17.9% of the total, India 11.5%, the United States 6.5% and Germany 0.9%. At those
   shares China and India gain 20 points, the United States 13 and Germany 2. Really the United States emits more than India.
@@ -43,6 +43,18 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   most. Worked out by hand from that save, it is about 4 to 5% in China, 4 to 9% in India, 5 to 7% in the United States and 3 to
   5% in Germany. With the shares above, the score for the law moves by -2 to +5, -10 to +2, -13 to -8 and -16 to -10 points.
   The ranges are for what homes emit, which has no such cost and isn't in the save.
+- **Why it is counted three times:** the cost divides by GDP, and GDP reads low while the economy settles. The sixth test game
+  counted on February 1 alone, and the cost was worth the full 30 points in all four countries below. The last column takes
+  February's emissions at April's GDP. Emissions rose as well (Turkey's by a fifth by its own day before April, Germany's by
+  44% within the year), so Germany's real figure is more like 5 to 8%.
+
+| Sixth test game | GDP, February 1 | GDP, April 1 | Cost as counted | Cost at April's GDP |
+|---|---|---|---|---|
+| Germany | 273M | 655M | 12.5% | 5.2% |
+| Russia | 427M | 966M | 14.8% | 6.5% |
+| United States | 1,006M | 3,055M | 14.7% | 4.8% |
+| Turkey | 195M | 309M | 13.1% | 8.3% |
+
 - The announcements of the first 0.5 and 1 degrees are marked as past.
 
 ## Space

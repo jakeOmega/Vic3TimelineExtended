@@ -197,6 +197,14 @@ class ModernStartNations(unittest.TestCase):
             for part in ("first", "last"):
                 self.assertIn(f" {new}_{part}:0 ", names)
 
+    def test_every_character_has_an_ideology_for_characters(self):
+        """The elected Dutch prime minister had the Intelligentsia's own in the sixth test game, which the game refused."""
+        fit = {name for name, entry in json.loads((REPO / "vanilla_parsed/common/ideologies.json").read_text(encoding="utf-8")).items()
+               if "character_ideology" in entry[1]}
+        for path in (MOD / "common/character_templates").glob("*.txt"):
+            used = set(re.findall(r"^\tideology = (?:ideology:)?(\w+)", path.read_text(encoding="utf-8-sig"), re.M))
+            self.assertLessEqual(used, fit, path.name)
+
     def vanilla_copy(self, kind, name, path):
         """(vanilla's entry, ours without the lines marked MOD)."""
         vanilla = json.loads((REPO / f"vanilla_parsed/common/{kind}.json").read_text(encoding="utf-8"))

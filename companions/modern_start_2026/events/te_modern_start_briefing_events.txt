@@ -176,6 +176,9 @@ te_briefing.4 = {
 			desc = te_briefing.4.d_ties
 		}
 		first_valid = {
+			desc = te_briefing.4.d_sanctions
+		}
+		first_valid = {
 			triggered_desc = {
 				desc = te_briefing.4.d_people
 				trigger = { te_demog_cohorts_run = yes }
