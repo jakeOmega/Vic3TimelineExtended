@@ -18,6 +18,13 @@ on_monthly_pulse = {
 		te_late_start_settlements
 		te_late_start_transfers
 		te_late_start_quiet_borders
+		te_late_start_old_age
+	}
+}
+
+te_late_start_old_age = {
+	effect = {
+		te_late_start_old_age_month = yes
 	}
 }
 
@@ -50,8 +57,15 @@ te_late_start_selfcheck_start = {
 		# within a month in five test games of seven. Its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
 		# Stalin was then gone in the campaign of September 1949 in both the nineteenth and the twentieth. Until his stroke
-		# (te_ecw.78) in March 1953 only old age may take him; te_ecw_stalin_rules_no_more ends this sooner
-		c:RUS ?= { set_variable = { name = election_leader_death_cooldown days = 2650 } }
+		# (te_ecw.78) in March 1953 nothing of the kind may take him; te_ecw_stalin_rules_no_more ends this sooner. Nor may old
+		# age: the engine draws a character's day of death as he is made, and in the twenty-third it was March 4, 1950
+		c:RUS ?= {
+			set_variable = { name = election_leader_death_cooldown days = 2650 }
+			random_scope_character = {
+				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_immortal = yes
+			}
+		}
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
 		c:AST ?= { te_late_start_statute_of_westminster = yes }
 		c:CAN ?= { te_late_start_statute_of_westminster = yes }
@@ -61,7 +75,7 @@ te_late_start_selfcheck_start = {
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
-		# and only where one country holds the whole state region. The rest get theirs a day later
+		# A day later, the check of shared regions, and what holds America's workforce
 		c:USA ?= { trigger_event = { id = te_late_start_land.1 days = 1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
 		# seat at the United Nations

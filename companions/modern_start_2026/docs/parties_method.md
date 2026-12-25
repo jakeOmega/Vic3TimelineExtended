@@ -37,6 +37,11 @@ keep the main mod's names.
   a change to the main mod's party files; the test says when.
 - As the campaign opens and again ten days in, `te_modern_start_join_parties` moves any group that is in the wrong party, before
   one-party states name their party and the governments are put back.
+- A one-party state's only legal party is its ruler's. On February 1, one whose ruler's group is too small to be in a party takes
+  the party of the largest group in its government, or else of its largest group. In a test game eight of 36 needed this: Burundi,
+  Cambodia, Chad, DR Congo, Egypt, Ethiopia, Uzbekistan and Western Sahara. `TE_SELF_CHECK OK|BROKEN modern_start_one_party`.
+- While the game loads, vanilla's one-party law logs `set_only_legal_party_from_ig effect [ Invalid target interestgroup ]` once for
+  each one-party state, because history sets laws before there are rulers. It does no harm: the lines above name the party.
 - **All this ends on January 1, 2036.** The names stay, and the groups choose for themselves.
 - With the check on the rulers, `TE_SELF_CHECK OK|BROKEN modern_start_parties`, and a `TE_MODERN_START stray` line for each group that
   is still elsewhere.

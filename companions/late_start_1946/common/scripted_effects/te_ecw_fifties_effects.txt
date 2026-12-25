@@ -289,6 +289,7 @@ te_ecw_stalin_dies = {
 		ruler ?= {
 			if = {
 				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_immortal = no
 				kill_character = { hidden = yes }
 			}
 		}
@@ -306,6 +307,11 @@ te_ecw_after_stalin = {
 # Any scope, once: the hold that the bloc started with (common/history/power_blocs) and the quiet at home begin to fade
 te_ecw_stalin_rules_no_more = {
 	set_global_variable = te_ecw_stalin_settled
+	# Out of office, he ages like anybody else (the start keeps him alive until his stroke)
+	every_character = {
+		limit = { has_template = te_late_start_RUS_joseph_stalin }
+		set_character_immortal = no
+	}
 	c:RUS ?= {
 		remove_variable = election_leader_death_cooldown
 		if = {
@@ -364,8 +370,7 @@ te_ecw_stalin_month = {
 			c:RUS = { trigger_event = { id = te_ecw.78 popup = yes } }
 		}
 	}
-	# An election campaign can seat another man although the party is the only one: in the twenty-second test game he lost
-	# office on April 1, 1950, alive and well. The party puts him back. A revolution, or a second party, is another matter
+	# An election campaign can seat another man although the party is the only one. The party puts him back. A revolution, or a second party, is another matter
 	else_if = {
 		limit = {
 			NOT = { has_global_variable = te_ecw_stalin_settled }
@@ -386,7 +391,7 @@ te_ecw_stalin_month = {
 		}
 		debug_log = "TE_LATE_START Stalin put back date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
-	# He died of the game's own causes, or was overthrown
+	# He was killed by some event of the game's own, or was overthrown
 	else_if = {
 		limit = {
 			NOT = { has_global_variable = te_ecw_stalin_settled }

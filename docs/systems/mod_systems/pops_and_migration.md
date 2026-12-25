@@ -24,7 +24,16 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 - **Scaling:** Quadratic up to the 10x density knee, then linear beyond it. `migration_crowding_ratio` is 0 at the floor, 1.0 at the 10x knee, and can exceed 1.0 in the linear tail. `migration_crowding_mult` uses `4.5 * r^2` below the knee and `9 * r - 4.5` above it, giving a 45% pull penalty at 10x density and 145% at 20x density.
 - **Demographics:** the census raises a state's infection deaths by its migration penalty from crowding (0.1 × the multiplier, with no ceiling since 2026-10-20; +50% at most before). The refresh stores the multiplier it applies in `migration_crowding_mult_applied` for it: the census then reads the year's figure (the one the save holds) at fast mode's steps between refreshes too. A state carrying the modifier without the variable (a save from before it) reads no term until its next refresh.
 - **Tuning:** `migration_crowding_density_reference` (10000), `migration_crowding_floor_ratio` (1x), `migration_crowding_ceiling_ratio` (10x knee).
-- **Split states:** Arable-land-derived threshold and tooltip breakdown values subtract the same-owner regional `arable_land_added` cache, so fully owned split states do not undercount geographic base land.
+- **Split states:** the threshold and the tooltip breakdown read `arable_land_base`, the state's land less its share of what was added to its region (below).
+
+## Arable Land
+
+- **What:** `state_arable_land_mult` (technologies, agricultural diffusion, the Rural Development principles) adds arable land. `minor_events_timelineextended.1` works it out for every state region its country has a state in, yearly and a day after a technology.
+- **By region:** `add_arable_land` adds to a whole state region and the engine shares the land out by province. The amount due (`state_arable_land_add_script_value`) is each part's base land times its own owner's multiplier, summed, less what was already added. In a region one country holds, that is base × multiplier. In a shared one, a neighbor's better technology therefore reaches every part a little.
+- **Shared regions since 2026-12-25.** Until then a region got land only while one country held all of it, from the first version (August 2024), with no reason recorded. At the 1836 start that left out 222 of 676 regions, about a third of the world's arable land and about 71% of the East India Company's.
+- **The record** is `te_arable_land_added` on the state region, so it survives merges and splits. A region without it sums its states' `arable_land_added`, which older saves and the 1946 companion mod's `te_late_start_add_split_land` write; the first refresh then sets that variable on every part, and the companion skips a part that has it.
+- **Taking land back:** at once where one country holds the region. In a shared one only past a tenth of its land and two units a part (`te_arable_land_removal_slack`), since the parts' land may be rounded and the amount due would wobble.
+- **Self-check and play-test:** `arable_shared_region`, `docs/testing/arable-land-playtest.md`. `test_arable_land_refresh.py` runs the script on a toy map.
 
 ## Public Housing
 

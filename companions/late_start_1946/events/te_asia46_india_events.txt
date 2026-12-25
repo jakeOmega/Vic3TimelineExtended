@@ -447,6 +447,7 @@ te_asia46.27 = {
 	immediate = {
 		random_scope_character = {
 			limit = { has_template = te_late_start_HND_mahatma_gandhi }
+			set_character_immortal = no
 			kill_character = yes # REVIEWED 2026-12-24: only with the event that reports it, and only while Gandhi is alive
 		}
 	}

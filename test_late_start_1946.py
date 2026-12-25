@@ -672,6 +672,19 @@ class PeopleTest(unittest.TestCase):
     def setUpClass(cls):
         cls.people = load_tool("build_people")
 
+    def test_old_age_waits_for_the_real_date(self):
+        """The engine draws a natural death as it makes a character: Gandhi's was February 1946 in the twenty-third test game."""
+        undated = {"Smit", "Kim", "McKenna", "Magalhães Correia", "Roberts", "Tun", "van Oyen", "Stalin"}
+        rows = [r for g in self.people.GROUPS for r in self.people.build_nations.read_rows("leaders", g)]
+        old = [r for r in rows if int(r["born"].split(".")[0]) <= 1892]
+        self.assertGreater(len(old), 200)
+        bare = {r["last"] for r in old if (r["tag"], r["first"], r["last"]) not in self.people.lifespans()}
+        self.assertLessEqual(bare, undated)
+        days = {r["last"]: self.people.kept_alive(r) for r in old}
+        self.assertEqual(days["Truman"], 9751)          # December 26, 1972, less 105
+        self.assertGreater(days["Gandhi"], 365 + 730)   # past the event that has him shot
+        self.assertEqual(days["Stalin"], 0)             # te_ecw.78 decides
+
     def test_tables_have_no_problems(self):
         self.assertEqual([], self.people.problems())
 

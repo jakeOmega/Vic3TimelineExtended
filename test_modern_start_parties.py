@@ -124,6 +124,10 @@ class ModernStartParties(unittest.TestCase):
         self.assertRegex(read("events/te_modern_start_nations_events.txt"),
                          r"te_modern_start_join_parties = yes\s+te_modern_start_seat_governments = yes")
 
+    def test_one_party_states_without_a_rulers_party_get_one(self):
+        self.assertRegex(read("common/on_actions/zz_te_modern_start_on_actions.txt"),
+                         r"te_modern_start_only_party = yes\s+te_modern_start_only_party_left = yes")
+
 
 if __name__ == "__main__":
     unittest.main()

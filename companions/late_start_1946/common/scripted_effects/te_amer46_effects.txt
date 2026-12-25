@@ -34,6 +34,7 @@ te_amer46_leaves = {
 te_amer46_dies = {
 	random_scope_character = {
 		limit = { has_template = $WHO$ }
+		set_character_immortal = no
 		kill_character = { hidden = yes }
 	}
 }

@@ -52,7 +52,10 @@ te_state_awaits_scripted_settlement = {
 
 # Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing
 # else holds the AI back. In the twenty-second test game West Germany went to war with France and Britain to unite Germany in
-# 1953, and Yugoslavia with its neighbors in 1947. The regional unions have the next trigger. The year is a choice. Players may form these unions at any time.
+# 1953, and Yugoslavia with its neighbors in 1947. In the twenty-fourth it took in Austria in February
+# 1953 (a voluntary union, probably). Within the year half of Europe was at war, and then Germany was in pieces again. So the
+# main mod asks this for such unions too. The regional unions have the next trigger. The year is a choice. Players may form
+# these unions at any time.
 te_ai_may_found_unions = {
 	game_date >= 1966.1.1
 }

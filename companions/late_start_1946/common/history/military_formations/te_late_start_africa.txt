@@ -40,7 +40,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VRYSTAAT count = 1 }
 			save_scope_as = te_late_start_SAF_3
 		}
-		create_character = { template = te_late_start_SAF_sir_pierre_van_ryneveld save_scope_as = te_late_start_SAF_3_commander }
+		create_character = { template = te_late_start_SAF_sir_pierre_van_ryneveld save_scope_as = te_late_start_SAF_3_commander on_created = { te_late_start_lives_on = { DAYS = 9727 } } }
 		scope:te_late_start_SAF_3_commander = { transfer_to_formation = scope:te_late_start_SAF_3 }
 	}
 	c:SAF ?= {

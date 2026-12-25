@@ -235,6 +235,8 @@ def luminary_lines() -> list[str]:
     for row in table("luminaries"):
         lines.append(f"\tte_lum_real = {{ TAG = {row['tag']} STATE = STATE_{row['state']} WHO = {template(row)} "
                      f"JOB = {JOBS[row['job']]} SINCE = {month(row['since'])} }}")
+        if days := build_people.kept_alive(row):
+            lines.append(f"\tscope:te_lum_new ?= {{ te_late_start_lives_on = {{ DAYS = {days} }} }}")
         if row["laureate"]:
             lines.append(f"\tte_late_start_laureate = yes # {row['laureate']}")
             if JOBS[row["job"]] < 10:

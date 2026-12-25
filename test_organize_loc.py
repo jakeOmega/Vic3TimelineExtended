@@ -9,8 +9,23 @@ import unittest
 from organize_loc import (
     categorize_key, find_country_keys, find_diplo_action_keys, find_drift, find_parameterized_keys,
     find_quoted_loc_args, find_treaty_article_keys, find_used_keys_explicitly,
-    find_alert_type_keys, find_war_goal_keys, organize_all, treaty_article_families,
+    find_alert_type_keys, find_theme_keys, find_war_goal_keys, organize_all, treaty_article_families,
 )
+
+
+class ThemeKeysTests(unittest.TestCase):
+    def test_a_theme_and_its_group_each_need_a_name_and_a_description(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "common", "themes"))
+            with open(os.path.join(root, "common", "themes", "t.txt"), "w", encoding="utf-8-sig") as f:
+                f.write('gui_skin_te_x = {\n\tcategory = ui_skin_theme\n\tbulk_selection_group = "te_x"\n}\n')
+            self.assertEqual(find_theme_keys(root), {
+                "gui_skin_te_x", "gui_skin_te_x_desc", "THEME_BULK_GROUP_te_x", "THEME_BULK_GROUP_te_x_DESC"})
+
+    def test_a_themes_keys_file_together(self):
+        for key in ("gui_skin_te_x", "gui_skin_te_x_desc", "papermap_te_x_desc", "table_te_x_desc",
+                    "THEME_BULK_GROUP_te_x_DESC"):
+            self.assertEqual(categorize_key(key, {}), "MISCELLANEOUS")
 
 
 class FindQuotedLocArgsTests(unittest.TestCase):

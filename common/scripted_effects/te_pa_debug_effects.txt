@@ -826,22 +826,27 @@ te_pa_debug_revolution_arm = {
 				change_global_variable = { name = te_pa_sc_cw_loser add = 1 }
 			}
 		}
-		debug_log = "TE_SELF_CHECK START firm_revolution loser_firms=[GetGlobalVariable('te_pa_sc_cw_loser').GetValue|0] (the verdict follows at the winner's next monthly pulse) date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = { name = te_pa_sc_cw_winner value = 0 }
+		every_company = {
+			limit = { te_pa_gen_excluded_type = no }
+			change_global_variable = { name = te_pa_sc_cw_winner add = 1 }
+		}
+		debug_log = "TE_SELF_CHECK START firm_revolution winner_firms=[GetGlobalVariable('te_pa_sc_cw_winner').GetValue|0] loser_firms=[GetGlobalVariable('te_pa_sc_cw_loser').GetValue|0] (the verdict follows at the winner's next monthly pulse) date=[TimeKeeper.GetCurrentDate.GetString]"
 		debug_log_scopes = yes
 	}
 }
 
 # Country scope, a winner te_pa_debug_revolution_arm marked. OK: it holds companies and every one kept its record
 # (te_pa_init; kept_turns counts those that had taken a turn, so came from before the war). BROKEN, init below
-# companies: some lost their record, and the monthly pulse makes new ones now (the fallback, built); companies=0:
-# the loser's companies did not pass to the winner.
+# companies: some lost their record, and the monthly pulse makes new ones now (the fallback, built); companies=0 with
+# loser_firms above 0: the loser's companies did not pass to the winner. No companies on either side: nothing to
+# judge, so a TE_INFO line and the check waits for the next revolution.
 te_pa_debug_revolution_read = {
 	if = {
 		limit = { has_variable = te_pa_sc_cw_armed }
 		remove_variable = te_pa_sc_cw_armed
 		if = {
 			limit = { NOT = { has_global_variable = te_pa_sc_cw_done } }
-			set_global_variable = { name = te_pa_sc_cw_done value = 1 }
 			set_global_variable = { name = te_pa_sc_cw_total value = 0 }
 			set_global_variable = { name = te_pa_sc_cw_init value = 0 }
 			set_global_variable = { name = te_pa_sc_cw_turned value = 0 }
@@ -862,12 +867,21 @@ te_pa_debug_revolution_read = {
 			}
 			if = {
 				limit = {
+					global_var:te_pa_sc_cw_total < 1
+					global_var:te_pa_sc_cw_loser < 1
+				}
+				debug_log = "TE_INFO firm_revolution no verdict: the winner holds no company and the loser held none (winner_firms at the win=[GetGlobalVariable('te_pa_sc_cw_winner').GetValue|0]) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = {
 					global_var:te_pa_sc_cw_total >= 1
 					global_var:te_pa_sc_cw_init >= global_var:te_pa_sc_cw_total
 				}
+				set_global_variable = { name = te_pa_sc_cw_done value = 1 }
 				debug_log = "TE_SELF_CHECK OK firm_revolution companies=[GetGlobalVariable('te_pa_sc_cw_total').GetValue|0] with_record=[GetGlobalVariable('te_pa_sc_cw_init').GetValue|0] kept_turns=[GetGlobalVariable('te_pa_sc_cw_turned').GetValue|0] loser_firms=[GetGlobalVariable('te_pa_sc_cw_loser').GetValue|0] (the winner's firms keep their records) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
+				set_global_variable = { name = te_pa_sc_cw_done value = 1 }
 				debug_log = "TE_SELF_CHECK BROKEN firm_revolution companies=[GetGlobalVariable('te_pa_sc_cw_total').GetValue|0] with_record=[GetGlobalVariable('te_pa_sc_cw_init').GetValue|0] kept_turns=[GetGlobalVariable('te_pa_sc_cw_turned').GetValue|0] loser_firms=[GetGlobalVariable('te_pa_sc_cw_loser').GetValue|0] (with_record below companies: records lost, made again from this pulse; companies 0: the loser's companies did not pass to the winner) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			debug_log_scopes = yes
@@ -875,6 +889,10 @@ te_pa_debug_revolution_read = {
 			remove_global_variable = te_pa_sc_cw_init
 			remove_global_variable = te_pa_sc_cw_turned
 			remove_global_variable = te_pa_sc_cw_loser
+			if = {
+				limit = { has_global_variable = te_pa_sc_cw_winner }
+				remove_global_variable = te_pa_sc_cw_winner
+			}
 		}
 	}
 }
