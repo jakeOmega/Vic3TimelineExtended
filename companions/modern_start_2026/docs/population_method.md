@@ -51,3 +51,10 @@ wherever they live, such as Turks in Germany.
 
 Run `build_population.py`, `build_ages.py` and `build_economy.py`. The next steps depend on people, because buildings and jobs
 are worked out from them.
+
+## Literacy
+
+The `literacy` column of `data/economy/` takes each country's latest figure since 2005 from Our World in Data's
+[literacy rate](https://ourworldindata.org/grapher/cross-country-literacy-rates), 98 at most, and the row's note gives the year.
+Where there is none it stays the estimate from income, which put North Korea at 52 and Guinea at 80 against measured rates of
+100 and 40. A government that holds part of a country takes that country's figure, where it has one.
