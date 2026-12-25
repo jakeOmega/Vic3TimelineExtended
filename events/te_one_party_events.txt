@@ -673,6 +673,11 @@ te_one_party.8 = {
 				remove_variable = te_ops_awaiting
 				te_ops_call_congress = yes
 			}
+			# A coup won in the same days: the next pulse starts the new leader.
+			else_if = {
+				limit = { has_variable = keep_current_ruler_var }
+				remove_variable = te_ops_awaiting
+			}
 			else_if = {
 				limit = {
 					any_scope_character = {
@@ -683,7 +688,13 @@ te_one_party.8 = {
 					}
 				}
 				if = {
-					limit = { te_ops_hold >= te_ops_vote_needs }
+					# While a coup is open, that is where the office is decided.
+					limit = {
+						OR = {
+							te_ops_hold >= te_ops_congress_keeps
+							te_ops_coup_on = yes
+						}
+					}
 					random_scope_character = {
 						limit = { has_variable = te_ops_leads }
 						save_scope_as = te_ops_old
@@ -695,6 +706,11 @@ te_one_party.8 = {
 				else = {
 					trigger_event = { id = te_one_party.6 popup = yes }
 				}
+			}
+			# The old leader is gone. The next pulse starts the new one.
+			else = {
+				debug_log = "TE_OPS leader_gone after an election: [THIS.GetCountry.GetNameNoFormatting]"
+				remove_variable = te_ops_awaiting
 			}
 		}
 	}
@@ -714,6 +730,38 @@ te_one_party.9 = {
 				ruler = { NOT = { has_variable = te_ops_leads } }
 			}
 			trigger_event = { id = te_one_party.7 popup = yes }
+		}
+	}
+}
+
+# Two days after the game seated somebody outside an election: the party's leader comes
+# back, whatever the Hold on Power, since nobody has moved against them. The player
+# was told of the new ruler, so the return is not hidden either.
+te_one_party.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_ops_leader_passed_over = yes }
+			set_variable = { name = keep_current_ruler_var days = 2 } # short: .8 reads it as a coup that won
+			random_scope_character = {
+				limit = { has_variable = te_ops_leads }
+				set_character_as_ruler = yes
+			}
+			debug_log = "TE_OPS leader_back outside an election: [THIS.GetCountry.GetNameNoFormatting]"
+		}
+		else_if = {
+			limit = {
+				te_ops_runs = yes
+				ruler ?= { NOT = { has_variable = te_ops_leads } }
+				NOT = { has_variable = te_ops_awaiting }
+			}
+			debug_log = "TE_OPS leader_not_back outside an election: [THIS.GetCountry.GetNameNoFormatting]"
+		}
+		if = {
+			limit = { has_variable = te_ops_reseating }
+			remove_variable = te_ops_reseating
 		}
 	}
 }
