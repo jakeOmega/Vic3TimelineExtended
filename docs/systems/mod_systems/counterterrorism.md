@@ -87,6 +87,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - The entry's own three bars are hidden by `te_je_bars_on_top_marker`, and its status line is empty while it is active.
 - The link at the foot opens the Private Actors tab, where the organizations are.
 - **On the National Politics tab** (2026-12-24) the system has a card, `te_np_card_violence`, and a box in the overview, not a window tab of its own: the window's three strips are full, and the owner chose that tab over a fourth strip (2026-12-10). The player's own card is the same `te_ct_panel`, controls and all, under `te_own_country_only`. Another country's shows only the three meters and the Foil Chance, whose text is neutral. The card is drawn while `te_np_ct_state` is 1, so from the entry's opening.
+- **The map** (2026-12-25) is the Map Room's 107, Political Violence ([`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps): countries by Threat, states attacked in the last year striped. The entry's own page draws it too, and the card's header has a map button (`te_jmap_ct_map_button`). Not seen in game.
 - **The Help page** is `te_political_violence_help_popup` (`te_popup = help_political_violence`). The "?" on the entry and in the card's header open it.
 - The panel was seen in game on 2026-12-24. The card, its overview box and the Help page have not been.
 
