@@ -340,8 +340,10 @@ class TiesTest(unittest.TestCase):
         for path in (MOD / "common/history/treaties").iterdir():
             for treaty in self.tool.written_treaties(path):
                 self.assertIn(f" {treaty['name']}:0", names)
+                self.assertTrue(treaty["articles"], treaty["name"])
                 if set(treaty["articles"]) != {"host_power_bloc_embassy"}:
-                    self.assertIn(f"FIRST = {treaty['first']} SECOND = {treaty['second']} ", checks)
+                    article = self.tool.counted(treaty)
+                    self.assertIn(f"FIRST = {treaty['first']} SECOND = {treaty['second']} ARTICLE = {article} ", checks)
 
     def test_the_help_against_blocs_ends_before_nato_asks(self):
         text = (MOD / "events/te_late_start_events.txt").read_text(encoding="utf-8-sig")

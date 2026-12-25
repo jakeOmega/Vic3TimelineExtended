@@ -8,6 +8,7 @@ te_late_start_count_ties = {
 	te_late_start_count_tie = { FIRST = RUS SECOND = CZH ARTICLE = defensive_pact }
 	te_late_start_count_tie = { FIRST = RUS SECOND = YUG ARTICLE = defensive_pact }
 	te_late_start_count_tie = { FIRST = FRA SECOND = SWI ARTICLE = transit_rights }
+	te_late_start_count_tie = { FIRST = FRA SECOND = SWI ARTICLE = goods_transfer }
 	te_late_start_count_tie = { FIRST = ITA SECOND = AUS ARTICLE = transit_rights }
 	te_late_start_count_tie = { FIRST = POL SECOND = CZH ARTICLE = transit_rights }
 	te_late_start_count_tie = { FIRST = ROM SECOND = HUN ARTICLE = transit_rights }

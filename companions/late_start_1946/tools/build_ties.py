@@ -63,7 +63,7 @@ def written_treaties(path: Path) -> list[dict]:
         def field(key: str, part: str = part) -> str:
             return re.search(rf"\b{key} = (?:c:)?([\w.]+)", part)[1]
         found.append({"name": field("name"), "first": field("first_country"), "second": field("second_country"),
-                      "since": field("entered_into_force_on"), "articles": re.findall(r"\{ article = (\w+)", part)})
+                      "since": field("entered_into_force_on"), "articles": re.findall(r"\barticle = (\w+)", part)})
     # An expansion's treaties stand one level deeper, inside an if
     for treaty, indent in zip(found, re.findall(r"^(\t+)create_treaty = \{", text, flags=re.M), strict=True):
         treaty["dlc"] = len(indent) > 1
