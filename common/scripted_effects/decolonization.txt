@@ -1533,6 +1533,7 @@ decol_sync_permanent_modifiers = {
 # scaling_inherited self-check, te_scaling_selfcheck_effects.txt, watches an
 # inherited Covert Warfare entry for the same).
 decol_repair_after_civil_war = {
+	te_sg_after_civil_war = yes
 	decol_sync_permanent_modifiers = yes
 	# The stance on colonialism: the winner inherits its variables and its
 	# cooldown, and gets the policy modifier back here (the monthly pass would,
@@ -2379,6 +2380,11 @@ colonial_empire_effect_release_state = {
 # Scope: country (the empire). $CAPITAL$: the subject's capital.
 colonial_empire_effect_free_subject = {
 	custom_tooltip = CE_FREE_SUBJECT_TT
+	if = {
+		limit = { $CAPITAL$ = { owner = { te_sg_subject_kept = yes } } }
+		$CAPITAL$ = { owner = { save_temporary_scope_as = te_sg_shown } }
+		custom_tooltip = te_sg_row_subject_tt
+	}
 	hidden_effect = {
 		$CAPITAL$ = {
 			owner = { save_scope_as = decol_offer_subject }

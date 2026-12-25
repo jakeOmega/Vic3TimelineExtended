@@ -11,14 +11,15 @@ from test_pa_locals import World, runner
 
 
 def link(act=0.0, stage=1, reach=1.0, cell=0.2, mil=0.0, mob=None, funds=10000.0, bold=0.0, frozen=False,
-         dues_year=400.0, rebellion=0.0):
+         dues_year=400.0, rebellion=0.0, promise=0.0):
     w = World()
     w.mv.vars.update({"te_pa_stage": float(stage), "te_pa_mil": float(mil), "te_pa_funds": funds})
     if mob is not None:
         w.mv.vars["te_pa_org_mob_m"] = mob
     if frozen:
         w.mv.vars["te_pa_org_cw"] = 1.0
-    pins = {"te_reb_act_now": rebellion, "te_pa_org_link_act_value": act, "te_pa_org_reach_org": reach, "te_pa_org_reach_cell": cell,
+    pins = {"te_reb_act_now": rebellion, "te_sg_act_now": promise,
+            "te_pa_org_link_act_value": act, "te_pa_org_reach_org": reach, "te_pa_org_reach_cell": cell,
             "te_pa_v_bold": bold, "te_pa_ma_dues_year": dues_year, "te_pa_funds_quarter": dues_year / 4}
     run = runner(w, pins)
     run.quiet = run.quiet - {"te_pa_org_link_clear"}       # the locals' tests log it; here it runs
@@ -48,6 +49,11 @@ class MobilizationTest(unittest.TestCase):
         # and force added 0.3 to a quiet movement, which still needs its floor
         v, _ = link(act=0.3, rebellion=0.3)
         self.assertAlmostEqual(v["te_pa_org_mob_m"], 0.16)
+
+    def test_a_promise_s_part_is_left_out_of_the_reading(self):
+        # a promised date took 0.1: the movement alone is at 0.2, inside the band
+        v, _ = link(act=0.1, promise=-0.1)
+        self.assertNotIn("te_pa_org_mob_m", v)
 
     def test_inside_the_band_nothing(self):
         v, _ = link(act=0.3)

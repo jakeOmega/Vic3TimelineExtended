@@ -16,10 +16,27 @@ te_cfl_bill_due = {
 		multiply = te_cfl_infamy_share
 	}
 }
-# What a government of the people's own gives back of it.
+# What a government of the people's own gives back of it: half of what its land cost, by
+# its share of the people we took, or one small puppet would halve the price of a large
+# conquest. SCOPE: the holder, before the land goes; scope:te_cfl_t_kin.
 te_cfl_government_infamy = {
 	value = te_cfl_bill_due
 	multiply = -0.5
+	multiply = {
+		value = te_cfl_kin_held
+		divide = {
+			value = te_cfl_held_people
+			min = 1
+		}
+		max = 1
+	}
+}
+te_cfl_refund_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_refund }
+		value = var:te_cfl_refund
+	}
 }
 te_cfl_government_min_people = 250000
 
