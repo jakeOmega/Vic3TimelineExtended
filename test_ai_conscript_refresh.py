@@ -217,10 +217,10 @@ class ThePass(unittest.TestCase):
 
     def test_it_clears_each_stale_center_not_cleared_in_five_years(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
-        limit = effect[effect.index("every_scope_state = { limit = {"):effect.index("NOT = { has_global_variable = te_ai_conscript_sc_state }")]
+        limit = effect[effect.index("every_scope_state = { limit = {"):effect.index("NOT = { has_global_variable = te_ai_conscript_sc_state_v2 }")]
         self.assertIn("NOT = { has_variable = te_ai_conscript_cleared }", limit)
         self.assertIn("te_ai_conscript_center_stale = yes", limit)
-        steps = ["NOT = { has_global_variable = te_ai_conscript_sc_state }", "remove_building = building_conscription_center",
+        steps = ["NOT = { has_global_variable = te_ai_conscript_sc_state_v2 }", "remove_building = building_conscription_center",
                  "set_variable = { name = te_ai_conscript_cleared years = 5 }"]
         at = [effect.index(step) for step in steps]
         self.assertEqual(at, sorted(at), "sample the self-check, then remove, then mark the five years")
@@ -255,9 +255,9 @@ class TheSelfCheck(unittest.TestCase):
 
     def test_the_sample_is_taken_once_and_counts_what_it_clears(self):
         sample = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
-        self.assertIn("if = { limit = { NOT = { has_global_variable = te_ai_conscript_sc_state } "
-                      "NOT = { has_global_variable = te_ai_conscript_sc_done } }", sample)
-        for part in ("set_global_variable = { name = te_ai_conscript_sc_state value = this }",
+        self.assertIn("if = { limit = { NOT = { has_global_variable = te_ai_conscript_sc_state_v2 } "
+                      "NOT = { has_global_variable = te_ai_conscript_sc_done_v2 } }", sample)
+        for part in ("set_global_variable = { name = te_ai_conscript_sc_state_v2 value = this }",
                      "set_global_variable = { name = te_ai_conscript_sc_country value = owner }",
                      "set_global_variable = { name = te_ai_conscript_sc_months value = 0 }",
                      "b:building_conscription_center = { every_combat_unit = { "
@@ -275,8 +275,8 @@ class TheSelfCheck(unittest.TestCase):
         code = _code(ON_ACTIONS)
         self.assertIn("on_actions = { te_ai_conscript_refresh_selfcheck }", _norm(_block(code, "on_monthly_pulse")))
         check = _norm(_block(code, "te_ai_conscript_refresh_selfcheck"))
-        self.assertEqual(check, "trigger = { has_global_variable = te_ai_conscript_sc_state "
-                                "NOT = { has_global_variable = te_ai_conscript_sc_done } } "
+        self.assertEqual(check, "trigger = { has_global_variable = te_ai_conscript_sc_state_v2 "
+                                "NOT = { has_global_variable = te_ai_conscript_sc_done_v2 } } "
                                 "effect = { change_global_variable = { name = te_ai_conscript_sc_months add = 1 } "
                                 "if = { limit = { global_var:te_ai_conscript_sc_months >= 3 } "
                                 "te_ai_conscript_refresh_verdict = yes } }")
@@ -288,25 +288,33 @@ class TheSelfCheck(unittest.TestCase):
         ok = verdict.index("TE_SELF_CHECK OK ai_conscript_refresh")
         self.assertLess(start, ok)
         self.assertIn("if = { limit = { global_var:te_ai_conscript_sc_after >= 1 "
-                      "global_var:te_ai_conscript_sc_after_stale = 0 } debug_log = \"TE_SELF_CHECK OK", verdict)
+                      "global_var:te_ai_conscript_sc_after_stale = 0 } set_global_variable = te_ai_conscript_sc_done_v2 debug_log = \"TE_SELF_CHECK OK", verdict)
         self.assertIn("else_if = { limit = { global_var:te_ai_conscript_sc_after = 0 } "
+                      "set_global_variable = te_ai_conscript_sc_done_v2 "
                       "debug_log = \"TE_SELF_CHECK BROKEN ai_conscript_refresh no_center", verdict)
-        self.assertIn("else = { debug_log = \"TE_SELF_CHECK BROKEN ai_conscript_refresh stale", verdict)
-        # Counted after, from the same state's center, and marked read before any line.
+        # A stale rebuild is the start's old defaults, which the trial catches: BROKEN only at the fifth.
+        self.assertIn("change_global_variable = { name = te_ai_conscript_sc_misses add = 1 } "
+                      "if = { limit = { global_var:te_ai_conscript_sc_misses >= 5 } "
+                      "set_global_variable = te_ai_conscript_sc_done_v2 "
+                      "debug_log = \"TE_SELF_CHECK BROKEN ai_conscript_refresh stale", verdict)
+        self.assertIn("else = { debug_log = \"TE_SELF_CHECK NO_VERDICT ai_conscript_refresh stale", verdict)
+        self.assertIn("if = { limit = { NOT = { has_global_variable = te_ai_conscript_sc_done_v2 } } "
+                      "remove_global_variable = te_ai_conscript_sc_state_v2 "
+                      "remove_global_variable = te_ai_conscript_sc_country }", verdict)
+        # Counted after, from the same state's center.
         self.assertLess(verdict.index("change_global_variable = { name = te_ai_conscript_sc_after add = 1 }"), start)
-        self.assertLess(verdict.index("set_global_variable = te_ai_conscript_sc_done"), start)
 
     def test_a_sample_that_lost_its_state_or_country_reads_no_verdict_and_rearms(self):
         verdict = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_verdict"))
         rest = verdict[verdict.rindex("else = { random_country = {"):]
         self.assertIn("TE_SELF_CHECK NO_VERDICT ai_conscript_refresh", rest)
-        for name in ("te_ai_conscript_sc_state", "te_ai_conscript_sc_country"):
+        for name in ("te_ai_conscript_sc_state_v2", "te_ai_conscript_sc_country"):
             self.assertIn(f"remove_global_variable = {name}", rest)
-        self.assertNotIn("te_ai_conscript_sc_done", rest)
+        self.assertNotIn("te_ai_conscript_sc_done_v2", rest)
         intact = _norm(_block(_code(TRIGGERS), "te_ai_conscript_refresh_sample_intact"))
-        for part in ("exists = global_var:te_ai_conscript_sc_state", "exists = global_var:te_ai_conscript_sc_country",
+        for part in ("exists = global_var:te_ai_conscript_sc_state_v2", "exists = global_var:te_ai_conscript_sc_country",
                      "global_var:te_ai_conscript_sc_country = { is_at_war = no }",
-                     "global_var:te_ai_conscript_sc_state = { owner = global_var:te_ai_conscript_sc_country }"):
+                     "global_var:te_ai_conscript_sc_state_v2 = { owner = global_var:te_ai_conscript_sc_country }"):
             with self.subTest(part=part):
                 self.assertIn(part, intact)
 
