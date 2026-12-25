@@ -1032,6 +1032,11 @@ STATE_NORTH_ANGOLA = {
         type = "building_rubber_plantation"
         undiscovered_amount = 22
     }
+
+    resource = {
+        type = "building_oil_rig"
+        undiscovered_amount = 65
+    }
     naval_exit_id = 3104
 }
 

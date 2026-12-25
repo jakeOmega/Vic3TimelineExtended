@@ -504,5 +504,17 @@
   },
   "STATE_GOIAS": {
     "Nickel & Cobalt": 4
+  },
+  "STATE_WESTERN_NORWAY": {
+    "Oil": 8
+  },
+  "STATE_NORTH_ANGOLA": {
+    "Oil": 8
+  },
+  "STATE_SINAI": {
+    "Oil": 3
+  },
+  "STATE_MATRUH": {
+    "Oil": 2
   }
 }
