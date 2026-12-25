@@ -16407,6 +16407,10 @@
   "en": "\\n  @red_cross! At least three great powers",
   "ja": "\\n  @red_cross! 列強が3か国以上"
  },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ja": "\\n  @red_cross! 我々を拘束する$te_renunciation_of_war$がない"
+ },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",
   "ja": "\\n  @green_checkmark! 我々が[Concept('concept_rivalry','$concept_rival|q$')]と宣言した、敵対する陣営の列強"

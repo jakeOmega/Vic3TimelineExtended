@@ -16535,6 +16535,10 @@
   "en": "\\n  @red_cross! At least three great powers",
   "es": "\\n  @red_cross! Al menos tres grandes potencias"
  },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "es": "\\n  @red_cross! Ninguna $te_renunciation_of_war$ nos obliga"
+ },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",
   "es": "\\n  @green_checkmark! Una gran potencia de un bando opuesto que hemos declarado nuestro [Concept('concept_rivalry','$concept_rival|q$')|l]"

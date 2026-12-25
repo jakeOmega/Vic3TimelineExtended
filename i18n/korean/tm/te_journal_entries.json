@@ -16403,6 +16403,10 @@
   "en": "\\n  @red_cross! At least three great powers",
   "ko": "\\n  @red_cross! 최소 세 열강"
  },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ko": "\\n  @red_cross! 우리를 구속하는 $te_renunciation_of_war$ 없음"
+ },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",
   "ko": "\\n  @green_checkmark! 우리가 [Concept('concept_rivalry','$concept_rival|q$')]를 선포한 반대 진영의 열강"

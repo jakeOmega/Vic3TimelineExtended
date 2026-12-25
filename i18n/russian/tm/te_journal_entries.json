@@ -16431,6 +16431,10 @@
   "en": "\\n  @red_cross! At least three great powers",
   "ru": "\\n  @red_cross! Не менее трёх великих держав"
  },
+ "je_world_war_brink_renounced_unmet": {
+  "en": "\\n  @red_cross! No $te_renunciation_of_war$ binding us",
+  "ru": "\\n  @red_cross! Мы не связаны обязательством «$te_renunciation_of_war$»"
+ },
  "je_world_war_brink_rival_met": {
   "en": "\\n  @green_checkmark! A great power of an opposed camp that we have declared our [Concept('concept_rivalry','$concept_rival|q$')]",
   "ru": "\\n  @green_checkmark! Великая держава противоположного лагеря, которую мы объявили своим [Concept('concept_rivalry','соперником')]"
