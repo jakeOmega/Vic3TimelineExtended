@@ -92,6 +92,11 @@ country released later keeps an old culture that nobody has.
 [docs/war_damage_method.md](docs/war_damage_method.md) has the scale, what it costs a state and how fast it fades. The aftermath of
 the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_late_start_effects.txt`.
 
+## Relations and guarantees
+
+`data/ties/` holds how countries stand to each other, by camp and one by one, and which great power stands behind whom.
+`tools/build_ties.py` writes them. [docs/ties_method.md](docs/ties_method.md) has the rules and what was left out.
+
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
@@ -113,7 +118,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 
 ## Written by hand
 
-- `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
+- `common/history/extra_history.txt`, and the truces, rivalries, treaties and power blocs in `common/history/`.
 - `events/te_late_start_china_events.txt`: China's truce, the talks, and the civil war if it breaks, with two journal
   entries. [docs/china_method.md](docs/china_method.md) has the rules; the test is `test_late_start_china.py`.
 - `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany, Indonesia and Newfoundland.

@@ -85,7 +85,7 @@ class MapTablesTest(unittest.TestCase):
     def test_game_files_are_current(self):
         outputs = self.build.outputs()
         for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money",
-                     "build_parties"):
+                     "build_parties", "build_ties"):
             outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
@@ -102,6 +102,18 @@ class MapTablesTest(unittest.TestCase):
             text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
             self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
             self.assertEqual(text.count("{"), text.count("}"), name)
+
+    def test_every_script_file_closes_its_braces(self):
+        for folder in ("common", "events"):
+            for path in (MOD / folder).rglob("*.txt"):
+                text = re.sub(r'"[^"\n]*"|#.*', "", path.read_text(encoding="utf-8-sig"))
+                depth = 0
+                for number, line in enumerate(text.splitlines(), 1):
+                    # Every entry in our files begins at the margin, so a brace left open shows at the next one
+                    if re.match(r"[\w.:]+ = \{", line):
+                        self.assertEqual(0, depth, f"{path.name}:{number}: the entry above isn't closed")
+                    depth += line.count("{") - line.count("}")
+                self.assertEqual(0, depth, path.name)
 
     def test_vanilla_history_is_dropped_where_ours_replaces_it(self):
         metadata = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8"))
@@ -281,6 +293,65 @@ class MoneyTest(unittest.TestCase):
         effects = (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig")
         for field in figures:
             self.assertIn(f"{field}=[THIS.ScriptValue('te_late_start_money_{field}')", effects)
+
+
+class TiesTest(unittest.TestCase):
+    """Relations, pacts and guarantees: data/ties and what tools/build_ties.py makes of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_ties")
+
+    def broken(self, name: str, find: dict[str, str], **values: str) -> str:
+        """What the tool reports with one row of a table changed."""
+        real = self.tool.table
+        rows = [dict(row) for row in real(name)]
+        next(row for row in rows if find.items() <= row.items()).update(values)
+        with mock.patch.object(self.tool, "table", lambda which: rows if which == name else real(which)):
+            return "\n".join(self.tool.problems())
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+
+    def test_mistakes_are_reported(self):
+        greece = {"giver": "GBR", "receiver": "GRE"}
+        self.assertIn("CAN is a subject", self.broken("commitments", greece, receiver="CAN"))
+        self.assertIn("cites ['nope']", self.broken("commitments", greece, sources="nope"))
+        self.assertIn("have no source", self.broken("commitments", greece, sources=""))
+        self.assertIn("have two rows", self.broken("commitments", greece, receiver="TUR"))
+        self.assertIn("bind beyond the start", self.broken("commitments", greece, months="12"))
+        self.assertIn("on bad terms", self.broken("commitments", greece, receiver="ALB"))
+        self.assertIn("has it otherwise", self.broken("commitments", {"receiver": "POR"}, since="1373.6.16"))
+        self.assertIn("no row for te_late_start_treaty_soviet_polish",
+                      self.broken("commitments", {"receiver": "POL"}, receiver="FIN"))
+        self.assertIn("XXX is not on the map", self.broken("camps", {"camp": "nordic"}, members="DEN;XXX"))
+        self.assertIn("relations of '101'", self.broken("relations", {"first": "USA", "second": "GBR"}, value="101"))
+
+    def test_a_row_of_its_own_beats_the_camp(self):
+        stands = self.tool.relations()
+        self.assertEqual(-20, stands["POL", "CZH"])
+        self.assertEqual(-20, stands["IRQ", "ARA"])       # both in the Arab League
+        self.assertEqual(70, stands["GBR", "SAF"])        # an Ally and a Dominion: the better of the two
+        self.assertEqual(len(stands), len({frozenset(pair) for pair in stands}))
+
+    def test_every_treaty_is_named_and_counted(self):
+        names = (MOD / "localization/english/te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
+        checks = self.tool.render_checks()
+        for path in (MOD / "common/history/treaties").iterdir():
+            for treaty in self.tool.written_treaties(path):
+                self.assertIn(f" {treaty['name']}:0", names)
+                self.assertTrue(treaty["articles"], treaty["name"])
+                if set(treaty["articles"]) != {"host_power_bloc_embassy"}:
+                    article = self.tool.counted(treaty)
+                    self.assertIn(f"FIRST = {treaty['first']} SECOND = {treaty['second']} ARTICLE = {article} ", checks)
+
+    def test_the_help_against_blocs_ends_before_nato_asks(self):
+        text = (MOD / "events/te_late_start_events.txt").read_text(encoding="utf-8-sig")
+        asked = set(re.findall(r"te_late_start_invite_to_nato = \{ TAG = (\w+) \}", text))
+        self.assertIn("NOR", asked)
+        for row in self.tool.table("commitments"):
+            if row["aloof"] and row["receiver"] in asked:
+                self.assertLessEqual(int(row["aloof"]), 36, row["receiver"])
 
 
 def blocks(folder: str):
@@ -985,6 +1056,8 @@ class FormationsTest(unittest.TestCase):
                     self.assertEqual(["=", "no"], candidate.pop("is_ai"))
                 else:
                     self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
+                if tag == "GER":
+                    self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
                 self.assertEqual(theirs, mine)
 
 

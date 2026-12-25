@@ -115,6 +115,8 @@ REPLACE:GER = {
 			is_ai = no
 			te_ai_may_found_unions = yes
 		}
+		# Vanilla's German plays don't ask whether a country may start plays, so the statute of 1949 is asked here
+		NOT = { has_modifier = te_ls_occupation_statute }
 		country_rank >= rank_value:major_power
 	}
 

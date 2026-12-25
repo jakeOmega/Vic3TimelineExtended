@@ -1,23 +1,19 @@
 ﻿# ============================================================================
 # MISSION LIMIT — the methods of pmg_space_program_mission_ceiling (sr_mission_ceiling_pmgs.txt)
 # ============================================================================
-# Each method is a ceiling on the Space Program's mission and carries nothing
-# else: no goods, no staff, no modifiers. The missions list the ceilings that
-# allow them (extra_pms.txt):
+# Each method holds the Space Program to one mission and carries nothing else:
+# no goods, no staff, no modifiers. Each mission lists the method that allows
+# it, and Any Mission (extra_pms.txt):
 #
-#   ceiling                          missions it allows
-#   pm_sr_mission_ceiling_none       every mission (the default; a player's)
-#   pm_sr_mission_ceiling_earth_orbit  Earth Orbit
-#   pm_sr_mission_ceiling_moon       up to the Moon Mission
-#   pm_sr_mission_ceiling_mars       up to the Mars Mission
-#   pm_sr_mission_ceiling_solar      up to Solar Colonization
-#   pm_sr_mission_ceiling_deep_space up to Deep Space Exploration
-#   pm_sr_mission_ceiling_interstellar every mission, set by the AI's pass
+#   pm_sr_mission_ceiling_none         every mission (the default; a player's)
+#   pm_sr_mission_ceiling_<mission>    that mission alone
 #
-# Interstellar and None allow the same missions; the pass sets Interstellar,
-# so a program on None is one the pass has not reviewed (a player's, or one
-# founded since the last monthly pulse) and the self-check can tell the two
-# apart.
+# Until 2026-12-25 each allowed its mission and every cheaper one, and the
+# engine's AI stepped programs down inside the limit: in a 2026 start China
+# went from Mars to the Moon in April and Indonesia from the Moon to Earth
+# Orbit in November, each back at the next review, and a mission stepped down
+# fails the milestone it carried. So the pass now puts the program on the
+# method of the mission it runs, not of the dearest its budget covers.
 #
 # Every method lists only itself in unlocking_production_methods, so it is
 # valid only while it is active: the panel offers no other row and the

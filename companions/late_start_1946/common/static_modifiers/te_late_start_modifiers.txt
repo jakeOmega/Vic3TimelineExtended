@@ -89,6 +89,14 @@ te_late_start_statute = {
 	country_cannot_decrease_autonomy_bool = yes
 }
 
+# From data/ties/commitments.csv (zz_te_late_start_ties.txt). A pact or guarantee gives the stronger side's bloc 300
+# leverage on the country, and in the twenty-fourth test game Iraq was in the Commonwealth by March 1946 and Greece a year
+# later. It ends before NATO is founded for those NATO asks
+te_late_start_no_strings = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_leverage_resistance_add = 300
+}
+
 # On both Germanys for 20 years, and on whatever they become. The four powers kept their rights over Germany as a whole and
 # its borders until 1990. Infamy at the start would fade within a few years and invite an attack meanwhile: this costs
 # nothing until Germany expands. No German expected independence yet either: in the twenty-fourth test game the American
@@ -98,6 +106,13 @@ te_ls_under_four_powers = {
 	country_infamy_generation_mult = 0.5
 	country_infamy_decay_mult = -0.25
 	country_liberty_desire_add = -0.6
+}
+
+# The United States for its first ten years. Four guarantees, Truman's two and West Germany's treaties cost it some 375 a week,
+# and in the twenty-fourth test game, without them, it had 243 to spare at the end of 1947 and 138 at the end of 1950
+te_late_start_american_reach = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 250
 }
 
 # West Germany from its founding until America has decided about its army (te_ls_statute_begins, te_ls_statute_ends). The

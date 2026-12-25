@@ -19,6 +19,42 @@ te_late_start_has_american_pact = {
 	}
 }
 
+# Any scope: BY guarantees FOR
+te_late_start_guarantees = {
+	exists = c:$FOR$
+	c:$BY$ ?= {
+		any_scope_treaty = {
+			binds = c:$FOR$
+			any_scope_article = {
+				has_type = guarantee_independence
+				source_country = c:$BY$
+			}
+		}
+	}
+}
+
+# Any scope: BY may guarantee FOR, as the game's own rules have it, and nothing binds it to already
+te_late_start_can_guarantee = {
+	c:$FOR$ ?= { is_subject = no }
+	c:$BY$ ?= {
+		is_subject = no
+		country_rank > c:$FOR$.country_rank
+		NOT = { has_war_with = c:$FOR$ }
+		NOT = {
+			any_scope_treaty = {
+				binds = c:$FOR$
+				any_scope_article = {
+					OR = {
+						has_type = alliance
+						has_type = defensive_pact
+						has_type = guarantee_independence
+					}
+				}
+			}
+		}
+	}
+}
+
 # Any scope: TAG's Colonial Empire entry is open and below the main mod's own start of 50
 te_late_start_empire_is_shaken = {
 	c:$TAG$ ?= {
