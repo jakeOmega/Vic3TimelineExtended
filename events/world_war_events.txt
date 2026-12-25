@@ -2073,6 +2073,8 @@ world_war_events.105 = {
 			days = long_modifier_time
 			is_decaying = yes
 		}
+		# Behind its switch (superpower_rivalry.md): the pair needn't stand a year first
+		te_spr_hasten = yes
 		# Mark the world war fully resolved
 		custom_tooltip = {
 			text = WW_FULLY_RESOLVED_TT

@@ -683,3 +683,12 @@ concept_te_rebellion = {}
 concept_te_reb_ground = {}
 concept_te_reb_reach = {}
 concept_te_reb_campaign = {}
+
+# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md), out of the encyclopedia while the
+# system is behind its switch
+concept_te_spr_strain = {
+	shown_in_encyclopedia = no
+}
+concept_te_non_alignment = {
+	shown_in_encyclopedia = no
+}
