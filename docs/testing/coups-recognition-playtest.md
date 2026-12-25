@@ -9,7 +9,8 @@ An observed game of about twenty years covers the counts and the self-checks. To
 
 ## Seen so far
 
-- **2026-12-25, a 1946 game to January 1956, eleven new systems on** (`d95d9c4f`). No army coup came by itself. Up to 9 countries had a
+- **2026-12-25, a 1946 game to January 1956, eleven new systems on** (`d95d9c4f`). One army coup came by itself, in
+  France in December 1951 over a lost war. It did not bring a new government. Both self-checks were OK. Up to 9 countries had a
   reason and up to 11 a commander, but one country at most had both, about every fourth half-year. Of 11 new governments one was
   refused, Turkey's by the Soviet Union. Since then: 5% a month for each reason instead of 1%, poor relations count as a hostile
   attitude does, a new government without a vote counts whether or not its coup ended one, and the AI refuses with 100 influence
@@ -25,7 +26,7 @@ An observed game of about twenty years covers the counts and the self-checks. To
 
 ## Look for
 
-- **How often.** Count `TE_COUP:` and `TE_REC:` lines. More than about one army coup a year in the whole world is too many, and none in ten years too few;
+- **How often.** Count `TE_COUP:` and `TE_REC:` lines. More than about one army coup a year in the whole world is too many, and fewer than two in ten years too few;
   `te_coup_chance` is the dial. Compare with the global `num_coups`.
 - **No spiral.** The same country shouldn't have a second army coup within five years, nor three in twenty.
 - **Who refuses.** Two to five countries for a typical new government. Nobody at all, or everybody, means `te_rec_wish` is off.

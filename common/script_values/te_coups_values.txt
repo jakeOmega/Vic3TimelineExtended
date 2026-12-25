@@ -5,8 +5,8 @@
 
 # Scope: country. The monthly chance, in percent, that a commander who could move
 # does: 5 for each reason, at most 15. A reason and such a commander seldom meet: in
-# the test game of 2026-12-25 in one country every fourth half-year, so 1 for each
-# reason gave no coup in ten years.
+# the test game of 2026-12-25 in one country every fourth half-year, and 1 for each
+# reason gave one coup in ten years.
 te_coup_chance = {
 	value = 0
 	if = {
