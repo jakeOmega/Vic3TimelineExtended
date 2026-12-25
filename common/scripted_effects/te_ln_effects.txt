@@ -298,7 +298,27 @@ te_ln_announce = {
 	set_variable = { name = te_ln_pledged value = 0 }
 	save_scope_as = te_ln_donor
 	ordered_country = {
-		limit = { $WHO$ = yes }
+		limit = {
+			$WHO$ = yes
+			save_temporary_scope_as = te_ln_candidate
+			# Nobody is offered a treaty the engine wouldn't make. Keep identical to te_ln_sign_aid's.
+			can_create_treaty = {
+				first_country = scope:te_ln_donor
+				second_country = scope:te_ln_candidate
+				is_draft = no
+				binding_period = { years = 4 }
+				articles_to_create = {
+					{
+						article = te_economic_aid
+						source_country = scope:te_ln_donor
+						target_country = scope:te_ln_candidate
+						inputs = {
+							{ quantity = $BP$ }
+						}
+					}
+				}
+			}
+		}
 		order_by = te_ln_poorest_order
 		max = 20
 		check_range_bounds = no
@@ -372,7 +392,10 @@ te_ln_sign_aid = {
 		trigger_event = { id = te_ln.90 days = 3 }
 	}
 	# The donor can no longer pay, or the two have fallen out since
-	else = { post_notification = te_ln_aid_withdrawn }
+	else = {
+		post_notification = te_ln_aid_withdrawn
+		debug_log = "TE_LN aid refused [THIS.GetCountry.GetTagName] by the engine, donor=[SCOPE.sCountry('te_ln_donor').GetTagName] free influence=[SCOPE.sCountry('te_ln_donor').MakeScope.ScriptValue('te_ln_free_influence')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 }
 
 # ---- A revolution ------------------------------------------------------------------------------------------------

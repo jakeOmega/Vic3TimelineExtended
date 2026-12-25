@@ -32,7 +32,6 @@ te_decision_aid_program = {
 				country_rank >= rank_value:great_power
 				scaled_gold_reserves >= 0.25
 				is_at_war = no
-				influence >= 100
 				te_ln_helpable >= 4
 			}
 			add = 10
