@@ -1,0 +1,8 @@
+﻿# Coups and recognition: the line a lobby's appeasement tooltip shows when its
+# country's government is refused (te_rec_refuse_action). is_always_usable: see
+# te_covert_appeasement.txt.
+appeasement_te_rec_refused = {
+	duration_to_show = { months = 60 }
+
+	is_always_usable = yes
+}

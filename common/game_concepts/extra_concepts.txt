@@ -683,3 +683,7 @@ concept_te_rebellion = {}
 concept_te_reb_ground = {}
 concept_te_reb_reach = {}
 concept_te_reb_campaign = {}
+
+# Coups and recognition (docs/systems/mod_systems/coups_recognition.md)
+concept_te_army_coup = {}
+concept_te_new_government = {}
