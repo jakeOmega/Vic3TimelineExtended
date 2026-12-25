@@ -269,6 +269,35 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- Strategic air war (te_air_war_effects.txt) ----
+	# Bombed cities wear a country down at first, and harden it after eight months.
+	if = {
+		limit = {
+			has_variable = te_aw_terror
+			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
+			has_war_with = scope:te_aw_ws_bomber
+			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			te_aw_terror_support < 0
+		}
+		add = {
+			value = te_aw_terror_support
+			desc = "WAR_SUPPORT_TE_AW_CITIES_BOMBED"
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_aw_terror
+			var:te_aw_by ?= { save_temporary_scope_as = te_aw_ws_bomber }
+			has_war_with = scope:te_aw_ws_bomber
+			scope:war = { is_war_participant = scope:te_aw_ws_bomber }
+			te_aw_terror_support > 0
+		}
+		add = {
+			value = te_aw_terror_support
+			desc = "WAR_SUPPORT_TE_AW_HARDENED"
+		}
+	}
+
 	# ---- Wars of independence (decolonization_war_effects.txt) ----
 	# A colony fighting us for its independence: a territory's rebels, a
 	# colonial subject or a secession, each holding var:decol_iw_metropole (us)

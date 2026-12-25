@@ -17217,6 +17217,20 @@ te_jmap_crim_factor = {
 	max = 1
 }
 
+# Political Violence: the Threat of the state's country, 0 to 100, 73% of the color by 40. Fixed: early trouble should read as mild.
+# Fixed. Knots: 0 -> 0, 40 -> 0.72727, 100 -> 1.
+te_jmap_ct_factor = {
+	if = {
+		limit = { te_jmap_ct_threat < 40 }
+		value = te_jmap_ct_threat divide = 55
+	}
+	else = {
+		value = te_jmap_ct_threat subtract = 40 divide = 220 add = 0.72727
+	}
+	min = 0
+	max = 1
+}
+
 # Aristocrats, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 250 to 32000.
 te_jmap_class_aristocrats_input = {

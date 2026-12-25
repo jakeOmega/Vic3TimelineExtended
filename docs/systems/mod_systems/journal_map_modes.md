@@ -39,6 +39,8 @@ owner's picks from the proposal of that day) adds nine: Local Climate's Building
 Heat, the climate's change since 1836 to farms and to comfort, in a new Climate group, and four Private Actors and
 Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's nine"). The twenty-second (2026-12-11, step 3c of the criminal
 networks plan) adds Illicit Activity in Politics (§ The Map Room, "The twenty-second pass's one").
+The twenty-third (2026-12-25, the owner's ask: "map modes ... for new systems. For example, political violence?") adds
+Political Violence (107, § The Systems' Maps), on its entry too.
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -871,6 +873,7 @@ Each pick shows while its system's rule is on.
 | 93 | Firm Holdings | none | One firm's holdings, the firm chosen on its page in the Private Actors window (`te_jmap_fp_map_button`; below, "One firm's holdings"): a state by the first kind it holds in the order headquarters or seat crimson, concession blue (not one kept quietly, `te_pa_cn_is_quiet`), laboratory teal, company town ochre, foundation violet, regional headquarters gold (`te_jmap_fp_lead`), the four with a strength faded as Concessions' are (`te_jmap_fp_str`, the fixed `te_jmap_fp_factor`, pale at 5 and full at 100); a second kind stripes in its full color (`te_jmap_fp_second`); the rest of the firm's country pale sage (`te_jmap_fp_owner_is_home`, the global `te_jmap_fp_home` compared as the viewer is). The hover names the firm and lists every kind the state holds, with its strength (a concession's Trouble too). The pick greys until a firm is chosen (`te_jmap_fp_ready`, the generator's `ready`). While the Private Actors rule is on |
 | 105 | Leading Firms | none | Private Actors' map wave 2 (brief item 6, 2026-12-19): each of the viewer's states in the color of the firm with the most holdings there, its headquarters, seat, regional headquarters, laboratories, company towns and foundations each counting one (`te_jmap_lf_store`, below, "Leading Firms"). The six firms leading the most states take `te_jmap_lf_1` to `_6`, most first; a state led by any other firm `te_jmap_lf_other`; the hover names the leader and its count. Stored at the pick and each month while it is the pick, cleared otherwise (`te_jmap_lf_monthly`), as One Firm's. A foreign firm's concession is left to Concessions (92) |
 | 106 | Locals by Stage | none | Each state where an organization keeps a local in its own country (`te_jmap_lc_here`, as 102), by the furthest stage among those organizations (`te_jmap_lc_stage`: each local's `te_pa_st_lc_<MV>_stg`, its organization's `te_pa_stage` as the local's last quarter saved it, `te_pa_lc_save`; saved only, never loaded): Moderate slate, Militant yellow, Underground orange, Armed red (`te_jmap_lcs_*`); the hover gives the stage's word (`te_jmap_lcs_word`). A stage reached since a local's last quarter shows at its next |
+| 107 | Political Violence | `je_te_political_violence` | Each country by its Threat (`te_jmap_ct_here`, `te_jmap_ct_threat`; [`counterterrorism.md`](counterterrorism.md)), pale rose to crimson on a fixed curve (73% of the color by 40), since a point of Threat is the same chance of an attack anywhere; a country whose entry never opened pale. A state attacked in the last year striped by its worst attack: a cell's in blue, darker by size (`te_jmap_ct_struck`, the `te_ct_struck_<size>` marks), an organization's in teal (`te_jmap_ct_org_struck`, Private Actors' `te_pa_org_attacked` and `te_pa_org_sabotaged_infra`). The hover adds Public Fear and every kind of attack the state carries, and leaves out which causes are at work, as another country's card does. No store and no pulse: it reads two country variables and the marks |
 
 **The viewer.** A paint can't reach the player (`is_player` drew nothing under `owner`, 2026-11-05), so the maps of
 "your" country (19, 20) are drawn for `global_var:te_jmap_viewer`: every pick and map button sets it to the player's
@@ -950,6 +953,8 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
 - `te_jmap_demog_map_button`, in the Demographics tab's header (`te_demog_window_body`, so the Population panel's tab and
   the Timeline Extended window's), left of the "?": one click picks life expectancy and opens the Map Room.
 - `te_jmap_banking_map_button`, in the Banking tab's header (`te_banking_tab_body`): opens `je_banking_cycle`.
+- `te_jmap_ct_map_button`, in the header of the Political Violence card on the National Politics tab, the player's own only (`te_own_country_only`: another
+  country's panel draws no control).
 - `te_jmap_<system>_map_button` (gw, nuclear, covert, un, ch, seabed, gm, ce, grid), in each system's tab
   headers (the Power Grids tab's since 2026-11-07): one click picks the system's map and opens the Map Room, as the Demographics button does. The Map Room, not
   the system's entry: several entries are held by only some countries or not yet (the nuclear program before its

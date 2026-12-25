@@ -1,0 +1,8 @@
+﻿# The Air Base's one group (docs/systems/mod_systems/air_war.md).
+pmg_base_building_air_base = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	production_methods = {
+		pm_air_base
+	}
+}

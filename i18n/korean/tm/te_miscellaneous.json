@@ -3723,6 +3723,14 @@
   "en": "Aid level, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#!",
   "ko": "원조 등급, #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지"
  },
+ "TE_ARTICLE_QUANTITY_PROMPT_ECONOMIC_AID": {
+  "en": "Aid a year in basis points of the recipient's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ko": "연간 원조액(수혜국 GDP의 베이시스 포인트), #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지 (100은 1%)"
+ },
+ "TE_ARTICLE_QUANTITY_PROMPT_GOVERNMENT_LOAN": {
+  "en": "Sum lent in basis points of the borrower's GDP, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! (100 is 1%)",
+  "ko": "대여액(차입국 GDP의 베이시스 포인트), #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!까지 (100은 1%)"
+ },
  "TE_ARTICLE_QUANTITY_PROMPT_LOLR": {
   "en": "Share of the full guarantee covered, from #v [ArticleDraft.GetMinValidQuantity]#! to #v [ArticleDraft.GetMaxValidQuantity]#! percent",
   "ko": "전액 보증 중 보장하는 비율: #v [ArticleDraft.GetMinValidQuantity]#!에서 #v [ArticleDraft.GetMaxValidQuantity]#!퍼센트까지"
@@ -4719,6 +4727,30 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "ko": "이 증보는 국가의 다른 법과 지도자를 따르며, 그것들이 이 증보를 요구하는 동안에는 폐지할 수 없음"
  },
+ "TE_LN_PAY_OFF_BUTTON": {
+  "en": "Pay It Off",
+  "ko": "전액 상환"
+ },
+ "TE_LN_PAY_OFF_BUTTON_DESC": {
+  "en": "Repay everything we still owe at once.",
+  "ko": "남은 빚을 한 번에 모두 갚습니다."
+ },
+ "TE_LN_REPUDIATE_BUTTON": {
+  "en": "Repudiate the Debt",
+  "ko": "채무 이행 거부"
+ },
+ "TE_LN_REPUDIATE_BUTTON_DESC": {
+  "en": "Refuse to pay any more. Other lenders will treat it like a default.",
+  "ko": "더 이상의 지급을 거부합니다. 다른 대여국은 이를 채무불이행처럼 취급합니다."
+ },
+ "TE_LN_TERMS_BUTTON": {
+  "en": "Ask for Better Terms",
+  "ko": "더 나은 조건 요청"
+ },
+ "TE_LN_TERMS_BUTTON_DESC": {
+  "en": "Ask the lender to make the loan easier to repay. We can ask once for each loan.",
+  "ko": "대여국에 차관을 갚기 쉽게 해 달라고 요청합니다. 차관마다 한 번만 요청할 수 있습니다."
+ },
  "TE_NZ_NOTICE_BUTTON": {
   "en": "Give Notice to an Owner",
   "ko": "소유자에게 통보"
@@ -4742,6 +4774,62 @@
  "TE_NZ_WITHDRAW_BUTTON_DESC": {
   "en": "Give up the takeover we have signed.",
   "ko": "서명한 인수를 포기합니다."
+ },
+ "TE_OCC_ASK_BUTTON": {
+  "en": "Ask for a Day",
+  "ko": "철수 날짜 요청"
+ },
+ "TE_OCC_ASK_BUTTON_DESC": {
+  "en": "Ask the occupier to say when it will leave.",
+  "ko": "점령국에 언제 떠날지 밝혀 달라고 요청합니다."
+ },
+ "TE_OCC_HOLD_BUTTON": {
+  "en": "Hold the Country",
+  "ko": "국가 유지"
+ },
+ "TE_OCC_HOLD_BUTTON_DESC": {
+  "en": "Keep the garrison there and leave the rest to its own government.",
+  "ko": "주둔군을 남겨 두고 나머지는 그 나라의 정부에 맡깁니다."
+ },
+ "TE_OCC_LEAVE_BUTTON": {
+  "en": "Leave Now",
+  "ko": "즉시 철수"
+ },
+ "TE_OCC_LEAVE_BUTTON_DESC": {
+  "en": "Bring the garrison home without notice.",
+  "ko": "예고 없이 주둔군을 귀국시킵니다."
+ },
+ "TE_OCC_NAME_DAY_BUTTON": {
+  "en": "Name the Day",
+  "ko": "철수 날짜 지정"
+ },
+ "TE_OCC_NAME_DAY_BUTTON_DESC": {
+  "en": "Tell the country when we will leave.",
+  "ko": "그 나라에 우리가 언제 떠날지 알립니다."
+ },
+ "TE_OCC_NEXT_BUTTON": {
+  "en": "Look at Another Country",
+  "ko": "다른 국가 보기"
+ },
+ "TE_OCC_NEXT_BUTTON_DESC": {
+  "en": "Show the next country that we occupy.",
+  "ko": "우리가 점령 중인 다음 국가를 표시합니다."
+ },
+ "TE_OCC_PUNISH_BUTTON": {
+  "en": "Punish the Country",
+  "ko": "국가 응징"
+ },
+ "TE_OCC_PUNISH_BUTTON_DESC": {
+  "en": "Take factories and money as payment for the war.",
+  "ko": "전쟁의 대가로 공장과 자금을 가져옵니다."
+ },
+ "TE_OCC_REBUILD_BUTTON": {
+  "en": "Rebuild the Country",
+  "ko": "국가 재건"
+ },
+ "TE_OCC_REBUILD_BUTTON_DESC": {
+  "en": "Pay for roads, houses and power stations.",
+  "ko": "도로, 주택, 발전소 비용을 댑니다."
  },
  "TE_OPS_BUILD_SECURITY_BUTTON": {
   "en": "Strengthen the Security Service",
@@ -4814,6 +4902,50 @@
  "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
   "en": "Return the police to their ordinary size and powers.",
   "ko": "경찰을 평소의 규모와 권한으로 되돌립니다."
+ },
+ "TE_REC_ACCEPT_BASE": {
+  "en": "An obligation is worth having",
+  "ko": "특약은 가질 만한 것"
+ },
+ "TE_REC_ACCEPT_CAMP": {
+  "en": "Their government is of the opposite camp",
+  "ko": "상대 정부가 반대 진영임"
+ },
+ "TE_REC_ACCEPT_HOSTILE": {
+  "en": "We are hostile to them",
+  "ko": "우리가 상대에게 적대적임"
+ },
+ "TE_REC_ACCEPT_OTHER_HALF": {
+  "en": "We stand by the other half of their people",
+  "ko": "우리가 상대 민족의 다른 반쪽을 지지함"
+ },
+ "TE_REC_ACCEPT_PROPERTY": {
+  "en": "They took our investors' property and have not paid",
+  "ko": "상대가 우리 투자자의 재산을 빼앗고 보상하지 않음"
+ },
+ "TE_REC_ACCEPT_RELATIONS": {
+  "en": "Our relations are good",
+  "ko": "관계가 좋음"
+ },
+ "TE_REC_ACCEPT_VOTE": {
+  "en": "Their coup ended the vote",
+  "ko": "상대의 쿠데타가 투표를 끝냄"
+ },
+ "TE_SPR_LEAVE_BUTTON": {
+  "en": "Give Up Non-Alignment",
+  "ko": "비동맹 포기"
+ },
+ "TE_SPR_LEAVE_BUTTON_DESC": {
+  "en": "End our [concept_te_non_alignment], so that we are free to choose a side.",
+  "ko": "[concept_te_non_alignment]을 끝내 자유롭게 진영을 선택할 수 있게 합니다."
+ },
+ "TE_SPR_SUMMIT_BUTTON": {
+  "en": "Propose a Summit",
+  "ko": "정상회담 제안"
+ },
+ "TE_SPR_SUMMIT_BUTTON_DESC": {
+  "en": "Invite the other superpower to talks. A summit can be proposed once every 3 years, by either side.\\n\\nAn AI government comes when these add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! or more. They add up to #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#! now:\\nBase: #v 10#!\\nHalf of the relations between us: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\nYears of rivalry, up to 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\nStrain above 50: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\nA nuclear crisis between us that ended without war in the last 3 years: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!",
+  "ko": "다른 초강대국을 회담에 초청합니다. 정상회담은 어느 쪽이든 3년에 한 번 제안할 수 있습니다.\\n\\nAI 정부는 다음 값의 합이 #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_line')|0]#! 이상이면 참석합니다. 현재 합은 #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks')|0]#!입니다:\\n기본: #v 10#!\\n양국 관계도의 절반: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_rel')|0]#!\\n경쟁 기간(년), 최대 20: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_years')|0]#!\\n50을 넘는 대립도: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_fear')|0]#!\\n최근 3년 이내에 전쟁 없이 끝난 양국 간 핵 위기: #v [GetPlayer.MakeScope.ScriptValue('te_spr_talks_scare')|0]#!"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -11527,6 +11659,10 @@
   "en": "Static Estimate",
   "ko": "정적 추계"
  },
+ "concept_te_army_coup": {
+  "en": "Army Coup",
+  "ko": "군부 쿠데타"
+ },
  "concept_te_backing_army": {
   "en": "Backing in the Army",
   "ko": "군부의 지지"
@@ -11610,6 +11746,14 @@
  "concept_te_lum_appeal": {
   "en": "Appeal",
   "ko": "매력도"
+ },
+ "concept_te_new_government": {
+  "en": "New Government",
+  "ko": "신정부"
+ },
+ "concept_te_non_alignment": {
+  "en": "Non-Alignment",
+  "ko": "비동맹"
  },
  "concept_te_pa_armed_wing": {
   "en": "Armed Wing",
@@ -12102,6 +12246,10 @@
  "concept_te_reb_reach": {
   "en": "Army's Reach",
   "ko": "군대의 활동 범위"
+ },
+ "concept_te_spr_strain": {
+  "en": "Strain",
+  "ko": "대립도"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -33611,6 +33759,18 @@
   "en": "What the colony is worth to us",
   "ko": "우리에게 식민지의 가치"
  },
+ "te_cfl_ally_must_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree within a month: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 한 달 안에 동의해야 함: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
+ "te_cfl_ally_would_agree_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #G would do so#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 동의해야 하며, 오늘이라면 #G 동의함#!: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
+ "te_cfl_ally_would_refuse_tt": {
+  "en": "[THIS.GetCountry.GetName] must agree, and #R would refuse#! today: it has a war goal of its own, and its rank is at least that of the country that signs for its side.",
+  "ko": "[THIS.GetCountry.GetName](은)는 동의해야 하며, 오늘이라면 #R 거부함#!: 자체 전쟁 목표가 있으며, 순위가 자기 진영을 대표해 서명하는 국가 이상임."
+ },
  "te_cfl_armistice_action": {
   "en": "Offer an Armistice",
   "ko": "정전 협정 제안"
@@ -33646,6 +33806,10 @@
  "te_cfl_asked_tt": {
   "en": "No offer has crossed the line in the last year",
   "ko": "지난 1년 동안 선을 넘어간 제안이 없음"
+ },
+ "te_cfl_break_allies_tt": {
+  "en": "Any [concept_truce] between us and the members of its defense organization ends too, so they are free to come to its aid.",
+  "ko": "우리와 상대 방위 기구 구성국 사이의 [concept_truce]도 끝나므로, 그들은 자유롭게 상대를 도울 수 있습니다."
  },
  "te_cfl_break_button_tt": {
   "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
@@ -33694,6 +33858,14 @@
  "te_cfl_need_months_tt": {
   "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
   "ko": "전쟁이 [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]개월 이상 이어짐"
+ },
+ "te_cfl_need_no_veto_tt": {
+  "en": "No ally of ours or of the target has refused to agree to an armistice between us in the last six months, or the United Nations has ordered a cease-fire",
+  "ko": "최근 6개월 이내에 우리나 상대의 동맹국이 양국 간 정전 협정에 동의하기를 거부한 적이 없거나, 유엔이 휴전을 명령함"
+ },
+ "te_cfl_need_no_world_war_tt": {
+  "en": "This is not a world war",
+  "ko": "세계 대전이 아님"
  },
  "te_cfl_need_not_refused_tt": {
   "en": "The target has not refused an armistice in the last six months",
@@ -35591,6 +35763,18 @@
   "en": "Solar System Colonization's progress becomes two and a half colonies' goals",
   "ko": "태양계 식민화의 진행도가 식민지 두 개 반의 목표가 됨"
  },
+ "te_decision_aid_program": {
+  "en": "Announce an Aid Program",
+  "ko": "원조 계획 발표"
+ },
+ "te_decision_aid_program_desc": {
+  "en": "Offer several poorer countries money for new industry at once. Each country that accepts signs a treaty with $te_economic_aid$ that binds us for four years.",
+  "ko": "여러 가난한 국가에 새 산업을 위한 자금을 한꺼번에 제안합니다. 수락하는 국가마다 우리를 4년 동안 구속하는 $te_economic_aid$ 조약에 서명합니다."
+ },
+ "te_decision_aid_program_tt": {
+  "en": "We choose which countries the program is for. The whole program costs us at most #v 1%#! of our [concept_gdp] a year.",
+  "ko": "계획의 대상 국가를 선택합니다. 계획 전체의 비용은 매년 최대 우리 [concept_gdp]의 #v 1%#!입니다."
+ },
  "te_decision_close_antarctic_station": {
   "en": "Close the Antarctic Research Station",
   "ko": "남극 연구 기지 폐쇄"
@@ -35814,6 +35998,10 @@
  "te_decision_tt_resume_solar_colonization": {
   "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
   "ko": "우리 $je_space_race_solar_colonization$ 계획이 아직 비어 있는 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 해당 부지가 모두 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
+ },
+ "te_declare_non_alignment": {
+  "en": "Declare Non-Alignment",
+  "ko": "비동맹 선언"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -42667,6 +42855,10 @@
   "en": "We are not a member",
   "ko": "우리가 회원국이 아님"
  },
+ "te_io_need_settled": {
+  "en": "The [concept_influence] for a seat we took in the last three days has been counted",
+  "ko": "최근 3일 이내에 차지한 자리에 대한 [concept_influence]이 계산됨"
+ },
  "te_io_need_shallow": {
   "en": "The charter is below its highest level",
   "ko": "헌장이 최고 단계보다 낮음"
@@ -42893,7 +43085,7 @@
  },
  "te_io_voted_not": {
   "en": "Not yet",
-  "ko": "아직 투표하지 않음"
+  "ko": "아직 없음"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -45346,6 +45538,90 @@
  "te_leg_whip_effect_tt": {
   "en": "Every group in government leans #v 40#! points further toward the law.",
   "ko": "정부에 참여한 모든 집단이 법안 쪽으로 #v 40#!포인트 더 기웁니다."
+ },
+ "te_ln_ai_broke_word": {
+  "en": "Repudiated an Earlier Loan",
+  "ko": "이전 차관의 이행 거부"
+ },
+ "te_ln_ai_donor_base": {
+  "en": "Giving Our Money Away",
+  "ko": "우리 자금을 내줌"
+ },
+ "te_ln_ai_empty_vault": {
+  "en": "Low Gold Reserves",
+  "ko": "금 보유고 부족"
+ },
+ "te_ln_ai_lender_base": {
+  "en": "Lending Our Money",
+  "ko": "우리 자금을 빌려줌"
+ },
+ "te_ln_ai_rate": {
+  "en": "Interest Rate Against Our Own",
+  "ko": "우리 금리 대비 이율"
+ },
+ "te_ln_ai_sum": {
+  "en": "Size of the Sum",
+  "ko": "금액의 규모"
+ },
+ "te_ln_asked_once_tt": {
+  "en": "We have not asked for better terms on this loan",
+  "ko": "이 차관에 대해 더 나은 조건을 요청한 적이 없음"
+ },
+ "te_ln_can_pay_off_tt": {
+  "en": "Our [concept_gold_reserves] cover what we owe",
+  "ko": "우리의 [concept_gold_reserves]로 빚을 감당할 수 있음"
+ },
+ "te_ln_donor_can_pay_tt": {
+  "en": "The donor is not in [concept_default], and its debt is under #v 25%#! of its limit",
+  "ko": "원조국이 [concept_default] 상태가 아니며, 부채가 신용 상한의 #v 25%#! 미만임"
+ },
+ "te_ln_is_on_tt": {
+  "en": "Aid between governments is enabled",
+  "ko": "정부 간 원조가 활성화됨"
+ },
+ "te_ln_lender_lives_tt": {
+  "en": "The lender still exists",
+  "ko": "대여국이 여전히 존재함"
+ },
+ "te_ln_lender_room_tt": {
+  "en": "The lender's loans to other governments, this one included, are at most #v 5%#! of its [concept_gdp]",
+  "ko": "이번 것을 포함해 대여국이 다른 정부에 빌려준 차관이 최대 자국 [concept_gdp]의 #v 5%#!임"
+ },
+ "te_ln_lender_solvent_tt": {
+  "en": "The lender is not in [concept_default]",
+  "ko": "대여국이 [concept_default] 상태가 아님"
+ },
+ "te_ln_no_circle_tt": {
+  "en": "The lender doesn't owe the borrower a $te_government_loan$",
+  "ko": "대여국이 차입국에 $te_government_loan$을 빚지고 있지 않음"
+ },
+ "te_ln_no_war_with_lender_tt": {
+  "en": "We are not at war with the lender",
+  "ko": "대여국과 전쟁 중이 아님"
+ },
+ "te_ln_not_twice_tt": {
+  "en": "We have not repudiated a debt to a government in the last ten years",
+  "ko": "최근 10년 이내에 정부에 대한 채무 이행을 거부한 적이 없음"
+ },
+ "te_ln_pay_off_tt": {
+  "en": "We pay the lender the #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#! we still owe, and the loan ends.",
+  "ko": "남은 빚 #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 대여국에 갚고 차관이 끝납니다."
+ },
+ "te_ln_pays_off_older_tt": {
+  "en": "The borrower owes no other government, or this loan is large enough to pay off its debt to another lender, and the two are not at war",
+  "ko": "차입국이 다른 정부에 빚이 없거나, 이 차관이 다른 대여국의 부채를 갚을 만큼 크며 두 나라가 전쟁 중이 아님"
+ },
+ "te_ln_program_wait_tt": {
+  "en": "We have not announced an aid program in the last ten years",
+  "ko": "최근 10년 이내에 원조 계획을 발표한 적이 없음"
+ },
+ "te_ln_repudiate_tt": {
+  "en": "We no longer owe the #G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. For ten years, AI-controlled countries won't lend to us and we can't repudiate another debt.",
+  "ko": "#G @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!를 더 이상 빚지지 않습니다. 10년 동안 AI가 조종하는 국가는 우리에게 돈을 빌려주지 않으며, 다른 채무의 이행을 거부할 수 없습니다."
+ },
+ "te_ln_terms_tt": {
+  "en": "The lender chooses. It can give us five more years to pay, write off 25% of the debt, or refuse.",
+  "ko": "대여국이 결정합니다. 상환 기간을 5년 늘려 주거나, 부채의 25%를 탕감하거나, 거절할 수 있습니다."
  },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
@@ -48263,6 +48539,98 @@
   "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
   "ko": "포고령을 철회하며 아무것도 가져가지 않습니다. 2년 뒤에 다시 통보할 수 있습니다. 이 일로 이미 조약을 끝냈다면 [concept_infamy]은 그래도 #R 5#! 얻습니다."
  },
+ "te_occ_ask_button_tt": {
+  "en": "We ask [ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName] to leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. If it refuses, Consent falls by #R 10#!, which slows our new government but costs the occupier too.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_occ_power').GetCountry.GetName]에 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠나 달라고 요청합니다. 거절하면 동의도가 #R 10#! 떨어지며, 이는 우리 신정부의 뿌리내림을 늦추지만 점령국에도 손해가 됩니다."
+ },
+ "te_occ_asked_tt": {
+  "en": "We have not asked in the last year",
+  "ko": "최근 1년 이내에 요청한 적이 없음"
+ },
+ "te_occ_consent_down_tt": {
+  "en": "Consent there falls by #R 10#!",
+  "ko": "그곳의 동의도가 #R 10#! 감소"
+ },
+ "te_occ_course_lock_tt": {
+  "en": "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days",
+  "ko": "최근 #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#!일 동안 방침이 바뀌지 않음"
+ },
+ "te_occ_duty_modifier": {
+  "en": "Occupation Government",
+  "ko": "점령 통치"
+ },
+ "te_occ_hold_button_tt": {
+  "en": "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises.",
+  "ko": "그 나라에서 아무것도 가져가지 않고 아무것도 주지 않습니다. 주둔군 비용은 매년 해당 국가 [concept_gdp]의 #R 0.5%#!에서 #R 1.5%#! 사이이며, 동의도가 오를수록 줄어듭니다."
+ },
+ "te_occ_land_bar_name": {
+  "en": "Consent",
+  "ko": "동의도"
+ },
+ "te_occ_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "ko": "질문이 전달된 뒤로 상황이 바뀌어, 아무 일도 일어나지 않습니다."
+ },
+ "te_occ_leave_button_tt": {
+  "en": "The occupation ends today. What it leaves behind depends on how far the new government has taken root.",
+  "ko": "점령이 오늘 끝납니다. 무엇이 남는지는 신정부가 얼마나 뿌리내렸는지에 달려 있습니다."
+ },
+ "te_occ_name_day_button_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months, and can't take it back. Until then Consent moves toward a level #G 10#! higher.",
+  "ko": "우리는 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠나며, 이를 되돌릴 수 없습니다. 그때까지 동의도는 #G 10#! 더 높은 수준을 향해 움직입니다."
+ },
+ "te_occ_name_day_effect_tt": {
+  "en": "We leave in #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#! months. Until then Consent there moves toward a level #G 10#! higher.",
+  "ko": "우리는 #v [GetPlayer.MakeScope.ScriptValue('te_occ_notice_months')|0]#!개월 후에 떠납니다. 그때까지 그곳의 동의도는 #G 10#! 더 높은 수준을 향해 움직입니다."
+ },
+ "te_occ_next_button_tt": {
+  "en": "This entry and its buttons turn to another country that we occupy.",
+  "ko": "이 항목과 버튼이 우리가 점령 중인 다른 국가를 대상으로 바뀝니다."
+ },
+ "te_occ_occupied_modifier": {
+  "en": "Under Occupation",
+  "ko": "점령 상태"
+ },
+ "te_occ_order_falls_modifier": {
+  "en": "The New Order Falls",
+  "ko": "새로운 질서의 붕괴"
+ },
+ "te_occ_order_stands_modifier": {
+  "en": "The New Order Stands",
+  "ko": "새로운 질서의 유지"
+ },
+ "te_occ_power_bar_name": {
+  "en": "Consent",
+  "ko": "동의도"
+ },
+ "te_occ_punish_button_tt": {
+  "en": "Consent moves toward a level #R 25#! lower. The country pays us #G 3%#! of its [concept_gdp] a year, and its factories work #R 5%#! worse.",
+  "ko": "동의도가 #R 25#! 더 낮은 수준을 향해 움직입니다. 그 나라는 매년 [concept_gdp]의 #G 3%#!를 우리에게 내며, 공장 효율이 #R 5%#! 나빠집니다."
+ },
+ "te_occ_punished_modifier": {
+  "en": "Factories Dismantled",
+  "ko": "해체된 공장"
+ },
+ "te_occ_rebuild_button_tt": {
+  "en": "Consent moves toward a level #G 20#! higher. We pay the country #R 2%#! of its [concept_gdp] a year, at most #R 1%#! of our own. It builds #G 10%#! more efficiently, and its [concept_devastation] heals #G 50%#! faster.",
+  "ko": "동의도가 #G 20#! 더 높은 수준을 향해 움직입니다. 우리는 그 나라에 매년 해당 국가 [concept_gdp]의 #R 2%#!를 지급하며, 우리 자신의 것을 기준으로는 최대 #R 1%#!입니다. 그 나라의 건설 효율이 #G 10%#! 높아지고, [concept_devastation]가 #G 50%#! 더 빨리 회복됩니다."
+ },
+ "te_occ_rebuilder_modifier": {
+  "en": "Built to Last",
+  "ko": "오래가도록 세우다"
+ },
+ "te_occ_rebuilt_modifier": {
+  "en": "Rebuilt by the Occupier",
+  "ko": "점령국의 재건"
+ },
+ "te_occ_unrest_modifier": {
+  "en": "Occupation Unrest",
+  "ko": "점령지 소요"
+ },
+ "te_occ_wasted_modifier": {
+  "en": "An Occupation Wasted",
+  "ko": "헛된 점령"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "ko": "사관학교 장교단"
@@ -48342,6 +48710,10 @@
  "te_ops_high_office": {
   "en": "A Rival in High Office",
   "ko": "고위직의 경쟁자"
+ },
+ "te_ops_land_lost": {
+  "en": "Land Signed Away",
+  "ko": "서명으로 넘긴 땅"
  },
  "te_ops_office_lock_tt": {
   "en": "The rival does not hold a high office already",
@@ -66999,6 +67371,90 @@
   "en": "Guarded Villages",
   "ko": "경비 마을"
  },
+ "te_rec_ask_action": {
+  "en": "Ask to Be Accepted",
+  "ko": "인정 요청"
+ },
+ "te_rec_ask_action_action_notification_name": {
+  "en": "Government Accepted",
+  "ko": "정부 승인"
+ },
+ "te_rec_ask_action_action_notification_third_party_name": {
+  "en": "Government Accepted",
+  "ko": "정부 승인"
+ },
+ "te_rec_ask_action_action_propose_name": {
+  "en": "Ask to Be Accepted",
+  "ko": "인정 요청"
+ },
+ "te_rec_ask_declined_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] goes on refusing our government. We can ask again in a year.",
+  "ko": "[SCOPE.sCountry('target_country').GetName](은)는 계속 우리 정부를 인정하지 않습니다. 1년 후에 다시 요청할 수 있습니다."
+ },
+ "te_rec_ask_effect_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] stops refusing our government and cannot refuse it again.",
+  "ko": "[SCOPE.sCountry('target_country').GetName](은)는 우리 정부에 대한 불인정을 거두며 다시 거부할 수 없습니다."
+ },
+ "te_rec_lift_effect_tt": {
+  "en": "We accept this government and cannot refuse it again.",
+  "ko": "이 정부를 인정하며 다시 거부할 수 없습니다."
+ },
+ "te_rec_need_a_year_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has refused our government for at least a year",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 최소 1년 동안 우리 정부를 인정하지 않음"
+ },
+ "te_rec_need_in_question_tt": {
+  "en": "The government of [SCOPE.sCountry('target_country').GetName] is a [concept_te_new_government], or a cease-fire line divides its people",
+  "ko": "[SCOPE.sCountry('target_country').GetName]의 정부가 [concept_te_new_government]이거나, 휴전선이 그 민족을 가르고 있음"
+ },
+ "te_rec_need_no_obligation_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] does not owe us an [concept_obligation]",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 우리에게 [concept_obligation]을 빚지고 있지 않음"
+ },
+ "te_rec_need_not_settled_tt": {
+  "en": "We have not accepted this government already, and we did not pay for the coup that made it",
+  "ko": "이 정부를 아직 인정하지 않았으며, 그 정부를 만든 쿠데타에 자금을 대지 않음"
+ },
+ "te_rec_need_not_turned_down_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] has not turned us down in the last year",
+  "ko": "[SCOPE.sCountry('target_country').GetName](이)가 최근 1년 이내에 우리를 거절한 적이 없음"
+ },
+ "te_rec_refuse_action": {
+  "en": "Refuse the New Government",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_action_action_break_name": {
+  "en": "Accept the Government",
+  "ko": "정부 인정"
+ },
+ "te_rec_refuse_action_action_notification_break_name": {
+  "en": "Our Government Is Accepted",
+  "ko": "우리 정부가 인정받다"
+ },
+ "te_rec_refuse_action_action_notification_name": {
+  "en": "Our Government Is Refused",
+  "ko": "우리 정부가 인정받지 못하다"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_name": {
+  "en": "New Government Accepted",
+  "ko": "신정부 승인"
+ },
+ "te_rec_refuse_action_action_notification_third_party_name": {
+  "en": "New Government Refused",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_action_action_propose_name": {
+  "en": "Refuse the New Government",
+  "ko": "신정부 불인정"
+ },
+ "te_rec_refuse_effect_tt": {
+  "en": "From next month, the government of [SCOPE.sCountry('target_country').GetName] loses [concept_legitimacy]. It loses #v 3#! if we are a great power, #v 2#! if we are a major power, and #v 1#! otherwise.",
+  "ko": "다음 달부터 [SCOPE.sCountry('target_country').GetName]의 정부가 [concept_legitimacy]을 잃습니다. 우리가 열강이면 #v 3#!, 강대국이면 #v 2#!, 그 외에는 #v 1#!을 잃습니다."
+ },
+ "te_rec_refuse_end_tt": {
+  "en": "The refusal ends when we accept the government, when it owes us an [concept_obligation], or when the government has been in power for 5 years. For half of a divided people it lasts as long as the cease-fire line does. After that we cannot refuse this government again.",
+  "ko": "우리가 그 정부를 인정하거나, 그 정부가 우리에게 [concept_obligation]을 빚지거나, 정부가 5년 동안 집권하면 불인정이 끝납니다. 분단된 민족의 한쪽인 경우에는 휴전선이 유지되는 동안 계속됩니다. 그 후에는 이 정부를 다시 거부할 수 없습니다."
+ },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
   "ko": "인수국이 국립은행을 유지하고 채무국보다 순위가 높거나 경제 규모가 크며, 채무국이 #R 채무 불이행 상태#!임. 지급 불능 정부만이 이를 요구할 수 있는 근거임"
@@ -68083,6 +68539,78 @@
   "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
   "ko": "양국 모두 [concept_te_ct_network]에서 오는 [concept_te_ct_threat]을 #G 25%#! 덜고 [concept_te_ct_foil]을 #G 3%#! 더합니다. 협력국은 최대 세 나라까지 계산됩니다"
  },
+ "te_sg_betrayed_modifier": {
+  "en": "Broken Promise of Independence",
+  "ko": "깨진 독립 약속"
+ },
+ "te_sg_break_tt": {
+  "en": "The promise is withdrawn.\\n• We lose #R 10#! [concept_colonial_stability].\\n• We can promise nobody a date for #v 5#! years, and this territory or subject for #v 10#! years.\\n• In a territory, many people become radicals, and their [concept_political_movement] gains #R 15%#! [concept_activism] for #v 5#! years.\\n• A subject gains #R 30#! [concept_liberty_desire].",
+  "ko": "약속을 철회합니다.\\n• [concept_colonial_stability]를 #R 10#! 잃습니다.\\n• #v 5#!년 동안 누구에게도 날짜를 약속할 수 없으며, 이 영토나 종속국에는 #v 10#!년 동안 약속할 수 없습니다.\\n• 영토에서는 많은 사람이 급진파가 되고, 그들의 [concept_political_movement]은 #v 5#!년 동안 [concept_activism]이 #R 15%#! 증가합니다.\\n• 종속국은 [concept_liberty_desire]이 #R 30#! 증가합니다."
+ },
+ "te_sg_can_use_trust_tt": {
+  "en": "We must be a member of the United Nations with an active seat",
+  "ko": "활성 상태의 의석을 가진 유엔 회원국이어야 함"
+ },
+ "te_sg_independence_tt": {
+  "en": "It becomes independent today. The longer its road, the more [concept_legitimacy] its government starts with.",
+  "ko": "오늘 독립합니다. 준비 기간이 길었을수록 새 정부는 더 많은 [concept_legitimacy]을 가지고 시작합니다."
+ },
+ "te_sg_not_broken_here_tt": {
+  "en": "We must not have broken a promise here in the last #v 10#! years",
+  "ko": "최근 #v 10#!년 이내에 이곳에서 약속을 깬 적이 없어야 함"
+ },
+ "te_sg_not_promised_tt": {
+  "en": "We must not have promised it independence",
+  "ko": "독립을 약속한 적이 없어야 함"
+ },
+ "te_sg_not_put_off_tt": {
+  "en": "The day must not have been put off before",
+  "ko": "그날이 연기된 적이 없어야 함"
+ },
+ "te_sg_not_trust_tt": {
+  "en": "Must not be under the trusteeship of the United Nations",
+  "ko": "유엔 신탁 통치 아래에 있지 않아야 함"
+ },
+ "te_sg_prepared_modifier": {
+  "en": "Prepared for Self-Government",
+  "ko": "자치 준비 완료"
+ },
+ "te_sg_promise_10_tt": {
+  "en": "Independence in #v 10#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 10#!년 후 독립합니다. 마지막 5년 동안은 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +10#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_15_tt": {
+  "en": "Independence in #v 15#! years. In the last five years a territory's own ministers govern, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +15#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 15#!년 후 독립합니다. 마지막 5년 동안은 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +15#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_5_tt": {
+  "en": "Independence in #v 5#! years. A territory's own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\nA subject with a promise loses [concept_liberty_desire] each week.\\n\\nThe new country starts with #G +5#! [concept_legitimacy], which fades over ten years.",
+  "ko": "#v 5#!년 후 독립합니다. 지금부터 영토의 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n약속을 받은 종속국은 매주 [concept_liberty_desire]이 감소합니다.\\n\\n새 국가는 #G +5#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promise_trust_tt": {
+  "en": "The territory comes under the trusteeship of the United Nations, with independence in #v 10#! years. Its own ministers govern from now on, and its people's low [concept_acceptance] no longer weighs on [concept_colonial_stability].\\nWe can release it sooner. We can't put the day off or withdraw the promise.\\nWhile the promise stands, it doesn't declare independence and its people's [concept_political_movement] has #G 10%#! less [concept_activism].\\n\\nThe new country starts with #G +10#! [concept_legitimacy], which fades over ten years.",
+  "ko": "해당 영토는 유엔 신탁 통치 아래에 놓이며, #v 10#!년 후 독립합니다. 지금부터 자체 장관들이 통치하며, 주민의 낮은 [concept_acceptance]는 더 이상 [concept_colonial_stability]에 영향을 주지 않습니다.\\n더 일찍 해방할 수는 있습니다. 그날을 연기하거나 약속을 철회할 수는 없습니다.\\n약속이 유지되는 동안에는 독립을 선언하지 않으며, 주민의 [concept_political_movement]은 [concept_activism]이 #G 10%#! 감소합니다.\\n\\n새 국가는 #G +10#!의 [concept_legitimacy]을 가지고 시작하며, 이는 10년에 걸쳐 사라집니다."
+ },
+ "te_sg_promised_modifier": {
+  "en": "Promise of Independence",
+  "ko": "독립 약속"
+ },
+ "te_sg_put_off_tt": {
+  "en": "The day moves back by #v 2#! years. A promise can be put off once.\\nWe lose #R 5#! [concept_colonial_stability]. A subject gains #R 10#! [concept_liberty_desire].",
+  "ko": "그날이 #v 2#!년 미뤄집니다. 약속은 한 번만 연기할 수 있습니다.\\n[concept_colonial_stability]를 #R 5#! 잃습니다. 종속국은 [concept_liberty_desire]이 #R 10#! 증가합니다."
+ },
+ "te_sg_row_council_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. A legislative council sits there.",
+  "ko": "[SCOPE.sState('te_sg_shown').GetName](와)과 함께 #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!개월 후 독립을 약속함. 그곳에는 입법 평의회가 있습니다."
+ },
+ "te_sg_row_ministers_tt": {
+  "en": "Promised independence in #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months, together with [SCOPE.sState('te_sg_shown').GetName]. Its own ministers govern it.",
+  "ko": "[SCOPE.sState('te_sg_shown').GetName](와)과 함께 #v [SCOPE.sState('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#!개월 후 독립을 약속함. 자체 장관들이 통치합니다."
+ },
+ "te_sg_word_is_good_tt": {
+  "en": "We must not have broken a promise of independence in the last #v 5#! years",
+  "ko": "최근 #v 5#!년 이내에 독립 약속을 깬 적이 없어야 함"
+ },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
   "ko": "제정이 정체되지 않는 첫 번째 이후 점검 시점에 [concept_government]의 다른 정당 중에서 선택합니다."
@@ -68526,6 +69054,78 @@
  "te_spacers_class_edo": {
   "en": "Space Forces",
   "ko": "우주군"
+ },
+ "te_spr_declare_tt": {
+  "en": "We take up [concept_te_non_alignment] between [GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName]. Its benefits grow with our weaker standing of the two. They are shown in the $je_te_superpowers$ [concept_journal_entry].",
+  "ko": "[GetGlobalVariable('te_spr_a').GetCountry.GetName](와)과 [GetGlobalVariable('te_spr_b').GetCountry.GetName] 사이에서 [concept_te_non_alignment]을 택합니다. 그 혜택은 두 입지 중 낮은 쪽에 따라 커집니다. 혜택은 $je_te_superpowers$ [concept_journal_entry]에 표시됩니다."
+ },
+ "te_spr_fell_tt": {
+  "en": "We are no longer one of the two superpowers.",
+  "ko": "우리는 더 이상 두 초강대국 중 하나가 아닙니다."
+ },
+ "te_spr_go_over_tt": {
+  "en": "We are no longer non-aligned. We can't take the stance up again for #R 10#! years.",
+  "ko": "우리는 더 이상 비동맹국이 아닙니다. #R 10#!년 동안 다시 이 입장을 택할 수 없습니다."
+ },
+ "te_spr_hasten_tt": {
+  "en": "If we and another hostile great power are the two leading heads of [Concept('concept_power_bloc','power blocs')] in the world, the $je_te_superpowers$ between us opens within months, not after a year.",
+  "ko": "우리와 다른 적대적인 열강이 세계에서 [Concept('concept_power_bloc','세력 블록')]의 양대 대표국이라면, 우리 사이의 $je_te_superpowers$은 1년이 아니라 몇 달 안에 시작됩니다."
+ },
+ "te_spr_help_tt": {
+  "en": "[SCOPE.sCountry('te_spr_n').GetName] receives the money.",
+  "ko": "[SCOPE.sCountry('te_spr_n').GetName](이)가 자금을 받습니다."
+ },
+ "te_spr_lean_on_tt": {
+  "en": "The government of [SCOPE.sCountry('te_spr_n').GetName] must choose. If it gives way, its relations with [SCOPE.sCountry('te_spr_ahead').GetName] fall by #G 20#! and with us rise by #G 15#!. If it stands firm, its relations with us fall by #R 25#!.",
+  "ko": "[SCOPE.sCountry('te_spr_n').GetName]의 정부는 선택해야 합니다. 굴복하면 [SCOPE.sCountry('te_spr_ahead').GetName](와)과의 관계도가 #G 20#! 떨어지고 우리와의 관계도는 #G 15#! 오릅니다. 버티면 우리와의 관계도가 #R 25#! 떨어집니다."
+ },
+ "te_spr_leave_be_tt": {
+  "en": "Nothing changes.",
+  "ko": "아무것도 달라지지 않습니다."
+ },
+ "te_spr_need_free_tt": {
+  "en": "We are an independent country and no uprising",
+  "ko": "우리는 독립국이며 봉기 세력이 아님"
+ },
+ "te_spr_need_no_bloc_tt": {
+  "en": "We are not in a [concept_power_bloc]",
+  "ko": "[concept_power_bloc]에 속해 있지 않음"
+ },
+ "te_spr_need_no_crisis_tt": {
+  "en": "There is no nuclear crisis between the two superpowers",
+  "ko": "두 초강대국 사이에 핵 위기가 없음"
+ },
+ "te_spr_need_not_barred_tt": {
+  "en": "We have not given up Non-Alignment in the last 10 years",
+  "ko": "최근 10년 이내에 비동맹을 포기한 적이 없음"
+ },
+ "te_spr_need_peace_tt": {
+  "en": "The two superpowers are not at war with each other",
+  "ko": "두 초강대국이 서로 전쟁 중이 아님"
+ },
+ "te_spr_opens_tt": {
+  "en": "We get the $je_te_superpowers$ [concept_journal_entry]. As one of the two superpowers, we gain and pay by [concept_te_spr_strain].",
+  "ko": "$je_te_superpowers$ [concept_journal_entry]을 얻습니다. 두 초강대국 중 하나로서 [concept_te_spr_strain]에 따라 이득을 얻고 대가를 치릅니다."
+ },
+ "te_spr_propose_tt": {
+  "en": "We invite [ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName]. If its government comes, Strain falls by up to #G 10#! and relations rise by #G 10#!. If it refuses, relations fall by #R 5#!.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_spr_foe').GetCountry.GetName](을)를 초청합니다. 상대 정부가 참석하면 대립도가 최대 #G 10#! 떨어지고 관계도가 #G 10#! 오릅니다. 거절하면 관계도가 #R 5#! 떨어집니다."
+ },
+ "te_spr_stood_firm": {
+  "en": "Stood Firm Against a Superpower",
+  "ko": "초강대국에 맞서 버팀"
+ },
+ "te_spr_strain_bar_name": {
+  "en": "Strain",
+  "ko": "대립도"
+ },
+ "te_spr_summit_held_tt": {
+  "en": "[concept_te_spr_strain] falls by up to #G 10#!.",
+  "ko": "[concept_te_spr_strain]가 최대 #G 10#! 감소합니다."
+ },
+ "te_spr_went_over": {
+  "en": "A Promise Dropped",
+  "ko": "저버린 약속"
  },
  "te_state_climate_comfort_none": {
   "en": "#v None#!",
@@ -70210,6 +70810,14 @@
  "treaty_name_strategic_arms_limitation_treaty": {
   "en": "Strategic Arms Limitation Treaty",
   "ko": "전략 무기 제한 조약"
+ },
+ "treaty_name_te_economic_aid": {
+  "en": "$SIGNING_LOCATION$ Aid Agreement",
+  "ko": "$SIGNING_LOCATION$ 원조 협정"
+ },
+ "treaty_name_te_government_loan": {
+  "en": "$SIGNING_LOCATION$ Loan Agreement",
+  "ko": "$SIGNING_LOCATION$ 차관 협정"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

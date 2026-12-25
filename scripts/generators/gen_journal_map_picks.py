@@ -137,6 +137,8 @@ MAPS = [
     # there, the six leading the most states a color each; and each state's organizations' locals by their stage
     dict(key="firm_leads", sel=105, gate="te_pa_on = yes"),
     dict(key="local_stages", sel=106, gate="te_pa_on = yes"),
+    # Political Violence (2026-12-25): each country by its Threat, the states attacked in the last year striped
+    dict(key="political_violence", sel=107, gate="te_ct_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -193,14 +195,14 @@ GROUPS = [
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
-              "newcomers' cultural distance, the organizations' locals, the stage each has reached and the criminal networks' rackets; then the "
+              "newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets and political violence; then the "
               "political models the world "
               "follows, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
                ["cultural_distance", "org_locals", "local_stages"],
-               ["illicit_activity"],
+               ["illicit_activity", "political_violence"],
                ["political_models", "united_nations", "colonies"],
                ["regional_blocs", "bloc_status", "regional_diversity"]]),
     dict(key="military", name="Military and Security",
