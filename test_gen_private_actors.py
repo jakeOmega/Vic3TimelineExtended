@@ -1852,7 +1852,10 @@ class AuditsTest(unittest.TestCase):
               # and the nuclear rows (the nukes step): their in-force triggers and the nuclear tests they read
               "common/scripted_triggers/te_pa_nk_triggers.txt",
               "common/scripted_triggers/nuclear_deterrence_triggers.txt",
-              "common/scripted_triggers/nuclear_taboo_triggers.txt")
+              "common/scripted_triggers/nuclear_taboo_triggers.txt",
+              # and what the generated files compare: the mergers' debug switch, and an organization's power
+              "common/script_values/te_pa_ma_values.txt",
+              "common/script_values/te_pa_core_values.txt")
 
     @classmethod
     def setUpClass(cls):

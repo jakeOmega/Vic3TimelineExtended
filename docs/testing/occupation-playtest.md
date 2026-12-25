@@ -25,6 +25,8 @@ months, Rooted and Consent.
    year, the levy apart.
 5. **The laws.** Change the occupied country's Distribution of Power to one that is neither the first day's nor the occupier's: Rooted falls
    by 4 a month.
+   Accept the New Laws then appears for the occupier, and Rooted climbs again from 15 less. An AI occupier presses it soon after
+   Rooted reaches 0.
 6. **The ends.** Leave Now at 0, 45 and 80 Rooted (`set_variable = { name = te_occ_rooted value = 80 }`); a subject freed and
    kept.
 7. **The breaks.** War between the two, a revolution on each side, the switch turned off mid-game: both entries and all five modifiers are

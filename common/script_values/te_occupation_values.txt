@@ -144,6 +144,8 @@ te_occ_rooted_step = {
 		value = -4
 	}
 }
+# What an occupier that accepts changed laws gives up.
+te_occ_accept_cost = 15
 te_occ_rooted_good = 75
 te_occ_rooted_fair = 40
 

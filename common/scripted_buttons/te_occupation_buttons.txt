@@ -108,6 +108,40 @@ te_occ_rebuild_button = {
 	}
 }
 
+# Without it a country that changed a law for good lost ground to the last day, and its
+# occupier could only leave (Haiti in a test game, 1947 to 1954). The AI holds out for the
+# old laws until nothing is left to lose.
+te_occ_accept_laws_button = {
+	name = "TE_OCC_ACCEPT_LAWS_BUTTON"
+	desc = "TE_OCC_ACCEPT_LAWS_BUTTON_DESC"
+
+	visible = {
+		te_occ_focus_stands = yes
+		var:te_occ_focus ?= { te_occ_settlement_holds = no }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				var:te_occ_focus ?= { te_occ_rooted_now <= 0 }
+			}
+			add = 60
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = te_occ_accept_laws_button_tt
+		hidden_effect = {
+			var:te_occ_focus ?= { te_occ_accept_laws = yes }
+		}
+	}
+}
+
 te_occ_name_day_button = {
 	name = "TE_OCC_NAME_DAY_BUTTON"
 	desc = "TE_OCC_NAME_DAY_BUTTON_DESC"
