@@ -1805,19 +1805,27 @@ te_late_start.32 = {
 	}
 }
 
-# Self-check late_start_israel, a month after te_late_start_partition_palestine. The 12 battalions it is founded with were 3 by
-# then in both test games that looked, with or without debt, and that and its conscripts were enough to live on
+# Self-check late_start_israel, two months after te_late_start_partition_palestine. In the twenty-fourth test game the 12
+# barracks it is founded with were 9 the same day, 5 a month later and 3 after two: the AI closed them, hence te_ai_army_floor.
+# army_size leaves out battalions without men, and barracks fill slowly (1,454 men in two months), so levels are what is read
 te_late_start.33 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		if = {
-			limit = { army_size >= 3 }
-			debug_log = "TE_SELF_CHECK OK late_start_israel date=[TimeKeeper.GetCurrentDate.GetString]"
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_barrack
+						level >= 9
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_israel army_size=[ROOT.GetCountry.MakeScope.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 3 battalions a month after its founding: create_military_formation was refused, or it went into default and closed the barracks) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 9 barracks two months after its founding: create_military_formation was refused, the land for Transjordan took some, or the AI closed them in spite of te_ai_army_floor) army_size=[ROOT.GetCountry.MakeScope.ScriptValue('te_aip_army')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
