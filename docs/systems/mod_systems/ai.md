@@ -576,6 +576,28 @@ Two vanilla military buildings came to hold up to a third of a late AI workforce
 - **The AI's Naval Administration trim** (`common/on_actions/te_military_staffing_on_actions.txt`, `te_mil_naval_trim`). The AI builds Naval Administrations for the fleet it wants and never removes one: Britain kept 560 levels for crews of 23.1K. Monthly, an AI country at peace, with enough sailors now, no Naval Administration levels queued and more sailors than half again its ships' crews (`total_crew_needed`) plus 10,000, loses the surplus: at most 15% of its levels (at least 5) a trim, then nothing for 90 days. Whole buildings go first, smallest first; then the smallest larger one is rebuilt smaller, its methods put back, when the rest carry the crews and a tenth more while it rehires and the new level is 200 or under. Players keep their buildings.
 - **Reading it.** Four self-checks, each once a game: whether the centers the yearly switch moved stay moved (`military_staff_switch`), whether `total_crew_needed` reads (`naval_crew_read`), whether crews come from the sailors' modifier rather than the staff (`naval_sailors_from_modifier`), and whether the AI builds back what the trim takes (`naval_trim_churn`; each trim also logs a `TE_MIL_TRIM` line). Rows and fallbacks: `docs/testing/military-staffing-playtest.md`. Values: `common/script_values/te_military_staffing_values.txt`.
 
+## The AI's Navy Goal
+
+Vanilla's `wanted_navy_size_script_value` is the ships and the Naval Administration levels an AI country wants, and 20 supply ships for each. Its largest term asks for a ship per £5,000 of weekly income (times the coastal share of population) at any date. Late incomes are hundreds of times 1836's and AI fleets stay about the same size, so a rich AI kept building Naval Administrations for a fleet that never came (the owner asked for the fix on 2026-12-24).
+
+Medians over the largest AI economies in saves from 1846 to 2062. The goal is vanilla's formula; the income is what stood behind each ship they had:
+
+| Year | Ships | Goal | Income a ship |
+|---|---|---|---|
+| 1846 | 22 | 35 | £1,300 |
+| 1900 | 18 | 63 | £5,400 |
+| 1935 | 22 | 118 | £8,100 |
+| 1947 (1946 start) | 15 | 206 | £24,000 |
+| 1969 | 13 | 278 | £59,000 |
+| 2020 | 55 | 933 | £43,000 |
+| 2062 | 28 | 2,669 | £280,000 |
+
+`common/script_values/zz_te_ai_navy_size.txt` restates vanilla's value and reads the £5,000 from `te_ai_navy_income_per_ship`: £5,000 until Battleships, then £10,000, £20,000 (Bombing Aircraft), £40,000 (Guided Missiles), £60,000 (Precision-Guided Munitions), £90,000 (Network-Centric Warfare), £135,000 (Hypersonic Weapons), £202,500 (Directed Energy Weapons) and £303,750 (Antimatter Production). Worked through on the same saves, and scaled to the goal each stores, the US of 1946 wants about 550 rather than 1,226 (it had 146), Britain of 1994 about 160 rather than 1,424 (47), and China of 2062 about 900 rather than 32,267 (535). Four of the 47 rows with Battleships (a country in a save) then want fewer ships than they have, the largest gap the North American Union of 1994's (142 against 229).
+
+- **What still asks for ships.** The terms for coastal population (up to 100) and rank (25 for a great power, 100 for one in Britain or on the North Sea) are vanilla's, times up to 2.07 for technology. They hold a floor under every coastal power's navy, and they are why Britain of 1946 still wants about 860 and why a poor, populous country can want more ships than it can build.
+- **It must stay a full copy.** An `INJECT` replaces a script value, which is how AI armies vanished (the header of `zz_te_ai_army_size.txt`). `test_ai_navy_size.py` compares the copy with vanilla's.
+- **Reading it.** `TE_SELF_CHECK … ai_navy_goal`, once a game (`docs/testing/military-staffing-playtest.md`). A save stores each AI's own goal by ship category in `wanted_ships`.
+
 ## AI Electrification Pass
 
 Left alone, AI countries make almost no Electricity until about 40 technologies into era 6, in every game read (the owner's six games' saves, #1877, 2026-11-22), and their urban centers stay on no street lighting even where power is made (88% of AI urban-center levels in states with power in the 1964 save of the owner's USA game). A state's first plant then has no buyers: Electricity is a local good, so it sells for almost nothing, the plant's wages fall and its workers leave (#1880's first plants stood 2–26% staffed). In the test runs of 2026-11-21/22 on that 1964 save, every change that put plants in the AI's states and switched their urban centers to electric street lights raised the large AI economies' GDP per head, about 5% in three years against chance across fourteen runs; restoring the plant subsidy, the first-plant bonus, the urban-center methods alone and free factories worth more than the plants did not (#1877's comments; the report "The Unlit AI World").
