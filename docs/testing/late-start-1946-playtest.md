@@ -120,6 +120,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
+  In the twenty-fourth Switzerland still bought too few: 16 of the 57 its center used, at 1.7 to 1.85 times the base price
+  from 1948 on, so freight took nearly all a level earned and 6 of 15 levels had staff. A French goods transfer of 60 a week
+  (`te_late_start_treaty_swiss_fleet`) makes up the rest since. The census should show Swiss merchant marine below 1.3 times
+  the base price; if it stays above 1.6, the treaty is frozen or gone.
 - **Incomes in the long games.** The mean distance from the real income against the US was .25 in February 1946, .31 in July
   1947, .35 in January 1950 and .42 in February 1952 (the sixteenth game). The world may diverge; the first two years shouldn't.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
@@ -130,6 +134,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
   as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
   worth about 200 since. In the sixteenth none emptied to August 1947, against 6 to 17 a game before, and 4 in six years.
+  In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
+  year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
+  The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
