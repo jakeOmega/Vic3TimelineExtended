@@ -398,7 +398,7 @@ IMAGES = {
     "colonial_departure": {
         "prompt": "A colonial governor packing steamer trunks on a veranda.",
         "style": "oil painting, social realism, warm golden light",
-        "events": ["decolonization_events.3", "decolonization_events.19"],
+        "events": ["decolonization_events.3", "decolonization_events.19", "te_occ.4"],
     },
     # Rendered again 2026-11-21 (s1): the first render had prominent garbled lettering (a map covered in invented
     # place names). Retouched: a painted signature in the bottom left corner painted out.
@@ -2544,7 +2544,7 @@ IMAGES = {
     "regime_change_occupation": {
         "prompt": "Occupation forces overseeing regime change in a defeated nation: new flags being raised, old symbols pulled down, former officials arrested. Citizens watch — some liberated, some defeated. The bitter transformation of a conquered country.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.101"],
+        "events": ["world_war_events.101", "te_occ.1"],
     },
     "reconstruction_aid_delivery": {
         "prompt": "Reconstruction aid arriving in a war-devastated city: trucks loaded with building materials, food, and medicine. Aid workers coordinating with local officials. Rubble being cleared, new foundations poured. Recovery from the ashes of war.",
@@ -2619,6 +2619,7 @@ IMAGES = {
         "events": [
             "decolonization_events.204", "decolonization_events.206",
             "decolonization_events.400", "decolonization_events.401",
+            "te_occ.5",
         ],
     },
 
@@ -2639,7 +2640,7 @@ IMAGES = {
     "diplomatic_meeting": {
         "prompt": "At the left of the frame, a trade adviser in a dark suit stands at the end of a long polished mahogany council table, holding up a document bound in plain dark leather as he speaks; ministers in dark suits sit along both sides of the table listening, small down its length. The room has a parquet floor and tall windows hung with heavy cream curtains; the right of the frame is the far end of the table and the curtained windows.",
         "style": "oil painting, academic art, soft afternoon light",
-        "events": ["decolonization_events.60", "te_cfl.10", "te_io_events.1"],
+        "events": ["decolonization_events.60", "te_cfl.10", "te_io_events.1", "te_occ.3"],
     },
     "genetic_engineering": {
         "prompt": "At the left of the frame, a plant scientist in a white coat and rubber gloves kneels in a long glass greenhouse, lifting a young cotton plant from a tray of seedlings to look at its roots. Rows of potted maize and soybean plants on steel benches run into the distance; the right of the frame is the sunlit glass roof and the green rows.",

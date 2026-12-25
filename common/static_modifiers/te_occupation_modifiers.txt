@@ -1,0 +1,57 @@
+﻿# Occupation of defeated countries (docs/systems/mod_systems/occupation.md). The first five run
+# two months at a time and are added again each month (te_occ_refresh_land,
+# te_occ_refresh_power); the rest are what an occupation leaves behind.
+
+# On an occupied country. The marker is Renunciation of War's
+# (te_has_renounced_plays): vanilla's country_disallow_aggressive_plays_bool would also
+# end its pacts.
+te_occ_occupied_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_te_renounced_plays_bool = yes
+	country_prestige_mult = -0.1
+}
+
+# On an occupied country below 50 Consent, x (50 - Consent) / 50.
+te_occ_unrest_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	political_movement_radicalism_add = 0.2
+	state_turmoil_effects_mult = 0.3
+	country_liberty_desire_add = 0.2
+}
+
+te_occ_punished_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_manufacturing_throughput_add = -0.05
+}
+
+te_occ_rebuilt_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_devastation_decay_mult = 0.5
+}
+
+# On the occupier, x its occupied people over its own (0.25 to 1).
+te_occ_duty_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 100
+}
+
+# Left behind for ten years: two on the country that was occupied, one on the other.
+te_occ_order_stands_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+}
+te_occ_order_falls_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -10
+	political_movement_radicalism_add = 0.1
+}
+te_occ_rebuilder_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+# On the country that left, for five years.
+te_occ_wasted_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
