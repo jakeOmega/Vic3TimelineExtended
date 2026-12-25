@@ -117,8 +117,13 @@ MADE = {"electronic_components": ("building_electronic_components_and_semiconduc
         "digital_assets": ("building_software_industry", ("software_revenue",), 0.5),
         "robotics": ("building_robotics_industry", ("robots_made",), 0.6),
         "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3)}
-LANDLESS = 10               # what a year's work in a simple factory adds, for the farmers a country has no land for
+LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
+# How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
+# their base: ships and ores were 20 to 60% above it, and tourism 23% below
+SCARCE = {"motor_ships": 1.4, "coal": 1.25, "lead": 1.2, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
+          "tourism": 0.8}
+TOGETHER = 4                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of its income, that such mines may take
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
@@ -930,7 +935,7 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
     for members in found.values():
         members[0].mined = {}
     for good, mines in DUG.items():
-        wanted = sum(book[good][1] for book in books.values() if good in book)
+        wanted = SCARCE.get(good, 1.0) * sum(book[good][1] for book in books.values() if good in book)
         for members in found.values():      # what mines of other things turn up beside them
             wanted -= sum(r.goods.get(good, 0) * x for t in members for r, x in zip(t.recipes, t.levels)
                           if r.building not in mines and r.goods.get(good, 0) > 0)
@@ -957,7 +962,7 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                     members[0].mined[mine] = got[tag] / best[tag] if tag in best else 0.0
                     made[good][tag] += got[tag]
     for good, (factory, products, at_home) in MADE.items():
-        home = {tag: book[good][1] for tag, book in books.items() if good in book}
+        home = {tag: SCARCE.get(good, 1.0) * book[good][1] for tag, book in books.items() if good in book}
         real = {tag: sum(industry()[tag][p] for p in products) for tag in found if tag in industry()}
         for tag, members in found.items():
             known = [r for t in members for r in t.recipes if r.building == factory and r.goods.get(good, 0) > 0]
@@ -1020,6 +1025,12 @@ def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[
     # One more than these goods fill, since the smallest countries buy most of what they use
     people = countries_people()
     return {tag: sum(map(abs, net[tag].values())) / FREIGHT + (people[tag] >= TRADING) for tag in set(within.values())}
+
+
+def shipping(t: Territory) -> float:
+    """The merchant shipping that a level of its trade centers uses."""
+    known = ways("building_trade_center", t.techs, t.laws, t.income)
+    return -known[-1].goods.get("merchant_marine", 0) if known else 0.0
 
 
 @cache
@@ -1089,7 +1100,7 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         jobs = []
         for tag, members in found.items():
             flow, need = flows.get(tag, {}), dict(needs_of[tag])
-            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * traders(flows, within).get(tag, 0)
+            need["merchant_marine"] = need.get("merchant_marine", 0) - shipping(members[0]) * traders(flows, within).get(tag, 0)
             jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()}))
         books = {}
         for (tag, members), (book, answers) in zip(found.items(), pool.map(solved, jobs)):
@@ -1211,6 +1222,14 @@ def scale(tag: str, building: str, levels: float) -> float:
     return SCALE * max(0.0, min(levels - 1, most_scale(tag))) if scales(building) else 0.0
 
 
+def plants_for(tag: str, building: str, amount: float) -> float:
+    """The levels in one state that make as much as `amount` of them would without economies of scale."""
+    levels = amount
+    for _ in range(20):
+        levels = amount / (1 + scale(tag, building, levels))
+    return levels
+
+
 def usage(building: str) -> float:
     """The infrastructure one level uses."""
     return from_group(building, "infrastructure_usage_per_level")
@@ -1255,6 +1274,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
     late = ("building_power_plant", "building_railway", "building_network_infrastructure")
     left = dict.fromkeys(states, 0.0)               # arable land in use
     busy = dict.fromkeys(states, 0.0)               # and people at work on the land and in mines
+    given = dict.fromkeys(states, 0.0)              # those at work in factories and services
     hands: dict[str, float] = {}
     tied = FARMS | WILD | MINES
     for building, options in sorted(wanted.items(), key=lambda e: (e[0] not in tied, e[0])):
@@ -1277,7 +1297,15 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
                     weights[s] = caps[s] = 0
                 if building in ROADS:
                     caps[s] = zone.room(building)
-        levels = spread(sum(x for _, x in options), weights, caps)
+        whole = sum(x for _, x in options)
+        if building in FACTORIES | MODERN_SERVICES and building != "building_network_infrastructure":
+            # A few works of a good size, where the most hands are still free, before one in every state: fewer buildings for
+            # the game to keep in memory
+            most = max(1, math.ceil(whole / TOGETHER))
+            free = {s: w * max(0.05, 1 - given[s] / max(1.0, hands[s])) for s, w in weights.items()}
+            chosen = set(sorted(free, key=lambda s: (-free[s], s))[:most])
+            weights = {s: w if s in chosen else 0 for s, w in weights.items()}
+        levels = spread(whole, weights, caps)
         remaining, by_methods = {r.methods: x for r, x in options}, {r.methods: r for r, _ in options}
         for s in sorted(levels, key=lambda s: -levels[s]):
             if not levels[s]:
@@ -1286,6 +1314,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             remaining[best] -= levels[s]
             best = by_methods[best]
             busy[s] += levels[s] * best.jobs
+            given[s] += levels[s] * best.jobs if building not in tied else 0
             if building in FARMS:
                 left[s] += levels[s]
             for good, amount in best.goods.items():
@@ -1336,9 +1365,10 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             weights = {s: need[s] * (s in rivers() or not dams) for s in states}
             caps = {s: zone.room(building) if dams else math.inf for s in states}
             for s, levels in spread(part * everything / recipe.goods["electricity"], weights, caps).items():
+                levels = round(plants_for(zone.owner, building, levels)) if levels > 1 else levels
                 if levels:
                     found[s].append(Site(building, levels, recipe.methods))
-                    clean[s] += levels * recipe.goods["electricity"]
+                    clean[s] += levels * recipe.goods["electricity"] * (1 + scale(zone.owner, building, levels))
     grid = "electrical_capacitors" in zone.techs and zone.gdp >= GRID_INCOME
     over = max(0.0, sum(clean.values()) - sum(min(clean[s], need[s]) for s in states)) if grid else 0.0
     open_ = {s: max(0.0, need[s] - clean[s]) for s in states}
@@ -1347,7 +1377,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
         levels = 0
         if "building_power_plant" in kinds:
             recipe = kinds["building_power_plant"][1]
-            levels = round(left_over / recipe.goods["electricity"])
+            levels = round(plants_for(zone.owner, "building_power_plant", left_over / recipe.goods["electricity"]))
             if not clean[s] and states[s] >= SMALL and any(electric(m) for b in found[s] for m in b.methods):
                 levels = max(1, levels)     # a method that needs power is refused in a state without any
             if levels:

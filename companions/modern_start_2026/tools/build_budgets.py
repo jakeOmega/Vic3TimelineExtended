@@ -70,14 +70,14 @@ def problems() -> list[str]:
 
 def render() -> str:
     lines = [STAMP, "",
-             "# TAG's treasury becomes SHARE of its LIMIT: `credit` for a debt (SHARE is below zero), `gold_reserves_limit` for gold.",
-             "# A share, because both limits follow GDP, which history files can't read, and credit is only about half of it.",
+             "# TAG's treasury becomes SHARE of its LIMIT: its credit, put right past 2^31, for a debt (SHARE is below zero), `gold_reserves_limit` for gold.",
+             "# A share, because both limits follow GDP, which history files can't read. Credit is a little more than a year of it.",
              "te_modern_start_budget_treasury = {", "\tc:$TAG$ ?= {", "\t\tadd_treasury = {", "\t\t\tvalue = $LIMIT$",
              "\t\t\tmultiply = $SHARE$", "\t\t\tadd = principal", "\t\t\tsubtract = gold_reserves", "\t\t}", "\t}", "}", "",
              "# A country left out keeps the game's own start, a quarter of the gold and no debt", "te_modern_start_budget_treasuries = {"]
     for tag, row in rows().items():
         share = treasury(row)
-        lines.append(f"\tte_modern_start_budget_treasury = {{ TAG = {tag} LIMIT = {'credit' if share < 0 else 'gold_reserves_limit'} "
+        lines.append(f"\tte_modern_start_budget_treasury = {{ TAG = {tag} LIMIT = {'te_modern_start_budget_credit' if share < 0 else 'gold_reserves_limit'} "
                      f"SHARE = {share:g} }}")
     return "\n".join([*lines, "}", ""])
 

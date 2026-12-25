@@ -12,7 +12,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_national_bank level = 2 }
 	}
 	c:AUS ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -27,7 +27,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:BEL ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -109,7 +109,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:DEN ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -188,7 +188,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:GER ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -233,7 +233,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_national_bank level = 2 }
 	}
 	c:ICL ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 2 }
 		set_institution_investment_level = { institution = institution_police level = 2 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 2 }
@@ -247,7 +247,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 2 }
 	}
 	c:IRE ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 4 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -331,7 +331,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:LUX ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 2 }
 		set_institution_investment_level = { institution = institution_police level = 2 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 2 }
@@ -352,7 +352,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_social_security level = 2 }
 	}
 	c:MLT ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 2 }
 		set_institution_investment_level = { institution = institution_police level = 2 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 2 }
@@ -384,7 +384,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_labor level = 2 }
 	}
 	c:NET ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 4 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -400,7 +400,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:NOR ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -524,7 +524,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:SWE ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 5 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -539,7 +539,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 3 }
 	}
 	c:SWI ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 3 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -843,7 +843,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_religion level = 3 }
 	}
 	c:QTR ?= {
-		set_institution_investment_level = { institution = institution_schools level = 6 }
+		set_institution_investment_level = { institution = institution_schools level = 5 }
 		set_institution_investment_level = { institution = institution_health_system level = 2 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -1312,7 +1312,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_national_bank level = 2 }
 	}
 	c:GUY ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 2 }
 		set_institution_investment_level = { institution = institution_police level = 2 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 2 }
@@ -1418,7 +1418,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 2 }
 	}
 	c:USA ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 4 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -1587,7 +1587,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_national_bank level = 2 }
 	}
 	c:SGP ?= {
-		set_institution_investment_level = { institution = institution_schools level = 6 }
+		set_institution_investment_level = { institution = institution_schools level = 5 }
 		set_institution_investment_level = { institution = institution_health_system level = 3 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
@@ -1727,7 +1727,7 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_ministry_of_consumer_protection level = 2 }
 	}
 	c:TWN ?= {
-		set_institution_investment_level = { institution = institution_schools level = 5 }
+		set_institution_investment_level = { institution = institution_schools level = 4 }
 		set_institution_investment_level = { institution = institution_health_system level = 4 }
 		set_institution_investment_level = { institution = institution_police level = 3 }
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }

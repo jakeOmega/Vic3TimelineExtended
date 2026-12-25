@@ -204,17 +204,17 @@ def carry(books: dict[str, tuple[dict, dict]], capacity: dict[str, float]) -> di
         sold, bought = books[tag]
         flow = flows[tag][good]
         return price_of(good, sold[good] + max(flow, 0), bought[good] - min(flow, 0)) / model.price(good)
-    for _ in range(60):
+    for _ in range(100):         # 60 pairs were enough for the markets of 1946; 2026 has about 190
         gaps = []
         for good in goods:
             live = [(level(tag, good), tag) for tag in books if left[tag] > 1 and max(books[tag][0][good], books[tag][1][good]) > 1]
-            if len(live) > 1:
-                (low, seller), (high, buyer) = min(live), max(live)
+            live.sort()
+            for (low, seller), (high, buyer) in zip(live[:len(live) // 2], reversed(live)):
                 if high - low > 0.15:       # what a trip costs
                     gaps.append(((high - low) * model.price(good), good, seller, buyer))
         for _, good, seller, buyer in sorted(gaps, reverse=True):
-            size = max(books[seller][0][good], books[seller][1][good], books[buyer][0][good], books[buyer][1][good])
-            amount = max(0.0, min(0.05 * size, left[seller], left[buyer]))
+            size = min(max(books[seller][0][good], books[seller][1][good]), max(books[buyer][0][good], books[buyer][1][good]))
+            amount = max(0.0, min(0.1 * size, left[seller], left[buyer]))
             flows[seller][good] -= amount
             flows[buyer][good] += amount
             left[seller] -= amount

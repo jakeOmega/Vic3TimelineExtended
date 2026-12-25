@@ -7,8 +7,9 @@ revenue less spending by rounding or by source.
 
 `tools/build_budgets.py` turns debt less assets into a treasury and writes `common/scripted_effects/te_modern_start_budgets.txt`.
 
-- **A debtor** has used 20% of its credit for each 100% of GDP it owes, at most 35%. Credit in the game is only about half of
-  GDP, so the real debt would bankrupt most rich countries at once. An AI country cuts its officials' pay above 25% and stops
+- **A debtor** has used 20% of its credit for each 100% of GDP it owes, at most 35%. Credit in the game is about a year's
+  GDP (1.0 to 1.2 of it in the large countries of the fourth test game), so the real debt would leave most rich countries near
+  bankruptcy at once. An AI country cuts its officials' pay above 25% and stops
   most building at 40%. Only Japan, Sudan, Greece and a few others start at or above the first line.
 - **A creditor** starts with gold: a full treasury for Norway, the Gulf's funds, Singapore, Brunei and Libya, and at least the
   quarter the game gives everybody.
@@ -16,6 +17,9 @@ revenue less spending by rounding or by source.
 
 The treasuries are set as the campaign opens and once more in February, because both limits follow GDP, which reads too low
 until prices settle. A player who borrowed in January starts again from there too.
+
+The script trigger `credit` is a 32-bit number, though the game keeps the whole one: past 2.1 billion it reads negative, and America
+opened the fifth test game with gold for its debt. `te_modern_start_budget_credit` puts it right with the help of GDP.
 
 Seventeen countries have no row and keep the game's start: those without IMF debt figures (Cuba, North Korea, Eritrea, Venezuela,
 Syria, Somalia, Yemen) and the unrecognized governments. Venezuela's debt is well over its GDP, but nobody agrees on the figure.
