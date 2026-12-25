@@ -4,30 +4,32 @@
 # ============================================================================
 
 # Scope: country. The monthly chance, in percent, that a commander who could move
-# does: one for each reason, at most 3.
+# does: 5 for each reason, at most 15. A reason and such a commander seldom meet: in
+# the test game of 2026-12-25 in one country every fourth half-year, and 1 for each
+# reason gave one coup in ten years.
 te_coup_chance = {
 	value = 0
 	if = {
 		limit = { te_coup_war_lost = yes }
-		add = 1
+		add = 5
 	}
 	if = {
 		limit = { has_variable = te_coup_paid }
-		add = 1
+		add = 5
 	}
 	if = {
 		limit = { in_default = yes }
-		add = 1
+		add = 5
 	}
 	if = {
 		limit = { te_coup_revolution_near = yes }
-		add = 1
+		add = 5
 	}
 	if = {
 		limit = { te_coup_long_campaign = yes }
-		add = 1
+		add = 5
 	}
-	max = 3
+	max = 15
 }
 
 # Scope: country, the refused one. The countries below a major power that refuse it,
@@ -74,7 +76,7 @@ te_rec_points = {
 te_rec_wish = {
 	value = -35
 	if = {
-		limit = { te_rec_hostile_to = { TARGET = scope:target_country } }
+		limit = { te_rec_on_bad_terms = { TARGET = scope:target_country } }
 		add = 20
 	}
 	if = {
