@@ -37,12 +37,10 @@ te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, 
 		value = te_ln_bp_max
 	}
 
-	unlocked_by_technologies = {
-		international_exchange_standards
-	}
-
+	# Root is the source. Not unlocked_by_technologies: the technology might list the article while the switch is off.
 	visible = {
 		te_ln_on = yes
+		has_technology_researched = international_exchange_standards
 	}
 
 	possible = {
@@ -307,17 +305,15 @@ te_economic_aid = {
 		value = te_ln_aid_bp_max
 	}
 
-	unlocked_by_technologies = {
-		intergovernmental_organizations
-	}
-
 	# Generated against the country whose block carries it (110_currency_peg.txt): the recipient
 	target_modifier = {
 		country_treaty_leverage_generation_add = 100
 	}
 
+	# Root is the source. Not unlocked_by_technologies: the technology might list the article while the switch is off.
 	visible = {
 		te_ln_on = yes
+		has_technology_researched = intergovernmental_organizations
 	}
 
 	possible = {

@@ -56,6 +56,12 @@ class SwitchTests(unittest.TestCase):
             self.assertIn("te_ln_on = yes", _block(TRIGGERS, name))
         self.assertIn("te_ln_has_business = yes", _read("common/on_actions/te_ln_on_actions.txt"))
 
+    def test_nothing_lists_it_while_it_is_off(self):
+        """No concept for the encyclopedia, and no unlock for a technology to show."""
+        self.assertNotIn("unlocked_by_technologies", ARTICLES)
+        for path in (ROOT / "common/game_concepts").glob("*.txt"):
+            self.assertNotIn("concept_te_ln", path.read_text(encoding="utf-8-sig"))
+
 
 class MoneyTests(unittest.TestCase):
     """Every sum leaves one country and reaches another."""
