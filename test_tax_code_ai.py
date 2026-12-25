@@ -381,9 +381,9 @@ class AiValuesTest(unittest.TestCase):
         self.assertEqual(flat(block(self.text, "te_tax_ai_ratio")),
                          "value = income divide = { value = total_expenses min = 1 }")
 
-    def test_debt_is_principal_over_credit_and_zero_without_credit(self):
-        self.assertEqual(flat(block(self.text, "te_tax_ai_debt")),
-                         "value = 0 if = { limit = { credit > 0 } value = principal divide = credit }")
+    def test_debt_is_the_engines_own_ratio(self):
+        # `credit` wraps past 2^31 - 1, so nothing divides by it.
+        self.assertEqual(flat(block(self.text, "te_tax_ai_debt")), "value = scaled_debt")
 
     def test_reserves_are_the_scaled_gold_reserves(self):
         self.assertEqual(flat(block(self.text, "te_tax_ai_reserves")), "value = scaled_gold_reserves")

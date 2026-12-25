@@ -1,0 +1,830 @@
+﻿# ======================================================================
+#  ONE-PARTY LEADERSHIP: events (docs/systems/mod_systems/one_party_leadership.md)
+#    .1 a plot           .2 it failed         .3 it succeeded
+#    .4 a purge          .5 the congress      .6 voted out
+#    .7 a leader's death .10 a rival            .12 a rival's coup
+#    .8, .9, .11 hidden: the congress's vote, the day after a death, self-checks
+# ======================================================================
+
+namespace = te_one_party
+
+# te_ops_month_rival. The three calls each roll their pillar's backing.
+te_one_party.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.1.t
+	desc = te_one_party.1.d
+	flavor = te_one_party.1.f
+
+	gui_window = event_window_2char
+	left_icon = ruler
+	right_icon = scope:te_ops_rival_now
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_here = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = {
+		OR = {
+			te_ops_rival_here = no
+			te_ops_coup_on = yes
+		}
+	}
+
+	immediate = {
+		te_ops_plot_opens = yes
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # party
+		name = te_one_party.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ops_call_party_tt
+			random = {
+				chance = te_ops_odds_party
+				set_variable = te_ops_won
+			}
+			te_ops_plot_ends = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_party >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_party >= 70 }
+				add = 30
+			}
+		}
+	}
+
+	option = { # army
+		name = te_one_party.1.b
+		custom_tooltip = {
+			text = te_ops_call_army_tt
+			random = {
+				chance = te_ops_odds_army
+				set_variable = te_ops_won
+			}
+			if = {
+				limit = { has_variable = te_ops_won }
+				remove_modifier_if_exists_effect = { MODIFIER = te_ops_army_called }
+				add_modifier = { name = te_ops_army_called months = 24 }
+			}
+			te_ops_plot_ends = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_army >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_army >= 70 }
+				add = 30
+			}
+		}
+	}
+
+	option = { # police
+		name = te_one_party.1.c
+		custom_tooltip = {
+			text = te_ops_call_police_tt
+			random = {
+				chance = te_ops_odds_police
+				set_variable = te_ops_won
+			}
+			te_ops_plot_ends = yes
+		}
+		add_radicals = { value = 0.02 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_police >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 70 }
+				add = 30
+			}
+		}
+	}
+}
+
+# te_ops_plot_ends: the leader won.
+te_one_party.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.2.t
+	desc = te_one_party.2.d
+	flavor = te_one_party.2.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { te_ops_rival_here = yes }
+
+	cancellation_trigger = { te_ops_rival_here = no }
+
+	immediate = {
+		te_ops_plot_opens = yes
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # Exile
+		name = te_one_party.2.a
+		default_option = yes
+		te_ops_punish_group = yes
+		scope:te_ops_rival_now = { exile_character_with_martyrdom = yes }
+		custom_tooltip = {
+			text = te_ops_exile_rival_tt
+			te_ops_rival_removed = yes
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = { # Shoot
+		name = te_one_party.2.b
+		trigger = { te_ops_may_execute = yes }
+		te_ops_punish_group = yes
+		add_radicals = { value = 0.02 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_show_trial }
+		add_modifier = { name = te_ops_show_trial months = 36 }
+		scope:te_ops_rival_now = { kill_character = yes } # REVIEWED 2026-12-25: this event's immediate saves the rival, and its trigger tests that they live
+		custom_tooltip = {
+			text = te_ops_exile_rival_tt
+			te_ops_rival_removed = yes
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ruler ?= {
+						OR = {
+							has_trait = cruel
+							has_trait = ruthless
+							has_trait = wrathful
+						}
+					}
+				}
+				add = 5
+			}
+		}
+	}
+
+	option = { # Forgive
+		name = te_one_party.2.c
+		te_ops_placate_rival = yes
+		custom_tooltip = te_ops_forgive_rival_tt
+		ai_chance = { base = 2 }
+	}
+
+	after = {
+		te_ops_plot_done = yes
+	}
+}
+
+# te_ops_plot_ends: the rival won.
+te_one_party.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.3.t
+	desc = te_one_party.3.d
+	flavor = te_one_party.3.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_here = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = { te_ops_rival_here = no }
+
+	immediate = {
+		te_ops_plot_opens = yes
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+		ruler = { save_scope_as = te_ops_fallen }
+	}
+
+	option = { # A pension
+		name = te_one_party.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ops_takes_over_tt
+			te_ops_rival_takes_over = yes
+		}
+		scope:te_ops_fallen ?= { retire_character = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Exile
+		name = te_one_party.3.b
+		custom_tooltip = {
+			text = te_ops_takes_over_tt
+			te_ops_rival_takes_over = yes
+		}
+		scope:te_ops_fallen ?= {
+			interest_group ?= {
+				remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
+				add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+			}
+			exile_character_with_martyrdom = yes
+		}
+		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
+		ai_chance = { base = 2 }
+	}
+
+	after = {
+		te_ops_plot_done = yes
+	}
+}
+
+# te_ops_purge_button.
+te_one_party.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.4.t
+	desc = te_one_party.4.d
+	flavor = te_one_party.4.f
+
+	gui_window = event_window_2char
+	left_icon = ruler
+	right_icon = scope:te_ops_rival_now
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_here = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = {
+		OR = {
+			te_ops_rival_here = no
+			te_ops_coup_on = yes
+		}
+	}
+
+	immediate = {
+		te_ops_plot_opens = yes
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # The rival alone
+		name = te_one_party.4.a
+		default_option = yes
+		te_ops_plot_done = yes
+		custom_tooltip = {
+			text = te_ops_purge_one_tt
+			set_variable = { name = te_ops_purge_lock days = 1825 }
+			random = {
+				chance = te_ops_odds_police
+				set_variable = te_ops_won
+			}
+			if = {
+				limit = { has_variable = te_ops_won }
+				remove_variable = te_ops_won
+				te_ops_punish_group = yes
+				scope:te_ops_rival_now = { exile_character_with_martyrdom = yes }
+				te_ops_rival_removed = yes
+			}
+			else = {
+				te_ops_rival_strikes = yes
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_police >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_police >= 70 }
+				add = 30
+			}
+		}
+	}
+
+	option = { # The whole apparatus
+		name = te_one_party.4.b
+		te_ops_plot_done = yes
+		te_ops_punish_group = yes
+		scope:te_ops_rival_now = {
+			if = {
+				limit = { owner = { te_ops_may_execute = yes } }
+				kill_character = yes # REVIEWED 2026-12-25: this event's immediate saves the rival, and its trigger tests that they live
+			}
+			else = {
+				exile_character_with_martyrdom = yes
+			}
+		}
+		add_modifier = { name = te_ops_purged months = 60 }
+		add_radicals = { value = 0.04 }
+		custom_tooltip = {
+			text = te_ops_purge_all_tt
+			set_variable = { name = te_ops_purge_lock days = 1825 }
+			te_ops_rival_removed = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { ruler ?= { has_trait = cruel } }
+				add = 60
+			}
+		}
+	}
+
+	option = { # Not now
+		name = te_one_party.4.c
+		te_ops_plot_done = yes
+		custom_tooltip = {
+			text = te_ops_purge_off_tt
+			set_variable = { name = te_ops_purge_lock days = 730 }
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# te_one_party.8: the party kept its leader.
+te_one_party.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.5.t
+	desc = te_one_party.5.d
+	flavor = te_one_party.5.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): nothing waits for this congress, so one overtaken by a change of law may be dropped
+		te_ops_runs = yes
+		exists = ruler
+	}
+
+	immediate = {
+		if = {
+			limit = { te_ops_rival_stands = yes }
+			var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+		}
+	}
+
+	option = { # Packed
+		name = te_one_party.5.a
+		te_ops_forget_congress = yes
+		add_modifier = { name = te_ops_packed_congress months = 48 }
+		custom_tooltip = te_ops_packed_tt
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_ops_hold < 55 }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Seats for the rival
+		name = te_one_party.5.b
+		trigger = {
+			te_ops_rival_stands = yes
+			NOT = { has_modifier = te_ops_high_office }
+		}
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
+		ai_chance = { base = 2 }
+	}
+
+	option = { # Open debate
+		name = te_one_party.5.c
+		default_option = yes
+		te_ops_forget_congress = yes
+		add_modifier = { name = te_ops_open_congress months = 48 }
+		custom_tooltip = te_ops_open_tt
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_ops_hold >= 65 }
+				add = 3
+			}
+		}
+	}
+}
+
+# te_one_party.8: the party chose someone else, and the leader still lives.
+te_one_party.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.6.t
+	desc = te_one_party.6.d
+	flavor = te_one_party.6.f
+
+	gui_window = event_window_2char
+	left_icon = scope:te_ops_old
+	right_icon = scope:te_ops_new
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_runs = yes
+		exists = ruler
+		any_scope_character = { has_variable = te_ops_leads }
+	}
+
+	cancellation_trigger = {
+		NOT = { any_scope_character = { has_variable = te_ops_leads } }
+	}
+
+	immediate = {
+		ruler = { save_scope_as = te_ops_new }
+		random_scope_character = {
+			limit = { has_variable = te_ops_leads }
+			save_scope_as = te_ops_old
+		}
+	}
+
+	option = { # Accept
+		name = te_one_party.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ops_start_40_tt
+			te_ops_new_leader = { START = 40 }
+			te_ops_show_bars = yes
+		}
+		add_modifier = { name = te_ops_interregnum multiplier = 7 months = 24 is_decaying = yes }
+		ai_chance = { base = 60 }
+	}
+
+	option = { # Refuse
+		name = te_one_party.6.b
+		add_modifier = { name = te_ops_defied_congress months = 24 is_decaying = yes }
+		custom_tooltip = {
+			text = te_ops_defy_tt
+			random = {
+				chance = te_ops_odds_hold
+				set_variable = te_ops_won
+			}
+			if = {
+				limit = { has_variable = te_ops_won }
+				remove_variable = te_ops_won
+				te_ops_keep_leader = yes
+			}
+			else = {
+				te_ops_new_leader = { START = 35 }
+				scope:te_ops_old = { exile_character_with_martyrdom = yes }
+			}
+			te_ops_show_bars = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { te_ops_odds_hold >= 25 }
+				add = 15
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 40 }
+				add = 20
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 55 }
+				add = 25
+			}
+			modifier = {
+				trigger = { te_ops_odds_hold >= 70 }
+				add = 30
+			}
+		}
+	}
+}
+
+# te_one_party.9: three days after the leader's death. The game has already seated someone.
+te_one_party.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.7.t
+	desc = te_one_party.7.d
+	flavor = te_one_party.7.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_runs = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = {
+		OR = {
+			te_ops_runs = no
+			NOT = { has_variable = te_ops_awaiting }
+		}
+	}
+
+	immediate = {
+		ruler = { save_scope_as = te_ops_new }
+		if = {
+			limit = { te_ops_rival_stands = yes }
+			var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+		}
+	}
+
+	option = { # The party's choice
+		name = te_one_party.7.a
+		default_option = yes
+		ruler ?= { save_scope_as = te_ops_new }
+		te_ops_succeed = yes
+		hidden_effect = { te_ops_show_bars = yes }
+		ai_chance = { base = 5 }
+	}
+
+	option = { # The rival
+		name = te_one_party.7.b
+		trigger = {
+			te_ops_rival_stands = yes
+			te_ops_coup_on = no
+		}
+		var:te_ops_rival ?= {
+			save_scope_as = te_ops_new
+			set_character_as_ruler = yes
+		}
+		te_ops_succeed = yes
+		hidden_effect = {
+			set_variable = { name = hide_ruler_change_notification days = 3 }
+			te_ops_show_bars = yes
+			te_ops_look_later = { WHAT = 2 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Nobody alone
+		name = te_one_party.7.c
+		trigger = { NOT = { var:te_ops_style ?= 1 } }
+		ruler ?= { save_scope_as = te_ops_new }
+		te_ops_succeed = yes # by the style that ends here
+		custom_tooltip = {
+			text = te_ops_shared_succession_tt
+			set_variable = { name = te_ops_style value = 1 }
+			set_variable = { name = te_ops_style_lock days = 1825 }
+			te_ops_show_bars = yes
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ops_style ?= 2 }
+				add = 4
+			}
+		}
+	}
+}
+
+# Two days after an election: does the game's choice of ruler stand? With no
+# trigger, since a delayed event whose trigger is false when due is dropped.
+te_one_party.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_ops_runs = yes
+				exists = ruler
+			}
+			if = {
+				limit = { ruler = { has_variable = te_ops_leads } }
+				remove_variable = te_ops_awaiting
+				te_ops_call_congress = yes
+			}
+			else_if = {
+				limit = {
+					any_scope_character = {
+						has_variable = te_ops_leads
+						is_character_alive = yes
+						is_in_exile_pool = no
+						is_in_void = no
+					}
+				}
+				if = {
+					limit = { te_ops_hold >= te_ops_vote_needs }
+					random_scope_character = {
+						limit = { has_variable = te_ops_leads }
+						save_scope_as = te_ops_old
+					}
+					te_ops_keep_leader = yes
+					te_ops_look_later = { WHAT = 1 }
+					te_ops_call_congress = yes
+				}
+				else = {
+					trigger_event = { id = te_one_party.6 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+# Three days after the leader's death.
+te_one_party.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_ops_runs = yes
+				exists = ruler
+				NOT = { has_variable = te_ops_own_succession } # REVIEWED 2026-12-25: a companion mod's start date sets it; docs/systems/mod_systems/one_party_leadership.md
+				ruler = { NOT = { has_variable = te_ops_leads } }
+			}
+			trigger_event = { id = te_one_party.7 popup = yes }
+		}
+	}
+}
+
+# te_ops_pick_rival, for a player.
+te_one_party.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.10.t
+	desc = te_one_party.10.d
+	flavor = te_one_party.10.f
+
+	gui_window = event_window_2char
+	left_icon = ruler
+	right_icon = scope:te_ops_rival_now
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_stands = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = { te_ops_rival_here = no }
+
+	immediate = {
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # Watch
+		name = te_one_party.10.a # REVIEWED 2026-12-25 (no_effect_option): waiting is the choice; the tooltip says what a rival costs
+		default_option = yes
+		custom_tooltip = {
+			text = te_ops_rival_costs_tt
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # A high office
+		name = te_one_party.10.b
+		custom_tooltip = te_ops_give_office_tt
+		te_ops_placate_rival = yes
+		ai_chance = { base = 1 }
+	}
+}
+
+# te_ops_rival_strikes: the rival has troops and has started the base game's coup, whose own first event this stands for.
+te_one_party.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_one_party.12.t
+	desc = te_one_party.12.d
+	flavor = te_one_party.12.f
+
+	gui_window = event_window_2char
+	left_icon = ruler
+	right_icon = scope:te_ops_rival_now
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		te_ops_rival_here = yes
+		exists = ruler
+	}
+
+	cancellation_trigger = { te_ops_rival_here = no }
+
+	immediate = {
+		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
+	}
+
+	option = { # Resist, as ip4_coup.1 has it
+		name = te_one_party.12.a
+		default_option = yes
+		add_modifier = { name = coup_resisted days = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = { # Go quietly
+		name = te_one_party.12.b
+		scope:te_ops_rival_now = {
+			add_modifier = { name = coup_supported days = short_modifier_time }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Self-checks, a week after te_ops_look_later: does the character we seated rule?
+te_one_party.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { var:te_ops_check ?= 1 }
+			if = {
+				limit = { ruler ?= { has_variable = te_ops_leads } }
+				debug_log = "TE_SELF_CHECK OK one_party_congress country=[THIS.GetCountry.GetNameNoFormatting] (the leader put back after an election rules a week later)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN one_party_congress country=[THIS.GetCountry.GetNameNoFormatting] (the leader put back after an election does not rule a week later, or died within it)"
+			}
+		}
+		else_if = {
+			limit = { var:te_ops_check ?= 2 }
+			if = {
+				limit = { ruler ?= { has_variable = te_ops_leads } }
+				debug_log = "TE_SELF_CHECK OK one_party_takeover country=[THIS.GetCountry.GetNameNoFormatting] (the rival who took over rules a week later)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN one_party_takeover country=[THIS.GetCountry.GetNameNoFormatting] (the rival who took over does not rule a week later, or died within it)"
+			}
+		}
+		if = {
+			limit = { has_variable = te_ops_check }
+			remove_variable = te_ops_check
+		}
+	}
+}
