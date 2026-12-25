@@ -2211,15 +2211,21 @@ buys, makes and employs double for it. Seen on a Grand Monument (2026-10-08) and
 or two.
 
 `te_activate_production_method` therefore does nothing where a building of the type already runs the method. Before that
-guard the calls that could double were the ones that put a method back on a rebuilt building, since the engine starts
-it on the methods most of its owner's others run, usually the same one (the AI's Naval Administration trim, the
-tactical strike, the city strike's razing); the Overspill's Planned Towns, for a Settlement Authority already on them;
-and the AI's orbital batteries. The last shows the other half of the rule: **from country scope the effect reaches
-every building of the type**, those already on the method included, so loop over the states and call the wrapper in
-each.
+guard the calls that could double were:
 
-To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Not known:
-whether switching a doubled building to another method of the group replaces both copies or one.
+- the ones that put a method back on a rebuilt building: the AI's Naval Administration trim, the tactical strike and
+  the city strike's razing. The engine may start the new building on that same method: it did for a Naval
+  Administration trimmed in 1955, and did not for a Tooling Workshop in 1836, though most of the country's ran it;
+- the Overspill's Planned Towns, for a Settlement Authority already on them;
+- the AI's orbital batteries.
+
+The last shows the other half of the rule: **from country scope the effect reaches every building of the type**, those
+already on the method included, so loop over the states and call the wrapper in each.
+
+To find doubled methods in a save: `scripts/analysis/save_world_report.py buildings <save.v3>` lists them. Switching
+a doubled building to another method of the group clears both copies, and switching it back leaves one, so a player can
+repair one by hand (read in game 2026-12-25, `docs/testing/probes/doubled_methods_2026_12_25/`). The wrapper's guard was
+read working on a method already running; on a building made earlier in the same effect it is unproven.
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 

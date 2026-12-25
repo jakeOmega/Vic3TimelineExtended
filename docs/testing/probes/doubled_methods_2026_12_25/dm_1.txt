@@ -1,0 +1,38 @@
+# Great Britain, 1836. Six states each with a Tooling Workshop on Pig Iron Tools.
+add_technology_researched = steelworking
+s:STATE_HOME_COUNTIES.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
+s:STATE_LANCASHIRE.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
+s:STATE_MIDLANDS.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
+s:STATE_YORKSHIRE.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
+s:STATE_WEST_COUNTRY.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
+s:STATE_LOWLANDS.region_state:GBR ?= {
+	if = {
+		limit = { NOT = { has_building = building_tooling_workshop } }
+		create_building = { building = building_tooling_workshop level = 3 }
+	}
+}
