@@ -151,6 +151,16 @@ class ArmisticeTests(unittest.TestCase):
     def test_the_ai_counts_the_protectors_army(self):
         self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_ai_army_needed"))
 
+    def test_a_broken_line_frees_the_victims_organization(self):
+        """An organization asks no member that has a truce with the attacker, so theirs end before the play opens."""
+        self.assertIn("NOT = { has_truce_with = scope:te_io_att }",
+                      _block(_read("common/scripted_triggers/te_io_triggers.txt"), "te_io_callable"))
+        broken = _block(EFFECTS, "te_cfl_break")
+        self.assertLess(broken.index("end_truce = scope:te_cfl_x"), broken.index("create_diplomatic_play"))
+        self.assertIn("variable = te_io_m", _block(VALUES, "te_cfl_ai_army_needed"))
+        for text in (_block(BUTTONS, "te_cfl_break_button"), _block(EVENTS, "te_cfl.3")):
+            self.assertIn("te_cfl_break_allies_tt", text)
+
     def test_no_rising_is_an_interstate_war(self):
         self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))
         rising = _block(TRIGGERS, "te_cfl_is_rising")
