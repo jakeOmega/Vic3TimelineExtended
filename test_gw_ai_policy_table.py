@@ -209,6 +209,11 @@ class GwAiPolicyTableTest(unittest.TestCase):
         self.assertRegex(_top_level_block(text, "gw_ai_repeal_margin_capture_standard"),
                          r"add = \{ " + step.format(" subtract = 1") + r" \}")
 
+    def test_a_held_capture_standard_never_raises_its_own_bill(self):
+        block = _top_level_block(_text(VALUES), "gw_capture_cost_pct_value")
+        self.assertRegex(block, r"multiply = 100\s+if = \{\s+limit = \{\s+gw_ai_capture_standard_held > 0\s+"
+                                r"has_variable = gw_capture_cost_pct\s+\}\s+max = var:gw_capture_cost_pct\s+\}")
+
     def test_each_will_is_the_shared_core_plus_every_signal(self):
         for p in _policies():
             with self.subTest(policy=p):
