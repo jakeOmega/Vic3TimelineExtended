@@ -74,3 +74,8 @@ te_ai_may_free_whole_empire = {
 te_ai_may_found_power_blocs = {
 	always = yes
 }
+
+# Any scope. The pill, second-wave feminism, the sexual revolution and globalization are all still to come in 1946.
+te_society_changes_are_news = {
+	always = yes
+}

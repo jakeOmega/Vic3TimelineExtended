@@ -110,9 +110,20 @@ un_act_join_sgui = {
 			NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
 			NOT = { has_variable = un_member_modifier_on }
 		}
-		custom_tooltip = {
-			text = un_membership_eligible_tt
-			un_membership_eligible = yes
+		# One line or the other: only a companion mod's late start marks a
+		# government unrecognized, so no other game shows its line.
+		trigger_if = {
+			limit = { un_government_unrecognized = yes }
+			custom_tooltip = {
+				text = un_government_recognized_tt
+				un_membership_eligible = yes
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = un_membership_eligible_tt
+				un_membership_eligible = yes
+			}
 		}
 		# The UN seats a country's government, not an uprising against it: a
 		# revolution's winner inherits the loser's variables, so a rebel's
