@@ -94,6 +94,16 @@ class EuropeanUnionTest(unittest.TestCase):
         modifiers = (MOD / "common/static_modifiers/te_modern_start_modifiers.txt").read_text(encoding="utf-8-sig")
         self.assertRegex(modifiers, r"te_modern_start_eu_leader = \{[^}]*country_prestige_add = \d+")
 
+    def test_it_is_not_weak_for_its_leaders_rank(self):
+        """The rest of the trigger is vanilla's, and its file has to come before vanilla's to win."""
+        folder = MOD / "common/scripted_triggers"
+        name = "00_a_te_modern_start_vanilla_triggers.txt"
+        self.assertLess(name, "00_scripted_triggers.txt")
+        ours = re.search(r"^power_bloc_is_weak = \{\n.*?^\}", (folder / name).read_text(encoding="utf-8-sig"), re.S | re.M)[0]
+        self.assertIn("NOT = { has_modifier = te_modern_start_eu_treaties }", ours)
+        history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("name = te_modern_start_eu_treaties", history)
+
 
 class MoneyTest(EconomyTest):
     def test_tables_and_files_have_no_problems(self):
