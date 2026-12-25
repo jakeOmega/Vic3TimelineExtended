@@ -161,17 +161,16 @@ covert_action_valid_target = {
 # `is_subject_of` also counts a subject's subject. It has no mirror, so the
 # overlord direction enters $TARGET$ and reads PREV (the country in scope).
 # Relations are symmetric, so the answer is the same from either side.
-# Relations are read as $TARGET$.relations:this: the link's argument resolves
-# in the scope the chain starts from (vanilla 12_military_assistance.txt,
-# `scope:source_country.relations:this` inside an enemy iterator), so the
-# trigger works from any country, not only ROOT. The backlash reads it from
-# the defender's side with ROOT the attacker.
+# Relations are read as "relations($TARGET$)" from the country in scope, so the
+# trigger works from any country, not only ROOT. The backlash reads it from the
+# defender's side with ROOT the attacker. $TARGET$.relations:this would compare
+# the target with itself, always 0 (relations_link_audit).
 # Parameters: $TARGET$ = country (a scope: reference)
 # Scope: country
 covert_is_friend = {
 	OR = {
 		AND = {
-			$TARGET$.relations:this >= relations_threshold:cordial
+			"relations($TARGET$)" >= relations_threshold:cordial
 			OR = {
 				has_treaty_alliance_with = { TARGET = $TARGET$ }
 				has_treaty_defensive_pact_with = { TARGET = $TARGET$ }
@@ -184,7 +183,7 @@ covert_is_friend = {
 				$TARGET$ = { is_subject_of = PREV }
 			}
 		}
-		$TARGET$.relations:this >= relations_threshold:amicable
+		"relations($TARGET$)" >= relations_threshold:amicable
 	}
 }
 
@@ -916,6 +915,6 @@ covert_can_bring_un_case = {
 covert_close_to = {
 	OR = {
 		has_treaty_alliance_with = { TARGET = $TARGET$ }
-		$TARGET$.relations:this >= relations_threshold:cordial
+		"relations($TARGET$)" >= relations_threshold:cordial
 	}
 }

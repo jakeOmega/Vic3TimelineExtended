@@ -3994,7 +3994,7 @@ irredentism_events_on_action = {
 							# = { is_primary_culture_of = PREV } }`: PREV there is ROOT itself,
 							# which made this test always true (prev_scope_audit).
 							any_primary_culture = { is_primary_culture_of = ROOT }
-							ROOT.relations:THIS >= relations_threshold:amicable
+							relations:root >= relations_threshold:amicable
 						}
 					}
 					trigger_event = { id = irredentism.3 }

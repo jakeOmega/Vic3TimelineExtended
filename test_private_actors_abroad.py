@@ -141,7 +141,7 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("has_strategic_region_interest_tier", body)
         self.assertIn("strategic_region = prev.region", body)
         self.assertIn("country_rank >= scope:te_pa_home.country_rank", body)
-        self.assertIn("scope:te_pa_home.relations:this <= relations_threshold:poor", body)
+        self.assertIn('"relations(scope:te_pa_home)" <= relations_threshold:poor', body)
         # halved: an unrecognized host, a subject or power-bloc partner of the home
         self.assertIn("is_country_type = unrecognized", body)
         self.assertIn("is_subject_of = scope:te_pa_home", body)
