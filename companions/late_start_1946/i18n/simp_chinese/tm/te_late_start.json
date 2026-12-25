@@ -591,6 +591,14 @@
   "en": "The Last Flag in the Indies",
   "zh": "东印度的最后一面旗"
  },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "zh": "美国的承诺"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "zh": "美国的军队、美元和外交官遍布的国家比以往任何时候都多，华盛顿还向其中数国作出了保证。"
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "zh": "将军们被否决"

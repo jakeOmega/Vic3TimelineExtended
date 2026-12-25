@@ -591,6 +591,14 @@
   "en": "The Last Flag in the Indies",
   "ko": "동인도의 마지막 깃발"
  },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "ko": "미국의 약속"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "ko": "미국의 군대와 달러와 외교관이 그 어느 때보다 많은 나라에 나가 있으며, 워싱턴은 그중 여러 나라에 약속을 했습니다."
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "ko": "묵살당한 장군들"

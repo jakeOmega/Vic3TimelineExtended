@@ -591,6 +591,14 @@
   "en": "The Last Flag in the Indies",
   "ru": "Последний флаг в Ост-Индии"
  },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "ru": "Обязательства Америки"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "ru": "Американские войска, доллары и дипломаты находятся в большем числе стран, чем когда-либо, и нескольким из них Вашингтон дал слово."
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "ru": "Генералов не послушали"

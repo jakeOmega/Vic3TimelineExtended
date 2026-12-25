@@ -591,6 +591,14 @@
   "en": "The Last Flag in the Indies",
   "ja": "東インド最後の旗"
  },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "ja": "アメリカの約束"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "ja": "アメリカの軍隊、ドル、外交官はかつてないほど多くの国に及んでおり、ワシントンはそのうちのいくつかの国に約束を与えている。"
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "ja": "退けられた将軍たち"

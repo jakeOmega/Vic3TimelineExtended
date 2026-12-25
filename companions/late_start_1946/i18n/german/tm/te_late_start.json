@@ -591,6 +591,14 @@
   "en": "The Last Flag in the Indies",
   "de": "Die letzte Flagge in Ostindien"
  },
+ "te_late_start_american_reach": {
+  "en": "American Commitments",
+  "de": "Amerikanische Verpflichtungen"
+ },
+ "te_late_start_american_reach_desc": {
+  "en": "American troops, dollars and diplomats are in more countries than ever before, and Washington has given its word to several of them.",
+  "de": "Amerikanische Truppen, Dollar und Diplomaten sind in mehr Ländern als je zuvor, und Washington hat mehreren von ihnen sein Wort gegeben."
+ },
  "te_late_start_army_overruled": {
   "en": "The Generals Overruled",
   "de": "Die Generäle überstimmt"
