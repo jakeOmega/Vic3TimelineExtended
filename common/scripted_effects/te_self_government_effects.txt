@@ -26,6 +26,9 @@
 
 # Scope: the empire; scope:te_sg_place, the territory. $MONTHS$: 60, 120 or 180.
 te_sg_promise_territory = {
+	debug_log = "TE_SIX2 sg promises_territory [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_place ?= { debug_log = "TE_SIX2 sg_place [THIS.GetState.GetName]" }
+	scope:te_sg_land ?= { debug_log = "TE_SIX2 sg_land [THIS.GetCountry.GetTagName]" }
 	save_scope_as = te_sg_empire
 	set_variable = te_sg_open
 	scope:te_sg_place = {
@@ -49,7 +52,10 @@ te_sg_promise_territory = {
 		remove_variable = te_sg_region
 		# a neighbor promised with another territory stays with that one
 		if = {
-			limit = { te_sg_state_kept = no }
+			limit = {
+				te_sg_state_kept = no
+				te_state_awaits_scripted_settlement = no
+			}
 			if = {
 				limit = { NOT = { this = scope:te_sg_place } }
 				te_sg_clear_state = yes		# another empire's promise, from before we held it
@@ -65,6 +71,9 @@ te_sg_promise_territory = {
 
 # Scope: the empire; scope:te_sg_land, a direct subject.
 te_sg_promise_subject = {
+	debug_log = "TE_SIX2 sg promises_subject [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_place ?= { debug_log = "TE_SIX2 sg_place [THIS.GetState.GetName]" }
+	scope:te_sg_land ?= { debug_log = "TE_SIX2 sg_land [THIS.GetCountry.GetTagName]" }
 	save_scope_as = te_sg_empire
 	set_variable = te_sg_open
 	scope:te_sg_land = {
@@ -244,6 +253,9 @@ te_sg_day_comes = {
 
 # Scope: the empire, as ROOT; scope:te_sg_place or scope:te_sg_land.
 te_sg_independence = {
+	debug_log = "TE_SIX2 sg independence [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_place ?= { debug_log = "TE_SIX2 sg_place [THIS.GetState.GetName]" }
+	scope:te_sg_land ?= { debug_log = "TE_SIX2 sg_land [THIS.GetCountry.GetTagName]" }
 	save_scope_as = te_sg_empire
 	if = {
 		limit = { exists = scope:te_sg_land }
@@ -294,6 +306,9 @@ te_sg_independence = {
 
 # Two more years, once. Scope: the empire; scope:te_sg_place or scope:te_sg_land.
 te_sg_put_off_now = {
+	debug_log = "TE_SIX2 sg puts_off [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_place ?= { debug_log = "TE_SIX2 sg_place [THIS.GetState.GetName]" }
+	scope:te_sg_land ?= { debug_log = "TE_SIX2 sg_land [THIS.GetCountry.GetTagName]" }
 	if = {
 		limit = { exists = scope:te_sg_land }
 		scope:te_sg_land = {
@@ -316,6 +331,9 @@ te_sg_two_more_years = {
 
 # The promise is broken. Scope: the empire; scope:te_sg_place or scope:te_sg_land.
 te_sg_break = {
+	debug_log = "TE_SIX2 sg breaks [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	scope:te_sg_place ?= { debug_log = "TE_SIX2 sg_place [THIS.GetState.GetName]" }
+	scope:te_sg_land ?= { debug_log = "TE_SIX2 sg_land [THIS.GetCountry.GetTagName]" }
 	save_scope_as = te_sg_empire
 	set_variable = { name = te_sg_distrust value = yes months = 60 }
 	if = {

@@ -1,0 +1,63 @@
+﻿# Test script of the six new systems: test copy only (six_test.py)
+on_game_started_after_lobby = {
+	on_actions = { te_six_start_on_action }
+}
+te_six_start_on_action = {
+	effect = {
+		debug_log = "TE_SIX start date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { te_occ_on = yes te_coup_on = yes te_sg_on = yes te_ln_on = yes te_spr_on = yes }
+			debug_log = "TE_SIX2 switches all_on"
+		}
+		else = {
+			debug_log = "TE_SIX2 switches NOT_ALL_ON"
+		}
+		if = {
+			limit = { te_reb_on = yes te_ops_on = yes te_cease_fire_on = yes te_prc_on = yes te_nz_on = yes te_io_on = yes }
+			debug_log = "TE_SIX switches all_on"
+		}
+		else = {
+			debug_log = "TE_SIX switches NOT_ALL_ON"
+		}
+	}
+}
+on_monthly_pulse = {
+	on_actions = { te_six_month_on_action }
+}
+te_six_month_on_action = {
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					month = 0
+					month = 6
+				}
+			}
+			te_six_census = yes
+			te_six2_census = yes
+		}
+		te_six_watch = yes
+# STAGED
+		te_six_stage = yes
+# END STAGED
+		if = {
+			limit = {
+				game_date >= 1955.9.1
+				NOT = { has_global_variable = te_six_off }
+			}
+			te_six_census = yes
+			te_six2_census = yes
+			set_global_variable = te_six_off
+			debug_log = "TE_SIX switched_off date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = {
+				game_date >= 1955.12.1
+				NOT = { has_global_variable = te_six_left_done }
+			}
+			set_global_variable = te_six_left_done
+			te_six_leftovers = yes
+			te_six2_leftovers = yes
+		}
+	}
+}

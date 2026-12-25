@@ -5,7 +5,7 @@
 # Scope: any. The one switch for the whole system. Merged off
 # (2026-12-25): it goes on when the owner says so.
 te_coup_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # ---------------------------------------------------------------------------

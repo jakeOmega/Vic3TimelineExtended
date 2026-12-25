@@ -253,6 +253,7 @@ on_civil_war_won = {
 # either winner. None depends on the order of the others.
 te_civil_war_on_won = {
 	effect = {
+		debug_log = "TE_SIX civil_war_won winner=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_civil_war_resolve_sides = yes
 		# ROOT = the winner (on_civil_war_won, through te_civil_war_on_won), after
 		# te_civil_war_resolve_sides has set te_cw_rebels_won. A revolution's winner is

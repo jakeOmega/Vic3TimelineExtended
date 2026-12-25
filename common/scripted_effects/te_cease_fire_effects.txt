@@ -89,6 +89,7 @@ te_cfl_ask_side = {
 			}
 			save_scope_as = te_cfl_ally
 			$ENEMY$ = { save_scope_as = te_cfl_enemy }
+			debug_log = "TE_SIX cfl ally_asked [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			scope:te_cfl_a = {
 				add_to_variable_list = { name = te_cfl_asked target = scope:te_cfl_ally }
 			}
@@ -99,6 +100,7 @@ te_cfl_ask_side = {
 
 # Scope: ROOT, the ally asked (te_cfl.13).
 te_cfl_ally_agrees = {
+	debug_log = "TE_SIX cfl ally_agrees [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_cfl_ally
 	scope:te_cfl_a = {
 		add_to_variable_list = { name = te_cfl_agreed target = scope:te_cfl_ally }
@@ -106,6 +108,7 @@ te_cfl_ally_agrees = {
 }
 
 te_cfl_ally_refuses = {
+	debug_log = "TE_SIX cfl ally_refuses [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_cfl_ally
 	scope:te_cfl_a = {
 		add_to_variable_list = { name = te_cfl_vetoed target = scope:te_cfl_b days = 180 }
@@ -120,6 +123,7 @@ te_cfl_ally_refuses = {
 
 # Any scope. Nothing was signed: both are free to be offered an armistice again.
 te_cfl_offer_lapses = {
+	scope:te_cfl_a ?= { debug_log = "TE_SIX cfl offer_lapses offerer=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	te_cfl_drop_lists = yes
 	te_cfl_drop_marks = yes
 	scope:te_cfl_a = { remove_variable = te_cfl_pending }
@@ -159,6 +163,7 @@ te_cfl_drop_marks = {
 # the variable may name another country by now, if an ally refused and one of the two has
 # taken up an offer in another war.
 te_cfl_stop_war = {
+	debug_log = "TE_SIX cfl signing offerer=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = {
 			exists = scope:te_cfl_b
@@ -220,6 +225,7 @@ te_cfl_say_lapsed = {
 
 # Scope: ROOT, the country that offered. The war ends today.
 te_cfl_sign = {
+	debug_log = "TE_SIX cfl signed offerer=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_cfl_drop_lists = yes
 	te_cfl_keep_marks = { OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b }
 	te_cfl_keep_marks = { OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a }
@@ -549,6 +555,7 @@ te_cfl_shelve = {
 	if = {
 		limit = { has_variable = te_cfl_other }
 		save_scope_as = te_cfl_x
+		debug_log = "TE_SIX cfl line_ends side=[THIS.GetCountry.GetTagName] months=[THIS.ScriptValue('te_six_v_te_cfl_months')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		var:te_cfl_other ?= {
 			if = {
 				limit = { var:te_cfl_other ?= scope:te_cfl_x }
@@ -661,6 +668,7 @@ te_cfl_step = {
 # Scope: the lead; scope:te_cfl_x and scope:te_cfl_y. Something happens, on each
 # side in turn: a second draw in one effect might not be independent of the first.
 te_cfl_incident = {
+	debug_log = "TE_SIX cfl incident lead=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { has_variable = te_cfl_turn }
 		remove_variable = te_cfl_turn
@@ -752,6 +760,7 @@ te_cfl_mirror_tension = {
 # (te_cfl.2). Its people's homelands among the held states become a country of that people
 # under our protection, and the line runs between the two halves from now on.
 te_cfl_set_up_government = {
+	debug_log = "TE_SIX cfl set_up_government holder=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_cfl_patron
 	scope:te_cfl_them = { save_scope_as = te_cfl_t_kin }
 	ordered_scope_state = {
@@ -852,6 +861,7 @@ te_cfl_ask = {
 # Scope: ROOT, the country that agreed; scope:te_cfl_them, the other. The line is a
 # border: the claims across it go, and who took more pays.
 te_cfl_recognize = {
+	debug_log = "TE_SIX cfl recognized by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_cfl_us
 	if = {
 		limit = { te_cfl_held_people > scope:te_cfl_them.te_cfl_held_people }
@@ -894,6 +904,7 @@ te_cfl_drop_claims = {
 # Scope: ROOT, the country that agreed; scope:te_cfl_them, the other. The truce starts
 # again from today.
 te_cfl_extend_truce = {
+	debug_log = "TE_SIX cfl truce_extended by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { has_truce_with = scope:te_cfl_them }
 		end_truce = scope:te_cfl_them
@@ -909,6 +920,7 @@ te_cfl_extend_truce = {
 # the half that asked; scope:te_cfl_half, the one it takes in. The notices are
 # irredentism's.
 te_cfl_give_up_half = {
+	debug_log = "TE_SIX cfl half_given_up by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_cfl_them = {
 		save_scope_as = irr_unifier
 		te_cfl_shelve = yes
@@ -927,6 +939,7 @@ te_cfl_give_up_half = {
 # Scope: country with a line, the button or te_cfl.3. The truce ends today and we open a play
 # for a state we claim. The war, once it comes, ends the line.
 te_cfl_break = {
+	debug_log = "TE_SIX cfl broken by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_cfl_x
 	var:te_cfl_other ?= {
 		save_scope_as = te_cfl_y

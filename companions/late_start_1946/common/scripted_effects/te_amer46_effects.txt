@@ -70,11 +70,13 @@ te_amer46_seats_new = {
 # Country scope: officers have taken power here, and Washington is asked about it. One question in six months
 te_amer46_junta_news = {
 	hidden_effect = {
+		te_rec_open = yes
 		if = {
 			limit = {
 				exists = c:USA
 				NOT = { c:USA = this }
 				NOT = { has_global_variable = te_amer46_junta_asked }
+				te_coup_on = no
 			}
 			set_global_variable = { name = te_amer46_junta_asked value = 1 days = 180 }
 			save_scope_as = te_amer46_junta
@@ -126,6 +128,7 @@ te_amer46_argentina_falls = {
 
 # Scope: Bolivia
 te_amer46_bolivian_revolution = {
+	hidden_effect = { te_rec_open = yes }
 	te_amer46_joins = { IG = ig_petty_bourgeoisie }
 	te_amer46_joins = { IG = ig_trade_unions }
 	te_amer46_leaves = { IG = ig_armed_forces }
@@ -148,6 +151,7 @@ te_amer46_batista_rules = {
 
 # Scope: Guatemala
 te_amer46_guatemala_falls = {
+	hidden_effect = { te_rec_open = yes }
 	te_amer46_joins = { IG = ig_armed_forces }
 	te_amer46_joins = { IG = ig_landowners }
 	te_amer46_leaves = { IG = ig_trade_unions }

@@ -270,6 +270,7 @@ te_nz_give_notice = {
 		limit = { te_nz_can_give_notice = yes }
 		set_variable = { name = te_nz_who value = $OWNER$ }
 		set_variable = { name = te_nz_notice value = 1 days = 100 }
+		debug_log = "TE_SIX nz notice host=[THIS.GetCountry.GetTagName] share=[THIS.ScriptValue('te_six_v_te_nz_share')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
 		save_scope_as = te_nz_host
 		te_nz_distrust_at_least = { AMOUNT = 0.2 }
 		$OWNER$ = {
@@ -302,6 +303,7 @@ te_nz_reply_with = {
 				has_variable = te_nz_notice
 			}
 			set_variable = { name = te_nz_reply value = $REPLY$ }
+			debug_log = "TE_SIX nz reply host=[THIS.GetCountry.GetTagName] reply=[THIS.ScriptValue('te_six_v_te_nz_reply')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			# An owner may take its three months to answer, and we ours to decide.
 			set_variable = { name = te_nz_notice value = 1 days = 100 }
 			trigger_event = { id = te_nationalization.3 days = 2 }
@@ -339,12 +341,14 @@ te_nz_order = {
 			te_nz_disputed = no
 		}
 		set_variable = { name = te_nz_terms value = $TERMS$ }
+		debug_log = "TE_SIX nz order host=[THIS.GetCountry.GetTagName] terms=[THIS.ScriptValue('te_six_v_te_nz_terms')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		set_variable = { name = te_nz_signed value = 1 years = 2 }
 		trigger_event = { id = te_nationalization.90 days = 1 }
 	}
 }
 # Country scope: the owner keeps its property and shares its profits for ten years.
 te_nz_make_deal = {
+	debug_log = "TE_SIX nz deal host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_nz_look = yes
 	if = {
 		limit = { has_variable = te_nz_who }
@@ -382,6 +386,7 @@ te_nz_deal_step = {
 # Country scope: the notice or the decree is withdrawn. A treaty already ended for it still costs its infamy. A player
 # that has meanwhile taken the property unpaid by the button has a claim instead, and nothing left to withdraw.
 te_nz_withdraw_notice = {
+	debug_log = "TE_SIX nz withdrawn host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_nz_look = yes
 	if = {
 		limit = { has_variable = te_nz_who }
@@ -838,6 +843,7 @@ te_nz_end_debt = {
 # claimant's play against us included (a war it became is fought out: the button and te_nationalization.12 stop at
 # te_nz_at_blows).
 te_nz_settle = {
+	debug_log = "TE_SIX nz settled host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	var:te_nz_claimant ?= { save_scope_as = te_nz_who }
 	if = {
 		limit = { exists = scope:te_nz_who }
@@ -925,6 +931,7 @@ te_nz_claim_month = {
 }
 # Country scope (scope:te_nz_who the claimant, scope:te_nz_host the country).
 te_nz_claim_void = {
+	debug_log = "TE_SIX nz claim_void host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	post_notification = te_nz_claim_dropped
 	scope:te_nz_who = { post_notification = te_nz_claim_lapsed }
 	te_nz_end_claim = yes
@@ -969,12 +976,14 @@ te_nz_answer_with = {
 		if = {
 			limit = { var:te_nz_claimant ?= scope:te_nz_who }
 			set_variable = { name = te_nz_answer value = $ANSWER$ }
+			debug_log = "TE_SIX nz claim_answer host=[THIS.GetCountry.GetTagName] answer=[THIS.ScriptValue('te_six_v_te_nz_answer')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			trigger_event = { id = te_nationalization.11 days = 1 }
 		}
 	}
 }
 # Both ask again whether the claim stands (te_nz_claim_stands): it may have been paid while the event was open.
 te_nz_threaten = {
+	debug_log = "TE_SIX nz ultimatum claimant=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { te_nz_claim_stands = yes }
 		create_diplomatic_play = {
@@ -987,6 +996,7 @@ te_nz_threaten = {
 	}
 }
 te_nz_call_boycott = {
+	debug_log = "TE_SIX nz boycott claimant=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { te_nz_claim_stands = yes }
 		save_scope_as = te_nz_who

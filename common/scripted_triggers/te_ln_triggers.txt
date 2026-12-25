@@ -3,7 +3,7 @@
 # THE SWITCH for the whole system: a proposal, off until the owner takes it in. Off, neither article can be drafted, the
 # decision is hidden, no entry opens and no pulse runs.
 te_ln_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Country scope: it owes another government.

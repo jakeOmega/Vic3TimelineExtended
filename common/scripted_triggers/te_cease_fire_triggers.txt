@@ -7,7 +7,7 @@
 # A save that ran with it on and is loaded with it off ends every line at the
 # next monthly pulse and leaves the borders where they are.
 te_cease_fire_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # ---------------------------------------------------------------------------

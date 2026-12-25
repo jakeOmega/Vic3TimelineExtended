@@ -1,0 +1,465 @@
+﻿# Test script of the six new systems: test copy only (six_test.py)
+te_six_occupied = { value = enemy_occupation }
+te_six_movements_ready = {
+	value = 0
+	every_political_movement = {
+		limit = { te_reb_may_rise = yes }
+		add = 1
+	}
+}
+# Read by the log lines: 0 where the variable is not set
+te_six_v_te_cfl_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_months }
+		add = var:te_cfl_months
+	}
+}
+te_six_v_te_cfl_quiet = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_quiet }
+		add = var:te_cfl_quiet
+	}
+}
+te_six_v_te_cfl_tension = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_tension }
+		add = var:te_cfl_tension
+	}
+}
+te_six_v_te_inflation = {
+	value = 0
+	if = {
+		limit = { has_variable = te_inflation }
+		add = var:te_inflation
+	}
+}
+te_six_v_te_nz_answer = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_answer }
+		add = var:te_nz_answer
+	}
+}
+te_six_v_te_nz_claim = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_claim }
+		add = var:te_nz_claim
+	}
+}
+te_six_v_te_nz_claim_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_claim_age }
+		add = var:te_nz_claim_age
+	}
+}
+te_six_v_te_nz_deal_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_deal_now }
+		add = var:te_nz_deal_now
+	}
+}
+te_six_v_te_nz_distrust = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_distrust }
+		add = var:te_nz_distrust
+	}
+}
+te_six_v_te_nz_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_due }
+		add = var:te_nz_due
+	}
+}
+te_six_v_te_nz_pay = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_pay }
+		add = var:te_nz_pay
+	}
+}
+te_six_v_te_nz_pressure = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_pressure }
+		add = var:te_nz_pressure
+	}
+}
+te_six_v_te_nz_reply = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_reply }
+		add = var:te_nz_reply
+	}
+}
+te_six_v_te_nz_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_share }
+		add = var:te_nz_share
+	}
+}
+te_six_v_te_nz_terms = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_terms }
+		add = var:te_nz_terms
+	}
+}
+te_six_v_te_ops_army = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_army }
+		add = var:te_ops_army
+	}
+}
+te_six_v_te_ops_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_months }
+		add = var:te_ops_months
+	}
+}
+te_six_v_te_ops_party = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_party }
+		add = var:te_ops_party
+	}
+}
+te_six_v_te_ops_police = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_police }
+		add = var:te_ops_police
+	}
+}
+te_six_v_te_ops_rival_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_rival_base }
+		add = var:te_ops_rival_base
+	}
+}
+te_six_v_te_ops_style = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ops_style }
+		add = var:te_ops_style
+	}
+}
+te_six_v_te_prc_held = {
+	value = 0
+	if = {
+		limit = { has_variable = te_prc_held }
+		add = var:te_prc_held
+	}
+}
+te_six_v_te_prc_out = {
+	value = 0
+	if = {
+		limit = { has_variable = te_prc_out }
+		add = var:te_prc_out
+	}
+}
+te_six_v_te_prc_pent = {
+	value = 0
+	if = {
+		limit = { has_variable = te_prc_pent }
+		add = var:te_prc_pent
+	}
+}
+te_six_v_te_prc_stage = {
+	value = 0
+	if = {
+		limit = { has_variable = te_prc_stage }
+		add = var:te_prc_stage
+	}
+}
+te_six_v_te_reb_act = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_act }
+		add = var:te_reb_act
+	}
+}
+te_six_v_te_reb_anger = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_anger }
+		add = var:te_reb_anger
+	}
+}
+te_six_v_te_reb_answer = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_answer }
+		add = var:te_reb_answer
+	}
+}
+te_six_v_te_reb_arms = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_arms }
+		add = var:te_reb_arms
+	}
+}
+te_six_v_te_reb_bill = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_bill }
+		add = var:te_reb_bill
+	}
+}
+te_six_v_te_reb_campaign = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_campaign }
+		add = var:te_reb_campaign
+	}
+}
+te_six_v_te_reb_held = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_held }
+		add = var:te_reb_held
+	}
+}
+te_six_v_te_reb_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_months }
+		add = var:te_reb_months
+	}
+}
+te_six_v_te_reb_reach = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_reach }
+		add = var:te_reb_reach
+	}
+}
+te_six_v_te_reb_states = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_states }
+		add = var:te_reb_states
+	}
+}
+te_six_v_te_six_b = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_b }
+		add = var:te_six_b
+	}
+}
+te_six_v_te_six_d = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_d }
+		add = var:te_six_d
+	}
+}
+te_six_v_te_six_k = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_k }
+		add = var:te_six_k
+	}
+}
+te_six_v_te_six_n = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_n }
+		add = var:te_six_n
+	}
+}
+te_six_v_te_six_war_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_war_months }
+		add = var:te_six_war_months
+	}
+}
+te_six_v_te_six_way = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_way }
+		add = var:te_six_way
+	}
+}
+te_six_v_te_six_why = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_why }
+		add = var:te_six_why
+	}
+}
+te_six_v_te_six_wish = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_wish }
+		add = var:te_six_wish
+	}
+}
+te_six_v_te_six_lost = {
+	value = 0
+	if = {
+		limit = { has_variable = te_six_lost }
+		add = var:te_six_lost
+	}
+}
+
+# The states of a country, how many of them read an enemy as their controller, and how many it took at an armistice
+te_six_states = {
+	value = 0
+	every_scope_state = { add = 1 }
+}
+te_six_states_lost = {
+	value = 0
+	save_temporary_scope_as = te_six_t_owner
+	every_scope_state = {
+		limit = { controller ?= { has_war_with = scope:te_six_t_owner } }
+		add = 1
+	}
+}
+te_six_cfl_holds = {
+	value = 0
+	every_scope_state = {
+		limit = { te_cfl_state_is_held = yes }
+		add = 1
+	}
+}
+te_six_spare = {
+	value = 0
+	if = {
+		limit = { relative_bureaucracy >= te_prc_ai_spare }
+		add = 1
+	}
+}
+te_six_v_te_occ_consent = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_consent }
+		add = var:te_occ_consent
+	}
+}
+te_six_v_te_occ_rooted = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_rooted }
+		add = var:te_occ_rooted
+	}
+}
+te_six_v_te_occ_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_months }
+		add = var:te_occ_months
+	}
+}
+te_six_v_te_occ_course = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_course }
+		add = var:te_occ_course
+	}
+}
+te_six_v_te_occ_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_left }
+		add = var:te_occ_left
+	}
+}
+te_six_v_te_sg_count_all = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_count_all }
+		add = var:te_sg_count_all
+	}
+}
+te_six_v_te_sg_count_free = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_count_free }
+		add = var:te_sg_count_free
+	}
+}
+te_six_v_te_sg_ai_wait = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_ai_wait }
+		add = var:te_sg_ai_wait
+	}
+}
+te_six_v_te_sg_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_left }
+		add = var:te_sg_left
+	}
+}
+te_six_v_te_sg_total = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_total }
+		add = var:te_sg_total
+	}
+}
+te_six_v_te_ln_rate = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ln_rate }
+		add = var:te_ln_rate
+	}
+}
+te_six_v_te_spr_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_share }
+		add = var:te_spr_share
+	}
+}
+te_six_v_te_spr_st_a = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_a }
+		add = var:te_spr_st_a
+	}
+}
+te_six_v_te_spr_st_b = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_b }
+		add = var:te_spr_st_b
+	}
+}
+te_six_v_te_spr_w = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_w }
+		add = var:te_spr_w
+	}
+}
+te_six_ln_share = { value = te_ln_left_share }
+te_six_rank = { value = country_rank }
+te_six_influence = { value = influence }
+te_six_refusals = {
+	value = 0
+	save_temporary_scope_as = te_six_t_us
+	every_scope_diplomatic_pact = {
+		limit = {
+			is_diplomatic_action_type = te_rec_refuse_action
+			second_country = { this = scope:te_six_t_us }
+		}
+		add = 1
+	}
+}

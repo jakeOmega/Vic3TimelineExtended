@@ -880,6 +880,7 @@ te_meaf46.16 = {
 
 	option = {
 		name = te_meaf46.16.a
+		hidden_effect = { te_rec_open = yes }
 		custom_tooltip = {
 			text = te_meaf46_tt_zaim
 			te_meaf46_seat_new = { WHO = te_meaf46_SYR_husni_al_zaim }

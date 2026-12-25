@@ -121,6 +121,11 @@ te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, 
 					scaled_debt >= 0.25
 					in_default = no
 					te_ln_owes = no
+					trigger_if = {
+						limit = { c:GBR ?= this }
+						game_date >= 1946.9.1
+						NOT = { has_global_variable = te_late_start_loan }
+					}
 				}
 				add = 0.03
 			}

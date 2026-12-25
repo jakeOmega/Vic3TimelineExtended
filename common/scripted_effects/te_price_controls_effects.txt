@@ -109,6 +109,7 @@ te_prc_set_stage = {
 		set_variable = { name = te_prc_out value = 0 }
 	}
 	set_variable = { name = te_prc_stage value = $N$ }
+	debug_log = "TE_SIX prc stage [THIS.GetCountry.GetTagName] stage=[THIS.ScriptValue('te_six_v_te_prc_stage')|0] inflation=[THIS.ScriptValue('te_six_v_te_inflation')|2] pent=[THIS.ScriptValue('te_six_v_te_prc_pent')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { te_prc_controlled = yes }
 		set_variable = { name = te_prc_lock days = te_prc_lock_days }
@@ -236,6 +237,7 @@ te_prc_end = {
 	if = {
 		limit = { has_variable = te_prc_stage }
 		te_prc_drop_modifiers = yes
+		debug_log = "TE_SIX prc ends [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_prc_drop_release = yes
 		te_prc_drop_event_modifiers = yes
 		remove_variable = te_prc_stage

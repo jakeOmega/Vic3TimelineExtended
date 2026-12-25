@@ -344,6 +344,11 @@ te_io_name_pick = {
 # draft weighed the founder alone; one that would want out again beside the others,
 # another bloc's leader in a common defense say, doesn't sit down either.
 te_io_activate = {
+	scope:te_io_o.var:te_io_f = {
+		set_variable = { name = te_six_k value = scope:te_io_o.var:te_io_k }
+		set_variable = { name = te_six_b value = scope:te_io_o.var:te_io_b }
+		debug_log = "TE_SIX io founded founder=[THIS.GetCountry.GetTagName] purpose=[THIS.ScriptValue('te_six_v_te_six_k')|0] basis=[THIS.ScriptValue('te_six_v_te_six_b')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	scope:te_io_o = {
 		if = {
 			limit = { has_variable_list = te_io_w }
@@ -424,6 +429,7 @@ te_io_seat_mark = {
 # scope:te_io_c gives up or loses its seat in scope:te_io_o, and the members
 # think a little less of it.
 te_io_part = {
+	scope:te_io_c ?= { debug_log = "TE_SIX io leaves member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	scope:te_io_o = {
 		remove_list_variable = { name = te_io_m target = scope:te_io_c }
 		te_io_count = yes
@@ -441,6 +447,7 @@ te_io_part = {
 
 # scope:te_io_o ends.
 te_io_dissolve = {
+	debug_log = "TE_SIX io dissolved date=[TimeKeeper.GetCurrentDate.GetString]"
 	scope:te_io_o = { te_io_act_end = yes }
 	every_country = {
 		limit = { is_player = yes }
@@ -959,6 +966,14 @@ te_io_ai_found = {
 			remove_variable = te_io_lw
 			remove_variable = te_io_li
 			remove_variable = te_io_lp
+			if = {
+				limit = { te_io_taken = yes }
+				debug_log = "TE_SIX io not_founded_sits_in_one [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			if = {
+				limit = { te_io_fits = no }
+				debug_log = "TE_SIX io not_founded_does_not_fit [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
 			scope:te_io_o = { destroy_container = yes }
 		}
 	}
@@ -1001,6 +1016,8 @@ te_io_calm = {
 # te_io_attacked_fellow has already put the attacker out of it.
 # Scopes: te_io_play, te_io_att, te_io_target.
 te_io_call = {
+	scope:te_io_target ?= { debug_log = "TE_SIX io call target=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
+	scope:te_io_att ?= { debug_log = "TE_SIX io call attacker=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	global_var:te_io_store = {
 		every_in_list = {
 			variable = te_io_all
@@ -1050,6 +1067,7 @@ te_io_call = {
 # scope:te_io_c stands with scope:te_io_target: in the play while it lasts, in
 # the war if it has broken out by the time a player answers.
 te_io_answer = {
+	scope:te_io_c ?= { debug_log = "TE_SIX io call_answered member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	# For the self-check: 1 where the member was a party to the play still undecided.
 	scope:te_io_c = {
 		set_variable = { name = te_io_und value = 0 }
@@ -1081,6 +1099,7 @@ te_io_answer = {
 
 # scope:te_io_c stays out. A first charter only asks; a deeper one binds.
 te_io_refuse = {
+	scope:te_io_c ?= { debug_log = "TE_SIX io call_refused member=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	scope:te_io_c = {
 		if = {
 			limit = { scope:te_io_o ?= { var:te_io_d >= 2 } }
