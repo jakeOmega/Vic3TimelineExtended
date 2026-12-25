@@ -1084,17 +1084,22 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played the build to January 1956 without a crash, but parts of it are newer than
-that test game. These were off in that game:
+The AI has played two test games to January 1956 without a crash. In the newest one West
+Germany kept its treaties with the three powers and became sovereign in May 1955, and nobody
+in NATO was attacked. These things were off in that game:
+
+- The Soviet Union attacked neutral Sweden in April 1952 to make it a protectorate, and the
+  war went on for years.
+- There are about twice as many ports as trade needs, so half of them stand empty.
+- Britain's pact with Egypt was gone within a year.
+
+These were off in the game before it, and the newest one hasn't been checked for them yet:
 
 - Small rich countries, such as Denmark, Finland and Switzerland, fell behind the United States
-  by the 1950s. A first fix is in, but hasn't been played.
+  by the 1950s.
 - Many people were out of work in the first weeks of 1946, and hardly anybody from 1948 on. In the
   United States and Italy that is fewer than there should be.
 - The economies of both Chinas stood still after 1948.
 
-These haven't been seen in a test game yet:
-
-- the guarantees of 1946 and the [pacts that come later](#the-pacts-that-come-later)
-- West Germany as its own country under the Occupation Statute, and the demand for Austria
-- the war in Algeria, and anything else after January 1956
+No test game has shown the war in Algeria, the demand that Germany give up Austria, or
+anything after January 1956.
