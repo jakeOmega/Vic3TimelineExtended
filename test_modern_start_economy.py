@@ -72,6 +72,29 @@ class ResourcesTest(EconomyTest):
         self.assertAlmostEqual(3300, sum(float(r["tonnes"]) for r in table("gold.csv")), delta=300)
 
 
+class FoodTest(unittest.TestCase):
+    def test_big_countries_grow_grain(self):
+        """Held to the 1% of people who farm today, Germany and the United States grew none (fourth test game)."""
+        script = "".join(path.read_text(encoding="utf-8-sig")
+                         for path in (MOD / "common/history/buildings").glob("te_modern_start_*.txt"))
+        grown = {}
+        for tag, block in re.findall(r"^\t\tregion_state:(\w+) = {\n(.*?)^\t\t}", script, re.S | re.M):
+            for name, body in re.findall(r'building = "building_(\w+)_farm"(.*?)activate_production_methods', block, re.S):
+                if name in ("wheat", "rye", "maize", "rice", "millet"):
+                    grown[tag] = grown.get(tag, 0) + sum(map(int, re.findall(r"levels = (\d+)", body)))
+        for tag in ("GER", "USA", "FRA", "POL", "CHI", "BHT", "RUS", "BRZ"):
+            self.assertGreater(grown.get(tag, 0), 20, tag)
+
+
+class EuropeanUnionTest(unittest.TestCase):
+    def test_its_leader_has_the_standing_to_lead(self):
+        """A bloc ends when its leader is less than a major power: Germany lost that rank on December 29, 2026 (fourth test game)."""
+        script = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(script, r"\n\t\tadd_modifier = \{ name = te_modern_start_eu_leader days = \d+ \}")
+        modifiers = (MOD / "common/static_modifiers/te_modern_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(modifiers, r"te_modern_start_eu_leader = \{[^}]*country_prestige_add = \d+")
+
+
 class MoneyTest(EconomyTest):
     def test_tables_and_files_have_no_problems(self):
         self.assertEqual([], self.money.problems())

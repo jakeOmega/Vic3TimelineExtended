@@ -158,6 +158,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1889.4.13
 			set_company_state_region = s:STATE_NORTH_RHINE
 		}
+		add_company = company_type:company_siemens_and_halske
+		company:company_siemens_and_halske = {
+			set_company_establishment_date = 1847.10.12
+			set_company_state_region = s:STATE_BAVARIA
+		}
 		add_company = company_type:company_thyssen
 		company:company_thyssen = {
 			set_company_establishment_date = 1999.3.17
@@ -355,6 +360,16 @@ COUNTRIES = {
 		}
 	}
 	c:USA ?= {
+		add_company = company_type:company_apple
+		company:company_apple = {
+			set_company_establishment_date = 1976.4.1
+			set_company_state_region = s:STATE_CALIFORNIA
+		}
+		add_company = company_type:company_boeing
+		company:company_boeing = {
+			set_company_establishment_date = 1916.7.15
+			set_company_state_region = s:STATE_VIRGINIA
+		}
 		add_company = company_type:company_ford_motor
 		company:company_ford_motor = {
 			set_company_establishment_date = 1903.6.16

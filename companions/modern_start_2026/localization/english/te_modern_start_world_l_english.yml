@@ -2,6 +2,8 @@
  te_modern_start_eu: "European Union"
  te_modern_start_treaty_nato: "North Atlantic Treaty"
  te_modern_start_treaty_security: "Mutual Security Treaty"
+ te_modern_start_eu_leader: "Largest Member of the European Union"
+ te_modern_start_eu_leader_desc: "The world hears this country as a voice of the whole Union."
  te_modern_start_eu_treaties: "European Treaties"
  te_modern_start_eu_treaties_desc: "Decades of common law, courts and budgets hold the members together."
  te_modern_start_settled_government: "Settled Government"

@@ -8,6 +8,14 @@ te_modern_start_eu_treaties = {
 	power_bloc_cohesion_add = 90
 }
 
+# On Germany for the same 20 years. A bloc ends when its leader is less than a major power. In the fourth test game Germany fell to
+# a minor power on December 29, 2026, with a prestige of 2,977 where it needed 3,040 (2.5 times the average, less a tenth), and the EU
+# ended that day. A great power needs 6,755
+te_modern_start_eu_leader = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 2000
+}
+
 # On the AI's parliamentary governments until their election, at most two years (te_modern_start_settle_governments).
 # A new coalition brings its own prime minister. The parties here follow clout, not the last real vote, so many of these governments
 # have little of it: the legitimacy is what vanilla gives a government that a coup has just seated (modifier_government_recently_couped)

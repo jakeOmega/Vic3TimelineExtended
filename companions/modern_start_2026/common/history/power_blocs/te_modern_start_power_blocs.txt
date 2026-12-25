@@ -39,6 +39,7 @@ POWER_BLOCS = {
 			limit = { has_dlc_feature = power_bloc_features }
 			power_bloc = { add_principle = principle_monetary_union_2 }
 		}
+		add_modifier = { name = te_modern_start_eu_leader days = 7305 }
 		# In the second test game Spain and Cyprus left on the first day, and 17 members had by April: a trade league lets a
 		# member go once the bloc's hold on it is 30 or less, a new bloc has none, and 26 members cost it 26 cohesion.
 		# The most hold a bloc can have on a country is 1,000

@@ -29,6 +29,7 @@ leverage_threshold_to_invite = {
 }
 
 # Scope: the EU's leader. What te_modern_start_log_census prints of the bloc
+te_modern_start_eu_leader_prestige = { value = prestige }
 te_modern_start_eu_cohesion = { value = 0 power_bloc = { add = current_cohesion_number } }
 te_modern_start_eu_target = { value = 0 power_bloc = { add = target_cohesion_number } }
 te_modern_start_eu_members = { value = 0 power_bloc = { every_power_bloc_member = { add = 1 } } }

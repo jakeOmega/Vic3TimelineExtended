@@ -81,6 +81,10 @@ AMERICAN = 5.4              # what an American's work is worth a year at full em
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vanilla's consumption_mult)
 RICH = 45                   # the wealth of landowners and capitalists: 43 in China to 53 in America in the sixth game
+# The part of the workers that farms and factories may take, where the real part is less. The rich countries of today live on
+# imports and services that the game has too few jobs for. Held to the 1% who really farm, Germany and the United States grew no
+# grain, half their workers had nothing to do, and they made a seventh of their income
+FARMHANDS, FACTORY_HANDS = 0.10, 0.40
 PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
@@ -727,6 +731,9 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             hstack([kept, csr_matrix((len(floors), m + 3 * rows + 6 * m))]),
         ])
         most = 1.1 * targets + 500
+        force = np.array([t.workforce for t in members])
+        most[0::3] = np.maximum(most[0::3], FARMHANDS * force)
+        most[1::3] = np.maximum(most[1::3], FACTORY_HANDS * force)
         most[2::3] = 1e9            # town centers come with the rest, whatever the table says
         ceilings = np.concatenate([-targets, most, caps, acres, workers, [t.output for t in members], offices_towns,
                                    [wells()[members[0].owner]], [-few for _, few in floors]])
