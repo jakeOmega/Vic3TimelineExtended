@@ -43,7 +43,8 @@ Load a 1.8.0 save, preferably from after 1950 with treaties, a power bloc and a 
    is gone from the list or at least costs nothing in the Budget Breakdown.
 4. **Company headquarters with a Build Works under way.** The works' input changed from a flat figure to a multiple of
    the headquarters' method. Until the firm's next monthly refresh the old copy is read as a multiple, so construction
-   goods may be bought far over need for up to a month. After that month the purchase is back to normal; if not,
+   goods may be bought far over need for up to a month. After that month the purchase is back to normal (about 8 to 35 a week, by the works' size and the country's
+   construction cost); if not,
    `te_pa_wk_hq_off` did not find the old copy.
 5. **A World Events bid left open.** Save in 1.8.0 with a call-to-bid popup unanswered, then load. The popup may be
    gone; the game must not stop on it, and the bid can still be placed in the World Events window.
