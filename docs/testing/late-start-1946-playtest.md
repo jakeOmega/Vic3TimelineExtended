@@ -160,6 +160,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
   year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
   The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
+  In the twenty-fifth they were: Finland kept 12 of 19 in 1955 and Switzerland, with its French ships, 14 of 15. Denmark fell from 22 of 26
+  to 14, and America from 206 of 229 in 1948 to 252 of 304. Neither had a peasant or an idle worker left, so that is a shortage of
+  workers, not of pay. China's 160 and India's 87 are half empty because more were built than there is trade.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
