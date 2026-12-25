@@ -12,6 +12,7 @@
  te_modern_start_men_already_called_desc: "Most of those who could be spared are in uniform already, and the government shrinks from a larger draft."
  te_modern_start_static_front: "Drones over the Front"
  te_modern_start_static_front_desc: "Whatever moves near the line is seen and struck within minutes, so attackers gain little ground."
+ te_modern_start_embargo_relevance_tt: "Is [Concept('concept_diplomatic_relevancy', '$concept_diplomatically_relevant|q$')], or the sanctions were in force on January 1, 2026"
  te_modern_start_sanctions: "Standing Sanctions"
  te_modern_start_sanctions_desc: "The diplomats have kept these embargoes in place for years, and the work no longer crowds out the rest."
  te_modern_start_long_life: "Long Life"

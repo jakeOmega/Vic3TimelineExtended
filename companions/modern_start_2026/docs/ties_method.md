@@ -45,8 +45,12 @@ months of war, and Israel and the Palestinians at +23.
   An embargo also ends by itself above relations of -20. In the seventh game, which had none, Russia worked on its relations with the
   United States from January 7 and brought them from -31 to -17 in a year, some 4.4 hundredths of a point a day. The embargoes made
   in that game cost 1.2 to 1.4 hundredths a day, so the American one on Russia would have ended early in 2027.
-  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with both rules lifted for the table's 14 while
-  Standing Sanctions lasts, five years. A player may end theirs at any time, and one still ends if its maker loses its interest in
-  the target. Not played yet.
+  And one ends when the target is no longer diplomatically relevant to its maker. Without a treaty, a shared border, a rivalry or
+  two great powers, that seems to take an Engaged interest (1,000 involvement) of the maker's in a region where the target has any.
+  Germany has 550 in the Near East and Britain 32 in Persia, and their embargoes on Iran were gone by February 1 in the eighth and
+  ninth games, once the opening's 30 days of grace were over. The makers of the other 12 have over 1,100 in such a region.
+  `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with all three rules lifted for the table's 14
+  while Standing Sanctions lasts, five years. A player may end theirs at any time. In the ninth game, with the AI's rule and the one
+  on relations lifted, the other 12 stood until it stopped on July 1.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
-  self-check `modern_start_embargoes` in March and September 2026 names any that didn't last, for instance for want of an interest in the region.
+  self-check `modern_start_embargoes` in March and September 2026 names any that didn't last.

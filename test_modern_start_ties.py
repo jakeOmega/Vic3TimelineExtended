@@ -31,14 +31,18 @@ class ModernStartTiesTest(unittest.TestCase):
             with mock.patch.object(self.tool, "embargoes", lambda pair=(maker, target): {pair[0]: [pair[1]]}):
                 self.assertTrue(self.tool.embargo_problems(), f"{maker} on {target}")
 
-    def test_embargo_action_is_the_games_own_but_for_the_three_conditions(self):
+    def test_embargo_action_is_the_games_own_but_for_the_four_conditions(self):
         parsed = ParadoxFileParser()
         parsed.parse_file(str(self.tool.EMBARGO_ACTION))
         ours = json.loads(json.dumps(parsed.data))["embargo"]
         self.assertIn("\nREPLACE:embargo = {\n", self.tool.embargo_action())
         stands = ["=", {"te_modern_start_embargo_stands": ["=", "yes"]}]
         self.assertEqual(stands, ours[1]["ai"][1]["will_break"][1].pop("NOT"))
-        (need,) = [need for _, need in ours[1]["pact"][1]["requirement_to_maintain"] if "embargo_stands" in json.dumps(need)]
+        relevance, need = [need for _, need in ours[1]["pact"][1]["requirement_to_maintain"] if "embargo_stands" in json.dumps(need)]
+        _, either = relevance["trigger"][1].pop("custom_tooltip")[1]["OR"]
+        self.assertEqual(["=", "yes"], either.pop("te_modern_start_embargo_stands"))
+        self.assertEqual(["has_diplomatic_relevance"], list(either))
+        relevance["trigger"][1].update(either)
         self.assertEqual(stands, need["show_about_to_break_warning"][1].pop("NOT"))
         tooltip = need["trigger"][1]["custom_tooltip"][1]
         _, either = tooltip.pop("OR")

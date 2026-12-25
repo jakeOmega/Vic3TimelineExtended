@@ -143,15 +143,17 @@ def entries(block: dict, depth: int) -> list[str]:
 
 
 def embargo_action() -> str:
-    """The game's embargo, which ends when relations are no longer poor and which the AI ends unless they are hostile. Those of
-    the table outlast better relations, and the AI keeps them."""
+    """The game's embargo, which ends when relations are no longer poor or its maker loses its interests where the target has
+    any, and which the AI ends unless relations are hostile. Those of the table outlast both, and the AI keeps them."""
     _, action = json.loads(VANILLA_ACTIONS.read_text(encoding="utf-8"))["embargo"]
     stands = {"te_modern_start_embargo_stands": ["=", "yes"]}
     ai = action["ai"][1]
     ai["will_break"] = ["=", {"NOT": ["=", stands], **ai["will_break"][1]}]
-    (needs_poor_terms,) = [
-        need for _, need in action["pact"][1]["requirement_to_maintain"] if "relations_threshold:poor" in json.dumps(need["trigger"])
-    ]
+    needs = [need for _, need in action["pact"][1]["requirement_to_maintain"]]
+    (needs_relevance,) = [need for need in needs if "has_diplomatic_relevance" in need["trigger"][1]]
+    either = {"OR": ["=", {**stands, **needs_relevance["trigger"][1]}]}
+    needs_relevance["trigger"][1] = {"custom_tooltip": ["=", {"text": ["=", "te_modern_start_embargo_relevance_tt"], **either}]}
+    (needs_poor_terms,) = [need for need in needs if "relations_threshold:poor" in json.dumps(need["trigger"])]
     tooltip = needs_poor_terms["trigger"][1]["custom_tooltip"][1]
     text = tooltip.pop("text")
     needs_poor_terms["trigger"][1]["custom_tooltip"][1] = {"text": text, "OR": ["=", {**stands, **tooltip}]}
@@ -159,9 +161,10 @@ def embargo_action() -> str:
     warning[1] = {"NOT": ["=", stands], **warning[1]}
     return "\n".join(
         [
-            HEADER + "# The game's own embargo, but for the three places that ask te_modern_start_embargo_stands. The AI ended six of the 14 it",
+            HEADER + "# The game's own embargo, but for the four places that ask te_modern_start_embargo_stands. The AI ended six of the 14 it",
             "# began with by March 1 in the eighth test game: one made by script has no minimum duration. And one ends by itself above",
-            "# relations of -20, where Russia's efforts would bring it and the United States early in 2027",
+            "# relations of -20, where Russia's efforts would bring it and the United States early in 2027, or without diplomatic",
+            "# relevance, which cost Germany and Britain theirs on Iran on January 31 in the eighth and ninth",
             "REPLACE:embargo = {",
             *entries(action, 1),
             "}",
