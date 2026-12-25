@@ -918,6 +918,7 @@ decol_iw_begin_arming = {
 	if = {
 		limit = { exists = scope:decol_iw_gp_rebels.capital }
 		set_variable = { name = decol_iw_stake_state value = scope:decol_iw_gp_rebels.capital }
+		set_variable = { name = decol_iw_stake_region value = scope:decol_iw_gp_rebels.capital.state_region }
 	}
 	scope:decol_iw_gp_rebels = {
 		if = {
@@ -937,6 +938,26 @@ decol_iw_begin_arming = {
 # the scale. From a backer's stake (decolonization_events.24) and the proxy war's
 # (te_px_settle). Scope: the state; scope:decol_stake_backer holds
 # var:decol_iw_stake_scale (0 to 1).
+# decol_leave_arms_at finds the state first: the one the war was armed in or,
+# where the peace merged it into another part of its region and it has no owner
+# left, a part that stands (a game from 1946 lost a client's arms this way).
+# Scope: the backer; $STATE$ and $REGION$ name its variables.
+decol_leave_arms_at = {
+	if = {
+		limit = { var:$STATE$ ?= { exists = owner } }
+		var:$STATE$ = { decol_leave_arms_behind = yes }
+	}
+	else_if = {
+		limit = { has_variable = $REGION$ }
+		var:$REGION$ = {
+			random_scope_state = {
+				limit = { exists = owner }
+				decol_leave_arms_behind = yes
+			}
+		}
+	}
+}
+
 decol_leave_arms_behind = {
 	remove_modifier = decol_arms_leak_modifier
 	add_modifier = {

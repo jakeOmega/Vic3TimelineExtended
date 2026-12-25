@@ -15,10 +15,11 @@ passed by name as a value, a recursive one, one whose body has `[[PARAM]` blocks
 `$PARAM$` or `$PARAM|default$`, one that a companion mod's script (`companions/*/`) names or could build, since it
 loads beside the deployed copy, and the names in `KEEP` (the QA harness, the console and the companions use them by name).
 
-Line numbers are kept: the body goes on the line of the call, comments dropped and whitespace folded, followed by as
+Line numbers are mostly kept: the body goes on the line of the call, comments dropped and whitespace folded, followed by as
 many blank lines as the call spanned, and a definition is replaced by as many blank lines as it had. So a line the
 game's log names in a deployed file is the same line in the repo; an error inside a flattened body names the line of
-its call.
+its call. The exception is a body too long for one line (`LONG_LINE`): it keeps its own lines, so every line below it in
+that file shifts. To place such a line, write a copy with `--out` and read it there.
 
     python3 scripts/flatten_scripted_effects.py                    # write build/flat/, print the counts
     python3 scripts/flatten_scripted_effects.py --dry-run          # counts only

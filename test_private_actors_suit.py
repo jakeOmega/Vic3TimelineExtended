@@ -1433,7 +1433,7 @@ class HoverTest(unittest.TestCase):
         self.assertIn("after = {", event)
         self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", event[event.index("after = {"):])
         self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
-        self.assertIn("var:te_pa_suit_view = scope:te_pa_cleared_firm", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
+        self.assertIn("var:te_pa_suit_view ?= {", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
 
     def test_the_figures_are_read_live(self):
         for name in ("te_pa_page_case_" + t for t in self.TERMS + ("sway", "pressable", "ministry_idle",

@@ -6,6 +6,7 @@
 # backer is what everything reads (a pact holds no months and no enemy):
 #   te_px_client   whom it arms            te_px_enemy   the client's largest
 #   te_px_state    the client's capital                  enemy when it began
+#   te_px_region   that capital's state region, for a state the peace merged away
 #   te_px_months   months paid             te_px_weight  its weight this month
 #   te_px_pay      this month's payment    te_px_barred  timed: broke off
 # On the client: te_px_backers, te_px_arms_weight, te_px_arms_mult, and the
@@ -36,6 +37,7 @@ te_px_begin = {
 		if = {
 			limit = { exists = scope:te_px_c.capital }
 			set_variable = { name = te_px_state value = scope:te_px_c.capital }
+			set_variable = { name = te_px_region value = scope:te_px_c.capital.state_region }
 		}
 		set_variable = { name = te_px_months value = 0 }
 		set_variable = { name = te_px_weight value = te_px_weight_now }
@@ -190,7 +192,7 @@ te_px_settle = {
 		limit = { var:te_px_months >= 1 }
 		save_scope_as = decol_stake_backer
 		set_variable = { name = decol_iw_stake_scale value = te_px_stake_scale }
-		var:te_px_state ?= { decol_leave_arms_behind = yes }
+		decol_leave_arms_at = { STATE = te_px_state REGION = te_px_region }
 		if = {
 			limit = {
 				exists = scope:te_px_c
@@ -246,6 +248,7 @@ te_px_clear_record = {
 	remove_variable = te_px_client
 	remove_variable = te_px_enemy
 	remove_variable = te_px_state
+	remove_variable = te_px_region
 	remove_variable = te_px_months
 	remove_variable = te_px_weight
 	remove_variable = te_px_pay
