@@ -66,7 +66,8 @@ class ModernStartSystemsTest(unittest.TestCase):
         counted = block(self.effects, "te_modern_start_count_emissions")
         self.assertIn("gw_snapshot_country_emissions_effect = yes", counted)
         snapshot = block(read(REPO / "common/scripted_effects/global_warming_effects.txt"), "gw_snapshot_country_emissions_effect")
-        self.assertIn("name = gw_disp_country_emis", snapshot)
+        for name in ("gw_disp_country_emis", "gw_capture_cost_pct"):
+            self.assertIn(f"name = {name}", snapshot)
         share = block(read(REPO / "common/script_values/global_warming_ai_values.txt"), "gw_ai_capture_standard_share")
         for name in ("var:gw_disp_country_emis", "global_var:gw_g_global_emis"):
             self.assertIn(name, share)
