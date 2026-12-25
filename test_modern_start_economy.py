@@ -302,6 +302,9 @@ class ModernEconomyTest(EconomyTest):
         self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine")))
         self.assertLessEqual({"AST", "CHL"}, set(self.most("lithium_mine")))
         self.assertEqual("CHI", self.most("rare_earth_metals_mine")[0])
+        self.assertEqual("CHI", self.most("graphite_mine")[0])
+        self.assertLessEqual({"AST", "GIN", "BRZ"}, set(self.most("bauxite_mine")))
+        self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 4)))
 
     def test_power_follows_each_countrys_own_mix(self):
         self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)

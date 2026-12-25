@@ -103,7 +103,11 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
 
 # Each good dug from the ground, with its mines. What the world uses of it is shared out by data/minerals.csv. Three mines
 # make one good, so each has a part of it: a guess, since tonnes of nickel and of rare earths can't be compared
-DUG = {"coal": {"building_coal_mine": 1.0}, "iron": {"building_iron_mine": 1.0}, "copper": {"building_copper_mine": 1.0},
+# either. Bauxite and manganese mines mostly make iron here, and graphite mines coal: their parts are guesses too, small
+# so that iron comes from iron mines. Left to choose, a plan got two fifths of its iron from manganese
+DUG = {"coal": {"building_coal_mine": 0.93, "building_graphite_mine": 0.07},
+       "iron": {"building_iron_mine": 0.76, "building_bauxite_mine": 0.12, "building_manganese_mine": 0.12},
+       "copper": {"building_copper_mine": 1.0},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
 # Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that

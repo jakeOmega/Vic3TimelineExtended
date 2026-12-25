@@ -8,7 +8,7 @@ What differs in 2026 is below. None of it has been played: the first game with i
 
 | What | Follows | From |
 |---|---|---|
-| Mines of coal, iron, copper, lead, sulfur and the three of tech metals | each country's part of what the world digs | `data/minerals.csv` |
+| Mines of coal, iron, copper, lead, sulfur, bauxite, manganese, graphite and the three of tech metals | each country's part of what the world digs | `data/minerals.csv` |
 | Steel, cars, chips, ships, fertilizer, aircraft, software, robots, tourism | each country's part of what the world makes, mixed with its own use (`MADE`) | `data/industry.csv` |
 | Nuclear, hydro and renewable plants | each country's own mix of power. The rest is burnt, in oil plants where oil leads | `data/industry.csv` |
 | Oil | wells, as far as the map has fields | `data/oil.csv` |
@@ -20,8 +20,9 @@ the others. Where the plan has no answer at all, the country holds 60%, 30% or n
 tool's own count, a sixth of the world's steel stands in the wrong country, a fifth of its cars, and a quarter of its ships and
 chips. Taiwan's chips fall furthest short: 6% of the world's instead of 17%, though chips may take 45% of a country's income (`LIMITS`).
 
-**Not by real shares yet:** bauxite, manganese and graphite, which go where the balance finds them cheapest, so Guinea and Australia
-have too little bauxite and Gabon no manganese. The Congo digs far too little cobalt, for want of workers and income in the plan.
+**Still far off:** half the bauxite and three quarters of the cobalt are in the wrong countries, and a third of the manganese. China, Ghana, Brazil and others
+have no land for one or more of these mines on the map. Guinea and the Congo do, but mines at the plan's size may take no more than
+35% of a country's income (`DIGGING`), which stops both early.
 
 ## Money and work
 
