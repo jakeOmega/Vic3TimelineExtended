@@ -189,12 +189,13 @@ class GwAiPolicyTableTest(unittest.TestCase):
 
     def test_capture_standard_climbs_one_threshold(self):
         """The Capture Standard's tiers share one threshold, written once in its
-        base margin with the free-rider stake; each tier held asks 15 more, and
+        base margin with the free-rider stake and the bill; each tier held asks 15 more, and
         the repeal steps down from the tier in force, a band below it."""
         base = _body(self.values["gw_ai_base_margin_capture_standard"])
         self.assertEqual(base["value"][1], "gw_ai_will_capture_standard")
-        self.assertEqual(int(base["subtract"][1]), 55)
         self.assertEqual(base["add"][1], "gw_ai_capture_standard_stake")
+        self.assertEqual([v for _, v in _items(base["subtract"])],
+                         ["55", "gw_ai_capture_standard_cost"])
         adopt = _body(self.values["gw_ai_adopt_margin_capture_standard"])
         self.assertEqual(adopt["value"][1], "gw_ai_base_margin_capture_standard")
         repeal = _body(self.values["gw_ai_repeal_margin_capture_standard"])

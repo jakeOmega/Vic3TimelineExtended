@@ -186,6 +186,11 @@ gw_snapshot_country_emissions_effect = {
 			name = gw_disp_country_emis
 			value = gw_country_emis_from_states
 		}
+		# What Capture Standard I would cost it, % of GDP, for the AI (global_warming_ai_values.txt).
+		set_variable = {
+			name = gw_capture_cost_pct
+			value = gw_capture_cost_pct_value
+		}
 	}
 }
 

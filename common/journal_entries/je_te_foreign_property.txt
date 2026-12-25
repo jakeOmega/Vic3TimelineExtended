@@ -1,0 +1,118 @@
+﻿# ============================================================================
+# FOREIGN PROPERTY (docs/systems/mod_systems/nationalization.md)
+# What foreigners own here, and what the government does about it. Behind the
+# Nationalization game rule, te_nz_on (te_nz_triggers.txt), off by default.
+#
+# No activation triggers: the monthly pulse adds the entry (te_nz_month), so no
+# country holds an inactive copy, and add_journal_entry brings a concluded entry
+# back. The invalid outcome reads the same test that adds it (te_nz_stands), the
+# rule included, and te_nz_close clears what the system left.
+# ============================================================================
+je_te_foreign_property = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_foreign_property_status_order
+				trigger = {
+					has_variable = te_nz_terms
+					has_variable = te_nz_who
+				}
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_status_notice
+				trigger = { has_variable = te_nz_who }
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_status_owners
+				trigger = { has_variable = te_nz_o1 }
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_status
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_foreign_property_claim_ultimatum
+				trigger = {
+					te_nz_disputed = yes
+					var:te_nz_answer ?= 4
+				}
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_claim_boycott
+				trigger = {
+					te_nz_disputed = yes
+					var:te_nz_answer ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_foreign_property_claim
+				trigger = { te_nz_disputed = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_foreign_property_due
+				trigger = { te_nz_owes = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_foreign_property_deal
+				trigger = {
+					has_variable = te_nz_deal
+					has_variable = te_nz_deal_now
+				}
+			}
+		}
+	}
+
+	scripted_progress_bar = te_nz_pressure_bar
+
+	scripted_button = te_nz_notice_button
+	scripted_button = te_nz_withdraw_button
+	scripted_button = te_nz_settle_button
+
+	scaling_modifiers_while_active = {
+		modifier = te_nz_boycott
+		value = { value = te_nz_boycott_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_nz_investor_distrust
+		value = { value = te_nz_distrust_now }
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { has_variable = te_nz_pressure }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_nz_pressure_bar value = root.var:te_nz_pressure }
+				}
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_foreign_property_invalid_conclusion_desc
+		trigger = {
+			te_nz_stands = no
+		}
+		effect = {
+			te_nz_close = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = no
+}
