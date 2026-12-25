@@ -43,10 +43,12 @@ class ModernStartSystemsTest(unittest.TestCase):
         outside = block(self.records, "te_modern_start_un_records").split("set_variable = un_member_modifier_on")[0]
         self.assertFalse(five & set(re.findall(r"c:(\w+)", outside)))
 
-    def test_joining_differs_from_the_main_mod_by_one_line(self):
-        ours = block(read(MOD / "common/script_values/zz_te_modern_start_systems.txt"), "un_join_ai_chance")
-        theirs = block(read(REPO / "common/script_values/un_ai_values.txt"), "un_join_ai_chance")
-        self.assertEqual(theirs.split(), ours.replace("NOT = { has_variable = te_modern_start_outside_un }", "").split())
+    def test_outsiders_carry_the_main_mods_mark(self):
+        mark = "un_unrecognized_government"
+        self.assertIn(mark, block(read(REPO / "common/scripted_triggers/un_membership_triggers.txt"), "un_government_unrecognized"))
+        marked = block(self.records, "te_modern_start_un_records").split(f"set_variable = {mark}")
+        self.assertEqual(2, len(marked))
+        self.assertEqual(15, len(re.findall(r"c:\w+", marked[0].split("set_variable = un_member_modifier_on")[1])))
 
     def test_marks_and_milestones_are_read_by_the_main_mod(self):
         script = "".join(read(p) for folder in ("common/scripted_effects", "common/scripted_triggers", "common/journal_entries",

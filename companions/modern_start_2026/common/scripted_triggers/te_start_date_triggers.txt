@@ -42,3 +42,9 @@ te_ai_may_free_whole_empire = {
 te_ai_may_found_power_blocs = {
 	game_date >= 2036.1.1
 }
+
+# Any scope. The pill, second-wave feminism, the sexual revolution and globalization are decades old, and nearly every
+# country starts with their technologies.
+te_society_changes_are_news = {
+	always = no
+}

@@ -11,9 +11,9 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 
 ## United Nations
 
-- **Members:** every country on the map except the fifteen in `un_outsiders.csv`. The main mod admits whoever asks, and the
-  AI of Taiwan, Kosovo and the others would ask within weeks. So `un_join_ai_chance` is restated here with one line more:
-  their AI never asks. A player still can.
+- **Members:** every country on the map except the fifteen in `un_outsiders.csv`. Those fifteen carry
+  the main mod's mark `un_unrecognized_government`: neither the AI nor a player can join with them, and they are no pariahs
+  for staying out. Nothing takes the mark away yet.
 - **Permanent members:** the United States, Russia, China, Britain and France. The main mod takes a seat from a country that
   has been below great power for ten years.
 - **Headquarters:** New York, with the building. The main mod's seat for the founder, and its bonus for founding members

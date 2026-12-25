@@ -80,8 +80,8 @@ def effects() -> str:
     members, lines = countries() - outsiders(), [HEADER + "# No scope: the UN's members and who is bound by what. While history loads"]
     lines += ["te_modern_start_un_records = {", "\tevery_country = {", "\t\tlimit = {", "\t\t\tNOT = { is_country_type = decentralized }",
               "\t\t\tNOR = {", *one_of(outsiders()), "\t\t\t}", "\t\t}", "\t\tset_variable = un_member_modifier_on", "\t}",
-              "\t# The AI in these doesn't ask to join: see un_join_ai_chance", "\tevery_country = {", "\t\tlimit = {", "\t\t\tOR = {",
-              *one_of(outsiders()), "\t\t\t}", "\t\t}", "\t\tset_variable = te_modern_start_outside_un", "\t}"]
+              "\t# These can't join: see un_government_unrecognized in the main mod", "\tevery_country = {", "\t\tlimit = {", "\t\t\tOR = {",
+              *one_of(outsiders()), "\t\t\t}", "\t\t}", "\t\tset_variable = un_unrecognized_government", "\t}"]
     for name, (agency, bound) in conventions().items():
         few = bound if len(bound) <= len(members) / 2 else members - bound
         lines += [f"\tset_global_variable = un_agency_{agency}", "\tevery_country = {", "\t\tlimit = {", "\t\t\thas_variable = un_member_modifier_on"]

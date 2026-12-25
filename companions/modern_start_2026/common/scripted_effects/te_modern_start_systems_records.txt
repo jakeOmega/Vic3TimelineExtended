@@ -24,7 +24,7 @@ te_modern_start_un_records = {
 		}
 		set_variable = un_member_modifier_on
 	}
-	# The AI in these doesn't ask to join: see un_join_ai_chance
+	# These can't join: see un_government_unrecognized in the main mod
 	every_country = {
 		limit = {
 			OR = {
@@ -45,7 +45,7 @@ te_modern_start_un_records = {
 				c:UWS ?= this
 			}
 		}
-		set_variable = te_modern_start_outside_un
+		set_variable = un_unrecognized_government
 	}
 	set_global_variable = un_agency_unhrc
 	every_country = {
