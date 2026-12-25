@@ -1613,7 +1613,9 @@ economy changes. The rule is about who speaks for it abroad.
    - `un_events.10`'s outsider option.
 
    A dominion, protectorate or tributary can therefore join and is invited to sign. The
-   founding button keeps `is_subject = no`: a founder must be independent.
+   founding button keeps `is_subject = no`: a founder must be independent. It refuses a government
+   marked unrecognized, and a refounding conference neither asks one to join nor seats a leading
+   power that has stopped being eligible (2026-12-25).
 3. **Suspended representation (decided).** `un_representation_suspended` is a member that is
    not eligible. It is computed live, so it takes effect the moment a member is subjugated and
    ends the moment it is released or promoted. It sits beside every Article 19 check

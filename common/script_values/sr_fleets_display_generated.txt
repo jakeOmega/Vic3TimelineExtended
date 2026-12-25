@@ -54,7 +54,7 @@ sr_disp_fl_1_months_left = {
 }
 sr_disp_fl_1_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_1_arrive } value = var:sr_fl_1_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_1_arrive } value = var:sr_fl_1_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_1_refit_left = {
@@ -236,7 +236,7 @@ sr_disp_fl_2_months_left = {
 }
 sr_disp_fl_2_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_2_arrive } value = var:sr_fl_2_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_2_arrive } value = var:sr_fl_2_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_2_refit_left = {
@@ -418,7 +418,7 @@ sr_disp_fl_3_months_left = {
 }
 sr_disp_fl_3_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_3_arrive } value = var:sr_fl_3_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_3_arrive } value = var:sr_fl_3_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_3_refit_left = {
@@ -600,7 +600,7 @@ sr_disp_fl_4_months_left = {
 }
 sr_disp_fl_4_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_4_arrive } value = var:sr_fl_4_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_4_arrive } value = var:sr_fl_4_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_4_refit_left = {
@@ -782,7 +782,7 @@ sr_disp_fl_5_months_left = {
 }
 sr_disp_fl_5_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_5_arrive } value = var:sr_fl_5_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_5_arrive } value = var:sr_fl_5_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_5_refit_left = {
@@ -964,7 +964,7 @@ sr_disp_fl_6_months_left = {
 }
 sr_disp_fl_6_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_6_arrive } value = var:sr_fl_6_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_6_arrive } value = var:sr_fl_6_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_6_refit_left = {
@@ -1146,7 +1146,7 @@ sr_disp_fl_7_months_left = {
 }
 sr_disp_fl_7_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_7_arrive } value = var:sr_fl_7_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_7_arrive } value = var:sr_fl_7_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_7_refit_left = {
@@ -1328,7 +1328,7 @@ sr_disp_fl_8_months_left = {
 }
 sr_disp_fl_8_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_8_arrive } value = var:sr_fl_8_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_8_arrive } value = var:sr_fl_8_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_8_refit_left = {
@@ -1510,7 +1510,7 @@ sr_disp_fl_9_months_left = {
 }
 sr_disp_fl_9_land_year = {
 	value = 0
-	if = { limit = { has_variable = sr_fl_9_arrive } value = var:sr_fl_9_arrive add = 3 divide = 4 floor = yes divide = 12 }
+	if = { limit = { has_variable = sr_fl_9_arrive } value = var:sr_fl_9_arrive divide = 4 floor = yes divide = 12 }
 	floor = yes
 }
 sr_disp_fl_9_refit_left = {

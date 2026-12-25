@@ -16143,15 +16143,15 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_hanka_precision }
 		if = {
-			limit = { var:te_pa_g_main ?= 90 }  # building_electronic_components_and_semiconductor_industry
-			owner = { add = modifier:building_electronic_components_and_semiconductor_industry_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 339 }  # building_software_industry
 			owner = { add = modifier:building_software_industry_throughput_add }
 		}
-		else = {  # building_nanofabrication_center
+		else_if = {
+			limit = { var:te_pa_g_main ?= 242 }  # building_nanofabrication_center
 			owner = { add = modifier:building_nanofabrication_center_throughput_add }
+		}
+		else = {  # building_electronic_components_and_semiconductor_industry
+			owner = { add = modifier:building_electronic_components_and_semiconductor_industry_throughput_add }
 		}
 	}
 	else_if = {
@@ -16829,12 +16829,12 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_neurovault }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 90 }  # building_electronic_components_and_semiconductor_industry
 			owner = { add = modifier:building_electronic_components_and_semiconductor_industry_throughput_add }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
 		}
 		else = {  # building_software_industry
 			owner = { add = modifier:building_software_industry_throughput_add }
@@ -17145,12 +17145,12 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_rekal }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 245 }  # building_network_infrastructure
 			owner = { add = modifier:building_network_infrastructure_throughput_add }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
 		}
 		else = {  # building_software_industry
 			owner = { add = modifier:building_software_industry_throughput_add }
@@ -17625,12 +17625,12 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_tessier_ashpool }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 245 }  # building_network_infrastructure
 			owner = { add = modifier:building_network_infrastructure_throughput_add }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { add = modifier:building_mind_upload_nexus_throughput_add }
 		}
 		else = {  # building_software_industry
 			owner = { add = modifier:building_software_industry_throughput_add }
@@ -17687,15 +17687,15 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_tycho_manufacturing }
 		if = {
-			limit = { var:te_pa_g_main ?= 2 }  # building_aerospace_industry
-			owner = { add = modifier:building_aerospace_industry_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 1 }  # building_advanced_material_fabricator
 			owner = { add = modifier:building_advanced_material_fabricator_throughput_add }
 		}
-		else = {  # building_space_elevator
+		else_if = {
+			limit = { var:te_pa_g_main ?= 341 }  # building_space_elevator
 			owner = { add = modifier:building_space_elevator_throughput_add }
+		}
+		else = {  # building_aerospace_industry
+			owner = { add = modifier:building_aerospace_industry_throughput_add }
 		}
 	}
 	else_if = {
@@ -17903,15 +17903,15 @@ te_pa_gen_cartel_tp_country = {
 	else_if = {
 		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
 		if = {
-			limit = { var:te_pa_g_main ?= 2 }  # building_aerospace_industry
-			owner = { add = modifier:building_aerospace_industry_throughput_add }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 16 }  # building_antimatter_engine
 			owner = { add = modifier:building_antimatter_engine_throughput_add }
 		}
-		else = {  # building_antimatter_facility
+		else_if = {
+			limit = { var:te_pa_g_main ?= 408 }  # building_antimatter_facility
 			owner = { add = modifier:building_antimatter_facility_throughput_add }
+		}
+		else = {  # building_aerospace_industry
+			owner = { add = modifier:building_aerospace_industry_throughput_add }
 		}
 	}
 	else_if = {
@@ -19259,15 +19259,15 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_hanka_precision }
 		if = {
-			limit = { var:te_pa_g_main ?= 90 }  # building_electronic_components_and_semiconductor_industry
-			owner = { if = { limit = { has_variable = te_pa_cc_building_electronic_components_and_semiconductor_industry } add = var:te_pa_cc_building_electronic_components_and_semiconductor_industry } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 339 }  # building_software_industry
 			owner = { if = { limit = { has_variable = te_pa_cc_building_software_industry } add = var:te_pa_cc_building_software_industry } }
 		}
-		else = {  # building_nanofabrication_center
+		else_if = {
+			limit = { var:te_pa_g_main ?= 242 }  # building_nanofabrication_center
 			owner = { if = { limit = { has_variable = te_pa_cc_building_nanofabrication_center } add = var:te_pa_cc_building_nanofabrication_center } }
+		}
+		else = {  # building_electronic_components_and_semiconductor_industry
+			owner = { if = { limit = { has_variable = te_pa_cc_building_electronic_components_and_semiconductor_industry } add = var:te_pa_cc_building_electronic_components_and_semiconductor_industry } }
 		}
 	}
 	else_if = {
@@ -19945,12 +19945,12 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_neurovault }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 90 }  # building_electronic_components_and_semiconductor_industry
 			owner = { if = { limit = { has_variable = te_pa_cc_building_electronic_components_and_semiconductor_industry } add = var:te_pa_cc_building_electronic_components_and_semiconductor_industry } }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
 		}
 		else = {  # building_software_industry
 			owner = { if = { limit = { has_variable = te_pa_cc_building_software_industry } add = var:te_pa_cc_building_software_industry } }
@@ -20261,12 +20261,12 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_rekal }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 245 }  # building_network_infrastructure
 			owner = { if = { limit = { has_variable = te_pa_cc_building_network_infrastructure } add = var:te_pa_cc_building_network_infrastructure } }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
 		}
 		else = {  # building_software_industry
 			owner = { if = { limit = { has_variable = te_pa_cc_building_software_industry } add = var:te_pa_cc_building_software_industry } }
@@ -20741,12 +20741,12 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_tessier_ashpool }
 		if = {
-			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
-			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 245 }  # building_network_infrastructure
 			owner = { if = { limit = { has_variable = te_pa_cc_building_network_infrastructure } add = var:te_pa_cc_building_network_infrastructure } }
+		}
+		else_if = {
+			limit = { var:te_pa_g_main ?= 229 }  # building_mind_upload_nexus
+			owner = { if = { limit = { has_variable = te_pa_cc_building_mind_upload_nexus } add = var:te_pa_cc_building_mind_upload_nexus } }
 		}
 		else = {  # building_software_industry
 			owner = { if = { limit = { has_variable = te_pa_cc_building_software_industry } add = var:te_pa_cc_building_software_industry } }
@@ -20803,15 +20803,15 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_tycho_manufacturing }
 		if = {
-			limit = { var:te_pa_g_main ?= 2 }  # building_aerospace_industry
-			owner = { if = { limit = { has_variable = te_pa_cc_building_aerospace_industry } add = var:te_pa_cc_building_aerospace_industry } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 1 }  # building_advanced_material_fabricator
 			owner = { if = { limit = { has_variable = te_pa_cc_building_advanced_material_fabricator } add = var:te_pa_cc_building_advanced_material_fabricator } }
 		}
-		else = {  # building_space_elevator
+		else_if = {
+			limit = { var:te_pa_g_main ?= 341 }  # building_space_elevator
 			owner = { if = { limit = { has_variable = te_pa_cc_building_space_elevator } add = var:te_pa_cc_building_space_elevator } }
+		}
+		else = {  # building_aerospace_industry
+			owner = { if = { limit = { has_variable = te_pa_cc_building_aerospace_industry } add = var:te_pa_cc_building_aerospace_industry } }
 		}
 	}
 	else_if = {
@@ -21019,15 +21019,15 @@ te_pa_gen_cut_main_pts = {
 	else_if = {
 		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
 		if = {
-			limit = { var:te_pa_g_main ?= 2 }  # building_aerospace_industry
-			owner = { if = { limit = { has_variable = te_pa_cc_building_aerospace_industry } add = var:te_pa_cc_building_aerospace_industry } }
-		}
-		else_if = {
 			limit = { var:te_pa_g_main ?= 16 }  # building_antimatter_engine
 			owner = { if = { limit = { has_variable = te_pa_cc_building_antimatter_engine } add = var:te_pa_cc_building_antimatter_engine } }
 		}
-		else = {  # building_antimatter_facility
+		else_if = {
+			limit = { var:te_pa_g_main ?= 408 }  # building_antimatter_facility
 			owner = { if = { limit = { has_variable = te_pa_cc_building_antimatter_facility } add = var:te_pa_cc_building_antimatter_facility } }
+		}
+		else = {  # building_aerospace_industry
+			owner = { if = { limit = { has_variable = te_pa_cc_building_aerospace_industry } add = var:te_pa_cc_building_aerospace_industry } }
 		}
 	}
 	else_if = {
@@ -25698,9 +25698,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 136
-			has_building = building_nanofabrication_center
+			has_building = building_electronic_components_and_semiconductor_industry
 		}
-		b:building_nanofabrication_center = { add = modifier:building_nanofabrication_center_throughput_add }
+		b:building_electronic_components_and_semiconductor_industry = { add = modifier:building_electronic_components_and_semiconductor_industry_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -26881,9 +26881,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 305
-			has_building = building_space_elevator
+			has_building = building_aerospace_industry
 		}
-		b:building_space_elevator = { add = modifier:building_space_elevator_throughput_add }
+		b:building_aerospace_industry = { add = modifier:building_aerospace_industry_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -27021,9 +27021,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 325
-			has_building = building_antimatter_facility
+			has_building = building_aerospace_industry
 		}
-		b:building_antimatter_facility = { add = modifier:building_antimatter_facility_throughput_add }
+		b:building_aerospace_industry = { add = modifier:building_aerospace_industry_throughput_add }
 	}
 	else_if = {
 		limit = {
