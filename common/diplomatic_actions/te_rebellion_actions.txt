@@ -1,0 +1,191 @@
+﻿# ============================================================================
+# REBELLIONS - from abroad (docs/systems/mod_systems/rebellions.md)
+# Two public, one-sided pacts with a country that has a rebellion. The pact is the
+# whole record: the country's own month counts its backers and helpers, bills them and
+# cools relations (te_reb_from_abroad). Both cover every rebellion it has.
+# ============================================================================
+
+# Money and rifles for the rebels. Once it is an open war the backer goes on with Send
+# Arms, where it may (te_reb_war_breaks_out).
+
+te_reb_back_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_destabilization_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = yes
+	should_notify_third_parties = yes
+
+	selectable = {
+		te_reb_on = yes
+		is_revolutionary = no
+	}
+
+	potential = {
+		te_reb_on = yes
+		scope:target_country = { has_variable = te_reb_open }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_reb_need_meddle_tt
+			te_reb_may_meddle = { WHO = scope:target_country }
+		}
+		custom_tooltip = {
+			text = te_reb_need_no_tie_tt
+			NOT = { te_px_stands_with = { US = scope:target_country } }
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = te_reb_help_action } }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = te_reb_back_effect_tt
+		custom_tooltip = te_reb_pay_effect_tt
+	}
+
+	pact = {
+		cost = 50
+		maintenance_paid_by = first_country
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		actor_can_break = {
+			always = yes
+		}
+		target_can_break = {
+			always = no
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_reb_need_meddle_tt
+					te_reb_may_meddle = { WHO = scope:target_country }
+				}
+			}
+		}
+	}
+
+	ai = {
+		max_influence_spending_fraction = 0.2
+
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			is_at_war = no
+			net_fixed_income > 0
+			te_px_ai_hostile_to = { WHO = scope:target_country }
+		}
+
+		will_break = {
+			scaled_debt > 0.5
+		}
+
+		propose_score = {
+			value = 10
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				add = 5
+			}
+		}
+	}
+}
+
+# Money, instructors and supplies for the government.
+
+te_reb_help_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_counterintel_support_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = yes
+
+	selectable = {
+		te_reb_on = yes
+		is_revolutionary = no
+	}
+
+	potential = {
+		te_reb_on = yes
+		scope:target_country = { has_variable = te_reb_open }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_reb_need_meddle_tt
+			te_reb_may_meddle = { WHO = scope:target_country }
+		}
+		custom_tooltip = {
+			text = te_reb_need_not_backing_tt
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = te_reb_back_action } }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = te_reb_help_effect_tt
+		custom_tooltip = te_reb_pay_effect_tt
+	}
+
+	pact = {
+		cost = 50
+		maintenance_paid_by = first_country
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		actor_can_break = {
+			always = yes
+		}
+		target_can_break = {
+			always = yes
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_reb_need_meddle_tt
+					te_reb_may_meddle = { WHO = scope:target_country }
+				}
+			}
+		}
+	}
+
+	ai = {
+		max_influence_spending_fraction = 0.2
+
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			is_at_war = no
+			net_fixed_income > 0
+			country_rank >= rank_value:major_power
+			te_px_stands_with = { US = scope:target_country }
+		}
+
+		will_break = {
+			scaled_debt > 0.5
+		}
+
+		propose_score = {
+			value = 10
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				add = 5
+			}
+		}
+	}
+}

@@ -1,0 +1,156 @@
+﻿# ============================================================================
+# REBELLIONS - triggers (docs/systems/mod_systems/rebellions.md)
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. Off until the owner turns it
+# on (2026-12-25): yes here turns everything on. A save that ran with it on and is
+# loaded with it off ends its records at the next monthly pulse.
+te_reb_on = {
+	always = no
+}
+
+# Scope: country. A country that can have rebellions, and whose rebellions move.
+# The new side of a civil war waits: its states go back to one owner or the other.
+te_reb_country = {
+	te_reb_on = yes
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: state. The seat of a rebellion, which holds its record.
+te_reb_is_seat = {
+	has_variable = te_reb_strength
+}
+
+# Scope: country. Something is left to show or to end.
+te_reb_stands = {
+	te_reb_on = yes
+	has_variable = te_reb_open
+}
+
+# Scope: state. A rising could start or arrive here: outside the capital, in a
+# settled state with people enough, not in one already and not lately calmed.
+te_reb_can_reach = {
+	is_capital = no
+	is_under_colonization = no
+	state_population >= 50000
+	NOT = { has_variable = te_reb_in }
+	NOT = { has_variable = te_reb_quiet }
+	NOT = { has_variable = decol_declared }
+}
+
+# Scope: country. Our land law leaves the land with its lords.
+te_reb_landed_law = {
+	OR = {
+		has_law = law_type:law_serfdom
+		has_law = law_type:law_manorialism
+		has_law = law_type:law_tenant_farmers
+		has_law = law_type:law_latifundias
+		has_law = law_type:law_expanded_latifundias
+	}
+}
+
+# Scope: state. The people here are at home and poorly accepted: they can want a
+# country of their own.
+te_reb_wants_self_rule = {
+	decol_iw_severe_share >= 0.4
+}
+
+# Scope: seat. The government's answer; none set is Garrison.
+te_reb_sweeps = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 1
+}
+te_reb_villages = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 2
+}
+te_reb_reforms = {
+	has_variable = te_reb_answer
+	var:te_reb_answer = 3
+}
+te_reb_garrisons = {
+	OR = {
+		NOT = { has_variable = te_reb_answer }
+		var:te_reb_answer = 0
+	}
+}
+
+# Scope: seat. Talks can be opened: not refused in the last year.
+te_reb_can_talk = {
+	te_reb_is_seat = yes
+	NOT = { has_variable = te_reb_talk_wait }
+}
+
+# Scope: seat. Rebels have camps over the border.
+te_reb_has_camps = {
+	has_variable = te_reb_camps
+	var:te_reb_camps >= 5
+}
+
+# Scope: state, of another country than scope:te_reb_us. What the land across the
+# border is to the rebels: its owner arms them or is hostile to us, or it is in
+# rebellion itself.
+te_reb_shelters = {
+	NOT = { owner = scope:te_reb_us }
+	OR = {
+		has_variable = te_reb_in
+		owner = { te_reb_hostile_to = { WHO = scope:te_reb_us } }
+	}
+}
+
+# Scope: country. It backs $WHO$'s rebels, or would like to.
+te_reb_hostile_to = {
+	OR = {
+		has_diplomatic_pact = { who = $WHO$ type = te_reb_back_action }
+		has_diplomatic_pact = { who = $WHO$ type = rivalry }
+		has_attitude = { who = $WHO$ attitude = antagonistic }
+		has_attitude = { who = $WHO$ attitude = belligerent }
+	}
+}
+
+# Scope: country. It may back $WHO$'s rebels or help its government: there is a
+# rebellion or an open war with rebels, and we aren't fighting $WHO$ ourselves.
+te_reb_may_meddle = {
+	te_reb_on = yes
+	is_revolutionary = no
+	in_default = no
+	NOT = { is_country_type = decentralized }
+	$WHO$ = {
+		OR = {
+			te_reb_at_war = yes
+			any_scope_state = { te_reb_is_seat = yes }
+		}
+	}
+	NOT = { has_war_with = $WHO$ }
+}
+
+# Scope: country. The law the rebels fought for is open to us and not in force.
+te_reb_new_law_ready = {
+	trigger_if = {
+		limit = { var:te_reb_war_cause ?= 2 }
+		te_reb_landed_law = yes
+		any_law = { type = law_type:law_peasant_proprietorship law_is_available = yes }
+	}
+	trigger_else = {
+		collective_governance_is_popular = no
+		any_law = { type = law_type:law_census_voting law_is_available = yes }
+	}
+}
+
+# Scope: country. An open war with rebels, or the days before it.
+te_reb_at_war = {
+	has_variable = te_reb_war_with
+}
+
+# Scope: country, us. The rebels' play against us still stands.
+te_reb_play_stands = {
+	var:te_reb_war_with ?= {
+		save_temporary_scope_as = te_reb_t_rebels
+		any_diplomatic_play = {
+			is_diplomatic_play_type = dp_te_rebellion_war
+			initiator ?= { this = scope:te_reb_t_rebels }
+		}
+	}
+}

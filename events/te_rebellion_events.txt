@@ -1,0 +1,844 @@
+﻿# ============================================================================
+# REBELLIONS - events (docs/systems/mod_systems/rebellions.md)
+#   .1 the rising            .2 to .6 on the way (te_reb_pick_event)
+#   .7 War Weariness         .8 and .9 the talks' answer
+#   .10 the rebels hold the countryside     .11 hidden: their play opens
+#   .12 it is over           .13 they won the war     .14 hidden: we are one again
+# scope:te_reb_seat is the rebellion's seat. The text names a place and a cause and
+# never whose people the rebels are.
+# ============================================================================
+namespace = te_reb
+
+# The Rising: a rebellion has begun, and the government gives its first answer.
+te_reb.1 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "votp_conspiring" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_reb.1.d_1
+				trigger = { scope:te_reb_seat ?= { var:te_reb_cause = 1 } }
+			}
+			triggered_desc = {
+				desc = te_reb.1.d_2
+				trigger = { scope:te_reb_seat ?= { var:te_reb_cause = 2 } }
+			}
+			triggered_desc = {
+				desc = te_reb.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_reb.1.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.1.a
+		default_option = yes
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb_answer_garrison_tt
+			scope:te_reb_seat = {
+				te_reb_set_answer = { N = 0 }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.1.b
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb_answer_sweeps_tt
+			scope:te_reb_seat = {
+				te_reb_set_answer = { N = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.1.c
+		ai_chance = { base = 2 }
+		custom_tooltip = {
+			text = te_reb_answer_reform_tt
+			scope:te_reb_seat = {
+				te_reb_set_answer = { N = 3 }
+			}
+		}
+	}
+}
+
+# The Burned Village: Sweeps, and what soldiers did in one.
+te_reb.2 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "unspecific_devastation" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.2.t
+	desc = te_reb.2.d
+	flavor = te_reb.2.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.2.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.2.a_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = -15 }
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_officers_tried_modifier }
+		add_modifier = { name = te_reb_officers_tried_modifier days = 730 }
+	}
+
+	option = {
+		name = te_reb.2.b
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.2.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = -8 }
+			}
+			add_treasury = {
+				value = te_reb_rebuild_cost
+				multiply = -1
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.2.c
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb.2.c_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = 8 }
+			}
+			change_variable = { name = te_reb_weary add = 5 }
+		}
+	}
+}
+
+# The Convoy: our supplies were taken on the road.
+te_reb.3 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "ep1_ca_mountain_pass_military" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.3.t
+	desc = te_reb.3.d
+	flavor = te_reb.3.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.3.a
+		default_option = yes
+		ai_chance = { base = 4 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_escorts_modifier }
+		add_modifier = { name = te_reb_escorts_modifier days = 365 }
+	}
+
+	option = {
+		name = te_reb.3.b
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.3.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = 4 }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.3.c
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.3.c_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -3 }
+				change_variable = { name = te_reb_bitter add = 6 }
+			}
+		}
+	}
+}
+
+# The Go-Between: Reform, and someone who speaks for part of them.
+te_reb.4 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.4.t
+	desc = te_reb.4.d
+	flavor = te_reb.4.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.4.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		custom_tooltip = {
+			text = te_reb.4.a_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -8 }
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_pardons_modifier }
+		add_modifier = { name = te_reb_pardons_modifier days = 365 }
+	}
+
+	option = {
+		name = te_reb.4.b
+		trigger = {
+			scope:te_reb_seat ?= { te_reb_can_talk = yes }
+		}
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb_talk_tt
+			save_scope_as = te_reb_us
+			scope:te_reb_seat = {
+				te_reb_open_talks = yes
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.4.c
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.4.c_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = 5 }
+			}
+		}
+	}
+}
+
+# Camps Across the Border.
+te_reb.5 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "ep1_ca_mountain_pass_civilian" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.5.t
+	desc = te_reb.5.d
+	flavor = te_reb.5.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	immediate = {
+		save_scope_as = te_reb_us
+		every_scope_state = {
+			limit = { var:te_reb_in ?= scope:te_reb_seat }
+			random_neighbouring_state = {
+				limit = { te_reb_shelters = yes }
+				owner = { save_scope_as = te_reb_host }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.5.a
+		default_option = yes
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb_seal_tt
+			set_variable = te_reb_sealed
+		}
+	}
+
+	option = {
+		name = te_reb.5.b
+		trigger = {
+			exists = scope:te_reb_host
+		}
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.5.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -4 }
+			}
+		}
+		change_relations = { country = scope:te_reb_host value = -15 }
+	}
+
+	option = {
+		name = te_reb.5.c
+		trigger = {
+			exists = scope:te_reb_host
+		}
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.5.c_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -12 }
+				change_variable = { name = te_reb_bitter add = 4 }
+			}
+		}
+		change_relations = { country = scope:te_reb_host value = -40 }
+		change_infamy = 5
+	}
+
+	option = {
+		name = te_reb.5.d
+		ai_chance = { base = 2 }
+		custom_tooltip = {
+			text = te_reb.5.d_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = 3 }
+			}
+		}
+	}
+}
+
+# The Leader Is Taken.
+te_reb.6 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "votp_prison" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.6.t
+	desc = te_reb.6.d
+	flavor = te_reb.6.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.6.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.6.a_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -10 }
+				change_variable = { name = te_reb_bitter add = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.6.b
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb.6.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_strength add = -6 }
+				change_variable = { name = te_reb_bitter add = 3 }
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.6.c
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.6.c_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = -12 }
+				remove_variable = te_reb_talk_wait
+			}
+		}
+	}
+}
+
+# Letters Home: War Weariness has passed 50.
+te_reb.7 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { texture = "gfx/event_pictures/war_weariness_homefront.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.7.t
+	desc = te_reb.7.d
+	flavor = te_reb.7.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.7.a
+		default_option = yes
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.7.a_tt
+			scope:te_reb_seat = {
+				te_reb_set_answer = { N = 0 }
+			}
+			change_variable = { name = te_reb_weary add = -25 }
+		}
+	}
+
+	option = {
+		name = te_reb.7.b
+		trigger = {
+			scope:te_reb_seat ?= { te_reb_can_talk = yes }
+		}
+		ai_chance = { base = 3 }
+		custom_tooltip = {
+			text = te_reb.7.b_tt
+			change_variable = { name = te_reb_weary add = -10 }
+			save_scope_as = te_reb_us
+			scope:te_reb_seat = {
+				te_reb_open_talks = yes
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.7.c
+		ai_chance = { base = 3 }
+		custom_tooltip = te_reb.7.c_tt
+		add_radicals = { value = 0.02 }
+	}
+}
+
+# The talks: they accept, on terms that fit the cause.
+te_reb.8 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.8.t
+	desc = te_reb.8.d
+	flavor = te_reb.8.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.8.a
+		default_option = yes
+		ai_chance = { base = 9 }
+		custom_tooltip = te_reb.8.a_tt
+		if = {
+			limit = { scope:te_reb_seat = { var:te_reb_cause = 1 } }
+			custom_tooltip = te_reb_terms_1_tt
+		}
+		else_if = {
+			limit = { scope:te_reb_seat = { var:te_reb_cause = 2 } }
+			custom_tooltip = te_reb_terms_2_tt
+		}
+		else = {
+			custom_tooltip = te_reb_terms_3_tt
+		}
+		hidden_effect = {
+			save_scope_as = te_reb_us
+			scope:te_reb_seat = { te_reb_settle = yes }
+		}
+	}
+
+	option = {
+		name = te_reb.8.b
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.8.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = 10 }
+			}
+		}
+	}
+}
+
+# The talks: they refuse.
+te_reb.9 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "africa_leader_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.9.t
+	desc = te_reb.9.d
+	flavor = te_reb.9.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.9.a
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.9.a_tt
+			change_variable = { name = te_reb_weary add = -6 }
+		}
+	}
+
+	option = {
+		name = te_reb.9.b
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.9.b_tt
+			scope:te_reb_seat = {
+				change_variable = { name = te_reb_bitter add = -4 }
+			}
+		}
+	}
+}
+
+# The Countryside Is Theirs: Strength at 80 for three months.
+te_reb.10 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "southamerica_war_civilians" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_reb.10.d_1
+				trigger = { scope:te_reb_seat ?= { var:te_reb_cause = 1 } }
+			}
+			triggered_desc = {
+				desc = te_reb.10.d_2
+				trigger = { scope:te_reb_seat ?= { var:te_reb_cause = 2 } }
+			}
+			triggered_desc = {
+				desc = te_reb.10.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_reb.10.f
+
+	duration = 3
+
+	cancellation_trigger = {
+		NOT = {
+			scope:te_reb_seat ?= {
+				te_reb_is_seat = yes
+				owner = root
+			}
+		}
+	}
+
+	option = {
+		name = te_reb.10.a
+		default_option = yes
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 5
+			}
+			modifier = {
+				trigger = { te_reb_v_weary >= 50 }
+				add = 4
+			}
+		}
+		if = {
+			limit = { scope:te_reb_seat = { var:te_reb_cause = 1 } }
+			custom_tooltip = {
+				text = te_reb.10.a_1_tt
+				te_reb_break_away = { WAR = no }
+			}
+		}
+		else = {
+			if = {
+				limit = { scope:te_reb_seat = { var:te_reb_cause = 2 } }
+				custom_tooltip = te_reb_terms_2_tt
+			}
+			else = {
+				custom_tooltip = te_reb_terms_3_tt
+			}
+			hidden_effect = {
+				save_scope_as = te_reb_us
+				scope:te_reb_seat = { te_reb_settle = yes }
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_gave_in_modifier }
+		add_modifier = { name = te_reb_gave_in_modifier days = 1825 is_decaying = yes }
+	}
+
+	option = {
+		name = te_reb.10.b
+		trigger = {
+			NOT = { te_reb_at_war = yes }
+		}
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb.10.b_tt
+			te_reb_break_away = { WAR = yes }
+		}
+	}
+
+	option = {
+		name = te_reb.10.c
+		trigger = {
+			scope:te_reb_seat ?= { NOT = { has_variable = te_reb_last } }
+		}
+		ai_chance = { base = 4 }
+		custom_tooltip = {
+			text = te_reb.10.c_tt
+			scope:te_reb_seat = {
+				set_variable = te_reb_last
+				change_variable = { name = te_reb_strength add = -15 }
+				set_variable = { name = te_reb_high value = -3 }
+			}
+			change_variable = { name = te_reb_weary add = 20 }
+			add_treasury = {
+				value = te_reb_rebuild_cost
+				multiply = -3
+			}
+		}
+	}
+}
+
+# The day after they form: their play against us.
+te_reb.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_reb_open_war = yes
+	}
+}
+
+# It Is Over: no fighters are left, or the open war was won.
+te_reb.12 = {
+	type = country_event
+	placement = scope:te_reb_seat
+
+	event_image = { video = "ip5_countryside_procession" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_reb.12.d_war
+				trigger = { NOT = { exists = scope:te_reb_seat } }
+			}
+			triggered_desc = {
+				desc = te_reb.12.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_reb.12.f
+
+	duration = 3
+
+	option = {
+		name = te_reb.12.a
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.12.a_tt
+			change_variable = { name = te_reb_weary add = -15 }
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_pardons_modifier }
+		add_modifier = { name = te_reb_pardons_modifier days = 365 }
+	}
+
+	option = {
+		name = te_reb.12.b
+		ai_chance = { base = 1 }
+		remove_modifier_if_exists_effect = { MODIFIER = te_reb_courts_modifier }
+		add_modifier = { name = te_reb_courts_modifier days = 365 }
+		add_radicals = { value = 0.005 }
+	}
+}
+
+# They won the war for land or power: our government is theirs.
+te_reb.13 = {
+	type = country_event
+
+	event_image = { video = "ep1_transfer_of_authority" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_reb.13.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_reb.13.d_2
+				trigger = { var:te_reb_war_cause ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_reb.13.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_reb.13.f
+
+	duration = 3
+
+	option = {
+		name = te_reb.13.a
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.13.a_tt
+			te_reb_new_government = yes
+		}
+	}
+
+	option = {
+		name = te_reb.13.b
+		trigger = {
+			te_reb_new_law_ready = yes
+		}
+		ai_chance = { base = 1 }
+		custom_tooltip = {
+			text = te_reb.13.a_tt
+			te_reb_new_government = yes
+		}
+		if = {
+			limit = { var:te_reb_war_cause ?= 2 }
+			activate_law = law_type:law_peasant_proprietorship
+		}
+		else = {
+			activate_law = law_type:law_census_voting
+		}
+	}
+}
+
+# The day after that: the country they made joins us again.
+te_reb.14 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_reb_join_again = yes
+	}
+}

@@ -1,0 +1,25 @@
+﻿# The open war of a rebellion (docs/systems/mod_systems/rebellions.md): the rebels open it
+# the day after they form (te_reb_open_war), at escalation 80, with our
+# te_rebel_suppression added as our primary demand. dp_te_independence_war's shape, which
+# explains each choice (te_colonial_war_play.txt).
+dp_te_rebellion_war = {
+	war_goal = te_rebel_victory
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	# The war is about the rebellion and nothing else.
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/independence.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		var:te_reb_rebels_of ?= scope:target_country
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = { }
+	on_war_end = { }
+}
