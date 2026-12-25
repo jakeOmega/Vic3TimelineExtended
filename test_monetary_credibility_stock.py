@@ -99,11 +99,13 @@ class RefoundTest(unittest.TestCase):
                       "te_mon_dollarised_quiet_months add = 1 } } else = { set_variable = { name = "
                       "te_mon_dollarised_quiet_months value = 0 } }", self.body)
 
-    def test_the_count_exists_before_it_is_added_to(self):
-        """change_variable on an unset variable fails with an error, and the count never started (1946 test game, December 2026)."""
-        made = self.body.index("limit = { NOT = { has_variable = te_mon_dollarised_quiet_months } } "
-                               "set_variable = { name = te_mon_dollarised_quiet_months value = 0 }")
-        self.assertLess(made, self.body.index("te_mon_dollarised_quiet_months add = 1"))
+    def test_the_count_is_set_before_its_first_change(self):
+        # change_variable does nothing to an unset variable: a country dollarized at peace never started counting.
+        seed = ("limit = { has_variable = te_mon_dollarised var:te_mon_dollarised = 1 } if = { limit = { NOT = { "
+                "has_variable = te_mon_dollarised_quiet_months } } set_variable = { name = "
+                "te_mon_dollarised_quiet_months value = 0 } }")
+        self.assertIn(seed, self.body)
+        self.assertLess(self.body.index(seed), self.body.index("change_variable = { name = te_mon_dollarised_quiet_months"))
 
     def test_only_an_ai_refounds_and_only_after_the_quiet_years(self):
         self.assertIn("limit = { is_ai = yes var:te_mon_dollarised_quiet_months >= te_mon_refound_quiet_months } "
