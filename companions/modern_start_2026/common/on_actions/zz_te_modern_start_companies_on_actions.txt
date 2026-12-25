@@ -110,6 +110,10 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: FRA company_airbus"
 		}
 		if = {
+			limit = { NOT = { c:FRA ?= { has_company = company_type:company_dassault_aviation } } }
+			debug_log = "TE_MODERN_START company gone: FRA company_dassault_aviation"
+		}
+		if = {
 			limit = { NOT = { c:FRA ?= { has_company = company_type:company_michelin } } }
 			debug_log = "TE_MODERN_START company gone: FRA company_michelin"
 		}
@@ -350,7 +354,7 @@ te_modern_start_selfcheck_companies = {
 				c:DEN ?= { has_company = company_type:company_ap_moller }
 				c:EGY ?= { has_company = company_type:company_suez_company }
 				c:FIN ?= { has_company = company_type:company_nokia }
-				c:FRA ?= { has_company = company_type:company_airbus has_company = company_type:company_michelin has_company = company_type:company_renault }
+				c:FRA ?= { has_company = company_type:company_airbus has_company = company_type:company_dassault_aviation has_company = company_type:company_michelin has_company = company_type:company_renault }
 				c:GBR ?= { has_company = company_type:company_bae_systems has_company = company_type:company_bp has_company = company_type:company_rolls_royce has_company = company_type:company_shell }
 				c:GER ?= { has_company = company_type:company_basf has_company = company_type:company_bayer has_company = company_type:company_rheinmetall has_company = company_type:company_sap has_company = company_type:company_siemens_and_halske has_company = company_type:company_thyssen has_company = company_type:company_volkswagen }
 				c:IDN ?= { has_company = company_type:company_nederlandse_petroleum }

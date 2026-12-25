@@ -77,7 +77,7 @@ PLANTS = {"building_nuclear_plant": ("electricity_nuclear",), "building_hydro_pl
 BURNT = ("electricity_coal", "electricity_gas", "electricity_oil")
 # The poorer a country, the older the methods it may also use, by the income a person in 1990 dollars. India knows how the
 # newest mills work, but on them alone they would employ a third of its people
-OLDER = ((7000, (6, 4, 2, 0)), (16000, (4, 2, 0)), (math.inf, (0,)))
+OLDER = ((7000, (6, 4, 2, 0)), (16000, (4, 2, 0)), (math.inf, (2, 0)))
 AMERICAN = 4.1              # sets what an income is worth in the game's money, so that America reaches its own at full employment
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 SPENT = 0.65                # the part of what a country's buildings add that its people spend: 0.44 to 0.79 in the fourth test game
@@ -94,6 +94,8 @@ SCALE = 0.01                # what each level past the first in a state adds to 
 FREIGHT = 150               # what a level of a trade center carries a week
 GRID = "building_grid_transfer_station"
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
+UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
+                            # took department stores for the jobs in them and made three times the services anyone bought
 URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye", "tech_metals",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
@@ -104,13 +106,20 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
 DUG = {"coal": {"building_coal_mine": 1.0}, "iron": {"building_iron_mine": 1.0}, "copper": {"building_copper_mine": 1.0},
        "lead": {"building_lead_mine": 1.0}, "sulfur": {"building_sulfur_mine": 1.0},
        "tech_metals": {"building_rare_earth_metals_mine": 0.4, "building_nickel_cobalt_mine": 0.35, "building_lithium_mine": 0.25}}
-# Factories whose places data/industry.csv has, by the good they make. AT_HOME of each country's own use is made at home whatever
-# the table says, so that no industry leans on trade alone
-MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",)),
-        "automobiles": ("building_automotive_industry", ("motor_vehicles",)),
-        "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth")),
-        "motor_ships": ("building_shipyard", ("ships",)), "fertilizer": ("building_chemical_plant", ("fertilizer_nitrogen",))}
-AT_HOME = 0.5
+# Factories whose places data/industry.csv has: {good: (building, its products there, the part of each country's own use that
+# is made at home whatever the table says)}, so that no industry leans on trade alone
+MADE = {"electronic_components": ("building_electronic_components_and_semiconductor_industry", ("semiconductor_capacity",), 0.4),
+        "automobiles": ("building_automotive_industry", ("motor_vehicles",), 0.4),
+        "steel": ("building_steel_mill", ("steel_oxygen", "steel_electric", "steel_open_hearth"), 0.5),
+        "motor_ships": ("building_shipyard", ("ships",), 0.25),
+        "fertilizer": ("building_chemical_plant", ("fertilizer_nitrogen",), 0.4),
+        "aeroplanes": ("building_aerospace_industry", ("aircraft_revenue",), 0.15),
+        "digital_assets": ("building_software_industry", ("software_revenue",), 0.5),
+        "robotics": ("building_robotics_industry", ("robots_made",), 0.6),
+        "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3)}
+LANDLESS = 10               # what a year's work in a simple factory adds, for the farmers a country has no land for
+SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
+TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 DIGGERS, DIGGING = 0.25, 0.35       # the part of a country's workers, and of its income, that such mines may take
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
@@ -387,6 +396,7 @@ class Territory:
     soldiers: float = 0.0
     lasting: float = math.inf           # the wealth its balanced economy can keep up
     mined: dict[str, float] = field(default_factory=dict)   # {mine: the levels its whole country has}, on its first territory
+    landless: float = 0.0               # the part of its workers who farm in real life but have no land here
     living: float = 1.0                 # what it can afford, against what its income suggests
     rich: float = 0.0                   # the landowners and capitalists in its manor houses and financial districts
 
@@ -411,7 +421,7 @@ class Territory:
 
     @property
     def hoped(self) -> float:
-        return min(26.0, max(5.0, 5 + 17 * math.log(max(self.gdp, 400) / 400) / math.log(9200 / 400)))
+        return min(32.0, max(5.0, 5 + 17 * math.log(max(self.gdp, 400) / 400) / math.log(9200 / 400)))
 
     @property
     def income(self) -> float:
@@ -424,7 +434,8 @@ class Territory:
         the American figure is what full employment gives, and others fall from it by a power below one."""
         whole = AMERICAN * (self.gdp / 9042) ** SPREAD
         peasants = self.farm * (1 - self.market_farm) * PLOT
-        return self.population * max(0.4 * whole, whole * measured().get(self.owner, 1.0) - peasants) / 52
+        land = WORKING * self.landless * LANDLESS
+        return self.population * (max(0.4 * whole, whole * measured().get(self.owner, 1.0) - peasants) + land) / 52
 
     @property
     def garden(self) -> dict[str, float]:
@@ -541,6 +552,11 @@ def zones() -> list[Territory]:
         zone = merge(rows)
         zone.techs = frozenset(build_nations.nation_techs(nations[tag]))
         zone.laws = frozenset(build_nations.nation_laws(nations[tag]).values())
+        # The Comoros are one province of Madagascar's land here, and the M23's part of the Congo hardly more
+        room = sum(share * (regions()[s]["arable"] + farmland().get(s, 0)) * plot(s) for s, share in zone.share.items()) * zone.growth
+        zone.landless = max(0.0, zone.farm - max(0.1, 1.15 * room / zone.workforce))
+        zone.farm -= zone.landless
+        zone.industry += zone.landless
         for building in sorted(SECTORS):      # in one order, so that every run gives the same answer
             if zone.cap(building) >= 1:
                 zone.recipes += kinds_of(zone, building)
@@ -809,6 +825,9 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             if good in at or good in LOCAL:
                 imports[at[good] if good in at else g + len(LOCAL) * j + LOCAL.index(good)] += amount
     supply: dict[str, float] = {}
+    unsold = 0.3 * prices
+    for j in range(m):
+        unsold[g + len(LOCAL) * j + LOCAL.index("services")] *= UNSOLD / 0.3
     for _ in range(3):
         want = lil_matrix((rows, m))
         for j, t in enumerate(members):
@@ -819,7 +838,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         # Unknowns: levels, living standards, shortages up to a third of what people want, the worse ones past that,
         # gluts, jobs not filled, and those past two fifths of a sector
         bearable = np.asarray(want.sum(1)).ravel() / 3 + np.maximum(-imports, 0) / 2
-        cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 4 * prices, 0.3 * prices,
+        cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 4 * prices, unsold,
                                np.full(3 * m, 0.15), np.full(3 * m, 1.0)])
         equal = hstack([net, -want, identity(rows), identity(rows), -identity(rows), csr_matrix((rows, 6 * m))])
         filled = hstack([work, csr_matrix((3 * m, m + 3 * rows)), identity(3 * m), identity(3 * m)])
@@ -937,7 +956,7 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 if any(r.building == mine for t in members for r in t.recipes):
                     members[0].mined[mine] = got[tag] / best[tag] if tag in best else 0.0
                     made[good][tag] += got[tag]
-    for good, (factory, products) in MADE.items():
+    for good, (factory, products, at_home) in MADE.items():
         home = {tag: book[good][1] for tag, book in books.items() if good in book}
         real = {tag: sum(industry()[tag][p] for p in products) for tag in found if tag in industry()}
         for tag, members in found.items():
@@ -946,7 +965,7 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 continue
             r = max(known, key=lambda r: r.goods[good])
             worth = sum(a * price(g) for g, a in r.goods.items())
-            wish = AT_HOME * home[tag] + (1 - AT_HOME) * sum(home.values()) * real.get(tag, 0) / sum(real.values())
+            wish = at_home * home[tag] + (1 - at_home) * sum(home.values()) * real.get(tag, 0) / sum(real.values())
             levels = min(wish / r.goods[good], DIGGERS / 2 * sum(t.workforce for t in members) / r.jobs,
                          DIGGING / 2 * sum(t.output for t in members) / max(worth, 1.0),
                          sum(t.cap(factory) for t in members))
@@ -998,7 +1017,17 @@ def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[
     for tag, flow in flows.items():
         for good, amount in flow.items():
             net[within[tag]][good] += amount
-    return {tag: sum(map(abs, flow.values())) / FREIGHT for tag, flow in net.items()}
+    # One more than these goods fill, since the smallest countries buy most of what they use
+    people = countries_people()
+    return {tag: sum(map(abs, net[tag].values())) / FREIGHT + (people[tag] >= TRADING) for tag in set(within.values())}
+
+
+@cache
+def countries_people() -> dict[str, float]:
+    found: dict[str, float] = defaultdict(float)
+    for t in territories():
+        found[t.owner] += t.population
+    return found
 
 
 def arms() -> dict[str, dict[str, float]]:
@@ -1288,9 +1317,10 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             if round(levels) > 0:
                 found[s].append(Site("building_railway", round(levels), rail[-1].methods))
                 power[s]["electricity"] -= min(0, rail[-1].goods.get("electricity", 0)) * round(levels)
+        small = n < SMALL       # and power, unless it needs most of a plant
         if net:
             levels = round(power[s]["digital_access"] / net[-1].goods["digital_access"])
-            if any("digital_access" in method(m).goods for b in found[s] for m in b.methods if electric(m)):
+            if any("digital_access" in method(m).goods for b in found[s] for m in b.methods if electric(m)) and not small:
                 levels = max(1, levels)
             if levels:
                 found[s].append(Site(net[-1].building, levels, net[-1].methods))
@@ -1318,11 +1348,11 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
         if "building_power_plant" in kinds:
             recipe = kinds["building_power_plant"][1]
             levels = round(left_over / recipe.goods["electricity"])
-            if not clean[s] and any(electric(m) for b in found[s] for m in b.methods):
+            if not clean[s] and states[s] >= SMALL and any(electric(m) for b in found[s] for m in b.methods):
                 levels = max(1, levels)     # a method that needs power is refused in a state without any
             if levels:
                 found[s].append(Site("building_power_plant", levels, recipe.methods))
-        if grid and (levels or clean[s]):
+        if grid and (levels or clean[s]) and states[s] >= SMALL:
             found[s].append(Site(GRID, 1, ("pm_grid_transfer_base", "pm_maintenance_heavy")))
     return found
 

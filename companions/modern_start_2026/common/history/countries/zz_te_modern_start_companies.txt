@@ -143,6 +143,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1970.12.18
 			set_company_state_region = s:STATE_LANGUEDOC
 		}
+		add_company = company_type:company_dassault_aviation
+		company:company_dassault_aviation = {
+			set_company_establishment_date = 1929.12.12
+			set_company_state_region = s:STATE_ILE_DE_FRANCE
+		}
 		add_company = company_type:company_michelin
 		company:company_michelin = {
 			set_company_establishment_date = 1889.5.28

@@ -13,7 +13,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:USA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -73,7 +73,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:EGY ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -103,13 +103,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_state_urban_clergy }
 	}
 	c:TUR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:GER ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -127,13 +127,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:GBR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:FRA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -145,7 +145,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:ITA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -181,7 +181,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:SPA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -229,7 +229,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:POL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -241,7 +241,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:MLY ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -403,7 +403,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:ROM ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -415,7 +415,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:NET ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -499,13 +499,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:BEL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:DOM ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -547,13 +547,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:SWE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:CZE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -565,13 +565,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:POR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:GRE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -583,25 +583,25 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:HUN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:ISR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:AUS ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:SWI ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -661,7 +661,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:BUL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -685,7 +685,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:DEN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -715,7 +715,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:NOR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -727,7 +727,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:FIN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -757,13 +757,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:IRE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:NZL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -787,7 +787,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:PNM ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -799,7 +799,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:CRO ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -883,7 +883,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:LIT ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -925,7 +925,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:SLO ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -937,7 +937,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:LAT ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -955,13 +955,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:BHN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:TTO ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -973,13 +973,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:EST ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:MUS ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -997,7 +997,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:CYP ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
@@ -1045,7 +1045,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:MON ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -1057,7 +1057,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:MLT ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
@@ -1087,13 +1087,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
 	}
 	c:BAH ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 	}
 	c:ICL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_department_stores }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_led_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }

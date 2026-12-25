@@ -195,7 +195,7 @@ def readers() -> dict[str, tuple[float, float]]:
                 continue        # a colony with a row of its own
             n, income = float(row["population"]), float(row["gdp"])
             # As build_economy.py's Territory.wealth, which can't be imported without SciPy
-            wealth = min(26.0, max(5.0, 5 + 17 * math.log(max(income, 400) / 400) / math.log(9200 / 400)))
+            wealth = min(32.0, max(5.0, 5 + 17 * math.log(max(income, 400) / 400) / math.log(9200 / 400)))
             for i, amount in enumerate((1, float(row["literacy"]) / 100, wealth)):
                 totals[row["owner"]][i] += n * amount
     return {tag: (read / n, wealth / n) for tag, (n, read, wealth) in totals.items()}
