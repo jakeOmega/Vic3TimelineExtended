@@ -129,7 +129,7 @@ SWE,Ulf,Kristersson,ig_leader,1963.12.29,,swedish,,industrialists,market_liberal
 SWE,Crown Princess,Victoria,heir,1977.7.14,yes,swedish,,landowners,moderate,,SVEALAND,wp_heirs;wikidata,Heir to the throne. Wikidata Q156390
 SWE,Michael,Claesson,general,1965.3.1,,swedish,,armed_forces,moderate,,GOTALAND,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q15695236
 SWI,Guy,Parmelin,ruler;ig_leader,1959.11.9,,alemannic,protestant,petty_bourgeoisie,traditionalist,experienced_political_operator,WEST_SWITZERLAND,rulers_org;wp_state_leaders;wikidata,"President of the Confederation for 2026, one of seven federal councillors. Swiss People's Party. Wikidata Q121160. Religion: Wikidata"
-SWI,Benedikt,Roos,general,1965.7.1,,alemannic,,armed_forces,moderate,,WEST_SWITZERLAND,swiss_roos_2026;wikidata,"Took office on January 1, 2026. Wikidata Q136231647. Only the year of birth is known"
+SWI,Benedikt,Roos,general,1965.5.29,,alemannic,,armed_forces,moderate,,WEST_SWITZERLAND,swiss_roos_2026;wikidata,"Took office on January 1, 2026. Wikidata Q136231647"
 TJI,Emomali,Rahmon,ruler;ig_leader,1952.10.5,,tajik,,trade_unions,authoritarian,expert_political_operator,TAJIKISTAN,rulers_org;wp_state_leaders;wikidata,President. People's Democratic Party of Tajikistan. Wikidata Q57366
 TJI,Kokhir,Rasulzoda,ig_leader,1961.3.8,,tajik,,intelligentsia,reformer,experienced_political_operator,FERGANA,rulers_org;wp_state_leaders;wikidata,Head of government since 2013. People's Democratic Party of Tajikistan. Wikidata Q15222839
 TJI,Bobojon,Saidzoda,general,1965.7.1,,tajik,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q140650750. No published birth date: 60 years old by the rule
@@ -138,6 +138,6 @@ TRC,Akmurad,Anamedov,general,1965.7.1,,turkmen,,armed_forces,moderate,,,wp_chief
 UKR,Volodymyr,Zelenskyy,ruler;ig_leader,1978.1.25,,ukrainian,,intelligentsia,moderate,basic_political_operator,CHERSON,rulers_org;wp_state_leaders;wikidata,President since 2019. Wikidata Q3874799
 UKR,Yulia,Svyrydenko,ig_leader,1985.12.25,yes,ukrainian,,petty_bourgeoisie,moderate,basic_political_operator;master_bureaucrat,CHERNIHIV,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q61112536
 UKR,Oleksandr,Syrskyi,general,1965.7.26,,ukrainian,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q64737357
-UZB,Shavkat,Mirziyoyev,ruler;ig_leader,1957.7.24,,uzbek,,intelligentsia,authoritarian,experienced_political_operator;engineer,UZBEKIA,rulers_org;wp_state_leaders;wikidata,President since 2016. New Uzbekistan Party. Wikidata Q57808
-UZB,Abdulla,Aripov,ig_leader,1961.5.24,,uzbek,,petty_bourgeoisie,liberal_leader,experienced_political_operator,FERGANA,rulers_org;wp_state_leaders;wikidata,Head of government. New Uzbekistan Party. Wikidata Q28002959
+UZB,Shavkat,Mirziyoyev,ruler;ig_leader,1957.7.24,,uzbek,,intelligentsia,authoritarian,expert_political_operator;engineer,UZBEKIA,rulers_org;wp_state_leaders;wikidata,President since 2016. Liberal Democratic Party of Uzbekistan. Wikidata Q57808
+UZB,Abdulla,Aripov,ig_leader,1961.5.24,,uzbek,,petty_bourgeoisie,liberal_leader,experienced_political_operator,FERGANA,rulers_org;wp_state_leaders;wikidata,Head of government. Liberal Democratic Party of Uzbekistan. Wikidata Q28002959
 UZB,Zainobiddin,Iminov,general,1965.7.1,,uzbek,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q140650867. No published birth date: 60 years old by the rule

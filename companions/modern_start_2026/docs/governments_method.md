@@ -12,7 +12,7 @@ for every country, from published ratings rather than anyone's view of it. `data
 | `dominant_party` | Freedom House rates it Not Free, unless the last election changed who governs (Iraq, Thailand) |
 | `developing_democracy` | Every other elected government |
 | One-party profiles | The constitution names a leading party: China, Laos and Vietnam with a market economy; Eritrea, Cuba and North Korea with a planned one |
-| `military_rule` | A coup or an army government with no national election since: Mali, Niger, Sudan, Guinea, Burkina Faso, Myanmar, Libya's Benghazi government, Madagascar, Guinea-Bissau |
+| `military_rule` | A coup or an army government with no national election since: Mali, Niger, Sudan, Burkina Faso, Myanmar, Libya's Benghazi government, Madagascar, Guinea-Bissau |
 | `ruling_monarchy`, `theocracy`, `breakaway` | The monarch or the clergy govern; or an armed movement governs land it holds |
 
 Governments with no national vote behind them (Haiti, the Tripoli government of Libya, South Sudan, Somalia, Syria, Yemen, Palestine) have
@@ -30,7 +30,7 @@ an oligarchy.
 | Speech | V-Dem's freedom of expression: 0.70 and Freedom House's Free, protected speech; 0.50, right of assembly; 0.25, censorship; lower, outlawed dissent. Small states that V-Dem leaves out go by Freedom House |
 | Women | The World Bank's Women, Business and the Law score: 80, protected class; 45, women's suffrage; 10, women own property; lower, no women's rights |
 | LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a civil union with full protection: comprehensive protections. One of the two, or EU employment law: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
-| Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Blank where no vote is due |
+| Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. Blank where no vote is due |
 
 `ruling` names the interest group of the person who governs, from the leaders' table, and a partner. In the countries of
 `data/parties.csv` it names a group of each governing party ([parties_method.md](parties_method.md)).

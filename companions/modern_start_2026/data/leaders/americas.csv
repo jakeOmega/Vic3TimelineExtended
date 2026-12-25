@@ -1,6 +1,6 @@
 tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
 ARG,Javier,Milei,ruler;ig_leader,1970.10.22,,platinean,,industrialists,market_liberal,basic_political_operator;erudite,BUENOS_AIRES,rulers_org;wp_state_leaders;wikidata,President since 2023. Freedom Advances. Wikidata Q52395487
-ARG,Xavier,Isaac,general,1962.12.1,,platinean,,armed_forces,moderate,,BUENOS_AIRES,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q86458161
+ARG,Marcelo,Dalle Nogare,admiral,1965.1.5,,platinean,,armed_forces,moderate,,BUENOS_AIRES,wp_argentina_chief;defonline_dalle_nogare,Head of the armed forces since December 2025
 ATG,Sir Rodney,Williams,ruler,1947.11.2,,afro_caribbean,,landowners,moderate,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata;wp_party,Governor-general. Wikidata Q17566330
 ATG,Gaston,Browne,ig_leader,1967.2.9,,afro_caribbean,,trade_unions,reformer,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata;wp_party,Head of government. Wikidata Q17177542
 ATG,Telbert,Benjamin,general,1974.12.18,,afro_caribbean,,armed_forces,moderate,,WEST_INDIES,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q131917242
@@ -16,7 +16,7 @@ BRB,Mia,Mottley,ruler;ig_leader,1965.10.1,yes,afro_caribbean,,trade_unions,refor
 BRB,Jeffrey,Bostic,ig_leader,1960.10.27,,afro_caribbean,,intelligentsia,reformer,basic_political_operator;master_bureaucrat,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of state. Barbados Labour Party. Wikidata Q107718230
 BRB,Carlos,Lovell,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 BRZ,Luiz Inácio,Lula da Silva,ruler;ig_leader,1945.10.27,,brazilian,,trade_unions,reformer,expert_political_operator,PERNAMBUCO,rulers_org;wp_state_leaders;wikidata,President since 2023. Workers' Party. Wikidata Q37181
-BRZ,Renato,Freire,general,1960.9.3,,brazilian,,armed_forces,moderate,,RIO_GRANDE_DO_NORTE,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q121357234
+BRZ,Renato,Freire,admiral,1960.9.3,,brazilian,,armed_forces,moderate,,RIO_GRANDE_DO_NORTE,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q121357234
 CAN,Mary,Simon,ruler,1947.8.21,yes,inuit,,landowners,moderate,expert_political_operator;basic_diplomat,QUEBEC,rulers_org;wp_state_leaders;wikidata,Governor-general. Wikidata Q6780723
 CAN,Mark,Carney,ig_leader,1965.3.16,,anglo_canadian,catholic,intelligentsia,liberal_leader,basic_political_operator;basic_entrepreneur,NORTHWEST_TERRITORIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q192533. Religion: Wikidata
 CAN,Jennie,Carignan,general,1968.7.1,yes,franco_canadian,,armed_forces,moderate,,QUEBEC,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q44479898. Only the year of birth is known
@@ -41,7 +41,7 @@ GRD,Dickon,Mitchell,ig_leader,1978.10.8,,afro_caribbean,,intelligentsia,liberal_
 GUA,Bernardo,Arévalo,ruler;ig_leader,1958.10.7,,central_american,,trade_unions,reformer,basic_political_operator;basic_diplomat,,rulers_org;wp_state_leaders;wikidata,President since 2024. Semilla Movement. Wikidata Q107254030
 GUA,José Giovani,Martínez Milián,general,1965.7.1,,central_american,,armed_forces,moderate,,,wp_chiefs,"Chief of the general staff since December 1, 2025. No published birth date: 60 years old by the rule"
 GUY,Irfaan,Ali,ruler;ig_leader,1980.4.25,,bihari,sunni,trade_unions,reformer,basic_political_operator;master_bureaucrat,GUAYANA,rulers_org;wp_state_leaders;wikidata,President since 2020. People's Progressive Party. Wikidata Q64840184. Religion: Wikipedia
-GUY,Mark,Phillips,ig_leader,1948.9.22,,afro_caribbean,,intelligentsia,moderate,basic_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q547893
+GUY,Mark,Phillips,ig_leader,1961.10.5,,afro_caribbean,,intelligentsia,moderate,basic_political_operator,,rulers_org;wp_state_leaders;wp_mark_phillips,Head of government. Wikidata Q98053664
 GUY,Omar,Khan,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q134717074. No published birth date: 60 years old by the rule
 HAI,Laurent,Saint-Cyr,ruler,1965.7.1,,afro_antillean,,industrialists,authoritarian,basic_political_operator;basic_entrepreneur,,rulers_org;wp_state_leaders;wikidata,President of the Transitional Presidential Council. Wikidata Q135665800. No published birth date: 60 years old by the rule
 HAI,Alix Didier,Fils-Aimé,ig_leader,1971.11.14,,afro_antillean,,intelligentsia,moderate,basic_political_operator;basic_entrepreneur,HAITI,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q131140314
@@ -56,7 +56,7 @@ LCA,Errol,Charles,ruler,1941.12.10,,afro_caribbean,,landowners,moderate,basic_po
 LCA,Philip J.,Pierre,ig_leader,1954.9.18,,afro_caribbean,,trade_unions,reformer,basic_political_operator;master_bureaucrat,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2021. Wikidata Q7184214
 MEX,Claudia,Sheinbaum,ruler;ig_leader,1962.6.24,yes,mexican,atheist,trade_unions,reformer,experienced_political_operator;engineer,MEXICO,rulers_org;wp_state_leaders;wikidata,President since 2024. Morena. Wikidata Q5771800. Religion: Wikidata
 MEX,Ricardo,Trevilla Trejo,general,1961.1.8,,mexican,,armed_forces,moderate,,YUCATAN,wp_chiefs;wikidata,"Secretary of national defense, a serving general at the head of the army and air force. Wikidata Q130248882"
-NIC,Daniel,Ortega,ruler;ig_leader,1945.11.11,,central_american,,trade_unions,authoritarian,experienced_political_operator,NICARAGUA,rulers_org;wp_state_leaders;wikidata,President since 2007. Sandinista National Liberation Front. Wikidata Q57402
+NIC,Daniel,Ortega,ruler;ig_leader,1945.11.11,,central_american,,trade_unions,authoritarian,expert_political_operator,NICARAGUA,rulers_org;wp_state_leaders;wikidata,President since 2007. Sandinista National Liberation Front. Wikidata Q57402
 NIC,Rosario,Murillo,ig_leader,1951.6.22,yes,central_american,,intelligentsia,reformer,expert_political_operator,NICARAGUA,rulers_org;wp_state_leaders;wikidata,Co-president since 2025. Sandinista National Liberation Front. Wikidata Q3034382
 NIC,Julio César,Avilés Castillo,general,1956.8.11,,central_american,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q86629496
 PEU,José,Jerí,ruler;ig_leader,1986.11.13,,south_andean,,industrialists,market_liberal,basic_political_operator,LIMA,rulers_org;wp_state_leaders;wikidata,President until February 2026. We Are Peru Democratic Party. Wikidata Q107480088
@@ -70,9 +70,9 @@ SRN,Werner,Kioe A Sen,general,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,
 TTO,Kamla,Persad-Bissessar,ruler;ig_leader,1952.4.22,yes,bihari,hindu,trade_unions,reformer,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. United National Congress. Wikidata Q57712. Religion: Wikidata
 TTO,Christine,Kangaloo,ig_leader,1961.12.1,yes,afro_caribbean,,intelligentsia,liberal_leader,experienced_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of state since 2023. People's National Movement. Wikidata Q97400315
 TTO,Dan,Polo,admiral,1965.7.1,,afro_caribbean,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
-URU,Yamandú,Orsi,ruler;ig_leader,1967.6.13,,platinean,atheist,trade_unions,reformer,basic_political_operator;erudite,URUGUAY,rulers_org;wp_state_leaders;wikidata,President since 2025. Movement of Popular Participation. Wikidata Q19946921. Religion: Wikidata
+URU,Yamandú,Orsi,ruler;ig_leader,1967.6.13,,platinean,atheist,trade_unions,reformer,experienced_political_operator;erudite,URUGUAY,rulers_org;wp_state_leaders;wikidata,President since 2025. Movement of Popular Participation. Wikidata Q19946921. Religion: Wikidata
 URU,Rodolfo,Pereyra Martínez,general,1966.4.26,,platinean,,armed_forces,moderate,,URUGUAY,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q111793137
-USA,Donald,Trump,ruler;ig_leader,1946.6.14,,yankee,,petty_bourgeoisie,traditionalist,expert_political_operator;basic_entrepreneur,NEW_YORK,rulers_org;wp_state_leaders;wikidata,President since 2025. Republican Party. Wikidata Q22686
+USA,Donald,Trump,ruler;ig_leader,1946.6.14,,yankee,,petty_bourgeoisie,traditionalist,basic_political_operator;basic_entrepreneur,NEW_YORK,rulers_org;wp_state_leaders;wikidata,President since 2025. Republican Party. Wikidata Q22686
 USA,Dan,Caine,general,1968.8.10,,yankee,,armed_forces,moderate,,NEW_YORK,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q107474595
 VCT,Dame Susan,Dougan,ruler,1955.3.3,yes,afro_caribbean,,landowners,moderate,basic_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,"Governor-general until January 5, 2026. Wikidata Q66088003"
 VCT,Godwin,Friday,ig_leader,1959.9.28,,afro_caribbean,,industrialists,market_liberal,basic_political_operator,WEST_INDIES,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q28319076

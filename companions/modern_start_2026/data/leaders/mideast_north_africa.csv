@@ -33,7 +33,7 @@ DJI,Abdoulkader Kamil,Mohamed,ig_leader,1952.7.1,,afar,,intelligentsia,moderate,
 DJI,Zakaria Cheikh,Ibrahim,general,1965.7.1,,somali,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 EGY,Abdel Fattah,el-Sisi,ruler;ig_leader,1954.11.19,,misri,,armed_forces,authoritarian,experienced_political_operator,LOWER_EGYPT,rulers_org;wp_state_leaders;wikidata,President since 2014. Wikidata Q307871
 EGY,Mostafa,Madbouly,ig_leader,1966.4.28,,misri,,intelligentsia,moderate,basic_political_operator;engineer,MIDDLE_EGYPT,rulers_org;wp_state_leaders;wikidata,Head of government since 2018. Wikidata Q54901515
-EGY,Ahmed Fathy,Khalifa,general,1966.7.1,,misri,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q129091741. Only the year of birth is known
+EGY,Ahmed Fathy,Khalifa,general,1966.10.17,,misri,,armed_forces,moderate,,,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q129091741
 EOT,King,Abdullah II,ruler,1962.1.30,,mashriqi,sunni,landowners,royalist,expert_political_operator,TRANSJORDAN,rulers_org;wp_state_leaders;wikidata,Monarch since 1999. Wikidata Q57464
 EOT,Jafar,Hassan,ig_leader,1968.7.1,,bedouin,sunni,intelligentsia,moderate,experienced_political_operator,,rulers_org;wp_state_leaders;wikidata,Head of government since 2024. Wikidata Q97011032. Only the year of birth is known
 EOT,Crown Prince,Hussein,heir,1994.6.28,,mashriqi,sunni,landowners,moderate,,TRANSJORDAN,wp_heirs;wikidata,Heir to the throne. Wikidata Q981927
@@ -84,7 +84,7 @@ OMA,Haitham bin Tariq,Al Said,ruler,1954.10.13,,bedouin,ibadi,landowners,royalis
 OMA,Theyazin bin Haitham,Al Said,heir,1990.8.21,,bedouin,ibadi,landowners,moderate,,OMAN,wp_heirs;wikidata,Heir to the throne. Wikidata Q104828519
 OMA,Abdullah bin Khamis bin Abdullah,Al Raisi,admiral,1965.7.1,,bedouin,ibadi,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 PAK,Shehbaz,Sharif,ruler;ig_leader,1951.9.23,,panjabi,sunni,industrialists,market_liberal,expert_political_operator,PUNJAB,rulers_org;wp_state_leaders;wikidata,Head of government since 2022. Pakistan Muslim League (N). Wikidata Q2096387
-PAK,Asif Ali,Zardari,ig_leader,1955.7.26,,baluchi,,trade_unions,reformer,experienced_political_operator;basic_entrepreneur,BALUCHISTAN,rulers_org;wp_state_leaders;wikidata,Head of state since 2024. Pakistan Peoples Party. Wikidata Q57373. Wikidata also has 1956-07-21
+PAK,Asif Ali,Zardari,ig_leader,1955.7.26,,baluchi,,trade_unions,reformer,expert_political_operator;basic_entrepreneur,BALUCHISTAN,rulers_org;wp_state_leaders;wikidata,Head of state since 2024. Pakistan Peoples Party. Wikidata Q57373. Wikidata also has 1956-07-21
 PAK,Asim,Munir,general,1968.7.1,,panjabi,sunni,armed_forces,moderate,,PUNJAB,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q4806973. Only the year of birth is known
 PAL,Mahmoud,Abbas,ruler,1935.11.15,,mashriqi,,trade_unions,authoritarian,expert_political_operator,,rulers_org;wp_state_leaders;wikidata,President of the Palestinian Authority. Fatah. Wikidata Q127998
 PAL,Mohammad,Mustafa,ig_leader,1954.8.26,,mashriqi,,intelligentsia,moderate,basic_political_operator;experienced_diplomat,PALESTINE,rulers_org;wp_state_leaders;wikidata,Head of government. Wikidata Q20423278
@@ -121,6 +121,6 @@ TUN,Sarra,Zaafrani Zenzri,ig_leader,1963.1.26,yes,maghrebi,,petty_bourgeoisie,mo
 TUN,Abdel Moneim,Belati,general,1965.7.1,,maghrebi,,armed_forces,moderate,,,wp_chiefs,Head of the armed forces. No published birth date: 60 years old by the rule
 TUR,Recep Tayyip,Erdoğan,ruler;ig_leader,1954.2.26,,turkish,,petty_bourgeoisie,authoritarian,expert_political_operator,EASTERN_THRACE,rulers_org;wp_state_leaders;wikidata,President since 2014. Justice and Development Party. Wikidata Q39259
 TUR,Selçuk,Bayraktaroğlu,general,1961.3.9,,turkish,,armed_forces,moderate,,TRABZON,wp_chiefs;wikidata,Head of the armed forces. Wikidata Q107662265
-YEM,Rashad,al-Alimi,ruler,1954.1.15,,yemenite,shiite,intelligentsia,authoritarian,experienced_political_operator,YEMEN,rulers_org;wp_state_leaders;wikidata,Chairman of the Presidential Leadership Council. General People's Congress. Wikidata Q12213376
-YEM,Salem Saleh,bin Braik,ig_leader,1965.4.3,,yemenite,shiite,petty_bourgeoisie,moderate,basic_political_operator;basic_diplomat,YEMEN,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q68837007
+YEM,Rashad,al-Alimi,ruler,1954.1.15,,yemenite,sunni,intelligentsia,authoritarian,experienced_political_operator,YEMEN,rulers_org;wp_state_leaders;wikidata,Chairman of the Presidential Leadership Council. General People's Congress. Wikidata Q12213376
+YEM,Salem Saleh,bin Braik,ig_leader,1965.4.3,,yemenite,sunni,petty_bourgeoisie,moderate,basic_political_operator;basic_diplomat,YEMEN,rulers_org;wp_state_leaders;wikidata,Head of government since 2025. Wikidata Q68837007
 YEM,Sagheer,bin Aziz,general,1962.5.1,,yemenite,shiite,armed_forces,moderate,,YEMEN,wp_yemen_forces;wikidata,Chief of staff of the recognized government's forces. Wikidata Q16125531

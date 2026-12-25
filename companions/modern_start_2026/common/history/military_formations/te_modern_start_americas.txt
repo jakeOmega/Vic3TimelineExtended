@@ -88,8 +88,6 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_networked_guided_artillery_projectiles state_region = s:STATE_SAO_PAULO count = 1 }
 			save_scope_as = te_modern_start_BRZ_1
 		}
-		create_character = { template = te_modern_start_BRZ_renato_freire save_scope_as = te_modern_start_BRZ_1_commander }
-		scope:te_modern_start_BRZ_1_commander = { transfer_to_formation = scope:te_modern_start_BRZ_1 }
 	}
 	c:CAN ?= {
 		create_military_formation = {
@@ -214,8 +212,6 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUCUMAN count = 2 }
 			save_scope_as = te_modern_start_ARG_9
 		}
-		create_character = { template = te_modern_start_ARG_xavier_isaac save_scope_as = te_modern_start_ARG_9_commander }
-		scope:te_modern_start_ARG_9_commander = { transfer_to_formation = scope:te_modern_start_ARG_9 }
 	}
 	c:ECU ?= {
 		create_military_formation = {

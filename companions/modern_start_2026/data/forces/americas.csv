@@ -1,6 +1,6 @@
 tag,name,kind,base,men,mix,ships,raised,front,commander,sources,note
 USA,Armed Forces,army,DISTRICT_OF_COLUMBIA,1340,armor=3;artillery=5;aircraft=2;stealth=2;marines=13,,NEW_YORK=10;PENNSYLVANIA=7;CALIFORNIA=7;ILLINOIS=6;OHIO=6;TEXAS=5;MICHIGAN=4;MASSACHUSETTS=3;NEW_JERSEY=3;MISSOURI=3;NORTH_CAROLINA=3;INDIANA=3;GEORGIA=2;VIRGINIA=2;WISCONSIN=2;TENNESSEE=2;ALABAMA=2,,Caine,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;simpleflying_stealth_2026;wp_usmc,
-BRZ,Armed Forces,army,GOIAS,374,armor=1;artillery=5,,SAO_PAULO=10;MINAS_GERAIS=9;RIO_DE_JANEIRO=6;PERNAMBUCO=6;BAHIA=5;RIO_GRANDE_DO_SUL=5;CEARA=3,,Freire,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+BRZ,Armed Forces,army,GOIAS,374,armor=1;artillery=5,,SAO_PAULO=10;MINAS_GERAIS=9;RIO_DE_JANEIRO=6;PERNAMBUCO=6;BAHIA=5;RIO_GRANDE_DO_SUL=5;CEARA=3,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 CAN,Armed Forces,army,ONTARIO,62,armor=1;artillery=5;aircraft=2,,ONTARIO=10;QUEBEC=9;NEW_BRUNSWICK=3;BRITISH_COLUMBIA=2,,Carignan,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 MEX,Armed Forces,army,MEXICO,301,artillery=5,,MEXICO=10;JALISCO=5;BAJIO=3;VERACRUZ=3;RIO_GRANDE=3;OAXACA=2,,Trevilla Trejo,wp_military_personnel;gfp_2026_fighters;gfp_2026_attack,
 CUB,Armed Forces,army,WESTERN_CUBA,49,armor=4;artillery=5,,,,Legrá Sotolongo,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
@@ -8,7 +8,7 @@ CLM,Armed Forces,army,CUNDINAMARCA,285,artillery=5,,ANTIOQUIA=10;CUNDINAMARCA=8;
 VNZ,Armed Forces,army,MIRANDA,123,armor=2;artillery=5,,ZULIA=10;MIRANDA=9;BOLIVAR=3;WEST_INDIES=1,,Hernández Lárez,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 PEU,Armed Forces,army,LIMA,81,armor=4;artillery=5;aircraft=1,,LIMA=10;CAJAMARCA=7;ICA=7;AREQUIPA=4,,Ojeda Parra,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 CHL,Armed Forces,army,SANTIAGO,68,armor=6;artillery=5;aircraft=1,,SANTIAGO=10;LOS_RIOS=7;ARAUCANIA=1;ANTOFAGASTA=1,,Niemann Figari,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
-ARG,Armed Forces,army,BUENOS_AIRES,83,armor=4;artillery=5;aircraft=1,,BUENOS_AIRES=10;SANTA_FE=3;LA_PAMPA=2;TUCUMAN=2,,Isaac,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+ARG,Armed Forces,army,BUENOS_AIRES,83,armor=4;artillery=5;aircraft=1,,BUENOS_AIRES=10;SANTA_FE=3;LA_PAMPA=2;TUCUMAN=2,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
 ECU,Armed Forces,army,ECUADOR,40,armor=5;artillery=5,,,,Delgado Salvador,wp_military_personnel;gfp_2026_tanks,
 BOL,Armed Forces,army,LA_PAZ,34,armor=2;artillery=5,,,,Vallejos Rocha,wp_military_personnel;gfp_2026_tanks,
 PRG,Armed Forces,army,BAJO_PARAGUAY,14,armor=1;artillery=5;aircraft=1,,,,Cardozo,wp_military_personnel;gfp_2026_tanks;gfp_2026_attack,

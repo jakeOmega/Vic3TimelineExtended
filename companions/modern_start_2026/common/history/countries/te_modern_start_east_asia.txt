@@ -83,7 +83,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_state_religion = rel:theravada
-		set_next_election_date = 2028.8.15
+		set_next_election_date = 2028.7.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_industrialists }
@@ -576,7 +576,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		set_next_election_date = 2031.3.15
+		set_next_election_date = 2026.3.15
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		add_to_variable_list = { name = te_modern_start_government target = ig:ig_trade_unions }
