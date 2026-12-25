@@ -121,6 +121,29 @@ class Record(unittest.TestCase):
         )
 
 
+class AiPace(unittest.TestCase):
+    def test_a_begun_empire_goes_on_without_pressure(self):
+        self.assertRegex(
+            _block(TRIGGERS, "te_sg_ai_promises_now"),
+            r"OR = \{\s+has_variable = te_sg_open\s+te_sg_ai_pressed = yes\s+\}",
+        )
+        self.assertRegex(_block(VALUES, "te_sg_ai_interval"), r"te_sg_ai_pressed = no \}\s+multiply = 3")
+
+    def test_a_shaken_empire_uses_the_trusteeship_where_it_can(self):
+        month = _block(EFFECTS, "te_sg_ai_month")
+        self.assertRegex(
+            month,
+            r"te_sg_can_use_trust = yes\s+\}\s+scope:te_sg_place = \{ set_variable = te_sg_trust_asked \}\s+"
+            r"te_sg_promise_territory = \{ MONTHS = 120 \}",
+        )
+        self.assertEqual(month.count("MONTHS = 60"), 1)
+
+    def test_log_lines_name_only_their_own_scope(self):
+        for line in re.findall(r'debug_log = "TE_SG[^"]*"', _read(EFFECTS)):
+            self.assertNotIn("[SCOPE.", line)
+            self.assertNotIn("[ROOT.", line)
+
+
 class Figures(unittest.TestCase):
     def test_calm_is_one_figure(self):
         step = re.search(r"te_sg_calm_step = (\S+)", _read(VALUES)).group(1)

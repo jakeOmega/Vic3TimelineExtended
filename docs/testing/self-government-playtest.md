@@ -6,12 +6,14 @@ The system is off (`te_sg_on`, `common/scripted_triggers/te_self_government_trig
 
 | Read | Good | If not |
 |---|---|---|
-| How many territories each empire promised, and when | the liberal empires have promised nearly all within ten years | `te_sg_ai_promises_now` (pressure), `te_sg_ai_interval` |
+| How many territories each empire promised, and when | the liberal empires have promised nearly all within ten years | `te_sg_ai_pressed`, `te_sg_ai_interval` |
 | When they left | mostly 10 years after the promise; no empire gone within two years | `te_sg_ai_month`'s lengths |
 | Britain's and France's stability bar | falls or holds, with no wave of declarations while promises run | the exemption in `colonial_state_low_acceptance_weighs` |
 | Illiberal empires | no `TE_SG` line; wars and collapses as before | `te_sg_ai_takes_road` |
 | `TE_SG broken` | rare | the AI's weights in `te_self_government.2` |
 | Rebellions, with `te_reb_on` too | fewer in promised lands, not none | `te_sg_calm_step` and `te_sg_promised_modifier`, one figure in two places |
+
+**Played once,** from 1946 to January 1956 (2026-12-25): 39 promises, 12 independences, no crash. Britain promised nothing from September 1948 to February 1955, with 45 colonies left, and France, on five-year roads, freed twelve colonies from 1951 to 1955. Both rules changed since and are unplayed: Britain should go on promising about twice a year, and France's colonies should leave from 1956.
 
 **At the screen, as Britain, fifteen minutes:** promise one territory and one subject, look at the row's hover, put one day off, refuse another, and load the save with the switch off.
 
