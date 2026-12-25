@@ -185,7 +185,7 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   Expect about 60; the twenty-second had 41 to 62 from 1947 to 1949. All the members of January 1946 should still belong in March 1948, when the quarrel with Tito may begin.
 - **Conquests before 1956.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
   Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
-  now it drops them monthly (`TE_LATE_START conquests dropped=` says how many, and `plan dropped` whose). In the
+  now it drops them monthly (`TE_LATE_START conquests dropped=` says how many, and `plan dropped against=` and `by=` whose). In the
   twenty-fifth the Soviet Union attacked Sweden in April 1952 to make it a protectorate: plans to dominate weren't dropped. They are
   now, but for subjects and members of the same bloc. If such wars still come, the plan isn't
   what decides, and guarantees or truces are the next thing to try. Between the countries of `te_late_start_may_fight` they

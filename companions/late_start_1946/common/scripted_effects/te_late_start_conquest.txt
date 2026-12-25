@@ -32,8 +32,10 @@ te_late_start_drop_conquests = {
 			}
 			save_scope_as = te_late_start_spared
 			change_global_variable = { name = te_late_start_conquests_dropped add = 1 }
-			debug_log = "TE_LATE_START plan dropped [SCOPE.sCountry('te_late_start_conqueror').GetTagName] [SCOPE.sCountry('te_late_start_spared').GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			# A debug_log can't print a scope saved in the same effect, so each country names itself
+			debug_log = "TE_LATE_START plan dropped against=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			scope:te_late_start_conqueror = {
+				debug_log = "TE_LATE_START plan dropped by=[THIS.GetCountry.GetTagName]"
 				if = {
 					limit = { "relations(scope:te_late_start_spared)" < relations_threshold:poor }
 					set_secret_goal = { country = scope:te_late_start_spared secret_goal = antagonize }
