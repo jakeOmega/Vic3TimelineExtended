@@ -45,5 +45,6 @@ te_modern_start_nations.2 = {
 		te_modern_start_restore_rulers = yes
 		te_modern_start_release_felipe = yes
 		te_modern_start_settle_governments = yes
+		set_global_variable = te_modern_start_governments_settled
 	}
 }

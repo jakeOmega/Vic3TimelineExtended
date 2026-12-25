@@ -79,11 +79,15 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
   ruler. The first tick disbands and forms parties again, which cost 22 countries their government in the fifth test game, so on January 2
   each gets it back once more. A player's own change on the first day is left alone. The AI's get a last look nine days in,
   and any law begun by the other government is dropped. `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 4 says whether
-  they lasted. Parliamentary governments then stay until the country's election, or for two years where that is
-  further off, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
+  they lasted. Every AI government then stays until the country's election, or for two years where that is
+  further off or there is none, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
+  At first only parliamentary ones did: by September of the fifth test game 9 of those 50 had changed, all but one of them (Togo) in
+  countries with an election in 2026, against 64 of the 143 others, where the AI had seated the trade unions alone in Russia and Saudi Arabia.
+- **Reshuffles inside a party.** A group that joins the ruling party can hand the post to another leader, as in Israel in April of that
+  game. Prime ministers are put back each month while their government is settled.
 - **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once, but until the first
-  tick Spain keeps the regency's form of government, where the leader of the governing group rules. Felipe VI therefore holds a second role
-  for eleven days, so that seating the government cannot make him leave.
+  tick Spain keeps the regency's form of government, where the leader of the governing group rules. Felipe VI
+  lost the crown that way in the fifth test game and retired, so he now holds a second role for eleven days.
 - **Hungary.** A vanilla event of the 1800s made it a kingdom or a presidential republic in January. It and nineteen others of its
   time are switched off (`events/00_te_modern_start_retired_events.txt`).
 - **Old age.** Vanilla has people die at 75 on average and at 90 at the latest, and whoever is past the age drawn for them dies

@@ -431,7 +431,7 @@ def days_to_election(tag: str) -> int | None:
 
 
 def settled_days(tag: str) -> int:
-    """How long the AI leaves a parliamentary government alone: to the election, but never over two years."""
+    """How long the AI leaves a government alone: to the election, but never over two years."""
     until = days_to_election(tag)
     return SETTLED_DAYS if until is None else max(1, min(until - SETTLED_FROM, SETTLED_DAYS))
 
@@ -447,15 +447,13 @@ def checks(rulers: dict[str, str]) -> str:
                   "\t\t\t\tte_modern_start_may_restore = yes", "\t\t\t}",
                   "\t\t\trandom_scope_character = {", f"\t\t\t\tlimit = {{ has_template = {template} }}",
                   "\t\t\t\tset_character_as_ruler = yes", "\t\t\t}",
-                  f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag}"', "\t\t}", "\t}"]
-    lines += ["}", "", "# Ten days in: a parliamentary government the AI may not reshuffle before its election, or for two years",
+                  f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag} date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}", "\t}"]
+    lines += ["}", "", "# Eleven days in: governments the AI may not change before their election, or for two years",
               "te_modern_start_settle_governments = {"]
     for tag in sorted(rulers):
-        if "law_parliamentary_republic" in nations()[tag][2]:
-            lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
-                      "\t\t\tlimit = { is_player = no government_transfer_of_power = parliamentary_elective }",
-                      f"\t\t\tadd_modifier = {{ name = te_modern_start_settled_government days = {settled_days(tag)} }}",
-                      "\t\t}", "\t}"]
+        lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = { is_player = no }",
+                  f"\t\t\tadd_modifier = {{ name = te_modern_start_settled_government days = {settled_days(tag)} }}",
+                  "\t\t}", "\t}"]
     lines += ["}", "", "# A month in: who is not in the post, counted in te_modern_start_rulers_lost unless the country has voted since",
               "te_modern_start_log_rulers = {"]
     for tag, template in sorted(rulers.items()):

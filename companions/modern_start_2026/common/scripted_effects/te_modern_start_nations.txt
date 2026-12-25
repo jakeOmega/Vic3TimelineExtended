@@ -58,7 +58,8 @@ te_modern_start_no_regency = {
 
 # No scope, as the campaign opens and before the governments are seated. Until the first tick Spain still has the government of that
 # regency, whose ruler is the leader of whichever group governs. Seating the unions made Pedro Sánchez head of state in the fifth
-# test game, and Felipe VI, who had no other post, left the country's characters, so nobody was there to put back.
+# test game, and Felipe VI, who had no other post, retired (his save entry says so), where
+# no search for the country's characters finds him.
 # A second role keeps him until te_modern_start_release_felipe
 te_modern_start_hold_felipe = {
 	c:SPA ?= {
@@ -249,7 +250,8 @@ te_modern_start_check_elders = {
 	}
 }
 
-# No scope. Every month: a player who takes over a country may change its government.
+# No scope. Every month: a player who takes over a country may change its government, and a prime minister whose government is settled stays:
+# when another group joined Israel's ruling party in the fifth test game, the post went to the leader of its strongest group.
 # Once a game, a month in: prints the rulers and the laws that the game did not keep
 te_modern_start_nations_month = {
 	every_country = {
@@ -258,6 +260,13 @@ te_modern_start_nations_month = {
 			has_modifier = te_modern_start_settled_government
 		}
 		remove_modifier = te_modern_start_settled_government
+	}
+	if = {
+		limit = {
+			has_global_variable = te_modern_start_governments_settled
+			game_date < 2028.2.1
+		}
+		te_modern_start_restore_rulers = yes
 	}
 	if = {
 		limit = {

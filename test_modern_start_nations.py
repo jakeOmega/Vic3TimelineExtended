@@ -107,13 +107,15 @@ class ModernStartNations(unittest.TestCase):
             parser.parse_file(str(copy))
         self.assertEqual(vanilla["abdicate_monarch"], json.loads(json.dumps(parser.data["abdicate_monarch"])))
 
-    def test_parliamentary_governments_are_settled_to_their_election(self):
+    def test_governments_are_settled_to_their_election(self):
         text = (MOD / "common/scripted_effects/te_modern_start_checks.txt").read_text(encoding="utf-8-sig")
         block = text.split("te_modern_start_settle_governments = {")[1].split("\n}\n")[0]
         days = {tag: int(n) for tag, n in re.findall(r"c:(\w+) \?=.*?days = (\d+)", block, re.S)}
         self.assertEqual(730, days["BHT"])      # votes in 2029
         self.assertEqual(90, days["HUN"])       # April 12, 2026, counted from January 12
-        self.assertNotIn("USA", days)
+        self.assertEqual(730, days["RUS"])      # votes in 2030
+        self.assertEqual(730, days["ARA"])      # never votes
+        self.assertEqual(len(days), block.count("add_modifier"))
         self.assertTrue(all(0 < n <= 730 for n in days.values()))
 
     def test_history_notes_every_government_for_the_opening(self):

@@ -13,7 +13,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ABK_badra_gunba }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ABK"
+			debug_log = "TE_LATE_START ruler put back ABK date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ABU ?= {
@@ -27,7 +27,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ABU_mohamed_bin_zayed_al_nahyan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ABU"
+			debug_log = "TE_LATE_START ruler put back ABU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AFC ?= {
@@ -41,7 +41,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AFC_corneille_nangaa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AFC"
+			debug_log = "TE_LATE_START ruler put back AFC date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AFG ?= {
@@ -55,7 +55,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AFG_hibatullah_akhundzada }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AFG"
+			debug_log = "TE_LATE_START ruler put back AFG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AGO ?= {
@@ -69,7 +69,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AGO_joao_lourenco }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AGO"
+			debug_log = "TE_LATE_START ruler put back AGO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ALB ?= {
@@ -83,7 +83,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ALB_edi_rama }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ALB"
+			debug_log = "TE_LATE_START ruler put back ALB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ALD ?= {
@@ -97,7 +97,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ALD_abdelmadjid_tebboune }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ALD"
+			debug_log = "TE_LATE_START ruler put back ALD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ARA ?= {
@@ -111,7 +111,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ARA_king_salman }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ARA"
+			debug_log = "TE_LATE_START ruler put back ARA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ARG ?= {
@@ -125,7 +125,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ARG_javier_milei }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ARG"
+			debug_log = "TE_LATE_START ruler put back ARG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ARK ?= {
@@ -139,7 +139,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ARK_twan_mrat_naing }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ARK"
+			debug_log = "TE_LATE_START ruler put back ARK date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ARM ?= {
@@ -153,7 +153,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ARM_nikol_pashinyan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ARM"
+			debug_log = "TE_LATE_START ruler put back ARM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AST ?= {
@@ -167,7 +167,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AST_sam_mostyn }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AST"
+			debug_log = "TE_LATE_START ruler put back AST date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ATG ?= {
@@ -181,7 +181,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ATG_sir_rodney_williams }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ATG"
+			debug_log = "TE_LATE_START ruler put back ATG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AUS ?= {
@@ -195,7 +195,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AUS_christian_stocker }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AUS"
+			debug_log = "TE_LATE_START ruler put back AUS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:AZB ?= {
@@ -209,7 +209,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_AZB_ilham_aliyev }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back AZB"
+			debug_log = "TE_LATE_START ruler put back AZB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BAH ?= {
@@ -223,7 +223,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BAH_dame_cynthia_pratt }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BAH"
+			debug_log = "TE_LATE_START ruler put back BAH date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BEL ?= {
@@ -237,7 +237,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BEL_king_philippe }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BEL"
+			debug_log = "TE_LATE_START ruler put back BEL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BEN ?= {
@@ -251,7 +251,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BEN_patrice_talon }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BEN"
+			debug_log = "TE_LATE_START ruler put back BEN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BGD ?= {
@@ -265,7 +265,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BGD_muhammad_yunus }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BGD"
+			debug_log = "TE_LATE_START ruler put back BGD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BHN ?= {
@@ -279,7 +279,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BHN_hamad_bin_isa_al_khalifa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BHN"
+			debug_log = "TE_LATE_START ruler put back BHN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BHT ?= {
@@ -293,7 +293,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BHT_narendra_modi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BHT"
+			debug_log = "TE_LATE_START ruler put back BHT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BHU ?= {
@@ -307,7 +307,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BHU_jigme_khesar_namgyel_wangchuck }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BHU"
+			debug_log = "TE_LATE_START ruler put back BHU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BLZ ?= {
@@ -321,7 +321,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BLZ_froyla_tzalam }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BLZ"
+			debug_log = "TE_LATE_START ruler put back BLZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BOL ?= {
@@ -335,7 +335,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BOL_rodrigo_paz }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BOL"
+			debug_log = "TE_LATE_START ruler put back BOL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BOS ?= {
@@ -349,7 +349,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BOS_borjana_kristo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BOS"
+			debug_log = "TE_LATE_START ruler put back BOS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BRB ?= {
@@ -363,7 +363,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BRB_mia_mottley }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BRB"
+			debug_log = "TE_LATE_START ruler put back BRB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BRD ?= {
@@ -377,7 +377,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BRD_evariste_ndayishimiye }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BRD"
+			debug_log = "TE_LATE_START ruler put back BRD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BRU ?= {
@@ -391,7 +391,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BRU_sultan_hassanal_bolkiah }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BRU"
+			debug_log = "TE_LATE_START ruler put back BRU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BRZ ?= {
@@ -405,7 +405,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BRZ_luiz_inacio_lula_da_silva }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BRZ"
+			debug_log = "TE_LATE_START ruler put back BRZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BST ?= {
@@ -419,7 +419,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BST_king_letsie_iii }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BST"
+			debug_log = "TE_LATE_START ruler put back BST date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BUG ?= {
@@ -433,7 +433,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BUG_yoweri_museveni }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BUG"
+			debug_log = "TE_LATE_START ruler put back BUG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BUL ?= {
@@ -447,7 +447,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BUL_rosen_zhelyazkov }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BUL"
+			debug_log = "TE_LATE_START ruler put back BUL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BUR ?= {
@@ -461,7 +461,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BUR_min_aung_hlaing }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BUR"
+			debug_log = "TE_LATE_START ruler put back BUR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:BYE ?= {
@@ -475,7 +475,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_BYE_alexander_lukashenko }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back BYE"
+			debug_log = "TE_LATE_START ruler put back BYE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CAF ?= {
@@ -489,7 +489,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CAF_faustin_archange_touadera }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CAF"
+			debug_log = "TE_LATE_START ruler put back CAF date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CAM ?= {
@@ -503,7 +503,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CAM_norodom_sihamoni_king }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CAM"
+			debug_log = "TE_LATE_START ruler put back CAM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CAN ?= {
@@ -517,7 +517,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CAN_mary_simon }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CAN"
+			debug_log = "TE_LATE_START ruler put back CAN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CEY ?= {
@@ -531,7 +531,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CEY_anura_kumara_dissanayake }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CEY"
+			debug_log = "TE_LATE_START ruler put back CEY date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CHI ?= {
@@ -545,7 +545,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CHI_jinping_xi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CHI"
+			debug_log = "TE_LATE_START ruler put back CHI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CHL ?= {
@@ -559,7 +559,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CHL_gabriel_boric }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CHL"
+			debug_log = "TE_LATE_START ruler put back CHL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CIV ?= {
@@ -573,7 +573,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CIV_alassane_ouattara }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CIV"
+			debug_log = "TE_LATE_START ruler put back CIV date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CLM ?= {
@@ -587,7 +587,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CLM_gustavo_petro }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CLM"
+			debug_log = "TE_LATE_START ruler put back CLM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CMO ?= {
@@ -601,7 +601,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CMO_azali_assoumani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CMO"
+			debug_log = "TE_LATE_START ruler put back CMO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CMR ?= {
@@ -615,7 +615,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CMR_paul_biya }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CMR"
+			debug_log = "TE_LATE_START ruler put back CMR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:COG ?= {
@@ -629,7 +629,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_COG_denis_sassou_nguesso }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back COG"
+			debug_log = "TE_LATE_START ruler put back COG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:COS ?= {
@@ -643,7 +643,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_COS_rodrigo_chaves }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back COS"
+			debug_log = "TE_LATE_START ruler put back COS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CPV ?= {
@@ -657,7 +657,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CPV_jose_maria_neves }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CPV"
+			debug_log = "TE_LATE_START ruler put back CPV date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CRO ?= {
@@ -671,7 +671,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CRO_andrej_plenkovic }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CRO"
+			debug_log = "TE_LATE_START ruler put back CRO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CUB ?= {
@@ -685,7 +685,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CUB_miguel_diaz_canel }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CUB"
+			debug_log = "TE_LATE_START ruler put back CUB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CYP ?= {
@@ -699,7 +699,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CYP_nikos_christodoulides }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CYP"
+			debug_log = "TE_LATE_START ruler put back CYP date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:CZE ?= {
@@ -713,7 +713,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_CZE_andrej_babis }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back CZE"
+			debug_log = "TE_LATE_START ruler put back CZE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:DEN ?= {
@@ -727,7 +727,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_DEN_king_frederik_x }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back DEN"
+			debug_log = "TE_LATE_START ruler put back DEN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:DJI ?= {
@@ -741,7 +741,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_DJI_ismail_omar_guelleh }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back DJI"
+			debug_log = "TE_LATE_START ruler put back DJI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:DMA ?= {
@@ -755,7 +755,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_DMA_roosevelt_skerrit }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back DMA"
+			debug_log = "TE_LATE_START ruler put back DMA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:DOM ?= {
@@ -769,7 +769,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_DOM_luis_abinader }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back DOM"
+			debug_log = "TE_LATE_START ruler put back DOM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ECU ?= {
@@ -783,7 +783,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ECU_daniel_noboa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ECU"
+			debug_log = "TE_LATE_START ruler put back ECU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:EGY ?= {
@@ -797,7 +797,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_EGY_abdel_fattah_el_sisi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back EGY"
+			debug_log = "TE_LATE_START ruler put back EGY date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ELS ?= {
@@ -811,7 +811,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ELS_nayib_bukele }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ELS"
+			debug_log = "TE_LATE_START ruler put back ELS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:EOT ?= {
@@ -825,7 +825,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_EOT_king_abdullah_ii }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back EOT"
+			debug_log = "TE_LATE_START ruler put back EOT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ERI ?= {
@@ -839,7 +839,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ERI_isaias_afwerki }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ERI"
+			debug_log = "TE_LATE_START ruler put back ERI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:EST ?= {
@@ -853,7 +853,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_EST_kristen_michal }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back EST"
+			debug_log = "TE_LATE_START ruler put back EST date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ETH ?= {
@@ -867,7 +867,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ETH_abiy_ahmed }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ETH"
+			debug_log = "TE_LATE_START ruler put back ETH date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:FIN ?= {
@@ -881,7 +881,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_FIN_petteri_orpo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back FIN"
+			debug_log = "TE_LATE_START ruler put back FIN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:FJI ?= {
@@ -895,7 +895,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_FJI_sitiveni_rabuka }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back FJI"
+			debug_log = "TE_LATE_START ruler put back FJI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:FRA ?= {
@@ -909,7 +909,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_FRA_emmanuel_macron }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back FRA"
+			debug_log = "TE_LATE_START ruler put back FRA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GAB ?= {
@@ -923,7 +923,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GAB_brice_oligui_nguema }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GAB"
+			debug_log = "TE_LATE_START ruler put back GAB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GBR ?= {
@@ -937,7 +937,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GBR_king_charles_iii }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GBR"
+			debug_log = "TE_LATE_START ruler put back GBR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GEO ?= {
@@ -951,7 +951,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GEO_irakli_kobakhidze }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GEO"
+			debug_log = "TE_LATE_START ruler put back GEO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GER ?= {
@@ -965,7 +965,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GER_friedrich_merz }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GER"
+			debug_log = "TE_LATE_START ruler put back GER date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GHA ?= {
@@ -979,7 +979,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GHA_john_mahama }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GHA"
+			debug_log = "TE_LATE_START ruler put back GHA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GIN ?= {
@@ -993,7 +993,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GIN_mamadi_doumbouya }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GIN"
+			debug_log = "TE_LATE_START ruler put back GIN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GMB ?= {
@@ -1007,7 +1007,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GMB_adama_barrow }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GMB"
+			debug_log = "TE_LATE_START ruler put back GMB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GNB ?= {
@@ -1021,7 +1021,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GNB_horta_inta_a_na_man }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GNB"
+			debug_log = "TE_LATE_START ruler put back GNB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GNQ ?= {
@@ -1035,7 +1035,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GNQ_teodoro_obiang_nguema_mbasogo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GNQ"
+			debug_log = "TE_LATE_START ruler put back GNQ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GRD ?= {
@@ -1049,7 +1049,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GRD_dame_cecile_la_grenade }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GRD"
+			debug_log = "TE_LATE_START ruler put back GRD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GRE ?= {
@@ -1063,7 +1063,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GRE_kyriakos_mitsotakis }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GRE"
+			debug_log = "TE_LATE_START ruler put back GRE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GUA ?= {
@@ -1077,7 +1077,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GUA_bernardo_arevalo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GUA"
+			debug_log = "TE_LATE_START ruler put back GUA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:GUY ?= {
@@ -1091,7 +1091,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_GUY_irfaan_ali }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back GUY"
+			debug_log = "TE_LATE_START ruler put back GUY date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:HAI ?= {
@@ -1105,7 +1105,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_HAI_laurent_saint_cyr }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back HAI"
+			debug_log = "TE_LATE_START ruler put back HAI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:HON ?= {
@@ -1119,7 +1119,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_HON_xiomara_castro }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back HON"
+			debug_log = "TE_LATE_START ruler put back HON date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:HOU ?= {
@@ -1133,7 +1133,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_HOU_abdul_malik_al_houthi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back HOU"
+			debug_log = "TE_LATE_START ruler put back HOU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:HUN ?= {
@@ -1147,7 +1147,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_HUN_viktor_orban }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back HUN"
+			debug_log = "TE_LATE_START ruler put back HUN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ICL ?= {
@@ -1161,7 +1161,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ICL_kristrun_frostadottir }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ICL"
+			debug_log = "TE_LATE_START ruler put back ICL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:IDN ?= {
@@ -1175,7 +1175,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_IDN_prabowo_subianto }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back IDN"
+			debug_log = "TE_LATE_START ruler put back IDN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:IRE ?= {
@@ -1189,7 +1189,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_IRE_micheal_martin }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back IRE"
+			debug_log = "TE_LATE_START ruler put back IRE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:IRQ ?= {
@@ -1203,7 +1203,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_IRQ_mohammed_shia_al_sudani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back IRQ"
+			debug_log = "TE_LATE_START ruler put back IRQ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ISR ?= {
@@ -1217,7 +1217,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ISR_benjamin_netanyahu }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ISR"
+			debug_log = "TE_LATE_START ruler put back ISR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ITA ?= {
@@ -1231,7 +1231,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ITA_giorgia_meloni }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ITA"
+			debug_log = "TE_LATE_START ruler put back ITA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:JAM ?= {
@@ -1245,7 +1245,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_JAM_sir_patrick_allen }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back JAM"
+			debug_log = "TE_LATE_START ruler put back JAM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:JAP ?= {
@@ -1259,7 +1259,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_JAP_naruhito_emperor }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back JAP"
+			debug_log = "TE_LATE_START ruler put back JAP date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KAZ ?= {
@@ -1273,7 +1273,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KAZ_kassym_jomart_tokayev }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KAZ"
+			debug_log = "TE_LATE_START ruler put back KAZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KEN ?= {
@@ -1287,7 +1287,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KEN_william_ruto }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KEN"
+			debug_log = "TE_LATE_START ruler put back KEN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KNA ?= {
@@ -1301,7 +1301,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KNA_dame_marcella_liburd }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KNA"
+			debug_log = "TE_LATE_START ruler put back KNA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KON ?= {
@@ -1315,7 +1315,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KON_felix_tshisekedi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KON"
+			debug_log = "TE_LATE_START ruler put back KON date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KOS ?= {
@@ -1329,7 +1329,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KOS_albin_kurti }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KOS"
+			debug_log = "TE_LATE_START ruler put back KOS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KUW ?= {
@@ -1343,7 +1343,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KUW_mishal_al_ahmad_al_sabah }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KUW"
+			debug_log = "TE_LATE_START ruler put back KUW date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:KYR ?= {
@@ -1357,7 +1357,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_KYR_sadyr_japarov }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back KYR"
+			debug_log = "TE_LATE_START ruler put back KYR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LAO ?= {
@@ -1371,7 +1371,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LAO_thongloun_sisoulith }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LAO"
+			debug_log = "TE_LATE_START ruler put back LAO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LAT ?= {
@@ -1385,7 +1385,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LAT_evika_silina }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LAT"
+			debug_log = "TE_LATE_START ruler put back LAT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LBE ?= {
@@ -1399,7 +1399,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LBE_khalifa_haftar }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LBE"
+			debug_log = "TE_LATE_START ruler put back LBE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LBY ?= {
@@ -1413,7 +1413,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LBY_mohamed_al_menfi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LBY"
+			debug_log = "TE_LATE_START ruler put back LBY date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LCA ?= {
@@ -1427,7 +1427,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LCA_errol_charles }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LCA"
+			debug_log = "TE_LATE_START ruler put back LCA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LEB ?= {
@@ -1441,7 +1441,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LEB_nawaf_salam }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LEB"
+			debug_log = "TE_LATE_START ruler put back LEB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LIB ?= {
@@ -1455,7 +1455,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LIB_joseph_boakai }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LIB"
+			debug_log = "TE_LATE_START ruler put back LIB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LIT ?= {
@@ -1469,7 +1469,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LIT_gitanas_nauseda }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LIT"
+			debug_log = "TE_LATE_START ruler put back LIT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:LUX ?= {
@@ -1483,7 +1483,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_LUX_grand_duke_guillaume_v }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back LUX"
+			debug_log = "TE_LATE_START ruler put back LUX date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MAD ?= {
@@ -1497,7 +1497,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MAD_michael_randrianirina }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MAD"
+			debug_log = "TE_LATE_START ruler put back MAD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MAL ?= {
@@ -1511,7 +1511,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MAL_assimi_goita }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MAL"
+			debug_log = "TE_LATE_START ruler put back MAL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MCR ?= {
@@ -1525,7 +1525,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MCR_wesley_simina }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MCR"
+			debug_log = "TE_LATE_START ruler put back MCR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MEX ?= {
@@ -1539,7 +1539,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MEX_claudia_sheinbaum }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MEX"
+			debug_log = "TE_LATE_START ruler put back MEX date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MGL ?= {
@@ -1553,7 +1553,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MGL"
+			debug_log = "TE_LATE_START ruler put back MGL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MHL ?= {
@@ -1567,7 +1567,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MHL_hilda_heine }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MHL"
+			debug_log = "TE_LATE_START ruler put back MHL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MKD ?= {
@@ -1581,7 +1581,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MKD_hristijan_mickoski }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MKD"
+			debug_log = "TE_LATE_START ruler put back MKD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MLD ?= {
@@ -1595,7 +1595,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MLD_mohamed_muizzu }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MLD"
+			debug_log = "TE_LATE_START ruler put back MLD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MLT ?= {
@@ -1609,7 +1609,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MLT_robert_abela }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MLT"
+			debug_log = "TE_LATE_START ruler put back MLT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MLY ?= {
@@ -1623,7 +1623,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MLY_sultan_ibrahim_iskandar }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MLY"
+			debug_log = "TE_LATE_START ruler put back MLY date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MOL ?= {
@@ -1637,7 +1637,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MOL_alexandru_munteanu }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MOL"
+			debug_log = "TE_LATE_START ruler put back MOL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MON ?= {
@@ -1651,7 +1651,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MON_milojko_spajic }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MON"
+			debug_log = "TE_LATE_START ruler put back MON date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MOR ?= {
@@ -1665,7 +1665,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MOR_king_mohammed_vi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MOR"
+			debug_log = "TE_LATE_START ruler put back MOR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MOS ?= {
@@ -1679,7 +1679,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MOS_ibrahim_traore }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MOS"
+			debug_log = "TE_LATE_START ruler put back MOS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MOZ ?= {
@@ -1693,7 +1693,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MOZ_daniel_chapo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MOZ"
+			debug_log = "TE_LATE_START ruler put back MOZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MRT ?= {
@@ -1707,7 +1707,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MRT_mohamed_ould_ghazouani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MRT"
+			debug_log = "TE_LATE_START ruler put back MRT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MUS ?= {
@@ -1721,7 +1721,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MUS_navin_ramgoolam }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MUS"
+			debug_log = "TE_LATE_START ruler put back MUS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:MWI ?= {
@@ -1735,7 +1735,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_MWI_peter_mutharika }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back MWI"
+			debug_log = "TE_LATE_START ruler put back MWI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NEP ?= {
@@ -1749,7 +1749,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NEP_sushila_karki }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NEP"
+			debug_log = "TE_LATE_START ruler put back NEP date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NER ?= {
@@ -1763,7 +1763,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NER_abdourahamane_tiani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NER"
+			debug_log = "TE_LATE_START ruler put back NER date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NET ?= {
@@ -1777,7 +1777,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NET_king_willem_alexander }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NET"
+			debug_log = "TE_LATE_START ruler put back NET date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NIC ?= {
@@ -1791,7 +1791,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NIC_daniel_ortega }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NIC"
+			debug_log = "TE_LATE_START ruler put back NIC date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NIG ?= {
@@ -1805,7 +1805,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NIG_bola_tinubu }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NIG"
+			debug_log = "TE_LATE_START ruler put back NIG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NKO ?= {
@@ -1819,7 +1819,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NKO_jong_un_kim }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NKO"
+			debug_log = "TE_LATE_START ruler put back NKO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NMB ?= {
@@ -1833,7 +1833,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NMB_netumbo_nandi_ndaitwah }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NMB"
+			debug_log = "TE_LATE_START ruler put back NMB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NOR ?= {
@@ -1847,7 +1847,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NOR_king_harald_v }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NOR"
+			debug_log = "TE_LATE_START ruler put back NOR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NRU ?= {
@@ -1861,7 +1861,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NRU_david_adeang }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NRU"
+			debug_log = "TE_LATE_START ruler put back NRU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:NZL ?= {
@@ -1875,7 +1875,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_NZL_dame_cindy_kiro }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back NZL"
+			debug_log = "TE_LATE_START ruler put back NZL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:OMA ?= {
@@ -1889,7 +1889,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_OMA_haitham_bin_tariq_al_said }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back OMA"
+			debug_log = "TE_LATE_START ruler put back OMA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PAK ?= {
@@ -1903,7 +1903,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PAK_shehbaz_sharif }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PAK"
+			debug_log = "TE_LATE_START ruler put back PAK date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PAL ?= {
@@ -1917,7 +1917,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PAL_mahmoud_abbas }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PAL"
+			debug_log = "TE_LATE_START ruler put back PAL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PER ?= {
@@ -1931,7 +1931,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PER_ali_khamenei }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PER"
+			debug_log = "TE_LATE_START ruler put back PER date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PEU ?= {
@@ -1945,7 +1945,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PEU_jose_jeri }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PEU"
+			debug_log = "TE_LATE_START ruler put back PEU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PHI ?= {
@@ -1959,7 +1959,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PHI_ferdinand_marcos_jr }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PHI"
+			debug_log = "TE_LATE_START ruler put back PHI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PNM ?= {
@@ -1973,7 +1973,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PNM_jose_raul_mulino }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PNM"
+			debug_log = "TE_LATE_START ruler put back PNM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:POL ?= {
@@ -1987,7 +1987,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_POL_donald_tusk }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back POL"
+			debug_log = "TE_LATE_START ruler put back POL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:POR ?= {
@@ -2001,7 +2001,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_POR_marcelo_rebelo_de_sousa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back POR"
+			debug_log = "TE_LATE_START ruler put back POR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PPU ?= {
@@ -2015,7 +2015,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PPU_sir_bob_dadae }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PPU"
+			debug_log = "TE_LATE_START ruler put back PPU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:PRG ?= {
@@ -2029,7 +2029,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_PRG_santiago_pena }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back PRG"
+			debug_log = "TE_LATE_START ruler put back PRG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:QTR ?= {
@@ -2043,7 +2043,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_QTR_tamim_bin_hamad_al_thani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back QTR"
+			debug_log = "TE_LATE_START ruler put back QTR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ROM ?= {
@@ -2057,7 +2057,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ROM_nicusor_dan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ROM"
+			debug_log = "TE_LATE_START ruler put back ROM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:RSF ?= {
@@ -2071,7 +2071,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_RSF_mohamed_hamdan_dagalo }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back RSF"
+			debug_log = "TE_LATE_START ruler put back RSF date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:RUS ?= {
@@ -2085,7 +2085,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_RUS_vladimir_putin }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back RUS"
+			debug_log = "TE_LATE_START ruler put back RUS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:RWD ?= {
@@ -2099,7 +2099,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_RWD_paul_kagame }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back RWD"
+			debug_log = "TE_LATE_START ruler put back RWD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SAF ?= {
@@ -2113,7 +2113,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SAF_cyril_ramaphosa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SAF"
+			debug_log = "TE_LATE_START ruler put back SAF date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SAH ?= {
@@ -2127,7 +2127,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SAH_brahim_ghali }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SAH"
+			debug_log = "TE_LATE_START ruler put back SAH date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SDF ?= {
@@ -2141,7 +2141,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SDF_mazloum_abdi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SDF"
+			debug_log = "TE_LATE_START ruler put back SDF date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SDS ?= {
@@ -2155,7 +2155,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SDS_salva_kiir_mayardit }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SDS"
+			debug_log = "TE_LATE_START ruler put back SDS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SEN ?= {
@@ -2169,7 +2169,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SEN_bassirou_diomaye_faye }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SEN"
+			debug_log = "TE_LATE_START ruler put back SEN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SER ?= {
@@ -2183,7 +2183,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SER_uro_macut }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SER"
+			debug_log = "TE_LATE_START ruler put back SER date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SGP ?= {
@@ -2197,7 +2197,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SGP_wong_lawrence }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SGP"
+			debug_log = "TE_LATE_START ruler put back SGP date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SIA ?= {
@@ -2211,7 +2211,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SIA_king_vajiralongkorn }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SIA"
+			debug_log = "TE_LATE_START ruler put back SIA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SIL ?= {
@@ -2225,7 +2225,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SIL_julius_maada_bio }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SIL"
+			debug_log = "TE_LATE_START ruler put back SIL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SKO ?= {
@@ -2239,7 +2239,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SKO_jae_myung_lee }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SKO"
+			debug_log = "TE_LATE_START ruler put back SKO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SLB ?= {
@@ -2253,7 +2253,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SLB_sir_david_tiva_kapu }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SLB"
+			debug_log = "TE_LATE_START ruler put back SLB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SLO ?= {
@@ -2267,7 +2267,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SLO_robert_golob }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SLO"
+			debug_log = "TE_LATE_START ruler put back SLO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SLV ?= {
@@ -2281,7 +2281,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SLV_robert_fico }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SLV"
+			debug_log = "TE_LATE_START ruler put back SLV date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SOL ?= {
@@ -2295,7 +2295,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SOL_abdirahman_mohamed_abdullahi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SOL"
+			debug_log = "TE_LATE_START ruler put back SOL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SOM ?= {
@@ -2309,7 +2309,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SOM_hassan_sheikh_mohamud }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SOM"
+			debug_log = "TE_LATE_START ruler put back SOM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SPA ?= {
@@ -2323,7 +2323,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SPA_king_felipe_vi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SPA"
+			debug_log = "TE_LATE_START ruler put back SPA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SRN ?= {
@@ -2337,7 +2337,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SRN_jennifer_geerlings_simons }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SRN"
+			debug_log = "TE_LATE_START ruler put back SRN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:STP ?= {
@@ -2351,7 +2351,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_STP_carlos_vila_nova }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back STP"
+			debug_log = "TE_LATE_START ruler put back STP date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SUD ?= {
@@ -2365,7 +2365,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SUD_abdel_fattah_al_burhan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SUD"
+			debug_log = "TE_LATE_START ruler put back SUD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SWE ?= {
@@ -2379,7 +2379,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SWE_king_carl_xvi_gustaf }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SWE"
+			debug_log = "TE_LATE_START ruler put back SWE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SWI ?= {
@@ -2393,7 +2393,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SWI_guy_parmelin }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SWI"
+			debug_log = "TE_LATE_START ruler put back SWI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SWZ ?= {
@@ -2407,7 +2407,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SWZ_king_mswati_iii }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SWZ"
+			debug_log = "TE_LATE_START ruler put back SWZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SYC ?= {
@@ -2421,7 +2421,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SYC_patrick_herminie }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SYC"
+			debug_log = "TE_LATE_START ruler put back SYC date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SYE ?= {
@@ -2435,7 +2435,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SYE_aidarus_al_zubaidi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SYE"
+			debug_log = "TE_LATE_START ruler put back SYE date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:SYR ?= {
@@ -2449,7 +2449,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_SYR_ahmed_al_sharaa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back SYR"
+			debug_log = "TE_LATE_START ruler put back SYR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TCD ?= {
@@ -2463,7 +2463,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TCD_mahamat_idriss_deby }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TCD"
+			debug_log = "TE_LATE_START ruler put back TCD date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TGO ?= {
@@ -2477,7 +2477,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TGO_faure_gnassingbe }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TGO"
+			debug_log = "TE_LATE_START ruler put back TGO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TJI ?= {
@@ -2491,7 +2491,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TJI_emomali_rahmon }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TJI"
+			debug_log = "TE_LATE_START ruler put back TJI date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TLS ?= {
@@ -2505,7 +2505,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TLS_jose_ramos_horta }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TLS"
+			debug_log = "TE_LATE_START ruler put back TLS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TNC ?= {
@@ -2519,7 +2519,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TNC_tufan_erhurman }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TNC"
+			debug_log = "TE_LATE_START ruler put back TNC date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TNG ?= {
@@ -2533,7 +2533,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TNG_king_tupou_vi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TNG"
+			debug_log = "TE_LATE_START ruler put back TNG date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TRC ?= {
@@ -2547,7 +2547,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TRC_serdar_berdimuhamedow }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TRC"
+			debug_log = "TE_LATE_START ruler put back TRC date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TSW ?= {
@@ -2561,7 +2561,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TSW_duma_boko }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TSW"
+			debug_log = "TE_LATE_START ruler put back TSW date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TTO ?= {
@@ -2575,7 +2575,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TTO_kamla_persad_bissessar }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TTO"
+			debug_log = "TE_LATE_START ruler put back TTO date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TUN ?= {
@@ -2589,7 +2589,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TUN_kais_saied }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TUN"
+			debug_log = "TE_LATE_START ruler put back TUN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TUR ?= {
@@ -2603,7 +2603,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TUR_recep_tayyip_erdogan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TUR"
+			debug_log = "TE_LATE_START ruler put back TUR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TVL ?= {
@@ -2617,7 +2617,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TVL_sir_tofiga_vaevalu_falani }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TVL"
+			debug_log = "TE_LATE_START ruler put back TVL date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TWN ?= {
@@ -2631,7 +2631,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TWN_ching_te_lai }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TWN"
+			debug_log = "TE_LATE_START ruler put back TWN date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:TZA ?= {
@@ -2645,7 +2645,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_TZA_samia_suluhu_hassan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back TZA"
+			debug_log = "TE_LATE_START ruler put back TZA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:UKR ?= {
@@ -2659,7 +2659,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_UKR_volodymyr_zelenskyy }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back UKR"
+			debug_log = "TE_LATE_START ruler put back UKR date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:URU ?= {
@@ -2673,7 +2673,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_URU_yamandu_orsi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back URU"
+			debug_log = "TE_LATE_START ruler put back URU date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:USA ?= {
@@ -2687,7 +2687,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_USA_donald_trump }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back USA"
+			debug_log = "TE_LATE_START ruler put back USA date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:UWS ?= {
@@ -2701,7 +2701,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_UWS_youxiang_bao }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back UWS"
+			debug_log = "TE_LATE_START ruler put back UWS date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:UZB ?= {
@@ -2715,7 +2715,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_UZB_shavkat_mirziyoyev }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back UZB"
+			debug_log = "TE_LATE_START ruler put back UZB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:VCT ?= {
@@ -2729,7 +2729,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_VCT_dame_susan_dougan }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back VCT"
+			debug_log = "TE_LATE_START ruler put back VCT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:VNM ?= {
@@ -2743,7 +2743,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_VNM_lam_to }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back VNM"
+			debug_log = "TE_LATE_START ruler put back VNM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:VNT ?= {
@@ -2757,7 +2757,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_VNT_jotham_napat }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back VNT"
+			debug_log = "TE_LATE_START ruler put back VNT date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:VNZ ?= {
@@ -2771,7 +2771,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_VNZ_nicolas_maduro }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back VNZ"
+			debug_log = "TE_LATE_START ruler put back VNZ date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:WSM ?= {
@@ -2785,7 +2785,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_WSM_laauli_leuatea_schmidt }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back WSM"
+			debug_log = "TE_LATE_START ruler put back WSM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:YEM ?= {
@@ -2799,7 +2799,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_YEM_rashad_al_alimi }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back YEM"
+			debug_log = "TE_LATE_START ruler put back YEM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ZIM ?= {
@@ -2813,7 +2813,7 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ZIM_emmerson_mnangagwa }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ZIM"
+			debug_log = "TE_LATE_START ruler put back ZIM date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	c:ZMB ?= {
@@ -2827,311 +2827,1223 @@ te_modern_start_restore_rulers = {
 				limit = { has_template = te_modern_start_ZMB_hakainde_hichilema }
 				set_character_as_ruler = yes
 			}
-			debug_log = "TE_LATE_START ruler put back ZMB"
+			debug_log = "TE_LATE_START ruler put back ZMB date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
 
-# Ten days in: a parliamentary government the AI may not reshuffle before its election, or for two years
+# Eleven days in: governments the AI may not change before their election, or for two years
 te_modern_start_settle_governments = {
+	c:ABK ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ABU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:AFC ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:AFG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:AGO ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 589 }
+		}
+	}
 	c:ALB ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ALD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ARA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ARG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 650 }
+		}
+	}
+	c:ARK ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:ARM ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 146 }
+		}
+	}
+	c:AST ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ATG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 108 }
 		}
 	}
 	c:AUS ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:AZB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BAH ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 120 }
+		}
+	}
+	c:BEL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BEN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 90 }
 		}
 	}
 	c:BGD ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 31 }
+		}
+	}
+	c:BHN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:BHT ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BHU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BLZ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BOL ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:BOS ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 265 }
 		}
 	}
 	c:BRB ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 30 }
+		}
+	}
+	c:BRD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 476 }
+		}
+	}
+	c:BRU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BRZ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 265 }
+		}
+	}
+	c:BST ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 641 }
+		}
+	}
+	c:BUG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 3 }
 		}
 	}
 	c:BUL ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 97 }
+		}
+	}
+	c:BUR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:BYE ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CAF ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CAM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CAN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CEY ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CHI ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CHL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CIV ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CLM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 139 }
+		}
+	}
+	c:CMO ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CMR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:COG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 62 }
+		}
+	}
+	c:COS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 20 }
+		}
+	}
+	c:CPV ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 307 }
 		}
 	}
 	c:CRO ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CUB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:CYP ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:CZE ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:DEN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 71 }
+		}
+	}
+	c:DJI ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 88 }
 		}
 	}
 	c:DMA ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:DOM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ECU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:EGY ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ELS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 412 }
+		}
+	}
+	c:EOT ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ERI ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:EST ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 419 }
 		}
 	}
 	c:ETH ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 140 }
 		}
 	}
 	c:FIN ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 461 }
 		}
 	}
 	c:FJI ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 390 }
+		}
+	}
+	c:FRA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 461 }
+		}
+	}
+	c:GAB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GBR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:GEO ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:GER ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GHA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GIN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GMB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 327 }
+		}
+	}
+	c:GNB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GNQ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:GRD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 687 }
 		}
 	}
 	c:GRE ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 559 }
+		}
+	}
+	c:GUA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 531 }
 		}
 	}
 	c:GUY ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:HAI ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:HON ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:HOU ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:HUN ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 90 }
 		}
 	}
 	c:ICL ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:IDN ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:IRE ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:IRQ ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:ISR ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 288 }
 		}
 	}
 	c:ITA ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 709 }
+		}
+	}
+	c:JAM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:JAP ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 27 }
+		}
+	}
+	c:KAZ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:KEN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 575 }
+		}
+	}
+	c:KNA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 580 }
+		}
+	}
+	c:KON ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:KOS ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:KUW ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:KYR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 380 }
+		}
+	}
+	c:LAO ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 41 }
 		}
 	}
 	c:LAT ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 264 }
+		}
+	}
+	c:LBE ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:LBY ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:LCA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:LEB ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:LIB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:LIT ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:LUX ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MAD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MAL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MCR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 414 }
+		}
+	}
+	c:MEX ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MGL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 519 }
 		}
 	}
 	c:MHL ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 672 }
 		}
 	}
 	c:MKD ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MLD ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:MLT ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 138 }
+		}
+	}
+	c:MLY ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:MOL ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:MON ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 534 }
+		}
+	}
+	c:MOR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MOS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MOZ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MRT ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:MUS ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:MWI ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:NEP ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 52 }
+		}
+	}
+	c:NER ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NET ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NIC ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NIG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 369 }
+		}
+	}
+	c:NKO ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NMB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NOR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:NRU ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:NZL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 299 }
+		}
+	}
+	c:OMA ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:PAK ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:PAL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:PER ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:PEU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 90 }
+		}
+	}
+	c:PHI ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:PNM ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:POL ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 668 }
+		}
+	}
+	c:POR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 6 }
+		}
+	}
+	c:PPU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 549 }
+		}
+	}
+	c:PRG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:QTR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ROM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:RSF ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:RUS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:RWD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:SAF ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SAH ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SDF ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SDS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SEN ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:SER ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 286 }
 		}
 	}
 	c:SGP ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SIA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 27 }
+		}
+	}
+	c:SIL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SKO ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SLB ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:SLO ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 69 }
 		}
 	}
 	c:SLV ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 624 }
+		}
+	}
+	c:SOL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SOM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SPA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 587 }
 		}
 	}
 	c:SRN ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:STP ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 188 }
+		}
+	}
+	c:SUD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SWE ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 244 }
 		}
 	}
 	c:SWI ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 650 }
+		}
+	}
+	c:SWZ ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SYC ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SYE ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:SYR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TCD ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:TGO ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TJI ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 641 }
+		}
+	}
+	c:TLS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 427 }
+		}
+	}
+	c:TNC ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TNG ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TRC ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:TSW ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:TTO ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TUN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TUR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TVL ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TWN ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:TZA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:UKR ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:URU ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:USA ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:UWS ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:UZB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:VCT ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:VNM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 62 }
 		}
 	}
 	c:VNT ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:VNZ ?= {
+		if = {
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
 		}
 	}
 	c:WSM ?= {
 		if = {
-			limit = { is_player = no government_transfer_of_power = parliamentary_elective }
+			limit = { is_player = no }
 			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:YEM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ZIM ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 730 }
+		}
+	}
+	c:ZMB ?= {
+		if = {
+			limit = { is_player = no }
+			add_modifier = { name = te_modern_start_settled_government days = 213 }
 		}
 	}
 }
