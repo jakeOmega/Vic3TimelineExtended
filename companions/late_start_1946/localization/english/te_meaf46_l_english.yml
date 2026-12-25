@@ -407,8 +407,8 @@
  te_meaf46.98.c:0 "France stays in Tunis and in Rabat."
  # Algeria
  te_meaf46.110.t:0 "The Statute of Algeria"
- te_meaf46.110.d:0 "A million Europeans and eight million Muslims live in Algeria, which our law calls three departments of France. The Assembly in Paris has a statute for it: an Algerian Assembly of 120 members, sixty elected by the Europeans and sixty by everyone else. The settlers' deputies call that the end of French Algeria. Ferhat Abbas, who asks for an Algerian republic tied to France, says that it makes one European worth eight Muslims."
- te_meaf46.110.f:0 "To the printer at Algiers. Ballots for the first college are to be on white paper. For the second college we had asked for blue, and have now been told that blue suggests a difference. Please print them on white as well, but smaller. The names of Muslim candidates must be checked by somebody who can read them. At the last municipal election a man in Sétif was returned under the name of his street. The bill goes to the prefecture and not, as last time, to the winner."
+ te_meaf46.110.d:0 "A million Europeans and eight million Muslims live in Algeria, which our law calls three departments of France. The Assembly in Paris has a statute for it: an Algerian Assembly of 120 members, sixty elected by the Europeans and sixty by everyone else. The settlers' deputies call that the end of French Algeria. Ferhat Abbas, who asks for an Algerian republic tied to France, says that it makes one European worth eight Muslims." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
+ te_meaf46.110.f:0 "To the printer at Algiers. Ballots for the first college are to be on white paper. For the second college we had asked for blue, and have now been told that blue suggests a difference. Please print them on white as well, but smaller. The names of Muslim candidates must be checked by somebody who can read them. At the last municipal election a man in Sétif was returned under the name of his street. The bill goes to the prefecture and not, as last time, to the winner." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46.110.a:0 "Two colleges, sixty seats each."
  te_meaf46.110.b:0 "One list of voters, and one vote each."
  te_meaf46.110.c:0 "No assembly. Algeria is governed from Paris."
@@ -474,7 +474,7 @@
  te_meaf46.120.e:0 "Algeria is independent. The army comes home."
  te_meaf46.121.t:0 "The Voice of the Arabs"
  te_meaf46.121.d:0 "The first proclamation of Algeria's National Liberation Front was read out on Cairo's radio, and all of North Africa heard it. Its men rent rooms here. They have brought a list: rifles, a small ship to carry them, somewhere to train, and an hour on the radio every evening. The French ambassador has called twice about the radio alone. He mentioned the weapons that France could sell to Israel."
- te_meaf46.121.f:0 "Studio 4, the evening program for North Africa. 8:00, the Quran, seven minutes. 8:07, communiqué from the mountains. Mr. Ahmed will bring it himself, probably late, and he is not to be corrected on air, his Arabic is his own affair. 8:15, song. Not the one about the Nile again. 8:20, the names of French officers and where their families live has been struck out by the director. Play a second song. 8:28, greetings to listeners in Oran. 8:30, close. The Moroccan gentlemen want equal time and may have Thursday."
+ te_meaf46.121.f:0 "Studio 4, the evening program for North Africa. 8:00, the Quran, seven minutes. 8:07, communiqué from the mountains. Mr. Ahmed will bring it himself, probably late, and he is not to be corrected on air, his Arabic is his own affair. 8:15, song. Not the one about the Nile again. 8:20, the names of French officers and where their families live has been struck out by the director. Play a second song. 8:28, greetings to listeners in Oran. 8:30, close. The Moroccan gentlemen want equal time and may have Thursday." # REVIEWED 2026-12-24 (faith_scene): only Egypt gets it, and the people named are real
  te_meaf46.121.a:0 "The radio, and the rifles too."
  te_meaf46.121.b:0 "The radio. Words are cheap."
  te_meaf46.121.c:0 "Neither. It isn't our war."
@@ -503,7 +503,7 @@
  te_meaf46.125.b:0 "Ben Khedda. The government stays with civilians."
  te_meaf46.125.c:0 "An elected assembly first, and Ferhat Abbas to lead it."
  te_meaf46.126.t:0 "The Men Who Fought for Us"
- te_meaf46.126.d:0 "More than 200,000 Muslims carried arms for France in Algeria, as soldiers, policemen or harkis, the village troops hired by the month. The FLN has promised to leave them alone. Already some are being killed, with their families, and their officers write to ask for ships. The minister for Algeria has an order ready: nobody is to be brought to France on an officer's own account, and those who land without papers are to be sent back."
+ te_meaf46.126.d:0 "More than 200,000 Muslims carried arms for France in Algeria, as soldiers, policemen or harkis, the village troops hired by the month. The FLN has promised to leave them alone. Already some are being killed, with their families, and their officers write to ask for ships. The minister for Algeria has an order ready: nobody is to be brought to France on an officer's own account, and those who land without papers are to be sent back." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46.126.f:0 "My dear Father, I have done something that I will have to answer for. I had orders to take in my men's rifles and give each of them a paper and some money. I took in the rifles. Then I signed out four trucks, for a football match in Oran, and put forty-three people in them, my nineteen men and the families that would come. The sergeant's mother brought her loom. There is a ship tonight whose captain is from Saint-Malo. Can you find room in the big barn, and not tell the prefect until I write again?"
  te_meaf46.126.a:0 "Nobody comes to France without orders."
  te_meaf46.126.b:0 "Bring them over, and their families."
@@ -519,7 +519,7 @@
  te_meaf46.128.a:0 "Seize it."
  te_meaf46.128.b:0 "Leave it on sale, and find out if it's true."
  te_meaf46.129.t:0 "The Night Belongs to Them"
- te_meaf46.129.d:0 "By day the army holds the towns of Algeria and the roads between them, if the convoy is large enough. At night it holds its own barracks. In the villages the FLN collects the taxes, marries people and tries thieves. Whole companies of our Muslim riflemen have gone over with their weapons. The general staff has done its sums and wants a third as many men again. A former minister, just back from Tunis, says that the FLN would talk."
+ te_meaf46.129.d:0 "By day the army holds the towns of Algeria and the roads between them, if the convoy is large enough. At night it holds its own barracks. In the villages the FLN collects the taxes, marries people and tries thieves. Whole companies of our Muslim riflemen have gone over with their weapons. The general staff has done its sums and wants a third as many men again. A former minister, just back from Tunis, says that the FLN would talk." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46.129.f:0 "\"I'll tell you how we knew. The mail. I was postmaster at Aïn Bessem for eleven years, and people always came to me about their taxes, could they pay in August, could I write to the prefect for them. One spring nobody came. So I asked the baker, are you all rich now? No, he said, it's paid. Paid to whom? He gave me my bread. That week the letters for France started to come in already stamped, very neat, with the French stamps upside down, all of them. I franked them. What else could I do?\""
  te_meaf46.129.a:0 "Talk to them."
  te_meaf46.129.b:0 "More men, for as long as it takes."
@@ -740,7 +740,7 @@
  te_meaf46_name_bourguiba:0 "Bourguiba"
  te_meaf46_name_salah:0 "Salah"
  te_meaf46_name_ben_youssef:0 "Ben Youssef"
- te_meaf46_tt_two_colleges:0 "Europeans and Muslims each elect half of the Algerian Assembly, in April 1948."
+ te_meaf46_tt_two_colleges:0 "Europeans and Muslims each elect half of the Algerian Assembly, in April 1948." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46_tt_one_list:0 "Every adult in Algeria has the same vote."
  te_meaf46_tt_alg_grievance:0 "Algeria's young nationalists lose faith in elections."
  te_meaf46_tt_honest_count:0 "Ferhat Abbas and Messali Hadj have a voice in the Algerian Assembly."
@@ -1082,7 +1082,7 @@
  te_meaf46_un_debate:0 "A Debate at the United Nations"
  te_meaf46_un_debate_desc:0 "The General Assembly is discussing France's rule in North Africa."
  te_meaf46_statute_of_algeria:0 "Two Colleges"
- te_meaf46_statute_of_algeria_desc:0 "Algeria's Muslims have their own half of an assembly, and find it a small one."
+ te_meaf46_statute_of_algeria_desc:0 "Algeria's Muslims have their own half of an assembly, and find it a small one." # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46_one_list:0 "One List of Voters"
  te_meaf46_one_list_desc:0 "Everyone in Algeria votes on the same list, and the settlers' newspapers write of nothing else."
  te_meaf46_ready_made_result:0 "Ready-Made Results"
@@ -1141,7 +1141,7 @@
  te_meaf46_harkis_brought_desc:0 "Families from the Aurès live in army huts in the south, and wait for work."
  te_meaf46_one_law:0 "One Law"
  te_meaf46_one_law_desc:0 "Everyone here has the same vote and the same courts as in France."
- te_meaf46_deputies_from_algeria:0 "A Hundred Muslim Deputies"
+ te_meaf46_deputies_from_algeria:0 "A Hundred Muslim Deputies" # REVIEWED 2026-12-24 (faith_scene): Muslims were a class of voter and of person in the law of French Algeria
  te_meaf46_deputies_from_algeria_desc:0 "Algeria's deputies hold the balance in the Assembly in Paris."
  te_meaf46_as_before:0 "As Before"
  te_meaf46_as_before_desc:0 "The mayor is the same, and so is the policeman."

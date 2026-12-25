@@ -2116,7 +2116,10 @@ te_meaf46_alg_offensive = {
 
 # Scope: France. te_meaf46.141 seats him again once the law has picked a president of its own
 te_meaf46_call_de_gaulle = {
+	ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	hidden_effect = {
+		# Ends the entry about the Fourth Republic, if it still runs (te_amer46_effects.txt)
+		set_global_variable = { name = te_amer46_degaulle value = 3 }
 		te_meaf46_seat_de_gaulle = yes
 		trigger_event = { id = te_meaf46.141 days = 3 }
 	}
@@ -2176,7 +2179,7 @@ te_meaf46_found_algeria = {
 	}
 }
 
-# Scope: France. SHARE of the settlers goes to France within weeks (the main mod's decol_settler_exodus), and the rest
+# Scope: France. SHARE of the settlers goes to France at once (the main mod's decol_settler_exodus), and the rest
 # may follow (decolonization_events.23). RESULT as in te_meaf46_end_algeria
 te_meaf46_algeria_leaves = {
 	te_meaf46_end_algeria = { RESULT = $RESULT$ }
