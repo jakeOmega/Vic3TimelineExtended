@@ -108,6 +108,13 @@ te_ls_under_four_powers = {
 	country_liberty_desire_add = -0.6
 }
 
+# The United States for its first ten years. Four guarantees, Truman's two and West Germany's treaties cost it some 375 a week,
+# and in the twenty-fourth test game, without them, it had 243 to spare at the end of 1947 and 138 at the end of 1950
+te_late_start_american_reach = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 250
+}
+
 # West Germany from its founding until America has decided about its army (te_ls_statute_begins, te_ls_statute_ends). The
 # Occupation Statute of 1949 kept disarmament, foreign affairs and atomic research for the three powers
 te_ls_occupation_statute = {
