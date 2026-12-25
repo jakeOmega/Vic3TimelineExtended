@@ -1,4 +1,5 @@
 """companions/modern_start_2026: armies, navies and nuclear weapons fit the map, the tables and the main mod."""
+import json
 import re
 import unittest
 from unittest import mock
@@ -86,6 +87,33 @@ class ModernStartForcesTest(unittest.TestCase):
     def test_armies_at_war_draft_on_their_own_scale(self):
         held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
         self.assertEqual(AT_WAR, set(held))
+
+    def test_draft_is_cut_below_what_technologies_add(self):
+        """Modifiers add up, so a cut to a fifth has to outweigh the technologies' bonus as well."""
+        techs = json.dumps(json.loads(read(REPO / "vanilla_parsed" / "common" / "technologies.json")))
+        bonus = sum(float(x) for x in re.findall(r'"state_conscription_rate_mult": \["=", "([\d.]+)"\]', techs))
+        modifiers = read(MOD / "common" / "static_modifiers" / "te_modern_start_modifiers.txt")
+        cut = float(re.search(r"state_conscription_rate_mult = (-[\d.]+)", modifiers)[1])
+        self.assertAlmostEqual(0.2, (1 + bonus + cut) / (1 + bonus))
+
+    def test_battles_and_goals_are_slower_than_vanillas(self):
+        vanilla = json.loads(read(REPO / "vanilla_parsed" / "defines.json"))
+        text = read(MOD / "common" / "defines" / "zz_te_modern_start_defines.txt")
+        for group, name in (("NMilitary", "BATTLE_LETHALITY_MIN"), ("NMilitary", "BATTLE_LETHALITY_MAX"),
+                            ("NMilitary", "MIN_MANPOWER_CASUALTY_PER_ROUND"), ("NWar", "DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK")):
+            block = re.search(rf"^{group} = \{{\n(.*?)^\}}", text, flags=re.M | re.S)[1]
+            ours = float(re.search(rf"^\t{name} = ([\d.]+)", block, flags=re.M)[1])
+            self.assertAlmostEqual(float(vanilla[group][name]) / 5, ours, msg=name)
+
+    def test_irredentism_trigger_is_the_main_mods_with_the_wait_added(self):
+        name = "00_a_te_modern_start_irredentism_triggers.txt"
+        self.assertLess(name, "irredentism_triggers.txt")
+        body = re.compile(r"^irredentist_unifier_can_act = \{\n.*?^\}", flags=re.M | re.S)
+        main = body.search(read(REPO / "common" / "scripted_triggers" / "irredentism_triggers.txt"))[0]
+        copy = body.search(read(MOD / "common" / "scripted_triggers" / name))[0]
+        added = re.compile(r"\t# Added: .*\n\tOR = \{\n\t\tis_ai = no\n\t\tte_ai_may_found_unions = yes\n\t\}\n")
+        self.assertEqual(1, len(added.findall(copy)))
+        self.assertEqual(main, added.sub("", copy))
 
     def test_the_hold_on_first_use_is_kept_up(self):
         keep = self.script.split("te_modern_start_keep_nuclear_hold = {")[1].split("\n}")[0]

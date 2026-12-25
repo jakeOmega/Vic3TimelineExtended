@@ -94,3 +94,47 @@ te_modern_start_army_rsf = {
 		add = c:RSF.army_size_including_raised_conscripts
 	}
 }
+
+# Country scope: the army's strength in percent of what te_modern_start_fronts_note wrote down
+te_modern_start_strength_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_modern_start_strength
+			var:te_modern_start_strength > 0
+		}
+		value = army_power_projection
+		divide = var:te_modern_start_strength
+		multiply = 100
+	}
+}
+
+# No scope: the same for each of the four, 0 for a country that is gone
+te_modern_start_strength_rus = {
+	value = 0
+	if = {
+		limit = { exists = c:RUS }
+		add = c:RUS.te_modern_start_strength_now
+	}
+}
+te_modern_start_strength_ukr = {
+	value = 0
+	if = {
+		limit = { exists = c:UKR }
+		add = c:UKR.te_modern_start_strength_now
+	}
+}
+te_modern_start_strength_sud = {
+	value = 0
+	if = {
+		limit = { exists = c:SUD }
+		add = c:SUD.te_modern_start_strength_now
+	}
+}
+te_modern_start_strength_rsf = {
+	value = 0
+	if = {
+		limit = { exists = c:RSF }
+		add = c:RSF.te_modern_start_strength_now
+	}
+}

@@ -1,0 +1,47 @@
+﻿# A copy of a trigger of the main mod's irredentism_triggers.txt with one test added. This file sorts before that one, and the first
+# definition of a scripted trigger wins. test_modern_start_forces.py fails when the main mod's changes.
+
+# Country scope (ROOT only): may this country press others of its culture for land? Today's countries share cultures and homelands
+# widely. In the sixth test game Venezuela handed Zulia to Colombia by treaty in August 2026, the peaceful answer to the demand of
+# irredentism.1. The main mod holds the AI's unions back by te_ai_may_found_unions but not these events
+irredentist_unifier_can_act = {
+	# Added: the AI waits, as it does for its unions
+	OR = {
+		is_ai = no
+		te_ai_may_found_unions = yes
+	}
+	OR = {
+		# Law-based drivers
+		has_law = law_type:law_ethnostate
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_council_republic
+		has_law = law_type:law_multicultural
+
+		# Leader-ideology drivers across any ruling IG. `leader ?=`, read once: a
+		# bare `leader = { }` on an IG with no leader logs "Could not get leader
+		# of interest group" and "Event target link 'leader' returned an unset
+		# scope" for every read (Pudukottai's Zamindars, 220 lines over nine
+		# months, 2026-11-12), though it does come out false.
+		any_interest_group = {
+			is_in_government = yes
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_jingoist_leader
+					has_ideology = ideology:ideology_fascist
+					has_ideology = ideology:ideology_ethno_nationalist
+					has_ideology = ideology:ideology_communist_leader
+					has_ideology = ideology:ideology_vanguardist
+					has_ideology = ideology:ideology_market_liberal
+					has_ideology = ideology:ideology_humanitarian
+					has_ideology = ideology:ideology_republican_leader
+					has_ideology = ideology:ideology_pacifist
+					has_ideology = ideology:ideology_anarchist
+					has_ideology = ideology:ideology_reformer
+				}
+			}
+		}
+
+		# Existing China-style JE drivers
+		has_journal_entry = je_reunify_china
+	}
+}
