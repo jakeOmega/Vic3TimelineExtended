@@ -307,6 +307,7 @@ te_civil_war_on_won = {
 		gm_repair_after_civil_war = yes			# Grand Monuments: adopt the loser's monuments
 		te_tax_repair_after_civil_war = yes		# Legislated tax code: the winner's code applies
 		te_nz_repair_after_civil_war = yes		# Nationalization: claims, debts and agreements that name the loser
+		te_ln_repair_after_civil_war = yes		# Loans between governments: what is owed to the loser
 		inh_repair_after_civil_war = yes		# Inheritance: the concentration score
 		# THIS = ROOT = a civil war's winner (te_civil_war_on_won, which reads var:te_cw_rebels_won and scope:te_cw_loser from
 		# te_civil_war_resolve_sides), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner

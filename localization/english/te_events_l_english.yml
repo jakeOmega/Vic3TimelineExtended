@@ -7356,6 +7356,35 @@
  te_legislature_events.4.t:0 "The Long Debate"
 
 #
+# TE_LN
+#
+ te_ln.1.a:0 "Give them five more years."
+ te_ln.1.a_tt:0 "The debt is repaid over five more years, in smaller monthly payments. The interest rate stays the same."
+ te_ln.1.b:0 "Write off part of it."
+ te_ln.1.b_tt:0 "We give up #R 25%#! of what we are owed."
+ te_ln.1.c:0 "They signed the first schedule."
+ te_ln.1.c_tt:0 "The terms of the loan stay as they are."
+ te_ln.1.d:0 "[SCOPE.sCountry('te_ln_debtor').GetNameNoFormatting] has asked us to change the terms of its loan. It still owes us @money![SCOPE.sCountry('te_ln_debtor').MakeScope.Var('te_ln_left').GetValue|K], and says that the monthly payments are more than its budget can carry. It may ask this only once."
+ te_ln.1.f:0 "The clerk laid two sheets side by side on the desk. The first was the schedule both governments had signed. The second was the same schedule with smaller figures and more rows.\n\n\"They have filled in the new totals themselves,\" the clerk said. \"I checked the addition. It is correct.\"\n\n\"And the last row?\"\n\n\"Later than ours. They have left the space for our signature blank.\""
+ te_ln.1.t:0 "The Repayment Schedule"
+ te_ln.10.a:0 "Help the countries that are worst off."
+ te_ln.10.a_tt:0 "We offer #v 2.5%#! of their [concept_gdp] a year, for four years, to countries that have [concept_devastation] or large debts."
+ te_ln.10.b:0 "Help our friends."
+ te_ln.10.b_tt:0 "We offer #v 1.5%#! of their [concept_gdp] a year, for four years, to members of our [concept_power_bloc] and to countries with good relations with us."
+ te_ln.10.c:0 "We will keep the money."
+ te_ln.10.c_tt:0 "No program is announced. We can announce one later."
+ te_ln.10.d:0 "Our government is ready to pay for new industry in poorer countries. We must decide who will be invited. The poorest are asked first, and we stop once the offers would cost us 1% of our output a year. Each government may accept or refuse."
+ te_ln.10.f:0 "From the instructions to the drafting office:\n\nPrepare one letter for all of them. Change only the name and the sum.\nState the sum for one year, and state for how many years.\nDo not describe what the money should buy. Their own investors will decide.\nLeave room at the bottom for an answer."
+ te_ln.10.t:0 "Money for Other Countries"
+ te_ln.11.a:0 "We accept the money."
+ te_ln.11.a_tt:0 "We sign a treaty with $te_economic_aid$ that binds the donor for four years."
+ te_ln.11.b:0 "We will manage without it."
+ te_ln.11.b_tt:0 "We sign no treaty and receive no money."
+ te_ln.11.d:0 "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us."
+ te_ln.11.f:0 "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\n\n\"Is there a second page?\"\n\n\"No. I looked in the envelope.\"\n\n\"Then read me the last paragraph again.\"\n\n\"They ask for a reply. They say the first payment follows the signature.\""
+ te_ln.11.t:0 "An Offer of Aid"
+
+#
 # TE_LOLR
 #
  te_lolr.1.a:0 "We gave our word. Pay."

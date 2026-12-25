@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent
 
 ONE_OFFS = {
     "disband_company", "seize_company", "return_cultural_property", "surrender_monument", "te_cede_colony",
-    "population_transfer", "te_reparations",
+    "population_transfer", "te_reparations", "te_government_loan",
 }
 
 # Ongoing articles kept out of renegotiation on purpose: each has an on_entry_into_force that a renegotiation would
