@@ -672,6 +672,11 @@ concept_te_ct_effort = {}
 concept_te_ct_readiness = {}
 concept_te_ct_foil = {}
 concept_te_ct_network = {}
+concept_te_hold_on_power = {}
+concept_te_party_rival = {}
+concept_te_backing_party = {}
+concept_te_backing_army = {}
+concept_te_backing_police = {}
 
 # Rebellions (docs/systems/mod_systems/rebellions.md)
 concept_te_rebellion = {}

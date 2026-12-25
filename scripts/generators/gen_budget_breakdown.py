@@ -53,6 +53,8 @@ SOURCES = {
         "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost",
                                        # The security doctrine's bill (counterterrorism.md).
                                        "te_ct_doctrine_cost",
+                                       # What a one-party state's leader pays the generals (one_party_leadership.md).
+                                       "te_ops_generals_paid",
                                        # What answering a rebellion costs, beside it (rebellions.md).
                                        "te_reb_cost_modifier")),
         # A world event's host pays while it builds (ch_world_event_modifiers.txt).
