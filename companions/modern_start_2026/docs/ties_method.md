@@ -53,5 +53,10 @@ months of war, and Israel and the Palestinians at +23.
   `common/diplomatic_actions/te_modern_start_embargo.txt` is the game's own action with all three rules lifted for the table's 14
   while Standing Sanctions lasts, five years. A player may end theirs at any time. In the ninth game, with the AI's rule and the one
   on relations lifted, the other 12 stood until it stopped on July 1.
+- **When influence runs short:** in the twelfth game, whose commit had all of this, the United States ended its embargoes on Russia,
+  Iran and North Korea at the end of February. The action's rules don't explain it: Iran at -80 is one even the game's own rule
+  keeps. The likely cause is an influence deficit, in which the AI gives up pacts by a rule of its own that script can't reach. So
+  each month `te_modern_start_embargoes_keep` puts back any of the 14 that an AI maker lost, with 100 influence for two years to
+  pay for it, and writes `TE_MODERN_START embargo put back` to the log. A player's stays ended. Not played yet.
 - **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
   self-check `modern_start_embargoes` in March and September 2026 names any that didn't last.

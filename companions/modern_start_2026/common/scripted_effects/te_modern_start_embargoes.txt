@@ -79,3 +79,54 @@ te_modern_start_embargoes_check = {
 		}
 	}
 }
+
+# No scope, each month. An AI short of influence ends pacts whatever their will_break says; in the twelfth test game the
+# United States gave up three embargoes in February 2026. Each comes back, with the influence it costs
+te_modern_start_embargoes_keep = {
+	te_modern_start_embargo_keep = { MAKER = USA TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = USA TARGET = PER }
+	te_modern_start_embargo_keep = { MAKER = USA TARGET = NKO }
+	te_modern_start_embargo_keep = { MAKER = USA TARGET = CUB }
+	te_modern_start_embargo_keep = { MAKER = GER TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = GER TARGET = PER }
+	te_modern_start_embargo_keep = { MAKER = GBR TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = GBR TARGET = PER }
+	te_modern_start_embargo_keep = { MAKER = CAN TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = JAP TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = JAP TARGET = NKO }
+	te_modern_start_embargo_keep = { MAKER = AST TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = NOR TARGET = RUS }
+	te_modern_start_embargo_keep = { MAKER = SKO TARGET = NKO }
+}
+
+te_modern_start_embargo_keep = {
+	if = {
+		limit = {
+			exists = c:$TARGET$
+			c:$MAKER$ ?= {
+				is_ai = yes
+				has_modifier = te_modern_start_sanctions
+				NOT = { has_diplomatic_pact = { who = c:$TARGET$ type = embargo is_initiator = yes } }
+				# What would end it again, or what the two have agreed on since
+				is_junior_in_customs_union = no
+				aggressive_diplomatic_plays_permitted = yes
+				country_has_isolationism_or_sakoku = no
+				NOT = { is_in_same_power_bloc = c:$TARGET$ }
+			}
+			c:$TARGET$ ?= {
+				is_junior_in_customs_union = no
+				aggressive_diplomatic_plays_permitted = yes
+				country_has_isolationism_or_sakoku = no
+				NOR = {
+					has_treaty_trade_privilege_with = { TARGET = c:$MAKER$ }
+					has_treaty_foreign_investment_rights_with = { TARGET = c:$MAKER$ }
+				}
+			}
+		}
+		c:$MAKER$ = {
+			create_diplomatic_pact = { country = c:$TARGET$ type = embargo }
+			add_modifier = { name = te_modern_start_sanctions_upkeep days = 730 }
+		}
+		debug_log = "TE_MODERN_START embargo put back: $MAKER$ on $TARGET$"
+	}
+}

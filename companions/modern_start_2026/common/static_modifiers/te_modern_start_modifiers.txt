@@ -56,3 +56,9 @@ te_modern_start_sanctions = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_add = 100
 }
+
+# One for each embargo an AI gave up for want of influence and was given back, so that it can afford it
+te_modern_start_sanctions_upkeep = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 100
+}

@@ -57,6 +57,13 @@ class ModernStartTiesTest(unittest.TestCase):
             kept[maker] = re.findall(r"c:(\w+) \?= scope:target_country", body)
         self.assertEqual(self.tool.embargoes(), kept)
 
+    def test_every_embargo_an_ai_loses_is_put_back(self):
+        text = self.tool.EMBARGO_CHECK.read_text(encoding="utf-8-sig")
+        kept = re.findall(r"^\tte_modern_start_embargo_keep = \{ MAKER = (\w+) TARGET = (\w+) \}", text, re.M)
+        self.assertEqual([(maker, target) for maker, targets in self.tool.embargoes().items() for target in targets], kept)
+        month = (MOD / "common" / "on_actions" / "zz_te_modern_start_forces_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertLess(month.rindex("te_modern_start_embargoes_check = yes"), month.index("te_modern_start_embargoes_keep = yes"))
+
     def test_no_pair_is_set_twice(self):
         pairs = []
         for path in (MOD / "common" / "history" / "diplomacy").glob("*.txt"):

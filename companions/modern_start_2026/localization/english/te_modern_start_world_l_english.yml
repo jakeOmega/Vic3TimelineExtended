@@ -15,5 +15,7 @@
  te_modern_start_embargo_relevance_tt: "Is [Concept('concept_diplomatic_relevancy', '$concept_diplomatically_relevant|q$')], or the sanctions were in force on January 1, 2026"
  te_modern_start_sanctions: "Standing Sanctions"
  te_modern_start_sanctions_desc: "The diplomats have kept these embargoes in place for years, and the work no longer crowds out the rest."
+ te_modern_start_sanctions_upkeep: "Sanctions Renewed"
+ te_modern_start_sanctions_upkeep_desc: "The government found the diplomats to keep an embargo it had nearly let lapse."
  te_modern_start_long_life: "Long Life"
  te_modern_start_long_life_desc: "Good care and good fortune have carried them well past the usual age."
