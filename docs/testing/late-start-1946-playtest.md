@@ -61,6 +61,13 @@ organization were staged in it) showed:
   Germany, which held three West German states by January 1950. All had joined the play before NATO's truce existed. Now
   `te_late_start_keep_superpowers_apart` sends such backers home. Look for `late_start_superpowers_apart` and the `goes home=` lines. If it is
   BROKEN, read a month later whether they left; the next thing to try is `remove_initiator_backers` and `remove_target_backers`.
+- **Rulers of one-party states** went too soon: Choibalsan in April 1946, Inonu in May 1946 (both in the twenty-fifth too), Trujillo in May 1947,
+  Chiang in November 1947 and Tito in March 1950, each in an election campaign or as one ended. Their first elections are now in June 1954,
+  May 1950, May 1952, March 1954 and November 1953. The rulers should stand until then.
+- **Britain's prices** fell 10% a year from 1949 to 1955, here and in the twenty-fifth, with most of the sterling area behind them. The fixed 2% rate
+  no longer counts as dear money while the controls last (`te_late_start_hold_money`), and falling prices are settled at 0% when they end.
+  The start's own price fall no longer counts either: the three-year price average follows the market until July 1946.
+  Britain should stay between -3% and 8% in the `TE_LATE_START money` lines.
 - **No Korean War.** The North asks each spring from 1950 to 1953, and Moscow may refuse, so about one game in four should have none.
   The `TE_LATE_START Korea:` lines now give each answer.
 

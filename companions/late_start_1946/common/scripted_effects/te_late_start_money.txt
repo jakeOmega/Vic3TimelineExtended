@@ -24,8 +24,22 @@ te_late_start_controls = {
 }
 
 # Country scope, each month after the main mod's own monetary update: while controls last, an AI bank keeps its rate, and
-# rates below inflation don't feed lending, here or in a country whose money follows ours.
+# rates below inflation don't feed lending, here or in a country whose money follows ours. Nor do rates above it starve
+# lending: Britain's fixed 2% did as its prices began to fall in 1946, and in the 25th test game and the long one with the six
+# systems prices then fell 10% a year, the most the main mod counts, in all the sterling area from 1949 to 1955. A player's high
+# rate still bites.
 te_late_start_hold_money = {
+	# The market takes some months to find its level after the start, and the main mod counts that against a three-year average: in
+	# January 1946 it took almost 4 points off Britain's inflation. That is no fall in prices, so the average follows until July
+	if = {
+		limit = {
+			game_date < 1946.7.2
+			has_variable = te_basket_avg
+			has_variable = te_basket_index
+			var:te_basket_seeded = 1
+		}
+		set_variable = { name = te_basket_avg value = var:te_basket_index }
+	}
 	if = {
 		limit = {
 			has_modifier = te_late_start_price_controls
@@ -40,7 +54,13 @@ te_late_start_hold_money = {
 		limit = {
 			te_late_start_under_controls = yes
 			has_variable = te_mon_stance_gap
-			var:te_mon_stance_gap < 0
+			OR = {
+				var:te_mon_stance_gap < 0
+				AND = {
+					is_player = no
+					var:te_mon_stance_gap > 0
+				}
+			}
 		}
 		set_variable = { name = te_mon_stance_gap value = 0 }
 	}
@@ -64,6 +84,20 @@ te_late_start_end_controls = {
 		if = {
 			limit = { var:te_inflation_expected > 3 }
 			set_variable = { name = te_inflation_expected value = 3 }
+		}
+	}
+	# Falling prices that people have come to expect would hold a bank at 0% and still starve lending
+	else_if = {
+		limit = {
+			var:te_late_start_controls_end = 1
+			is_player = no
+			var:te_inflation_core < 0
+		}
+		set_variable = { name = te_inflation_core value = 0 }
+		set_variable = { name = te_inflation value = 0 }
+		if = {
+			limit = { var:te_inflation_expected < 1 }
+			set_variable = { name = te_inflation_expected value = 1 }
 		}
 	}
 	else_if = {

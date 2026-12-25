@@ -31,6 +31,10 @@ no row here.
    power, free speech, slavery and caste. Leave the rest to the profile unless you know it's wrong.
 3. **Go by what was in force that day**, not what a constitution promised. A single-party state that held elections is
    still `single_party_state`. A law passed later in 1946 belongs to play.
+   A campaign can seat another ruler there, though the party is the only one, and without a date the game opens one at the start.
+   So give a one-party state the first vote that changed its ruler, or the first after 1952, and leave out those before it that
+   kept him. In the long test games Choibalsan was gone in April 1946, Inonu in May 1946, Trujillo in May 1947, Chiang in
+   November 1947 and Tito in March 1950, each in a campaign or as one ended.
    Some laws belong to a part of the world or a way to power, and the tool refuses them elsewhere: `homesteading` in the
    Americas and Australasia and `peasant_proprietorship` in the rest, `latifundias` outside Latin America only for Spain,
    Portugal and Italy, `manorialism`, `chiefdom`, `elder_council` and `factory_councils` for nobody here.

@@ -2845,7 +2845,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		set_next_election_date = 1950.3.26
+		set_next_election_date = 1953.11.22
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }

@@ -1092,6 +1092,20 @@ class SystemsTest(unittest.TestCase):
         for goal in ("conquer", "dominate"):
             self.assertIn(f"has_secret_goal = {{ who = scope:te_late_start_prey secret_goal = {goal} }}", text)
 
+    def test_controls_keep_dear_money_from_starving_lending(self):
+        """Britain's fixed 2% sent its prices down 10% a year from 1949 to 1955."""
+        text = (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig")
+        hold, end = (text.split(f"\n{name} = {{")[1].split("\n}")[0]
+                     for name in ("te_late_start_hold_money", "te_late_start_end_controls"))
+        self.assertIn("var:te_mon_stance_gap > 0", hold)
+        self.assertIn("name = te_basket_avg value = var:te_basket_index", hold)
+        self.assertIn("var:te_inflation_core < 0", end)
+
+    def test_one_party_rulers_stand_no_early_vote(self):
+        """A campaign seated another ruler in place of each of these in the long test games."""
+        for tag, year in {"RUS": 1954, "MGL": 1954, "CHI": 1954, "YUG": 1953, "DOM": 1952, "TUR": 1950}.items():
+            self.assertGreaterEqual(int(self.rows[tag]["election"].split(".")[0]), year, tag)
+
     def test_superpowers_go_home_from_other_peoples_civil_wars(self):
         """America and the Soviet Union fought over Yugoslavia's civil war from July 1949 to May 1950."""
         text = (MOD / "common/scripted_effects/te_late_start_conquest.txt").read_text(encoding="utf-8-sig")
