@@ -62,7 +62,7 @@ class Palette:
     hold: tuple[RGB, RGB, RGB]     # the same while the game is paused
     action_frame: RGB
     hover: RGB          # color-dodged over a button; black would be no change
-    unread: RGB
+    unread: tuple[RGB, RGB]        # an alert button with something new: disc, ring
     sea: RGB
     shallow: RGB
     coast: RGB
@@ -84,7 +84,7 @@ MODERN = Palette(
     disabled=(43, 47, 52),
     run=((32, 43, 42), (40, 86, 68), (62, 130, 102)),
     hold=((44, 37, 41), (92, 48, 54), (146, 72, 78)),
-    action_frame=(164, 184, 206), hover=(104, 112, 124), unread=(150, 98, 44),
+    action_frame=(164, 184, 206), hover=(104, 112, 124), unread=((76, 62, 50), (176, 128, 74)),
     sea=(58, 79, 99), shallow=(77, 102, 124), coast=(38, 54, 70),
     graticule=(68, 90, 111), sea_text=(118, 142, 164),
     desk=(40, 44, 50), desk_edge=(84, 94, 106),
@@ -354,10 +354,12 @@ def buttons(p: Palette):
     yield "buttons/round_button_selected_icon", c.paint(
         np.clip(1 - np.hypot(c.x - 80, c.y - 80) / 76, 0, 1), (235, 235, 205))
 
-    for name, color in (("", p.well), ("_unread", p.unread)):
-        c = Canvas(144, 144)
-        d = c.circle(72, 71, 58)
-        yield f"current_situations/current_situation_button{name}", c.paint(fill(d), color)
+    c = Canvas(144, 144)
+    yield "current_situations/current_situation_button", c.paint(fill(c.circle(72, 71, 58)), p.well)
+    c = Canvas(144, 144)    # something new: a warm disc inside a bright ring
+    d = c.circle(72, 71, 58)
+    yield "current_situations/current_situation_button_unread", c.paint(
+        fill(d), p.unread[0]).paint(stroke(d, 7), p.unread[1])
     c = Canvas(144, 144)
     yield "current_situations/current_situation_button_frame", c.paint(
         stroke(c.circle(72, 71, 62), 4), p.line)
@@ -538,8 +540,30 @@ def speed_control(p: Palette):
                                                       for x in (21, 35)])), MARK)
 
 
+def paused(p: Palette):
+    """What the screen shows only while the game is paused: an edge, and a badge over the map."""
+    c = Canvas(1232, 832)   # sliced at 600 and 400, so the middle needs no more
+    edge = c.rrect(0, 0, 1232, 832, 0)
+    yield "main_hud/ui_paus_frame", c.paint(np.clip(1 + edge / 26, 0, 1) ** 2, BLACK, 90).paint(
+        stroke(edge, 12), p.bar).paint(stroke(edge + 9, 3), p.action_frame)
+    yield "main_hud/paused_bg_text", box(264, 84, (13, 13, 251, 70), 28, p.bar, line=p.line, sh=10)
+    c = Canvas(153, 153)
+    d = c.circle(76, 78, 54)
+    c.paint(shadow(d, 10), BLACK, 90).paint(fill(d), p.bar).paint(stroke(d, 3), p.action_frame)
+    yield "main_hud/paused_symbol", c.paint(c.shape(many([polygon([(x, 57), (x + 15, 57), (x + 15, 99), (x, 99)])
+                                                         for x in (56, 81)])), MARK)
+
+
+def tooltips(p: Palette):
+    yield "tooltip/tooltip_bg", box(200, 200, (6, 6, 194, 194), 5, p.popup)
+    yield "tooltip/tooltip_frame", box(200, 200, (4, 4, 196, 196), 6, line=p.line, sh=4)
+    yield "tooltip/tooltip_locked", box(180, 180, (0, 0, 180, 180), 6, line=p.accent, lw=5)
+    c = Canvas(114, 114)
+    yield "tooltip/tooltip_icon_frame", c.paint(stroke(c.circle(57, 57, 50), 3), p.line)
+
+
 def skin_images(p: Palette):
-    for part in (backgrounds, buttons, tabs, hud, speed_control):
+    for part in (backgrounds, buttons, tabs, hud, speed_control, paused, tooltips):
         yield from part(p)
 
 

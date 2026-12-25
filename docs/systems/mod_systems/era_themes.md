@@ -30,6 +30,10 @@ A theme nobody can read for an hour is not worth its looks (owner, 2026-12-24). 
 - `default_button_frame` marks an action button, `default_button_frame_fancy_*` a main one. `default_button_bg*` holds three frames: normal, pressed or selected, disabled.
 - **The paper map's land is not the theme's.** `coloroverlay.fxh` (`ApplyDynamicFlatmap`) replaces land with a fixed near-white and multiplies the country's color in, so a theme only sets the sea, the coast and lakes, and can't muddy country colors. `FlatmapOverlay`'s channels are folds (white), lines (black), the equator band and relief stains; an empty one turns all four off.
 
-### Not verified in game
+- `ui_paus_frame` is the edge round the whole screen while the game is paused, sliced at 600 and 400, so it can be far smaller than vanilla's 3840x2160 (44 MB). Every DLC skin has its own.
 
-Whether the entries show and apply, whether the map edges match the sea's brightness, and whether unselected map images take memory (`flatmap` is 20 MB). How the speed control's parts line up in motion (the lever, the pointer's swing, the cogwheel). The HUD's icons and the pale outline round a hovered speed are still vanilla's.
+### Seen in game
+
+On the laptop, 2026-12-25, Great Britain 1836: the entry shows last in the Theme menu and applies at once, the map's top edge strip matches the sea, the speed control's parts sit in place paused and at speeds 1 and 3, the Banking tab and an event read well, and the logs name no theme, skin, texture or mesh. The choice is stored in `pdx_settings.json`. The table's objects and cloth and the main menu image are other menu rows and keep the player's choice.
+
+Not looked at: the laws and buildings lists, the bottom edge strip, memory use, an hour of play, and what was drawn after that look (the paused edge and badge, the alert button, tooltips). The HUD's icons, the wreath round the country's rank and the pale outline of a hovered speed are still vanilla's.

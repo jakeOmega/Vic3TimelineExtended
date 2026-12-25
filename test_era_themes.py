@@ -87,6 +87,8 @@ class PaletteTest(unittest.TestCase):
             "main_hud/lens_toolbar_bg": (920, 160), "main_hud/speedometer_bg": (328, 144),
             "main_hud/speedometer_current_speed": (1100, 256), "main_hud/speedometer_pointer": (800, 200),
             "main_hud/play_button": (210, 54), "main_hud/pause_icon": (74, 66),
+            "main_hud/paused_bg_text": (264, 84), "main_hud/paused_symbol": (153, 153),
+            "tooltip/tooltip_bg": (200, 200), "tooltip/tooltip_frame": (200, 200),
             "main_hud/topbar_bg": (416, 160),
         }.items():
             self.assertEqual(sizes[name], size, name)
