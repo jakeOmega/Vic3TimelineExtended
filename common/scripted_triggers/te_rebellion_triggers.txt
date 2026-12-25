@@ -234,3 +234,12 @@ te_reb_ai_can_pay = {
 		scaled_gold_reserves >= 0.25
 	}
 }
+# And has the authority for Relief, unless it pays for it already: other systems take it too (price raids, a ruling
+# party, an organization's charter), and none of them sees the rest coming.
+te_reb_ai_can_relieve = {
+	te_reb_ai_can_pay = yes
+	OR = {
+		var:te_reb_answer = 3
+		owner = { authority >= 50 }
+	}
+}

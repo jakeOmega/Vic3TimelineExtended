@@ -51,6 +51,8 @@ Unless paid in full, the owner's government gets `.10`: let the matter go, press
 
 A host gives notice once a year at most, from pressure 50 up, with a chance of 15% at most (`te_nz_ai_chance`), and rests ten years after a takeover. It decides in `.3` by weight: a share first, full value or a third only where a month's payment is under 15% of its income (as it pays a claim), seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took, nor buy out the railways, whose own desire is 0.5 (`edited_default_strategy.txt`).
 
+As a claimant (`.10`), it organizes no boycott without 50 influence to spare, since a country short of influence leaves its organizations, and sends no ultimatum to a country it shares an organization with (`te_nz_shares_seat`), which would expel it. An ultimatum is half as likely against a member of a defense organization.
+
 ## Ordering a Takeover from Other Script
 
 Set `te_nz_who` on a country where `te_nz_on` holds and call `te_nz_order = { TERMS = 1 | 2 | 3 }` (full value, a third, nothing), or `te_nz_give_notice = { OWNER = <country> }` to start with the talks. `te_nz_quiet` leaves out the infamy, relations and public reaction when the caller has its own, as the Nationalization Question does: its first option decrees the largest owner's property unpaid, its second gives that owner notice.
