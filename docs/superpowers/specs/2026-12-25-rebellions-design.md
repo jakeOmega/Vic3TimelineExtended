@@ -1,6 +1,6 @@
 # Rebellions: design, second version (a rebellion is a stage of a political movement)
 
-Status: design reviewed three times by reviewers that had not seen the reasoning (last section); being built. The first version (its own record, cause, grievance score, talks, foreign pacts and war) is built on this branch and is replaced by this one. Jake, 2026-12-25: "I worry that this is parallel to the existing political movements and associated civil wars/successions, and private actors. Should we potentially tie it to a movement, with these being options for a high militancy movement that is not militant enough for a civil war, say?"
+Status: design reviewed three times by reviewers that had not seen the reasoning (section 14); built and switched off. It replaced a first version with its own record, cause, grievance score, talks, foreign pacts and war. Jake, 2026-12-25: "I worry that this is parallel to the existing political movements and associated civil wars/successions, and private actors. Should we potentially tie it to a movement, with these being options for a high militancy movement that is not militant enough for a civil war, say?"
 
 ## 1. The idea
 
@@ -19,7 +19,7 @@ A movement that is angry enough to fight and not strong enough for a civil war *
 
 Read twice a year for each country. A movement qualifies when all hold:
 
-- **Its kind fights.** The peoples' and faiths' movements (minority, majority, national, slave revolt, Cossack), the land reformers, the revolutionary left, radicals, and the radical and dynastic right. Never the Peace, civil rights, women's, environmental, technocratic and like movements.
+- **Its kind fights.** The peoples' and faiths' movements (minority, majority, national, slave revolt, Cossack), the land reformers, the revolutionary left, radicals, and the radical and dynastic right. Never the peace, civil rights, women's, environmental, technocratic and like movements.
 - **It is militant.** With Private Actors on and an organization on the movement: the organization is Armed, its armed wing has at least 10 strength, and activism is 0.5 or more. An organization that keeps its people in lawful politics keeps them out of the hills. Without one: activism 0.65 or more at two readings running.
 - **No civil war of its own has begun,** and no rebellion of its kind ended here in the last five years (kept on the seat's state and on the country by kind, so a movement that disbands and forms again doesn't lose it).
 - **It has somewhere to fight:** a seat outside the capital. For a movement with a people, a homeland state where they are at least 20%, the most obstinate first; with a faith, a state where it is at least 20%, the same. For every other kind (the national causes carry no people script can read), the rural state with most turmoil.
@@ -87,7 +87,7 @@ So no answer is best everywhere. The 0.60 rows mean a movement with a weak organ
 | Politics | activism under 0.4 for six months, or an organization that was Armed in this rebellion steps down (its terms, an amnesty, its law) |
 | Civil war | its movement's revolution or secession breaks out. The rebellion closes and Ground Held goes to the uprising as morale and defense, up to +30%, until the war ends. Done in the hook that starts the war, before the monthly step can take the seat for lost |
 | A colony declares independence | the same, through the mod's own war of independence |
-| The land goes | the seat changes owner: it moves to another of its states here, or closes |
+| The land goes | the seat changes owner: it moves to the largest of its other states here at 25, or closes |
 | The movement is gone | disbanded, or lost with a revolution's loser: it closes |
 
 The record is on the seat's state with the movement stored beside it, and the monthly step closes any whose movement no longer resolves. The movement is matched itself, never by type.
@@ -102,13 +102,13 @@ No meter. Columns and Villages add to Political Violence's Resentment, as Privat
 
 ## 8. The AI
 
-Decides twice a year and keeps an answer at least three years. It judges by the movement's activism less what the rebellion itself adds or takes, so its own answer never talks it out of itself. In order: Columns if they would bring the heading to 5 or less; Relief if activism is 0.65 or less (0.72 with an organization, whose Mobilization holds activism up); Villages if it can pay and activism + 0.10 + 0.0015 × the heading under Villages stays below 1; else Hold the Towns. In the model it changes its answer at most once in a rebellion. A quarter of its reserves is the floor. Private Actors' AI goes on with its Sweeps, prosecutions and terms, which now also move the rebellion, but it runs no Sweep while its answer is Relief.
+Decides once and keeps an answer at least three years, from the third month on. It judges by the movement's activism less what the rebellion itself adds or takes, so its own answer never talks it out of itself. In order: Columns if they would bring the heading to 5 or less; Relief if activism is 0.65 or less (0.72 with an organization, whose Mobilization holds activism up); Villages if it can pay and activism + 0.10 + 0.0015 × the heading under Villages stays below 0.97; else Hold the Towns. In the model it leaves Hold the Towns once and rarely changes again. A quarter of its reserves is the floor. Private Actors' AI goes on with its Sweeps, prosecutions and terms, which now also move the rebellion, but it runs no Sweep while its answer is Relief.
 
 How many organizations are Armed around the world has never been counted. The first test game logs it, and the chance in section 2 is set from that before the switch goes on.
 
 ## 9. The panel
 
-One journal entry, "Rebellions", present while there is one: a row each with the movement's name (opens the movement, or its organization's page), the seat, Ground Held with its heading and terms in the hover, activism against the civil war line, and the four answers. No talks here: terms are the organization's. Political Violence and the organization's page each get one line pointing there.
+One journal entry, "Rebellions", present while there is one: a row each with the movement's name (opens the movement, or its organization's page), the seat, Ground Held with its heading and terms in the hover, activism against the civil war line, and the four answers. No talks here: terms are the organization's.
 
 ## 10. What does not fit, plainly
 
@@ -142,3 +142,13 @@ Left in place. Each could move over by calling `te_reb_start` on a movement: Gre
 | A small colonial people could never hold ground | their share of the seat counts, not their share of the country |
 
 **Not taken.** Two reviewers' cuts: Relief stays, since without it the only way to calm a movement is a law. Patience at home stays as one modifier, since a far-off campaign wearing out its government was one of the finds this system came from. One rebellion a country for the AI and two for a player: both get two, since the rules should be the same.
+
+## 15. The player guide's text
+
+Kept here until the switch goes on. A subsection in the chapter on politics, after political movements, with a figure row in `17-reference.md` for the four answers:
+
+> **Rebellions.** A political movement that is angry enough to fight, but not strong enough for a civil war, can start a rebellion in the countryside where its people live. It needs 65% Activism, or 50% and an organization that has reached the Armed stage. An organization that has not keeps its movement from rebelling. The *Rebellion* journal entry shows the Ground Held by each rebellion, from 0 to 100, and where it is heading.
+>
+> You choose one of four answers. **Hold the Towns** costs nothing and waits for the rebels to tire, which starts after the third year. **Columns** take back ground at once and suit a small rebellion or a large army. **Guarded Villages** take ten months to build, cost the most and beat a rebellion that Columns cannot. **Relief** lowers the movement's Activism and ends a rebellion whose movement can still be calmed. Columns and Guarded Villages raise Activism, and at 100% the movement starts a civil war with the ground its rebels hold.
+>
+> The fighters come from the movement's organization, so a Sweep, a prosecution or terms for the organization weaken the rebellion too. Force also costs Legitimacy for as long as it goes on, more so overseas.

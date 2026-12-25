@@ -1,42 +1,128 @@
-def run(b,wing,ground,abroad,reach,ans,sweep=False,G=25,years=12,ai=False):
-    a=b; low=calm=0; t=0; w=wing; spread=False; since=0; built=0; held=0; force_y=0; flips=0
-    for m in range(1,years*12+1):
-        if ai and m%6==0 and held>=36 or (ai and m==1):
-            base=a-t-.0015*G
-            new=ans
-            r0=max(.3,reach*(.6 if spread else 1))
-            if 20*a+.75*w+ground+abroad-10-45*r0<=5: new='col'
-            elif base<=.65: new='rel'
-            elif base<=.8 or reach>=.6: new='vil'
-            else: new='hold'
-            if new!=ans: ans=new; held=0; since=0; built=0; flips+=1
-        held+=1; since+=1
-        now,full={'hold':(0,0),'col':(.06,.18),'vil':(.03,.10),'rel':(-.05,-.25)}[ans]
-        goal=full if since>=24 else now+(full-now)*since/24
-        # an earned term fades over two years, never resets
-        t = goal if abs(goal)>=abs(t) and goal*t>=0 else t+max(-abs(full or .18)/24,min(abs(full or .18)/24,goal-t))
-        if ans=='vil': built=min(10,built+1)
-        force_y+=ans in('col','vil')
-        r=reach*(.6 if spread else 1); r=max(.3,r)
-        ab=abroad*(.5 if ans=='vil' and built>=10 else 1)
-        off={'hold':10,'col':10+45*r,'vil':10+(60*r if built>=10 else 0),'rel':10}[ans]
-        if sweep and m%24 in range(6,12): w=max(0,w-40/6)
-        else: w=min(wing,w+10/12)
-        h=max(0,min(100,20*a+.75*w+ground+ab-off-max(0,(m-36)/12*3)))
-        G=max(0,G+max(-1.5,min(2.5,h-G)))
-        if G>=40: spread=True
-        if G<25: spread=False
-        a+=max(-.043,min(.043,b+t+.0015*G-a))
-        if a>=1: return f'war {m/12:.0f}y'
-        low=low+1 if G<=10 else 0
-        calm=calm+1 if a<.4 else 0
-        if low>=3 and m>=12: return f'won {m/12:.0f}y'+(f'*{flips}' if ai else '')
-        if calm>=6: return f'calm {m/12:.0f}y'
-    return f'{G:.0f} held'
-ROWS=[(b,)+r for b in(.6,.75,.85) for r in((15,5,0),(30,10,0),(45,15,15))]
-if __name__=='__main__':
-  for sw in(False,True):
-    print('sweeps',sw); print(' '*22+''.join(f'{x:>10}' for x in ['hold','relief','col.3','col.6','col1','vil.3','vil.6','vil1','ai.3','ai.6','ai1']))
-    for b,w,g,ab in ROWS:
-      r=[run(b,w,g,ab,.3,'hold',sw),run(b,w,g,ab,.3,'rel',sw)]+[run(b,w,g,ab,R,k,sw) for k in('col','vil') for R in(.3,.6,1)]+[run(b,w,g,ab,R,'hold',sw,years=25,ai=True) for R in(.3,.6,1)]
-      print(f'{b:<6}{w:<5}{g:<5}{ab:<6}'+''.join(f'{x:>10}' for x in r))
+"""A monthly model of one rebellion (docs/systems/mod_systems/rebellions.md).
+
+Prints how each answer ends for a movement's activism, its armed wing, the seat's ground and the help it gets from
+abroad. test_rebellions.py holds the figures below to common/script_values/te_rebellion_values.txt and the table to the
+design's, so a change of balance is tried here first.
+
+The movement's activism drifts toward its base plus what the rebellion adds, as the engine's does, and starts a civil
+war at 1. Left out: an organization's own politics (Mobilization, its stage, its terms).
+
+Usage: python3 scripts/analysis/rebellion_model.py [--ai]
+"""
+import argparse
+
+START = 25
+UP, DOWN = 2.5, 1.5
+ANGER, ARMS = 20, 0.75
+OFF_BASE, OFF_COLUMNS, OFF_VILLAGES = 10, 45, 60
+TIRED_FROM, TIRED = 36, 0.25
+HELD_ACT = 0.0015
+FADE = 0.0075
+FULL_AFTER = 24
+BUILD_MONTHS = 10
+REACH_MIN = 0.3
+SPREAD_AT, DRAW_BACK_AT = 40, 25
+BEATEN_AT, BEATEN_FOR, BEATEN_AGE = 10, 3, 12
+CALM_AT, CALM_FOR = 0.4, 6
+AI_KEEPS, AI_FROM = 36, 3
+AI_RELIEF, AI_ONE_CAMPAIGN, AI_VILLAGES = 0.65, 5, 0.97
+# activism an answer adds at once, and after two years
+ACT = {"hold": (0, 0), "relief": (-0.05, -0.25), "columns": (0.06, 0.18), "villages": (0.03, 0.10)}
+# outside the script: the engine's drift a month, a spread rebellion's Reach, the wing's growth and a Sweep's cut
+DRIFT, SPREAD_REACH, WING_GROWTH, SWEEP_CUT = 0.043, 0.6, 10 / 12, 40 / 6
+
+CASES = [(base, *case) for base in (0.6, 0.75, 0.85) for case in ((15, 5, 0), (30, 10, 0), (45, 15, 15))]
+
+
+def clamp(value, low, high):
+    return max(low, min(high, value))
+
+
+def drive(anger, wing, ground, month):
+    return ANGER * anger + ARMS * wing + ground - TIRED * max(0, month - TIRED_FROM)
+
+
+def ai_answer(base, forces, abroad, reach):
+    """te_reb_ai_month for a country that can pay and a movement with no organization."""
+    if forces + abroad - OFF_BASE - OFF_COLUMNS * reach <= AI_ONE_CAMPAIGN:
+        return "columns"
+    if base <= AI_RELIEF:
+        return "relief"
+    villages = max(0, forces + abroad / 2 - OFF_BASE - OFF_VILLAGES * reach)
+    return "villages" if base + ACT["villages"][1] + HELD_ACT * villages < AI_VILLAGES else "hold"
+
+
+def run(case, reach, answer, sweeps=False, years=12):
+    """(end, years, times the AI changed its answer): beaten, calm, war or the Ground Held at the end."""
+    base, full_wing, ground, abroad = case
+    ai = answer == "ai"
+    anger, wing, held, act = base, full_wing, START, 0
+    since = built = low = calm = changes = 0
+    spread = False
+    look = AI_FROM
+    if ai:
+        answer = "hold"
+    for month in range(1, years * 12 + 1):
+        now_reach = max(REACH_MIN, reach * (SPREAD_REACH if spread else 1))
+        if ai and month == look:
+            look += AI_KEEPS
+            new = ai_answer(anger - act - HELD_ACT * held, drive(anger, wing, ground, month), abroad, now_reach)
+            if new != answer:
+                changes += 1
+                answer, since = new, 0
+        since = min(FULL_AFTER, since + 1)
+        built = clamp(built + (1 if answer == "villages" else -1), 0, BUILD_MONTHS)
+        at_once, after = ACT[answer]
+        goal = at_once + (after - at_once) * since / FULL_AFTER
+        fades = abs(goal) < abs(act) or goal * act < 0
+        act = act + clamp(goal - act, -FADE, FADE) if fades else goal
+        off = OFF_BASE
+        if answer == "columns":
+            off += OFF_COLUMNS * now_reach
+        elif answer == "villages" and built >= BUILD_MONTHS:
+            off += OFF_VILLAGES * now_reach
+        wing = max(0, wing - SWEEP_CUT) if sweeps and month % 24 in range(6, 12) else min(full_wing, wing + WING_GROWTH)
+        help_abroad = abroad / 2 if built >= BUILD_MONTHS else abroad
+        heading = clamp(drive(anger, wing, ground, month) + help_abroad - off, 0, 100)
+        held = max(0, held + clamp(heading - held, -DOWN, UP))
+        spread = held >= SPREAD_AT or (spread and held >= DRAW_BACK_AT)
+        anger += clamp(base + act + HELD_ACT * held - anger, -DRIFT, DRIFT)
+        if anger >= 1:
+            return "war", month / 12, changes
+        low = low + 1 if held <= BEATEN_AT else 0
+        calm = calm + 1 if anger < CALM_AT else 0
+        if low >= BEATEN_FOR and month >= BEATEN_AGE:
+            return "beaten", month / 12, changes
+        if calm >= CALM_FOR:
+            return "calm", month / 12, changes
+    return "held", held, changes
+
+
+def cell(result):
+    end, figure, _ = result
+    return {"war": f"civil war in {figure:.0f}", "beaten": f"{figure:.0f}", "calm": f"calm in {figure:.0f}",
+            "held": f"{figure:.0f} held"}[end]
+
+
+def table(reach=0.6):
+    """The design's table: a line for each case, (its figures, six ends)."""
+    return [(case, [cell(run(case, reach, a)) for a in ACT]
+             + [cell(run(case, reach, a, sweeps=True)) for a in ("columns", "villages")]) for case in CASES]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--ai", action="store_true", help="what the AI's own choices come to, at three Reaches")
+    args = parser.parse_args()
+    if args.ai:
+        for case in CASES:
+            results = [run(case, reach, "ai") for reach in (0.3, 0.6, 1)]
+            print(case, *(f"{cell(r)} ({r[2]} changes)" for r in results), sep=" | ")
+        return
+    print("activism, wing, ground, abroad", *ACT, "columns, Sweeps", "villages, Sweeps", sep=" | ")
+    for case, cells in table():
+        print(", ".join(map(str, case)), *cells, sep=" | ")
+
+
+if __name__ == "__main__":
+    main()

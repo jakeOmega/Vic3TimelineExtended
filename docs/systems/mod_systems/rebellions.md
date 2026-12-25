@@ -2,92 +2,81 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-A rebellion is an armed rising inside a country that is not yet a war. It has a seat (a state), a cause and a Strength from 0 to 100, and it can spread over neighboring states of the same country. The government answers it, talks to it, or fights it when it becomes a war. Vanilla's revolutions and secessions are the engine's and start at once; this system is the years before, and works from 1836 on. It reads conditions and never a date.
+A rebellion is a stage of a **political movement**: one angry enough to fight and not strong enough for a civil war takes to the hills. The movement stays what it is and answers who the rebels are, what they want and how angry they are. This system adds one figure, the **Ground Held** (0 to 100), and what a government can do about it. It works from 1836 on and reads conditions, never a date. The design, its figures' reasons and what its reviews changed: `docs/superpowers/specs/2026-12-25-rebellions-design.md`.
 
-**The switch** is the trigger `te_reb_on` (`common/scripted_triggers/te_rebellion_triggers.txt`), `always = no` until the owner turns it on (2026-12-25). Everything starts from it. The monthly pulse also runs for a country that holds `te_reb_open`, so a save's records end when the switch goes off. **Before turning it on**: work through `docs/testing/rebellions-playtest.md`, add the player guide text kept in the design (`docs/superpowers/specs/2026-12-25-rebellions-design.md`, last section), and translate the new texts. The audits skip what stands behind `always = no`, so after an edit run them on a scratch copy with the switch at `yes` too.
+**The switch** is the trigger `te_reb_on` (`common/scripted_triggers/te_rebellion_triggers.txt`), `always = no` until the owner turns it on (2026-12-25). Everything starts from it. The monthly pulse also runs for a country that holds `te_reb_open`, so a save's records end when the switch goes off. **Before turning it on**: work through `docs/testing/rebellions-playtest.md`, add the player guide text kept in the design's last section, and translate the new texts. The audits skip what stands behind `always = no`, so after an edit run them on a scratch copy with the switch at `yes` too.
 
-Files: `te_rebellion_*` in triggers, values (every figure), effects, modifiers, on-actions, scripted GUIs, diplomatic actions, the play and `events/te_rebellion_events.txt`; `te_rebel_victory` and `te_rebel_suppression` in war goals; the entry `je_te_rebellions` and its panel `gui/journal_entry_widgets/te_rebellions_widget.gui`. Tests: `test_rebellions.py`.
-
-The text names a place and a cause, never whose people the rebels are.
+Files: `te_rebellion_*` in triggers, values (every figure), effects, modifiers, on-actions and scripted GUIs, `events/te_rebellion_events.txt`, the entry `je_te_rebellions` and its panel `gui/journal_entry_widgets/te_rebellions_widget.gui`. Tests: `test_rebellions.py`. The model: `scripts/analysis/rebellion_model.py`; try a change of balance there first, since the tests hold it to the script.
 
 ## The Record
 
-The record is on the seat; the header of `te_rebellion_effects.txt` lists every variable. A rising state holds `te_reb_in`, its seat. The country holds `te_reb_open`, which the entry stands on, and what is its own: War Weariness, the bill, the border. The panel's list `te_reb_list` is drawn again from living states each month.
+The record is on the seat, a state, with the movement stored beside it (`te_reb_mv`); the header of `te_rebellion_effects.txt` lists every variable. A rising state holds `te_reb_in`, its seat, and the movement holds `te_reb_seat`. The country holds `te_reb_open`, which the entry stands on, the bill and the Long Campaign. The panel's list `te_reb_list` is drawn again from living states each month.
 
-A seat that changes owner is found at the half-yearly look (`te_reb_change_hands`): a rising for self-rule ends if its people are accepted by the new owner, and any other goes on at 75% of its Strength. The new side of a civil war (revolutionary or secessionist) runs nothing until the war decides whose the states are.
+The movement is matched itself, never by type. A month that finds it gone closes the record. A seat that goes to another country moves to the largest of its other states with us, at 25, or closes (`te_reb_move_seats`).
 
 ## How One Starts
 
-Twice a year (`te_reb_look_over`) a country with fewer than three rebellions, none begun in the last two years and no open war with rebels takes the state with the highest Grievance outside the capital. Above 35, the chance is 0.8% a point, at most 30%.
+Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 10% to 40% by its activism and the seat's ground (`te_reb_start_chance`). At most two in a country, one a movement.
 
-| Grievance (`te_reb_grievance`) | Points |
-|---|---|
-| Turmoil | 60 × turmoil, at most 30 |
-| Poorly accepted people (`decol_iw_severe_share`) | up to 25 |
-| People below their expected standard of living | up to 15 |
-| Legitimacy | (50 − legitimacy) ÷ 5, from −5 to 10 |
-| An unincorporated state | 5 |
+- Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right.
+- With an organization (Private Actors): it is Armed, its armed wing has 10, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 65% at two looks running.
+- None of its own in the last five years: kept on its states, on the movement, and by kind on the country for kinds with no people or faith.
 
-The cause is drawn from who lives there: **self-rule** (1) where 40% or more are poorly accepted, by that share; then **land** (2) by the share of peasants, a fifth as likely once the land law no longer favors landlords; otherwise **power** (3).
+The seat is never the capital. For a people it is a homeland where they are 20%, for a faith a state where it is 20%, by share, obstinance, turmoil and cover (`te_reb_seat_score`). For the rest it is a state 40% of whose people live off the land, by turmoil and cover, because script cannot read a movement's support by state.
 
-## Strength
+## Ground Held
 
-Strength moves toward `te_reb_heading` by at most 3 a month up and 2 down:
+It moves toward `te_reb_heading`, at most 2.5 a month up and 1.5 down:
 
-Grievance × 0.75 + ground + from abroad + leftover arms + Bitterness − the answer
+activism × 20 + fighters + ground + from abroad + arms from an earlier war − the answer − 3 a year after the third year
 
-- **Ground** is 15, 10, 5 or 0, read once from `te_reb_ground_generated.txt`. A state cannot iterate its provinces, so `scripts/generators/gen_rebellion_ground.py` works it out from the terrain file.
-- **Leftover arms** are 8 where the state carries `decol_arms_leak_modifier` or `te_ins_bitter_peace_modifier`.
-- **Bitterness** runs from −40 (goodwill) to 40.
+- **Fighters** (`te_reb_arms_now`): the organization's armed wing × 0.75. Without one, at most 25: the people's or faith's share of the seat × 30, or for the rest the movement's support × 150.
+- **Ground** is 15, 10, 5 or 0, from `te_reb_ground_generated.txt`. A state cannot iterate its provinces, so `scripts/generators/gen_rebellion_ground.py` works it out from the terrain file.
+- **From abroad** is read and never offered: 5 for a country that runs Support Separatism on this people, 5 more if one borders us, and 5 for a covert operation that funds the organization. The panel says when a source is unknown.
 
-At 40 it has a 10% chance a month to reach a neighboring state with Grievance of 25 or more, at most four states. Under 25 it falls back to its seat. Rising states carry `te_reb_rising_modifier` × 1 to 4.
+At 40 it has a 10% chance a month to reach a neighboring state where its people live, at most four states. Under 25 it falls back to its seat. Its states carry `te_reb_rising_modifier` × 1 to 4, with no tax penalty: obstinance and the organizations' own verbs are that.
 
 ## The Answers
 
-| Answer | Takes off the heading | Bitterness a month | A year's cost, × the rising states' share of our people |
+| Answer | Takes off the heading | The movement's activism, at once and after two years | A year's cost, × the rebel states' share of our people |
 |---|---|---|---|
-| 0 Garrison | 10 | falls 0.3 toward zero | none |
-| 1 Sweeps | 30 × Army's Reach | +1.2 | 2% of GDP; Intelligentsia −1 |
-| 2 Guarded Villages | 40 × Reach × built (ten months), at least 10 | +0.5 | 4% of GDP; farms and plantations there −20% |
-| 3 Reform | 5 | −1.5 | 3% of GDP; 50 authority; Landowners −1 |
+| 0 Hold the Towns | 10 | none | none |
+| 1 Columns | 10 + 45 × Army's Reach | +6%, +18% | 2% of GDP |
+| 2 Guarded Villages | 10, and after ten months 60 × Reach more and half of what comes from abroad | +3%, +10% | 4% of GDP; farms and plantations there −20% |
+| 3 Relief | 10 | −5%, −25%; its organization's Grievance −1 a year | 3% of GDP; 50 authority |
 
-**The Army's Reach** (0.3 to 1) sets half the army against 20 soldiers for every 1,000 people in the rising states. Hard ground takes up to 40% of it, another war 50%, and a helper adds up to 0.25. The share of our people is held to 2% to 50%, so the bill has a floor and a ceiling.
+**One sum on the movement.** The answer's part (`te_reb_act`) and the ground's (15% at 100) are one step, placed as a timed modifier from a ladder of literals, since a movement modifier's multiplier is read in ROOT (`te_reb_stir`). A part earned under an earlier answer fades by 0.75% a month, so a burst of force is never free.
 
-The AI looks at its answer every half year (`te_reb_ai_month`): Garrison under 20 or in default, Guarded Villages from 50 if it has the money, otherwise Reform or Sweeps by its government.
+**The Army's Reach** (30% to 100%) sets half the army against 20 soldiers for every 1,000 people in all our rebel states, and a war elsewhere halves it. The share of our people is held to 5% to 50%.
 
-## Talks and Terms
-
-Talks can be offered at any time, then not for a year. The chance is 70 − 0.7 × Strength − 0.75 × Bitterness, 15 more under Reform and 10 less with foreign arms, held to 5% to 95%. The terms last ten years: Autonomy (self-rule), a Land Settlement (land), a Place in Politics (power). A state that leaves a finished rebellion is quiet for ten years (`te_reb_quiet`).
-
-## War Weariness
-
-Patience at home, 0 to 100, on the country. Each rebellion adds 0.75, 3, 2 or 1 a month by its answer, × Strength ÷ 100, × 1.5 in a state separated from the capital. The free speech law scales the sum (0.5, 0.75, 1, 1.25), an open war with rebels adds 2, and 1 a month fades (2 once nothing is left). Each point costs 0.15 legitimacy. At 50, `te_reb.7` presses for a way out.
-
-It counts only a country's own rebellions. A country that sends an army to someone else's civil war is in the engine's war exhaustion.
-
-## From Abroad
-
-- **Back the Rebels** and **Help the Government** (`te_rebellion_actions.txt`) are public, one-sided pacts with a country that holds `te_reb_open`. The pact is the whole record: the target's own month counts it, bills it and cools relations (`te_reb_from_abroad`).
-- Backers add 10 × (their GDP ÷ ours), at most 20.
-- **Camps** over the border add 10 in a backer's land, 5 in a hostile neighbor's or where that side is in rebellion itself.
-- **A sealed border** leaves 30% of the camps and 50% of the arms, for 1% of GDP × the same share.
-- When the war comes, a backer goes on as Send Arms if `te_px_may_arm` lets it, and `te_px.10` asks the great powers.
+The AI waits until the third month and then keeps an answer three years (`te_reb_ai_month`). It judges by the activism there would be without the rebellion, or its own answer would talk it out of itself: Columns if they would bring the heading to 5, Relief at 65% or less (72% with an organization), Guarded Villages if the movement would stay under 97%, else Hold the Towns.
 
 ## How One Ends
 
-- Strength 5 or less after six months: it dies out (`te_reb.12`).
-- Talks succeed (`te_reb.8`).
-- Strength 80 for three months (`te_reb_countryside`). A colony that can declare independence goes to the mod's own wars of independence (`decolonization_events.70`). The rest ask us (`te_reb.10`): give in, fight, or one last effort, once.
-
-**The open war** has the shape of `dp_te_independence_war`, and `te_colonial_war_play.txt` explains why: no effect starts a revolution, so the rising states become a dynamic country (`te_reb_break_away`) that opens `dp_te_rebellion_war` the next day. The monthly settle (`te_reb_war_month`) reads the end:
-
-| End | Result |
+| End | When |
 |---|---|
-| The rebels are annexed | We won; the states are ours |
-| They win, self-rule | They are independent |
-| They win, land or power | `te_reb.13`: their interest groups take the government, the law may change, and the day after we annex the country they made and play on |
-| A white peace | They keep the country they made |
+| Beaten | 10 or less for three months, after a year. Its organization is defeated in its next month (`te_pa_org_rebellion_lost`): Underground, no armed wing for five years, half its network |
+| Its people go home | activism under 40% for six months, or an organization that was Armed in this rebellion no longer is |
+| Civil war | its movement's war begins. The start's hook (`te_reb_on_uprising`) closes the record and gives the uprising `te_reb_veterans_modifier` × 1 to 3 by the ground held, until the war ends |
+| A colony declares independence | the same, when the seat is found with the new country |
+| The movement is gone | the month closes it |
+
+## At Home
+
+Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_resent`) and put a **Long Campaign** on the country: 3 points and 2 more for each year, at most 12, half again when a seat we fight over is overseas. Each point is 1 legitimacy and 4% more attraction to the peace movement. It fades by 0.6 a month, and the entry stays until it is gone.
+
+## Hooks in Other Systems
+
+| Where | What |
+|---|---|
+| `te_pa_org_mob_base_value` | leaves out the rebellion's step (`te_reb_act_now`), or Mobilization's band would cancel what an answer does |
+| `te_pa_osa_located` | an organization whose movement has a rebellion can be found |
+| `te_pa_orgv_can_parallel`, `te_pa_orgv_c_parallel_break` | no Parallel Administration beside a rebellion; one that stands ends as it begins |
+| `te_pa_org_ai_armed` | the AI runs no Sweep on people it answers with Relief |
+| `te_pa_org_open_arm` | no armed wing for five years after `te_pa_org_rebel_month` |
+| `te_ct_resent_gain` | the Resentment of force |
+| `colonial_stability_term_independence_orgs` | the larger of the organizations' loss and the rebellion's (at most 1 a month) |
 
 ## Starting One From a Script
 
-`te_reb_start = { CAUSE = 1 STRENGTH = 40 }` on a state begins one with no event; `te_reb_set_answer = { N = 2 }` and `te_reb_bitter` may be set after it. It obeys no lull and no Grievance, so the caller tests `te_reb_on` and `te_reb_can_reach`. A chain of scripted events can hold the seat and read `te_reb_strength` in place of a counter of its own.
+Save the movement as `scope:te_reb_mv` and call `te_reb_start = { HELD = 40 }` on a state. `te_reb_set_answer = { N = 2 }` may follow. It fires no event and tests nothing, so the caller tests `te_reb_on` and `te_reb_can_reach`. The 1946 companion's wars in Greece (the communists), Malaya, Kenya and Algeria (a people's movement in the British or French empire) could move over this way. Kashmir is two states' war and stays its own.

@@ -1,9 +1,9 @@
 ﻿# ============================================================================
 # REBELLIONS (docs/systems/mod_systems/rebellions.md)
-# One entry for every rebellion a country has, an open war with rebels and the War
-# Weariness they leave. The monthly pulse (te_rebellion_effects.txt) adds it and does
-# the work; the entry holds the country's modifiers and shows the panel, where a
-# player's choices are (te_rebellion_sguis.txt).
+# One entry for every rebellion a country has and the Long Campaign they leave. The
+# monthly pulse (te_rebellion_effects.txt) adds it and does the work; the entry holds
+# the country's modifiers and shows the panel, where a player's choices are
+# (te_rebellion_sguis.txt).
 #
 # No activation triggers: no country holds an inactive copy, and add_journal_entry
 # brings a concluded entry back for a later rebellion. The invalid outcome reads the
@@ -29,24 +29,16 @@ je_te_rebellions = {
 		value = { value = te_reb_bill_week }
 	}
 	scaling_modifiers_while_active = {
-		modifier = te_reb_reform_modifier
-		value = { value = te_reb_reforming_count }
+		modifier = te_reb_relief_modifier
+		value = { value = te_reb_relief_count }
 	}
 	scaling_modifiers_while_active = {
-		modifier = te_reb_sweeps_modifier
-		value = { value = te_reb_sweeping_count }
-	}
-	scaling_modifiers_while_active = {
-		modifier = te_reb_weary_modifier
-		value = { value = te_reb_v_weary }
+		modifier = te_reb_campaign_modifier
+		value = { value = te_reb_v_campaign }
 	}
 
 	status_desc = {
 		first_valid = {
-			triggered_desc = {
-				desc = je_te_rebellions_status_war
-				trigger = { te_reb_at_war = yes }
-			}
 			triggered_desc = {
 				desc = je_te_rebellions_status_after
 				trigger = {

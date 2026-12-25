@@ -1,72 +1,17 @@
 ﻿# ============================================================================
 # REBELLIONS - values (docs/systems/mod_systems/rebellions.md). Every number is a
-# first proposal. Strength runs 0 to 100, Bitterness -40 to 40, War Weariness at
-# home 0 to 100.
+# first proposal, tried in scripts/analysis/rebellion_model.py, which
+# test_rebellions.py holds to this file. Ground Held runs 0 to 100, activism 0 to 1,
+# and a rebellion's own part of it is kept in hundredths.
 # ============================================================================
 
-# ---- What people have against us (state) ----
-# 0 to about 80. Turmoil up to 30, poorly accepted people up to 25, people poorer
-# than they expect up to 15, a weak government up to 10 (a strong one takes 5), and
-# 5 in an unincorporated state.
-te_reb_g_turmoil = {
-	value = turmoil
-	multiply = 60
-	max = 30
-}
-te_reb_g_accept = {
-	value = decol_iw_severe_share
-	multiply = 25
-}
-te_reb_g_poverty = {
-	value = population_below_expected_sol
-	multiply = 15
-}
-te_reb_g_rule = {
-	value = 50
-	subtract = owner.legitimacy
-	multiply = 0.2
-	min = -5
-	max = 10
-	if = {
-		limit = { is_incorporated = no }
-		add = 5
-	}
-}
-te_reb_grievance = {
-	value = te_reb_g_turmoil
-	add = te_reb_g_accept
-	add = te_reb_g_poverty
-	add = te_reb_g_rule
-	min = 0
-}
-
-# A rising needs this much, and spreads to this much.
-te_reb_start_from = 35
-te_reb_spread_from = 25
-# The half-yearly chance in the state that has most against us.
-te_reb_start_chance = {
-	value = te_reb_grievance
-	subtract = te_reb_start_from
-	multiply = 0.8
-	min = 0
-	max = 30
-}
-
-# ---- What it is about (state) ----
-te_reb_self_rule_chance = {
-	value = decol_iw_severe_share
-	multiply = 100
-}
-te_reb_land_chance = {
+# ---- The land (state) ----
+te_reb_rural_share = {
 	value = "pop_type_percent_state(pop_type:peasants)"
-	multiply = 100
-	if = {
-		limit = { owner = { te_reb_landed_law = no } }
-		multiply = 0.2
-	}
+	add = "pop_type_percent_state(pop_type:farmers)"
+	add = "pop_type_percent_state(pop_type:slaves)"
 }
-
-# ---- Cover (state; te_reb_ground_generated.txt) ----
+# Cover (te_reb_ground_generated.txt).
 te_reb_ground_now = {
 	value = 0
 	if = {
@@ -82,20 +27,98 @@ te_reb_ground_now = {
 		add = 5
 	}
 }
-
-# ---- Strength (seat) ----
-te_reb_s_grievance = {
-	value = te_reb_grievance
-	multiply = 0.75
+# Where a movement settles: scope:te_reb_mv's share of the people, obstinance, turmoil
+# and cover; without a people or a faith, turmoil and cover alone.
+te_reb_seat_score = {
+	value = te_reb_ground_now
+	divide = 30
+	add = turmoil
+	if = {
+		limit = {
+			scope:te_reb_mv = {
+				OR = {
+					te_reb_kind_of_people = yes
+					te_reb_kind_of_faith = yes
+				}
+			}
+		}
+		add = te_reb_its_share
+		add = {
+			value = obstinance
+			multiply = 3
+		}
+	}
 }
-# Arms and camps are written each month (te_reb_seat_month), since they look over
-# every country and the neighboring states.
-te_reb_s_abroad = {
-	value = var:te_reb_arms
-	add = var:te_reb_camps
+te_reb_its_share = {
+	value = 0
+	if = {
+		limit = { scope:te_reb_mv = { te_reb_kind_of_people = yes } }
+		add = "culture_percent_state(scope:te_reb_mv.culture)"
+	}
+	else_if = {
+		limit = { scope:te_reb_mv = { te_reb_kind_of_faith = yes } }
+		add = "religion_percent_state(scope:te_reb_mv.religion)"
+	}
+}
+
+# ---- The start (state; scope:te_reb_mv) ----
+# The half-yearly chance, 10 to 40: 10 at activism 0.5, 30 at 1, up to 10 for cover.
+te_reb_start_chance = {
+	value = scope:te_reb_mv.political_movement_radicalism
+	subtract = 0.5
+	multiply = 40
+	add = 10
+	add = {
+		value = te_reb_ground_now
+		multiply = 0.67
+	}
+	min = 10
+	max = 40
+}
+
+# ---- Ground Held (seat) ----
+# The month writes te_reb_anger, te_reb_arms, te_reb_abroad and te_reb_reach first
+# (te_reb_read_movement).
+te_reb_h_anger = {
+	value = var:te_reb_anger
+	multiply = 20
+}
+# Scope: political movement; scope:te_reb_seat. The armed wing; without an organization,
+# how many of the seat's people stand behind it, at most 25.
+te_reb_arms_now = {
+	value = 0
+	if = {
+		limit = { te_reb_has_org = yes }
+		add = te_pa_v_arm
+		multiply = 0.75
+	}
+	else_if = {
+		limit = {
+			OR = {
+				te_reb_kind_of_people = yes
+				te_reb_kind_of_faith = yes
+			}
+		}
+		add = scope:te_reb_seat.te_reb_its_share
+		multiply = 30
+		max = 25
+	}
+	else = {
+		add = political_movement_support
+		multiply = 150
+		max = 25
+	}
+}
+# Half of what comes from abroad stays out once the villages stand.
+te_reb_h_abroad = {
+	value = var:te_reb_abroad
+	if = {
+		limit = { var:te_reb_built >= 10 }
+		multiply = 0.5
+	}
 }
 # Arms left by an earlier war, here or in this country.
-te_reb_s_leftover = {
+te_reb_h_leftover = {
 	value = 0
 	if = {
 		limit = { has_modifier = decol_arms_leak_modifier }
@@ -106,92 +129,159 @@ te_reb_s_leftover = {
 		add = 8
 	}
 }
-te_reb_s_answer = {
+# What each answer takes off.
+te_reb_off_columns = {
+	value = var:te_reb_reach
+	multiply = 45
+	add = 10
+}
+te_reb_off_villages = {
+	value = var:te_reb_reach
+	multiply = 60
+	add = 10
+}
+te_reb_h_answer = {
 	value = -10
 	if = {
-		limit = { te_reb_sweeps = yes }
-		value = -30
-		multiply = var:te_reb_reach
+		limit = { te_reb_columns = yes }
+		value = te_reb_off_columns
+		multiply = -1
 	}
 	else_if = {
-		limit = { te_reb_villages = yes }
-		value = -40
-		multiply = var:te_reb_reach
-		multiply = var:te_reb_built
-		max = -10
-	}
-	else_if = {
-		limit = { te_reb_reforms = yes }
-		value = -5
+		limit = {
+			te_reb_villages = yes
+			var:te_reb_built >= 10
+		}
+		value = te_reb_off_villages
+		multiply = -1
 	}
 }
-te_reb_heading = {
-	value = te_reb_s_grievance
+# 3 a year after its third.
+te_reb_h_tired = {
+	value = var:te_reb_months
+	subtract = 36
+	min = 0
+	multiply = -0.25
+}
+# Before the answer.
+te_reb_drive = {
+	value = te_reb_h_anger
+	add = var:te_reb_arms
 	add = var:te_reb_ground
-	add = te_reb_s_abroad
-	add = te_reb_s_leftover
-	add = var:te_reb_bitter
-	add = te_reb_s_answer
+	add = te_reb_h_leftover
+	add = te_reb_h_tired
+}
+te_reb_heading = {
+	value = te_reb_drive
+	add = te_reb_h_abroad
+	add = te_reb_h_answer
 	min = 0
 	max = 100
 }
-# Up to 3 a month up, up to 2 down.
 te_reb_next = {
 	value = te_reb_heading
-	subtract = var:te_reb_strength
-	min = -2
-	max = 3
-	add = var:te_reb_strength
+	subtract = var:te_reb_held
+	min = -1.5
+	max = 2.5
+	add = var:te_reb_held
 }
 
-# What each answer does to Bitterness in a month.
-te_reb_bitter_step = {
+# ---- What it does to its movement, in hundredths of activism (seat) ----
+# Where the answer is taking it: a part at once, the rest over two years.
+te_reb_act_goal = {
 	value = 0
 	if = {
-		limit = { te_reb_sweeps = yes }
-		add = 1.2
+		limit = { te_reb_columns = yes }
+		value = var:te_reb_since
+		multiply = 0.5
+		add = 6
 	}
 	else_if = {
 		limit = { te_reb_villages = yes }
-		add = 0.5
+		value = var:te_reb_since
+		multiply = 0.292
+		add = 3
 	}
 	else_if = {
-		limit = { te_reb_reforms = yes }
-		add = -1.5
+		limit = { te_reb_relieves = yes }
+		value = var:te_reb_since
+		multiply = -0.833
+		subtract = 5
 	}
-	else_if = {
-		limit = { var:te_reb_bitter > 0 }
-		add = -0.3
+}
+# What was earned under another answer goes by 0.75 a month and never at once.
+te_reb_act_next = {
+	value = te_reb_act_goal
+	if = {
+		limit = { te_reb_act_must_fade = yes }
+		subtract = var:te_reb_act
+		min = -0.75
+		max = 0.75
+		add = var:te_reb_act
+	}
+}
+# With the ground it holds: 15 at 100.
+te_reb_act_sum = {
+	value = var:te_reb_held
+	multiply = 0.15
+	add = var:te_reb_act
+}
+# The step placed on the movement (te_reb_stir), even numbers from -24 to 32.
+te_reb_act_step = {
+	value = te_reb_act_sum
+	divide = 2
+	round = yes
+	multiply = 2
+	min = -24
+	max = 32
+}
+# Scope: political movement. What our step adds to its activism now: 0 without one.
+# Private Actors' Mobilization leaves this out of what it reads.
+te_reb_act_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_act_m }
+		add = var:te_reb_act_m
+		multiply = 0.01
+	}
+}
+# Scope: seat. Its anger without us, which the AI judges by.
+te_reb_base_anger = {
+	value = var:te_reb_anger
+	subtract = {
+		value = te_reb_act_sum
+		multiply = 0.01
 	}
 }
 
-# How well the army holds the ground, 0.3 to 1: half of it against 20 soldiers for
-# every 1,000 people in the rising states, less on hard ground, half that in another
-# war, more with a friend's help. Scope: seat.
+# ---- The army (seat) ----
+# How well it holds the ground, 0.3 to 1: half of it against 20 soldiers for every
+# 1,000 people in all our rising states, half that in another war. Scope: seat;
+# scope:te_reb_us.
 te_reb_reach_now = {
 	value = owner.army_size
 	multiply = 25000
 	divide = {
-		value = var:te_reb_people
+		value = te_reb_people_all
 		min = 1
-	}
-	max = 1
-	multiply = {
-		value = var:te_reb_ground
-		multiply = -0.027
-		add = 1
 	}
 	if = {
 		limit = { owner = { is_at_war = yes } }
 		multiply = 0.5
 	}
-	add = scope:te_reb_us.te_reb_help_now
 	min = 0.3
 	max = 1
 }
-
-# The people of the rising states, and their share of the country's. Scope: seat;
-# scope:te_reb_us and scope:te_reb_seat.
+te_reb_people_all = {
+	value = 0
+	scope:te_reb_us = {
+		every_scope_state = {
+			limit = { has_variable = te_reb_in }
+			add = state_population
+		}
+	}
+}
+# The people of this rebellion's states. Scope: seat; scope:te_reb_us, scope:te_reb_seat.
 te_reb_people_now = {
 	value = 0
 	scope:te_reb_us = {
@@ -210,80 +300,22 @@ te_reb_states_now = {
 		}
 	}
 }
+
+# ---- The bill: a year's GDP times the answer's rate and its states' share of our
+# people, counted as 5% at least. Scope: seat, then country.
 te_reb_size = {
 	value = var:te_reb_people
 	divide = {
 		value = owner.total_population
 		min = 1
 	}
-	min = 0.02
+	min = 0.05
 	max = 0.5
 }
-
-# ---- From abroad ----
-# Every backer's GDP over ours, summed, at most 2. Scope: us, saved as te_reb_us.
-te_reb_backers_now = {
-	value = 0
-	every_country = {
-		limit = { has_diplomatic_pact = { who = scope:te_reb_us type = te_reb_back_action } }
-		add = gdp
-	}
-	divide = {
-		value = gdp
-		min = 1
-	}
-	max = 2
-}
-# 10 of Strength for a backer as rich as we are, half of it past a sealed border.
-te_reb_arms_now = {
-	value = te_reb_backers_now
-	multiply = 10
-	if = {
-		limit = { has_variable = te_reb_sealed }
-		multiply = 0.5
-	}
-}
-# What friends add to the army's reach: 0.25 for one as rich as we are.
-te_reb_help_now = {
-	value = 0
-	if = {
-		limit = { has_variable = te_reb_helped }
-		add = var:te_reb_helped
-	}
-}
-te_reb_helpers_now = {
-	value = 0
-	every_country = {
-		limit = { has_diplomatic_pact = { who = scope:te_reb_us type = te_reb_help_action } }
-		add = gdp
-	}
-	divide = {
-		value = gdp
-		min = 1
-	}
-	multiply = 0.25
-	max = 0.25
-}
-# A month of either pact costs a year's GDP times this, and never more than this
-# share of the other country's.
-te_reb_pact_pay = {
-	value = gdp
-	multiply = 0.0004
-}
-te_reb_pact_pay_now = {
-	value = te_reb_pact_pay
-	max = {
-		value = scope:te_reb_us.gdp
-		multiply = 0.005
-	}
-}
-
-# ---- The bill (seat, then country): a year's GDP times the answer's rate and the
-# share of our people it covers; a sealed border costs another 1% of the same.
 te_reb_rate = {
 	value = 0
 	if = {
-		limit = { te_reb_sweeps = yes }
+		limit = { te_reb_columns = yes }
 		add = 0.02
 	}
 	else_if = {
@@ -291,12 +323,8 @@ te_reb_rate = {
 		add = 0.04
 	}
 	else_if = {
-		limit = { te_reb_reforms = yes }
+		limit = { te_reb_relieves = yes }
 		add = 0.03
-	}
-	if = {
-		limit = { owner = { has_variable = te_reb_sealed } }
-		add = 0.01
 	}
 }
 te_reb_bill_share_now = {
@@ -322,107 +350,107 @@ te_reb_bill_week = {
 		divide = 52
 	}
 }
-te_reb_reforming_count = {
+te_reb_relief_count = {
 	value = 0
 	every_scope_state = {
 		limit = {
 			te_reb_is_seat = yes
-			te_reb_reforms = yes
-		}
-		add = 1
-	}
-}
-te_reb_sweeping_count = {
-	value = 0
-	every_scope_state = {
-		limit = {
-			te_reb_is_seat = yes
-			te_reb_sweeps = yes
+			te_reb_relieves = yes
 		}
 		add = 1
 	}
 }
 
-# ---- War Weariness at home (country) ----
-# What one rebellion adds in a month: by the force used and its Strength, half as
-# much again across the sea. Scope: seat.
-te_reb_weary_from = {
-	value = 0.75
+# ---- At home (country) ----
+# A Long Campaign, in points of legitimacy: 3 while we use force and 2 for each year of
+# it, at most 12, half again overseas. It goes by 0.6 a month afterwards.
+te_reb_campaign_goal = {
+	value = 0
 	if = {
-		limit = { te_reb_sweeps = yes }
-		value = 3
+		limit = { any_scope_state = { te_reb_is_seat = yes te_reb_uses_force = yes } }
+		add = var:te_reb_campaign_months
+		divide = 6
+		add = 3
+		max = 12
+		if = {
+			limit = {
+				any_scope_state = {
+					te_reb_is_seat = yes
+					te_reb_uses_force = yes
+					is_separated_from_capital = yes
+				}
+			}
+			multiply = 1.5
+		}
+	}
+}
+te_reb_v_campaign = {
+	value = 0
+	if = {
+		limit = { has_variable = te_reb_campaign }
+		add = var:te_reb_campaign
+	}
+}
+te_reb_campaign_next = {
+	value = te_reb_v_campaign
+	subtract = 0.6
+	min = te_reb_campaign_goal
+}
+# What force adds to Political Violence's Resentment in a month: Columns 0.4, Guarded
+# Villages 0.3, half again overseas.
+te_reb_resent_from = {
+	value = 0
+	if = {
+		limit = { te_reb_columns = yes }
+		add = 0.4
 	}
 	else_if = {
 		limit = { te_reb_villages = yes }
-		value = 2
+		add = 0.3
 	}
-	else_if = {
-		limit = { te_reb_reforms = yes }
-		value = 1
-	}
-	multiply = var:te_reb_strength
-	divide = 100
 	if = {
 		limit = { is_separated_from_capital = yes }
 		multiply = 1.5
 	}
 }
-te_reb_weary_step = {
+te_reb_resent_now = {
 	value = 0
 	every_scope_state = {
 		limit = { te_reb_is_seat = yes }
-		add = te_reb_weary_from
+		add = te_reb_resent_from
 	}
-	if = {
-		limit = { has_law = law_type:law_outlawed_dissent }
-		multiply = 0.5
-	}
-	else_if = {
-		limit = { has_law = law_type:law_censorship }
-		multiply = 0.75
-	}
-	else_if = {
-		limit = { has_law = law_type:law_protected_speech }
-		multiply = 1.25
-	}
-	# an open war with rebels is on everybody's mind
-	if = {
-		limit = { te_reb_at_war = yes }
-		add = 2
-	}
-	else_if = {
-		limit = { NOT = { any_scope_state = { te_reb_is_seat = yes } } }
-		subtract = 1
-	}
-	subtract = 1
 }
-te_reb_v_weary = {
+# Read by te_ct_resent_gain.
+te_reb_resent = {
 	value = 0
 	if = {
-		limit = { has_variable = te_reb_weary }
-		add = var:te_reb_weary
+		limit = { has_variable = te_reb_force }
+		add = var:te_reb_force
 	}
 }
-
-# ---- Talks (seat) ----
-te_reb_talk_chance = {
-	value = var:te_reb_strength
-	multiply = -0.7
-	add = 70
-	subtract = {
-		value = var:te_reb_bitter
-		multiply = 0.75
+# What rebellions in our colonies take off the Colonial Empire's stability in a month:
+# 1 for the strongest at 100. colonial_stability_term_independence_orgs takes the
+# larger of this and the organizations' own.
+te_reb_colony_now = {
+	value = 0
+	ordered_scope_state = {
+		limit = {
+			te_reb_is_seat = yes
+			is_overseas_colonial_state = yes
+		}
+		order_by = var:te_reb_held
+		max = 1
+		check_range_bounds = no
+		add = var:te_reb_held
 	}
+	multiply = -0.01
+}
+te_reb_colony_drain = {
+	value = 0
 	if = {
-		limit = { te_reb_reforms = yes }
-		add = 15
+		limit = { has_variable = te_reb_colony }
+		add = var:te_reb_colony
 	}
-	if = {
-		limit = { var:te_reb_arms >= 5 }
-		subtract = 10
-	}
-	min = 5
-	max = 95
 }
 
 # ---- The events (country): what rebuilding a district costs ----
@@ -432,36 +460,32 @@ te_reb_rebuild_cost = {
 }
 
 # ---- The AI (seat) ----
-te_reb_ai_talk_chance = {
-	value = 2
-	if = {
-		limit = { var:te_reb_strength >= 50 }
-		add = 8
-	}
-	if = {
-		limit = { owner = { te_reb_v_weary >= 50 } }
-		add = 10
-	}
+# Where the heading would be under Columns and under Guarded Villages.
+te_reb_if_columns = {
+	value = te_reb_drive
+	add = var:te_reb_abroad
+	subtract = te_reb_off_columns
+}
+te_reb_if_villages = {
+	value = var:te_reb_abroad
+	multiply = 0.5
+	add = te_reb_drive
+	subtract = te_reb_off_villages
+	min = 0
+}
+# The activism Guarded Villages would end at.
+te_reb_villages_anger = {
+	value = te_reb_if_villages
+	multiply = 0.0015
+	add = te_reb_base_anger
+	add = 0.1
 }
 
-# ---- The panel (seat; 0 where the record has not been written yet) ----
+# ---- The panel ----
 te_reb_d_answer = {
 	value = 0
 	if = {
 		limit = { has_variable = te_reb_answer }
 		add = var:te_reb_answer
 	}
-}
-te_reb_d_sealed = {
-	value = 0
-	if = {
-		limit = { has_variable = te_reb_sealed }
-		add = 1
-	}
-}
-te_reb_d_weary_next = {
-	value = te_reb_v_weary
-	add = te_reb_weary_step
-	min = 0
-	max = 100
 }

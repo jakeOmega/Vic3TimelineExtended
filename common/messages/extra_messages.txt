@@ -3034,10 +3034,3 @@ te_reb_spread_notice = {
 	notification_type = feed
 	color = bad
 }
-
-te_reb_rebels_free_notice = {
-	type = country
-	texture = "gfx/interface/icons/notification_icons/military.dds"
-	notification_type = feed
-	color = bad
-}

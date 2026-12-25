@@ -962,9 +962,11 @@ colonial_stability_term_support_given = {
 # drain the bar by their stage and strength; the imperial organizations and the
 # colonial firms support it. Each is the sum the Private Actors quarter last
 # wrote on the country (te_pa_ce_ind, at most -1; te_pa_ce_imp, at most +0.5),
-# 0 with the Private Actors rule off. O(1).
+# 0 with the Private Actors rule off. O(1). A rebellion in a colony (te_reb_colony_drain, 0 to
+# -1, rebellions.md) takes the place of a smaller loss, and is not added to it.
 colonial_stability_term_independence_orgs = {
 	value = te_pa_ce_ind_country
+	max = te_reb_colony_drain
 }
 colonial_stability_term_colonial_interest = {
 	value = te_pa_ce_imp_country

@@ -1,20 +1,39 @@
 ﻿# Rebellions (docs/systems/mod_systems/rebellions.md)
 
-# On a rising state, x1 to x4 by the rebellion's Strength (under 30, 30, 55 and 80),
-# two months at a time (te_reb_mark_state).
+# On a rising state, x1 to x4 by Ground Held (under 30, 30, 55 and 80), two months at a
+# time (te_reb_mark_state). No tax: obstinance and Private Actors' tax refusals are that.
 te_reb_rising_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	state_tax_collection_mult = -0.12
-	state_infrastructure_mult = -0.05
-	state_migration_pull_mult = -0.2
-	building_throughput_add = -0.03
+	state_construction_mult = -0.1
+	state_migration_pull_mult = -0.1
+	building_group_bg_agriculture_throughput_add = -0.1
+	building_group_bg_plantations_throughput_add = -0.1
+	building_group_bg_mining_throughput_add = -0.1
 }
 
 # On its states once half the Guarded Villages are built.
 te_reb_villages_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_house_negative.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	building_group_bg_agriculture_throughput_add = -0.2
 	building_group_bg_plantations_throughput_add = -0.2
+}
+
+# On the movement, x the hundredths of te_reb_stir: the ground it holds and what our
+# answer does to it.
+te_reb_stirred_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.01
+}
+te_reb_calmed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = -0.01
+}
+
+# On an uprising whose men held ground before it (te_reb_hand_to_rebels), x1 to x3.
+te_reb_veterans_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_morale_loss_mult = -0.1
+	unit_defense_mult = 0.1
 }
 
 # On the country while the entry runs (je_te_rebellions).
@@ -23,66 +42,16 @@ te_reb_cost_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
 }
-# x the rebellions we answer with Reform.
-te_reb_reform_modifier = {
+# x the rebellions we answer with Relief.
+te_reb_relief_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_authority_cost_add = 50
-	interest_group_ig_landowners_approval_add = -1
 }
-# x the rebellions we answer with Sweeps.
-te_reb_sweeps_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
-	interest_group_ig_intelligentsia_approval_add = -1
-}
-# x War Weariness, 0 to 100: 15 legitimacy at the top.
-te_reb_weary_modifier = {
+# x the points of te_reb_campaign, 0 to 18.
+te_reb_campaign_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_legitimacy_base_add = -0.15
-}
-
-# The terms, for ten years: self-rule and land on the states, a place in politics on
-# the country.
-te_reb_autonomy_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	state_tax_collection_mult = -0.25
-	state_turmoil_effects_mult = -0.5
-	state_migration_pull_mult = 0.1
-}
-te_reb_land_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	building_group_bg_agriculture_throughput_add = -0.1
-	building_group_bg_plantations_throughput_add = -0.1
-	state_turmoil_effects_mult = -0.5
-	state_peasants_mortality_mult = -0.05
-}
-te_reb_amnesty_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_authority_cost_add = 50
-	interest_group_ig_rural_folk_pol_str_mult = 0.2
-	interest_group_ig_trade_unions_pol_str_mult = 0.2
-}
-
-# We gave in to rebels at their strongest.
-te_reb_gave_in_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_legitimacy_base_add = -15
-	interest_group_ig_armed_forces_approval_add = -2
-}
-# The rebels won the capital.
-te_reb_new_order_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_legitimacy_base_add = 15
-	interest_group_ig_landowners_approval_add = -3
-	interest_group_ig_armed_forces_approval_add = -3
-}
-# On rebels in open war, two months at a time.
-te_reb_fighters_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
-	unit_morale_loss_mult = -0.3
-	battle_defense_owned_province_mult = 0.3
-	unit_provinces_lost_mult = -0.4
-	state_conscription_rate_mult = 0.5
-	building_training_rate_mult = 0.5
+	country_legitimacy_base_add = -1
+	state_pop_support_movement_anti_war_mult = 0.04
 }
 
 # What events leave, for a year or more.

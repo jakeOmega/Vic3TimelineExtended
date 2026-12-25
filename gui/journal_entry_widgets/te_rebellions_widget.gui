@@ -1,10 +1,11 @@
 ﻿### Rebellions: the panel of je_te_rebellions (docs/systems/mod_systems/rebellions.md).
 ### One root, mounted in custom_widget_container_1:
-###   a card for each rebellion (the variable list te_reb_list, at most three): its
-###                  seat and cause, its Strength and where that is heading, the four
-###                  answers with the one in force pressed, its figures and the talks
-###   the country    War Weariness and where next month takes it, the week's bill, and
-###                  the border
+###   a card for each rebellion (the variable list te_reb_list): its movement, which
+###                  opens the movement's panel, and its seat; its Ground Held and
+###                  where that is heading; the movement's Activism, which starts a
+###                  civil war at 100%, and the Army's Reach; the four answers with
+###                  the one in force pressed
+###   the country    the Long Campaign and the week's bill
 ### The entry has no scripted buttons: a player's choices are here
 ### (te_rebellion_sguis.txt), and the AI's are in the monthly pulse. The plain rows and
 ### headings are Political Violence's types (te_ct_text, te_ct_heading, te_ct_figure).
@@ -71,19 +72,31 @@ types te_reb_widget_types
 			ignoreinvisible = yes
 			spacing = 8
 
+			button = {
+				datacontext = "[State.MakeScope.Var('te_reb_mv').GetPoliticalMovement]"
+				visible = "[PoliticalMovement.IsValid]"
+				size = { 32 32 }
+				parentanchor = vcenter
+				texture = "[PoliticalMovement.GetTexture]"
+				onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+
+				tooltipwidget = {
+					FancyTooltip_PoliticalMovement = {}
+				}
+			}
 			te_ct_text = {
-				minimumsize = { 270 -1 }
-				maximumsize = { 270 -1 }
+				minimumsize = { 262 -1 }
+				maximumsize = { 262 -1 }
 				fontsize = 19
 				default_format = "#b"
 				text = "te_reb_card_name"
 			}
 			te_ct_text = {
-				minimumsize = { 194 -1 }
-				maximumsize = { 194 -1 }
+				minimumsize = { 162 -1 }
+				maximumsize = { 162 -1 }
 				align = right|nobaseline
-				text = "[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_reb_cause').GetValue, '(CFixedPoint)1' ), 'te_reb_cause_1', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.Var('te_reb_cause').GetValue, '(CFixedPoint)2' ), 'te_reb_cause_2', 'te_reb_cause_3' ) )]"
-				tooltip = "te_reb_cause_tt"
+				text = "te_reb_card_seat"
+				tooltip = "te_reb_seat_tt"
 			}
 		}
 
@@ -91,18 +104,18 @@ types te_reb_widget_types
 			direction = horizontal
 			ignoreinvisible = yes
 			spacing = 8
-			tooltip = "te_reb_strength_tt"
+			tooltip = "te_reb_ground_tt"
 
 			te_ct_text = {
-				minimumsize = { 90 -1 }
-				maximumsize = { 90 -1 }
-				text = "te_reb_strength_label"
+				minimumsize = { 110 -1 }
+				maximumsize = { 110 -1 }
+				text = "te_reb_ground_label"
 			}
 			bad_progressbar_horizontal = {
-				size = { 230 18 }
+				size = { 210 18 }
 				parentanchor = vcenter
 				blockoverride "values" {
-					value = "[FixedPointToFloat( State.MakeScope.Var('te_reb_strength').GetValue )]"
+					value = "[FixedPointToFloat( State.MakeScope.Var('te_reb_held').GetValue )]"
 					min = 0
 					max = 100
 				}
@@ -110,7 +123,27 @@ types te_reb_widget_types
 			te_ct_text = {
 				minimumsize = { 136 -1 }
 				maximumsize = { 136 -1 }
-				text = "te_reb_strength_value"
+				text = "te_reb_ground_value"
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_ct_text = {
+				minimumsize = { 270 -1 }
+				maximumsize = { 270 -1 }
+				tooltip = "te_reb_anger_tt"
+				text = "te_reb_anger_value"
+			}
+			te_ct_text = {
+				minimumsize = { 194 -1 }
+				maximumsize = { 194 -1 }
+				align = right|nobaseline
+				tooltip = "te_reb_reach_tt"
+				text = "te_reb_reach_value"
 			}
 		}
 
@@ -119,31 +152,31 @@ types te_reb_widget_types
 			spacing = 5
 
 			te_reb_answer_cell = {
-				datacontext = "[GetScriptedGui('te_reb_answer_garrison_sgui')]"
+				datacontext = "[GetScriptedGui('te_reb_answer_hold_sgui')]"
 				blockoverride "answer_open" {
 					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)0' ) )]"
 					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)0' )]"
-					tooltip = "te_reb_answer_garrison_tt"
+					tooltip = "te_reb_answer_hold_tt"
 				}
 				blockoverride "answer_name" {
-					text = "te_reb_answer_garrison"
+					text = "te_reb_answer_hold"
 				}
 			}
 			te_reb_answer_cell = {
-				datacontext = "[GetScriptedGui('te_reb_answer_sweeps_sgui')]"
+				datacontext = "[GetScriptedGui('te_reb_answer_columns_sgui')]"
 				blockoverride "answer_open" {
 					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)1' ) )]"
 					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)1' )]"
-					tooltip = "te_reb_answer_sweeps_tt"
+					tooltip = "te_reb_answer_columns_tt"
 				}
 				blockoverride "answer_name" {
-					text = "te_reb_answer_sweeps"
+					text = "te_reb_answer_columns"
 				}
 			}
 			te_reb_answer_cell = {
@@ -161,55 +194,17 @@ types te_reb_widget_types
 				}
 			}
 			te_reb_answer_cell = {
-				datacontext = "[GetScriptedGui('te_reb_answer_reform_sgui')]"
+				datacontext = "[GetScriptedGui('te_reb_answer_relief_sgui')]"
 				blockoverride "answer_open" {
 					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)3' ) )]"
 					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
 				}
 				blockoverride "answer_in_force" {
 					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)3' )]"
-					tooltip = "te_reb_answer_reform_tt"
+					tooltip = "te_reb_answer_relief_tt"
 				}
 				blockoverride "answer_name" {
-					text = "te_reb_answer_reform"
-				}
-			}
-		}
-
-		flowcontainer = {
-			direction = horizontal
-			ignoreinvisible = yes
-			spacing = 8
-
-			te_ct_text = {
-				minimumsize = { 150 -1 }
-				maximumsize = { 150 -1 }
-				tooltip = "te_reb_bitter_tt"
-				text = "te_reb_bitter_value"
-			}
-			te_ct_text = {
-				minimumsize = { 150 -1 }
-				maximumsize = { 150 -1 }
-				tooltip = "te_reb_reach_tt"
-				text = "te_reb_reach_value"
-			}
-			button = {
-				using = default_button_action
-				datacontext = "[GetScriptedGui('te_reb_talk_sgui')]"
-				size = { 156 32 }
-				parentanchor = vcenter
-				enabled = "[And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
-				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
-
-				textbox = {
-					parentanchor = center
-					align = center|nobaseline
-					autoresize = yes
-					max_width = 148
-					elide = right
-					fontsize = 16
-					text = "te_reb_talk_button"
+					text = "te_reb_answer_relief"
 				}
 			}
 		}
@@ -251,12 +246,12 @@ types te_reb_widget_types
 			}
 		}
 		te_ct_figure = {
-			tooltip = "te_reb_weary_tt"
+			tooltip = "te_reb_campaign_tt"
 			blockoverride "figure_name" {
-				text = "te_reb_weary_label"
+				text = "te_reb_campaign_label"
 			}
 			blockoverride "figure_value" {
-				text = "te_reb_weary_value"
+				text = "te_reb_campaign_value"
 			}
 		}
 		te_ct_figure = {
@@ -266,26 +261,6 @@ types te_reb_widget_types
 			}
 			blockoverride "figure_value" {
 				text = "te_reb_bill_value"
-			}
-		}
-		button = {
-			using = default_button_action
-			using = te_own_country_only
-			datacontext = "[GetScriptedGui('te_reb_seal_sgui')]"
-			size = { 240 32 }
-			parentanchor = hcenter
-			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
-			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
-			tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
-
-			textbox = {
-				parentanchor = center
-				align = center|nobaseline
-				autoresize = yes
-				max_width = 230
-				elide = right
-				fontsize = 17
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_reb_d_sealed'), '(CFixedPoint)0' ), 'te_reb_unseal_button', 'te_reb_seal_button' )]"
 			}
 		}
 	}

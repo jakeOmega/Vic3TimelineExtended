@@ -3,8 +3,8 @@
 # monthly pulse (te_reb_ai_month). ROOT is the country, and a row's seat travels as
 # te_reb_row.
 
-# Garrison
-te_reb_answer_garrison_sgui = {
+# Hold the Towns
+te_reb_answer_hold_sgui = {
 	scope = country
 	saved_scopes = { te_reb_row }
 	is_shown = { always = yes }
@@ -14,20 +14,20 @@ te_reb_answer_garrison_sgui = {
 			text = te_reb_other_answer_tt
 			scope:te_reb_row ?= {
 				te_reb_is_seat = yes
-				te_reb_garrisons = no
+				te_reb_holds = no
 			}
 		}
 	}
 	effect = {
 		custom_tooltip = {
-			text = te_reb_answer_garrison_tt
+			text = te_reb_answer_hold_tt
 			scope:te_reb_row = { te_reb_set_answer = { N = 0 } }
 		}
 	}
 }
 
-# Sweeps
-te_reb_answer_sweeps_sgui = {
+# Columns
+te_reb_answer_columns_sgui = {
 	scope = country
 	saved_scopes = { te_reb_row }
 	is_shown = { always = yes }
@@ -37,13 +37,13 @@ te_reb_answer_sweeps_sgui = {
 			text = te_reb_other_answer_tt
 			scope:te_reb_row ?= {
 				te_reb_is_seat = yes
-				te_reb_sweeps = no
+				te_reb_columns = no
 			}
 		}
 	}
 	effect = {
 		custom_tooltip = {
-			text = te_reb_answer_sweeps_tt
+			text = te_reb_answer_columns_tt
 			scope:te_reb_row = { te_reb_set_answer = { N = 1 } }
 		}
 	}
@@ -72,8 +72,8 @@ te_reb_answer_villages_sgui = {
 	}
 }
 
-# Reform
-te_reb_answer_reform_sgui = {
+# Relief
+te_reb_answer_relief_sgui = {
 	scope = country
 	saved_scopes = { te_reb_row }
 	is_shown = { always = yes }
@@ -83,63 +83,14 @@ te_reb_answer_reform_sgui = {
 			text = te_reb_other_answer_tt
 			scope:te_reb_row ?= {
 				te_reb_is_seat = yes
-				te_reb_reforms = no
+				te_reb_relieves = no
 			}
 		}
 	}
 	effect = {
 		custom_tooltip = {
-			text = te_reb_answer_reform_tt
+			text = te_reb_answer_relief_tt
 			scope:te_reb_row = { te_reb_set_answer = { N = 3 } }
-		}
-	}
-}
-
-te_reb_talk_sgui = {
-	scope = country
-	saved_scopes = { te_reb_row }
-	is_shown = { always = yes }
-	ai_is_valid = { always = no }
-	is_valid = {
-		custom_tooltip = {
-			text = te_reb_can_talk_tt
-			scope:te_reb_row ?= { te_reb_can_talk = yes }
-		}
-	}
-	effect = {
-		custom_tooltip = {
-			text = te_reb_talk_tt
-			scope:te_reb_row = {
-				owner = { save_scope_as = te_reb_us }
-				te_reb_open_talks = yes
-			}
-		}
-	}
-}
-
-te_reb_seal_sgui = {
-	scope = country
-	is_shown = { always = yes }
-	ai_is_valid = { always = no }
-	is_valid = {
-		custom_tooltip = {
-			text = te_reb_need_open_tt
-			has_variable = te_reb_open
-		}
-	}
-	effect = {
-		if = {
-			limit = { has_variable = te_reb_sealed }
-			custom_tooltip = {
-				text = te_reb_unseal_tt
-				remove_variable = te_reb_sealed
-			}
-		}
-		else = {
-			custom_tooltip = {
-				text = te_reb_seal_tt
-				set_variable = te_reb_sealed
-			}
 		}
 	}
 }

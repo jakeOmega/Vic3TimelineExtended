@@ -32008,6 +32008,7 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_immune_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cell_known } add = 1 }
 	if = { limit = { has_variable = te_pa_org_arm_known } add = 1 }
+	if = { limit = { has_variable = te_pa_org_rebel_month } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_pat } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_ovo } add = 1 }
 	if = { limit = { has_variable = te_pa_pv_media } add = 1 }

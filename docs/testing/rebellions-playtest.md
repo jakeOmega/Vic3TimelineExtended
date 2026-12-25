@@ -2,21 +2,19 @@
 
 `docs/systems/mod_systems/rebellions.md`. Off (`te_reb_on = { always = no }`): a test game sets it to `yes` in its own copy. In-game checks do not gate a merge.
 
-`grep TE_REB debug.log` lists every start and end, with the state, the country and the date.
+`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going.
 
 ## Self-checks
 
-Each logs once a game to `debug.log`.
-
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `reb_war_starts` | the first month a country is at war with rebels it chose to fight, or three months after with no war | the rebels' play became a war | the engine refused the play, or a side backed down with no goal enforced | declare it from our side at escalation 100, the first build's shape in `te_colonial_war_play.txt` |
-| `reb_joined` | the day after rebels for land or power win | the country they made is annexed | `annex` did nothing | hand its states over one by one with `set_state_owner` |
+| `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war | call `te_reb_on_uprising` a day later, from a hidden event |
 
 ## To look at
 
-1. **How many.** In an unattended run of fifty years, count the starts by country and decade. One or two going at a time in the whole world in a calm decade is the aim. Dozens, or none, means `te_reb_start_from` or the two-year lull needs tuning.
-2. **How they end.** Count the four ends. All dying out means Strength is too easy to hold down. All reaching 80 means the AI's answers are too weak.
-3. **A rebel victory for land or power.** The player keeps the same country, the old parties are out, and the rebels' country is gone within a few days.
-4. **The seat changes hands** in an ordinary war: within half a year the new owner has the rebellion, and the old one no longer does.
-5. **Turned off mid-rebellion**: the entry, the state modifiers and the pacts are gone within a month.
+1. **How many.** From the census in an unattended run of fifty years: a handful going at a time in the whole world is the aim. How many organizations are Armed has never been counted, and `te_reb_start_chance` is set from it.
+2. **How they end.** Count the ends by kind. All beaten within two years means force is too strong. Most turning into civil wars means `te_reb_act_goal` is too high.
+3. **Activism moves.** With Relief on a movement that has an organization, its activism falls over two years. If it stays level, Mobilization still fills the gap.
+4. **A seat lost in an ordinary war**: the old owner's record moves to another of its states or closes within a month, and the new owner has none.
+5. **A revolution's winner** that had a rebellion: the entry is there or gone, never an empty panel.
+6. **Turned off mid-rebellion**: the entry, the state modifiers and the movement's modifiers are gone within two months.

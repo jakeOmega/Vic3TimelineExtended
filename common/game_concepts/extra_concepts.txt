@@ -675,7 +675,6 @@ concept_te_ct_network = {}
 
 # Rebellions (docs/systems/mod_systems/rebellions.md)
 concept_te_rebellion = {}
-concept_te_reb_strength = {}
-concept_te_reb_bitterness = {}
+concept_te_reb_ground = {}
 concept_te_reb_reach = {}
-concept_te_reb_weariness = {}
+concept_te_reb_campaign = {}

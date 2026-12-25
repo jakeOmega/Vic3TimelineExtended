@@ -1,7 +1,7 @@
 """Rebellions (docs/systems/mod_systems/rebellions.md).
 
-Holds what a mistake would hide: one switch in front of everything, records and modifiers cleared whole, a war that
-always settles, no culture in the text's reach, and the figures typed in the text the script's own.
+Holds what a mistake would hide: one switch in front of everything, records and modifiers cleared whole, the hooks in
+the systems it leans on, the figures typed in the text the script's own, and the model that set them the same as both.
 """
 import re
 import sys
@@ -12,8 +12,10 @@ from test_proxy_war import _block, _read
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 
 import gen_rebellion_ground as ground  # noqa: E402
+import rebellion_model as model  # noqa: E402
 
 TRIGGERS = _read("common/scripted_triggers/te_rebellion_triggers.txt")
 EFFECTS = _read("common/scripted_effects/te_rebellion_effects.txt")
@@ -21,28 +23,31 @@ VALUES = _read("common/script_values/te_rebellion_values.txt")
 MODIFIERS = _read("common/static_modifiers/te_rebellion_modifiers.txt")
 SGUIS = _read("common/scripted_guis/te_rebellion_sguis.txt")
 PULSE = _read("common/on_actions/te_rebellion_on_actions.txt")
-ACTIONS = _read("common/diplomatic_actions/te_rebellion_actions.txt")
 ENTRY = _read("common/journal_entries/je_te_rebellions.txt")
 EVENTS = _read("events/te_rebellion_events.txt")
-GOALS = _read("common/war_goal_types/te_rebel_victory.txt") + _read("common/war_goal_types/te_rebel_suppression.txt")
 WIDGET = _read("gui/journal_entry_widgets/te_rebellions_widget.gui")
+DESIGN = (ROOT / "docs/superpowers/specs/2026-12-25-rebellions-design.md").read_text(encoding="utf-8")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 TEXT = dict(re.findall(r'^ ([\w.]*te_reb[\w.]*):0 "(.*)"', LOC, re.M))
+ANSWERS = ("hold", "columns", "villages", "relief")
 
 
 def _names(text):
     return set(re.findall(r"^(te_reb_\w+) = \{", text, re.M))
 
 
+def _branch(value, trigger):
+    """The figures of a value's branch for one answer, in the order they stand."""
+    body = re.search(rf"{trigger} = yes\b.*?\}}(.*?)\n\t\}}", _block(VALUES, value), re.S)[1]
+    return [float(n) for n in re.findall(r"= (-?[\d.]+)$", body, re.M)]
+
+
 class SwitchTests(unittest.TestCase):
     def test_every_way_in_reads_the_switch(self):
-        self.assertIn("te_reb_on = yes", _block(TRIGGERS, "te_reb_country"))
-        self.assertIn("te_reb_on = yes", _block(TRIGGERS, "te_reb_stands"))
-        for action in ("te_reb_back_action", "te_reb_help_action"):
-            body = _block(ACTIONS, action)
-            for gate in ("selectable", "potential"):
-                self.assertRegex(body, rf"{gate} = \{{\s+te_reb_on = yes", f"{action} {gate}")
-        self.assertIn("te_reb_on = yes", _block(TRIGGERS, "te_reb_may_meddle"))
+        for name in ("te_reb_country", "te_reb_stands", "te_reb_fights_now"):
+            self.assertIn("te_reb_on = yes", _block(TRIGGERS, name))
+        self.assertIn("te_reb_fights_now = yes", _block(TRIGGERS, "te_reb_is_relieved"))
+        self.assertIn("te_reb_on = yes", _block(PULSE, "te_reb_uprising_starts"))
 
     def test_off_ends_a_running_record(self):
         body = _block(PULSE, "te_reb_monthly_country")
@@ -54,98 +59,196 @@ class SwitchTests(unittest.TestCase):
         """While the switch is off, no other file may start a rebellion."""
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
-                if "te_rebel" in path.name or path.name == "te_reb_ground_generated.txt":
-                    continue
-                self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_reb_start = \{", str(path))
+                if "te_rebel" not in path.name:
+                    self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_reb_start = \{", str(path))
 
 
 class RecordTests(unittest.TestCase):
     def test_every_variable_is_cleared(self):
         code = EFFECTS + EVENTS + SGUIS
-        written = set(re.findall(r"set_variable = (?:\{ name = )?(te_reb_\w+)", code))
-        cleared = set(re.findall(r"remove_variable = (te_reb_\w+)", code))
-        timed = set(re.findall(r"set_variable = \{ name = (te_reb_\w+) days = \d+ \}", code))
-        # a quiet state, a look and a lull outlive the record on purpose, and end by themselves
-        self.assertEqual(written - cleared, {"te_reb_look", "te_reb_lull"})
-        self.assertTrue({"te_reb_look", "te_reb_lull", "te_reb_quiet"} <= timed)
+        written = set(re.findall(r"set_(?:global_)?variable = (?:\{ name = )?(te_reb_\w+)", code))
+        cleared = set(re.findall(r"remove_(?:global_)?variable = (te_reb_\w+)", code))
+        timed = set(re.findall(r"variable = \{ name = (te_reb_\w+)(?: value = [\w.:]+)? days = \d+ \}", code))
+        # looks, quiet years and the census's wait outlive a record on purpose, and end by themselves
+        self.assertEqual(written - cleared - timed, set())
+        self.assertEqual(written - cleared, {"te_reb_look", "te_reb_census_wait",
+                                             "te_reb_rest_1", "te_reb_rest_2", "te_reb_rest_3",
+                                             # read and dropped by te_pa_org_month
+                                             "te_reb_org_beaten"})
 
     def test_a_seat_leaves_whole(self):
-        """Everything te_reb_fill_record and the month write on a seat goes with te_reb_leave."""
-        seat = set(re.findall(r"set_variable = \{ name = (te_reb_\w+)",
-                              _block(EFFECTS, "te_reb_start") + _block(EFFECTS, "te_reb_fill_record")
-                              + _block(EFFECTS, "te_reb_seat_month")))
+        """Everything the start and the month write on a seat goes with te_reb_leave."""
+        seat = set()
+        for name in ("te_reb_start", "te_reb_read_movement", "te_reb_seat_step", "te_reb_set_answer", "te_reb_ai_month"):
+            body = _block(EFFECTS, name)
+            body = re.sub(r"(?:owner|scope:te_reb_mv) = \{ set_variable.*", "", body)
+            seat |= set(re.findall(r"set_variable = (?:\{ name = )?(te_reb_\w+)", body))
         gone = set(re.findall(r"remove_variable = (te_reb_\w+)", _block(EFFECTS, "te_reb_leave")))
-        self.assertEqual(seat - gone, set())
+        # te_reb_seat is the movement's (te_reb_let_go)
+        self.assertEqual(seat - gone, {"te_reb_seat"})
+        self.assertIn("remove_variable = te_reb_seat", _block(EFFECTS, "te_reb_let_go"))
 
     def test_a_timed_modifier_is_dropped_before_it_is_added(self):
-        for text, name in ((EFFECTS, "effects"), (EVENTS, "events")):
+        for text in (EFFECTS, EVENTS):
             for match in re.finditer(r"add_modifier = \{ name = (\w+)", text):
-                before = text[max(0, match.start() - 1600):match.start()]
-                self.assertRegex(before, rf"MODIFIER = {match[1]} |te_reb_unmark_state = yes|MODIFIER = \$MODIFIER\$",
-                                 f"{name}: {match[1]}")
+                before = text[:match.start()]
+                self.assertRegex(before[max(0, len(before) - 6000):],
+                                 rf"MODIFIER = {match[1]} |te_reb_unmark_state = yes", match[1])
 
     def test_the_entry_carries_the_country_modifiers(self):
-        for name in ("cost", "reform", "sweeps", "weary"):
+        for name in ("cost", "relief", "campaign"):
             self.assertEqual(ENTRY.count(f"modifier = te_reb_{name}_modifier"), 1)
             self.assertNotIn(f"name = te_reb_{name}_modifier", EFFECTS + EVENTS)
 
+    def test_the_step_has_a_rung_for_every_value(self):
+        """te_reb_act_step is even, from its min to its max, and each is a literal multiplier."""
+        step = _block(VALUES, "te_reb_act_step")
+        low, high = (int(re.search(rf"{end} = (-?\d+)", step)[1]) for end in ("min", "max"))
+        stir = _block(EFFECTS, "te_reb_stir")
+        up = re.findall(r"te_reb_act_m >= (\d+) \}\s+add_modifier = \{ name = te_reb_stirred_modifier months = 2 "
+                        r"multiplier = (\d+) \}", stir)
+        down = re.findall(r"te_reb_act_m <= -(\d+) \}\s+add_modifier = \{ name = te_reb_calmed_modifier months = 2 "
+                          r"multiplier = (\d+) \}", stir)
+        self.assertEqual(up, [(str(n), str(n)) for n in range(high, 0, -2)])
+        self.assertEqual(down, [(str(n), str(n)) for n in range(-low, 0, -2)])
 
-class WarTests(unittest.TestCase):
-    def test_the_shape_of_the_war_of_independence(self):
-        create = _block(EFFECTS, "te_reb_open_war")
-        for line in ("type = dp_te_rebellion_war", "escalation = 80", "type = te_rebel_suppression", "primary_demand = yes"):
-            self.assertIn(line, create)
-        self.assertNotIn("mirrored_wargoal =", GOALS)
-        self.assertIn("te_reb_war_lost", GOALS)
 
-    def test_every_end_forgets_the_war(self):
-        for name in ("te_reb_war_month", "te_reb_war_ends", "te_reb_join_again", "te_reb_close"):
-            self.assertIn("te_reb_forget_war = yes", _block(EFFECTS, name), name)
-        self.assertIn("te_reb_join_again = yes", EVENTS)
-        self.assertIn("trigger_event = { id = te_reb.14 days = 1 }", _block(EFFECTS, "te_reb_new_government"))
-        self.assertEqual(EVENTS.count("te_reb_new_government = yes"), 2)
+class HookTests(unittest.TestCase):
+    def test_private_actors(self):
+        self.assertIn("subtract = te_reb_act_now",
+                      _block(_read("common/script_values/te_pa_org_link_values.txt"), "te_pa_org_mob_base_value"))
+        self.assertIn("te_reb_fights_now = yes",
+                      _block(_read("common/scripted_triggers/te_pa_osa_triggers.txt"), "te_pa_osa_located"))
+        self.assertIn("te_reb_fights_now = no",
+                      _block(_read("common/scripted_triggers/te_pa_orgv_c_triggers.txt"), "te_pa_orgv_can_parallel"))
+        self.assertIn("te_pa_org_rebel_month",
+                      _block(_read("common/scripted_triggers/te_pa_org_triggers.txt"), "te_pa_org_open_arm"))
+        osa = _read("common/scripted_effects/te_pa_osa_effects.txt")
+        self.assertIn("te_reb_is_relieved = no", _block(osa, "te_pa_org_ai_armed"))
+        self.assertIn("te_pa_orgv_c_parallel_break = yes", _block(osa, "te_pa_osa_sweep"))
+        self.assertIn("te_pa_orgv_c_parallel_break = yes", _block(EFFECTS, "te_reb_start"))
 
-    def test_the_record_goes_before_the_states_do(self):
-        body = _block(EFFECTS, "te_reb_break_away")
-        self.assertLess(body.index("te_reb_clear = yes"), body.index("create_dynamic_country"))
+    def test_the_beaten_organization(self):
+        """The mark the end leaves is read, and dropped, in Private Actors' own month."""
+        self.assertIn("name = te_reb_org_beaten", _block(EFFECTS, "te_reb_beaten"))
+        org = _read("common/scripted_effects/te_pa_org_effects.txt")
+        month = _block(org, "te_pa_org_month")
+        self.assertRegex(month, r"remove_variable = te_reb_org_beaten\s+te_pa_org_rebellion_lost = yes")
+        lost = _block(org, "te_pa_org_rebellion_lost")
+        self.assertIn("te_pa_org_h_zero = { H = arm }", lost)
+        self.assertNotIn("te_pa_griev", lost)
+
+    def test_the_others(self):
+        self.assertIn("add = te_reb_resent", _block(_read("common/script_values/te_ct_values.txt"), "te_ct_resent_gain"))
+        colony = _block(_read("common/script_values/colonial_empire_values.txt"), "colonial_stability_term_independence_orgs")
+        self.assertIn("max = te_reb_colony_drain", colony)
+
+    def test_the_war_takes_the_record(self):
+        for hook in ("on_revolution_start", "on_secession_start"):
+            self.assertIn("te_reb_uprising_starts", _block(PULSE, hook))
+        for hook in ("on_civil_war_won", "on_secession_end"):
+            self.assertIn("te_reb_civil_war_over", _block(PULSE, hook))
+        self.assertIn("te_reb_veterans_modifier", _block(PULSE, "te_reb_civil_war_over"))
 
 
 class PanelTests(unittest.TestCase):
     def test_the_four_answers(self):
-        for number, name in enumerate(("garrison", "sweeps", "villages", "reform")):
+        for number, name in enumerate(ANSWERS):
             self.assertIn(f"te_reb_set_answer = {{ N = {number} }}", _block(SGUIS, f"te_reb_answer_{name}_sgui"))
             self.assertIn(f"GetScriptedGui('te_reb_answer_{name}_sgui')", WIDGET)
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(_names(SGUIS)))
 
 
 class TextTests(unittest.TestCase):
+    def test_every_key_of_the_panel_has_text(self):
+        for key in set(re.findall(r'(?:text|tooltip) = "(te_reb_\w+)"', WIDGET)):
+            self.assertIn(key, TEXT)
+
     def test_reads_no_people(self):
-        """The text names a place and a cause, never whose people the rebels are."""
+        """The text names a place and a movement, never whose people the rebels are."""
         for key, text in TEXT.items():
             self.assertNotRegex(text, r"GetCulture|GetReligion|GetAdjective\b", key)
 
-    def test_figures(self):
-        def number(name):
-            return float(re.search(rf"^{name} = \{{?\s*(?:value = )?(-?[\d.]+)", VALUES, re.M)[1])
+    def test_the_answers(self):
+        act = {"columns": "te_reb_columns", "villages": "te_reb_villages", "relief": "te_reb_relieves"}
+        for name, (at_once, after) in model.ACT.items():
+            text = TEXT[f"te_reb_answer_{name}_tt"]
+            if name != "columns":
+                self.assertIn(f"#G {model.OFF_BASE}#!", text)
+            if name in act:
+                for figure in (at_once, after):
+                    self.assertIn(f"{abs(round(figure * 100))}%#!", text)
+        for name, size in (("columns", model.OFF_COLUMNS), ("villages", model.OFF_VILLAGES)):
+            for reach in (model.REACH_MIN, 1):
+                self.assertIn(f"#G {round(model.OFF_BASE + size * reach + 0.01)}#!", TEXT[f"te_reb_answer_{name}_tt"])
 
-        answer = _block(VALUES, "te_reb_s_answer")
-        for key, figure in (("garrison", "-10"), ("sweeps", "-30"), ("villages", "-40"), ("reform", "-5")):
-            self.assertIn(f"value = {figure}\n", answer)
-            self.assertRegex(TEXT[f"te_reb_answer_{key}_tt"], rf"#G {figure[1:]}#!")
-        self.assertIn("country_legitimacy_base_add = -0.15", _block(MODIFIERS, "te_reb_weary_modifier"))
-        for key in ("te_reb_weary_tt", "concept_te_reb_weariness_desc"):
-            self.assertIn("by 0.15", TEXT[key])
-        for step, key in (("1.2", "sweeps"), ("0.5", "villages"), ("1.5", "reform")):
-            self.assertIn(f"add = {'-' if key == 'reform' else ''}{step}", _block(VALUES, "te_reb_bitter_step"))
-            self.assertIn(f"{step}#!", TEXT[f"te_reb_answer_{key}_tt"])
-        # an event's own figures: "X rises by N" is the change_variable beside it
-        words = {"te_reb_strength": "strength", "te_reb_bitter": "bitterness", "te_reb_weary": "weariness"}
+    def test_the_events(self):
+        """An event's own figures: "X rises by N" is the change_variable beside it."""
+        words = {"te_reb_held": r"\[concept_te_reb_ground\]", "te_reb_act": "The movement's .*?"}
+        seen = 0
         for key, body in re.findall(r"text = (te_reb\.[\w.]+_tt)\n(.*?)\n\t\t\}", EVENTS, re.S):
-            for var, change in re.findall(r"change_variable = \{ name = (\w+) add = (-?\d+) \}", body):
+            for var, change in re.findall(r"change_variable = \{ name = (te_reb_held|te_reb_act) add = (-?\d+) \}", body):
                 verb = "falls" if change.startswith("-") else "rises"
-                self.assertRegex(TEXT[key], rf"\[concept_te_reb_{words[var]}\] {verb} by #[GR] {change.lstrip('-')}#!",
-                                 f"{key}: {var} {change}")
-        self.assertEqual(number("te_reb_start_from"), 35)
+                self.assertRegex(TEXT[key], rf"{words[var]} {verb} by #[GR] {change.lstrip('-')}%?#!", f"{key}: {var}")
+                seen += 1
+        self.assertGreater(seen, 15)
+
+
+class ModelTests(unittest.TestCase):
+    """scripts/analysis/rebellion_model.py runs on the script's own figures."""
+
+    def test_its_figures_are_the_script_s(self):
+        self.assertIn(f"te_reb_start = {{ HELD = {model.START} }}", _block(EFFECTS, "te_reb_consider"))
+        self.assertIn(f"multiply = {model.ANGER}\n", _block(VALUES, "te_reb_h_anger"))
+        self.assertIn(f"multiply = {model.ARMS}\n", _block(VALUES, "te_reb_arms_now"))
+        pace = _block(VALUES, "te_reb_next")
+        self.assertIn(f"min = -{model.DOWN}\n", pace)
+        self.assertIn(f"max = {model.UP}\n", pace)
+        for name, size in (("columns", model.OFF_COLUMNS), ("villages", model.OFF_VILLAGES)):
+            self.assertRegex(_block(VALUES, f"te_reb_off_{name}"), rf"multiply = {size}\s+add = {model.OFF_BASE}\s")
+        tired = _block(VALUES, "te_reb_h_tired")
+        self.assertIn(f"subtract = {model.TIRED_FROM}\n", tired)
+        self.assertIn(f"multiply = -{model.TIRED}\n", tired)
+        self.assertIn(f"multiply = {model.HELD_ACT * 100:g}\n", _block(VALUES, "te_reb_act_sum"))
+        self.assertIn(f"max = {model.FADE * 100:g}\n", _block(VALUES, "te_reb_act_next"))
+        for name, trigger in (("columns", "te_reb_columns"), ("villages", "te_reb_villages"), ("relief", "te_reb_relieves")):
+            slope, first = _branch("te_reb_act_goal", trigger) if name != "relief" else (
+                -0.833, -float(re.search(r"subtract = (\d+)", _block(VALUES, "te_reb_act_goal"))[1]))
+            at_once, after = model.ACT[name]
+            self.assertAlmostEqual(first, at_once * 100, places=6)
+            self.assertAlmostEqual(first + slope * model.FULL_AFTER, after * 100, delta=0.02)
+        self.assertIn("multiply = -0.833\n", _block(VALUES, "te_reb_act_goal"))
+        month = _block(EFFECTS, "te_reb_seat_step")
+        for line in (f"var:te_reb_held <= {model.BEATEN_AT} ", f"var:te_reb_low >= {model.BEATEN_FOR}\n",
+                     f"var:te_reb_months >= {model.BEATEN_AGE}\n", f"var:te_reb_anger < {model.CALM_AT} ",
+                     f"var:te_reb_calm >= {model.CALM_FOR}\n", f"var:te_reb_held >= {model.SPREAD_AT}\n",
+                     f"var:te_reb_held < {model.DRAW_BACK_AT}\n", f"min = 0 max = {model.BUILD_MONTHS} "):
+            self.assertIn(line, month)
+        ai = _block(EFFECTS, "te_reb_ai_month")
+        for line in (f"var:te_reb_months >= {model.AI_FROM}\n", f"te_reb_if_columns <= {model.AI_ONE_CAMPAIGN} ",
+                     f"te_reb_base_anger <= {model.AI_RELIEF}\n", f"te_reb_villages_anger < {model.AI_VILLAGES}\n",
+                     f"days = {model.AI_KEEPS // 12 * 365} "):
+            self.assertIn(line, ai)
+
+    def test_the_design_s_table(self):
+        rows = [[cell.strip() for cell in line.strip("| ").split("|")] for line in DESIGN.splitlines()
+                if re.match(r"\| 0\.\d+, ", line)]
+        written = [(row[0], [cell.replace("within 1", "in 0") for cell in row[1:]]) for row in rows]
+        order = list(model.ACT)
+        self.assertEqual(order, ["hold", "relief", "columns", "villages"])
+        self.assertEqual(written, [(f"{c[0]:.2f}, {c[1]}, {c[2]}, {c[3]}", cells) for c, cells in model.table()])
+
+    def test_no_answer_is_best_everywhere(self):
+        def score(cell):
+            return 100 if "war" in cell else 50 if "held" in cell else float(cell.split()[-1])
+
+        best = {min(range(4), key=lambda i, cells=cells: score(cells[i])) for _, cells in model.table()}
+        self.assertGreater(len(best), 1)
+
+    def test_the_ai_starts_no_civil_war(self):
+        for case in model.CASES:
+            for reach in (0.3, 0.6, 1):
+                self.assertNotEqual(model.run(case, reach, "ai")[0], "war", (case, reach))
 
 
 class GroundTests(unittest.TestCase):
