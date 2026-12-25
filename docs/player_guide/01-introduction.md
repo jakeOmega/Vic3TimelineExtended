@@ -309,12 +309,18 @@ Start a new campaign with the mod enabled. Don't add it to, or remove it from, a
 game already in progress. In multiplayer, every player needs the same version of
 the mod.
 
-### The Modern theme
+### The era themes
 
-The game's Theme menu has a Modern entry from the mod. It gives panels and
-buttons flat slate colors, the paper map a plain blue sea and the table a dark
-desktop. Pick all three together or each one alone. It changes nothing but looks,
-and you can switch back at any time.
+The game's Theme menu has three entries from the mod. Each changes the panels
+and buttons, the paper map's sea and the table:
+
+- **Mid-Century**: deep green panels with brass edges, a pale atlas sea and a teak
+  desk.
+- **Modern**: flat slate panels, a plain blue sea and a dark desk.
+- **Future**: dark glass panels with cut corners, a night sea and a black desk.
+
+Pick all three parts together or each one alone. A theme changes nothing but
+looks, and you can switch back at any time.
 
 ### Game rules
 

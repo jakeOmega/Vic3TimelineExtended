@@ -70,6 +70,9 @@ class Palette:
     sea_text: RGB
     desk: RGB
     desk_edge: RGB
+    corner: float = 1.0     # times every corner radius; the slices' borders allow about 1.6
+    cut: bool = False       # corners cut at 45 degrees instead of rounded
+    sea_font: str = "InterDisplay-Medium.otf"
 
 
 MODERN = Palette(
@@ -89,13 +92,51 @@ MODERN = Palette(
     graticule=(68, 90, 111), sea_text=(118, 142, 164),
     desk=(40, 44, 50), desk_edge=(84, 94, 106),
 )
-THEMES = (MODERN,)
+# Enamel, brass and teak; the sea of a printed school atlas.
+MIDCENTURY = Palette(
+    name="te_midcentury",
+    panel=(40, 48, 44), popup=(36, 43, 40), bar=(33, 48, 45), header=(66, 43, 35),
+    well=(58, 72, 67), inset=(24, 29, 27), row=(52, 62, 57),
+    line=(150, 128, 84), line_soft=(94, 88, 68), accent=(216, 158, 62),
+    button=((50, 59, 54), (108, 67, 45)),
+    action=((34, 74, 60), (42, 87, 71)),
+    map_button=((36, 64, 82), (44, 80, 101)),
+    danger=((88, 38, 34), (111, 48, 42)),
+    disabled=(50, 53, 50),
+    run=((40, 50, 44), (50, 88, 62), (74, 130, 86)),
+    hold=((52, 44, 42), (100, 52, 44), (152, 78, 62)),
+    action_frame=(206, 182, 128), hover=(112, 108, 92), unread=((86, 62, 34), (216, 158, 62)),
+    sea=(122, 152, 158), shallow=(147, 173, 174), coast=(74, 80, 74),
+    graticule=(111, 140, 146), sea_text=(80, 108, 118),
+    desk=(92, 62, 42), desk_edge=(150, 128, 84), corner=1.6,
+)
+# Dark glass with cut corners. The cyan is kept to lines and markers.
+FUTURE = Palette(
+    name="te_future",
+    panel=(21, 34, 42), popup=(18, 30, 38), bar=(18, 31, 39), header=(22, 50, 60),
+    well=(30, 58, 70), inset=(14, 22, 28), row=(28, 46, 56),
+    line=(62, 124, 136), line_soft=(42, 80, 91), accent=(88, 200, 208),
+    button=((27, 50, 61), (28, 82, 96)),
+    action=((22, 70, 62), (28, 87, 78)),
+    map_button=((32, 54, 94), (42, 72, 120)),
+    danger=((78, 34, 46), (102, 44, 58)),
+    disabled=(38, 44, 49),
+    run=((22, 41, 43), (26, 84, 80), (38, 130, 121)),
+    hold=((42, 34, 41), (92, 44, 57), (150, 70, 84)),
+    action_frame=(150, 200, 206), hover=(92, 116, 120), unread=((70, 58, 40), (214, 164, 84)),
+    sea=(25, 46, 60), shallow=(34, 66, 80), coast=(70, 138, 148),
+    graticule=(32, 58, 73), sea_text=(74, 118, 131),
+    desk=(19, 25, 30), desk_edge=(62, 124, 136), cut=True,
+)
+THEMES = (MIDCENTURY, MODERN, FUTURE)
 
 
 # --------------------------------------------------------------------------- drawing
 
 class Canvas:
     """An RGBA image in premultiplied floats, painted by coverage masks."""
+
+    corner, cut = 1.0, False    # the theme being drawn; skin_images sets them
 
     def __init__(self, w: int, h: int):
         self.w, self.h = w, h
@@ -109,10 +150,13 @@ class Canvas:
         return self
 
     def rrect(self, x0, y0, x1, y1, r):
-        """Signed distance to a rounded box; r may be (top, bottom)."""
+        """Signed distance to a box with rounded or cut corners; r may be (top, bottom)."""
         top, bottom = r if isinstance(r, tuple) else (r, r)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        rad = np.where(self.y < cy, top, bottom)
+        rad = np.where(self.y < cy, top, bottom) * self.corner
+        if self.cut:
+            dx, dy = np.abs(self.x - cx) - (x1 - x0) / 2, np.abs(self.y - cy) - (y1 - y0) / 2
+            return np.maximum(np.maximum(dx, dy), (dx + dy + rad) / math.sqrt(2))
         qx = np.abs(self.x - cx) - (x1 - x0) / 2 + rad
         qy = np.abs(self.y - cy) - (y1 - y0) / 2 + rad
         return (np.hypot(np.maximum(qx, 0), np.maximum(qy, 0))
@@ -555,14 +599,16 @@ def paused(p: Palette):
 
 
 def tooltips(p: Palette):
-    yield "tooltip/tooltip_bg", box(200, 200, (6, 6, 194, 194), 5, p.popup)
-    yield "tooltip/tooltip_frame", box(200, 200, (4, 4, 196, 196), 6, line=p.line, sh=4)
-    yield "tooltip/tooltip_locked", box(180, 180, (0, 0, 180, 180), 6, line=p.accent, lw=5)
+    k = 1 / p.corner    # sliced 8 and 6 px from the edge: no room for a wider corner
+    yield "tooltip/tooltip_bg", box(200, 200, (6, 6, 194, 194), 5 * k, p.popup)
+    yield "tooltip/tooltip_frame", box(200, 200, (4, 4, 196, 196), 6 * k, line=p.line, sh=4)
+    yield "tooltip/tooltip_locked", box(180, 180, (0, 0, 180, 180), 6 * k, line=p.accent, lw=5)
     c = Canvas(114, 114)
     yield "tooltip/tooltip_icon_frame", c.paint(stroke(c.circle(57, 57, 50), 3), p.line)
 
 
 def skin_images(p: Palette):
+    Canvas.corner, Canvas.cut = p.corner, p.cut
     for part in (backgrounds, buttons, tabs, hud, speed_control, paused, tooltips):
         yield from part(p)
 
@@ -603,7 +649,6 @@ SEA_NAMES = (
     ("NORTH ATLANTIC OCEAN", .425, .118, .0105), ("SOUTH ATLANTIC OCEAN", .468, .318, .0105),
     ("INDIAN OCEAN", .725, .30, .0125), ("SOUTHERN OCEAN", .62, .412, .0105),
 )
-SEA_FONT = "InterDisplay-Medium.otf"
 
 
 def find_font(name: str) -> Path:
@@ -628,7 +673,7 @@ def paper_map(p: Palette, land_mask: Path) -> Image.Image:
     for i in range(-7, 6):
         d.line([(0, y + i * step), (w, y + i * step)], fill=p.graticule, width=3)
     for text, fx, fy, size in SEA_NAMES:
-        font = ImageFont.truetype(str(find_font(SEA_FONT)), round(size * w))
+        font = ImageFont.truetype(str(find_font(p.sea_font)), round(size * w))
         words = text.split()
         for i, word in enumerate(words):
             spaced = [(c, font.getlength(c) + size * w * 0.32) for c in word]
@@ -687,10 +732,13 @@ def write_skin(p: Palette) -> list[Path]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--theme", choices=[p.name for p in THEMES], help="draw only this one")
     ap.add_argument("--only", choices=("skin", "map"))
     ap.add_argument("--land-mask", type=Path, help="the game's gfx/map/textures/land_mask.dds")
     args = ap.parse_args()
     for p in THEMES:
+        if args.theme not in (None, p.name):
+            continue
         if args.only != "map":
             print(f"{p.name}: {len(write_skin(p))} skin images")
         if args.only != "skin":
