@@ -2155,7 +2155,7 @@ COUNTRIES = {
 	}
 	c:MOZ ?= {
 		set_country_type = recognized
-		set_capital = STATE_MOCAMBIQUE
+		set_capital = STATE_LOURENCO_MARQUES
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -2327,7 +2327,7 @@ COUNTRIES = {
 	}
 	c:NIG ?= {
 		set_country_type = recognized
-		set_capital = STATE_HAUSALAND
+		set_capital = STATE_EAST_HAUSALAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3473,7 +3473,7 @@ COUNTRIES = {
 	}
 	c:TZA ?= {
 		set_country_type = recognized
-		set_capital = STATE_ZANZIBAR
+		set_capital = STATE_LINDI
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3666,7 +3666,7 @@ COUNTRIES = {
 	}
 	c:ZMB ?= {
 		set_country_type = recognized
-		set_capital = STATE_KAZEMBE
+		set_capital = STATE_ZAMBIA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
