@@ -581,7 +581,21 @@ world_war_events.5 = {
 	option = {
 		name = world_war_events.5.a
 		default_option = yes
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			# Not in default, nor while either side is in another play: no play would
+			# open, yet both would be marked as belligerents.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						ww_in_any_play = yes
+						scope:war_target ?= { ww_in_any_play = yes }
+					}
+				}
+				factor = 0
+			}
+		}
 		hidden_effect = {
 			remove_global_variable = ww_outbreak_pending
 			# A new world war: forget the outcome of any earlier one
@@ -1119,6 +1133,19 @@ world_war_events.20 = {
 					}
 				}
 				add = 3
+			}
+			# Not in default, nor against an ally or a bloc partner, as in
+			# decol_iw_can_intervene.
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						is_in_same_power_bloc = scope:ww_main_aggressor
+						has_treaty_alliance_with = { TARGET = scope:ww_main_aggressor }
+						has_treaty_defensive_pact_with = { TARGET = scope:ww_main_aggressor }
+					}
+				}
+				factor = 0
 			}
 		}
 		# Join the existing war on the defender's side (shared with

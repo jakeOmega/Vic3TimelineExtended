@@ -38,6 +38,19 @@ post_scarcity_events.1 = {
 			base = 4
 			# welfare/redistributive economies naturally expand UBI in a jobs crisis;
 			# a country with the UBI law always gets the +2 it earned here before
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = ubi_expansion_modifier
@@ -70,6 +83,19 @@ post_scarcity_events.1 = {
 				}
 				add = 2
 			}
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = emergency_income_support_modifier
@@ -88,6 +114,19 @@ post_scarcity_events.1 = {
 		ai_chance = {
 			base = 3
 			# intentional flat weight (no strong strategic axis) — pragmatic centrist response
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = workforce_retraining_modifier
@@ -160,6 +199,19 @@ post_scarcity_events.2 = {
 		ai_chance = {
 			base = 2
 			# intentional flat weight (no strong strategic axis) — prestige/soft-power play open to any government
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = cultural_renaissance_funding_modifier
@@ -358,6 +410,19 @@ post_scarcity_events.4 = {
 		ai_chance = {
 			base = 3
 			# intentional flat weight (no strong strategic axis) — balanced carrot-and-stick default
+			# A lump sum of the year's income: not in default, seldom deep in debt.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				trigger = {
+					scaled_debt > 0.5
+				}
+				factor = 0.2
+			}
 		}
 		add_modifier = {
 			name = neo_luddite_crackdown_modifier

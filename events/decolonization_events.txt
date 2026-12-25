@@ -528,6 +528,19 @@ decolonization_events.3 = {
 		name = decolonization_events.3.b
 		ai_chance = {
 			base = 1
+			# No colonial war in default or beside a war with a great power, as in .13.e
+			# and .70.c. Where the AI may not release, this is its only answer.
+			modifier = {
+				trigger = {
+					decol_overlord_decides = no
+					colonial_ai_holds_colonies_in_civil_war = no
+					OR = {
+						in_default = yes
+						decol_iw_at_war_with_great_power = yes
+					}
+				}
+				factor = 0
+			}
 		}
 		add_modifier = {
 			name = colonial_crackdown_modifier
@@ -6204,7 +6217,16 @@ decolonization_events.74 = {
 			}
 		}
 		show_as_unavailable = { always = yes }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			# Arming the rebels (.b) costs far less and has the same bar.
+			modifier = {
+				trigger = {
+					in_default = yes
+				}
+				factor = 0
+			}
+		}
 		scope:decol_iw_gp_rebels = {
 			every_scope_war = {
 				limit = { is_war_participant = scope:decol_iw_gp_metropole }
