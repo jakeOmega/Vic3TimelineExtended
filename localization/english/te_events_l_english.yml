@@ -6033,6 +6033,19 @@
  te_cfl.7.t:0 "Five More Years"
 
 #
+# TE_COUP
+#
+ te_coup.1.a:0 "Hold the ministries. Find out who is still with us."
+ te_coup.1.b:0 "Let them through. I will not have the army fire on itself."
+ te_coup.1.d_campaign:0 "The troops fighting the rebellion have heard talk of concessions, and their officers say that they will not be the last to die for land the government means to give away. [SCOPE.sCharacter('te_coup_leader').GetFullName] speaks for them now. [SCOPE.sCharacter('te_coup_leader').GetSheHe|U] has stopped answering the government's orders and is giving orders of [SCOPE.sCharacter('te_coup_leader').GetHerHis] own."
+ te_coup.1.d_default:0 "The treasury has stopped paying its debts, and the army does not expect to be paid either. [SCOPE.sCharacter('te_coup_leader').GetFullName] has told the officers that a government which cannot pay soldiers cannot command them. Several units have put themselves under [SCOPE.sCharacter('te_coup_leader').GetHerHis] orders."
+ te_coup.1.d_paid:0 "Officers with no private means have been settling their debts, and none of them will say who is paying. Most of them serve under [SCOPE.sCharacter('te_coup_leader').GetFullName], who has now refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving without orders from us."
+ te_coup.1.d_revolution:0 "[SCOPE.sCharacter('te_coup_leader').GetFullName] has sent word that the army will not wait for the revolution. The message says that the government has let it grow and that soldiers will now do what ministers have not. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are moving, and none of them has orders from us."
+ te_coup.1.d_war:0 "The officers have settled among themselves who lost the war, and they have settled on us. [SCOPE.sCharacter('te_coup_leader').GetFullName] has refused a summons from the government. Units under [SCOPE.sCharacter('te_coup_leader').GetHerHis] command are leaving their barracks, and commanders elsewhere are being asked which side they will take."
+ te_coup.1.f:0 "\"We counted them as they went by, because my brother said that somebody would want to know. He gave up when it got dark. They were very quiet. One of them asked us for water, and I brought him some, and I asked where they were going. He said that he had been told it was a parade. I said that it was a strange hour for one, and he gave me back the cup and thanked me.\""
+ te_coup.1.t:0 "Orders From Someone Else"
+
+#
 # TE_CRIM
 #
  te_crim.1.a:0 "Put more police on the streets."
