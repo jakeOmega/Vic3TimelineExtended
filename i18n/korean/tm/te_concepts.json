@@ -14400,8 +14400,8 @@
   "ko": "전투가 멈췄을 때 우리 군대가 이곳에 있었습니다. 이 땅을 우리에게 준 조약은 없습니다."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!\\nHow close the line is to open fighting",
-  "ko": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!(으)로 이동 중\\n휴전선에서 전투가 벌어지기까지 얼마나 가까운지"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "ko": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!(으)로 이동 중"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",
