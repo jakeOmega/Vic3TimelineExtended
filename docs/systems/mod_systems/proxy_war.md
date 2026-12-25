@@ -31,7 +31,8 @@ two times) and a monthly payment. The enemy's relations with the backer fall eac
 - **Wars of independence.** Rebels holding `decol_iw_metropole` can be armed by pact, and their backers' weights go into
   that system's own sum (`decol_iw_arms_weight_sum`), so they get no `te_px_foreign_arms_modifier`. The colonial power can't
   be armed by pact: its arms come from `decolonization_events.79`.
-- **Settlement** (`te_px_settle`): scale = months / 24. `decol_leave_arms_behind`, shared with `decolonization_events.24`,
+- **Settlement** (`te_px_settle`): scale = months / 24. `decol_leave_arms_at` (the capital's state, or a standing part of its region,
+  `te_px_region`, where the peace merged that state away) runs `decol_leave_arms_behind`, shared with `decolonization_events.24`,
   puts `decol_arms_leak_modifier` on the client's capital state and its neighbors and `decol_arms_leak` on their owners, which
   `te_crim` reads. A client still alive and not the enemy's subject: relations up to +40 (+15 with opposed politics), and an
   obligation from 12 months.
@@ -82,5 +83,8 @@ enemies and ends with the war, or once the land is clear and it has fallen to no
   (`te_ins_foreign_war`), or the winner would embitter its own country.
 - **AI**: a People's War at a quarter occupied and outmatched 1.5 to one. Reprisals under Total War, or under an authoritarian
   government that is losing (`te_ins_ai_cruel`); otherwise Pacification if it can pay; otherwise Garrison.
+
+**The map** (2026-12-25) is the Map Room's 115, Resistance ([`journal_map_modes.md`](journal_map_modes.md) § The Systems'
+Maps): occupied countries by Resistance, countries being sent arms striped. Both entries' pages draw it too.
 
 **What only the game shows:** `docs/testing/proxy-war-playtest.md`.

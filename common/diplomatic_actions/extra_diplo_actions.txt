@@ -287,25 +287,22 @@ diplomatic_alignment = {
 			every_diplomatically_relevant_country = {
 				limit = {
 					NOT = { THIS = scope:target_country }
-					scope:target_country = {
-						has_diplomatic_relevance = PREV
-						NOT = {
-							scope:target_country.relations:PREV = ROOT.relations:PREV
-						}
-					}
+					scope:target_country = { has_diplomatic_relevance = PREV }
+					# Both read from the third country: relations are the same from either side.
+					NOT = { "relations(scope:target_country)" = relations:root }
 				}
 				save_scope_as = third_part_country
-				scope:target_country = {
-					if = {
-						limit = {
-							relations:PREV > ROOT.relations:PREV
-						}
+				if = {
+					limit = { "relations(scope:target_country)" > relations:root }
+					scope:target_country = {
 						change_relations = {
 							country = PREV
 							value = -1
 						}
 					}
-					else = {
+				}
+				else = {
+					scope:target_country = {
 						change_relations = {
 							country = PREV
 							value = 1

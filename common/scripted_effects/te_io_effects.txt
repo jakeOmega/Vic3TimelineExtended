@@ -340,7 +340,9 @@ te_io_name_pick = {
 
 # The draft scope:te_io_o opens, its willing countries with it. Each looks again at
 # who has sat down before it, so two that are rivals don't both join. A player's
-# draft can be a month old, so a country annexed or subjected since stays out.
+# draft can be a month old, so a country annexed or subjected since stays out. The
+# draft weighed the founder alone; one that would want out again beside the others,
+# another bloc's leader in a common defense say, doesn't sit down either.
 te_io_activate = {
 	scope:te_io_o = {
 		if = {
@@ -354,6 +356,7 @@ te_io_activate = {
 						te_io_can_act = yes
 						influence >= te_io_price
 						te_io_seat_clear = yes
+						te_io_stance >= 0
 					}
 					te_io_join = yes
 				}
@@ -381,7 +384,7 @@ te_io_activate = {
 				te_io_can_act = yes
 				te_io_fits = yes
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-				scope:te_io_o.var:te_io_f.relations:this >= 0
+				"relations(scope:te_io_fo)" >= 0
 			}
 			trigger_event = { id = te_io_events.1 }
 		}
@@ -729,6 +732,9 @@ te_io_motion_close = {
 				if = {
 					limit = { scope:te_io_c = { te_io_can_act = yes } }
 					te_io_join = yes
+					scope:te_io_c = {
+						debug_log = "TE_ORGANIZATIONS joined country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 			}
 			else_if = {
@@ -926,6 +932,7 @@ te_io_ai_found = {
 	if = {
 		limit = {
 			te_io_kind_open = yes
+			te_io_pick_open = yes
 			te_io_room = yes
 			# Nobody binds others to its defense without someone to fear.
 			trigger_if = {
@@ -937,10 +944,8 @@ te_io_ai_found = {
 		if = {
 			limit = {
 				exists = scope:te_io_o
-				te_io_fits = yes
 				influence >= te_io_price
 				scope:te_io_o.var:te_io_wn >= te_io_found_min
-				NOT = { te_io_taken = yes }
 			}
 			te_io_activate = yes
 		}
@@ -979,7 +984,7 @@ te_io_calm = {
 							variable = te_io_m
 							limit = {
 								NOT = { this = scope:te_io_c }
-								scope:te_io_c.relations:this < te_io_calm_to
+								"relations(scope:te_io_c)" < te_io_calm_to
 							}
 							change_relations = { country = scope:te_io_c value = 1 }
 						}

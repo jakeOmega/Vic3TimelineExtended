@@ -32,7 +32,7 @@ stance for everyone else, **Non-Alignment**. What moves them is what countries a
 ### Who the superpowers are
 
 Never a tag. **A** is the great power with the most prestige that leads a power bloc. **B** is the bloc leader of great-power rank with
-the most prestige that is hostile to A: a rival either way, relations below −20, or opposed ideologies, and at least 40% of A's prestige.
+the most prestige that is hostile to A: a rival either way, relations below −20, or opposed ideologies, and at least 33% of A's prestige (`te_spr_open_share`; it was 40%, which the Soviet Union just missed in a 1946 game).
 Both have Multilateral Alliances. They aren't at war with each other, and no world war is on.
 
 A monthly count goes up while there is such a pair (whichever two they are) and down while there isn't, and the rivalry opens at 12. It ends when one of the two is no
@@ -101,11 +101,13 @@ our Weight and Give Up Non-Alignment.
 
 ### The 1946 start
 
+With the switch on, a pair that fits from the first day still waits a year. A start that has its two powers already can skip that: `c:USA ?= { te_spr_hasten = yes }` once at the start, after the blocs are made, opens the rivalry at the first monthly pulse in which the pair fits. It does nothing while the switch is off.
+
 Its bar and events stay. When its entry ends, or at once, it can run `te_spr_begin` with the United States, the Soviet Union and its own tension.
 
 ### Size
 
-5 events, 1 entry, 1 decision, 2 buttons, 5 modifiers on the entry and 4 timed ones. One pulse a month for the world; the entry carries the modifiers, so it takes them along when it ends. Switched off after having been on, everything is cleared at the next monthly pulse (`te_spr_clear`).
+5 events, 1 entry, 1 decision, 2 buttons, 5 modifiers on the entry and 4 timed ones. One pulse a month for the world; the entry carries the modifiers, so it takes them along when it ends. Switched off after having been on, everything is cleared at the next monthly pulse, the timed modifiers included (`te_spr_switched_off`). The end of a rivalry leaves those to run out.
 
 ### Left out
 

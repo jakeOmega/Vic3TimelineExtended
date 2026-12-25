@@ -142,14 +142,16 @@ te_io_price = {
 
 # What a country thinks of a seat, by its parts. Scope: country, with
 # scope:te_io_c the same country and scope:te_io_o the organization.
-# Its average relations with the members.
+# Its average relations with the members. Relations are always read as
+# "relations(scope:X)", from the one country to the other: X.relations:this compares
+# X with itself and is 0.
 te_io_st_rel = {
 	value = 0
 	scope:te_io_o = {
 		every_in_list = {
 			variable = te_io_m
 			limit = { NOT = { this = scope:te_io_c } }
-			add = scope:te_io_c.relations:this
+			add = "relations(scope:te_io_c)"
 		}
 	}
 	divide = {
@@ -294,7 +296,7 @@ te_io_opinion = {
 	if = {
 		limit = { scope:te_io_o.var:te_io_mt = 1 }
 		add = {
-			value = scope:te_io_subj.relations:this
+			value = "relations(scope:te_io_subj)"
 			multiply = 0.6
 		}
 		add = 10
@@ -322,7 +324,7 @@ te_io_opinion = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 4 }
 		add = {
-			value = scope:te_io_subj.relations:this
+			value = "relations(scope:te_io_subj)"
 			multiply = -0.8
 		}
 		add = -20
@@ -354,7 +356,7 @@ te_io_opinion = {
 	}
 	else = {
 		add = {
-			value = scope:te_io_subj.relations:this
+			value = "relations(scope:te_io_subj)"
 			multiply = -0.8
 		}
 		add = -20
@@ -416,11 +418,11 @@ te_io_yes_chance = {
 te_io_call_chance = {
 	value = 10
 	add = {
-		value = scope:te_io_target.relations:this
+		value = "relations(scope:te_io_target)"
 		multiply = 0.4
 	}
 	subtract = {
-		value = scope:te_io_att.relations:this
+		value = "relations(scope:te_io_att)"
 		multiply = 0.4
 	}
 	add = {

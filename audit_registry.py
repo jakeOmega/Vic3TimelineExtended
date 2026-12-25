@@ -145,7 +145,8 @@ AUDITS: tuple[Audit, ...] = (
     Audit(
         "effect_trigger_validity_audit",
         "An effect or trigger name the engine doesn't know, or a known one in the wrong kind of block (an "
-        "effect where triggers are read, or the reverse). The engine logs it at load and drops the line.",
+        "effect where triggers are read, or the reverse), in front of `=` or a comparison. The engine logs it "
+        "at load and drops the line.",
         where=VALUE_LINE,
         note="Reads only the committed catalogs under docs/engine/ (#1142).",
     ),
@@ -556,6 +557,16 @@ AUDITS: tuple[Audit, ...] = (
         tags=("treaty_scope",),
         report=None,
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
+    ),
+    Audit(
+        "relations_link_audit",
+        "A `relations:` link that compares a country with itself (`scope:x.relations:this`, always 0) or that the "
+        "engine doesn't take (`relations:scope:x`). Write `\"relations(scope:x)\"`, quoted, in the country to "
+        "compare with it.",
+        post_load=False,
+        where=VALUE_LINE,
+        report=None,
+        note="`PENDING` in the module names the files whose flags are listed without failing.",
     ),
     Audit(
         "dangling_name_audit",

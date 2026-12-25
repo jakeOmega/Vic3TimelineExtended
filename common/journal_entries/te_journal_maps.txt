@@ -2169,6 +2169,123 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 108. Refugees (Demographics, Full): taken in from abroad less fled abroad per 1,000 people, diverging at none; a state
+		# nobody fled from or to te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 108
+				te_jmap_rf_moved > 0
+				te_jmap_refugees_factor < 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_refugees_low"
+				max_color = "te_jmap_refugees_mid"
+				factor = te_jmap_refugees_factor_lower
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 108
+				te_jmap_rf_moved > 0
+			}
+			lerp = {
+				min_color = "te_jmap_refugees_mid"
+				max_color = "te_jmap_refugees_high"
+				factor = te_jmap_refugees_factor_upper
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 108
+			}
+			value = "te_jmap_none"
+		}
+		# 109-114. The census's six skills, each on the world's range of its own; no figure yet is the "no data" grey below.
+		else_if = {
+			limit = {
+				te_jmap_selector = 109
+				has_variable = te_dg_sk_letters
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_letters_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 110
+				has_variable = te_dg_sk_science
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_science_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 111
+				has_variable = te_dg_sk_mechanics
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_mechanics_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 112
+				has_variable = te_dg_sk_crafts
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_crafts_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 113
+				has_variable = te_dg_sk_commerce
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_commerce_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 114
+				has_variable = te_dg_sk_command
+			}
+			lerp = {
+				min_color = "te_jmap_skill_low"
+				max_color = "te_jmap_skill_high"
+				factor = te_jmap_sk_command_factor
+			}
+		}
+		# 115. Resistance (proxy_war.md): each occupied country by its Resistance on a fixed scale; any other te_jmap_none; a
+		# country being sent arms striped (map_color_second). je_te_resistance and je_te_occupation draw the same map.
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+				te_jmap_ins_here = yes
+			}
+			lerp = {
+				min_color = "te_jmap_ins_low"
+				max_color = "te_jmap_ins_high"
+				factor = te_jmap_ins_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -3099,6 +3216,12 @@ je_te_map_room = {
 					te_jmap_selector = 97
 					te_jmap_selector = 98
 					te_jmap_selector = 99
+					te_jmap_selector = 109
+					te_jmap_selector = 110
+					te_jmap_selector = 111
+					te_jmap_selector = 112
+					te_jmap_selector = 113
+					te_jmap_selector = 114
 				}
 			}
 			value = "te_jmap_no_data"
@@ -3297,6 +3420,15 @@ je_te_map_room = {
 				te_jmap_ct_struck = { SIZE = minor }
 			}
 			value = "te_jmap_ct_minor"
+		}
+		# 115. Resistance: a country being sent arms.
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+				te_jmap_in_area = yes
+				te_jmap_ins_armed = yes
+			}
+			value = "te_jmap_ins_arms"
 		}
 		else_if = {
 			limit = {
@@ -4712,6 +4844,93 @@ je_te_map_room = {
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_ct_none
 		}
+		# 108. Refugees: how many fled abroad and how many came, by the state's last census step.
+		else_if = {
+			limit = {
+				te_jmap_selector = 108
+				te_jmap_rf_moved > 0
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_refugees
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 108
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_refugees_none
+		}
+		# 109-114. The six skills.
+		else_if = {
+			limit = {
+				te_jmap_selector = 109
+				has_variable = te_dg_sk_letters
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_letters
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 110
+				has_variable = te_dg_sk_science
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_science
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 111
+				has_variable = te_dg_sk_mechanics
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_mechanics
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 112
+				has_variable = te_dg_sk_crafts
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_crafts
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 113
+				has_variable = te_dg_sk_commerce
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_commerce
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 114
+				has_variable = te_dg_sk_command
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_skill_command
+		}
+		# 115. Resistance: the country's, and how many countries send it arms.
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+				te_jmap_ins_here = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins
+			if = {
+				limit = { te_jmap_ins_occupier_known = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_occupier
+			}
+			if = {
+				limit = { te_jmap_ins_armed = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+				te_jmap_ins_armed = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+			custom_tooltip_no_bullet = te_jmap_tt_ins_armed
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 115
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_ins_none
+		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {
 			limit = {
@@ -5408,6 +5627,12 @@ je_te_map_room = {
 					te_jmap_selector = 75
 					te_jmap_selector = 76
 					te_jmap_selector = 87
+					te_jmap_selector = 109
+					te_jmap_selector = 110
+					te_jmap_selector = 111
+					te_jmap_selector = 112
+					te_jmap_selector = 113
+					te_jmap_selector = 114
 				}
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_no_census

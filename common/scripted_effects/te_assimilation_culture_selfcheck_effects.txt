@@ -210,11 +210,16 @@ te_hc_chk_lift = {
 # the acceptance there of the host, of the last assimilating pop's culture
 # (source) and of the last receivers redirected (-1 where none was), how many
 # cultures shared that redirect, its flow and the receivers' people:
-#   OK      the host reads above 0, placed above 0 and unplaced 0
-#   BROKEN  the host reads 0 (the value form reads nothing), or placed is 0 in
-#           each of 20 states: no pop the engine is moving has a receiver above
-#           it, so the fix does nothing (a read that gives one figure for every
-#           culture shows so too: nothing is strictly above anything)
+#   OK      placed above 0 and unplaced 0. A placed pop's culture reads strictly
+#           below its receivers, so the read works
+#   BROKEN  placed is 0 in each of 20 states: no pop the engine is moving has a
+#           receiver above it, so the fix does nothing (a read that gives nothing,
+#           or one figure for every culture, shows so too: nothing is strictly
+#           above anything)
+# The host's figure is printed, not judged: where no primary culture lives in the
+# state the host is the capital's (te_hc_pick_host), and it may read 0 there (a
+# 1946 start, February 1946: host 0, source 15, receivers 40, a false BROKEN of
+# 2026-12-25).
 # Any other state decides nothing, and the check waits for the next, 20 in all:
 # one state may hold only a pop or two with no receiver (Britain, March 1836:
 # placed 0, unplaced 2, a false BROKEN of 2026-12-24). If one of the 20 placed a
@@ -226,7 +231,7 @@ te_hc_chk_lift = {
 te_hc_chk_redirect = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_hc_chk_redirect_done }
+			NOT = { has_global_variable = te_hc_chk_redirect_done_v2 }
 			OR = {
 				local_var:te_hc_placed > 0
 				local_var:te_hc_unplaced > 0
@@ -247,24 +252,19 @@ te_hc_chk_redirect = {
 		set_global_variable = { name = te_hc_chk_rd_pool value = local_var:te_hc_rd_pool }
 		if = {
 			limit = {
-				OR = {
-					global_var:te_hc_chk_rd_host = 0
-					AND = {
-						global_var:te_hc_chk_rd_placed = 0
-						NOT = { has_global_variable = te_hc_chk_rd_ever }
-						global_var:te_hc_chk_rd_tries ?= 19
-					}
-				}
+				global_var:te_hc_chk_rd_placed = 0
+				NOT = { has_global_variable = te_hc_chk_rd_ever }
+				global_var:te_hc_chk_rd_tries ?= 19
 			}
-			set_global_variable = { name = te_hc_chk_redirect_done value = yes }
-			debug_log = "TE_SELF_CHECK BROKEN hc_redirect placed=[GetGlobalVariable('te_hc_chk_rd_placed').GetValue|0] unplaced=[GetGlobalVariable('te_hc_chk_rd_unplaced').GetValue|0] host_acceptance=[GetGlobalVariable('te_hc_chk_rd_host').GetValue|2] source_acceptance=[GetGlobalVariable('te_hc_chk_rd_src').GetValue|2] receiver_acceptance=[GetGlobalVariable('te_hc_chk_rd_rcv').GetValue|2] receivers=[GetGlobalVariable('te_hc_chk_rd_n').GetValue|0] flow=[GetGlobalVariable('te_hc_chk_rd_flow').GetValue|0] receiver_people=[GetGlobalVariable('te_hc_chk_rd_pool').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (host 0: the acceptance read gives nothing; placed 0: in 20 states no pop the engine moves has a receiver above it)"
+			set_global_variable = { name = te_hc_chk_redirect_done_v2 value = yes }
+			debug_log = "TE_SELF_CHECK BROKEN hc_redirect placed=[GetGlobalVariable('te_hc_chk_rd_placed').GetValue|0] unplaced=[GetGlobalVariable('te_hc_chk_rd_unplaced').GetValue|0] host_acceptance=[GetGlobalVariable('te_hc_chk_rd_host').GetValue|2] source_acceptance=[GetGlobalVariable('te_hc_chk_rd_src').GetValue|2] receiver_acceptance=[GetGlobalVariable('te_hc_chk_rd_rcv').GetValue|2] receivers=[GetGlobalVariable('te_hc_chk_rd_n').GetValue|0] flow=[GetGlobalVariable('te_hc_chk_rd_flow').GetValue|0] receiver_people=[GetGlobalVariable('te_hc_chk_rd_pool').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (in 20 states no pop the engine moves has a receiver above it; source 0 too: the acceptance read may give nothing)"
 		}
 		else_if = {
 			limit = {
 				global_var:te_hc_chk_rd_unplaced = 0
 				global_var:te_hc_chk_rd_placed > 0
 			}
-			set_global_variable = { name = te_hc_chk_redirect_done value = yes }
+			set_global_variable = { name = te_hc_chk_redirect_done_v2 value = yes }
 			debug_log = "TE_SELF_CHECK OK hc_redirect placed=[GetGlobalVariable('te_hc_chk_rd_placed').GetValue|0] unplaced=[GetGlobalVariable('te_hc_chk_rd_unplaced').GetValue|0] host_acceptance=[GetGlobalVariable('te_hc_chk_rd_host').GetValue|2] source_acceptance=[GetGlobalVariable('te_hc_chk_rd_src').GetValue|2] receiver_acceptance=[GetGlobalVariable('te_hc_chk_rd_rcv').GetValue|2] receivers=[GetGlobalVariable('te_hc_chk_rd_n').GetValue|0] flow=[GetGlobalVariable('te_hc_chk_rd_flow').GetValue|0] receiver_people=[GetGlobalVariable('te_hc_chk_rd_pool').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
@@ -280,7 +280,7 @@ te_hc_chk_redirect = {
 			change_global_variable = { name = te_hc_chk_rd_tries add = 1 }
 			if = {
 				limit = { global_var:te_hc_chk_rd_tries >= 20 }
-				set_global_variable = { name = te_hc_chk_redirect_done value = yes }
+				set_global_variable = { name = te_hc_chk_redirect_done_v2 value = yes }
 				debug_log = "TE_SELF_CHECK NOT_JUDGED hc_redirect 20 states, each with pops the engine moves that have no receiver above them, and some with one; last placed=[GetGlobalVariable('te_hc_chk_rd_placed').GetValue|0] unplaced=[GetGlobalVariable('te_hc_chk_rd_unplaced').GetValue|0] host_acceptance=[GetGlobalVariable('te_hc_chk_rd_host').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}

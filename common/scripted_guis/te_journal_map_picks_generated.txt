@@ -14,7 +14,7 @@
 
 # Population: where people live and how their numbers move: the people, the people per km² and the yearly walk's urban
 # share; the walk's growth, the census's net migration, and the crowding that cuts a state's migration attraction;
-# tourism's ranking of the cities.
+# tourism's ranking of the cities and the refugees who crossed borders.
 
 te_jmap_pick_population_sgui = {
 	scope = country
@@ -86,6 +86,19 @@ te_jmap_pick_city_rank_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 32 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 32 }
+	}
+}
+
+te_jmap_pick_refugees_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_effects_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 108 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 108 }
 	}
 }
 
@@ -309,6 +322,86 @@ te_jmap_pick_health_care_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 39 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 39 }
+	}
+}
+
+# Skills: the census's six skills, hidden while it doesn't run: what each state's people know how to do.
+
+te_jmap_pick_skill_letters_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 109 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 109 }
+	}
+}
+
+te_jmap_pick_skill_science_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 110 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 110 }
+	}
+}
+
+te_jmap_pick_skill_mechanics_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 111 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 111 }
+	}
+}
+
+te_jmap_pick_skill_crafts_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 112 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 112 }
+	}
+}
+
+te_jmap_pick_skill_commerce_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 113 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 113 }
+	}
+}
+
+te_jmap_pick_skill_command_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 114 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 114 }
 	}
 }
 
@@ -1101,7 +1194,7 @@ te_jmap_pick_regional_diversity_sgui = {
 
 # Military and Security: where the soldiers are, the men of fighting age and the war dead, on one row since the census
 # shares a country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the
-# viewer's nuclear reach; and the viewer's agent networks.
+# viewer's nuclear reach; and the viewer's agent networks and the occupied countries' Resistance.
 
 te_jmap_pick_armed_forces_sgui = {
 	scope = country
@@ -1185,6 +1278,19 @@ te_jmap_pick_networks_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 20 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 20 }
+	}
+}
+
+te_jmap_pick_resistance_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_proxy_war_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 115 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 115 }
 	}
 }
 
@@ -1334,9 +1440,20 @@ te_jmap_pick_grandeur_sgui = {
 }
 
 # A group whose every map is gated shows its header while any of them is shown (the page's te_jmap_pick_row): Families
-# and Ages.
+# and Ages, Skills.
 
 te_jmap_cat_families_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_demog_cohorts_run = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+te_jmap_cat_skills_sgui = {
 	scope = country
 	is_shown = {
 		is_player = yes

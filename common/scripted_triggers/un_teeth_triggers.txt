@@ -84,7 +84,7 @@ un_teeth_embargo_enforcer = {
 # the engine agrees the pact can be created.
 # Scope: country; expects scope:un_embargo_target
 un_teeth_embargo_can_stand = {
-	scope:un_embargo_target.relations:this <= relations_threshold:poor
+	"relations(scope:un_embargo_target)" <= relations_threshold:poor
 	can_create_diplomatic_pact = { target = scope:un_embargo_target type = embargo }
 }
 
