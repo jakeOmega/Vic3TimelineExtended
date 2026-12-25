@@ -670,6 +670,7 @@ te_cfl_give_up_half = {
 		te_cfl_shelve = yes
 		scope:te_cfl_half = {
 			save_scope_as = irr_annexed_country
+			decol_mark_freed_from = { OVERLORD = ROOT }
 			make_independent = yes
 		}
 		te_irredentism_notify_third_parties_effect = { PEACEFUL = yes }

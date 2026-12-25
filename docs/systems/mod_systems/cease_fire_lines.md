@@ -144,3 +144,4 @@ What was rejected:
    infamy, the truce and its extension, Tension 60 and 20, the endings, the rival government), and the reference its
    diplomatic action.
 4. Translate the new text (`i18n/README.md`).
+5. Give the journal entry an icon of its own; it borrows vanilla's `event_map.dds`.
