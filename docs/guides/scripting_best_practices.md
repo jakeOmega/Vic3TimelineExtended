@@ -7259,3 +7259,11 @@ day. Test `te_past_start_date = yes` (or `te_past_start_months = yes`, two month
 `common/scripted_triggers/te_start_date_triggers.txt`, not `game_date > 1836.1.1`. The 1946 start
 (`companions/late_start_1946`) replaces that file. With the literal date, every 1946 law counted as enacted in play while
 history was still setting the others, and the consistency sweep would have replaced some of them.
+
+## A character's day of natural death is drawn when he is made; `set_character_immortal = yes` holds it off
+
+The save carries `death_date` with `is_natural_death=yes` from the first month, about 75 years after the birth date with five
+years' standard deviation (`CHARACTER_LIFE_EXPECTANCY_*` in the defines). A leader who must live until an event asks about
+him needs `set_character_immortal = yes`, as vanilla's history files give Francia and Metternich, and
+`set_character_immortal = no` just before a `kill_character` or when he falls from office. One who stops being immortal past
+his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way.
