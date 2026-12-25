@@ -435,6 +435,30 @@
   "en": "A Price for Our Money",
   "ru": "Цена наших денег"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ru": "Парафировать. Пусть город берёт Италия."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ru": "Пусть город управляет собой сам."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ru": "Мы пока не уходим."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ru": "Триест должен был оставаться свободной территорией, пока Организация Объединённых Наций не найдёт губернатора. Ни одного имени так и не согласовали, и городом девять лет управляют наши солдаты. Теперь у итальянского и югославского посланников в Лондоне готов документ, который осталось парафировать. Италия получает город и порт. Югославия сохраняет земли, которые занимает к югу. Каждая сторона обещает людям другой школы и газеты. Окончательной границей этого не назовёт ни одно из правительств: ни одно не смогло бы сказать такое у себя дома."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ru": "Передаточная опись британского гарнизона, Триест, октябрь 1954 года:\\n\\nКазармы, четыре. Ключи у привратника.\\nФутбольное поле, одно. Ворота принадлежат полку.\\nСобаки, одиннадцать. Не наши, но накормлены.\\nКинопроектор, взят на время в портовой конторе в 1947 году. Вернуть.\\nПолицейский оркестр, в полном составе. Желает знать, кто заплатит ему в ноябре."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ru": "Лондонский меморандум"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "ru": "Две страны, Индия и Пакистан, и как можно скорее."
@@ -1124,8 +1148,16 @@
   "ru": "Доктрина Трумэна"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ru": "Наши войска управляют Триестом, пока Организация Объединённых Наций не найдёт губернатора. Италия и Югославия сохраняют свои претензии. В октябре 1954 года вопрос встанет снова."
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "ru": "Триест становится независимой страной. Италия и Югославия сохраняют свои претензии."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ru": "Триест остаётся под нашим управлением. Италия и Югославия сохраняют свои претензии."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

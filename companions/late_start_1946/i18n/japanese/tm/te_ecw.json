@@ -68,8 +68,8 @@
   "ja": "$concept_journal_entry$は、パルチザンの#b アテネ#!入城をもって終了しました"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "ja": "民主軍が山岳地帯から我が政府と戦っています。政府の国内支配は毎月変動します。\\n\\n戦争そのもの：-1\\nイギリスの援助：+1.5\\nアメリカの援助：+4、一年後から+6\\n自国で戦費を負担：+1\\nユーゴスラビアからの武器：-1.5\\nアルバニアまたはブルガリアからの武器：各-0.5\\n\\nモスクワの陣営を離れた隣国は、武器の供給をやめます。"
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ja": "民主軍が山岳地帯から我が政府と戦っています。政府の国内支配は毎月変動します。\\n\\n戦争そのもの：-1\\nイギリスの援助：+1.5\\nアメリカの援助：+4、一年後から+6\\n自国で戦費を負担：+1\\nユーゴスラビアからの武器：-1.5\\nアルバニアまたはブルガリアからの武器：各-0.5\\nどの隣国からも武器が来ない：+2\\n戦争が5年を超え、村々に新兵が残っていない：+4\\n\\nモスクワの陣営を離れた隣国は、武器の供給をやめます。"
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",

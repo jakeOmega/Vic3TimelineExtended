@@ -68,8 +68,8 @@
   "ru": "$concept_journal_entry$ завершена: партизаны в #b Афинах#!"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "ru": "Демократическая армия воюет с нашим правительством с гор. Наш контроль над страной меняется каждый месяц:\\n\\nСама война: -1\\nБританская помощь: +1,5\\nАмериканская помощь: +4, а через год +6\\nПлатим за всё сами: +1\\nОружие из Югославии: -1,5\\nОружие из Албании или Болгарии: -0,5 за каждую\\n\\nСосед, покинувший лагерь Москвы, перестаёт слать оружие."
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ru": "Демократическая армия воюет с нашим правительством с гор. Наш контроль над страной меняется каждый месяц:\\n\\nСама война: -1\\nБританская помощь: +1,5\\nАмериканская помощь: +4, а через год +6\\nПлатим за всё сами: +1\\nОружие из Югославии: -1,5\\nОружие из Албании или Болгарии: -0,5 за каждую\\nНи один сосед не шлёт оружия: +2\\nБольше пяти лет войны, когда в деревнях не осталось рекрутов: +4\\n\\nСосед, покинувший лагерь Москвы, перестаёт слать оружие."
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",

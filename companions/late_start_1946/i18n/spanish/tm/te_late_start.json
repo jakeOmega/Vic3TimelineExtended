@@ -435,6 +435,30 @@
   "en": "A Price for Our Money",
   "es": "Un precio para nuestra moneda"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "es": "Que se rubrique. Italia puede quedarse con la ciudad."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "es": "Que la ciudad se gobierne sola."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "es": "Todavía no nos vamos."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "es": "Trieste iba a ser un territorio libre durante el tiempo que tardaran las Naciones Unidas en encontrar un gobernador. Nunca hubo acuerdo sobre un nombre, y nuestros soldados llevan nueve años administrando la ciudad. Ahora los enviados italiano y yugoslavo en Londres tienen un documento listo para rubricar. Italia se hace cargo de la ciudad y de su puerto. Yugoslavia conserva las tierras que ocupa al sur. Cada uno promete escuelas y periódicos a la gente del otro. Ninguno de los dos Gobiernos lo llamará frontera definitiva, porque ninguno podría decirlo en su país."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "es": "Lista de entrega de la guarnición británica, Trieste, octubre de 1954:\\n\\nCuarteles, cuatro. Las llaves las tiene el portero.\\nCampo de fútbol, uno. Las porterías son del regimiento.\\nPerros, once. No son nuestros, pero han comido.\\nProyector de cine, prestado por la oficina del puerto desde 1947. Hay que devolverlo.\\nBanda de la policía, completa. Desea saber quién le pagará en noviembre."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "es": "El Memorando de Londres"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "es": "Dos países, India y Pakistán, en cuanto pueda hacerse."
@@ -1124,8 +1148,16 @@
   "es": "La doctrina Truman"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "es": "Nuestras tropas gobiernan Trieste hasta que las Naciones Unidas encuentren un gobernador. Italia y Yugoslavia mantienen sus reivindicaciones. La cuestión vuelve en octubre de 1954."
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "es": "Trieste se convierte en un país independiente. Italia y Yugoslavia mantienen sus reivindicaciones."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "es": "Trieste sigue bajo nuestro gobierno. Italia y Yugoslavia mantienen sus reivindicaciones."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

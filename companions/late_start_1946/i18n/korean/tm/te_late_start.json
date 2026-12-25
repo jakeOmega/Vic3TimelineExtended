@@ -435,6 +435,30 @@
   "en": "A Price for Our Money",
   "ko": "우리 화폐의 값"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ko": "가서명하시오. 도시는 이탈리아가 가져도 좋소."
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ko": "도시가 스스로 다스리게 하시오."
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ko": "우리는 아직 떠나지 않소."
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ko": "트리에스테는 국제 연합이 총독을 찾을 때까지 자유 지구로 남기로 되어 있었다. 그러나 총독 인선은 끝내 합의되지 않았고, 지난 9년 동안 우리 병사들이 도시를 관리해 왔다. 이제 런던의 이탈리아 사절과 유고슬라비아 사절에게는 가서명만 남은 문서가 있다. 이탈리아는 도시와 항구를 넘겨받는다. 유고슬라비아는 남쪽에 점령한 땅을 그대로 갖는다. 양쪽 모두 상대편 주민에게 학교와 신문을 약속한다. 어느 정부도 이것을 최종 국경이라 부르지 않을 것이다. 어느 쪽도 자국에서 그렇게 말할 수는 없기 때문이다."
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ko": "영국 수비대 인계 목록, 트리에스테, 1954년 10월:\\n\\n막사, 네 동. 열쇠는 수위에게 있음.\\n축구장, 한 곳. 골대는 연대 소유임.\\n개, 열한 마리. 우리 개는 아니나 먹이는 주었음.\\n영사기, 1947년부터 항만 사무소에서 빌려 씀. 반납할 것.\\n경찰 악대, 전원. 11월 급료를 누가 줄 것인지 알고 싶어 함."
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ko": "런던 각서"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "ko": "인도와 파키스탄, 두 개의 나라를 가능한 한 빨리."
@@ -1124,8 +1148,16 @@
   "ko": "트루먼 독트린"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ko": "국제 연합이 총독을 찾을 때까지 우리 군대가 트리에스테를 다스립니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다. 이 문제는 1954년 10월에 다시 제기됩니다."
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "ko": "트리에스테가 독립국이 됩니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ko": "트리에스테는 계속 우리의 통치 아래 남습니다. 이탈리아와 유고슬라비아는 영유권 주장을 유지합니다."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

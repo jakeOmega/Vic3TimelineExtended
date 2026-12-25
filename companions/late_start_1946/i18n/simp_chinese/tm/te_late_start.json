@@ -435,6 +435,30 @@
   "en": "A Price for Our Money",
   "zh": "我们货币的价格"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "zh": "草签吧。城市可以归意大利。"
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "zh": "让这座城市自己管理自己。"
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "zh": "我们还不走。"
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "zh": "按原先的安排，在联合国找到总督之前，的里雅斯特应是自由区。人选始终没有谈妥，九年来一直是我们的士兵在管理这座城市。如今，意大利和南斯拉夫驻伦敦的使节手里有了一份只待草签的文件。意大利接管城市和港口。南斯拉夫保留它在南面占据的土地。双方都答应让对方的人民有自己的学校和报纸。两国政府都不肯称之为最终边界，因为谁也没法在国内这样说。"
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "zh": "英国驻军移交清单，的里雅斯特，1954年10月：\\n\\n营房，四座。钥匙在门房处。\\n足球场，一个。球门归本团所有。\\n狗，十一条。不是我们的，但已喂过。\\n电影放映机，1947年向港务处借用。须归还。\\n警察乐队，全员在编。乐队想知道11月由谁发饷。"
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "zh": "伦敦备忘录"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "zh": "两个国家，印度和巴基斯坦，越快越好。"
@@ -1124,8 +1148,16 @@
   "zh": "杜鲁门主义"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "zh": "在联合国找到总督之前，的里雅斯特由我军管理。意大利和南斯拉夫保留各自的宣称。1954年10月，这个问题将再次提出。"
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "zh": "的里雅斯特成为独立国家。意大利和南斯拉夫保留各自的宣称。"
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "zh": "的里雅斯特仍由我们管理。意大利和南斯拉夫保留各自的宣称。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

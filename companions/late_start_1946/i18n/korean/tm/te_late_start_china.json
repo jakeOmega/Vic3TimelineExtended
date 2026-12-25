@@ -1015,6 +1015,14 @@
   "en": "We have given other parties a place in public life after the settlement in China.",
   "ko": "중국 문제의 타결 이후 다른 정당들에 공적 생활의 자리를 내주었습니다."
  },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "ko": "전선의 농민들"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "ko": "전선 뒤의 마을들이 아들들을 군대에 보내고 곡식을 날라 줍니다. 전쟁이 한 달 이어질 때마다 더 많은 이들이 옵니다."
+ },
  "te_china_1946_press_for_line_tt": {
   "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
   "ko": "국민당에 두 나라를 가르는 경계선을 제안하라고 요청합니다. 국민당은 몇 주 안에 결정합니다."

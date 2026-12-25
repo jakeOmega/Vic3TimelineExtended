@@ -1015,6 +1015,14 @@
   "en": "We have given other parties a place in public life after the settlement in China.",
   "ja": "中国の決着の後、我々は他の政党に公的な場での居場所を与えました。"
  },
+ "te_china_1946_peasants_join": {
+  "en": "Peasants at the Front",
+  "ja": "前線の農民たち"
+ },
+ "te_china_1946_peasants_join_desc": {
+  "en": "The villages behind our lines send their sons to the army and carry its grain. More of them come with each month of the war.",
+  "ja": "戦線の背後の村々が息子たちを軍に送り、穀物を運んでいます。戦争がひと月続くごとに、その数は増えていきます。"
+ },
  "te_china_1946_press_for_line_tt": {
   "en": "We ask the Nationalists to offer a line between two countries. They decide within weeks.",
   "ja": "国民党に、二つの国を分ける境界線を提案するよう求めます。彼らは数週間以内に決定します。"

@@ -68,8 +68,8 @@
   "zh": "该$concept_journal_entry$以游击队进入#b 雅典#!告终"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "zh": "民主军在山区与我们的政府作战。我们对国家的控制每月变动：\\n\\n战争本身：-1\\n英国援助：+1.5\\n美国援助：+4，一年后+6\\n自己承担战费：+1\\n来自南斯拉夫的武器：-1.5\\n来自阿尔巴尼亚或保加利亚的武器：各-0.5\\n\\n脱离莫斯科阵营的邻国会停止输送武器。"
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "zh": "民主军在山区与我们的政府作战。我们对国家的控制每月变动：\\n\\n战争本身：-1\\n英国援助：+1.5\\n美国援助：+4，一年后+6\\n自己承担战费：+1\\n来自南斯拉夫的武器：-1.5\\n来自阿尔巴尼亚或保加利亚的武器：各-0.5\\n没有任何邻国提供武器：+2\\n战争超过五年，村庄已无兵可征：+4\\n\\n脱离莫斯科阵营的邻国会停止输送武器。"
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",

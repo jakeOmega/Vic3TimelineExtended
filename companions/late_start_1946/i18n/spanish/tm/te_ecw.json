@@ -68,8 +68,8 @@
   "es": "La $concept_journal_entry$ concluyó con los partisanos en #b Atenas#!"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "es": "El Ejército Democrático combate a nuestro Gobierno desde las montañas. Nuestro control sobre el país varía cada mes:\\n\\nLa propia guerra: -1\\nAyuda británica: +1,5\\nAyuda estadounidense: +4, y +6 después de un año\\nPagarla nosotros mismos: +1\\nArmas de Yugoslavia: -1,5\\nArmas de Albania o Bulgaria: -0,5 cada una\\n\\nUn vecino que abandona el campo de Moscú deja de enviar armas."
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "es": "El Ejército Democrático combate a nuestro Gobierno desde las montañas. Nuestro control sobre el país varía cada mes:\\n\\nLa propia guerra: -1\\nAyuda británica: +1,5\\nAyuda estadounidense: +4, y +6 después de un año\\nPagarla nosotros mismos: +1\\nArmas de Yugoslavia: -1,5\\nArmas de Albania o Bulgaria: -0,5 cada una\\nSin armas de ningún vecino: +2\\nMás de cinco años de guerra, cuando a las aldeas no les quedan reclutas: +4\\n\\nUn vecino que abandona el campo de Moscú deja de enviar armas."
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",

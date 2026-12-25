@@ -68,8 +68,8 @@
   "ko": "$concept_journal_entry$이 빨치산의 #b 아테네#! 입성으로 종료되었습니다"
  },
  "je_te_ecw_greek_war_reason": {
-  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
-  "ko": "민주군이 산악에서 우리 정부와 싸우고 있습니다. 우리의 국가 장악력은 매달 다음과 같이 변합니다:\\n\\n전쟁 자체: -1\\n영국의 지원: +1.5\\n미국의 지원: +4, 1년 뒤에는 +6\\n자체 비용 부담: +1\\n유고슬라비아의 무기: -1.5\\n알바니아 또는 불가리아의 무기: 각각 -0.5\\n\\n모스크바 진영을 떠나는 이웃 나라는 무기 공급을 멈춥니다."
+  "en": "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\\n\\nThe war itself: -1\\nBritish help: +1.5\\nAmerican help: +4, and +6 after a year\\nPaying for it ourselves: +1\\nArms from Yugoslavia: -1.5\\nArms from Albania or Bulgaria: -0.5 each\\nNo arms from any neighbor: +2\\nMore than five years of war, when the villages have no recruits left: +4\\n\\nA neighbor that leaves Moscow's camp stops sending arms.",
+  "ko": "민주군이 산악에서 우리 정부와 싸우고 있습니다. 우리의 국가 장악력은 매달 다음과 같이 변합니다:\\n\\n전쟁 자체: -1\\n영국의 지원: +1.5\\n미국의 지원: +4, 1년 뒤에는 +6\\n자체 비용 부담: +1\\n유고슬라비아의 무기: -1.5\\n알바니아 또는 불가리아의 무기: 각각 -0.5\\n어느 이웃 나라도 무기를 보내지 않음: +2\\n전쟁이 5년을 넘겨 마을에 신병이 남지 않음: +4\\n\\n모스크바 진영을 떠나는 이웃 나라는 무기 공급을 멈춥니다."
  },
  "je_te_ecw_greek_war_settled_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with a #b settlement#!",

@@ -435,6 +435,30 @@
   "en": "A Price for Our Money",
   "ja": "我々の通貨の値段"
  },
+ "te_late_start.35.a": {
+  "en": "Initial it. Italy may have the city.",
+  "ja": "仮署名せよ。都市はイタリアに渡す。"
+ },
+ "te_late_start.35.b": {
+  "en": "Let the city govern itself.",
+  "ja": "都市は自らの手で治めさせる。"
+ },
+ "te_late_start.35.c": {
+  "en": "We are not leaving yet.",
+  "ja": "我々はまだ去らない。"
+ },
+ "te_late_start.35.d": {
+  "en": "Trieste was to be a free territory for as long as it took the United Nations to find a governor. No name was ever agreed on, and our soldiers have run the city for nine years. Now the Italian and Yugoslav envoys in London have a paper ready to initial. Italy takes over the city and its port. Yugoslavia keeps the land it holds to the south. Each promises schools and newspapers to the other's people. Neither government will call it a final border, because neither could say so at home.",
+  "ja": "トリエステは、国際連合が総督を見つけるまでの間、自由地区となるはずでした。総督の人選はついにまとまらず、この9年間、都市を治めてきたのは我が兵です。今、ロンドンのイタリアとユーゴスラビアの使節の手元には、仮署名を待つばかりの文書があります。イタリアは都市と港を引き継ぎます。ユーゴスラビアは南に押さえている土地を保ちます。どちらも相手側の住民に学校と新聞を約束します。どちらの政府も、これを最終的な国境とは呼びません。自国でそう言えないのは、どちらも同じだからです。"
+ },
+ "te_late_start.35.f": {
+  "en": "Handing-over list of the British garrison, Trieste, October 1954:\\n\\nBarracks, four. The keys are with the porter.\\nFootball pitch, one. The goalposts belong to the regiment.\\nDogs, eleven. Not ours, but they have been fed.\\nCinema projector, on loan from the harbor office since 1947. To go back.\\nPolice band, complete. It wishes to know who will pay it in November.",
+  "ja": "イギリス守備隊引き渡し目録、トリエステ、1954年10月：\\n\\n兵舎、4棟。鍵は門番が持っている。\\nサッカー場、1面。ゴールポストは連隊の所有物。\\n犬、11匹。当隊のものではないが、餌は与えてある。\\n映写機、1947年から港湾事務所より借用中。返却のこと。\\n警察音楽隊、全員。11月の給料を誰が払うのか知りたいとのこと。"
+ },
+ "te_late_start.35.t": {
+  "en": "The Memorandum of London",
+  "ja": "ロンドン覚書"
+ },
  "te_late_start.4.a": {
   "en": "Two countries, India and Pakistan, as soon as it can be done.",
   "ja": "インドとパキスタンの二国に、できるだけ早く。"
@@ -1124,8 +1148,16 @@
   "ja": "トルーマン・ドクトリン"
  },
  "te_late_start_trieste_free": {
+  "en": "Our troops govern Trieste until the United Nations finds a governor. Italy and Yugoslavia keep their claims. The question comes back in October 1954.",
+  "ja": "国際連合が総督を見つけるまで、我が軍がトリエステを統治します。イタリアとユーゴスラビアは請求権を保持します。この問題は1954年10月に再び持ち上がります。"
+ },
+ "te_late_start_trieste_independent": {
   "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
   "ja": "トリエステは独立国となります。イタリアとユーゴスラビアは請求権を保持します。"
+ },
+ "te_late_start_trieste_stays": {
+  "en": "Trieste stays under our rule. Italy and Yugoslavia keep their claims.",
+  "ja": "トリエステは引き続き我が国の統治下に置かれます。イタリアとユーゴスラビアは請求権を保持します。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",
