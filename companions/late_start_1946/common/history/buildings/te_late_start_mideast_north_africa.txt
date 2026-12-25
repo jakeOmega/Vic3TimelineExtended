@@ -73,7 +73,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 3 region = "STATE_ANKARA" }
+					building = { type = "building_financial_district" country = "c:TUR" levels = 2 region = "STATE_ANKARA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -81,7 +81,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:TUR" levels = 4 region = "STATE_ADANA" }
+					building = { type = "building_manor_house" country = "c:TUR" levels = 5 region = "STATE_ADANA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -202,7 +202,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:SYR" levels = 1 region = "STATE_ALEPPO" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_wheat_farm"
@@ -573,7 +573,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 2 region = "STATE_ANKARA" }
+					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_automation_disabled" "pm_no_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -584,7 +584,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_bessemer_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
+				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -748,7 +748,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:RUS" levels = 1 region = "STATE_ASTRAKHAN" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_oil_rig"
@@ -821,7 +821,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 3 region = "STATE_ANKARA" }
+					building = { type = "building_financial_district" country = "c:TUR" levels = 4 region = "STATE_ANKARA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -1400,6 +1400,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_steam_donkey_building_logging_camp" "pm_road_carts" }
 			}
 			create_building = {
+				building = "building_millet_farm"
+				add_ownership = {
+					building = { type = "building_manor_house" country = "c:SUD" levels = 1 region = "STATE_BLUE_NILE" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_simple_farming" "pm_fig_orchards" "pm_tools_disabled" "pm_no_precision_environmental_management" }
+			}
+			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
 					building = { type = "building_manor_house" country = "c:SUD" levels = 2 region = "STATE_BLUE_NILE" }
@@ -1462,14 +1470,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bessemer_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SUD" levels = 1 region = "STATE_BLUE_NILE" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_rayon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -1790,7 +1790,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_millet_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:IRQ" levels = 5 region = "STATE_DEIR_EZ_ZOR" }
+					building = { type = "building_manor_house" country = "c:IRQ" levels = 1 region = "STATE_DEIR_EZ_ZOR" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_soil_enriching_farming" "pm_fig_orchards" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -1896,6 +1896,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_automation_disabled" "pm_no_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
+			}
+			create_building = {
+				building = "building_steel_mill"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -2286,14 +2294,6 @@ BUILDINGS = {
 				activate_production_methods = { "default_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
-				building = "building_vineyard"
-				add_ownership = {
-					building = { type = "building_manor_house" country = "c:PER" levels = 1 region = "STATE_FARS" }
-				}
-				reserves = 1
-				activate_production_methods = { "default_building_vineyard" "pm_road_carts" "pm_hand_harvesting" }
-			}
-			create_building = {
 				building = "building_port"
 				add_ownership = {
 					country = { country = "c:PER" levels = 3 }
@@ -2491,7 +2491,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:RUS" levels = 3 region = "STATE_GREATER_CAUCASUS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_silk_plantation"
@@ -2664,7 +2664,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:ARA" levels = 2 }
+					country = { country = "c:ARA" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -2712,7 +2712,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:ARA" levels = 4 }
+					country = { country = "c:ARA" levels = 3 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_early_trains" "pm_no_passenger_trains" "pm_maintenance_graded_light" }
@@ -2787,7 +2787,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NEP" levels = 1 region = "STATE_HIMALAYAS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -2999,7 +2999,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_bessemer_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
+				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -3688,7 +3688,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 6 region = "STATE_ANKARA" }
+					building = { type = "building_financial_district" country = "c:TUR" levels = 5 region = "STATE_ANKARA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -3704,7 +3704,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:TUR" levels = 4 region = "STATE_KASTAMONU" }
+					building = { type = "building_manor_house" country = "c:TUR" levels = 3 region = "STATE_KASTAMONU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -4172,7 +4172,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:TUR" levels = 1 region = "STATE_KONYA" }
+					building = { type = "building_manor_house" country = "c:TUR" levels = 2 region = "STATE_KONYA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_simple_fishing" "pm_refrigerated_rail_cars_building_fishing_wharf" }
@@ -4267,14 +4267,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_crystal_glass" "pm_bone_china" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
 			}
 			create_building = {
-				building = "building_motor_industry"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_electric_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
-			}
-			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
@@ -4296,7 +4288,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_bessemer_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
+				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -4341,7 +4333,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUR" levels = 2 region = "STATE_ANKARA" }
+					building = { type = "building_financial_district" country = "c:TUR" levels = 1 region = "STATE_ANKARA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4353,7 +4345,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:SUD" levels = 2 }
+					country = { country = "c:SUD" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_iron_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -5914,7 +5906,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:IRQ" levels = 12 region = "STATE_MOSUL" }
+					building = { type = "building_manor_house" country = "c:IRQ" levels = 16 region = "STATE_MOSUL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_soil_enriching_farming" "pm_citrus_orchards" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -6328,7 +6320,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tea_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:HND" levels = 2 region = "STATE_PASHTUNISTAN" }
+					building = { type = "building_manor_house" country = "c:HND" levels = 3 region = "STATE_PASHTUNISTAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_tea_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -6471,7 +6463,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:HND" levels = 1 region = "STATE_QUETTA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_simple_forestry" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6531,7 +6523,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:RUS" levels = 1 region = "STATE_SAMARA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_oil_rig"
@@ -6771,7 +6763,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:RUS" levels = 2 region = "STATE_SARATOV" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_oil_rig"
@@ -7043,7 +7035,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:SYR" levels = 1 region = "STATE_SYRIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
+				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "hand_rolled" "default_labour_tobacco" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_construction_sector"
@@ -7654,7 +7646,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_glassworks"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:TUN" levels = 1 region = "STATE_TUNISIA" }
+					building = { type = "building_financial_district" country = "c:TUN" levels = 2 region = "STATE_TUNISIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_leaded_glass" "pm_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }

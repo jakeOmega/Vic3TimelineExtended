@@ -29,8 +29,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    the United States, a month in and in July 1947: after the ninth to the thirteenth (the tenth had no United States), Japan and Mexico build less and Sweden more
    (`measured`). In the table, `used` is the correction those games' files were built with, so replace all three
    columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
-   people have cotton mills whatever the balance says (`floors`). Every country also has the builders for all the new building
-   it asks for (`BUILDERS`). Both Chinas had three fifths of theirs, building cost 40% over its base price there, and in the
+   people have cotton mills whatever the balance says (`floors`). Every country also has the builders for four fifths of the new
+   building it asks for (`BUILDERS`; with all of it, Communist China's couldn't pay their staff). Both Chinas had three fifths of theirs, building cost 40% over its base price there, and in the
    twenty-fourth test game neither economy grew after 1948. The war was the greater part of it: in the twenty-fifth, where it ended in May
    1948, China's income a head grew 24% by 1955 and was 0.054 of America's (about 0.053 really, Maddison, from memory), without these builders. Indonesia, South Africa and Venezuela were short too. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
    behind their newest method, which gives more people work for the same output.
@@ -120,6 +120,20 @@ files, in about a minute; `--check` says whether they are current; `report` prin
   after that, and `te_late_start_skills_again` has the main mod work out who can do skilled work again. The census of the
   first day is logged before both. In the first five test games literacy was still the game's own, so engineers ran out
   (0.9 to 1.0 trained for each job in the big economies) and factories stayed partly empty.
+
+## How builders choose their method
+
+`common/production_method_groups/13_construction.txt` replaces the main mod's file, to take out `ai_selection =
+most_productive`. That line, vanilla's, has the AI run the method that builds the most, whatever it earns, which suits vanilla,
+where the state pays the sectors. Here they live off their sales. By January 1950 in the twenty-fifth test game China's AI had 84 of
+97 levels on steel frames, 41.5 of them staffed: glass was 71% over base, steel and explosives also dear, and two sectors looked at
+could offer 12% and 35% of the usual wage. Iron frames next door were full.
+
+China starts on iron frames, but at start prices steel frames earn more there, as in most countries, so the start alone can't hold it. With
+both Chinas all on steel frames the estimate has glass 78% over base and a loss on every level, as the game had. Going by profit, as
+the AI does for factories, it should stop at about a fifth on steel frames, where the two earn about the same and both pay. That
+rests on a reading of the AI's defines (a base of 1,000 plus a level's profit, times 0.9 for a change to a method that makes more), which no game has
+confirmed; the self-check `late_start_builders` asks in January 1950.
 
 ## Prices and profits without the game
 

@@ -110,7 +110,8 @@ ABROAD = 0.5                # the part of what exported oil earned that its fore
 
 MANY = 30e6                 # the people from which a country has mills whatever the balance says,
 MILLS = 0.03                # with this part of its industrial workers: cotton was the first industry of China and India
-BUILDERS = 1.0              # the part of the new building wants() counts that every country's own builders can do, at least
+BUILDERS = 0.8              # the part of the new building wants() counts that every country's own builders can do, at least: at 1.0
+                            # Communist China's sectors could not cover their wages (tools/estimate_economy.py)
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
 BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
 

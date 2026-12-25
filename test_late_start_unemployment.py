@@ -68,7 +68,17 @@ class TestBuilders(unittest.TestCase):
                     levels[tag] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
         for tag in ("CHI", "PCN", "HND", "IDN"):
             self.assertGreater(people[tag], 30, tag)
-            self.assertGreater(levels[tag], 0.45 * asked[tag], tag)
+            self.assertGreater(levels[tag], 0.36 * asked[tag], tag)
+
+    def test_the_ai_goes_by_what_a_method_earns(self):
+        """China's AI moved to steel frames, which could not pay their workers: the group told it to build the most. The
+        companion's file replaces the main mod's of the same name, so everything else in it must stay the same."""
+        def lines(path):
+            return [line.strip() for line in text(path).lstrip("\ufeff").splitlines() if line.strip() and not line.startswith("#")]
+        name = Path("production_method_groups") / "13_construction.txt"
+        ours, theirs = lines(COMMON / name), lines(MOD.parent.parent / "common" / name)
+        self.assertIn("ai_selection = most_productive", theirs, "the main mod goes by profit too: drop the companion's file")
+        self.assertEqual(ours, [line for line in theirs if line != "ai_selection = most_productive"])
 
 
 class TestAmericanWorkforce(unittest.TestCase):

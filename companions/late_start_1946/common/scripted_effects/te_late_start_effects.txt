@@ -246,6 +246,33 @@ te_late_start_log_ports = {
 	}
 }
 
+# With each census: the construction sectors of every country with five or more, and how many build on each method.
+te_late_start_log_builders = {
+	every_country = {
+		limit = { te_late_start_levels_construction >= 5 }
+		debug_log = "TE_LATE_START builders [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] levels=[THIS.ScriptValue('te_late_start_levels_construction')|0] staffed=[THIS.ScriptValue('te_late_start_staffed_construction')|1] wood=[THIS.ScriptValue('te_aip_cs_pm_wooden')|0] iron=[THIS.ScriptValue('te_aip_cs_pm_iron_frame')|0] steel=[THIS.ScriptValue('te_aip_cs_pm_steel_frame')|0] arc=[THIS.ScriptValue('te_aip_cs_pm_arc_welded')|0]"
+	}
+	# Once, in January 1950: does the AI go by profit (common/production_method_groups/13_construction.txt)? It had China's
+	# sectors on steel frames and half empty by then in the twenty-fifth game. Silent if China has few or a player
+	if = {
+		limit = {
+			game_date >= 1950.1.1
+			game_date < 1950.2.1
+			c:CHI ?= {
+				is_player = no
+				te_late_start_levels_construction >= 20
+			}
+		}
+		if = {
+			limit = { c:CHI = { te_late_start_staffed_construction < te_late_start_builders_most } }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_builders (under two thirds of China's construction sectors have staff: see the TE_LATE_START builders lines)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK late_start_builders"
+		}
+	}
+}
+
 # With each census: the states where more than an eighth of the workers have no work, though land may lie free.
 te_late_start_log_idle = {
 	every_state = {

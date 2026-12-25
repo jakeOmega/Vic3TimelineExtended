@@ -64,17 +64,13 @@ From the balance pass, unplayed (the first game after the twenty-fifth):
 
 - **China's builders.** In the twenty-fifth China's income a head was 0.054 of America's in 1955 (about 0.053 really, Maddison, from
   memory), so watch for one too high.
-  117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
-  state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should also grow where the war
-  drags on. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
-  In the twenty-fifth the Nationalists' sectors were short of staff, not levels: 21 of 71 staffed in January 1948 and 55 of 97 in
-  January 1950, with the Communists' 22 full. All of China starts on iron frames; the Nationalists' AI moved most of its sectors
-  to steel frames within two years, and those are the empty ones (5.5 of 53, then 41.5 of 84). Trained machinists shouldn't be
-  what's missing: worked out from the main mod's formulas and the tables' literacy, every Chinese state has several times what
-  its jobs ask for, on steel frames too. Trained officials may be short where literacy is 20% (Guangxi, northern Anhui), but
-  iron frames ask for almost as many, and Liaoning (0.8 of 8) and Formosa (0.7 of 5) have plenty. In 1947 little was
-  being built (96 construction a week asked for, 585 in June 1948), which may explain that January but not 1950. So the cause is
-  open. If the Nationalists' sectors are under two thirds staffed again in 1950, the added ones did nothing: go back to 71.
+  95 construction sectors instead of 71 for the Nationalists and 28 instead of 21 for the Communists, at the state's cost.
+  Construction should start about 20% over its base price there, not 40%. In the twenty-fifth the Nationalists' sectors were
+  short of staff, not levels: 21 of 71 staffed in January 1948, 55 of 97 in January 1950. The AI had moved most from iron frames to
+  steel frames, which could not pay their workers (`twentyfifth_china_builders.md` in the project's logs). It now goes by profit in
+  every country (`docs/economy_method.md`, "How builders choose their method"): expect most of China's levels on iron frames, about a fifth
+  on steel, and nearly all staffed. The `TE_LATE_START builders` lines beside each census give levels, staff and methods by country.
+  Watch rich countries too: none should fall back from arc welding.
 - **America's workers.** 7% more of them in 1954 than before. Expect 5% to 8% as peasants or out of work together from 1951, not 1% to 3%.
   Over 12%, bring `te_late_start_home_and_college` back toward 240 months.
 - **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
@@ -119,6 +115,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
+| `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |

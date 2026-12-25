@@ -308,6 +308,12 @@ te_late_start_levels_construction = {
 	}
 }
 
+# Two thirds of a country's construction sectors (te_late_start_log_builders)
+te_late_start_builders_most = {
+	value = te_late_start_levels_construction
+	multiply = 0.667
+}
+
 te_late_start_staffed_construction = {
 	value = 0
 	every_scope_building = {
