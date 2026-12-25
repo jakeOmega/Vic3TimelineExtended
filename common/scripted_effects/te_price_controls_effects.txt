@@ -1,0 +1,250 @@
+﻿# ============================================================================
+# PRICE CONTROLS AND RATIONING - effects (docs/systems/mod_systems/price_controls.md)
+#
+# On a country with je_te_price_controls:
+#   te_prc_stage   0 none, 1 Price Ceilings, 2 Rationing, 3 Full Controls
+#   te_prc_pent    Pent-up Prices, 0 to 25     te_prc_black   0 to 100
+#   te_prc_held    inflation held back, a year te_prc_out     and let out, a year
+#   te_prc_peace   months of controls without a great war
+#   te_prc_months  months at Rationing or over
+#   te_prc_lock    timed: the stage can't change yet
+#   te_prc_ai_rest timed: an AI sets no new ceilings in peacetime
+#   te_prc_ev_black, te_prc_ev_goods   timed: the event has been
+#
+# Two monthly steps. te_prc_settle_inflation runs inside the monetary update and
+# is the only writer of held, out and, but for events, pent. te_prc_month, from
+# this system's own pulse, does the rest.
+# ============================================================================
+
+# Called by te_monetary_update_inflation between the headline and expectations, so
+# that people come to expect the prices they pay. Scope: country, any.
+te_prc_settle_inflation = {
+	if = {
+		limit = { te_prc_stands = yes }
+		set_variable = { name = te_prc_held value = te_prc_held_now }
+		set_variable = { name = te_prc_out value = te_prc_out_now }
+		change_variable = { name = te_inflation subtract = var:te_prc_held }
+		change_variable = { name = te_inflation add = var:te_prc_out }
+		clamp_variable = { name = te_inflation min = -10 max = 100 }
+		change_variable = {
+			name = te_prc_pent
+			add = {
+				value = var:te_prc_held
+				subtract = var:te_prc_out
+				divide = te_prc_year
+			}
+		}
+		if = {
+			limit = { te_prc_great_war = no }
+			change_variable = { name = te_prc_pent multiply = te_prc_peace_keep }
+		}
+		clamp_variable = { name = te_prc_pent min = 0 max = te_prc_pent_max }
+	}
+}
+
+# Scope: country, monthly: one with a record, or one that should have one.
+te_prc_month = {
+	if = {
+		limit = { te_prc_runs = no }
+		te_prc_end = yes
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_variable = te_prc_stage } }
+			te_prc_begin = yes
+		}
+		if = {
+			limit = { NOT = { has_journal_entry = je_te_price_controls } }
+			add_journal_entry = { type = je_te_price_controls }
+		}
+		set_variable = { name = te_prc_black value = te_prc_black_next }
+		if = {
+			limit = { te_prc_great_war = yes }
+			set_variable = { name = te_prc_peace value = 0 }
+		}
+		else_if = {
+			limit = { te_prc_controlled = yes }
+			change_variable = { name = te_prc_peace add = 1 }
+		}
+		if = {
+			limit = { var:te_prc_stage >= 2 }
+			change_variable = { name = te_prc_months add = 1 }
+		}
+		if = {
+			limit = { te_prc_keeps = no }
+			te_prc_end = yes
+		}
+		else = {
+			if = {
+				limit = {
+					is_player = no
+					NOT = { has_variable = te_prc_lock }
+					OR = {
+						te_prc_ai_stage > var:te_prc_stage
+						te_prc_ai_stage < var:te_prc_stage
+					}
+				}
+				# its step ends in the refresh
+				te_prc_ai_choose = yes
+			}
+			else = {
+				te_prc_refresh = yes
+			}
+			te_prc_events = yes
+		}
+	}
+}
+
+te_prc_begin = {
+	set_variable = { name = te_prc_stage value = 0 }
+	set_variable = { name = te_prc_pent value = 0 }
+	set_variable = { name = te_prc_black value = 0 }
+	set_variable = { name = te_prc_held value = 0 }
+	set_variable = { name = te_prc_out value = 0 }
+	set_variable = { name = te_prc_peace value = 0 }
+	set_variable = { name = te_prc_months value = 0 }
+}
+
+# One stage toward the one it wants, when that is another. Scope: an AI country
+# with a record.
+te_prc_ai_choose = {
+	if = {
+		limit = { te_prc_ai_stage > var:te_prc_stage }
+		te_prc_step = { BY = 1 }
+	}
+	else = {
+		if = {
+			limit = { var:te_prc_stage = 1 }
+			set_variable = { name = te_prc_ai_rest days = te_prc_ai_rest_days }
+		}
+		te_prc_step = { BY = -1 }
+	}
+}
+
+# A stage up or down. Scope: country with a record.
+te_prc_step = {
+	change_variable = { name = te_prc_stage add = $BY$ }
+	te_prc_after_step = yes
+}
+
+te_prc_after_step = {
+	set_variable = { name = te_prc_lock days = te_prc_lock_days }
+	clamp_variable = { name = te_prc_stage min = 0 max = 3 }
+	te_prc_refresh = yes
+	if = {
+		limit = { var:te_prc_stage ?= 0 }
+		set_variable = { name = te_prc_peace value = 0 }
+		if = {
+			limit = {
+				var:te_prc_months >= te_prc_end_months
+				var:te_prc_pent <= te_prc_end_pent
+			}
+			set_variable = { name = te_prc_months value = 0 }
+			trigger_event = { id = te_prc.3 }
+		}
+		else = {
+			set_variable = { name = te_prc_months value = 0 }
+		}
+	}
+}
+
+# The modifiers and the bars, afresh. The one refresh site. Scope: country with a
+# record.
+te_prc_refresh = {
+	te_prc_drop_modifiers = yes
+	if = {
+		limit = { te_prc_at_stage = { N = 1 } }
+		add_modifier = { name = te_prc_ceilings_modifier months = 2 }
+	}
+	else_if = {
+		limit = { te_prc_at_stage = { N = 2 } }
+		add_modifier = { name = te_prc_rationing_modifier months = 2 }
+	}
+	else_if = {
+		limit = { te_prc_at_stage = { N = 3 } }
+		add_modifier = { name = te_prc_full_controls_modifier months = 2 }
+	}
+	if = {
+		limit = {
+			te_prc_controlled = yes
+			te_prc_black_share > 0
+		}
+		add_modifier = {
+			name = te_prc_black_market_modifier
+			months = 2
+			multiplier = te_prc_black_share
+		}
+	}
+	save_scope_as = te_prc_c
+	je:je_te_price_controls ?= {
+		set_bar_progress = { name = te_prc_black_bar value = scope:te_prc_c.var:te_prc_black }
+		set_bar_progress = { name = te_prc_pent_bar value = scope:te_prc_c.var:te_prc_pent }
+	}
+}
+
+te_prc_drop_modifiers = {
+	if = {
+		limit = { has_modifier = te_prc_ceilings_modifier }
+		remove_modifier = te_prc_ceilings_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_rationing_modifier }
+		remove_modifier = te_prc_rationing_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_full_controls_modifier }
+		remove_modifier = te_prc_full_controls_modifier
+	}
+	if = {
+		limit = { has_modifier = te_prc_black_market_modifier }
+		remove_modifier = te_prc_black_market_modifier
+	}
+}
+
+# One event a month at most, each kind once in four years. They open the day after:
+# an option may change the stage, and its refresh must not run inside this one's.
+te_prc_events = {
+	if = {
+		limit = {
+			te_prc_controlled = yes
+			var:te_prc_black >= 45
+			NOT = { has_variable = te_prc_ev_black }
+		}
+		set_variable = { name = te_prc_ev_black days = te_prc_event_days }
+		trigger_event = { id = te_prc.1 days = 1 }
+	}
+	else_if = {
+		limit = {
+			var:te_prc_stage >= 2
+			var:te_prc_peace >= 6
+			NOT = { has_variable = te_prc_ev_goods }
+		}
+		set_variable = { name = te_prc_ev_goods days = te_prc_event_days }
+		trigger_event = { id = te_prc.2 days = 1 }
+	}
+}
+
+# An event moves the Black Market by $BY$.
+te_prc_move_black = {
+	if = {
+		limit = { has_variable = te_prc_black }
+		change_variable = { name = te_prc_black add = $BY$ }
+		clamp_variable = { name = te_prc_black min = 0 max = te_prc_black_most }
+	}
+}
+
+# Nothing is left, or the system no longer runs here. Safe to run twice.
+te_prc_end = {
+	te_prc_drop_modifiers = yes
+	remove_variable = te_prc_stage
+	remove_variable = te_prc_pent
+	remove_variable = te_prc_black
+	remove_variable = te_prc_held
+	remove_variable = te_prc_out
+	remove_variable = te_prc_peace
+	remove_variable = te_prc_months
+	remove_variable = te_prc_lock
+	remove_variable = te_prc_ai_rest
+	remove_variable = te_prc_ev_black
+	remove_variable = te_prc_ev_goods
+}

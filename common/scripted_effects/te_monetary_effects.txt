@@ -2433,6 +2433,13 @@ te_monetary_update_inflation = {
 			max = 100
 		}
 
+		# --- price controls (docs/systems/mod_systems/price_controls.md) ------
+		# What controls hold back comes off the headline, and what they let out
+		# goes on. Core is left alone: it is the inflation underneath, which a
+		# delegated bank goes on steering by. Before expectations, because people
+		# expect the prices they pay. Nothing without a record of controls.
+		te_prc_settle_inflation = yes
+
 		# --- expectations ---------------------------------------------------
 		# METALLIC MONEY IS PINNED AT ZERO, not blended (§9.1's table gives it
 		# no alpha at all): a promise to redeem in metal is a promise about the

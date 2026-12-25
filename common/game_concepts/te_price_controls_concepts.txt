@@ -1,0 +1,4 @@
+﻿# Price controls and rationing (docs/systems/mod_systems/price_controls.md)
+concept_te_price_controls = {}
+concept_te_pent_up_prices = {}
+concept_te_price_black_market = {}

@@ -1,0 +1,81 @@
+﻿# Price controls and rationing (docs/systems/mod_systems/price_controls.md). The
+# first four run two months at a time and are added again each month
+# (te_prc_refresh); events add the rest with a term.
+
+te_prc_ceilings_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_military_goods_cost_mult = -0.05
+	country_bureaucracy_mult = -0.05
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_industrialists_approval_add = -1
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+te_prc_rationing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_military_goods_cost_mult = -0.1
+	country_bureaucracy_mult = -0.1
+	state_middle_strata_standard_of_living_add = -1
+	state_upper_strata_standard_of_living_add = -2
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_industrialists_approval_add = -1
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+	interest_group_ig_rural_folk_approval_add = -1
+}
+
+te_prc_full_controls_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_military_goods_cost_mult = -0.15
+	country_bureaucracy_mult = -0.15
+	country_wage_pressure_add = -0.01
+	state_lower_strata_standard_of_living_add = -1
+	state_middle_strata_standard_of_living_add = -2
+	state_upper_strata_standard_of_living_add = -3
+	building_group_bg_light_industry_throughput_add = -0.05
+	interest_group_ig_trade_unions_approval_add = -1
+	interest_group_ig_industrialists_approval_add = -2
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+	interest_group_ig_rural_folk_approval_add = -1
+}
+
+# x the Black Market / 100.
+te_prc_black_market_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_waste_add = 0.2
+}
+
+te_prc_raids_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_cost_add = 50
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+te_prc_dearer_goods_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_lower_strata_standard_of_living_add = -1
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+}
+
+te_prc_empty_shelves_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_light_industry_throughput_add = -0.05
+	building_group_bg_agriculture_throughput_add = -0.05
+	interest_group_ig_trade_unions_approval_add = 1
+}
+
+te_prc_requisition_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_cost_add = 100
+	interest_group_ig_industrialists_approval_add = -2
+	interest_group_ig_rural_folk_approval_add = -2
+}
+
+te_prc_books_closed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_prc_offices_kept_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = 0.05
+}

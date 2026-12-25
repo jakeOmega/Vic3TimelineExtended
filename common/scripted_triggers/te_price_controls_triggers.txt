@@ -1,0 +1,69 @@
+﻿# ============================================================================
+# PRICE CONTROLS AND RATIONING - triggers (docs/systems/mod_systems/price_controls.md)
+# ============================================================================
+
+# THE SWITCH. always = no leaves the system out: no entry opens, inflation is what
+# the monetary update makes it, the World War entry keeps its own rationing
+# buttons, and the monthly pulse takes away what a save holds. always = yes turns
+# it on.
+te_prc_on = {
+	always = no
+}
+
+# Scope: country. One that can control its prices: it has inflation to hold down
+# (not a command economy, whose prices are set already) and the Banking rule that
+# works inflation out. A rising's rebels keep no record, so if they win they take
+# over the old government's.
+te_prc_runs = {
+	te_prc_on = yes
+	te_mon_full_system = yes
+	te_mon_has_inflation = yes
+	has_variable = te_inflation
+	is_revolutionary = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. At war with a great power, where controls are easiest to keep.
+te_prc_great_war = {
+	is_at_war = yes
+	any_enemy_in_war = {
+		country_rank >= rank_value:great_power
+	}
+}
+
+# Scope: country, without a record. High inflation or a great war opens the entry.
+te_prc_opens = {
+	te_prc_runs = yes
+	OR = {
+		var:te_inflation >= te_prc_open_inflation
+		te_prc_great_war = yes
+	}
+}
+
+# Scope: country, with a record. It is kept while any of it is left, the Black
+# Market too: a record dropped early would let new controls start afresh.
+te_prc_keeps = {
+	OR = {
+		var:te_prc_stage > 0
+		var:te_prc_pent >= 1
+		var:te_prc_black >= te_prc_black_least
+		var:te_inflation >= te_prc_keep_inflation
+		te_prc_great_war = yes
+	}
+}
+
+# Scope: country. What je_te_price_controls stands on.
+te_prc_stands = {
+	te_prc_runs = yes
+	has_variable = te_prc_stage
+}
+
+# Scope: country. Under any stage of controls; under one stage exactly.
+te_prc_controlled = {
+	has_variable = te_prc_stage
+	var:te_prc_stage > 0
+}
+te_prc_at_stage = {
+	has_variable = te_prc_stage
+	var:te_prc_stage = $N$
+}

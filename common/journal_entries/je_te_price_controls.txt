@@ -1,0 +1,78 @@
+﻿# ============================================================================
+# PRICE CONTROLS AND RATIONING (docs/systems/mod_systems/price_controls.md)
+# The country's monthly pulse (te_price_controls_effects.txt) adds the entry and
+# carries every modifier; the entry shows the numbers and holds the two buttons.
+#
+# No activation triggers: the pulse adds the entry, so no country holds an
+# inactive copy, and add_journal_entry brings a concluded entry back. The invalid
+# outcome reads the variables the pulse clears, the Banking rule and the switch.
+# ============================================================================
+je_te_price_controls = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_price_controls_status_1
+				trigger = { te_prc_at_stage = { N = 1 } }
+			}
+			triggered_desc = {
+				desc = je_te_price_controls_status_2
+				trigger = { te_prc_at_stage = { N = 2 } }
+			}
+			triggered_desc = {
+				desc = je_te_price_controls_status_3
+				trigger = { te_prc_at_stage = { N = 3 } }
+			}
+			triggered_desc = {
+				desc = je_te_price_controls_status_0
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_price_controls_flows
+				trigger = { te_prc_controlled = yes }
+			}
+			triggered_desc = {
+				desc = je_te_price_controls_release
+				trigger = {
+					has_variable = te_prc_pent
+					var:te_prc_pent >= 1
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_price_controls_black
+				trigger = { te_prc_controlled = yes }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_prc_black_bar
+	scripted_progress_bar = te_prc_pent_bar
+
+	scripted_button = te_prc_tighten_button
+	scripted_button = te_prc_loosen_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_price_controls_invalid_conclusion_desc
+		trigger = {
+			te_prc_stands = no
+		}
+		effect = {
+			te_prc_end = yes
+		}
+	}
+
+	weight = 150
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

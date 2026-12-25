@@ -461,6 +461,8 @@ ww_wartime_rationing_button = {
 		NOT = { je:je_world_war = { has_modifier = ww_wartime_rationing_modifier } }
 		has_variable = ww_active_phase
 		is_at_war = yes
+		# where price controls run, rationing is theirs (je_te_price_controls)
+		te_prc_runs = no
 	}
 
 	ai_chance = {
