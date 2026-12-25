@@ -761,6 +761,7 @@ te_meaf46_shoot_king = {
 	hidden_effect = {
 		random_scope_character = {
 			limit = { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
+			set_character_immortal = no
 			kill_character = yes # REVIEWED 2026-12-24: only Abdullah, while he reigns, and te_meaf46.21 reports it
 		}
 		trigger_event = { id = te_meaf46.21 days = 3 popup = yes }

@@ -27,7 +27,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_TRABZON count = 9 }
 			save_scope_as = te_late_start_TUR_0
 		}
-		create_character = { template = te_late_start_TUR_kazm_orbay save_scope_as = te_late_start_TUR_0_commander }
+		create_character = { template = te_late_start_TUR_kazm_orbay save_scope_as = te_late_start_TUR_0_commander on_created = { te_late_start_lives_on = { DAYS = 6623 } } }
 		scope:te_late_start_TUR_0_commander = { transfer_to_formation = scope:te_late_start_TUR_0 }
 	}
 	c:TUR ?= {
@@ -239,7 +239,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_KANDAHAR count = 3 }
 			save_scope_as = te_late_start_AFG_18
 		}
-		create_character = { template = te_late_start_AFG_shah_mahmud_ghazi save_scope_as = te_late_start_AFG_18_commander }
+		create_character = { template = te_late_start_AFG_shah_mahmud_ghazi save_scope_as = te_late_start_AFG_18_commander on_created = { te_late_start_lives_on = { DAYS = 5003 } } }
 		scope:te_late_start_AFG_18_commander = { transfer_to_formation = scope:te_late_start_AFG_18 }
 	}
 	c:NEP ?= {
@@ -250,7 +250,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HIMALAYAS count = 4 }
 			save_scope_as = te_late_start_NEP_19
 		}
-		create_character = { template = te_late_start_NEP_mohan_shumsher_jang_bahadur_rana save_scope_as = te_late_start_NEP_19_commander }
+		create_character = { template = te_late_start_NEP_mohan_shumsher_jang_bahadur_rana save_scope_as = te_late_start_NEP_19_commander on_created = { te_late_start_lives_on = { DAYS = 7570 } } }
 		scope:te_late_start_NEP_19_commander = { transfer_to_formation = scope:te_late_start_NEP_19 }
 	}
 	c:BHU ?= {

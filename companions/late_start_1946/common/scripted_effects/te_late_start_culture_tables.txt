@@ -2,6 +2,7 @@
 # No scope. The real people of January 1946. Each made their name in the month SINCE (te_history_month_index).
 te_late_start_luminaries = {
 	te_lum_real = { TAG = USA STATE = STATE_NEW_JERSEY WHO = te_late_start_lum_albert_einstein JOB = 1 SINCE = 22871 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3289 } }
 	te_late_start_laureate = yes # 1921
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_j_robert_oppenheimer JOB = 1 SINCE = 23275 }
 	te_lum_real = { TAG = USA STATE = STATE_ILLINOIS WHO = te_late_start_lum_enrico_fermi JOB = 1 SINCE = 23213 }
@@ -10,15 +11,19 @@ te_late_start_luminaries = {
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_linus_pauling JOB = 2 SINCE = 23176 }
 	te_lum_real = { TAG = USA STATE = STATE_MISSISSIPPI WHO = te_late_start_lum_william_faulkner JOB = 11 SINCE = 23158 }
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_thomas_mann JOB = 11 SINCE = 22822 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3405 } }
 	te_late_start_laureate = yes # 1929
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_igor_stravinsky JOB = 15 SINCE = 22926 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 9121 } }
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_walt_disney JOB = 17 SINCE = 23147 }
 	te_lum_real = { TAG = USA STATE = STATE_CALIFORNIA WHO = te_late_start_lum_humphrey_bogart JOB = 21 SINCE = 23302 }
 	te_lum_real = { TAG = USA STATE = STATE_NEW_YORK WHO = te_late_start_lum_louis_armstrong JOB = 22 SINCE = 23114 }
 	te_lum_real = { TAG = USA STATE = STATE_MICHIGAN WHO = te_late_start_lum_joe_louis JOB = 23 SINCE = 23250 }
 	te_lum_real = { TAG = USA STATE = STATE_VIRGINIA WHO = te_late_start_lum_richard_e_byrd JOB = 31 SINCE = 23159 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3982 } }
 	te_late_start_fame = { MONTH = 23159 }
 	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_late_start_lum_alexander_fleming JOB = 5 SINCE = 23154 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3251 } }
 	te_late_start_laureate = yes # 1945
 	scope:te_lum_new ?= { save_scope_as = te_late_start_lum_alexander_fleming }
 	te_lum_real = { TAG = GBR STATE = STATE_EAST_ANGLIA WHO = te_late_start_lum_paul_dirac JOB = 1 SINCE = 23138 }
@@ -28,6 +33,7 @@ te_late_start_luminaries = {
 	te_lum_real = { TAG = GBR STATE = STATE_MIDLANDS WHO = te_late_start_lum_frank_whittle JOB = 6 SINCE = 23297 }
 	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_late_start_lum_george_orwell JOB = 11 SINCE = 23247 }
 	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_late_start_lum_t_s_eliot JOB = 12 SINCE = 23074 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 6838 } }
 	te_lum_real = { TAG = GBR STATE = STATE_EAST_ANGLIA WHO = te_late_start_lum_benjamin_britten JOB = 15 SINCE = 23252 }
 	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_late_start_lum_henry_moore JOB = 14 SINCE = 23176 }
 	te_lum_real = { TAG = GBR STATE = STATE_HOME_COUNTIES WHO = te_late_start_lum_laurence_olivier JOB = 21 SINCE = 23272 }
@@ -35,9 +41,12 @@ te_late_start_luminaries = {
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_irene_joliot_curie JOB = 2 SINCE = 23210 }
 	te_late_start_laureate = yes # 1935
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_louis_de_broglie JOB = 1 SINCE = 23099 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 14947 } }
 	te_late_start_laureate = yes # 1929
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_pablo_picasso JOB = 13 SINCE = 22891 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 9854 } }
 	te_lum_real = { TAG = FRA STATE = STATE_PROVENCE WHO = te_late_start_lum_henri_matisse JOB = 13 SINCE = 22870 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3123 } }
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_albert_camus JOB = 11 SINCE = 23281 }
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_jean_paul_sartre JOB = 16 SINCE = 23260 }
 	te_lum_real = { TAG = FRA STATE = STATE_ILE_DE_FRANCE WHO = te_late_start_lum_edith_piaf JOB = 22 SINCE = 23230 }
@@ -48,47 +57,63 @@ te_late_start_luminaries = {
 	te_lum_real = { TAG = RUS STATE = STATE_MOSCOW WHO = te_late_start_lum_dmitri_shostakovich JOB = 15 SINCE = 23117 }
 	te_lum_real = { TAG = RUS STATE = STATE_MOSCOW WHO = te_late_start_lum_sergei_eisenstein JOB = 17 SINCE = 23112 }
 	te_lum_real = { TAG = RUS STATE = STATE_INGRIA WHO = te_late_start_lum_anna_akhmatova JOB = 12 SINCE = 22947 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 7263 } }
 	te_lum_real = { TAG = RUS STATE = STATE_MOSCOW WHO = te_late_start_lum_lyubov_orlova JOB = 21 SINCE = 23220 }
 	te_lum_real = { TAG = RUS STATE = STATE_MOSCOW WHO = te_late_start_lum_mikhail_gromov JOB = 32 SINCE = 23251 }
 	te_late_start_fame = { MONTH = 23251 }
 	te_lum_real = { TAG = GUK STATE = STATE_HANNOVER WHO = te_late_start_lum_max_planck JOB = 1 SINCE = 22812 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 536 } }
 	te_late_start_laureate = yes # 1918
 	te_lum_real = { TAG = GUK STATE = STATE_HANNOVER WHO = te_late_start_lum_werner_heisenberg JOB = 1 SINCE = 23109 }
 	te_late_start_laureate = yes # 1932
 	te_lum_real = { TAG = DEN STATE = STATE_ZEALAND WHO = te_late_start_lum_niels_bohr JOB = 1 SINCE = 22963 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 6060 } }
 	te_late_start_laureate = yes # 1922
 	te_lum_real = { TAG = SWE STATE = STATE_SVEALAND WHO = te_late_start_lum_lise_meitner JOB = 1 SINCE = 23270 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 8230 } }
 	te_lum_real = { TAG = SWI STATE = STATE_WEST_SWITZERLAND WHO = te_late_start_lum_auguste_piccard JOB = 31 SINCE = 23177 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 5822 } }
 	te_late_start_fame = { MONTH = 23177 }
 	te_lum_real = { TAG = SWI STATE = STATE_EAST_SWITZERLAND WHO = te_late_start_lum_hermann_hesse JOB = 11 SINCE = 23034 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 5959 } }
 	te_lum_real = { TAG = IRE STATE = STATE_LEINSTER WHO = te_late_start_lum_erwin_schrodinger JOB = 1 SINCE = 23115 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 5377 } }
 	te_late_start_laureate = yes # 1933
 	te_lum_real = { TAG = ITA STATE = STATE_LAZIO WHO = te_late_start_lum_roberto_rossellini JOB = 17 SINCE = 23302 }
 	te_lum_real = { TAG = ITA STATE = STATE_LOMBARDY WHO = te_late_start_lum_fausto_coppi JOB = 23 SINCE = 23286 }
 	te_lum_real = { TAG = HND STATE = STATE_MYSORE WHO = te_late_start_lum_c_v_raman JOB = 1 SINCE = 23138 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 8990 } }
 	te_late_start_laureate = yes # 1930
 	te_lum_real = { TAG = HND STATE = STATE_BOMBAY WHO = te_late_start_lum_k_l_saigal JOB = 22 SINCE = 23230 }
 	te_lum_real = { TAG = CHI STATE = STATE_YUNNAN WHO = te_late_start_lum_luogeng_hua JOB = 4 SINCE = 23282 }
 	te_lum_real = { TAG = CHI STATE = STATE_BEIJING WHO = te_late_start_lum_baishi_qi JOB = 13 SINCE = 23010 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 4171 } }
 	te_lum_real = { TAG = CHI STATE = STATE_SUZHOU WHO = te_late_start_lum_lanfang_mei JOB = 22 SINCE = 23033 }
 	te_lum_real = { TAG = JAP STATE = STATE_KYOTO WHO = te_late_start_lum_hideki_yukawa JOB = 1 SINCE = 23222 }
 	te_lum_real = { TAG = JAP STATE = STATE_KANTO WHO = te_late_start_lum_akira_kurosawa JOB = 17 SINCE = 23319 }
 	te_lum_real = { TAG = CHL STATE = STATE_SANTIAGO WHO = te_late_start_lum_gabriela_mistral JOB = 12 SINCE = 23070 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 3922 } }
 	te_late_start_laureate = yes # 1945
 	scope:te_lum_new ?= { save_scope_as = te_late_start_lum_gabriela_mistral }
 	te_lum_real = { TAG = MEX STATE = STATE_MEXICO WHO = te_late_start_lum_diego_rivera JOB = 13 SINCE = 23082 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 4240 } }
 	te_lum_real = { TAG = ARG STATE = STATE_BUENOS_AIRES WHO = te_late_start_lum_jorge_luis_borges JOB = 11 SINCE = 23304 }
 	te_lum_real = { TAG = ARG STATE = STATE_BUENOS_AIRES WHO = te_late_start_lum_bernardo_houssay JOB = 5 SINCE = 23166 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 9289 } }
 	te_lum_real = { TAG = BRZ STATE = STATE_RIO_DE_JANEIRO WHO = te_late_start_lum_heitor_villa_lobos JOB = 15 SINCE = 23066 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 4963 } }
 	te_lum_real = { TAG = BRZ STATE = STATE_SAO_PAULO WHO = te_late_start_lum_leonidas_da_silva JOB = 23 SINCE = 23262 }
 	te_lum_real = { TAG = EGY STATE = STATE_LOWER_EGYPT WHO = te_late_start_lum_umm_kulthum JOB = 22 SINCE = 23142 }
 	te_lum_real = { TAG = CAN STATE = STATE_QUEBEC WHO = te_late_start_lum_maurice_richard JOB = 23 SINCE = 23343 }
 	te_lum_real = { TAG = FIN STATE = STATE_UUSIMAA WHO = te_late_start_lum_jean_sibelius JOB = 15 SINCE = 22799 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 4175 } }
 	te_lum_real = { TAG = NOR STATE = STATE_EASTERN_NORWAY WHO = te_late_start_lum_sigrid_undset JOB = 11 SINCE = 23050 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 1151 } }
 	te_late_start_laureate = yes # 1928
 	te_lum_real = { TAG = HUN STATE = STATE_CENTRAL_HUNGARY WHO = te_late_start_lum_albert_szent_gyorgyi JOB = 3 SINCE = 23178 }
 	te_late_start_laureate = yes # 1937
 	te_lum_real = { TAG = YUG STATE = STATE_WESTERN_SERBIA WHO = te_late_start_lum_ivo_andric JOB = 11 SINCE = 23343 }
+	scope:te_lum_new ?= { te_late_start_lives_on = { DAYS = 10558 } }
 	# How many of its scientists hold the prize, at most two: a third opens the Home of Laureates
 	c:USA ?= { set_variable = { name = te_wp_science_won value = 2 } }
 	c:GBR ?= { set_variable = { name = te_wp_science_won value = 2 } }

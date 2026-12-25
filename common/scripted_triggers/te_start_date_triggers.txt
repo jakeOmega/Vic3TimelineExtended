@@ -26,6 +26,7 @@ te_state_awaits_scripted_settlement = {
 }
 
 # Any scope. May the AI unite India, Indonesia, China or the Balkans (common/country_formation/te_formable_countries.txt)?
+# And may it take in a whole country of its own nation, by a voluntary union or by war (docs/systems/mod_systems/irredentism.md)?
 # A campaign that begins with that technology says no for its first years.
 te_ai_may_found_unions = {
 	always = yes
