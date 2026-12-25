@@ -139,3 +139,23 @@ te_modern_start_devastation_points = {
 	value = devastation
 	multiply = 100
 }
+
+# No scope: what te_modern_start_log_day prints. GDP in millions, and states whose ranches or workshops run a method that needs electricity
+te_modern_start_day_gdp = {
+	value = 0
+	every_country = { add = { value = gdp divide = 1000000 } }
+}
+te_modern_start_day_electric = {
+	value = 0
+	every_country = {
+		every_scope_state = {
+			limit = {
+				OR = {
+					b:building_livestock_ranch ?= { has_active_production_method = pm_mechanized_feeding_lines }
+					b:building_tooling_workshop ?= { has_active_production_method = pm_ventilation_systems }
+				}
+			}
+			add = 1
+		}
+	}
+}

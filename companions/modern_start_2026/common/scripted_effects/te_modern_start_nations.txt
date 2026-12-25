@@ -21,7 +21,10 @@ te_modern_start_nations_opening = {
 	c:USA ?= {
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
-		# The methods that need electricity, once power plants have run a week, and again for buildings that had none yet
+		# The methods that need electricity. The game takes them out of use where a state has none, so they are tried early and again
+		trigger_event = { id = te_modern_start_nations.9 days = 1 }
+		trigger_event = { id = te_modern_start_nations.8 days = 2 }
+		trigger_event = { id = te_modern_start_nations.8 days = 4 }
 		trigger_event = { id = te_modern_start_nations.8 days = 8 }
 		trigger_event = { id = te_modern_start_nations.8 days = 15 }
 		trigger_event = { id = te_modern_start_nations.1 days = 9 }

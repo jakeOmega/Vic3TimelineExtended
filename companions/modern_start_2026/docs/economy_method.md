@@ -37,7 +37,7 @@ countries, since the Congo is too poor in the plan to run more mines.
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one two steps behind, poorer ones older ones too (`OLDER`).
   On the newest alone, nearly half of America's workers had no job.
-- **Methods that need electricity** come on by script on January 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
+- **Methods that need electricity** come on by script on January 3, 5, 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
   campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
   seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their

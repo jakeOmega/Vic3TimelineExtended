@@ -186,3 +186,8 @@ te_modern_start_switch_on_here = {
 		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
 	}
 }
+
+# Country scope: a line for each day of January
+te_modern_start_log_day = {
+	debug_log = "TE_MODERN_START day [TimeKeeper.GetCurrentDate.GetString] | world_gdp=[THIS.ScriptValue('te_modern_start_day_gdp')|0] electric_states=[THIS.ScriptValue('te_modern_start_day_electric')|0] usa_gdp=[THIS.ScriptValue('te_modern_start_census_gdp')|0]"
+}
