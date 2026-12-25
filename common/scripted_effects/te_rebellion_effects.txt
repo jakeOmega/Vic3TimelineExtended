@@ -1042,19 +1042,32 @@ te_reb_pick_event = {
 # ---------------------------------------------------------------------------
 
 # Every five years, from whichever country's pulse comes first: how many organizations
-# are Armed, how many movements could rise now and how many have. The start's chances
-# are set from it.
+# are Armed, how many movements could rise now and how many have. The second line says what
+# stops the Armed ones: how many fail each gate (te_reb_gate_*), and how many fail that one
+# alone, which is the gate to loosen.
 te_reb_census = {
 	set_global_variable = { name = te_reb_census_wait days = 1825 }
 	set_global_variable = { name = te_reb_census_armed value = 0 }
 	set_global_variable = { name = te_reb_census_ready value = 0 }
 	set_global_variable = { name = te_reb_census_rising value = 0 }
+	set_global_variable = { name = te_reb_census_kind value = 0 }
+	set_global_variable = { name = te_reb_census_kind_only value = 0 }
+	set_global_variable = { name = te_reb_census_wing value = 0 }
+	set_global_variable = { name = te_reb_census_wing_only value = 0 }
+	set_global_variable = { name = te_reb_census_anger value = 0 }
+	set_global_variable = { name = te_reb_census_anger_only value = 0 }
+	set_global_variable = { name = te_reb_census_rest value = 0 }
+	set_global_variable = { name = te_reb_census_rest_only value = 0 }
 	every_country = {
 		limit = { te_reb_country = yes }
 		every_political_movement = {
 			if = {
 				limit = { te_reb_org_armed = yes }
 				change_global_variable = { name = te_reb_census_armed add = 1 }
+				te_reb_census_gate = { GATE = kind A = wing B = anger C = rest }
+				te_reb_census_gate = { GATE = wing A = kind B = anger C = rest }
+				te_reb_census_gate = { GATE = anger A = kind B = wing C = rest }
+				te_reb_census_gate = { GATE = rest A = kind B = wing C = anger }
 			}
 			if = {
 				limit = { te_reb_may_rise = yes }
@@ -1067,7 +1080,32 @@ te_reb_census = {
 		}
 	}
 	debug_log = "TE_REB census armed=[GetGlobalVariable('te_reb_census_armed').GetValue] ready=[GetGlobalVariable('te_reb_census_ready').GetValue] rising=[GetGlobalVariable('te_reb_census_rising').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
+	debug_log = "TE_REB census_stopped (all/by this alone) kind=[GetGlobalVariable('te_reb_census_kind').GetValue]/[GetGlobalVariable('te_reb_census_kind_only').GetValue] wing=[GetGlobalVariable('te_reb_census_wing').GetValue]/[GetGlobalVariable('te_reb_census_wing_only').GetValue] activism=[GetGlobalVariable('te_reb_census_anger').GetValue]/[GetGlobalVariable('te_reb_census_anger_only').GetValue] rest=[GetGlobalVariable('te_reb_census_rest').GetValue]/[GetGlobalVariable('te_reb_census_rest_only').GetValue] date=[TimeKeeper.GetCurrentDate.GetString]"
 	remove_global_variable = te_reb_census_armed
 	remove_global_variable = te_reb_census_ready
 	remove_global_variable = te_reb_census_rising
+	remove_global_variable = te_reb_census_kind
+	remove_global_variable = te_reb_census_kind_only
+	remove_global_variable = te_reb_census_wing
+	remove_global_variable = te_reb_census_wing_only
+	remove_global_variable = te_reb_census_anger
+	remove_global_variable = te_reb_census_anger_only
+	remove_global_variable = te_reb_census_rest
+	remove_global_variable = te_reb_census_rest_only
+}
+
+# Scope: political movement with an Armed organization. A, B and C are the other gates.
+te_reb_census_gate = {
+	if = {
+		limit = { te_reb_gate_$GATE$ = no }
+		change_global_variable = { name = te_reb_census_$GATE$ add = 1 }
+		if = {
+			limit = {
+				te_reb_gate_$A$ = yes
+				te_reb_gate_$B$ = yes
+				te_reb_gate_$C$ = yes
+			}
+			change_global_variable = { name = te_reb_census_$GATE$_only add = 1 }
+		}
+	}
 }

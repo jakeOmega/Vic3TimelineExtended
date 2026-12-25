@@ -161,12 +161,17 @@ te_cfl_ai_wish = {
 # SCOPE: an ally that must agree; scope:te_cfl_us signs for its side, scope:te_cfl_enemy for
 # the other. It agrees at 0 or more: one sign that its side is worn out, or that its goal
 # is out of reach, is enough, unless its side holds much of the enemy. How long the war has
-# lasted is no such sign.
+# lasted is no such sign. But a goal nobody has marched on yet reads as stalled from the
+# war's first month (test game, 2026-12-25), so it counts only once the war is a year old.
 te_cfl_w_ally = -20
+te_cfl_goal_months = 12
 te_cfl_ally_wish = {
 	value = te_cfl_w_ally
 	if = {
-		limit = { te_cfl_war_stalled = { OTHER = scope:te_cfl_enemy } }
+		limit = {
+			te_cfl_war_stalled = { OTHER = scope:te_cfl_enemy }
+			te_cfl_war_lasts = { OTHER = scope:te_cfl_enemy MONTHS = te_cfl_goal_months }
+		}
 		add = te_cfl_w_stalemate
 	}
 	if = {
@@ -272,12 +277,8 @@ te_cfl_t_peacekeepers = {
 }
 # 2 a year, to 20.
 te_cfl_t_years = {
-	value = 0
-	if = {
-		limit = { has_variable = te_cfl_months }
-		value = var:te_cfl_months
-		divide = -6
-	}
+	value = te_cfl_months_now
+	divide = -6
 	min = -20
 }
 te_cfl_target = {
@@ -332,6 +333,14 @@ te_cfl_incident_gap = 240
 # So many months in all at this Tension or below, and the line is an ordinary border.
 te_cfl_quiet_tension = 20
 te_cfl_quiet_months = 60
+# The entry and its buttons can outlive the record by a day: a line that ended reads 0.
+te_cfl_months_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_months }
+		value = var:te_cfl_months
+	}
+}
 te_cfl_quiet_now = {
 	value = 0
 	if = {

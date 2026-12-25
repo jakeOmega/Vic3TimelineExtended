@@ -475,7 +475,7 @@ te_cfl_has_homeland_there = {
 
 # Scope: country with a line. An incident now could be the start of a war.
 te_cfl_near_war = {
-	var:te_cfl_months >= te_cfl_break_wait
+	te_cfl_months_now >= te_cfl_break_wait
 	te_cfl_tension_now >= te_cfl_flash_tension
 	te_cfl_can_demand = yes
 }

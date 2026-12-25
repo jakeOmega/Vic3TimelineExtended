@@ -76,6 +76,18 @@ class RecordTests(unittest.TestCase):
                                              # read and dropped by te_pa_org_month
                                              "te_reb_org_beaten"})
 
+    def test_the_census_counts_the_gates_the_start_reads(self):
+        """The census says which gate stops an Armed organization, so it must read the start's own."""
+        gates = set(re.findall(r"(?m)^te_reb_gate_(\w+) = \{", TRIGGERS))
+        census = _block(EFFECTS, "te_reb_census")
+        calls = re.findall(r"te_reb_census_gate = \{ GATE = (\w+) A = (\w+) B = (\w+) C = (\w+) \}", census)
+        self.assertEqual({call[0] for call in calls}, gates)
+        for call in calls:
+            self.assertEqual(set(call), gates)
+        militant = _block(TRIGGERS, "te_reb_militant")
+        self.assertIn("te_reb_gate_wing = yes", militant)
+        self.assertIn("te_reb_gate_anger = yes", militant)
+
     def test_a_seat_leaves_whole(self):
         """Everything the start and the month write on a seat goes with te_reb_leave."""
         seat = set()

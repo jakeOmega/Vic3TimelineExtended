@@ -2,7 +2,7 @@
 
 `docs/systems/mod_systems/rebellions.md`. Off (`te_reb_on = { always = no }`): a test game sets it to `yes` in its own copy. In-game checks do not gate a merge.
 
-`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going.
+`grep TE_REB debug.log` lists every start and end with the state, the country and the date, and every five years a census: organizations that are Armed, movements that could rise at that moment, and rebellions going. Its second line, `census_stopped`, says what stops the Armed ones: their kind, an armed wing under 10, activism under 50%, or the rest after an earlier rebellion. Each has two figures: how many it stops, and how many it alone stops.
 
 ## Self-checks
 
@@ -10,9 +10,19 @@
 |---|---|---|---|---|
 | `reb_civil_war_handover` | a movement with a rebellion starts its civil war | the start's hook matched the movement and gave the uprising its fighters | the war began and the seat still held its record: the hook read the movement before the engine linked it to the war | call `te_reb_on_uprising` a day later, from a hidden event |
 
+## Played so far
+
+**A 1946 game to January 1956, December 25, 2026** (the review's fixes in).
+
+- **Two rebellions in ten years, against an aim of a handful at a time.** Urmia in Iran (July 1948, its movement was gone after six months) and Potosí in Bolivia (June 1953, beaten in twelve).
+- The census of January 1951: 25 organizations Armed, one movement ready. At the half-yearly counts one to five countries had one ready. So the chance is not what holds them back, and raising `te_reb_start_chance` alone would not bring a handful. Which condition does was not logged; `census_stopped` now does. Loosen the gate whose second figure is largest (`te_reb_gate_wing`, `te_reb_gate_anger`), then look at the chance.
+- The AI answered both in the third month with Columns, as meant for a weak rebellion that the army can reach (fighters 7.5). Guarded Villages and Relief were never called for, so they are untested.
+- Both began at 25 and never passed 28, so the spread at 40 is untested too. The Long Campaign and the bill faded within a year of the end, and nothing was left after the switch-off.
+- `reb_civil_war_handover` never logged: neither movement went to war.
+
 ## To look at
 
-1. **How many.** From the census in an unattended run of fifty years: a handful going at a time in the whole world is the aim. How many organizations are Armed has never been counted, and `te_reb_start_chance` is set from it.
+1. **How many.** From the census in an unattended run of fifty years: a handful going at a time in the whole world is the aim. In the 1946 game 25 were Armed in 1951, and none in the first days of 1946.
 2. **How they end.** Count the ends by kind. All beaten within two years means force is too strong. Most turning into civil wars means `te_reb_act_goal` is too high.
 3. **Activism moves.** With Relief on a movement that has an organization, its activism falls over two years. If it stays level, Mobilization still fills the gap.
 4. **A seat lost in an ordinary war**: the old owner's record moves to another of its states or closes within a month, and the new owner has none.

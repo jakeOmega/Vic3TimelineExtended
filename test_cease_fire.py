@@ -195,6 +195,17 @@ class ArmisticeTests(unittest.TestCase):
 
     def test_a_long_war_alone_wins_no_ally(self):
         self.assertNotIn("te_cfl_w_year", _block(VALUES, "te_cfl_ally_wish"))
+        # a goal nobody has marched on reads as stalled from the first month
+        self.assertRegex(_block(VALUES, "te_cfl_ally_wish"),
+                         r"te_cfl_war_stalled = \{ OTHER = scope:te_cfl_enemy \}\s*"
+                         r"te_cfl_war_lasts = \{ OTHER = scope:te_cfl_enemy MONTHS = te_cfl_goal_months \}")
+
+    def test_the_months_are_read_guarded(self):
+        """The entry's buttons are weighed once more after a line has ended (two errors in the test game)."""
+        guard = _block(VALUES, "te_cfl_months_now")
+        self.assertIn("limit = { has_variable = te_cfl_months }", guard)
+        for text in (TRIGGERS, EFFECTS, EVENTS, BUTTONS, VALUES.replace(guard, "")):
+            self.assertNotRegex(re.sub(r"scope:te_cfl_x\.var:te_cfl_months", "", text), r"var:te_cfl_months\b")
 
     def test_an_accepted_offer_asks_again_whether_it_stands(self):
         """An answer can come three months after the question."""
