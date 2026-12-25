@@ -158,10 +158,12 @@ te_ln_debt_month = {
 
 # Country scope, a debtor: the lender's answers to a request for better terms (te_ln.1).
 te_ln_longer = {
+	debug_log = "TE_SIX2 ln gets_longer_terms [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	set_variable = { name = te_ln_part value = te_ln_part_longer }
 	post_notification = te_ln_terms_longer
 }
 te_ln_write_off = {
+	debug_log = "TE_SIX2 ln gets_a_quarter_off [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	change_variable = { name = te_ln_left subtract = te_ln_quarter }
 	var:te_ln_lender ?= { te_ln_count_lent = yes }
 	post_notification = te_ln_terms_less
@@ -170,6 +172,7 @@ te_ln_write_off = {
 # Country scope, a debtor: it will not pay. The markets' answer is a debt restructuring's (banking_debt_effects.txt), by the
 # share of GDP repudiated, and nobody new is told a lower price for the same thing.
 te_ln_repudiate = {
+	debug_log = "TE_SIX2 ln repudiates [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
 		limit = { te_ln_left_share < 0.02 }
 		te_ln_mark = { NAME = banking_restructuring_reprofiled DAYS = normal_modifier_time }
@@ -304,6 +307,7 @@ te_ln_announce = {
 
 # Country scope, a guest; scope:te_ln_donor: it accepts, and the two sign for four years. The quantity is a literal.
 te_ln_accept_aid = {
+	debug_log = "TE_SIX2 ln accepts_aid [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_ln_taker
 	if = {
 		limit = { var:te_ln_offer_bp ?= 250 }

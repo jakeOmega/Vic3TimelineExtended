@@ -7,12 +7,13 @@
 # that ran with it on and is loaded with it off ends every occupation at the next
 # monthly pulse.
 te_occ_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Scope: country. $POWER$ could occupy it now: at peace with each other, and nobody
 # else's subject.
 te_occ_may_hold = {
+	NOT = { has_modifier = te_ls_occupation_statute }
 	is_country_alive = yes
 	is_revolutionary = no
 	NOT = { is_country_type = decentralized }
@@ -113,7 +114,7 @@ te_occ_ai_can_stay = {
 te_occ_ai_can_pay = {
 	in_default = no
 	is_at_war = no
-	weekly_net_fixed_income > 0
+	net_fixed_income > 0
 }
 
 # Scope: country, an occupier looking at var:te_occ_focus. It means to punish: an

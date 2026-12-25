@@ -110,6 +110,7 @@ te_cfl_armistice_action = {
 		custom_tooltip = te_cfl_armistice_declined_tt
 		hidden_effect = {
 			add_to_variable_list = { name = te_cfl_refusers target = scope:target_country days = 180 }
+			debug_log = "TE_SIX cfl offer_refused offerer=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 

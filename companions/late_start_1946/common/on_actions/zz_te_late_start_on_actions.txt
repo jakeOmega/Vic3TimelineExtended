@@ -69,6 +69,7 @@ te_late_start_selfcheck_start = {
 		# (te_ecw.78) in March 1953 nothing of the kind may take him; te_ecw_stalin_rules_no_more ends this sooner. Nor may old
 		# age: the engine draws a character's day of death as he is made, and in the twenty-third it was March 4, 1950
 		c:RUS ?= {
+			set_variable = te_ops_own_succession
 			set_variable = { name = election_leader_death_cooldown days = 2650 }
 			random_scope_character = {
 				limit = { has_template = te_late_start_RUS_joseph_stalin }
