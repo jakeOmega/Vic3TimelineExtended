@@ -98,10 +98,10 @@ TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 # Made where data/real_output.csv says they were, wherever they are used: the part of the way each country goes from what
 # it would make for itself to its real part of the world's. The most that keeps prices, profits and incomes near what they were
-MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 0.3}
+MEASURED = {"automobiles": 0.75, "steel": 0.35, "steamers": 1.0}
 UNKNOWN = {"steamers": ("RUS", "JAP", "GUK", "GUS", "GFR", "GSV")}     # they made no returns: left as they are
 YARD = 1.4e5                # the industrial workers from which a market with a port has a shipyard of its own, with 5,000 jobs
-APART = {"BUR", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
+APART = {"BUR", "GUK", "HND", "JAP", "PHI", "SKO"}     # subjects with a market of their own by 1952, who need one too
 FIRM = ("oil", "grain", *MEASURED)      # what a country delivers before its own people have enough
 FILLED = {"oil": 1, "grain": 1}         # the part of what countries lack that others sell them, 0.6 for other goods
 OIL = 0.6                   # the part of data/oil.csv the exporters pump: with more, Venezuela's falls a third under base

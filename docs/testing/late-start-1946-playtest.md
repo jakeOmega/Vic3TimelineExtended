@@ -109,8 +109,23 @@ Game D, all eleven new systems with game C's fixes (build d95d9c4f, to January 1
 **Methods given twice.** A building that is given a method it already runs lists it twice, and works and employs double. By game D's saves,
 662 of 663 town centers and 67 synthetic rubber plants did in February 1946, with 9,998 workers a staffed level instead of about 5,150. 47.5 million
 jobs existed only because of it, 6.7% of the world's workforce: 20% in America, 9% in France, 7% in Britain, 6% in the Soviet Union. Since then
-switches ask first. In the first game without the doubles, look in a save for a method named twice in one building's `production_methods`, expect more
-people without work and fewer town services, and measure `data/measured.csv` again: every column of it was measured with the doubles in.
+switches ask first.
+
+**The short game of December 25, 2026** (build a2563e15, the 1946 start alone, to January 1948, no crash, 201 self-checks OK) was the first without
+the doubles:
+
+- **No building of 14,896 had a method twice**, and town centers had about 5,000 workers a level. America's town services stood at 17% under their
+  base price, not 27%. In January 1948 17% of Americans were peasants and hardly anybody was out of work, there or in
+  most of Europe.
+- Beside America nearly every country was too rich, by a tenth to a fifth, and the Soviet Union by 28%. The buildings have been sized by this game since
+  (`data/measured.csv`): 1,200 fewer levels in all, nearly half of them Soviet. Unplayed. Expect Soviet consumer goods to be dear (tobacco, sugar and
+  liquor a third to two thirds over base) and shipyards in Britain at 27 levels.
+- **Bavaria** had 38% of its workers idle in January 1948, after 17% in July 1947, and Baden 35%. The American zone now starts with a tenth more works.
+- **China:** the Communists lost 18% of their land in 18 months and nearly half their army, though Peasants at the Front was on.
+  29% of their barracks were staffed. Game D's saves showed the same: a million dead, and barracks that trained too few to replace them.
+  Armed Villages now adds 200% to training. In the monthly `TE_LATE_START China month=` lines the Communists' army should hold or grow.
+- Trade centers made by an event now come with their method. The line `TE_LATE_START new_building` says whether script sees a building it has just made: the main
+  mod wants to know.
 
 Still open after the twenty-fourth:
 

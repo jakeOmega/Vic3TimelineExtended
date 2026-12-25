@@ -26,7 +26,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    A country's buildings may add no more value than its real income allows, less what its peasants grow
    (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
    rest work their own land. `data/measured.csv` corrects that by how rich the last test games showed each country beside
-   the United States, a month in and in July 1947: after the ninth to the thirteenth (the tenth had no United States), Japan and Mexico build less and Sweden more
+   the United States, a month in and in July 1947: by the short game of December 25, 2026 most countries beside America were a tenth to a fifth too rich, and the Soviet Union 28%, so they build less
    (`measured`). In the table, `used` is the correction those games' files were built with, so replace all three
    columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
    people have cotton mills whatever the balance says (`floors`). Every country also has the builders for four fifths of the new
@@ -54,12 +54,13 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
    what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
    Cars, steel and ships are made part of the way toward where `data/real_output.csv` says (`factories_abroad`), and carried to
-   where they are used. `MEASURED` says how far for each good: three quarters for cars and about a third for steel and ships.
-   Going further moved small countries' incomes and took workers from America's farms. The Soviet Union, Germany and Japan
+   where they are used. `MEASURED` says how far for each good: three quarters for cars, about a third for steel and all of it for ships.
+   Going further with cars and steel moved small countries' incomes and took workers from America's farms. With a third for ships, the size of
+   Britain's yards hung on what the first balance happened to give them (36 levels in one build, 16 in the next). The Soviet Union, Germany and Japan
    made no returns of ships, so theirs stay as they are (`UNKNOWN`). A country delivers what it sells of these goods, oil and
    grain before its own people have enough (`FIRM`). Where a country is in both tables, `real_output.csv` decides the goods it
    lists and `exports.csv` the rest.
-   Every country with a port and 140,000 industrial workers (`YARD`) gets a shipyard of its own, and so do five subjects
+   Every country with a port and 140,000 industrial workers (`YARD`) gets a shipyard of its own, and so do six subjects
    that leave their overlord's market by 1952 (`APART`). The plan had Britain sell steamers to all of them, but in the
    twenty-fourth test game a dozen got none: a port without any gives a quarter of its ships and hires nobody, and then
    buys no steamers either. A yard makes far more than a small country's ports use, so it will stand partly idle.
@@ -110,8 +111,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    A method given to a building that already runs it is listed twice, and the building then works, sells and employs twice over. In a
    save of the 2026 start, whose files began as copies of these, 738 of 743 town centers had one so, with about 8,100 workers a level
    instead of 4,000. So no history file sets a method any more, and every switch by script asks first (`te_late_start_run_on`). The town
-   centers get theirs on the first day (`te_late_start_run_towns`). `data/measured.csv` comes from games that had the doubles: measure it
-   again from the first game without them.
+   centers get theirs on the first day (`te_late_start_run_towns`). In the short game of December 25, 2026 (build
+   a2563e15, to January 1948) no building of 14,896 had a method twice, and town centers employed about 5,000 workers a level. `data/measured.csv` comes from it.
 
 ## What it leaves rough
 
