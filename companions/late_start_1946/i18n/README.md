@@ -14,7 +14,7 @@ The method, the markup check and the commands are the main mod's (`i18n/README.m
 python3 scripts/i18n/translate_loc.py --companion late_start_1946 --language spanish outdated
 ```
 
-**`outdated` is the check after English text changes.** It lists every line whose English is no longer the one its translation was made from, with both versions, and every line that has none; its exit code is 1 if there are any. `status` only counts them. `test_late_start_translations.py` checks what is committed: that each translation keeps the markup of the English it was made from, and that none is left for a key that is gone. It doesn't fail on outdated lines, so the English can go on changing between passes.
+**`outdated` is the check after English text changes.** It lists every line whose English is no longer the one its translation was made from, with both versions, and every line that has none; its exit code is 1 if there are any. `status` only counts them. `test_late_start_translations.py` checks that each translation committed here keeps the markup of the English it was made from. It doesn't fail on outdated lines, so the English can go on changing between passes, and `merge` drops the translations of keys that are gone.
 
 ## Running a pass
 

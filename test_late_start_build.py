@@ -3,11 +3,16 @@
 import importlib.util
 import os
 import re
+import sys
 import tempfile
 import unittest
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.join(REPO, "companions", "late_start_1946")
+sys.path.insert(0, os.path.join(REPO, "scripts", "i18n"))
+
+import translate_loc  # noqa: E402
+
 _spec = importlib.util.spec_from_file_location("late_start_build_mod", os.path.join(MOD, "tools", "build_mod.py"))
 build_mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_mod)
@@ -31,7 +36,13 @@ class BuildModTests(unittest.TestCase):
             for language in build_mod.loc.LANGUAGES:
                 with self.subTest(language=language):
                     folder = os.path.join(out, "localization", language)
-                    self.assertEqual(_keys(folder), english)
+                    keys = _keys(folder)
+                    # German also declines the names of countries.
+                    forms = {k for k in keys - english
+                             if k.rpartition("_")[0] in english
+                             and k.rpartition("_")[2] in translate_loc.country_forms(language)}
+                    self.assertEqual(keys - forms, english)
+                    self.assertEqual(bool(forms), bool(translate_loc.country_forms(language)))
                     for path, _, names in os.walk(folder):
                         for name in names:
                             self.assertTrue(name.endswith(f"_l_{language}.yml"), name)
