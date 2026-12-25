@@ -74,6 +74,7 @@ te_late_start_selfcheck_start = {
 			}
 		}
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:USA ?= { add_modifier = { name = te_late_start_american_reach months = 120 } }
 		c:GUS ?= {
 			te_ls_watch_germany = yes
 			te_ls_no_army = yes

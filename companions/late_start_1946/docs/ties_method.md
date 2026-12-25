@@ -31,6 +31,10 @@ What a guarantee does (vanilla 1.15.3, `guarantee_independence`): a country that
 nearly always comes. The attacker's AI counts the guarantor's army before it opens a play, so it mostly works by
 deterring. It costs the giver 50 influence. It ends if the giver falls below the receiver in rank or either becomes a subject.
 
+The United States gets 250 influence a week for ten years to pay for its own (`te_late_start_american_reach`): with Truman's
+two and West Germany's treaties they cost about 375, and it had 243 to spare in 1947 and 138 in 1950 in the twenty-fourth
+test game.
+
 To keep great powers out of small wars:
 
 - Only the defender can call, so a guaranteed country can't start a war and send for help.
