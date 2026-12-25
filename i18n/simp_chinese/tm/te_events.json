@@ -23731,6 +23731,170 @@
   "en": "Our Bloc Leaves Us to Our Creditors",
   "zh": "我们的集团弃我们于债权人之手"
  },
+ "te_cfl.1.a": {
+  "en": "Send them home. They have done enough.",
+  "zh": "让他们回家吧。他们做得够多了。"
+ },
+ "te_cfl.1.b": {
+  "en": "Not yet. Tell them to dig in where they stand.",
+  "zh": "还不行。命令他们就地构筑工事。"
+ },
+ "te_cfl.1.d": {
+  "en": "We have signed an armistice with [SCOPE.sCountry('te_cfl_them').GetName]. Each army keeps the land it stood on when the firing stopped, and a capital that was taken goes back to its owner. No peace treaty has been signed. Officers from both sides are walking the line together, and the army asks whether the soldiers who fought for it may go home.",
+  "zh": "我们与[SCOPE.sCountry('te_cfl_them').GetName]签署了停战协定。两军各自保有停火时所在的土地，被占领的首都归还原主。和约尚未签订。双方军官正一同沿线勘察，军队询问为这条线而战的士兵能否回家。"
+ },
+ "te_cfl.1.f": {
+  "en": "The two parties met at the marker stone. Each had brought a map, a bag of stakes and a man with a mallet.\\n\\nThey laid the maps side by side on the ground and found that they disagreed by the width of a field. The officers paced the field from one end to the other. The older of the two drew a line down the middle with the heel of his boot, and the other nodded, and both corrected their maps.\\n\\nThe men with the mallets drove a stake every fifty paces. A farmer stood at the edge of the field with a hoe on her shoulder and watched them work. When the last stake was in, she walked along the row, counting how many of her furrows were on each side.",
+  "zh": "双方人员在界石处会面。各自带来一张地图、一袋木桩和一个抡锤的人。\\n\\n他们把地图并排铺在地上，发现彼此的分歧有一块田那么宽。军官们从田的一头踱到另一头。年长的那位用靴跟在中间划了一道线，另一位点点头，两人都改了自己的地图。\\n\\n抡锤的人每隔五十步打下一根木桩。一个农妇扛着锄头站在田边看他们干活。最后一根木桩打好后，她沿着那排木桩走过去，数着自己的田垄在两边各有几条。"
+ },
+ "te_cfl.1.t": {
+  "en": "The Guns Fall Silent",
+  "zh": "枪炮沉寂"
+ },
+ "te_cfl.10.a": {
+  "en": "Sign it. We can live with this border.",
+  "zh": "签吧。这样的边界我们可以接受。"
+ },
+ "te_cfl.10.b": {
+  "en": "No. We have given up nothing.",
+  "zh": "不。我们什么都没有放弃。"
+ },
+ "te_cfl.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to recognize the cease-fire line as the border between our two countries. Each side would give up its claims to the land across it for good. Our own ministers disagree over whether to sign.",
+  "zh": "[SCOPE.sCountry('te_cfl_them').GetName]政府提议承认停火线为两国边界。双方将永久放弃对线对面土地的宣称。对于是否签字，我国大臣们意见不一。"
+ },
+ "te_cfl.10.f": {
+  "en": "\\\"You have written border,\\\" the older clerk said. \\\"The word is line. It has been line in every paper since the armistice.\\\"\\n\\n\\\"The draft says border. That is the whole point of the draft.\\\"\\n\\n\\\"Then it will need a new map. The one we print now has their land in our color, with a dotted line through it.\\\"\\n\\n\\\"I have asked for one.\\\"\\n\\n\\\"And what do I tell the people who write to us about their houses over there? I have a cabinet full of deeds. We told them to keep the deeds safe.\\\"\\n\\n\\\"There is money in the draft for claims of that kind. It is in the fourth article.\\\"\\n\\nThe older clerk turned the pages until she found it, and read it through twice with her finger under the words.",
+  "zh": "“你写的是‘边界’，”年长的文员说，“应该用‘线’字。停战以来每份文件写的都是‘线’。”\\n\\n“草案上写的就是边界。起草它为的就是这个。”\\n\\n“那就得换一张新地图。现在印的这张，他们的土地涂着我们的颜色，上面穿过一条虚线。”\\n\\n“我已经申请了。”\\n\\n“那些写信问起对面房产的人，我该怎么答复？我有一整柜的地契。当初是我们叫他们把地契保管好的。”\\n\\n“草案里为这类索赔留了一笔钱。在第四条。”\\n\\n年长的文员翻着书页找到了那一条，用手指点着字句从头到尾读了两遍。"
+ },
+ "te_cfl.10.t": {
+  "en": "A Border Like Any Other",
+  "zh": "寻常边界"
+ },
+ "te_cfl.12.a": {
+  "en": "Let them have it. We will hold them to the debt.",
+  "zh": "随他们去吧。这份人情他们得还。"
+ },
+ "te_cfl.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_cfl_half').GetName] is no longer our [concept_subject] and becomes part of [SCOPE.sCountry('te_cfl_them').GetName], which owes us an [concept_obligation].",
+  "zh": "[SCOPE.sCountry('te_cfl_half').GetName]不再是我国的[concept_subject]，并入[SCOPE.sCountry('te_cfl_them').GetName]，后者欠我们一项[concept_obligation]。"
+ },
+ "te_cfl.12.b": {
+  "en": "No. That government is under our protection.",
+  "zh": "不行。那个政府受我们保护。"
+ },
+ "te_cfl.12.d": {
+  "en": "Envoys from [SCOPE.sCountry('te_cfl_them').GetName] have come to ask about [SCOPE.sCountry('te_cfl_half').GetName], whose government lives under our protection. They say that the two are one people and should be one country. They ask us to withdraw our protection and let the two join. In return, [SCOPE.sCountry('te_cfl_them').GetName] would be in our debt.",
+  "zh": "[SCOPE.sCountry('te_cfl_them').GetName]的使节前来商谈[SCOPE.sCountry('te_cfl_half').GetName]的事，后者的政府正处于我国保护之下。他们说两地本是一个民族，应当成为一个国家。他们请求我们撤回保护，让两地合并。作为回报，[SCOPE.sCountry('te_cfl_them').GetName]将欠我们一份人情。"
+ },
+ "te_cfl.12.f": {
+  "en": "Before the envoys arrived, two men from the museum carried an old map up from the cellar and hung it in the conference room. It showed the country in one color. It had hung in a school until the war, and children's fingers had worn the paper thin around the capital.\\n\\nThe envoys came in and stopped in front of it. One of them looked for a town, found it, and showed it to the others. Then they took their places along the window side of the table. An usher filled the glasses. A secretary went round with two sets of papers and laid one at each seat, and when she came to the last chair she was a set short and went out to have it copied.",
+  "zh": "使节到达之前，博物馆的两个人从地窖里抬出一张旧地图，挂在会议室里。地图上整个国家是一种颜色。战前它一直挂在一所学校里，首都周围的纸面已被孩子们的手指磨薄。\\n\\n使节们走进来，在地图前停下脚步。其中一人寻找某座城镇，找到了，指给其他人看。然后他们在靠窗的一侧落座。一名侍者斟满杯子。一位秘书拿着两套文件绕桌分发，每个座位放一份，走到最后一把椅子时发现少了一套，便出去找人誊抄。"
+ },
+ "te_cfl.12.t": {
+  "en": "One Country Again",
+  "zh": "重归一国"
+ },
+ "te_cfl.2.a": {
+  "en": "No. We took it and we will govern it.",
+  "zh": "不。是我们打下来的，就由我们治理。"
+ },
+ "te_cfl.2.a_tt": {
+  "en": "We keep the land. As long as the line lasts, the states we took pay #R 20%#! less tax and the effects of [concept_turmoil] there are #R 20%#! worse.",
+  "zh": "我们保有这片土地。只要停火线存在，我们占取的地区少缴#R 20%#!的赋税，当地[concept_turmoil]的影响加重#R 20%#!。"
+ },
+ "te_cfl.2.b": {
+  "en": "Give them their offices, their seal and our protection.",
+  "zh": "给他们官署、印信和我们的保护。"
+ },
+ "te_cfl.2.b_tt": {
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "zh": "我们占取的地区中，属于[SCOPE.sCountry('te_cfl_them').GetName]人民的[Concept('concept_homeland','$concept_homelands|q$')]的部分将自成一国，成为我们的[concept_puppet]。我们保有占取的其他土地。停战让我们背负的[concept_infamy]可收回一半。\\n停火线随后位于这个新国家与[SCOPE.sCountry('te_cfl_them').GetName]之间，后者可以要求我们放弃傀儡国。"
+ },
+ "te_cfl.2.d": {
+  "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
+  "zh": "我军治理着从[SCOPE.sCountry('te_cfl_them').GetName]夺取的土地。当地一批政界人士前来见我们。他们提出组建自己的政府，声称代表整个民族，并指望我们提供保护。[SCOPE.sCountry('te_cfl_them').GetName]称他们是叛徒。"
+ },
+ "te_cfl.2.f": {
+  "en": "To the commander of the army, from the committee of citizens in the occupied land. You have asked us in writing what we want, and we answer in writing. We want a government with offices, a seal and a budget. We want our own police at the crossroads, because people will not bring a complaint to a foreign soldier. We can name candidates for every ministry within the week, and a list is attached with what each of them did before the war. In return we will sign whatever treaty of protection your government thinks fit. We ask that your answer be public, since some of us can't go back to our homes across the line now that our names are known.",
+  "zh": "占领区公民委员会致军队司令官：您曾书面询问我们想要什么，我们也书面作答。我们想要一个有官署、有印信、有预算的政府。我们想要在路口设立自己的警察，因为人们不会向外国士兵申诉。一周之内我们可以为每个部门提出人选，随函附上名单，并注明各人战前的经历。作为回报，贵国政府认为合适的任何保护条约我们都愿意签署。我们请求您公开答复，因为我们当中有些人的姓名既已公开，便再也无法回到线那边的家了。"
+ },
+ "te_cfl.2.t": {
+  "en": "Who Governs Here?",
+  "zh": "此地由谁治理？"
+ },
+ "te_cfl.3.a": {
+  "en": "They may fire back, and they need not count the rounds.",
+  "zh": "准许还击，子弹不必节省。"
+ },
+ "te_cfl.3.b": {
+  "en": "Hold fire. Send a protest and keep the patrols back.",
+  "zh": "停止射击。递交抗议，撤回巡逻队。"
+ },
+ "te_cfl.3.c": {
+  "en": "They broke the cease-fire. We will take our land back.",
+  "zh": "他们破坏了停火。我们要收回自己的土地。"
+ },
+ "te_cfl.3.d": {
+  "en": "One of our patrols came under fire at the cease-fire line and shot back. The firing spread to the posts on either side and went on until dark. The government of [SCOPE.sCountry('te_cfl_them').GetName] says that our soldiers fired first. The army is waiting for orders.",
+  "zh": "我军一支巡逻队在停火线遭到射击并开枪还击。交火蔓延到两侧哨所，一直持续到天黑。[SCOPE.sCountry('te_cfl_them').GetName]政府声称是我方士兵先开的枪。军队正在等候命令。"
+ },
+ "te_cfl.3.f": {
+  "en": "From the logbook of a post on the cease-fire line, in the hand of the officer on watch:\\n\\nThe patrol left by the east gate, because the west path had been reported soft after the rain.\\nThree shots were heard from the far side. I had them counted, since the last report was sent back to us for giving no number.\\nThe patrol lay down in the ditch and fired. The sergeant says that he gave the order, and I have written down his name at his own request.\\nThe post to our left opened fire without being asked. I sent a runner to find out what they were shooting at, and they did not know.\\nFiring stopped when neither side could see. One man is hurt in the hand and has been sent to the rear, as the wound needs a surgeon.\\nThe far side has lit its fires in the usual places, so I have let the men light theirs.",
+  "zh": "摘自停火线某哨所日志，值班军官手记：\\n\\n巡逻队从东门出发，因为据报雨后西边小路松软。\\n听到对面传来三声枪响。我叫人数清了枪数，因为上一份报告没写数字，被退了回来。\\n巡逻队卧倒在沟里开火。中士说是他下的命令，应他本人要求，我记下他的名字。\\n我们左侧的哨所没人下令便开了火。我派传令兵去问他们在打什么，他们也不知道。\\n直到双方都看不见了，射击才停止。一人手部受伤，伤口需要军医处理，已送往后方。\\n对面在老地方生起了火，所以我也让弟兄们生火了。"
+ },
+ "te_cfl.3.t": {
+  "en": "Shots Across the Line",
+  "zh": "越线枪声"
+ },
+ "te_cfl.5.a": {
+  "en": "Open a crossing, and let them see each other.",
+  "zh": "开设一个过境点，让他们相见。"
+ },
+ "te_cfl.5.a_tt": {
+  "en": "People in [SCOPE.sCountry('te_cfl_them').GetName] live better than ours do, and our visitors will see it.",
+  "zh": "[SCOPE.sCountry('te_cfl_them').GetName]人民的生活比我国人民好，前去探访的人会亲眼看到。"
+ },
+ "te_cfl.5.b": {
+  "en": "Not yet. We can't know who would come across with them.",
+  "zh": "还不行。我们没法知道谁会跟着他们过来。"
+ },
+ "te_cfl.5.d": {
+  "en": "The line runs between parents and children, and between brothers and sisters. Families on our side have petitioned the government to open one crossing for visits. [SCOPE.sCountry('te_cfl_them').GetName] says that it will open its side if we open ours.",
+  "zh": "这条线隔开了父母与子女、兄弟与姐妹。我方一侧的家庭向政府请愿，要求开设一个过境点供探亲。[SCOPE.sCountry('te_cfl_them').GetName]表示，只要我们开放这一侧，他们也会开放那一侧。"
+ },
+ "te_cfl.5.f": {
+  "en": "To my sister, by the hand of a friend who knows a way across. We are all well here. Your letter took so long that the baby you asked about is walking. I have put my name on the petition for the visits, and so has everyone in our street who has somebody on your side. They asked us to write down who we would go to see and how we are related. I wrote your name and then I did not know what to put for the address, because they have changed the names of the streets where you are. Tell me the new one. Tell me also whether you need shoes, and what size the boys are now, and I will bring them myself when the crossing opens. Your loving brother.",
+  "zh": "致姐姐，托一位知道如何过去的朋友转交。我们这边一切都好。你的信走了太久，你问起的那个婴儿都会走路了。我在探亲请愿书上签了名，街上凡是那边有亲人的人都签了。他们要我们写下想探望谁、是什么亲戚关系。我写下了你的名字，可地址一栏不知该填什么，因为你们那边的街道都改名了。把新街名告诉我。再告诉我你们缺不缺鞋子，两个男孩现在穿多大码，等过境点开了我亲自带过去。爱你的弟弟。"
+ },
+ "te_cfl.5.t": {
+  "en": "Families on Both Sides",
+  "zh": "两边的家人"
+ },
+ "te_cfl.7.a": {
+  "en": "Sign it. The line can wait.",
+  "zh": "签吧。停火线的事可以以后再说。"
+ },
+ "te_cfl.7.a_tt": {
+  "en": "Our [concept_truce] with [SCOPE.sCountry('te_cfl_them').GetName] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months.",
+  "zh": "我们与[SCOPE.sCountry('te_cfl_them').GetName]的[concept_truce]重新计时，为期[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]个月。"
+ },
+ "te_cfl.7.b": {
+  "en": "No. We will not bind our hands again.",
+  "zh": "不。我们不会再束缚自己的手脚。"
+ },
+ "te_cfl.7.d": {
+  "en": "The government of [SCOPE.sCountry('te_cfl_them').GetName] offers to extend the truce. It would start again from the day we sign, with the same line and the same rules for the soldiers who guard it. Nothing in the paper says whose land it is. The army points out that the truce would bind us as well as them.",
+  "zh": "[SCOPE.sCountry('te_cfl_them').GetName]政府提议延长停战。停战将自签字之日起重新计算，停火线不变，守线士兵须遵守的规则也不变。文件中对土地归属只字未提。军队指出，停战对我们和对方同样具有约束力。"
+ },
+ "te_cfl.7.f": {
+  "en": "Remarks heard on the day the offer became known.\\n\\n\\\"My son is at the line. Let them sign it.\\\"\\n\\n\\\"I would rather have a bad paper than another year of lists on the wall of the town hall.\\\"\\n\\n\\\"We signed once, and they have used the time to dig. I have seen what they built, because I sell them eggs.\\\"\\n\\n\\\"It is the same paper with a new date on it. I read them side by side.\\\"\\n\\n\\\"I left a house over there with the table laid. Every time they sign, it is somebody else's for longer.\\\"",
+  "zh": "消息传出当天听到的议论。\\n\\n“我儿子就在前线。让他们签吧。”\\n\\n“我宁可要一纸糟糕的文书，也不愿市政厅墙上再贴一年名单。”\\n\\n“我们签过一次，他们趁这工夫一直在挖工事。我亲眼见过他们修了什么，因为我向他们卖鸡蛋。”\\n\\n“还是那份文件，只换了个新日期。我把两份对照着读过了。”\\n\\n“我离开那边的房子时，饭桌还摆着。他们每签一次，那房子归别人的日子就又长了一截。”"
+ },
+ "te_cfl.7.t": {
+  "en": "Five More Years",
+  "zh": "再续五年"
+ },
  "te_crim.1.a": {
   "en": "Put more police on the streets.",
   "zh": "增派警力上街。"
@@ -27583,6 +27747,54 @@
   "en": "A Currency of Our Own",
   "zh": "属于我们自己的货币"
  },
+ "te_io_events.1.a": {
+  "en": "Sign the charter.",
+  "zh": "签署宪章。"
+ },
+ "te_io_events.1.b": {
+  "en": "We will watch from outside.",
+  "zh": "我们将在场外观望。"
+ },
+ "te_io_events.1.d_con": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a council whose members consult each other, and asks us to take a place in it.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个成员彼此协商的理事会，并邀请我国加入。"
+ },
+ "te_io_events.1.d_def": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个共同防务组织，并邀请我国加入。"
+ },
+ "te_io_events.1.d_trd": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个成员间开展贸易的组织，并邀请我国加入。"
+ },
+ "te_io_events.1.f": {
+  "en": "The envoy laid the draft charter on the table and said the founding members had left a line blank for us, between two signatures already dry.",
+  "zh": "使节把宪章草案摆在桌上，说创始成员们在两个墨迹已干的签名之间，为我们留了一行空白。"
+ },
+ "te_io_events.1.t": {
+  "en": "An Invitation to Join",
+  "zh": "入会邀请"
+ },
+ "te_io_events.2.a": {
+  "en": "We stand with them.",
+  "zh": "我们与他们站在一起。"
+ },
+ "te_io_events.2.b": {
+  "en": "This is not our quarrel.",
+  "zh": "这场纷争与我们无关。"
+ },
+ "te_io_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked.",
+  "zh": "[SCOPE.sCountry('te_io_att').GetName]已对[SCOPE.sCountry('te_io_target').GetName]采取行动，而后者与我国同属一个共同防务组织。该组织要求成员支持遭到攻击的一方。"
+ },
+ "te_io_events.2.f": {
+  "en": "The telegram quoted the charter's fifth article in full, then asked for an answer by morning.",
+  "zh": "电报全文引用了宪章第五条，然后要求次日早晨之前给出答复。"
+ },
+ "te_io_events.2.t": {
+  "en": "An Ally Calls",
+  "zh": "盟友召唤"
+ },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
   "zh": "让法官裁决。"
@@ -28762,6 +28974,502 @@
  "te_mandate.1.t": {
   "en": "What the Bank Is For",
   "zh": "央行为何而设"
+ },
+ "te_nationalization.1.a": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting] notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetNameNoFormatting]发出通知。"
+ },
+ "te_nationalization.1.a_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。我们告知其政府，我方打算全部收归，对方将在一两周内答复。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。"
+ },
+ "te_nationalization.1.b": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting] notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetNameNoFormatting]发出通知。"
+ },
+ "te_nationalization.1.b_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_o2').GetCountry.GetName]拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_g2').GetValue|%0]#!。我们告知其政府，我方打算全部收归，对方将在一两周内答复。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。"
+ },
+ "te_nationalization.1.c": {
+  "en": "Give [ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting] notice.",
+  "zh": "向[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetNameNoFormatting]发出通知。"
+ },
+ "te_nationalization.1.c_tt": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName] owns #v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#! of our economy. Its government is told that we mean to take all of it, and answers within a week or two. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_o3').GetCountry.GetName]拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_g3').GetValue|%0]#!。我们告知其政府，我方打算全部收归，对方将在一两周内答复。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。"
+ },
+ "te_nationalization.1.d": {
+  "en": "A few foreign countries hold most of the foreign property here. If we mean to take any of it, one of their governments must be told first. What it answers will show us what the property is worth to it.",
+  "zh": "国内大部分外国财产掌握在少数几个外国手中。我们若想收归其中任何一部分，就必须先通知某一国政府。对方的答复会让我们知道这些财产在它眼中值多少。"
+ },
+ "te_nationalization.1.e": {
+  "en": "Leave them all as they are.",
+  "zh": "一切照旧。"
+ },
+ "te_nationalization.1.e_tt": {
+  "en": "Nobody is told anything.",
+  "zh": "不向任何人发出通知。"
+ },
+ "te_nationalization.1.f": {
+  "en": "From the instructions to the surveyors:\\n\\nList every building in which foreigners hold shares.\\nWrite down who holds them, and ask to see the deed.\\nWhere two firms claim the same shares, write down both.\\nDo not discuss prices with the managers. They will ask.\\nCount the storerooms last, when the clerks have gone home and the doors can be sealed behind you.",
+  "zh": "给勘查员的指示：\\n\\n列出所有外国人持股的建筑。\\n写明持股者是谁，并要求查看地契。\\n若两家公司声称持有同一份股权，两家都记下来。\\n不要和经理们谈价钱。他们一定会问。\\n库房最后清点，等职员都回家了，好在身后把门贴上封条。"
+ },
+ "te_nationalization.1.t": {
+  "en": "A Name on the Deeds",
+  "zh": "地契上的名字"
+ },
+ "te_nationalization.10.a": {
+  "en": "They took a risk abroad, and they lost.",
+  "zh": "他们在海外冒险，输了就是输了。"
+ },
+ "te_nationalization.10.a_tt": {
+  "en": "We give up the claim against [SCOPE.sCountry('te_nz_host').GetName].",
+  "zh": "我们放弃对[SCOPE.sCountry('te_nz_host').GetName]的索赔。"
+ },
+ "te_nationalization.10.b": {
+  "en": "Send them the bill, and keep sending it.",
+  "zh": "给他们寄账单，一直寄下去。"
+ },
+ "te_nationalization.10.b_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName]. If it never pays, the claim lapses after ten years.",
+  "zh": "我们向[SCOPE.sCountry('te_nz_host').GetName]索赔#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!。若对方始终不付，索赔在十年后失效。"
+ },
+ "te_nationalization.10.c": {
+  "en": "Nobody here will buy from them, or sell to them.",
+  "zh": "这里没人会向他们买东西，也没人会卖给他们。"
+ },
+ "te_nationalization.10.c_tt": {
+  "en": "We claim #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! from [SCOPE.sCountry('te_nz_host').GetName], and organize a boycott. Its [concept_trade_advantage] falls by #v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#! at first. The higher our rank, the more countries follow us. The boycott weakens each month, and ends when the claim does. We can keep up only one boycott at a time.",
+  "zh": "我们向[SCOPE.sCountry('te_nz_host').GetName]索赔#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!，并组织抵制。该国的[concept_trade_advantage]起初下降#v [SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_boycott_off').GetValue|%0]#!。我国国际地位越高，追随我们的国家越多。抵制逐月减弱，索赔结束时一并终止。我们同一时间只能维持一场抵制。"
+ },
+ "te_nationalization.10.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has nationalized property that our investors owned there. By its own valuation, #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! of what it took has not been paid for. The owners have come to our government with their deeds and their accounts, and ask what it will do for them.",
+  "zh": "[SCOPE.sCountry('te_nz_host').GetName]政府将我国投资者在当地拥有的财产收归国有。按其自己的估价，所夺财产中还有#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!没有付清。业主们带着地契和账簿来到我国政府，询问政府打算为他们做些什么。"
+ },
+ "te_nationalization.10.d_again": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has still not paid #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#! for the property it took from our investors. The owners have come back to our government. They say that they have been patient, and ask whether it means to do anything more.",
+  "zh": "[SCOPE.sCountry('te_nz_host').GetName]至今仍未为从我国投资者手中夺走的财产支付#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!。业主们再次找上我国政府。他们说自己已经够有耐心了，并询问政府是否打算进一步采取措施。"
+ },
+ "te_nationalization.10.e": {
+  "en": "Then we will collect it ourselves.",
+  "zh": "那我们就亲自去讨。"
+ },
+ "te_nationalization.10.e_tt": {
+  "en": "We open a [concept_diplomatic_play] to humiliate [SCOPE.sCountry('te_nz_host').GetName]. If we succeed, it owes our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!. If we back down or fail, the claim is void.",
+  "zh": "我们发起[concept_diplomatic_play]以羞辱[SCOPE.sCountry('te_nz_host').GetName]。若成功，该国欠我国投资者#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_claim').GetValue|K]#!。若我们退让或失败，索赔作废。"
+ },
+ "te_nationalization.10.f": {
+  "en": "To the government, from the shareholders.\\n\\nWe enclose the deeds, the accounts and the letter in which we were told that our buildings are no longer ours. Our managers were given until the evening to leave. The staff were told to stay and to take their orders from an official. We are owed more than we have been offered, and we have no court to bring this to. We ask the government to act for us, and to tell us how.",
+  "zh": "股东致政府：\\n\\n随函附上地契、账簿，以及那封通知我们房产已不再属于我们的信。我们的经理被限令当天傍晚前离开。员工则奉命留下，听一名官员指挥。对方欠我们的远多于开出的价码，而我们没有可以申诉的法庭。我们请求政府为我们出面，并告知打算如何行事。"
+ },
+ "te_nationalization.10.g": {
+  "en": "The money is on its way. File the deeds.",
+  "zh": "钱已经在路上了。把地契归档吧。"
+ },
+ "te_nationalization.10.g_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] has settled the claim since we were asked.",
+  "zh": "在我们被问询之后，[SCOPE.sCountry('te_nz_host').GetName]已经了结了索赔。"
+ },
+ "te_nationalization.10.t": {
+  "en": "Our Investors Want an Answer",
+  "zh": "我国投资者要一个答复"
+ },
+ "te_nationalization.11.a": {
+  "en": "Pay them, and be done with it.",
+  "zh": "付给他们，一了百了。"
+ },
+ "te_nationalization.11.b": {
+  "en": "Half. That is more than they expected.",
+  "zh": "付一半。这已经超出他们的预料了。"
+ },
+ "te_nationalization.11.b_tt": {
+  "en": "The claimant answers within a few days. If it accepts, we pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#! over five years, and the claim ends.",
+  "zh": "索赔方将在几天内答复。若对方接受，我们在五年内支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_half')|K]#!，索赔就此结束。"
+ },
+ "te_nationalization.11.c": {
+  "en": "We owe them nothing.",
+  "zh": "我们什么都不欠他们的。"
+ },
+ "te_nationalization.11.c_tt": {
+  "en": "The claim stays open, and lenders stay wary of us. The claimant thinks again every three years. We can still pay from the journal entry.",
+  "zh": "索赔继续挂着，放贷人继续对我们心存戒备。索赔方每三年重新考虑一次。我们仍可从日志条目中付款。"
+ },
+ "te_nationalization.11.d_boycott": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us. Until we pay, its merchants will not trade with us, and it is asking other countries to follow.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府为被我们征收财产的业主出头。它向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!。在我们付款之前，该国商人不与我们做生意，它还在要求其他国家效仿。"
+ },
+ "te_nationalization.11.d_claim": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and says that it will ask again until it is paid.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府为被我们征收财产的业主出头。它向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!，并表示不拿到钱就会一再追讨。"
+ },
+ "te_nationalization.11.d_ultimatum": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] has taken up the case of the owners we expropriated. It claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us, and it has begun to prepare its armed forces in case we refuse.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府为被我们征收财产的业主出头。它向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!，并已开始整备军队，以防我们拒绝。"
+ },
+ "te_nationalization.11.f": {
+  "en": "Heard on the day the reply came:\\n\\n\\\"My wages come on the same day as before. I could not tell you who signs for them.\\\"\\n\\n\\\"They took money out of here every year. Now they want paying for leaving.\\\"\\n\\n\\\"We should have paid. Who will lend to us now?\\\"\\n\\n\\\"The new manager asked us how the pumps work. We showed him.\\\"",
+  "zh": "答复送达当天听到的议论：\\n\\n“我的工钱还是那天发。到底是谁签的字，我可说不上来。”\\n\\n“他们年年从这儿把钱拿走。现在走了还要人付钱。”\\n\\n“早该付钱的。以后谁还肯借钱给我们？”\\n\\n“新经理问我们水泵怎么用。我们教给他了。”"
+ },
+ "te_nationalization.11.t": {
+  "en": "The Owners' Government Replies",
+  "zh": "业主所在国政府的答复"
+ },
+ "te_nationalization.12.a": {
+  "en": "Accept it, and close the file.",
+  "zh": "接受吧，就此结案。"
+ },
+ "te_nationalization.12.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_host').GetName] pays our investors #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! over five years. Our claim ends, and so does any boycott.",
+  "zh": "[SCOPE.sCountry('te_nz_host').GetName]在五年内向我国投资者支付#v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#!。我们的索赔结束，任何抵制也随之终止。"
+ },
+ "te_nationalization.12.b": {
+  "en": "All of it, or nothing.",
+  "zh": "要么全额，要么免谈。"
+ },
+ "te_nationalization.12.b_tt": {
+  "en": "Our claim stands.",
+  "zh": "我们的索赔继续有效。"
+ },
+ "te_nationalization.12.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] offers #v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#! to settle our claim for the property it took. It asks for a signed statement that nothing more is owed.",
+  "zh": "[SCOPE.sCountry('te_nz_host').GetName]政府提出支付#v @money![SCOPE.sCountry('te_nz_host').MakeScope.ScriptValue('te_nz_half')|K]#!，以了结我们对其夺取财产的索赔。它要求我方签署声明，确认对方不再有任何欠款。"
+ },
+ "te_nationalization.12.f": {
+  "en": "\\\"Take it,\\\" said the older partner. \\\"Half of something.\\\"\\n\\n\\\"Half of what is ours.\\\"\\n\\n\\\"It was ours. Now it is a file. Every year the file gets thicker, and we pay the people who keep it.\\\"\\n\\n\\\"If we sign this, the next government that wants our property will know the price.\\\"\\n\\n\\\"Then write that down, and send it to the government with my note. Let them weigh the two.\\\"",
+  "zh": "“收下吧，”年长的合伙人说，“好歹有一半。”\\n\\n“是我们自己东西的一半。”\\n\\n“从前是我们的。现在只是一卷案卷。案卷一年比一年厚，我们还得付钱给保管它的人。”\\n\\n“我们要是签了字，下一个想要我们财产的政府就知道价码了。”\\n\\n“那就把这话写下来，连同我的意见一起送给政府。让他们去权衡吧。”"
+ },
+ "te_nationalization.12.t": {
+  "en": "Half a Loaf",
+  "zh": "半块面包"
+ },
+ "te_nationalization.2.a": {
+  "en": "Everything has a price. Name ours.",
+  "zh": "凡事都有价码。那就由我们开价。"
+ },
+ "te_nationalization.2.a_tt": {
+  "en": "We agree to sell for the full value, with interest, over five years. [SCOPE.sCountry('te_nz_host').GetName] can still take the property for less, or drop the matter.",
+  "zh": "我们同意按全额加利息出售，分五年付清。[SCOPE.sCountry('te_nz_host').GetName]仍可以较低的价钱强行收归，或者就此作罢。"
+ },
+ "te_nationalization.2.b": {
+  "en": "Offer them a share in the profits.",
+  "zh": "向他们提出利润分成。"
+ },
+ "te_nationalization.2.b_tt": {
+  "en": "If [SCOPE.sCountry('te_nz_host').GetName] accepts, our investors keep their property, and we pay #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what they earn there. During that time, [SCOPE.sCountry('te_nz_host').GetName] can't give notice again.",
+  "zh": "若[SCOPE.sCountry('te_nz_host').GetName]接受，我国投资者保有财产，我们在十年内每月支付#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_offer').GetValue|K]#!。金额随投资者在当地的收益而定。在此期间，[SCOPE.sCountry('te_nz_host').GetName]不得再次发出通知。"
+ },
+ "te_nationalization.2.c": {
+  "en": "Tell them to keep their hands off it.",
+  "zh": "告诉他们，别打它的主意。"
+ },
+ "te_nationalization.2.c_tt": {
+  "en": "We refuse. [SCOPE.sCountry('te_nz_host').GetName] must now take the property against our will, or drop the matter.",
+  "zh": "我们拒绝。[SCOPE.sCountry('te_nz_host').GetName]现在只能违背我们的意愿强行收归，或者就此作罢。"
+ },
+ "te_nationalization.2.d": {
+  "en": "The government of [SCOPE.sCountry('te_nz_host').GetName] has told us that it means to take over everything our investors own there. The property is worth #v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!. It is waiting for our answer before it decides.",
+  "zh": "[SCOPE.sCountry('te_nz_host').GetName]政府告知我们，它打算接管我国投资者在当地拥有的一切。这些财产价值#v @money![SCOPE.sCountry('te_nz_host').MakeScope.Var('te_nz_cost').GetValue|K]#!。它在等我们答复后再作决定。"
+ },
+ "te_nationalization.2.f": {
+  "en": "\\\"I have managed this company's affairs there for as long as I have worked, and I will tell you what I told the official who came. We bought the land. We built what stands on it. We pay the taxes we are asked to pay, and we employ their people. If their government wants us gone, let it say so in writing and name a sum, and I will send it to the directors. I will not hand over the keys because someone has asked me politely.\\\"",
+  "zh": "“我这辈子工作以来一直替这家公司打理那边的业务，我对上门的官员是怎么说的，现在也这么对您说。地是我们买的。地上的房屋是我们盖的。该缴的税我们照缴，雇的也是他们的人。如果他们的政府想让我们走，就让它书面提出来、写明数额，我会转交董事会。总不能因为有人客客气气开了口，我就把钥匙交出去。”"
+ },
+ "te_nationalization.2.t": {
+  "en": "A Letter About Our Property",
+  "zh": "一封关于我国财产的信"
+ },
+ "te_nationalization.20.a": {
+  "en": "They are right. Bring us the list.",
+  "zh": "他们说得对。把名单拿来。"
+ },
+ "te_nationalization.20.a_tt": {
+  "en": "We choose an owner to give notice to. If we then give notice to none, #v lower strata#! turn against us.",
+  "zh": "我们选择一个业主国发出通知。若随后未向任何一方发出通知，#v 下等阶层#!将转而反对我们。"
+ },
+ "te_nationalization.20.b": {
+  "en": "A deed is a deed, whoever holds it.",
+  "zh": "地契就是地契，不管在谁手里。"
+ },
+ "te_nationalization.20.b_tt": {
+  "en": "Nothing is taken. Nobody asks again for eight years.",
+  "zh": "什么都不收归。八年内不会有人再提此事。"
+ },
+ "te_nationalization.20.d": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy, and people have begun to ask why. Speakers read out lists of foreign firms and what they earn here. Some of the government's own supporters have signed a petition that asks it to take over an industry.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!，人们开始追问缘由。演说者宣读外国公司的名单及其在此赚取的利润。政府自己的一些支持者也签署了请愿书，要求政府接管某个产业。"
+ },
+ "te_nationalization.20.f": {
+  "en": "A foreman stood on a crate at the gate and read from a sheet of paper. He read the name of the company, then the name of the city where its owners live, then a sum. He waited while the people at the back asked those in front what he had said. Then he read the next name. When he had finished the sheet he folded it, got down, and carried the crate back inside, because the shift was starting.",
+  "zh": "一名工头站在厂门口的木箱上，照着一张纸念。他念出公司的名称，接着念出公司老板所在城市的名字，然后是一个数目。他停下来，等后排的人向前排打听他说了什么。随后他念下一个名字。念完整张纸，他把纸折好，下了箱子，又把木箱搬回厂里，因为要开工了。"
+ },
+ "te_nationalization.20.t": {
+  "en": "Whose Country Is It?",
+  "zh": "这究竟是谁的国家？"
+ },
+ "te_nationalization.3.a": {
+  "en": "Take the share, and leave them the keys.",
+  "zh": "收下分成，钥匙仍留给他们。"
+ },
+ "te_nationalization.3.a_tt": {
+  "en": "[SCOPE.sCountry('te_nz_who').GetName] pays us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#! a month for ten years. The sum follows what its investors earn here. During that time, we can't give any owner notice.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]在十年内每月向我们支付#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_offer').GetValue|K]#!。金额随该国投资者在此的收益而定。在此期间，我们不能向任何业主国发出通知。"
+ },
+ "te_nationalization.3.b": {
+  "en": "Pay them what it is worth.",
+  "zh": "按实际价值付钱给他们。"
+ },
+ "te_nationalization.3.b_agreed_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. [SCOPE.sCountry('te_nz_who').GetName] has agreed to this, so it costs us no [concept_infamy] and no [concept_relations], and any treaty that grants its investors [concept_foreign_investment_rights] ends by consent.",
+  "zh": "我们收归[SCOPE.sCountry('te_nz_who').GetName]在此拥有的全部#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!级。与所有[concept_nationally_owned]的级别一样，它们占用我们的[concept_bureaucracy]。\\n我们在五年内支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!。[SCOPE.sCountry('te_nz_who').GetName]已同意此事，因此我们不增加[concept_infamy]，[concept_relations]也不受损，任何赋予其投资者[concept_foreign_investment_rights]的条约经双方同意终止。"
+ },
+ "te_nationalization.3.b_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#! over five years. Our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!. Nobody has a claim against us.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "zh": "我们收归[SCOPE.sCountry('te_nz_who').GetName]在此拥有的全部#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!级。与所有[concept_nationally_owned]的级别一样，它们占用我们的[concept_bureaucracy]。\\n我们在五年内支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_full')|K]#!。我们的[concept_relations]下降#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_full')|0]#!。任何国家都无权向我们索赔。\\n赋予其投资者[concept_foreign_investment_rights]的条约整体终止，连同其他条款。每终止一项条约，我们多背负#R 5#![concept_infamy]。"
+ },
+ "te_nationalization.3.c": {
+  "en": "A third is fair, after all they have taken out.",
+  "zh": "他们已经捞走了那么多，给三分之一算公道了。"
+ },
+ "te_nationalization.3.c_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#! over five years. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the rest, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "zh": "我们收归[SCOPE.sCountry('te_nz_who').GetName]在此拥有的全部#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!级。与所有[concept_nationally_owned]的级别一样，它们占用我们的[concept_bureaucracy]。\\n我们在五年内支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_third')|K]#!。我们增加#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_third')|0]#![concept_infamy]，[concept_relations]下降#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_third')|0]#!。[SCOPE.sCountry('te_nz_who').GetName]将就余款#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rest_claim')|K]#!提出索赔。\\n赋予其投资者[concept_foreign_investment_rights]的条约整体终止，连同其他条款。每终止一项条约，我们多背负#R 5#![concept_infamy]。"
+ },
+ "te_nationalization.3.d_price": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] answers that its investors will sell. They want the full value of the property, #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!, with interest. The decree that takes it over is drafted, except for the paragraph that says how much we pay.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府答复说，其投资者愿意出售。他们要求按财产全价#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!加利息支付。接管法令已经拟好，只差写明我们支付多少的那一段。"
+ },
+ "te_nationalization.3.d_refusal": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] refuses to discuss the matter. Its investors will not sell, and it warns us not to touch what they own, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree is drafted, except for the paragraph that says how much we pay.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府拒绝商谈此事。其投资者不肯出售，它还警告我们不得染指他们价值#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!的财产。法令已经拟好，只差写明我们支付多少的那一段。"
+ },
+ "te_nationalization.3.d_share": {
+  "en": "The government of [SCOPE.sCountry('te_nz_who').GetName] offers us a share in the profits if its investors may keep their property, which is worth #v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!. The decree that takes it over is drafted too, except for the paragraph that says how much we pay.",
+  "zh": "[SCOPE.sCountry('te_nz_who').GetName]政府提出，若其投资者得以保有价值#v @money![ROOT.GetCountry.MakeScope.Var('te_nz_cost').GetValue|K]#!的财产，就给我们利润分成。接管法令同样已经拟好，只差写明我们支付多少的那一段。"
+ },
+ "te_nationalization.3.e": {
+  "en": "They have been paid many times over. Give them nothing.",
+  "zh": "他们早已赚回了好几倍。一分钱也不给。"
+ },
+ "te_nationalization.3.e_tt": {
+  "en": "We take all #v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#! levels that [SCOPE.sCountry('te_nz_who').GetName] owns here. They cost us [concept_bureaucracy] like all [concept_nationally_owned] levels.\\nWe pay nothing. We gain #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#! [concept_infamy], and our [concept_relations] fall by #R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!. [SCOPE.sCountry('te_nz_who').GetName] will claim the whole value, #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!.\\nA treaty that grants its investors [concept_foreign_investment_rights] ends whole, with its other articles. Ending one costs us #R 5#! more [concept_infamy].",
+  "zh": "我们收归[SCOPE.sCountry('te_nz_who').GetName]在此拥有的全部#v [ROOT.GetCountry.MakeScope.Var('te_nz_lv0').GetValue|0]#!级。与所有[concept_nationally_owned]的级别一样，它们占用我们的[concept_bureaucracy]。\\n我们分文不付。我们增加#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_inf_none')|0]#![concept_infamy]，[concept_relations]下降#R [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_rel_none')|0]#!。[SCOPE.sCountry('te_nz_who').GetName]将就全部价值#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_v_cost')|K]#!提出索赔。\\n赋予其投资者[concept_foreign_investment_rights]的条约整体终止，连同其他条款。每终止一项条约，我们多背负#R 5#![concept_infamy]。"
+ },
+ "te_nationalization.3.f": {
+  "en": "The clerk had written the decree out three times, once for each sum, so that no time would be lost. The three copies lay side by side on the long table. Each had the same heading, the same list of buildings and the same space at the foot for a signature. The clerk filled the inkwell, squared the edges of the paper and went to stand by the door.",
+  "zh": "文员把法令誊写了三份，每个数目一份，免得耽误时间。三份文本并排摆在长桌上。每份都有同样的标题、同样的建筑清单，末尾留着同样的签名空位。文员灌满墨水瓶，理齐纸边，走到门旁站定。"
+ },
+ "te_nationalization.3.g": {
+  "en": "Think better of it, and burn the drafts.",
+  "zh": "三思之后，把草稿烧了。"
+ },
+ "te_nationalization.3.g_tt": {
+  "en": "We withdraw the notice, and nothing is taken. We can give notice again in two years.",
+  "zh": "我们撤回通知，什么都不收归。两年后可以再次发出通知。"
+ },
+ "te_nationalization.3.t": {
+  "en": "The Price of It",
+  "zh": "代价几何"
+ },
+ "te_one_party.1.a": {
+  "en": "Call the Central Committee together tonight, all of it.",
+  "zh": "今晚召集中央委员会，全体到会。"
+ },
+ "te_one_party.1.b": {
+  "en": "Send for the generals, and have them bring their troops.",
+  "zh": "传召将军们，让他们带部队来。"
+ },
+ "te_one_party.1.c": {
+  "en": "Have the police arrest them before the meeting opens.",
+  "zh": "会议开始前就让警察逮捕他们。"
+ },
+ "te_one_party.1.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has been counting votes among the leadership. The matter of [ROOT.GetCountry.GetRuler.GetFullName] is down for tomorrow's meeting, and several of those who will attend have already been promised something. We heard of it tonight from one of them, who has since stopped answering the door. There is time to call on one part of the state for help before the meeting opens.",
+  "zh": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName]一直在领导层中点算票数。[ROOT.GetCountry.GetRuler.GetFullName]的问题已列入明天会议的议程，好几位与会者已经得了许诺。今晚我们从其中一人那里听到了风声，此人随后便闭门不应了。在会议召开之前，还来得及向国家的某一部分力量求援。"
+ },
+ "te_one_party.1.f": {
+  "en": "The list had been folded so many times that it was coming apart. She laid it on the desk and held the corners down.\\n\\n\\\"These nine have promised their votes. These four want to be asked first. These two said yes to both sides.\\\"\\n\\n\\\"And you?\\\"\\n\\n\\\"I brought you the list.\\\"\\n\\nI read the names again, slowly, and put a small mark beside each one I had promoted myself. There were seven marks by the time I reached the bottom. I asked her to keep the others waiting downstairs, and then I asked who else had seen the paper.",
+  "zh": "那份名单折了太多次，快要散开了。她把它铺在桌上，按住四角。\\n\\n“这九个人答应投票了。这四个想要先有人去问他们。这两个两边都答应了。”\\n\\n“那你呢？”\\n\\n“我把名单给您送来了。”\\n\\n我慢慢地把名字又看了一遍，在每个由我亲手提拔的名字旁边做了个小记号。看到末尾时，记号有七个。我请她让其他人在楼下继续等着，然后问她还有谁看过这张纸。"
+ },
+ "te_one_party.1.t": {
+  "en": "A Plot Against the Leader",
+  "zh": "针对领导人的阴谋"
+ },
+ "te_one_party.10.a": {
+  "en": "Ambition is no crime. Keep an eye on the visitors.",
+  "zh": "有野心不是罪过。盯紧那些访客就是了。"
+ },
+ "te_one_party.10.b": {
+  "en": "Offer our friend a great office, and plenty of paperwork.",
+  "zh": "给我们的朋友一个显要职位，再配上一大堆公文。"
+ },
+ "te_one_party.10.d": {
+  "en": "People have begun to take their problems to [SCOPE.sCharacter('te_ops_rival_now').GetFullName] instead of [ROOT.GetCountry.GetRuler.GetFullName]. The visitors are officials with posts to fill and officers with complaints, and most of them leave satisfied. Nothing disloyal has been said, at least not where our own people could hear it.",
+  "zh": "人们开始带着难题去找[SCOPE.sCharacter('te_ops_rival_now').GetFullName]，而不是[ROOT.GetCountry.GetRuler.GetFullName]。访客中有手里握着空缺职位的官员，也有满腹怨言的军官，大多数人满意而归。没有人说过不忠的话，至少没在我们的耳目听得见的地方说过。"
+ },
+ "te_one_party.10.f": {
+  "en": "From the porter's book, visitors to the lower office:\\n\\nA works manager came about a post for a nephew. The visit took ten minutes.\\nTwo officers came about their quarters. They had been to the upper office first and were told to write a letter.\\nA district secretary came to pay respects and brought pears.\\nAn official from the upper office came to ask how many visitors there had been. The book was shown.\\nA widow came about a pension. She was given a chair and a paper to take to the cashier.",
+  "zh": "摘自门房登记簿，下面那间办公室的访客：\\n\\n一位厂长来为侄子谋职位。来访历时十分钟。\\n两名军官来谈住房。他们先去过上面的办公室，被告知写封信。\\n一位区委书记前来问候，带了梨。\\n上面办公室的一名官员来问访客有多少。登记簿给他看了。\\n一位寡妇来问抚恤金。给了她一把椅子和一张交给出纳的条子。"
+ },
+ "te_one_party.10.t": {
+  "en": "A Rival in the Party",
+  "zh": "党内对手"
+ },
+ "te_one_party.12.a": {
+  "en": "Hold the ministries and call up everyone who will come.",
+  "zh": "守住各部大楼，凡是肯来的都召集起来。"
+ },
+ "te_one_party.12.b": {
+  "en": "Let them through. I won't have soldiers shooting soldiers.",
+  "zh": "放他们过去。我不能让士兵向士兵开枪。"
+ },
+ "te_one_party.12.d": {
+  "en": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName] has stopped asking the party for anything. Troops under the rival's command have left their barracks without orders from us, and their officers say that they answer to nobody else now. [ROOT.GetCountry.GetRuler.GetFullName] still has the seat of government and whatever units choose to come. Every commander in the country is being asked today which side they are on.",
+  "zh": "[SCOPE.sCharacter('te_ops_rival_now').GetFullName]不再向党提任何要求了。这位对手麾下的部队未经我们下令便开出军营，其军官声称如今不再听命于任何别人。[ROOT.GetCountry.GetRuler.GetFullName]仍掌握着政府所在地，以及愿意前来的部队。今天，全国每一位指挥官都在被追问站在哪一边。"
+ },
+ "te_one_party.12.f": {
+  "en": "\\\"You are the duty officer, so take this down as I say it. My company was woken in the dark and told it was an exercise. We marched for two hours and were stopped beside a bridge, and a major I had never seen before handed out live ammunition. I asked him whose exercise it was. He told me to look after my men and wait for the order. I have thirty of them outside your gate and they have had nothing to eat. I would like somebody to tell me what I am part of.\\\"",
+  "zh": "“你是值班军官，那就照我说的记下来。我的连队摸黑被叫醒，说是演习。我们行军两个钟头，在一座桥边被拦住，一个我从没见过的少校发给我们实弹。我问他这是谁的演习。他叫我管好自己的人，等命令。我有三十个弟兄在你们大门外，什么都没吃。我想找个人告诉我，我到底在掺和什么事。”"
+ },
+ "te_one_party.12.t": {
+  "en": "The Troops Are Out",
+  "zh": "军队出动"
+ },
+ "te_one_party.2.a": {
+  "en": "Put the traitor over the border and close the matter.",
+  "zh": "把叛徒驱逐出境，了结此事。"
+ },
+ "te_one_party.2.b": {
+  "en": "There will be a trial in the morning and a sentence by noon.",
+  "zh": "上午开庭，中午前宣判。"
+ },
+ "te_one_party.2.c": {
+  "en": "Find our comrade a post, and let everyone see how it was done.",
+  "zh": "给这位同志安排个职位，让大家都看看是怎么处理的。"
+ },
+ "te_one_party.2.d": {
+  "en": "The meeting was held, and it went the other way. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is under guard in a side room, and the others who were in on it have been explaining themselves since morning. [ROOT.GetCountry.GetRuler.GetFullName] still leads the party. What becomes of the prisoner has to be settled before the news is given out.",
+  "zh": "会议开了，结果却恰恰相反。[SCOPE.sCharacter('te_ops_rival_now').GetFullName]被看押在一间侧室，参与其事的其他人从早上起就在忙着为自己辩解。[ROOT.GetCountry.GetRuler.GetFullName]仍然领导着党。在对外公布消息之前，必须先决定如何处置这名囚犯。"
+ },
+ "te_one_party.2.f": {
+  "en": "\\\"You are the officer of the watch, so I will give you my report as it was. I had the door of the side room. My orders were that nobody went in and nobody came out, and nobody told me who was inside, though I had saluted that face at every parade since I joined. Toward morning there was a knock from the other side. The voice asked whether the meeting had finished, and I said I couldn't say. It asked for something to eat. I passed in my own bread, and I know that was against orders.\\\"",
+  "zh": "“您是值班长官，那我就照实向您报告。我守着侧室的门。给我的命令是不许人进、不许人出，也没人告诉我里面是谁，虽然我入伍以来每次阅兵都向那张面孔敬过礼。天快亮时，里面有人敲门。那声音问会议结束了没有，我说我不能说。那声音又要些吃的。我把自己的面包递了进去，我知道这违反命令。”"
+ },
+ "te_one_party.2.t": {
+  "en": "The Plot Fails",
+  "zh": "阴谋败露"
+ },
+ "te_one_party.3.a": {
+  "en": "A house in the country, a pension, and no visitors.",
+  "zh": "一所乡间住宅、一份养老金，谢绝访客。"
+ },
+ "te_one_party.3.b": {
+  "en": "Exile, for the old leader and every friend who asks why.",
+  "zh": "流放老领导人，还有每个敢问缘由的朋友。"
+ },
+ "te_one_party.3.d": {
+  "en": "[ROOT.GetCountry.GetRuler.GetFullName] spoke for an hour and nobody took the leader's side. The vote was not close. [SCOPE.sCharacter('te_ops_rival_now').GetFullName] is already sitting at the head of the table, and the guards at the door have been changed. The papers for the handover are drawn up, except for the paragraph on what is to happen to the old leader.",
+  "zh": "[ROOT.GetCountry.GetRuler.GetFullName]讲了一个小时，没有一个人站在领导人一边。表决结果毫无悬念。[SCOPE.sCharacter('te_ops_rival_now').GetFullName]已经坐到了会议桌的首席，门口的卫兵也换了人。交接文件已经拟好，只差如何处置老领导人的那一段。"
+ },
+ "te_one_party.3.f": {
+  "en": "The portraits came down between midnight and four. The caretaker did the offices on the upper floors himself, because the ladder was his and he did not like other people using it.\\n\\nEach frame left a pale square on the wall. He was told that new pictures were being printed and would be the same size. He measured one of the squares anyway and wrote the figure on his cuff.\\n\\nIn the last office a secretary was packing, so he sat down on the ladder and waited until the box was tied and carried out. Then he took that one down too.",
+  "zh": "肖像是在午夜到四点之间取下来的。楼上各办公室由管理员亲自动手，因为梯子是他的，他不喜欢别人用。\\n\\n每个相框都在墙上留下一块浅色的方印。有人告诉他，新照片正在印制，尺寸一样。他还是量了其中一块，把数字记在袖口上。\\n\\n最后一间办公室里，一位秘书正在收拾东西，他便坐在梯子上等着，直到箱子捆好搬走。然后他把那一张也取了下来。"
+ },
+ "te_one_party.3.t": {
+  "en": "The Leader Falls",
+  "zh": "领导人下台"
+ },
+ "te_one_party.4.a": {
+  "en": "The short list. Send the police for that one tonight.",
+  "zh": "短名单。今晚就派警察去抓那一个。"
+ },
+ "te_one_party.4.b": {
+  "en": "The long list. We will clean the house from top to bottom.",
+  "zh": "长名单。我们要把屋子从上到下打扫干净。"
+ },
+ "te_one_party.4.c": {
+  "en": "Lock both lists away. This is not the time.",
+  "zh": "把两份名单都锁起来。现在不是时候。"
+ },
+ "te_one_party.4.d": {
+  "en": "The security service has drawn up two lists. The short one has a single name on it, [SCOPE.sCharacter('te_ops_rival_now').GetFullName]. The long one goes on through the party offices, the general staff and the service itself, and most of those on it are there because somebody else on it named them. Both lists need a signature from [ROOT.GetCountry.GetRuler.GetFullName].",
+  "zh": "安全部门拟了两份名单。短的那份上只有一个名字：[SCOPE.sCharacter('te_ops_rival_now').GetFullName]。长的那份一路牵连到党的各级机关、总参谋部和安全部门自身，上面大多数人是因为被名单上的另一个人供出来的。两份名单都需要[ROOT.GetCountry.GetRuler.GetFullName]签字。"
+ },
+ "te_one_party.4.f": {
+  "en": "\\\"This one was my instructor,\\\" the younger officer said.\\n\\n\\\"Then you can confirm the spelling.\\\"\\n\\nThey worked down the page. Where two people had the same name, the older officer put both. Where a name had already been arrested in another matter, he drew a line through it and moved everyone below up by one, so the total would have to be made good at the end.\\n\\n\\\"How many do they want?\\\"\\n\\n\\\"They haven't said.\\\"\\n\\n\\\"So how do we know when to stop?\\\"\\n\\nThe older officer turned the sheet over. The back was ruled as well.",
+  "zh": "“这个人是我的教官。”年轻军官说。\\n\\n“那你正好可以核对一下拼写。”\\n\\n他们顺着纸页往下核对。两人重名的，年长军官两个都列上。某个名字已因别的案子被捕的，他划掉那一行，把下面的人都往上挪一位，这样总数最后还得补齐。\\n\\n“他们要多少人？”\\n\\n“没说。”\\n\\n“那我们怎么知道什么时候停？”\\n\\n年长军官把纸翻过来。背面也画好了格子。"
+ },
+ "te_one_party.4.t": {
+  "en": "The Lists",
+  "zh": "名单"
+ },
+ "te_one_party.5.a": {
+  "en": "Every delegate is to be somebody we have picked ourselves.",
+  "zh": "每一位代表都得是我们亲自挑选的人。"
+ },
+ "te_one_party.5.b": {
+  "en": "Give [SCOPE.sCharacter('te_ops_rival_now').GetFullName] and a few friends their seats.",
+  "zh": "给[SCOPE.sCharacter('te_ops_rival_now').GetFullName]和几个朋友留几个席位。"
+ },
+ "te_one_party.5.c": {
+  "en": "Let them speak. I would rather hear it in the hall.",
+  "zh": "让他们讲话。我宁可在会场里听到。"
+ },
+ "te_one_party.5.d": {
+  "en": "The party has kept [ROOT.GetCountry.GetRuler.GetFullName] as its leader, and the congress now meets to say so. The delegates are still being chosen in the districts. Whoever settles that list decides what the congress will hear, and who among the delegates will go home with a seat on the Central Committee.",
+  "zh": "党保留了[ROOT.GetCountry.GetRuler.GetFullName]的领导人地位，现在召开党代表大会予以确认。代表仍在各区遴选之中。谁敲定这份名单，谁就决定大会将听到什么，以及代表中谁能带着中央委员会的席位回家。"
+ },
+ "te_one_party.5.f": {
+  "en": "To the district committee, from its delegate to the congress. The sittings lasted four days. We heard the reports on the first two and stood to applaud when the platform did. On the third day a delegate from the mines went past the agreed time and spoke about housing. The chair let it run on for a while before ringing the bell. On the last day the names of the new Central Committee were read out and approved. I enclose the printed resolutions, my notes on the housing speech, and the receipt for my lodging.",
+  "zh": "出席大会的代表致区委员会。会议开了四天。头两天我们听取报告，主席台起立鼓掌，我们也跟着起立鼓掌。第三天，一位来自矿区的代表超时发言，谈住房问题。主席让他讲了好一阵才摇铃。最后一天宣读并通过了新一届中央委员会名单。随函附上印发的决议、我对住房发言所做的笔记，以及住宿收据。"
+ },
+ "te_one_party.5.t": {
+  "en": "The Party Congress",
+  "zh": "党代表大会"
+ },
+ "te_one_party.6.a": {
+  "en": "The congress has voted. Hand over the keys.",
+  "zh": "大会已经表决。把钥匙交出去吧。"
+ },
+ "te_one_party.6.b": {
+  "en": "The vote was a mistake. Clear the hall and call it void.",
+  "zh": "这次表决是个错误。清空会场，宣布无效。"
+ },
+ "te_one_party.6.d": {
+  "en": "The congress has passed over [SCOPE.sCharacter('te_ops_old').GetFullName] and named [SCOPE.sCharacter('te_ops_new').GetFullName] to lead. The old leader has not left the building, and the office staff are still taking orders from both. If the vote is to be set aside, it has to be done before the delegates go home.",
+  "zh": "党代表大会弃[SCOPE.sCharacter('te_ops_old').GetFullName]而推选[SCOPE.sCharacter('te_ops_new').GetFullName]为领导人。老领导人还没有离开大楼，办公厅人员仍同时听从两人的指令。若要推翻表决，就必须赶在代表们回家之前动手。"
+ },
+ "te_one_party.6.f": {
+  "en": "Heard in the building on the last evening of the congress:\\n\\n\\\"I typed the result twice, once for each of them. Both copies say the same thing.\\\"\\n\\n\\\"The guards on the stairs asked me whose guards they were. I told them to stay on the stairs.\\\"\\n\\n\\\"My delegation voted for the change. We would like that to be kept in the minutes, and we would like to go home.\\\"\\n\\n\\\"They both asked me for the seal. I said it was locked up, which is true.\\\"",
+  "zh": "大会最后一晚在大楼里听到的话：\\n\\n“结果我打了两遍，给他们一人一份。两份内容一模一样。”\\n\\n“楼梯上的卫兵问我他们算是谁的卫兵。我叫他们在楼梯上待着。”\\n\\n“我们代表团投票赞成换人。我们希望把这一点记入会议记录，然后我们想回家。”\\n\\n“两个人都向我要印章。我说印章锁起来了，这倒是实话。”"
+ },
+ "te_one_party.6.t": {
+  "en": "The Party Chooses Another",
+  "zh": "党另择他人"
+ },
+ "te_one_party.7.a": {
+  "en": "The party has made its choice. We will stand behind it.",
+  "zh": "党已作出选择。我们拥护这一决定。"
+ },
+ "te_one_party.7.b": {
+  "en": "The strongest should lead. That means [SCOPE.sCharacter('te_ops_rival_now').GetFullName].",
+  "zh": "强者为首。那就是[SCOPE.sCharacter('te_ops_rival_now').GetFullName]。"
+ },
+ "te_one_party.7.c": {
+  "en": "No more single leaders. We will decide everything together.",
+  "zh": "不再设唯一的领导人。一切由我们集体决定。"
+ },
+ "te_one_party.7.d": {
+  "en": "The leader is dead, and [ROOT.GetCountry.GetRuler.GetFullName] has taken over the office for now. The party has no rule for what comes next that everyone accepts. The senior leadership has been shut in one room since the funeral arrangements were settled, and the officials outside need to know whose name goes on the orders.",
+  "zh": "领导人去世了，[ROOT.GetCountry.GetRuler.GetFullName]暂时接掌职权。对于接下来该怎么办，党内没有一条人人认可的规矩。葬礼安排一敲定，高层领导就关在一个房间里闭门不出，外面的官员急需知道命令上该署谁的名字。"
+ },
+ "te_one_party.7.f": {
+  "en": "The protocol clerk drew up three plans for the funeral. One placed the mourners by rank, and two people claimed the same place. Another went by length of service, but the oldest member could not stand for that long. The plan that was used put them all in a half circle around the coffin, an arm's length apart.\\n\\nOn the morning itself the clerk came early to chalk the floor. Four of them were there already, in their coats, standing where the marks would go. The clerk chalked around their boots.",
+  "zh": "礼宾官为葬礼拟了三套方案。第一套按职级排列送葬者，结果有两个人争同一个位置。第二套按资历排序，可资历最老的委员站不了那么久。最后采用的方案是让所有人围着灵柩站成半圈，彼此相隔一臂。\\n\\n葬礼当天早晨，礼宾官早早赶来在地上画粉笔记号。四个人已经到了，穿着大衣，站在记号该画的地方。礼宾官只好绕着他们的靴子画。"
+ },
+ "te_one_party.7.t": {
+  "en": "The Empty Chair",
+  "zh": "空着的座椅"
  },
  "te_orbital_debris.1.a": {
   "en": "Keep the climbers running",
@@ -30055,6 +30763,54 @@
   "en": "The Suspension Lapses",
   "zh": "暂停兑付期届满"
  },
+ "te_prc.1.a": {
+  "en": "Search the storerooms, and take the worst of them to court.",
+  "zh": "搜查库房，把情节最恶劣的送上法庭。"
+ },
+ "te_prc.1.b": {
+  "en": "Leave them be. People have to eat.",
+  "zh": "随他们去吧。人总得吃饭。"
+ },
+ "te_prc.1.d": {
+  "en": "Goods that shops say they do not have can be bought at the back door for more than the legal price. Some traders keep two sets of books. The price inspectors have brought us a list of names and asked for more men. The traders on the list say that at the legal price they lose money on every sale.",
+  "zh": "店里声称没有的货，在后门花高于法定价格的钱就能买到。有些商贩记着两套账。物价稽查员给我们送来一份名单，并请求增派人手。名单上的商贩辩称，按法定价格，每卖一件都在赔钱。"
+ },
+ "te_prc.1.f": {
+  "en": "The inspector bought a pound of sugar at the front counter, and the shopkeeper weighed it and took the legal price. Then she walked around to the yard. Six people were waiting there with bags. A boy was handing out parcels from a cart and taking the money in his cap. He asked her how many she wanted. She bought one, wrote the price on the wrapping, and put it in her case beside the first.",
+  "zh": "稽查员在前面的柜台买了一磅糖，店主称好分量，收了法定价钱。随后她绕到后院。那里有六个人提着口袋在等。一个男孩从手推车上分发包裹，把钱收进帽子里。他问她要几份。她买了一份，在包装纸上记下价钱，放进提包，搁在第一份旁边。"
+ },
+ "te_prc.1.t": {
+  "en": "Under the Counter",
+  "zh": "柜台底下"
+ },
+ "te_prc.2.a": {
+  "en": "They have made their point. Loosen the controls.",
+  "zh": "他们的意思我们明白了。放松管制。"
+ },
+ "te_prc.2.b": {
+  "en": "We will not be hurried. The controls stay as they are.",
+  "zh": "我们不会被催着走。管制照旧。"
+ },
+ "te_prc.2.c": {
+  "en": "Then we will come and collect the goods ourselves.",
+  "zh": "那我们就亲自上门把货收走。"
+ },
+ "te_prc.2.d": {
+  "en": "Producers have decided that our price controls can't last much longer. Until they end, many producers are keeping their goods. Herds stay on the farms, and finished cloth stays in the warehouses. Shops open in the morning with little to sell. Producers say that they will send everything they have on the day the controls are lifted.",
+  "zh": "生产者认定我们的价格管制撑不了多久了。在管制结束之前，许多生产者扣着货不卖。牲畜留在农场里，织好的布匹堆在仓库里。商店早上开门时几乎无货可卖。生产者说，管制一解除，他们当天就把货全部发出来。"
+ },
+ "te_prc.2.f": {
+  "en": "To the office of prices, from the owner of a cloth mill.\\n\\nYou ask why I have shipped nothing this month. My warehouse is full, as your inspector saw. The legal price is below what I paid for the yarn. My competitors are holding their stock until the price is free, and if I sell now I will have nothing left when they begin. I am breaking no law by keeping my own cloth dry. When the order on cloth is withdrawn, I can load the first wagons the same afternoon.",
+  "zh": "一位织布厂主致物价局：\\n\\n你们问我本月为何一件货也没发。我的仓库是满的，你们的稽查员看到了。法定价格低于我买纱线的成本。我的同行都在扣货等价格放开，我若现在卖掉，等他们开卖时我就什么都不剩了。让自家的布不受潮，我没有犯任何法。等布匹限价令撤销，当天下午我就能装上第一批货车。"
+ },
+ "te_prc.2.t": {
+  "en": "Nothing to Sell",
+  "zh": "无货可卖"
+ },
+ "te_prc_loosen_event_tt": {
+  "en": "Our [concept_te_price_controls] become one stage looser. We can't change the stage again for three months, or for a year if they end.",
+  "zh": "我们的[concept_te_price_controls]放松一级。三个月内不能再次调整级别；若管制结束，则一年内不能调整。"
+ },
  "te_px.1.a": {
   "en": "Arm the government. We know who we are dealing with.",
   "zh": "武装政府。我们知道是在跟谁打交道。"
@@ -30142,6 +30898,258 @@
  "te_px.3.t": {
   "en": "Told to Stop",
   "zh": "勒令停手"
+ },
+ "te_reb.1.a": {
+  "en": "Hold the towns and wait.",
+  "zh": "固守城镇，静观其变。"
+ },
+ "te_reb.1.b": {
+  "en": "Send columns into the countryside.",
+  "zh": "派纵队深入乡村。"
+ },
+ "te_reb.1.c": {
+  "en": "Find out what they complain of, and start there.",
+  "zh": "弄清他们的怨情，从那里着手。"
+ },
+ "te_reb.1.d": {
+  "en": "The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] has taken up arms in [SCOPE.sState('te_reb_seat').GetName]. Its fighters have driven the government's officials out of the outlying villages and collect money there themselves. They hold no town, but few people will tell the soldiers where they are.",
+  "zh": "[SCOPE.sPoliticalMovement('te_reb_mv').GetName]在[SCOPE.sState('te_reb_seat').GetName]拿起了武器。其战士把政府官员赶出了偏远村庄，自行在那里收钱。他们没有占据任何城镇，但很少有人肯告诉士兵他们的下落。"
+ },
+ "te_reb.1.f": {
+  "en": "To the government, from the collector of taxes for the upper districts. I have been unable to complete this quarter's rounds. In four villages the elders told me, politely, that the tax had already been paid. When I asked to whom, they showed me receipts. The receipts are numbered and signed, and the sums are lower than ours. I have copied two of them and attach the copies. My guide has asked to be released from his duties, and I have let him go. I ask for an escort, or for other work.",
+  "zh": "上游各区税务官致政府：我未能完成本季度的巡收。在四个村子里，长老们客客气气地告诉我，税已经缴过了。我问缴给了谁，他们拿出收据给我看。收据编了号、签了字，数额比我们的低。我抄录了两张，随函附上。我的向导请求辞去差事，我已准他离开。请派护卫，或另行安排我的工作。"
+ },
+ "te_reb.1.t": {
+  "en": "The Rising",
+  "zh": "揭竿而起"
+ },
+ "te_reb.2.a": {
+  "en": "Put the officers on trial.",
+  "zh": "把军官送上法庭。"
+ },
+ "te_reb.2.a_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 4%#!",
+  "zh": "该运动的[Concept('concept_activism','活跃度')]下降#G 4%#!"
+ },
+ "te_reb.2.b": {
+  "en": "Pay to rebuild every house.",
+  "zh": "出钱重建每一间房屋。"
+ },
+ "te_reb.2.b_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\nThe movement's [Concept('concept_activism','Activism')] falls by #G 2%#!",
+  "zh": "我们支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n该运动的[Concept('concept_activism','活跃度')]下降#G 2%#!"
+ },
+ "te_reb.2.c": {
+  "en": "The army did what it was sent to do.",
+  "zh": "军队只是执行了交给它的任务。"
+ },
+ "te_reb.2.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 2#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "zh": "[concept_te_reb_ground]下降#G 2#!\\n该运动的[Concept('concept_activism','活跃度')]上升#R 4%#!"
+ },
+ "te_reb.2.d": {
+  "en": "Soldiers searching for rebels in [SCOPE.sState('te_reb_seat').GetName] burned a village and killed people who had carried no weapons. The officers say that they were fired on from the houses. The survivors have walked to the nearest town, and what they say about that day is spreading from there.",
+  "zh": "在[SCOPE.sState('te_reb_seat').GetName]搜捕叛军的士兵烧毁了一个村庄，杀死了手无寸铁的人。军官们声称有人从屋里向他们开枪。幸存者步行到了最近的城镇，他们对那一天的讲述正从那里传开。"
+ },
+ "te_reb.2.f": {
+  "en": "An old woman was sweeping the step of a house that had no walls. She swept the ash into a pan, carried it to the edge of the field, tipped it out and came back. The officer who had been sent to count the houses waited until she had finished a trip and asked how many people had lived there. She told him the names, the youngest first. He wrote them down. When his page was full he turned it over, and she waited for him to be ready.",
+  "zh": "一位老妇人在打扫一所没有墙壁的房子的门阶。她把灰扫进簸箕，端到田边倒掉，再走回来。奉命来清点房屋的军官等她走完一趟，问她这里住过多少人。她把名字一个个告诉他，从最小的说起。他一一记下。一页写满了，他翻过去，她便等他准备好。"
+ },
+ "te_reb.2.t": {
+  "en": "The Burned Village",
+  "zh": "被焚毁的村庄"
+ },
+ "te_reb.3.a": {
+  "en": "Double the escorts.",
+  "zh": "护卫加倍。"
+ },
+ "te_reb.3.b": {
+  "en": "Close that road.",
+  "zh": "封闭那条路。"
+ },
+ "te_reb.3.b_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 4#!",
+  "zh": "[concept_te_reb_ground]上升#R 4#!"
+ },
+ "te_reb.3.c": {
+  "en": "Arm the villages along the road.",
+  "zh": "武装沿途村庄。"
+ },
+ "te_reb.3.c_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 3#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "zh": "[concept_te_reb_ground]下降#G 3#!\\n该运动的[Concept('concept_activism','活跃度')]上升#R 2%#!"
+ },
+ "te_reb.3.d": {
+  "en": "Rebels in [SCOPE.sState('te_reb_seat').GetName] stopped one of our supply convoys on the road and emptied it. They had known the day and the route. The garrisons beyond that road have food for a few weeks, and the army asks how the next convoy should travel.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]的叛军在路上截住了我们的一支补给车队，将其洗劫一空。他们事先知道日期和路线。那条路以远的驻军只剩几周的口粮，军队询问下一支车队该如何通行。"
+ },
+ "te_reb.3.f": {
+  "en": "Losses on the road, as reported by the officer in command:\\n\\nEleven wagons. The first and the last were stopped, and the rest could not turn.\\nAll of the ammunition. It was carried off by hand, so there were many of them.\\nThe flour, except six sacks. Those had split, and we found women from the village scooping up what had spilled.\\nThe pay chest. The key was in the paymaster's pocket, and the lock had not been forced.\\nNineteen men. Seven were released the next morning without their boots.",
+  "zh": "途中损失，据带队军官报告：\\n\\n马车十一辆。头车和尾车被截住，其余无法掉头。\\n弹药全部。都是靠人手搬走的，可见对方人数众多。\\n面粉，仅剩六袋。那几袋破了，我们发现村里的妇女在捧撒落的面粉。\\n军饷箱。钥匙还在军需官口袋里，锁没有撬过的痕迹。\\n士兵十九人。其中七人次日早晨获释，靴子没了。"
+ },
+ "te_reb.3.t": {
+  "en": "The Convoy",
+  "zh": "车队"
+ },
+ "te_reb.4.a": {
+  "en": "Write the paper.",
+  "zh": "写这份文书。"
+ },
+ "te_reb.4.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 8#!",
+  "zh": "[concept_te_reb_ground]下降#G 8#!"
+ },
+ "te_reb.4.b": {
+  "en": "They can surrender like anyone else.",
+  "zh": "他们可以像其他人一样投降。"
+ },
+ "te_reb.4.b_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "zh": "该运动的[Concept('concept_activism','活跃度')]上升#R 2%#!"
+ },
+ "te_reb.4.d": {
+  "en": "A teacher from [SCOPE.sState('te_reb_seat').GetName] has come to the government on behalf of some of the rebels. Relief has reached their villages, and they are ready to give up their weapons if they are pardoned. The army objects to pardoning men who have shot at soldiers.",
+  "zh": "来自[SCOPE.sState('te_reb_seat').GetName]的一位教师代表部分叛军来见政府。救济已经送到他们的村子，只要获得赦免，他们愿意交出武器。军队反对赦免向士兵开过枪的人。"
+ },
+ "te_reb.4.f": {
+  "en": "\\\"I am a schoolteacher, and I have come to you because both sides have had children in my classroom. I do not speak for all of them. I speak for some forty men in two valleys who are cold and would like to go home. They have seen your officials write down what people complain of. They have seen some of it put right. They will bring their rifles. What they want from you is a paper with each man's name on it that says he will not be arrested, and they want to see the paper first.\\\"",
+  "zh": "“我是个教书的，我来找你们，是因为两边的孩子都上过我的课。我代表不了他们所有人。我代表的是两个山谷里大约四十个又冷又想回家的人。他们看到你们的官员记下百姓的申诉。他们看到其中一些问题得到了解决。他们会带着步枪下山。他们想从你们这里得到一张纸，上面写着每个人的名字，写明他不会被捕，而且他们要先看到这张纸。”"
+ },
+ "te_reb.4.t": {
+  "en": "The Go-Between",
+  "zh": "中间人"
+ },
+ "te_reb.5.a": {
+  "en": "Watch the border more closely.",
+  "zh": "更严密地看守边界。"
+ },
+ "te_reb.5.a_tt": {
+  "en": "We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[concept_te_reb_ground] falls by #G 3#!",
+  "zh": "我们支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_reb_rebuild_cost')|K]#!\\n[concept_te_reb_ground]下降#G 3#!"
+ },
+ "te_reb.5.b": {
+  "en": "Go across and burn them.",
+  "zh": "越境过去，烧掉营地。"
+ },
+ "te_reb.5.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 12#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 2%#!",
+  "zh": "[concept_te_reb_ground]下降#G 12#!\\n该运动的[Concept('concept_activism','活跃度')]上升#R 2%#!"
+ },
+ "te_reb.5.c": {
+  "en": "Leave the border alone.",
+  "zh": "别去碰边界。"
+ },
+ "te_reb.5.c_tt": {
+  "en": "[concept_te_reb_ground] rises by #R 3#!",
+  "zh": "[concept_te_reb_ground]上升#R 3#!"
+ },
+ "te_reb.5.d": {
+  "en": "The rebels of [SCOPE.sState('te_reb_seat').GetName] rest, train and collect supplies in camps on the other side of the border, in [SCOPE.sCountry('te_reb_host').GetName]. Our soldiers have orders not to cross. Each time they come close to a rebel band, it slips over the line and returns some days later.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]的叛军在边界另一侧[SCOPE.sCountry('te_reb_host').GetName]境内的营地里休整、训练、筹集补给。我方士兵奉命不得越境。每当他们逼近一股叛军，对方就溜过界线，几天后再回来。"
+ },
+ "te_reb.5.f": {
+  "en": "To the government, from the commander of the border posts. We followed the tracks of about sixty men to the boundary and stopped there, as ordered. On the far side we could see tents, cooking fires and a rifle range. Their wounded are treated there, and new men are trained there. The guards on that side waved to us. I have forty men for a stretch of border that takes three days to walk. I ask for either more men or new orders.",
+  "zh": "边防哨所指挥官致政府：我们循着大约六十人的踪迹追到界线处，遵令停步。在对面我们看得见帐篷、炊火和一处靶场。他们的伤员在那里治疗，新兵在那里训练。那边的卫兵还向我们挥手。我只有四十人，却要守一段步行三天才能走完的边界。请求增兵，或下达新的命令。"
+ },
+ "te_reb.5.t": {
+  "en": "Camps Across the Border",
+  "zh": "越境营地"
+ },
+ "te_reb.6.a": {
+  "en": "Hold a public trial.",
+  "zh": "公开审判。"
+ },
+ "te_reb.6.a_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 10#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 4%#!",
+  "zh": "[concept_te_reb_ground]下降#G 10#!\\n该运动的[Concept('concept_activism','活跃度')]上升#R 4%#!"
+ },
+ "te_reb.6.b": {
+  "en": "Send the prisoner far away.",
+  "zh": "把这名囚犯送到远方。"
+ },
+ "te_reb.6.b_tt": {
+  "en": "[concept_te_reb_ground] falls by #G 6#!\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 1%#!",
+  "zh": "[concept_te_reb_ground]下降#G 6#!\\n该运动的[Concept('concept_activism','活跃度')]上升#R 1%#!"
+ },
+ "te_reb.6.c": {
+  "en": "Let the prisoner go home, and say so.",
+  "zh": "放这名囚犯回家，并公之于众。"
+ },
+ "te_reb.6.c_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')] falls by #G 5%#!",
+  "zh": "该运动的[Concept('concept_activism','活跃度')]下降#G 5%#!"
+ },
+ "te_reb.6.d": {
+  "en": "A patrol in [SCOPE.sState('te_reb_seat').GetName] has captured the person who commands the rebels there. The news reached the villages before the prisoner reached our garrison. The rebels have no agreed successor, and the government has to decide what to do with the one it holds.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]的一支巡逻队俘获了当地叛军的指挥者。消息比囚犯更早一步传到各村。叛军没有公认的继任者，政府必须决定如何处置手中这个人。"
+ },
+ "te_reb.6.f": {
+  "en": "The soldiers had expected someone taller. The prisoner sat on a crate in the yard with both hands tied in front and asked for water. A corporal brought a cup and then did not know how to give it, so he held it, and the prisoner drank. People had begun to gather outside the gate. None of them shouted. A boy had climbed the wall to see, and the sentry told him to get down, and he did not get down.",
+  "zh": "士兵们原以为此人会更高大些。囚犯坐在院子里的一只木箱上，双手绑在身前，要水喝。一名下士端来一杯，却不知道怎么递，只好端着，让囚犯喝。人们开始聚在大门外。没有人喊叫。一个男孩爬上墙头张望，哨兵叫他下来，他没有下来。"
+ },
+ "te_reb.6.t": {
+  "en": "The Leader Is Taken",
+  "zh": "首领落网"
+ },
+ "te_reb.7.a": {
+  "en": "Bring the soldiers back to the towns.",
+  "zh": "把士兵撤回城镇。"
+ },
+ "te_reb.7.a_tt": {
+  "en": "Our answer in [SCOPE.sState('te_reb_seat').GetName] becomes #b Hold the Towns#!\\nThe [concept_te_reb_campaign] falls by #G 4#!",
+  "zh": "我们在[SCOPE.sState('te_reb_seat').GetName]的应对方式变为#b 固守城镇#!\\n[concept_te_reb_campaign]下降#G 4#!"
+ },
+ "te_reb.7.b": {
+  "en": "Bring half of them home.",
+  "zh": "撤回一半兵力。"
+ },
+ "te_reb.7.b_tt": {
+  "en": "The [concept_te_reb_campaign] we are heading for falls by #G 2#!\\n[concept_te_reb_ground] rises by #R 5#!",
+  "zh": "我们正走向的[concept_te_reb_campaign]数值下降#G 2#!\\n[concept_te_reb_ground]上升#R 5#!"
+ },
+ "te_reb.7.c": {
+  "en": "We will not leave before it is won.",
+  "zh": "不取胜绝不撤兵。"
+ },
+ "te_reb.7.d": {
+  "en": "Soldiers' letters from [SCOPE.sState('te_reb_seat').GetName] are being passed from hand to hand at home. They describe a fight in which the same ground is taken again and again. Families are asking the government how long this will last, and people who used to support the campaign have stopped saying so.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]前线士兵的家书在国内人手相传。信中描述的战斗，是同一块土地被一遍又一遍地争夺。家属们质问政府这还要持续多久，原先支持作战的人也不再表态了。"
+ },
+ "te_reb.7.f": {
+  "en": "Remarks heard in different parts of the capital.\\n\\n\\\"My son writes that they took the same hill three times. He does not say why they keep leaving it.\\\"\\n\\n\\\"If they want to go their own way up there, I would not send my brother to stop them.\\\"\\n\\n\\\"We cannot walk away now. What would I say to the family next door?\\\"\\n\\n\\\"The recruiter came to our street again. Every door was shut.\\\"",
+  "zh": "在首都各处听到的议论。\\n\\n“我儿子来信说，同一座山头他们打下了三次。他没说为什么总是又丢掉。”\\n\\n“他们要是想在那边走自己的路，我可不会送我兄弟去拦着。”\\n\\n“现在不能一走了之。那叫我怎么向隔壁那家人交代？”\\n\\n“征兵官又到我们街上来了。家家闭户。”"
+ },
+ "te_reb.7.t": {
+  "en": "Letters Home",
+  "zh": "家书"
+ },
+ "te_reb.8.a": {
+  "en": "Pardon those who come home.",
+  "zh": "赦免回家的人。"
+ },
+ "te_reb.8.b": {
+  "en": "Leave them to the courts.",
+  "zh": "交给法庭处置。"
+ },
+ "te_reb.8.d": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended. The movement it fought for no longer exists, and nobody is left to give its fighters orders. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]的叛乱结束了。它为之而战的运动已不复存在，再没有人向其战士发号施令。打过仗的人陆续回到村里，村里人人都知道他们干过什么。"
+ },
+ "te_reb.8.d_1": {
+  "en": "The army has beaten the rebellion in [SCOPE.sState('te_reb_seat').GetName]. The last bands have broken up, and patrols walk roads that they had not used since it began. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "zh": "军队击败了[SCOPE.sState('te_reb_seat').GetName]的叛乱。最后几股叛军已经溃散，巡逻队走上了叛乱以来再没走过的道路。打过仗的人陆续回到村里，村里人人都知道他们干过什么。"
+ },
+ "te_reb.8.d_2": {
+  "en": "The rebellion in [SCOPE.sState('te_reb_seat').GetName] has ended without a last battle. The [SCOPE.sPoliticalMovement('te_reb_mv').GetName] is calmer than it was, and its fighters have buried their weapons or handed them in. Men who fought are drifting back to their villages, where everybody knows what they did.",
+  "zh": "[SCOPE.sState('te_reb_seat').GetName]的叛乱没有经过最后一战便结束了。[SCOPE.sPoliticalMovement('te_reb_mv').GetName]比先前平静下来，其战士或埋藏或上缴了武器。打过仗的人陆续回到村里，村里人人都知道他们干过什么。"
+ },
+ "te_reb.8.f": {
+  "en": "Statements taken from people in the countryside.\\n\\n\\\"They stopped coming to us for food. Some time later we saw one of them at the market, buying nails.\\\"\\n\\n\\\"I kept two lists of who had paid, one for each side. I have burned one, and I will not tell you which.\\\"\\n\\n\\\"The soldiers are friendlier now. They ask the way.\\\"\\n\\n\\\"My daughter's husband is not back yet. Some of the others are.\\\"",
+  "zh": "从乡村居民处录得的陈述。\\n\\n“他们不再上门要吃的了。过了些时候，我们看见其中一个在集市上买钉子。”\\n\\n“我记了两本账，哪家向哪边缴过钱，两边各一本。我烧掉了一本，烧的是哪本我不告诉你。”\\n\\n“当兵的现在和气多了。他们问路。”\\n\\n“我女婿还没回来。别人有些已经回来了。”"
+ },
+ "te_reb.8.t": {
+  "en": "It Is Over",
+  "zh": "尘埃落定"
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

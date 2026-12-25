@@ -10575,6 +10575,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "zh": "在你的首都建造$building_strategic_reserve_hub$，或采取决议#b $te_decision_establish_strategic_reserve$#!。"
  },
+ "je_te_cease_fire_line": {
+  "en": "The Cease-Fire Line",
+  "zh": "停火线"
+ },
+ "je_te_cease_fire_line_invalid_conclusion_desc": {
+  "en": "The cease-fire line is gone.",
+  "zh": "停火线已经不复存在。"
+ },
+ "je_te_cease_fire_line_reason": {
+  "en": "An armistice stopped a war without settling it. Soldiers of both countries still stand on either side of the line, and neither government has said that the line is its border.",
+  "zh": "一纸停战协定中止了战争，却没有解决问题。两国士兵仍分列停火线两侧，两国政府谁也没有说过这条线就是自己的边界。"
+ },
+ "je_te_cease_fire_line_status": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName].",
+  "zh": "停火线位于我国与[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]之间。"
+ },
+ "je_te_cease_fire_line_status_divided": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]. One people lives on both sides of it, under two governments.",
+  "zh": "停火线位于我国与[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]之间。同一个民族生活在线的两侧，分属两个政府。"
+ },
+ "je_te_cease_fire_line_terms": {
+  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
+  "zh": "紧张度正向#v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!移动，每月至多[GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0]点。\\n• 停战协定：[GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• 关系：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• 宿敌：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• 政府对立：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• 民族分裂：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• 工事：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• 联合国维和部队：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• 停战以来的年数：[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\n每月发生事件的几率为[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]%。当紧张度达到[GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0]或更高，且停战协定已至少满[GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]个月时，对线对面土地有宣称、并且能够发起[concept_diplomatic_play]的一方，可以借某一事件结束停战并索要该土地。以这种方式结束停战本身不增加[concept_infamy]。\\n\\n一旦紧张度处于[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0]或更低的时间累计达到[GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0]个月，停火线就变为普通边界。目前已累计[ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]个月。"
+ },
+ "je_te_cease_fire_line_truce_holds": {
+  "en": "Our [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] holds.",
+  "zh": "我国与[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]的[concept_truce]仍然有效。"
+ },
+ "je_te_cease_fire_line_truce_open": {
+  "en": "We have no [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName], so either side can start a war.",
+  "zh": "我国与[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]之间没有[concept_truce]，任何一方都可以发动战争。"
+ },
+ "je_te_foreign_property": {
+  "en": "Foreign Property",
+  "zh": "外国财产"
+ },
+ "je_te_foreign_property_claim": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and lenders stay wary of us while the claim is open. If nobody settles it, the claim lapses ten years after the takeover.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName]就我们收归的财产向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!，在索赔未决期间，放贷人对我们心存戒备。若无人了结，索赔将在接管十年后失效。"
+ },
+ "je_te_foreign_property_claim_boycott": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and has organized a boycott of our trade. The boycott, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#! as strong as it could be, weakens each month. If nobody settles the claim, it lapses ten years after the takeover.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName]就我们收归的财产向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!，并组织了对我国贸易的抵制。抵制的力度为其最大可能的#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#!，且逐月减弱。若无人了结索赔，它将在接管十年后失效。"
+ },
+ "je_te_foreign_property_claim_ultimatum": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and is ready to use force. If it humiliates us, we owe the whole claim. If it fails, the claim is void.",
+  "zh": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName]就我们收归的财产向我国索赔#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!，并准备动用武力。若它羞辱了我们，我们就得偿付全部索赔。若它失败，索赔作废。"
+ },
+ "je_te_foreign_property_deal": {
+  "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
+  "zh": "来自[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]的公司与我们分享利润。上个月，该国政府向我们支付了#G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!。协议总共为期十年，有效期间我们不能向任何业主国发出通知。"
+ },
+ "je_te_foreign_property_due": {
+  "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
+  "zh": "我们仍欠原业主#R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#!的补偿款。除非处于[concept_default]状态，我们每月支付#R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!。"
+ },
+ "je_te_foreign_property_invalid_conclusion_desc": {
+  "en": "Foreign property is no longer a question for our government.",
+  "zh": "外国财产对我国政府来说已不再是问题。"
+ },
+ "je_te_foreign_property_reason": {
+  "en": "Foreigners own a large part of our economy, and their profits leave the country. We can give one owner's government notice that we mean to take its property. It answers with a price, a share in the profits or a refusal, and then we decide.",
+  "zh": "外国人拥有我国经济的很大部分，其利润流向国外。我们可以向某个业主国政府发出通知，表明我方打算收归其财产。对方会答以一个价格、一份利润分成或一口回绝，然后由我们决定。"
+ },
+ "je_te_foreign_property_status": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。"
+ },
+ "je_te_foreign_property_status_notice": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have given [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName] notice that we mean to take its property here, and the talks are under way.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。我们已通知[ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]，打算收归其在此的财产，谈判正在进行。"
+ },
+ "je_te_foreign_property_status_order": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have signed the decree that takes the property of [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]. It takes effect once we are at peace, neither of us is in a [concept_diplomatic_play], and we have no [concept_truce] with it. If that takes more than two years, it lapses.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。我们已签署收归[ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]财产的法令。一旦我们处于和平状态、双方均未卷入[concept_diplomatic_play]、且我们与该国没有[concept_truce]，法令即生效。若这一等超过两年，法令失效。"
+ },
+ "je_te_foreign_property_status_owners": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
+  "zh": "外国人拥有我国经济的#v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!。最大的业主国是[ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName]，占#v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!。"
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "zh": "地图室"
@@ -10610,6 +10690,50 @@
  "je_te_occupation_status_reprisals": {
   "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
   "zh": "我方的占领方针是#v 报复#!。每次遇袭我们都惩罚整个区域，这使我们每月付出#R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy]。"
+ },
+ "je_te_one_party": {
+  "en": "The Party Leadership",
+  "zh": "党的领导层"
+ },
+ "je_te_one_party_invalid_conclusion_desc": {
+  "en": "The country is no longer ruled by a single party without a monarch.",
+  "zh": "该国已不再是没有君主的一党统治国家。"
+ },
+ "je_te_one_party_no_rival": {
+  "en": "\\n\\nNobody is challenging the leader at present.",
+  "zh": "\\n\\n目前无人挑战领导人。"
+ },
+ "je_te_one_party_reason": {
+  "en": "One party rules, and its leader depends on the people around the table. The leader needs [concept_te_backing_party], [concept_te_backing_army] and [concept_te_backing_police]. Together they make up [concept_te_hold_on_power]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#! of 100.\\n\\nThis entry lasts for as long as the country is a $law_single_party_state$ without a monarch.",
+  "zh": "一党执政，其领导人依赖围坐在会议桌旁的人们。领导人需要[concept_te_backing_party]、[concept_te_backing_army]和[concept_te_backing_police]。三者共同构成[concept_te_hold_on_power]：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#!（满值100）。\\n\\n只要该国仍是没有君主的$law_single_party_state$，本条目就一直存在。"
+ },
+ "je_te_one_party_rival_army": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v army#!. The chance of a plot or a coup is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "zh": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]是一名在#v 军队#!中拥有追随者的[concept_te_party_rival]。每月发生阴谋或政变的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!。"
+ },
+ "je_te_one_party_rival_party": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v party#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "zh": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]是一名在#v 党内#!拥有追随者的[concept_te_party_rival]。每月发生阴谋的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!。"
+ },
+ "je_te_one_party_rival_police": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v police#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "zh": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]是一名在#v 警方#!中拥有追随者的[concept_te_party_rival]。每月发生阴谋的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!。"
+ },
+ "je_te_one_party_status": {
+  "en": "The leader rules through the party, as its rules lay down.",
+  "zh": "领导人依照党章通过党进行统治。"
+ },
+ "je_te_one_party_status_inactive": {
+  "en": "We are a $law_single_party_state$. Soon our leader's standing in the party, the army and the police will be shown here.",
+  "zh": "我国是$law_single_party_state$。我们领导人在党、军队和警方中的地位很快将在此显示。"
+ },
+ "je_te_one_party_status_personal": {
+  "en": "We are under #v Personal Rule#!. The leader's backing in the police is 10 higher. The leader's age costs twice as much backing, and the succession will be hard.",
+  "zh": "我国实行#v 个人统治#!。领导人的警方支持高10点。领导人的年龄使支持的损失加倍，继承也将十分艰难。"
+ },
+ "je_te_one_party_status_shared": {
+  "en": "We are under #v Shared Leadership#!. The leader's backing in the party is 10 higher and in the police 10 lower. Plots are half as likely.",
+  "zh": "我国实行#v 集体领导#!。领导人的党内支持高10点，警方支持低10点。阴谋的可能性减半。"
  },
  "je_te_pa_pledge_1": {
   "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
@@ -10848,8 +10972,8 @@
   "zh": "政治暴力"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "zh": "政治暴力系统被关闭，该$concept_journal_entry$随之结束"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "zh": "政治暴力游戏规则被关闭，该$concept_journal_entry$随之结束"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -10858,6 +10982,26 @@
  "je_te_political_violence_status_inactive": {
   "en": "This opens once an extremist group in our country is in hiding or armed.",
   "zh": "当我国某个极端组织转入地下或拿起武器时，此项即开启。"
+ },
+ "je_te_rebellions": {
+  "en": "Rebellion",
+  "zh": "叛乱"
+ },
+ "je_te_rebellions_invalid_conclusion_desc": {
+  "en": "There is no rebellion in the country.",
+  "zh": "国内没有叛乱。"
+ },
+ "je_te_rebellions_reason": {
+  "en": "A [concept_political_movement] has taken up arms in part of our country. Choose how we answer each [concept_te_rebellion]. Force takes back ground and raises the movement's [Concept('concept_activism','Activism')]. At 100% [Concept('concept_activism','Activism')] it starts a [concept_civil_war].",
+  "zh": "某个[concept_political_movement]已在我国部分地区拿起武器。请选择如何应对每一场[concept_te_rebellion]。动用武力可以夺回地盘，但会提高该运动的[Concept('concept_activism','活跃度')]。当[Concept('concept_activism','活跃度')]达到100%时，它将发动[concept_civil_war]。"
+ },
+ "je_te_rebellions_status": {
+  "en": "The rebels gain or lose ground each month. A [concept_te_rebellion] ends when the army has beaten it, or when its movement's [Concept('concept_activism','Activism')] stays under 40% for six months. An organization that was Armed ends it too if it gives up its weapons, for which we can offer it terms.",
+  "zh": "叛军每月扩大或丢失地盘。当军队击败叛军，或其运动的[Concept('concept_activism','活跃度')]连续六个月低于40%时，[concept_te_rebellion]结束。处于武装阶段的组织若放弃武器，叛乱同样结束，为此我们可以向它提出条件。"
+ },
+ "je_te_rebellions_status_after": {
+  "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
+  "zh": "战斗结束了。[concept_te_reb_campaign]每月消退，归零时本条目结束。"
  },
  "je_te_resistance": {
   "en": "The Resistance",
@@ -15854,6 +15998,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "zh": "#v 不是成员。#!加入后可使用联合国计划，并获得：\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\n自[concept_un_tier_contested]等级起，当[concept_un_authority]达到50时，还会按比例获得：\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "zh": "#v 非成员国，且不具备资格。#!多数成员国不承认我国政府，因此我们无法加入。"
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",
