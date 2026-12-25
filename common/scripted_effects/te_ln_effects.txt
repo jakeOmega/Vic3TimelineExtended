@@ -1,0 +1,388 @@
+﻿# Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md): the record of a loan, its month, how it
+# ends, and the aid treaties. Every payment here is one sum taken from one country's treasury and added to another's.
+#
+# On a debtor:  te_ln_lender (the country), te_ln_left (principal still owed), te_ln_rate (percent a year), te_ln_part
+#               (principal a month), te_ln_wait (months before the first payment, only from script), te_ln_extended (better
+#               terms were asked for)
+# On a lender:  te_ln_lent (all it is owed, counted again from the debtors each month, so a debtor that is gone leaves nothing)
+# Elsewhere:    te_ln_broke_word (it repudiated a loan, ten years), te_ln_aided (it may have an aid treaty), te_ln_program
+#               (it announced an aid program, ten years), te_ln_pledged (scratch), te_ln_offer_bp (an offer waits)
+
+# Country scope, the borrower; scope:te_ln_creditor lends. Before the call, on the borrower: te_ln_new_sum, te_ln_new_rate
+# (percent), te_ln_new_months, and te_ln_new_wait (months in which nothing is due and no interest runs; 0 by treaty). A
+# companion mod's starting loans use this too. An older loan is paid off out of the new money.
+te_ln_open = {
+	save_scope_as = te_ln_debtor
+	scope:te_ln_creditor = {
+		add_treasury = {
+			value = scope:te_ln_debtor.var:te_ln_new_sum
+			multiply = -1
+		}
+	}
+	add_treasury = var:te_ln_new_sum
+	if = {
+		limit = { te_ln_lender_lives = yes }
+		te_ln_pay_off = yes
+	}
+	te_ln_record = yes
+}
+
+# The record alone, no money: for a loan that was paid out before the campaign began. It replaces any older record.
+te_ln_record = {
+	save_scope_as = te_ln_debtor
+	if = {
+		limit = { te_ln_owes = yes }
+		te_ln_close = yes
+	}
+	set_variable = { name = te_ln_lender value = scope:te_ln_creditor }
+	set_variable = { name = te_ln_left value = var:te_ln_new_sum }
+	set_variable = { name = te_ln_rate value = var:te_ln_new_rate }
+	set_variable = { name = te_ln_part value = var:te_ln_new_sum }
+	change_variable = { name = te_ln_part divide = var:te_ln_new_months }
+	if = {
+		limit = { var:te_ln_new_wait > 0 }
+		set_variable = { name = te_ln_wait value = var:te_ln_new_wait }
+	}
+	remove_variable = te_ln_new_sum
+	remove_variable = te_ln_new_rate
+	remove_variable = te_ln_new_months
+	remove_variable = te_ln_new_wait
+	debug_log = "TE_LN loan [THIS.GetCountry.GetTagName] owes [THIS.Var('te_ln_lender').GetCountry.GetTagName] [THIS.Var('te_ln_left').GetValue|0] at [THIS.Var('te_ln_rate').GetValue|2] percent date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_ln_entry = yes
+	scope:te_ln_creditor = {
+		te_ln_count_lent = yes
+		te_ln_entry = yes
+	}
+}
+
+te_ln_entry = {
+	if = {
+		limit = {
+			te_ln_stands = yes
+			NOT = { has_journal_entry = je_te_government_loans }
+		}
+		add_journal_entry = { type = je_te_government_loans }
+	}
+}
+
+# Country scope: all that others owe it, from their own records.
+te_ln_count_lent = {
+	if = {
+		limit = { te_ln_lent_sum >= 1 }
+		set_variable = { name = te_ln_lent value = te_ln_lent_sum }
+	}
+	else = { te_pa_drop = { VAR = te_ln_lent } }
+}
+
+# Country scope, a debtor: the debt is gone, however it went.
+te_ln_close = {
+	var:te_ln_lender ?= { save_scope_as = te_ln_old_lender }
+	remove_variable = te_ln_lender
+	remove_variable = te_ln_left
+	remove_variable = te_ln_rate
+	remove_variable = te_ln_part
+	te_pa_drop = { VAR = te_ln_wait }
+	te_pa_drop = { VAR = te_ln_extended }
+	scope:te_ln_old_lender ?= { te_ln_count_lent = yes }
+}
+
+# Country scope, a debtor: everything it owes, at once.
+te_ln_pay_off = {
+	save_scope_as = te_ln_debtor
+	add_treasury = {
+		value = var:te_ln_left
+		multiply = -1
+	}
+	var:te_ln_lender = {
+		add_treasury = scope:te_ln_debtor.var:te_ln_left
+		post_notification = te_ln_repaid
+	}
+	te_ln_close = yes
+}
+
+# Country scope: the month (te_ln_on_actions.txt).
+te_ln_month = {
+	if = {
+		limit = { has_variable = te_ln_lent }
+		te_ln_count_lent = yes
+	}
+	if = {
+		limit = { te_ln_owes = yes }
+		te_ln_debt_month = yes
+	}
+	if = {
+		limit = { has_variable = te_ln_aided }
+		te_ln_aid_month = yes
+	}
+	te_ln_entry = yes
+}
+
+te_ln_debt_month = {
+	save_scope_as = te_ln_debtor
+	if = {
+		limit = { te_ln_lender_lives = no }
+		te_ln_close = yes
+		post_notification = te_ln_lapsed
+	}
+	else_if = {
+		limit = { te_ln_at_war_with_lender = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_ln_wait }
+		change_variable = { name = te_ln_wait subtract = 1 }
+		if = {
+			limit = { var:te_ln_wait <= 0 }
+			remove_variable = te_ln_wait
+		}
+	}
+	# Nobody is paid by a government in default: the interest joins the balance.
+	else_if = {
+		limit = { in_default = yes }
+		change_variable = { name = te_ln_left add = te_ln_interest_now }
+	}
+	else = {
+		add_treasury = {
+			value = te_ln_due_now
+			multiply = -1
+		}
+		var:te_ln_lender = { add_treasury = scope:te_ln_debtor.te_ln_due_now }
+		change_variable = { name = te_ln_left subtract = te_ln_principal_now }
+		if = {
+			limit = { var:te_ln_left < 1 }
+			var:te_ln_lender = { post_notification = te_ln_repaid }
+			te_ln_close = yes
+			post_notification = te_ln_debt_paid
+		}
+	}
+}
+
+# Country scope, a debtor: the lender's answers to a request for better terms (te_ln.1).
+te_ln_longer = {
+	set_variable = { name = te_ln_part value = te_ln_part_longer }
+	post_notification = te_ln_terms_longer
+}
+te_ln_write_off = {
+	change_variable = { name = te_ln_left subtract = te_ln_quarter }
+	var:te_ln_lender ?= { te_ln_count_lent = yes }
+	post_notification = te_ln_terms_less
+}
+
+# Country scope, a debtor: it will not pay. The markets' answer is a debt restructuring's (banking_debt_effects.txt), by the
+# share of GDP repudiated, and nobody new is told a lower price for the same thing.
+te_ln_repudiate = {
+	if = {
+		limit = { te_ln_left_share < 0.02 }
+		te_ln_mark = { NAME = banking_restructuring_reprofiled DAYS = normal_modifier_time }
+	}
+	else_if = {
+		limit = { te_ln_left_share < 0.05 }
+		te_ln_mark = { NAME = banking_event_partial_default DAYS = long_modifier_time }
+		te_ln_mark = { NAME = banking_restructuring_wary_lenders DAYS = normal_modifier_time }
+	}
+	else = {
+		te_ln_mark = { NAME = banking_restructuring_deep_default DAYS = long_modifier_time }
+		te_ln_mark = { NAME = banking_restructuring_shut_out DAYS = normal_modifier_time }
+	}
+	change_infamy = te_ln_repudiate_infamy
+	change_relations = { country = var:te_ln_lender value = -50 }
+	custom_tooltip = {
+		text = te_ln_repudiate_tt
+		set_variable = { name = te_ln_broke_word years = 10 }
+		save_scope_as = te_ln_debtor
+		var:te_ln_lender = { post_notification = te_ln_repudiated }
+		te_ln_close = yes
+	}
+}
+te_ln_mark = {
+	if = {
+		limit = { has_modifier = $NAME$ }
+		remove_modifier = $NAME$
+	}
+	add_modifier = { name = $NAME$ days = $DAYS$ is_decaying = yes }
+}
+
+# ---- Aid ---------------------------------------------------------------------------------------------------------
+
+# Country scope, a recipient: a month's aid from every treaty in force, into its investment pool, or its treasury in a
+# command economy. A treaty that holds only aid ends with its term; one that holds more goes on until somebody leaves it.
+te_ln_aid_month = {
+	save_scope_as = te_ln_taker
+	every_scope_treaty = {
+		limit = {
+			any_scope_article = {
+				has_type = te_economic_aid
+				target_country ?= scope:te_ln_taker
+			}
+		}
+		if = {
+			limit = {
+				remaining_binding_period <= 0
+				te_ln_only_aid = yes
+			}
+			save_scope_as = te_ln_ended_treaty
+		}
+		else = {
+			every_scope_article = {
+				limit = {
+					has_type = te_economic_aid
+					target_country ?= scope:te_ln_taker
+					exists = input_quantity
+				}
+				save_scope_as = te_ln_article
+				source_country = { save_scope_as = te_ln_giver }
+				scope:te_ln_taker = { te_ln_aid_pay = yes }
+			}
+		}
+	}
+	# One a month, outside the walk over the treaties
+	if = {
+		limit = { exists = scope:te_ln_ended_treaty }
+		scope:te_ln_ended_treaty = { withdraw = { country = scope:te_ln_taker } }
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = te_economic_aid
+						target_country ?= scope:te_ln_taker
+					}
+				}
+			}
+		}
+		remove_variable = te_ln_aided
+	}
+}
+
+# Country scope, the recipient; scope:te_ln_giver, scope:te_ln_article.
+te_ln_aid_pay = {
+	if = {
+		limit = {
+			scope:te_ln_giver = { in_default = no }
+			NOT = { has_war_with = scope:te_ln_giver }
+		}
+		scope:te_ln_giver = {
+			add_treasury = {
+				value = scope:te_ln_taker.te_ln_aid_now
+				multiply = -1
+			}
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_command_economy }
+			add_treasury = te_ln_aid_now
+		}
+		else = {
+			add_investment_pool = te_ln_aid_now
+		}
+	}
+}
+
+# Root the donor: the offers of an aid program go out, WHO (te_ln_hurt or te_ln_friend) at BP basis points a year, the
+# poorest first, while a year of them stays inside the budget.
+te_ln_announce = {
+	set_variable = { name = te_ln_pledged value = 0 }
+	save_scope_as = te_ln_donor
+	ordered_country = {
+		limit = { $WHO$ = yes }
+		order_by = te_ln_poorest_order
+		max = 20
+		check_range_bounds = no
+		save_scope_as = te_ln_guest
+		set_variable = { name = te_ln_offer_bp value = $BP$ years = 1 }
+		if = {
+			limit = {
+				root = { te_ln_fits_budget = yes }
+			}
+			root = { change_variable = { name = te_ln_pledged add = scope:te_ln_guest.te_ln_offer_cost } }
+			trigger_event = { id = te_ln.11 days = 5 popup = yes }
+		}
+		else = { remove_variable = te_ln_offer_bp }
+	}
+	debug_log = "TE_LN program [THIS.GetCountry.GetTagName] pledges [THIS.Var('te_ln_pledged').GetValue|0] a year date=[TimeKeeper.GetCurrentDate.GetString]"
+	remove_variable = te_ln_pledged
+}
+
+# Country scope, a guest; scope:te_ln_donor: it accepts, and the two sign for four years. The quantity is a literal.
+te_ln_accept_aid = {
+	save_scope_as = te_ln_taker
+	if = {
+		limit = { var:te_ln_offer_bp ?= 250 }
+		te_ln_sign_aid = { BP = 250 }
+	}
+	else_if = {
+		limit = { has_variable = te_ln_offer_bp }
+		te_ln_sign_aid = { BP = 150 }
+	}
+	te_pa_drop = { VAR = te_ln_offer_bp }
+}
+te_ln_sign_aid = {
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = scope:te_ln_donor
+				second_country = scope:te_ln_taker
+				is_draft = no
+				binding_period = { years = 4 }
+				articles_to_create = {
+					{
+						article = te_economic_aid
+						source_country = scope:te_ln_donor
+						target_country = scope:te_ln_taker
+						inputs = {
+							{ quantity = $BP$ }
+						}
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_te_economic_aid
+			first_country = scope:te_ln_donor
+			second_country = scope:te_ln_taker
+			is_draft = no
+			binding_period = { years = 4 }
+			articles_to_create = {
+				{
+					article = te_economic_aid
+					source_country = scope:te_ln_donor
+					target_country = scope:te_ln_taker
+					inputs = {
+						{ quantity = $BP$ }
+					}
+				}
+			}
+		}
+		# A treaty made by script may not run its articles' hooks: the mark is set here too
+		set_variable = te_ln_aided
+		trigger_event = { id = te_ln.90 days = 3 }
+	}
+	# The donor can no longer pay, or the two have fallen out since
+	else = { post_notification = te_ln_aid_withdrawn }
+}
+
+# ---- A revolution ------------------------------------------------------------------------------------------------
+
+# ROOT = THIS = a civil war's winner (te_civil_war_on_won). It inherits what it owes and what it is owed as variables; the
+# countries that owe the old government now owe it, and the ten years after a repudiation or a program start again.
+te_ln_repair_after_civil_war = {
+	if = {
+		limit = {
+			te_ln_on = yes
+			var:te_cw_rebels_won ?= 1
+			exists = scope:te_cw_loser
+		}
+		save_scope_as = te_ln_winner
+		if = {
+			limit = { has_variable = te_ln_broke_word }
+			set_variable = { name = te_ln_broke_word years = 5 }
+		}
+		if = {
+			limit = { has_variable = te_ln_program }
+			set_variable = { name = te_ln_program years = 5 }
+		}
+		every_country = {
+			limit = { var:te_ln_lender ?= scope:te_cw_loser }
+			set_variable = { name = te_ln_lender value = scope:te_ln_winner }
+		}
+	}
+}

@@ -201,6 +201,7 @@ te_cfl_break_button = {
 
 	# Without a truce, a play opens the ordinary way.
 	visible = {
+		has_variable = te_cfl_other
 		has_truce_with = var:te_cfl_other
 	}
 

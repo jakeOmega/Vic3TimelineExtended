@@ -1,0 +1,110 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - events (docs/systems/mod_systems/coups_recognition.md)
+# ============================================================================
+
+namespace = te_coup
+
+# The army moves for a reason of its own. Stands for the base game's ip4_coup.1 and
+# gives its two answers; je_ip4_coup is open already and plays the coup out.
+te_coup.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_coup.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_coup.1.d_revolution
+				trigger = { var:te_coup_reason ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_coup.1.d_war
+				trigger = { var:te_coup_reason ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_coup.1.d_campaign
+				trigger = { var:te_coup_reason ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_coup.1.d_default
+				trigger = { var:te_coup_reason ?= 4 }
+			}
+			triggered_desc = {
+				desc = te_coup.1.d_paid
+			}
+		}
+	}
+	flavor = te_coup.1.f
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:te_coup_leader
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/2Characters"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	cancellation_trigger = {
+		OR = {
+			NOT = { has_journal_entry = je_ip4_coup }
+			NOT = { exists = scope:te_coup_leader }
+			scope:te_coup_leader ?= { is_character_alive = no }
+		}
+	}
+
+	option = { # Resist, as ip4_coup.1 has it
+		name = te_coup.1.a
+		default_option = yes
+		add_modifier = { name = coup_resisted days = short_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = { # Let them through
+		name = te_coup.1.b
+		scope:te_coup_leader ?= {
+			add_modifier = { name = coup_supported days = short_modifier_time }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Self-check, once a game, two days after the first army coup: does the base game's
+# entry run with our commander?
+te_coup.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_journal_entry = je_ip4_coup
+				any_scope_character = { has_variable = golpista_var }
+			}
+			debug_log = "TE_SELF_CHECK OK te_coup_entry country=[THIS.GetCountry.GetNameNoFormatting] (the base game's coup runs two days after ours began it)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_coup_entry country=[THIS.GetCountry.GetNameNoFormatting] (no coup entry or no commander two days after ours began it, or the commander died)"
+		}
+	}
+}
+
+# Self-check, once a game, 40 days after the first refusal: does the refused country
+# carry the modifier?
+te_coup.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_modifier = te_rec_refused }
+			debug_log = "TE_SELF_CHECK OK te_rec_points country=[THIS.GetCountry.GetNameNoFormatting] points=[THIS.GetCountry.MakeScope.ScriptValue('te_rec_points')|0]"
+		}
+		else_if = {
+			limit = { any_scope_diplomatic_pact = { is_diplomatic_action_type = te_rec_refuse_action } }
+			debug_log = "TE_SELF_CHECK BROKEN te_rec_points country=[THIS.GetCountry.GetNameNoFormatting] (refused for 40 days and no modifier) points=[THIS.GetCountry.MakeScope.ScriptValue('te_rec_points')|0]"
+		}
+		else = {
+			remove_global_variable = te_sc_rec_logged
+		}
+	}
+}

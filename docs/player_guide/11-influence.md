@@ -440,8 +440,9 @@ to a ruler who ended a war by agreement, gave up nuclear warheads or set a
 country free. The window shows the favorites, and Lobby the Jury there spends 100
 Soft Power on your best candidate.
 
-A winner's bonus doubles and you gain +5% prestige for four years, though other
-countries will want them more. If the winner is at odds with your government, for
+A luminary's bonus doubles when they win and you gain +5% prestige for four
+years, though other countries will want them more. A ruler who wins the Peace
+prize brings the same prestige for five years and loses 10 infamy. If the winner is at odds with your government, for
 example under Censorship, their speech also costs 10 legitimacy for four years.
 You can refuse the prize on their behalf to avoid that, which angers the
 Intelligentsia and drives the winner toward the border.

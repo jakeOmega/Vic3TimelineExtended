@@ -19,21 +19,37 @@ cease-fire order and peacekeepers (`docs/systems/un_redesign_design.md`) feed it
 
 **Offer an Armistice** (`te_cfl_armistice_action`, `common/diplomatic_actions/te_cease_fire_actions.txt`): an action with
 approval and no pact, between the two countries that began a war, after 6 months, where one occupies a state of the other
-that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vanilla's Russian factions, secessions, wars of independence, colonial wars),
-nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
+that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vanilla's Russian factions and Balkan League war,
+secessions, wars of independence, colonial wars), nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
 the 1946 companion).
 
-- **It takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
-  hands: `te_cfl.90` writes each occupied state's holder on it (`te_cfl_mark_land`) and runs `end_play`, `.91` hands the
+- **Not in a world war** (`te_cfl_is_world_war`; owner, 2026-12-25): a war in which the World War system's two sides fight each
+  other, whoever began it, one of them perhaps no longer a great power. Its peace has winners and terms, and an armistice would leave it with neither.
+- **Allies that must agree** (`te_cfl_must_agree`; owner, 2026-12-25): on either side, one that has a war goal of its own in the war
+  and is at least of the rank of the country that signs for that side, unless it is that country's subject. The offer lists them, and
+  what an AI one would say today. Once the other signer has accepted, each gets `te_cfl.13` (`te_cfl_ask_side`) with a month to
+  answer, and silence is a refusal. One refusal ends it, and the two can't offer each other an armistice for six months
+  (`te_cfl_vetoed`). `te_cfl.90` looks every three days whether anyone is still waited for, so an ally that made its own peace, lost
+  its war goal or is gone holds nothing up, and one that has only now come to qualify is asked.
+- **The land is what the two agreed on**: marked as the offer is taken (`te_cfl_begin_signing`), so nothing taken while an ally thinks
+  it over is in it, and a state lost again by the day of signing is dropped (`te_cfl_keep_marks`).
+- **Nobody is asked under a UN cease-fire order** between the two signers (`te_cfl_un_orders_it`), and an earlier refusal no longer
+  counts, or an ally could keep the order from being obeyed.
+- **An AI ally** (`te_cfl_ally_wish`) starts at -20 and agrees at 0: +20 for a war goal that is stalled, war support of 25 or less, being 30%
+  occupied, or a signer of its own side 40% occupied, +15 in default, +10 for an anti-war movement, -60 while the other signer is 40%
+  occupied. The length of the war is no reason by itself. An AI country makes no offer that an AI ally on either side would refuse.
+- **Signing takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
+  hands: `te_cfl_sign` runs `end_play`, `.91` hands the
   states over, `.92` draws the line.
-- **Only the two signers trade land.** An ally hasn't been asked, so what it lost or holds goes back, its war goals lapse, and
+- **Only the two signers trade land.** What an ally lost or holds goes back, its war goals lapse, and
   it gets a five-year truce with every enemy (`te_cfl_truce_for_all`).
 - **The offer lists what it trades**, state by state, with the infamy each side takes on (`te_cfl_show_trade`). One trigger,
   `te_cfl_state_would_go`, decides what is shown, what the AI weighs and what moves. In a region where each holds the other's
   part, both parts go back.
 - **The loser keeps a claim** on each state. **The taker pays the full infamy** of a conquest (`state_infamy_value`). States come
   unincorporated, as after any conquest.
-- **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim (`te_cfl_ordered_out_of`), so
+- **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim, or of a
+  country that defends beside it in the same war (`te_cfl_ordered_out_of`), so
   signing is a way to comply: the UN then sends its peacekeepers as for any kept order. If nothing is left to divide, there is
   peace and no line.
 - **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -40, +20 when the war is not moving
@@ -90,7 +106,7 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 - **A rival government** (`te_cfl.2`, `te_cfl_set_up_government`): the side that took more land can make a puppet of the part that is the
   loser's people's homeland, if 250,000 live there, vanilla lets it have a puppet (a minor power or higher, not unrecognized, nobody's subject)
   and it isn't of that people itself. It keeps the
-  rest, and gets half its infamy back. The line moves to run between the two halves. The old country keeps its claims, and the new one
+  rest, and gets back half the infamy of the land it hands over (`te_cfl_government_infamy`, by its share of the people taken). The line moves to run between the two halves. The old country keeps its claims, and the new one
   claims the old one's capital.
 - **The protector stays in it.** While a half made this way (`te_cfl_set_up`) is a subject, the free half can ask its protector to give it up
   (`te_cfl.12`): the halves join and the protector is owed an obligation. The protector also hears when the truce is broken. The AI agrees at amicable relations, to be rid of a
@@ -107,7 +123,7 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 | War between the two, by any route | the line ends |
 
 A revolution's winner inherits the variables. `te_cfl_repair_after_civil_war` (`te_civil_war_on_won`) points the other side's record at
-it, and its own pulse brings the entry back.
+it and removes the timed locks, and its own pulse brings the entry back.
 
 ## For another script
 
@@ -139,7 +155,8 @@ What was rejected:
 - *`end_play` and a state's `controller` are unproven.* Vanilla uses both (the Texan war, the Russian Civil War). Each has a
   self-check.
 - *Drop Fortify, or limit it to the line.* It is the one cost and choice between crises, and the engine has no army defense by state.
-- *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce.
+- *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce. (The owner has
+  since given a say to allies of the signer's rank or higher that have war goals of their own.)
 
 ## Before switching it on
 

@@ -321,6 +321,9 @@ ww_brink_rival_qualifies = {
 	country_rank >= rank_value:great_power
 	has_journal_entry = je_world_war
 	NOT = { has_variable = ww_peace_concluded }
+	# Superpowers in a détente (superpower_rivalry.md, behind its switch) don't
+	# start one with each other
+	NOT = { te_spr_detente_with = { TARGET = ROOT } }
 	ROOT = { country_has_opposed_ideology = { TARGET = prev } }
 }
 

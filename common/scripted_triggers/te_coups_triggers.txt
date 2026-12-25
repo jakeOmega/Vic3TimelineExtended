@@ -1,0 +1,163 @@
+﻿# ============================================================================
+# COUPS AND RECOGNITION - triggers (docs/systems/mod_systems/coups_recognition.md)
+# ============================================================================
+
+# Scope: any. The one switch for the whole system. A proposal (2026-12-25): it
+# stays off until the owner picks it.
+te_coup_on = {
+	always = no
+}
+
+# ---------------------------------------------------------------------------
+# Why an army moves
+# ---------------------------------------------------------------------------
+
+# Scope: character. A commander who could carry out the base game's coup: the
+# tests of ip4_coup.1, less its list of reasons. One whose group's leader rules
+# already would win nothing, and one whose group is rising has a war coming.
+te_coup_commander = {
+	OR = {
+		has_role_of_type = general
+		has_role_of_type = admiral
+	}
+	is_busy = no
+	loyalty < define:NCharacters|LOYALTY_UNCERTAIN_THRESHOLD
+	interest_group ?= {
+		is_insurrectionary = no
+		is_revolutionary = no
+		is_secessionist = no
+		leader ?= { is_ruler_of_own_country = no }
+	}
+	commander_coup_strength >= {
+		value = owner.country_coup_resistance
+		multiply = 0.9
+	}
+}
+
+# Scope: country. It has one of the army's reasons.
+te_coup_has_reason = {
+	OR = {
+		te_coup_war_lost = yes
+		has_variable = te_coup_paid
+		in_default = yes
+		te_coup_revolution_near = yes
+		te_coup_long_campaign = yes
+	}
+}
+
+# Scope: country. It lost a war in the last five years, and a war goal with it (the
+# base game's mark). A new government isn't blamed for the war of the one before.
+te_coup_war_lost = {
+	has_variable = recently_lost_war
+	NOT = { has_variable = te_rec_new }
+}
+
+# Scope: country. A revolution is halfway to breaking out.
+te_coup_revolution_near = {
+	any_civil_war = {
+		is_civil_war_type = revolution
+		civil_war_progress >= 0.5
+	}
+}
+
+# Scope: country. The army has fought a rebellion for two years (rebellions.md).
+te_coup_long_campaign = {
+	te_reb_on = yes
+	has_variable = te_reb_campaign_months
+	var:te_reb_campaign_months >= 24
+}
+
+# Scope: country. A coup for one of those reasons could start now. The base game's
+# own waits hold: its five years after a coup, an election, a coup already open.
+# One-Party Leadership's plots set coup_event_active as well.
+te_coup_may_start = {
+	te_coup_on = yes
+	te_coup_has_reason = yes
+	is_revolutionary = no
+	is_secessionist = no
+	NOT = { is_country_type = decentralized }
+	NOT = { has_journal_entry = je_ip4_coup }
+	NOT = { has_variable = coup_event_active }
+	NOT = { has_variable = coup_cooldown_var }
+	NOT = { has_variable = coup_immunity }
+	has_free_government_reform = no
+	any_scope_character = { te_coup_commander = yes }
+}
+
+# ---------------------------------------------------------------------------
+# Recognition
+# ---------------------------------------------------------------------------
+
+# Scope: country. Its government is in question abroad: new by a coup, a
+# revolution or a war of independence, or one of two over a divided people.
+te_rec_in_question = {
+	te_coup_on = yes
+	is_revolutionary = no
+	is_secessionist = no
+	OR = {
+		has_variable = te_rec_new
+		te_rec_is_half = yes
+	}
+}
+
+# Scope: country. One half of a people that a cease-fire line divides.
+te_rec_is_half = {
+	te_cfl_stands = yes
+	te_cfl_divided = yes
+}
+
+# Scope: country. $WHO$ refuses its government.
+te_rec_refused_by = {
+	any_scope_diplomatic_pact = {
+		is_diplomatic_action_type = te_rec_refuse_action
+		first_country = { this = $WHO$ }
+	}
+}
+
+# Scope: country, which looks at $TARGET$'s government.
+te_rec_hostile_to = {
+	OR = {
+		has_attitude = { who = $TARGET$ attitude = antagonistic }
+		has_attitude = { who = $TARGET$ attitude = belligerent }
+		has_attitude = { who = $TARGET$ attitude = domineering }
+	}
+}
+
+te_rec_other_camp = {
+	OR = {
+		AND = {
+			has_radical_leftist_government = yes
+			$TARGET$ = { has_radical_leftist_government = no }
+		}
+		AND = {
+			has_radical_leftist_government = no
+			$TARGET$ = { has_radical_leftist_government = yes }
+		}
+	}
+}
+
+# We vote, and its coup ended the vote there.
+te_rec_misses_vote = {
+	country_has_voting_franchise = yes
+	$TARGET$ = { has_variable = te_rec_vote_gone }
+}
+
+# It took our investors' property and hasn't paid (nationalization.md).
+te_rec_owed_property = {
+	$TARGET$ = { var:te_nz_claimant ?= ROOT }
+}
+
+# We are the other half, its overlord, or in its bloc, and not in this one's.
+te_rec_backs_other_half = {
+	$TARGET$ = {
+		te_rec_is_half = yes
+		var:te_cfl_other ?= {
+			OR = {
+				this = ROOT
+				is_subject_of = ROOT
+				is_in_same_power_bloc = ROOT
+			}
+		}
+		NOT = { is_in_same_power_bloc = ROOT }
+	}
+}

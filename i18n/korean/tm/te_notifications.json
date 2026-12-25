@@ -924,8 +924,8 @@
   "ko": "식민 권력의 거리 두기"
  },
  "notification_gw_aerosol_flying_again_notice_desc": {
-  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
-  "ko": "세계가 우리가 유지하는 목표보다 더워졌고, 그 온난화를 가려 주던 국가들이 더는 충분히 가리지 못합니다. 우리 항공기가 다시 이륙했으며, 우리는 그 비용을 지급하고 있습니다."
+  "en": "The world is warmer than the goal we hold, and no other haze hides enough of that warming. Our aircraft have taken off again, and we are paying for them.",
+  "ko": "세계가 우리가 유지하는 목표보다 더워졌고, 그 온난화를 충분히 가려 줄 다른 연무가 없습니다. 우리 항공기가 다시 이륙했으며, 우리는 그 비용을 지급하고 있습니다."
  },
  "notification_gw_aerosol_flying_again_notice_name": {
   "en": "Our Aerosol Fleet Is Flying Again",
