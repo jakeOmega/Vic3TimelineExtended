@@ -1957,6 +1957,18 @@ te_grid_chk_rate_moved_value = {
 	}
 }
 
+# State scope, for the same check: what that share would be if the Grid Power
+# line had been set without the rate, and with it twice.
+te_grid_chk_rate_unscaled_value = {
+	value = te_grid_chk_rate_moved_value
+	multiply = te_grid_power_rate_value
+}
+
+te_grid_chk_rate_doubled_value = {
+	value = te_grid_chk_rate_moved_value
+	divide = te_grid_power_rate_value
+}
+
 # State scope, for TE_SELF_CHECK grid_throughput, after
 # te_grid_chk_read_moved_effect and the occupancy read: what the station moved
 # last week on its own account over its order and the throughput read now, as

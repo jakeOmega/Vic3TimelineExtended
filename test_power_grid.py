@@ -819,6 +819,16 @@ class BreakEvenTest(unittest.TestCase):
         self.assertIn("has_variable = te_grid_power_rate", check)
         self.assertIn("te_grid_station_staffed_throughout = yes", check)
         self.assertIn("occupancy >= 0.9", check)
+        # Another cut (an input short, a flow at a quarter: 0.249 at 1.721 in a 1946 start) is no verdict.
+        self.assertIn("building_has_goods_shortage = no", check)
+        self.assertLess(check.index("te_grid_chk_rate_unread = yes"),
+                        check.index("set_global_variable = te_grid_power_rate_checked"))
+        unread = _top_level(_read("common/scripted_triggers/power_grid_triggers.txt"), "te_grid_chk_rate_unread")
+        band = [float(x) for x in re.findall(r"[<>]= ([\d.]+)", unread)]
+        self.assertEqual(band, [0.8, 1.25] * 3)
+        for share, rate, judged in ((0.249, 1.721, False), (0.95, 1.8, True), (0.95 / 1.8, 1.8, True),
+                                    (0.95 * 1.8, 1.8, True), (0.95 * 0.4, 0.4, True), (0.95 / 0.4, 0.4, True)):
+            self.assertEqual(any(0.8 <= x <= 1.25 for x in (share, share * rate, share / rate)), judged, (share, rate))
         # The throughput read is divided out, so the check judges
         # stations whatever their throughput (#1248: Global Warming's line put
         # every BYZ station outside the old -0.05 to +0.1 window).
