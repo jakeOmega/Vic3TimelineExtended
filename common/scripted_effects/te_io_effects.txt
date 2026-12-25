@@ -381,7 +381,7 @@ te_io_activate = {
 				te_io_can_act = yes
 				te_io_fits = yes
 				te_io_st_against > -200  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-				scope:te_io_o.var:te_io_f.relations:this >= 0
+				"relations(scope:te_io_fo)" >= 0
 			}
 			trigger_event = { id = te_io_events.1 }
 		}
@@ -979,7 +979,7 @@ te_io_calm = {
 							variable = te_io_m
 							limit = {
 								NOT = { this = scope:te_io_c }
-								scope:te_io_c.relations:this < te_io_calm_to
+								"relations(scope:te_io_c)" < te_io_calm_to
 							}
 							change_relations = { country = scope:te_io_c value = 1 }
 						}

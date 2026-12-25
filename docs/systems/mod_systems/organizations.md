@@ -104,6 +104,8 @@ great powers aren't asked, since that system sorts them into sides itself.
 - **Founding** (`te_io_ai_found`): 3% a month for a great power, 2% for a major, 1% for a minor. It picks a purpose and
   a circle, draws up a draft and sounds out every country it is for; two must be willing (`te_io_stance` of 30). Defense
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
+- **Relations** are read as `"relations(scope:X)"`, from the one country to the other. `scope:X.relations:this` is X with
+  itself, always 0, and every figure below ran on it until 2026-12-25.
 - **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
   of the two declared it, so rivals form sides instead of one pact. As an organization is
