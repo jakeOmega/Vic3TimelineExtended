@@ -1,6 +1,6 @@
 # Counterterrorism play-test checklist
 
-What only the game can show of political violence and counterterrorism ([`counterterrorism.md`](../systems/mod_systems/counterterrorism.md)). On since 2026-12-24, behind the Political Violence game rule (`te_ct_on`). The panel was seen on 2026-12-24 with three causes ([probe notes](probes/new_features_2026_12_24/README.md)); no attack or event was. None of it gates a merge. Search `debug.log` for `TE_CT`.
+What only the game can show of political violence and counterterrorism ([`counterterrorism.md`](../systems/mod_systems/counterterrorism.md)). On since 2026-12-24, behind the Political Violence game rule (`te_ct_on`). Seen on 2026-12-24: the panel with three causes ([notes](probes/new_features_2026_12_24/README.md)), then an attack, a foiled plot, the card, the Help page, and the system off and on through a stand-in for the rule ([notes](probes/political_violence_2026_12_24/README.md)). None of it gates a merge. Search `debug.log` for `TE_CT`.
 
 ## Self-checks
 

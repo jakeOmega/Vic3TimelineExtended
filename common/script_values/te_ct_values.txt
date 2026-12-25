@@ -128,9 +128,11 @@ te_ct_bill_level = {
 	value = te_ct_v_effort
 	min = te_ct_strength
 }
+# 100 at Effort 3, exactly: te_ct_level_ready three times over is 99.999, which the panel prints as 99.
 te_ct_ready_goal = {
 	value = te_ct_v_effort
-	multiply = te_ct_level_ready
+	multiply = 100
+	divide = te_ct_effort_max
 }
 te_ct_ready_up = {
 	value = te_ct_ready_step
