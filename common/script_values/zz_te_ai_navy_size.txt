@@ -6,7 +6,12 @@
 # 1900, 206 against 15 in 1947 and 2,669 against 28 in 2062 (19 saves; docs/systems/mod_systems/ai.md § The AI's Navy
 # Goal), so a rich AI went on building Naval Administrations for a fleet that never came.
 #
-# Below is vanilla's whole value (ai_script_values.txt) with that one 5,000 read from te_ai_navy_income_per_ship. A
+# Its other terms, coastal population and rank, don't look at the fleet either: with no warship and no shipyard, the
+# Japan of a 1946 start went from 5 Naval Administrations to 67 by 1956, building them faster than the monthly trim
+# (te_military_staffing_on_actions.txt) took them away. So from Battleships the goal also stops at te_ai_navy_goal_cap.
+#
+# Below is vanilla's whole value (ai_script_values.txt) with that one 5,000 read from te_ai_navy_income_per_ship, and
+# the cap after its last line. A
 # bare copy, not an INJECT, which would replace the value and leave every AI wanting no navy, as it did for armies
 # (zz_te_ai_army_size.txt). zz_ sorts after ai_, and the copy read last wins. test_ai_navy_size.py compares it with
 # vanilla's.
@@ -47,6 +52,16 @@ te_ai_navy_income_per_ship = {
 		limit = { has_technology_researched = antimatter_production }
 		multiply = 1.5
 	}
+}
+
+# Country scope: the most the goal may be, twice the fleet and 20 more, so a navy can still start from nothing and grow.
+# 20 levels crew about 20,000, what the trim leaves a country without ships (te_mil_sailors_keep). Not lower for a
+# country with no shipyard: vanilla's AI sells its old ships only to one that wants 10 or more
+# (SELL_OBSOLETE_SHIPS_BUYER_MIN_WANTED_NAVY).
+te_ai_navy_goal_cap = {
+	value = navy_size
+	multiply = 2
+	add = 20
 }
 
 wanted_navy_size_script_value = {
@@ -185,5 +200,11 @@ wanted_navy_size_script_value = {
 			divided_monarchists_ai_backs_bonapartist = yes
 		}
 		multiply = 1.25
+	}
+
+	# Timeline Extended: no more than the fleet can grow into
+	if = {
+		limit = { has_technology_researched = battleship_tech }
+		max = te_ai_navy_goal_cap
 	}
 }

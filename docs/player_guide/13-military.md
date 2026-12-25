@@ -118,7 +118,7 @@ by machine, with 300 staff a level against 1,000. A fully staffed level still
 gives 1,000 sailors. None of these methods buys goods, so the newest one is
 always the cheapest. AI countries also remove Naval Administrations their fleets
 no longer need, and from Battleships on they plan smaller fleets for their income
-than in the base game.
+than in the base game, at most about twice the fleet they have.
 
 ## Ships and ship modifications
 

@@ -2,7 +2,7 @@
 #
 # The trim. The AI builds Naval Administrations for the fleet it wants and never removes one when the fleet shrinks:
 # Britain held 560 levels in 2062 (532K workers) for crews of 23.1K. Monthly, an AI country at peace whose Naval
-# Administrations give more sailors than te_mil_sailors_keep (half again the crews its ships need, and 10,000 more),
+# Administrations give more sailors than te_mil_sailors_keep (half again the crews its ships need, and 20,000 more),
 # with enough sailors now (has_sufficient_sailors) and none queued, loses its surplus levels, at most
 # te_mil_naval_trim_cap (15%, at least 5) at a time and then not for 90 days, so that the AI's construction never
 # sees a shortfall to rebuild. A trim takes whole buildings first, smallest first. What is left of it, 5 levels or

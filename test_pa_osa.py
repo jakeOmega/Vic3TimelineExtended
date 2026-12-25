@@ -700,6 +700,8 @@ CONDITIONS = {
                                             and c["authority"] >= 100 and c["sweep_tech"]),
     "te_pa_osa_pledge_running = no": lambda c: not c["pledge"],
     "scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }": lambda c: c["police"],
+    # its movement has a rebellion the government answers with Relief (rebellions.md)
+    "te_reb_is_relieved = no": lambda c: not c["relief"],
     "scope:te_pa_home = { te_pa_osa_can_em_set = yes te_pa_osa_armed_count >= 2 }":
         lambda c: not c["em_set"] and c["armed_n"] >= 2 and c["authority"] >= 150,
     # Auxiliary Deputization (2026-12-09): its leaders can't be prosecuted
@@ -761,7 +763,7 @@ def model_action(c) -> str | None:
         if can_terms and c["terms_value"] >= 50:
             return "te_pa_osa_terms"
         if ((c["exposed"] or c["em"]) and not c["sweep_running"] and c["authority"] >= 100 and c["police"]
-                and not c["pledge"] and c["sweep_tech"]):
+                and not c["pledge"] and c["sweep_tech"] and not c["relief"]):
             return "te_pa_osa_sweep"
         if not c["em_set"] and c["armed_n"] >= 2 and c["authority"] >= 150:
             return "te_pa_osa_em_on"
@@ -797,13 +799,13 @@ CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_v
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
                 "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
                 "calloff_ok": False, "strike_je": False, "sweep_tech": True, "room": True, "dep": False,
-                "marked": False, "ob_bars": False}
+                "marked": False, "ob_bars": False, "relief": False}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
     4: {"terms_value": (40, 60), "exposed": (False, True), "em": (False, True), "pledge": (False, True),
         "authority": (50, 120, 200), "police": (False, True), "armed_n": (1, 2), "em_set": (False, True),
-        "case": (False, True), "sweep_tech": (False, True)},
+        "case": (False, True), "sweep_tech": (False, True), "relief": (False, True)},
     3: {"inquiry": (False, True), "exposed": (False, True), "pledge": (False, True), "case": (False, True),
         "wrongs_most": (False, True), "terms_waited": (False, True), "dep": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),

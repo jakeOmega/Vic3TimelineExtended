@@ -1,0 +1,339 @@
+﻿### Rebellions: the panel of je_te_rebellions (docs/systems/mod_systems/rebellions.md).
+### One root, mounted in custom_widget_container_1:
+###   a card for each rebellion (the variable list te_reb_list): its movement, which
+###                  opens the movement's panel, and its seat; its Ground Held and
+###                  where that is heading; the movement's Activism, which starts a
+###                  civil war at 100%, and the Army's Reach; the four answers with
+###                  the one in force pressed
+###   the country    the Long Campaign and the week's bill
+### The entry has no scripted buttons: a player's choices are here
+### (te_rebellion_sguis.txt), and the AI's are in the monthly pulse. The plain rows and
+### headings are Political Violence's types (te_ct_text, te_ct_heading, te_ct_figure).
+### In a card every key reads State alone: an item's keys see nothing else
+### (gui_modding_guide.md gotcha #53).
+
+types te_reb_widget_types
+{
+	### One answer: its button, or its pressed stand-in while it is in force. Four of
+	### 114 and three gaps of 5 = 471.
+	type te_reb_answer_cell = widget {
+		size = { 114 36 }
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			enabled = "[And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End )]"
+
+			block "answer_open" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 108
+				elide = right
+				fontsize = 16
+				block "answer_name" {}
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			down = yes
+
+			block "answer_in_force" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 108
+				elide = right
+				fontsize = 16
+				default_format = "#v"
+				block "answer_name" {}
+			}
+		}
+	}
+
+	### One rebellion. The hosting item sets its State.
+	type te_reb_card = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 5
+		margin = { 4 8 }
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			button = {
+				datacontext = "[State.MakeScope.Var('te_reb_mv').GetPoliticalMovement]"
+				visible = "[PoliticalMovement.IsValid]"
+				size = { 32 32 }
+				parentanchor = vcenter
+				texture = "[PoliticalMovement.GetTexture]"
+				onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+
+				tooltipwidget = {
+					FancyTooltip_PoliticalMovement = {}
+				}
+			}
+			te_ct_text = {
+				minimumsize = { 262 -1 }
+				maximumsize = { 262 -1 }
+				fontsize = 19
+				default_format = "#b"
+				text = "te_reb_card_name"
+			}
+			te_ct_text = {
+				minimumsize = { 162 -1 }
+				maximumsize = { 162 -1 }
+				align = right|nobaseline
+				text = "te_reb_card_seat"
+				tooltip = "te_reb_seat_tt"
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+			tooltip = "te_reb_ground_tt"
+
+			te_ct_text = {
+				minimumsize = { 110 -1 }
+				maximumsize = { 110 -1 }
+				text = "te_reb_ground_label"
+			}
+			bad_progressbar_horizontal = {
+				size = { 210 18 }
+				parentanchor = vcenter
+				blockoverride "values" {
+					value = "[FixedPointToFloat( State.MakeScope.Var('te_reb_held').GetValue )]"
+					min = 0
+					max = 100
+				}
+			}
+			te_ct_text = {
+				minimumsize = { 136 -1 }
+				maximumsize = { 136 -1 }
+				text = "te_reb_ground_value"
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_ct_text = {
+				minimumsize = { 270 -1 }
+				maximumsize = { 270 -1 }
+				tooltip = "te_reb_anger_tt"
+				text = "te_reb_anger_value"
+			}
+			te_ct_text = {
+				minimumsize = { 194 -1 }
+				maximumsize = { 194 -1 }
+				align = right|nobaseline
+				tooltip = "te_reb_reach_tt"
+				text = "te_reb_reach_value"
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 5
+
+			te_reb_answer_cell = {
+				datacontext = "[GetScriptedGui('te_reb_answer_hold_sgui')]"
+				blockoverride "answer_open" {
+					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)0' ) )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
+				}
+				blockoverride "answer_in_force" {
+					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)0' )]"
+					tooltip = "te_reb_answer_hold_tt"
+				}
+				blockoverride "answer_name" {
+					text = "te_reb_answer_hold"
+				}
+			}
+			te_reb_answer_cell = {
+				datacontext = "[GetScriptedGui('te_reb_answer_columns_sgui')]"
+				blockoverride "answer_open" {
+					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)1' ) )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
+				}
+				blockoverride "answer_in_force" {
+					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)1' )]"
+					tooltip = "te_reb_answer_columns_tt"
+				}
+				blockoverride "answer_name" {
+					text = "te_reb_answer_columns"
+				}
+			}
+			te_reb_answer_cell = {
+				datacontext = "[GetScriptedGui('te_reb_answer_villages_sgui')]"
+				blockoverride "answer_open" {
+					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)2' ) )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
+				}
+				blockoverride "answer_in_force" {
+					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)2' )]"
+					tooltip = "te_reb_answer_villages_tt"
+				}
+				blockoverride "answer_name" {
+					text = "te_reb_answer_villages"
+				}
+			}
+			te_reb_answer_cell = {
+				datacontext = "[GetScriptedGui('te_reb_answer_relief_sgui')]"
+				blockoverride "answer_open" {
+					visible = "[Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)3' ) )]"
+					tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_reb_row', State.MakeScope ).End ) ) )]"
+				}
+				blockoverride "answer_in_force" {
+					visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_reb_d_answer'), '(CFixedPoint)3' )]"
+					tooltip = "te_reb_answer_relief_tt"
+				}
+				blockoverride "answer_name" {
+					text = "te_reb_answer_relief"
+				}
+			}
+		}
+
+		divider_clean = {
+			blockoverride "size" {
+				size = { 472 2 }
+			}
+		}
+	}
+
+	type te_reb_panel = flowcontainer {
+		direction = vertical
+		minimumsize = { 520 -1 }
+		ignoreinvisible = yes
+		parentanchor = hcenter
+		margin = { 20 8 }
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.5
+		}
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			datamodel = "[Country.MakeScope.GetList('te_reb_list')]"
+
+			item = {
+				te_reb_card = {
+					datacontext = "[Scope.GetState]"
+				}
+			}
+		}
+
+		te_ct_heading = {
+			blockoverride "heading_text" {
+				text = "te_reb_home_heading"
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_reb_campaign_tt"
+			blockoverride "figure_name" {
+				text = "te_reb_campaign_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_reb_campaign_value"
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_reb_bill_tt"
+			blockoverride "figure_name" {
+				text = "te_reb_bill_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_reb_bill_value"
+			}
+		}
+	}
+
+	### The Help page, in te_popups (gui/te_popups.gui). Reads no country, so it
+	### opens from any host (test_te_help_pages.py).
+	type te_rebellions_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_rise"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_rise"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_ground"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_ground"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_answers"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_answers"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_reb_how_sub_end"
+			}
+		}
+		te_nation_note = {
+			text = "te_reb_how_end"
+		}
+	}
+
+	type te_rebellions_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_rebellions')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_reb_how_header"
+		}
+		blockoverride "popup_list" {
+			te_rebellions_help_body = {}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_je_te_rebellions"
+	visible = "[JournalEntry.IsActive]"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_rebellions')]"
+		}
+	}
+
+	te_je_country = {
+		te_reb_panel = {}
+	}
+}

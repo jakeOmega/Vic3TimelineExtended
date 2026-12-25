@@ -36,7 +36,7 @@ te_pa_org_open_cell = {
 }
 # arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), or at any stage
 # while deputized (te_pa_pv_dep), and not for five years after its leaders were convicted (te_pa_org_convict_month:
-# A1b's Prosecute).
+# A1b's Prosecute) or the army beat its movement's rebellion (te_pa_org_rebel_month: te_pa_org_rebellion_lost).
 te_pa_org_open_arm = {
 	OR = {
 		AND = {
@@ -55,6 +55,12 @@ te_pa_org_open_arm = {
 		AND = {
 			has_variable = te_pa_org_convict_month
 			var:te_pa_org_convict_month > te_pa_org_convict_hold_since
+		}
+	}
+	NOT = {
+		AND = {
+			has_variable = te_pa_org_rebel_month
+			var:te_pa_org_rebel_month > te_pa_org_convict_hold_since
 		}
 	}
 }

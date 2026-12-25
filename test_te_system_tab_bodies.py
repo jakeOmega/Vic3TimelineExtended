@@ -569,7 +569,8 @@ class GuardTemplateTest(unittest.TestCase):
 JOURNAL_ROOT_FILES = ["banking_layout_widget.gui", "colonial_empire_widget.gui", "covert_operations_widget.gui",
                       "cultural_hegemony_widget.gui", "global_warming_widget.gui", "grand_monuments_widget.gui",
                       "nuclear_layout_widget.gui", "space_race_widget.gui", "strategic_reserve_widget.gui",
-                      "te_political_violence_widget.gui", "te_tax_layout_widget.gui", "un_layout_widget.gui"]
+                      "te_political_violence_widget.gui", "te_rebellions_widget.gui", "te_tax_layout_widget.gui",
+                      "un_layout_widget.gui"]
 # Journal-entry roots on a contextless entry, which has no Country (JournalEntry.GetCountry would be null): they read
 # the player through scripted GUIs instead, as vanilla's contextless great_game_widgets.gui reads AccessPlayer. The
 # Map Room's picks (docs/systems/mod_systems/journal_map_modes.md).
