@@ -16,6 +16,26 @@ The first logs once a game, the others at each armistice, to `debug.log`.
 | `cfl_demand_opened` | a play stands two days after a cease-fire was broken | the truce ended for nothing | test what the play refused in `te_cfl_can_demand` |
 | `cfl_entry_back` | (never logged OK) | `add_journal_entry` didn't bring the entry back for a later line, or for a revolution's winner | a second entry of the same shape, used in turn |
 
+## Played so far
+
+**A 1946 game to January 1956, December 25, 2026** (the review's fixes in; without the rules on world wars and allies). Five armistices
+were staged by script in 1946, past the offer.
+
+- Worked: `cfl_land_moved` OK three times, `cfl_rival_government` OK twice, no `cfl_war_stopped`, `cfl_demand_opened` or `cfl_entry_back`
+  BROKEN. Six incidents, one truce extended, one line recognized after three months (Colombia and Venezuela), one broken (Afghanistan's
+  demand on Persia, at Tension 100). Syria's line stood nine years, its Tension going from 50 to about 30. Nothing was left after the
+  switch-off.
+- `cfl_controller_read` BROKEN in February 1947 was a false alarm: Indochina, two states. The check now asks for five states.
+- Two errors, fixed: `te_cfl_months` read by the entry's buttons just after a line had ended.
+- **The AI offered no armistice.** The wish stood at -20 to -40 in most wars. Only Israel's against Syria got above 0 (+5 in July 1955,
+  Syria's at -10). Few wars between two countries that began them outlasted a year, so this says little about `te_cfl_w_base` yet.
+- The wish was already -20 a month into a war: the engine calls a war goal stalled from the start if nobody has marched on it. An ally
+  that is asked would have agreed at once, so for allies it now counts only from the war's twelfth month.
+- The window, opened on that game's save of April 1954 (Syria): it works, and the buttons read well. Fixed since and not seen again: the
+  Tension terms didn't add up, because a figure on screen is cut off and not rounded; what raises Tension was green; the bar had no number.
+  Ask for the Other Half shows only while the other half is a subject, so its protector exists.
+- **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
+
 ## To look at
 
 1. **An armistice between two countries with allies.** The offer lists the states and the infamy, and just those change hands. No

@@ -14400,8 +14400,8 @@
   "zh": "战斗停止时我军就驻扎在此。尚无任何条约把这片土地交给我们。"
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "zh": "停火线距公开交战有多近"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "zh": "$te_cfl_tension_bar_name$：#v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

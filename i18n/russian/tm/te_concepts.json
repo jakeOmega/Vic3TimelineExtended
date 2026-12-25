@@ -14400,8 +14400,8 @@
   "ru": "Наша армия стояла здесь, когда прекратились бои. Ни один договор не передал нам эту землю."
  },
  "te_cfl_tension_bar_desc": {
-  "en": "How close the line is to open fighting",
-  "ru": "Насколько близка линия к открытым боям"
+  "en": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!",
+  "ru": "$te_cfl_tension_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_cfl_tension_now')|0]#!, стремится к #v [GetPlayer.MakeScope.ScriptValue('te_cfl_target')|0]#!"
  },
  "te_chart_gone": {
   "en": "This chart's system is no longer running.",

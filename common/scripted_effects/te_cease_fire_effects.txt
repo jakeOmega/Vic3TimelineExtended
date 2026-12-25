@@ -650,7 +650,7 @@ te_cfl_incident = {
 			15 = {
 				trigger = {
 					te_cfl_divided = yes
-					var:te_cfl_months >= 12
+					te_cfl_months_now >= 12
 				}
 				trigger_event = { id = te_cfl.5 }
 			}
