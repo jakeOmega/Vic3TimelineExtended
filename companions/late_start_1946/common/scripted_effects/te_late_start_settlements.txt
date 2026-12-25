@@ -182,6 +182,21 @@ te_late_start_trading_houses = {
 				reserves = 1
 				activate_production_methods = { pm_trade_center_trade_quantity_very_high } # REVIEWED 2026-12-25: a create_building parameter, as gm_effects.txt uses it
 			}
+			# For the main mod's trims, which rebuild and switch in one effect: does script see a building it has just made?
+			if = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_trade_center
+						has_active_production_method = pm_trade_center_trade_quantity_very_high
+					}
+				}
+				debug_log = "TE_LATE_START new_building seen with its method in [THIS.GetState.GetNameNoFormatting]"
+			}
+			else_if = {
+				limit = { has_building = building_trade_center }
+				debug_log = "TE_LATE_START new_building seen without its method in [THIS.GetState.GetNameNoFormatting]"
+			}
+			else = { debug_log = "TE_LATE_START new_building not seen in [THIS.GetState.GetNameNoFormatting]" }
 		}
 	}
 }
