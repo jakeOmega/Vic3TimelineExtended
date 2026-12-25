@@ -1092,6 +1092,17 @@ class SystemsTest(unittest.TestCase):
         for goal in ("conquer", "dominate"):
             self.assertIn(f"has_secret_goal = {{ who = scope:te_late_start_prey secret_goal = {goal} }}", text)
 
+    def test_superpowers_go_home_from_other_peoples_civil_wars(self):
+        """America and the Soviet Union fought over Yugoslavia's civil war from July 1949 to May 1950."""
+        text = (MOD / "common/scripted_effects/te_late_start_conquest.txt").read_text(encoding="utf-8-sig")
+        effect = text.split("te_late_start_keep_superpowers_apart = {")[1]
+        self.assertEqual({"dp_revolution", "dp_secession"}, set(re.findall(r"is_diplomatic_play_type = (\w+)", effect)))
+        for side in ("initiator", "target"):
+            self.assertIn(f"te_late_start_backers_go_home = {{ SIDE = {side} }}", effect)
+        pulse = (MOD / "common/on_actions/zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
+        quiet = pulse.split("te_late_start_quiet_borders = {")[1].split("\n}")[0]
+        self.assertIn("te_late_start_keep_superpowers_apart = yes", quiet)
+
     def test_wars_of_this_mod_are_not_among_the_conquests_dropped(self):
         def read(path):
             return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))

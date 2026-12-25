@@ -206,6 +206,7 @@ te_ecw_korea_month = {
 		}
 		set_global_variable = { name = te_ecw_korea_rest value = 1 days = 340 }
 		c:NKO = { trigger_event = { id = te_ecw.51 popup = yes } }
+		debug_log = "TE_LATE_START Korea: the north weighs a war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 

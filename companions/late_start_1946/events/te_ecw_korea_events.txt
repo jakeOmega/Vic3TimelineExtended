@@ -354,6 +354,7 @@ te_ecw.51 = {
 			text = te_ecw_tt_north_asks
 			c:RUS ?= { trigger_event = { id = te_ecw.52 days = 14 popup = yes } }
 		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north asks Moscow date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 5 }
@@ -373,6 +374,7 @@ te_ecw.51 = {
 			text = te_ecw_tt_north_infiltrates
 			c:SKO ?= { add_modifier = { name = te_ecw_southern_rising months = 18 } }
 		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north sends partisans date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:SKO }
 			change_relations = { country = c:SKO value = -20 }
@@ -385,6 +387,7 @@ te_ecw.51 = {
 		name = te_ecw.51.c
 		add_modifier = { name = te_ecw_build_north months = 60 }
 		custom_tooltip = te_ecw_tt_north_builds
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north builds instead date=[TimeKeeper.GetCurrentDate.GetString]" }
 		ai_chance = { base = 5 }
 	}
 }
@@ -413,6 +416,7 @@ te_ecw.52 = {
 		name = te_ecw.52.a
 		default_option = yes
 		custom_tooltip = te_ecw_tt_moscow_refuses
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow says no date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:NKO }
 			change_relations = { country = c:NKO value = -10 }
@@ -444,6 +448,7 @@ te_ecw.52 = {
 				trigger_event = { id = te_ecw.53 days = 45 popup = yes }
 			}
 		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow says yes date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:NKO }
 			change_relations = { country = c:NKO value = 15 }
@@ -471,6 +476,7 @@ te_ecw.52 = {
 			text = te_ecw_tt_moscow_waits
 			c:NKO ?= { trigger_event = { id = te_ecw.53 days = 45 popup = yes } }
 		}
+		hidden_effect = { debug_log = "TE_LATE_START Korea: Moscow leaves it to the north date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:NKO }
 			change_relations = { country = c:NKO value = -5 }
@@ -513,6 +519,7 @@ te_ecw.53 = {
 		name = te_ecw.53.b
 		default_option = yes
 		custom_tooltip = te_ecw_tt_north_holds
+		hidden_effect = { debug_log = "TE_LATE_START Korea: the north holds back date=[TimeKeeper.GetCurrentDate.GetString]" }
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = -10 }

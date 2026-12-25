@@ -51,6 +51,19 @@ After the twenty-fifth, for the next long game:
 | Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
 | The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
 
+The long game with the six new systems switched on (build 9a9ca0ee, to January 1956, no crash; five small wars and an
+organization were staged in it) showed:
+
+- **Conquests.** No great power attacked a neutral country: the plans to dominate are dropped too now.
+- **Vietnam.** The war came and ended with France expelled on June 23, 1948, after 20 months, so Hanoi may be a little strong.
+- **China.** The Nationalists won again, on June 26, 1949, after 35 months.
+- **Yugoslavia's civil war** (July 1949 to May 1950) put the United States, Japan and West Germany against the Soviet Union and East
+  Germany, which held three West German states by January 1950. All had joined the play before NATO's truce existed. Now
+  `te_late_start_keep_superpowers_apart` sends such backers home. Look for `late_start_superpowers_apart` and the `goes home=` lines. If it is
+  BROKEN, read a month later whether they left; the next thing to try is `remove_initiator_backers` and `remove_target_backers`.
+- **No Korean War.** The North asks each spring from 1950 to 1953, and Moscow may refuse, so about one game in four should have none.
+  The `TE_LATE_START Korea:` lines now give each answer.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -114,6 +127,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 | `late_start_nato_deters` | A month after NATO, with the AI playing both, America and the Soviet Union have the truce that keeps the AI from attacking across the line until 1955 | `create_bidirectional_truce` inside `every_country`, or the Soviet capital isn't in `geographic_region_europe` |
 | `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
+| `late_start_superpowers_apart` | Silent unless it comes up: the AI's America and Soviet Union backed opposite sides of a civil war, and at least one of them has left it | `leave_plays_supporting` doesn't work from a play that isn't a war yet |
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
