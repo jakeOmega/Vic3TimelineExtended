@@ -76,10 +76,14 @@ In the third test game 15 rulers were gone by February 1, because the game's AI 
 - **Prime ministers.** As parties form on the first day, the game drops their members from the governments of `data/nations/`. What was
   left often had two or three percent of the clout, and the AI replaced it, and the prime minister with it. As the
   campaign opens, before the player can look, each country gets its government back (`te_modern_start_seat_governments`) and its
-  ruler. The AI's get them again a day and nine days in if they changed, and any law begun by the other government is dropped.
-  `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 2 says whether they lasted. Parliamentary governments then stay until the country's election, or for two years where that is
+  ruler. The first tick disbands and forms parties again, which cost 22 countries their government in the fifth test game, so on January 2
+  each gets it back once more. A player's own change on the first day is left alone. The AI's get a last look nine days in,
+  and any law begun by the other government is dropped. `TE_SELF_CHECK OK|BROKEN modern_start_governments` on January 4 says whether
+  they lasted. Parliamentary governments then stay until the country's election, or for two years where that is
   further off, with 50 legitimacy in place of the votes that the parties here don't have. Players are left alone.
-- **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once.
+- **Spain.** Vanilla starts a regency in any Spanish monarchy after 1836, and removes the king. The start ends it at once, but until the first
+  tick Spain keeps the regency's form of government, where the leader of the governing group rules. Felipe VI therefore holds a second role
+  for eleven days, so that seating the government cannot make him leave.
 - **Hungary.** A vanilla event of the 1800s made it a kingdom or a presidential republic in January. It and nineteen others of its
   time are switched off (`events/00_te_modern_start_retired_events.txt`).
 - **Old age.** Vanilla has people die at 75 on average and at 90 at the latest, and whoever is past the age drawn for them dies

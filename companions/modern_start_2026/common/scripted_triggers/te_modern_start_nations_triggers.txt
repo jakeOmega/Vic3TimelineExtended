@@ -1,10 +1,14 @@
 ﻿# The 2026 start: governments and leaders
 
-# Country scope: may the script put its ruler of January 1 back? After the first day only in the AI's countries
+# Country scope: may the script put its ruler of January 1 back? A player's only until
+# the first day is over, and not once they have changed the government themselves (common/on_actions/zz_te_modern_start_nations_on_actions.txt)
 te_modern_start_may_restore = {
 	OR = {
 		is_player = no
-		NOT = { has_global_variable = te_modern_start_nations_opened }
+		NOR = {
+			has_global_variable = te_modern_start_first_day_over
+			has_variable = te_modern_start_own_government
+		}
 	}
 }
 
