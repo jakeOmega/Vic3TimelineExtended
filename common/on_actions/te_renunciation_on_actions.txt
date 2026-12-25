@@ -1,6 +1,7 @@
 ﻿# Self-check renounced_plays (docs/testing/treaty-war-goal-playtest.md): a country bound by Renunciation of War
-# started a play. The article rests on the engine asking can_start_diplomatic_plays_against for every type of play,
-# which nobody has seen. Only a failure is logged, once a game: a bound country that starts nothing may not have
+# started a play. The article rests on the engine asking can_start_diplomatic_plays_against for every type of play:
+# seen for those Prussia could start in 1836, not for enforcing a treaty article. A play script opens skips the rule
+# (seen 2026-12-25), so one of vanilla's events can log this too. Only a failure is logged, once a game: a bound country that starts nothing may not have
 # wanted to. Independence from an overlord is allowed, and dp_nuclear_exchange is a war a launch opens by script.
 # So is the play te_nz_run_play opens and wins at once, which only moves a country's own buildings to it.
 # Root = the play; scope:initiator and scope:target are the hook's own (vanilla's comment on the on-action).

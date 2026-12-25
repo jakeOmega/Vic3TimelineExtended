@@ -34,14 +34,12 @@ already has (`company_valid_trigger`).
 ## Renunciation of War (2026-12-25)
 
 A country bound by the article starts no diplomatic play and joins no side that started one
-(`docs/systems/mod_systems/treaties.md` § "Renunciation of War"). The block rests on two scripted rules, and nobody has
-seen the engine ask them for every type of play. Bind the country you play with
-`create_treaty` or a signed treaty, wait a day, and look.
+(`docs/systems/mod_systems/treaties.md` § "Renunciation of War"). Most of this was seen in game on 2026-12-25
+([steps and results](probes/renunciation_2026_12_25/README.md)): the plays a country could start before are refused, sides
+are judged rightly, and pacts stand. What is left:
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **Self-check** `renounced_plays` | No line. `TE_SELF_CHECK BROKEN renounced_plays` names the first bound country that started a play. | Find the play's type. Add `te_has_renounced_plays = no` to that play's `possible`; for a play one of vanilla's events starts, accept it. |
-| **Every type of play.** Bound, try Conquer State, a unification or leadership play, and enforcing a treaty article. | Each is grayed, with "Not bound by a Renunciation of War". | As above. If the engine doesn't ask the rule at all, fall back to `country_disallow_aggressive_plays_bool` and accept that pacts end. |
-| **Joining.** Bound, open a play between two others that you could join. | The side that started it can't be joined; the defender can. | `scope:initiator` isn't the side's leader here: drop the join rule and say so in the article's text. |
-| **Pacts stand.** Bind a country with an alliance, a defensive pact and an embargo. | All three are there a month later. | Something else reads the marker; look for it with `scripts/query.py references`. |
-| **A bound subject** seeks independence. | The play opens. | The exemption `is_direct_subject_of` isn't reached. |
+| **Self-check** `renounced_plays` | No line in ordinary play. `TE_SELF_CHECK BROKEN renounced_plays` names the first bound country that started a play. | Find the play's type. Add `te_has_renounced_plays = no` to that play's `possible`; for a play one of vanilla's events starts, accept it (script skips the rule). |
+| **Enforcing a treaty article.** Bound, demand an article of a country by a play. | Refused, with "Not bound by a Renunciation of War". | Add `te_has_renounced_plays = no` to `dp_default_treaty_article`'s `possible`. |
+| **A bound subject** at 90 Liberty Desire seeks independence. | The play opens. | The exemption `is_direct_subject_of` isn't reached. |

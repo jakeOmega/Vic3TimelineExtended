@@ -1,0 +1,11 @@
+# Run as a subject of Great Britain (`tag BIC`): the overlord as target, and the denial that opens dp_independence.
+add_technology_researched = international_relations
+set_variable = { name = te_qa_c1 value = c:GBR }
+set_variable = { name = te_qa_c2 value = c:DEN }
+set_variable = { name = te_qa_c3 value = c:SWE }
+set_relations = { country = c:GBR value = -40 }
+create_diplomatic_catalyst = {
+	type = catalyst_autonomy_increase_denied
+	target = c:GBR
+}
+debug_log = "TE_QA_RW subject ready"
