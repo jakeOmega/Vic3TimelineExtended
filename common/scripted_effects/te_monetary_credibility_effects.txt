@@ -37,6 +37,12 @@ te_mon_credibility_monthly = {
 			has_variable = te_mon_dollarised
 			var:te_mon_dollarised = 1
 		}
+		# change_variable does not create a variable, so the count starts here:
+		# a country dollarized at peace has none, nor has one stuck in an older save.
+		if = {
+			limit = { NOT = { has_variable = te_mon_dollarised_quiet_months } }
+			set_variable = { name = te_mon_dollarised_quiet_months value = 0 }
+		}
 		if = {
 			limit = {
 				is_at_war = no
