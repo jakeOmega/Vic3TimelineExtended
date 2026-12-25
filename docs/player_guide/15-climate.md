@@ -468,7 +468,9 @@ each needing its technology, and steps down a tier when the will falls 15 below
 the tier it holds. Because capture is paid at home and helps everyone, a country
 also weighs its own stake: up to 10 points against for a negligible emitter, up
 to 10 for one making a tenth or more of the world's emissions, and 15 more while
-an emissions treaty binds it. It doesn't start Aerosol
+an emissions treaty binds it. The equipment's cost counts against it too: 4
+points for each 1% of GDP the first tier would take, at most 30, so a poor
+country that burns much coal and oil usually holds back. It doesn't start Aerosol
 Injection in default or once the haze is as thick as it can get, and stops it in
 default. Between the two it leaves the policy alone, so an election doesn't flip
 policies back and forth.
