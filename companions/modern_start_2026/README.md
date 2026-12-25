@@ -44,7 +44,7 @@ What is in it:
 - **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
   southern Yemen, the return to the Moon, and Bougainville
   ([docs/disputes_method.md](docs/disputes_method.md)).
-- **Relations:** who was on good or bad terms ([docs/ties_method.md](docs/ties_method.md)).
+- **Relations and embargoes:** who was on good or bad terms, and who kept sanctions on whom ([docs/ties_method.md](docs/ties_method.md)).
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.

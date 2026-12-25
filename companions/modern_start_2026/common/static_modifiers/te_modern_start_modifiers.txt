@@ -49,3 +49,10 @@ te_modern_start_static_front = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	unit_army_defense_mult = 0.5
 }
+
+# On each country that opens with embargoes, times their number, for five years. An embargo costs 100 influence, and a country that
+# has kept its sanctions for years has long since found the room for them
+te_modern_start_sanctions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 100
+}

@@ -1,5 +1,6 @@
 ﻿# A copy of a trigger of the main mod's irredentism_triggers.txt with one test added. This file sorts before that one, and the first
 # definition of a scripted trigger wins. test_modern_start_forces.py fails when the main mod's changes.
+# Each load logs one `Duplicated key` line naming the main mod's copy, which is the one left out: expected, and harmless.
 
 # Country scope (ROOT only): may this country press others of its culture for land? Today's countries share cultures and homelands
 # widely. In the sixth test game Venezuela handed Zulia to Colombia by treaty in August 2026, the peaceful answer to the demand of
