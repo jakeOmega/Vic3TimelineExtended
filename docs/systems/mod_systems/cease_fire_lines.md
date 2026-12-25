@@ -19,7 +19,7 @@ cease-fire order and peacekeepers (`docs/systems/un_redesign_design.md`) feed it
 
 **Offer an Armistice** (`te_cfl_armistice_action`, `common/diplomatic_actions/te_cease_fire_actions.txt`): an action with
 approval and no pact, between the two countries that began a war, after 6 months, where one occupies a state of the other
-that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, secessions, wars of independence, colonial wars),
+that is not its capital. Never in a rising (`te_cfl_is_rising`: civil wars, vanilla's Russian factions, secessions, wars of independence, colonial wars),
 nor between an overlord and its subject, nor for a country whose own script draws its line (`te_cfl_own_script`, a hook for
 the 1946 companion).
 
@@ -29,7 +29,8 @@ the 1946 companion).
 - **Only the two signers trade land.** An ally hasn't been asked, so what it lost or holds goes back, its war goals lapse, and
   it gets a five-year truce with every enemy (`te_cfl_truce_for_all`).
 - **The offer lists what it trades**, state by state, with the infamy each side takes on (`te_cfl_show_trade`). One trigger,
-  `te_cfl_state_would_go`, decides what is shown, what the AI weighs and what moves.
+  `te_cfl_state_would_go`, decides what is shown, what the AI weighs and what moves. In a region where each holds the other's
+  part, both parts go back.
 - **The loser keeps a claim** on each state. **The taker pays the full infamy** of a conquest (`state_infamy_value`). States come
   unincorporated, as after any conquest.
 - **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim (`te_cfl_ordered_out_of`), so
@@ -39,7 +40,7 @@ the 1946 companion).
   (the stalemate countdown, or a war goal of its own that is stalled), +20 at war support of 25 or less, +10 for an anti-war
   movement, +10 for each year up to four, +25 when a UN order tells it to stop attacking this enemy, +15 in default, +20 at 30%
   occupied, -60 when it holds 40% of the enemy, -1 for each percent of its people behind the line, and -1 for each point of
-  infamy that the land would put it past 50.
+  the land's infamy that would put it past 50.
 
 ## The line
 
@@ -65,7 +66,8 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
   Shots Across the Line (`te_cfl.3`), and for a divided people Families on Both Sides (`te_cfl.5`).
 - **At 60 or more, and from 24 months, an incident is a pretext** (`te_cfl.3.c`): the truce ends at no price and a play for a
   claimed state opens, at the play's own infamy. This is the only way the AI breaks a truce (`te_cfl_ai_would_break`: 1.5
-  times the army of the other side and its protector together, no truce with that protector, solvent).
+  times the army of the other side and its protector together, no truce with that protector, solvent). Only who vanilla lets
+  open the play can use it or the button (`te_cfl_can_demand`), so a puppet can't.
 - **At 20 or less for 60 months in all**, the line is an ordinary border.
 - **`je_te_cease_fire_line`** shows it and holds the buttons, which the AI presses too: Offer to Extend the Truce, Fortify the
   Line / Stand Down, Offer to Recognize the Line, Ask for the Other Half, and Break the Cease-Fire (players only, from 24
@@ -80,7 +82,8 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 `te_cfl_divided` is true where the two share a primary culture.
 
 - **A rival government** (`te_cfl.2`, `te_cfl_set_up_government`): the side that took more land can make a puppet of the part that is the
-  loser's people's homeland, if 250,000 live there, it is nobody's subject and it isn't of that people itself. It keeps the
+  loser's people's homeland, if 250,000 live there, vanilla lets it have a puppet (a minor power or higher, not unrecognized, nobody's subject)
+  and it isn't of that people itself. It keeps the
   rest, and gets half its infamy back. The line moves to run between the two halves. The old country keeps its claims, and the new one
   claims the old one's capital.
 - **The protector stays in it.** While a half made this way (`te_cfl_set_up`) is a subject, the free half can ask its protector to give it up
@@ -109,9 +112,28 @@ where most divided countries of the Cold War come from, since a civil war or a w
 
 A demilitarized zone that can be violated is left out (owner, December 18).
 
-## What two reviews changed (2026-12-25)
+## What the adversarial reviews changed (2026-12-25)
 
-ROUND2
+Three reviewers in turn, each new to the design. What held up:
+
+- **Land trades between the two signers only**, at the full infamy instead of a cheaper one, and never against a UN order. The
+  first draft was a cheap way to take land, allies' included.
+- **Tension comes from relations, rivalry, fortifications and time.** The first draft ran on its own events. Several of those,
+  and a truce that renewed itself for ever, are gone.
+- **A way back to war that isn't free**: 24 months at least, and the play's own infamy.
+- **Reunification stays with Irredentism.** Only a half that a protector set up can be asked for here.
+- **The offer shows** each state and the infamy, the AI weighs both, and the protector's army too. Allies get a truce.
+- **A rival government** takes only the loser's homelands, and only a country that vanilla lets have a puppet can set one up.
+- **Every late answer is checked again**, since a popup can stand for three months.
+
+What was rejected:
+
+- *Use vanilla's stalemate ending as the start of a line.* It enforces the war goals and hands back the rest, so nothing is left
+  to divide.
+- *`end_play` and a state's `controller` are unproven.* Vanilla uses both (the Texan war, the Russian Civil War). Each has a
+  self-check.
+- *Drop Fortify, or limit it to the line.* It is the one cost and choice between crises, and the engine has no army defense by state.
+- *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce.
 
 ## Before switching it on
 

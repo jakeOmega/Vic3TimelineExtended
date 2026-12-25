@@ -30,6 +30,25 @@ te_cfl.92 = {
 	}
 }
 
+# Hidden: two self-checks, days after what they check.
+te_cfl.93 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_cfl_check_government = yes
+	}
+}
+
+te_cfl.94 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_cfl_check_demand = yes
+	}
+}
+
 # The Guns Fall Silent: both sides, as the line begins.
 te_cfl.1 = {
 	type = country_event
@@ -77,11 +96,19 @@ te_cfl.1 = {
 				add = 1
 			}
 		}
-		custom_tooltip = te_cfl_fortify_button_tt
-		hidden_effect = {
-			set_variable = te_cfl_fortified
-			set_variable = { name = te_cfl_posture_lock days = te_cfl_posture_days }
-			te_cfl_refresh = yes
+		if = {
+			limit = {
+				te_cfl_line_with = { THEM = scope:te_cfl_them }
+			}
+			custom_tooltip = te_cfl_fortify_button_tt
+			hidden_effect = {
+				set_variable = te_cfl_fortified
+				set_variable = { name = te_cfl_posture_lock days = te_cfl_posture_days }
+				te_cfl_refresh = yes
+			}
+		}
+		else = {
+			custom_tooltip = te_cfl_lapsed_tt
 		}
 		ig:ig_armed_forces ?= {
 			add_modifier = {
@@ -147,7 +174,7 @@ te_cfl.2 = {
 		}
 		if = {
 			limit = {
-				te_cfl_stands = yes
+				te_cfl_line_with = { THEM = scope:te_cfl_them }
 				te_cfl_can_set_up_government = { LOSER = scope:te_cfl_them }
 			}
 			custom_tooltip = te_cfl.2.b_tt
@@ -347,7 +374,9 @@ te_cfl.7 = {
 			}
 		}
 		if = {
-			limit = { te_cfl_stands = yes }
+			limit = {
+				te_cfl_line_with = { THEM = scope:te_cfl_them }
+			}
 			custom_tooltip = te_cfl.7.a_tt
 			te_cfl_shift = { WAY = subtract N = 20 }
 			hidden_effect = { te_cfl_extend_truce = yes }
@@ -422,7 +451,9 @@ te_cfl.10 = {
 			}
 		}
 		if = {
-			limit = { te_cfl_stands = yes }
+			limit = {
+				te_cfl_line_with = { THEM = scope:te_cfl_them }
+			}
 			custom_tooltip = te_cfl_recognized_effect_tt
 			change_relations = {
 				country = scope:te_cfl_them

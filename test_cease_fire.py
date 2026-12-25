@@ -70,7 +70,7 @@ class SwitchTests(unittest.TestCase):
 
 class RecordTests(unittest.TestCase):
     TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
-                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_refused"}
+                           "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -127,13 +127,26 @@ class ArmisticeTests(unittest.TestCase):
 
     def test_an_accepted_offer_asks_again_whether_it_stands(self):
         """An answer can come three months after the question."""
-        for n in (2, 3, 7, 10, 12):
+        for n in (1, 2, 3, 7, 10, 12):
             with self.subTest(event=n):
                 self.assertIn("te_cfl_lapsed_tt", _block(EVENTS, f"te_cfl.{n}"))
 
     def test_nobody_breaks_an_armistice_before_two_years(self):
         self.assertIn("te_cfl_break_wait", _block(TRIGGERS, "te_cfl_near_war"))
         self.assertIn("te_cfl_break_wait", _block(BUTTONS, "te_cfl_break_button"))
+
+    def test_a_puppet_can_not_open_the_play(self):
+        self.assertIn("aggressive_diplomatic_plays_permitted = yes", _block(TRIGGERS, "te_cfl_can_demand"))
+
+    def test_a_late_answer_is_about_the_same_line(self):
+        for n in (1, 2, 7, 10):
+            with self.subTest(event=n):
+                self.assertIn("te_cfl_line_with = { THEM = scope:te_cfl_them }", _block(EVENTS, f"te_cfl.{n}"))
+
+    def test_infamy_weighs_no_more_than_the_land_costs(self):
+        """A country at 80 infamy that gains nothing has nothing to fear from signing."""
+        self.assertRegex(_block(VALUES, "te_cfl_w_infamy"),
+                         r"min = \{\s*value = te_cfl_sign_infamy\s*multiply = -1\s*\}")
 
     def test_the_ai_counts_the_protectors_army(self):
         self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_ai_army_needed"))
@@ -142,6 +155,7 @@ class ArmisticeTests(unittest.TestCase):
         self.assertIn("te_cfl_is_rising = no", _block(TRIGGERS, "te_cfl_is_war_of"))
         rising = _block(TRIGGERS, "te_cfl_is_rising")
         for play in ("dp_revolution", "dp_secession", "dp_independence", "dp_te_independence_war",
+                     "dp_unify_russia",
                      "dp_te_colonial_uprising"):
             self.assertRegex(rising, rf"\b{play}\b")
 

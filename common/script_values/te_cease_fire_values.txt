@@ -29,7 +29,10 @@ te_cfl_people_lost = {
 	value = 0
 	save_temporary_scope_as = te_cfl_v_owner
 	every_scope_state = {
-		limit = { te_cfl_state_would_go = { OWNER = scope:te_cfl_v_owner } }
+		limit = {
+			te_cfl_state_would_go = { OWNER = scope:te_cfl_v_owner }
+			controller ?= { te_cfl_on_the_table = yes }
+		}
 		add = state_population
 	}
 	divide = {
@@ -44,7 +47,10 @@ te_cfl_people_lost = {
 te_cfl_sign_infamy = {
 	value = 0
 	every_country = {
-		limit = { has_war_with = root }
+		limit = {
+			has_war_with = root
+			te_cfl_on_the_table = yes
+		}
 		save_temporary_scope_as = te_cfl_v_owner
 		every_scope_state = {
 			limit = {
@@ -70,12 +76,16 @@ te_cfl_w_lost = {
 	value = te_cfl_people_lost
 	multiply = -1
 }
-# What the land would cost it past 50 infamy.
+# The infamy of the land it would gain, as far as it goes past 50.
 te_cfl_w_infamy = {
 	value = 50
 	subtract = infamy
 	subtract = te_cfl_sign_infamy
 	max = 0
+	min = {
+		value = te_cfl_sign_infamy
+		multiply = -1
+	}
 }
 te_cfl_w_beaten = 20
 te_cfl_w_winning = -60

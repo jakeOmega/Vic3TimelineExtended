@@ -15,7 +15,8 @@ te_cease_fire_on = {
 # ---------------------------------------------------------------------------
 
 # Scope: diplomatic play. A war that $A$ and $B$ began against each other. Never a
-# people's rising against its own rulers: those have endings of their own.
+# people's rising against its own rulers: those have endings of their own, and
+# vanilla's Russian Civil War ends its factions' truces.
 te_cfl_is_war_of = {
 	is_war = yes
 	te_cfl_is_rising = no
@@ -42,6 +43,7 @@ te_cfl_is_rising = {
 		is_diplomatic_play_type = dp_polish_uprising
 		is_diplomatic_play_type = dp_native_uprising
 		is_diplomatic_play_type = dp_taiping_rebellion
+		is_diplomatic_play_type = dp_unify_russia
 		is_diplomatic_play_type = dp_te_independence_war
 		is_diplomatic_play_type = dp_te_colonial_war
 		is_diplomatic_play_type = dp_te_colonial_uprising
@@ -56,6 +58,7 @@ te_cfl_may_sign = {
 	is_secessionist = no
 	NOT = { is_country_type = decentralized }
 	NOT = { has_variable = decol_iw_metropole }
+	NOT = { has_variable = rcw_russian_faction }
 	NOT = { has_variable = te_cfl_pending }
 	NOT = { has_variable = te_cfl_own_script } # REVIEWED 2026-12-25: set by another mod whose script draws its own line (the 1946 companion); nothing here sets it
 }
@@ -82,12 +85,35 @@ te_cfl_began_war_with = {
 
 # Scope: state. The next armistice of $OWNER$, its owner, would leave it with the
 # country that holds it. What marks the land (te_cfl_mark_land), what the offer
-# lists and what the AI weighs all read this.
+# lists and what the AI weighs all read this. In a region where each side holds the
+# other's part, both parts go back: the first to change hands would merge with the other.
 te_cfl_state_would_go = {
 	is_capital = no
 	controller ?= {
 		te_cfl_began_war_with = { OTHER = $OWNER$ }
 		NOT = { te_cfl_ordered_out_of = { VICTIM = $OWNER$ } }
+		save_temporary_scope_as = te_cfl_t_taker
+	}
+	state_region = {
+		NOT = {
+			any_scope_state = {
+				owner ?= scope:te_cfl_t_taker
+				controller ?= $OWNER$
+			}
+		}
+	}
+}
+
+# Scope: country. Where the armistice action weighs an offer, one of its two sides, so
+# that a second war of either isn't counted. Elsewhere (the offer's text), anyone.
+te_cfl_on_the_table = {
+	OR = {
+		NOT = { exists = scope:target_country }
+		this = scope:target_country
+		AND = {
+			exists = scope:actor
+			this = scope:actor
+		}
 	}
 }
 
@@ -158,6 +184,13 @@ te_cfl_stands = {
 	}
 }
 
+# Scope: country. Its line stands, and is still the one with $THEM$: a popup can be
+# answered three months after it opened.
+te_cfl_line_with = {
+	te_cfl_stands = yes
+	var:te_cfl_other ?= $THEM$
+}
+
 # Scope: state. Land its owner took at the armistice and still holds.
 te_cfl_state_is_held = {
 	has_variable = te_cfl_held
@@ -223,9 +256,17 @@ te_cfl_has_claim_across = {
 # ---------------------------------------------------------------------------
 
 # Scope: the holder. It can set up a government for $LOSER$'s people: enough of them
-# in the land it took, in a country that may have subjects and is not of that people.
+# in the land it took, in a country that is not of that people and that vanilla lets
+# have a puppet (subject_type_puppet).
 te_cfl_can_set_up_government = {
 	is_subject = no
+	can_have_subjects = yes
+	country_rank >= rank_value:minor_power
+	OR = {
+		is_country_type = recognized
+		is_country_type = colonial
+		is_country_type = company
+	}
 	NOT = { te_cfl_same_people = { OTHER = $LOSER$ } }
 	$LOSER$ = { save_temporary_scope_as = te_cfl_t_kin }
 	te_cfl_kin_held >= te_cfl_government_min_people
@@ -286,8 +327,21 @@ te_cfl_near_war = {
 	te_cfl_can_demand = yes
 }
 
+# Scope: country with a line, ROOT. It may open dp_return_state across it: the tests are
+# vanilla's for that play. A puppet may not.
 te_cfl_can_demand = {
 	te_cfl_has_claim_across = yes
+	aggressive_diplomatic_plays_permitted = yes
+	var:te_cfl_other ?= {
+		relations:root < relations_threshold:cordial
+		trigger_if = {
+			limit = {
+				is_subject = yes
+				exists = overlord
+			}
+			overlord = { relations:root < relations_threshold:cordial }
+		}
+	}
 	is_diplomatic_play_committed_participant = no
 	var:te_cfl_other ?= { is_diplomatic_play_committed_participant = no }
 }

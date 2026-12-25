@@ -1,8 +1,8 @@
 ﻿# ============================================================================
 # OFFER AN ARMISTICE (docs/systems/mod_systems/cease_fire_lines.md)
 # One of the two countries that began a war offers the other a line where the
-# armies stand, for the states they hold of each other. No pact: te_cfl.90 to .92 end the war, move the land and open the
-# line over the next days (te_cease_fire_effects.txt).
+# armies stand, for the states they hold of each other. No pact: te_cfl.90 to .92 end
+# the war, move the land and open the line over the next days (te_cease_fire_effects.txt).
 # ============================================================================
 te_cfl_armistice_action = {
 	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
@@ -55,7 +55,7 @@ te_cfl_armistice_action = {
 		custom_tooltip = {
 			text = te_cfl_need_not_refused_tt
 			NAND = {
-				has_variable = te_cfl_refused
+				has_variable_list = te_cfl_refusers
 				is_target_in_variable_list = { name = te_cfl_refusers target = scope:target_country }
 			}
 		}
@@ -79,12 +79,7 @@ te_cfl_armistice_action = {
 	decline_effect = {
 		custom_tooltip = te_cfl_armistice_declined_tt
 		hidden_effect = {
-			if = {
-				limit = { NOT = { has_variable = te_cfl_refused } }
-				clear_variable_list = te_cfl_refusers
-			}
-			set_variable = { name = te_cfl_refused days = 180 }
-			add_to_variable_list = { name = te_cfl_refusers target = scope:target_country }
+			add_to_variable_list = { name = te_cfl_refusers target = scope:target_country days = 180 }
 		}
 	}
 

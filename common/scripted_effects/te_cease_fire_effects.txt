@@ -225,8 +225,17 @@ te_cfl_draw_line = {
 		}
 	}
 	else = {
-		scope:te_cfl_a = { clear_variable_list = te_cfl_regions }
-		scope:te_cfl_b = { clear_variable_list = te_cfl_regions }
+		te_cfl_forget_signing = { SIGNER = scope:te_cfl_a }
+		te_cfl_forget_signing = { SIGNER = scope:te_cfl_b }
+	}
+}
+
+# Any scope. The armistice came to nothing.
+te_cfl_forget_signing = {
+	$SIGNER$ = {
+		clear_variable_list = te_cfl_regions
+		clear_variable_list = te_cfl_mixed_regions
+		clear_variable_list = te_cfl_foes
 	}
 }
 
@@ -295,6 +304,7 @@ te_cfl_open_side = {
 te_cfl_shelve_told = {
 	var:te_cfl_other ?= { post_notification = te_cfl_faded_notice }
 	te_cfl_shelve = yes
+	te_cfl_clear = yes
 }
 
 # Scope: country. Its line ends for both, with no word to anyone.
@@ -348,9 +358,19 @@ te_cfl_month = {
 			}
 			set_variable = te_cfl_lead
 		}
-		# A revolution's winner has the variables without the entry.
+		# A revolution's winner has the variables without the entry. If the last add did
+		# nothing, say so once a game.
 		if = {
 			limit = { NOT = { has_journal_entry = je_te_cease_fire_line } }
+			if = {
+				limit = {
+					has_variable = te_cfl_entry_added
+					NOT = { has_global_variable = te_cfl_entry_missing }
+				}
+				set_global_variable = te_cfl_entry_missing
+				debug_log = "TE_SELF_CHECK BROKEN cfl_entry_back country=[THIS.GetCountry.GetNameNoFormatting] (add_journal_entry didn't bring the entry back, so this country has a line with no buttons) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			set_variable = { name = te_cfl_entry_added days = 45 }
 			add_journal_entry = { type = je_te_cease_fire_line }
 		}
 		if = {
@@ -486,8 +506,8 @@ te_cfl_mirror_tension = {
 # --- The rival government ----------------------------------------------------
 
 # Scope: ROOT, the holder; scope:te_cfl_them, the country the land was taken from
-# (te_cfl.2). Its people's homelands among the held states become a country of the loser's people under our
-# protection, and the line runs between the two halves from now on.
+# (te_cfl.2). Its people's homelands among the held states become a country of that people
+# under our protection, and the line runs between the two halves from now on.
 te_cfl_set_up_government = {
 	save_scope_as = te_cfl_patron
 	scope:te_cfl_them = { save_scope_as = te_cfl_t_kin }
@@ -557,7 +577,7 @@ te_cfl_set_up_government = {
 				capital.state_region = { add_claim = scope:te_cfl_new }
 				post_notification = te_cfl_government_notice
 			}
-			debug_log = "TE_SELF_CHECK OK cfl_rival_government new=[SCOPE.sCountry('te_cfl_new').GetNameNoFormatting] patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			trigger_event = { id = te_cfl.93 days = 3 }
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN cfl_rival_government patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] (create_dynamic_country made nothing, so the land stays ours) date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -694,7 +714,37 @@ te_cfl_break = {
 			target_state = scope:te_cfl_goal
 		}
 	}
+	trigger_event = { id = te_cfl.94 days = 2 }
 	te_cfl_refresh = yes
+}
+
+# Scope: ROOT, the protector, three days after te_cfl_set_up_government (te_cfl.93).
+te_cfl_check_government = {
+	if = {
+		limit = {
+			scope:te_cfl_new ?= { is_subject_of = ROOT }
+		}
+		debug_log = "TE_SELF_CHECK OK cfl_rival_government new=[SCOPE.sCountry('te_cfl_new').GetNameNoFormatting] patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN cfl_rival_government patron=[SCOPE.sCountry('te_cfl_patron').GetNameNoFormatting] (the new country isn't the patron's puppet) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: ROOT, who broke the cease-fire two days ago (te_cfl.94).
+te_cfl_check_demand = {
+	if = {
+		limit = {
+			any_diplomatic_play = {
+				initiator_is = ROOT
+				target_is = scope:te_cfl_y
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK cfl_demand_opened a=[SCOPE.sCountry('te_cfl_x').GetNameNoFormatting] b=[SCOPE.sCountry('te_cfl_y').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN cfl_demand_opened a=[SCOPE.sCountry('te_cfl_x').GetNameNoFormatting] b=[SCOPE.sCountry('te_cfl_y').GetNameNoFormatting] (the truce ended and no diplomatic play opened) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 }
 
 # Scope: ROOT = THIS = a civil war's winner (te_civil_war_on_won; var:te_cw_rebels_won,
