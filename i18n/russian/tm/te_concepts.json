@@ -4287,13 +4287,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "ru": "Статическая оценка — это оценка доходов при сегодняшней экономике, а не прогноз. Поступления по каждой строке бюджета сегодня масштабируются по ставке, которую задают действующий закон и проект в соответствующем месяце, относительно ставки, действовавшей на момент снимка экономики. Оценка предполагает, что группы населения, зарплаты, цены и покупки остаются прежними.\\n\\nПоступления считаются там, где их собирает закон. Часть налога может передаваться дальше через цены и зарплаты.\\n\\nУ оценки такие ограничения:\\n• Она не учитывает облагаемые товары и сельскохозяйственные льготы.\\n• Она принимает прочие модификаторы сбора неизменными.\\n• Любой налог вне кодекса, который собирает та же строка бюджета, она масштабирует вместе с налогами кодекса.\\n\\nСельский сбор и подушный налог делят строку «Подушный налог». Пока собираются оба, строка показывает диапазон, допускаемый любым разделом между ними. По той же причине введение или отмена сельского сбора или подушного налога переносит часть плательщиков другого. Поступления могут отставать от новой ставки несколько дней после вступления её в силу."
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "ru": "Армейский переворот — это [concept_coup|l], который армия начинает по собственной причине. Кто может его начать и как он проходит, решают правила базовой игры: командиру нужны лояльность ниже 25 и достаточная [Concept('concept_coup_strength','сила переворота')] против [Concept('concept_coup_resistance','устойчивости к переворотам')] страны.\\n\\nПричина у армии есть, когда:\\n• Страна проиграла войну за последние 5 лет, если только в ней не [concept_te_new_government|l]\\n• Революция прошла половину пути к началу\\n• Армия 2 года сражается с мятежом\\n• Страна находится в дефолте\\n• Иностранная операция «Смена режима» в стране вышла на полную мощность\\n\\nКаждая причина даёт такому командиру шанс 1% в месяц выступить, но не более 3%. После окончания переворота страна 5 лет в безопасности."
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "ru": "Опора в армии показывает, сколько командиров вывели бы свои войска на защиту лидера.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Этот уровень отсчитывается от средней лояльности наших командиров, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, и прибавляет:\\n• Лидер из числа командиров: +10\\n• Показательный процесс за последние 3 года: +10\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на армию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5\\n\\nКаждые 20 пунктов выше 50 добавляют 1 к нашей устойчивости к переворотам, а каждые 20 пунктов ниже 50 отнимают 1."
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "ru": "Опора в армии показывает, сколько командиров вывели бы свои войска на защиту лидера.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. Этот уровень отсчитывается от средней лояльности наших командиров, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, и прибавляет:\\n• Лидер из числа командиров: +10\\n• Показательный процесс за последние 3 года: +10\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Иначе — соглашение о перемирии за последние 3 года, лишившее нас большего числа людей, чем принёсшее: -10\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на армию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5\\n\\nКаждые 20 пунктов выше 50 добавляют 1 к нашей устойчивости к переворотам, а каждые 20 пунктов ниже 50 отнимают 1."
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "ru": "Опора в партии показывает, сколько партийных функционеров встали бы на сторону лидера в борьбе за пост.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Этот уровень отсчитывается от 45 и прибавляет:\\n• [concept_legitimacy]: до 10 в любую сторону, считая от 50\\n• Популярность лидера: до 10 в любую сторону\\n• Годы у власти: по 1 за каждый, не более 15\\n• Коллективное руководство: +10\\n• Подобранный съезд: +10\\n• Открытый съезд: -5\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на партию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "ru": "Опора в партии показывает, сколько партийных функционеров встали бы на сторону лидера в борьбе за пост.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. Этот уровень отсчитывается от 45 и прибавляет:\\n• [concept_legitimacy]: до 10 в любую сторону, считая от 50\\n• Популярность лидера: до 10 в любую сторону\\n• Годы у власти: по 1 за каждый, не более 15\\n• Коллективное руководство: +10\\n• Подобранный съезд: +10\\n• Открытый съезд: -5\\n• Победа в войне за последние 3 года: +10\\n• Поражение в войне за последние 3 года: -20\\n• Иначе — соглашение о перемирии за последние 3 года, лишившее нас большего числа людей, чем принёсшее: -10\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на партию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4386,6 +4390,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "ru": "Светило — это учёный, деятель искусства, звезда или первопроходец, сделавший себе имя. Учёный даёт стране, где живёт, #P +5%#! к показателю «$country_tech_research_speed_mult$», а деятель искусства — #P +5%#! к показателю «$building_group_bg_arts_throughput_add$». Получение [Concept('concept_te_world_prize','Всемирной премии')] удваивает это. Звезда даёт #P +3%#! к показателю «$country_mass_migration_attraction_mult$» и #P +3%#! к показателю «$country_cultural_pull_mult$». Первопроходец даёт #P +5%#! [Concept('concept_prestige','престижа')], и за десять лет бонус угасает до #P +1%#!, а астронавт — ещё и #P +3%#! к показателю «$country_space_race_progress_mult$».\\n\\nУчёные и деятели искусства чаще появляются в странах с хорошими школами. Кинозвёзды, певцы и спортсмены появляются, когда в стране изучена технология $film$, и чаще там, где многие живут хорошо. Спортсмен уходит из спорта через десять лет. Первопроходца рождает великое свершение: экспедиция, перелёт или пилотируемый полёт в космос. Светило переезжает за границу, когда [concept_te_lum_appeal|l] другой страны в течение года остаётся выше, чем у нынешней. В первые два года в стране они не собираются уезжать. На вкладке «Нация» окна Timeline Extended перечислены наши светила и то, что могло бы их удержать."
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "ru": "Правительство считается новым в течение 5 лет после того, как переворот, революция или отделение приводят его к власти. Переворот, оставивший на троне монарха, учитывается, только если он положил конец выборам. Пока правительство новое, другие страны могут его не признавать. Страна, которая ничего не делает, признаёт его.\\n\\nКаждое непризнание стоит правительству [Concept('concept_legitimacy','легитимности')]:\\n• Великая держава: 3\\n• Крупная держава: 2\\n• Любая другая страна: 1, а всех их вместе — не более 3\\n\\nВсего не более 10. Каждую половину народа, разделённого линией прекращения огня, можно не признавать, пока существует эта линия, и тогда всего не более 5, если её правительство не новое. Наше собственное правительство сейчас теряет #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!.\\n\\nНепризнанное правительство может спустя год попросить о признании. Если другая страна согласится, ей будут должны [Concept('concept_obligation','обязательство')]."
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "ru": "Неприсоединение — это обещание страны не вступать в лагерь ни одной из сверхдержав. Неприсоединившаяся страна не состоит в блоке и не имеет союза или оборонительного пакта ни с одной из них.\\n\\nЕё Положение при каждой сверхдержаве начинается с 20 плюс половина отношений с ней. Договор о помощи, инвестициях, торговле или оружии прибавляет 25, сколько бы таких договоров ни было. Оружие, присланное на войну, прибавляет 20.\\n\\nЕё Вес следует за меньшим из двух Положений и достигает полной величины при 50. Вес на 50% ниже при Накале 0 и для великой державы. Он на 25% выше при наличии места в организации стран вне блоков.\\n\\nЭто обещание повышает сопротивление рычагам влияния. Вес приносит престиж и распространение технологий. Отказ от обещания на 5 лет отнимает престиж, и страна не может дать его вновь в течение 10 лет."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -5058,6 +5070,10 @@
  "concept_te_rebellion_desc": {
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "ru": "Мятеж — это то, к чему прибегает [concept_political_movement|l], когда оно достаточно разгневано, чтобы сражаться, но ещё не настолько сильно, чтобы начать [Concept('concept_civil_war','гражданскую войну')]. Его люди берутся за оружие в сельской местности тех областей, где они живут. Мятеж никогда не начинается в столице.\\n\\nДвижение может поднять мятеж при [Concept('concept_activism','активизме')] от 65%. Если у него есть организация, достаточно 50%, но только после того, как эта организация достигла вооружённой [Concept('concept_te_pa_org_stage','стадии организации')].\\n\\nМятеж измеряется показателем «[concept_te_reb_ground]». Он длится, пока армия не разобьёт его, его люди не успокоятся или он не перерастёт в [Concept('concept_civil_war','гражданскую войну')]."
+ },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "ru": "Накал показывает, насколько плохо ладят две сверхдержавы, от 0 до 100. Это два самых сильных враждующих лидера блоков государств.\\n\\nНакал меняется на 1 в месяц, стремясь к определённому уровню. Уровень начинается с 25. Он падает на 1 за каждые 3 пункта отношений между двумя сторонами и растёт на 1 за каждые 3 пункта ниже 0. Противоположные идеологии прибавляют 15. Обязательство не применять ядерное оружие отнимает 5, а договор об ограничении вооружений — 10.\\n\\nВойна между ними повышает его на 2 в месяц. Прочие их действия друг против друга повышают Накал сразу:\\n  Ядерный кризис между ними: 15\\n  Война с членом чужого блока: 10\\n  Оружие врагу друзей соперника: 8\\n  Раскрытая тайная операция: 5\\n\\nВысокий Накал даёт обеим сторонам больше рычагов влияния, более дорогие военные товары и меньше влияния. Ниже 40 они получают легитимность и быстрее теряют дурную славу. При 30 и менее между ними разрядка."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -14352,12 +14368,12 @@
   "ru": "• Названная колония сразу и навсегда переходит к получателю вместе со своей специализацией и открытиями.\\n• Она остаётся за получателем и после окончания договора."
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] и наша страна подписали перемирие. Боевые действия прекращаются сегодня."
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] и наша страна договорились о перемирии. Соглашение будет подписано, как только это одобрят все союзники, чьё согласие обязательно."
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] и страна [TARGET_COUNTRY.GetName] подписали перемирие. Теперь их разделяет линия прекращения огня."
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] и страна [TARGET_COUNTRY.GetName] договорились о перемирии. Соглашение будет подписано, как только это одобрят все союзники, чьё согласие обязательно."
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14855,6 +14871,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "ru": "Применяется из консоли тестирования силового блока. Заменяет четыре технологии, каждая из которых добавляет ячейку принципа."
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "ru": "Страна [GetGlobalVariable('te_spr_a').GetCountry.GetName] и страна [GetGlobalVariable('te_spr_b').GetCountry.GetName] возглавляют каждая свой лагерь, и обе хотели бы видеть нас в нём. Мы можем провозгласить [Concept('concept_te_non_alignment','неприсоединение')] и иметь дело с обеими."
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "ru": "При выключенном игровом правиле «Рыночное строительство» каждая страна получает это строительство сверх того, что дают её стройплощадки, так что страна, у которой их нет, всё равно сможет их строить."
@@ -14878,6 +14898,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "ru": "Наши вещатели и дружественные зарубежные газеты ведут согласованную кампанию против институтов державы-соперника."
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "ru": "Экономическая помощь"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] вносит деньги в [Concept('concept_investment_pool','инвестиционный пул')] страны [TARGET_COUNTRY.GetNameNoFormatting]"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "ru": "Одно правительство оплачивает новую промышленность в другой стране и не требует возврата денег."
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "ru": "• Каждый месяц деньги переходят из казны страны-источника в [Concept('concept_investment_pool','инвестиционный пул')] страны-получателя. В стране с законом «$law_command_economy$» они поступают в казну.\\n• Деньги не переводятся, пока в стране-источнике [concept_default|l].\\n• Договор, состоящий только из этой статьи, прекращается по истечении [Concept('concept_binding_period','срока исполнения обязательств')]."
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15026,6 +15062,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "ru": "Среди нашего народа больше [Concept('concept_radical', 'радикалов')], чем [Concept('concept_loyalist', 'лоялистов')]. Разница между ними определяет силу этого модификатора каждый год."
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "ru": "Правительственный заём"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] даёт деньги в долг стране [TARGET_COUNTRY.GetNameNoFormatting] с возвратом под проценты"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "ru": "Одно правительство ссужает другому некую сумму. Заёмщик возвращает её в течение двадцати лет с процентами."
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "ru": "• Когда договор вступает в силу, вся сумма переходит из казны страны-источника в казну страны-получателя.\\n• Затем страна-получатель ежемесячно возвращает #v 1/240#! суммы с процентами. Годовая ставка равна процентной ставке страны-источника плюс #v 1#! процентный пункт, от #v 2%#! до #v 9%#!. Она не меняется.\\n• Долг сохраняется, если договор прекращается.\\n• Пока в стране-получателе [concept_default|l], она ничего не платит, а проценты прибавляются к долгу.\\n• Пока две страны воюют, выплаты не производятся и проценты не начисляются."
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15871,6 +15923,50 @@
   "en": "How strongly we want it back",
   "ru": "Насколько сильно мы хотим вернуть это имущество"
  },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "ru": "Наши офицеры и чиновники управляют чужой страной."
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "ru": "Насколько наш народ принимает новый порядок"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "ru": "В стране стоит иностранная армия, и во внешней политике последнее слово за её командующим."
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "ru": "Оккупант ушёл, и мало кто защищает оставленное им правительство."
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "ru": "Оккупант ушёл, а созданное им правительство всё ещё у власти."
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "ru": "Насколько оккупированный народ принимает новый порядок"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "ru": "Оккупант вывозит станки с наших заводов в счёт платы за войну."
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "ru": "Мы оставили побеждённой стране правительство, которое твёрдо стоит на ногах."
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "ru": "Оккупант оплачивает общественные работы."
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "ru": "Народ не принимает ни оккупанта, ни созданное им правительство. Эффект растёт по мере того, как Согласие опускается ниже 50."
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "ru": "Мы оккупировали побеждённую страну, и у созданного нами там правительства мало друзей."
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "ru": "Офицеры, обученные в национальных академиях, образуют уверенную сплочённую касту с голосом в политике. Масштабируется долей ваших регулярных батальонов, обученных по методу $pm_officer_academies$."
@@ -15938,6 +16034,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "ru": "Руководство перешло в другие руки путём, о котором партия никогда не договаривалась."
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "ru": "Мы уступили землю ради перемирия, и партия и армия хотят знать, кто на это согласился."
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16447,6 +16547,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "ru": "Люди здесь живут за заборами и ходят к своим полям на большие расстояния."
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] договорилась с нами, и теперь мы признаём её правительство."
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ru": "Страна [TARGET_COUNTRY.GetName] теперь признаёт правительство страны [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "ru": "Попросить страну, не признающую наше правительство, признать его. Если она согласится, мы будем должны ей [Concept('concept_obligation','обязательство')]."
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "ru": "Мы просим страну [TARGET_COUNTRY.GetName] признать наше правительство"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "ru": "Просит страну признать [Concept('concept_te_new_government','новое правительство')]"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "ru": "Страна [COUNTRY.GetName] просит страну [TARGET_COUNTRY.GetName] признать её правительство"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] теперь имеет дело с нашим правительством."
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] не желает иметь дела с нашим правительством."
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] теперь имеет дело с правительством страны [TARGET_COUNTRY.GetName]."
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] не желает иметь дела с новым правительством страны [TARGET_COUNTRY.GetName]."
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "ru": "Объявить, что мы не будем иметь дела с теми, кто захватил там власть. Их правительство теряет [Concept('concept_legitimacy','легитимность')], пока мы его не признаём. Если мы ничего не сделаем, мы признаем [Concept('concept_te_new_government','новое правительство')]."
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "ru": "Мы не признаём правительство страны [TARGET_COUNTRY.GetName]"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "ru": "Отказывает в признании: [concept_te_new_government|l]"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "ru": "Страна [COUNTRY.GetName] не признаёт правительство страны [TARGET_COUNTRY.GetName]"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "ru": "Не признаны за рубежом"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "ru": "Другие страны не желают иметь дела с теми, кто захватил здесь власть. Панель дипломатии показывает, кто из них не признаёт это [Concept('concept_te_new_government','новое правительство')]."
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "ru": "В каждом полку служит капеллан: он ведёт молитвы и пишет семьям погибших. Масштабируется долей батальонов, в которых он есть."
@@ -16683,6 +16847,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "ru": "• $te_security_cooperation_tt$\\n• Со временем улучшает отношения (не более чем на +40).\\n• Прекращается, если две страны вступают в войну."
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "ru": "Правительство назначило дату независимости, а затем отозвало обещание."
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "ru": "Наши чиновники и министры освоили свою работу до наступления независимости."
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "ru": "Правительство объявило дату, когда страна этого народа станет независимой."
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "ru": "Солдаты"
@@ -16714,6 +16890,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "ru": "Люди баз космических сил, составляющие экипажи флотов и воюющие как их морпехи."
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "ru": "Нас обхаживают обе стороны"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "ru": "Обе сверхдержавы присылают нам инженеров, учителей и министров с визитами."
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "ru": "Дивиденды спокойствия"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "ru": "Накал в отношениях с другой сверхдержавой ниже 40, и мир доверяет нам чуть больше."
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "ru": "Друзья среди неприсоединившихся"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "ru": "Часть неприсоединившегося мира ближе к нам, чем к другой сверхдержаве."
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "ru": "Статус сверхдержавы"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "ru": "Мы сплачиваем свой лагерь против другой сверхдержавы. Эффект растёт вместе с Накалом между нами."
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "ru": "Последняя сверхдержава"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "ru": "Другая сверхдержава больше не может с нами тягаться."
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "ru": "Спор улажен"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "ru": "Мы и другая сверхдержава покончили с соперничеством и оставили его в прошлом."
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "ru": "Сверхдержава велела нам отвернуться от её соперника, и мы отказались."
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "ru": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, стремится к #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "ru": "Провозглашённое неприсоединение"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "ru": "Мы заявили обеим сверхдержавам, что не вступим ни в один лагерь."
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "ru": "Мы объявили себя неприсоединившимися и отказались от этого."
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

@@ -4287,13 +4287,17 @@
   "en": "A static estimate is a revenue estimate at today's economy, not a forecast. Each Budget line's receipts today are scaled by the rate that existing law and the draft set in its month, against the rate in force at the economy snapshot. The estimate assumes pops, wages, prices and purchases stay as they are.\\n\\nReceipts are counted where the law collects them. Part of a tax may pass on through prices and wages.\\n\\nThe estimate has these limits:\\n• It leaves out taxed goods and agricultural relief.\\n• It takes other collection modifiers as unchanged.\\n• It scales any tax outside the code that the same Budget line collects along with the code's own.\\n\\nRural assessment and head tax share the Poll line. While both are collected, the Poll line shows the range any split between them allows. For the same reason, bringing in or removing rural assessment or head tax moves some of the other's payers. Receipts can lag a new rate for some days after it takes effect.",
   "zh": "静态估算是按今日经济水平作出的收入估算，不是预测。预算各项目今日的收入，按现行法律和草案在当月设定的税率，与经济快照时生效税率之比进行缩放。该估算假定人群、工资、价格和购买量保持不变。\\n\\n收入按法律征收的位置计算。税负的一部分可能通过价格和工资转嫁。\\n\\n该估算有以下局限：\\n• 它不包括被征税的商品和农业减免。\\n• 它将其他征收修正视为不变。\\n• 它会将同一预算项目中与税法典一并征收的、税法典之外的任何税，一起按比例缩放。\\n\\n农村评估税和人头税共用人头项。两者同时征收时，人头项显示两者之间任何分摊所允许的范围。出于同样的原因，引入或取消农村评估税或人头税，会使另一种税的部分纳税人发生转移。新税率生效后，收入可能滞后数天。"
  },
+ "concept_te_army_coup_desc": {
+  "en": "An army coup is a [concept_coup] that the army starts for a reason of its own. The base game's rules decide who can start one and how it goes: a commander needs a loyalty below 25 and enough [concept_coup_strength] against the country's [concept_coup_resistance].\\n\\nThe army has a reason when:\\n• The country lost a war in the last 5 years, unless it has a [concept_te_new_government]\\n• A revolution is halfway to breaking out\\n• The army has fought a rebellion for 2 years\\n• The country is in default\\n• A foreign Regime Change operation in the country is fully operational\\n\\nEach reason gives such a commander a chance of 1% a month to move, up to 3%. A country is safe for 5 years after a coup ends.",
+  "zh": "军队政变是军队出于自身原因发动的[concept_coup]。谁能发动政变、政变如何进行，由原版游戏的规则决定：指挥官的忠诚度须低于25，其[concept_coup_strength]须足以对抗该国的[concept_coup_resistance]。\\n\\n出现以下情况时，军队就有了理由：\\n• 该国在过去5年内输掉过战争，除非它有[concept_te_new_government]\\n• 一场革命的爆发进程过半\\n• 军队与叛军作战已达2年\\n• 该国处于债务违约状态\\n• 外国在该国的政权更迭行动已全面展开\\n\\n每个理由使这样的指挥官每月有1%的几率动手，合计至多3%。一场政变结束后，该国在5年内是安全的。"
+ },
  "concept_te_backing_army_desc": {
-  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
-  "zh": "军中支持衡量有多少指挥官愿意为领导人出动部队。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!移动2点。该目标值以我军指挥官的平均忠诚度#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!为起点，再加上：\\n• 领导人本身是指挥官：+10\\n• 过去3年内举行过公审大会：+10\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在军中立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5\\n\\n高于50的部分，每20点使我们抵御政变的能力增加1；低于50的部分，每20点使其减少1。"
+  "en": "Backing in the Army measures how many of the commanders would bring their troops out for the leader.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!. That level starts from the average loyalty of our commanders, #v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!, and adds:\\n• A leader who is a commander: +10\\n• A show trial in the last 3 years: +10\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5\\n\\nEach 20 points above 50 add 1 to our resistance to coups, and each 20 points below 50 take 1.",
+  "zh": "军中支持衡量有多少指挥官愿意为领导人出动部队。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!移动2点。该目标值以我军指挥官的平均忠诚度#v [GetPlayer.MakeScope.ScriptValue('te_ops_t_loyalty')|0]#!为起点，再加上：\\n• 领导人本身是指挥官：+10\\n• 过去3年内举行过公审大会：+10\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 否则，过去3年内签订过让我们失去的人口多于得到的人口的停战协定：-10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在军中立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5\\n\\n高于50的部分，每20点使我们抵御政变的能力增加1；低于50的部分，每20点使其减少1。"
  },
  "concept_te_backing_party_desc": {
-  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
-  "zh": "党内支持衡量在争夺最高职位的斗争中，有多少党内干部会站在领导人一边。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!移动2点。该目标值以45为起点，再加上：\\n• [concept_legitimacy]：以50为基准，增减至多10\\n• 领导人的受欢迎程度：增减至多10\\n• 在任年数：每年1，至多15\\n• 集体领导：+10\\n• 受操控的党代表大会：+10\\n• 开放的党代表大会：-5\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在党内立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
+  "en": "Backing in the Party measures how many of the party's officials would stand by the leader in a fight for the office.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!. That level starts from 45 and adds:\\n• [concept_legitimacy]: up to 10 either way, from 50\\n• The leader's popularity: up to 10 either way\\n• Years in office: 1 each, up to 15\\n• Shared Leadership: +10\\n• A packed congress: +10\\n• An open congress: -5\\n• A war won in the last 3 years: +10\\n• A war lost in the last 3 years: -20\\n• Otherwise, an armistice in the last 3 years that cost us more people than it brought: -10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
+  "zh": "党内支持衡量在争夺最高职位的斗争中，有多少党内干部会站在领导人一边。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!移动2点。该目标值以45为起点，再加上：\\n• [concept_legitimacy]：以50为基准，增减至多10\\n• 领导人的受欢迎程度：增减至多10\\n• 在任年数：每年1，至多15\\n• 集体领导：+10\\n• 受操控的党代表大会：+10\\n• 开放的党代表大会：-5\\n• 过去3年内打赢过战争：+10\\n• 过去3年内打输过战争：-20\\n• 否则，过去3年内签订过让我们失去的人口多于得到的人口的停战协定：-10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在党内立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
  },
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
@@ -4386,6 +4390,14 @@
  "concept_te_luminary_desc": {
   "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
   "zh": "名家是已经成名的科学家、艺术家、明星或先驱。科学家为其现居国提供#P +5%#! $country_tech_research_speed_mult$，艺术家提供#P +5%#! $building_group_bg_arts_throughput_add$。赢得[concept_te_world_prize]使该加成翻倍。明星提供#P +3%#! $country_mass_migration_attraction_mult$和#P +3%#! $country_cultural_pull_mult$。先驱提供#P +5%#! [concept_prestige]，在十年间逐渐降至#P +1%#!，宇航员还提供#P +3%#! $country_space_race_progress_mult$。\\n\\n学校完善的国家更常出现科学家和艺术家。一国拥有$film$后便会出现电影明星、歌手和运动员，生活优裕的人越多，出现得越频繁。运动员在十年后退役。一项伟大事迹造就一位先驱：一次探险、一次飞行或一次载人太空任务。当另一国的[concept_te_lum_appeal]连续一年高于本国时，名家便移居国外。他们在一个国家的头两年内不会开始离开。时间线扩展窗口的“国家”标签页列出我国的名家，以及什么能留住他们。"
+ },
+ "concept_te_new_government_desc": {
+  "en": "A government is new for 5 years after a coup, a revolution or a secession brings it to power. A coup that leaves a monarch on the throne counts only if it ended the vote. While a government is new, other countries can refuse it. A country that does nothing accepts it.\\n\\nEach refusal costs the government [concept_legitimacy]:\\n• A great power: 3\\n• A major power: 2\\n• Any other country: 1, and 3 for all of them together\\n\\nThe total is 10 at most. Each half of a people divided by a cease-fire line can be refused for as long as the line lasts, and then the total is 5 at most unless its government is new. Our own government loses #v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#! now.\\n\\nA refused government can ask to be accepted after a year. If the other country agrees, it is owed an [concept_obligation].",
+  "zh": "政府因政变、革命或分离而上台后，5年内都算新政府。保留君主在位的政变，只有在终止了选举时才算数。在政府尚属新政府期间，其他国家可以拒绝承认它。什么都不做的国家即视为承认。\\n\\n每一次拒绝承认都使该政府损失[concept_legitimacy]：\\n• 列强：3\\n• 主要政权：2\\n• 其他国家：每个1，这些国家合计最多3\\n\\n总计最多10。被停火线分裂的民族，其两部分在停火线存续期间都可以被拒绝承认，此时总计最多5，除非其政府是新政府。我国政府现在损失#v [GetPlayer.MakeScope.ScriptValue('te_rec_points')|0]#!。\\n\\n被拒绝承认的政府在一年后可以请求对方承认。对方如果同意，该政府便欠它一项[concept_obligation]。"
+ },
+ "concept_te_non_alignment_desc": {
+  "en": "Non-Alignment is a country's promise to join neither superpower's camp. A non-aligned country is in no power bloc and has no alliance or defensive pact with either.\\n\\nIts standing with each superpower starts at 20, plus half of their relations. A treaty that carries aid, investment, trade or arms adds 25, however many there are. Arms sent in a war add 20.\\n\\nIts Weight follows the lower of the two standings and is full at 50. Weight is 50% lower at a Strain of 0 and for a great power. It is 25% higher with a seat in an organization of countries outside the blocs.\\n\\nThe promise raises leverage resistance. Weight brings prestige and technology spread. Giving the promise up costs prestige for 5 years, and the country can't make it again for 10.",
+  "zh": "不结盟是一个国家作出的不加入任何一个超级大国阵营的承诺。不结盟国家不属于任何国家集团，与两个超级大国都没有同盟或共同防御条约。\\n\\n它在每个超级大国那里的地位从20起算，再加上两国关系值的一半。包含援助、投资、贸易或军火的条约增加25，无论有多少个。在战争中运去军火增加20。\\n\\n它的分量取决于两个地位中较低的一个，该值达到50时分量为满值。对立度为0时，分量降低50%；列强的分量同样降低50%。在由集团外国家组成的组织中拥有席位，分量提高25%。\\n\\n这一承诺提高对施压的抵抗力。分量带来威望和科技扩散。放弃承诺会在5年内损失威望，且该国10年内不能再次作出承诺。"
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -5058,6 +5070,10 @@
  "concept_te_rebellion_desc": {
   "en": "A rebellion is what a [concept_political_movement] does when it is angry enough to fight and not yet strong enough for a [concept_civil_war]. Its people take up arms in the countryside, in the states where they live. It never starts in the capital.\\n\\nA movement can rebel from 65% [Concept('concept_activism','Activism')]. If it has an organization, it can rebel from 50%, but only once that organization has reached the Armed [concept_te_pa_org_stage].\\n\\nThe rebellion is measured by the [concept_te_reb_ground]. It lasts until the army beats it, its people calm down, or it becomes a [concept_civil_war].",
   "zh": "当一个[concept_political_movement]愤怒到足以开战、但尚未强大到足以发动[concept_civil_war]时，就会发动叛乱。其成员在自己居住的地区的乡村拿起武器。叛乱绝不会在首都爆发。\\n\\n运动的[Concept('concept_activism','活跃度')]达到65%即可叛乱。若它有自己的组织，50%即可，但前提是该组织已达到武装[concept_te_pa_org_stage]。\\n\\n叛乱以[concept_te_reb_ground]衡量。它会一直持续，直到被军队击败、其成员平息下来，或演变为[concept_civil_war]。"
+ },
+ "concept_te_spr_strain_desc": {
+  "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
+  "zh": "对立度衡量两个超级大国之间关系的恶劣程度，范围为0至100。这两国是相互敌对的最强大的两个国家集团领袖。\\n\\n对立度每月向一个目标值移动1点。该目标值从25起算。两国关系值每高3点，目标值降低1；每低于0达3点，目标值增加1。意识形态对立增加15。不使用核武器的保证减少5，军备限制条约减少10。\\n\\n两国交战时，对立度每月上升2点。彼此的其他举动会立即抬高对立度：\\n  两国之间的核危机：15\\n  与对方集团成员开战：10\\n  向对方友邦的敌人提供军火：8\\n  秘密行动败露：5\\n\\n高对立度使两国获得更多筹码，但军用商品更昂贵、影响力更少。低于40时，两国获得合法性，恶名消退更快。在30或以下时，两国处于缓和状态。"
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -14352,12 +14368,12 @@
   "zh": "• 指定的殖民地立即永久转归接收方，其专业化和发现一并转移。\\n• 条约结束后仍归接收方所有。"
  },
  "te_cfl_armistice_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and our country have signed an armistice. The fighting ends today.",
-  "zh": "[INITIATOR_COUNTRY.GetName]与我国签署了停战协定。战斗今日结束。"
+  "en": "[INITIATOR_COUNTRY.GetName] and our country have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与我国已就停战协定达成一致。待所有必须同意的盟友都表示同意后，协定即告签署。"
  },
  "te_cfl_armistice_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have signed an armistice. A cease-fire line now divides them.",
-  "zh": "[INITIATOR_COUNTRY.GetName]与[TARGET_COUNTRY.GetName]签署了停战协定。一条停火线如今将两国分隔开来。"
+  "en": "[INITIATOR_COUNTRY.GetName] and [TARGET_COUNTRY.GetName] have agreed on an armistice. It is signed as soon as every ally that must agree has done so.",
+  "zh": "[INITIATOR_COUNTRY.GetName]与[TARGET_COUNTRY.GetName]已就停战协定达成一致。待所有必须同意的盟友都表示同意后，协定即告签署。"
  },
  "te_cfl_armistice_action_desc": {
   "en": "Propose to end a long war with the armies where they stand. We and the other country each keep the states we occupy of the other, and a cease-fire line divides us from then on.",
@@ -14855,6 +14871,10 @@
   "en": "Applied from the power bloc test console. Stands in for the four technologies that each add a principle slot.",
   "zh": "由国家集团测试控制台施加。代替四项各增加一个原则栏位的科技。"
  },
+ "te_declare_non_alignment_desc": {
+  "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
+  "zh": "[GetGlobalVariable('te_spr_a').GetCountry.GetName]和[GetGlobalVariable('te_spr_b').GetCountry.GetName]各领一个阵营，都希望我们加入自己这一边。我们可以宣布[concept_te_non_alignment]，同时与双方打交道。"
+ },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
   "zh": "在“自由市场建造”游戏规则关闭时，每个国家除建筑工地提供的建造点数外，还能获得这些建造点数，因此没有工地的国家也能建造工地。"
@@ -14878,6 +14898,22 @@
  "te_ea_ir_propaganda_offensive_modifier_desc": {
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "zh": "我们的广播机构和友好的外国报纸正对对手强国的机构展开协同宣传攻势。"
+ },
+ "te_economic_aid": {
+  "en": "Economic Aid",
+  "zh": "经济援助"
+ },
+ "te_economic_aid_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] pays money into [TARGET_COUNTRY.GetNameNoFormatting]'s [concept_investment_pool]",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]的[concept_investment_pool]注入资金"
+ },
+ "te_economic_aid_desc": {
+  "en": "One government pays for new industry in another country and asks for no repayment.",
+  "zh": "一国政府出资在另一国兴办新产业，且不要求偿还。"
+ },
+ "te_economic_aid_effects_desc": {
+  "en": "• Each month, money moves from the source country's treasury to the target country's [concept_investment_pool]. In a country with a $law_command_economy$, it goes to the treasury.\\n• No money moves while the source country is in [concept_default].\\n• A treaty that holds only this article ends with its [concept_binding_period].",
+  "zh": "• 每个月，资金从来源国的国库转入目标国的[concept_investment_pool]。在实行$law_command_economy$的国家，资金转入国库。\\n• 来源国处于[concept_default]状态时，不划拨任何资金。\\n• 仅含本条款的条约在[concept_binding_period]结束时终止。"
  },
  "te_fai_activate_button_desc": {
   "en": "Decide whether to switch on our superintelligence, and what it is for.",
@@ -15026,6 +15062,22 @@
  "te_fric_radical_mood_desc": {
   "en": "More of our people are [Concept('concept_radical', 'radicals')] than [Concept('concept_loyalist', 'loyalists')]. The gap between the two sets this modifier's strength each year.",
   "zh": "我们的人口中，[Concept('concept_radical', '激进派')]多于[Concept('concept_loyalist', '效忠派')]。两者之差决定这一修正每年的强度。"
+ },
+ "te_government_loan": {
+  "en": "Government Loan",
+  "zh": "政府贷款"
+ },
+ "te_government_loan_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] lends money to [TARGET_COUNTRY.GetNameNoFormatting], to be repaid with interest",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]贷款，须连本带息偿还"
+ },
+ "te_government_loan_desc": {
+  "en": "One government lends another a sum of money. The borrower repays it over twenty years, with interest.",
+  "zh": "一国政府向另一国政府借出一笔款项。借款国在二十年内连本带息偿还。"
+ },
+ "te_government_loan_effects_desc": {
+  "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back #v 1/240#! of the sum each month, with interest. The yearly interest is the source country's own interest rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. It never changes.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
+  "zh": "• 条约生效时，全部款项从来源国的国库转入目标国的国库。\\n• 此后目标国每月偿还总额的#v 1/240#!，并支付利息。年利率为来源国自身的利率加#v 1#!个百分点，最低#v 2%#!，最高#v 9%#!。利率永不变动。\\n• 即使条约终止，债务依然存在。\\n• 目标国处于[concept_default]状态时不支付任何款项，利息计入债务。\\n• 两国交战期间，不支付任何款项，也不计利息。"
  },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
@@ -15871,6 +15923,50 @@
   "en": "How strongly we want it back",
   "zh": "我们有多想把它收回来"
  },
+ "te_occ_duty_modifier_desc": {
+  "en": "Our officers and officials are running another country.",
+  "zh": "我们的军官和官员正在治理另一个国家。"
+ },
+ "te_occ_land_bar_desc": {
+  "en": "How far our people accept the new order",
+  "zh": "我国人民对新秩序的接受程度"
+ },
+ "te_occ_occupied_modifier_desc": {
+  "en": "A foreign army is in the country, and its commander has the last word on foreign affairs.",
+  "zh": "一支外国军队驻扎在国内，其指挥官在外交事务上拥有最终决定权。"
+ },
+ "te_occ_order_falls_modifier_desc": {
+  "en": "The occupier has gone, and few people defend the government it left behind.",
+  "zh": "占领国已经离开，而它留下的政府少有人捍卫。"
+ },
+ "te_occ_order_stands_modifier_desc": {
+  "en": "The occupier has gone, and the government it made is still in office.",
+  "zh": "占领国已经离开，而它建立的政府仍在执政。"
+ },
+ "te_occ_power_bar_desc": {
+  "en": "How far the occupied people accept the new order",
+  "zh": "被占领国人民对新秩序的接受程度"
+ },
+ "te_occ_punished_modifier_desc": {
+  "en": "The occupier is taking machines out of our factories as payment for the war.",
+  "zh": "占领国正在拆走我国工厂里的机器，以此充作战争赔偿。"
+ },
+ "te_occ_rebuilder_modifier_desc": {
+  "en": "We left a beaten country with a government that stands on its own.",
+  "zh": "我们给战败国留下了一个能够自立的政府。"
+ },
+ "te_occ_rebuilt_modifier_desc": {
+  "en": "The occupier is paying for public works.",
+  "zh": "占领国正在出资兴建公共工程。"
+ },
+ "te_occ_unrest_modifier_desc": {
+  "en": "The people don't accept the occupier or the government it made. The effect grows as Consent falls below 50.",
+  "zh": "人民不接受占领国，也不接受它建立的政府。认同度低于50后，降得越低，这一效果越强。"
+ },
+ "te_occ_wasted_modifier_desc": {
+  "en": "We occupied a beaten country, and the government we made there has few friends.",
+  "zh": "我们占领了一个战败国，而我们在那里建立的政府少有支持者。"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "zh": "在国家学院受训的军官形成了自信而紧密的团体，在政治上有发言权。随你的常备营队中在$pm_officer_academies$下受训者的比例而变化。"
@@ -15938,6 +16034,10 @@
  "te_ops_interregnum_desc": {
   "en": "The leadership changed hands by a road that the party had never agreed on.",
   "zh": "领导权的更迭走了一条党内从未认可过的路子。"
+ },
+ "te_ops_land_lost_desc": {
+  "en": "We gave up land for an armistice, and the party and the army want to know who agreed to it.",
+  "zh": "我们为达成停战割让了土地，党和军队都想知道是谁同意的。"
  },
  "te_ops_open_congress_desc": {
   "en": "Delegates at the last party congress were allowed to speak against the leadership.",
@@ -16447,6 +16547,70 @@
   "en": "People here live behind fences and walk long distances to their fields.",
   "zh": "这里的人们住在围栏之内，要走很远的路才能到自己的田地。"
  },
+ "te_rec_ask_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has settled with us, and we now accept its government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已与我们达成和解，我们现在承认其政府。"
+ },
+ "te_rec_ask_action_action_notification_third_party_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]现在承认[INITIATOR_COUNTRY.GetName]的政府。"
+ },
+ "te_rec_ask_action_desc": {
+  "en": "Ask a country that refuses our government to accept it. If it agrees, we owe it an [concept_obligation].",
+  "zh": "请求一个拒绝承认我国政府的国家予以承认。如果它同意，我们便欠它一项[concept_obligation]。"
+ },
+ "te_rec_ask_action_effect_desc_first": {
+  "en": "We ask [TARGET_COUNTRY.GetName] to accept our government",
+  "zh": "我们请求[TARGET_COUNTRY.GetName]承认我国政府"
+ },
+ "te_rec_ask_action_effect_desc_global": {
+  "en": "Asks a country to accept a [concept_te_new_government]",
+  "zh": "请求一个国家承认某个[concept_te_new_government]"
+ },
+ "te_rec_ask_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] asks [TARGET_COUNTRY.GetName] to accept its government",
+  "zh": "[COUNTRY.GetName]请求[TARGET_COUNTRY.GetName]承认其政府"
+ },
+ "te_rec_refuse_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with our government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]现在开始与我国政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with our government.",
+  "zh": "[INITIATOR_COUNTRY.GetName]拒绝与我国政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] now deals with the government of [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]现在开始与[TARGET_COUNTRY.GetName]政府打交道。"
+ },
+ "te_rec_refuse_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] won't deal with the new government of [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]拒绝与[TARGET_COUNTRY.GetName]的新政府打交道。"
+ },
+ "te_rec_refuse_action_desc": {
+  "en": "Declare that we won't deal with the people who took power there. Their government loses [concept_legitimacy] for as long as we refuse it. If we do nothing, we accept the [concept_te_new_government].",
+  "zh": "宣布我们不会与在那里掌权的人打交道。只要我们拒绝承认，其政府就持续损失[concept_legitimacy]。如果我们什么都不做，就等于承认这个[concept_te_new_government]。"
+ },
+ "te_rec_refuse_action_effect_desc_first": {
+  "en": "We refuse the government of [TARGET_COUNTRY.GetName]",
+  "zh": "我们拒绝承认[TARGET_COUNTRY.GetName]政府"
+ },
+ "te_rec_refuse_action_effect_desc_global": {
+  "en": "Refuses a [concept_te_new_government]",
+  "zh": "拒绝承认某个[concept_te_new_government]"
+ },
+ "te_rec_refuse_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] refuses the government of [TARGET_COUNTRY.GetName]",
+  "zh": "[COUNTRY.GetName]拒绝承认[TARGET_COUNTRY.GetName]政府"
+ },
+ "te_rec_refused": {
+  "en": "Refused Abroad",
+  "zh": "不获外国承认"
+ },
+ "te_rec_refused_desc": {
+  "en": "Other countries won't deal with the people who took power here. The Diplomacy panel shows which ones refuse this [concept_te_new_government].",
+  "zh": "其他国家拒绝与在这里掌权的人打交道。外交面板会显示哪些国家拒绝承认这个[concept_te_new_government]。"
+ },
  "te_regimental_chaplains_ministry_desc": {
   "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
   "zh": "每个团配有一名随军牧师，主持祈祷，并给阵亡者家属写信。效果随配有随军牧师的营所占比例而变化。"
@@ -16683,6 +16847,18 @@
   "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
   "zh": "• $te_security_cooperation_tt$\\n• 关系随时间改善（至多+40）。\\n• 若两国开战，条约终止。"
  },
+ "te_sg_betrayed_modifier_desc": {
+  "en": "The government named a date for independence and then withdrew it.",
+  "zh": "政府曾宣布独立日期，后来又撤回了。"
+ },
+ "te_sg_prepared_modifier_desc": {
+  "en": "Our officials and ministers learned their work before independence came.",
+  "zh": "独立到来之前，我们的官员和部长们已经学会了本职工作。"
+ },
+ "te_sg_promised_modifier_desc": {
+  "en": "The government has published the date on which this people's country will be independent.",
+  "zh": "政府已经公布了这个民族的国家将获得独立的日期。"
+ },
  "te_soldiers_caste": {
   "en": "Soldiers",
   "zh": "士兵"
@@ -16714,6 +16890,74 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "zh": "太空部队基地的人员，他们操作舰队，并作为舰队的陆战队作战。"
+ },
+ "te_spr_courted": {
+  "en": "Courted by Both Sides",
+  "zh": "两边争相拉拢"
+ },
+ "te_spr_courted_desc": {
+  "en": "Both superpowers send us engineers, teachers and visiting ministers.",
+  "zh": "两个超级大国都向我们派来工程师、教师和来访的部长。"
+ },
+ "te_spr_dividend": {
+  "en": "Dividend of Calm",
+  "zh": "平静的红利"
+ },
+ "te_spr_dividend_desc": {
+  "en": "Strain with the other superpower is under 40, and the world trusts us a little more.",
+  "zh": "与另一个超级大国的对立度低于40，世界对我们多了几分信任。"
+ },
+ "te_spr_following": {
+  "en": "Friends Among the Non-Aligned",
+  "zh": "不结盟国家中的朋友"
+ },
+ "te_spr_following_desc": {
+  "en": "Part of the non-aligned world stands closer to us than to the other superpower.",
+  "zh": "不结盟世界中有一部分更亲近我们，而不是另一个超级大国。"
+ },
+ "te_spr_footing": {
+  "en": "Superpower Footing",
+  "zh": "超级大国态势"
+ },
+ "te_spr_footing_desc": {
+  "en": "We are holding a camp together against the other superpower. This grows with the Strain between us.",
+  "zh": "我们正维系着一个阵营对抗另一个超级大国。此效果随双方的对立度增强。"
+ },
+ "te_spr_outlasted": {
+  "en": "The Last Superpower",
+  "zh": "最后的超级大国"
+ },
+ "te_spr_outlasted_desc": {
+  "en": "The other superpower can no longer match us.",
+  "zh": "另一个超级大国已无法与我们匹敌。"
+ },
+ "te_spr_settled": {
+  "en": "The Quarrel Settled",
+  "zh": "纷争了结"
+ },
+ "te_spr_settled_desc": {
+  "en": "We and the other superpower have ended our rivalry and put it behind us.",
+  "zh": "我们和另一个超级大国结束了对抗，将它抛在身后。"
+ },
+ "te_spr_stood_firm_desc": {
+  "en": "A superpower told us to turn away from its rival, and we refused.",
+  "zh": "一个超级大国要我们疏远它的对手，而我们拒绝了。"
+ },
+ "te_spr_strain_bar_desc": {
+  "en": "$te_spr_strain_bar_name$: #v [GetGlobalVariable('te_spr_strain').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!",
+  "zh": "$te_spr_strain_bar_name$：#v [GetGlobalVariable('te_spr_strain').GetValue|0]#!，正移向#v [GetPlayer.MakeScope.ScriptValue('te_spr_level_calc')|0]#!"
+ },
+ "te_spr_vow": {
+  "en": "Declared Non-Aligned",
+  "zh": "已宣布不结盟"
+ },
+ "te_spr_vow_desc": {
+  "en": "We have told both superpowers that we will join neither camp.",
+  "zh": "我们已告知两个超级大国，我们不会加入任何一方阵营。"
+ },
+ "te_spr_went_over_desc": {
+  "en": "We had declared ourselves non-aligned, and we gave it up.",
+  "zh": "我们曾宣布不结盟，后来放弃了。"
  },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",

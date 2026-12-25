@@ -224,6 +224,11 @@ The twentieth update pass (2026-12-25) brought all six languages up together onc
 - **An example already in the memory can give a short label the wrong meaning.** "Not yet" for a member that hasn't voted was expanded from a line where it means "not started", in Chinese and Japanese. Read the `x-NNN` copies that are only a word or two long.
 - **German *Führer*.** "My guide" came back as *Mein Führer*. Use *Begleiter* for a guide and *Anführer* or *Parteiführer* for a leader.
 
+The twenty-first update pass (2026-12-25, later the same day) brought all six languages up together after five more switched-off systems (occupation, coups and recognition, self-government, superpower rivalry, loans and aid) and the reviews of the first six: 417 keys and about 7,500 words of English each, 8 of them stale. The 8 glossary names and 17 groups of settled words went first, then one chunk of 403 lines to one Sonnet agent per language, 3 to 4 minutes each. Merge rejected no line, `expand` wrote the 6 copies, and 7 lines were corrected by script. What the pass adds:
+
+- **Two gauges with near-synonyms for names need two words.** The cease-fire line has a Tension and the superpowers a Strain, and most languages would call both the same. Settle such a pair side by side before dispatch, and grep every line that names the gauge afterward.
+- **German `GetHerHis` takes the ending outside the call** (`[X.GetHerHis]em Befehl`), as in the base game's own lines.
+
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 
 Runs are resumable: whatever has merged is done, and `prepare` only offers what is still missing or stale. The merge check passes 97% of the base game's own English/German pairs unchanged; what it rejects there is vanilla German that has drifted from its English.

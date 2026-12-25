@@ -492,8 +492,8 @@
   "ru": "Нанести тактический [concept_nuclear_strike|l] по военной цели."
  },
  "te_cfl_armistice_action_proposal_accepted_desc": {
-  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
-  "ru": "Страна [TARGET_COUNTRY.GetName] приняла наше предложение о перемирии."
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice. It is signed as soon as every ally that must agree has done so.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] приняла наше предложение о перемирии. Соглашение будет подписано, как только это одобрят все союзники, чьё согласие обязательно."
  },
  "te_cfl_armistice_action_proposal_accepted_name": {
   "en": "Armistice Accepted",
@@ -512,8 +512,8 @@
   "ru": "Страна [INITIATOR_COUNTRY.GetName] предлагает стране [TARGET_COUNTRY.GetName] перемирие с линией прекращения огня там, где стоят армии."
  },
  "te_cfl_armistice_action_proposal_notification_effects_desc": {
-  "en": "If we accept, the war ends and each side takes the states it occupies.",
-  "ru": "Если мы согласимся, война закончится и каждая сторона получит занятые ею области."
+  "en": "If we accept, and every ally that must agree does so too, the war ends and each side takes the states it occupies.",
+  "ru": "Если мы согласимся и все союзники, чьё согласие обязательно, тоже, война закончится и каждая сторона получит занятые ею области."
  },
  "te_cfl_armistice_action_proposal_notification_name": {
   "en": "Armistice Offered",
@@ -524,8 +524,8 @@
   "ru": "Страна [TARGET_COUNTRY.GetName] приняла перемирие, предложенное страной [INITIATOR_COUNTRY.GetName]."
  },
  "te_cfl_armistice_action_proposal_third_party_accepted_name": {
-  "en": "Armistice Signed",
-  "ru": "Перемирие подписано"
+  "en": "Armistice Agreed",
+  "ru": "Перемирие согласовано"
  },
  "te_cfl_armistice_action_proposal_third_party_declined_desc": {
   "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
@@ -583,6 +583,54 @@
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] наложила на страну [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] технологическое эмбарго."
  },
+ "te_rec_ask_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepts our government. We owe it an obligation.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] признаёт наше правительство. Мы должны ей обязательство."
+ },
+ "te_rec_ask_action_proposal_accepted_name": {
+  "en": "Our Government Is Accepted",
+  "ru": "Наше правительство признано"
+ },
+ "te_rec_ask_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses our government.",
+  "ru": "Страна [TARGET_COUNTRY.GetName] по-прежнему не признаёт наше правительство."
+ },
+ "te_rec_ask_action_proposal_declined_name": {
+  "en": "Still Refused",
+  "ru": "Всё ещё не признаны"
+ },
+ "te_rec_ask_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to accept its government, and offers to owe us an obligation for it.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] просит нас признать её правительство и предлагает взамен обязательство."
+ },
+ "te_rec_ask_action_proposal_notification_effects_desc": {
+  "en": "If we agree, we stop refusing its government, and it owes us an obligation.",
+  "ru": "Если мы согласимся, мы признаем её правительство, а она будет должна нам обязательство."
+ },
+ "te_rec_ask_action_proposal_notification_name": {
+  "en": "A Government Asks to Be Accepted",
+  "ru": "Правительство просит о признании"
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] now accepts the government of [INITIATOR_COUNTRY.GetName].",
+  "ru": "Страна [TARGET_COUNTRY.GetName] теперь признаёт правительство страны [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_proposal_third_party_accepted_name": {
+  "en": "Government Accepted",
+  "ru": "Правительство признано"
+ },
+ "te_rec_ask_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName].",
+  "ru": "Страна [TARGET_COUNTRY.GetName] по-прежнему не признаёт правительство страны [INITIATOR_COUNTRY.GetName]."
+ },
+ "te_rec_ask_action_proposal_third_party_declined_name": {
+  "en": "Still Refused",
+  "ru": "Всё ещё не признано"
+ },
+ "te_rec_refuse_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] не признаёт правительство страны [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
  "te_seabed_administer_claims_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
   "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] управляет притязаниями на морское дно страны [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]"
@@ -594,6 +642,26 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ru": "Страна всё ещё является нашим прямым зависимым государством"
+ },
+ "te_sg_row_subject_tt": {
+  "en": "Promised independence in #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! months.",
+  "ru": "Обещана независимость через #v [SCOPE.sCountry('te_sg_shown').MakeScope.ScriptValue('te_sg_left_display')|0]#! мес."
+ },
+ "te_sg_subject_promised_modifier": {
+  "en": "Promised Independence",
+  "ru": "Обещанная независимость"
+ },
+ "te_sg_subject_promised_modifier_desc": {
+  "en": "Our overlord has set the date on which we will be independent.",
+  "ru": "Наш сюзерен назначил дату, когда мы станем независимыми."
+ },
+ "te_spr_need_no_pact_tt": {
+  "en": "We have no alliance or defensive pact with either superpower",
+  "ru": "У нас нет союза или оборонительного пакта ни с одной из сверхдержав"
+ },
+ "te_spr_need_no_proposal_tt": {
+  "en": "No summit has been proposed in the last 3 years",
+  "ru": "За последние 3 года саммит не предлагался"
  },
  "te_wage_pact_drain_tt": {
   "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
