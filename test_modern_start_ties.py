@@ -18,6 +18,17 @@ class ModernStartTiesTest(unittest.TestCase):
         self.assertEqual([], self.tool.problems())
         self.assertEqual(self.tool.script(), self.tool.RELATIONS.read_text(encoding="utf-8-sig"), "run tools/build_ties.py")
 
+    def test_embargo_files_are_up_to_date_and_every_embargo_has_a_source(self):
+        for path, text in ((self.tool.EMBARGOES, self.tool.embargo_script()), (self.tool.EMBARGO_CHECK, self.tool.embargo_check())):
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), "run tools/build_ties.py")
+        for row in self.tool.build_map.read_table(self.tool.EMBARGO_TABLE):
+            self.assertRegex(row["source"], r"^https://", f"{row['maker']} on {row['target']}")
+
+    def test_embargo_that_could_not_last_is_reported(self):
+        for maker, target in (("FRA", "RUS"), ("USA", "GBR")):
+            with mock.patch.object(self.tool, "embargoes", lambda pair=(maker, target): {pair[0]: [pair[1]]}):
+                self.assertTrue(self.tool.embargo_problems(), f"{maker} on {target}")
+
     def test_no_pair_is_set_twice(self):
         pairs = []
         for path in (MOD / "common" / "history" / "diplomacy").glob("*.txt"):
