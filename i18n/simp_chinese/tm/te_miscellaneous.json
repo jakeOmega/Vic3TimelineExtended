@@ -48292,8 +48292,8 @@
   "zh": "个人统治"
  },
  "te_ops_personal_tt": {
-  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
-  "zh": "领导人的警方支持所趋向的水平提高10。从70岁起，领导人的年龄使支持的损失加倍。领导人去世时，继任者每项支持至多保留30，我们失去15点[concept_legitimacy]，此影响在2年内逐渐消退。放弃个人统治要付出10点[concept_legitimacy]，同样在2年内逐渐消退。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "zh": "领导人的警方支持所趋向的水平提高10。从70岁起，领导人的年龄使支持的损失加倍。领导人去世时，继任者每项支持至多保留30，我们失去15点[concept_legitimacy]，此影响在2年内逐渐消退。放弃个人统治要付出10点[concept_legitimacy]，同样在2年内逐渐消退。颁布$law_direct_democracy$会以同样的代价终结个人统治。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  },
  "te_ops_police_bar_name": {
   "en": "Backing in the Police",

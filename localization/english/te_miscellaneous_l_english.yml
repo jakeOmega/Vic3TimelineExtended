@@ -14257,7 +14257,7 @@
  te_ops_personal_needs_tt:0 "[concept_te_hold_on_power] is at least #v 60#!"
  te_ops_personal_no_council_tt:0 "We do not have $law_direct_democracy$"
  te_ops_personal_rule:0 "Personal Rule"
- te_ops_personal_tt:0 "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+ te_ops_personal_tt:0 "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years, and enacting $law_direct_democracy$ ends it at the same cost. The style can't change again for 5 years.\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
  te_ops_police_bar_name:0 "Backing in the Police"
  te_ops_purge_all_tt:0 "For 5 years the leader's backing in the party, the army and the police moves toward a level 15 higher. No new [concept_te_party_rival] appears for 2 years. There can be no other purge for 5 years."
  te_ops_purge_lock_tt:0 "The police are ready for another purge: 5 years after the last, or 2 after calling one off"

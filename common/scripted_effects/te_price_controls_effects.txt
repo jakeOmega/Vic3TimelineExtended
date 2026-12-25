@@ -136,6 +136,17 @@ te_prc_refresh = {
 		limit = { te_prc_at_stage = { N = 2 } }
 		add_modifier = { name = te_prc_rationing_modifier months = 2 }
 	}
+	else = {
+		te_prc_drop_empty_shelves = yes
+	}
+}
+
+# Producers held goods back until controls ended (te_prc.2), and they have.
+te_prc_drop_empty_shelves = {
+	if = {
+		limit = { has_modifier = te_prc_empty_shelves_modifier }
+		remove_modifier = te_prc_empty_shelves_modifier
+	}
 }
 
 # What people pay for Pent-up Prices coming out, on top of the price band: a point
@@ -207,6 +218,7 @@ te_prc_end = {
 		limit = { has_variable = te_prc_stage }
 		te_prc_drop_modifiers = yes
 		te_prc_drop_release = yes
+		te_prc_drop_empty_shelves = yes
 		remove_variable = te_prc_stage
 		remove_variable = te_prc_pent
 		remove_variable = te_prc_held
