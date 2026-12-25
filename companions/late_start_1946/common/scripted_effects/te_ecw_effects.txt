@@ -329,7 +329,7 @@ te_ecw_leave_program = {
 te_ecw_enter_zones = {
 	c:GUS ?= {
 		if = {
-			limit = { is_subject_of = c:USA }
+			limit = { te_ls_answers_to_america = yes }
 			te_ecw_join_program = yes
 		}
 	}

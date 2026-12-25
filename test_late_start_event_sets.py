@@ -82,6 +82,36 @@ class EventSetsTest(unittest.TestCase):
         self.assertIn("trigger = { global_var:te_amer46_mendes ?= 1 }", self.events["te_meaf46.95"])
         self.assertRegex(self.sent, r"te_amer46_new_cabinet = \{\s+te_amer46_mendes_falls = yes")
 
+    def test_no_ai_is_a_candidate_for_a_big_union_before_1966(self):
+        """A candidate's AI opens the unification play whatever ai_will_do says (the twenty-fourth test game)."""
+        ours = read(MOD / "common/country_formation/zz_te_late_start_formations.txt")
+        main = read(MOD.parents[1] / "common/country_formation/te_formable_countries.txt")
+        for text, tags in ((ours, ("REPLACE:GER", "REPLACE:ITA", "REPLACE:YUG")), (main, ("BHA", "NUS", "ZHO", "BKF"))):
+            for tag in tags:
+                with self.subTest(tag=tag):
+                    entry = re.search(rf"^{tag} = \{{(.*?)^\}}", text, re.M | re.S)[1]
+                    who = entry.split("can_be_formation_candidate = {")[1]
+                    self.assertRegex(who, r"^\s*(#.*\s*)?OR = \{\s+is_ai = no\s+te_ai_may_found_unions = yes\s+\}")
+
+    def test_west_germany_is_bound_and_no_subject(self):
+        """Its own country from the first day, with three treaties; what tested for America's subject asks for the statute too."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertIn("te_ls_statute_begins = yes", read(MOD / "common/scripted_effects/te_late_start_settlements.txt"))
+        for tag in ("USA", "GBR", "FRA"):
+            self.assertIn(f"te_ls_sign_with = {{ TAG = {tag} }}", self.events["te_ls_germany.3"])
+        for article in ("guarantee_independence", "military_access"):
+            self.assertIn(f"article = {article}", effects)
+        self.assertIn("te_ls_statute_ends = yes", read(MOD / "common/scripted_effects/te_ecw_fifties_effects.txt"))
+        for name in ("te_ecw_triggers", "te_ecw_fifties_triggers"):
+            triggers = read(MOD / f"common/scripted_triggers/{name}.txt")
+            self.assertIn("te_ls_answers_to_america = yes", triggers)
+            self.assertNotIn("is_subject_of = c:USA", triggers)
+
+    def test_the_victors_answer_a_germany_with_austria(self):
+        self.assertIn("te_ls_germany_month = yes", read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt"))
+        self.assertIn("te_ls_object_to_germany = yes", self.events["te_ls_germany.1"])
+        self.assertIn("te_ls_free_austria = yes", self.events["te_ls_germany.2"])
+
 
 if __name__ == "__main__":
     unittest.main()

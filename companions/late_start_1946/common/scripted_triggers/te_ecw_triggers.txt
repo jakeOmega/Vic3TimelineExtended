@@ -33,7 +33,7 @@ te_ecw_in_europe = {
 	}
 }
 
-# Country scope: a zone of Germany held by a western power, or West Germany under American protection
+# Country scope: a zone of Germany held by a western power, or West Germany under the statute of 1949
 te_ecw_is_western_zone = {
 	OR = {
 		c:GUS ?= this
@@ -41,10 +41,7 @@ te_ecw_is_western_zone = {
 		c:GFR ?= this
 	}
 	OR = {
-		AND = {
-			exists = c:USA
-			is_subject_of = c:USA
-		}
+		te_ls_answers_to_america = yes
 		AND = {
 			exists = c:GBR
 			is_subject_of = c:GBR
@@ -143,7 +140,7 @@ te_ecw_berlin_is_split = {
 	exists = c:USA
 	exists = c:RUS
 	c:GSV ?= { is_subject_of = c:RUS }
-	c:GUS ?= { is_subject_of = c:USA }
+	c:GUS ?= { te_ls_answers_to_america = yes }
 }
 
 # Any scope

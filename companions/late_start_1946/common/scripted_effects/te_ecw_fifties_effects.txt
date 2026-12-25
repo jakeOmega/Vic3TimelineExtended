@@ -443,22 +443,20 @@ te_ecw_stalin_month = {
 
 # ---- 1955 ----
 
-# Scope: West Germany, still under American protection
+# Scope: West Germany, still under the statute
 te_ecw_free_west_germany = {
 	if = {
 		limit = { te_ecw_west_germany_waits = yes }
-		make_independent = yes
-		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
-		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law_2 }
 		if = {
-			limit = {
-				any_scope_character = { has_template = te_late_start_GUK_konrad_adenauer }
-			}
-			te_ecw_seat_ruler = { WHO = te_late_start_GUK_konrad_adenauer }
+			limit = { is_subject = yes }
+			make_independent = yes
+			te_ls_bonn_votes = yes
 		}
-		# He led his party in the British zone, whose people don't come over when the zones join
-		else = {
-			te_ecw_seat_heir = { WHO = te_late_start_GUK_konrad_adenauer }
+		te_ls_statute_ends = yes
+		# A pact and a guarantee between the same two countries exclude each other
+		if = {
+			limit = { global_var:te_ecw_bonn ?= 3 }
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
 		}
 		if = {
 			limit = {
@@ -467,6 +465,7 @@ te_ecw_free_west_germany = {
 					global_var:te_ecw_bonn ?= 3
 				}
 			}
+			te_ls_may_have_army = yes
 			add_modifier = { name = te_ecw_new_army months = 60 }
 			if = {
 				limit = { NOT = { has_global_variable = te_ecw_france_vetoes } }

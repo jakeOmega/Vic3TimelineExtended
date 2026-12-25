@@ -42,7 +42,7 @@ the side ahead gets some prestige.
 | Iran's oil (`.72` to `.77`) | March 1951 to 1954, Iran independent and at peace, and the British company still there with wells in Khuzestan | Iran or Britain is a subject or gone, or they are at war; or after four and a half years |
 | Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |
 | The Berlin rising (`.81` to `.83`) | a hundred days after his death, whenever that was, from 1950, with East Germany a Soviet subject | each answer |
-| West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under American protection. Without NATO the choice is an American pact or an unarmed Germany | West Germany is no subject, or there is one Germany |
+| West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under the Occupation Statute. Without NATO the choice is an American pact or an unarmed Germany | The statute has ended, or there is one Germany |
 | Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
 
 **Asked once more.** Five refusals come back once, two years on, if the same checks still hold: Palestine
@@ -143,3 +143,26 @@ Churchill's and Marshall's lines, which are quoted.
 - Whether `leave_power_bloc` frees Yugoslavia at once, so that `te_ecw.42` and `.43` find it outside.
 - Whether wells built again by effect belong to Iran (`late_start_iran_oil`), and whether the man chosen in `te_ecw.79` rules
   after `create_character` (`late_start_stalins_heir`).
+
+## Germany and the powers that beat it
+
+In the twenty-fourth test game the main mod's review of colonies freed West Germany in June 1949. It was then in no
+alliance, on bad terms with America, and took Austria and a war with twelve countries upon itself in 1953. Five things
+hold it now:
+
+- From its founding in 1949 West Germany is its own country with obligations, not America's subject (the owner's idea).
+  The United States, Britain and France each guarantee it and may station troops there, by treaties that bind for ten
+  years. `te_ls_occupation_statute` lets it start no diplomatic play, join no bloc and run no atomic program until
+  `te_ecw.84` ends it. The Occupation Statute of September 21, 1949 kept disarmament, foreign affairs and atomic research
+  for the three; on September 19, 1950 they declared in New York that an attack on West Germany would be one on them.
+  After 1955 the treaties go on, except that an American pact replaces America's guarantee.
+- Until America lets it have an army, the AI wants no more than five battalions in the western zones and West Germany
+  (`te_ai_army_ceiling`). In that test game it had 159 in 1953; in fact it had none before 1955.
+- Both Germanys carry `te_ls_under_four_powers` for 20 years: 50% more infamy, 25% slower to fade, and falling liberty
+  desire. The owner suggested infamy at the start. That would fade in a few years and make them cheap to attack meanwhile.
+- The AI is no candidate for German, Italian or Yugoslav unity before 1966. The four powers in fact kept their rights over
+  Germany's borders until 1990.
+- A German state that has Austrian land hears from each of the four powers that is still a major power
+  (`te_ls_germany.1`). In the Moscow Declaration of November 1, 1943 the three Allies called the union of 1938 null and
+  void; France's committee joined on November 16. The State Treaty of May 15, 1955 forbade another union (article 4). If
+  any of them wants Austria free, Germany answers (`te_ls_germany.2`): let it go, keep it as a protectorate, or refuse.
