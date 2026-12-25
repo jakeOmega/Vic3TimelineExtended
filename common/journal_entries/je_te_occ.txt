@@ -120,6 +120,7 @@ je_te_occ_power = {
 	scripted_button = te_occ_hold_button
 	scripted_button = te_occ_punish_button
 	scripted_button = te_occ_rebuild_button
+	scripted_button = te_occ_accept_laws_button
 	scripted_button = te_occ_name_day_button
 	scripted_button = te_occ_leave_button
 	scripted_button = te_occ_next_button

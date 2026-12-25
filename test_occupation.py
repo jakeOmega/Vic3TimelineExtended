@@ -115,6 +115,18 @@ class RecordTests(unittest.TestCase):
                         opened.index("name = te_occ_bitter value = var:te_occ_new_bitter"))
         self.assertIn("remove_variable = te_occ_new_bitter", _block(EVENTS, "te_occ.1"))
 
+    def test_the_settlement_is_written_in_one_place(self):
+        for name in ("te_occ_open", "te_occ_accept_laws"):
+            self.assertIn("te_occ_note_laws = yes", _block(EFFECTS, name))
+        self.assertEqual(len(re.findall(r"set_variable = \{ name = te_occ_law_", EFFECTS)), 2)
+
+    def test_an_occupier_can_answer_changed_laws(self):
+        """A country that replaced a law sat at 0 Rooted for six years in a test game (2026-12-25)."""
+        button = _block(BUTTONS, "te_occ_accept_laws_button")
+        self.assertIn("te_occ_settlement_holds = no", button)
+        self.assertIn("te_occ_rooted_now <= 0", button)
+        self.assertIn("te_occ_accept_laws_button", _block(ENTRIES, "je_te_occ_power"))
+
     def test_civil_wars_and_secessions_are_told(self):
         self.assertIn("te_occ_repair_after_civil_war = yes", _block(CIVIL_WAR, "te_civil_war_on_won"))
         self.assertIn("te_occ_forget = yes", _block(CIVIL_WAR, "te_civil_war_on_secession_end"))
@@ -149,6 +161,7 @@ class TextTests(unittest.TestCase):
         self.assertRegex(_block(VALUES, "te_occ_punish_pay"), r"multiply = 0\.03\b")
         self.assertRegex(_block(VALUES, "te_occ_rebuild_pay"), r"multiply = 0\.02\b")
         self.assertIn("divide = 1200", _block(VALUES, "te_occ_pay_cap"))
+        self._says("te_occ_accept_laws_button_tt", f"{_value('te_occ_accept_cost'):g}")
         self._says("te_occ_name_day_button_tt", f"{_value('te_occ_day_points'):g}")
         self._says("te_occ.1.a_tt", f"{_value('te_occ_longest_months') / 12:g}", "0.5%", "1.5%",
                    f"{_modifier('te_occ_duty_modifier', 'country_authority_cost_add'):g}")
