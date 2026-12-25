@@ -10,12 +10,17 @@ te_pact46_is_free = {
 	}
 }
 
-# Any scope
-te_pact46_france_and_britain_can_sign = {
+# Any scope: each answers for itself, and they aren't at war
+te_pact46_france_and_britain_get_on = {
 	te_pact46_is_free = { TAG = GBR }
 	te_pact46_is_free = { TAG = FRA }
+	c:GBR ?= { NOT = { has_war_with = c:FRA } }
+}
+
+# Any scope: for Dunkirk. Brussels asks only the first: an alliance made at Dunkirk doesn't stand in its way
+te_pact46_france_and_britain_can_sign = {
+	te_pact46_france_and_britain_get_on = yes
 	c:GBR ?= {
-		NOT = { has_war_with = c:FRA }
 		NOT = { te_pact46_is_bound_to = { WHOM = c:FRA } }
 	}
 }

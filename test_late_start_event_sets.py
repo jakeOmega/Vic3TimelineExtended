@@ -112,6 +112,33 @@ class EventSetsTest(unittest.TestCase):
         self.assertIn("te_ls_object_to_germany = yes", self.events["te_ls_germany.1"])
         self.assertIn("te_ls_free_austria = yes", self.events["te_ls_germany.2"])
 
+    def test_nothing_is_queued_before_its_trigger_can_hold(self):
+        """The engine drops a delayed event whose trigger is false on the day it is queued. The demand waited for objections that
+        nobody had made yet, and the guarantees for a modifier added in the same block."""
+        effects = read(MOD / "common/scripted_effects/te_ls_germany.txt")
+        self.assertNotIn("id = te_ls_germany.2", effects)
+        self.assertIn("trigger_event = { id = te_ls_germany.2 popup = yes }", self.events["te_ls_germany.4"])
+        self.assertIn("trigger_event = { id = te_ls_germany.4 days = 25 }", effects)
+        for name in ("te_ls_germany.3", "te_ls_germany.4"):
+            self.assertNotIn("\n\ttrigger = {", self.events[name], name)
+
+    def test_one_germany_may_have_an_army(self):
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        one_germany = re.search(r"^te_late_start_one_germany = \{.*?^\}", settlements, re.M | re.S)[0]
+        self.assertIn("te_ls_may_have_army = yes", one_germany)
+
+    def test_a_sorted_pick_says_how_many(self):
+        """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""
+        for path in sorted((MOD / "common").rglob("*.txt")) + sorted((MOD / "events").glob("*.txt")):
+            for found in re.finditer(r"^(\t+)ordered_\w+ = \{\n(.*?)^\1\}", read(path), re.M | re.S):
+                self.assertRegex(found[2], r"\bmax = ", f"{path.name}: {found[0][:60]}")
+
+    def test_the_very_old_who_come_later_live_on(self):
+        """The engine draws a natural death at about 75. Two men older than 70 are made by events and really lived for years."""
+        effects = "\n".join(read(p) for p in (MOD / "common/scripted_effects").glob("*.txt"))
+        for who in ("te_late_start_GUK_konrad_adenauer", "te_meaf46_SYR_hashim_al_atassi"):
+            self.assertRegex(effects, rf"template = {who}\s+on_created = \{{[^{{}}]*te_late_start_lives_on = \{{ DAYS = \d+ \}}")
+
 
 if __name__ == "__main__":
     unittest.main()

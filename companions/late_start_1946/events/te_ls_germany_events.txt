@@ -59,7 +59,7 @@ te_ls_germany.1 = {
 	}
 }
 
-# The German state, 25 days after they answered
+# The German state, 25 days after the first of them asked for it (te_ls_germany.4)
 te_ls_germany.2 = {
 	type = country_event
 	placement = ROOT
@@ -74,10 +74,8 @@ te_ls_germany.2 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): the answers come in between: nothing happens if no power objects
+	trigger = {
 		te_ls_holds_austria = yes
-		has_variable = te_ls_germany_objections
-		var:te_ls_germany_objections >= 1
 	}
 
 	option = {
@@ -93,6 +91,8 @@ te_ls_germany.2 = {
 
 	option = {
 		name = te_ls_germany.2.b
+		# An Austria that still has land of its own is nobody's to put under protection
+		trigger = { NOT = { exists = c:AUS } }
 		custom_tooltip = {
 			text = te_ls_tt_austria_subject
 			te_ls_free_austria = yes
@@ -118,14 +118,32 @@ te_ls_germany.3 = {
 	type = country_event
 	hidden = yes
 
-	trigger = { # REVIEWED 2026-12-25 (delayed_trigger): the sender frees it and adds the modifier in the same block
-		is_subject = no
-		has_modifier = te_ls_occupation_statute
+	# No trigger: the sender adds the modifier in the same block, and an event whose trigger is false as it is queued is dropped
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				has_modifier = te_ls_occupation_statute
+			}
+			te_ls_sign_with = { TAG = USA }
+			te_ls_sign_with = { TAG = GBR }
+			te_ls_sign_with = { TAG = FRA }
+		}
 	}
+}
+
+# The German state: the demand arrives, if it still has Austrian land
+te_ls_germany.4 = {
+	type = country_event
+	hidden = yes
 
 	immediate = {
-		te_ls_sign_with = { TAG = USA }
-		te_ls_sign_with = { TAG = GBR }
-		te_ls_sign_with = { TAG = FRA }
+		if = {
+			limit = {
+				is_subject = no
+				te_ls_holds_austria = yes
+			}
+			trigger_event = { id = te_ls_germany.2 popup = yes }
+		}
 	}
 }
