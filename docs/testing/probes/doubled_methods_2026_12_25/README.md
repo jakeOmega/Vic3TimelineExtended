@@ -1,5 +1,21 @@
 # Doubled production methods: the guard, and a repair
 
+**Run on 2026-12-25** (laptop, one launch, Great Britain 1836, read from the 1 April autosave; committed memory peaked
+at 51.5 of 55.3 GB):
+
+| State | Pig iron | Crude tools | Verdict |
+|---|---|---|---|
+| Home Counties | 2 | 0 | The bare effect doubles; about 120 tools a staffed level against 60 |
+| Yorkshire | 1 | 0 | The guard works on a method already running |
+| Lancashire | 0 | 1 | A switch clears both copies |
+| Midlands | 1 | 0 | Switching away and back repairs a doubled building |
+| Lowlands, West Country | 1 | 0 | No verdict on rebuilds: Lowlands came out single without the guard |
+
+Both `rebuilt` lines said NO. Lowlands did not double, so its rebuilt workshop did not start on pig iron, though most
+of the country's workshops ran it. Whether triggers see a building made in the same effect is still open: test it with
+a method the rebuilt building does start on. The commands below are as run, except that the save is read with
+`save_world_report.py`, since `save_country_probe.py --buildings` can't read a plain-text save.
+
 One launch on the laptop, about 15 minutes. Nothing is deployed. It answers:
 
 1. Does the guard in `te_activate_production_method` work on a building rebuilt in the same effect?
@@ -28,14 +44,14 @@ The save is Great Britain, February 1836. The game writes its quarterly autosave
 
     cp "<save games>/autosave.v3" /mnt/c/vic3te-data/dm_after.v3    # the newest autosave*.v3
     python3 -m game_qa stop
-    python3 scripts/analysis/save_country_probe.py /mnt/c/vic3te-data/dm_after.v3 \
-      --buildings building_tooling_workshop --owner GBR
+    python3 scripts/analysis/save_world_report.py buildings /mnt/c/vic3te-data/dm_after.v3 --offline
 
 If a step runs late and 1 April has passed before `dm_5`, advance to 3 July instead.
 
 ## Read
 
-Count `pm_pig_iron` and `pm_crude_tools` in each workshop's production methods.
+The report names only the doubled buildings. For the six states, count `pm_pig_iron` and `pm_crude_tools` in each
+workshop's `production_methods` in the save's text.
 
 | State | What was done | Meaning |
 |---|---|---|
