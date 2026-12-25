@@ -1101,7 +1101,8 @@ Window": its general staff proposes using the bomb while nobody can answer. You
 can win conventionally, issue a public ultimatum, or authorize the strike. The
 strike obeys the Rules of War like any other: under Limited War or Humanitarian
 Regulations it is offered only once their block has lifted (see [Strategic and
-tactical strike actions](#strategic-and-tactical-strike-actions)).
+tactical strike actions](#strategic-and-tactical-strike-actions)). An AI country
+authorizes it only where it would order any other first strike.
 
 ## Arsenals in civil wars and annexations
 
