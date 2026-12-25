@@ -370,7 +370,6 @@
  antitrust_public_outrage_concession_desc:0 "The bill went back for redrafting to answer its critics, which slows law enactment progress."
  antitrust_strict_enforcement:0 "Antitrust: Strict Enforcement"
  appeasement_covert_spying_exposed_desc:0 "Being caught running [concept_covert_operations] against them"
- appeasement_te_rec_refused_desc:0 "Refusing to deal with their [concept_te_new_government]"
  arabic_union:0 "Arabic Union"
  archaeological_concession:0 "Excavation Concession"
  archaeological_concession_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] lets [TARGET_COUNTRY.GetNameNoFormatting] dig the buried sites around [SCOPE.sArticleOption('article_option').GetInputState.GetName] and keep half of what it finds"

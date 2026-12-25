@@ -13,6 +13,7 @@ te_rec_refuse_action = {
 	show_effect_in_tooltip = yes
 	is_hostile = yes
 	should_notify_third_parties = yes
+	show_in_lens = no
 
 	selectable = {
 		te_coup_on = yes
@@ -48,7 +49,7 @@ te_rec_refuse_action = {
 			SECOND = scope:target_country
 			PRO_AMOUNT = -2
 			ANTI_AMOUNT = 2
-			FACTOR = appeasement_te_rec_refused
+			FACTOR = appeasement_special_events_negative
 		}
 		custom_tooltip = te_rec_refuse_effect_tt
 		custom_tooltip = te_rec_refuse_end_tt
@@ -147,6 +148,7 @@ te_rec_ask_action = {
 	show_effect_in_tooltip = yes
 	is_hostile = no
 	should_notify_third_parties = no
+	show_in_lens = no
 	can_use_obligations = no
 
 	selectable = {
