@@ -47,13 +47,15 @@ te_ecw_found_north_korea = {
 	}
 }
 
-# Country scope: a leader of 1946 takes office, if they still live here
+# Country scope: a leader of 1946 takes office, if they still live here. The variable is the base game's own, set when an event seats
+# somebody. Under the one-party struggles a ruler seated without it goes after two days, and the old one returns
 te_ecw_seat_ruler = {
 	if = {
 		limit = {
 			any_scope_character = { has_template = $WHO$ }
 			NOT = { ruler ?= { has_template = $WHO$ } }
 		}
+		set_variable = { name = keep_current_ruler_var days = 7 }
 		random_scope_character = {
 			limit = { has_template = $WHO$ }
 			set_character_as_ruler = yes

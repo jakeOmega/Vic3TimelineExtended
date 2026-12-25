@@ -8738,7 +8738,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SWI" levels = 9 region = "STATE_EAST_SWITZERLAND" }
+					building = { type = "building_financial_district" country = "c:SWI" levels = 10 region = "STATE_EAST_SWITZERLAND" }
 					company = { type = company_maschinenfabrik_oerlikon country = "c:SWI" levels = 3 }
 				}
 				reserves = 1
@@ -11923,7 +11923,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rye_farm"
 				add_ownership = {
-					building = { type = "building_rye_farm" country = "c:GUS" levels = 32 region = "STATE_HESSE" }
+					building = { type = "building_rye_farm" country = "c:GUS" levels = 33 region = "STATE_HESSE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_fertilization" "pm_apple_orchards" "pm_tools_disabled" "pm_no_precision_environmental_management" }

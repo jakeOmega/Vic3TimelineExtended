@@ -77,7 +77,7 @@ Game C, the same six systems with those fixes (build b5202a54, to January 1956, 
   -0.1% and 3.8%. China's builders: 98 of 128 levels staffed in January 1950. No great-power war. Trujillo ruled to the vote of 1952.
 - **İnönü** was gone by June 1, 1946: a cabinet reform replaced him, not a campaign. Turkey is now a presidential republic and Albania a
   council republic, unplayed. The rulers should stand until their first vote.
-- **Other one-party rulers:** Choibalsan went by July 1947 after a campaign nobody can explain yet, and Andreyev followed Khrushchev the
+- **Other one-party rulers:** Choibalsan went between June 14 and July 1, 1947, early in a three-month campaign that a new law or an event must have called, and Andreyev followed Khrushchev the
   day after the Soviet campaign of March 1954. Tito lost office in October 1949 after his AI passed Labour Suffrage, and Chiang to a rival
   that October, which are the game's own turns.
 - **Greece's civil war** still ran after 110 months, at a hold between 0 and 23, with one neighbor sending arms. The partisans now lose 4 a
@@ -88,6 +88,8 @@ Game C, the same six systems with those fixes (build b5202a54, to January 1956, 
   give a cause. One in a game may be chance; if the next game has one too, find out why.
 - **America's gold** fell in 1952 and it owed 113 to 162 million by 1955, where the game before stayed in gold. The logs don't show why.
 - **China:** the Nationalists won again, in August 1948. The Communists have won none of the wars played.
+  They gave in to the war goal itself after 25 months, before our own rule for a beaten side applied. The monthly
+  `TE_LATE_START China month=` lines now give the land each side has lost and its army: read them before changing the balance again.
 - **`late_start_superpowers_apart`** said nothing: no civil war had both powers in it.
 
 Still open after the twenty-fourth:
