@@ -1,0 +1,6 @@
+# Last, bound: does create_diplomatic_play ask the rule? The self-check renounced_plays should say BROKEN if it opens.
+create_diplomatic_play = {
+	target_country = c:DEN
+	type = dp_humiliation
+}
+debug_log = "TE_QA_RW script play tried"

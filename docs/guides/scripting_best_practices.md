@@ -6328,8 +6328,10 @@ Its trigger, `aggressive_diplomatic_plays_permitted`, is also missing from the `
 leadership plays and of `dp_default_treaty_article`; whether the engine blocks those by itself is unknown. For the ban
 alone, put a script-only marker on the country and test it in `can_start_diplomatic_plays_against` and
 `can_join_side_in_diplomatic_play` (`common/scripted_rules/00_scripted_rules.txt`, the mod's full copy of vanilla's file).
-Renunciation of War does this (`te_has_renounced_plays`). `create_diplomatic_play` isn't known to ask the rules, so script
-that starts a play reads the marker itself. Not yet seen in game: `docs/testing/treaty-war-goal-playtest.md`.
+Renunciation of War does this (`te_has_renounced_plays`). Seen in game on 2026-12-25: the engine asks the first
+rule for a player's plays, unification and leadership ones included, and the pacts stand. **`create_diplomatic_play` skips
+it**, so script that starts a play reads the marker itself. A modifier from a treaty article takes days to reach the
+country (two for Prussia, between 3 and 14 for the East India Company), so don't read it straight after `create_treaty`.
 
 ## A Loc Key Built From a Parameter Is Invisible to `organize_loc.py`
 
