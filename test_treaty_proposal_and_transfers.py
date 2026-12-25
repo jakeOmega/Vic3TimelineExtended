@@ -122,6 +122,17 @@ class TransferTests(unittest.TestCase):
         self.assertIn('te_reparations_settle = yes', two)
         self.assertNotIn('trigger = {', two)
 
+    def test_a_pair_that_can_have_no_treaty_is_not_a_broken_gate(self):
+        # A 1946 start, 1952.7.13: two countries with no diplomatic relevance get no treaty, whatever the article says.
+        text = strip_comments(read(self.EFFECTS))
+        pay = block(text, text.index('te_pay_reparations_by_treaty = {'))
+        refused = pay.index('TE_PROBE treaty_reparations_gate refused')
+        self.assertLess(refused, pay.index('TE_SELF_CHECK BROKEN treaty_reparations_gate'))
+        for reason in ('NOT = { has_diplomatic_relevance = $PAYEE$ }', 'has_war_with = $PAYEE$',
+                       'any_scope_article = { has_type = te_reparations }'):
+            self.assertIn(reason, pay[:refused])
+        self.assertNotIn("SCOPE.sCountry('te_rep_gate", pay)  # a scope saved here prints blank
+
     def test_the_call_sites_use_the_helpers(self):
         for rel, needle, helper in (
                 ('events/irredentism_events.txt', 'set_state_owner = scope:irr_unifier',
