@@ -129,3 +129,16 @@ te_aw_ai_war_is_stuck = {
 		war_duration_months >= 24
 	}
 }
+
+# Scope: country. A player builds Air Bases freely; an AI government only as many
+# as its aircraft need.
+te_aw_may_build_base = {
+	OR = {
+		is_ai = no
+		custom_tooltip = {
+			text = te_aw_ai_base_cap_tt
+			in_default = no
+			te_aw_ai_bases_wanted >= 1
+		}
+	}
+}

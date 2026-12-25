@@ -93,6 +93,40 @@ class ModifierTests(unittest.TestCase):
                 self.assertIn("is_war_participant = scope:te_aw_ws_bomber", before[-300:])
 
 
+class AirBaseTests(unittest.TestCase):
+    BUILDING = _read("common/buildings/05_zz_te_air_base.txt")
+    METHOD = _read("common/production_methods/te_air_base_pms.txt")
+
+    def test_hidden_with_the_rule_and_built_by_governments(self):
+        body = _block(self.BUILDING, "building_air_base")
+        self.assertRegex(body, r"potential = \{\s*te_air_war_on = yes\s*\}")
+        self.assertIn("te_aw_may_build_base = yes", body)
+        self.assertRegex(body, r"can_build_private = \{\s*always = no\s*\}")
+
+    def test_the_dead_match_the_staff(self):
+        soldiers, officers = (int(re.search(rf"building_employment_{t}_add = (\d+)", self.METHOD)[1])
+                              for t in ("soldiers", "officers"))
+        self.assertEqual(soldiers + officers, 1000)
+        kill = _block(EFFECTS, "te_aw_kill_crews_here")
+        self.assertIn(f"value = {soldiers // 10} pop_type = soldiers", kill)
+        self.assertIn(f"value = {officers // 10} pop_type = officers", kill)
+
+    def test_the_base_buys_nothing(self):
+        """The raids pay for fuel already, and a fuel input would need an emissions and a capture group."""
+        self.assertNotIn("goods_input", self.METHOD)
+
+    def test_one_figure_for_the_battalions_a_level_serves(self):
+        served = float(re.search(r"state_te_aw_base_add = (\d+)", self.METHOD)[1])
+        self.assertEqual(served, _value("te_aw_per_level"))
+        self.assertIn(f"serves #v {served:.0f}#! battalions", _text("building_air_base_desc"))
+        self.assertEqual(_value("te_aw_unbased_mult"), 0.5)  # "half strength" in the texts
+
+    def test_every_aircraft_needs_a_base(self):
+        units = r"combat_unit_type_\w+"
+        self.assertEqual(set(re.findall(units, _block(VALUES, "te_aw_battalions"))),
+                         set(re.findall(units, _block(VALUES, "te_aw_force_now"))))
+
+
 class BalanceTests(unittest.TestCase):
     def test_strength_counts_each_aircraft_by_its_offense(self):
         offense = {}

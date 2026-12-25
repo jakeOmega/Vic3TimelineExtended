@@ -153,6 +153,12 @@ class ConstructionTiers(unittest.TestCase):
                     self.assertNotIn(MARKET_PM, names)
         self.assertGreaterEqual(checked, 5)
 
+    def test_the_ai_picks_the_sectors_method_by_profit_and_the_sites_by_output(self):
+        """The market's sectors live off their sales, so vanilla's most_productive is dropped there; the state
+        pays for the site's direct tiers, which keep it (construction.md, "The AI picks the sector's method by profit")."""
+        self.assertIsNone(self.groups[SECTOR_GROUP].get("ai_selection"))
+        self.assertEqual(_unwrap(self.groups[SITE_GROUP].get("ai_selection")), "most_productive")
+
     def test_the_direct_tier_helpers_know_every_tier(self):
         """te_dc_target_tier numbers the twins from 1 in the site group's order. The conversion to
         direct construction reads the sector's tier, or the site's where a site is the capacity

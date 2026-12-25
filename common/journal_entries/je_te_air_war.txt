@@ -53,6 +53,12 @@ je_te_air_war = {
 		}
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_air_war_bases_short
+				trigger = { te_aw_has_bombers = yes te_aw_base_mult < 0.99 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
 				desc = je_te_air_war_hit_3
 				trigger = { has_variable = te_aw_s3 }
 			}
@@ -63,6 +69,12 @@ je_te_air_war = {
 			triggered_desc = {
 				desc = je_te_air_war_hit_1
 				trigger = { has_variable = te_aw_s1 }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_air_war_crews
+				trigger = { te_aw_crew_dead_shown > 0 }
 			}
 		}
 		first_valid = {

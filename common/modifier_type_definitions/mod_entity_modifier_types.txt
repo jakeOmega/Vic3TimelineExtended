@@ -4541,3 +4541,11 @@ building_synthetics_plant_coal_throughput_add = {
 	percent = yes
 	decimals = 0
 }
+
+# === Strategic air war (pm_air_base; te_aw_base_capacity) ===
+state_te_aw_base_add = {
+	color = good
+	percent = no
+	decimals = 0
+	script_only = yes
+}
