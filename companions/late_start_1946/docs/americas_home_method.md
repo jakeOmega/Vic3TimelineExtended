@@ -26,7 +26,7 @@ Every event asks that its country exists and is nobody's subject, and asks again
 | Costa Rica (`.31`, `.32`) | March 1948, a voting Costa Rica | Ulate takes office and there is no war |
 | Venezuela (`.33`) | November 1948, an elected government | each answer |
 | Brazil (`.34`, `.35`) | October 1953; August 1954 while Vargas rules | each answer |
-| American strikes (`.36` to `.38`, `.53`) | the right to organize is law; for 1952 also a war in Korea | each answer |
+| American strikes (`.36` to `.38`, `.53`) | the right to organize is law; for 1952 also a war in Korea, and the eighty days need the law of 1947 | each answer |
 | Civil rights (`.39` to `.44`) | segregation is still law | A stronger or weaker plank, and a ruling enforced, left to the courts or defied |
 | The Red Scare (`.45` to `.51`) | March 1947, only if the powers are at odds | see below |
 | MacArthur (`.52`) | April 1951, America and China both fighting in Korea | each answer |
@@ -48,7 +48,8 @@ four give ten years of a modifier. It ends early if the unions leave the governm
 **The Fourth Republic** (`je_te_amer46_fourth_republic`, France). A government's majority starts at 55, or 70 if the assembly
 made governments harder to overthrow. It loses 2 a month, 1 more in a war, 1 more against de Gaulle's Rally and 1 more under
 Mendès France, and 1 less if legitimacy is 60 or above. At 20 the government falls (`.77`), at most once in 150 days. The
-count is kept to February 1956 and decides the ending. De Gaulle can be called back, which ends the entry.
+count is kept to February 1956 and decides the ending. If the voters took the single chamber in May 1946, October's vote (`.73`) is about
+adding a second one. De Gaulle can be called back, which ends the entry.
 
 ## How the AI chooses
 
