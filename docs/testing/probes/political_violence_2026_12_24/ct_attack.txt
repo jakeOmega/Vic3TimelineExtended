@@ -1,0 +1,23 @@
+# The system's own month, over and over at full Threat, until a serious or major strike sends te_ct.1. A player's strikes
+# before it are minor and post a notice each. The foiled plot's event and the drawn ones are held back.
+remove_variable = te_ct_e1
+set_variable = { name = te_ct_e2 value = te_history_month_index }
+set_variable = { name = te_ct_ev_month value = te_history_month_index }
+set_variable = { name = te_qa_ct_n value = 0 }
+while = {
+	limit = {
+		NOT = { has_variable = te_ct_e1 }
+		var:te_qa_ct_n < 600
+	}
+	change_variable = { name = te_qa_ct_n add = 1 }
+	set_variable = { name = te_ct_threat value = 100 }
+	set_variable = { name = te_ct_fear value = 10 }
+	te_ct_month = yes
+}
+if = {
+	limit = { has_variable = te_ct_e1 }
+	debug_log = "TE_QA_CT attack sent"
+}
+else = {
+	debug_log = "TE_QA_CT attack NOT sent"
+}

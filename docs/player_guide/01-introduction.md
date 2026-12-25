@@ -309,6 +309,20 @@ Start a new campaign with the mod enabled. Don't add it to, or remove it from, a
 game already in progress. In multiplayer, every player needs the same version of
 the mod.
 
+### The era themes
+
+The game's Theme menu has three entries from the mod. Each changes the panels
+and buttons, the paper map's sea and the table:
+
+| Theme | Panels | Paper map | Table |
+|---|---|---|---|
+| Mid-Century | Deep green with brass edges | A pale atlas sea | Teak |
+| Modern | Flat slate | A plain blue sea | A dark desk |
+| Future | Dark glass with cut corners | A night sea | A black desk |
+
+Pick all three parts together or each one alone. A theme changes nothing but
+looks, and you can switch back at any time.
+
 ### Game rules
 
 The mod adds thirty game rules to the game setup screen. Each one turns a

@@ -1,0 +1,25 @@
+# Intelligence at full Readiness, then the system's own month until a plot is foiled (te_ct.2). The attack's event is
+# held back.
+remove_variable = te_ct_e2
+set_variable = { name = te_ct_e1 value = te_history_month_index }
+set_variable = { name = te_ct_ev_month value = te_history_month_index }
+te_ct_set_doctrine = { N = 2 }
+set_variable = { name = te_ct_effort value = 3 }
+set_variable = { name = te_ct_ready value = 100 }
+set_variable = { name = te_qa_ct_n value = 0 }
+while = {
+	limit = {
+		NOT = { has_variable = te_ct_e2 }
+		var:te_qa_ct_n < 600
+	}
+	change_variable = { name = te_qa_ct_n add = 1 }
+	set_variable = { name = te_ct_threat value = 100 }
+	te_ct_month = yes
+}
+if = {
+	limit = { has_variable = te_ct_e2 }
+	debug_log = "TE_QA_CT foil sent"
+}
+else = {
+	debug_log = "TE_QA_CT foil NOT sent"
+}

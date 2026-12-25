@@ -97,6 +97,24 @@ def find_game_rule_keys(project_directory):
     return game_rule_keys
 
 
+def find_theme_keys(project_directory):
+    """Finds the implicit keys of the Theme menu's entries (`common/themes`):
+    the name and description of each theme and of each bulk group."""
+    theme_keys = set()
+    themes_path = os.path.join(project_directory, "common", "themes")
+    if not os.path.isdir(themes_path):
+        return theme_keys
+    for file in os.listdir(themes_path):
+        if file.endswith(".txt"):
+            with open(os.path.join(themes_path, file), "r", encoding="utf-8-sig") as f:
+                content = f.read()
+            for theme in re.findall(r"^(\w+)\s*=\s*{", content, re.MULTILINE):
+                theme_keys.update((theme, f"{theme}_desc"))
+            for group in re.findall(r'^\s*bulk_selection_group\s*=\s*"?(\w+)', content, re.MULTILINE):
+                theme_keys.update((f"THEME_BULK_GROUP_{group}", f"THEME_BULK_GROUP_{group}_DESC"))
+    return theme_keys
+
+
 def find_company_keys(project_directory):
     """Finds implicit company keys for dynamic naming."""
     company_keys = set()
@@ -898,6 +916,10 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         return "HYBRID_CULTURES_GENERATED"
     if key.startswith("te_cm_"):
         return "MISCELLANEOUS"
+    # The Theme menu's entries (common/themes/te_era_themes.txt): names and
+    # descriptions together, ahead of the `_desc` rule.
+    if key.startswith(("THEME_BULK_GROUP_te_", "gui_skin_te_", "papermap_te_", "table_te_")):
+        return "MISCELLANEOUS"
     # Families whose members would otherwise split across files. The nuclear
     # deterrence tooltips (`nd_tt_nd_hardening_add` / `_subtract`) must be
     # tested before the `_add` rule below, or the step-up half lands in
@@ -1191,6 +1213,7 @@ def build_output_plan(project_directory):
         find_technology_keys,
         find_notification_keys,
         find_game_rule_keys,
+        find_theme_keys,
         find_company_keys,
         find_country_keys,
         find_law_keys,
