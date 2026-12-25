@@ -491,6 +491,50 @@
   "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
   "zh": "对一处军事目标发动战术[concept_nuclear_strike]。"
  },
+ "te_cfl_armistice_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our offer of an armistice.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的停战提议。"
+ },
+ "te_cfl_armistice_action_proposal_accepted_name": {
+  "en": "Armistice Accepted",
+  "zh": "停战提议获接受"
+ },
+ "te_cfl_armistice_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused our offer of an armistice. The war goes on.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们的停战提议。战争仍在继续。"
+ },
+ "te_cfl_armistice_action_proposal_declined_name": {
+  "en": "Armistice Refused",
+  "zh": "停战提议遭拒"
+ },
+ "te_cfl_armistice_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers [TARGET_COUNTRY.GetName] an armistice, with a cease-fire line where the armies stand.",
+  "zh": "[INITIATOR_COUNTRY.GetName]向[TARGET_COUNTRY.GetName]提议停战，以两军现有位置划定停火线。"
+ },
+ "te_cfl_armistice_action_proposal_notification_effects_desc": {
+  "en": "If we accept, the war ends and each side takes the states it occupies.",
+  "zh": "若我们接受，战争结束，双方各自取得所占领的地区。"
+ },
+ "te_cfl_armistice_action_proposal_notification_name": {
+  "en": "Armistice Offered",
+  "zh": "停战提议"
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]接受了[INITIATOR_COUNTRY.GetName]提出的停战协定。"
+ },
+ "te_cfl_armistice_action_proposal_third_party_accepted_name": {
+  "en": "Armistice Signed",
+  "zh": "停战协定签署"
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has refused an armistice offered by [INITIATOR_COUNTRY.GetName].",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了[INITIATOR_COUNTRY.GetName]提出的停战协定。"
+ },
+ "te_cfl_armistice_action_proposal_third_party_declined_name": {
+  "en": "Armistice Refused",
+  "zh": "停战提议遭拒"
+ },
  "te_diplomacy_tab_un": {
   "en": "UN",
   "zh": "联合国"

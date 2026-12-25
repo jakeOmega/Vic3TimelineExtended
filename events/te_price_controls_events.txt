@@ -28,7 +28,13 @@ te_prc.1 = {
 			set_variable = { name = te_prc_leak_event value = -0.15 days = 730 }
 		}
 		add_modifier = { name = te_prc_raids_modifier months = 24 }
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { authority < 50 }
+				factor = 0
+			}
+		}
 	}
 
 	option = {
@@ -84,6 +90,12 @@ te_prc.2 = {
 	option = {
 		name = te_prc.2.c
 		add_modifier = { name = te_prc_requisition_modifier months = 12 }
-		ai_chance = { base = 10 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { authority < 100 }
+				factor = 0
+			}
+		}
 	}
 }

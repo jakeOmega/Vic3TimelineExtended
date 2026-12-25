@@ -40,5 +40,10 @@ te_jud_lc_yearly = {
 		10 = te_jud_docket_events.10
 		10 = te_jud_docket_events.11
 		10 = te_jud_docket_events.12
+		10 = te_jud_docket_events.13
+		10 = te_jud_docket_events.14
+		10 = te_jud_docket_events.15
+		10 = te_jud_docket_events.16
+		10 = te_jud_docket_events.17
 	}
 }
