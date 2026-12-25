@@ -117,7 +117,7 @@ tension (two meters pushing each other), three-cornered rivalries.
 Everything is prefixed `te_spr_`: `common/{scripted_triggers,script_values,scripted_effects,on_actions,scripted_buttons,scripted_progress_bars,decisions,static_modifiers,messages}/te_superpower_*.txt`,
 `common/journal_entries/je_te_superpowers.txt` and `events/te_superpower_events.txt`. The variables are listed at the head of the effects file. Static checks: `test_superpower_rivalry.py`.
 
-To switch it on: set the trigger to `yes`, take `shown_in_encyclopedia = no` off its two concepts in `common/game_concepts/extra_concepts.txt`, and add it to the player guide.
+To switch it on: set the trigger to `yes`, take `shown_in_encyclopedia = no` off its two concepts in `common/game_concepts/extra_concepts.txt` (`test_hidden_while_off.py` asks for it), and add it to the player guide.
 
 ### What the review changed
 
