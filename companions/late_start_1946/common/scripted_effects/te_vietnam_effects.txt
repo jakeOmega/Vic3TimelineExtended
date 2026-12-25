@@ -3,7 +3,9 @@
 #   te_vietnam_stage   1 talks, 2 the play that opens the war, 3 war
 #   te_vietnam_talks   0 to 100
 #   te_vietnam_months  months since the stage began (te_vietnam_count for the talks, from the first event)
+#   te_vietnam_signed  Hanoi signed the terms of March 1946, which promised the south a vote
 #   te_vietnam_settle  the armistice agreed, by the reason it will close with, until the fighting stops
+#   te_vietnam_first_clash, _second_clash  the shooting at Haiphong (te_vietnam.7), which comes twice at most
 #   te_vietnam_end     why the question closed: 1 a free state in the union, 2 independence, 3 French terms, 4 Vietnam won,
 #                      5 divided, 6 overtaken by other events, 7 no settlement
 #   te_vietnam_news    the last thing that happened, for the journal entries
@@ -476,14 +478,18 @@ te_vietnam_add_donor = {
 
 # Country scope (France or Vietnam): asks the other side to a conference
 te_vietnam_propose = {
-	set_global_variable = { name = te_vietnam_asked value = this days = 120 }
-	set_global_variable = { name = te_vietnam_rested value = 1 days = 365 }
+	# The other side may have asked while this question was open
 	if = {
-		limit = { c:FRA ?= this }
-		c:VNM ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
-	}
-	else = {
-		c:FRA ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
+		limit = { te_vietnam_may_propose = yes }
+		set_global_variable = { name = te_vietnam_asked value = this days = 120 }
+		set_global_variable = { name = te_vietnam_rested value = 1 days = 365 }
+		if = {
+			limit = { c:FRA ?= this }
+			c:VNM ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
+		}
+		else = {
+			c:FRA ?= { trigger_event = { id = te_vietnam.16 popup = yes } }
+		}
 	}
 }
 
@@ -540,6 +546,7 @@ te_vietnam_talks_month = {
 		else_if = {
 			limit = {
 				NOT = { has_global_variable = te_vietnam_crisis }
+				NOT = { has_global_variable = te_vietnam_second_clash }
 				OR = {
 					AND = {
 						global_var:te_vietnam_count >= 8
@@ -552,6 +559,13 @@ te_vietnam_talks_month = {
 				}
 			}
 			set_global_variable = { name = te_vietnam_crisis value = 1 days = 170 }
+			if = {
+				limit = { has_global_variable = te_vietnam_first_clash }
+				set_global_variable = te_vietnam_second_clash
+			}
+			else = {
+				set_global_variable = te_vietnam_first_clash
+			}
 			c:FRA = { trigger_event = { id = te_vietnam.7 popup = yes } }
 		}
 		else_if = {
@@ -732,7 +746,7 @@ te_vietnam_war_events = {
 	else_if = {
 		limit = {
 			NOT = { has_global_variable = te_vietnam_weary }
-			NOT = { has_global_variable = te_vietnam_asked }
+			te_vietnam_may_propose = yes
 			OR = {
 				global_var:te_vietnam_months >= 48
 				AND = {

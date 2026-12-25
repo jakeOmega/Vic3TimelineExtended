@@ -1439,7 +1439,7 @@ te_china_1946.35 = {
 		name = te_china_1946.35.a
 		default_option = yes
 		change_relations = { country = scope:te_china_other value = 15 }
-		add_modifier = { name = te_china_1946_parties_in days = 1095 }
+		add_modifier = { name = te_china_1946_offices_open days = 1095 }
 		ai_chance = {
 			base = 10
 		}

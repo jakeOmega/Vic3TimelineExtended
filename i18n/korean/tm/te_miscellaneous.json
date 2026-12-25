@@ -196,8 +196,8 @@
   "ko": "경계 관계"
  },
  "ALGORITHMIC_GOVERNANCE_TT_MANDATE": {
-  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up.",
-  "ko": "[concept_legitimacy]은 #b 알고리즘 위임#!을 통해 성과를 따릅니다. 평균 [concept_sol]이 [concept_sol_expectations]를 1 웃돌 때마다 #v +5#!, 1 밑돌 때마다 #v -5#!이며, 양방향으로 최대 #v 40#!입니다. 기대치가 따라잡으면 위임은 점차 사라집니다."
+  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up. In a monarchy the crown holds the machine steady (#b Crown and Algorithm#!), and the mandate moves half as far.",
+  "ko": "[concept_legitimacy]은 #b 알고리즘 위임#!을 통해 성과를 따릅니다. 평균 [concept_sol]이 [concept_sol_expectations]를 1 웃돌 때마다 #v +5#!, 1 밑돌 때마다 #v -5#!이며, 양방향으로 최대 #v 40#!입니다. 기대치가 따라잡으면 위임은 점차 사라집니다. 군주정에서는 왕권이 기계를 안정시키며(#b 왕관과 알고리즘#!), 위임의 변동 폭이 절반이 됩니다."
  },
  "ANTI_COLONIALIST_COLONIES_HELD": {
   "en": "The country still rules colonies",
@@ -999,9 +999,17 @@
   "en": "Under Anarchy, the law gains the #b Free Federation#! amendment. Delegates act on mandates from below. Therefore, laws pass less often without a [Concept('concept_political_movement','political movement')] behind them. Passing a law a movement backs turns more of its supporters into [Concept('concept_loyalist','loyalists')]. [Concept('concept_bolster','Bolstering')] a movement costs less.",
   "ko": "무정부에서는 법에 #b 자유 연방#! 증보가 붙습니다. 대표는 아래로부터의 위임에 따라 행동합니다. 따라서 [Concept('concept_political_movement','정치 운동')]의 뒷받침이 없는 법은 덜 자주 통과됩니다. 운동이 지지하는 법을 통과시키면 더 많은 지지자가 [Concept('concept_loyalist','충성파')]가 됩니다. 운동 [Concept('concept_bolster','후원')] 비용이 줄어듭니다."
  },
+ "COLLECTIVE_GOVERNANCE_TT_CANTONAL": {
+  "en": "With a federal or devolved state of several languages, a voting franchise gains the #b Cantonal Assembly#! amendment instead of Direct Democracy: calmer movements and a country that is harder to pull apart, but laws pass more slowly.",
+  "ko": "여러 언어를 쓰는 연방제 또는 분권제 국가에서는, 선거권 법이 직접 민주주의 대신 #b 란츠게마인데#! 증보를 얻습니다. 정치 운동이 잠잠해지고 국가가 분열되기 어려워지지만, 법은 더 느리게 통과됩니다."
+ },
  "COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP": {
   "en": "The amendment changes whenever the Distribution of Power does.",
   "ko": "권력 분배가 바뀔 때마다 증보도 바뀝니다."
+ },
+ "COLLECTIVE_GOVERNANCE_TT_GOLDEN": {
+  "en": "With Traditional Vassalage in the lands of Poland and Lithuania, an oligarchy gains the #b Golden Liberty#! amendment instead of the Patrician Council: aristocrats gain far more political strength and the country gains [concept_legitimacy], but laws pass less often.",
+  "ko": "폴란드와 리투아니아 땅에서 전통적 봉신제를 시행하면, 과두 정치는 귀족 평의회 대신 #b 황금의 자유#! 증보를 얻습니다. 귀족의 정치적 힘이 훨씬 커지고 국가는 [concept_legitimacy]을 얻지만, 법은 덜 자주 통과됩니다."
  },
  "COLLECTIVE_GOVERNANCE_TT_PARTY": {
   "en": "Under Single-Party State, gains the #b Collective Leadership#! amendment: the party's presidium governs together, and with no single leader for a coup to remove, the country gains +25% [concept_coup_resistance].",
@@ -1391,21 +1399,25 @@
   "en": "Enable workers at failing enterprises to acquire them before insolvency cascades through the network. Best deployed in panic or deep downturn to preserve productive capacity.",
   "ko": "부실 기업의 노동자가 파산이 조직망 전체로 번지기 전에 기업을 인수할 수 있게 합니다. 공황이나 깊은 침체 때 생산 역량을 지키는 데 가장 적합합니다."
  },
+ "CYCLE_VALUE_10_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +10#!",
+  "ko": "[concept_banking_cycle] 수치: #P +10#!"
+ },
  "CYCLE_VALUE_12_DESC": {
   "en": "[concept_banking_cycle] Value: #P +12#!",
   "ko": "[concept_banking_cycle] 수치: #P +12#!"
  },
- "CYCLE_VALUE_2_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +2#!",
-  "ko": "[concept_banking_cycle] 수치: #P +2#!"
- },
- "CYCLE_VALUE_3_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +3#!",
-  "ko": "[concept_banking_cycle] 수치: #P +3#!"
+ "CYCLE_VALUE_4_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +4#!",
+  "ko": "[concept_banking_cycle] 수치: #P +4#!"
  },
  "CYCLE_VALUE_5_DESC": {
   "en": "[concept_banking_cycle] Value: #P +5#!",
   "ko": "[concept_banking_cycle] 수치: #P +5#!"
+ },
+ "CYCLE_VALUE_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +6#!",
+  "ko": "[concept_banking_cycle] 수치: #P +6#!"
  },
  "CYCLE_VALUE_MINUS_10_DESC": {
   "en": "[concept_banking_cycle] Value: #R -10#!",
@@ -1415,6 +1427,18 @@
   "en": "[concept_banking_cycle] Value: #R -15#!",
   "ko": "[concept_banking_cycle] 수치: #R -15#!"
  },
+ "CYCLE_VALUE_MINUS_16_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -16#!",
+  "ko": "[concept_banking_cycle] 수치: #R -16#!"
+ },
+ "CYCLE_VALUE_MINUS_20_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -20#!",
+  "ko": "[concept_banking_cycle] 수치: #R -20#!"
+ },
+ "CYCLE_VALUE_MINUS_30_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -30#!",
+  "ko": "[concept_banking_cycle] 수치: #R -30#!"
+ },
  "CYCLE_VALUE_MINUS_3_DESC": {
   "en": "[concept_banking_cycle] Value: #R -3#!",
   "ko": "[concept_banking_cycle] 수치: #R -3#!"
@@ -1423,9 +1447,9 @@
   "en": "[concept_banking_cycle] Value: #R -5#!",
   "ko": "[concept_banking_cycle] 수치: #R -5#!"
  },
- "CYCLE_VALUE_MINUS_8_DESC": {
-  "en": "[concept_banking_cycle] Value: #R -8#!",
-  "ko": "[concept_banking_cycle] 수치: #R -8#!"
+ "CYCLE_VALUE_MINUS_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -6#!",
+  "ko": "[concept_banking_cycle] 수치: #R -6#!"
  },
  "DECOL_SUPPORT_ACCEPT_BASELINE": {
   "en": "from the help offered to the colonial empire of [SCOPE.GetRootScope.GetCountry.GetNameNoFormatting]",
@@ -1847,6 +1871,14 @@
   "en": "Progress made so far is kept.",
   "ko": "지금까지의 진척은 유지됩니다."
  },
+ "HE_DISABLE_CADET_FOCUS": {
+  "en": "Stop: Cadet Corps",
+  "ko": "중단: 사관 후보생단"
+ },
+ "HE_DISABLE_CADET_FOCUS_DESC": {
+  "en": "Take the [concept_heir] out of uniform.",
+  "ko": "[concept_heir]의 군복을 벗깁니다."
+ },
  "HE_DISABLE_CONSERVATIVE_DESC": {
   "en": "Dismiss the conservative tutors.",
   "ko": "보수 성향 가정교사를 해임합니다."
@@ -1866,6 +1898,14 @@
  "HE_DISABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Progress made so far is kept.",
   "ko": "지금까지의 진척은 유지됩니다."
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS": {
+  "en": "Stop: Classical Examiners",
+  "ko": "중단: 과거 시험관"
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Send the examiners back to the academy.",
+  "ko": "시험관들을 학술원으로 돌려보냅니다."
  },
  "HE_DISABLE_MILITARY_FOCUS": {
   "en": "Stop: Military Focus",
@@ -1911,6 +1951,14 @@
   "en": "Progress made so far is kept.",
   "ko": "지금까지의 진척은 유지됩니다."
  },
+ "HE_DISABLE_TOUR_FOCUS": {
+  "en": "Stop: Grand Tour",
+  "ko": "중단: 그랜드 투어"
+ },
+ "HE_DISABLE_TOUR_FOCUS_DESC": {
+  "en": "Call the [concept_heir] home.",
+  "ko": "[concept_heir]를 고국으로 불러들입니다."
+ },
  "HE_ENABLE_ADMIN_FOCUS": {
   "en": "Administrative Focus",
   "ko": "행정 집중"
@@ -1922,6 +1970,18 @@
  "HE_ENABLE_ADMIN_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Administrative#!. Any existing trait focus will be replaced.",
   "ko": "[concept_heir]의 교육 집중을 #bold 행정#!으로 설정합니다. 기존의 특성 집중은 대체됩니다."
+ },
+ "HE_ENABLE_CADET_FOCUS": {
+  "en": "Cadet Corps",
+  "ko": "사관 후보생단"
+ },
+ "HE_ENABLE_CADET_FOCUS_DESC": {
+  "en": "Enroll the [concept_heir] beside the sons of the officers. The chance of advancing military training is the same as under the Military Focus, and an [concept_heir] who has had even one lesson there is half likely to side with the $ig_armed_forces$ on coming of age, whatever the mentors taught.",
+  "ko": "[concept_heir]를 장교의 자제들과 함께 입대시킵니다. 군사 훈련이 진전될 확률은 군사 집중과 같으며, 그곳에서 단 한 번이라도 수업을 받은 [concept_heir]는 스승이 무엇을 가르쳤든 성년이 될 때 절반의 확률로 $ig_armed_forces$의 편에 섭니다."
+ },
+ "HE_ENABLE_CADET_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Cadet Corps#!. Any existing trait focus will be replaced.",
+  "ko": "[concept_heir]의 교육 집중을 #bold 사관 후보생단#!으로 설정합니다. 기존의 특성 집중은 대체됩니다."
  },
  "HE_ENABLE_CONSERVATIVE_DESC": {
   "en": "Engage traditional and religious tutors to guide the [concept_heir] toward conservative values. Possible ideologies, of those our country can have:\\n• #bold Royalist#!, #bold Traditionalist#!, #bold Authoritarian#! or #bold Theocrat#!\\n• with sustained tutoring, #bold Ethno-Nationalist#! or #bold Jingoist#!\\n• with lighter tutoring, #bold Moderate#!",
@@ -1942,6 +2002,18 @@
  "HE_ENABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Diplomatic#!. Any existing trait focus will be replaced.",
   "ko": "[concept_heir]의 교육 집중을 #bold 외교#!로 설정합니다. 기존의 특성 집중은 대체됩니다."
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS": {
+  "en": "Classical Examiners",
+  "ko": "과거 시험관"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Scholars who have passed the examinations lecture the [concept_heir] every day. The chance of advancing administrative training is the same as under the Administrative Focus, but a slow [concept_heir] never wastes a lesson, and the $ig_intelligentsia$ approves in place of the $ig_industrialists$.",
+  "ko": "과거에 급제한 학자들이 매일 [concept_heir]에게 강론합니다. 행정 훈련이 진전될 확률은 행정 집중과 같지만, 배움이 느린 [concept_heir]도 수업을 허비하는 법이 없으며, $ig_industrialists$ 대신 $ig_intelligentsia$의 찬성을 얻습니다."
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Classical Examiners#!. Any existing trait focus will be replaced.",
+  "ko": "[concept_heir]의 교육 집중을 #bold 과거 시험관#!으로 설정합니다. 기존의 특성 집중은 대체됩니다."
  },
  "HE_ENABLE_MILITARY_FOCUS": {
   "en": "Military Focus",
@@ -1986,6 +2058,18 @@
  "HE_ENABLE_REGRESSIVE_EFFECT_TT": {
   "en": "Set the [concept_heir]'s IG focus to #bold Regressive#!. Any existing IG focus will be replaced.",
   "ko": "[concept_heir]의 이해 집단 집중을 #bold 퇴행#!으로 설정합니다. 기존의 이해 집단 집중은 대체됩니다."
+ },
+ "HE_ENABLE_TOUR_FOCUS": {
+  "en": "Grand Tour",
+  "ko": "그랜드 투어"
+ },
+ "HE_ENABLE_TOUR_FOCUS_DESC": {
+  "en": "Send the [concept_heir] abroad to see how others rule. The chance of advancing diplomatic training is the same as under the Diplomatic Focus, and no advance costs [concept_innovation], but the tour takes [concept_influence] for as long as it lasts.",
+  "ko": "[concept_heir]를 해외로 보내 다른 이들의 통치를 보게 합니다. 외교 훈련이 진전될 확률은 외교 집중과 같고 진전에 [concept_innovation]이 들지 않지만, 여행이 계속되는 동안 [concept_influence]이 듭니다."
+ },
+ "HE_ENABLE_TOUR_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Grand Tour#!. Any existing trait focus will be replaced.",
+  "ko": "[concept_heir]의 교육 집중을 #bold 그랜드 투어#!로 설정합니다. 기존의 특성 집중은 대체됩니다."
  },
  "HE_SKILL_ADVANCE_COST_TT": {
   "en": "Each time this study advances:",
@@ -2331,6 +2415,10 @@
   "en": "Requires a Modernization Aid agreement (in force or in this treaty)",
   "ko": "근대화 원조 협정 필요 (적용 중이거나 이 조약에 포함)"
  },
+ "RULER_TITLE_TE_ARCHON": {
+  "en": "Archon",
+  "ko": "아르콘"
+ },
  "RULER_TITLE_TE_BASILEUS": {
   "en": "Basileus",
   "ko": "바실레우스"
@@ -2371,6 +2459,10 @@
   "en": "Ecumenical Patriarch",
   "ko": "세계 총대주교"
  },
+ "RULER_TITLE_TE_FIRST_SECRETARY": {
+  "en": "First Secretary",
+  "ko": "제1서기"
+ },
  "RULER_TITLE_TE_FIRST_SYNDIC": {
   "en": "First Syndic",
   "ko": "수석 신디크"
@@ -2379,9 +2471,17 @@
   "en": "Grand Logothete",
   "ko": "대로고테테스"
  },
+ "RULER_TITLE_TE_LANDAMMANN": {
+  "en": "Landammann",
+  "ko": "란다만"
+ },
  "RULER_TITLE_TE_LATIN_PATRIARCH": {
   "en": "Latin Patriarch",
   "ko": "라틴 총대주교"
+ },
+ "RULER_TITLE_TE_LAWSPEAKER": {
+  "en": "Lawspeaker",
+  "ko": "법률 낭송관"
  },
  "RULER_TITLE_TE_ORACLE": {
   "en": "Oracle",
@@ -2523,6 +2623,10 @@
   "en": "We will establish orbital infrastructure around Mars before attempting a surface landing. The reusable orbital infrastructure will accelerate our research and space-program output for ten years, fading over that time.",
   "ko": "지표 착륙에 앞서 화성 궤도에 기반 시설을 구축합니다. 재사용 가능한 궤도 기반 시설이 10년간 연구와 우주 계획의 성과를 앞당기며 효과는 그동안 점차 줄어듭니다."
  },
+ "SR_MARS_PRIVATE_CHOSEN_TT": {
+  "en": "A launch company will attempt a direct landing on Mars in its own ship. Success will yield [concept_prestige], cultural pull and launch capacity for ten years, fading over that time.",
+  "ko": "발사 기업이 자사의 우주선으로 화성 직접 착륙을 시도합니다. 성공하면 10년 동안 [concept_prestige], 문화적 흡인력, 발사 역량을 얻으며, 효과는 그 기간에 걸쳐 점차 사라집니다."
+ },
  "SR_MARS_ROBOTIC_CHOSEN_TT": {
   "en": "Robotic precursors will prepare a landing site and cache supplies before the crew arrives. For ten years, their mining and survey systems will raise our space-mine output and innovation capacity. Their resource surveys will also speed our research and the space race program, and raise our cultural pull. Each bonus fades over the ten years.",
   "ko": "승무원이 도착하기 전에 로봇 선발대가 착륙 지점을 마련하고 보급품을 비축합니다. 10년간 이들의 채굴 및 탐사 시스템이 우주 광산 산출과 혁신 역량을 높입니다. 자원 탐사는 연구와 우주 경쟁 계획을 앞당기고 문화적 흡인력도 높입니다. 각 보너스는 10년에 걸쳐 점차 줄어듭니다."
@@ -2566,6 +2670,10 @@
  "SR_ORBITAL_MILITARY_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a military test pilot, bringing precision and discipline to the mission. The military expertise will accelerate our military research and diplomatic influence for ten years, fading over that time.",
   "ko": "우리의 첫 [GetPlayer.GetCustom('te_crew_word')]는 군 시험 조종사로, 임무에 정밀함과 규율을 더합니다. 군사적 전문성이 10년간 군사 연구와 외교적 영향력을 높이며 효과는 그동안 점차 줄어듭니다."
+ },
+ "SR_ORBITAL_PARTY_HERO_CHOSEN_TT": {
+  "en": "The Party will choose our first [GetPlayer.GetCustom('te_crew_word')] from its own ranks. A safe return will yield [concept_prestige], cultural pull and [concept_influence] for ten years, fading over that time.",
+  "ko": "당이 최초의 [GetPlayer.GetCustom('te_crew_word')](을)를 당원 중에서 선발합니다. 무사히 귀환하면 10년 동안 [concept_prestige], 문화적 흡인력, [concept_influence]을 얻으며, 효과는 그 기간에 걸쳐 점차 사라집니다."
  },
  "SR_ORBITAL_SCIENTIST_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a scientist, turning orbital flight into a research mission. The scientific findings will raise our research speed and innovation cap for ten years, fading over that time.",
@@ -3904,8 +4012,8 @@
   "ko": "민간 구매"
  },
  "TE_CM_STAT_PRIVATE_TT": {
-  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and the market buys that much less for it the next week.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
-  "ko": "#header 민간 건설#!\\n투자자는 [concept_investment_pool]으로 민간 사업용 건설을 구매합니다. 매주 원천금의 24분의 1을 민간 대기열이 사용할 수 있는 한도까지 지출하며, 이는 원천금의 주간 수입 정도에서 안정됩니다.\\n민간 대기열 사용 가능량: 주당 @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!\\n\\n민간 대기열이 가득 차 쓰지 못하는 분량은 정부 대기열로 가며, 다음 주에 시장에서 그만큼 덜 구매합니다.\\n\\n건설 점수의 민간 비중은 경제 체제 [concept_law]이 아니라 매주의 정부 구매와 민간 구매를 따릅니다."
+  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and within weeks the market buys that much less for it.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
+  "ko": "#header 민간 건설#!\\n투자자는 [concept_investment_pool]으로 민간 사업용 건설을 구매합니다. 매주 원천금의 24분의 1을 민간 대기열이 사용할 수 있는 한도까지 지출하며, 이는 원천금의 주간 수입 정도에서 안정됩니다.\\n민간 대기열 사용 가능량: 주당 @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!\\n\\n민간 대기열이 가득 차 쓰지 못하는 분량은 정부 대기열로 가며, 몇 주 안에 시장에서 그만큼 덜 구매합니다.\\n\\n건설 점수의 민간 비중은 경제 체제 [concept_law]이 아니라 매주의 정부 구매와 민간 구매를 따릅니다."
  },
  "TE_CM_STAT_PRIVATE_VALUE": {
   "en": "$TE_CM_FIG_PRIVATE_USE$ a week (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! of points)",
@@ -3922,6 +4030,10 @@
  "TE_CM_STAT_TREASURY_VALUE": {
   "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! a week",
   "ko": "주당 @money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#!"
+ },
+ "TE_CORPOCRATIC_MODEL_ABROAD": {
+  "en": "$ch_model_corpocratic$ Model's Share of World Culture",
+  "ko": "세계 문화에서 $ch_model_corpocratic$ 모델의 비중"
  },
  "TE_CR_ABANDON_FAITH": {
   "en": "Give Up the Faith",
@@ -4454,6 +4566,54 @@
  "TE_INFAMY_STRAIT_SHORE_SHARE": {
   "en": "Share of the [concept_state] taken",
   "ko": "차지한 [concept_state]의 비율"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON": {
+  "en": "End the People's War",
+  "ko": "인민 전쟁 종료"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Order the villages to hand in their weapons and leave the fighting to the army.",
+  "ko": "마을에 무기를 반납하라고 명령하고 싸움은 군대에 맡깁니다."
+ },
+ "TE_INS_GARRISON_BUTTON": {
+  "en": "Garrison",
+  "ko": "주둔군"
+ },
+ "TE_INS_GARRISON_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "ko": "도시와 철도를 지키고 마을은 내버려 둡니다."
+ },
+ "TE_INS_PACIFICATION_BUTTON": {
+  "en": "Pacification",
+  "ko": "선무"
+ },
+ "TE_INS_PACIFICATION_BUTTON_DESC": {
+  "en": "Bring food, police and public works to the occupied land.",
+  "ko": "점령지에 식량, 경찰, 공공사업을 들입니다."
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON": {
+  "en": "Call a People's War",
+  "ko": "인민 전쟁 선포"
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Arm the villages and tell everyone in the occupied land to fight.",
+  "ko": "마을을 무장시키고 점령지의 모든 이에게 싸우라고 알립니다."
+ },
+ "TE_INS_REPRISALS_BUTTON": {
+  "en": "Reprisals",
+  "ko": "보복"
+ },
+ "TE_INS_REPRISALS_BUTTON_DESC": {
+  "en": "Take hostages, and burn the villages that hide fighters.",
+  "ko": "인질을 잡고, 전사를 숨겨 주는 마을을 불태웁니다."
+ },
+ "TE_LAW_COMMAND_ECONOMY": {
+  "en": "Has $law_command_economy$",
+  "ko": "$law_command_economy$ 시행 중"
+ },
+ "TE_LAW_VARIANT_TT_REPEAL": {
+  "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
+  "ko": "이 증보는 국가의 다른 법과 지도자를 따르며, 그것들이 이 증보를 요구하는 동안에는 폐지할 수 없음"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -5323,9 +5483,21 @@
   "en": "Settlers to defend",
   "ko": "지켜야 할 정착민"
  },
+ "WAR_SUPPORT_TE_INS_FIGHTING_ON": {
+  "en": "Fighting on under occupation",
+  "ko": "점령 아래 항전 지속"
+ },
+ "WAR_SUPPORT_TE_INS_OCCUPATION": {
+  "en": "Resistance in the land we occupy",
+  "ko": "점령지의 저항"
+ },
  "WAR_SUPPORT_TE_NUCLEAR_SHADOW": {
   "en": "Enemy nuclear arsenal",
   "ko": "적의 핵무기"
+ },
+ "WAR_SUPPORT_TE_PX_FOREIGN_INTERFERENCE": {
+  "en": "Foreign interference",
+  "ko": "외세의 간섭"
  },
  "WAR_SUPPORT_TE_SPACE_BATTLES": {
   "en": "Battles in space",
@@ -5448,8 +5620,8 @@
   "ko": "우리와 이념 진영이 대립하는 열강. 우리는 #b 권위주의#!로 간주됩니다. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 진영#! 중 민주주의 진영만 권위주의에 대립하며, 그것도 양측 모두 $combined_arms$ 기술이 없는 동안에만 해당함"
  },
  "WW_REQ_OPPOSED_GP_AUTHORITARIAN_TT": {
-  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$",
-  "ko": "우리와 이념 진영이 대립하는 열강. 우리는 #b 권위주의#!로 간주되며, 어떤 진영도 권위주의에 대립하지 않음. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 민주주의, 공산주의, 파시즘 진영#!만 서로 대립하며, 일당제 국가는 $law_council_republic$ 법이 있어야만 공산주의로 간주됨"
+  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$, or with a $law_command_economy$ that communists run",
+  "ko": "우리와 이념 진영이 대립하는 열강. 우리는 #b 권위주의#!로 간주되며, 어떤 진영도 권위주의에 대립하지 않음. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 민주주의, 공산주의, 파시즘 진영#!만 서로 대립하며, 일당제 국가는 $law_council_republic$ 법이 있거나 공산주의자가 운영하는 $law_command_economy$ 법이 있어야만 공산주의로 간주됨"
  },
  "WW_REQ_OPPOSED_GP_NONALIGNED_TT": {
   "en": "A great power whose ideological camp opposes ours. We are in no camp, so none opposes us: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another",
@@ -5599,6 +5771,10 @@
   "en": "Corporate Security Powers",
   "ko": "기업 보안 권한"
  },
+ "amendment_crown_and_algorithm": {
+  "en": "Crown and Algorithm",
+  "ko": "왕관과 알고리즘"
+ },
  "amendment_env_grandfather_clause": {
   "en": "Environmental Grandfather Clause",
   "ko": "환경 기득권 조항"
@@ -5695,13 +5871,25 @@
   "en": "Old Norse Revival",
   "ko": "고대 노르드어 부활"
  },
+ "amendment_langreform_revived_northern": {
+  "en": "Northern Tongue Revival",
+  "ko": "북방의 옛말 부흥"
+ },
  "amendment_langreform_revived_pali": {
   "en": "Pali Revival",
   "ko": "팔리어 부활"
  },
+ "amendment_langreform_revived_polynesian": {
+  "en": "Polynesian Revival",
+  "ko": "폴리네시아어 부흥"
+ },
  "amendment_langreform_revived_prussian": {
   "en": "Old Prussian Revival",
   "ko": "고대 프로이센어 부활"
+ },
+ "amendment_langreform_revived_quechua": {
+  "en": "Quechua Revival",
+  "ko": "케추아어 부흥"
  },
  "amendment_langreform_revived_sanskrit": {
   "en": "Sanskrit Revival",
@@ -5710,6 +5898,10 @@
  "amendment_langreform_revived_slavonic": {
   "en": "Old Church Slavonic Revival",
   "ko": "고대 교회 슬라브어 부활"
+ },
+ "amendment_langreform_revived_tibetan": {
+  "en": "Classical Tibetan Revival",
+  "ko": "고전 티베트어 부흥"
  },
  "amendment_language_naturalization_requirement": {
   "en": "Language Requirement for Naturalization",
@@ -5758,6 +5950,26 @@
  "amendment_undivided_farm_succession": {
   "en": "Undivided Farm Succession",
   "ko": "농지 단독 상속"
+ },
+ "amendment_warrior_code_adyghe": {
+  "en": "Adyghe Khabze",
+  "ko": "아디게 하브제"
+ },
+ "amendment_warrior_code_bushido": {
+  "en": "Bushidō",
+  "ko": "무사도"
+ },
+ "amendment_warrior_code_furusiyya": {
+  "en": "Furusiyya",
+  "ko": "푸루시야"
+ },
+ "amendment_warrior_code_kshatriya": {
+  "en": "Kshatriya Dharma",
+  "ko": "크샤트리아 다르마"
+ },
+ "amendment_warrior_code_pashtunwali": {
+  "en": "Pashtunwali",
+  "ko": "파슈툰왈리"
  },
  "amendment_worker_board_seats": {
   "en": "Worker Board Seats",
@@ -8940,8 +9152,12 @@
   "ko": "#title $ch_model_anarchist$#!\\n$law_anarchy$ 법을 둔 국가이며, $law_council_republic$ 법을 둔 경우도 포함합니다."
  },
  "ch_model_communist_tt": {
-  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
-  "ko": "#title $ch_model_communist$#!\\n$law_anarchy$ 법이 아닌 $law_council_republic$ 법의 국가, 또는 $law_single_party_state$와 $law_command_economy$ 법을 두고 여권의 가장 강한 이해 집단이 $ideology_communist$ 또는 $ideology_vanguardist$ 이념을 지닌 국가이며, $law_national_supremacy$ 법이 있어도 포함합니다. $law_ethnostate$ 법이 있으면 대신 $ch_model_fascist$ 모델이 됩니다."
+  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ that holds no elections or has a $law_command_economy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes a $law_single_party_state$ $ch_model_fascist$ instead, unless it is a $law_council_republic$.",
+  "ko": "#title $ch_model_communist$#!\\n선거를 치르지 않거나 $law_command_economy$ 법을 둔 $law_council_republic$ 법의 국가, 또는 $law_single_party_state$와 $law_command_economy$ 법을 두고 여권의 가장 강한 이해 집단이 $ideology_communist$ 또는 $ideology_vanguardist$ 이념을 지닌 국가이며, $law_national_supremacy$ 법이 있어도 포함합니다. $law_ethnostate$ 법이 있으면 $law_single_party_state$ 법의 국가는 대신 $ch_model_fascist$ 모델이 됩니다. 단, $law_council_republic$ 법의 국가는 예외입니다."
+ },
+ "ch_model_corpocratic_tt": {
+  "en": "#title $ch_model_corpocratic$#!\\nA country counts as this model if either of these holds:\\n• It is under $law_neocameralism$.\\n• It is a $law_presidential_republic$ or $law_parliamentary_republic$ with $law_proprietary_citizenship$, and it has $law_oligarchy$ or $law_wealth_voting$.\\nThat holds even under $law_technocracy$. A $law_corporate_state$ is $ch_model_corporatist$ instead.",
+  "ko": "#title $ch_model_corpocratic$#!\\n다음 중 하나라도 해당하면 이 모델로 간주합니다:\\n• $law_neocameralism$ 법을 둠.\\n• $law_proprietary_citizenship$ 법을 둔 $law_presidential_republic$ 또는 $law_parliamentary_republic$ 법의 국가이며, $law_oligarchy$ 또는 $law_wealth_voting$ 법을 둠.\\n$law_technocracy$ 법이 있어도 마찬가지입니다. $law_corporate_state$ 법의 국가는 대신 $ch_model_corporatist$ 모델입니다."
  },
  "ch_model_corporatist_tt": {
   "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
@@ -8956,8 +9172,8 @@
   "ko": "#title $ch_model_developmentalist_junta$#!\\n$ch_model_junta_test_tt$ 또한 $law_interventionism$ 또는 $law_command_economy$ 법을 시행합니다. 다음의 옛 질서에 속하는 법은 하나도 두지 않습니다:\\n• $law_serfdom$, $law_guild_system$, $law_peasant_levies$, $law_hereditary_bureaucrats$ 또는 $law_feudal_contracts$\\n• $law_slave_trade$, $law_legacy_slavery$ 또는 $law_debt_slavery$\\n• $law_isolationism$, $law_traditionalism$, $law_extraction_economy$ 또는 $law_industry_banned$"
  },
  "ch_model_fascist_tt": {
-  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds:\\n• The country has $law_ethnostate$.\\n• The country has a $law_single_party_state$ with $law_national_supremacy$, unless its strongest interest group in government holds a left-wing ideology ($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$).\\n• The country has $law_national_supremacy$ under $law_autocracy$, and its strongest interest group in government holds the $ideology_fascist$ or $ideology_ethno_nationalist$ ideology.",
-  "ko": "#title $ch_model_fascist$#!\\n다음 중 하나라도 해당하면 이 모델로 간주합니다:\\n• $law_ethnostate$ 법을 둠.\\n• $law_single_party_state$와 $law_national_supremacy$ 법을 둠. 단, 여권의 가장 강한 이해 집단이 좌파 이념($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ 또는 $ideology_vanguardist$)을 지닌 경우는 제외.\\n• $law_autocracy$ 법에서 $law_national_supremacy$ 법을 두고, 여권의 가장 강한 이해 집단이 $ideology_fascist$ 또는 $ideology_ethno_nationalist$ 이념을 지님."
+  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds, unless it is a $law_council_republic$:\\n• It has $law_ethnostate$ with $law_autocracy$ or a $law_single_party_state$.\\n• It has $law_ethnostate$, or $law_national_supremacy$ under $law_autocracy$, and the strongest interest group in government is $ideology_fascist$ or $ideology_ethno_nationalist$.\\n• It is a $law_single_party_state$ with $law_national_supremacy$, unless that group is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.",
+  "ko": "#title $ch_model_fascist$#!\\n$law_council_republic$ 법의 국가가 아니면서 다음 중 하나라도 해당하면 이 모델로 간주합니다:\\n• $law_ethnostate$ 법과 함께 $law_autocracy$ 또는 $law_single_party_state$ 법을 둠.\\n• $law_ethnostate$ 법을 두었거나 $law_autocracy$ 법에서 $law_national_supremacy$ 법을 두고, 여권의 가장 강한 이해 집단이 $ideology_fascist$ 또는 $ideology_ethno_nationalist$ 이념을 지님.\\n• $law_national_supremacy$ 법을 둔 $law_single_party_state$ 법의 국가. 단, 그 집단이 좌파($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ 또는 $ideology_vanguardist$)인 경우는 제외."
  },
  "ch_model_hist_empty": {
   "en": "No global model history yet. The next cultural recount records the first annual snapshot.",
@@ -9004,8 +9220,8 @@
   "ko": "#title $ch_model_military_junta$#!\\n$ch_model_junta_test_tt$ 이 가운데 $law_interventionism$ 또는 $law_command_economy$ 법도 시행하고 옛 질서의 법을 두지 않는 국가는 대신 $ch_model_developmentalist_junta$ 모델로 간주합니다."
  },
  "ch_model_order_tt": {
-  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_religious$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
-  "ko": "#lore 여러 모델에 해당하는 국가는 다음 순서에서 먼저 나오는 모델로 간주합니다: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_religious$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!"
+  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_religious$, [GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
+  "ko": "#lore 여러 모델에 해당하는 국가는 다음 순서에서 먼저 나오는 모델로 간주합니다: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_religious$, [GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!"
  },
  "ch_model_other_tt": {
   "en": "#title $ch_model_other$#!\\nA country that fits none of the other models.",
@@ -9028,16 +9244,16 @@
   "ko": "#G (해당국의 것)#!"
  },
  "ch_model_reactionary_tt": {
-  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$.",
-  "ko": "#title $ch_model_reactionary$#!\\n$law_autocracy$와 $law_state_religion$ 법을 두었으되 $law_monarchy$, $law_social_monarchy$, $law_theocracy$ 법의 국가가 아닌 국가입니다."
+  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$. A $law_presidential_republic$, a $law_parliamentary_republic$ or a country under $law_direct_democracy$ also counts with $law_autocracy$ or a $law_single_party_state$, unless it is a military government.",
+  "ko": "#title $ch_model_reactionary$#!\\n$law_autocracy$와 $law_state_religion$ 법을 두었으되 $law_monarchy$, $law_social_monarchy$, $law_theocracy$ 법의 국가가 아닌 국가입니다. $law_presidential_republic$, $law_parliamentary_republic$ 또는 $law_direct_democracy$ 법의 국가도 $law_autocracy$ 또는 $law_single_party_state$ 법이 있으면 포함합니다. 단, 군사 정부는 제외합니다."
  },
  "ch_model_religious_tt": {
-  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$ with $law_state_religion$.",
-  "ko": "#title $ch_model_religious$#!\\n$law_state_religion$ 법을 둔 $law_theocracy$ 법의 국가입니다."
+  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$, even under $law_technocracy$.",
+  "ko": "#title $ch_model_religious$#!\\n$law_theocracy$ 법의 국가이며, $law_technocracy$ 법이 있어도 마찬가지입니다."
  },
  "ch_model_republican_tt": {
-  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$.",
-  "ko": "#title $ch_model_republican$#!\\n$law_presidential_republic$ 또는 $law_parliamentary_republic$ 법의 국가, 혹은 $law_direct_democracy$ 법의 국가 가운데 $ch_model_liberal$ 모델에 미치지 못하는 국가입니다."
+  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$ and has neither $law_autocracy$ nor a $law_single_party_state$.",
+  "ko": "#title $ch_model_republican$#!\\n$law_presidential_republic$ 또는 $law_parliamentary_republic$ 법의 국가, 혹은 $law_direct_democracy$ 법의 국가 가운데 $ch_model_liberal$ 모델에 미치지 못하고 $law_autocracy$ 법도 $law_single_party_state$ 법도 없는 국가입니다."
  },
  "ch_model_royalist_absolutist": {
   "en": "Absolutist Monarchist",
@@ -9056,12 +9272,12 @@
   "ko": "#title $ch_model_royalist_constitutional$#!\\n$law_autocracy$ 법이 없는 $law_monarchy$ 또는 $law_social_monarchy$ 법의 국가이며, $law_universal_suffrage$ 법이 있어도 포함합니다. $law_colonial_administration$ 법은 $law_monarchy$ 법으로 간주합니다."
  },
  "ch_model_socialist_tt": {
-  "en": "#title $ch_model_socialist$#!\\nA country with $law_cooperative_ownership$, or with a $law_command_economy$ whose strongest interest group in government holds a left-wing ideology, counts as this model. The left-wing ideologies are $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ and $ideology_vanguardist$. That holds even with $law_national_supremacy$. $law_ethnostate$ makes the country $ch_model_fascist$ instead.",
-  "ko": "#title $ch_model_socialist$#!\\n$law_cooperative_ownership$ 법을 두었거나, $law_command_economy$ 법을 두고 여권의 가장 강한 이해 집단이 좌파 이념을 지닌 국가는 이 모델로 간주합니다. 좌파 이념은 $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$, $ideology_vanguardist$입니다. $law_national_supremacy$ 법이 있어도 마찬가지입니다. $law_ethnostate$ 법이 있으면 대신 $ch_model_fascist$ 모델이 됩니다."
+  "en": "#title $ch_model_socialist$#!\\nA country counts as this model if any of these holds:\\n• It has $law_cooperative_ownership$.\\n• It is a $law_council_republic$ that holds elections and has no $law_command_economy$.\\n• It has a $law_command_economy$, and the strongest interest group in government is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.\\nThat holds even with $law_national_supremacy$, but not where $law_ethnostate$ makes it $ch_model_fascist$.",
+  "ko": "#title $ch_model_socialist$#!\\n다음 중 하나라도 해당하면 이 모델로 간주합니다:\\n• $law_cooperative_ownership$ 법을 둠.\\n• 선거를 치르고 $law_command_economy$ 법이 없는 $law_council_republic$ 법의 국가.\\n• $law_command_economy$ 법을 두고 여권의 가장 강한 이해 집단이 좌파($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ 또는 $ideology_vanguardist$)임.\\n$law_national_supremacy$ 법이 있어도 마찬가지이지만, $law_ethnostate$ 법 때문에 $ch_model_fascist$ 모델이 되는 경우는 제외합니다."
  },
  "ch_model_technocratic_tt": {
-  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$.",
-  "ko": "#title $ch_model_technocratic$#!\\n$law_technocracy$ 또는 $law_algorithmic_governance$ 법의 국가이며, $law_monarchy$ 법이 있어도 포함합니다."
+  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$, but not a $law_theocracy$ or one under $law_neocameralism$.",
+  "ko": "#title $ch_model_technocratic$#!\\n$law_technocracy$ 또는 $law_algorithmic_governance$ 법의 국가이며, $law_monarchy$ 법이 있어도 포함합니다. 단, $law_theocracy$ 법이 있거나 $law_neocameralism$ 법인 국가는 제외합니다."
  },
  "ch_nationalist_rally_ig": {
   "en": "Nationalist Rally",
@@ -9552,20 +9768,20 @@
   "ko": "#weak 대중 매체 필요#!"
  },
  "ch_sp_music_pick_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "ko": "#title $ch_sp_music$#!\\n공급한 서비스를 반영합니다. 대중 매체 기술이 필요합니다.\\n[concept_ch_establishment]가 최대일 때의 [concept_ch_fit]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore 마지막 집계 기준입니다.#!\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_row_name$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_row_full$",
+  "ko": "#title $ch_spv_music_row_name$#!\\n공급한 서비스를 반영합니다. 대중 매체 기술이 필요합니다.\\n[concept_ch_establishment]가 최대일 때의 [concept_ch_fit]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore 마지막 집계 기준입니다.#!\\n\\n$ch_spv_music_row_full$"
  },
  "ch_sp_music_sig_line": {
-  "en": "$ch_sp_music$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
-  "ko": "[concept_ch_signature]로 $ch_sp_music$만 둘 때: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
+  "en": "$ch_spv_music_name$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
+  "ko": "[concept_ch_signature]로 $ch_spv_music_name$만 둘 때: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
  },
  "ch_sp_music_sig_tt": {
-  "en": "#title $ch_sp_music$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
-  "ko": "#title [concept_ch_signature]: $ch_sp_music$#!\\n현재 선택한 전문 분야가 얻는 원흡인력은 #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!입니다. 이 분야 하나만으로는 #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!(을)를 얻습니다.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
+  "en": "#title $ch_spv_music_name$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
+  "ko": "#title [concept_ch_signature]: $ch_spv_music_name$#!\\n현재 선택한 전문 분야가 얻는 원흡인력은 #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!입니다. 이 분야 하나만으로는 #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!(을)를 얻습니다.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
  },
  "ch_sp_music_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "ko": "#title $ch_sp_music$#!\\n공급한 서비스를 반영합니다. 대중 매체 기술이 필요합니다.\\n세계 점유율: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n포상 몫: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore 마지막 집계 기준입니다.#!\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_name$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_full$",
+  "ko": "#title $ch_spv_music_name$#!\\n공급한 서비스를 반영합니다. 대중 매체 기술이 필요합니다.\\n세계 점유율: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n포상 몫: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore 마지막 집계 기준입니다.#!\\n\\n$ch_spv_music_full$"
  },
  "ch_sp_no_protectionism_tt": {
   "en": "Cultural Protectionism is not running",
@@ -9971,6 +10187,18 @@
   "en": "Sponsor Kindred Organizations",
   "ko": "우호 단체 후원"
  },
+ "ch_spv_carnival_republic": {
+  "en": "Carnival Republic",
+  "ko": "카니발 공화국"
+ },
+ "ch_spv_carnival_republic_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "ko": "$ch_sp_music$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 집회의 자유 또는 표현 보장이 있고, 예술 및 관광 건물 단계의 20% 이상이 히우 지 자네이루, 루이지애나 또는 베네치아에 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\n다음의 일반 보너스를 대신합니다:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_carnival_republic_modifier": {
+  "en": "Specialty: Carnival Republic",
+  "ko": "전문 분야: 카니발 공화국"
+ },
  "ch_spv_classical_revival": {
   "en": "The Classical Revival",
   "ko": "고전 부흥"
@@ -9983,9 +10211,17 @@
   "en": "Specialty: The Classical Revival",
   "ko": "전문 분야: 고전 부흥"
  },
+ "ch_spv_coffeehouse_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 수도가 오스트리아, 트라키아 동부 또는 하 이집트에 있고, 집회의 자유 또는 표현 보장이 있어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\n다음의 일반 보너스를 대신합니다:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_coffeehouse_modifier": {
+  "en": "Specialty: The Coffeehouse",
+  "ko": "전문 분야: 커피하우스"
+ },
  "ch_spv_cuisine_ordinary": {
-  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.",
-  "ko": "[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n국가가 조건을 갖추면 이 전문 분야는 다른 보너스를 지닌 다른 형태가 됩니다:\\n#v 와인의 나라#!: 샴페인, 포트와인 또는 셰리를 만드는 기업이 있거나, 세계에서 와인을 가장 많이 생산하는 경우."
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.\\n#v The Tea Ceremony#! if it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world.\\n#v The Coffeehouse#! if its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech.\\n#v The Spice Table#! if it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world.",
+  "ko": "[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n국가가 조건을 갖추면 이 전문 분야는 다른 보너스를 지닌 다른 형태가 됩니다:\\n#v 와인의 나라#!: 샴페인, 포트와인 또는 셰리를 만드는 기업이 있거나, 세계에서 와인을 가장 많이 생산하는 경우.\\n#v 다도#!: 아삼 홍차 또는 중국 차를 만드는 기업이 있거나, 중국, 일본 또는 한국 명맥이 있고 차 생산량이 세계 3위 안에 드는 경우.\\n#v 커피하우스#!: 수도가 오스트리아, 트라키아 동부 또는 하 이집트에 있고, 집회의 자유 또는 표현 보장이 있는 경우.\\n#v 향신료 식탁#!: 산스크리트 또는 아랍 명맥이 있고 식료품 생산량이 세계 3위 안에 드는 경우."
  },
  "ch_spv_faith_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_faith_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Holy See#! if it is a Catholic theocracy that holds Lazio and its Vatican City.\\n#v Keeper of the Holy Places#! if it has a Muslim state religion and holds Hedjaz.\\n#v A New Revelation#! if it founded its own religion and still keeps it as the state religion.",
@@ -10043,6 +10279,10 @@
   "en": "Specialty: Home of Laureates",
   "ko": "전문 분야: 수상자들의 고국"
  },
+ "ch_spv_music_ordinary": {
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Opera Season#! if it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses.\\n#v Carnival Republic#! if it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia.",
+  "ko": "[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\n국가가 조건을 갖추면 이 전문 분야는 다른 보너스를 지닌 다른 형태가 됩니다:\\n#v 오페라 시즌#!: 라 스칼라, 산 카를로 극장, 또는 오페라 하우스로 지은 대기념물 두 개를 보유한 경우.\\n#v 카니발 공화국#!: 집회의 자유 또는 표현 보장이 있고, 예술 및 관광 건물 단계의 20% 이상이 히우 지 자네이루, 루이지애나 또는 베네치아에 있는 경우."
+ },
  "ch_spv_new_revelation": {
   "en": "A New Revelation",
   "ko": "새로운 계시"
@@ -10067,9 +10307,45 @@
   "en": "Specialty: The New Tongue",
   "ko": "전문 분야: 새로운 언어"
  },
+ "ch_spv_opera_season": {
+  "en": "The Opera Season",
+  "ko": "오페라 시즌"
+ },
+ "ch_spv_opera_season_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "ko": "$ch_sp_music$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 라 스칼라, 산 카를로 극장, 또는 오페라 하우스로 지은 대기념물 두 개를 보유해야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\n다음의 일반 보너스를 대신합니다:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_opera_season_modifier": {
+  "en": "Specialty: The Opera Season",
+  "ko": "전문 분야: 오페라 시즌"
+ },
  "ch_spv_science_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v Home of Laureates#! if it has accepted three World Prizes for its scientists.",
   "ko": "[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\n국가가 조건을 갖추면 이 전문 분야는 다른 보너스를 지닌 다른 형태가 됩니다:\\n#v 수상자들의 고국#!: 자국 과학자들이 세계상을 세 번 받은 경우."
+ },
+ "ch_spv_spice_table": {
+  "en": "The Spice Table",
+  "ko": "향신료 식탁"
+ },
+ "ch_spv_spice_table_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 산스크리트 또는 아랍 명맥이 있고 식료품 생산량이 세계 3위 안에 들어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\n다음의 일반 보너스를 대신합니다:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_spice_table_modifier": {
+  "en": "Specialty: The Spice Table",
+  "ko": "전문 분야: 향신료 식탁"
+ },
+ "ch_spv_tea_ceremony": {
+  "en": "The Tea Ceremony",
+  "ko": "다도"
+ },
+ "ch_spv_tea_ceremony_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ko": "$ch_sp_cuisine$의 이 형태는 국가가 조건을 충족하는 동안 일반 형태를 대신합니다. 조건: 아삼 홍차 또는 중국 차를 만드는 기업이 있거나, 중국, 일본 또는 한국 명맥이 있고 차 생산량이 세계 3위 안에 들어야 합니다. [concept_ch_prize]과 [concept_ch_establishment]는 그대로 유지됩니다.\\n\\n[concept_ch_fit]가 최대일 때:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\n다음의 일반 보너스를 대신합니다:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_tea_ceremony_modifier": {
+  "en": "Specialty: The Tea Ceremony",
+  "ko": "전문 분야: 다도"
  },
  "ch_spv_wine_country": {
   "en": "The Wine Country",
@@ -10202,6 +10478,18 @@
  "ch_we_fair_name": {
   "en": "World's Fair",
   "ko": "세계 박람회"
+ },
+ "ch_we_fair_name_capital": {
+  "en": "Exposition of the New Capital",
+  "ko": "신수도 박람회"
+ },
+ "ch_we_fair_name_centennial": {
+  "en": "Centennial Exposition",
+  "ko": "100주년 박람회"
+ },
+ "ch_we_fair_name_coronation": {
+  "en": "Coronation Exposition",
+  "ko": "대관식 박람회"
  },
  "ch_we_fair_status_bid": {
   "en": "bid placed, chance about #v [Country.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!",
@@ -11022,6 +11310,62 @@
  "concept_te_construction_queue_cap": {
   "en": "Queue Cap",
   "ko": "대기열 상한"
+ },
+ "concept_te_ct_cause": {
+  "en": "Cause",
+  "ko": "대의"
+ },
+ "concept_te_ct_cell": {
+  "en": "Cell",
+  "ko": "세포 조직"
+ },
+ "concept_te_ct_doctrine": {
+  "en": "Security Doctrine",
+  "ko": "치안 교리"
+ },
+ "concept_te_ct_effort": {
+  "en": "Effort",
+  "ko": "투입 노력"
+ },
+ "concept_te_ct_fear": {
+  "en": "Public Fear",
+  "ko": "대중의 공포"
+ },
+ "concept_te_ct_foil": {
+  "en": "Foil Chance",
+  "ko": "저지 확률"
+ },
+ "concept_te_ct_network": {
+  "en": "Networks Abroad",
+  "ko": "해외 연계망"
+ },
+ "concept_te_ct_readiness": {
+  "en": "Readiness",
+  "ko": "준비 태세"
+ },
+ "concept_te_ct_resentment": {
+  "en": "Resentment",
+  "ko": "반감"
+ },
+ "concept_te_ct_threat": {
+  "en": "Threat",
+  "ko": "위협 수준"
+ },
+ "concept_te_fai_alarm": {
+  "en": "Public Alarm",
+  "ko": "대중의 경계심"
+ },
+ "concept_te_fai_capability": {
+  "en": "Capability",
+  "ko": "능력"
+ },
+ "concept_te_fai_control": {
+  "en": "Control",
+  "ko": "통제"
+ },
+ "concept_te_fai_control_gap": {
+  "en": "Control Gap",
+  "ko": "통제 격차"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -12770,6 +13114,10 @@
  "crop_failure_relief_modifier": {
   "en": "Crop Failure Relief Program",
   "ko": "흉작 구호 사업"
+ },
+ "crop_failure_seed_keepers_modifier": {
+  "en": "The Seed Keepers",
+  "ko": "씨앗 지킴이"
  },
  "cultural_exchange_backlash_modifier": {
   "en": "Cultural Exchange Backlash",
@@ -20059,6 +20407,46 @@
   "en": "Green Technology Stimulus",
   "ko": "친환경 기술 부양책"
  },
+ "gw_aerosol_adopt_goal_tt": {
+  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "ko": "유지할 온난화 수준을 선택하며, 오늘의 수준보다 낮은 목표 중 가장 따뜻한 것부터 시작합니다. 위의 운영 비용은 전면 투입 기준이며, 우리는 실제로 비행하는 기단의 비율만큼만 지급합니다. 연무 때문에 자국에 알맞은 기온보다 #v 0.5 °C#! 이상 추워지는 국가들은 매년 1월 우리와의 관계가 악화됩니다."
+ },
+ "gw_aerosol_goal_1_tt": {
+  "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
+  "ko": "온난화를 #v 0.5 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_2_tt": {
+  "en": "We fly to hold warming at #v 1.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!.",
+  "ko": "온난화를 #v 1.0 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_3_tt": {
+  "en": "We fly to hold warming at #v 1.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!.",
+  "ko": "온난화를 #v 1.5 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_4_tt": {
+  "en": "We fly to hold warming at #v 2.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!.",
+  "ko": "온난화를 #v 2.0 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_5_tt": {
+  "en": "We fly to hold warming at #v 2.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!.",
+  "ko": "온난화를 #v 2.5 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_6_tt": {
+  "en": "We fly to hold warming at #v 3.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!.",
+  "ko": "온난화를 #v 3.0 °C#!로 유지하도록 살포합니다. 다른 모든 국가가 지금 그대로라면 세계는 #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!에서 안정됩니다."
+ },
+ "gw_aerosol_goal_in_force_tt": {
+  "en": "The goal we fly for now.",
+  "ko": "현재 살포 중인 목표입니다."
+ },
+ "gw_aerosol_goal_label": {
+  "en": "Hold Warming At",
+  "ko": "온난화 유지 목표"
+ },
+ "gw_aerosol_goal_tt": {
+  "en": "The warming our aircraft fly to hold. We fly only while the world is warmer than this. When other countries hold it cooler, we stand by, pay nothing, and fly again on our own if they stop.\\n\\nOur whole fleet can hide #v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!. The [concept_temperature_anomaly] beneath the haze is #v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!, and all the aerosols in the world hide at most #v 2 °C#! of it.\\n\\nThe climate of our capital suits a warming of #v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!.",
+  "ko": "우리 항공기가 유지하려는 온난화 수준입니다. 세계가 이보다 따뜻할 때만 비행합니다. 다른 국가들이 이보다 서늘하게 유지하면 우리는 대기하며 아무것도 지급하지 않고, 그들이 멈추면 스스로 다시 비행합니다.\\n\\n우리 기단 전체는 #v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!를 가릴 수 있습니다. 연무 아래의 [concept_temperature_anomaly]는 #v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!이며, 전 세계의 모든 에어로졸을 합쳐도 그중 최대 #v 2 °C#!만 가릴 수 있습니다.\\n\\n우리 수도의 기후에는 #v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!의 온난화가 알맞습니다."
+ },
  "gw_aerosol_monsoon_modifier": {
   "en": "Weakened Monsoon",
   "ko": "몬순 약화"
@@ -20067,9 +20455,77 @@
   "en": "Every country that objects loses #R 10#! relations with us at once, and #R 5#! more each January while we keep it up. The objectors are the countries whose monsoon it weakens and those that would not run it themselves.",
   "ko": "반대하는 모든 국가는 즉시 우리와의 관계가 #R 10#! 하락하고, 우리가 살포를 계속하는 동안 매년 1월에 #R 5#!씩 더 하락합니다. 반대국은 에어로졸로 몬순이 약해지는 나라들과, 스스로는 살포하지 않을 나라들입니다."
  },
+ "gw_aerosol_state_flying": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, our effort #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!",
+  "ko": "#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!에서 안정 예정, 우리 투입 #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!"
+ },
+ "gw_aerosol_state_standby": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, standing by",
+  "ko": "#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!에서 안정 예정, 대기 중"
+ },
+ "gw_aerosol_state_tt": {
+  "en": "The haze is taking the world to #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#! of warming, over a year or two. Our effort is the share of our fleet that flies for it, #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!. At full effort the haze costs 1% of GDP a year. At this one it costs @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#! a week.\\n\\nA country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew, up to #R 6#! for each degree. A fleet flying at low effort costs less.",
+  "ko": "연무로 인해 세계의 온난화는 1~2년에 걸쳐 #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!로 향합니다. 우리의 투입은 이를 위해 비행하는 기단의 비율인 #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!입니다. 전면 투입 시 연무에는 연간 GDP의 1%가 듭니다. 현재 수준에서는 매주 @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!가 듭니다.\\n\\n국가는 자국의 기후가 알맞은 수준보다 #v 0.5 °C#! 이상 추운 동안 반발합니다. 매년 1월 살포한 모든 국가와의 관계가 1도마다 최대 #R 6#!씩 악화됩니다. 낮은 투입으로 비행하는 기단은 비용이 덜 듭니다."
+ },
+ "gw_aerosol_state_winding": {
+  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
+  "ko": "단계적 중단 중: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!년 남음"
+ },
+ "gw_aerosol_wind_down": {
+  "en": "Wind Down",
+  "ko": "단계적 중단"
+ },
+ "gw_aerosol_wind_down_tt": {
+  "en": "From today's effort, our haze thins by equal steps for #v 20#! years, and then the policy ends. We pay for what still flies. The hidden warming returns slowly instead of within three years, so our $gw_climate_dislocation$ peaks lower. Choosing a goal calls this off.",
+  "ko": "오늘의 투입 수준에서 우리 연무를 #v 20#!년에 걸쳐 균등하게 줄인 뒤 정책을 끝냅니다. 그동안 비행하는 분량의 비용은 지급합니다. 가려진 온난화가 3년 안이 아니라 천천히 돌아오므로 $gw_climate_dislocation$의 정점이 낮아집니다. 목표를 선택하면 이 중단은 취소됩니다."
+ },
+ "gw_ai_haze_needed": {
+  "en": "The world is too warm without the haze",
+  "ko": "연무 없이는 세계가 너무 더움"
+ },
+ "gw_ai_haze_not_objecting": {
+  "en": "That country doesn't object to its haze",
+  "ko": "해당 국가는 연무에 반발하지 않음"
+ },
+ "gw_ai_haze_objector_quiet": {
+  "en": "Quiets a country that objects to its haze",
+  "ko": "연무에 반발하는 국가를 달램"
+ },
+ "gw_ai_haze_too_cold": {
+  "en": "Finds the haze too cold",
+  "ko": "연무로 너무 춥다고 여김"
+ },
+ "gw_ai_haze_winding": {
+  "en": "Already winding its haze down",
+  "ko": "이미 연무를 단계적으로 중단 중"
+ },
+ "gw_ban_demander_consented_tt": {
+  "en": "The country demanding the ban has not consented to this haze by treaty",
+  "ko": "금지를 요구하는 국가가 조약으로 이 연무에 동의하지 않았음"
+ },
+ "gw_ban_source_flies_tt": {
+  "en": "The country that would end its haze runs Aerosol Injection",
+  "ko": "연무를 끝낼 국가가 에어로졸 주입을 시행 중임"
+ },
  "gw_btn_not_ours_tt": {
   "en": "These are the policies of #b [Country.GetName]#!, which leads this market. You can see them here, but only [Country.GetName] can adopt or repeal them.",
   "ko": "이 시장을 이끄는 #b [Country.GetName]#!의 정책입니다. 여기서 볼 수는 있지만, 채택하거나 폐지할 수 있는 것은 [Country.GetName]뿐입니다."
+ },
+ "gw_cond_aerosol_flying": {
+  "en": "Some of our fleet is flying",
+  "ko": "우리 기단 일부가 비행 중임"
+ },
+ "gw_cond_aerosol_no_ban": {
+  "en": "Not bound by an Aerosol Injection Ban",
+  "ko": "에어로졸 주입 금지에 구속되지 않음"
+ },
+ "gw_cond_aerosol_not_winding": {
+  "en": "We are not winding our haze down already",
+  "ko": "아직 연무를 단계적으로 중단하고 있지 않음"
+ },
+ "gw_cond_aerosol_other_goal": {
+  "en": "This is not the goal we already fly for",
+  "ko": "현재 살포 중인 목표와 다름"
  },
  "gw_cond_dislocation_adapted_line": {
   "en": "This country is adapted to the climate it feels, so it takes no $gw_climate_dislocation$.",
@@ -20147,6 +20603,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "ko": "지구 온난화가 #v 1.0 °C#!에 도달함"
  },
+ "gw_consent_target_flies_tt": {
+  "en": "The country receiving consent runs Aerosol Injection",
+  "ko": "동의를 받는 국가가 에어로졸 주입을 시행 중임"
+ },
  "gw_cs_set_on_climate_page_tt": {
   "en": "Set from the Mitigation Policies of the Global Warming journal entry",
   "ko": "지구 온난화 일지 항목의 완화 정책에서 설정됨"
@@ -20210,6 +20670,14 @@
  "gw_entry_unlock_tt": {
   "en": "The world has warmed by 0.1 °C, or you hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]",
   "ko": "세계가 0.1 °C 더워졌거나, [GetLawType('law_fossil_expansion_moratorium').GetName] 또는 [GetLawType('law_managed_fossil_phaseout').GetName]을 시행 중"
+ },
+ "gw_haze_accept_tt": {
+  "en": "Stops objecting to any country's Aerosol Injection for #v 10#! years",
+  "ko": "#v 10#!년 동안 어느 국가의 에어로졸 주입에도 반발하지 않음"
+ },
+ "gw_haze_send_bill_tt": {
+  "en": "[SCOPE.sCountry('gw_haze_flier').GetName] is asked to pay for the harm. If it pays, we accept the haze for #v 10#! years",
+  "ko": "[SCOPE.sCountry('gw_haze_flier').GetName]에 피해 보상을 요청합니다. 상대가 지급하면 #v 10#!년 동안 연무를 받아들입니다."
  },
  "gw_hist_chart_share_legend": {
   "en": "#lore Per cent of world annual emissions, one bar a year.#!",
@@ -20610,6 +21078,10 @@
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
   "ko": "증오 범죄 수사"
+ },
+ "heir_ed_grand_tour_cost": {
+  "en": "[concept_heir] Education: Grand Tour",
+  "ko": "[concept_heir] 교육: 그랜드 투어"
  },
  "heir_ed_ideology_focus_active": {
   "en": "[concept_heir] Education: Ideology Tutors",
@@ -27636,8 +28108,8 @@
   "ko": "식민지의 자율성이 #v 30#! 감소하고, 매달 #v 0.4#!씩 더 감소합니다. 헌장이 유지되는 동안 특화가 우리에게 #v 80%#!로 작동합니다."
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
-  "ko": "완전한 식민지에서 주둔군은 1년 안에 선단이 상륙시키는 해병 대대 #v 2#!개입니다. 달과 화성에서는 그곳의 우리 식민지에 있는 대대도 계산됩니다. 아무도 상륙하지 않으면 명령이 소멸합니다."
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
+  "ko": "완전한 식민지에서 주둔군은 1년 안에 선단이 상륙시키는 해병 대대 #v 2#!개입니다. 달, 수성, 금성, 화성, 타이탄에서는 그곳의 우리 식민지에 있는 대대도 계산됩니다. 아무도 상륙하지 않으면 명령이 소멸합니다."
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -27807,6 +28279,10 @@
   "en": "Orbital-First Mars Approach",
   "ko": "궤도 선행 화성 접근"
  },
+ "sr_choice_mars_private": {
+  "en": "Private Mars Expedition",
+  "ko": "민간 화성 탐사"
+ },
  "sr_choice_mars_robotic": {
   "en": "Robotic Precursor Strategy",
   "ko": "로봇 선발대 전략"
@@ -27818,6 +28294,10 @@
  "sr_choice_orbital_military": {
   "en": "Military Pilot Selection",
   "ko": "군 조종사 선발"
+ },
+ "sr_choice_orbital_party_hero": {
+  "en": "Party Hero Selection",
+  "ko": "당 영웅 선발"
  },
  "sr_choice_orbital_scientist": {
   "en": "Scientist Selection",
@@ -27856,8 +28336,8 @@
   "ko": "고요의 바다 착륙"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
-  "ko": "다른 모든 부지가 선점된 지금, 우리는 달 정착을 선택했음($te_decision_resume_solar_colonization$)"
+  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
+  "ko": "우리는 아직 비어 있는 부지의 정착을 선택했음($te_decision_resume_solar_colonization$)"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -27890,6 +28370,14 @@
  "sr_colony_callisto_gateway": {
   "en": "Callisto Gateway Colony",
   "ko": "칼리스토 관문 식민지"
+ },
+ "sr_colony_caloris_impact": {
+  "en": "Caloris Impact Science",
+  "ko": "칼로리스 충돌 연구"
+ },
+ "sr_colony_caloris_mining": {
+  "en": "Caloris Basin Mines",
+  "ko": "칼로리스 분지 광산"
  },
  "sr_colony_ceres_observatory": {
   "en": "Ceres Observatory",
@@ -27995,6 +28483,22 @@
   "en": "Io Volcanological Station",
   "ko": "이오 화산학 기지"
  },
+ "sr_colony_kraken_shipping": {
+  "en": "Kraken Mare Shipping",
+  "ko": "크라켄 바다 해운"
+ },
+ "sr_colony_kraken_submarine": {
+  "en": "Kraken Mare Submarine Exploration",
+  "ko": "크라켄 바다 잠수 탐사"
+ },
+ "sr_colony_maat_sulfur": {
+  "en": "Maat Mons Sulfur Chemistry",
+  "ko": "마아트 산 황 화학"
+ },
+ "sr_colony_maat_watch": {
+  "en": "Maat Mons Volcano Watch",
+  "ko": "마아트 산 화산 감시"
+ },
  "sr_colony_makemake_chemistry": {
   "en": "Makemake Ice Chemistry",
   "ko": "마케마케 얼음 화학"
@@ -28010,6 +28514,14 @@
  "sr_colony_marius_lavatubes": {
   "en": "Marius Hills Lava Tube City",
   "ko": "마리우스 언덕 용암 동굴 도시"
+ },
+ "sr_colony_maxwell_frost": {
+  "en": "Maxwell Metal Frost Mining",
+  "ko": "맥스웰 금속 서리 채굴"
+ },
+ "sr_colony_maxwell_laboratories": {
+  "en": "Maxwell Surface Laboratories",
+  "ko": "맥스웰 지표 연구소"
  },
  "sr_colony_mercury_ice": {
   "en": "Mercury Polar Ice Extraction",
@@ -28090,6 +28602,14 @@
  "sr_colony_psyche_industrial": {
   "en": "Psyche Industrial Mining",
   "ko": "프시케 산업 채굴"
+ },
+ "sr_colony_rachmaninoff_hollows": {
+  "en": "Mercury Hollows Survey",
+  "ko": "수성 할로 조사"
+ },
+ "sr_colony_rachmaninoff_volcanic": {
+  "en": "Rachmaninoff Volcanic Mining",
+  "ko": "라흐마니노프 화산 채굴"
  },
  "sr_colony_rhea_observation": {
   "en": "Rhea Ring Observation",
@@ -28707,6 +29227,18 @@
   "en": "Extraplanetary Mine Room",
   "ko": "외계 광산 부지"
  },
+ "sr_econ_focus_all_none_tt": {
+  "en": "We hold a colony",
+  "ko": "우리가 식민지를 보유함"
+ },
+ "sr_econ_focus_all_tt": {
+  "en": "Set every colony of ours to this focus.",
+  "ko": "우리의 모든 식민지를 이 중점으로 설정합니다."
+ },
+ "sr_econ_focus_step_tt": {
+  "en": "Step this colony's focus: Balanced, Export, Self-Sufficiency.",
+  "ko": "이 식민지의 중점을 다음 순서로 바꿉니다: 균형, 수출, 자급자족."
+ },
  "sr_emig_at_lowest_tt": {
   "en": "Emigration is not already off",
   "ko": "이주가 이미 꺼져 있지 않음"
@@ -28900,8 +29432,8 @@
   "ko": "해병대 창을 열어, 선단의 해병이 이곳의 어느 우리 식민지에 몇 명 상륙할지 선택합니다."
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
-  "ko": "선상의 해병이 지정한 수까지 이 식민지에 주둔군으로 상륙합니다. 대대마다 식민지를 점령하기 어렵게 만들며, 달과 화성에서는 그곳의 모든 우리 식민지에 해당합니다."
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
+  "ko": "선상의 해병이 지정한 수까지 이 식민지에 주둔군으로 상륙합니다. 대대마다 식민지를 점령하기 어렵게 만들며, 달, 수성, 금성, 화성, 타이탄에서는 그곳의 모든 우리 식민지에 해당합니다."
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -29431,6 +29963,10 @@
   "en": "Mars Orbital-First Approach",
   "ko": "궤도 선행 화성 접근"
  },
+ "sr_mars_private_expedition": {
+  "en": "Private Mars Expedition",
+  "ko": "민간 화성 탐사"
+ },
  "sr_mars_resource_extraction": {
   "en": "Mars Resource Extraction",
   "ko": "화성 자원 채취"
@@ -29512,8 +30048,8 @@
   "ko": "문화 센터 대기열 추가: 인력이 배치된 레벨당 이 식민지에서 문화적 흡인력 #v +3%#!, 위신 #v +1%#!, [concept_sr_resort_draw] #v +1#!포인트."
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
-  "ko": "방어 시설 대기열 추가(완전한 식민지 전용). 방어 시설은 식민지에 근접하는 적 [concept_sr_space_fleet]에 사격하며 식민지를 소모시키기 어렵게 만듭니다. 달과 화성에서는 같은 천체의 다른 우리 식민지도 방어합니다."
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
+  "ko": "방어 시설 대기열 추가(완전한 식민지 전용). 방어 시설은 식민지에 근접하는 적 [concept_sr_space_fleet]에 사격하며 식민지를 소모시키기 어렵게 만듭니다. 달, 수성, 금성, 화성, 타이탄에서는 같은 천체의 다른 우리 식민지도 방어합니다."
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -29706,6 +30242,10 @@
  "sr_orbital_military_pilot": {
   "en": "Military Pilot Pioneer",
   "ko": "군 조종사 선구자"
+ },
+ "sr_orbital_party_hero": {
+  "en": "Party Hero in Orbit",
+  "ko": "궤도의 당 영웅"
  },
  "sr_outer_system_requires_deep_space_tt": {
   "en": "Stages 3-5 (Mercury & Saturn, Uranus & Neptune, Kuiper Belt) require the Deep Space Exploration [concept_production_method].",
@@ -30095,6 +30635,10 @@
   "en": "Callisto",
   "ko": "칼리스토"
  },
+ "sr_site_name_caloris": {
+  "en": "Caloris Basin",
+  "ko": "칼로리스 분지"
+ },
  "sr_site_name_ceres": {
   "en": "Ceres",
   "ko": "세레스"
@@ -30147,6 +30691,14 @@
   "en": "Io",
   "ko": "이오"
  },
+ "sr_site_name_kraken_mare": {
+  "en": "Kraken Mare",
+  "ko": "크라켄 바다"
+ },
+ "sr_site_name_maat_mons": {
+  "en": "Maat Mons",
+  "ko": "마아트 산"
+ },
  "sr_site_name_makemake": {
   "en": "Makemake",
   "ko": "마케마케"
@@ -30154,6 +30706,10 @@
  "sr_site_name_marius_hills": {
   "en": "Marius Hills",
   "ko": "마리우스 언덕"
+ },
+ "sr_site_name_maxwell_montes": {
+  "en": "Maxwell Montes",
+  "ko": "맥스웰 산맥"
  },
  "sr_site_name_mercury": {
   "en": "Mercury",
@@ -30198,6 +30754,10 @@
  "sr_site_name_psyche": {
   "en": "16 Psyche",
   "ko": "16 프시케"
+ },
+ "sr_site_name_rachmaninoff": {
+  "en": "Rachmaninoff Basin",
+  "ko": "라흐마니노프 분지"
  },
  "sr_site_name_rhea": {
   "en": "Rhea",
@@ -30258,6 +30818,10 @@
  "sr_site_short_near_earth": {
   "en": "Near-Earth",
   "ko": "근지구"
+ },
+ "sr_site_short_rachmaninoff": {
+  "en": "Rachmaninoff",
+  "ko": "라흐마니노프"
  },
  "sr_site_short_shackleton": {
   "en": "Shackleton",
@@ -32263,6 +32827,10 @@
   "en": "#R We leave the Antarctic Treaty#!: free to claim Southern seabed licenses, without the treaty's research or its share of [concept_un_authority]'s target. Rejoining the UN does not bring us back in. Only a new treaty does.",
   "ko": "#R 남극 조약을 탈퇴합니다#!: 남극 해저 면허를 자유롭게 청구할 수 있지만, 조약의 연구와 [concept_un_authority] 목표에 대한 기여분은 잃습니다. 유엔에 다시 가입해도 복귀되지 않으며, 새 조약을 맺어야만 합니다."
  },
+ "te_antarctic_station_heroic": {
+  "en": "Heroic-Age Station",
+  "ko": "영웅시대 기지"
+ },
  "te_antarctic_station_modifier": {
   "en": "Antarctic Research Station",
   "ko": "남극 연구 기지"
@@ -32278,6 +32846,10 @@
  "te_antarctic_station_upkeep_tt": {
   "en": "#R Upkeep#!: 0.1% of our GDP a year, billed by the week, and never less than @money!1,000 a week.",
   "ko": "#R 유지비#!: 연간 GDP의 0.1%를 주 단위로 지불하며, 주당 @money!1,000 미만이 되지 않습니다."
+ },
+ "te_antarctic_station_whalers": {
+  "en": "Whalers’ Station",
+  "ko": "포경꾼 기지"
  },
  "te_antarctic_tt_may_denounce": {
   "en": "We are a party to the Antarctic Treaty and a UN member whose representation is not suspended",
@@ -34075,6 +34647,290 @@
   "en": "Gang War",
   "ko": "범죄 조직 전쟁"
  },
+ "te_ct_attempts_hover": {
+  "en": "At today's [concept_te_ct_threat], a cell attempts an attack in any month with a chance of #v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!. Attacks by the organizations themselves are not counted here.",
+  "ko": "오늘의 [concept_te_ct_threat]에서는 어느 달이든 세포 조직이 #v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!의 확률로 공격을 시도합니다. 조직이 직접 벌이는 공격은 여기에 포함되지 않습니다."
+ },
+ "te_ct_attempts_label": {
+  "en": "Attempts by a [concept_te_ct_cell] in Ten Years",
+  "ko": "10년간 [concept_te_ct_cell]의 공격 시도"
+ },
+ "te_ct_authority_hover": {
+  "en": "The [concept_authority] our [concept_te_ct_doctrine] takes up while it is ready or being made ready.",
+  "ko": "우리의 [concept_te_ct_doctrine]가 준비되었거나 준비되는 동안 차지하는 [concept_authority]입니다."
+ },
+ "te_ct_authority_label": {
+  "en": "[concept_authority] Held",
+  "ko": "묶인 [concept_authority]"
+ },
+ "te_ct_bill_hover": {
+  "en": "The cost follows the higher of our [concept_te_ct_effort] and what our [concept_te_ct_readiness] already supports. A hunt for a cell adds to it for a year.",
+  "ko": "비용은 우리의 [concept_te_ct_effort]과 [concept_te_ct_readiness]가 이미 뒷받침하는 수준 중 높은 쪽을 따릅니다. 세포 조직을 추적하면 1년 동안 비용이 더 듭니다."
+ },
+ "te_ct_bill_label": {
+  "en": "Weekly Cost",
+  "ko": "주간 비용"
+ },
+ "te_ct_cause_1": {
+  "en": "The Revolutionary Left",
+  "ko": "혁명 좌파"
+ },
+ "te_ct_cause_2": {
+  "en": "The Radical Right",
+  "ko": "급진 우파"
+ },
+ "te_ct_cause_3": {
+  "en": "Nationalists",
+  "ko": "민족주의자"
+ },
+ "te_ct_cause_4": {
+  "en": "Religious Militants",
+  "ko": "종교 무장 세력"
+ },
+ "te_ct_cause_5": {
+  "en": "Single Causes",
+  "ko": "단일 의제"
+ },
+ "te_ct_causes_head_abroad": {
+  "en": "#title Abroad#!",
+  "ko": "#title 해외#!"
+ },
+ "te_ct_causes_head_name": {
+  "en": "#title Cause#!",
+  "ko": "#title 대의#!"
+ },
+ "te_ct_causes_head_stage": {
+  "en": "#title Strongest Group#!",
+  "ko": "#title 가장 강한 단체#!"
+ },
+ "te_ct_causes_heading": {
+  "en": "Causes at Home",
+  "ko": "국내의 대의"
+ },
+ "te_ct_causes_hover": {
+  "en": "The strongest group that fights for each [concept_te_ct_cause] in our country, and the [concept_te_ct_threat] that its [concept_te_ct_network] add before our security partners are counted.",
+  "ko": "각 [concept_te_ct_cause]를 위해 싸우는 우리나라에서 가장 강한 단체와, 치안 협력국을 반영하기 전에 그 [concept_te_ct_network]이 더하는 [concept_te_ct_threat]입니다."
+ },
+ "te_ct_causes_none": {
+  "en": "No militant organization is at work in our country.",
+  "ko": "우리나라에서 활동하는 무장 단체가 없습니다."
+ },
+ "te_ct_cell_0": {
+  "en": "a small cell",
+  "ko": "소규모 세포 조직"
+ },
+ "te_ct_cell_1": {
+  "en": "a cell of the revolutionary left",
+  "ko": "혁명 좌파 세포 조직"
+ },
+ "te_ct_cell_2": {
+  "en": "a cell of the radical right",
+  "ko": "급진 우파 세포 조직"
+ },
+ "te_ct_cell_3": {
+  "en": "a cell of nationalists",
+  "ko": "민족주의 세포 조직"
+ },
+ "te_ct_cell_4": {
+  "en": "a cell of religious militants",
+  "ko": "종교 무장 세포 조직"
+ },
+ "te_ct_cell_5": {
+  "en": "a cell of single-issue extremists",
+  "ko": "단일 의제 극단주의 세포 조직"
+ },
+ "te_ct_credit_won": {
+  "en": "Plain Dealing",
+  "ko": "정직한 처신"
+ },
+ "te_ct_doctrine_authority": {
+  "en": "Security Doctrine",
+  "ko": "치안 교리"
+ },
+ "te_ct_doctrine_cost": {
+  "en": "Security Doctrine",
+  "ko": "치안 교리"
+ },
+ "te_ct_doctrine_heading": {
+  "en": "Security Doctrine",
+  "ko": "치안 교리"
+ },
+ "te_ct_doctrine_intelligence": {
+  "en": "Intelligence",
+  "ko": "정보"
+ },
+ "te_ct_doctrine_intelligence_line": {
+  "en": "+12% Foil Chance, some Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week, 15 Authority",
+  "ko": "저지 확률 +12%, 약간의 반감\\n레벨당: 매주 £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K], 권위 15"
+ },
+ "te_ct_doctrine_not_in_force_tt": {
+  "en": "This is not our doctrine already",
+  "ko": "아직 우리의 교리가 아님"
+ },
+ "te_ct_doctrine_powers": {
+  "en": "Extraordinary Powers",
+  "ko": "비상 권한"
+ },
+ "te_ct_doctrine_powers_line": {
+  "en": "−10 Threat, +6% Foil Chance, much Resentment\\nA level: 40 Authority",
+  "ko": "위협 수준 −10, 저지 확률 +6%, 큰 반감\\n레벨당: 권위 40"
+ },
+ "te_ct_doctrine_protection": {
+  "en": "Protection",
+  "ko": "보호"
+ },
+ "te_ct_doctrine_protection_line": {
+  "en": "+8% Foil Chance, −15% Fear from attacks\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week",
+  "ko": "저지 확률 +8%, 공격으로 인한 공포 −15%\\n레벨당: 매주 £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K]"
+ },
+ "te_ct_doctrine_reconciliation": {
+  "en": "Reconciliation",
+  "ko": "화해"
+ },
+ "te_ct_doctrine_reconciliation_line": {
+  "en": "−6 Threat, less Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K] a week",
+  "ko": "위협 수준 −6, 반감 감소\\n레벨당: 매주 £[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K]"
+ },
+ "te_ct_doctrine_switch_tt": {
+  "en": "This becomes our [concept_te_ct_doctrine]. We keep 25% of our [concept_te_ct_readiness].",
+  "ko": "이것이 우리의 [concept_te_ct_doctrine]가 됩니다. [concept_te_ct_readiness]는 25%만 유지됩니다."
+ },
+ "te_ct_effort_lower_tt": {
+  "en": "Our [concept_te_ct_effort] falls by #v 1#!",
+  "ko": "우리의 [concept_te_ct_effort]이 #v 1#! 감소합니다"
+ },
+ "te_ct_effort_not_full_tt": {
+  "en": "Our [concept_te_ct_effort] is below 3",
+  "ko": "우리의 [concept_te_ct_effort]이 3 미만임"
+ },
+ "te_ct_effort_not_zero_tt": {
+  "en": "Our [concept_te_ct_effort] is above 0",
+  "ko": "우리의 [concept_te_ct_effort]이 0보다 큼"
+ },
+ "te_ct_effort_raise_tt": {
+  "en": "Our [concept_te_ct_effort] rises by #v 1#!",
+  "ko": "우리의 [concept_te_ct_effort]이 #v 1#! 증가합니다"
+ },
+ "te_ct_effort_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#! of 3",
+  "ko": "3 중 #v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#!"
+ },
+ "te_ct_entry_unlocked_tt": {
+  "en": "An extremist group in our country is in hiding or armed",
+  "ko": "우리나라의 극단주의 단체가 은신 중이거나 무장함"
+ },
+ "te_ct_fear_bar_name": {
+  "en": "Public Fear",
+  "ko": "대중의 공포"
+ },
+ "te_ct_fear_hover": {
+  "en": "Next month without an attack: #v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\nNow it costs us:\\n[concept_legitimacy]: #R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\nTourism: #R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!",
+  "ko": "공격이 없으면 다음 달: #v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\n현재 우리가 치르는 대가:\\n[concept_legitimacy]: #R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\n관광: #R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!"
+ },
+ "te_ct_foil_hover": {
+  "en": "Laws, institutions and technologies: [Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\nAnswers to events: [Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\nSecurity partners: [Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%",
+  "ko": "법, 기관, 기술: [Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\n교리: [Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\n사건 대응: [Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\n치안 협력국: [Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%"
+ },
+ "te_ct_how_doctrine": {
+  "en": "One [concept_te_ct_doctrine] is in force at a time, at an [concept_te_ct_effort] from 0 to 3. [concept_te_ct_readiness] takes months to build, and a change of doctrine keeps only 25% of it.\\n\\n$te_ct_doctrine_protection$ and $te_ct_doctrine_intelligence$ foil more attempts. Intelligence also exposes more organizations, but its informants cause Resentment. $te_ct_doctrine_powers$ and $te_ct_doctrine_reconciliation$ lower the Threat itself. The powers are ready soonest and cause the most Resentment. Reconciliation lowers Resentment too, but some interest groups dislike it while people are afraid.",
+  "ko": "[concept_te_ct_doctrine]는 한 번에 하나만 적용되며, [concept_te_ct_effort]은 0에서 3까지입니다. [concept_te_ct_readiness]를 갖추는 데는 몇 달이 걸리고, 교리를 바꾸면 25%만 유지됩니다.\\n\\n$te_ct_doctrine_protection$ 교리와 $te_ct_doctrine_intelligence$ 교리는 더 많은 공격 시도를 저지합니다. 정보 교리는 더 많은 조직을 적발하지만, 그 정보원들이 반감을 일으킵니다. $te_ct_doctrine_powers$ 교리와 $te_ct_doctrine_reconciliation$ 교리는 위협 수준 자체를 낮춥니다. 비상 권한은 가장 빨리 준비되며 가장 큰 반감을 일으킵니다. 화해는 반감도 낮추지만, 사람들이 두려워하는 동안에는 일부 이해 집단이 싫어합니다."
+ },
+ "te_ct_how_header": {
+  "en": "How Political Violence Works",
+  "ko": "정치 폭력의 작동 방식"
+ },
+ "te_ct_how_mood": {
+  "en": "Every attack raises [concept_te_ct_fear], which costs [concept_legitimacy] and tourism. It halves in about a year.\\n\\nHarsh measures raise [concept_te_ct_resentment], which halves in about two years. Resentment raises the Threat again. Extraordinary Powers cause less of it while people are afraid, so the best time to end them is when Public Fear has gone.",
+  "ko": "공격이 일어날 때마다 [concept_te_ct_fear]가 커지며, 이는 [concept_legitimacy]과 관광을 깎습니다. 약 1년이면 절반으로 줄어듭니다.\\n\\n강경한 조치는 [concept_te_ct_resentment]을 키우며, 반감은 약 2년이면 절반으로 줄어듭니다. 반감은 위협 수준을 다시 높입니다. 비상 권한은 사람들이 두려워하는 동안에는 반감을 덜 일으키므로, 끝내기 가장 좋은 때는 대중의 공포가 사라진 뒤입니다."
+ },
+ "te_ct_how_network": {
+  "en": "Groups that fight for the same [concept_te_ct_cause] help each other across borders, and those in neighboring countries count twice. A $te_security_cooperation$ treaty takes 25% off the Threat from these [concept_te_ct_network] and adds 3% to the Foil Chance. Up to three partners count.",
+  "ko": "같은 [concept_te_ct_cause]를 위해 싸우는 단체들은 국경을 넘어 서로 돕고, 이웃 국가의 단체는 두 배로 계산됩니다. $te_security_cooperation$ 조약은 이 [concept_te_ct_network]에서 오는 위협 수준을 25% 덜고 저지 확률을 3% 더합니다. 협력국은 최대 세 나라까지 계산됩니다."
+ },
+ "te_ct_how_orgs": {
+  "en": "Under Private Actors, the organizations also carry out attacks of their own, which raise Public Fear. The measures against each organization are on the $te_window_tab_private_actors$ tab of the Timeline Extended window. Emergency Measures and Sweeps there raise Resentment.",
+  "ko": "민간 행위자에서는 조직도 스스로 공격을 벌여 대중의 공포를 키웁니다. 각 조직에 대한 조치는 Timeline Extended 창의 $te_window_tab_private_actors$ 탭에 있습니다. 그곳의 비상 조치와 일제 단속은 반감을 키웁니다."
+ },
+ "te_ct_how_sub_mood": {
+  "en": "Public Fear and Resentment",
+  "ko": "대중의 공포와 반감"
+ },
+ "te_ct_how_sub_orgs": {
+  "en": "The Organizations Themselves",
+  "ko": "조직 자체"
+ },
+ "te_ct_how_sub_threat": {
+  "en": "Threat and Attacks",
+  "ko": "위협과 공격"
+ },
+ "te_ct_how_threat": {
+  "en": "The journal entry opens once an extremist organization in the country is in hiding or armed. With Private Actors off, a political movement at 50% activism opens it. From then on, a small [concept_te_ct_cell] may attempt an attack in any month. The chance is 0.12% for each point of [concept_te_ct_threat].\\n\\nThe state foils an attempt at its [concept_te_ct_foil]. Otherwise the attack strikes an incorporated state, whose taxes, tourism and arrivals fall for a year. No attack is major before [GetTechnology('dynamite').GetName] is invented.",
+  "ko": "국내의 극단주의 조직이 은신 중이거나 무장하면 일지 항목이 열립니다. 민간 행위자가 꺼져 있으면 활동도 50%의 정치 운동이 있을 때 열립니다. 그때부터 소규모 [concept_te_ct_cell]이 어느 달이든 공격을 시도할 수 있습니다. 확률은 [concept_te_ct_threat] 1포인트당 0.12%입니다.\\n\\n국가는 [concept_te_ct_foil]에 따라 시도를 저지합니다. 그렇지 않으면 공격이 편입 주 하나를 강타해, 그곳의 세금, 관광, 유입 인구가 1년 동안 줄어듭니다. [GetTechnology('dynamite').GetName] 기술이 발명되기 전에는 대규모 공격이 없습니다."
+ },
+ "te_ct_open_actors": {
+  "en": "See the Organizations",
+  "ko": "조직 보기"
+ },
+ "te_ct_open_actors_tt": {
+  "en": "Open the Private Actors tab of the Timeline Extended window. The organizations and our measures against each of them are there.",
+  "ko": "Timeline Extended 창의 민간 행위자 탭을 엽니다. 조직들과 각 조직에 대한 우리의 조치가 그곳에 있습니다."
+ },
+ "te_ct_powers_unlawful": {
+  "en": "Powers Outside the Law",
+  "ko": "법 밖의 권한"
+ },
+ "te_ct_public_fear": {
+  "en": "Public Fear",
+  "ko": "대중의 공포"
+ },
+ "te_ct_readiness_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\nOur [concept_te_ct_effort] takes it to: #v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!",
+  "ko": "다음 달: #v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\n우리의 [concept_te_ct_effort]에 따른 도달 수준: #v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!"
+ },
+ "te_ct_resent_bar_name": {
+  "en": "Resentment",
+  "ko": "반감"
+ },
+ "te_ct_resent_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\nAdded a month by our doctrine and measures: [Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]",
+  "ko": "다음 달: #v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\n우리의 교리와 조치로 매달 더해지는 양: [Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]"
+ },
+ "te_ct_soft_on_violence": {
+  "en": "Talking to Extremists",
+  "ko": "극단주의자와의 대화"
+ },
+ "te_ct_stage_1": {
+  "en": "Militant",
+  "ko": "투쟁"
+ },
+ "te_ct_stage_2": {
+  "en": "In Hiding",
+  "ko": "은신"
+ },
+ "te_ct_stage_3": {
+  "en": "#R Armed#!",
+  "ko": "#R 무장#!"
+ },
+ "te_ct_struck_major": {
+  "en": "Major Attack",
+  "ko": "대규모 공격"
+ },
+ "te_ct_struck_minor": {
+  "en": "Minor Attack",
+  "ko": "소규모 공격"
+ },
+ "te_ct_struck_serious": {
+  "en": "Serious Attack",
+  "ko": "심각한 공격"
+ },
+ "te_ct_threat_bar_name": {
+  "en": "Threat",
+  "ko": "위협 수준"
+ },
+ "te_ct_threat_hover": {
+  "en": "Heading for #v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!:\\nGroups in hiding or armed: [Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\nRadicals: [Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\nResentment: [Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\nMoney from abroad: [Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\nArms left from a war: [Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\nStates won in a bitter peace: [Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\nNetworks abroad: [Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\nThreat closes 10% of the gap each month. Next month: #v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!",
+  "ko": "향하는 값 #v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!:\\n은신 중이거나 무장한 단체: [Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\n급진파: [Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\n반감: [Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\n해외 자금: [Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\n전쟁에서 남은 무기: [Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\n가혹한 강화로 얻은 주: [Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\n해외 연계망: [Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\n교리: [Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\n위협 수준은 매달 차이의 10%를 좁힙니다. 다음 달: #v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!"
+ },
  "te_cultural_institute_name_arabic": {
   "en": "Mutanabbi Institute",
   "ko": "무타나비 문화원"
@@ -34364,8 +35220,8 @@
   "ko": "$je_space_race_solar_colonization$ 재개"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
-  "ko": "달 너머의 모든 부지는 이미 청구되었지만 달의 부지는 아직 비어 있습니다. 이를 개척할지는 이제 선택의 문제이며, 우리 우주국은 그 선택을 하자고 제안합니다. 식민화 계획은 달이 가득 찰 때까지 진행됩니다."
+  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
+  "ko": "태양계를 향한 경쟁은 끝났지만 아직 빈 부지가 몇 곳 남아 있습니다. 이를 개척할지는 이제 선택의 문제이며, 우리 우주국은 그 선택을 하자고 제안합니다. 식민화 계획은 모든 부지가 청구될 때까지 진행됩니다."
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -34480,8 +35336,8 @@
   "ko": "채권자와의 협상이 열리며, 탕감할 부채의 양을 정하거나 협상을 결렬시킬 수 있습니다. 협상은 #b 1년 동안#! 다시 열 수 없습니다."
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "ko": "우리 $je_space_race_solar_colonization$ 계획이 달의 빈 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 달의 모든 부지가 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "ko": "우리 $je_space_race_solar_colonization$ 계획이 아직 비어 있는 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 해당 부지가 모두 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -39107,6 +39963,14 @@
   "en": "The old folk of the emptying villages have been moved into the market towns, and the countryside resents it.",
   "ko": "비어 가는 마을의 노인들이 시장 도시로 이주당했고, 농촌은 이를 원망합니다."
  },
+ "te_demog_wave_villages_revival": {
+  "en": "Village Revival",
+  "ko": "마을의 부활"
+ },
+ "te_demog_wave_villages_revival_desc": {
+  "en": "Empty farmhouses have become guesthouses, and the visitors keep the school, the clinic and the roads in use.",
+  "ko": "비어 있던 농가는 민박집이 되었고, 방문객 덕분에 학교와 진료소와 도로가 계속 쓰인다."
+ },
  "te_demog_wave_villages_services": {
   "en": "Schools and Clinics Closed",
   "ko": "학교와 진료소 폐쇄"
@@ -39486,6 +40350,294 @@
  "te_ea_ir_propaganda_offensive_modifier": {
   "en": "Propaganda Offensive",
   "ko": "선전 공세"
+ },
+ "te_fai_accord_programs_tt": {
+  "en": "Both countries build AI systems of their own",
+  "ko": "두 국가 모두 자체 AI 시스템을 구축함"
+ },
+ "te_fai_activate_advantage_tt": {
+  "en": "We gain #v 25#! infamy, and our relations with every other great power fall by #v 30#!.\\nFor fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "ko": "우리의 악명이 #v 25#! 오르고, 다른 모든 열강과의 관계가 #v 30#! 악화됩니다.\\n15년 동안 자체 초지능이 없는 강대국과 열강은 $te_fai_falling_behind$의 영향을 가장 심하게 받습니다."
+ },
+ "te_fai_activate_button": {
+  "en": "Activate the System",
+  "ko": "시스템 가동"
+ },
+ "te_fai_activate_service_tt": {
+  "en": "Other countries are not affected.",
+  "ko": "다른 국가는 영향을 받지 않습니다."
+ },
+ "te_fai_activate_shared_tt": {
+  "en": "Every other country with $ai_agents$ gains up to #v 20#! control over its own systems, and researches 10% faster for ten years.",
+  "ko": "$ai_agents$ 기술을 가진 다른 모든 국가는 자국 시스템에 대한 통제를 최대 #v 20#! 얻고, 10년 동안 10% 빠르게 연구합니다."
+ },
+ "te_fai_activation_chance_tt": {
+  "en": "Chance that the system stays under control: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R If it does not, we lose control of it.#!\\nIf it does, the system's purpose is permanent:",
+  "ko": "시스템이 통제를 유지할 확률: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R 유지하지 못하면 통제를 잃습니다.#!\\n유지하면 시스템의 목적은 영구히 정해집니다:"
+ },
+ "te_fai_advantage_abroad_tt": {
+  "en": "For fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "ko": "15년 동안 자체 초지능이 없는 강대국과 열강은 $te_fai_falling_behind$의 영향을 가장 심하게 받습니다."
+ },
+ "te_fai_after_the_loss": {
+  "en": "After the Loss of Control",
+  "ko": "통제 상실 이후"
+ },
+ "te_fai_ai_accord_alarm": {
+  "en": "from public alarm over AI",
+  "ko": "AI에 대한 대중의 경계심"
+ },
+ "te_fai_ai_accord_gap": {
+  "en": "from our control gap",
+  "ko": "우리의 통제 격차"
+ },
+ "te_fai_ai_accord_law": {
+  "en": "from our law on frontier AI",
+  "ko": "우리의 첨단 AI 관련 법"
+ },
+ "te_fai_ai_accord_lead": {
+  "en": "from our lead in AI",
+  "ko": "우리의 AI 우위"
+ },
+ "te_fai_alarm_10_tt": {
+  "en": "Public alarm over AI rises by #v 10#!.",
+  "ko": "AI에 대한 대중의 경계심이 #v 10#! 오릅니다."
+ },
+ "te_fai_alarm_15_tt": {
+  "en": "Public alarm over AI rises by #v 15#!.",
+  "ko": "AI에 대한 대중의 경계심이 #v 15#! 오릅니다."
+ },
+ "te_fai_alarm_30_tt": {
+  "en": "Public alarm over AI rises by #v 30#!.",
+  "ko": "AI에 대한 대중의 경계심이 #v 30#! 오릅니다."
+ },
+ "te_fai_alarm_45_tt": {
+  "en": "Public alarm over AI rises by #v 45#!.",
+  "ko": "AI에 대한 대중의 경계심이 #v 45#! 오릅니다."
+ },
+ "te_fai_alarm_bar_name": {
+  "en": "Public Alarm",
+  "ko": "대중의 경계심"
+ },
+ "te_fai_balanced_button": {
+  "en": "Balanced",
+  "ko": "균형형"
+ },
+ "te_fai_band_controlled": {
+  "en": "controlled",
+  "ko": "통제됨"
+ },
+ "te_fai_band_critical": {
+  "en": "critical",
+  "ko": "위급"
+ },
+ "te_fai_band_slipping": {
+  "en": "slipping",
+  "ko": "통제 이탈"
+ },
+ "te_fai_band_strained": {
+  "en": "strained",
+  "ko": "긴장"
+ },
+ "te_fai_called_for_help": {
+  "en": "Foreign Engineers at Work",
+  "ko": "활동 중인 외국 기술자"
+ },
+ "te_fai_capability_bar_name": {
+  "en": "Capability",
+  "ko": "능력"
+ },
+ "te_fai_contained_tt": {
+  "en": "AI capability has been halved. Control has risen by up to #v 20#!.",
+  "ko": "AI 능력이 절반으로 줄었습니다. 통제가 최대 #v 20#! 올랐습니다."
+ },
+ "te_fai_control_3_tt": {
+  "en": "Control over our AI systems rises by #v 3#!, up to its limit.",
+  "ko": "우리 AI 시스템에 대한 통제가 한도까지 #v 3#! 오릅니다."
+ },
+ "te_fai_control_bar_name": {
+  "en": "Control",
+  "ko": "통제"
+ },
+ "te_fai_critical_carry_on_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.\\nWe keep our posture. #R From capability 70, we may lose control of the system after six months.#!",
+  "ko": "AI에 대한 대중의 경계심이 #v 20#! 오릅니다.\\n태세를 유지합니다. #R 능력 70부터는 6개월 뒤 시스템의 통제를 잃을 수 있습니다.#!"
+ },
+ "te_fai_falling_behind": {
+  "en": "Falling Behind",
+  "ko": "낙오"
+ },
+ "te_fai_first_superintelligence": {
+  "en": "The First Superintelligence",
+  "ko": "최초의 초지능"
+ },
+ "te_fai_frontier_systems": {
+  "en": "Frontier Systems",
+  "ko": "첨단 시스템"
+ },
+ "te_fai_help_button": {
+  "en": "Call for Help",
+  "ko": "지원 요청"
+ },
+ "te_fai_incident_hush_tt": {
+  "en": "There is a #v 40%#! chance that the public learns of this within the year.",
+  "ko": "1년 안에 대중이 이 일을 알게 될 확률은 #v 40%#!입니다."
+ },
+ "te_fai_incident_repair_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.",
+  "ko": "AI에 대한 대중의 경계심이 #v 20#! 오릅니다."
+ },
+ "te_fai_incident_study_tt": {
+  "en": "AI capability falls by #v 6#!.\\nControl rises by #v 2#!, up to its limit.",
+  "ko": "AI 능력이 #v 6#! 떨어집니다.\\n통제가 한도까지 #v 2#! 오릅니다."
+ },
+ "te_fai_law_licensing_tt": {
+  "en": "Control over frontier AI grows #v 10%#! faster.",
+  "ko": "첨단 AI에 대한 통제가 #v 10%#! 빠르게 늘어납니다."
+ },
+ "te_fai_law_monopoly_tt": {
+  "en": "Frontier AI capability grows #v 10%#! faster and control #v 10%#! slower.",
+  "ko": "첨단 AI 능력은 #v 10%#! 빠르게, 통제는 #v 10%#! 느리게 늘어납니다."
+ },
+ "te_fai_law_open_tt": {
+  "en": "Frontier AI capability grows #v 5%#! faster and control #v 20%#! faster. While we lead the world, other countries catch up with us twice as fast.",
+  "ko": "첨단 AI 능력은 #v 5%#!, 통제는 #v 20%#! 빠르게 늘어납니다. 우리가 세계를 선도하는 동안 다른 국가들은 두 배 빠르게 우리를 따라잡습니다."
+ },
+ "te_fai_law_oversight_tt": {
+  "en": "Frontier AI capability grows #v 15%#! slower and control #v 40%#! faster.",
+  "ko": "첨단 AI 능력은 #v 15%#! 느리게, 통제는 #v 40%#! 빠르게 늘어납니다."
+ },
+ "te_fai_law_private_tt": {
+  "en": "Frontier AI capability grows #v 20%#! faster and control #v 25%#! slower.",
+  "ko": "첨단 AI 능력은 #v 20%#! 빠르게, 통제는 #v 25%#! 느리게 늘어납니다."
+ },
+ "te_fai_live_with_it_tt": {
+  "en": "Our response does not change. The system stays in our offices until we bring spread to 0.",
+  "ko": "우리의 대응은 바뀌지 않습니다. 확산을 0으로 낮출 때까지 시스템은 우리 관청에 남습니다."
+ },
+ "te_fai_loss_abroad_tt": {
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
+  "ko": "우리 AI 시스템에 대한 통제가 최대 #v 10#!, 대중의 경계심이 #v 20#! 올랐습니다.\\n그곳의 위기가 커지면, 통제가 #v 60#!에 이를 때까지 우리 자동화 산업의 처리율이 낮아질 수 있습니다."
+ },
+ "te_fai_loss_of_control": {
+  "en": "Loss of Control",
+  "ko": "통제 상실"
+ },
+ "te_fai_machine_administration": {
+  "en": "Machine Administration",
+  "ko": "기계 행정"
+ },
+ "te_fai_not_yet_tt": {
+  "en": "The system stays switched off. We can return to this decision in the journal entry.",
+  "ko": "시스템은 꺼진 채로 남습니다. 일지 항목에서 이 결정으로 다시 돌아올 수 있습니다."
+ },
+ "te_fai_open_activation_tt": {
+  "en": "Opens the decision. Nothing is activated yet.",
+  "ko": "결정을 엽니다. 아직 아무것도 가동되지 않습니다."
+ },
+ "te_fai_pause_button": {
+  "en": "Pause",
+  "ko": "일시 중지"
+ },
+ "te_fai_posture_already_tt": {
+  "en": "We now have a different posture",
+  "ko": "현재 태세가 다름"
+ },
+ "te_fai_public_alarm": {
+  "en": "Alarm over AI",
+  "ko": "AI에 대한 경계심"
+ },
+ "te_fai_quiet_button": {
+  "en": "Contain Quietly",
+  "ko": "조용히 봉쇄"
+ },
+ "te_fai_race_accord_tt": {
+  "en": "No $te_fai_safety_accord$ binds us, and none has in the last six months",
+  "ko": "$te_fai_safety_accord$에 구속되어 있지 않으며, 지난 6개월 동안에도 구속된 적이 없음"
+ },
+ "te_fai_race_button": {
+  "en": "Race",
+  "ko": "경쟁"
+ },
+ "te_fai_release_halted": {
+  "en": "Release Halted",
+  "ko": "출시 중단"
+ },
+ "te_fai_research_paused": {
+  "en": "AI Research Paused",
+  "ko": "AI 연구 중지"
+ },
+ "te_fai_response_already_tt": {
+  "en": "We now have a different response",
+  "ko": "현재 대응이 다름"
+ },
+ "te_fai_safety_button": {
+  "en": "Safety First",
+  "ko": "안전 우선"
+ },
+ "te_fai_send_help_tt": {
+  "en": "Our engineers slow the system's spread in [SCOPE.sCountry('te_fai_troubled').GetName] for as long as it goes on calling for help.\\nControl over our own AI systems rises by #v 3#!, up to its limit.",
+  "ko": "[SCOPE.sCountry('te_fai_troubled').GetName](이)가 도움을 계속 요청하는 한, 우리 기술자들이 그곳에서 시스템의 확산을 늦춥니다.\\n우리 AI 시스템에 대한 통제가 한도까지 #v 3#! 오릅니다."
+ },
+ "te_fai_set_balanced_tt": {
+  "en": "Capability effort: #v 75%#!\\nControl effort: #v 50%#!",
+  "ko": "능력 투입: #v 75%#!\\n통제 투입: #v 50%#!"
+ },
+ "te_fai_set_help_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\nOur prestige is 5% lower while the response lasts.\\nEach country that sends engineers lowers it by 0.5 more, down to −3 for six. We ask those with control of 40 or more once a year.",
+  "ko": "매달 예상 확산 변화: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\n대응이 지속되는 동안 우리의 위신이 5% 낮아집니다.\\n기술자를 보내는 국가마다 확산 변화를 0.5 더 낮추며, 여섯 나라일 때 최대 −3입니다. 통제가 40 이상인 국가들에 1년에 한 번 요청합니다."
+ },
+ "te_fai_set_pause_tt": {
+  "en": "Capability effort: #v 0%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.\\nIndustrialists' approval is 2 lower while the pause lasts.",
+  "ko": "능력 투입: #v 0%#!\\n통제 투입: #v 100%#!\\n대중의 경계심이 두 배 빠르게 줄어듭니다.\\n중지하는 동안 기업가의 찬성이 2 낮아집니다."
+ },
+ "te_fai_set_quiet_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!",
+  "ko": "매달 예상 확산 변화: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!"
+ },
+ "te_fai_set_race_tt": {
+  "en": "Capability effort: #v 100%#!\\nControl effort: #v 25%#!",
+  "ko": "능력 투입: #v 100%#!\\n통제 투입: #v 25%#!"
+ },
+ "te_fai_set_safety_tt": {
+  "en": "Capability effort: #v 55%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.",
+  "ko": "능력 투입: #v 55%#!\\n통제 투입: #v 100%#!\\n대중의 경계심이 두 배 빠르게 줄어듭니다."
+ },
+ "te_fai_set_shut_down_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\nThroughput is 15% lower and bureaucracy 10% lower while the response lasts.",
+  "ko": "매달 예상 확산 변화: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\n대응이 지속되는 동안 처리율이 15%, 행정력이 10% 낮아집니다."
+ },
+ "te_fai_shared_received_tt": {
+  "en": "Control over our AI systems has risen by up to #v 20#!. We research 10% faster for ten years.",
+  "ko": "우리 AI 시스템에 대한 통제가 최대 #v 20#! 올랐습니다. 10년 동안 10% 빠르게 연구합니다."
+ },
+ "te_fai_shared_with_us": {
+  "en": "A Shared Superintelligence",
+  "ko": "공유받은 초지능"
+ },
+ "te_fai_shut_down_button": {
+  "en": "Shut It Down",
+  "ko": "시스템 폐쇄"
+ },
+ "te_fai_shut_it_down": {
+  "en": "Data Centers Dark",
+  "ko": "불 꺼진 데이터 센터"
+ },
+ "te_fai_under_control_tt": {
+  "en": "The control gap is closed for good.",
+  "ko": "통제 격차가 완전히 해소됩니다."
+ },
+ "te_fai_use_advantage": {
+  "en": "A National Advantage",
+  "ko": "국가의 우위"
+ },
+ "te_fai_use_service": {
+  "en": "Public Service",
+  "ko": "공공 서비스"
+ },
+ "te_fai_use_shared": {
+  "en": "Shared with the World",
+  "ko": "세계와 공유"
  },
  "te_fptp_major_party_crowding": {
   "en": "First Past the Post: groups joining ahead of this one",
@@ -40638,6 +41790,62 @@
  "te_inflation_wc_fired": {
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "ko": "채권 재산이 사라졌습니다. 위기가 터지자 모든 주의 [concept_inheritance_concentration]이 #v 5#! 감소했습니다."
+ },
+ "te_ins_bitter_peace_modifier": {
+  "en": "Bitter Peace",
+  "ko": "가혹한 강화"
+ },
+ "te_ins_end_peoples_war_button_tt": {
+  "en": "The bonuses and the costs of the People's War end, and Resistance falls. The weapons already handed out still stay behind after the war. We can't call another People's War for a year.",
+  "ko": "인민 전쟁의 보너스와 비용이 끝나고 레지스탕스가 약해집니다. 이미 나눠 준 무기는 전쟁 뒤에도 남습니다. 1년 동안 다시 인민 전쟁을 선포할 수 없습니다."
+ },
+ "te_ins_garrison_button_tt": {
+  "en": "It costs nothing and does nothing against Resistance.\\nWe can't change our posture again for six months.",
+  "ko": "비용이 들지 않으며 레지스탕스에 아무 영향도 없습니다.\\n6개월 동안 태세를 다시 바꿀 수 없습니다."
+ },
+ "te_ins_occupation_bar_name": {
+  "en": "Resistance We Face",
+  "ko": "우리가 맞선 레지스탕스"
+ },
+ "te_ins_pacification_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
+  "ko": "우리가 맞선 레지스탕스가 #G 25#!포인트 낮은 수준을 향해 움직입니다. 매달 #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!를 지급하며, [concept_authority] #R 100#!을 사용합니다.\\n6개월 동안 태세를 다시 바꿀 수 없습니다."
+ },
+ "te_ins_pacification_modifier": {
+  "en": "Pacification",
+  "ko": "선무"
+ },
+ "te_ins_peoples_war_button_tt": {
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "ko": "레지스탕스가 더 거세집니다. 레지스탕스 100에서는 패배 시 잃는 프로빈스가 #G 40%#! 줄고, 우리 땅에서 우리 군대의 방어가 #G +20%#! 늘며, 점령당할 때 드는 [concept_war_support] 손실이 줄어듭니다. 레지스탕스 50에서는 각 효과가 절반입니다.\\n지속되는 동안 세금이 #R 10%#! 덜 걷히고, 모든 주에서 [concept_turmoil]의 영향이 #R 20%#! 심해집니다.\\n전쟁이 끝나도 무기는 남습니다. 10년 동안 수도 주와 인접 주의 범죄와 소요가 늘어납니다. 인민 전쟁이 오래갔을수록 증가폭이 큽니다.\\n1년 동안 이 선택을 바꿀 수 없습니다."
+ },
+ "te_ins_peoples_war_cost_modifier": {
+  "en": "A Country in Arms",
+  "ko": "무장한 나라"
+ },
+ "te_ins_peoples_war_modifier": {
+  "en": "People’s War",
+  "ko": "인민 전쟁"
+ },
+ "te_ins_posture_lock_tt": {
+  "en": "We have not changed our posture in the last six months",
+  "ko": "지난 6개월 동안 태세를 바꾸지 않았음"
+ },
+ "te_ins_pw_lock_tt": {
+  "en": "We have not called or ended a People's War in the last year",
+  "ko": "지난 1년 동안 인민 전쟁을 선포하거나 끝내지 않았음"
+ },
+ "te_ins_reprisals_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
+  "ko": "우리가 맞선 레지스탕스가 #G 35#!포인트 낮은 수준을 향해 움직입니다. 매달 [concept_infamy]이 #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! 오릅니다. $law_humanitarian_regulations$ 또는 $law_limited_war$ 법에서는 2, 그 밖의 법에서는 1입니다.\\n사람들은 잊지 않습니다. 보복이 6개월 이어질 때마다 레지스탕스가 내려갈 수 있는 최저 수준이 5씩 오릅니다.\\n6개월 동안 태세를 다시 바꿀 수 없습니다."
+ },
+ "te_ins_resistance_bar_name": {
+  "en": "Resistance",
+  "ko": "저항"
+ },
+ "te_ins_strain_modifier": {
+  "en": "Fighting the Resistance",
+  "ko": "레지스탕스와의 싸움"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -42611,6 +43819,146 @@
   "en": "Packed Court",
   "ko": "재판관 증원"
  },
+ "te_jud_lc_brief_against_tt": {
+  "en": "The court's lean toward the claim: #N -10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "ko": "청구 인용 쪽으로의 법원 성향: #N -10#!. 현재 성향은 [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]이며, 1년 뒤 판결합니다. 0보다 크면 청구를 인용합니다."
+ },
+ "te_jud_lc_brief_for_tt": {
+  "en": "The court's lean toward the claim: #P +10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "ko": "청구 인용 쪽으로의 법원 성향: #P +10#!. 현재 성향은 [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]이며, 1년 뒤 판결합니다. 0보다 크면 청구를 인용합니다."
+ },
+ "te_jud_lc_brief_lean_tt": {
+  "en": "The court's lean toward the claim: #N -25#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim. If the claim is upheld anyway, the government loses legitimacy.",
+  "ko": "청구 인용 쪽으로의 법원 성향: #N -25#!. 현재 성향은 [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]이며, 1년 뒤 판결합니다. 0보다 크면 청구를 인용합니다. 그럼에도 청구가 인용되면 정부는 정통성을 잃습니다."
+ },
+ "te_jud_lc_brief_none_tt": {
+  "en": "The government takes no side. The court now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.\\n[concept_judicial_independence] #P +3#!",
+  "ko": "정부는 어느 편도 들지 않습니다. 현재 법원 성향은 [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]이며, 1년 뒤 판결합니다. 0보다 크면 청구를 인용합니다.\\n[concept_judicial_independence] #P +3#!"
+ },
+ "te_jud_lc_defied_tt": {
+  "en": "The government ignores the ruling. For #v 10#! years the other side has its way:",
+  "ko": "정부가 판결을 무시합니다. #v 10#!년 동안 상대편의 뜻대로 됩니다:"
+ },
+ "te_jud_lc_granted_tt": {
+  "en": "A new law gives the claimants what the court refused. For #v 10#! years they have their way:",
+  "ko": "새 법이 법원이 거부한 것을 청구인에게 줍니다. #v 10#!년 동안 청구인의 뜻대로 됩니다:"
+ },
+ "te_jud_lc_leaned": {
+  "en": "Pressure on the Judges",
+  "ko": "판사에 대한 압력"
+ },
+ "te_jud_lc_p_archive_no": {
+  "en": "Secrets Kept From Print",
+  "ko": "비밀 보도 금지"
+ },
+ "te_jud_lc_p_archive_up": {
+  "en": "Presses May Not Be Stopped",
+  "ko": "발행을 막을 수 없음"
+ },
+ "te_jud_lc_p_climate_no": {
+  "en": "No Climate Duty",
+  "ko": "기후 의무 없음"
+ },
+ "te_jud_lc_p_climate_up": {
+  "en": "Climate Duty of Care",
+  "ko": "기후 보호 의무"
+ },
+ "te_jud_lc_p_dossier_no": {
+  "en": "Secret Evidence Allowed",
+  "ko": "비밀 증거 허용"
+ },
+ "te_jud_lc_p_dossier_up": {
+  "en": "Secret Evidence Barred",
+  "ko": "비밀 증거 금지"
+ },
+ "te_jud_lc_p_formula_no": {
+  "en": "Sealed Sentencing Models",
+  "ko": "비공개 양형 모델"
+ },
+ "te_jud_lc_p_formula_up": {
+  "en": "Open Sentencing Models",
+  "ko": "공개 양형 모델"
+ },
+ "te_jud_lc_p_gold_no": {
+  "en": "Gold Clauses Void",
+  "ko": "금 약관 무효"
+ },
+ "te_jud_lc_p_gold_up": {
+  "en": "Gold Clauses Honored",
+  "ko": "금 약관 이행"
+ },
+ "te_jud_lc_p_schools_no": {
+  "en": "Separate Schools Upheld",
+  "ko": "분리 학교 인정"
+ },
+ "te_jud_lc_p_schools_up": {
+  "en": "Separate Schools Unlawful",
+  "ko": "분리 학교 위법"
+ },
+ "te_jud_lc_p_seizure_no": {
+  "en": "Wartime Seizure Upheld",
+  "ko": "전시 압류 인정"
+ },
+ "te_jud_lc_p_seizure_up": {
+  "en": "Seizure Without Law Barred",
+  "ko": "법 없는 압류 금지"
+ },
+ "te_jud_lc_p_shift_no": {
+  "en": "Nothing Owed",
+  "ko": "지급 의무 없음"
+ },
+ "te_jud_lc_p_shift_up": {
+  "en": "A Share for the Displaced",
+  "ko": "밀려난 노동자의 몫"
+ },
+ "te_jud_lc_p_strike_no": {
+  "en": "Strike Funds Protected",
+  "ko": "파업 기금 보호"
+ },
+ "te_jud_lc_p_strike_up": {
+  "en": "Strike Funds Open to Suit",
+  "ko": "파업 기금 소송 가능"
+ },
+ "te_jud_lc_p_title_no": {
+  "en": "Native Title Refused",
+  "ko": "원주민 토지권 부정"
+ },
+ "te_jud_lc_p_title_up": {
+  "en": "Native Title Recognized",
+  "ko": "원주민 토지권 인정"
+ },
+ "te_jud_lc_p_trust_no": {
+  "en": "Size No Offense",
+  "ko": "규모는 죄가 아님"
+ },
+ "te_jud_lc_p_trust_up": {
+  "en": "Trust Broken Up",
+  "ko": "독점 해체"
+ },
+ "te_jud_lc_p_warrant_no": {
+  "en": "No Warrant Needed",
+  "ko": "영장 불필요"
+ },
+ "te_jud_lc_p_warrant_up": {
+  "en": "Warrants Required",
+  "ko": "영장 필요"
+ },
+ "te_jud_lc_packed_tt": {
+  "en": "The enlarged court sets the ruling aside, and neither side has a precedent.",
+  "ko": "증원된 법원이 판결을 파기하며, 어느 편에도 판례가 남지 않습니다."
+ },
+ "te_jud_lc_precedent_tt": {
+  "en": "The ruling is a precedent for #v 20#! years, as long as its subject lasts:",
+  "ko": "이 판결은 그 대상이 존속하는 한 #v 20#!년 동안 판례가 됩니다:"
+ },
+ "te_jud_lc_statute": {
+  "en": "Ruling Answered by Statute",
+  "ko": "입법으로 뒤집힌 판결"
+ },
+ "te_jud_lc_statute_tt": {
+  "en": "A new law reverses the ruling. For #v 10#! years the other side has its way:",
+  "ko": "새 법이 판결을 뒤집습니다. #v 10#!년 동안 상대편의 뜻대로 됩니다:"
+ },
  "te_jud_literate_public": {
   "en": "Literate Public",
   "ko": "글을 아는 대중"
@@ -42727,6 +44075,190 @@
   "en": "Tax rates and predicted revenue at each tax level",
   "ko": "과세 수준별 세율과 예상 세입"
  },
+ "te_leg_amended_against": {
+  "en": "Bill Amended Against Them",
+  "ko": "불리하게 수정된 법안"
+ },
+ "te_leg_confidence_lost": {
+  "en": "Confidence Lost",
+  "ko": "불신임"
+ },
+ "te_leg_confidence_won": {
+  "en": "Confidence Upheld",
+  "ko": "신임 유지"
+ },
+ "te_leg_cross_effect_tt": {
+  "en": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#! seats move from the [SCOPE.gsInterestGroup('te_leg_from').GetName] to the [SCOPE.gsInterestGroup('te_leg_to').GetName].",
+  "ko": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#!석이 [SCOPE.gsInterestGroup('te_leg_from').GetName]에서 [SCOPE.gsInterestGroup('te_leg_to').GetName](으)로 옮겨 갑니다."
+ },
+ "te_leg_deal_effect_tt": {
+  "en": "The group leans #v 60#! points further toward the law.",
+  "ko": "이 집단이 법안 쪽으로 #v 60#!포인트 더 기웁니다."
+ },
+ "te_leg_deal_need_doubt_tt": {
+  "en": "The group is undecided or against the law",
+  "ko": "이 집단이 유보적이거나 법안에 반대함"
+ },
+ "te_leg_deal_need_no_favor_tt": {
+  "en": "The group is not still enjoying an earlier deal",
+  "ko": "이 집단이 이전 거래의 혜택을 더는 누리고 있지 않음"
+ },
+ "te_leg_deal_need_seats_tt": {
+  "en": "The group holds a seat",
+  "ko": "이 집단이 의석을 보유함"
+ },
+ "te_leg_debate_amended": {
+  "en": "Amended in the Chamber",
+  "ko": "의회에서 수정"
+ },
+ "te_leg_debate_closed": {
+  "en": "Debate Closed",
+  "ko": "토론 종결"
+ },
+ "te_leg_debate_cut": {
+  "en": "Debate Closed by Force",
+  "ko": "강제로 종결된 토론"
+ },
+ "te_leg_debate_heard": {
+  "en": "Every Member Heard",
+  "ko": "모든 의원의 발언"
+ },
+ "te_leg_motion_defied": {
+  "en": "Governing Without Confidence",
+  "ko": "신임 없는 통치"
+ },
+ "te_leg_need_authority_tt": {
+  "en": "We produce more than #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority]",
+  "ko": "우리의 [concept_authority] 생산량이 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#!보다 많음"
+ },
+ "te_leg_need_bill_tt": {
+  "en": "A law is before the chamber",
+  "ko": "의회에 법안이 상정되어 있음"
+ },
+ "te_leg_need_franchise_tt": {
+  "en": "Some of our people can vote",
+  "ko": "국민 일부가 투표할 수 있음"
+ },
+ "te_leg_no_campaign_tt": {
+  "en": "No election is due within six months",
+  "ko": "6개월 안에 예정된 선거가 없음"
+ },
+ "te_leg_once_a_bill_tt": {
+  "en": "Not done yet on this law",
+  "ko": "이 법안에서 아직 하지 않았음"
+ },
+ "te_leg_stake_effect_tt": {
+  "en": "Every group in government leans #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#! points further toward the law.\\nIf the law passes, we gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy], fading over 5 years. The reward is larger when the law is less likely to pass today.\\nIf the law fails or is withdrawn, we lose #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! [concept_legitimacy], fading over 5 years, and an election follows in 6 months.",
+  "ko": "정부에 참여한 모든 집단이 법안 쪽으로 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#!포인트 더 기웁니다.\\n법안이 통과되면 [concept_legitimacy]이 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! 오르며, 5년에 걸쳐 사라집니다. 오늘 통과 확률이 낮을수록 보상이 큽니다.\\n법안이 부결되거나 철회되면 [concept_legitimacy]이 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! 내려가고, 5년에 걸쳐 회복되며, 6개월 뒤 선거가 치러집니다."
+ },
+ "te_leg_ui_bench_seats_tt": {
+  "en": "Seats held in the chamber",
+  "ko": "의회 내 보유 의석"
+ },
+ "te_leg_ui_bench_votes_tt": {
+  "en": "#header Lean on the Law: [InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\nView of the law: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\nGovernment or opposition: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\nParty line: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\nGovernment's moves: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\nSum: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\nThe lean stays between #v -100#!, all votes against, and #v 100#!, all votes for.",
+  "ko": "#header 법안에 대한 성향: [InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\n법안에 대한 견해: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\n여당 또는 야당: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\n당론: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\n정부의 공작: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\n합계: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\n성향은 전원 반대인 #v -100#!과 전원 찬성인 #v 100#! 사이입니다."
+ },
+ "te_leg_ui_bill_row": {
+  "en": "Law: #v [Law.GetName]#!",
+  "ko": "법안: #v [Law.GetName]#!"
+ },
+ "te_leg_ui_deal_btn": {
+  "en": "Strike a Deal",
+  "ko": "거래 제안"
+ },
+ "te_leg_ui_deal_terms": {
+  "en": "Change to the chance to pass: [InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%",
+  "ko": "통과 확률 변화: [InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%"
+ },
+ "te_leg_ui_dissolve_btn": {
+  "en": "Dissolve the Chamber",
+  "ko": "의회 해산"
+ },
+ "te_leg_ui_dissolve_terms": {
+  "en": "Election in 6 months, #N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#! [concept_legitimacy]",
+  "ko": "6개월 뒤 선거, [concept_legitimacy] #N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#!"
+ },
+ "te_leg_ui_drift_row": {
+  "en": "Government's [concept_clout] since the Count: [Country.MakeScope.ScriptValue('te_leg_drift')|+=1] points",
+  "ko": "의석 산정 이후 정부의 [concept_clout]: [Country.MakeScope.ScriptValue('te_leg_drift')|+=1]포인트"
+ },
+ "te_leg_ui_drift_tt": {
+  "en": "How much [concept_clout] the groups in government have gained or lost since the seats were counted. After a gain, an election now would win them seats. After a loss, it would cost them seats.",
+  "ko": "의석을 산정한 뒤 정부에 참여한 집단들이 얻거나 잃은 [concept_clout]입니다. 얻었다면 지금 선거를 치를 때 의석이 늘고, 잃었다면 줄어듭니다."
+ },
+ "te_leg_ui_effect_row": {
+  "en": "Chance to Pass: #v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!, [Country.MakeScope.ScriptValue('te_leg_effect')|+=1]% from the chamber",
+  "ko": "통과 확률: #v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!, 의회의 영향 [Country.MakeScope.ScriptValue('te_leg_effect')|+=1]%"
+ },
+ "te_leg_ui_effect_tt": {
+  "en": "Chamber's lean, by seats: [Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\nCountry's lean, by [concept_clout]: [Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\nDifference: [Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\nEach point of difference changes the chance by #v 0.4#! percentage points, up to #v 15#!.",
+  "ko": "의석 기준 의회의 성향: [Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\n[concept_clout] 기준 국가의 성향: [Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\n차이: [Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\n차이 1포인트마다 확률이 #v 0.4#!%포인트 바뀌며, 최대 #v 15#!입니다."
+ },
+ "te_leg_ui_gov_row": {
+  "en": "Government: #v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#! seats (#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!)",
+  "ko": "정부: #v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#!석 (#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!)"
+ },
+ "te_leg_ui_gov_tt": {
+  "en": "The seats held by the groups in government. The line marks half the chamber.",
+  "ko": "정부에 참여한 집단이 보유한 의석입니다. 선은 의회의 절반을 나타냅니다."
+ },
+ "te_leg_ui_header": {
+  "en": "Legislature",
+  "ko": "의회"
+ },
+ "te_leg_ui_no_bill": {
+  "en": "No law is being enacted.",
+  "ko": "제정 중인 법이 없습니다."
+ },
+ "te_leg_ui_size_row": {
+  "en": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "ko": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!석"
+ },
+ "te_leg_ui_size_tt": {
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
+  "ko": "의석 산정: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!개월 전\\n\\n의석은 다음 선거까지 그대로 유지됩니다."
+ },
+ "te_leg_ui_stake_btn": {
+  "en": "Question of Confidence",
+  "ko": "신임 연계"
+ },
+ "te_leg_ui_stake_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%, #P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy] if it passes, #N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! and an election if not",
+  "ko": "통과 확률 [Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%, 통과 시 [concept_legitimacy] #P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#!, 실패 시 #N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! 및 선거"
+ },
+ "te_leg_ui_sub_benches": {
+  "en": "Benches",
+  "ko": "의원석"
+ },
+ "te_leg_ui_sub_bill": {
+  "en": "The Bill",
+  "ko": "청구서"
+ },
+ "te_leg_ui_votes_row": {
+  "en": "For: #v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   Against: #v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!",
+  "ko": "찬성: #v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   반대: #v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!"
+ },
+ "te_leg_ui_votes_tt": {
+  "en": "How the members would vote today. The bar shows the share in favor, and the line marks half the votes.",
+  "ko": "오늘 의원들이 투표할 결과입니다. 막대는 찬성 비율을, 선은 표의 절반을 나타냅니다."
+ },
+ "te_leg_ui_whip_btn": {
+  "en": "Whip the Vote",
+  "ko": "표 단속"
+ },
+ "te_leg_ui_whip_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%, #N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority] until the bill ends",
+  "ko": "통과 확률 [Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%, 법안이 끝날 때까지 [concept_authority] #N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#!"
+ },
+ "te_leg_whip_cost": {
+  "en": "Whipped Vote",
+  "ko": "단속된 표결"
+ },
+ "te_leg_whip_effect_tt": {
+  "en": "Every group in government leans #v 40#! points further toward the law.",
+  "ko": "정부에 참여한 모든 집단이 법안 쪽으로 #v 40#!포인트 더 기웁니다."
+ },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
   "ko": "피보증국에 다른 $lender_of_last_resort$가 없음"
@@ -42822,6 +44354,10 @@
  "te_lum_bar_home": {
   "en": "Appeal of Home",
   "ko": "자국의 매력도"
+ },
+ "te_lum_chief_physicist": {
+  "en": "Chief Physicist",
+  "ko": "수석 물리학자"
  },
  "te_lum_col_appeal": {
   "en": "Appeal",
@@ -45091,6 +46627,10 @@
   "en": "Once the country has invented Industrial Robotics, it counts its automated share each month. When buildings switch to robotic or AI-managed methods, the workers they replace join Displaced Workers. A switch counts in full at 10% unemployment and less below it. Robot Tax halves it, and Automation Dividend and Human Labor Quotas stop it. New buildings and conquered states displace nobody. Each month some of the displaced find other work, and more do under a schools law or a retraining program. Displaced Workers cost Trade Unions approval and raise radicals.",
   "ko": "국가가 산업용 로봇 공학을 발명하면 매월 자동화 비율을 집계합니다. 건물이 로봇 또는 AI 관리 방식으로 전환하면 대체된 노동자는 실직 노동자에 합류합니다. 전환은 실업률이 10%일 때 전부 반영되고 그보다 낮으면 덜 반영됩니다. 로봇세는 이를 절반으로 줄이고, 자동화 배당과 인간 노동 할당제는 이를 막습니다. 새 건물과 정복한 주는 아무도 실직시키지 않습니다. 매월 실직자 일부가 다른 일자리를 찾으며, 학교 법이나 재교육 프로그램이 있으면 더 많이 찾습니다. 실직 노동자는 노동조합의 찬성을 낮추고 급진파를 늘립니다."
  },
+ "te_np_how_ct": {
+  "en": "This card appears once an extremist group in the country is in hiding or armed. It holds the same controls as the journal entry: the [concept_te_ct_doctrine] and its [concept_te_ct_effort]. The question mark in the card's header explains the system.",
+  "ko": "이 카드는 국내의 극단주의 단체가 은신 중이거나 무장하면 나타납니다. 일지 항목과 같은 조작 수단인 [concept_te_ct_doctrine]와 [concept_te_ct_effort]을 갖추고 있습니다. 카드 머리의 물음표가 시스템을 설명합니다."
+ },
  "te_np_how_div": {
   "en": "Under Private Actors, a country of four incorporated states or more counts once a year how much its states differ. It weighs farming, industry, towns and slaves, and where a state's people are mostly not of the country's primary cultures or its state religion. At 50 it costs nothing. Above 50 it is a drag on bureaucracy and on movements' radicalism, below 50 it gives cohesion, the same reversed, and states scoring over 50 collect less tax. Unitary State takes all of it, Federal System half, Devolved Administration about a third and Traditional Vassalage none, and under Federal and Devolved, cooperative regional blocs relieve up to 80% of a drag. The card's By Law rows show what each law would make of today's figure, before relief.",
   "ko": "민간 행위자에서는 편입 주가 네 개 이상인 국가가 1년에 한 번 주 사이의 차이를 집계합니다. 농업, 산업, 도시, 노예의 비중과, 주민 대부분이 국가의 주류 문화나 국교에 속하지 않는 곳을 따집니다. 50이면 비용이 없습니다. 50을 넘으면 행정력과 정치 운동의 급진성에 부담이 되고, 50 미만이면 같은 효과가 반대로 적용되는 결속이 생기며, 점수가 50을 넘는 주는 세금을 덜 징수합니다. 단일 국가는 효과를 전부, 연방제는 절반, 분권 행정은 약 3분의 1, 전통적 봉신제는 전혀 받지 않으며, 연방제와 분권 행정에서는 협력적 지역 블록이 부담의 최대 80%를 완화합니다. 카드의 법별 행은 완화 전에 각 법이 현재 수치를 어떻게 바꾸는지 보여 줍니다."
@@ -45103,6 +46643,14 @@
   "en": "How National Politics Works",
   "ko": "국내 정치의 작동 방식"
  },
+ "te_np_how_lc": {
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
+  "ko": "가끔 한 세대의 법을 정할 청구가 최고 법원에 올라옵니다. 정부는 입장을 선택합니다. 어느 한쪽을 변론하거나, 관여하지 않거나, 국가를 상대로 한 청구에서는 판사에게 압력을 넣을 수 있습니다. 법원은 1년 뒤 판결합니다. 판결은 법원의 성향으로 결정되며 운은 작용하지 않습니다.\\n\\n판결은 20년 동안, 또는 그 대상이 사라질 때까지 판례가 됩니다. 판결이 마음에 들지 않는 정부는 입법으로 대응할 수 있습니다. 법을 폐지하는 법원에는 불복하거나 증원할 수도 있습니다. 각 사건은 한 번만 옵니다."
+ },
+ "te_np_how_leg": {
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "ko": "[concept_te_legislature]에 마우스를 올리면 의석 산정 방식과 집단의 성향을 정하는 요소를 볼 수 있습니다. 의석은 선거 사이에 그대로이므로, 지난 산정 이후 [concept_clout]을 얻은 정부는 의회보다 국가에서 더 큰 비중을 차지할 수 있습니다.\\n\\n법을 제정하는 동안 정부는 의원을 단속하거나, 유보적이거나 반대하는 집단과 거래하거나, 정부의 존립을 법안에 걸 수 있습니다. 의회를 해산할 수도 있으며, 산정이 오래될수록 [concept_legitimacy] 비용이 적습니다. 선거가 없는 국가에는 의회가 없습니다."
+ },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
   "ko": "실직 노동자"
@@ -45110,6 +46658,10 @@
  "te_np_how_sub_div": {
   "en": "Regional Diversity",
   "ko": "지역 다양성"
+ },
+ "te_np_how_sub_lc": {
+  "en": "Landmark Cases",
+  "ko": "역사적인 판결"
  },
  "te_np_how_sub_tab": {
   "en": "This Tab",
@@ -45159,6 +46711,214 @@
   "en": "The score starts at the first monthly update.",
   "ko": "점수는 첫 월간 갱신 때 시작됩니다."
  },
+ "te_np_lc_ask_archive": {
+  "en": "Can the government stop a newspaper from printing its secrets?",
+  "ko": "정부는 신문이 정부의 비밀을 인쇄하는 것을 막을 수 있는가?"
+ },
+ "te_np_lc_ask_climate": {
+  "en": "Must the government cut emissions to protect its citizens?",
+  "ko": "정부는 시민을 보호하기 위해 배출량을 줄여야 하는가?"
+ },
+ "te_np_lc_ask_dossier": {
+  "en": "Can an officer be convicted on evidence the defense never saw?",
+  "ko": "피고 측이 본 적 없는 증거로 장교를 유죄 판결할 수 있는가?"
+ },
+ "te_np_lc_ask_formula": {
+  "en": "Can a defendant be sentenced by a model no one may examine?",
+  "ko": "누구도 검증할 수 없는 모델로 피고인에게 형을 선고할 수 있는가?"
+ },
+ "te_np_lc_ask_gold": {
+  "en": "Must bonds that promised gold be paid in gold?",
+  "ko": "금을 약속한 채권은 금으로 상환해야 하는가?"
+ },
+ "te_np_lc_ask_schools": {
+  "en": "Can the state send children to separate schools by descent?",
+  "ko": "국가는 혈통에 따라 아이들을 분리 학교에 보낼 수 있는가?"
+ },
+ "te_np_lc_ask_seizure": {
+  "en": "Can the government seize steel mills for the war without a law?",
+  "ko": "정부는 법 없이 전쟁을 위해 제강소를 압류할 수 있는가?"
+ },
+ "te_np_lc_ask_shift": {
+  "en": "Does a firm owe the workers its machines replace?",
+  "ko": "회사는 기계가 대체한 노동자에게 빚이 있는가?"
+ },
+ "te_np_lc_ask_strike": {
+  "en": "Must a union pay for what its strike cost the company?",
+  "ko": "노동조합은 파업으로 기업이 입은 손실을 물어야 하는가?"
+ },
+ "te_np_lc_ask_title": {
+  "en": "Did a people keep its land when the state's law arrived?",
+  "ko": "국가의 법이 들어온 뒤에도 한 민족은 자기 땅을 지켰는가?"
+ },
+ "te_np_lc_ask_trust": {
+  "en": "Must a company that controls its trade be broken up?",
+  "ko": "업계를 장악한 기업은 해체해야 하는가?"
+ },
+ "te_np_lc_ask_warrant": {
+  "en": "Do the police need a warrant to learn where a phone has been?",
+  "ko": "경찰이 휴대전화의 이동 경로를 알려면 영장이 필요한가?"
+ },
+ "te_np_lc_brief_0": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "te_np_lc_brief_1": {
+  "en": "Against the claim",
+  "ko": "청구에 반대"
+ },
+ "te_np_lc_brief_2": {
+  "en": "For the claim",
+  "ko": "청구에 찬성"
+ },
+ "te_np_lc_brief_3": {
+  "en": "Pressure on the judges",
+  "ko": "판사에 대한 압력"
+ },
+ "te_np_lc_brief_row": {
+  "en": "Government's Brief: #v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!",
+  "ko": "정부 입장: #v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!"
+ },
+ "te_np_lc_case_row": {
+  "en": "Before the Court: #v [Country.GetCustom('te_np_lc_case_name')]#!",
+  "ko": "계류 사건: #v [Country.GetCustom('te_np_lc_case_name')]#!"
+ },
+ "te_np_lc_due_row": {
+  "en": "Ruling: #v in [Country.MakeScope.ScriptValue('te_np_lc_months')|0] months#!",
+  "ko": "판결: #v [Country.MakeScope.ScriptValue('te_np_lc_months')|0]개월 뒤#!"
+ },
+ "te_np_lc_due_tt": {
+  "en": "The court rules a year after a case is filed. The bar is full on the day of the ruling.",
+  "ko": "법원은 사건이 제기된 지 1년 뒤에 판결합니다. 막대는 판결일에 가득 찹니다."
+ },
+ "te_np_lc_empty": {
+  "en": "No case is before the court.",
+  "ko": "법원에 계류 중인 사건이 없습니다."
+ },
+ "te_np_lc_force_none": {
+  "en": "No precedent is in force.",
+  "ko": "효력이 있는 판례가 없습니다."
+ },
+ "te_np_lc_lean_other_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.",
+  "ko": "법원은 판결 기일의 성향에 따라 판결합니다. 0보다 크면 청구를 인용하고, 0 이하이면 기각합니다."
+ },
+ "te_np_lc_lean_row": {
+  "en": "Leaning: #v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#! ([Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0])",
+  "ko": "성향: #v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#! ([Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0])"
+ },
+ "te_np_lc_lean_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.\\n\\nSettled law: [Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]: [Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\nJudiciary law: [Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\nInterest Groups: [Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\nMovement support: [Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\nWar: [Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\nGovernment's brief: [Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\nTotal: [Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]",
+  "ko": "법원은 판결 기일의 성향에 따라 판결합니다. 0보다 크면 청구를 인용하고, 0 이하이면 기각합니다.\\n\\n확립된 법리: [Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]: [Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\n사법부 법: [Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\n이해 집단: [Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\n운동의 지지: [Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\n전쟁: [Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\n정부 입장: [Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\n합계: [Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]"
+ },
+ "te_np_lc_line_tt": {
+  "en": "Above this line, at 0, the court upholds the claim.",
+  "ko": "0에 있는 이 선보다 위이면 법원이 청구를 인용합니다."
+ },
+ "te_np_lc_no": {
+  "en": "Refused",
+  "ko": "기각"
+ },
+ "te_np_lc_no_court": {
+  "en": "No court here can hear a landmark case. That takes Statutory Courts, Constitutional Review, Judicial Supremacy or Algorithmic Jurisprudence, and a government that cannot ignore its courts.",
+  "ko": "이곳에는 역사적인 판결을 다룰 수 있는 법원이 없습니다. 그러려면 제정법 법원, 위헌 심사, 사법 우위 또는 알고리즘 사법 중 하나와 법원을 무시할 수 없는 정부가 필요합니다."
+ },
+ "te_np_lc_none": {
+  "en": "None",
+  "ko": "없음"
+ },
+ "te_np_lc_past_1": {
+  "en": "upheld, lapsed",
+  "ko": "인용, 효력 만료"
+ },
+ "te_np_lc_past_2": {
+  "en": "refused, lapsed",
+  "ko": "기각, 효력 만료"
+ },
+ "te_np_lc_past_3": {
+  "en": "refused, then granted by statute",
+  "ko": "기각, 이후 입법으로 인정"
+ },
+ "te_np_lc_past_4": {
+  "en": "upheld, then reversed by statute",
+  "ko": "인용, 이후 입법으로 번복"
+ },
+ "te_np_lc_past_5": {
+  "en": "upheld and defied",
+  "ko": "인용, 불복"
+ },
+ "te_np_lc_past_6": {
+  "en": "upheld, and the court packed",
+  "ko": "인용, 법원 증원"
+ },
+ "te_np_lc_past_hide": {
+  "en": "Hide Past Rulings",
+  "ko": "지난 판결 숨기기"
+ },
+ "te_np_lc_past_show": {
+  "en": "Show Past Rulings",
+  "ko": "지난 판결 보기"
+ },
+ "te_np_lc_row_archive": {
+  "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
+  "ko": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!년 남음)"
+ },
+ "te_np_lc_row_climate": {
+  "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
+  "ko": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!년 남음)"
+ },
+ "te_np_lc_row_dossier": {
+  "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
+  "ko": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!년 남음)"
+ },
+ "te_np_lc_row_formula": {
+  "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
+  "ko": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#!년 남음)"
+ },
+ "te_np_lc_row_gold": {
+  "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
+  "ko": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!년 남음)"
+ },
+ "te_np_lc_row_schools": {
+  "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
+  "ko": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#!년 남음)"
+ },
+ "te_np_lc_row_seizure": {
+  "en": "$te_np_lc_name_seizure$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#! years left)",
+  "ko": "$te_np_lc_name_seizure$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#!년 남음)"
+ },
+ "te_np_lc_row_shift": {
+  "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
+  "ko": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!년 남음)"
+ },
+ "te_np_lc_row_strike": {
+  "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
+  "ko": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#!년 남음)"
+ },
+ "te_np_lc_row_title": {
+  "en": "$te_np_lc_name_title$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#! years left)",
+  "ko": "$te_np_lc_name_title$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#!년 남음)"
+ },
+ "te_np_lc_row_trust": {
+  "en": "$te_np_lc_name_trust$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#! years left)",
+  "ko": "$te_np_lc_name_trust$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#!년 남음)"
+ },
+ "te_np_lc_row_warrant": {
+  "en": "$te_np_lc_name_warrant$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#! years left)",
+  "ko": "$te_np_lc_name_warrant$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#!년 남음)"
+ },
+ "te_np_lc_ruled_row": {
+  "en": "Ruling: #v given, and waiting for the government's answer#!",
+  "ko": "판결: #v 선고됨, 정부의 대응 대기 중#!"
+ },
+ "te_np_lc_sub_force": {
+  "en": "Precedents in Force",
+  "ko": "효력 있는 판례"
+ },
+ "te_np_lc_up": {
+  "en": "Upheld",
+  "ko": "인용"
+ },
  "te_np_ov_auto_cap": {
   "en": "Displaced",
   "ko": "실직"
@@ -45182,6 +46942,30 @@
  "te_np_ov_auto_word_some": {
   "en": "Some",
   "ko": "일부"
+ },
+ "te_np_ov_ct_cap": {
+  "en": "Political Violence",
+  "ko": "정치 폭력"
+ },
+ "te_np_ov_ct_fig_on": {
+  "en": "Fear #v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!",
+  "ko": "공포 #v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!"
+ },
+ "te_np_ov_ct_tt_on": {
+  "en": "[concept_te_ct_threat]: $te_ct_threat_value$\\n[concept_te_ct_fear]: $te_ct_fear_value$\\n[concept_te_ct_resentment]: $te_ct_resent_value$\\nEach line shows the figure now and next month's.",
+  "ko": "[concept_te_ct_threat]: $te_ct_threat_value$\\n[concept_te_ct_fear]: $te_ct_fear_value$\\n[concept_te_ct_resentment]: $te_ct_resent_value$\\n각 줄은 현재 수치와 다음 달 수치를 보여 줍니다."
+ },
+ "te_np_ov_ct_unset": {
+  "en": "These figures start once an extremist group in the country is in hiding or armed.",
+  "ko": "이 수치는 국내의 극단주의 단체가 은신 중이거나 무장하면 표시됩니다."
+ },
+ "te_np_ov_ct_word_none": {
+  "en": "Calm",
+  "ko": "평온"
+ },
+ "te_np_ov_ct_word_on": {
+  "en": "Threat #v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!",
+  "ko": "위협 #v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!"
  },
  "te_np_ov_div_cap": {
   "en": "Diversity",
@@ -45215,9 +46999,29 @@
   "en": "Friction",
   "ko": "마찰"
  },
+ "te_np_ov_leg_fig_on": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "ko": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!석"
+ },
+ "te_np_ov_leg_unset": {
+  "en": "No chamber sits. One is counted when the country holds elections.",
+  "ko": "열려 있는 의회가 없습니다. 국가가 선거를 치르면 의석이 산정됩니다."
+ },
+ "te_np_ov_leg_word_none": {
+  "en": "No chamber",
+  "ko": "의회 없음"
+ },
+ "te_np_ov_leg_word_on": {
+  "en": "Government #v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!",
+  "ko": "정부 #v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!"
+ },
  "te_np_sec_automation": {
   "en": "Displaced Workers",
   "ko": "실직 노동자"
+ },
+ "te_np_sec_ct": {
+  "en": "Political Violence",
+  "ko": "정치 폭력"
  },
  "te_np_sec_diversity": {
   "en": "Regional Diversity",
@@ -45230,6 +47034,10 @@
  "te_np_sec_judiciary": {
   "en": "Judiciary",
   "ko": "사법부"
+ },
+ "te_np_sec_lc": {
+  "en": "Landmark Cases",
+  "ko": "역사적인 판결"
  },
  "te_np_sub_by_law": {
   "en": "Drag or Cohesion by State-Power Law",
@@ -61631,6 +63439,358 @@
   "en": "firms",
   "ko": "회사"
  },
+ "te_party_australian_democrats": {
+  "en": "Australian Democrats",
+  "ko": "호주 민주당"
+ },
+ "te_party_australian_labor": {
+  "en": "Australian Labor Party",
+  "ko": "호주 노동당"
+ },
+ "te_party_austrian_peoples": {
+  "en": "Austrian People’s Party",
+  "ko": "오스트리아 국민당"
+ },
+ "te_party_austrian_socialist": {
+  "en": "SPÖ",
+  "ko": "SPÖ"
+ },
+ "te_party_belgian_socialist": {
+  "en": "Belgian Socialist Party",
+  "ko": "벨기에 사회당"
+ },
+ "te_party_brazilian_labour": {
+  "en": "Brazilian Labour Party",
+  "ko": "브라질 노동당"
+ },
+ "te_party_centre_union": {
+  "en": "Centre Union",
+  "ko": "중도 연합"
+ },
+ "te_party_christian_democracy": {
+  "en": "Christian Democracy",
+  "ko": "기독교 민주주의당"
+ },
+ "te_party_christian_democratic": {
+  "en": "Christian Democratic Party",
+  "ko": "기독교 민주당"
+ },
+ "te_party_christian_democratic_appeal": {
+  "en": "Christian Democratic Appeal",
+  "ko": "기독교 민주 호소당"
+ },
+ "te_party_christian_democratic_peoples": {
+  "en": "Christian Democratic People’s Party",
+  "ko": "기독교 민주 국민당"
+ },
+ "te_party_christian_democrats": {
+  "en": "Christian Democrats",
+  "ko": "기독교 민주당"
+ },
+ "te_party_christian_historical_union": {
+  "en": "Christian Historical Union",
+  "ko": "기독교 역사 연합"
+ },
+ "te_party_christian_social_peoples": {
+  "en": "Christian Social People’s Party",
+  "ko": "기독교 사회 국민당"
+ },
+ "te_party_civic_democratic": {
+  "en": "Civic Democratic Party",
+  "ko": "시민 민주당"
+ },
+ "te_party_civic_platform": {
+  "en": "Civic Platform",
+  "ko": "시민 연단"
+ },
+ "te_party_communist_great_britain": {
+  "en": "Communist Party of Great Britain",
+  "ko": "영국 공산당"
+ },
+ "te_party_communist_italian": {
+  "en": "PCI",
+  "ko": "PCI"
+ },
+ "te_party_communist_refoundation": {
+  "en": "Communist Refoundation Party",
+  "ko": "공산주의 재건당"
+ },
+ "te_party_communist_russian_federation": {
+  "en": "Communist Party of the Russian Federation",
+  "ko": "러시아 연방 공산당"
+ },
+ "te_party_communist_soviet_union": {
+  "en": "Communist Party of the Soviet Union",
+  "ko": "소비에트 연방 공산당"
+ },
+ "te_party_communist_spain": {
+  "en": "PCE",
+  "ko": "PCE"
+ },
+ "te_party_communist_usa": {
+  "en": "Communist Party USA",
+  "ko": "미국 공산당"
+ },
+ "te_party_conservative_peoples": {
+  "en": "Conservative People’s Party",
+  "ko": "보수 국민당"
+ },
+ "te_party_democrat_turkey": {
+  "en": "Democrat Party",
+  "ko": "민주당"
+ },
+ "te_party_democratic_action": {
+  "en": "Democratic Action",
+  "ko": "민주 행동당"
+ },
+ "te_party_democratic_and_social_centre": {
+  "en": "Democratic and Social Centre",
+  "ko": "민주 사회 중도당"
+ },
+ "te_party_democratic_centre_union": {
+  "en": "Union of the Democratic Centre",
+  "ko": "민주 중도 연합"
+ },
+ "te_party_democratic_forum": {
+  "en": "Democratic Forum",
+  "ko": "민주 포럼"
+ },
+ "te_party_democratic_of_japan": {
+  "en": "Democratic Party of Japan",
+  "ko": "일본 민주당"
+ },
+ "te_party_democratic_republican_union": {
+  "en": "Democratic Republican Union",
+  "ko": "민주 공화 연합"
+ },
+ "te_party_democratic_socialists": {
+  "en": "Democratic Socialists of America",
+  "ko": "미국 민주사회주의자"
+ },
+ "te_party_democrats_66": {
+  "en": "Democrats 66",
+  "ko": "민주66"
+ },
+ "te_party_farmer_labor": {
+  "en": "Farmer–Labor Party",
+  "ko": "농민노동당"
+ },
+ "te_party_farmers_traders_independents": {
+  "en": "Party of Farmers, Traders and Independents",
+  "ko": "농민·상인·무소속당"
+ },
+ "te_party_fianna_fail": {
+  "en": "Fianna Fáil",
+  "ko": "피아나 팔"
+ },
+ "te_party_fine_gael": {
+  "en": "Fine Gael",
+  "ko": "피네 게일"
+ },
+ "te_party_forza_italia": {
+  "en": "Forza Italia",
+  "ko": "포르차 이탈리아"
+ },
+ "te_party_free_democrats": {
+  "en": "Alliance of Free Democrats",
+  "ko": "자유민주동맹"
+ },
+ "te_party_freedom_and_progress": {
+  "en": "Party for Freedom and Progress",
+  "ko": "자유진보당"
+ },
+ "te_party_freedom_league": {
+  "en": "Freedom League",
+  "ko": "자유 연맹"
+ },
+ "te_party_general_electoral_league": {
+  "en": "General Electoral League",
+  "ko": "일반 선거 연맹"
+ },
+ "te_party_german_conservative": {
+  "en": "German Conservative Party",
+  "ko": "독일 보수당"
+ },
+ "te_party_german_democratic": {
+  "en": "German Democratic Party",
+  "ko": "독일 민주당"
+ },
+ "te_party_german_peoples": {
+  "en": "German People’s Party",
+  "ko": "독일 인민당"
+ },
+ "te_party_independents_and_peasants": {
+  "en": "National Centre of Independents and Peasants",
+  "ko": "전국 무소속·농민 중앙당"
+ },
+ "te_party_institutional_revolutionary": {
+  "en": "Institutional Revolutionary Party",
+  "ko": "제도혁명당"
+ },
+ "te_party_italian_liberal": {
+  "en": "Italian Liberal Party",
+  "ko": "이탈리아 자유당"
+ },
+ "te_party_italian_peoples": {
+  "en": "Italian People’s Party",
+  "ko": "이탈리아 인민당"
+ },
+ "te_party_italian_social_movement": {
+  "en": "Italian Social Movement",
+  "ko": "이탈리아 사회 운동"
+ },
+ "te_party_japan_socialist": {
+  "en": "Japan Socialist Party",
+  "ko": "일본 사회당"
+ },
+ "te_party_law_and_justice": {
+  "en": "Law and Justice",
+  "ko": "법과 정의"
+ },
+ "te_party_liberal_democratic": {
+  "en": "Liberal Democratic Party",
+  "ko": "자유민주당"
+ },
+ "te_party_liberal_of_australia": {
+  "en": "Liberal Party of Australia",
+  "ko": "호주 자유당"
+ },
+ "te_party_liberal_peoples": {
+  "en": "Liberal People’s Party",
+  "ko": "자유 국민당"
+ },
+ "te_party_liberal_unionist": {
+  "en": "Liberal Unionist Party",
+  "ko": "자유통일당"
+ },
+ "te_party_monarchist_national": {
+  "en": "Monarchist National Party",
+  "ko": "군주주의 국민당"
+ },
+ "te_party_national_action": {
+  "en": "National Action Party",
+  "ko": "국민행동당"
+ },
+ "te_party_national_coalition": {
+  "en": "National Coalition Party",
+  "ko": "국민연합당"
+ },
+ "te_party_national_democratic": {
+  "en": "National Democratic Party",
+  "ko": "국민민주당"
+ },
+ "te_party_national_democratic_union": {
+  "en": "National Democratic Union",
+  "ko": "국민 민주 연합"
+ },
+ "te_party_national_peasants": {
+  "en": "National Peasants’ Party",
+  "ko": "국민농민당"
+ },
+ "te_party_national_radical_union": {
+  "en": "National Radical Union",
+  "ko": "국민 급진 연합"
+ },
+ "te_party_national_revolutionary": {
+  "en": "National Revolutionary Party",
+  "ko": "국민혁명당"
+ },
+ "te_party_new_democracy": {
+  "en": "New Democracy",
+  "ko": "신민주주의당"
+ },
+ "te_party_new_democratic": {
+  "en": "New Democratic Party",
+  "ko": "신민주당"
+ },
+ "te_party_new_liberal_club": {
+  "en": "New Liberal Club",
+  "ko": "신자유 클럽"
+ },
+ "te_party_organization_of_the_right": {
+  "en": "National Organization of the Right",
+  "ko": "우파 국민 조직"
+ },
+ "te_party_polish_socialist": {
+  "en": "Polish Socialist Party",
+  "ko": "폴란드 사회당"
+ },
+ "te_party_popular_democratic": {
+  "en": "Popular Democratic Party",
+  "ko": "인민민주당"
+ },
+ "te_party_popular_liberal_action": {
+  "en": "Popular Liberal Action",
+  "ko": "인민 자유 행동"
+ },
+ "te_party_popular_republican_movement": {
+  "en": "Popular Republican Movement",
+  "ko": "인민 공화 운동"
+ },
+ "te_party_progressive_conservative": {
+  "en": "Progressive Conservative Party",
+  "ko": "진보보수당"
+ },
+ "te_party_radical_republican": {
+  "en": "Radical Republican Party",
+  "ko": "급진 공화당"
+ },
+ "te_party_rally_for_the_republic": {
+  "en": "Rally for the Republic",
+  "ko": "공화국 연합"
+ },
+ "te_party_rally_of_the_french_people": {
+  "en": "Rally of the French People",
+  "ko": "프랑스 국민 연합"
+ },
+ "te_party_republican_federation": {
+  "en": "Republican Federation",
+  "ko": "공화 연맹"
+ },
+ "te_party_republican_peoples": {
+  "en": "Republican People’s Party",
+  "ko": "공화인민당"
+ },
+ "te_party_revolutionary_nationalist": {
+  "en": "Revolutionary Nationalist Movement",
+  "ko": "혁명 민족주의 운동"
+ },
+ "te_party_sinn_fein": {
+  "en": "Sinn Féin",
+  "ko": "신 페인"
+ },
+ "te_party_social_democratic_federation": {
+  "en": "Social Democratic Federation",
+  "ko": "사회 민주 연맹"
+ },
+ "te_party_south_african": {
+  "en": "South African Party",
+  "ko": "남아프리카당"
+ },
+ "te_party_swiss_peoples": {
+  "en": "Swiss People’s Party",
+  "ko": "스위스 국민당"
+ },
+ "te_party_the_republicans": {
+  "en": "The Republicans",
+  "ko": "공화당"
+ },
+ "te_party_union_for_french_democracy": {
+  "en": "Union for French Democracy",
+  "ko": "프랑스 민주 연합"
+ },
+ "te_party_union_popular_movement": {
+  "en": "Union for a Popular Movement",
+  "ko": "대중 운동 연합"
+ },
+ "te_party_united_australia": {
+  "en": "United Australia Party",
+  "ko": "통일 호주당"
+ },
+ "te_party_united_russia": {
+  "en": "United Russia",
+  "ko": "통합 러시아"
+ },
  "te_pb_locked_slot_3_tt": {
   "en": "This [concept_power_bloc_principle] slot opens when the [concept_power_bloc] has #v 3#! slots. $te_pb_locked_slot_sources_tt$",
   "ko": "이 [concept_power_bloc_principle] 칸은 [concept_power_bloc]의 칸이 #v 3#!개일 때 열립니다. $te_pb_locked_slot_sources_tt$"
@@ -61667,33 +63827,61 @@
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_communist$",
   "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_communist$"
  },
+ "te_pb_regime_open_corpocratic_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_corpocratic$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_corpocratic$"
+ },
  "te_pb_regime_open_fascist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_fascist$ or $ch_model_corporatist$",
   "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_fascist$ 또는 $ch_model_corporatist$"
+ },
+ "te_pb_regime_open_house_of_wisdom_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, its state religion is $sunni$, $shiite$ or $ibadi$ and it holds $STATE_BAGHDAD$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_technocratic$이고, 국교가 $sunni$, $shiite$ 또는 $ibadi$이며, $STATE_BAGHDAD$ 지역을 보유함"
  },
  "te_pb_regime_open_liberal_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_liberal$ or $ch_model_republican$",
   "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_liberal$ 또는 $ch_model_republican$"
  },
+ "te_pb_regime_open_mandate_of_heaven_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, its state religion is $confucian$ and it holds $STATE_BEIJING$ or is China",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_royalist_absolutist$ 또는 $ch_model_royalist_constitutional$이고, 국교가 $confucian$이며, $STATE_BEIJING$ 지역을 보유하거나 중국임"
+ },
  "te_pb_regime_open_monarchist_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$",
-  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_royalist_absolutist$ 또는 $ch_model_royalist_constitutional$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, and it does not qualify for $principle_group_regime_mandate_of_heaven$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_royalist_absolutist$ 또는 $ch_model_royalist_constitutional$이며, $principle_group_regime_mandate_of_heaven$의 자격이 없음"
  },
  "te_pb_regime_open_socialist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_socialist$ or $ch_model_anarchist$",
   "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_socialist$ 또는 $ch_model_anarchist$"
  },
  "te_pb_regime_open_technocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$",
-  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_technocratic$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, and it does not qualify for $principle_group_regime_house_of_wisdom$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_technocratic$(이)며, $principle_group_regime_house_of_wisdom$의 자격이 없음"
  },
  "te_pb_regime_open_theocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$",
-  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_religious$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, and it does not qualify for $principle_group_regime_universal_see$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_religious$(이)며, $principle_group_regime_universal_see$의 자격이 없음"
+ },
+ "te_pb_regime_open_universal_see_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, its state religion is $catholic$ and it holds $STATE_LAZIO$",
+  "ko": "[concept_power_bloc_leader]의 정치 모델이 $ch_model_religious$이고, 국교가 $catholic$이며, $STATE_LAZIO$ 지역을 보유함"
  },
  "te_pb_regime_swap_note": {
   "en": "When the [concept_power_bloc_leader] changes its form of government, this principle is replaced by the new government's own at the same tier.",
   "ko": "[concept_power_bloc_leader]이 정부 형태를 바꾸면, 이 원칙은 새 정부 고유의 같은 단계 원칙으로 교체됩니다."
+ },
+ "te_pb_regime_variant_note_monarchist": {
+  "en": "This takes the place of $principle_group_regime_monarchist$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ko": "[concept_power_bloc_leader]이 자격을 갖춘 동안, 같은 단계의 $principle_group_regime_monarchist$ 대신 적용됩니다."
+ },
+ "te_pb_regime_variant_note_technocratic": {
+  "en": "This takes the place of $principle_group_regime_technocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ko": "[concept_power_bloc_leader]이 자격을 갖춘 동안, 같은 단계의 $principle_group_regime_technocratic$ 대신 적용됩니다."
+ },
+ "te_pb_regime_variant_note_theocratic": {
+  "en": "This takes the place of $principle_group_regime_theocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ko": "[concept_power_bloc_leader]이 자격을 갖춘 동안, 같은 단계의 $principle_group_regime_theocratic$ 대신 적용됩니다."
  },
  "te_pb_remove_principle_tt": {
   "en": "Remove [PowerBlocPrinciple.GetName] from the [concept_power_bloc]. The [Concept('concept_power_bloc_mandate', '$concept_power_bloc_mandates|q$')] spent on it are not refunded.",
@@ -61843,6 +64031,10 @@
   "en": "Summit: Scientific Congress",
   "ko": "정상회의: 과학 대회"
  },
+ "te_pb_tianxia_open_tt": {
+  "en": "The [concept_power_bloc_leader]'s state religion is $confucian$, and it has at least three protectorates, no colonial [Concept('concept_subject', '$concept_subjects|q$')] and no colony being settled",
+  "ko": "[concept_power_bloc_leader]의 국교가 $confucian$이고, 피보호국이 세 나라 이상이며, 식민지 [Concept('concept_subject', '$concept_subjects|q$')]과 정착 중인 식민지가 없음"
+ },
  "te_political_commissars_indoctrination": {
   "en": "Commissar Indoctrination",
   "ko": "정치위원 사상 교육"
@@ -61874,6 +64066,102 @@
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "ko": "외모로는 누구도 구별할 수 없습니다. 매달 공통 명맥 특성, 공통 명맥 특성 집단, 공통 명맥 없음에서 오는 [concept_acceptance]가 셋 중 가장 높은 값으로 올라가므로 모든 [concept_pop]이 같은 명맥 수치를 얻습니다. $law_clade_citizenship$과 달리 그 위에 더해지는 것은 없습니다. 이 수치는 우리의 시민권 법과 기술이 이미 주는 가장 높은 값입니다"
+ },
+ "te_px_arms_action": {
+  "en": "Send Arms",
+  "ko": "무기 지원"
+ },
+ "te_px_arms_action_action_break_name": {
+  "en": "Stop Sending Arms",
+  "ko": "무기 지원 중단"
+ },
+ "te_px_arms_action_action_notification_break_name": {
+  "en": "Arms from Abroad Ended",
+  "ko": "해외 무기 지원 종료"
+ },
+ "te_px_arms_action_action_notification_name": {
+  "en": "Arms from Abroad",
+  "ko": "해외 무기 지원"
+ },
+ "te_px_arms_action_action_notification_third_party_break_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName] Ended",
+  "ko": "[TARGET_COUNTRY.GetName]에 대한 무기 지원 종료"
+ },
+ "te_px_arms_action_action_notification_third_party_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName]",
+  "ko": "[TARGET_COUNTRY.GetName]에 대한 무기 지원"
+ },
+ "te_px_arms_action_action_propose_name": {
+  "en": "Send Arms",
+  "ko": "무기 지원"
+ },
+ "te_px_arms_effect_after_tt": {
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
+  "ko": "전쟁이 끝났을 때 피지원국이 적으로부터 여전히 독립해 있으면 우리를 기억합니다. 관계 개선은 무장을 지원한 개월 수에 따라 늘어나며, 최대 [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]개월까지입니다. [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월부터는 피지원국이 우리에게 [concept_obligation]도 빚집니다.\\n누가 이기든 무기는 남습니다. 10년 동안 피지원국의 수도 주와 인접 주의 범죄와 소요가 늘어납니다."
+ },
+ "te_px_arms_effect_client_tt": {
+  "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
+  "ko": "#header 해외 무기#!\\n피지원국의 가장 큰 적과 [concept_gdp]이 같은 후원국이라면, 피지원국 육군은 공격과 방어가 #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! 늘어납니다. 후원국이 클수록 더 많이, 작을수록 적게 늘어납니다. 후원국이 여럿이면 더 늘지만, 뒤의 후원국일수록 적게 더합니다. 육로, 가까운 해안, 또는 두 항구 사이로 보급이 닿지 않으면 무기는 [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]만 계산됩니다."
+ },
+ "te_px_arms_effect_us_tt": {
+  "en": "Each month we pay the client up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. The payment never exceeds [GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0] of the client's own [concept_gdp].\\nOur relations with the client's largest enemy change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "ko": "매달 피지원국에 최대 #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!를 지급하며, 이는 우리 [concept_gdp]의 [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]입니다. 지급액은 피지원국 [concept_gdp]의 [GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0]를 넘지 않습니다.\\n피지원국의 가장 큰 적과의 관계가 [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]에 이를 때까지 매달 #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!씩 변합니다."
+ },
+ "te_px_break_tt": {
+  "en": "If the country sending arms breaks off, relations with the client fall by 20 and it can arm nobody for a year. The client can send the arms back at no cost.",
+  "ko": "무기를 지원하는 국가가 중단하면 피지원국과의 관계가 20 악화되고, 1년 동안 누구에게도 무기를 지원할 수 없습니다. 피지원국은 아무 비용 없이 무기를 돌려보낼 수 있습니다."
+ },
+ "te_px_defied_modifier": {
+  "en": "Demand Refused",
+  "ko": "거부한 요구"
+ },
+ "te_px_foreign_arms_modifier": {
+  "en": "Foreign Arms",
+  "ko": "외국산 무기"
+ },
+ "te_px_need_client_tt": {
+  "en": "The target is at war, is not a decentralized nation, and is not a colonial power fighting to keep a colony",
+  "ko": "대상이 전쟁 중이고, 분권형 국가가 아니며, 식민지를 지키려 싸우는 식민 권력이 아님"
+ },
+ "te_px_need_free_tt": {
+  "en": "We are arming no other country, are not in default, and have not broken off sending arms in the last year",
+  "ko": "다른 국가에 무기를 지원하고 있지 않고, 채무불이행 상태가 아니며, 지난 1년 동안 무기 지원을 중단하지 않았음"
+ },
+ "te_px_need_no_friend_tt": {
+  "en": "No enemy of the target is our ally, [concept_defensive_pact] partner, [concept_power_bloc] partner, subject or overlord",
+  "ko": "대상의 적 중에 우리의 동맹국, [concept_defensive_pact] 상대국, [concept_power_bloc] 동료국, 종속국 또는 지배국이 없음"
+ },
+ "te_px_need_outside_tt": {
+  "en": "We are outside the target's war: not at war with the target or its enemies, not fighting beside it, not its subject, and under no [concept_truce] with it",
+  "ko": "우리는 대상의 전쟁 밖에 있음: 대상이나 그 적과 전쟁 중이 아니고, 대상 편에서 싸우지 않으며, 대상의 종속국이 아니고, 대상과 [concept_truce] 중이 아님"
+ },
+ "te_px_requires_war_tt": {
+  "en": "The country receiving arms is at war",
+  "ko": "무기를 받는 국가가 전쟁 중임"
+ },
+ "te_px_yielded_modifier": {
+  "en": "Gave In to a Demand",
+  "ko": "요구에 굴복"
+ },
+ "te_radio_line_communist": {
+  "en": " #i Radio Peace and Progress#!, the station we broadcast through, has gone off the air.",
+  "ko": " 우리가 방송에 이용하던 방송국 #i 평화와 진보 방송#!이 송출을 중단했습니다."
+ },
+ "te_radio_line_faithful": {
+  "en": " #i Voice of the Faithful#!, the station we broadcast through, has gone off the air.",
+  "ko": " 우리가 방송에 이용하던 방송국 #i 신도의 소리#!가 송출을 중단했습니다."
+ },
+ "te_radio_line_fascist": {
+  "en": " #i The Nation Calling#!, the station we broadcast through, has gone off the air.",
+  "ko": " 우리가 방송에 이용하던 방송국 #i 민족의 부름#!이 송출을 중단했습니다."
+ },
+ "te_radio_line_free": {
+  "en": " #i Radio Free [SCOPE.sCountry('detected_by_country').GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "ko": " 우리가 방송에 이용하던 방송국 #i 자유 [SCOPE.sCountry('detected_by_country').GetNameNoFormatting] 방송#!이 송출을 중단했습니다."
+ },
+ "te_radio_line_other": {
+  "en": " #i Voice of [ROOT.GetCountry.GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "ko": " 우리가 방송에 이용하던 방송국 #i [ROOT.GetCountry.GetNameNoFormatting]의 소리#!가 송출을 중단했습니다."
  },
  "te_rb_act_ours_tt": {
   "en": "The bloc is one of this country's",
@@ -63043,6 +65331,10 @@
   "en": "The receiver has a national bank and is solvent. Neither country is a command economy",
   "ko": "인수국에 국립은행이 있고 지급 능력이 있음. 두 국가 모두 통제경제가 아님"
  },
+ "te_regimental_chaplains_ministry": {
+  "en": "Chaplains in the Ranks",
+  "ko": "부대 안의 군종"
+ },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
   "ko": "국내 연구 진흥"
@@ -64066,6 +66358,26 @@
  "te_seabed_weight_tt_southern": {
   "en": "Claim weight in the Southern Ocean: #v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#! of the basin's #v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#!, as of the last sharing.\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]",
   "ko": "남극해의 영유권 가중치: 지난 배분 기준으로 해분 전체 #v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#! 중 #v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#!.\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]"
+ },
+ "te_security_cooperation_ai_enough": {
+  "en": "from the partners it already has",
+  "ko": "이미 확보한 협력국"
+ },
+ "te_security_cooperation_ai_threat": {
+  "en": "from the [concept_te_ct_threat] at home",
+  "ko": "국내의 [concept_te_ct_threat]"
+ },
+ "te_security_cooperation_on_tt": {
+  "en": "The Political Violence system is switched on",
+  "ko": "정치 폭력 시스템이 켜져 있음"
+ },
+ "te_security_cooperation_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "ko": "두 국가가 서로 평화 상태임"
+ },
+ "te_security_cooperation_tt": {
+  "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
+  "ko": "양국 모두 [concept_te_ct_network]에서 오는 [concept_te_ct_threat]을 #G 25%#! 덜고 [concept_te_ct_foil]을 #G 3%#! 더합니다. 협력국은 최대 세 나라까지 계산됩니다"
  },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
@@ -66023,6 +68335,10 @@
   "en": "Lingering Treasury Strain",
   "ko": "가시지 않는 재정 압박"
  },
+ "treaty_name_ai_safety_accord": {
+  "en": "AI Safety Accord",
+  "ko": "AI 안전 협정"
+ },
  "treaty_name_city_commercial_concession": {
   "en": "$SIGNING_LOCATION$ Commercial Concession",
   "ko": "$SIGNING_LOCATION$ 상업 이권 협정"
@@ -66038,6 +68354,10 @@
  "treaty_name_city_development_assistance_agreement": {
   "en": "$SIGNING_LOCATION$ Development Assistance Agreement",
   "ko": "$SIGNING_LOCATION$ 개발 원조 협정"
+ },
+ "treaty_name_city_dharma_exchange": {
+  "en": "$SIGNING_LOCATION$ Dharma Exchange",
+  "ko": "$SIGNING_LOCATION$ 다르마 교류 협정"
  },
  "treaty_name_city_disarmament_protocol": {
   "en": "$SIGNING_LOCATION$ Disarmament Protocol",
@@ -66055,9 +68375,37 @@
   "en": "$SIGNING_LOCATION$ Missionary Accord",
   "ko": "$SIGNING_LOCATION$ 선교 협정"
  },
+ "treaty_name_city_missionary_convention": {
+  "en": "$SIGNING_LOCATION$ Missionary Convention",
+  "ko": "$SIGNING_LOCATION$ 선교 협약"
+ },
  "treaty_name_city_nationalization_agreement": {
   "en": "$SIGNING_LOCATION$ Nationalization Agreement",
   "ko": "$SIGNING_LOCATION$ 국유화 협정"
+ },
+ "treaty_name_city_reparations_plan": {
+  "en": "$SIGNING_LOCATION$ Reparations Plan",
+  "ko": "$SIGNING_LOCATION$ 배상안"
+ },
+ "treaty_name_city_swap_arrangement": {
+  "en": "$SIGNING_LOCATION$ Swap Arrangement",
+  "ko": "$SIGNING_LOCATION$ 통화 스와프 협정"
+ },
+ "treaty_name_city_treaty_of_extended_deterrence": {
+  "en": "$SIGNING_LOCATION$ Treaty of Extended Deterrence",
+  "ko": "$SIGNING_LOCATION$ 확장 억지 조약"
+ },
+ "treaty_name_city_treaty_of_retrocession": {
+  "en": "$SIGNING_LOCATION$ Treaty of Retrocession",
+  "ko": "$SIGNING_LOCATION$ 반환 조약"
+ },
+ "treaty_name_city_waqf_agreement": {
+  "en": "$SIGNING_LOCATION$ Waqf Agreement",
+  "ko": "$SIGNING_LOCATION$ 와크프 협정"
+ },
+ "treaty_name_continental_shelf_convention": {
+  "en": "Continental Shelf Convention",
+  "ko": "대륙붕 협약"
  },
  "treaty_name_cooperation_and_development_accord": {
   "en": "Cooperation and Development Accord",
@@ -66095,6 +68443,10 @@
   "en": "Treaty of Cultural Exchange",
   "ko": "문화 교류 조약"
  },
+ "treaty_name_currency_board_agreement": {
+  "en": "Currency Board Agreement",
+  "ko": "통화위원회 협정"
+ },
  "treaty_name_demilitarization_agreement": {
   "en": "Demilitarization Agreement",
   "ko": "비무장화 협정"
@@ -66123,6 +68475,10 @@
   "en": "Privatization Mandate",
   "ko": "민영화 위임"
  },
+ "treaty_name_protectorate_of_the_faithful": {
+  "en": "Protectorate of the Faithful",
+  "ko": "신도 보호령"
+ },
  "treaty_name_public_health_cooperation_agreement": {
   "en": "Public Health Cooperation Agreement",
   "ko": "공중 보건 협력 협정"
@@ -66131,9 +68487,25 @@
   "en": "Religious Mission Concordat",
   "ko": "선교 정교 협약"
  },
+ "treaty_name_restitution_accord": {
+  "en": "Restitution Accord",
+  "ko": "반환 협정"
+ },
+ "treaty_name_security_cooperation": {
+  "en": "Security Accord of $SIGNING_LOCATION$",
+  "ko": "$SIGNING_LOCATION$ 치안 협정"
+ },
  "treaty_name_sphere_of_cooperation_accord": {
   "en": "Accord on Cooperative Partnership",
   "ko": "협력 동반자 관계 협정"
+ },
+ "treaty_name_status_of_forces_agreement": {
+  "en": "Status of Forces Agreement",
+  "ko": "주둔군 지위 협정"
+ },
+ "treaty_name_strategic_arms_limitation_treaty": {
+  "en": "Strategic Arms Limitation Treaty",
+  "ko": "전략 무기 제한 조약"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

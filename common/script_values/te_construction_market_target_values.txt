@@ -232,7 +232,11 @@ te_construction_market_private_shortfall_margin = {
 
 # The share of its purchase the private queue left unused in a week that looks
 # like a full queue: a spill, with a shortfall that accounts for it. 0 in any
-# other week, and with no levels queued or nothing billed.
+# other week, and with no levels queued or nothing billed. The shortfall counts
+# up to four times the spill: what the private queue left and the government's
+# did not take was never delivered, and says nothing about the queue. British
+# India in June 1952 left 48 of 1,100 points, and its government queue ran over
+# by less than one.
 te_construction_market_private_full_share = {
 	value = 0
 	if = {
@@ -246,6 +250,10 @@ te_construction_market_private_full_share = {
 			te_construction_market_private_shortfall_margin > 0
 		}
 		value = te_construction_market_private_shortfall
+		max = {
+			value = te_construction_market_private_spill
+			multiply = 4
+		}
 		divide = {
 			value = var:te_cm_cal_private
 			min = 1

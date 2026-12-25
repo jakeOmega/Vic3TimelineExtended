@@ -5959,6 +5959,10 @@
   "en": "Geophysical Survey Techniques",
   "ja": "地球物理探査技術"
  },
+ "pm_geothermal_fields": {
+  "en": "Geothermal Fields",
+  "ja": "地熱地帯"
+ },
  "pm_getzner_bludenz_textile_works": {
   "en": "Getzner Bludenz Textile Works",
   "ja": "ゲッツナー・ブルーデンツ繊維工場"
@@ -8091,6 +8095,10 @@
   "en": "Growth hormone brewed by engineered bacteria, given by injection or implant, makes each animal put on more lean meat from the same feed. The herds are also dosed against the diseases that spread through crowded pens.",
   "ja": "遺伝子操作した細菌でつくった成長ホルモンを注射や埋め込みで与えると、同じ飼料から、各個体がより多くの赤身肉をつけます。家畜は、過密な囲い場で広がる病気への投薬も受けます。"
  },
+ "pm_regimental_chaplains": {
+  "en": "Regimental Chaplains",
+  "ja": "連隊の従軍聖職者"
+ },
  "pm_regional_branding_building_furniture_manufactory": {
   "en": "Regional Marketing",
   "ja": "地域向けマーケティング"
@@ -8974,6 +8982,14 @@
  "pm_trade_center_trade_quantity_advanced_4": {
   "en": "Autonomous Logistics",
   "ja": "自律型物流"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers": {
+  "en": "Hired Carriers",
+  "ja": "雇われ運送業者"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers_desc": {
+  "en": "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade.",
+  "ja": "外国の商人が商品を集め、荷車、艀、鉄道で運び去ります。取引所は自前の商船を必要としませんが、従業員1人あたりが扱う貿易はごくわずかです。"
  },
  "pm_transistors": {
   "en": "Transistors",

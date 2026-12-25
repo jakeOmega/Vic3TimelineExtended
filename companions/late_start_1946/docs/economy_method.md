@@ -13,7 +13,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 2. **Countries.** Each country is balanced by itself, subjects too, though in the game a subject trades in its overlord's
    market. Balanced as one market, an empire got each industry wholly in one of its parts: all of Britain's builders went
    to India and Japan had no coal mines, and when India left in the sixth test game its GDP halved within weeks.
-   Territories of one owner with similar incomes are balanced together and shared out by state afterwards.
+   Territories of one owner with similar incomes are balanced together and shared out by state afterwards. Bolivia, both
+   Chinas, India, Japan and the Philippines have a row for each state or region, with its own work and income (`BY_STATE`):
+   each is balanced as one, because split by income Japan's textiles all went to Kyushu and Shanghai had a quarter of its
+   factories.
 3. **Buildings.** A linear program picks how many levels of each building, and which production methods, make every
    country produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
@@ -46,12 +49,21 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    of a whole market, and sit in its leading country.
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
    they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   Eight small countries sell what they really sold (`data/exports.csv`: Swiss machines, Finnish paper, Uruguayan wool)
+   until it pays for all they buy (`paid_for`). Before that the plan let Denmark buy goods for a fifth of its income and
+   sell almost nothing. Their centers are sized to four fifths of that trade (`SELLERS`), because the calculator says more
+   could not pay their staff, and the clerks count among the workers a country has.
    Gold is known by country too (`data/gold.csv`), since the mints buy any amount at one price. Vanilla's gold fields,
    the Rand's among them, are used up and turned into mines as the game is set up.
+   `data/works.csv` lists works known to have run that no balance would ask for, by state: Bolivia's tin (as lead), Kuwait's
+   first well, Japan's silk, the steel of Yawata and Jamshedpur, and the mills of Calcutta, Bombay and Ahmedabad. They are
+   built whatever the balance says, within what the land allows, and what such a mine or farm makes beyond its market's use is the first
+   to be sold abroad.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where people are left over from them and
    from the free land (`spare_hands`): shared by population alone, half of Hamburg's and Berlin's workers stood idle.
+   In the countries of `BY_STATE` they go by the industrial workers in the tables, less the state's miners.
    Government offices follow what the country's services need, less what economies of scale add: without that China made
    almost twice the bureaucracy it used, on a third of its GDP. Universities, railways, power plants and ports follow population and what the state's buildings
    use. A country without a coast trades through a neighbor's ports, by a transit rights article in
@@ -71,14 +83,16 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    the main mod gives for its technology. The game holds buildings to the map's own land as it sets them up, so farms are
    planned within that. It limits only a few small places (Transvaal, the Kuban, Hesse); the rest of the land goes to
    subsistence farms.
+   How many stay without work, and why states shared by two countries need an effect of their own, is in
+   [unemployment_method.md](unemployment_method.md).
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
 
 ## What it leaves rough
 
-- Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
-  have their real populations and an estimated industry.
+- Factories follow population, not real industrial districts, except in the countries of `BY_STATE`, which go by the
+  tables' industrial workers. American states have their real populations and an estimated industry.
 - Railways are sized for infrastructure, so transportation is cheap in rich countries.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
 - The game works out wealth and literacy again when a new game starts. Wealth comes out much lower in rich countries, and
@@ -96,18 +110,33 @@ before a test game: prices should sit near base, and few buildings should lose m
 test game a month in, the big countries' GDP came within a fifth but for Japan's, Canada's, Belgium's and Mexico's, and goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
 `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
+`--real [GOOD]...` sets each country's part of the world's cars, steel, coal, oil, electricity, ships and grain beside its
+real part in 1946 or 1947, from `data/real_output.csv` (sources in `data/sources/real_output.csv`, estimates marked), and
+lists the widest gaps. On December 24 America made half the world's cars instead of four fifths, and Britain a sixth
+instead of a thirteenth. `solve()` balances each country by itself, and only goods tied to land cross borders, so 51
+countries made cars where ten made nearly all of them. Oil had another cause: a country may leave half of what it promised to
+sell undelivered (`bearable`), and oil sold abroad counts against its real income (`t.output`), so Venezuela pumped a
+quarter of what `data/oil.csv` gives it.
+
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
 at all. A big difference is a warning, not a mistake in itself.
 
 ## Tuning after a test
 
-Rich small countries (Switzerland, Sweden, the Netherlands) come out poor in money, at half to four fifths of their real
-income beside America's, though their people live nearly as well as Americans do: their small markets are cheap. Better
-machines don't help, since they only leave Swedes without work.
+Rich small countries come out poor in money, though their people live nearly as well as Americans do. At base prices
+their buildings are worth about their real income. What takes it away is that they buy oil, copper, sulfur and coal
+at up to double price, and that services, of which they have too many, are cheap. In the twenty-second test game
+Switzerland's oil, copper and sulfur stood 36% to 74% over base. `data/exports.csv` closes part of the gap by the
+calculator: Switzerland from 0.70 to 0.80 of its real income beside America's, Finland 0.79 to 0.89, Uruguay 0.74 to 0.84,
+Sweden 0.84 to 0.90, Ireland 0.80 to 0.84, Denmark 0.53 to 0.57. Iceland and Luxembourg stay far too poor: with 130,000 and
+290,000 people, one level of a building is too much of anything. Tried without use: letting everyone import all it lacks
+rather than 60%, twice the trade centers and nothing more to sell, half the town centers, and no steel mills where there
+is neither coal nor ore. Read a small country's figure as the mean of several runs: the order in which the calculator settles trade
+moves Denmark's by a tenth.
 
-`debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month and each half year until
-1948: GDP, wealth, standard of living, idle workers. The six biggest economies also log their prices and how full their
+`debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month, each half year until
+1948 and each January from then to 1955: GDP, wealth, standard of living, idle workers. Fifteen countries also log their prices and how full their
 buildings are, which shows whether output is held back by buyers, workers or a missing good. `idle` lines name the states
 where more than an eighth of the workers have no work, and the farmland still free there. `tools/read_census.py <every debug.log>` sets them beside the real
 incomes in the tables. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too

@@ -786,6 +786,7 @@ class TestWorkTermSelfChecks(unittest.TestCase):
             self.assertIn(needle, head)
         against, verdicts = pull.split("set_global_variable = { name = te_demog_selfcheck_wfp_done value = yes }", 1)
         self.assertIn("te_debug_demog_wfp_ratio < 0", against)
+        self.assertIn("te_debug_demog_wfp_ratio > 2", against, "one fast year is read again (1946 start, 2.23)")
         self.assertIn("NOT = { global_var:te_demog_selfcheck_wfp_resamples ?= 2 }", against)
         self.assertIn("TE_PROBE workforce_pull_births against", against)
         self.assertIn("te_debug_demog_wf_pull_unmark = yes", against)

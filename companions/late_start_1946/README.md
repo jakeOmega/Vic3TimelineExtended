@@ -3,6 +3,9 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 `python3 companions/late_start_1946/tools/build_mod.py OUT` writes it to the mod folder `OUT`.
 
+How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
+same change.
+
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
 lacks, so the build copies the English into the ten other languages every time. Don't copy this folder by hand, and never
 commit another language's folder. A translation waits until the events are settled.
@@ -17,9 +20,9 @@ played it without a crash, the longest to January 1954.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
-  month, a few in March or April 1946, `late_start_punjab` in the month after India is divided,
-  `late_start_india_asked` when Britain is asked about that, and `late_start_transfers` in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take
-  the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+  month, a few in March or April 1946, `late_start_punjab` two months after India is divided,
+  `late_start_india_asked` when Britain is asked about that, and `late_start_transfers` in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN
+  with Lahore or Amritsar in the wrong country, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -41,6 +44,10 @@ played it without a crash, the longest to January 1954.
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
+
+`data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
+from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
 
 ## Public services, debt and gold
 
@@ -156,6 +163,12 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
+- The `te_meaf46` files: the Middle East and Africa to 1957, with the war of 1948, Egypt's officers and the canal base,
+  Libya, apartheid, the Gold Coast, Kenya, Tunisia and Morocco.
+  [docs/middle_east_africa_method.md](docs/middle_east_africa_method.md) has the events, the AI's weights and the sources.
+- The `te_asia46` files (`events/te_asia46_*_events.txt` and beside them): the occupation of Japan and its peace, Kashmir and
+  Hyderabad, and the Malayan Emergency. `MLY`, the free Malaya, is a country of its own there.
+  [docs/asia_method.md](docs/asia_method.md) has the dates, the AI's weights, the sources and what is a guess.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

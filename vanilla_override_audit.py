@@ -149,6 +149,12 @@ def _text(value) -> str:
     return str(value)
 
 
+def _fields(value) -> dict:
+    """An entry's {key: value}, or {} for one that is no block."""
+    body = _pairs(value)[0][1]
+    return body if isinstance(body, dict) else {}
+
+
 def _replaced_fields(group: str, vanilla: dict, block: dict) -> dict:
     """{field: the mod's value} for each field of an INJECT block that takes vanilla's place."""
     from external_mod_overlap import split_directive
@@ -206,15 +212,18 @@ def scan_entries(root: str, tables: dict, folders: dict) -> tuple[list[Flag], in
             before = list(leaves(vanilla[key]))
             if whole or group == "script_values" and injects:
                 after = [leaf for _d, value, _f in whole + injects for leaf in leaves(value, directives=True)]
+                if whole and group != "script_values" and all(d is None for d, _v, _f in whole):
+                    # An INJECT lands on a bare copy as it does on vanilla's entry, so a field
+                    # it replaces is the INJECT's, whatever the copy says there
+                    for _d, value, _f in injects:
+                        mine = _replaced_fields(group, _fields(whole[-1][1]), _fields(value))
+                        after = [leaf for leaf in after if leaf[0][:1] not in {(name,) for name in mine}]
+                        after += [leaf for name, field_value in mine.items() for leaf in leaves(field_value, (name,))]
                 lines, file = dropped(before, after), (whole or injects)[-1][2]
             else:
                 lines, file = [], ""
-                fields = dict(_pairs(vanilla[key])[0][1]) if isinstance(_pairs(vanilla[key])[0][1], dict) else {}
                 for _d, value, where in injects:
-                    block = _pairs(value)[0][1]
-                    if not isinstance(block, dict):
-                        continue
-                    for name, mine in _replaced_fields(group, fields, block).items():
+                    for name, mine in _replaced_fields(group, _fields(vanilla[key]), _fields(value)).items():
                         gone = dropped([b for b in before if b[0][:1] == (name,)], list(leaves(mine, (name,))))
                         lines, file = lines + gone, where if gone else file
             flags += [Flag("dropped", f"{group}/{key}", line, file) for line in sorted(set(lines))]

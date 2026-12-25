@@ -1,0 +1,12 @@
+﻿# Kenya's emergency: shows the global variable te_meaf46_forest, set each month by te_meaf46_kenya_month
+
+te_meaf46_forest_bar = {
+	name = "te_meaf46_forest_bar"
+	desc = "te_meaf46_forest_bar_desc"
+
+	default_bad = yes
+
+	start_value = 60
+	min_value = 0
+	max_value = 100
+}

@@ -30,9 +30,9 @@ What the twenty-third plays first:
 | The USSR made Afghanistan a protectorate in April 1950 (20th) and February 1947 (22nd) | A truce of ten years, for their treaty of 1931 |
 | Israel's 12 battalions fell to 3 in its first month with or without debt, and its debt grew again after the gifts ended (21st, 22nd) | The gifts last ten years, and three battalions are enough for the self-check |
 | Britain voted between Whigs and Tories (22nd, seen by the owner) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
-| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | Nothing yet |
+| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | From the twenty-fourth game: the census no longer raises the share of Americans who work from 30 to 34 in 100 so soon. Expect some 17% in 1954 |
 | American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
-| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st) | Nothing yet. More people look for work since the start has 30 workers to 100 people |
+| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st, by a log that read a fifth too high) | From the twenty-fourth game: states shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
 
 ## How to run
 
@@ -59,6 +59,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
+| `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | `te_late_start_add_split_land`: `add_arable_land` refused the script value, or the land counts only from the next day |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
 | `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
 | `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
@@ -66,6 +67,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_punjab` | Two months after the partition India's part of STATE_PUNJAB is incorporated and has 500,000 people or more, Lahore is Pakistan's, and 800,000 or more crossed (1.03 million meant) | `crossed` near 0: `move_partial_pop` in `te_late_start_cross_the_punjab` was refused or Pakistan's Punjab has few Hindus and Sikhs. `india` low with `crossed` high: Amritsar emptied for want of work |
 | `late_start_israel` | A month after it is founded Israel has three battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
@@ -82,13 +84,18 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
 | `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
 | `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
+| `late_start_japan_peace` | Prints OK with the terms when Japan's treaty takes effect. No BROKEN line: `Japan: the occupation is closed, result 4` means that something else freed it first | Find what freed Japan; look for a war or a revolt |
+| `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
+| `late_start_kashmir_war` | An ordered attack over Kashmir became a war. Silent in most games | As for `late_start_korea_war` |
+| `late_start_malaya_independent` | `create_country` made `MLY` | `te_asia46_new_malaya` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
 
 `TE_LATE_START census` lines give each country's GDP, people, living standards, idle workers and peasants, and the
-`prices`, `levels` and `staffed` lines the markets of six big economies and four small ones. `tools/read_census.py <every debug.log>` sets them
-beside the real incomes.
+`prices`, `levels` and `staffed` lines the markets of eight big economies and seven small ones: each half year until 1948, then
+each January. `tools/read_census.py <every debug.log>` sets them beside the real incomes. Until the twenty-second game `idle`
+was the engine's rate times 4, up to a fifth too high; it now divides by the main mod's count of each state's workers.
 
 ## Look for
 
@@ -188,6 +195,10 @@ beside the real incomes.
 - **Armies.** Barracks full, on the best training method each country knows, and no army disbanded in the first month.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
+- **A refusal asked again.** Refuse a South Korean state (`te_ecw.45`) or stay in Palestine (`te_late_start.5`): the same
+  question should come once more, two years later, with its second text, and never a third time.
+- **A pact for West Germany.** Without NATO, `event te_ecw.84` and the pact: West Germany should have a defensive pact with
+  the United States the day after it is independent.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
@@ -231,3 +242,12 @@ beside the real incomes.
 - **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
   5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's
   land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
+- **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
+  Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
+  `te_asia46_free_japan`.
+- **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
+  and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the
+  Valley, Jammu and Ladakh. As India, `event te_asia46.21`, third option, tries the open war.
+- **Malaya** (a game to 1954 shows half of it). `TE_LATE_START Malaya` lines: expect the hold between 25 and 45 in 1950 to 1952 and rising after. If it
+  is near 5 or above 80 by 1953, change `te_asia46_malaya_change`. As Britain, `event te_asia46.56`, second option, founds the country at once: does it
+  have the Tunku, a flag and an army?

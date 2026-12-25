@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "ko": "민간 투자 일괄 처리"
  },
+ "rule_te_frontier_ai_rule": {
+  "en": "Frontier AI Race",
+  "ko": "첨단 AI 경쟁"
+ },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "ko": "거장"
@@ -518,6 +522,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "ko": "매년 국가는 주류 문화와 다른 이주민이 얼마나 도착해 정착하는지 측정합니다. 이 마찰은 문화적 다수파 운동과 파시스트 운동에 대한 지지와 그 조직의 과격도를 높입니다. 급진적 분위기와 어려운 시기도 그 지지를 높입니다."
+ },
+ "setting_te_frontier_ai_disabled": {
+  "en": "Frontier AI Race Disabled",
+  "ko": "첨단 AI 경쟁 비활성화"
+ },
+ "setting_te_frontier_ai_disabled_desc": {
+  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
+  "ko": "첨단 AI 경쟁 [concept_journal_entry]이 비활성화됩니다. AI 기술과 $lawgroup_frontier_ai_control$ 법은 평소의 효과를 유지합니다. 게임 도중에 끄면 항목이 닫히고 그에 따른 보너스와 피해도 함께 사라집니다."
+ },
+ "setting_te_frontier_ai_enabled": {
+  "en": "Frontier AI Race Enabled",
+  "ko": "첨단 AI 경쟁 활성화"
+ },
+ "setting_te_frontier_ai_enabled_desc": {
+  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
+  "ko": "$ai_agents$ 기술부터 모든 국가는 AI 시스템의 능력과 그것을 통제할 수 있는 정도를 견주는 [concept_journal_entry]을 갖습니다. 통제를 벗어난 유능한 시스템은 국가에 수년 동안 심각한 피해를 줄 수 있습니다."
  },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",

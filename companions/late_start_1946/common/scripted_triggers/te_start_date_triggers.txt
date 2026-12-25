@@ -40,6 +40,7 @@ te_awaits_scripted_settlement = {
 			NOT = { has_global_variable = te_vietnam_end }
 		}
 		te_ls_indep_waits = yes
+		te_meaf46_waits = yes
 	}
 }
 

@@ -33,6 +33,7 @@ BY_HAND = (
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
     "common/character_templates/zz_te_ecw_heirs.txt",
+    "common/character_templates/zz_te_amer46_people.txt",
     "common/character_templates/te_vietnam_characters.txt",
     "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
@@ -41,6 +42,13 @@ BY_HAND = (
     "localization/english/te_ls_indep_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
+    "common/character_templates/te_meaf46_characters.txt",
+    "common/country_definitions/zz_te_meaf46_countries.txt",
+    "localization/english/te_meaf46_l_english.yml",
+    "common/character_templates/te_asia46_characters.txt",
+    "common/country_definitions/te_asia46_countries.txt",
+    "localization/english/te_asia46_l_english.yml",
+    "localization/english/te_amer46_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
@@ -391,6 +399,74 @@ class EconomyTest(unittest.TestCase):
             self.assertGreater(levels[tag], 0, tag)
         self.assertGreater(levels["USA"], sum(levels.values()) / 2)
 
+    def test_the_known_works_stand(self):
+        """data/works.csv: each names a real country, state, building and source, and is in the files."""
+        built = Counter()
+        for state, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                building = re.search(r'building = "building_(\w+)"', part)[1]
+                built[owner, building, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "works.csv")}
+        for row in self.build.read_table(MOD / "data" / "works.csv"):
+            place = row["tag"], row["building"], row["state"]
+            self.assertGreaterEqual(built[place], int(row["levels"]), place)
+            self.assertLessEqual(set(self.build.tags(row["sources"])), keys, place)
+
+    def test_real_output_is_sourced_and_adds_up(self):
+        rows = self.build.read_table(MOD / "data" / "real_output.csv")
+        keys = [r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "real_output.csv")]
+        self.assertEqual(sorted(keys), sorted({k for r in rows for k in self.build.tags(r["sources"])}))
+        on_map = set().union(*self.owners.values())
+        for good in {r["good"] for r in rows}:
+            mine = [r for r in rows if r["good"] == good]
+            named = [r for r in mine if r["country"] != "World"]
+            world, = (r for r in mine if r["country"] == "World")
+            with self.subTest(good=good):
+                self.assertEqual(1, len({r["unit"] for r in mine}))
+                tags = [t for r in named for t in self.build.tags(r["tags"])]
+                self.assertEqual(len(tags), len(set(tags)))
+                self.assertEqual(set(), set(tags) - on_map)
+                self.assertTrue(all(r["tags"] for r in named))
+                # The report judges each good by one year, so every country needs a figure for it
+                full = [y for y in ("1946", "1947") if all(r[y] for r in mine)]
+                self.assertTrue(full)
+                for year in full:
+                    self.assertLessEqual(sum(float(r[year]) for r in named), float(world[year]) * 1.001)
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "build_economy.py needs SciPy, which CI does not have")
+    def test_shares_of_output_are_set_beside_the_real_ones(self):
+        tool = load_tool("estimate_economy")
+
+        def country(tag, levels):
+            mill = tool.Group(tag, "building_steel_mill", (), levels, {"steel": 10.0, "coal": -5.0})
+            return tool.Country(tag, tag, 1e6, [mill])
+        row = {"good": "steel", "estimate": "", "1946": ""}
+        rows = [{**row, "country": "World", "tags": "", "1947": "200"},
+                {**row, "country": "United States", "tags": "USA", "1947": "120"},
+                {**row, "country": "Germany", "tags": "GUK;GUS", "1947": "40", "estimate": "yes"}]
+        found = tool.compare({t: country(t, n) for t, n in (("USA", 4), ("GUK", 1), ("GUS", 1), ("BRZ", 2))}, rows)
+        self.assertEqual(["United States", "Germany", "Everyone else"], [c.country for c in found])
+        self.assertEqual([("1947", 0.5, 0.6), ("1947", 0.25, 0.2), ("1947", 0.25, 0.2)],
+                         [(c.year, c.ours, round(c.expected, 6)) for c in found])
+        self.assertEqual(["BRZ"], found[-1].tags)
+
+    def test_small_countries_make_what_they_sold(self):
+        """Balanced without exports, Denmark bought for a fifth of its income and sold almost nothing."""
+        rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "exports.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "exports.csv")}
+        self.assertEqual(keys, {k for r in rows.values() for k in self.build.tags(r["sources"])})
+        goods = {part.split("=")[0] for r in rows.values() for part in self.build.tags(r["goods"])}
+        self.assertEqual(set(), goods - set(load_state(str(REPO)).get_data("Goods")))
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                name = re.search(r'building = "building_(\w+)"', part)[1]
+                levels[owner, name] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        for tag, maker in (("SWI", "tooling_workshop"), ("DEN", "livestock_ranch"), ("SWE", "paper_mill"), ("FIN", "paper_mill"),
+                           ("IRE", "livestock_ranch"), ("ICL", "fishing_wharf"), ("LUX", "steel_mill"), ("URU", "livestock_ranch")):
+            self.assertGreater(levels[tag, maker], 0, f"{tag} {maker}")
+            self.assertGreater(levels[tag, "trade_center"], 0, tag)
+
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
         built = defaultdict(set)
@@ -604,6 +680,15 @@ class PeopleTest(unittest.TestCase):
         king = self.TRUMAN | {"tag": "ARA", "roles": "ruler"}
         self.assertEqual([], self.people.ruler_problems([king]))
         self.assertTrue(self.people.ruler_problems([king | {"roles": "ruler;ig_leader"}]))
+
+    def test_the_african_national_congress_agitates_from_outside_the_parties(self):
+        rows = [r for r in self.people.build_nations.read_rows("leaders", "africa") if r["roles"] == "agitator"]
+        self.assertEqual({"SAF"}, {r["tag"] for r in rows})
+        text = (MOD / "common" / "character_templates" / "te_late_start_africa.txt").read_text(encoding="utf-8-sig")
+        for row in rows:
+            block = text.split(f"te_late_start_SAF_{self.people.key(row['first'] + ' ' + row['last'])} = {{")[1].split("\n}")[0]
+            self.assertIn("is_agitator = yes", block)
+            self.assertNotIn("ig_leader", block)
 
     def test_the_army_law_limits_a_states_barracks(self):
         self.assertEqual((5, 100), (self.people.barracks_limit("LAO"), self.people.barracks_limit("CHI")))
@@ -1035,6 +1120,16 @@ class ScriptTest(unittest.TestCase):
         files = [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]
         cls.text = {f.name: re.sub(r"#.*", "", f.read_text(encoding="utf-8-sig")) for f in files}
 
+    def test_modifiers_given_by_name_exist(self):
+        """A parameter hides the name from the engine's own check: the first Asian events gave one that nobody had made."""
+        def text(root: Path, pattern: str) -> str:
+            return "\n".join(f.read_text(encoding="utf-8-sig") for f in sorted(root.glob(pattern)))
+        made = {name for root in (MOD, MOD.parents[1])
+                for name in re.findall(r"^(\w+) = \{", text(root, "common/static_modifiers/*.txt"), re.M)}
+        given = set(re.findall(r"\bMODIFIER = (\w+)", text(MOD, "events/*.txt") + text(MOD, "common/**/*.txt")))
+        self.assertTrue(given)
+        self.assertEqual(set(), given - made)
+
     def test_geographic_regions_exist(self):
         known = set(json.loads((REPO / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")))
         for path in (REPO / "common" / "geographic_regions").glob("*.txt"):
@@ -1053,6 +1148,21 @@ class ScriptTest(unittest.TestCase):
         found = re.findall(r"set_global_variable = (?:\{ name = )?(\w+_sent_\w+)", "\n".join(self.text.values()))
         self.assertGreater(len(found), 10)
         self.assertEqual(set(), {name for name in found if found.count(name) > 1})
+
+    def test_a_refused_question_comes_back_once(self):
+        """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
+        script = "\n".join(self.text.values())
+        calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
+        self.assertEqual(["austria", "bonn", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        for what, sent in calls:
+            with self.subTest(what):
+                # One limit block tests both the flag and the two years
+                limits = [block for block in script.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
+                self.assertEqual(1, len(limits))
+                before = limits[0].split(f"set_global_variable = {sent}\n")[0]
+                self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)
+                # The event has a second text
+                self.assertIn(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}", script)
 
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():

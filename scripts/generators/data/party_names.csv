@@ -1,0 +1,161 @@
+party,who,name,from,when,note
+agrarian,AST,te_party_country,1920,,The Country Party
+agrarian,CAN,party_progressive_party,1920,,The Progressives of the prairies
+agrarian,FIN,te_party_centre,1965,,The Agrarian League's later name
+agrarian,FIN,party_agrarian_league,1906,,Vanilla's People's Party never existed as a farmers' party
+agrarian,FRA,te_party_independents_and_peasants,1951,,CNIP
+agrarian,HUN,te_party_smallholders,1930,,The Independent Smallholders
+agrarian,NOR,te_party_centre,1959,,The Farmers' Party's later name
+agrarian,ROM,te_party_national_peasants,1926,,The Peasants' Party after its merger
+agrarian,SWE,te_party_centre,1958,,The Farmers' League's later name
+agrarian,SWI,te_party_swiss_peoples,1971,,SVP
+agrarian,SWI,te_party_farmers_traders_independents,1936,,BGB
+agrarian,USA,te_party_farmer_labor,1918,,The People's Party was gone by 1908
+communist,GBR,te_party_communist_great_britain,1920,,CPGB
+communist,ITA,te_party_communist_refoundation,1991,,After the PCI dissolved
+communist,ITA,te_party_communist_italian,1921,,PCI
+communist,RUS,te_party_communist_soviet_union,1925,soviet,Bolsheviks until they hold a soviet state
+communist,RUS,te_party_communist_russian_federation,1991,,Out of power
+communist,SPA,te_party_communist_spain,1921,,PCE
+communist,SWE,te_party_left,1990,,The SKP's later name
+communist,USA,te_party_communist_usa,1919,,The Workingmen's Party was gone by 1880
+conservative,ARG,te_party_national_democratic,1931,,The National Autonomists were gone by 1916
+conservative,AST,te_party_liberal_of_australia,1944,no_liberals,Only where no liberal party has the name
+conservative,AST,te_party_united_australia,1931,,
+conservative,AST,te_party_nationalist,1917,,
+conservative,AUS,te_party_austrian_peoples,1945,not_single_party,ÖVP
+conservative,BEL,party_christian_social_party,1945,,The Catholic Party's successor
+conservative,BRZ,party_social_democrats,1945,republic,PSD of 1945: the conservatives of the states
+conservative,CAN,party_conservative,2003,,
+conservative,CAN,te_party_progressive_conservative,1942,,
+conservative,CZH,te_party_civic_democratic,1991,not_single_party,ODS
+conservative,DEN,te_party_conservative_peoples,1916,,Højre's successor
+conservative,FIN,te_party_national_coalition,1918,,
+conservative,FRA,te_party_the_republicans,2015,republic,
+conservative,FRA,te_party_union_popular_movement,2002,republic,UMP
+conservative,FRA,te_party_rally_for_the_republic,1976,republic,RPR
+conservative,FRA,te_party_rally_of_the_french_people,1947,republic,RPF
+conservative,FRA,te_party_republican_federation,1903,republic,
+conservative,GBR,party_conservative,1870,,Whatever the vote is by then
+conservative,GBR,party_conservative,1840,votes_widened,The Tories take the name to court the new voters
+conservative,german,te_party_cdu,1945,not_single_party,
+conservative,german,te_party_german_conservative,1876,,
+conservative,GRE,te_party_new_democracy,1974,,
+conservative,GRE,te_party_national_radical_union,1956,,
+conservative,GRE,party_peoples_party,1920,,
+conservative,HUN,te_party_democratic_forum,1987,not_single_party,MDF
+conservative,IRE,te_party_fianna_fail,1926,,
+conservative,ITA,te_party_forza_italia,1994,republic,
+conservative,ITA,te_party_monarchist_national,1946,republic,Once the king is gone
+conservative,JAP,te_party_liberal_democratic,1955,votes_widened,The merger of 1955
+conservative,LUX,te_party_christian_social_peoples,1944,,CSV
+conservative,MEX,te_party_national_action,1939,,PAN
+conservative,NET,te_party_christian_historical_union,1908,,
+conservative,NZL,party_national_party,1936,,
+conservative,NZL,party_reform_party,1909,,
+conservative,PHI,te_party_nacionalista,1907,,
+conservative,POL,te_party_law_and_justice,2001,not_single_party,
+conservative,POR,te_party_democratic_and_social_centre,1974,not_single_party republic,CDS
+conservative,RUS,te_party_united_russia,2001,republic,
+conservative,SAF,party_national_party,1914,,
+conservative,SPA,party_peoples_party,1989,,PP
+conservative,SPA,te_party_ceda,1933,republic,
+conservative,SPA,party_conservative,1876,,Cánovas's party
+conservative,SWE,party_moderate_party,1969,,
+conservative,SWE,te_party_organization_of_the_right,1938,,
+conservative,SWE,te_party_general_electoral_league,1904,,
+conservative,TUR,te_party_republican_peoples,1923,republic,CHP
+conservative,USA,party_republican_party,,us_realigned,Trades names with the Democrats once the unions are Democrats
+fascist,GBR,party_national_front,1967,,
+fascist,ITA,te_party_italian_social_movement,1946,out_of_government,Once the regime has fallen
+free_trade,GBR,party_national_liberal_party,1931,,
+free_trade,GBR,te_party_liberal_unionist,1886,,The Peelites were gone by 1859
+free_trade,german,te_party_german_peoples,1918,,DVP
+free_trade,NOR,party_progress_party,1973,,
+free_trade,USA,te_party_libertarian,1971,,
+liberal,AST,te_party_australian_democrats,1977,,
+liberal,BEL,te_party_freedom_and_progress,1961,,PVV-PLP
+liberal,BRZ,te_party_national_democratic_union,1945,republic,UDN
+liberal,CUB,te_party_autentico,1934,,
+liberal,DEN,party_venstre,1870,,
+liberal,FIN,te_party_liberal_peoples,1965,,
+liberal,FRA,te_party_union_for_french_democracy,1978,republic,UDF
+liberal,GBR,party_liberal_democrats,1989,,The name of the 1988 merger with the Social Democrats
+liberal,GBR,party_liberal,1860,,The Liberals of 1859; vanilla waits for free trade
+liberal,german,te_party_fdp,1948,not_single_party,
+liberal,german,te_party_german_democratic,1918,,DDP
+liberal,GRE,te_party_centre_union,1961,,
+liberal,GRE,party_liberal,1910,,Venizelos's party
+liberal,HUN,te_party_free_democrats,1988,not_single_party,SZDSZ
+liberal,HUN,party_liberal,1875,,
+liberal,IRE,te_party_fine_gael,1933,,
+liberal,ITA,te_party_italian_liberal,1922,,PLI
+liberal,JAP,te_party_democratic_of_japan,1996,votes_widened,
+liberal,JAP,te_party_new_liberal_club,1976,votes_widened,
+liberal,JAP,party_liberal,1945,votes_widened,
+liberal,LUX,party_democratic_party,1955,,
+liberal,NET,te_party_vvd,1948,,
+liberal,NET,te_party_freedom_league,1921,,
+liberal,PHI,party_liberal,1946,,
+liberal,POL,te_party_civic_platform,2001,not_single_party,
+liberal,POR,party_social_democrats,1976,not_single_party republic,"PSD, called PPD until then"
+liberal,RUS,te_party_yabloko,1993,republic,
+liberal,SAF,te_party_united,1934,,
+liberal,SAF,te_party_south_african,1911,,
+liberal,SPA,te_party_democratic_centre_union,1977,,UCD
+liberal,SPA,party_liberal,1880,,Sagasta's party
+liberal,TUR,te_party_democrat_turkey,1946,republic,DP
+liberal,USA,party_us_democrats,,us_realigned,Trades names with the Republicans
+liberal,USA,party_republican_party,1876,,Even where no civil war came
+liberal,USA,party_republican_party,1854,slavery_banned,Even where slavery ended without a war
+liberal,VNZ,te_party_democratic_republican_union,1946,,URD
+radical,BOL,te_party_revolutionary_nationalist,1941,,MNR
+radical,CHI,te_party_kuomintang,1912,republic,The Tongmenghui's successor
+radical,EGY,te_party_wafd,1919,,
+radical,FRA,party_radicals,1901,republic,
+radical,GBR,party_social_democrats,1981,,The Chartists' heirs are long gone
+radical,IRE,te_party_sinn_fein,1905,,
+radical,ITA,party_radicals,1904,,
+radical,MEX,te_party_institutional_revolutionary,1946,republic,PRI
+radical,MEX,te_party_national_revolutionary,1929,republic,PNR
+radical,NET,te_party_democrats_66,1966,,
+radical,PEU,te_party_apra,1930,,
+radical,SPA,te_party_radical_republican,1908,,
+religious,CHL,te_party_christian_democratic,1957,,
+religious,DEN,party_christian_peoples_party,1970,,
+religious,FRA,te_party_popular_republican_movement,1944,republic,MRP
+religious,FRA,te_party_popular_democratic,1924,republic,PDP
+religious,FRA,te_party_popular_liberal_action,1901,republic,ALP
+religious,ITA,te_party_christian_democracy,1943,,DC
+religious,ITA,te_party_italian_peoples,1919,,PPI
+religious,JAP,te_party_komeito,1964,votes_widened,
+religious,NET,te_party_christian_democratic_appeal,1980,,CDA
+religious,NOR,party_christian_peoples_party,1933,,
+religious,SWE,te_party_christian_democrats,1964,,
+religious,SWI,te_party_christian_democratic_peoples,1970,,CVP
+religious,SWI,te_party_conservative_peoples,1912,,KVP
+religious,USA,te_party_prohibition,1869,,The Know Nothings were gone by 1860
+religious,VNZ,te_party_copei,1946,,
+socialist,ARG,te_party_justicialist,1946,unions,Perón's party is the unions' party
+socialist,ARG,te_party_socialist,1896,,
+socialist,AST,te_party_australian_labor,1891,unions,The unions' party
+socialist,AUS,te_party_austrian_socialist,1945,,SPÖ
+socialist,BEL,te_party_belgian_socialist,1945,,
+socialist,BRZ,te_party_workers,1980,unions,PT
+socialist,BRZ,te_party_brazilian_labour,1945,unions,PTB
+socialist,CAN,te_party_new_democratic,1961,,
+socialist,CAN,te_party_ccf,1932,,
+socialist,CHL,te_party_socialist,1933,,
+socialist,FIN,party_social_democrats,1903,,
+socialist,FRA,te_party_socialist,1969,,
+socialist,FRA,te_party_sfio,1905,,
+socialist,GBR,te_party_social_democratic_federation,1884,no_unions,Labour once the unions join
+socialist,GRE,te_party_pasok,1974,,
+socialist,JAP,te_party_japan_socialist,1945,votes_widened,
+socialist,NET,party_labour_party,1946,,PvdA
+socialist,NZL,party_labour_party,1890,unions,The unions' party
+socialist,POL,te_party_polish_socialist,1892,,PPS
+socialist,POR,te_party_socialist,1973,,
+socialist,SAF,party_labour_party,1890,unions,The unions' party
+socialist,USA,te_party_democratic_socialists,1982,,
+socialist,VNZ,te_party_democratic_action,1941,,AD

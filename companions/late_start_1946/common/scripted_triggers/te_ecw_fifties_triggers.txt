@@ -93,6 +93,8 @@ te_ecw_oil_coup_is_possible = {
 	c:PER ?= {
 		is_subject = no
 		is_revolutionary = no
+		# The plan is a decree from the shah
+		has_law = law_type:law_monarchy
 		any_scope_character = { has_template = te_late_start_PER_mohammad_mosaddegh }
 		ig:ig_intelligentsia ?= { is_in_government = yes }
 	}
@@ -123,7 +125,6 @@ te_ecw_germany_can_be_one = {
 
 # Any scope: West Germany is still a protectorate, and there is a NATO for it to join
 te_ecw_west_germany_waits = {
-	te_late_start_nato_stands = yes
 	te_ecw_powers_at_war = no
 	c:GUS ?= {
 		is_subject_of = c:USA

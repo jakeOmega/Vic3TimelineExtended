@@ -28,6 +28,8 @@
 #                                fleet's growth read as the AI undoing the trim: BROKEN at regrown=280 removed=200 in
 #                                the owner's AI run of 1900-1932, where most of the growth followed fleets: Britain's
 #                                navy went from 6 to 68 ships and the US's from 22 to 58 by 1925)
+#   ai_navy_goal                 whether the AI's navy goal still reads with the mod's income per ship in it
+#                                (zz_te_ai_navy_size.txt): a goal of 0 lets every AI navy go
 
 on_monthly_pulse_country = {
 	on_actions = {
@@ -195,15 +197,22 @@ te_mil_naval_trim = {
 					subtract = local_var:te_mil_trim_removed
 				}
 			}
-			# naval_trim_churn's tally: of the levels this trim removed, those the country built since its last trim.
+			# naval_trim_churn's tally: of the levels this trim removed, those the country built since its last trim, at
+			# most what that last trim took (te_mil_naval_last_removed, not yet this trim's). Levels beyond it are the AI's
+			# own building, not the trim built back: in a game from 1946 the US went from 105 levels to 254 after a trim of
+			# 6, and the 36 the next one took all counted, a BROKEN at 105 of 203 (2026-12-24; 63 by this rule).
 			set_local_variable = { name = te_mil_trim_churn value = 0 }
 			if = {
-				limit = { has_variable = te_mil_naval_rebuilt }
+				limit = {
+					has_variable = te_mil_naval_rebuilt
+					has_variable = te_mil_naval_last_removed
+				}
 				set_local_variable = {
 					name = te_mil_trim_churn
 					value = {
 						value = var:te_mil_naval_rebuilt
 						max = local_var:te_mil_trim_removed
+						max = var:te_mil_naval_last_removed
 					}
 				}
 			}
@@ -253,6 +262,29 @@ te_mil_staff_selfcheck_watch = {
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN naval_crew_read country=[THIS.GetCountry.GetTagName] need=[THIS.ScriptValue('te_mil_crew_needed')|0] sailors=[THIS.ScriptValue('te_mil_sailors_provided')|0] date=[TimeKeeper.GetCurrentDate.GetString] (total_crew_needed reads 0 for a country with 10 crewed ships: the trim skips every such country; fallback: sum each ship's crew, docs/testing/military-staffing-playtest.md)"
+			}
+		}
+		# ai_navy_goal, once: the first AI great power with Battleships and a coast. A country with no coastal population
+		# cached yet, or whose pacts take half its income, may want no navy of its own accord.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_mil_ang_checked }
+				country_rank = rank_value:great_power
+				has_technology_researched = battleship_tech
+				cached_ai_incorporated_coastal_population > 0
+				diplomatic_pact_expense_ratio < 0.5
+			}
+			set_global_variable = te_mil_ang_checked
+			debug_log = "TE_SELF_CHECK START ai_navy_goal (the verdict line follows; none after this one means the engine dropped the templated line)"
+			if = {
+				limit = {
+					te_mil_navy_goal >= 1
+					te_ai_navy_income_per_ship >= 10000
+				}
+				debug_log = "TE_SELF_CHECK OK ai_navy_goal country=[THIS.GetCountry.GetTagName] goal=[THIS.ScriptValue('te_mil_navy_goal')|0] income_per_ship=[THIS.ScriptValue('te_ai_navy_income_per_ship')|0] ships=[THIS.ScriptValue('te_mil_navy_ships')|0] date=[TimeKeeper.GetCurrentDate.GetString] (an AI great power with Battleships still wants a navy, at the mod's income per ship)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN ai_navy_goal country=[THIS.GetCountry.GetTagName] goal=[THIS.ScriptValue('te_mil_navy_goal')|0] income_per_ship=[THIS.ScriptValue('te_ai_navy_income_per_ship')|0] ships=[THIS.ScriptValue('te_mil_navy_ships')|0] date=[TimeKeeper.GetCurrentDate.GetString] (an AI great power with Battleships and a coast wants no navy, or its income per ship is not the mod's; fallback: delete common/script_values/zz_te_ai_navy_size.txt, docs/testing/military-staffing-playtest.md)"
 			}
 		}
 		# naval_sailors_from_modifier: a country whose Naval Administrations' staff fall short of its crews while

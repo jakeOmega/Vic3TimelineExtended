@@ -386,6 +386,8 @@ te_ecw.6 = {
 				c:TUR ?= {
 					is_subject = no
 					te_ecw_in_moscows_camp = no
+					# It may have let the Soviets onto the Straits (te_ecw.29)
+					NOT = { has_modifier = te_ecw_bases_given }
 					NOT = { has_war_with = ROOT }
 				}
 			}
@@ -621,13 +623,13 @@ te_ecw.10 = {
 			is_power_bloc_leader = no
 		}
 		te_ecw_greece_turns_communist = yes
-		custom_tooltip = {
-			text = te_ecw_tt_join_moscow
-			if = {
-				limit = {
-					is_in_power_bloc = no
-					c:RUS ?= { is_power_bloc_leader = yes }
-				}
+		if = {
+			limit = {
+				is_in_power_bloc = no
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_join_moscow
 				join_power_bloc = c:RUS
 			}
 		}
@@ -876,6 +878,7 @@ te_ecw.13 = {
 		c:RUS ?= this
 		exists = c:USA
 		has_global_variable = te_ecw_plan
+		te_ecw_powers_at_war = no
 	}
 
 	option = {
@@ -1294,8 +1297,8 @@ te_ecw.19 = {
 	trigger = {
 		c:USA ?= this
 		te_ecw_berlin_is_split = yes
-		exists = c:GUK
-		exists = c:GFR
+		c:GUK ?= { te_ecw_is_western_zone = yes }
+		c:GFR ?= { te_ecw_is_western_zone = yes }
 	}
 
 	option = {
@@ -1890,5 +1893,98 @@ te_ecw.27 = {
 		}
 		add_modifier = { name = te_ecw_berlin_won months = 60 }
 		ai_chance = { base = 10 }
+	}
+}
+
+# The United States, once, when a member of the program turns Communist
+te_ecw.92 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.92.t
+	desc = te_ecw.92.d
+	flavor = te_ecw.92.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if the aid or the government has ended in the days between
+		c:USA ?= this
+		has_global_variable = te_ecw_aid_runs
+		any_country = {
+			te_ecw_turned_red = yes
+			te_ecw_may_receive_aid = yes
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				te_ecw_turned_red = yes
+				te_ecw_may_receive_aid = yes
+			}
+			save_scope_as = te_ecw_red_member
+		}
+	}
+
+	option = {
+		name = te_ecw.92.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_red_aid_stopped
+			set_global_variable = { name = te_ecw_red_aid value = 1 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		change_relations = { country = scope:te_ecw_red_member value = -30 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 45 }
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.92.b
+		custom_tooltip = {
+			text = te_ecw_tt_red_aid_outside
+			set_global_variable = { name = te_ecw_red_aid value = 2 }
+		}
+		if = {
+			limit = { scope:te_ecw_red_member = { te_ecw_in_moscows_camp = yes } }
+			change_relations = { country = scope:te_ecw_red_member value = -20 }
+		}
+		else = {
+			change_relations = { country = scope:te_ecw_red_member value = 10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -5 }
+		}
+		add_radicals = { value = 0.01 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_ecw.92.c
+		custom_tooltip = te_ecw_tt_aid_in_full
+		te_ecw_lower_tension = { BY = 5 }
+		change_relations = { country = scope:te_ecw_red_member value = 20 }
+		add_radicals = { value = 0.02 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 8
+			}
+		}
 	}
 }

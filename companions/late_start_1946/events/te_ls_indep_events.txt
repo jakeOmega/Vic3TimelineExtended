@@ -107,6 +107,7 @@ te_ls_indep.2 = {
 		exists = c:USA
 		NOT = { has_war_with = c:USA }
 		NOT = { te_late_start_has_american_pact = yes }
+		has_global_variable = te_ls_indep_freed_PHI
 	}
 
 	option = {
@@ -291,10 +292,11 @@ te_ls_indep.5 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the country lost its independence or its throne
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the monthly check tests the same when it queues this; cancels if the country lost its independence its throne or its emir
 		c:EOT ?= this
 		is_subject = no
 		has_law = law_type:law_monarchy
+		ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
 	}
 
 	option = {
@@ -514,7 +516,7 @@ te_ls_indep.8 = {
 		hidden_effect = {
 			random_list = {
 				50 = { trigger_event = { id = te_ls_indep.9 days = 15 popup = yes } }
-				50 = { }
+				50 = { trigger_event = { id = te_ls_indep.18 days = 15 popup = yes } }
 			}
 		}
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
@@ -1084,5 +1086,49 @@ te_ls_indep.20 = {
 		}
 		te_ls_indep_british_treaty = { TAG = EOT }
 		te_ls_indep_british_treaty = { TAG = CEY }
+	}
+}
+
+# Burma, July 1947, if soldiers stood on the gate (te_ls_indep.8) and stopped the men who came
+te_ls_indep.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indep.18.t
+	desc = te_ls_indep.18.d
+	flavor = te_ls_indep.18.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_tensions.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): te_ls_indep.8 needs Aung San alive when it queues this; cancels if he has died another way in the two weeks
+		c:BUR ?= this
+		te_ls_indep_has_aung_san = yes
+	}
+
+	option = {
+		name = te_ls_indep.18.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ls_indep.18.b
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_indep.18.c
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ai_chance = { base = 3 }
 	}
 }

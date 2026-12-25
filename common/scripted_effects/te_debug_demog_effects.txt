@@ -498,7 +498,9 @@ te_debug_demog_step3_selfchecks = {
 #     capital Pará, at war with Brazil since 1836, read a ratio of -0.23. A read that moved against its gap (ratio
 #     under 0) says something else moved the figure more than the births did, so it gives no verdict and the next
 #     year's mark is read instead, twice at most; the third read gives its verdict whatever its sign
-#     (te_demog_selfcheck_wfp_resamples), so a pull too slow to see still reads slow.
+#     (te_demog_selfcheck_wfp_resamples), so a pull too slow to see still reads slow. A ratio over 2 is read again the
+#     same way since 2026-12-24: a pull that outruns the births does so every year, while one year's migrants can move a
+#     capital as far (a 1946 start's second year read 2.23, with 22% of the gap to the aim closed and no overshoot).
 te_debug_demog_wf_term_checks = {
 	if = {
 		limit = {
@@ -562,7 +564,10 @@ te_debug_demog_wf_term_checks = {
 		}
 		if = {
 			limit = {
-				te_debug_demog_wfp_ratio < 0
+				OR = {
+					te_debug_demog_wfp_ratio < 0
+					te_debug_demog_wfp_ratio > 2
+				}
 				NOT = { global_var:te_demog_selfcheck_wfp_resamples ?= 2 }
 			}
 			if = {
@@ -572,7 +577,7 @@ te_debug_demog_wf_term_checks = {
 			else = {
 				set_global_variable = { name = te_demog_selfcheck_wfp_resamples value = 1 }
 			}
-			debug_log = "TE_PROBE workforce_pull_births against engine=[THIS.ScriptValue('te_debug_demog_wf_engine_read')|3] engine_before=[THIS.ScriptValue('te_debug_demog_wfp_e0_read')|3] moved=[THIS.ScriptValue('te_debug_demog_wfp_moved')|4] predicted=[THIS.ScriptValue('te_debug_demog_wfp_pred_read')|4] ratio=[THIS.ScriptValue('te_debug_demog_wfp_ratio')|2] state=[THIS.GetState.GetNameNoFormatting] resample=[GetGlobalVariable('te_demog_selfcheck_wfp_resamples').GetValue|0] (the figure moved against its gap, so something other than the births moved it more: no verdict; the next mark is read, and the third read gives its verdict whatever its sign) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_PROBE workforce_pull_births against engine=[THIS.ScriptValue('te_debug_demog_wf_engine_read')|3] engine_before=[THIS.ScriptValue('te_debug_demog_wfp_e0_read')|3] moved=[THIS.ScriptValue('te_debug_demog_wfp_moved')|4] predicted=[THIS.ScriptValue('te_debug_demog_wfp_pred_read')|4] ratio=[THIS.ScriptValue('te_debug_demog_wfp_ratio')|2] state=[THIS.GetState.GetNameNoFormatting] resample=[GetGlobalVariable('te_demog_selfcheck_wfp_resamples').GetValue|0] (the figure moved against its gap or over twice what the births predict, so something other than the births may have moved it more: no verdict; the next mark is read, and the third read gives its verdict whatever its sign) date=[TimeKeeper.GetCurrentDate.GetString]"
 			te_debug_demog_wf_pull_unmark = yes
 		}
 		else = {

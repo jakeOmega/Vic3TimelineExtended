@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 The country's side of political violence: how likely an attack is, how frightened people are, how the state fights it and what that costs in trust. Private Actors' organizations ([`private_actors.md`](private_actors.md)) are the groups; this system reads them and never founds one, sets a militancy or picks a victim. Design, with the reasoning and the simulated outcomes: [`2026-12-24-counterterrorism-design.md`](../../superpowers/specs/2026-12-24-counterterrorism-design.md).
 
-**The switch** is the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), `always = yes` since 2026-12-24. There is no game rule. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
+**The switch** is the Political Violence game rule (`te_political_violence_rule`, on by default), read only through the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), which tests for the disabled setting, so a game begun before the rule runs the system. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
 
 Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, the panel's scripted GUIs, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
 
@@ -84,8 +84,10 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - Its controls are `common/scripted_guis/te_ct_sguis.txt`. The entry has no scripted buttons: the AI sets its doctrine and Effort in the month's pulse.
 - The doctrine in force is a pressed stand-in, as in Private Actors (`gui_review_lessons.md` § "Showing which option is in force").
 - The entry's own three bars are hidden by `te_je_bars_on_top_marker`, and its status line is empty while it is active.
-- There is no Help page and no tab in the Timeline Extended window yet. The link at the foot opens the Private Actors tab, where the organizations are.
-- Not seen in game.
+- The link at the foot opens the Private Actors tab, where the organizations are.
+- **On the National Politics tab** (2026-12-24) the system has a card, `te_np_card_violence`, and a box in the overview, not a window tab of its own: the window's three strips are full, and the owner chose that tab over a fourth strip (2026-12-10). The player's own card is the same `te_ct_panel`, controls and all, under `te_own_country_only`. Another country's shows only the three meters and the Foil Chance, whose text is neutral. The card is drawn while `te_np_ct_state` is 1, so from the entry's opening.
+- **The Help page** is `te_political_violence_help_popup` (`te_popup = help_political_violence`). The "?" on the entry and in the card's header open it.
+- The panel was seen in game on 2026-12-24. The card, its overview box and the Help page have not been.
 
 ## The Entry and its Teardown
 

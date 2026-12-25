@@ -24,6 +24,39 @@ te_late_start_punjab_pakistan_people = {
 	}
 }
 
+# The people Amritsar still lacks after the partition, and its farmers whom the province's fields don't hold
+# (te_late_start_people_amritsar)
+te_late_start_amritsar_room = {
+	value = 700000
+	subtract = te_late_start_punjab_india_people
+	min = 0
+}
+te_late_start_amritsar_farmers = { value = 700000 }
+
+# State scope, Pakistan's Punjab: the people who may cross, at least one
+te_late_start_punjab_may_cross = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			OR = {
+				religion = rel:hindu
+				religion = rel:sikh
+			}
+		}
+		add = total_size
+	}
+	min = 1
+}
+
+# Pop scope, one of theirs: its part of local te_ls_to_cross, at most half the pop
+te_late_start_punjab_pop_part = {
+	value = local_var:te_ls_to_cross
+	divide = local_var:te_ls_may_cross
+	max = 0.5
+	multiply = total_size
+	floor = yes
+}
+
 # Country scope: what te_late_start_log_census prints
 
 te_late_start_census_gdp = { value = gdp }
@@ -57,8 +90,8 @@ te_late_start_census_wealth = {
 	}
 }
 
-# About the share of workers with no workplace: the engine's rate is over all people, a quarter of whom work
-# (te_unemployment_values.txt in the main mod)
+# The share of workers with no workplace. The engine's rate is over all people, so it is divided by the main mod's count
+# of the workers in each state (te_state_workforce_share, a quarter until the state is first counted).
 te_late_start_census_idle = {
 	value = 0
 	every_scope_state = {
@@ -68,16 +101,23 @@ te_late_start_census_idle = {
 		}
 	}
 	divide = {
-		value = total_population
+		value = te_late_start_census_workers
 		min = 1
 	}
-	multiply = 4
+}
+te_late_start_census_workers = {
+	value = 0
+	every_scope_state = {
+		add = {
+			value = te_state_workforce_share
+			multiply = state_population
+		}
+	}
 }
 
 # State scope: for te_late_start_log_idle
 te_late_start_state_idle = {
-	value = state_unemployment_rate
-	multiply = 4
+	value = te_state_unemployment_share
 }
 te_late_start_state_people = {
 	value = state_population

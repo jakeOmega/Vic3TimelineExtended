@@ -15,6 +15,14 @@
   "en": "Civil Rights",
   "ja": "公民権"
  },
+ "movement_corpocratic": {
+  "en": "Corpocratic Movement",
+  "ja": "コーポクラット運動"
+ },
+ "movement_corpocratic_short": {
+  "en": "Corpocratic",
+  "ja": "コーポクラット"
+ },
  "movement_crushed_assimilation_drive_modifier": {
   "en": "Assimilation Drive",
   "ja": "同化政策"

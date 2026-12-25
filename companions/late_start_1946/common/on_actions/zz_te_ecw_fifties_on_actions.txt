@@ -47,8 +47,12 @@ te_ecw_fifties_month = {
 		if = {
 			limit = {
 				game_date >= 1954.10.1
-				game_date < 1958.1.1
+				OR = {
+					game_date < 1958.1.1
+					has_global_variable = te_late_start_refused_bonn
+				}
 				NOT = { has_global_variable = te_ecw_sent_84 }
+				NOT = { has_global_variable = te_late_start_later_bonn }
 				te_ecw_west_germany_waits = yes
 			}
 			set_global_variable = te_ecw_sent_84
@@ -58,12 +62,17 @@ te_ecw_fifties_month = {
 		# Moscow invited the Austrian chancellor in April 1955. Two powers on good terms can settle it sooner
 		if = {
 			limit = {
-				game_date < 1958.1.1
+				OR = {
+					game_date < 1958.1.1
+					has_global_variable = te_late_start_refused_austria
+				}
 				NOT = { has_global_variable = te_ecw_sent_87 }
+				NOT = { has_global_variable = te_late_start_later_austria }
 				c:AUS ?= { te_ecw_austria_waits = yes }
 				te_ecw_powers_at_war = no
 				OR = {
 					game_date >= 1955.4.1
+					has_global_variable = te_late_start_refused_austria
 					AND = {
 						game_date >= 1947.6.1
 						te_ecw_is_calm = yes

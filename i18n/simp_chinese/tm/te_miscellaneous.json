@@ -196,8 +196,8 @@
   "zh": "戒备关系"
  },
  "ALGORITHMIC_GOVERNANCE_TT_MANDATE": {
-  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up.",
-  "zh": "[concept_legitimacy]通过#b 算法授权#!随成果变动：平均[concept_sol]每领先[concept_sol_expectations]一点，就获得#v +5#!；每落后一点，就减少#v -5#!，上下限均为#v 40#!。随着预期逐渐赶上，该授权会缩小直至消失。"
+  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up. In a monarchy the crown holds the machine steady (#b Crown and Algorithm#!), and the mandate moves half as far.",
+  "zh": "[concept_legitimacy]通过#b 算法授权#!随成果变动：平均[concept_sol]每领先[concept_sol_expectations]一点，就获得#v +5#!；每落后一点，就减少#v -5#!，上下限均为#v 40#!。随着预期逐渐赶上，该授权会缩小直至消失。在君主制下，王权稳住机器（#b 王冠与算法#!），授权的变动幅度减半。"
  },
  "ANTI_COLONIALIST_COLONIES_HELD": {
   "en": "The country still rules colonies",
@@ -999,9 +999,17 @@
   "en": "Under Anarchy, the law gains the #b Free Federation#! amendment. Delegates act on mandates from below. Therefore, laws pass less often without a [Concept('concept_political_movement','political movement')] behind them. Passing a law a movement backs turns more of its supporters into [Concept('concept_loyalist','loyalists')]. [Concept('concept_bolster','Bolstering')] a movement costs less.",
   "zh": "在无政府状态下，该法律获得#b 自由联邦#!修正案。代表依据来自下层的授权行事。因此，没有[Concept('concept_political_movement','政治运动')]支持的法律通过的频率更低。通过一项运动所支持的法律，会让其更多支持者转变为[Concept('concept_loyalist','效忠派')]。[Concept('concept_bolster','扶植')]一项运动的成本更低。"
  },
+ "COLLECTIVE_GOVERNANCE_TT_CANTONAL": {
+  "en": "With a federal or devolved state of several languages, a voting franchise gains the #b Cantonal Assembly#! amendment instead of Direct Democracy: calmer movements and a country that is harder to pull apart, but laws pass more slowly.",
+  "zh": "在拥有数种语言的联邦制或权力下放国家，选举权法律会获得#b 州民大会#!修正案而非直接民主：政治运动更为平和，国家更难被分裂，但法律通过得更慢。"
+ },
  "COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP": {
   "en": "The amendment changes whenever the Distribution of Power does.",
   "zh": "每当权力分配改变，该修正案也随之改变。"
+ },
+ "COLLECTIVE_GOVERNANCE_TT_GOLDEN": {
+  "en": "With Traditional Vassalage in the lands of Poland and Lithuania, an oligarchy gains the #b Golden Liberty#! amendment instead of the Patrician Council: aristocrats gain far more political strength and the country gains [concept_legitimacy], but laws pass less often.",
+  "zh": "在波兰和立陶宛的土地上实行传统封臣制时，寡头制会获得#b 黄金自由#!修正案而非贵族议事会：贵族的政治力量大幅增强，国家获得[concept_legitimacy]，但法律更难通过。"
  },
  "COLLECTIVE_GOVERNANCE_TT_PARTY": {
   "en": "Under Single-Party State, gains the #b Collective Leadership#! amendment: the party's presidium governs together, and with no single leader for a coup to remove, the country gains +25% [concept_coup_resistance].",
@@ -1391,21 +1399,25 @@
   "en": "Enable workers at failing enterprises to acquire them before insolvency cascades through the network. Best deployed in panic or deep downturn to preserve productive capacity.",
   "zh": "让濒临破产的企业的工人在资不抵债蔓延至整个网络之前将其收购。最适合在恐慌或深度衰退期间部署，以保全生产能力。"
  },
+ "CYCLE_VALUE_10_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +10#!",
+  "zh": "[concept_banking_cycle]数值：#P +10#!"
+ },
  "CYCLE_VALUE_12_DESC": {
   "en": "[concept_banking_cycle] Value: #P +12#!",
   "zh": "[concept_banking_cycle]数值：#P +12#!"
  },
- "CYCLE_VALUE_2_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +2#!",
-  "zh": "[concept_banking_cycle]数值：#P +2#!"
- },
- "CYCLE_VALUE_3_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +3#!",
-  "zh": "[concept_banking_cycle]数值：#P +3#!"
+ "CYCLE_VALUE_4_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +4#!",
+  "zh": "[concept_banking_cycle]数值：#P +4#!"
  },
  "CYCLE_VALUE_5_DESC": {
   "en": "[concept_banking_cycle] Value: #P +5#!",
   "zh": "[concept_banking_cycle]数值：#P +5#!"
+ },
+ "CYCLE_VALUE_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +6#!",
+  "zh": "[concept_banking_cycle]数值：#P +6#!"
  },
  "CYCLE_VALUE_MINUS_10_DESC": {
   "en": "[concept_banking_cycle] Value: #R -10#!",
@@ -1415,6 +1427,18 @@
   "en": "[concept_banking_cycle] Value: #R -15#!",
   "zh": "[concept_banking_cycle]数值：#R -15#!"
  },
+ "CYCLE_VALUE_MINUS_16_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -16#!",
+  "zh": "[concept_banking_cycle]数值：#R -16#!"
+ },
+ "CYCLE_VALUE_MINUS_20_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -20#!",
+  "zh": "[concept_banking_cycle]数值：#R -20#!"
+ },
+ "CYCLE_VALUE_MINUS_30_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -30#!",
+  "zh": "[concept_banking_cycle]数值：#R -30#!"
+ },
  "CYCLE_VALUE_MINUS_3_DESC": {
   "en": "[concept_banking_cycle] Value: #R -3#!",
   "zh": "[concept_banking_cycle]数值：#R -3#!"
@@ -1423,9 +1447,9 @@
   "en": "[concept_banking_cycle] Value: #R -5#!",
   "zh": "[concept_banking_cycle]数值：#R -5#!"
  },
- "CYCLE_VALUE_MINUS_8_DESC": {
-  "en": "[concept_banking_cycle] Value: #R -8#!",
-  "zh": "[concept_banking_cycle]数值：#R -8#!"
+ "CYCLE_VALUE_MINUS_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -6#!",
+  "zh": "[concept_banking_cycle]数值：#R -6#!"
  },
  "DECOL_SUPPORT_ACCEPT_BASELINE": {
   "en": "from the help offered to the colonial empire of [SCOPE.GetRootScope.GetCountry.GetNameNoFormatting]",
@@ -1847,6 +1871,14 @@
   "en": "Progress made so far is kept.",
   "zh": "已取得的进展予以保留。"
  },
+ "HE_DISABLE_CADET_FOCUS": {
+  "en": "Stop: Cadet Corps",
+  "zh": "停止：士官生团"
+ },
+ "HE_DISABLE_CADET_FOCUS_DESC": {
+  "en": "Take the [concept_heir] out of uniform.",
+  "zh": "让[concept_heir]脱下军装。"
+ },
  "HE_DISABLE_CONSERVATIVE_DESC": {
   "en": "Dismiss the conservative tutors.",
   "zh": "解雇保守派导师。"
@@ -1866,6 +1898,14 @@
  "HE_DISABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Progress made so far is kept.",
   "zh": "已取得的进展予以保留。"
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS": {
+  "en": "Stop: Classical Examiners",
+  "zh": "停止：经学考官"
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Send the examiners back to the academy.",
+  "zh": "让考官回书院去。"
  },
  "HE_DISABLE_MILITARY_FOCUS": {
   "en": "Stop: Military Focus",
@@ -1911,6 +1951,14 @@
   "en": "Progress made so far is kept.",
   "zh": "已取得的进展予以保留。"
  },
+ "HE_DISABLE_TOUR_FOCUS": {
+  "en": "Stop: Grand Tour",
+  "zh": "停止：壮游"
+ },
+ "HE_DISABLE_TOUR_FOCUS_DESC": {
+  "en": "Call the [concept_heir] home.",
+  "zh": "召[concept_heir]回国。"
+ },
  "HE_ENABLE_ADMIN_FOCUS": {
   "en": "Administrative Focus",
   "zh": "行政专攻"
@@ -1922,6 +1970,18 @@
  "HE_ENABLE_ADMIN_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Administrative#!. Any existing trait focus will be replaced.",
   "zh": "将[concept_heir]的教育专攻设为#bold 行政#!。现有的任何特质专攻都将被取代。"
+ },
+ "HE_ENABLE_CADET_FOCUS": {
+  "en": "Cadet Corps",
+  "zh": "士官生团"
+ },
+ "HE_ENABLE_CADET_FOCUS_DESC": {
+  "en": "Enroll the [concept_heir] beside the sons of the officers. The chance of advancing military training is the same as under the Military Focus, and an [concept_heir] who has had even one lesson there is half likely to side with the $ig_armed_forces$ on coming of age, whatever the mentors taught.",
+  "zh": "让[concept_heir]与军官子弟一同入学。提升军事训练的几率与军事重点相同，而且只要[concept_heir]在那里上过哪怕一课，成年时就有一半可能站在$ig_armed_forces$一边，无论导师们教了什么。"
+ },
+ "HE_ENABLE_CADET_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Cadet Corps#!. Any existing trait focus will be replaced.",
+  "zh": "将[concept_heir]的教育重点设为#bold 士官生团#!。任何已有的特质重点都将被替换。"
  },
  "HE_ENABLE_CONSERVATIVE_DESC": {
   "en": "Engage traditional and religious tutors to guide the [concept_heir] toward conservative values. Possible ideologies, of those our country can have:\\n• #bold Royalist#!, #bold Traditionalist#!, #bold Authoritarian#! or #bold Theocrat#!\\n• with sustained tutoring, #bold Ethno-Nationalist#! or #bold Jingoist#!\\n• with lighter tutoring, #bold Moderate#!",
@@ -1942,6 +2002,18 @@
  "HE_ENABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Diplomatic#!. Any existing trait focus will be replaced.",
   "zh": "将[concept_heir]的教育专攻设为#bold 外交#!。现有的任何特质专攻都将被取代。"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS": {
+  "en": "Classical Examiners",
+  "zh": "经学考官"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Scholars who have passed the examinations lecture the [concept_heir] every day. The chance of advancing administrative training is the same as under the Administrative Focus, but a slow [concept_heir] never wastes a lesson, and the $ig_intelligentsia$ approves in place of the $ig_industrialists$.",
+  "zh": "通过科举考试的学者每天给[concept_heir]讲课。提升行政训练的几率与行政重点相同，但迟钝的[concept_heir]也不会浪费任何一课，且赞许此事的是$ig_intelligentsia$而非$ig_industrialists$。"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Classical Examiners#!. Any existing trait focus will be replaced.",
+  "zh": "将[concept_heir]的教育重点设为#bold 经学考官#!。任何已有的特质重点都将被替换。"
  },
  "HE_ENABLE_MILITARY_FOCUS": {
   "en": "Military Focus",
@@ -1986,6 +2058,18 @@
  "HE_ENABLE_REGRESSIVE_EFFECT_TT": {
   "en": "Set the [concept_heir]'s IG focus to #bold Regressive#!. Any existing IG focus will be replaced.",
   "zh": "将[concept_heir]的利益集团倾向设为#bold 守旧#!。现有的任何利益集团倾向都将被取代。"
+ },
+ "HE_ENABLE_TOUR_FOCUS": {
+  "en": "Grand Tour",
+  "zh": "壮游"
+ },
+ "HE_ENABLE_TOUR_FOCUS_DESC": {
+  "en": "Send the [concept_heir] abroad to see how others rule. The chance of advancing diplomatic training is the same as under the Diplomatic Focus, and no advance costs [concept_innovation], but the tour takes [concept_influence] for as long as it lasts.",
+  "zh": "送[concept_heir]出国，见识他人如何治国。提升外交训练的几率与外交重点相同，且任何提升都不耗费[concept_innovation]，但游历在持续期间会占用[concept_influence]。"
+ },
+ "HE_ENABLE_TOUR_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Grand Tour#!. Any existing trait focus will be replaced.",
+  "zh": "将[concept_heir]的教育重点设为#bold 壮游#!。任何已有的特质重点都将被替换。"
  },
  "HE_SKILL_ADVANCE_COST_TT": {
   "en": "Each time this study advances:",
@@ -2331,6 +2415,10 @@
   "en": "Requires a Modernization Aid agreement (in force or in this treaty)",
   "zh": "需要一项现代化援助协议（已生效或包含在本条约中）"
  },
+ "RULER_TITLE_TE_ARCHON": {
+  "en": "Archon",
+  "zh": "雅典式执政官"
+ },
  "RULER_TITLE_TE_BASILEUS": {
   "en": "Basileus",
   "zh": "巴西琉斯"
@@ -2371,6 +2459,10 @@
   "en": "Ecumenical Patriarch",
   "zh": "普世牧首"
  },
+ "RULER_TITLE_TE_FIRST_SECRETARY": {
+  "en": "First Secretary",
+  "zh": "第一书记"
+ },
  "RULER_TITLE_TE_FIRST_SYNDIC": {
   "en": "First Syndic",
   "zh": "首席总管"
@@ -2379,9 +2471,17 @@
   "en": "Grand Logothete",
   "zh": "大总管"
  },
+ "RULER_TITLE_TE_LANDAMMANN": {
+  "en": "Landammann",
+  "zh": "州长老"
+ },
  "RULER_TITLE_TE_LATIN_PATRIARCH": {
   "en": "Latin Patriarch",
   "zh": "拉丁牧首"
+ },
+ "RULER_TITLE_TE_LAWSPEAKER": {
+  "en": "Lawspeaker",
+  "zh": "法律宣讲人"
  },
  "RULER_TITLE_TE_ORACLE": {
   "en": "Oracle",
@@ -2523,6 +2623,10 @@
   "en": "We will establish orbital infrastructure around Mars before attempting a surface landing. The reusable orbital infrastructure will accelerate our research and space-program output for ten years, fading over that time.",
   "zh": "我们将先在火星周围建立轨道基础设施，再尝试地面着陆。可重复使用的轨道基础设施将在十年内加快我们的研究和太空计划产出，并随时间逐渐消退。"
  },
+ "SR_MARS_PRIVATE_CHOSEN_TT": {
+  "en": "A launch company will attempt a direct landing on Mars in its own ship. Success will yield [concept_prestige], cultural pull and launch capacity for ten years, fading over that time.",
+  "zh": "一家发射公司将尝试用自己的飞船直接登陆火星。成功将在十年内带来[concept_prestige]、文化吸引力和发射能力，效果在此期间逐渐减弱。"
+ },
  "SR_MARS_ROBOTIC_CHOSEN_TT": {
   "en": "Robotic precursors will prepare a landing site and cache supplies before the crew arrives. For ten years, their mining and survey systems will raise our space-mine output and innovation capacity. Their resource surveys will also speed our research and the space race program, and raise our cultural pull. Each bonus fades over the ten years.",
   "zh": "机器人先遣队将在乘组抵达前准备好着陆点并储备补给。十年内，它们的采矿和勘测系统将提高我们的太空矿场产出和创新力。它们的资源勘测还将加快我们的研究和太空竞赛计划，并提高我们的文化吸引力。每项加成都会在这十年里逐渐消退。"
@@ -2566,6 +2670,10 @@
  "SR_ORBITAL_MILITARY_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a military test pilot, bringing precision and discipline to the mission. The military expertise will accelerate our military research and diplomatic influence for ten years, fading over that time.",
   "zh": "我们的首位[GetPlayer.GetCustom('te_crew_word')]将是一名军方试飞员，为任务带来精确与纪律。这份军事专长将在十年内加快我们的军事研究并提升外交影响力，并随时间逐渐消退。"
+ },
+ "SR_ORBITAL_PARTY_HERO_CHOSEN_TT": {
+  "en": "The Party will choose our first [GetPlayer.GetCustom('te_crew_word')] from its own ranks. A safe return will yield [concept_prestige], cultural pull and [concept_influence] for ten years, fading over that time.",
+  "zh": "党将从自己的队伍中挑选我们的第一位[GetPlayer.GetCustom('te_crew_word')]。安全返回将在十年内带来[concept_prestige]、文化吸引力和[concept_influence]，效果在此期间逐渐减弱。"
  },
  "SR_ORBITAL_SCIENTIST_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a scientist, turning orbital flight into a research mission. The scientific findings will raise our research speed and innovation cap for ten years, fading over that time.",
@@ -3904,8 +4012,8 @@
   "zh": "私人购买"
  },
  "TE_CM_STAT_PRIVATE_TT": {
-  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and the market buys that much less for it the next week.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
-  "zh": "#header 私人建设#!\\n投资者用[concept_investment_pool]为私人项目购买建造力：每周动用其24分之一，上限为私人队列所能使用的量，最终稳定在投资池每周收入左右。\\n私人队列所能使用的量：@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!每周\\n\\n私人队列用不完的部分会转给政府队列，市场下周为此少买同样多的量。\\n\\n建造点数中的私人份额每周跟随政府与私人采购而定，而不取决于你的经济体系[concept_law]。"
+  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and within weeks the market buys that much less for it.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
+  "zh": "#header 私人建设#!\\n投资者用[concept_investment_pool]为私人项目购买建造力：每周动用其24分之一，上限为私人队列所能使用的量，最终稳定在投资池每周收入左右。\\n私人队列所能使用的量：@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!每周\\n\\n私人队列用不完的部分会转给政府队列，数周之内市场就会为此少买同样多的量。\\n\\n建造点数中的私人份额每周跟随政府与私人采购而定，而不取决于你的经济体系[concept_law]。"
  },
  "TE_CM_STAT_PRIVATE_VALUE": {
   "en": "$TE_CM_FIG_PRIVATE_USE$ a week (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! of points)",
@@ -3922,6 +4030,10 @@
  "TE_CM_STAT_TREASURY_VALUE": {
   "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! a week",
   "zh": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#!每周"
+ },
+ "TE_CORPOCRATIC_MODEL_ABROAD": {
+  "en": "$ch_model_corpocratic$ Model's Share of World Culture",
+  "zh": "$ch_model_corpocratic$模式在世界文化中的份额"
  },
  "TE_CR_ABANDON_FAITH": {
   "en": "Give Up the Faith",
@@ -4454,6 +4566,54 @@
  "TE_INFAMY_STRAIT_SHORE_SHARE": {
   "en": "Share of the [concept_state] taken",
   "zh": "所占[concept_state]的份额"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON": {
+  "en": "End the People's War",
+  "zh": "结束人民战争"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Order the villages to hand in their weapons and leave the fighting to the army.",
+  "zh": "命令村庄上缴武器，把战斗交给军队。"
+ },
+ "TE_INS_GARRISON_BUTTON": {
+  "en": "Garrison",
+  "zh": "驻军"
+ },
+ "TE_INS_GARRISON_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "zh": "守住城镇和铁路，不去惊扰村庄。"
+ },
+ "TE_INS_PACIFICATION_BUTTON": {
+  "en": "Pacification",
+  "zh": "绥靖"
+ },
+ "TE_INS_PACIFICATION_BUTTON_DESC": {
+  "en": "Bring food, police and public works to the occupied land.",
+  "zh": "把食品、警务和公共工程带到占领区。"
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON": {
+  "en": "Call a People's War",
+  "zh": "号召人民战争"
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Arm the villages and tell everyone in the occupied land to fight.",
+  "zh": "武装村庄，号召占领区的每一个人起来战斗。"
+ },
+ "TE_INS_REPRISALS_BUTTON": {
+  "en": "Reprisals",
+  "zh": "报复"
+ },
+ "TE_INS_REPRISALS_BUTTON_DESC": {
+  "en": "Take hostages, and burn the villages that hide fighters.",
+  "zh": "扣押人质，焚毁藏匿战士的村庄。"
+ },
+ "TE_LAW_COMMAND_ECONOMY": {
+  "en": "Has $law_command_economy$",
+  "zh": "实行$law_command_economy$"
+ },
+ "TE_LAW_VARIANT_TT_REPEAL": {
+  "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
+  "zh": "此修正案随国家的其他法律和领导人而定，在它们仍要求时无法废除"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -5323,9 +5483,21 @@
   "en": "Settlers to defend",
   "zh": "需要保卫的定居者"
  },
+ "WAR_SUPPORT_TE_INS_FIGHTING_ON": {
+  "en": "Fighting on under occupation",
+  "zh": "在占领下继续战斗"
+ },
+ "WAR_SUPPORT_TE_INS_OCCUPATION": {
+  "en": "Resistance in the land we occupy",
+  "zh": "我们占领土地上的抵抗"
+ },
  "WAR_SUPPORT_TE_NUCLEAR_SHADOW": {
   "en": "Enemy nuclear arsenal",
   "zh": "敌方核武库"
+ },
+ "WAR_SUPPORT_TE_PX_FOREIGN_INTERFERENCE": {
+  "en": "Foreign interference",
+  "zh": "外国干涉"
  },
  "WAR_SUPPORT_TE_SPACE_BATTLES": {
   "en": "Battles in space",
@@ -5448,8 +5620,8 @@
   "zh": "一个意识形态阵营与我们对立的列强。我们被视为#b 威权主义者#!：在各个#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 阵营#!中，只有民主阵营与其对立，且仅限于双方都没有$combined_arms$的时候"
  },
  "WW_REQ_OPPOSED_GP_AUTHORITARIAN_TT": {
-  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$",
-  "zh": "一个意识形态阵营与我们对立的列强。我们被视为#b 威权主义者#!，没有任何阵营与之对立：只有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 民主、共产和法西斯阵营#!之间相互对立，而一党制国家只有在实行$law_council_republic$时才算共产主义阵营"
+  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$, or with a $law_command_economy$ that communists run",
+  "zh": "一个意识形态阵营与我们对立的列强。我们被视为#b 威权主义者#!，没有任何阵营与之对立：只有#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 民主、共产和法西斯阵营#!之间相互对立，而一党制国家只有在实行$law_council_republic$，或实行由共产主义者掌管的$law_command_economy$时，才算共产主义阵营"
  },
  "WW_REQ_OPPOSED_GP_NONALIGNED_TT": {
   "en": "A great power whose ideological camp opposes ours. We are in no camp, so none opposes us: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another",
@@ -5599,6 +5771,10 @@
   "en": "Corporate Security Powers",
   "zh": "企业安保权力"
  },
+ "amendment_crown_and_algorithm": {
+  "en": "Crown and Algorithm",
+  "zh": "王冠与算法"
+ },
  "amendment_env_grandfather_clause": {
   "en": "Environmental Grandfather Clause",
   "zh": "环保祖父条款"
@@ -5695,13 +5871,25 @@
   "en": "Old Norse Revival",
   "zh": "古诺尔斯语复兴"
  },
+ "amendment_langreform_revived_northern": {
+  "en": "Northern Tongue Revival",
+  "zh": "北方语言复兴"
+ },
  "amendment_langreform_revived_pali": {
   "en": "Pali Revival",
   "zh": "巴利语复兴"
  },
+ "amendment_langreform_revived_polynesian": {
+  "en": "Polynesian Revival",
+  "zh": "波利尼西亚语复兴"
+ },
  "amendment_langreform_revived_prussian": {
   "en": "Old Prussian Revival",
   "zh": "古普鲁士语复兴"
+ },
+ "amendment_langreform_revived_quechua": {
+  "en": "Quechua Revival",
+  "zh": "克丘亚语复兴"
  },
  "amendment_langreform_revived_sanskrit": {
   "en": "Sanskrit Revival",
@@ -5710,6 +5898,10 @@
  "amendment_langreform_revived_slavonic": {
   "en": "Old Church Slavonic Revival",
   "zh": "古教会斯拉夫语复兴"
+ },
+ "amendment_langreform_revived_tibetan": {
+  "en": "Classical Tibetan Revival",
+  "zh": "古典藏语复兴"
  },
  "amendment_language_naturalization_requirement": {
   "en": "Language Requirement for Naturalization",
@@ -5758,6 +5950,26 @@
  "amendment_undivided_farm_succession": {
   "en": "Undivided Farm Succession",
   "zh": "农场不可分割继承"
+ },
+ "amendment_warrior_code_adyghe": {
+  "en": "Adyghe Khabze",
+  "zh": "阿迪格哈布泽"
+ },
+ "amendment_warrior_code_bushido": {
+  "en": "Bushidō",
+  "zh": "武士道"
+ },
+ "amendment_warrior_code_furusiyya": {
+  "en": "Furusiyya",
+  "zh": "富鲁西亚"
+ },
+ "amendment_warrior_code_kshatriya": {
+  "en": "Kshatriya Dharma",
+  "zh": "刹帝利达摩"
+ },
+ "amendment_warrior_code_pashtunwali": {
+  "en": "Pashtunwali",
+  "zh": "普什图瓦利"
  },
  "amendment_worker_board_seats": {
   "en": "Worker Board Seats",
@@ -8940,8 +9152,12 @@
   "zh": "#title $ch_model_anarchist$#!\\n处于$law_anarchy$的国家，即便是$law_council_republic$。"
  },
  "ch_model_communist_tt": {
-  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
-  "zh": "#title $ch_model_communist$#!\\n处于$law_council_republic$而不处于$law_anarchy$的国家，或处于$law_single_party_state$与$law_command_economy$、且执政的最强利益集团持有$ideology_communist$或$ideology_vanguardist$意识形态的国家，即便其实行$law_national_supremacy$。$law_ethnostate$会使其改为$ch_model_fascist$。"
+  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ that holds no elections or has a $law_command_economy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes a $law_single_party_state$ $ch_model_fascist$ instead, unless it is a $law_council_republic$.",
+  "zh": "#title $ch_model_communist$#!\\n不举行选举或实行$law_command_economy$的$law_council_republic$，或实行$law_single_party_state$与$law_command_economy$、且执政的最强利益集团持有$ideology_communist$或$ideology_vanguardist$意识形态的国家，即便其实行$law_national_supremacy$。$law_ethnostate$会使$law_single_party_state$改为$ch_model_fascist$，除非其为$law_council_republic$。"
+ },
+ "ch_model_corpocratic_tt": {
+  "en": "#title $ch_model_corpocratic$#!\\nA country counts as this model if either of these holds:\\n• It is under $law_neocameralism$.\\n• It is a $law_presidential_republic$ or $law_parliamentary_republic$ with $law_proprietary_citizenship$, and it has $law_oligarchy$ or $law_wealth_voting$.\\nThat holds even under $law_technocracy$. A $law_corporate_state$ is $ch_model_corporatist$ instead.",
+  "zh": "#title $ch_model_corpocratic$#!\\n符合以下任一条件的国家，视为此模式：\\n• 实行$law_neocameralism$。\\n• 实行$law_presidential_republic$或$law_parliamentary_republic$且实行$law_proprietary_citizenship$，并实行$law_oligarchy$或$law_wealth_voting$。\\n即使实行$law_technocracy$亦然。$law_corporate_state$则计为$ch_model_corporatist$。"
  },
  "ch_model_corporatist_tt": {
   "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
@@ -8956,8 +9172,8 @@
   "zh": "#title $ch_model_developmentalist_junta$#!\\n$ch_model_junta_test_tt$该国同时实行$law_interventionism$或$law_command_economy$，并且不保留以下任何旧秩序法律：\\n• $law_serfdom$、$law_guild_system$、$law_peasant_levies$、$law_hereditary_bureaucrats$或$law_feudal_contracts$\\n• $law_slave_trade$、$law_legacy_slavery$或$law_debt_slavery$\\n• $law_isolationism$、$law_traditionalism$、$law_extraction_economy$或$law_industry_banned$"
  },
  "ch_model_fascist_tt": {
-  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds:\\n• The country has $law_ethnostate$.\\n• The country has a $law_single_party_state$ with $law_national_supremacy$, unless its strongest interest group in government holds a left-wing ideology ($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$).\\n• The country has $law_national_supremacy$ under $law_autocracy$, and its strongest interest group in government holds the $ideology_fascist$ or $ideology_ethno_nationalist$ ideology.",
-  "zh": "#title $ch_model_fascist$#!\\n符合以下任一条件的国家，视为此模式：\\n• 该国实行$law_ethnostate$。\\n• 该国实行$law_single_party_state$并同时实行$law_national_supremacy$，除非其执政的最强利益集团持左翼意识形态（$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$或$ideology_vanguardist$）。\\n• 该国在$law_autocracy$下实行$law_national_supremacy$，且其执政的最强利益集团持$ideology_fascist$或$ideology_ethno_nationalist$意识形态。"
+  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds, unless it is a $law_council_republic$:\\n• It has $law_ethnostate$ with $law_autocracy$ or a $law_single_party_state$.\\n• It has $law_ethnostate$, or $law_national_supremacy$ under $law_autocracy$, and the strongest interest group in government is $ideology_fascist$ or $ideology_ethno_nationalist$.\\n• It is a $law_single_party_state$ with $law_national_supremacy$, unless that group is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.",
+  "zh": "#title $ch_model_fascist$#!\\n除非实行$law_council_republic$，符合以下任一条件的国家，视为此模式：\\n• 实行$law_ethnostate$并实行$law_autocracy$或$law_single_party_state$。\\n• 实行$law_ethnostate$，或在$law_autocracy$下实行$law_national_supremacy$，且执政的最强利益集团为$ideology_fascist$或$ideology_ethno_nationalist$。\\n• 实行$law_single_party_state$并实行$law_national_supremacy$，除非该集团为左翼：$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$或$ideology_vanguardist$。"
  },
  "ch_model_hist_empty": {
   "en": "No global model history yet. The next cultural recount records the first annual snapshot.",
@@ -9004,8 +9220,8 @@
   "zh": "#title $ch_model_military_junta$#!\\n$ch_model_junta_test_tt$若该国同时实行$law_interventionism$或$law_command_economy$，且不保留任何旧秩序法律，则改计为$ch_model_developmentalist_junta$。"
  },
  "ch_model_order_tt": {
-  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_religious$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
-  "zh": "#lore 符合多个模式的国家，计入以下顺序中的第一个：$ch_model_anarchist$、$ch_model_communist$、$ch_model_fascist$、$ch_model_corporatist$、$ch_model_socialist$、$ch_model_technocratic$、$ch_model_royalist_absolutist$、$ch_model_royalist_constitutional$、$ch_model_religious$、$ch_model_reactionary$、$ch_model_developmentalist_junta$、$ch_model_military_junta$、$ch_model_liberal$、$ch_model_republican$、$ch_model_other$。#!"
+  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_religious$, [GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
+  "zh": "#lore 符合多个模式的国家，计入以下顺序中的第一个：$ch_model_anarchist$、$ch_model_communist$、$ch_model_fascist$、$ch_model_corporatist$、$ch_model_socialist$、$ch_model_religious$、[GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$、$ch_model_royalist_absolutist$、$ch_model_royalist_constitutional$、$ch_model_reactionary$、$ch_model_developmentalist_junta$、$ch_model_military_junta$、$ch_model_liberal$、$ch_model_republican$、$ch_model_other$。#!"
  },
  "ch_model_other_tt": {
   "en": "#title $ch_model_other$#!\\nA country that fits none of the other models.",
@@ -9028,16 +9244,16 @@
   "zh": "#G （其自有的）#!"
  },
  "ch_model_reactionary_tt": {
-  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$.",
-  "zh": "#title $ch_model_reactionary$#!\\n实行$law_autocracy$和$law_state_religion$，且不是$law_monarchy$、$law_social_monarchy$或$law_theocracy$的国家。"
+  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$. A $law_presidential_republic$, a $law_parliamentary_republic$ or a country under $law_direct_democracy$ also counts with $law_autocracy$ or a $law_single_party_state$, unless it is a military government.",
+  "zh": "#title $ch_model_reactionary$#!\\n实行$law_autocracy$和$law_state_religion$，且不是$law_monarchy$、$law_social_monarchy$或$law_theocracy$的国家。实行$law_autocracy$或$law_single_party_state$的$law_presidential_republic$、$law_parliamentary_republic$或$law_direct_democracy$国家也计入在内，除非它是军政府。"
  },
  "ch_model_religious_tt": {
-  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$ with $law_state_religion$.",
-  "zh": "#title $ch_model_religious$#!\\n实行$law_theocracy$并设有$law_state_religion$的国家。"
+  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$, even under $law_technocracy$.",
+  "zh": "#title $ch_model_religious$#!\\n实行$law_theocracy$的国家，即使实行$law_technocracy$亦然。"
  },
  "ch_model_republican_tt": {
-  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$.",
-  "zh": "#title $ch_model_republican$#!\\n实行$law_presidential_republic$或$law_parliamentary_republic$，或实行$law_direct_democracy$，且未达到$ch_model_liberal$标准的国家。"
+  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$ and has neither $law_autocracy$ nor a $law_single_party_state$.",
+  "zh": "#title $ch_model_republican$#!\\n实行$law_presidential_republic$或$law_parliamentary_republic$，或实行$law_direct_democracy$，未达到$ch_model_liberal$标准，且既未实行$law_autocracy$也未实行$law_single_party_state$的国家。"
  },
  "ch_model_royalist_absolutist": {
   "en": "Absolutist Monarchist",
@@ -9056,12 +9272,12 @@
   "zh": "#title $ch_model_royalist_constitutional$#!\\n未实行$law_autocracy$的$law_monarchy$或$law_social_monarchy$，即使该国实行$law_universal_suffrage$亦然。$law_colonial_administration$视同$law_monarchy$。"
  },
  "ch_model_socialist_tt": {
-  "en": "#title $ch_model_socialist$#!\\nA country with $law_cooperative_ownership$, or with a $law_command_economy$ whose strongest interest group in government holds a left-wing ideology, counts as this model. The left-wing ideologies are $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ and $ideology_vanguardist$. That holds even with $law_national_supremacy$. $law_ethnostate$ makes the country $ch_model_fascist$ instead.",
-  "zh": "#title $ch_model_socialist$#!\\n实行$law_cooperative_ownership$，或实行$law_command_economy$且其执政的最强利益集团持左翼意识形态的国家，计为此模式。左翼意识形态包括$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$和$ideology_vanguardist$。即使实行$law_national_supremacy$亦然。$law_ethnostate$则会使该国改计为$ch_model_fascist$。"
+  "en": "#title $ch_model_socialist$#!\\nA country counts as this model if any of these holds:\\n• It has $law_cooperative_ownership$.\\n• It is a $law_council_republic$ that holds elections and has no $law_command_economy$.\\n• It has a $law_command_economy$, and the strongest interest group in government is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.\\nThat holds even with $law_national_supremacy$, but not where $law_ethnostate$ makes it $ch_model_fascist$.",
+  "zh": "#title $ch_model_socialist$#!\\n符合以下任一条件的国家，视为此模式：\\n• 实行$law_cooperative_ownership$。\\n• 为举行选举且未实行$law_command_economy$的$law_council_republic$。\\n• 实行$law_command_economy$，且执政的最强利益集团为左翼：$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$或$ideology_vanguardist$。\\n即使实行$law_national_supremacy$亦然，但$law_ethnostate$使其成为$ch_model_fascist$时除外。"
  },
  "ch_model_technocratic_tt": {
-  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$.",
-  "zh": "#title $ch_model_technocratic$#!\\n实行$law_technocracy$或$law_algorithmic_governance$的国家，即使是$law_monarchy$亦然。"
+  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$, but not a $law_theocracy$ or one under $law_neocameralism$.",
+  "zh": "#title $ch_model_technocratic$#!\\n实行$law_technocracy$或$law_algorithmic_governance$的国家，即使是$law_monarchy$亦然，但$law_theocracy$或实行$law_neocameralism$的国家除外。"
  },
  "ch_nationalist_rally_ig": {
   "en": "Nationalist Rally",
@@ -9552,20 +9768,20 @@
   "zh": "#weak 需要大众传媒#!"
  },
  "ch_sp_music_pick_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "zh": "#title $ch_sp_music$#!\\n统计所提供的服务。需要大众传媒。\\n[concept_ch_establishment]满值时的[concept_ch_fit]：#v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_row_name$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_row_full$",
+  "zh": "#title $ch_spv_music_row_name$#!\\n统计所提供的服务。需要大众传媒。\\n[concept_ch_establishment]满值时的[concept_ch_fit]：#v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore 截至上次统计。#!\\n\\n$ch_spv_music_row_full$"
  },
  "ch_sp_music_sig_line": {
-  "en": "$ch_sp_music$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
-  "zh": "仅$ch_sp_music$一项作为[concept_ch_signature]：#v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
+  "en": "$ch_spv_music_name$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
+  "zh": "仅$ch_spv_music_name$一项作为[concept_ch_signature]：#v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
  },
  "ch_sp_music_sig_tt": {
-  "en": "#title $ch_sp_music$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
-  "zh": "#title $ch_sp_music$作为[concept_ch_signature]#!\\n所选专长目前共获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!点原始吸引力。仅此一项将获得#v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!点。[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
+  "en": "#title $ch_spv_music_name$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
+  "zh": "#title $ch_spv_music_name$作为[concept_ch_signature]#!\\n所选专长目前共获得#v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!点原始吸引力。仅此一项将获得#v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!点。[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
  },
  "ch_sp_music_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "zh": "#title $ch_sp_music$#!\\n统计所提供的服务。需要大众传媒。\\n占世界份额：#v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]：#v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]：#v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]：#v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]：#v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n奖项分成：#v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_name$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_full$",
+  "zh": "#title $ch_spv_music_name$#!\\n统计所提供的服务。需要大众传媒。\\n占世界份额：#v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]：#v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]：#v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]：#v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]：#v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n奖项分成：#v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore 截至上次统计。#!\\n\\n$ch_spv_music_full$"
  },
  "ch_sp_no_protectionism_tt": {
   "en": "Cultural Protectionism is not running",
@@ -9971,6 +10187,18 @@
   "en": "Sponsor Kindred Organizations",
   "zh": "资助同类组织"
  },
+ "ch_spv_carnival_republic": {
+  "en": "Carnival Republic",
+  "zh": "狂欢节共和国"
+ },
+ "ch_spv_carnival_republic_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "zh": "当国家满足其条件时，这一形式的$ch_sp_music$取代普通形式：该国拥有集会权或言论保护，且其艺术与旅游建筑等级至少有20%位于里约热内卢、路易斯安那或威尼西亚。它保留同样的[concept_ch_prize]和[concept_ch_establishment]。\\n\\n[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\n它取代普通加成：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_carnival_republic_modifier": {
+  "en": "Specialty: Carnival Republic",
+  "zh": "专长：狂欢节共和国"
+ },
  "ch_spv_classical_revival": {
   "en": "The Classical Revival",
   "zh": "古典复兴"
@@ -9983,9 +10211,17 @@
   "en": "Specialty: The Classical Revival",
   "zh": "专长：古典复兴"
  },
+ "ch_spv_coffeehouse_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "zh": "当国家满足其条件时，这一形式的$ch_sp_cuisine$取代普通形式：该国首都位于奥地利、东色雷斯或下埃及，且拥有集会权或言论保护。它保留同样的[concept_ch_prize]和[concept_ch_establishment]。\\n\\n[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\n它取代普通加成：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_coffeehouse_modifier": {
+  "en": "Specialty: The Coffeehouse",
+  "zh": "专长：咖啡馆"
+ },
  "ch_spv_cuisine_ordinary": {
-  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.",
-  "zh": "[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n当国家符合条件时，此专长会采用另一种形式，带来其他加成：\\n若该国拥有生产香槟、波特酒或雪利酒的公司，或葡萄酒产量居世界之首，则为#v 葡萄酒之国#!。"
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.\\n#v The Tea Ceremony#! if it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world.\\n#v The Coffeehouse#! if its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech.\\n#v The Spice Table#! if it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world.",
+  "zh": "[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n当国家符合条件时，此专长会采用另一种形式，带来其他加成：\\n若该国拥有生产香槟、波特酒或雪利酒的公司，或葡萄酒产量居世界之首，则为#v 葡萄酒之国#!。\\n若该国拥有生产阿萨姆茶或中国茶的公司，或具有中国、日本或朝鲜文化传承且茶叶产量位列世界前三，则为#v 茶道#!。\\n若该国首都位于奥地利、东色雷斯或下埃及，且拥有集会权或言论保护，则为#v 咖啡馆#!。\\n若该国具有梵语或阿拉伯文化传承，且杂货产量位列世界前三，则为#v 香料餐桌#!。"
  },
  "ch_spv_faith_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_faith_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Holy See#! if it is a Catholic theocracy that holds Lazio and its Vatican City.\\n#v Keeper of the Holy Places#! if it has a Muslim state religion and holds Hedjaz.\\n#v A New Revelation#! if it founded its own religion and still keeps it as the state religion.",
@@ -10043,6 +10279,10 @@
   "en": "Specialty: Home of Laureates",
   "zh": "专长：获奖者之乡"
  },
+ "ch_spv_music_ordinary": {
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Opera Season#! if it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses.\\n#v Carnival Republic#! if it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia.",
+  "zh": "[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\n当国家符合条件时，此专长会采用另一种形式，带来其他加成：\\n若该国拥有斯卡拉歌剧院、圣卡洛剧院，或两座作为歌剧院建造的宏伟奇观，则为#v 歌剧季#!。\\n若该国拥有集会权或言论保护，且其艺术与旅游建筑等级至少有20%位于里约热内卢、路易斯安那或威尼西亚，则为#v 狂欢节共和国#!。"
+ },
  "ch_spv_new_revelation": {
   "en": "A New Revelation",
   "zh": "新启示"
@@ -10067,9 +10307,45 @@
   "en": "Specialty: The New Tongue",
   "zh": "专长：新语言"
  },
+ "ch_spv_opera_season": {
+  "en": "The Opera Season",
+  "zh": "歌剧季"
+ },
+ "ch_spv_opera_season_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "zh": "当国家满足其条件时，这一形式的$ch_sp_music$取代普通形式：该国拥有斯卡拉歌剧院、圣卡洛剧院，或两座作为歌剧院建造的宏伟奇观。它保留同样的[concept_ch_prize]和[concept_ch_establishment]。\\n\\n[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\n它取代普通加成：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_opera_season_modifier": {
+  "en": "Specialty: The Opera Season",
+  "zh": "专长：歌剧季"
+ },
  "ch_spv_science_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v Home of Laureates#! if it has accepted three World Prizes for its scientists.",
   "zh": "[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\n当国家符合条件时，此专长会采用另一种形式，带来其他加成：\\n若该国的科学家已三次接受世界奖，则为#v 获奖者之乡#!。"
+ },
+ "ch_spv_spice_table": {
+  "en": "The Spice Table",
+  "zh": "香料餐桌"
+ },
+ "ch_spv_spice_table_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "zh": "当国家满足其条件时，这一形式的$ch_sp_cuisine$取代普通形式：该国具有梵语或阿拉伯文化传承，且杂货产量位列世界前三。它保留同样的[concept_ch_prize]和[concept_ch_establishment]。\\n\\n[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\n它取代普通加成：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_spice_table_modifier": {
+  "en": "Specialty: The Spice Table",
+  "zh": "专长：香料餐桌"
+ },
+ "ch_spv_tea_ceremony": {
+  "en": "The Tea Ceremony",
+  "zh": "茶道"
+ },
+ "ch_spv_tea_ceremony_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "zh": "当国家满足其条件时，这一形式的$ch_sp_cuisine$取代普通形式：该国拥有生产阿萨姆茶或中国茶的公司，或具有中国、日本或朝鲜文化传承且茶叶产量位列世界前三。它保留同样的[concept_ch_prize]和[concept_ch_establishment]。\\n\\n[concept_ch_fit]满值时：\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\n它取代普通加成：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_tea_ceremony_modifier": {
+  "en": "Specialty: The Tea Ceremony",
+  "zh": "专长：茶道"
  },
  "ch_spv_wine_country": {
   "en": "The Wine Country",
@@ -10202,6 +10478,18 @@
  "ch_we_fair_name": {
   "en": "World's Fair",
   "zh": "世界博览会"
+ },
+ "ch_we_fair_name_capital": {
+  "en": "Exposition of the New Capital",
+  "zh": "新都博览会"
+ },
+ "ch_we_fair_name_centennial": {
+  "en": "Centennial Exposition",
+  "zh": "百年纪念博览会"
+ },
+ "ch_we_fair_name_coronation": {
+  "en": "Coronation Exposition",
+  "zh": "加冕纪念博览会"
  },
  "ch_we_fair_status_bid": {
   "en": "bid placed, chance about #v [Country.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!",
@@ -11022,6 +11310,62 @@
  "concept_te_construction_queue_cap": {
   "en": "Queue Cap",
   "zh": "队列上限"
+ },
+ "concept_te_ct_cause": {
+  "en": "Cause",
+  "zh": "斗争目标"
+ },
+ "concept_te_ct_cell": {
+  "en": "Cell",
+  "zh": "恐怖小组"
+ },
+ "concept_te_ct_doctrine": {
+  "en": "Security Doctrine",
+  "zh": "安全方针"
+ },
+ "concept_te_ct_effort": {
+  "en": "Effort",
+  "zh": "投入力度"
+ },
+ "concept_te_ct_fear": {
+  "en": "Public Fear",
+  "zh": "公众恐惧"
+ },
+ "concept_te_ct_foil": {
+  "en": "Foil Chance",
+  "zh": "挫败几率"
+ },
+ "concept_te_ct_network": {
+  "en": "Networks Abroad",
+  "zh": "海外网络"
+ },
+ "concept_te_ct_readiness": {
+  "en": "Readiness",
+  "zh": "就绪度"
+ },
+ "concept_te_ct_resentment": {
+  "en": "Resentment",
+  "zh": "积怨"
+ },
+ "concept_te_ct_threat": {
+  "en": "Threat",
+  "zh": "威胁度"
+ },
+ "concept_te_fai_alarm": {
+  "en": "Public Alarm",
+  "zh": "公众警觉"
+ },
+ "concept_te_fai_capability": {
+  "en": "Capability",
+  "zh": "能力"
+ },
+ "concept_te_fai_control": {
+  "en": "Control",
+  "zh": "控制力"
+ },
+ "concept_te_fai_control_gap": {
+  "en": "Control Gap",
+  "zh": "控制缺口"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -12770,6 +13114,10 @@
  "crop_failure_relief_modifier": {
   "en": "Crop Failure Relief Program",
   "zh": "歉收救助计划"
+ },
+ "crop_failure_seed_keepers_modifier": {
+  "en": "The Seed Keepers",
+  "zh": "守种人"
  },
  "cultural_exchange_backlash_modifier": {
   "en": "Cultural Exchange Backlash",
@@ -20059,6 +20407,46 @@
   "en": "Green Technology Stimulus",
   "zh": "绿色科技刺激"
  },
+ "gw_aerosol_adopt_goal_tt": {
+  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "zh": "我们选择要守住的升温幅度，起始值为低于当前水平的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
+ },
+ "gw_aerosol_goal_1_tt": {
+  "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 0.5 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!。"
+ },
+ "gw_aerosol_goal_2_tt": {
+  "en": "We fly to hold warming at #v 1.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 1.0 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!。"
+ },
+ "gw_aerosol_goal_3_tt": {
+  "en": "We fly to hold warming at #v 1.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 1.5 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!。"
+ },
+ "gw_aerosol_goal_4_tt": {
+  "en": "We fly to hold warming at #v 2.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 2.0 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!。"
+ },
+ "gw_aerosol_goal_5_tt": {
+  "en": "We fly to hold warming at #v 2.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 2.5 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!。"
+ },
+ "gw_aerosol_goal_6_tt": {
+  "en": "We fly to hold warming at #v 3.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!.",
+  "zh": "我们出动飞机，将升温守在#v 3.0 °C#!。若其他国家的做法不变，全球升温将稳定在#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!。"
+ },
+ "gw_aerosol_goal_in_force_tt": {
+  "en": "The goal we fly for now.",
+  "zh": "我们目前出动飞机所追求的目标。"
+ },
+ "gw_aerosol_goal_label": {
+  "en": "Hold Warming At",
+  "zh": "升温控制目标"
+ },
+ "gw_aerosol_goal_tt": {
+  "en": "The warming our aircraft fly to hold. We fly only while the world is warmer than this. When other countries hold it cooler, we stand by, pay nothing, and fly again on our own if they stop.\\n\\nOur whole fleet can hide #v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!. The [concept_temperature_anomaly] beneath the haze is #v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!, and all the aerosols in the world hide at most #v 2 °C#! of it.\\n\\nThe climate of our capital suits a warming of #v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!.",
+  "zh": "我们的飞机出动所要守住的升温幅度。只有当世界比这更暖时，我们才出动。当其他国家将升温压得更低时，我们待命、不花分文；他们一旦停止，我们会自行重新出动。\\n\\n我们的整支机队最多可掩盖#v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!。雾霾之下的[concept_temperature_anomaly]为#v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!，而全世界所有的气溶胶最多掩盖其中的#v 2 °C#!。\\n\\n适宜我国首都气候的升温幅度为#v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!。"
+ },
  "gw_aerosol_monsoon_modifier": {
   "en": "Weakened Monsoon",
   "zh": "季风减弱"
@@ -20067,9 +20455,77 @@
   "en": "Every country that objects loses #R 10#! relations with us at once, and #R 5#! more each January while we keep it up. The objectors are the countries whose monsoon it weakens and those that would not run it themselves.",
   "zh": "每个反对的国家会立即对我们失去#R 10#!关系，只要我们继续实施，每年一月再额外失去#R 5#!。反对者是其季风因此减弱的国家，以及自己不会实施的国家。"
  },
+ "gw_aerosol_state_flying": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, our effort #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!",
+  "zh": "稳定在#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!，我方投入力度#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!"
+ },
+ "gw_aerosol_state_standby": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, standing by",
+  "zh": "稳定在#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!，待命中"
+ },
+ "gw_aerosol_state_tt": {
+  "en": "The haze is taking the world to #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#! of warming, over a year or two. Our effort is the share of our fleet that flies for it, #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!. At full effort the haze costs 1% of GDP a year. At this one it costs @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#! a week.\\n\\nA country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew, up to #R 6#! for each degree. A fleet flying at low effort costs less.",
+  "zh": "雾霾正在一两年内将全球升温带向#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!。我方投入力度即为此出动的机队比例，为#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!。全力投入时，雾霾每年花费GDP的1%。按当前力度，每周花费@money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!。\\n\\n当一国气候比其适宜状态至少冷#v 0.5 °C#!时，该国就会提出反对。每年一月，它与每个出动过飞机的国家的关系都会恶化，每冷一度最多恶化#R 6#!。以低力度出动的机队付出的代价较小。"
+ },
+ "gw_aerosol_state_winding": {
+  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
+  "zh": "正在逐步停止：剩余#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!年"
+ },
+ "gw_aerosol_wind_down": {
+  "en": "Wind Down",
+  "zh": "逐步停止"
+ },
+ "gw_aerosol_wind_down_tt": {
+  "en": "From today's effort, our haze thins by equal steps for #v 20#! years, and then the policy ends. We pay for what still flies. The hidden warming returns slowly instead of within three years, so our $gw_climate_dislocation$ peaks lower. Choosing a goal calls this off.",
+  "zh": "从今天的投入力度起，我们的雾霾将在#v 20#!年内等量递减，之后该政策终止。我们只为仍在出动的部分付费。被掩盖的升温会缓慢回归，而不是在三年内回归，因此我们的$gw_climate_dislocation$峰值更低。选择一个目标即可取消此操作。"
+ },
+ "gw_ai_haze_needed": {
+  "en": "The world is too warm without the haze",
+  "zh": "没有雾霾，世界就太暖了"
+ },
+ "gw_ai_haze_not_objecting": {
+  "en": "That country doesn't object to its haze",
+  "zh": "该国并不反对其雾霾"
+ },
+ "gw_ai_haze_objector_quiet": {
+  "en": "Quiets a country that objects to its haze",
+  "zh": "让反对其雾霾的国家安静下来"
+ },
+ "gw_ai_haze_too_cold": {
+  "en": "Finds the haze too cold",
+  "zh": "认为雾霾使气候过冷"
+ },
+ "gw_ai_haze_winding": {
+  "en": "Already winding its haze down",
+  "zh": "已在逐步停止施放雾霾"
+ },
+ "gw_ban_demander_consented_tt": {
+  "en": "The country demanding the ban has not consented to this haze by treaty",
+  "zh": "要求禁令的国家尚未以条约同意此雾霾"
+ },
+ "gw_ban_source_flies_tt": {
+  "en": "The country that would end its haze runs Aerosol Injection",
+  "zh": "将终止雾霾的国家正在实施气溶胶注入"
+ },
  "gw_btn_not_ours_tt": {
   "en": "These are the policies of #b [Country.GetName]#!, which leads this market. You can see them here, but only [Country.GetName] can adopt or repeal them.",
   "zh": "这些是主导该市场的#b [Country.GetName]#!的政策。你可以在此查看，但只有[Country.GetName]能采纳或废止。"
+ },
+ "gw_cond_aerosol_flying": {
+  "en": "Some of our fleet is flying",
+  "zh": "我们的部分机队正在出动"
+ },
+ "gw_cond_aerosol_no_ban": {
+  "en": "Not bound by an Aerosol Injection Ban",
+  "zh": "未受气溶胶注入禁令约束"
+ },
+ "gw_cond_aerosol_not_winding": {
+  "en": "We are not winding our haze down already",
+  "zh": "我们尚未在逐步停止施放雾霾"
+ },
+ "gw_cond_aerosol_other_goal": {
+  "en": "This is not the goal we already fly for",
+  "zh": "这不是我们目前已在追求的目标"
  },
  "gw_cond_dislocation_adapted_line": {
   "en": "This country is adapted to the climate it feels, so it takes no $gw_climate_dislocation$.",
@@ -20147,6 +20603,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "zh": "全球变暖已达#v 1.0 °C#!"
  },
+ "gw_consent_target_flies_tt": {
+  "en": "The country receiving consent runs Aerosol Injection",
+  "zh": "获得同意的国家正在实施气溶胶注入"
+ },
  "gw_cs_set_on_climate_page_tt": {
   "en": "Set from the Mitigation Policies of the Global Warming journal entry",
   "zh": "在全球变暖日志条目的缓解政策中设定"
@@ -20210,6 +20670,14 @@
  "gw_entry_unlock_tt": {
   "en": "The world has warmed by 0.1 °C, or you hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]",
   "zh": "世界已变暖0.1 °C，或你已颁布[GetLawType('law_fossil_expansion_moratorium').GetName]或[GetLawType('law_managed_fossil_phaseout').GetName]"
+ },
+ "gw_haze_accept_tt": {
+  "en": "Stops objecting to any country's Aerosol Injection for #v 10#! years",
+  "zh": "在#v 10#!年内停止反对任何国家的气溶胶注入"
+ },
+ "gw_haze_send_bill_tt": {
+  "en": "[SCOPE.sCountry('gw_haze_flier').GetName] is asked to pay for the harm. If it pays, we accept the haze for #v 10#! years",
+  "zh": "要求[SCOPE.sCountry('gw_haze_flier').GetName]为损害付费。若其付款，我们将接受雾霾#v 10#!年"
  },
  "gw_hist_chart_share_legend": {
   "en": "#lore Per cent of world annual emissions, one bar a year.#!",
@@ -20610,6 +21078,10 @@
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
   "zh": "仇恨犯罪调查"
+ },
+ "heir_ed_grand_tour_cost": {
+  "en": "[concept_heir] Education: Grand Tour",
+  "zh": "[concept_heir]教育：壮游"
  },
  "heir_ed_ideology_focus_active": {
   "en": "[concept_heir] Education: Ideology Tutors",
@@ -27636,8 +28108,8 @@
   "zh": "殖民地的自治度下降#v 30#!，此后每月再下降#v 0.4#!。只要特许状仍然有效，其各项专业分工对我们按#v 80%#!的效率运作。"
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
-  "zh": "在完整殖民下，驻军指一年内由舰队登陆的#v 2#!个海军陆战营。在月球和火星，我们在当地任一殖民地的驻军均计入。若无人登陆，该命令即告失效。"
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
+  "zh": "在完整殖民下，驻军指一年内由舰队登陆的#v 2#!个海军陆战营。在月球、水星、金星、火星和土卫六，我们在当地任一殖民地的驻军均计入。若无人登陆，该命令即告失效。"
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -27807,6 +28279,10 @@
   "en": "Orbital-First Mars Approach",
   "zh": "先轨道后火星的方案"
  },
+ "sr_choice_mars_private": {
+  "en": "Private Mars Expedition",
+  "zh": "私人火星远征"
+ },
  "sr_choice_mars_robotic": {
   "en": "Robotic Precursor Strategy",
   "zh": "机器人先导战略"
@@ -27818,6 +28294,10 @@
  "sr_choice_orbital_military": {
   "en": "Military Pilot Selection",
   "zh": "遴选军方飞行员"
+ },
+ "sr_choice_orbital_party_hero": {
+  "en": "Party Hero Selection",
+  "zh": "遴选党的英雄"
  },
  "sr_choice_orbital_scientist": {
   "en": "Scientist Selection",
@@ -27856,16 +28336,16 @@
   "zh": "静海登陆"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
-  "zh": "在其他所有地点都已被占据的情况下，我们选择现在就开拓月球（$te_decision_resume_solar_colonization$）"
+  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
+  "zh": "我们选择开拓仍然空闲的地点（$te_decision_resume_solar_colonization$）"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
-  "zh": "阿马尔忒亚物理实验室"
+  "zh": "木卫五物理实验室"
  },
  "sr_colony_amalthea_rings": {
   "en": "Amalthea Ring Study",
-  "zh": "阿马尔忒亚环研究"
+  "zh": "木卫五环研究"
  },
  "sr_colony_arcadia_civilian": {
   "en": "Arcadia Civilian Colony",
@@ -27877,19 +28357,27 @@
  },
  "sr_colony_ariel_cryovolcanic": {
   "en": "Ariel Cryovolcanic Station",
-  "zh": "艾瑞尔冰火山站"
+  "zh": "天卫一冰火山站"
  },
  "sr_colony_ariel_quarrying": {
   "en": "Ariel Ice Quarrying",
-  "zh": "艾瑞尔采冰场"
+  "zh": "天卫一采冰场"
  },
  "sr_colony_callisto_agricultural": {
   "en": "Callisto Agricultural Colony",
-  "zh": "卡利斯托农业殖民地"
+  "zh": "木卫四农业殖民地"
  },
  "sr_colony_callisto_gateway": {
   "en": "Callisto Gateway Colony",
-  "zh": "卡利斯托门户殖民地"
+  "zh": "木卫四门户殖民地"
+ },
+ "sr_colony_caloris_impact": {
+  "en": "Caloris Impact Science",
+  "zh": "卡洛里撞击研究"
+ },
+ "sr_colony_caloris_mining": {
+  "en": "Caloris Basin Mines",
+  "zh": "卡洛里盆地矿场"
  },
  "sr_colony_ceres_observatory": {
   "en": "Ceres Observatory",
@@ -27909,11 +28397,11 @@
  },
  "sr_colony_enceladus_astrobiology": {
   "en": "Enceladus Astrobiology Lab",
-  "zh": "恩克拉多斯天体生物学实验室"
+  "zh": "土卫二天体生物学实验室"
  },
  "sr_colony_enceladus_water": {
   "en": "Enceladus Water Extraction",
-  "zh": "恩克拉多斯取水设施"
+  "zh": "土卫二取水设施"
  },
  "sr_colony_eris_monitoring": {
   "en": "Eris Monitoring Station",
@@ -27933,11 +28421,11 @@
  },
  "sr_colony_ganymede_command": {
   "en": "Ganymede Command Center",
-  "zh": "盖尼米德指挥中心"
+  "zh": "木卫三指挥中心"
  },
  "sr_colony_ganymede_settlement": {
   "en": "Ganymede Settlement",
-  "zh": "盖尼米德定居点"
+  "zh": "木卫三定居点"
  },
  "sr_colony_haumea_dynamics": {
   "en": "Haumea Dynamics Laboratory",
@@ -27957,11 +28445,11 @@
  },
  "sr_colony_himalia_depot": {
   "en": "Himalia Fuel Depot",
-  "zh": "希马利亚燃料库"
+  "zh": "木卫六燃料库"
  },
  "sr_colony_himalia_telescope": {
   "en": "Himalia Telescope Array",
-  "zh": "希马利亚望远镜阵列"
+  "zh": "木卫六望远镜阵列"
  },
  "sr_colony_hygiea_automated": {
   "en": "Hygiea Automated Hub",
@@ -27973,11 +28461,11 @@
  },
  "sr_colony_iapetus_organics": {
   "en": "Iapetus Organic Analysis",
-  "zh": "伊阿佩托斯有机物分析"
+  "zh": "土卫八有机物分析"
  },
  "sr_colony_iapetus_ridge": {
   "en": "Iapetus Ridge Survey",
-  "zh": "伊阿佩托斯山脊勘测"
+  "zh": "土卫八山脊勘测"
  },
  "sr_colony_imbrium_kreep": {
   "en": "Imbrium KREEP Mining",
@@ -27989,11 +28477,27 @@
  },
  "sr_colony_io_mining": {
   "en": "Io Mining Operations",
-  "zh": "艾奥采矿作业"
+  "zh": "木卫一采矿作业"
  },
  "sr_colony_io_research": {
   "en": "Io Volcanological Station",
-  "zh": "艾奥火山学站"
+  "zh": "木卫一火山学站"
+ },
+ "sr_colony_kraken_shipping": {
+  "en": "Kraken Mare Shipping",
+  "zh": "克拉肯海航运"
+ },
+ "sr_colony_kraken_submarine": {
+  "en": "Kraken Mare Submarine Exploration",
+  "zh": "克拉肯海潜航探索"
+ },
+ "sr_colony_maat_sulfur": {
+  "en": "Maat Mons Sulfur Chemistry",
+  "zh": "玛阿特山硫化学"
+ },
+ "sr_colony_maat_watch": {
+  "en": "Maat Mons Volcano Watch",
+  "zh": "玛阿特山火山监测"
  },
  "sr_colony_makemake_chemistry": {
   "en": "Makemake Ice Chemistry",
@@ -28011,6 +28515,14 @@
   "en": "Marius Hills Lava Tube City",
   "zh": "马吕斯丘陵熔岩管城市"
  },
+ "sr_colony_maxwell_frost": {
+  "en": "Maxwell Metal Frost Mining",
+  "zh": "麦克斯韦金属霜开采"
+ },
+ "sr_colony_maxwell_laboratories": {
+  "en": "Maxwell Surface Laboratories",
+  "zh": "麦克斯韦地表实验室"
+ },
  "sr_colony_mercury_ice": {
   "en": "Mercury Polar Ice Extraction",
   "zh": "水星极地冰开采"
@@ -28021,27 +28533,27 @@
  },
  "sr_colony_mimas_gravity": {
   "en": "Mimas Gravity Research",
-  "zh": "米马斯引力研究"
+  "zh": "土卫一引力研究"
  },
  "sr_colony_mimas_installation": {
   "en": "Mimas Crater Installation",
-  "zh": "米马斯环形山设施"
+  "zh": "土卫一环形山设施"
  },
  "sr_colony_miranda_drilling": {
   "en": "Miranda Subsurface Drilling",
-  "zh": "米兰达地下钻探"
+  "zh": "天卫五地下钻探"
  },
  "sr_colony_miranda_rupes": {
   "en": "Miranda Verona Rupes Camp",
-  "zh": "米兰达维罗纳悬崖营地"
+  "zh": "天卫五维罗纳悬崖营地"
  },
  "sr_colony_oberon_relay": {
   "en": "Oberon Communications Relay",
-  "zh": "奥伯龙通信中继站"
+  "zh": "天卫四通信中继站"
  },
  "sr_colony_oberon_research": {
   "en": "Oberon Isolated Research",
-  "zh": "奥伯龙孤立研究站"
+  "zh": "天卫四孤立研究站"
  },
  "sr_colony_olympus_mons_atmospheric": {
   "en": "Olympus Mons Atmospheric Station",
@@ -28091,13 +28603,21 @@
   "en": "Psyche Industrial Mining",
   "zh": "灵神星工业采矿"
  },
+ "sr_colony_rachmaninoff_hollows": {
+  "en": "Mercury Hollows Survey",
+  "zh": "水星凹陷勘测"
+ },
+ "sr_colony_rachmaninoff_volcanic": {
+  "en": "Rachmaninoff Volcanic Mining",
+  "zh": "拉赫玛尼诺夫火山矿场"
+ },
  "sr_colony_rhea_observation": {
   "en": "Rhea Ring Observation",
-  "zh": "瑞亚光环观测"
+  "zh": "土卫五光环观测"
  },
  "sr_colony_rhea_propellant": {
   "en": "Rhea Propellant Refinery",
-  "zh": "瑞亚推进剂精炼厂"
+  "zh": "土卫五推进剂精炼厂"
  },
  "sr_colony_sedna_interstellar": {
   "en": "Sedna Interstellar Station",
@@ -28117,19 +28637,19 @@
  },
  "sr_colony_titan_hydrocarbons": {
   "en": "Titan Hydrocarbon Harvesting",
-  "zh": "泰坦碳氢化合物采集"
+  "zh": "土卫六碳氢化合物采集"
  },
  "sr_colony_titan_prebiotic": {
   "en": "Titan Prebiotic Research",
-  "zh": "泰坦前生命研究"
+  "zh": "土卫六前生命研究"
  },
  "sr_colony_titania_geophysics": {
   "en": "Titania Geophysics Station",
-  "zh": "蒂坦尼娅地球物理站"
+  "zh": "天卫三地球物理站"
  },
  "sr_colony_titania_mining": {
   "en": "Titania Canyon Mining",
-  "zh": "蒂坦尼娅峡谷采矿"
+  "zh": "天卫三峡谷采矿"
  },
  "sr_colony_tranquility_helium": {
   "en": "Tranquility Helium-3 Extraction",
@@ -28141,11 +28661,11 @@
  },
  "sr_colony_triton_gateway": {
   "en": "Triton Gateway Base",
-  "zh": "特里同门户基地"
+  "zh": "海卫一门户基地"
  },
  "sr_colony_triton_geyser": {
   "en": "Triton Geyser Energy",
-  "zh": "特里同间歇泉能源"
+  "zh": "海卫一间歇泉能源"
  },
  "sr_colony_utopia_agriculture": {
   "en": "Utopia Agricultural Domes",
@@ -28373,7 +28893,7 @@
  },
  "sr_discovery_io_roof_a": {
   "en": "The Moving Floor of Io: Research",
-  "zh": "艾奥移动的地面：研究"
+  "zh": "木卫一移动的地面：研究"
  },
  "sr_discovery_io_roof_a_tt": {
   "en": "#G +100%#! to the research speed from every $je_space_race_widget_mod_name_lab$ at $sr_site_name_io$. It belongs to the colony, whoever holds it.",
@@ -28381,7 +28901,7 @@
  },
  "sr_discovery_io_roof_b": {
   "en": "The Moving Floor of Io: Engineering",
-  "zh": "艾奥移动的地面：工程"
+  "zh": "木卫一移动的地面：工程"
  },
  "sr_discovery_io_roof_b_tt": {
   "en": "#G +100%#! to the $building_space_mine$ room from every $je_space_race_widget_mod_name_mine$ at $sr_site_name_io$. It belongs to the colony, whoever holds it.",
@@ -28485,7 +29005,7 @@
  },
  "sr_discovery_titania_ocean_a": {
   "en": "Warmth Beneath Titania: Research",
-  "zh": "蒂坦尼娅之下的暖意：研究"
+  "zh": "天卫三之下的暖意：研究"
  },
  "sr_discovery_titania_ocean_a_tt": {
   "en": "#G +100%#! to the research speed from every $je_space_race_widget_mod_name_lab$ at $sr_site_name_titania$. It belongs to the colony, whoever holds it.",
@@ -28493,7 +29013,7 @@
  },
  "sr_discovery_titania_ocean_b": {
   "en": "Warmth Beneath Titania: Engineering",
-  "zh": "蒂坦尼娅之下的暖意：工程"
+  "zh": "天卫三之下的暖意：工程"
  },
  "sr_discovery_titania_ocean_b_tt": {
   "en": "#G +100%#! to the room for people from every $je_space_race_widget_mod_name_hab$ at $sr_site_name_titania$. It belongs to the colony, whoever holds it.",
@@ -28707,6 +29227,18 @@
   "en": "Extraplanetary Mine Room",
   "zh": "外星矿场空间"
  },
+ "sr_econ_focus_all_none_tt": {
+  "en": "We hold a colony",
+  "zh": "我们持有一处殖民地"
+ },
+ "sr_econ_focus_all_tt": {
+  "en": "Set every colony of ours to this focus.",
+  "zh": "将我们的所有殖民地设为此发展重点。"
+ },
+ "sr_econ_focus_step_tt": {
+  "en": "Step this colony's focus: Balanced, Export, Self-Sufficiency.",
+  "zh": "切换该殖民地的发展重点：均衡、出口、自给自足。"
+ },
  "sr_emig_at_lowest_tt": {
   "en": "Emigration is not already off",
   "zh": "移民尚未关闭"
@@ -28900,8 +29432,8 @@
   "zh": "打开海军陆战队界面，选择舰队的海军陆战队在我方此处的哪个殖民地登陆，以及登陆多少。"
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
-  "zh": "最多相当于舰上海军陆战队人数的部队在此殖民地登陆，作为其驻军。每个营都会使殖民地更难被夺取；在月球和火星，则使我方在当地的每处殖民地都更难被夺取。"
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
+  "zh": "最多相当于舰上海军陆战队人数的部队在此殖民地登陆，作为其驻军。每个营都会使殖民地更难被夺取；在月球、水星、金星、火星和土卫六，则使我方在当地的每处殖民地都更难被夺取。"
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -29431,6 +29963,10 @@
   "en": "Mars Orbital-First Approach",
   "zh": "火星轨道优先方案"
  },
+ "sr_mars_private_expedition": {
+  "en": "Private Mars Expedition",
+  "zh": "私人火星远征"
+ },
  "sr_mars_resource_extraction": {
   "en": "Mars Resource Extraction",
   "zh": "火星资源开采"
@@ -29512,8 +30048,8 @@
   "zh": "排入文化中心：每个已配员等级在该殖民地提供#v +3%#!文化吸引力、#v +1%#!威望和#v +1#!点[concept_sr_resort_draw]。"
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
-  "zh": "排入防御设施（仅限完整殖民）。防御设施会向逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球和火星上，它们还会保卫我们在该星球上的其他殖民地。"
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
+  "zh": "排入防御设施（仅限完整殖民）。防御设施会向逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，它们还会保卫我们在该星球上的其他殖民地。"
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -29706,6 +30242,10 @@
  "sr_orbital_military_pilot": {
   "en": "Military Pilot Pioneer",
   "zh": "军事飞行员先驱"
+ },
+ "sr_orbital_party_hero": {
+  "en": "Party Hero in Orbit",
+  "zh": "轨道上的党的英雄"
  },
  "sr_outer_system_requires_deep_space_tt": {
   "en": "Stages 3-5 (Mercury & Saturn, Uranus & Neptune, Kuiper Belt) require the Deep Space Exploration [concept_production_method].",
@@ -30081,7 +30621,7 @@
  },
  "sr_site_name_amalthea": {
   "en": "Amalthea",
-  "zh": "阿马尔忒亚"
+  "zh": "木卫五"
  },
  "sr_site_name_arcadia_planitia": {
   "en": "Arcadia Planitia",
@@ -30089,11 +30629,15 @@
  },
  "sr_site_name_ariel": {
   "en": "Ariel",
-  "zh": "艾瑞尔"
+  "zh": "天卫一"
  },
  "sr_site_name_callisto": {
   "en": "Callisto",
-  "zh": "卡利斯托"
+  "zh": "木卫四"
+ },
+ "sr_site_name_caloris": {
+  "en": "Caloris Basin",
+  "zh": "卡洛里盆地"
  },
  "sr_site_name_ceres": {
   "en": "Ceres",
@@ -30105,7 +30649,7 @@
  },
  "sr_site_name_enceladus": {
   "en": "Enceladus",
-  "zh": "恩克拉多斯"
+  "zh": "土卫二"
  },
  "sr_site_name_eris": {
   "en": "Eris",
@@ -30113,11 +30657,11 @@
  },
  "sr_site_name_europa": {
   "en": "Europa",
-  "zh": "欧罗巴"
+  "zh": "木卫二"
  },
  "sr_site_name_ganymede": {
   "en": "Ganymede",
-  "zh": "盖尼米得"
+  "zh": "木卫三"
  },
  "sr_site_name_haumea": {
   "en": "Haumea",
@@ -30129,7 +30673,7 @@
  },
  "sr_site_name_himalia": {
   "en": "Himalia",
-  "zh": "希马利亚"
+  "zh": "木卫六"
  },
  "sr_site_name_hygiea": {
   "en": "10 Hygiea",
@@ -30137,7 +30681,7 @@
  },
  "sr_site_name_iapetus": {
   "en": "Iapetus",
-  "zh": "伊阿珀托斯"
+  "zh": "土卫八"
  },
  "sr_site_name_imbrium": {
   "en": "Mare Imbrium",
@@ -30145,7 +30689,15 @@
  },
  "sr_site_name_io": {
   "en": "Io",
-  "zh": "伊奥"
+  "zh": "木卫一"
+ },
+ "sr_site_name_kraken_mare": {
+  "en": "Kraken Mare",
+  "zh": "克拉肯海"
+ },
+ "sr_site_name_maat_mons": {
+  "en": "Maat Mons",
+  "zh": "玛阿特山"
  },
  "sr_site_name_makemake": {
   "en": "Makemake",
@@ -30155,17 +30707,21 @@
   "en": "Marius Hills",
   "zh": "马里乌斯丘陵"
  },
+ "sr_site_name_maxwell_montes": {
+  "en": "Maxwell Montes",
+  "zh": "麦克斯韦山脉"
+ },
  "sr_site_name_mercury": {
   "en": "Mercury",
   "zh": "水星"
  },
  "sr_site_name_mimas": {
   "en": "Mimas",
-  "zh": "米马斯"
+  "zh": "土卫一"
  },
  "sr_site_name_miranda": {
   "en": "Miranda",
-  "zh": "米兰达"
+  "zh": "天卫五"
  },
  "sr_site_name_near_earth": {
   "en": "Near-Earth Asteroids",
@@ -30173,7 +30729,7 @@
  },
  "sr_site_name_oberon": {
   "en": "Oberon",
-  "zh": "奥伯龙"
+  "zh": "天卫四"
  },
  "sr_site_name_olympus_mons": {
   "en": "Olympus Mons",
@@ -30199,9 +30755,13 @@
   "en": "16 Psyche",
   "zh": "灵神星"
  },
+ "sr_site_name_rachmaninoff": {
+  "en": "Rachmaninoff Basin",
+  "zh": "拉赫玛尼诺夫盆地"
+ },
  "sr_site_name_rhea": {
   "en": "Rhea",
-  "zh": "瑞亚"
+  "zh": "土卫五"
  },
  "sr_site_name_sedna": {
   "en": "Sedna",
@@ -30213,11 +30773,11 @@
  },
  "sr_site_name_titan": {
   "en": "Titan",
-  "zh": "泰坦"
+  "zh": "土卫六"
  },
  "sr_site_name_titania": {
   "en": "Titania",
-  "zh": "泰坦尼亚"
+  "zh": "天卫三"
  },
  "sr_site_name_tranquility": {
   "en": "Tranquility Base",
@@ -30225,7 +30785,7 @@
  },
  "sr_site_name_triton": {
   "en": "Triton",
-  "zh": "特里同"
+  "zh": "海卫一"
  },
  "sr_site_name_unknown": {
   "en": "a colony",
@@ -30258,6 +30818,10 @@
  "sr_site_short_near_earth": {
   "en": "Near-Earth",
   "zh": "近地"
+ },
+ "sr_site_short_rachmaninoff": {
+  "en": "Rachmaninoff",
+  "zh": "拉赫玛尼诺夫"
  },
  "sr_site_short_shackleton": {
   "en": "Shackleton",
@@ -32263,6 +32827,10 @@
   "en": "#R We leave the Antarctic Treaty#!: free to claim Southern seabed licenses, without the treaty's research or its share of [concept_un_authority]'s target. Rejoining the UN does not bring us back in. Only a new treaty does.",
   "zh": "#R 我们退出南极条约#!：可以自由申请南部海床许可证，但不再享有条约规定的科研，也不再分担[concept_un_authority]的目标。重新加入联合国并不能使我们重返条约。只有新的条约才能做到。"
  },
+ "te_antarctic_station_heroic": {
+  "en": "Heroic-Age Station",
+  "zh": "英雄时代考察站"
+ },
  "te_antarctic_station_modifier": {
   "en": "Antarctic Research Station",
   "zh": "南极科考站"
@@ -32278,6 +32846,10 @@
  "te_antarctic_station_upkeep_tt": {
   "en": "#R Upkeep#!: 0.1% of our GDP a year, billed by the week, and never less than @money!1,000 a week.",
   "zh": "#R 维持费#!：每年为我们GDP的0.1%，按周收取，每周不低于@money!1,000。"
+ },
+ "te_antarctic_station_whalers": {
+  "en": "Whalers’ Station",
+  "zh": "捕鲸者基地"
  },
  "te_antarctic_tt_may_denounce": {
   "en": "We are a party to the Antarctic Treaty and a UN member whose representation is not suspended",
@@ -34075,6 +34647,290 @@
   "en": "Gang War",
   "zh": "帮派战争"
  },
+ "te_ct_attempts_hover": {
+  "en": "At today's [concept_te_ct_threat], a cell attempts an attack in any month with a chance of #v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!. Attacks by the organizations themselves are not counted here.",
+  "zh": "按当前的[concept_te_ct_threat]，恐怖小组在任意月份发动袭击的几率为#v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!。此处不计组织本身发动的袭击。"
+ },
+ "te_ct_attempts_label": {
+  "en": "Attempts by a [concept_te_ct_cell] in Ten Years",
+  "zh": "十年内[concept_te_ct_cell]的袭击图谋"
+ },
+ "te_ct_authority_hover": {
+  "en": "The [concept_authority] our [concept_te_ct_doctrine] takes up while it is ready or being made ready.",
+  "zh": "我们的[concept_te_ct_doctrine]在就绪或筹备期间占用的[concept_authority]。"
+ },
+ "te_ct_authority_label": {
+  "en": "[concept_authority] Held",
+  "zh": "占用的[concept_authority]"
+ },
+ "te_ct_bill_hover": {
+  "en": "The cost follows the higher of our [concept_te_ct_effort] and what our [concept_te_ct_readiness] already supports. A hunt for a cell adds to it for a year.",
+  "zh": "成本取决于我们的[concept_te_ct_effort]和现有[concept_te_ct_readiness]所需支撑中的较高者。追捕恐怖小组会在一年内增加成本。"
+ },
+ "te_ct_bill_label": {
+  "en": "Weekly Cost",
+  "zh": "每周成本"
+ },
+ "te_ct_cause_1": {
+  "en": "The Revolutionary Left",
+  "zh": "革命左翼"
+ },
+ "te_ct_cause_2": {
+  "en": "The Radical Right",
+  "zh": "激进右翼"
+ },
+ "te_ct_cause_3": {
+  "en": "Nationalists",
+  "zh": "民族主义者"
+ },
+ "te_ct_cause_4": {
+  "en": "Religious Militants",
+  "zh": "宗教武装分子"
+ },
+ "te_ct_cause_5": {
+  "en": "Single Causes",
+  "zh": "单一议题"
+ },
+ "te_ct_causes_head_abroad": {
+  "en": "#title Abroad#!",
+  "zh": "#title 海外#!"
+ },
+ "te_ct_causes_head_name": {
+  "en": "#title Cause#!",
+  "zh": "#title 斗争目标#!"
+ },
+ "te_ct_causes_head_stage": {
+  "en": "#title Strongest Group#!",
+  "zh": "#title 最强团体#!"
+ },
+ "te_ct_causes_heading": {
+  "en": "Causes at Home",
+  "zh": "国内的斗争目标"
+ },
+ "te_ct_causes_hover": {
+  "en": "The strongest group that fights for each [concept_te_ct_cause] in our country, and the [concept_te_ct_threat] that its [concept_te_ct_network] add before our security partners are counted.",
+  "zh": "我国为每项[concept_te_ct_cause]而斗争的最强团体，以及其[concept_te_ct_network]在计入我们的安全伙伴之前所增加的[concept_te_ct_threat]。"
+ },
+ "te_ct_causes_none": {
+  "en": "No militant organization is at work in our country.",
+  "zh": "我国没有任何武装组织在活动。"
+ },
+ "te_ct_cell_0": {
+  "en": "a small cell",
+  "zh": "一个小型恐怖小组"
+ },
+ "te_ct_cell_1": {
+  "en": "a cell of the revolutionary left",
+  "zh": "一个革命左翼恐怖小组"
+ },
+ "te_ct_cell_2": {
+  "en": "a cell of the radical right",
+  "zh": "一个激进右翼恐怖小组"
+ },
+ "te_ct_cell_3": {
+  "en": "a cell of nationalists",
+  "zh": "一个民族主义恐怖小组"
+ },
+ "te_ct_cell_4": {
+  "en": "a cell of religious militants",
+  "zh": "一个宗教武装恐怖小组"
+ },
+ "te_ct_cell_5": {
+  "en": "a cell of single-issue extremists",
+  "zh": "一个单一议题极端分子小组"
+ },
+ "te_ct_credit_won": {
+  "en": "Plain Dealing",
+  "zh": "开诚布公"
+ },
+ "te_ct_doctrine_authority": {
+  "en": "Security Doctrine",
+  "zh": "安全方针"
+ },
+ "te_ct_doctrine_cost": {
+  "en": "Security Doctrine",
+  "zh": "安全方针"
+ },
+ "te_ct_doctrine_heading": {
+  "en": "Security Doctrine",
+  "zh": "安全方针"
+ },
+ "te_ct_doctrine_intelligence": {
+  "en": "Intelligence",
+  "zh": "情报"
+ },
+ "te_ct_doctrine_intelligence_line": {
+  "en": "+12% Foil Chance, some Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week, 15 Authority",
+  "zh": "挫败几率+12%，积怨有所增加\\n每级：每周£[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K]，15点权威力"
+ },
+ "te_ct_doctrine_not_in_force_tt": {
+  "en": "This is not our doctrine already",
+  "zh": "这不是我们现行的方针"
+ },
+ "te_ct_doctrine_powers": {
+  "en": "Extraordinary Powers",
+  "zh": "特别权力"
+ },
+ "te_ct_doctrine_powers_line": {
+  "en": "−10 Threat, +6% Foil Chance, much Resentment\\nA level: 40 Authority",
+  "zh": "威胁度−10，挫败几率+6%，积怨大增\\n每级：40点权威力"
+ },
+ "te_ct_doctrine_protection": {
+  "en": "Protection",
+  "zh": "保护"
+ },
+ "te_ct_doctrine_protection_line": {
+  "en": "+8% Foil Chance, −15% Fear from attacks\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week",
+  "zh": "挫败几率+8%，袭击造成的恐惧−15%\\n每级：每周£[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K]"
+ },
+ "te_ct_doctrine_reconciliation": {
+  "en": "Reconciliation",
+  "zh": "和解"
+ },
+ "te_ct_doctrine_reconciliation_line": {
+  "en": "−6 Threat, less Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K] a week",
+  "zh": "威胁度−6，积怨减少\\n每级：每周£[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K]"
+ },
+ "te_ct_doctrine_switch_tt": {
+  "en": "This becomes our [concept_te_ct_doctrine]. We keep 25% of our [concept_te_ct_readiness].",
+  "zh": "这将成为我们的[concept_te_ct_doctrine]。我们保留25%的[concept_te_ct_readiness]。"
+ },
+ "te_ct_effort_lower_tt": {
+  "en": "Our [concept_te_ct_effort] falls by #v 1#!",
+  "zh": "我们的[concept_te_ct_effort]降低#v 1#!"
+ },
+ "te_ct_effort_not_full_tt": {
+  "en": "Our [concept_te_ct_effort] is below 3",
+  "zh": "我们的[concept_te_ct_effort]低于3"
+ },
+ "te_ct_effort_not_zero_tt": {
+  "en": "Our [concept_te_ct_effort] is above 0",
+  "zh": "我们的[concept_te_ct_effort]高于0"
+ },
+ "te_ct_effort_raise_tt": {
+  "en": "Our [concept_te_ct_effort] rises by #v 1#!",
+  "zh": "我们的[concept_te_ct_effort]提高#v 1#!"
+ },
+ "te_ct_effort_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#! of 3",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#!，满分3"
+ },
+ "te_ct_entry_unlocked_tt": {
+  "en": "An extremist group in our country is in hiding or armed",
+  "zh": "我国有一个极端主义团体正处于隐匿或武装状态"
+ },
+ "te_ct_fear_bar_name": {
+  "en": "Public Fear",
+  "zh": "公众恐惧"
+ },
+ "te_ct_fear_hover": {
+  "en": "Next month without an attack: #v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\nNow it costs us:\\n[concept_legitimacy]: #R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\nTourism: #R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!",
+  "zh": "下月若无袭击：#v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\n目前它使我们付出：\\n[concept_legitimacy]：#R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\n旅游业：#R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!"
+ },
+ "te_ct_foil_hover": {
+  "en": "Laws, institutions and technologies: [Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\nAnswers to events: [Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\nSecurity partners: [Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%",
+  "zh": "法律、机构与科技：[Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\n安全方针：[Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\n事件应对：[Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\n安全伙伴：[Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%"
+ },
+ "te_ct_how_doctrine": {
+  "en": "One [concept_te_ct_doctrine] is in force at a time, at an [concept_te_ct_effort] from 0 to 3. [concept_te_ct_readiness] takes months to build, and a change of doctrine keeps only 25% of it.\\n\\n$te_ct_doctrine_protection$ and $te_ct_doctrine_intelligence$ foil more attempts. Intelligence also exposes more organizations, but its informants cause Resentment. $te_ct_doctrine_powers$ and $te_ct_doctrine_reconciliation$ lower the Threat itself. The powers are ready soonest and cause the most Resentment. Reconciliation lowers Resentment too, but some interest groups dislike it while people are afraid.",
+  "zh": "同一时间只能施行一项[concept_te_ct_doctrine]，其[concept_te_ct_effort]为0至3。[concept_te_ct_readiness]需要数月积累，更换方针时只保留25%。\\n\\n$te_ct_doctrine_protection$和$te_ct_doctrine_intelligence$能挫败更多袭击图谋。情报还能揭露更多组织，但线人会招致积怨。$te_ct_doctrine_powers$和$te_ct_doctrine_reconciliation$则降低威胁度本身。特别权力就绪最快，招致的积怨也最多。和解同样能减少积怨，但在民众恐惧之时，一些利益集团并不喜欢它。"
+ },
+ "te_ct_how_header": {
+  "en": "How Political Violence Works",
+  "zh": "政治暴力如何运作"
+ },
+ "te_ct_how_mood": {
+  "en": "Every attack raises [concept_te_ct_fear], which costs [concept_legitimacy] and tourism. It halves in about a year.\\n\\nHarsh measures raise [concept_te_ct_resentment], which halves in about two years. Resentment raises the Threat again. Extraordinary Powers cause less of it while people are afraid, so the best time to end them is when Public Fear has gone.",
+  "zh": "每次袭击都会提高[concept_te_ct_fear]，使我们损失[concept_legitimacy]和旅游业收益。公众恐惧约一年减半。\\n\\n严厉措施会提高[concept_te_ct_resentment]，积怨约两年减半。积怨又会推高威胁度。在民众恐惧时，特别权力引发的积怨较少，因此结束它的最佳时机是公众恐惧消退之后。"
+ },
+ "te_ct_how_network": {
+  "en": "Groups that fight for the same [concept_te_ct_cause] help each other across borders, and those in neighboring countries count twice. A $te_security_cooperation$ treaty takes 25% off the Threat from these [concept_te_ct_network] and adds 3% to the Foil Chance. Up to three partners count.",
+  "zh": "为同一[concept_te_ct_cause]而斗争的团体会跨境互相支援，邻国的团体按两倍计算。一项$te_security_cooperation$条约可将来自这些[concept_te_ct_network]的威胁度降低25%，并使挫败几率增加3%。最多计入三个伙伴。"
+ },
+ "te_ct_how_orgs": {
+  "en": "Under Private Actors, the organizations also carry out attacks of their own, which raise Public Fear. The measures against each organization are on the $te_window_tab_private_actors$ tab of the Timeline Extended window. Emergency Measures and Sweeps there raise Resentment.",
+  "zh": "启用民间势力后，组织本身也会发动袭击，从而提高公众恐惧。针对各组织的措施位于“Timeline Extended”窗口的$te_window_tab_private_actors$页面。在那里采取紧急措施和清剿会提高积怨。"
+ },
+ "te_ct_how_sub_mood": {
+  "en": "Public Fear and Resentment",
+  "zh": "公众恐惧与积怨"
+ },
+ "te_ct_how_sub_orgs": {
+  "en": "The Organizations Themselves",
+  "zh": "组织本身"
+ },
+ "te_ct_how_sub_threat": {
+  "en": "Threat and Attacks",
+  "zh": "威胁与袭击"
+ },
+ "te_ct_how_threat": {
+  "en": "The journal entry opens once an extremist organization in the country is in hiding or armed. With Private Actors off, a political movement at 50% activism opens it. From then on, a small [concept_te_ct_cell] may attempt an attack in any month. The chance is 0.12% for each point of [concept_te_ct_threat].\\n\\nThe state foils an attempt at its [concept_te_ct_foil]. Otherwise the attack strikes an incorporated state, whose taxes, tourism and arrivals fall for a year. No attack is major before [GetTechnology('dynamite').GetName] is invented.",
+  "zh": "当国内有极端主义组织处于隐匿或武装状态时，该日志条目开启。若未启用民间势力，则在某政治运动的行动主义达到50%时开启。此后，一个小型[concept_te_ct_cell]可能在任意月份发动袭击，几率为每点[concept_te_ct_threat] 0.12%。\\n\\n国家按其[concept_te_ct_foil]挫败袭击图谋。否则，袭击将打击一个已整合地区，该地区的税收、旅游业和迁入人口在一年内下降。在[GetTechnology('dynamite').GetName]发明之前，不会发生重大袭击。"
+ },
+ "te_ct_open_actors": {
+  "en": "See the Organizations",
+  "zh": "查看各组织"
+ },
+ "te_ct_open_actors_tt": {
+  "en": "Open the Private Actors tab of the Timeline Extended window. The organizations and our measures against each of them are there.",
+  "zh": "打开“Timeline Extended”窗口的民间势力页面。各组织及我们针对每个组织的措施都在那里。"
+ },
+ "te_ct_powers_unlawful": {
+  "en": "Powers Outside the Law",
+  "zh": "法外权力"
+ },
+ "te_ct_public_fear": {
+  "en": "Public Fear",
+  "zh": "公众恐惧"
+ },
+ "te_ct_readiness_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\nOur [concept_te_ct_effort] takes it to: #v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!",
+  "zh": "下月：#v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\n按我们的[concept_te_ct_effort]将达到：#v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!"
+ },
+ "te_ct_resent_bar_name": {
+  "en": "Resentment",
+  "zh": "积怨"
+ },
+ "te_ct_resent_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\nAdded a month by our doctrine and measures: [Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]",
+  "zh": "下月：#v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\n我们的方针与措施每月增加：[Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]"
+ },
+ "te_ct_soft_on_violence": {
+  "en": "Talking to Extremists",
+  "zh": "与极端分子对话"
+ },
+ "te_ct_stage_1": {
+  "en": "Militant",
+  "zh": "激进"
+ },
+ "te_ct_stage_2": {
+  "en": "In Hiding",
+  "zh": "隐匿中"
+ },
+ "te_ct_stage_3": {
+  "en": "#R Armed#!",
+  "zh": "#R 武装#!"
+ },
+ "te_ct_struck_major": {
+  "en": "Major Attack",
+  "zh": "重大袭击"
+ },
+ "te_ct_struck_minor": {
+  "en": "Minor Attack",
+  "zh": "轻微袭击"
+ },
+ "te_ct_struck_serious": {
+  "en": "Serious Attack",
+  "zh": "严重袭击"
+ },
+ "te_ct_threat_bar_name": {
+  "en": "Threat",
+  "zh": "威胁度"
+ },
+ "te_ct_threat_hover": {
+  "en": "Heading for #v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!:\\nGroups in hiding or armed: [Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\nRadicals: [Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\nResentment: [Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\nMoney from abroad: [Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\nArms left from a war: [Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\nStates won in a bitter peace: [Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\nNetworks abroad: [Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\nThreat closes 10% of the gap each month. Next month: #v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!",
+  "zh": "趋向#v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!：\\n隐匿或武装的团体：[Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\n激进派：[Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\n积怨：[Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\n海外资金：[Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\n战争遗留武器：[Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\n在屈辱和约中取得的地区：[Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\n海外网络：[Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\n安全方针：[Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\n威胁度每月缩小10%的差距。下月：#v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!"
+ },
  "te_cultural_institute_name_arabic": {
   "en": "Mutanabbi Institute",
   "zh": "穆太奈比学院"
@@ -34364,8 +35220,8 @@
   "zh": "恢复$je_space_race_solar_colonization$"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
-  "zh": "月球以外的所有地点都已被占据，而月球上的地点仍然空着。如今是否前往定居成了一个选择，我们的航天机构建议这样做：我们的殖民计划将针对月球运行，直至月球殖民地满员。"
+  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
+  "zh": "太阳系的竞赛已经结束，但仍有几处地点空闲。如今是否前往定居成了一个选择，我们的航天机构建议这样做：我们的殖民计划将一直运行，直至这些地点全部被占据。"
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -34480,8 +35336,8 @@
   "zh": "与债权人开启谈判，由我们选择核销多少债务，或中止谈判。谈判#b 一年#!内不能重新开启。"
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居月球上的空闲地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。月球上的所有地点都被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居仍然空闲的地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。此类地点全部被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -39107,6 +39963,14 @@
   "en": "The old folk of the emptying villages have been moved into the market towns, and the countryside resents it.",
   "zh": "人口外流的村庄中的老人被迁往集镇，乡村对此心怀怨恨。"
  },
+ "te_demog_wave_villages_revival": {
+  "en": "Village Revival",
+  "zh": "乡村振兴"
+ },
+ "te_demog_wave_villages_revival_desc": {
+  "en": "Empty farmhouses have become guesthouses, and the visitors keep the school, the clinic and the roads in use.",
+  "zh": "空置的农舍变成了民宿，游客让学校、诊所和道路得以继续使用。"
+ },
  "te_demog_wave_villages_services": {
   "en": "Schools and Clinics Closed",
   "zh": "学校和诊所关闭"
@@ -39486,6 +40350,294 @@
  "te_ea_ir_propaganda_offensive_modifier": {
   "en": "Propaganda Offensive",
   "zh": "宣传攻势"
+ },
+ "te_fai_accord_programs_tt": {
+  "en": "Both countries build AI systems of their own",
+  "zh": "两国都在研制自己的人工智能系统"
+ },
+ "te_fai_activate_advantage_tt": {
+  "en": "We gain #v 25#! infamy, and our relations with every other great power fall by #v 30#!.\\nFor fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "zh": "我们获得#v 25#!点恶名，与其他所有列强的关系下降#v 30#!。\\n在十五年内，没有自己的超级智能的主要政权和列强将承受最严重的$te_fai_falling_behind$。"
+ },
+ "te_fai_activate_button": {
+  "en": "Activate the System",
+  "zh": "启动系统"
+ },
+ "te_fai_activate_service_tt": {
+  "en": "Other countries are not affected.",
+  "zh": "其他国家不受影响。"
+ },
+ "te_fai_activate_shared_tt": {
+  "en": "Every other country with $ai_agents$ gains up to #v 20#! control over its own systems, and researches 10% faster for ten years.",
+  "zh": "其他所有拥有$ai_agents$的国家对其自身系统的控制力最多提高#v 20#!，并在十年内研究速度加快10%。"
+ },
+ "te_fai_activation_chance_tt": {
+  "en": "Chance that the system stays under control: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R If it does not, we lose control of it.#!\\nIf it does, the system's purpose is permanent:",
+  "zh": "系统保持受控的几率：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R 若未能受控，我们将失去对它的控制。#!\\n若能受控，系统的用途将永久确定："
+ },
+ "te_fai_advantage_abroad_tt": {
+  "en": "For fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "zh": "在十五年内，没有自己的超级智能的主要政权和列强将承受最严重的$te_fai_falling_behind$。"
+ },
+ "te_fai_after_the_loss": {
+  "en": "After the Loss of Control",
+  "zh": "失控之后"
+ },
+ "te_fai_ai_accord_alarm": {
+  "en": "from public alarm over AI",
+  "zh": "源于公众对人工智能的警觉"
+ },
+ "te_fai_ai_accord_gap": {
+  "en": "from our control gap",
+  "zh": "源于我们的控制缺口"
+ },
+ "te_fai_ai_accord_law": {
+  "en": "from our law on frontier AI",
+  "zh": "源于我们关于前沿人工智能的法律"
+ },
+ "te_fai_ai_accord_lead": {
+  "en": "from our lead in AI",
+  "zh": "源于我们在人工智能方面的领先"
+ },
+ "te_fai_alarm_10_tt": {
+  "en": "Public alarm over AI rises by #v 10#!.",
+  "zh": "公众对人工智能的警觉提高#v 10#!。"
+ },
+ "te_fai_alarm_15_tt": {
+  "en": "Public alarm over AI rises by #v 15#!.",
+  "zh": "公众对人工智能的警觉提高#v 15#!。"
+ },
+ "te_fai_alarm_30_tt": {
+  "en": "Public alarm over AI rises by #v 30#!.",
+  "zh": "公众对人工智能的警觉提高#v 30#!。"
+ },
+ "te_fai_alarm_45_tt": {
+  "en": "Public alarm over AI rises by #v 45#!.",
+  "zh": "公众对人工智能的警觉提高#v 45#!。"
+ },
+ "te_fai_alarm_bar_name": {
+  "en": "Public Alarm",
+  "zh": "公众警觉"
+ },
+ "te_fai_balanced_button": {
+  "en": "Balanced",
+  "zh": "均衡型"
+ },
+ "te_fai_band_controlled": {
+  "en": "controlled",
+  "zh": "受控"
+ },
+ "te_fai_band_critical": {
+  "en": "critical",
+  "zh": "危急"
+ },
+ "te_fai_band_slipping": {
+  "en": "slipping",
+  "zh": "失控边缘"
+ },
+ "te_fai_band_strained": {
+  "en": "strained",
+  "zh": "紧绷"
+ },
+ "te_fai_called_for_help": {
+  "en": "Foreign Engineers at Work",
+  "zh": "外国工程师进驻"
+ },
+ "te_fai_capability_bar_name": {
+  "en": "Capability",
+  "zh": "能力"
+ },
+ "te_fai_contained_tt": {
+  "en": "AI capability has been halved. Control has risen by up to #v 20#!.",
+  "zh": "人工智能能力已减半。控制力最多提高了#v 20#!。"
+ },
+ "te_fai_control_3_tt": {
+  "en": "Control over our AI systems rises by #v 3#!, up to its limit.",
+  "zh": "对我们人工智能系统的控制力提高#v 3#!，以其上限为限。"
+ },
+ "te_fai_control_bar_name": {
+  "en": "Control",
+  "zh": "控制力"
+ },
+ "te_fai_critical_carry_on_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.\\nWe keep our posture. #R From capability 70, we may lose control of the system after six months.#!",
+  "zh": "公众对人工智能的警觉提高#v 20#!。\\n我们保持现有姿态。#R 能力达到70起，六个月后我们可能失去对系统的控制。#!"
+ },
+ "te_fai_falling_behind": {
+  "en": "Falling Behind",
+  "zh": "落后"
+ },
+ "te_fai_first_superintelligence": {
+  "en": "The First Superintelligence",
+  "zh": "第一个超级智能"
+ },
+ "te_fai_frontier_systems": {
+  "en": "Frontier Systems",
+  "zh": "前沿系统"
+ },
+ "te_fai_help_button": {
+  "en": "Call for Help",
+  "zh": "请求援助"
+ },
+ "te_fai_incident_hush_tt": {
+  "en": "There is a #v 40%#! chance that the public learns of this within the year.",
+  "zh": "公众在一年内得知此事的几率为#v 40%#!。"
+ },
+ "te_fai_incident_repair_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.",
+  "zh": "公众对人工智能的警觉提高#v 20#!。"
+ },
+ "te_fai_incident_study_tt": {
+  "en": "AI capability falls by #v 6#!.\\nControl rises by #v 2#!, up to its limit.",
+  "zh": "人工智能能力下降#v 6#!。\\n控制力提高#v 2#!，以其上限为限。"
+ },
+ "te_fai_law_licensing_tt": {
+  "en": "Control over frontier AI grows #v 10%#! faster.",
+  "zh": "对前沿人工智能的控制力增长加快#v 10%#!。"
+ },
+ "te_fai_law_monopoly_tt": {
+  "en": "Frontier AI capability grows #v 10%#! faster and control #v 10%#! slower.",
+  "zh": "前沿人工智能能力增长加快#v 10%#!，控制力增长减慢#v 10%#!。"
+ },
+ "te_fai_law_open_tt": {
+  "en": "Frontier AI capability grows #v 5%#! faster and control #v 20%#! faster. While we lead the world, other countries catch up with us twice as fast.",
+  "zh": "前沿人工智能能力增长加快#v 5%#!，控制力增长加快#v 20%#!。当我们领先世界时，其他国家追赶我们的速度是原来的两倍。"
+ },
+ "te_fai_law_oversight_tt": {
+  "en": "Frontier AI capability grows #v 15%#! slower and control #v 40%#! faster.",
+  "zh": "前沿人工智能能力增长减慢#v 15%#!，控制力增长加快#v 40%#!。"
+ },
+ "te_fai_law_private_tt": {
+  "en": "Frontier AI capability grows #v 20%#! faster and control #v 25%#! slower.",
+  "zh": "前沿人工智能能力增长加快#v 20%#!，控制力增长减慢#v 25%#!。"
+ },
+ "te_fai_live_with_it_tt": {
+  "en": "Our response does not change. The system stays in our offices until we bring spread to 0.",
+  "zh": "我们的应对措施不变。在我们将扩散降到0之前，该系统仍将留在我们的机关中。"
+ },
+ "te_fai_loss_abroad_tt": {
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
+  "zh": "对我们人工智能系统的控制力最多提高了#v 10#!，公众警觉提高了#v 20#!。\\n若那里的危机扩大，它可能降低我们自动化产业的吞吐量，直到我们的控制力达到#v 60#!。"
+ },
+ "te_fai_loss_of_control": {
+  "en": "Loss of Control",
+  "zh": "失控"
+ },
+ "te_fai_machine_administration": {
+  "en": "Machine Administration",
+  "zh": "机器行政"
+ },
+ "te_fai_not_yet_tt": {
+  "en": "The system stays switched off. We can return to this decision in the journal entry.",
+  "zh": "系统保持关闭。我们可以在日志条目中重新考虑这一决定。"
+ },
+ "te_fai_open_activation_tt": {
+  "en": "Opens the decision. Nothing is activated yet.",
+  "zh": "打开决定界面。目前尚未启动任何东西。"
+ },
+ "te_fai_pause_button": {
+  "en": "Pause",
+  "zh": "暂停"
+ },
+ "te_fai_posture_already_tt": {
+  "en": "We now have a different posture",
+  "zh": "我们当前采取的是另一种姿态"
+ },
+ "te_fai_public_alarm": {
+  "en": "Alarm over AI",
+  "zh": "人工智能引发的警觉"
+ },
+ "te_fai_quiet_button": {
+  "en": "Contain Quietly",
+  "zh": "悄然遏制"
+ },
+ "te_fai_race_accord_tt": {
+  "en": "No $te_fai_safety_accord$ binds us, and none has in the last six months",
+  "zh": "没有任何$te_fai_safety_accord$约束我们，过去六个月内也没有"
+ },
+ "te_fai_race_button": {
+  "en": "Race",
+  "zh": "竞赛"
+ },
+ "te_fai_release_halted": {
+  "en": "Release Halted",
+  "zh": "发布叫停"
+ },
+ "te_fai_research_paused": {
+  "en": "AI Research Paused",
+  "zh": "人工智能研究暂停"
+ },
+ "te_fai_response_already_tt": {
+  "en": "We now have a different response",
+  "zh": "我们当前采取的是另一种应对措施"
+ },
+ "te_fai_safety_button": {
+  "en": "Safety First",
+  "zh": "安全第一"
+ },
+ "te_fai_send_help_tt": {
+  "en": "Our engineers slow the system's spread in [SCOPE.sCountry('te_fai_troubled').GetName] for as long as it goes on calling for help.\\nControl over our own AI systems rises by #v 3#!, up to its limit.",
+  "zh": "只要[SCOPE.sCountry('te_fai_troubled').GetName]仍在请求援助，我们的工程师就会减缓该系统在当地的扩散。\\n对我们自身人工智能系统的控制力提高#v 3#!，以其上限为限。"
+ },
+ "te_fai_set_balanced_tt": {
+  "en": "Capability effort: #v 75%#!\\nControl effort: #v 50%#!",
+  "zh": "能力投入：#v 75%#!\\n控制投入：#v 50%#!"
+ },
+ "te_fai_set_help_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\nOur prestige is 5% lower while the response lasts.\\nEach country that sends engineers lowers it by 0.5 more, down to −3 for six. We ask those with control of 40 or more once a year.",
+  "zh": "预计每月扩散变化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\n应对措施持续期间，我们的威望降低5%。\\n每个派出工程师的国家使扩散变化再降低0.5，六国时最多降至−3。我们每年向控制力达到40或以上的国家求助一次。"
+ },
+ "te_fai_set_pause_tt": {
+  "en": "Capability effort: #v 0%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.\\nIndustrialists' approval is 2 lower while the pause lasts.",
+  "zh": "能力投入：#v 0%#!\\n控制投入：#v 100%#!\\n公众警觉下降速度加倍。\\n暂停期间，实业家的支持度降低2。"
+ },
+ "te_fai_set_quiet_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!",
+  "zh": "预计每月扩散变化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!"
+ },
+ "te_fai_set_race_tt": {
+  "en": "Capability effort: #v 100%#!\\nControl effort: #v 25%#!",
+  "zh": "能力投入：#v 100%#!\\n控制投入：#v 25%#!"
+ },
+ "te_fai_set_safety_tt": {
+  "en": "Capability effort: #v 55%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.",
+  "zh": "能力投入：#v 55%#!\\n控制投入：#v 100%#!\\n公众警觉下降速度加倍。"
+ },
+ "te_fai_set_shut_down_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\nThroughput is 15% lower and bureaucracy 10% lower while the response lasts.",
+  "zh": "预计每月扩散变化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\n应对措施持续期间，吞吐量降低15%，行政力降低10%。"
+ },
+ "te_fai_shared_received_tt": {
+  "en": "Control over our AI systems has risen by up to #v 20#!. We research 10% faster for ten years.",
+  "zh": "对我们人工智能系统的控制力最多提高了#v 20#!。我们在十年内研究速度加快10%。"
+ },
+ "te_fai_shared_with_us": {
+  "en": "A Shared Superintelligence",
+  "zh": "共享的超级智能"
+ },
+ "te_fai_shut_down_button": {
+  "en": "Shut It Down",
+  "zh": "将其关停"
+ },
+ "te_fai_shut_it_down": {
+  "en": "Data Centers Dark",
+  "zh": "数据中心熄灯"
+ },
+ "te_fai_under_control_tt": {
+  "en": "The control gap is closed for good.",
+  "zh": "控制缺口就此永久弥合。"
+ },
+ "te_fai_use_advantage": {
+  "en": "A National Advantage",
+  "zh": "国家优势"
+ },
+ "te_fai_use_service": {
+  "en": "Public Service",
+  "zh": "公共服务"
+ },
+ "te_fai_use_shared": {
+  "en": "Shared with the World",
+  "zh": "与世界共享"
  },
  "te_fptp_major_party_crowding": {
   "en": "First Past the Post: groups joining ahead of this one",
@@ -40638,6 +41790,62 @@
  "te_inflation_wc_fired": {
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "zh": "债券财富已经蒸发：危机爆发时，每个地区的[concept_inheritance_concentration]都下降了#v 5#!。"
+ },
+ "te_ins_bitter_peace_modifier": {
+  "en": "Bitter Peace",
+  "zh": "屈辱和约"
+ },
+ "te_ins_end_peoples_war_button_tt": {
+  "en": "The bonuses and the costs of the People's War end, and Resistance falls. The weapons already handed out still stay behind after the war. We can't call another People's War for a year.",
+  "zh": "人民战争的加成与代价就此结束，抵抗运动减弱。已经分发的武器在战后仍会留存。一年内我们无法再次发动人民战争。"
+ },
+ "te_ins_garrison_button_tt": {
+  "en": "It costs nothing and does nothing against Resistance.\\nWe can't change our posture again for six months.",
+  "zh": "不花费任何代价，对抵抗运动也毫无作用。\\n六个月内我们无法再次改变态势。"
+ },
+ "te_ins_occupation_bar_name": {
+  "en": "Resistance We Face",
+  "zh": "我方面对的抵抗"
+ },
+ "te_ins_pacification_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
+  "zh": "我方面对的抵抗向低#G 25#!点的水平靠拢。我们每月支付#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!，并占用#R 100#![concept_authority]。\\n六个月内我们无法再次改变态势。"
+ },
+ "te_ins_pacification_modifier": {
+  "en": "Pacification",
+  "zh": "绥靖"
+ },
+ "te_ins_peoples_war_button_tt": {
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "zh": "抵抗运动进一步高涨。抵抗运动达到100时，我们战败时丢失的省份减少#G 40%#!，我们的军队在本国领土上防御力提高#G +20%#!，占领使我们损失的[concept_war_support]减少。抵抗运动为50时，上述各项效果减半。\\n持续期间，我们的税收减少#R 10%#!，且[concept_turmoil]在我们所有地区的影响加重#R 20%#!。\\n战后武器仍会留存。首都地区及相邻地区的犯罪与动荡在十年内上升。人民战争持续越久，上升幅度越大。\\n一年内我们无法改变这一选择。"
+ },
+ "te_ins_peoples_war_cost_modifier": {
+  "en": "A Country in Arms",
+  "zh": "全民皆兵"
+ },
+ "te_ins_peoples_war_modifier": {
+  "en": "People’s War",
+  "zh": "人民战争"
+ },
+ "te_ins_posture_lock_tt": {
+  "en": "We have not changed our posture in the last six months",
+  "zh": "我们在过去六个月内未改变过态势"
+ },
+ "te_ins_pw_lock_tt": {
+  "en": "We have not called or ended a People's War in the last year",
+  "zh": "我们在过去一年内未发动或结束过人民战争"
+ },
+ "te_ins_reprisals_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
+  "zh": "我方面对的抵抗向低#G 35#!点的水平靠拢。我们每月获得#R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#![concept_infamy]：在$law_humanitarian_regulations$或$law_limited_war$下为2点，在其他任何法律下为1点。\\n人们不会忘记。报复每持续六个月，抵抗运动所能降到的最低水平就提高5。\\n六个月内我们无法再次改变态势。"
+ },
+ "te_ins_resistance_bar_name": {
+  "en": "Resistance",
+  "zh": "抵抗"
+ },
+ "te_ins_strain_modifier": {
+  "en": "Fighting the Resistance",
+  "zh": "与抵抗运动作战"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -42611,6 +43819,146 @@
   "en": "Packed Court",
   "zh": "被填塞的法院"
  },
+ "te_jud_lc_brief_against_tt": {
+  "en": "The court's lean toward the claim: #N -10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "zh": "法院对诉求的倾向：#N -10#!。现在倾向为[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]，一年后作出裁决。高于0时法院支持该诉求。"
+ },
+ "te_jud_lc_brief_for_tt": {
+  "en": "The court's lean toward the claim: #P +10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "zh": "法院对诉求的倾向：#P +10#!。现在倾向为[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]，一年后作出裁决。高于0时法院支持该诉求。"
+ },
+ "te_jud_lc_brief_lean_tt": {
+  "en": "The court's lean toward the claim: #N -25#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim. If the claim is upheld anyway, the government loses legitimacy.",
+  "zh": "法院对诉求的倾向：#N -25#!。现在倾向为[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]，一年后作出裁决。高于0时法院支持该诉求。若诉求仍获支持，政府将丧失合法性。"
+ },
+ "te_jud_lc_brief_none_tt": {
+  "en": "The government takes no side. The court now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.\\n[concept_judicial_independence] #P +3#!",
+  "zh": "政府不表明立场。法院现在倾向为[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]，一年后作出裁决。高于0时法院支持该诉求。\\n[concept_judicial_independence]#P +3#!"
+ },
+ "te_jud_lc_defied_tt": {
+  "en": "The government ignores the ruling. For #v 10#! years the other side has its way:",
+  "zh": "政府无视裁决。在#v 10#!年内，另一方如愿以偿："
+ },
+ "te_jud_lc_granted_tt": {
+  "en": "A new law gives the claimants what the court refused. For #v 10#! years they have their way:",
+  "zh": "一部新法律赋予了诉求方被法院拒绝的东西。在#v 10#!年内，他们如愿以偿："
+ },
+ "te_jud_lc_leaned": {
+  "en": "Pressure on the Judges",
+  "zh": "向法官施压"
+ },
+ "te_jud_lc_p_archive_no": {
+  "en": "Secrets Kept From Print",
+  "zh": "机密不得付印"
+ },
+ "te_jud_lc_p_archive_up": {
+  "en": "Presses May Not Be Stopped",
+  "zh": "不得禁止印行"
+ },
+ "te_jud_lc_p_climate_no": {
+  "en": "No Climate Duty",
+  "zh": "无气候义务"
+ },
+ "te_jud_lc_p_climate_up": {
+  "en": "Climate Duty of Care",
+  "zh": "气候注意义务"
+ },
+ "te_jud_lc_p_dossier_no": {
+  "en": "Secret Evidence Allowed",
+  "zh": "允许秘密证据"
+ },
+ "te_jud_lc_p_dossier_up": {
+  "en": "Secret Evidence Barred",
+  "zh": "禁止秘密证据"
+ },
+ "te_jud_lc_p_formula_no": {
+  "en": "Sealed Sentencing Models",
+  "zh": "量刑模型保密"
+ },
+ "te_jud_lc_p_formula_up": {
+  "en": "Open Sentencing Models",
+  "zh": "量刑模型公开"
+ },
+ "te_jud_lc_p_gold_no": {
+  "en": "Gold Clauses Void",
+  "zh": "黄金条款无效"
+ },
+ "te_jud_lc_p_gold_up": {
+  "en": "Gold Clauses Honored",
+  "zh": "黄金条款须履行"
+ },
+ "te_jud_lc_p_schools_no": {
+  "en": "Separate Schools Upheld",
+  "zh": "维持分校制度"
+ },
+ "te_jud_lc_p_schools_up": {
+  "en": "Separate Schools Unlawful",
+  "zh": "分校制度违法"
+ },
+ "te_jud_lc_p_seizure_no": {
+  "en": "Wartime Seizure Upheld",
+  "zh": "维持战时征收"
+ },
+ "te_jud_lc_p_seizure_up": {
+  "en": "Seizure Without Law Barred",
+  "zh": "禁止无法律依据的征收"
+ },
+ "te_jud_lc_p_shift_no": {
+  "en": "Nothing Owed",
+  "zh": "无所亏欠"
+ },
+ "te_jud_lc_p_shift_up": {
+  "en": "A Share for the Displaced",
+  "zh": "被替代者应得一份"
+ },
+ "te_jud_lc_p_strike_no": {
+  "en": "Strike Funds Protected",
+  "zh": "罢工基金受保护"
+ },
+ "te_jud_lc_p_strike_up": {
+  "en": "Strike Funds Open to Suit",
+  "zh": "罢工基金可被追偿"
+ },
+ "te_jud_lc_p_title_no": {
+  "en": "Native Title Refused",
+  "zh": "拒认原住民土地权"
+ },
+ "te_jud_lc_p_title_up": {
+  "en": "Native Title Recognized",
+  "zh": "承认原住民土地权"
+ },
+ "te_jud_lc_p_trust_no": {
+  "en": "Size No Offense",
+  "zh": "规模无罪"
+ },
+ "te_jud_lc_p_trust_up": {
+  "en": "Trust Broken Up",
+  "zh": "托拉斯被拆分"
+ },
+ "te_jud_lc_p_warrant_no": {
+  "en": "No Warrant Needed",
+  "zh": "无需搜查令"
+ },
+ "te_jud_lc_p_warrant_up": {
+  "en": "Warrants Required",
+  "zh": "须有搜查令"
+ },
+ "te_jud_lc_packed_tt": {
+  "en": "The enlarged court sets the ruling aside, and neither side has a precedent.",
+  "zh": "扩编后的法院撤销了裁决，双方均未获得判例。"
+ },
+ "te_jud_lc_precedent_tt": {
+  "en": "The ruling is a precedent for #v 20#! years, as long as its subject lasts:",
+  "zh": "该裁决在#v 20#!年内作为判例有效，前提是其所涉事项仍然存在："
+ },
+ "te_jud_lc_statute": {
+  "en": "Ruling Answered by Statute",
+  "zh": "以成文法回应裁决"
+ },
+ "te_jud_lc_statute_tt": {
+  "en": "A new law reverses the ruling. For #v 10#! years the other side has its way:",
+  "zh": "一部新法律推翻了裁决。在#v 10#!年内，另一方如愿以偿："
+ },
  "te_jud_literate_public": {
   "en": "Literate Public",
   "zh": "识字的公众"
@@ -42727,6 +44075,190 @@
   "en": "Tax rates and predicted revenue at each tax level",
   "zh": "各赋税水平下的税率与预计收入"
  },
+ "te_leg_amended_against": {
+  "en": "Bill Amended Against Them",
+  "zh": "议案被修改得对其不利"
+ },
+ "te_leg_confidence_lost": {
+  "en": "Confidence Lost",
+  "zh": "失去信任"
+ },
+ "te_leg_confidence_won": {
+  "en": "Confidence Upheld",
+  "zh": "赢得信任"
+ },
+ "te_leg_cross_effect_tt": {
+  "en": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#! seats move from the [SCOPE.gsInterestGroup('te_leg_from').GetName] to the [SCOPE.gsInterestGroup('te_leg_to').GetName].",
+  "zh": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#!个议席从[SCOPE.gsInterestGroup('te_leg_from').GetName]转到[SCOPE.gsInterestGroup('te_leg_to').GetName]。"
+ },
+ "te_leg_deal_effect_tt": {
+  "en": "The group leans #v 60#! points further toward the law.",
+  "zh": "该团体对这项法律的支持倾向再提高#v 60#!点。"
+ },
+ "te_leg_deal_need_doubt_tt": {
+  "en": "The group is undecided or against the law",
+  "zh": "该团体对这项法律尚未表态或持反对态度"
+ },
+ "te_leg_deal_need_no_favor_tt": {
+  "en": "The group is not still enjoying an earlier deal",
+  "zh": "该团体并未仍在享受先前交易的好处"
+ },
+ "te_leg_deal_need_seats_tt": {
+  "en": "The group holds a seat",
+  "zh": "该团体拥有议席"
+ },
+ "te_leg_debate_amended": {
+  "en": "Amended in the Chamber",
+  "zh": "议院内修正"
+ },
+ "te_leg_debate_closed": {
+  "en": "Debate Closed",
+  "zh": "辩论终结"
+ },
+ "te_leg_debate_cut": {
+  "en": "Debate Closed by Force",
+  "zh": "强行终结辩论"
+ },
+ "te_leg_debate_heard": {
+  "en": "Every Member Heard",
+  "zh": "人人得以发言"
+ },
+ "te_leg_motion_defied": {
+  "en": "Governing Without Confidence",
+  "zh": "无信任仍执政"
+ },
+ "te_leg_need_authority_tt": {
+  "en": "We produce more than #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority]",
+  "zh": "我们产生超过#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#![concept_authority]"
+ },
+ "te_leg_need_bill_tt": {
+  "en": "A law is before the chamber",
+  "zh": "议院正在审议一项法律"
+ },
+ "te_leg_need_franchise_tt": {
+  "en": "Some of our people can vote",
+  "zh": "我国有部分人民拥有投票权"
+ },
+ "te_leg_no_campaign_tt": {
+  "en": "No election is due within six months",
+  "zh": "六个月内没有到期的选举"
+ },
+ "te_leg_once_a_bill_tt": {
+  "en": "Not done yet on this law",
+  "zh": "尚未对这项法律采取过此行动"
+ },
+ "te_leg_stake_effect_tt": {
+  "en": "Every group in government leans #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#! points further toward the law.\\nIf the law passes, we gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy], fading over 5 years. The reward is larger when the law is less likely to pass today.\\nIf the law fails or is withdrawn, we lose #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! [concept_legitimacy], fading over 5 years, and an election follows in 6 months.",
+  "zh": "执政的每个团体对这项法律的支持倾向再提高#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#!点。\\n若法律通过，我们获得#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#![concept_legitimacy]，在5年内逐渐消退。该法律今天通过的可能性越小，奖励越大。\\n若法律未通过或被撤回，我们损失#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#![concept_legitimacy]，在5年内逐渐消退，且6个月后举行选举。"
+ },
+ "te_leg_ui_bench_seats_tt": {
+  "en": "Seats held in the chamber",
+  "zh": "在议院中拥有的议席"
+ },
+ "te_leg_ui_bench_votes_tt": {
+  "en": "#header Lean on the Law: [InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\nView of the law: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\nGovernment or opposition: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\nParty line: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\nGovernment's moves: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\nSum: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\nThe lean stays between #v -100#!, all votes against, and #v 100#!, all votes for.",
+  "zh": "#header 对法律的倾向：[InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\n对法律的看法：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\n执政或在野：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\n党派路线：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\n政府的举措：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\n合计：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\n倾向介于#v -100#!（全票反对）与#v 100#!（全票赞成）之间。"
+ },
+ "te_leg_ui_bill_row": {
+  "en": "Law: #v [Law.GetName]#!",
+  "zh": "法律：#v [Law.GetName]#!"
+ },
+ "te_leg_ui_deal_btn": {
+  "en": "Strike a Deal",
+  "zh": "达成交易"
+ },
+ "te_leg_ui_deal_terms": {
+  "en": "Change to the chance to pass: [InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%",
+  "zh": "通过几率变化：[InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%"
+ },
+ "te_leg_ui_dissolve_btn": {
+  "en": "Dissolve the Chamber",
+  "zh": "解散议院"
+ },
+ "te_leg_ui_dissolve_terms": {
+  "en": "Election in 6 months, #N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#! [concept_legitimacy]",
+  "zh": "6个月后选举，#N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#![concept_legitimacy]"
+ },
+ "te_leg_ui_drift_row": {
+  "en": "Government's [concept_clout] since the Count: [Country.MakeScope.ScriptValue('te_leg_drift')|+=1] points",
+  "zh": "自清点议席以来政府的[concept_clout]变化：[Country.MakeScope.ScriptValue('te_leg_drift')|+=1]点"
+ },
+ "te_leg_ui_drift_tt": {
+  "en": "How much [concept_clout] the groups in government have gained or lost since the seats were counted. After a gain, an election now would win them seats. After a loss, it would cost them seats.",
+  "zh": "自清点议席以来，执政团体增加或减少了多少[concept_clout]。若有增加，现在举行选举会为它们赢得议席。若有减少，则会使它们丢失议席。"
+ },
+ "te_leg_ui_effect_row": {
+  "en": "Chance to Pass: #v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!, [Country.MakeScope.ScriptValue('te_leg_effect')|+=1]% from the chamber",
+  "zh": "通过几率：#v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!，其中议院影响[Country.MakeScope.ScriptValue('te_leg_effect')|+=1]%"
+ },
+ "te_leg_ui_effect_tt": {
+  "en": "Chamber's lean, by seats: [Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\nCountry's lean, by [concept_clout]: [Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\nDifference: [Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\nEach point of difference changes the chance by #v 0.4#! percentage points, up to #v 15#!.",
+  "zh": "议院按议席计的倾向：[Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\n全国按[concept_clout]计的倾向：[Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\n差值：[Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\n差值每1点使几率变化#v 0.4#!个百分点，最多#v 15#!。"
+ },
+ "te_leg_ui_gov_row": {
+  "en": "Government: #v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#! seats (#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!)",
+  "zh": "政府：#v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#!个议席（#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!）"
+ },
+ "te_leg_ui_gov_tt": {
+  "en": "The seats held by the groups in government. The line marks half the chamber.",
+  "zh": "执政团体拥有的议席。线条标示议院的半数。"
+ },
+ "te_leg_ui_header": {
+  "en": "Legislature",
+  "zh": "立法机关"
+ },
+ "te_leg_ui_no_bill": {
+  "en": "No law is being enacted.",
+  "zh": "当前没有正在制定的法律。"
+ },
+ "te_leg_ui_size_row": {
+  "en": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "zh": "[concept_te_legislature]：#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!个议席"
+ },
+ "te_leg_ui_size_tt": {
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
+  "zh": "议席清点于：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!个月前\\n\\n议席在下次选举前保持不变。"
+ },
+ "te_leg_ui_stake_btn": {
+  "en": "Question of Confidence",
+  "zh": "信任问题"
+ },
+ "te_leg_ui_stake_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%, #P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy] if it passes, #N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! and an election if not",
+  "zh": "通过几率[Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%，通过则#P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#![concept_legitimacy]，否则#N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#!并举行选举"
+ },
+ "te_leg_ui_sub_benches": {
+  "en": "Benches",
+  "zh": "议席分布"
+ },
+ "te_leg_ui_sub_bill": {
+  "en": "The Bill",
+  "zh": "账单"
+ },
+ "te_leg_ui_votes_row": {
+  "en": "For: #v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   Against: #v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!",
+  "zh": "赞成：#v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   反对：#v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!"
+ },
+ "te_leg_ui_votes_tt": {
+  "en": "How the members would vote today. The bar shows the share in favor, and the line marks half the votes.",
+  "zh": "议员们今天会如何投票。进度条显示赞成比例，线条标示半数票。"
+ },
+ "te_leg_ui_whip_btn": {
+  "en": "Whip the Vote",
+  "zh": "督促投票"
+ },
+ "te_leg_ui_whip_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%, #N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority] until the bill ends",
+  "zh": "通过几率[Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%，#N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#![concept_authority]，直至议案结束"
+ },
+ "te_leg_whip_cost": {
+  "en": "Whipped Vote",
+  "zh": "督促投票"
+ },
+ "te_leg_whip_effect_tt": {
+  "en": "Every group in government leans #v 40#! points further toward the law.",
+  "zh": "执政的每个团体对这项法律的支持倾向再提高#v 40#!点。"
+ },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
   "zh": "受保护方没有其他$lender_of_last_resort$"
@@ -42822,6 +44354,10 @@
  "te_lum_bar_home": {
   "en": "Appeal of Home",
   "zh": "本国吸引力"
+ },
+ "te_lum_chief_physicist": {
+  "en": "Chief Physicist",
+  "zh": "首席物理学家"
  },
  "te_lum_col_appeal": {
   "en": "Appeal",
@@ -45091,6 +46627,10 @@
   "en": "Once the country has invented Industrial Robotics, it counts its automated share each month. When buildings switch to robotic or AI-managed methods, the workers they replace join Displaced Workers. A switch counts in full at 10% unemployment and less below it. Robot Tax halves it, and Automation Dividend and Human Labor Quotas stop it. New buildings and conquered states displace nobody. Each month some of the displaced find other work, and more do under a schools law or a retraining program. Displaced Workers cost Trade Unions approval and raise radicals.",
   "zh": "国家发明工业机器人后，每月统计其自动化占比。建筑转为机器人或人工智能管理的方式时，被替代的工人会并入失业工人。失业率为10%时，一次转换全额计入，低于此则计入较少。机器人税使其减半，自动化红利和人类劳动配额则使其停止。新建建筑和征服的地区不会取代任何人。每个月都有一部分被取代的工人找到其他工作，在学校法律或再培训项目下找到工作的更多。失业工人会降低工会的支持度并增加激进派。"
  },
+ "te_np_how_ct": {
+  "en": "This card appears once an extremist group in the country is in hiding or armed. It holds the same controls as the journal entry: the [concept_te_ct_doctrine] and its [concept_te_ct_effort]. The question mark in the card's header explains the system.",
+  "zh": "当国内有极端主义团体处于隐匿或武装状态时，此卡片出现。它包含与日志条目相同的操控项：[concept_te_ct_doctrine]及其[concept_te_ct_effort]。卡片标题处的问号解释该系统。"
+ },
  "te_np_how_div": {
   "en": "Under Private Actors, a country of four incorporated states or more counts once a year how much its states differ. It weighs farming, industry, towns and slaves, and where a state's people are mostly not of the country's primary cultures or its state religion. At 50 it costs nothing. Above 50 it is a drag on bureaucracy and on movements' radicalism, below 50 it gives cohesion, the same reversed, and states scoring over 50 collect less tax. Unitary State takes all of it, Federal System half, Devolved Administration about a third and Traditional Vassalage none, and under Federal and Devolved, cooperative regional blocs relieve up to 80% of a drag. The card's By Law rows show what each law would make of today's figure, before relief.",
   "zh": "在民间势力下，拥有四个或更多已整合地区的国家每年统计一次其各地区的差异程度。统计涵盖农业、工业、城镇和奴隶，以及地区内的人口大多不属于国家主流文化或国教的情况。得分为50时没有任何影响。高于50是对行政力和运动激进度的拖累，低于50则带来凝聚力，作用相反，得分高于50的地区征收的税收更少。单一制国家承受全部效果，联邦制承受一半，权力下放行政约三分之一，传统封臣制则完全不承受；在联邦制和权力下放下，合作的地区集团至多缓解拖累的80%。卡片上的“按法律”各行显示每项法律对今日数字缓解之前的处理结果。"
@@ -45103,6 +46643,14 @@
   "en": "How National Politics Works",
   "zh": "国家政治如何运转"
  },
+ "te_np_how_lc": {
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
+  "zh": "不时会有一项将为一代人确立法律的诉求提交到最高法院。政府选择其立场：可以支持任一方、置身事外，或在针对国家的诉求中向法官施压。法院一年后作出裁决，裁决由其倾向决定，不掺杂运气。\\n\\n裁决作为判例有效20年，或直至其所涉事项消失。对裁决不满的政府可以用成文法回应。对于推翻法律的法院，政府还可以无视其裁决或安插法官。每个案件只出现一次。"
+ },
+ "te_np_how_leg": {
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "zh": "将鼠标悬停在[concept_te_legislature]上，可查看议席如何清点以及团体倾向由何决定。两次选举之间议席保持不变，因此自上次清点以来[concept_clout]上升的政府，在全国所占的分量可能大于在议院中所占的分量。\\n\\n在制定法律期间，政府可以督促其议员、与尚未表态或持反对态度的团体达成交易，或把自身存续押在这项法律上。它还可以解散议院，清点越久远，为此损失的[concept_legitimacy]越少。没有选举的国家没有议院。"
+ },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
   "zh": "失业工人"
@@ -45110,6 +46658,10 @@
  "te_np_how_sub_div": {
   "en": "Regional Diversity",
   "zh": "地区多样性"
+ },
+ "te_np_how_sub_lc": {
+  "en": "Landmark Cases",
+  "zh": "里程碑案件"
  },
  "te_np_how_sub_tab": {
   "en": "This Tab",
@@ -45159,6 +46711,214 @@
   "en": "The score starts at the first monthly update.",
   "zh": "分数从第一次月度更新起开始计算。"
  },
+ "te_np_lc_ask_archive": {
+  "en": "Can the government stop a newspaper from printing its secrets?",
+  "zh": "政府能否阻止报纸刊登其机密？"
+ },
+ "te_np_lc_ask_climate": {
+  "en": "Must the government cut emissions to protect its citizens?",
+  "zh": "政府是否必须削减排放以保护公民？"
+ },
+ "te_np_lc_ask_dossier": {
+  "en": "Can an officer be convicted on evidence the defense never saw?",
+  "zh": "能否凭辩方从未见过的证据给一名军官定罪？"
+ },
+ "te_np_lc_ask_formula": {
+  "en": "Can a defendant be sentenced by a model no one may examine?",
+  "zh": "能否依据一个无人可查验的模型给被告量刑？"
+ },
+ "te_np_lc_ask_gold": {
+  "en": "Must bonds that promised gold be paid in gold?",
+  "zh": "承诺以黄金兑付的债券是否必须用黄金支付？"
+ },
+ "te_np_lc_ask_schools": {
+  "en": "Can the state send children to separate schools by descent?",
+  "zh": "国家能否按血统让儿童分校就读？"
+ },
+ "te_np_lc_ask_seizure": {
+  "en": "Can the government seize steel mills for the war without a law?",
+  "zh": "政府能否未经立法就为战争征收炼钢厂？"
+ },
+ "te_np_lc_ask_shift": {
+  "en": "Does a firm owe the workers its machines replace?",
+  "zh": "企业是否亏欠被其机器取代的工人？"
+ },
+ "te_np_lc_ask_strike": {
+  "en": "Must a union pay for what its strike cost the company?",
+  "zh": "工会是否必须赔偿其罢工给公司造成的损失？"
+ },
+ "te_np_lc_ask_title": {
+  "en": "Did a people keep its land when the state's law arrived?",
+  "zh": "当国家法律到来时，一个民族是否保住了其土地？"
+ },
+ "te_np_lc_ask_trust": {
+  "en": "Must a company that controls its trade be broken up?",
+  "zh": "控制其行业的公司是否必须拆分？"
+ },
+ "te_np_lc_ask_warrant": {
+  "en": "Do the police need a warrant to learn where a phone has been?",
+  "zh": "警方要获知一部手机去过哪里，是否需要搜查令？"
+ },
+ "te_np_lc_brief_0": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_np_lc_brief_1": {
+  "en": "Against the claim",
+  "zh": "反对诉求"
+ },
+ "te_np_lc_brief_2": {
+  "en": "For the claim",
+  "zh": "支持诉求"
+ },
+ "te_np_lc_brief_3": {
+  "en": "Pressure on the judges",
+  "zh": "向法官施压"
+ },
+ "te_np_lc_brief_row": {
+  "en": "Government's Brief: #v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!",
+  "zh": "政府立场：#v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!"
+ },
+ "te_np_lc_case_row": {
+  "en": "Before the Court: #v [Country.GetCustom('te_np_lc_case_name')]#!",
+  "zh": "法院受理中：#v [Country.GetCustom('te_np_lc_case_name')]#!"
+ },
+ "te_np_lc_due_row": {
+  "en": "Ruling: #v in [Country.MakeScope.ScriptValue('te_np_lc_months')|0] months#!",
+  "zh": "裁决：#v [Country.MakeScope.ScriptValue('te_np_lc_months')|0]个月后#!"
+ },
+ "te_np_lc_due_tt": {
+  "en": "The court rules a year after a case is filed. The bar is full on the day of the ruling.",
+  "zh": "法院在案件提交一年后作出裁决。进度条在裁决当日达到满值。"
+ },
+ "te_np_lc_empty": {
+  "en": "No case is before the court.",
+  "zh": "法院目前没有受理中的案件。"
+ },
+ "te_np_lc_force_none": {
+  "en": "No precedent is in force.",
+  "zh": "没有现行有效的判例。"
+ },
+ "te_np_lc_lean_other_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.",
+  "zh": "法院按案件到期当日的倾向裁决。高于0时支持诉求，等于或低于0时驳回。"
+ },
+ "te_np_lc_lean_row": {
+  "en": "Leaning: #v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#! ([Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0])",
+  "zh": "倾向：#v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#!（[Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]）"
+ },
+ "te_np_lc_lean_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.\\n\\nSettled law: [Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]: [Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\nJudiciary law: [Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\nInterest Groups: [Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\nMovement support: [Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\nWar: [Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\nGovernment's brief: [Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\nTotal: [Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]",
+  "zh": "法院按案件到期当日的倾向裁决。高于0时支持诉求，等于或低于0时驳回。\\n\\n既定法律：[Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]：[Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\n司法体系法律：[Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\n利益集团：[Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\n运动支持：[Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\n战争：[Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\n政府立场：[Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\n总计：[Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]"
+ },
+ "te_np_lc_line_tt": {
+  "en": "Above this line, at 0, the court upholds the claim.",
+  "zh": "高于此线（0）时，法院支持诉求。"
+ },
+ "te_np_lc_no": {
+  "en": "Refused",
+  "zh": "诉求被驳回"
+ },
+ "te_np_lc_no_court": {
+  "en": "No court here can hear a landmark case. That takes Statutory Courts, Constitutional Review, Judicial Supremacy or Algorithmic Jurisprudence, and a government that cannot ignore its courts.",
+  "zh": "这里没有能够审理里程碑案件的法院。这需要成文法法院、违宪审查、司法至上或算法司法，且政府不能无视其法院。"
+ },
+ "te_np_lc_none": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_np_lc_past_1": {
+  "en": "upheld, lapsed",
+  "zh": "获支持，已失效"
+ },
+ "te_np_lc_past_2": {
+  "en": "refused, lapsed",
+  "zh": "驳回，已失效"
+ },
+ "te_np_lc_past_3": {
+  "en": "refused, then granted by statute",
+  "zh": "驳回，后经立法准许"
+ },
+ "te_np_lc_past_4": {
+  "en": "upheld, then reversed by statute",
+  "zh": "获支持，后经立法推翻"
+ },
+ "te_np_lc_past_5": {
+  "en": "upheld and defied",
+  "zh": "获支持，遭无视"
+ },
+ "te_np_lc_past_6": {
+  "en": "upheld, and the court packed",
+  "zh": "获支持，法院被安插法官"
+ },
+ "te_np_lc_past_hide": {
+  "en": "Hide Past Rulings",
+  "zh": "隐藏以往裁决"
+ },
+ "te_np_lc_past_show": {
+  "en": "Show Past Rulings",
+  "zh": "显示以往裁决"
+ },
+ "te_np_lc_row_archive": {
+  "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
+  "zh": "$te_np_lc_name_archive$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!年）"
+ },
+ "te_np_lc_row_climate": {
+  "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
+  "zh": "$te_np_lc_name_climate$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!年）"
+ },
+ "te_np_lc_row_dossier": {
+  "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
+  "zh": "$te_np_lc_name_dossier$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!年）"
+ },
+ "te_np_lc_row_formula": {
+  "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
+  "zh": "$te_np_lc_name_formula$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#!年）"
+ },
+ "te_np_lc_row_gold": {
+  "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
+  "zh": "$te_np_lc_name_gold$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!年）"
+ },
+ "te_np_lc_row_schools": {
+  "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
+  "zh": "$te_np_lc_name_schools$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#!年）"
+ },
+ "te_np_lc_row_seizure": {
+  "en": "$te_np_lc_name_seizure$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#! years left)",
+  "zh": "$te_np_lc_name_seizure$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#!年）"
+ },
+ "te_np_lc_row_shift": {
+  "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
+  "zh": "$te_np_lc_name_shift$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!年）"
+ },
+ "te_np_lc_row_strike": {
+  "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
+  "zh": "$te_np_lc_name_strike$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#!年）"
+ },
+ "te_np_lc_row_title": {
+  "en": "$te_np_lc_name_title$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#! years left)",
+  "zh": "$te_np_lc_name_title$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#!年）"
+ },
+ "te_np_lc_row_trust": {
+  "en": "$te_np_lc_name_trust$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#! years left)",
+  "zh": "$te_np_lc_name_trust$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#!年）"
+ },
+ "te_np_lc_row_warrant": {
+  "en": "$te_np_lc_name_warrant$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#! years left)",
+  "zh": "$te_np_lc_name_warrant$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )]（剩余#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#!年）"
+ },
+ "te_np_lc_ruled_row": {
+  "en": "Ruling: #v given, and waiting for the government's answer#!",
+  "zh": "裁决：#v 已作出，等待政府回应#!"
+ },
+ "te_np_lc_sub_force": {
+  "en": "Precedents in Force",
+  "zh": "现行判例"
+ },
+ "te_np_lc_up": {
+  "en": "Upheld",
+  "zh": "诉求获支持"
+ },
  "te_np_ov_auto_cap": {
   "en": "Displaced",
   "zh": "被取代"
@@ -45182,6 +46942,30 @@
  "te_np_ov_auto_word_some": {
   "en": "Some",
   "zh": "一些"
+ },
+ "te_np_ov_ct_cap": {
+  "en": "Political Violence",
+  "zh": "政治暴力"
+ },
+ "te_np_ov_ct_fig_on": {
+  "en": "Fear #v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!",
+  "zh": "恐惧#v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!"
+ },
+ "te_np_ov_ct_tt_on": {
+  "en": "[concept_te_ct_threat]: $te_ct_threat_value$\\n[concept_te_ct_fear]: $te_ct_fear_value$\\n[concept_te_ct_resentment]: $te_ct_resent_value$\\nEach line shows the figure now and next month's.",
+  "zh": "[concept_te_ct_threat]：$te_ct_threat_value$\\n[concept_te_ct_fear]：$te_ct_fear_value$\\n[concept_te_ct_resentment]：$te_ct_resent_value$\\n每行显示当前数值和下月数值。"
+ },
+ "te_np_ov_ct_unset": {
+  "en": "These figures start once an extremist group in the country is in hiding or armed.",
+  "zh": "当国内有极端主义团体处于隐匿或武装状态时，这些数值开始显示。"
+ },
+ "te_np_ov_ct_word_none": {
+  "en": "Calm",
+  "zh": "平静"
+ },
+ "te_np_ov_ct_word_on": {
+  "en": "Threat #v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!",
+  "zh": "威胁度#v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!"
  },
  "te_np_ov_div_cap": {
   "en": "Diversity",
@@ -45215,9 +46999,29 @@
   "en": "Friction",
   "zh": "摩擦"
  },
+ "te_np_ov_leg_fig_on": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!个议席"
+ },
+ "te_np_ov_leg_unset": {
+  "en": "No chamber sits. One is counted when the country holds elections.",
+  "zh": "没有议院开会。当国家举行选举时才会清点议席。"
+ },
+ "te_np_ov_leg_word_none": {
+  "en": "No chamber",
+  "zh": "无议院"
+ },
+ "te_np_ov_leg_word_on": {
+  "en": "Government #v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!",
+  "zh": "政府#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!"
+ },
  "te_np_sec_automation": {
   "en": "Displaced Workers",
   "zh": "失业工人"
+ },
+ "te_np_sec_ct": {
+  "en": "Political Violence",
+  "zh": "政治暴力"
  },
  "te_np_sec_diversity": {
   "en": "Regional Diversity",
@@ -45230,6 +47034,10 @@
  "te_np_sec_judiciary": {
   "en": "Judiciary",
   "zh": "司法"
+ },
+ "te_np_sec_lc": {
+  "en": "Landmark Cases",
+  "zh": "里程碑案件"
  },
  "te_np_sub_by_law": {
   "en": "Drag or Cohesion by State-Power Law",
@@ -61871,6 +63679,358 @@
   "en": "firms",
   "zh": "企业"
  },
+ "te_party_australian_democrats": {
+  "en": "Australian Democrats",
+  "zh": "澳大利亚民主党"
+ },
+ "te_party_australian_labor": {
+  "en": "Australian Labor Party",
+  "zh": "澳大利亚工党"
+ },
+ "te_party_austrian_peoples": {
+  "en": "Austrian People’s Party",
+  "zh": "奥地利人民党"
+ },
+ "te_party_austrian_socialist": {
+  "en": "SPÖ",
+  "zh": "SPÖ"
+ },
+ "te_party_belgian_socialist": {
+  "en": "Belgian Socialist Party",
+  "zh": "比利时社会党"
+ },
+ "te_party_brazilian_labour": {
+  "en": "Brazilian Labour Party",
+  "zh": "巴西工党"
+ },
+ "te_party_centre_union": {
+  "en": "Centre Union",
+  "zh": "中间联盟"
+ },
+ "te_party_christian_democracy": {
+  "en": "Christian Democracy",
+  "zh": "天主教民主党"
+ },
+ "te_party_christian_democratic": {
+  "en": "Christian Democratic Party",
+  "zh": "基督教民主党"
+ },
+ "te_party_christian_democratic_appeal": {
+  "en": "Christian Democratic Appeal",
+  "zh": "基督教民主联盟"
+ },
+ "te_party_christian_democratic_peoples": {
+  "en": "Christian Democratic People’s Party",
+  "zh": "基督教民主人民党"
+ },
+ "te_party_christian_democrats": {
+  "en": "Christian Democrats",
+  "zh": "基督教民主党人"
+ },
+ "te_party_christian_historical_union": {
+  "en": "Christian Historical Union",
+  "zh": "基督教历史联盟"
+ },
+ "te_party_christian_social_peoples": {
+  "en": "Christian Social People’s Party",
+  "zh": "基督教社会人民党"
+ },
+ "te_party_civic_democratic": {
+  "en": "Civic Democratic Party",
+  "zh": "公民民主党"
+ },
+ "te_party_civic_platform": {
+  "en": "Civic Platform",
+  "zh": "公民纲领党"
+ },
+ "te_party_communist_great_britain": {
+  "en": "Communist Party of Great Britain",
+  "zh": "大不列颠共产党"
+ },
+ "te_party_communist_italian": {
+  "en": "PCI",
+  "zh": "PCI"
+ },
+ "te_party_communist_refoundation": {
+  "en": "Communist Refoundation Party",
+  "zh": "重建共产党"
+ },
+ "te_party_communist_russian_federation": {
+  "en": "Communist Party of the Russian Federation",
+  "zh": "俄罗斯联邦共产党"
+ },
+ "te_party_communist_soviet_union": {
+  "en": "Communist Party of the Soviet Union",
+  "zh": "苏联共产党"
+ },
+ "te_party_communist_spain": {
+  "en": "PCE",
+  "zh": "PCE"
+ },
+ "te_party_communist_usa": {
+  "en": "Communist Party USA",
+  "zh": "美国共产党"
+ },
+ "te_party_conservative_peoples": {
+  "en": "Conservative People’s Party",
+  "zh": "保守人民党"
+ },
+ "te_party_democrat_turkey": {
+  "en": "Democrat Party",
+  "zh": "民主党"
+ },
+ "te_party_democratic_action": {
+  "en": "Democratic Action",
+  "zh": "民主行动党"
+ },
+ "te_party_democratic_and_social_centre": {
+  "en": "Democratic and Social Centre",
+  "zh": "民主与社会中心党"
+ },
+ "te_party_democratic_centre_union": {
+  "en": "Union of the Democratic Centre",
+  "zh": "民主中间联盟"
+ },
+ "te_party_democratic_forum": {
+  "en": "Democratic Forum",
+  "zh": "民主论坛"
+ },
+ "te_party_democratic_of_japan": {
+  "en": "Democratic Party of Japan",
+  "zh": "日本民主党"
+ },
+ "te_party_democratic_republican_union": {
+  "en": "Democratic Republican Union",
+  "zh": "民主共和联盟"
+ },
+ "te_party_democratic_socialists": {
+  "en": "Democratic Socialists of America",
+  "zh": "美国民主社会主义者"
+ },
+ "te_party_democrats_66": {
+  "en": "Democrats 66",
+  "zh": "六六民主党"
+ },
+ "te_party_farmer_labor": {
+  "en": "Farmer–Labor Party",
+  "zh": "农工党"
+ },
+ "te_party_farmers_traders_independents": {
+  "en": "Party of Farmers, Traders and Independents",
+  "zh": "农民、商人和无党派人士党"
+ },
+ "te_party_fianna_fail": {
+  "en": "Fianna Fáil",
+  "zh": "爱尔兰共和党"
+ },
+ "te_party_fine_gael": {
+  "en": "Fine Gael",
+  "zh": "爱尔兰统一党"
+ },
+ "te_party_forza_italia": {
+  "en": "Forza Italia",
+  "zh": "意大利力量党"
+ },
+ "te_party_free_democrats": {
+  "en": "Alliance of Free Democrats",
+  "zh": "自由民主主义者联盟"
+ },
+ "te_party_freedom_and_progress": {
+  "en": "Party for Freedom and Progress",
+  "zh": "自由与进步党"
+ },
+ "te_party_freedom_league": {
+  "en": "Freedom League",
+  "zh": "自由联盟"
+ },
+ "te_party_general_electoral_league": {
+  "en": "General Electoral League",
+  "zh": "全国选举联盟"
+ },
+ "te_party_german_conservative": {
+  "en": "German Conservative Party",
+  "zh": "德意志保守党"
+ },
+ "te_party_german_democratic": {
+  "en": "German Democratic Party",
+  "zh": "德国民主党"
+ },
+ "te_party_german_peoples": {
+  "en": "German People’s Party",
+  "zh": "德国人民党"
+ },
+ "te_party_independents_and_peasants": {
+  "en": "National Centre of Independents and Peasants",
+  "zh": "独立人士和农民全国中心"
+ },
+ "te_party_institutional_revolutionary": {
+  "en": "Institutional Revolutionary Party",
+  "zh": "革命制度党"
+ },
+ "te_party_italian_liberal": {
+  "en": "Italian Liberal Party",
+  "zh": "意大利自由党"
+ },
+ "te_party_italian_peoples": {
+  "en": "Italian People’s Party",
+  "zh": "意大利人民党"
+ },
+ "te_party_italian_social_movement": {
+  "en": "Italian Social Movement",
+  "zh": "意大利社会运动"
+ },
+ "te_party_japan_socialist": {
+  "en": "Japan Socialist Party",
+  "zh": "日本社会党"
+ },
+ "te_party_law_and_justice": {
+  "en": "Law and Justice",
+  "zh": "法律与公正党"
+ },
+ "te_party_liberal_democratic": {
+  "en": "Liberal Democratic Party",
+  "zh": "自由民主党"
+ },
+ "te_party_liberal_of_australia": {
+  "en": "Liberal Party of Australia",
+  "zh": "澳大利亚自由党"
+ },
+ "te_party_liberal_peoples": {
+  "en": "Liberal People’s Party",
+  "zh": "自由人民党"
+ },
+ "te_party_liberal_unionist": {
+  "en": "Liberal Unionist Party",
+  "zh": "自由统一党"
+ },
+ "te_party_monarchist_national": {
+  "en": "Monarchist National Party",
+  "zh": "君主主义民族党"
+ },
+ "te_party_national_action": {
+  "en": "National Action Party",
+  "zh": "国家行动党"
+ },
+ "te_party_national_coalition": {
+  "en": "National Coalition Party",
+  "zh": "民族联合党"
+ },
+ "te_party_national_democratic": {
+  "en": "National Democratic Party",
+  "zh": "国家民主党"
+ },
+ "te_party_national_democratic_union": {
+  "en": "National Democratic Union",
+  "zh": "全国民主联盟"
+ },
+ "te_party_national_peasants": {
+  "en": "National Peasants’ Party",
+  "zh": "国家农民党"
+ },
+ "te_party_national_radical_union": {
+  "en": "National Radical Union",
+  "zh": "全国激进联盟"
+ },
+ "te_party_national_revolutionary": {
+  "en": "National Revolutionary Party",
+  "zh": "国民革命党"
+ },
+ "te_party_new_democracy": {
+  "en": "New Democracy",
+  "zh": "新民主党"
+ },
+ "te_party_new_democratic": {
+  "en": "New Democratic Party",
+  "zh": "新民主党"
+ },
+ "te_party_new_liberal_club": {
+  "en": "New Liberal Club",
+  "zh": "新自由俱乐部"
+ },
+ "te_party_organization_of_the_right": {
+  "en": "National Organization of the Right",
+  "zh": "全国右翼组织"
+ },
+ "te_party_polish_socialist": {
+  "en": "Polish Socialist Party",
+  "zh": "波兰社会党"
+ },
+ "te_party_popular_democratic": {
+  "en": "Popular Democratic Party",
+  "zh": "人民民主党"
+ },
+ "te_party_popular_liberal_action": {
+  "en": "Popular Liberal Action",
+  "zh": "自由人民行动党"
+ },
+ "te_party_popular_republican_movement": {
+  "en": "Popular Republican Movement",
+  "zh": "人民共和运动"
+ },
+ "te_party_progressive_conservative": {
+  "en": "Progressive Conservative Party",
+  "zh": "进步保守党"
+ },
+ "te_party_radical_republican": {
+  "en": "Radical Republican Party",
+  "zh": "激进共和党"
+ },
+ "te_party_rally_for_the_republic": {
+  "en": "Rally for the Republic",
+  "zh": "保卫共和联盟"
+ },
+ "te_party_rally_of_the_french_people": {
+  "en": "Rally of the French People",
+  "zh": "法兰西人民联盟"
+ },
+ "te_party_republican_federation": {
+  "en": "Republican Federation",
+  "zh": "共和联合会"
+ },
+ "te_party_republican_peoples": {
+  "en": "Republican People’s Party",
+  "zh": "共和人民党"
+ },
+ "te_party_revolutionary_nationalist": {
+  "en": "Revolutionary Nationalist Movement",
+  "zh": "民族主义革命运动"
+ },
+ "te_party_sinn_fein": {
+  "en": "Sinn Féin",
+  "zh": "新芬党"
+ },
+ "te_party_social_democratic_federation": {
+  "en": "Social Democratic Federation",
+  "zh": "社会民主联盟"
+ },
+ "te_party_south_african": {
+  "en": "South African Party",
+  "zh": "南非党"
+ },
+ "te_party_swiss_peoples": {
+  "en": "Swiss People’s Party",
+  "zh": "瑞士人民党"
+ },
+ "te_party_the_republicans": {
+  "en": "The Republicans",
+  "zh": "共和党人"
+ },
+ "te_party_union_for_french_democracy": {
+  "en": "Union for French Democracy",
+  "zh": "法国民主联盟"
+ },
+ "te_party_union_popular_movement": {
+  "en": "Union for a Popular Movement",
+  "zh": "人民运动联盟"
+ },
+ "te_party_united_australia": {
+  "en": "United Australia Party",
+  "zh": "澳大利亚统一党"
+ },
+ "te_party_united_russia": {
+  "en": "United Russia",
+  "zh": "统一俄罗斯党"
+ },
  "te_pb_locked_slot_3_tt": {
   "en": "This [concept_power_bloc_principle] slot opens when the [concept_power_bloc] has #v 3#! slots. $te_pb_locked_slot_sources_tt$",
   "zh": "当[concept_power_bloc]拥有#v 3#!个栏位时，该[concept_power_bloc_principle]栏位开启。$te_pb_locked_slot_sources_tt$"
@@ -61907,33 +64067,61 @@
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_communist$",
   "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_communist$"
  },
+ "te_pb_regime_open_corpocratic_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_corpocratic$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_corpocratic$"
+ },
  "te_pb_regime_open_fascist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_fascist$ or $ch_model_corporatist$",
   "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_fascist$或$ch_model_corporatist$"
+ },
+ "te_pb_regime_open_house_of_wisdom_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, its state religion is $sunni$, $shiite$ or $ibadi$ and it holds $STATE_BAGHDAD$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_technocratic$，其国教为$sunni$、$shiite$或$ibadi$，且拥有$STATE_BAGHDAD$"
  },
  "te_pb_regime_open_liberal_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_liberal$ or $ch_model_republican$",
   "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_liberal$或$ch_model_republican$"
  },
+ "te_pb_regime_open_mandate_of_heaven_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, its state religion is $confucian$ and it holds $STATE_BEIJING$ or is China",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_royalist_absolutist$或$ch_model_royalist_constitutional$，其国教为$confucian$，且拥有$STATE_BEIJING$或本身是中国"
+ },
  "te_pb_regime_open_monarchist_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$",
-  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_royalist_absolutist$或$ch_model_royalist_constitutional$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, and it does not qualify for $principle_group_regime_mandate_of_heaven$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_royalist_absolutist$或$ch_model_royalist_constitutional$，且不符合$principle_group_regime_mandate_of_heaven$的条件"
  },
  "te_pb_regime_open_socialist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_socialist$ or $ch_model_anarchist$",
   "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_socialist$或$ch_model_anarchist$"
  },
  "te_pb_regime_open_technocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$",
-  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_technocratic$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, and it does not qualify for $principle_group_regime_house_of_wisdom$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_technocratic$，且不符合$principle_group_regime_house_of_wisdom$的条件"
  },
  "te_pb_regime_open_theocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$",
-  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_religious$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, and it does not qualify for $principle_group_regime_universal_see$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_religious$，且不符合$principle_group_regime_universal_see$的条件"
+ },
+ "te_pb_regime_open_universal_see_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, its state religion is $catholic$ and it holds $STATE_LAZIO$",
+  "zh": "[concept_power_bloc_leader]的政治模式为$ch_model_religious$，其国教为$catholic$，且拥有$STATE_LAZIO$"
  },
  "te_pb_regime_swap_note": {
   "en": "When the [concept_power_bloc_leader] changes its form of government, this principle is replaced by the new government's own at the same tier.",
   "zh": "当[concept_power_bloc_leader]改变其政体时，本原则将被新政府自己的同级原则取代。"
+ },
+ "te_pb_regime_variant_note_monarchist": {
+  "en": "This takes the place of $principle_group_regime_monarchist$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "zh": "当[concept_power_bloc_leader]符合条件时，本原则组以同样的等级取代$principle_group_regime_monarchist$。"
+ },
+ "te_pb_regime_variant_note_technocratic": {
+  "en": "This takes the place of $principle_group_regime_technocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "zh": "当[concept_power_bloc_leader]符合条件时，本原则组以同样的等级取代$principle_group_regime_technocratic$。"
+ },
+ "te_pb_regime_variant_note_theocratic": {
+  "en": "This takes the place of $principle_group_regime_theocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "zh": "当[concept_power_bloc_leader]符合条件时，本原则组以同样的等级取代$principle_group_regime_theocratic$。"
  },
  "te_pb_remove_principle_tt": {
   "en": "Remove [PowerBlocPrinciple.GetName] from the [concept_power_bloc]. The [Concept('concept_power_bloc_mandate', '$concept_power_bloc_mandates|q$')] spent on it are not refunded.",
@@ -62083,6 +64271,10 @@
   "en": "Summit: Scientific Congress",
   "zh": "峰会：科学大会"
  },
+ "te_pb_tianxia_open_tt": {
+  "en": "The [concept_power_bloc_leader]'s state religion is $confucian$, and it has at least three protectorates, no colonial [Concept('concept_subject', '$concept_subjects|q$')] and no colony being settled",
+  "zh": "[concept_power_bloc_leader]的国教为$confucian$，且拥有至少三个保护国，没有殖民型[Concept('concept_subject', '$concept_subjects|q$')]，也没有正在开拓的殖民地"
+ },
  "te_political_commissars_indoctrination": {
   "en": "Commissar Indoctrination",
   "zh": "政委灌输"
@@ -62114,6 +64306,102 @@
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "zh": "无人能凭外貌区分。每月，来自共同传承特质、共同传承特质组以及无共同传承的[concept_acceptance]，会被提升到三者中最高的一项，因此每个[concept_pop]的传承数值都相同。与$law_clade_citizenship$不同，不会在此之上另行叠加。该数值是我们的公民权法律和科技已给出的最高值"
+ },
+ "te_px_arms_action": {
+  "en": "Send Arms",
+  "zh": "输送武器"
+ },
+ "te_px_arms_action_action_break_name": {
+  "en": "Stop Sending Arms",
+  "zh": "停止输送武器"
+ },
+ "te_px_arms_action_action_notification_break_name": {
+  "en": "Arms from Abroad Ended",
+  "zh": "外国军援终止"
+ },
+ "te_px_arms_action_action_notification_name": {
+  "en": "Arms from Abroad",
+  "zh": "外国军援"
+ },
+ "te_px_arms_action_action_notification_third_party_break_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName] Ended",
+  "zh": "对[TARGET_COUNTRY.GetName]的军援终止"
+ },
+ "te_px_arms_action_action_notification_third_party_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName]",
+  "zh": "对[TARGET_COUNTRY.GetName]的军援"
+ },
+ "te_px_arms_action_action_propose_name": {
+  "en": "Send Arms",
+  "zh": "输送武器"
+ },
+ "te_px_arms_effect_after_tt": {
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
+  "zh": "战争结束时，仍对敌国保持独立的扶持对象会记得我们。关系的增进随我们为其提供武器的月数而增加，最多计[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]个月。自[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]个月起，扶持对象还会欠我们一项[concept_obligation]。\\n无论谁获胜，武器都会留存。扶持对象首都地区及相邻地区的犯罪与动荡在十年内上升。"
+ },
+ "te_px_arms_effect_client_tt": {
+  "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
+  "zh": "#header 外国军援#!\\n对于[concept_gdp]与扶持对象最大敌国相当的支持者，扶持对象的军队进攻力和防御力提高#G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#!。支持者越大，加成越多；越小则越少。多个支持者合计加成更多，但每增加一个，加成都少于前一个。当补给无法经陆路、邻近海岸或两港之间运抵扶持对象时，武器效果按[GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]计算。"
+ },
+ "te_px_arms_effect_us_tt": {
+  "en": "Each month we pay the client up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. The payment never exceeds [GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0] of the client's own [concept_gdp].\\nOur relations with the client's largest enemy change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "zh": "我们每月向扶持对象支付至多#R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!，即我们[concept_gdp]的[GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]。付款额绝不超过扶持对象自身[concept_gdp]的[GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0]。\\n我们与扶持对象最大敌国的关系每月变化#R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!，直至降到[GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]。"
+ },
+ "te_px_break_tt": {
+  "en": "If the country sending arms breaks off, relations with the client fall by 20 and it can arm nobody for a year. The client can send the arms back at no cost.",
+  "zh": "若输送武器的国家中断军援，其与扶持对象的关系下降20，且一年内不能向任何国家提供武器。扶持对象可以无代价地退回武器。"
+ },
+ "te_px_defied_modifier": {
+  "en": "Demand Refused",
+  "zh": "要求遭拒"
+ },
+ "te_px_foreign_arms_modifier": {
+  "en": "Foreign Arms",
+  "zh": "外国军火"
+ },
+ "te_px_need_client_tt": {
+  "en": "The target is at war, is not a decentralized nation, and is not a colonial power fighting to keep a colony",
+  "zh": "目标国正在交战，不是松散部族，也不是为保住殖民地而战的殖民国家"
+ },
+ "te_px_need_free_tt": {
+  "en": "We are arming no other country, are not in default, and have not broken off sending arms in the last year",
+  "zh": "我们没有向其他国家提供武器，没有债务违约，且过去一年内没有中断过武器输送"
+ },
+ "te_px_need_no_friend_tt": {
+  "en": "No enemy of the target is our ally, [concept_defensive_pact] partner, [concept_power_bloc] partner, subject or overlord",
+  "zh": "目标国的敌人均不是我们的盟友、[concept_defensive_pact]伙伴、[concept_power_bloc]伙伴、附属国或宗主国"
+ },
+ "te_px_need_outside_tt": {
+  "en": "We are outside the target's war: not at war with the target or its enemies, not fighting beside it, not its subject, and under no [concept_truce] with it",
+  "zh": "我们置身于目标国的战争之外：未与目标国或其敌人交战，未与其并肩作战，不是其附属国，且与其没有[concept_truce]"
+ },
+ "te_px_requires_war_tt": {
+  "en": "The country receiving arms is at war",
+  "zh": "接收武器的国家正在交战"
+ },
+ "te_px_yielded_modifier": {
+  "en": "Gave In to a Demand",
+  "zh": "屈从于要求"
+ },
+ "te_radio_line_communist": {
+  "en": " #i Radio Peace and Progress#!, the station we broadcast through, has gone off the air.",
+  "zh": " 我们借以广播的电台#i 和平与进步电台#!已停止播音。"
+ },
+ "te_radio_line_faithful": {
+  "en": " #i Voice of the Faithful#!, the station we broadcast through, has gone off the air.",
+  "zh": " 我们借以广播的电台#i 信众之声#!已停止播音。"
+ },
+ "te_radio_line_fascist": {
+  "en": " #i The Nation Calling#!, the station we broadcast through, has gone off the air.",
+  "zh": " 我们借以广播的电台#i 民族呼声#!已停止播音。"
+ },
+ "te_radio_line_free": {
+  "en": " #i Radio Free [SCOPE.sCountry('detected_by_country').GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "zh": " 我们借以广播的电台#i 自由[SCOPE.sCountry('detected_by_country').GetNameNoFormatting]电台#!已停止播音。"
+ },
+ "te_radio_line_other": {
+  "en": " #i Voice of [ROOT.GetCountry.GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "zh": " 我们借以广播的电台#i [ROOT.GetCountry.GetNameNoFormatting]之声#!已停止播音。"
  },
  "te_rb_act_ours_tt": {
   "en": "The bloc is one of this country's",
@@ -63283,6 +65571,10 @@
   "en": "The receiver has a national bank and is solvent. Neither country is a command economy",
   "zh": "接收国设有国家银行且有偿付能力。两国都不是计划经济"
  },
+ "te_regimental_chaplains_ministry": {
+  "en": "Chaplains in the Ranks",
+  "zh": "军中牧师"
+ },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
   "zh": "国内研究刺激"
@@ -64306,6 +66598,26 @@
  "te_seabed_weight_tt_southern": {
   "en": "Claim weight in the Southern Ocean: #v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#! of the basin's #v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#!, as of the last sharing.\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]",
   "zh": "南大洋的主张权重：#v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#!，该海域总计#v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#!，截至上次分配。\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]"
+ },
+ "te_security_cooperation_ai_enough": {
+  "en": "from the partners it already has",
+  "zh": "源于其已有的伙伴"
+ },
+ "te_security_cooperation_ai_threat": {
+  "en": "from the [concept_te_ct_threat] at home",
+  "zh": "源于国内的[concept_te_ct_threat]"
+ },
+ "te_security_cooperation_on_tt": {
+  "en": "The Political Violence system is switched on",
+  "zh": "政治暴力系统已开启"
+ },
+ "te_security_cooperation_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "zh": "两国彼此处于和平状态"
+ },
+ "te_security_cooperation_tt": {
+  "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
+  "zh": "对两国而言，来自[concept_te_ct_network]的[concept_te_ct_threat]降低#G 25%#!，[concept_te_ct_foil]增加#G 3%#!。最多计入三个伙伴"
  },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
@@ -66263,6 +68575,10 @@
   "en": "Lingering Treasury Strain",
   "zh": "国库持续吃紧"
  },
+ "treaty_name_ai_safety_accord": {
+  "en": "AI Safety Accord",
+  "zh": "人工智能安全协议"
+ },
  "treaty_name_city_commercial_concession": {
   "en": "$SIGNING_LOCATION$ Commercial Concession",
   "zh": "$SIGNING_LOCATION$商业特许权"
@@ -66278,6 +68594,10 @@
  "treaty_name_city_development_assistance_agreement": {
   "en": "$SIGNING_LOCATION$ Development Assistance Agreement",
   "zh": "$SIGNING_LOCATION$发展援助协定"
+ },
+ "treaty_name_city_dharma_exchange": {
+  "en": "$SIGNING_LOCATION$ Dharma Exchange",
+  "zh": "$SIGNING_LOCATION$佛法交流协定"
  },
  "treaty_name_city_disarmament_protocol": {
   "en": "$SIGNING_LOCATION$ Disarmament Protocol",
@@ -66295,9 +68615,37 @@
   "en": "$SIGNING_LOCATION$ Missionary Accord",
   "zh": "$SIGNING_LOCATION$传教协议"
  },
+ "treaty_name_city_missionary_convention": {
+  "en": "$SIGNING_LOCATION$ Missionary Convention",
+  "zh": "$SIGNING_LOCATION$传教公约"
+ },
  "treaty_name_city_nationalization_agreement": {
   "en": "$SIGNING_LOCATION$ Nationalization Agreement",
   "zh": "$SIGNING_LOCATION$国有化协定"
+ },
+ "treaty_name_city_reparations_plan": {
+  "en": "$SIGNING_LOCATION$ Reparations Plan",
+  "zh": "$SIGNING_LOCATION$赔款计划"
+ },
+ "treaty_name_city_swap_arrangement": {
+  "en": "$SIGNING_LOCATION$ Swap Arrangement",
+  "zh": "$SIGNING_LOCATION$货币互换安排"
+ },
+ "treaty_name_city_treaty_of_extended_deterrence": {
+  "en": "$SIGNING_LOCATION$ Treaty of Extended Deterrence",
+  "zh": "$SIGNING_LOCATION$延伸威慑条约"
+ },
+ "treaty_name_city_treaty_of_retrocession": {
+  "en": "$SIGNING_LOCATION$ Treaty of Retrocession",
+  "zh": "$SIGNING_LOCATION$归还条约"
+ },
+ "treaty_name_city_waqf_agreement": {
+  "en": "$SIGNING_LOCATION$ Waqf Agreement",
+  "zh": "$SIGNING_LOCATION$瓦合甫协定"
+ },
+ "treaty_name_continental_shelf_convention": {
+  "en": "Continental Shelf Convention",
+  "zh": "大陆架公约"
  },
  "treaty_name_cooperation_and_development_accord": {
   "en": "Cooperation and Development Accord",
@@ -66335,6 +68683,10 @@
   "en": "Treaty of Cultural Exchange",
   "zh": "文化交流条约"
  },
+ "treaty_name_currency_board_agreement": {
+  "en": "Currency Board Agreement",
+  "zh": "货币发行局协定"
+ },
  "treaty_name_demilitarization_agreement": {
   "en": "Demilitarization Agreement",
   "zh": "非军事化协定"
@@ -66363,6 +68715,10 @@
   "en": "Privatization Mandate",
   "zh": "私有化授权"
  },
+ "treaty_name_protectorate_of_the_faithful": {
+  "en": "Protectorate of the Faithful",
+  "zh": "信众保护权"
+ },
  "treaty_name_public_health_cooperation_agreement": {
   "en": "Public Health Cooperation Agreement",
   "zh": "公共卫生合作协定"
@@ -66371,9 +68727,25 @@
   "en": "Religious Mission Concordat",
   "zh": "宗教传教协约"
  },
+ "treaty_name_restitution_accord": {
+  "en": "Restitution Accord",
+  "zh": "归还与赔偿协议"
+ },
+ "treaty_name_security_cooperation": {
+  "en": "Security Accord of $SIGNING_LOCATION$",
+  "zh": "$SIGNING_LOCATION$安全协议"
+ },
  "treaty_name_sphere_of_cooperation_accord": {
   "en": "Accord on Cooperative Partnership",
   "zh": "合作伙伴关系协议"
+ },
+ "treaty_name_status_of_forces_agreement": {
+  "en": "Status of Forces Agreement",
+  "zh": "驻军地位协定"
+ },
+ "treaty_name_strategic_arms_limitation_treaty": {
+  "en": "Strategic Arms Limitation Treaty",
+  "zh": "限制战略武器条约"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

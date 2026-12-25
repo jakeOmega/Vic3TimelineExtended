@@ -15,6 +15,14 @@
   "en": "Civil Rights",
   "ko": "시민권"
  },
+ "movement_corpocratic": {
+  "en": "Corpocratic Movement",
+  "ko": "기업지배주의 운동"
+ },
+ "movement_corpocratic_short": {
+  "en": "Corpocratic",
+  "ko": "기업지배주의"
+ },
  "movement_crushed_assimilation_drive_modifier": {
   "en": "Assimilation Drive",
   "ko": "융화 강행"

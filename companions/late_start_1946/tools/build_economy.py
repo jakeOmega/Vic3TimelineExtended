@@ -79,12 +79,18 @@ RICH = 45                   # the wealth of landowners and capitalists: 43 in Ch
 PLOT = 0.23                 # and what a peasant grows and sells
 WORKING = 0.30              # the share of people who work on day one (WORKING_ADULT_RATIO_BASE in zz_te_late_start_defines.txt)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
+OUT = 0.04                  # and the part the land leaves without work, where data/unemployment.csv has no figure
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 FREIGHT = 150               # what a level of a trade center carries a week
+CLERKS = 1000               # the jobs in it
+SELLERS = 0.8               # the part of its trade a country in data/exports.csv gets centers for: more could not pay their staff
 GRID = "building_grid_transfer_station"
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms,
 FEW_SHOPS = {"RUS": 100}    # and where te_late_start_few_shops makes it more
+# Countries whose tables have a row for each state, with its own work. Each is balanced as one, since split by income each
+# industry goes wholly to one part (Japan's textiles to Kyushu and none to Osaka), and factories go where the rows say
+BY_STATE = {"BOL", "CHI", "HND", "JAP", "PCN", "PHI"}
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 
@@ -300,6 +306,7 @@ class Territory:
     recipes: list[Recipe] = field(default_factory=list)
     levels: np.ndarray | None = None
     soldiers: float = 0.0
+    clerks: float = 0.0                 # the workers in its trade centers, counted for the countries in data/exports.csv
     living: float = 1.0                 # what it can afford, against what its income suggests
     rich: float = 0.0                   # the landowners and capitalists in its manor houses and financial districts
 
@@ -432,10 +439,11 @@ def territories() -> list[Territory]:
 
 
 def zones() -> list[Territory]:
-    """The territories, with those of one owner and like income joined, which is enough to balance a market."""
+    """The territories, with those of one owner and like income joined, which is enough to balance a market. A country in
+    BY_STATE is one."""
     alike: dict[tuple[str, int], list[Territory]] = defaultdict(list)
     for t in territories():
-        alike[t.owner, round(math.log2(t.gdp))].append(t)
+        alike[t.owner, 0 if t.owner in BY_STATE else round(math.log2(t.gdp))].append(t)
     nations = {r["tag"]: r for g in GROUPS for r in build_nations.read_rows("nations", g)}
     found = []
     for (tag, _), rows in alike.items():
@@ -672,13 +680,16 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 few = max(few, MILLS * sum(targets[3 * j + 1] for j in ours) / max(work[:, i].sum() for i in own))
             if own and few:
                 floors.append((own, min(few, sum(members[j].cap(building) for j in ours if lists[j]))))
+            for j in ours:                      # and those known to have stood in its states
+                if known := sum(works().get((tag, building, s), 0) for s in members[j].people):
+                    floors.append((lists[j], min(known, members[j].cap(building))))
     kept = lil_matrix((len(floors), n))
     for k, (own, _) in enumerate(floors):
         kept[k, own] = -1
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
-        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - sum(x * r.jobs for _, x, r in offices(t)))
+        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - t.clerks - sum(x * r.jobs for _, x, r in offices(t)))
         for i, r in enumerate(t.recipes, starts[j]):
             staff[j, i] = r.jobs + staff_of_owners(r.building, t.laws)
     acres = np.array([sum(round(land_of(s) * t.share[s]) for s in t.people) for t in members])
@@ -740,6 +751,13 @@ def wells() -> dict[str, float]:
 
 
 @cache
+def works() -> dict[tuple[str, str, str], int]:
+    """{(country, building, state): levels}: works known to have run in 1946 that no sum over a market would build, such as
+    a mine that sold all it dug abroad, from data/works.csv."""
+    return {(r["tag"], f"building_{r['building']}", r["state"]): int(r["levels"]) for r in build_map.read_table(DATA / "works.csv")}
+
+
+@cache
 def measured() -> dict[str, float]:
     """{country: how much more or less to build than its income asks}, from how rich the last test games showed it beside
     the United States, a month in and a year and a half in, and the factor that game's files were built with
@@ -761,10 +779,11 @@ def gold() -> dict[str, int]:
 
 
 def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
-    """What each market would buy from the others (positive) and sell to them, for goods tied to land."""
+    """What each market would buy from the others (positive) and sell to them, for goods tied to land. What the works in
+    data/works.csv make beyond their own market's use is sold first."""
     flows: dict[str, dict[str, float]] = defaultdict(dict)
     for good in TRADED:
-        short, spare = {}, {}
+        short, spare, firm = {}, {}, {}
         for tag, members in found.items():
             made, _ = books[tag].get(good, (0.0, 0.0))
             wish = sum(wants(t, {}).get(good, 0) * t.living - t.garden.get(good, 0) for t in members)
@@ -781,14 +800,41 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
             spare[tag] = min(max(0.0, sum(best.values()) - made) * 0.5, workers * 0.04)
             if good == "oil":       # known by country, and few hands and little money of their own drew it
                 spare[tag] = max(0.0, wells()[tag] - wish - use)
+            dug = sum(n * max((r.goods.get(good, 0) for r in t.recipes if r.building == building), default=0.0)
+                      for (owner, building, s), n in works().items() if owner == tag for t in members if s in t.people)
+            firm[tag] = 0.0 if good == "oil" else min(max(0.0, made - wish - use), max(0.0, dug))
         moved = min(sum(short.values()) * (1 if good == "oil" else 0.6), sum(spare.values()))
         if moved <= 0:
             continue
+        first = min(1.0, moved / sum(firm.values())) if any(firm.values()) else 0.0
+        rest = moved - first * sum(firm.values())
         for tag in found:
-            flow = moved * (short[tag] / sum(short.values()) - spare[tag] / sum(spare.values()))
+            flow = moved * short[tag] / sum(short.values()) - first * firm[tag] - rest * spare[tag] / sum(spare.values())
             if abs(flow) > 1:
                 flows[tag][good] = flow
     return flows
+
+
+@cache
+def specialties() -> dict[str, dict[str, float]]:
+    """{country: {good: its share of what the country sold abroad}}, from data/exports.csv."""
+    found = {}
+    for r in build_map.read_table(DATA / "exports.csv"):
+        parts = {good: float(n) for good, n in (part.split("=") for part in build_map.tags(r["goods"]))}
+        found[r["tag"]] = {good: n / sum(parts.values()) for good, n in parts.items()}
+    return found
+
+
+def paid_for(flows: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """The flows, with the countries in data/exports.csv selling enough of what they sold in fact to pay for all they buy.
+    Nobody is made to buy it: beside what the world uses it is little."""
+    found = {tag: defaultdict(float, flow) for tag, flow in flows.items()}
+    for tag, shares in specialties().items():
+        flow = found.setdefault(tag, defaultdict(float))
+        bill = max(0.0, sum(price(good) * n for good, n in flow.items()))
+        for good, share in shares.items():
+            flow[good] -= bill * share / price(good)
+    return found
 
 
 def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
@@ -797,7 +843,7 @@ def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[
     for tag, flow in flows.items():
         for good, amount in flow.items():
             net[within[tag]][good] += amount
-    return {tag: sum(map(abs, flow.values())) / FREIGHT for tag, flow in net.items()}
+    return {tag: sum(map(abs, flow.values())) / FREIGHT * (SELLERS if tag in specialties() else 1) for tag, flow in net.items()}
 
 
 def arms() -> dict[str, dict[str, float]]:
@@ -859,7 +905,10 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         jobs = []
         for tag, members in found.items():
             flow, need = flows.get(tag, {}), dict(needs_of[tag])
-            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * traders(flows, within).get(tag, 0)
+            houses = traders(flows, within).get(tag, 0)
+            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * houses
+            for t in members if tag in specialties() else ():
+                t.clerks = CLERKS * houses * t.population / people[tag]
             jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()}))
         books = {}
         for (tag, members), (book, answers) in zip(found.items(), pool.map(solved, jobs)):
@@ -875,7 +924,10 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         for t in places:
             at_scale(t)
         books = balance({})
-        flows = trade(found, books)
+        first = trade(found, books)
+        # The materials for what they sell come from abroad too, so trade is settled again with that on order
+        ordered = {tag: {good: n - first.get(tag, {}).get(good, 0.0) for good, n in flow.items()} for tag, flow in paid_for(first).items()}
+        flows = paid_for(trade(found, balance(ordered)))
         books = balance(flows)
         # A market short of what it promised to sell sells less, and the buyers get that much less
         for good in {good for flow in flows.values() for good in flow}:
@@ -1020,6 +1072,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
     late = ("building_power_plant", "building_railway")
     left = dict.fromkeys(states, 0.0)               # arable land in use
     busy = dict.fromkeys(states, 0.0)               # and people at work on the land and in mines
+    dug = dict.fromkeys(states, 0.0)                # and in mines alone
     hands: dict[str, float] = {}
     tied = FARMS | WILD | MINES
     for building, options in sorted(wanted.items(), key=lambda e: (e[0] not in tied, e[0])):
@@ -1037,10 +1090,14 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
                 weights[s] = caps[s] = round(land[s]["caps"].get(building, 0) * share)
             else:
                 weights[s] = hands[s] * (t.industry if building in FACTORIES else max(0.05, 1 - t.farm))
+                if building in FACTORIES and zone.owner in BY_STATE:
+                    weights[s] = max(0.0, n * WORKING * t.industry - dug[s])
                 caps[s] = math.inf
                 if building in ("building_port", "building_shipyard") and not land[s]["port"]:
                     weights[s] = caps[s] = 0
-        levels = spread(sum(x for _, x in options), weights, caps)
+        known = {s: min(caps[s], works().get((zone.owner, building, s), 0)) for s in states}
+        rest = spread(sum(x for _, x in options) - sum(known.values()), weights, {s: caps[s] - known[s] for s in states})
+        levels = {s: known[s] + rest[s] for s in states}
         remaining, by_methods = {r.methods: x for r, x in options}, {r.methods: r for r, _ in options}
         for s in sorted(levels, key=lambda s: -levels[s]):
             if not levels[s]:
@@ -1049,6 +1106,7 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             remaining[best] -= levels[s]
             best = by_methods[best]
             busy[s] += levels[s] * best.jobs
+            dug[s] += levels[s] * best.jobs * (building in MINES)
             if building in FARMS:
                 left[s] += levels[s]
             for good, amount in best.goods.items():
@@ -1198,15 +1256,33 @@ def farmland() -> dict[str, int]:
     return found
 
 
+@cache
+def out_of_work() -> dict[str, tuple[float, float]]:
+    """{country: (the part of its workers to leave without work, the people who will come in the first two years)}."""
+    return {r["tag"]: (float(r["idle"]) / 100, float(r["newcomers"]) * 1000)
+            for r in build_map.read_table(DATA / "unemployment.csv")}
+
+
+@cache
+def homes() -> dict[str, float]:
+    """{country: its people}"""
+    found: dict[str, float] = defaultdict(float)
+    for t in territories():
+        found[t.owner] += t.population
+    return dict(found)
+
+
 def free_land(zone: Territory, state: str, people: float, sites: list[Site]) -> float:
     """The arable land, before technology, that a country's part of a state needs for its farms and for everyone there
-    without another job to live off."""
+    without another job to live off, newcomers too, but for those who were really out of work (data/unemployment.csv)."""
+    out, newcomers = out_of_work().get(zone.owner, (OUT, 0.0))
+    people *= 1 + newcomers / homes()[zone.owner]
     jobs = sum(b.levels * (sum(method(m).jobs for m in b.methods) + staff_of_owners(b.building, zone.laws)) for b in sites)
     towns = [(r, x) for r, x in zip(zone.recipes, zone.levels) if r.building == "building_urban_center"]
     if levels := sum(x for _, x in towns):
         jobs += sum(b.levels * urbanization(b.building) for b in sites) / town_size(zone.owner) * sum(r.jobs * x for r, x in towns) / levels
     farms = sum(b.levels for b in sites if b.building in FARMS)
-    return (farms + max(0.0, people * WORKING * (1 - IDLE) - jobs) / plot(state)) / zone.growth
+    return (farms + max(0.0, people * WORKING * (1 - out) - jobs) / plot(state)) / zone.growth
 
 
 def more_land(acres: dict[str, tuple[float, float]]) -> dict[str, int]:

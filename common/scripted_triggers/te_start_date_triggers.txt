@@ -1,5 +1,5 @@
-﻿# The start date, in one place, so that a companion mod with another start date (companions/late_start_1946) can replace
-# this file and leave the rules that read it alone.
+﻿# What depends on the start date, in one place, so that a companion mod with another start date (companions/late_start_1946)
+# can replace this file (same path, every trigger here defined) and leave the rules that read it alone.
 # Any scope. True after the day the game starts on. History's activate_law lines fire the law hooks on that day, so a rule
 # about laws enacted in play tests this first. Vanilla tells the start apart the same way (01_character_ideologies.txt).
 te_past_start_date = {

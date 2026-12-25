@@ -71,6 +71,12 @@ GENERATED_RESTATEMENTS = {
         "vanilla's; the Spain and Portugal two-party term, French legitimism and the antebellum "
         "Northern and Southern interests are vanilla's"
     ),
+    **{f"common/parties/{party}_party.txt": (
+        "gen_party_names copies vanilla's party file whole to put the mod's names ahead of vanilla's, and "
+        "test_party_names holds the rest of the copy to vanilla's; the one part culture its own names test, "
+        "German, comes with cm_german"
+    ) for party in ("agrarian", "communist", "conservative", "fascist", "free_trade", "liberal", "radical",
+                    "religious", "socialist")},
     "common/scripted_triggers/00_a_te_hybrid_dress_triggers.txt": (
         "gen_assimilation_cultures restates 32 of vanilla's clothes triggers so that a hybrid culture answers each "
         "culture test as its language's reference culture does; every culture named in them is vanilla's own test, "

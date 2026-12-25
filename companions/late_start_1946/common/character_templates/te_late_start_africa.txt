@@ -237,3 +237,42 @@ te_late_start_SAF_evered_poole = {
 	home_region = STATE_CAPE_COLONY
 	traits = { meticulous experienced_offensive_planner }
 }
+te_late_start_SAF_alfred_xuma = {
+	first_name = te_late_start_alfred
+	last_name = te_late_start_xuma
+	historical = yes
+	birth_date = 1893.3.8
+	is_agitator = yes
+	culture = cu:xhosa
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_EASTERN_CAPE
+	traits = { erudite tactful basic_political_operator }
+}
+te_late_start_SAF_anton_lembede = {
+	first_name = te_late_start_anton
+	last_name = te_late_start_lembede
+	historical = yes
+	birth_date = 1914.3.21
+	is_agitator = yes
+	culture = cu:zulu
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_sovereignist_leader
+	home_region = STATE_ZULULAND
+	traits = { erudite inspirational_orator }
+}
+te_late_start_SAF_j_b_marks = {
+	first_name = te_late_start_j_b
+	last_name = te_late_start_marks
+	historical = yes
+	birth_date = 1903.3.21
+	is_agitator = yes
+	culture = cu:tswana
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_TRANSVAAL
+	traits = { persistent basic_political_operator }
+}

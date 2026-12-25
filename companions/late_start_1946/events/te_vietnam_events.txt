@@ -96,7 +96,10 @@ te_vietnam.2 = {
 		create_bidirectional_truce = { country = c:FRA months = 8 }
 		change_relations = { country = c:FRA value = 20 }
 		te_vietnam_hanoi_murmurs = { SHARE = 0.03 }
-		hidden_effect = { te_vietnam_add_talks_entry = yes }
+		hidden_effect = {
+			set_global_variable = te_vietnam_signed
+			te_vietnam_add_talks_entry = yes
+		}
 		ai_chance = {
 			base = 20
 		}
@@ -134,7 +137,15 @@ te_vietnam.3 = {
 	placement = ROOT
 
 	title = te_vietnam.3.t
-	desc = te_vietnam.3.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.3.d_unsigned
+				trigger = { NOT = { has_global_variable = te_vietnam_signed } }
+			}
+			desc = te_vietnam.3.d
+		}
+	}
 	flavor = te_vietnam.3.f
 
 	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
@@ -204,7 +215,15 @@ te_vietnam.4 = {
 	placement = ROOT
 
 	title = te_vietnam.4.t
-	desc = te_vietnam.4.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.4.d_voted
+				trigger = { has_global_variable = te_vietnam_south_voted }
+			}
+			desc = te_vietnam.4.d
+		}
+	}
 	flavor = te_vietnam.4.f
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
@@ -397,9 +416,33 @@ te_vietnam.7 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_vietnam.7.t
-	desc = te_vietnam.7.d
-	flavor = te_vietnam.7.f
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.t_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.d_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.7.f_again
+				trigger = { has_global_variable = te_vietnam_second_clash }
+			}
+			desc = te_vietnam.7.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -438,6 +481,7 @@ te_vietnam.7 = {
 
 	option = {
 		name = te_vietnam.7.b
+		trigger = { NOT = { has_global_variable = te_vietnam_second_clash } }
 		custom_tooltip = te_vietnam_tt_share_customs
 		te_vietnam_talks_up = { BY = 20 }
 		te_vietnam_tell = { NEWS = 12 }
@@ -451,8 +495,26 @@ te_vietnam.7 = {
 		}
 	}
 
+	# The same answer to the second clash, which is about a road
+	option = {
+		name = te_vietnam.7.e
+		trigger = { has_global_variable = te_vietnam_second_clash }
+		custom_tooltip = te_vietnam_tt_share_road
+		te_vietnam_talks_up = { BY = 20 }
+		te_vietnam_tell = { NEWS = 15 }
+		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_vietnam_left_in_office = yes }
+				add = 3
+			}
+		}
+	}
+
 	option = {
 		name = te_vietnam.7.c
+		trigger = { has_global_variable = te_vietnam_admiral }
 		te_vietnam_talks_up = { BY = 20 }
 		te_vietnam_recall_admiral = yes
 		te_vietnam_tell = { NEWS = 14 }
@@ -728,6 +790,7 @@ te_vietnam.12 = {
 
 	option = {
 		name = te_vietnam.12.b
+		trigger = { te_vietnam_may_propose = yes }
 		custom_tooltip = te_vietnam_tt_talk_to_hanoi
 		te_vietnam_tell = { NEWS = 24 }
 		ig:ig_armed_forces ?= { add_modifier = { name = ig_approval_negative_modifier months = 24 } }
@@ -886,12 +949,20 @@ te_vietnam.14 = {
 
 	option = {
 		name = te_vietnam.14.b
-		custom_tooltip = te_vietnam_tt_usa_conference
 		if = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -15 }
 		}
-		c:FRA = { trigger_event = { id = te_vietnam.15 popup = yes } }
+		if = {
+			limit = { te_vietnam_may_propose = yes }
+			custom_tooltip = te_vietnam_tt_usa_conference
+			# It stands in for the question that France's own weariness would bring
+			hidden_effect = { set_global_variable = { name = te_vietnam_weary value = 1 days = 540 } }
+			c:FRA = { trigger_event = { id = te_vietnam.15 popup = yes } }
+		}
+		else = {
+			custom_tooltip = te_vietnam_tt_usa_conference_on
+		}
 		ai_chance = {
 			base = 4
 		}
@@ -1150,7 +1221,15 @@ te_vietnam.19 = {
 	placement = ROOT
 
 	title = te_vietnam.19.t
-	desc = te_vietnam.19.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.19.d_again
+				trigger = { has_global_variable = te_vietnam_put_off }
+			}
+			desc = te_vietnam.19.d
+		}
+	}
 	flavor = te_vietnam.19.f
 
 	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
