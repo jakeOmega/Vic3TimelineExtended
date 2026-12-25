@@ -122,4 +122,26 @@ TREATIES = {
 			{ article = defensive_pact }
 		}
 	}
+	create_treaty = {
+		name = te_modern_start_treaty_abkhazia
+		first_country = c:RUS
+		second_country = c:ABK
+		is_draft = no
+		entered_into_force_on = 2015.3.5
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_turkish_guarantee
+		first_country = c:TUR
+		second_country = c:TNC
+		is_draft = no
+		entered_into_force_on = 1983.11.15
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
 }
