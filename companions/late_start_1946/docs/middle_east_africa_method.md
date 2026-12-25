@@ -112,6 +112,9 @@ them station troops ends with them.
 
 ## Algeria
 
+War comes in 79% of games by the AI's weights, home rule in 18% and independence in 3%, over the steps of 1947, 1948 and 1954
+together. The twenty-fourth test game had home rule, the twenty-fifth the war.
+
 | Event | When | Answers, history first |
 |---|---|---|
 | `.110` The statute | September 1947 | Two colleges 14; one person, one vote 2; no assembly 3 |

@@ -150,7 +150,7 @@
  te_vietnam_tt_ultimatum:0 "Our ships shell the port and Vietnam is given terms: it submits, it fights or it looks for help."
  te_vietnam_tt_share_customs:0 "Both sides collect the duty, and the prisoners are exchanged."
  te_vietnam_tt_share_road:0 "Both sides man the posts on the airfield road, and the prisoners are exchanged."
- te_vietnam_tt_fight:0 "We open a [concept_diplomatic_play] against France that nobody else can add demands to. If neither side backs down, the war begins in a few weeks. We fight for the south. France fights to make us its [concept_protectorate]."
+ te_vietnam_tt_fight:0 "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate]."
  te_vietnam_tt_yield:0 "We become a [concept_protectorate] of France, and the south stays with French Indochina."
  te_vietnam_tt_appeal:0 "The United States can press France to talk. If it stays silent, we have the same terms to answer again."
  te_vietnam_tt_wait:0 "The draft goes back to the experts for at least six months."

@@ -292,7 +292,7 @@ story with nothing settled.
 Most campaigns see a war. It favors the Communists the longer it runs: the
 Nationalists' overstretch grows every four months, and each step costs their army
 4% of its strength and their government legitimacy. The Communists win back war
-support every month while less than a quarter of their land is occupied. As the
+support every month while less than two fifths of their land is occupied. As the
 Nationalists, win early or settle. As the Communists, hold your ground.
 
 The United States can ship arms to the Nationalists and the Soviet Union to the
@@ -319,8 +319,10 @@ France can Recall the High Commissioner or Send Rice to Tonkin, for 5
 points each. Vietnam can Restrain the Militias for 5 or Go to Paris in
 Person for 10. Each has a price at home.
 
-The War in Indochina isn't decided by occupation. One side has to give up or the
-two have to agree. After a year of war, either can Propose a Conference, once
+The War in Indochina begins the day after Vietnam chooses to fight, and
+occupation doesn't decide it. One side has to give up or the two have to agree.
+Vietnam wins back war support every month while less than a quarter of its land is
+occupied, or three fifths if it fights from the hills. After a year of war, either can Propose a Conference, once
 a year. After a year and a half France may set up a State of Vietnam under the
 former emperor, after two years the Communist powers may arm Hanoi, and from the
 third year the United States may pay part of the French bill. After four years, or

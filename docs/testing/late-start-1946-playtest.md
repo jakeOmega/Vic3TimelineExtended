@@ -44,13 +44,21 @@ What the twenty-fifth plays first:
 | No treaty of 1947 to 1954 but NATO existed (24th) | Dunkirk, Rio, Brussels, ANZUS and the Balkan pact (`te_pact46`). `TE_LATE_START ... signed` lines give the dates; `is asked about an attack on` and `joins a friend's war` lines name every use of them. Watch for a power that joins a small war more than once in a game |
 | Moscow was bound to defend Yugoslavia after their break (24th) | It renounces the pact in te_ecw.42, with a truce of six years |
 
+After the twenty-fifth, for the next long game:
+
+| Seen before | Changed |
+|---|---|
+| Vietnam's talks closed with French terms in October and November 1946 (24th, 25th). In the 24th Hanoi's AI backed down while its play still ran | The play becomes a war the next day (`te_late_start.32`), and the AI gives way to the ultimatum less often. Look for `late_start_vietnam_war`, then the monthly `Vietnam month=` lines: does the war last two years or more, and who gives in? If Hanoi still gives in within a year, raise the limits in `te_vietnam_hills_hold`; if neither side ever does, look for te_vietnam.15 from month 48 |
+| The Communists had won no war in China: the Nationalists won the 23rd in April 1949 and the 25th in May 1948, and the 24th ended in a line | Armed Villages gives 30% on attack and 75% on defense, and they regain war support up to 40% occupied. They should win about as often as not, after two years or more. If they win every time and early, go halfway back |
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
   to 0.46 in Finland between 1948 and 1955. Finland's trade centers are 18% staffed and Switzerland's 33%, and fruit, tobacco,
   copper, rubber and coffee cost far too much there.
 - Both Chinas stand still from 1948: the Communists' GDP falls by a quarter.
-- Algeria chose home rule in the first month, a less likely answer, so its war is still unplayed.
+- Algeria chose home rule in the 24th, which comes in 18% of games. Its war ran in the 25th, at a strength of 45 and a patience
+  of 84 on January 1, 1956.
 
 ## How to run
 
@@ -101,9 +109,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
 | `late_start_aid` | Two months into the Marshall Plan, money has been paid and a member has the entry | Nothing spent: `te_ecw_pay_aid`. No entry: event `te_ecw.16` didn't reach the members |
 | `late_start_berlin` | The airlift has begun, the US has its entry and the USSR the blockade's | `te_ecw_add_entry` |
-| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, which is about half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so. The fallback is a truce and `end=7` |
+| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, a third to a half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so and `te_late_start.32` did nothing. The fallback is a truce and `end=7` |
 | `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
-| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Removed goals and exhausted war support don't end a war. The map changes anyway after nine months; end the war with a capitulation instead |
+| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Neither `end_play` nor, from the month after, removed goals and exhausted war support ended the war. The map changes anyway after nine months; end the war with a capitulation instead |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |

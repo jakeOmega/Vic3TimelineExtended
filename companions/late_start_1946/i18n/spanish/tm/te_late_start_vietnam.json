@@ -844,8 +844,8 @@
   "es": "Ha pasado al menos un año desde el último viaje"
  },
  "te_vietnam_tt_fight": {
-  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. If neither side backs down, the war begins in a few weeks. We fight for the south. France fights to make us its [concept_protectorate].",
-  "es": "Abrimos una [concept_diplomatic_play|l] contra Francia a la que nadie más puede añadir exigencias. Si ninguna de las partes cede, la guerra comienza en unas semanas. Nosotros luchamos por el sur. Francia lucha para hacernos su [concept_protectorate|l]."
+  "en": "We open a [concept_diplomatic_play] against France that nobody else can add demands to. War breaks out the next day. We fight for the south. France fights to make us its [concept_protectorate].",
+  "es": "Abrimos una [concept_diplomatic_play|l] contra Francia a la que nadie más puede añadir exigencias. La guerra estalla al día siguiente. Nosotros luchamos por el sur. Francia lucha para hacernos su [concept_protectorate|l]."
  },
  "te_vietnam_tt_fleet_sails": {
   "en": "Our troops land in the north without an agreement. The talks go on from a worse start.",

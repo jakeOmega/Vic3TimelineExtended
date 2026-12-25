@@ -467,7 +467,7 @@ te_vietnam.7 = {
 		change_relations = { country = c:VNM value = -40 }
 		c:VNM = { trigger_event = { id = te_vietnam.8 popup = yes } }
 		ai_chance = {
-			base = 20
+			base = 26
 			modifier = {
 				trigger = { te_vietnam_left_in_office = yes }
 				add = -4
@@ -557,7 +557,7 @@ te_vietnam.8 = {
 		custom_tooltip = te_vietnam_tt_fight
 		te_vietnam_open_war = yes
 		ai_chance = {
-			base = 20
+			base = 30
 		}
 	}
 

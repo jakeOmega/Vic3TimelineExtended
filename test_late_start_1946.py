@@ -1093,7 +1093,7 @@ class SystemsTest(unittest.TestCase):
             self.assertIn(pair, may_fight)
         event = read("events/te_late_start_events.txt").split("te_late_start.32 = {")[1]
         hurried = set(re.findall(r"is_diplomatic_play_type = (dp_\w+)", event.split("set_war = yes")[0]))
-        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects")
+        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects", "te_vietnam_effects")
                    for m in re.finditer(r"type = (dp_\w+).*?te_late_start\.32 days = 1",
                                         read(f"common/scripted_effects/{name}.txt"), re.S)}
         self.assertEqual(hurried, openers)
