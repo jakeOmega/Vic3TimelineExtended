@@ -17,3 +17,29 @@ months of war, and Israel and the Palestinians at +23.
   ([NPR](https://www.npr.org/2025/12/27/g-s1-103785/thailand-cambodia-new-ceasefire-agreement)).
 - **To watch:** bad relations may make an AI with a claim likelier to go to war. No new war began in the fifth game, without them.
 - **Morocco and Western Sahara** have a truce for ten years: [forces_method.md](forces_method.md).
+
+## Embargoes
+
+`data/ties/embargoes.csv` lists the 14 embargoes in force on January 1, 2026, each with a source, and the same tool writes them to
+`common/history/diplomacy/te_modern_start_ties_embargoes.txt`. Not played yet.
+
+- **On Russia:** the United States, the EU, Britain, Canada, Japan, Australia and Norway. **On Iran:** the United States, and since the
+  UN's sanctions came back in September 2025 the EU and Britain. **On North Korea:** the United States, South Korea and Japan.
+  **On Cuba:** the United States alone; 165 countries voted in October 2025 for ending it.
+- **Germany holds the EU's.** The game allows no embargo to a member of a customs union other than its leader. The union shares one
+  market, so Germany's should cover all of it.
+- **Left out:** Switzerland, New Zealand, South Korea, Taiwan and Singapore, whose measures against Russia are narrower; Ukraine, whose
+  war already costs trade three quarters as much; and everyone but the three neighbors and rivals on North Korea, though the UN's
+  sanctions bind all. China, India and Turkey keep trading with Russia.
+- **What it does to trade: little.** An embargo in the game doesn't forbid trade. It halves how much the two sides' trade centers
+  prefer each other, and takes a point of trade advantage from the target for each percent of its trade that goes to a country
+  with an embargo on it; a full 100 points move the price by a quarter. By trade center levels in the fifth test game in September
+  2026, the makers hold about 23% of the trade outside Russia, 19% outside Iran, 8% outside North Korea and 7% outside Cuba. If trade
+  followed those shares, the targets would sell at prices about 6%, 5%, 2% and 2% worse. The makers lose no advantage. Real sanctions
+  did far more: Russia's share of the EU's imports fell from 9.2% to 1.0%
+  ([Eurostat's figures](https://sofiaglobe.com/2026/02/24/eurostat-90-drop-in-eu-imports-from-russia-between-q1-2022-and-q4-2025/)).
+- **Influence:** each embargo costs its maker 100. The Standing Sanctions modifier gives it back for five years.
+- **How long they last:** none can be broken for 12 months. After that the AI drops one unless relations are hostile (-80 or less),
+  and an embargo itself worsens relations every day.
+- **To watch:** that slide in relations could make a war or a nuclear threat likelier, above all between Russia and the West. The
+  self-check `modern_start_embargoes` in March 2026 names any that didn't last, for instance for want of an interest in the region.
