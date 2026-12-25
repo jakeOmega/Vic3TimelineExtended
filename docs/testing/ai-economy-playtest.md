@@ -477,6 +477,15 @@ The test build of § AI law cadence's second read (`bdc33ca56`, with this change
 - **Construction in the 1840s**, the 20 largest of each year, yearly means, against the two games on earlier builds (`dab9335f1` / `81b947368` / `bdc33ca56`): government points used a week 203 / 251 / 277, private 348 / 354 / 399; buying any construction 54 / 87 / 83% of readings; GDP in 1849 436 / 445 / 450 million, building levels 37,614 / 37,382 / 38,249. The third build differs from the second by this change, #1867's law cadence and the rest of the test build's PRs, so no single one is read here.
 - **Not evidence for or against this change yet.** No version-1 field reads the sector's staffing, so neither earlier game can be set beside the table, and this is one game of fourteen years, all of it on Wooden and Iron-Frame Buildings: the middle tiers' row is unread.
 
+## The Construction Sector's method (2026-12-25)
+
+The AI now picks the sector's method by profit, not output (`construction.md`, "The AI picks the sector's method by profit"). No self-check: a method group's rule can't be read from script.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Staffing by method.** From saves every ten years, AI `building_construction_sector` levels and staffed levels under each base method, for the 20 largest economies (`building_manager`: employment against jobs, and the method); the probe's table 1f gives staffing and the method mix apart. Against the 1946 start's China in January 1950: 41.5 of 84 levels staffed on Steel-Frame. | No method much worse staffed than the one before it in the same country. | Dearer methods still half empty: the AI's score isn't a level's profit as assumed; read a state's wage offer against its input prices. |
+| **Not stuck.** The share of levels on the newest method the country has unlocked, five years after it could use it. | Most levels, wherever the good sells at or above base. | Old methods kept at good prices: lower the bar with an `ai_value` on the newer tiers, or put `most_productive` back. |
+
 ## The AI's reserve gate: 0.02 (#1877, 2026-11-16)
 
 `NAI.CONSTRUCTION_RESERVES_NEW_CONSTRUCTIONS` is 0.02 in the mod's `extra_defines.txt` (vanilla 0.1): the engine's AI queues a new construction once its gold reserves stay at a fiftieth of their limit after the cost, not a tenth. Why, the table of what each value lets through and what the gate cannot reach (a country in debt holds no reserves): `docs/systems/mod_systems/ai.md` § AI Government Construction, *The reserve gate lowered to 0.02*. Nothing has been run in the game.
