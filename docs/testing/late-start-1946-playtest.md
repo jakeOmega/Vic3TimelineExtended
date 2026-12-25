@@ -67,6 +67,14 @@ From the balance pass, unplayed (the first game after the twenty-fifth):
   117 construction sectors instead of 71 for the Nationalists and 35 instead of 21 for the Communists, at the
   state's cost. Construction should start about 10% over its base price there, not 40%, and GDP should also grow where the war
   drags on. If the AI closes the new sectors within a year for want of money, that, not builders, is what holds China back.
+  In the twenty-fifth the Nationalists' sectors were short of staff, not levels: 21 of 71 staffed in January 1948 and 55 of 97 in
+  January 1950, with the Communists' 22 full. All of China starts on iron frames; the Nationalists' AI moved most of its sectors
+  to steel frames within two years, and those are the empty ones (5.5 of 53, then 41.5 of 84). Trained machinists shouldn't be
+  what's missing: worked out from the main mod's formulas and the tables' literacy, every Chinese state has several times what
+  its jobs ask for, on steel frames too. Trained officials may be short where literacy is 20% (Guangxi, northern Anhui), but
+  iron frames ask for almost as many, and Liaoning (0.8 of 8) and Formosa (0.7 of 5) have plenty. In 1947 little was
+  being built (96 construction a week asked for, 585 in June 1948), which may explain that January but not 1950. So the cause is
+  open. If the Nationalists' sectors are under two thirds staffed again in 1950, the added ones did nothing: go back to 71.
 - **America's workers.** 7% more of them in 1954 than before. Expect 5% to 8% as peasants or out of work together from 1951, not 1% to 3%.
   Over 12%, bring `te_late_start_home_and_college` back toward 240 months.
 - **Italy's south.** About 7% to 8% without work from Campania and Abruzzo to Sicily in the first months.
