@@ -42,6 +42,7 @@ ch_spv_holy_places_modifier = {
 ch_spv_new_revelation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_conversion_mult = 0.5
+	country_acceptance_state_religion_add = 5
 }
 
 ch_spv_laureates_modifier = {
@@ -53,8 +54,8 @@ ch_spv_laureates_modifier = {
 
 ch_spv_haute_couture_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_prestige_mult = 0.06
-	goods_output_luxury_clothes_mult = 0.15
+	country_prestige_mult = 0.04
+	goods_output_luxury_clothes_mult = 0.3
 }
 
 ch_spv_tea_ceremony_modifier = {
@@ -82,9 +83,9 @@ ch_spv_spice_table_modifier = {
 
 ch_spv_opera_season_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_prestige_mult = 0.03
 	country_ch_soft_power_income_add = 1
-	interest_group_ig_intelligentsia_approval_add = 1
+	goods_output_services_mult = 0.05
+	goods_output_fine_art_mult = 0.1
 }
 
 ch_spv_carnival_republic_modifier = {

@@ -137,10 +137,10 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
   | The New Tongue | Language | `amendment_langreform_constructed` | assimilation +10%, cross-heritage assimilation +25%, relations speed +10% |
   | The Holy See | Faith | Catholic, Theocracy, holds Lazio with the Vatican | conversion +10%, influence +5%, relations speed +25% |
   | Keeper of the Holy Places | Faith | Muslim state religion, holds Hedjaz | loyalists from legitimacy +10%, conversion +10%, tourism +15% |
-  | A New Revelation | Faith | founded a custom religion (`te_cr_broke`) and keeps one | conversion +50% |
+  | A New Revelation | Faith | founded a custom religion (`te_cr_broke`) and keeps one | conversion +50%, acceptance of the state religion +5 |
   | Home of Laureates | Science | three accepted World Prizes in Science (`var:te_wp_science_won`, counted from this version on) | technology spread +10%, research +5%, Soft Power +1 |
-  | Haute Couture | Fashion | a company makes the prestige good (needs Charters of Commerce) | prestige +6%, luxury clothes +15% |
-  | The Opera Season | Music | the landmark La Scala or Teatro di San Carlo, or two monuments of the opera house form | prestige +3%, Soft Power +1, Intelligentsia approval +1 |
+  | Haute Couture | Fashion | a company makes the prestige good (needs Charters of Commerce) | prestige +4%, luxury clothes +30% |
+  | The Opera Season | Music | the landmark La Scala or Teatro di San Carlo, or two monuments of the opera house form | services +5%, fine art +10%, Soft Power +1 |
   | Carnival Republic | Music | Right of Assembly or Protected Speech, and Rio de Janeiro, Louisiana or Venetia holds 20% of our `bg_arts` levels (`ch_spv_arts_fifth`) | tourism +15%, loyalists from legitimacy +5% |
 
 - **Foremost** (`global_var:ch_sp_<k>_first`): the largest weight among those that slot it. A title only.
