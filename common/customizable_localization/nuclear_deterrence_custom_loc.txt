@@ -2519,3 +2519,14 @@ nd_alert_exchange_text = {
 		localization_key = nd_alert_exchange_live
 	}
 }
+nd_alert_freeze_over_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = nd_freeze_over_of } }
+		localization_key = nd_alert_freeze_over_gone
+	}
+	text = {
+		localization_key = nd_alert_freeze_over_live
+	}
+}
