@@ -322,14 +322,14 @@ you stop meeting it. Its slot, prize and establishment stay the same.
 
 | Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
 |---|---|---|---|
-| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries |
-| The Tea Ceremony | Cuisine | A company of yours makes Assam or China Tea, or you have a Chinese, Japanese or Korean heritage and are among the three largest tea makers | +25% tea output, +10% output of tourism and porcelain, +5% loyalists from legitimacy |
+| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries, +1 Soft Power a month |
+| The Tea Ceremony | Cuisine | A company of yours makes Assam or China Tea, or you have a Chinese, Japanese or Korean heritage and are among the three largest tea makers | +40% tea output, +10% output of tourism and porcelain, +5% loyalists from legitimacy |
 | The Coffeehouse | Cuisine | Your capital is in Austria, Eastern Thrace or Lower Egypt, under Right of Assembly or Protected Speech | +25% coffee output, +10% tourism output, +5% society research speed |
-| The Spice Table | Cuisine | A Sanskrit or Arabic heritage, and you are among the three largest grocery makers | +25% grocery output, +10% output of tea and coffee, +5% mass migration attraction |
+| The Spice Table | Cuisine | A Sanskrit or Arabic heritage, and you are among the three largest grocery makers | +25% grocery output, +10% output of tea and coffee, +5% migration attraction |
 | The Classical Revival | Language | Your language reform revived a classical language | +15% assimilation, +1 Soft Power a month |
 | The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
-| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
-| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +10% loyalists from legitimacy, +10% conversion, +15% tourism output |
+| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% influence, +5 legitimacy, +1 Soft Power a month |
+| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +25% tourism output, +10% loyalists from legitimacy, +10% conversion |
 | A New Revelation | Faith | You founded your state religion | +50% conversion, +5 acceptance for pops of the state religion |
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
 | Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +4% prestige, +30% luxury clothes output |

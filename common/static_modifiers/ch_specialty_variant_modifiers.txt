@@ -2,7 +2,7 @@
 # CULTURAL HEGEMONY: SPECIALTY VARIANTS, what each gives at full fit
 # Declared on je_cultural_hegemony at the specialty's fit while the country
 # has the variant (ch_spv_<specialty>), in place of ch_sp_<k>_modifier. Each
-# is worth about what the ordinary one is.
+# is rare, so usually worth more than the ordinary one, but not a pure upgrade.
 # ============================================================================
 
 ch_spv_classical_revival_modifier = {
@@ -23,20 +23,21 @@ ch_spv_wine_country_modifier = {
 	goods_output_tourism_mult = 0.1
 	goods_output_wine_mult = 0.3
 	goods_output_groceries_mult = 0.1
+	country_ch_soft_power_income_add = 1
 }
 
 ch_spv_holy_see_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_conversion_mult = 0.1
-	country_influence_mult = 0.05
-	country_improve_relations_speed_mult = 0.25
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = 5
+	country_ch_soft_power_income_add = 1
 }
 
 ch_spv_holy_places_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_loyalists_from_legitimacy_mult = 0.1
 	state_conversion_mult = 0.1
-	goods_output_tourism_mult = 0.15
+	goods_output_tourism_mult = 0.25
 }
 
 ch_spv_new_revelation_modifier = {
@@ -61,7 +62,7 @@ ch_spv_haute_couture_modifier = {
 ch_spv_tea_ceremony_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	goods_output_tourism_mult = 0.1
-	goods_output_tea_mult = 0.25
+	goods_output_tea_mult = 0.4
 	goods_output_porcelain_mult = 0.1
 	country_loyalists_from_legitimacy_mult = 0.05
 }
