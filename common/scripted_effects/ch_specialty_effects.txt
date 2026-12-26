@@ -1,6 +1,6 @@
 ﻿# ============================================================================
 # CULTURAL HEGEMONY: SPECIALTIES, the effects
-# See common/script_values/ch_specialty_values.txt. Eight effects, each taking
+# See common/script_values/ch_specialty_values.txt. Nine effects, each taking
 # the specialty's key where it needs one: a parameterized effect counts once
 # against the scripted-effect budget.
 # ============================================================================
@@ -1495,4 +1495,101 @@ ch_sp_row_write = {
 		}
 		add_to_variable_list = { name = ch_sp_rows target = var:ch_spr_$K$ }
 	}
+}
+
+# The one holder of the form $V$ (ch_specialty_variant_triggers.txt), at the
+# census. The holder is the country with ch_spv_holds_$V$: a country variable,
+# so a civil war's winner keeps it. It stays the holder while it passes
+# ch_spv_may_$V$, until another has ch_spv_rival_lead times its score at two
+# counts in a row (ch_spv_rival_$V$, the month of the first).
+# global_var:ch_spv_holder_$V$ names it for the texts.
+ch_spv_pick = {
+	set_global_variable = { name = ch_spv_top value = 0 }
+	remove_global_variable = ch_spv_top_who
+	remove_global_variable = ch_spv_now_who
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = ch_spv_holds_$V$
+				ch_spv_may_$V$ = yes
+			}
+		}
+		if = {
+			limit = {
+				has_variable = ch_spv_holds_$V$
+				ch_spv_may_$V$ = yes
+				NOT = { has_global_variable = ch_spv_now_who }
+			}
+			set_global_variable = { name = ch_spv_now_who value = this }
+			set_global_variable = { name = ch_spv_now value = ch_spv_score_$V$ }
+		}
+		else = {
+			remove_variable = ch_spv_holds_$V$
+			remove_variable = ch_spv_rival_$V$
+			if = {
+				limit = { ch_spv_may_$V$ = yes }
+				set_variable = { name = ch_spv_n value = ch_spv_score_$V$ }
+				if = {
+					limit = { var:ch_spv_n > global_var:ch_spv_top }
+					set_global_variable = { name = ch_spv_top value = var:ch_spv_n }
+					set_global_variable = { name = ch_spv_top_who value = this }
+				}
+				remove_variable = ch_spv_n
+			}
+		}
+	}
+	if = {
+		limit = { has_global_variable = ch_spv_now_who }
+		global_var:ch_spv_now_who = {
+			if = {
+				limit = {
+					has_global_variable = ch_spv_top_who
+					global_var:ch_spv_top >= {
+						value = global_var:ch_spv_now
+						multiply = ch_spv_rival_lead
+					}
+				}
+				if = {
+					limit = { NOT = { has_variable = ch_spv_rival_$V$ } }
+					set_variable = { name = ch_spv_rival_$V$ value = te_history_month_index }
+				}
+				# the second yearly count, not one a war's end brought forward
+				else_if = {
+					limit = {
+						te_history_month_index >= {
+							value = var:ch_spv_rival_$V$
+							add = 11
+						}
+					}
+					remove_variable = ch_spv_rival_$V$
+					remove_variable = ch_spv_holds_$V$
+					remove_global_variable = ch_spv_now_who
+				}
+			}
+			else = {
+				remove_variable = ch_spv_rival_$V$
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = ch_spv_now_who }
+			has_global_variable = ch_spv_top_who
+		}
+		global_var:ch_spv_top_who = {
+			set_variable = { name = ch_spv_holds_$V$ value = yes }
+			set_global_variable = { name = ch_spv_now_who value = this }
+		}
+	}
+	remove_global_variable = ch_spv_holder_$V$
+	if = {
+		limit = { has_global_variable = ch_spv_now_who }
+		global_var:ch_spv_now_who = {
+			set_global_variable = { name = ch_spv_holder_$V$ value = this }
+		}
+	}
+	remove_global_variable = ch_spv_now_who
+	remove_global_variable = ch_spv_now
+	remove_global_variable = ch_spv_top_who
+	remove_global_variable = ch_spv_top
 }

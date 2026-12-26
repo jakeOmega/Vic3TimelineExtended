@@ -4,27 +4,47 @@ A variant (docs/systems/mod_systems/cultural_hegemony.md, "Variants") needs a tr
 script value, a modifier, a declaration, an "off" gate on the ordinary declaration and its texts. A new one adds a
 row to VARIANTS, and the failures are the checklist.
 """
+import json
 import re
 import unittest
 from pathlib import Path
 
 from test_cultural_hegemony_specialties import EFFECTS, JE, KEYS, LOC_DIR, WIDGET, block, gui_type, read
+from test_grand_monument_registry import BUILT, LANDMARKS
 
 ROOT = Path(__file__).resolve().parent
 TRIGGERS = ROOT / "common/scripted_triggers/ch_specialty_variant_triggers.txt"
 VALUES = ROOT / "common/script_values/ch_specialty_variant_values.txt"
 MODIFIERS = ROOT / "common/static_modifiers/ch_specialty_variant_modifiers.txt"
+CENSUS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
+EVENTS = ROOT / "common/scripted_effects/ch_world_event_effects.txt"
+ON_ACTIONS = ROOT / "common/on_actions/cultural_hegemony_on_actions.txt"
+CUSTOM_LOC = ROOT / "common/customizable_localization/cultural_hegemony_custom_loc.txt"
 PRIZES = ROOT / "common/scripted_effects/te_world_event_effects.txt"
 
 # specialty -> its variants, first match first
 VARIANTS = {
-    "cuisine": ("wine_country", "tea_ceremony", "coffeehouse", "spice_table"),
+    "cuisine": ("wine_country", "tea_ceremony", "coffeehouse", "spice_table", "fast_food_empire"),
     "language": ("classical_revival", "new_tongue"),
     "faith": ("holy_see", "holy_places", "new_revelation"),
     "science": ("laureates",),
-    "fashion": ("haute_couture",),
-    "music": ("opera_season", "carnival_republic"),
+    "fashion": ("haute_couture", "porcelain_road"),
+    "music": ("opera_season", "carnival_republic", "songs_of_the_diaspora"),
+    "art": ("treasures",),
+    "tourism": ("pilgrim_road",),
+    "finance": ("discreet_banking",),
+    "commerce": ("free_port",),
+    "industry": ("heroes_of_labor",),
+    "ideology": ("beacon_of_liberty",),
+    "prosperity": ("land_of_opportunity",),
+    "sport": ("hosts_of_the_games",),
+    "cinema": ("happiest_place",),
+    "digital": ("home_of_the_console",),
+    "space": ("cosmonauts_smile",),
 }
+# the forms one country has at a time, picked at the census by ch_spv_score_<name>
+ONE_HOLDER = ("treasures", "discreet_banking", "free_port", "heroes_of_labor", "land_of_opportunity", "hosts_of_the_games",
+              "fast_food_empire", "porcelain_road", "songs_of_the_diaspora")
 ALL = [(k, i, v) for k, variants in VARIANTS.items() for i, v in enumerate(variants, 1)]
 
 
@@ -80,9 +100,45 @@ class VariantTests(unittest.TestCase):
                                   self.loc[f"ch_spv_{k}_row_{part}"])
         for k in VARIANTS:
             self.assertIn(f'text = "ch_spv_{k}_row_name"', row)
-            self.assertIn(f'text = "ch_spv_{k}_name"', tiles)
+            # Digital Culture's tile has a shorter name for its ordinary form
+            tile = "tile" if k == "digital" else "name"
+            self.assertIn(f'text = "ch_spv_{k}_{tile}"', tiles)
             self.assertIn(f"$ch_spv_{k}_full$", self.loc[f"ch_sp_{k}_tt"])
-            self.assertIn(f"$ch_spv_{k}_row_full$", self.loc[f"ch_sp_{k}_pick_tt"])
+            self.assertIn(f"'ch_spv_{k}_ordinary'", self.loc[f"ch_spv_{k}_full"])
+            self.assertIn(f"'ch_spv_{k}_row_ordinary'", self.loc[f"ch_spv_{k}_row_full"])
+            for v in VARIANTS[k]:
+                self.assertIn(f"$ch_spv_{v}_reqs_panel$", self.loc[f"ch_spv_{k}_ordinary"])
+                self.assertIn(f"$ch_spv_{v}_reqs_row$", self.loc[f"ch_spv_{k}_row_ordinary"])
+
+    def test_each_condition_is_shown_met_or_not(self):
+        """ch_spv_ok_<form>_<n> repeats the trigger's conditions, and the texts mark each one."""
+        def flat(text):
+            return re.sub(r"\s+", " ", re.sub(r"#.*", "", text)).strip()
+
+        def body(text, name):
+            inner = block(text, name)
+            return flat(inner[inner.index("{") + 1:].rstrip().removesuffix("}"))
+
+        triggers, values = read(TRIGGERS), read(VALUES)
+        for _, _, v in ALL:
+            with self.subTest(form=v):
+                asked = body(triggers, f"ch_spv_{'may' if v in ONE_HOLDER else 'is'}_{v}")
+                shown, n = [], 1
+                while re.search(rf"(?m)^ch_spv_ok_{v}_{n} = ", values):
+                    part = body(values, f"ch_spv_ok_{v}_{n}")
+                    shown.append(re.fullmatch(r"value = 0 if = \{ limit = \{ (.*) \} add = 1 \}", part).group(1))
+                    self.assertIn(f"ScriptValue('ch_spv_ok_{v}_{n}')", self.loc[f"ch_spv_{v}_reqs_panel"])
+                    n += 1
+                entry = ["has_journal_entry = je_cultural_hegemony"] if v in ONE_HOLDER else []
+                self.assertEqual(asked, " ".join(entry + shown))
+
+    def test_a_row_shows_the_player_and_the_panel_its_country(self):
+        for key, text in self.loc.items():
+            if re.fullmatch(r"ch_spv_\w+_panel", key):
+                self.assertNotIn("GetPlayer", text, key)
+                row = key.removesuffix("_panel") + "_row"
+                self.assertEqual(re.sub(r"\bCountry\.(?=MakeScope|GetName|GetCustom)", "GetPlayer.", text).replace("_panel'", "_row'"),
+                                 self.loc[row], key)
 
     def test_the_revival_counts_every_revived_language(self):
         """The generic revival and the constructed language are not classical ones."""
@@ -101,6 +157,65 @@ class VariantTests(unittest.TestCase):
         accept = block(read(PRIZES), "te_wp_accept")
         self.assertRegex(accept, r"has_role = character_role_te_scientist[\s\S]*change_variable = \{ name = te_wp_science_won add = 1 \}")
         self.assertIn("var:te_wp_science_won >= 3", block(read(TRIGGERS), "ch_spv_is_laureates"))
+
+    def test_a_form_with_one_holder_is_picked_at_the_census(self):
+        triggers, values, census = read(TRIGGERS), read(VALUES), block(read(CENSUS), "ch_yearly_global_update")
+        self.assertEqual(tuple(re.findall(r"ch_spv_pick = \{ V = (\w+) \}", census)), ONE_HOLDER)
+        self.assertGreater(census.index("ch_spv_pick"), census.index("ch_sp_census_one = { K = space }"))
+        self.assertLess(census.index("ch_spv_pick"), census.index("ch_sp_ai_choose"))
+        self.assertEqual(sorted(re.findall(r"(?m)^ch_spv_may_(\w+) = \{", triggers)), sorted(ONE_HOLDER))
+        self.assertEqual(sorted(re.findall(r"(?m)^ch_spv_score_(\w+) = \{", values)), sorted(ONE_HOLDER))
+        for v in ONE_HOLDER:
+            with self.subTest(form=v):
+                holder = block(triggers, f"ch_spv_is_{v}")
+                self.assertIn(f"has_variable = ch_spv_holds_{v}", holder)
+                self.assertIn(f"ch_spv_may_{v} = yes", holder)
+                self.assertIn("has_journal_entry = je_cultural_hegemony", block(triggers, f"ch_spv_may_{v}"))
+                self.assertIn(f"global_var:ch_spv_holder_{v}", block(values, f"ch_spv_held_{v}"))
+                self.assertIn("$ch_spv_one_holder$", self.loc[f"ch_spv_{v}_full"])
+                held = self.loc[f"ch_spv_{v}_held_panel"]
+                self.assertIn(f"'ch_spv_{v}_held_panel'", self.loc[f"ch_spv_{v}_reqs_panel"])
+                for read_out in (f"'ch_spv_holder_{v}'", f"'ch_spv_shown_{v}'", f"'ch_spv_lead_{v}'", f"'ch_spv_need_{v}'"):
+                    self.assertIn(read_out, held)
+
+    def test_the_holder_changes_only_after_two_counts(self):
+        pick = block(read(EFFECTS), "ch_spv_pick")
+        self.assertRegex(pick, r"global_var:ch_spv_top >= \{\s+value = global_var:ch_spv_now\s+multiply = ch_spv_rival_lead\s+\}")
+        self.assertRegex(pick, r"value = var:ch_spv_rival_\$V\$\s+add = 11\s+\}\s+\}\s+remove_variable = ch_spv_rival_\$V\$\s+"
+                               r"remove_variable = ch_spv_holds_\$V\$")
+        self.assertIn("ch_spv_rival_lead = 1.25", read(VALUES))
+        self.assertIn("25% more at two yearly recounts in a row", self.loc["ch_spv_one_holder"])
+
+    def test_the_ancient_monuments_are_those_built_by_500(self):
+        listed = re.findall(r"var:\$LANDMARK\$ = flag:(\w+)", block(read(TRIGGERS), "ch_spv_ancient_landmark"))
+        self.assertEqual(listed, sorted(lm.key for lm in LANDMARKS if BUILT.get(lm.key, 9999) <= 500))
+
+    def test_every_religion_has_one_holy_place_and_the_panel_names_it(self):
+        places = re.findall(r"country_has_state_religion = rel:(\w+)\n\t\t\tch_spv_holds_place = \{ PLACE = (STATE_\w+) \}",
+                            block(read(TRIGGERS), "ch_spv_is_pilgrim_road"))
+        vanilla = set(json.loads(read(ROOT / "vanilla_parsed/common/religions.json")))
+        self.assertEqual({r for r, _ in places}, vanilla - {"animist", "atheist"})
+        self.assertEqual(len({r for r, _ in places}), len(places))
+        named = block(read(CUSTOM_LOC), "ch_spv_holy_place")
+        for religion, state in places:
+            self.assertRegex(named, rf"country_has_state_religion = rel:{religion} \}}\s+localization_key = ch_spv_holy_place_{religion}\n")
+            self.assertEqual(self.loc[f"ch_spv_holy_place_{religion}"], f"${state}$")
+
+    def test_the_company_forms_know_every_prestige_good(self):
+        goods = json.loads(read(ROOT / "vanilla_parsed/common/prestige_goods.json"))
+        for form, base in (("fast_food_empire", "groceries"), ("porcelain_road", "porcelain")):
+            listed = set(re.findall(r"can_potentially_produce_prestige_goods = (\w+)", block(read(TRIGGERS), f"ch_spv_may_{form}")))
+            known = {k for k, v in goods.items() if f'"base_good": ["=", "{base}"]' in json.dumps(v)}
+            self.assertEqual(listed, known, form)
+
+    def test_wars_and_hostings_are_counted(self):
+        opened = block(read(ON_ACTIONS), "ch_spv_war_opened")
+        self.assertEqual(opened.count("set_variable = { name = ch_spv_war_month value = te_history_month_index }"), 3)
+        self.assertIn("NOT = { this = scope:ch_spv_attacked }", opened)
+        self.assertIn("ch_spv_peace_years >= 30", block(read(TRIGGERS), "ch_spv_may_discreet_banking"))
+        self.assertIn("change_variable = { name = ch_we_$E$_times add = 1 }", read(EVENTS))
+        for event in ("games", "cup"):
+            self.assertIn(f"add = var:ch_we_{event}_times", block(read(VALUES), "ch_spv_score_hosts_of_the_games"))
 
 
 if __name__ == "__main__":

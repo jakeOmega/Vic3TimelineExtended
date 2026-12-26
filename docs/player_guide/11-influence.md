@@ -318,7 +318,7 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
-Six specialties have other forms, with other names and bonuses. You have
+Every specialty but Martial has other forms, with other names and bonuses. You have
 a form from the day you meet its condition, and return to the ordinary one if
 you stop meeting it. Its slot, prize and establishment stay the same.
 
@@ -336,7 +336,32 @@ you stop meeting it. Its slot, prize and establishment stay the same.
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
 | Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +4% prestige, +30% luxury clothes output |
 | The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +5% services output, +10% fine art output, +1 Soft Power a month |
-| Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +15% tourism output, +5% loyalists from legitimacy |
+| Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +25% tourism output, +10% mass migration attraction, +5% loyalists from legitimacy |
+| Treasures of the Ancients\* | Art | The most ancient monuments (built by the year 500) in your incorporated states, at least three | +15% tourism output, +10% improve-relations speed, +1 Soft Power a month |
+| The Pilgrim Road | Tourism | You hold the holy place of your state religion (listed below) | +15% tourism output, +25% conversion, +10% loyalists from legitimacy |
+| Discreet Banking\* | Finance | Fewer than 15 million people, no power bloc, no war started or joined for thirty years, and the most financial districts of all such countries | +15% investment pool efficiency, -15% infamy generation |
+| The Free Port\* | Commerce | Free Trade, fewer than 10 million people, and the most trade centers of all such countries | +20% trade advantage, +10% trade capacity |
+| Heroes of Labor\* | Industry | Command Economy or Cooperative Ownership, and the most steel made of all such countries | +10% heavy industry throughput, +5% loyalists from legitimacy |
+| Beacon of Liberty | Ideology | A republic with Universal Suffrage where the Statue of Liberty stands | +15% mass migration attraction, +5% influence |
+| Land of Opportunity\* | Prosperity | No Migration Controls and Homesteading, and the most people gained by migration of all such countries. Needs the Demographics census | +20% mass migration attraction, +10% assimilation, -5% authority |
+| Hosts of the Games\* | Sport | You have hosted the most Olympic Games and World Cups together, at least three | +15% tourism output, -5% radicals from legitimacy, +1 Soft Power a month |
+| The Happiest Place on Earth | Cinema | Disney World stands in your country | +25% tourism output, +10% arts throughput |
+| Home of the Console | Digital Culture | Nintendo or Sony is yours and prosperous, and you are among the five largest software makers | +30% software output, +1 Soft Power a month |
+| The Cosmonaut's Smile | Space | Command Economy, the first country in orbit, and one more Space Race first | +10% loyalists from legitimacy, +10% Space Race progress, +1 Soft Power a month |
+| The Fast Food Empire\* | Cuisine | Pop Culture, Laissez-Faire or Free Trade, a prosperous company that makes groceries, and the most groceries made of all such countries | +20% grocery output, +5% services output, +10% leverage generation |
+| The Porcelain Road\* | Fashion | A company of yours makes Canton Porcelain, Meissen Porcelain or Satsuma Ware, and you make the most porcelain of all such countries | +30% porcelain output, +10% trade advantage |
+| Songs of the Diaspora\* | Music | Three African diaspora or Caribbean cultures at full acceptance, and the most people of those cultures of all such countries | +5% services output, +15% mass migration attraction, +10% tourism output |
+
+Only one country at a time has a form marked with \*. The yearly recount picks
+it, and it stays yours until you no longer meet the condition or a rival has at
+least 25% more at two recounts in a row. The specialty's tooltip names the
+holder. For Discreet Banking, being attacked does not end your years of peace.
+
+The holy places of the Pilgrim Road are Lazio (Catholic), Anhalt (Protestant),
+Eastern Thrace (Orthodox), Gonder (Oriental Orthodox), Hedjaz (Sunni), Baghdad
+(Shiite), Oman (Ibadi), Palestine (Jewish), Shanxi (Mahayana), Ceylon
+(Theravada), Lhasa (Gelugpa), Shandong (Confucian), Oudh (Hindu), Osaka
+(Shinto) and Punjab (Sikh). If a state is split, the largest part counts.
 
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of

@@ -91,6 +91,100 @@ ch_spv_opera_season_modifier = {
 
 ch_spv_carnival_republic_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	goods_output_tourism_mult = 0.15
+	goods_output_tourism_mult = 0.25
+	country_mass_migration_attraction_mult = 0.1
 	country_loyalists_from_legitimacy_mult = 0.05
+}
+
+ch_spv_treasures_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.15
+	country_improve_relations_speed_mult = 0.1
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_pilgrim_road_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.15
+	state_conversion_mult = 0.25
+	country_loyalists_from_legitimacy_mult = 0.1
+}
+
+ch_spv_discreet_banking_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.15
+	state_aristocrats_investment_pool_efficiency_mult = 0.15
+	state_shopkeepers_investment_pool_efficiency_mult = 0.15
+	country_infamy_generation_mult = -0.15
+}
+
+ch_spv_free_port_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_trade_advantage_mult = 0.2
+	state_trade_capacity_mult = 0.1
+}
+
+ch_spv_heroes_of_labor_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.1
+	country_loyalists_from_legitimacy_mult = 0.05
+}
+
+ch_spv_beacon_of_liberty_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.15
+	country_influence_mult = 0.05
+}
+
+ch_spv_land_of_opportunity_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.2
+	state_assimilation_mult = 0.1
+	country_authority_mult = -0.05
+}
+
+ch_spv_hosts_of_the_games_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.15
+	country_radicals_from_legitimacy_mult = -0.05
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_happiest_place_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.25
+	building_group_bg_arts_throughput_add = 0.1
+}
+
+ch_spv_home_of_the_console_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_digital_assets_mult = 0.3
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_cosmonauts_smile_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.1
+	country_space_race_progress_mult = 0.1
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_fast_food_empire_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_groceries_mult = 0.2
+	goods_output_services_mult = 0.05
+	country_leverage_generation_mult = 0.1
+}
+
+ch_spv_porcelain_road_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_porcelain_mult = 0.3
+	state_trade_advantage_mult = 0.1
+}
+
+ch_spv_songs_of_the_diaspora_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_services_mult = 0.05
+	country_mass_migration_attraction_mult = 0.15
+	goods_output_tourism_mult = 0.1
 }

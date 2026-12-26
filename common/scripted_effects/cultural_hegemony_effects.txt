@@ -1075,6 +1075,32 @@ ch_yearly_global_update = {
 		ch_sp_census_one = { K = music }
 		ch_sp_census_one = { K = digital }
 		ch_sp_census_one = { K = space }
+		# The forms only one country has at a time (ch_spv_pick). Years of peace
+		# run from the last war started or joined; a country not yet counted
+		# starts now.
+		every_country = {
+			limit = { NOT = { has_variable = ch_spv_war_month } }
+			set_variable = { name = ch_spv_war_month value = te_history_month_index }
+		}
+		ch_spv_pick = { V = treasures }
+		ch_spv_pick = { V = discreet_banking }
+		ch_spv_pick = { V = free_port }
+		ch_spv_pick = { V = heroes_of_labor }
+		ch_spv_pick = { V = land_of_opportunity }
+		ch_spv_pick = { V = hosts_of_the_games }
+		ch_spv_pick = { V = fast_food_empire }
+		ch_spv_pick = { V = porcelain_road }
+		ch_spv_pick = { V = songs_of_the_diaspora }
+		# shown in the tooltips: the live figure walks every pop
+		every_country = {
+			limit = {
+				OR = {
+					is_player = yes
+					has_variable = ch_spv_holds_songs_of_the_diaspora
+				}
+			}
+			set_variable = { name = ch_spv_diaspora_people value = ch_spv_score_songs_of_the_diaspora }
+		}
 		every_country = {
 			limit = { is_ai = yes }
 			ch_sp_ai_choose = yes

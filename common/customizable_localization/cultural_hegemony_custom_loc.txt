@@ -342,3 +342,74 @@ ch_model_order_corpocratic = {
 		localization_key = ch_model_order_corpocratic_off
 	}
 }
+
+# The state region that is the state religion's holy place (ch_spv_is_pilgrim_road,
+# ch_specialty_variant_triggers.txt).
+ch_spv_holy_place = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { country_has_state_religion = rel:catholic }
+		localization_key = ch_spv_holy_place_catholic
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:protestant }
+		localization_key = ch_spv_holy_place_protestant
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:orthodox }
+		localization_key = ch_spv_holy_place_orthodox
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:oriental_orthodox }
+		localization_key = ch_spv_holy_place_oriental_orthodox
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:sunni }
+		localization_key = ch_spv_holy_place_sunni
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:shiite }
+		localization_key = ch_spv_holy_place_shiite
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:ibadi }
+		localization_key = ch_spv_holy_place_ibadi
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:jewish }
+		localization_key = ch_spv_holy_place_jewish
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:mahayana }
+		localization_key = ch_spv_holy_place_mahayana
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:theravada }
+		localization_key = ch_spv_holy_place_theravada
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:gelugpa }
+		localization_key = ch_spv_holy_place_gelugpa
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:confucian }
+		localization_key = ch_spv_holy_place_confucian
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:hindu }
+		localization_key = ch_spv_holy_place_hindu
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:shinto }
+		localization_key = ch_spv_holy_place_shinto
+	}
+	text = {
+		trigger = { country_has_state_religion = rel:sikh }
+		localization_key = ch_spv_holy_place_sikh
+	}
+	text = {
+		localization_key = ch_spv_holy_place_none
+	}
+}
