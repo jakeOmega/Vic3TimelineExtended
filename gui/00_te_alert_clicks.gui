@@ -88,6 +88,7 @@ types te_alert_clicks {
 		te_alert_click_seabed_tab = {}
 		te_alert_click_nation_tab = {}
 		te_alert_click_world_events = {}
+		te_alert_click_ch_picker = {}
 		te_alert_click_organizations = {}
 		### END MOD ###
 	}
@@ -243,6 +244,15 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_we_bids_open_name' ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_we_page' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'world_events' )]"
+	}
+
+	### Empty Specialty Slot: the Specialties picker, opened as an empty slot's
+	### tile opens it (ch_sp_tile_empty, cultural_hegemony_widget.gui): op 998
+	### clears the mark of a specialty to replace and rewrites the picker's rows.
+	type te_alert_click_ch_picker = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_ch_slot_empty_name' ) ) )]"
+		onclick = "[GetScriptedGui('ch_specialty_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)998' ) ).End )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'ch_sp_picker' )]"
 	}
 
 	### Vote Open: the Organizations window, at the organization last shown.

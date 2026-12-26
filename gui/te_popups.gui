@@ -96,7 +96,7 @@
 ###                      the player's rows (ch_sp_picker_write) and set what
 ###                      the choice replaces. Its content reads the player's
 ###                      rows (GetPlayer as Country) and waits until they are
-###                      written.
+###                      written. The alert Empty Specialty Slot opens it too.
 ###   luminaries         Luminaries of the World (te_lum_world_popup,
 ###                      gui/te_luminaries.gui): every luminary abroad, with
 ###                      Offer a Chair. From the Nation tab's Luminaries
