@@ -25,9 +25,18 @@ modifiers `te_lum_scientists`, `te_lum_artists`, `te_lum_stars`, `te_lum_pioneer
 - **Weight.** Once a year each country gets a weight for scientists and one for artists (`te_lum_weight_sci`,
   `te_lum_weight_art`): literate people against 20 million, times literacy, times up to 3 for university or arts
   academy levels (25 levels double it). Free speech law moves the artists' weight.
-- **Chance.** A country's yearly chance is its share of the world's weight times `te_lum_world_births` (160%), at most
-  40%, then 25% lower for each luminary it has. So numbers settle by themselves, and a great power doesn't hold them
-  all. The month's roll is split in two (`te_lum_roll_high`, `te_lum_roll_low`), so no fraction reaches a `chance`.
+- **Chance.** A country's yearly chance is its share of the world's weight times `te_lum_world_births` (130%), at most
+  40%, split between the two kinds, each then 25% lower for each luminary of the kind over the country's room, the next one
+  counted. So numbers settle by themselves, and a great power doesn't hold them all. The month's roll is split in two (`te_lum_roll_high`, `te_lum_roll_low`), so no fraction reaches a `chance`.
+- **Room** (`te_lum_room_now`, stored yearly as `te_lum_rm`): how many of each kind, stars too, a country has before the
+  25% cut starts, by its literate people. Each step costs much more than the last (owner, 2026-12-26, after Krakow won as
+  many World Prizes as a country of 211 million). It also spares the strength in their field, so a large country keeps
+  and draws luminaries better, and their World Prize points are higher.
+
+  | Literate people | Under 1 million | 1 million | 5 million | 25 million | 100 million | 250 million |
+  |---|---|---|---|---|---|---|
+  | Room for each kind | 0 | 1 | 2 | 3 | 4 | 5 |
+
 - **The person.** Culture, religion and home state come from a random pop of an educated profession, so a people kept
   out of school yields nobody. The interest group is the Intelligentsia. Scientists lean pacifist or humanitarian (10%
   each), 5% are made jingoist and, with Pan-Nationalism, 3% ethno-nationalist; every other ideology stays possible. 15% are women.
@@ -41,15 +50,15 @@ modifiers `te_lum_scientists`, `te_lum_artists`, `te_lum_stars`, `te_lum_pioneer
 Film stars (job 21), singers (22) and athletes (23), role `character_role_te_star`. Each gives `te_lum_stars`: +3% Mass
 Migration Attraction and +3% Cultural Pull.
 
-- **Counted apart.** A new star makes no scientist or artist less likely: `te_lum_births` is cut by `te_lum_learned`
-  (scientists and artists), `te_lum_stars_born` by the stars.
+- **Counted apart.** A new star makes no scientist or artist less likely: each kind has its own room and its own cut
+  (`te_lum_left_sci`, `te_lum_left_art`, `te_lum_left_star`).
 - **Weight** (`te_lum_weight_star`), once a country knows Film: population against 30 million, times the average
   standard of living above 5, times one plus its fit in Cinema, Music and Sport. The world has `te_lum_star_births`
-  (60%) a year, a country at most 25%. The kind is drawn by one part each, plus three for the fit; singers need Mass
+  (50%) a year, a country at most 25%. The kind is drawn by one part each, plus three for the fit; singers need Mass
   Media. They come from any pop, 40% are women, 20% are made pacifist, and half are in the Trade Unions.
 - **Their field** is up to 20 for its size here against the world's most, which is what the specialty counts
   (`ch_sp_cinema_field`, `ch_sp_music_field`, `ch_sp_sport_field`, stored yearly as `te_lum_f_*`), and up to 10 for the
-  country's fit in that specialty; both 25% less for each other star there.
+  country's fit in that specialty; both 25% less for each star over the country's room.
 - **Athletes** retire ten years after they appear (`te_lum_retire`), and while one lives in a country its bids for the
   Games and the Cup weigh 10% more (`te_lum_athlete`, `te_lum_athlete_bid`).
 - **The World Prize** doesn't consider them.
@@ -88,7 +97,7 @@ tab's foreign line takes it out of its figure (`nuclear_program_display_aid_bonu
 
 | Term | Range |
 |---|---|
-| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 (a star 0 to 30, a pioneer none) |
+| Strength in their field: levels against the world's most, 25% less for each luminary of the kind over the country's room, themselves counted | 0 to 20 (a star 0 to 30, a pioneer none) |
 | Acceptance of their culture | -30 to 0 |
 | Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10; half for a star | -20 to 10 |
 | Average standard of living | 0 to 10 (a star 0 to 20) |

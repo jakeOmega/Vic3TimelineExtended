@@ -164,9 +164,25 @@ class StarTest(unittest.TestCase):
         self.assertIn("#v 5%#!", LOC["te_lum_stand_tour_risk_tt"])
 
     def test_stars_are_counted_apart_from_the_learned(self):
-        self.assertNotIn("te_lum_all_kinds", block(VALUES, "te_lum_births"))
-        self.assertNotIn("star", block(VALUES, "te_lum_learned"))
-        self.assertIn("te_lum_n_star_value", block(VALUES, "te_lum_stars_born"))
+        for kind, reader in (("sci", "te_lum_births_sci"), ("art", "te_lum_births_art"), ("star", "te_lum_stars_born")):
+            self.assertIn(f"te_lum_left_{kind}", block(VALUES, reader))
+            self.assertIn(f"te_lum_over_{kind} >= 1", block(VALUES, f"te_lum_left_{kind}"))
+            self.assertIn(f"value = te_lum_n_{kind}_value", block(VALUES, f"te_lum_over_{kind}"))
+
+    def test_room_grows_by_steps_that_cost_more_each_time(self):
+        steps = [int(n) for n in re.findall(r"te_lum_literate >= (\d+)", block(VALUES, "te_lum_room_now"))]
+        self.assertEqual(len(steps), 5)
+        gaps = [b - a for a, b in zip([0] + steps, steps)]
+        self.assertEqual(gaps, sorted(set(gaps)))
+        millions = [n // 1_000_000 for n in steps]
+        for room, n in enumerate(millions, 1):
+            self.assertIn(f"#v {room}#! at {n} million", LOC["concept_te_lum_room_desc"])
+        for key in ("te_lum_ov_next_tt", "te_lum_ov_star_next_tt", "te_lum_why_field", "te_lum_why_star_field"):
+            self.assertIn("[concept_te_lum_room]", LOC[key], key)
+        guide = re.sub(r"\s+", " ", (ROOT / "docs/player_guide/11-influence.md").read_text(encoding="utf-8"))
+        self.assertIn("one at {} million, two at {} million, three at {} million, four at {} million and five at {} million"
+                      .format(*millions), guide)
+        self.assertIn("te_lum_rm value = te_lum_room_now", block(EFFECTS, "te_lum_world_year"))
 
     def test_an_athlete_retires_after_the_list_is_made_without_them(self):
         month = block(EFFECTS, "te_lum_world_month")
@@ -305,7 +321,7 @@ class PulseTest(unittest.TestCase):
         for name in ("te_lum_n_sci", "te_lum_n_art", "te_lum_b_sci", "te_lum_b_art", "te_lum_alert", "te_lum_ofr_n",
                      "te_lum_rank", "te_lum_p", "te_lum_sci", "te_lum_n_star", "te_lum_b_star", "te_lum_athlete", "te_lum_ps",
                      "te_lum_f_film", "te_lum_f_song", "te_lum_f_sport", "te_lum_n_pio", "te_lum_b_pio", "te_lum_b_astro",
-                     "te_lum_pa", "te_lum_exp_c", "te_lum_exp_n"):
+                     "te_lum_pa", "te_lum_rm", "te_lum_exp_c", "te_lum_exp_n"):
             with self.subTest(variable=name):
                 self.assertRegex(teardown, rf"remove_variable = {name}\b")
         for name in ("te_lum_mine", "te_lum_gone", "te_lum_rows"):

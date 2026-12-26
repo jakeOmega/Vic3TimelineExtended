@@ -8,11 +8,11 @@
 # ============================================================================
 
 # Births: the world's luminaries a year before each country's own cut, in
-# percent (160 = 1.6), and the most any one country's chance can be.
-te_lum_world_births = 160
+# percent (130 = 1.3), and the most any one country's chance can be.
+te_lum_world_births = 130
 te_lum_birth_max = 40
 # The same for stars, who are counted apart: a new star makes no scientist less likely.
-te_lum_star_births = 60
+te_lum_star_births = 50
 te_lum_star_max = 25
 # Months an athlete stays at the top.
 te_lum_athlete_months = 120
@@ -88,6 +88,163 @@ te_lum_art_levels = {
 	}
 }
 
+# The room a country has: how many luminaries of each kind live here before one
+# more counts 25% less. Each step takes many more literate people than the last
+# (owner, 2026-12-26). Read yearly (te_lum_world_year), since the search for a
+# luminary's best country asks it of every country.
+te_lum_literate = {
+	value = total_population
+	multiply = literacy_rate
+}
+# In millions, for the tooltips.
+te_lum_literate_m = {
+	value = te_lum_literate
+	divide = 1000000
+}
+te_lum_room_now = {
+	value = 0
+	if = {
+		limit = { te_lum_literate >= 1000000 }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_literate >= 5000000 }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_literate >= 25000000 }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_literate >= 100000000 }
+		add = 1
+	}
+	if = {
+		limit = { te_lum_literate >= 250000000 }
+		add = 1
+	}
+}
+te_lum_room = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_rm }
+		add = var:te_lum_rm
+	}
+	else = { add = te_lum_room_now }
+}
+# How far one more of a kind would be over it, and what is left of their chance.
+te_lum_over_sci = {
+	value = te_lum_n_sci_value
+	add = 1
+	subtract = te_lum_room
+	min = 0
+}
+te_lum_over_art = {
+	value = te_lum_n_art_value
+	add = 1
+	subtract = te_lum_room
+	min = 0
+}
+te_lum_over_star = {
+	value = te_lum_n_star_value
+	add = 1
+	subtract = te_lum_room
+	min = 0
+}
+te_lum_left_sci = {
+	value = 1
+	if = {
+		limit = { te_lum_over_sci >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_sci >= 7 }
+		multiply = 0.75
+	}
+}
+te_lum_left_art = {
+	value = 1
+	if = {
+		limit = { te_lum_over_art >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_art >= 7 }
+		multiply = 0.75
+	}
+}
+te_lum_left_star = {
+	value = 1
+	if = {
+		limit = { te_lum_over_star >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_over_star >= 7 }
+		multiply = 0.75
+	}
+}
+
 # Schooling: literate people against 20 million, times literacy, so that a
 # small, well-schooled country keeps a share and a large one no more than its
 # schools earn.
@@ -135,7 +292,8 @@ te_lum_weight_art = {
 }
 
 # Our chance of a luminary this year, in percent: the yearly share
-# (te_lum_births_base, from our schools and laws), then 25% less for each we have.
+# (te_lum_births_base, from our schools and laws), split by kind, then 25% less
+# for each of that kind over our room.
 te_lum_births_base = {
 	value = 0
 	if = {
@@ -143,47 +301,44 @@ te_lum_births_base = {
 		add = var:te_lum_p
 	}
 }
-te_lum_births = {
+te_lum_births_sci = {
 	value = te_lum_births_base
-	if = {
-		limit = { te_lum_learned >= 1 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 2 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 3 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 4 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 5 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 6 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_learned >= 7 }
-		multiply = 0.75
-	}
+	multiply = te_lum_share_sci_base
+	divide = 100
+	multiply = te_lum_left_sci
+}
+te_lum_births_art = {
+	value = 100
+	subtract = te_lum_share_sci_base
+	multiply = te_lum_births_base
+	divide = 100
+	multiply = te_lum_left_art
+}
+te_lum_births = {
+	value = te_lum_births_sci
+	add = te_lum_births_art
 }
 te_lum_births_cut = {
 	value = te_lum_births
 	subtract = te_lum_births_base
 }
-# The odds that the next is a scientist, and an artist, in percent.
-te_lum_share_sci = {
+# The odds that the next is a scientist, and an artist, in percent: by schools
+# and laws alone, then with the room for each.
+te_lum_share_sci_base = {
 	value = 50
 	if = {
 		limit = { has_variable = te_lum_sci }
 		value = var:te_lum_sci
+	}
+}
+te_lum_share_sci = {
+	value = te_lum_share_sci_base
+	if = {
+		limit = { te_lum_births > 0 }
+		value = te_lum_births_sci
+		divide = te_lum_births
+		multiply = 100
+		round = yes
 	}
 }
 te_lum_share_art = {
@@ -228,34 +383,7 @@ te_lum_stars_base = {
 }
 te_lum_stars_born = {
 	value = te_lum_stars_base
-	if = {
-		limit = { te_lum_n_star_value >= 1 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 2 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 3 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 4 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 5 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 6 }
-		multiply = 0.75
-	}
-	if = {
-		limit = { te_lum_n_star_value >= 7 }
-		multiply = 0.75
-	}
+	multiply = te_lum_left_star
 }
 te_lum_stars_cut = {
 	value = te_lum_stars_born
@@ -378,7 +506,7 @@ te_lum_n_pio_value = {
 		add = var:te_lum_n_pio
 	}
 }
-# Scientists and artists, whose number makes the next of them less likely.
+# Scientists and artists.
 te_lum_learned = {
 	value = te_lum_n_sci_value
 	add = te_lum_n_art_value
@@ -715,35 +843,42 @@ te_lum_t_field = {
 	round = yes
 }
 
-# What is left of a field's pull with others of their kind here: 25% less each.
+# What is left of a field's pull with others of their kind here: 25% less for
+# each over the country's room, themselves counted.
+te_lum_crowd_over = {
+	value = te_lum_same_kind
+	add = 1
+	subtract = te_lum_room
+	min = 0
+}
 te_lum_crowd = {
 	value = 1
 	if = {
-		limit = { te_lum_same_kind >= 1 }
+		limit = { te_lum_crowd_over >= 1 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 2 }
+		limit = { te_lum_crowd_over >= 2 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 3 }
+		limit = { te_lum_crowd_over >= 3 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 4 }
+		limit = { te_lum_crowd_over >= 4 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 5 }
+		limit = { te_lum_crowd_over >= 5 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 6 }
+		limit = { te_lum_crowd_over >= 6 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_same_kind >= 7 }
+		limit = { te_lum_crowd_over >= 7 }
 		multiply = 0.75
 	}
 }

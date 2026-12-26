@@ -488,13 +488,17 @@ A new game starts with 25 real people of 1836, among them Michael Faraday, Fréd
 Chopin and Katsushika Hokusai. Later ones are invented.
 
 Scientists and artists appear more often in a country with many literate people. Universities bring
-scientists; arts academies and free speech bring artists. Each one you already
-have lowers the chance of the next by 25%.
+scientists; arts academies and free speech bring artists.
+
+A country has room for up to five of each kind, by its literate people: one at
+1 million, two at 5 million, three at 25 million, four at 100 million and five at
+250 million. Each one past that is 25% less likely to appear, and finds your
+country less attractive in their field.
 
 Stars are film stars, singers and athletes. They appear once you know Film
 (singers once you know Mass Media), more often in a large country where people
 live well, and more often still if Cinema, Music or Sport is among your
-specialties. They are counted apart from scientists and artists. An athlete
+specialties. They have the same room, counted apart from scientists and artists. An athlete
 retires after ten years, and while one lives with you, your bids for the Olympic
 Games and the World Cup weigh 10% more.
 

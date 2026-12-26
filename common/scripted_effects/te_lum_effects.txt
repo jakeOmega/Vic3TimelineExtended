@@ -34,6 +34,7 @@
 # te_lum_exp_c, te_lum_exp_n (the leader of the expedition under way, and how many
 # were completed when it left), te_lum_flew (our first flight has been marked), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
+# te_lum_rm (its room for each kind, yearly),
 # te_lum_p, te_lum_sci, te_lum_ps (a star), te_lum_f_film, _song, _sport (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
 # and a player's te_lum_rows (the window's list) with its filter, order and
 # way of paying; te_lum_st_wait while its next public stand is some years off.
@@ -117,6 +118,7 @@ te_lum_world_year = {
 	every_country = {
 		limit = { NOT = { is_country_type = decentralized } }
 		set_variable = { name = te_lum_uni value = te_lum_uni_levels }
+		set_variable = { name = te_lum_rm value = te_lum_room_now }
 		set_variable = { name = te_lum_arts value = te_lum_art_levels }
 		set_variable = { name = te_lum_ws value = te_lum_weight_sci }
 		set_variable = { name = te_lum_wa value = te_lum_weight_art }
@@ -1674,6 +1676,7 @@ te_lum_country_teardown = {
 	remove_variable = te_lum_b_astro
 	remove_variable = te_lum_n_phys
 	remove_variable = te_lum_b_phys
+	remove_variable = te_lum_rm
 	remove_variable = te_lum_pa
 	remove_variable = te_lum_exp_c
 	remove_variable = te_lum_exp_n
