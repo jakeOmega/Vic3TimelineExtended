@@ -330,10 +330,10 @@ you stop meeting it. Its slot, prize and establishment stay the same.
 | The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
 | The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
 | Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +10% loyalists from legitimacy, +10% conversion, +15% tourism output |
-| A New Revelation | Faith | You founded your state religion | +50% conversion |
+| A New Revelation | Faith | You founded your state religion | +50% conversion, +5 acceptance for pops of the state religion |
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
-| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
-| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +3% prestige, +1 Soft Power a month, +1 Intelligentsia approval |
+| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +4% prestige, +30% luxury clothes output |
+| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +5% services output, +10% fine art output, +1 Soft Power a month |
 | Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +15% tourism output, +5% loyalists from legitimacy |
 
 A small country can declare one chosen specialty its **Signature**. Every other
