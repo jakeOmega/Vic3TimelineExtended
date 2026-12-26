@@ -19,6 +19,7 @@ te_modern_start_economy_setup = {
 # No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
 te_modern_start_economy_opening = {
 	debug_log = "TE_MODERN_START opening economy"
+	te_modern_start_fill_investment_pools = yes
 	te_modern_start_building_work = yes
 	te_modern_start_free_to_join = { TAG = CZE }
 	te_modern_start_free_to_join = { TAG = DEN }
@@ -43,6 +44,20 @@ te_modern_start_free_to_join = {
 		if = {
 			limit = { is_player = yes }
 			set_variable = { name = te_mon_union_lock_months value = 0 }
+		}
+	}
+}
+
+# No scope. Investors spend a 24th of their pool on construction a week (te_construction_market_private_spending_target), and the pool
+# starts empty: in the sixteenth test game America's held 85 thousand on February 1 and 298 million on July 1, and its building sites
+# used 22 units of construction and then 14,348. Building firms sold at 0.46 of the base price and then at 0.95, which made about
+# two thirds of the world's growth in between. On July 1 the pools of all countries together held 5% of their GDP
+te_modern_start_fill_investment_pools = {
+	every_country = {
+		limit = { gdp > 0 }
+		add_investment_pool = {
+			value = gdp
+			multiply = 0.05
 		}
 	}
 }

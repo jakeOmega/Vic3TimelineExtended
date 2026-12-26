@@ -32,8 +32,8 @@ NAI = {
 NEconomy = {
 	# The game starts everyone on low pay and lets a building raise it little by little: in the fifteenth test game American pay rose
 	# from 468 on February 1 to 1,676 a year in, and shops sold more all the while. A building pays a fifth of what it adds in wages in
-	# February, so it can afford twice that
-	STARTING_WAGE_RATE_MULTIPLIER = 2.0		# vanilla 1.0
+	# February, so it can afford twice that. At 2.0, in the sixteenth, the world's average still rose from 575 to 744 by July 1
+	STARTING_WAGE_RATE_MULTIPLIER = 2.5		# vanilla 1.0
 
 	NUM_TIMES_TO_UPDATE_TRADE_DURING_INITIALIZATION = 40		# vanilla 10
 }

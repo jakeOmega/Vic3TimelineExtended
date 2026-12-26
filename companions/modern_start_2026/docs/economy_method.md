@@ -48,15 +48,21 @@ countries, since the Congo is too poor in the plan to run more mines.
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
-  February and July of the fifteenth test game. China stood at 1.2, Brazil at 1.15 and India at 1.1, the United States at 0.9 to 1.0, Germany at 0.8,
-  France and Italy at 0.8 and Britain at 0.65. `measured` turns that into more or fewer buildings, part of the way. Small
-  countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries are also planned for people who
-  buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since what people buy, not the number of
-  workers, held their plans back.
-- **Growth in the first year.** World output grew 22% from February to December 2026 in the fifteenth test game. Of the farms, mines, plants and factories
-  26% took newer methods by July and 18% more by the end of the year, and factories made a third more with the same buildings. Pay rose two and a half times, so
-  towns sold more, and construction began from next to nothing. So the start gives newer methods (`OLDER`) and double pay, the AI looks for new methods less
-  often (both in `zz_te_modern_start_defines.txt`), and investors' orders are waiting as the campaign opens (`te_modern_start_building_work`).
+  February and July of the sixteenth test game. Russia stood at 1.15, China, India and Japan at 1.05, the United States at 0.96, Germany, France and Italy at 0.9
+  and Britain at 0.82. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
+  of 1.5. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
+  are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
+  what people buy, not the number of workers, held their plans back.
+- **Growth in the first year.** World output grew 22% from February to December in the fifteenth test game and 11.8% from February to August in
+  the sixteenth. In the fifteenth, buildings took newer methods and pay rose two and a half times, so the start gives newer methods (`OLDER`) and higher
+  pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by
+  July, and about two thirds of the growth was construction: investors spend a 24th of their pool a week, and the pools began empty. So
+  each country starts with a pool of 5% of its GDP (`te_modern_start_fill_investment_pools`), as all of them held on July 1, and
+  with orders waiting (`te_modern_start_building_work`).
+- **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
+  (`SPARE_POWER`).
+- **Gas.** The game has no plant on gas and no such good: a gas plant is a coal plant here. A country that burns more gas than coal
+  runs them with equipment that captures half the carbon (`on_gas`), about what gas saves. Without it America emitted more than China.
 - **Chips.** Newer methods use far more of them. Half of each country's own use is made at home, and no country may live on them for more than 30% of its
   income: in the estimate the buyers' trade centers could not take in what Taiwan and South Korea made at the old 45%.
 - **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every

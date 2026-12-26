@@ -930,6 +930,27 @@ REPLACE:pm_computerized_cutting = {
 		}
 	}
 }
+REPLACE:pm_computerized_process_control = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_skill_need_machinists_add = 350.00
+		}
+	}
+	texture = "gfx/interface/icons/production_method_icons/pm_computerized_process_control.dds"
+	unlocking_technologies = { microprocessor }
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 5
+			goods_input_electricity_add = 15
+			goods_input_electronic_components_add = 5
+			goods_input_iron_add = -10
+		}
+		level_scaled = {
+			building_employment_laborers_add = -2000
+			building_employment_machinists_add = -500
+		}
+	}
+}
 REPLACE:pm_consumer_appliances = {
 	texture = "gfx/interface/icons/production_method_icons/radios.dds"
 	state_modifiers = {
@@ -2105,35 +2126,6 @@ REPLACE:pm_geophysical_survey_techniques_nickel_cobalt_mine = {
 		}
 	}
 }
-REPLACE:pm_geophysical_survey_techniques_sulfur_mine = {
-	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
-	unlocking_technologies = { cellular_networks }
-	unlocking_production_methods = { pm_high_pressure_hydraulic_pump_building_sulfur_mine pm_continuous_miners_building_sulfur_mine pm_smart_miners_building_sulfur_mine }
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 0.17
-			state_pollution_generation_add = 5
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_fertilizer_add = 3
-			goods_input_tools_add = 3
-			goods_input_engines_add = 2
-			goods_input_transportation_add = 1.5
-			goods_input_oil_add = 1
-			goods_input_electricity_add = 10
-			goods_input_radios_add = 3
-			goods_input_tech_metals_add = 1
-			goods_output_sulfur_add = 17
-		}
-		level_scaled = {
-			building_employment_laborers_add = -1000
-			building_employment_machinists_add = -1250
-			building_employment_engineers_add = -250
-		}
-	}
-}
 REPLACE:pm_glassworks_closed_loop_recycling = {
 	texture = "gfx/interface/icons/production_method_icons/pm_glassworks_closed_loop_recycling.dds"
 	unlocking_laws = { law_ministry_of_the_environment }
@@ -2932,33 +2924,6 @@ REPLACE:pm_modern_microprocessors = {
 			building_employment_laborers_add = 1000
 			building_employment_machinists_add = 1000
 			building_employment_engineers_add = 2000
-		}
-	}
-}
-REPLACE:pm_modular_shipbuilding = {
-	state_modifiers = {
-		workforce_scaled = {
-			state_greenhouse_gas_emissions_add = 5.22
-		}
-	}
-	texture = "gfx/interface/icons/production_method_icons/pm_modular_shipbuilding.dds"
-	unlocking_technologies = { modern_management_techniques }
-	country_modifiers = {
-		workforce_scaled = {
-			country_ship_construction_add = 25
-		}
-	}
-	building_modifiers = {
-		workforce_scaled = {
-			goods_input_steel_add = 30
-			goods_input_electricity_add = 30
-			goods_input_engines_add = 10
-			goods_input_oil_add = 30
-			goods_output_steamers_add = 110
-		}
-		level_scaled = {
-			building_employment_machinists_add = 2000
-			building_employment_engineers_add = 1500
 		}
 	}
 }
@@ -4168,6 +4133,35 @@ REPLACE:pm_smart_miners_building_manganese_mine = {
 			goods_output_iron_add = 584.9
 			goods_output_tech_metals_add = 16.3
 			goods_output_fertilizer_add = 43.3
+		}
+		level_scaled = {
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 2000
+			building_employment_engineers_add = 2000
+		}
+	}
+}
+REPLACE:pm_smart_miners_building_nickel_cobalt_mine = {
+	texture = "gfx/interface/icons/production_method_icons/pm_smart_miners_building_coal_mine.dds"
+	unlocking_technologies = { internet_of_things }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 1.74
+			state_pollution_generation_add = 10
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 35
+			goods_input_oil_add = 10
+			goods_input_electricity_add = 30
+			goods_input_engines_add = 30
+			goods_input_electronic_components_add = 30
+			goods_input_robotics_add = 50
+			goods_input_digital_access_add = 20
+			goods_input_telephones_add = 20
+			goods_output_iron_add = 600
+			goods_output_tech_metals_add = 200
 		}
 		level_scaled = {
 			building_employment_laborers_add = 2000

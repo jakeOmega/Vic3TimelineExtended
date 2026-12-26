@@ -407,6 +407,11 @@ class ProductionMethods(unittest.TestCase):
         for group in ("bg_subsistence_agriculture", "bg_subsistence_ranching"):
             self.assertRegex(groups, rf"INJECT:{group} = {{[^}}]*max_hiring_rate = 1\b")
 
+    def test_investors_start_with_money(self):
+        # Their pools were empty, and building sites used four times as much by July as in February
+        opening = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_opening = {")[1].split("\n}")[0]
+        self.assertLess(opening.index("te_modern_start_fill_investment_pools"), opening.index("te_modern_start_building_work"))
+
     def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
         setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
         for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):

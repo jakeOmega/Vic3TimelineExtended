@@ -168,11 +168,11 @@ POPULATION = {
 		region_state:VNM = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.96 } }
 	}
 	s:STATE_ULIASTAI = {
-		region_state:MGL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:MGL = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_URGA = {
 		region_state:RUS = { te_modern_start_people = { WEALTH = 19 LITERACY = 0.98 } }
-		region_state:MGL = { te_modern_start_people = { WEALTH = 17 LITERACY = 0.98 } }
+		region_state:MGL = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.98 } }
 	}
 	s:STATE_WESTERN_HUBEI = {
 		region_state:CHI = { te_modern_start_people = { WEALTH = 15 LITERACY = 0.97 } }

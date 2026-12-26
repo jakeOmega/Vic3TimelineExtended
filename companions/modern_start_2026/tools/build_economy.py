@@ -103,10 +103,12 @@ UNIONS = 0.1                # what trade unions that approve of their government
 FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
                             # trades of about 245 each. Its method gives it 10, and laws and the rest made that 14 to 17 for
                             # the world in the sixth test game. Containers and globalization carry five and nine times as much
-HEADROOM = 1.15             # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
+HEADROOM = 1.2              # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
                             # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore.
                             # At 1.4 a quarter of them stood empty by July in the thirteenth and fourteenth test games
 GRID = "building_grid_transfer_station"
+SPARE_POWER = 1.15          # the electricity made against what the plan's buildings use: in the sixteenth test game they used 14% more than
+                            # was made on February 1
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
                             # took department stores for the jobs in them and made three times the services anyone bought
@@ -141,7 +143,7 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
 # their base: ships and ores were 20 to 60% above it, and tourism 23% below.
 # Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
-SCARCE = {"motor_ships": 1.4, "coal": 1.05, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
+SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8, "electronic_components": 0.9}
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
@@ -311,6 +313,27 @@ def on_oil() -> set[str]:
     return {tag for tag, kinds in industry().items() if kinds["electricity_oil"] > kinds["electricity_coal"] + kinds["electricity_gas"]}
 
 
+def on_gas(tag: str, plant: Recipe, techs: frozenset[str]) -> Recipe:
+    """The same plant with equipment that captures half its carbon, for a country that burns more gas than coal: the game has no
+    plant on gas, which gives off about half as much as coal for the same electricity. Without it America emitted more than China in
+    the sixteenth test game."""
+    kinds = industry()[tag]
+    if kinds["electricity_gas"] <= kinds["electricity_coal"] or "coal" not in plant.goods:
+        return plant
+    for group in plain(game()["Buildings"]["building_power_plant"], "production_method_groups"):
+        names = plain(game()["PM Groups"][group], "production_methods")
+        now = next((n for n in names if n in plant.methods and "carbon" in n), None)
+        if now is None:
+            continue
+        for name in names:
+            m = method(name)
+            if name.startswith("pm_carbon_capture_2_") and set(m.techs) <= techs and set(m.after) & set(plant.methods):
+                goods = {g: plant.goods.get(g, 0) + m.goods.get(g, 0) for g in {*plant.goods, *m.goods}}
+                return Recipe(plant.building, tuple(name if n == now else n for n in plant.methods), goods,
+                              plant.jobs + m.jobs - method(now).jobs, plant.infrastructure)
+    return plant
+
+
 def plants(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> dict[str, tuple[float, Recipe]]:
     """{building: (the part of the country's electricity it makes, how it runs)}. What it can't build yet, it burns fuel for."""
     found = {}
@@ -321,7 +344,7 @@ def plants(tag: str, techs: frozenset[str], laws: frozenset[str], gdp: float) ->
     if burn:
         # Gas counts as coal, since the game's oil is what the wells of data/oil.csv pump
         kinds = [r for r in burn if ("oil" in r.goods) == (tag in on_oil())] or burn
-        found["building_power_plant"] = 1 - sum(part for part, _ in found.values()), kinds[-1]
+        found["building_power_plant"] = 1 - sum(part for part, _ in found.values()), on_gas(tag, kinds[-1], techs)
     return found
 
 
@@ -1497,7 +1520,7 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
     # The country's plants of each kind, where the power is used, with dams on rivers. The rest is burnt in each state, and
     # regional grids carry power between them (the main mod's transfer stations)
     kinds = plants(zone.owner, zone.techs, zone.laws, zone.income)
-    need = {s: max(0.0, power[s]["electricity"]) for s in states}
+    need = {s: SPARE_POWER * max(0.0, power[s]["electricity"]) for s in states}
     everything = sum(need.values())
     clean = dict.fromkeys(states, 0.0)
     for building, (part, recipe) in kinds.items():
