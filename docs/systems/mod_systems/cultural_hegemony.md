@@ -140,7 +140,7 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
   | A New Revelation | Faith | founded a custom religion (`te_cr_broke`) and keeps one | conversion +50% |
   | Home of Laureates | Science | three accepted World Prizes in Science (`var:te_wp_science_won`, counted from this version on) | technology spread +10%, research +5%, Soft Power +1 |
   | Haute Couture | Fashion | a company makes the prestige good (needs Charters of Commerce) | prestige +6%, luxury clothes +15% |
-  | The Opera Season | Music | the landmark La Scala or Teatro di San Carlo, or two monuments of the opera house form | Soft Power +1, fine art +15%, tourism +10% |
+  | The Opera Season | Music | the landmark La Scala or Teatro di San Carlo, or two monuments of the opera house form | loyalists from legitimacy +5%, services +5%, Soft Power +1, fine art +10% |
   | Carnival Republic | Music | Right of Assembly or Protected Speech, and Rio de Janeiro, Louisiana or Venetia holds 20% of our `bg_arts` levels (`ch_spv_arts_fifth`) | tourism +15%, loyalists from legitimacy +5% |
 
 - **Foremost** (`global_var:ch_sp_<k>_first`): the largest weight among those that slot it. A title only.

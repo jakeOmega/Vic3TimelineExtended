@@ -82,9 +82,10 @@ ch_spv_spice_table_modifier = {
 
 ch_spv_opera_season_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.05
 	country_ch_soft_power_income_add = 1
-	goods_output_fine_art_mult = 0.15
-	goods_output_tourism_mult = 0.1
+	goods_output_services_mult = 0.05
+	goods_output_fine_art_mult = 0.1
 }
 
 ch_spv_carnival_republic_modifier = {
