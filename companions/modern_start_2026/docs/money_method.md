@@ -40,7 +40,8 @@ There are no price controls as in the 1946 start, because banks in 2026 fight in
   El Salvador, Panama, East Timor and three Pacific states.
 - **Euro**, by a treaty with Germany: Denmark, Bosnia, Morocco, North Macedonia, Cape Verde, the Comoros, São Tomé and the
   two CFA franc zones. Kosovo and Montenegro use the euro without belonging to it. The members of the euro have no `peg`,
-  because the opening script has them adopt it in February.
+  because the opening script has them adopt it in February. The AI took Czechia, Hungary, Poland and Sweden into it in the first month
+  of the thirteenth and fourteenth test games. An AI in any of the six members of the EU without it is now locked out for ten years.
 - **Others**: Nepal and Bhutan to India, Lesotho, Eswatini and Namibia to South Africa, Brunei to Singapore, Kiribati, Nauru
   and Tuvalu to Australia, Abkhazia to Russia, Northern Cyprus to Turkey.
 

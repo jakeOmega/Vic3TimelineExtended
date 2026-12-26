@@ -102,8 +102,9 @@ UNIONS = 0.1                # what trade unions that approve of their government
 FREIGHT = 17 * 245          # the goods, at base prices, that a level of a trade center carries a week by its plainest method: 17
                             # trades of about 245 each. Its method gives it 10, and laws and the rest made that 14 to 17 for
                             # the world in the sixth test game. Containers and globalization carry five and nine times as much
-HEADROOM = 1.4              # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
-                            # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore
+HEADROOM = 1.15             # the trade centers a country gets against what the plan's trade fills. Large mines dig about a fifth more
+                            # than planned, and engines, tools and the rest are traded too: Australia couldn't ship its ore.
+                            # At 1.4 a quarter of them stood empty by July in the thirteenth and fourteenth test games
 GRID = "building_grid_transfer_station"
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 UNSOLD = 1.5                # what a good made in a town and not sold there costs a plan, against its price. At the 0.3 of others, towns
@@ -137,8 +138,9 @@ PITS = 0.4                  # the part of its income that all of a country's min
 LANDLESS = 15               # what a year's work in a simple factory adds, for the farmers a country has no land for
 SMALL = 5e5                 # the people below which a state has no power grid or data network of its own unless it needs most of one
 # How much more or less of a good to make than its users' own balances ask for, so that the estimate's world prices come out near
-# their base: ships and ores were 20 to 60% above it, and tourism 23% below
-SCARCE = {"motor_ships": 1.4, "coal": 1.25, "lead": 1.2, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
+# their base: ships and ores were 20 to 60% above it, and tourism 23% below.
+# Coal had 1.25 and lead 1.2, and opened the thirteenth test game a quarter to a third below their base price
+SCARCE = {"motor_ships": 1.4, "coal": 1.05, "lead": 1.0, "copper": 1.2, "tech_metals": 1.15, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8}
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
@@ -532,8 +534,8 @@ def landlocked() -> set[str]:
 
 
 def land_of(state: str) -> float:
-    """The arable land of a state region as the buildings go up. The game adds what te_modern_start_farmland gives and what
-    technology opens up only once the campaign starts, and until then takes no farm past the map's own land."""
+    """The arable land of a state region as the buildings go up. What te_modern_start_farmland gives and what
+    technology opens up may come after them, and the game takes no farm past the land there is."""
     return regions()[state]["arable"]
 
 
@@ -1754,9 +1756,16 @@ def outputs() -> dict[Path, str]:
                 lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
             found[history / folder / f"te_modern_start_{group}.txt"] = "\n".join([*lines, "}", ""])
     found[history / "production_methods" / "te_modern_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+    more = more_land(acres)
+    sample = max(more, key=lambda s: (regions()[s]["arable"] > 0) * more[s] / max(1, regions()[s]["arable"]))
     lines = [STAMP, "", "# Land for the states whose farmers have multiplied since 1836. Before the land technology adds",
              "te_modern_start_add_farmland = {",
-             *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more_land(acres).items()), "}", ""]
+             *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more.items()), "}", "",
+             "# As the campaign opens: the same, if none of it came while history loaded. The state with the most new land for its size shows",
+             "te_modern_start_farmland_at_opening = {", "\tif = {",
+             f"\t\tlimit = {{ s:STATE_{sample} = {{ te_region_arable_land_total < {regions()[sample]['arable'] + more[sample] // 2} }} }}",
+             '\t\tdebug_log = "TE_MODERN_START farmland added at the opening"', "\t\tte_modern_start_add_farmland = yes", "\t}",
+             "\telse = {", '\t\tdebug_log = "TE_MODERN_START farmland was there from the start"', "\t}", "}", ""]
     found[ROOT / "common" / "scripted_effects" / "te_modern_start_farmland.txt"] = "\n".join(lines)
     found[ROOT / "common" / "scripted_effects" / "te_modern_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
     found[ROOT / "common" / "production_methods" / "zz_te_modern_start_free_methods.txt"] = "\n".join(

@@ -189,3 +189,13 @@ te_modern_start_nations.12 = {
 		}
 	}
 }
+
+# February 1: a member of the euro adopts it
+te_modern_start_nations.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_mon_effect_union_adopt = yes
+	}
+}

@@ -160,7 +160,12 @@ class MoneyTest(EconomyTest):
 
     def test_members_of_the_euro_have_no_peg(self):
         """The opening script has them adopt the euro, which a country with a peg can't."""
-        adopters = set(re.findall(r"c:(\w+) \?= \{ te_mon_effect_union_adopt", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
+        kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
+        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, kept)
+        self.assertFalse(kept & adopters)
         self.assertGreater(len(adopters), 15)
         self.assertEqual([], [t for t in sorted(adopters | {"GER"}) if self.money.rows()[t]["peg"]])
 
@@ -389,6 +394,14 @@ class ModernEconomyTest(EconomyTest):
 
 
 class ProductionMethods(unittest.TestCase):
+    def test_farmland_comes_while_history_loads(self):
+        """And once only: the opening adds it when it is not there."""
+        setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
+        self.assertIn("te_modern_start_add_farmland = yes", setup)
+        opening = script("on_actions/zz_te_modern_start_on_actions.txt")
+        self.assertIn("te_modern_start_farmland_at_opening = yes", opening)
+        self.assertNotIn("te_modern_start_add_farmland", opening)
+
     def test_methods_need_no_power_on_the_opening_day(self):
         """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""
         def body(entry):

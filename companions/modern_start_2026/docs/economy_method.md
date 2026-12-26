@@ -54,11 +54,17 @@ countries, since the Congo is too poor in the plan to run more mines.
   buy 15% more than incomes suggest (`WANTING`), since what people buy, not the number of workers, held their plans back.
 - **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every
   job was taken its one state's trade centers, which carry all its chips, lost their clerks to better pay.
+- **Free land from the first day.** The new farmland comes while history loads (`te_modern_start_economy_setup`). Until the fourteenth test
+  game it came as the campaign opened, and then subsistence farms took in a tenth of their places a week: 59% of India's workers had no work on
+  January 1, 42% in February and none in April. If the land is not there when the campaign opens, it is added then, and the log says which.
+- **Subsistence farmers** are 63% of India's workers by July, 54% of China's, 55% of Brazil's and 43% of Mexico's. Read as everyone who works informally,
+  that is under the real share in India (88%) and Mexico (56%), and over it in Brazil (37%). (Wikipedia's list of informal employment by country, 2024 and 2025; it
+  has no figure for China.) More jobs would mean more output than these countries have, since a worker's output differs less in the game than in life.
 - **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple
   factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
 - **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method
-  carries nine times as much as the plainest (`carried`). They get two fifths more than the plan's trade fills (`HEADROOM`), since
-  large mines dig more than planned and other goods are traded too: about 15,000 in all. The sixth test game had 24,611, and people for 11,380
+  carries nine times as much as the plainest (`carried`). They get 15% more than the plan's trade fills (`HEADROOM`), since
+  large mines dig more than planned and other goods are traded too: about 11,800 in all. The sixth test game had 24,611, and people for 11,380
   of them at the end of 2026, which carried all they could. The game runs 40 rounds of trade before the first day instead of its 10, or the
   mines of Chile, Mexico and Australia sell nothing for two months and spend their savings. They stand in ports, or everywhere if the ports are too few, by
   the workers there. Landlocked countries get no ports or shipyards. Nauru and Tuvalu are too small for a trade center.
