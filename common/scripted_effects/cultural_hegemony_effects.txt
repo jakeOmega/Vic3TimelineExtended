@@ -1091,6 +1091,16 @@ ch_yearly_global_update = {
 		ch_spv_pick = { V = fast_food_empire }
 		ch_spv_pick = { V = porcelain_road }
 		ch_spv_pick = { V = songs_of_the_diaspora }
+		# shown in the tooltips: the live figure walks every pop
+		every_country = {
+			limit = {
+				OR = {
+					is_player = yes
+					has_variable = ch_spv_holds_songs_of_the_diaspora
+				}
+			}
+			set_variable = { name = ch_spv_diaspora_people value = ch_spv_score_songs_of_the_diaspora }
+		}
 		every_country = {
 			limit = { is_ai = yes }
 			ch_sp_ai_choose = yes

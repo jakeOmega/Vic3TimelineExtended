@@ -104,13 +104,41 @@ class VariantTests(unittest.TestCase):
             tile = "tile" if k == "digital" else "name"
             self.assertIn(f'text = "ch_spv_{k}_{tile}"', tiles)
             self.assertIn(f"$ch_spv_{k}_full$", self.loc[f"ch_sp_{k}_tt"])
-            # The panel shows any country, a picker row only the player's own: the same text, each on its root
-            ordinary, own = self.loc[f"ch_spv_{k}_ordinary"], self.loc.get(f"ch_spv_{k}_row_ordinary")
-            self.assertNotIn("GetPlayer", ordinary)
-            if "Country." in ordinary:
-                self.assertEqual(own, ordinary.replace("Country.", "GetPlayer."))
-                self.assertIn(f"'ch_spv_{k}_row_ordinary'", self.loc[f"ch_spv_{k}_row_full"])
-            self.assertIn(f"$ch_spv_{k}_row_full$", self.loc[f"ch_sp_{k}_pick_tt"])
+            self.assertIn(f"'ch_spv_{k}_ordinary'", self.loc[f"ch_spv_{k}_full"])
+            self.assertIn(f"'ch_spv_{k}_row_ordinary'", self.loc[f"ch_spv_{k}_row_full"])
+            for v in VARIANTS[k]:
+                self.assertIn(f"$ch_spv_{v}_reqs_panel$", self.loc[f"ch_spv_{k}_ordinary"])
+                self.assertIn(f"$ch_spv_{v}_reqs_row$", self.loc[f"ch_spv_{k}_row_ordinary"])
+
+    def test_each_condition_is_shown_met_or_not(self):
+        """ch_spv_ok_<form>_<n> repeats the trigger's conditions, and the texts mark each one."""
+        def flat(text):
+            return re.sub(r"\s+", " ", re.sub(r"#.*", "", text)).strip()
+
+        def body(text, name):
+            inner = block(text, name)
+            return flat(inner[inner.index("{") + 1:].rstrip().removesuffix("}"))
+
+        triggers, values = read(TRIGGERS), read(VALUES)
+        for _, _, v in ALL:
+            with self.subTest(form=v):
+                asked = body(triggers, f"ch_spv_{'may' if v in ONE_HOLDER else 'is'}_{v}")
+                shown, n = [], 1
+                while re.search(rf"(?m)^ch_spv_ok_{v}_{n} = ", values):
+                    part = body(values, f"ch_spv_ok_{v}_{n}")
+                    shown.append(re.fullmatch(r"value = 0 if = \{ limit = \{ (.*) \} add = 1 \}", part).group(1))
+                    self.assertIn(f"ScriptValue('ch_spv_ok_{v}_{n}')", self.loc[f"ch_spv_{v}_reqs_panel"])
+                    n += 1
+                entry = ["has_journal_entry = je_cultural_hegemony"] if v in ONE_HOLDER else []
+                self.assertEqual(asked, " ".join(entry + shown))
+
+    def test_a_row_shows_the_player_and_the_panel_its_country(self):
+        for key, text in self.loc.items():
+            if re.fullmatch(r"ch_spv_\w+_panel", key):
+                self.assertNotIn("GetPlayer", text, key)
+                row = key.removesuffix("_panel") + "_row"
+                self.assertEqual(re.sub(r"\bCountry\.(?=MakeScope|GetName|GetCustom)", "GetPlayer.", text).replace("_panel'", "_row'"),
+                                 self.loc[row], key)
 
     def test_the_revival_counts_every_revived_language(self):
         """The generic revival and the constructed language are not classical ones."""
@@ -145,8 +173,10 @@ class VariantTests(unittest.TestCase):
                 self.assertIn("has_journal_entry = je_cultural_hegemony", block(triggers, f"ch_spv_may_{v}"))
                 self.assertIn(f"global_var:ch_spv_holder_{v}", block(values, f"ch_spv_held_{v}"))
                 self.assertIn("$ch_spv_one_holder$", self.loc[f"ch_spv_{v}_full"])
-                self.assertIn(f"'ch_spv_{v}_held'", "".join(self.loc[f"ch_spv_{k}_ordinary"] for k in VARIANTS))
-                self.assertIn(f"'ch_spv_holder_{v}'", self.loc[f"ch_spv_{v}_held"])
+                held = self.loc[f"ch_spv_{v}_held_panel"]
+                self.assertIn(f"'ch_spv_{v}_held_panel'", self.loc[f"ch_spv_{v}_reqs_panel"])
+                for read_out in (f"'ch_spv_holder_{v}'", f"'ch_spv_shown_{v}'", f"'ch_spv_lead_{v}'", f"'ch_spv_need_{v}'"):
+                    self.assertIn(read_out, held)
 
     def test_the_holder_changes_only_after_two_counts(self):
         pick = block(read(EFFECTS), "ch_spv_pick")

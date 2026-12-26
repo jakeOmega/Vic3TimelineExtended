@@ -317,7 +317,641 @@ ch_spv_peace_years = {
 	}
 }
 
-# For the texts: 1 while a form has a holder
+# ---- For the texts ----
+# ch_spv_ok_<form>_<n>: 1 while the country meets the form's nth condition, in
+# the trigger's own words (test_ch_specialty_variants.py holds them together).
+ch_spv_ok_wine_country_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				"goods_production_rank(g:wine)" <= 1
+				any_company = {
+					is_producing_prestige_goods = yes
+					OR = {
+						can_potentially_produce_prestige_goods = prestige_good_champagne
+						can_potentially_produce_prestige_goods = prestige_good_port_wine
+						can_potentially_produce_prestige_goods = prestige_good_sherry
+					}
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_tea_ceremony_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					te_heritage_chinese = yes
+					"goods_production_rank(g:tea)" <= 3
+				}
+				any_company = {
+					is_producing_prestige_goods = yes
+					OR = {
+						can_potentially_produce_prestige_goods = prestige_good_assam_tea
+						can_potentially_produce_prestige_goods = prestige_good_china_tea
+					}
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_coffeehouse_1 = {
+	value = 0
+	if = {
+		limit = {
+			ch_spv_speaks_freely = yes
+		}
+		add = 1
+	}
+}
+ch_spv_ok_coffeehouse_2 = {
+	value = 0
+	if = {
+		limit = {
+			capital ?= {
+				OR = {
+					state_region = s:STATE_AUSTRIA
+					state_region = s:STATE_EASTERN_THRACE
+					state_region = s:STATE_LOWER_EGYPT
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_spice_table_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_heritage_sanskrit = yes
+				te_heritage_arabic = yes
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_spice_table_2 = {
+	value = 0
+	if = {
+		limit = {
+			"goods_production_rank(g:groceries)" <= 3
+		}
+		add = 1
+	}
+}
+ch_spv_ok_fast_food_empire_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_technology_researched = pop_culture
+		}
+		add = 1
+	}
+}
+ch_spv_ok_fast_food_empire_2 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_laissez_faire
+				has_law_or_variant = law_type:law_free_trade
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_fast_food_empire_3 = {
+	value = 0
+	if = {
+		limit = {
+			any_company = {
+				company_is_prosperous = yes
+				OR = {
+					can_potentially_produce_prestige_goods = prestige_good_generic_groceries
+					can_potentially_produce_prestige_goods = prestige_good_kikkoman_soy_sauce
+					can_potentially_produce_prestige_goods = prestige_good_maslosoyuz_butter
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_classical_revival_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_state_led_language_reform
+		}
+		add = 1
+	}
+}
+ch_spv_ok_classical_revival_2 = {
+	value = 0
+	if = {
+		limit = {
+			active_law:lawgroup_language_policy = {
+				OR = {
+					has_amendment = amendment_type:amendment_langreform_revived_latin
+					has_amendment = amendment_type:amendment_langreform_revived_hebrew
+					has_amendment = amendment_type:amendment_langreform_revived_sanskrit
+					has_amendment = amendment_type:amendment_langreform_revived_geez
+					has_amendment = amendment_type:amendment_langreform_revived_slavonic
+					has_amendment = amendment_type:amendment_langreform_revived_pali
+					has_amendment = amendment_type:amendment_langreform_revived_avestan
+					has_amendment = amendment_type:amendment_langreform_revived_arabic
+					has_amendment = amendment_type:amendment_langreform_revived_chinese
+					has_amendment = amendment_type:amendment_langreform_revived_greek
+					has_amendment = amendment_type:amendment_langreform_revived_irish
+					has_amendment = amendment_type:amendment_langreform_revived_coptic
+					has_amendment = amendment_type:amendment_langreform_revived_nahuatl
+					has_amendment = amendment_type:amendment_langreform_revived_norse
+					has_amendment = amendment_type:amendment_langreform_revived_gothic
+					has_amendment = amendment_type:amendment_langreform_revived_mayan
+					has_amendment = amendment_type:amendment_langreform_revived_prussian
+					has_amendment = amendment_type:amendment_langreform_revived_aramaic
+					has_amendment = amendment_type:amendment_langreform_revived_quechua
+					has_amendment = amendment_type:amendment_langreform_revived_polynesian
+					has_amendment = amendment_type:amendment_langreform_revived_tibetan
+					has_amendment = amendment_type:amendment_langreform_revived_northern
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_new_tongue_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_state_led_language_reform
+		}
+		add = 1
+	}
+}
+ch_spv_ok_new_tongue_2 = {
+	value = 0
+	if = {
+		limit = {
+			active_law:lawgroup_language_policy = {
+				has_amendment = amendment_type:amendment_langreform_constructed
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_holy_see_1 = {
+	value = 0
+	if = {
+		limit = {
+			country_has_state_religion = rel:catholic
+		}
+		add = 1
+	}
+}
+ch_spv_ok_holy_see_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_theocracy
+		}
+		add = 1
+	}
+}
+ch_spv_ok_holy_see_3 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = {
+				state_region = s:STATE_LAZIO
+				has_building = building_vatican_city
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_holy_places_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+				country_has_state_religion = rel:ibadi
+				country_has_state_religion = rel:custom_religion_muslim
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_holy_places_2 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { state_region = s:STATE_HEDJAZ }
+		}
+		add = 1
+	}
+}
+ch_spv_ok_new_revelation_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cr_broke
+		}
+		add = 1
+	}
+}
+ch_spv_ok_new_revelation_2 = {
+	value = 0
+	if = {
+		limit = {
+			country_has_any_custom_religion = yes
+		}
+		add = 1
+	}
+}
+ch_spv_ok_laureates_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_wp_science_won
+			var:te_wp_science_won >= 3
+		}
+		add = 1
+	}
+}
+ch_spv_ok_haute_couture_1 = {
+	value = 0
+	if = {
+		limit = {
+			any_company = {
+				is_producing_prestige_goods = yes
+				can_potentially_produce_prestige_goods = prestige_good_haute_couture
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_porcelain_road_1 = {
+	value = 0
+	if = {
+		limit = {
+			any_company = {
+				is_producing_prestige_goods = yes
+				OR = {
+					can_potentially_produce_prestige_goods = prestige_good_canton_porcelain
+					can_potentially_produce_prestige_goods = prestige_good_meissen_porcelain
+					can_potentially_produce_prestige_goods = prestige_good_satsuma_ware
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_opera_season_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				any_scope_state = {
+					has_building = building_grand_monument
+					has_variable = gm_landmark
+					OR = {
+						var:gm_landmark = flag:la_scala
+						var:gm_landmark = flag:teatro_di_san_carlo
+					}
+				}
+				any_scope_state = {
+					count >= 2
+					has_building = building_grand_monument
+					has_variable = gm_form
+					var:gm_form = flag:opera_house
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_carnival_republic_1 = {
+	value = 0
+	if = {
+		limit = {
+			ch_spv_speaks_freely = yes
+		}
+		add = 1
+	}
+}
+ch_spv_ok_carnival_republic_2 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_LOUISIANA
+					state_region = s:STATE_VENETIA
+				}
+				ch_spv_arts_levels >= 1
+				ch_spv_arts_fifth >= 0
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_songs_of_the_diaspora_1 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_culture = {
+				count >= 3
+				ch_spv_diaspora_culture = yes
+				PREV = {
+					country_average_culture_pop_acceptance = {
+						culture = PREV
+						value >= acceptance_status_5
+					}
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_treasures_1 = {
+	value = 0
+	if = {
+		limit = {
+			ch_spv_score_treasures >= 3
+		}
+		add = 1
+	}
+}
+ch_spv_ok_pilgrim_road_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					country_has_state_religion = rel:catholic
+					ch_spv_holds_place = { PLACE = STATE_LAZIO }
+				}
+				AND = {
+					country_has_state_religion = rel:protestant
+					ch_spv_holds_place = { PLACE = STATE_ANHALT }
+				}
+				AND = {
+					country_has_state_religion = rel:orthodox
+					ch_spv_holds_place = { PLACE = STATE_EASTERN_THRACE }
+				}
+				AND = {
+					country_has_state_religion = rel:oriental_orthodox
+					ch_spv_holds_place = { PLACE = STATE_GONDER }
+				}
+				AND = {
+					country_has_state_religion = rel:sunni
+					ch_spv_holds_place = { PLACE = STATE_HEDJAZ }
+				}
+				AND = {
+					country_has_state_religion = rel:shiite
+					ch_spv_holds_place = { PLACE = STATE_BAGHDAD }
+				}
+				AND = {
+					country_has_state_religion = rel:ibadi
+					ch_spv_holds_place = { PLACE = STATE_OMAN }
+				}
+				AND = {
+					country_has_state_religion = rel:jewish
+					ch_spv_holds_place = { PLACE = STATE_PALESTINE }
+				}
+				AND = {
+					country_has_state_religion = rel:mahayana
+					ch_spv_holds_place = { PLACE = STATE_SHANXI }
+				}
+				AND = {
+					country_has_state_religion = rel:theravada
+					ch_spv_holds_place = { PLACE = STATE_CEYLON }
+				}
+				AND = {
+					country_has_state_religion = rel:gelugpa
+					ch_spv_holds_place = { PLACE = STATE_LHASA }
+				}
+				AND = {
+					country_has_state_religion = rel:confucian
+					ch_spv_holds_place = { PLACE = STATE_SHANDONG }
+				}
+				AND = {
+					country_has_state_religion = rel:hindu
+					ch_spv_holds_place = { PLACE = STATE_AWADH }
+				}
+				AND = {
+					country_has_state_religion = rel:shinto
+					ch_spv_holds_place = { PLACE = STATE_KANSAI }
+				}
+				AND = {
+					country_has_state_religion = rel:sikh
+					ch_spv_holds_place = { PLACE = STATE_PUNJAB }
+				}
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_discreet_banking_1 = {
+	value = 0
+	if = {
+		limit = {
+			total_population < 15000000
+		}
+		add = 1
+	}
+}
+ch_spv_ok_discreet_banking_2 = {
+	value = 0
+	if = {
+		limit = {
+			is_in_power_bloc = no
+		}
+		add = 1
+	}
+}
+ch_spv_ok_discreet_banking_3 = {
+	value = 0
+	if = {
+		limit = {
+			ch_spv_peace_years >= 30
+		}
+		add = 1
+	}
+}
+ch_spv_ok_free_port_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_free_trade
+		}
+		add = 1
+	}
+}
+ch_spv_ok_free_port_2 = {
+	value = 0
+	if = {
+		limit = {
+			total_population < 10000000
+		}
+		add = 1
+	}
+}
+ch_spv_ok_heroes_of_labor_1 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_command_economy
+				has_law_or_variant = law_type:law_cooperative_ownership
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_beacon_of_liberty_1 = {
+	value = 0
+	if = {
+		limit = {
+			monument_government_is_republican = yes
+		}
+		add = 1
+	}
+}
+ch_spv_ok_beacon_of_liberty_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_universal_suffrage
+		}
+		add = 1
+	}
+}
+ch_spv_ok_beacon_of_liberty_3 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { has_building = building_statue_of_liberty }
+		}
+		add = 1
+	}
+}
+ch_spv_ok_land_of_opportunity_1 = {
+	value = 0
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+		}
+		add = 1
+	}
+}
+ch_spv_ok_land_of_opportunity_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_no_migration_controls
+		}
+		add = 1
+	}
+}
+ch_spv_ok_land_of_opportunity_3 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_homesteading
+		}
+		add = 1
+	}
+}
+ch_spv_ok_hosts_of_the_games_1 = {
+	value = 0
+	if = {
+		limit = {
+			ch_spv_score_hosts_of_the_games >= 3
+		}
+		add = 1
+	}
+}
+ch_spv_ok_happiest_place_1 = {
+	value = 0
+	if = {
+		limit = {
+			any_scope_state = { has_building = building_disney_world }
+		}
+		add = 1
+	}
+}
+ch_spv_ok_home_of_the_console_1 = {
+	value = 0
+	if = {
+		limit = {
+			any_company = {
+				OR = {
+					is_company_type = company_type:company_nintendo
+					is_company_type = company_type:company_sony
+				}
+				company_is_prosperous = yes
+			}
+		}
+		add = 1
+	}
+}
+ch_spv_ok_home_of_the_console_2 = {
+	value = 0
+	if = {
+		limit = {
+			"goods_production_rank(g:digital_assets)" <= 5
+		}
+		add = 1
+	}
+}
+ch_spv_ok_cosmonauts_smile_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_command_economy
+		}
+		add = 1
+	}
+}
+ch_spv_ok_cosmonauts_smile_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = sr_was_first_orbital
+		}
+		add = 1
+	}
+}
+ch_spv_ok_cosmonauts_smile_3 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_variable = sr_was_first_suborbital
+				has_variable = sr_was_first_probe
+				has_variable = sr_was_first_moon_landing
+				has_variable = sr_was_first_moon_base
+				has_variable = sr_was_first_mars_landing
+				has_variable = sr_was_first_interstellar_probe
+			}
+		}
+		add = 1
+	}
+}
+
+# 2 while this country holds the form, 1 while another does, 0 while none does;
+# the figure each country shows (ch_spv_shown_<form>), the holder's
+# (ch_spv_lead_<form>), and what a rival needs (ch_spv_need_<form>).
 ch_spv_held_treasures = {
 	value = 0
 	if = {
@@ -326,9 +960,28 @@ ch_spv_held_treasures = {
 			exists = global_var:ch_spv_holder_treasures
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_treasures }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_treasures = {
+	value = ch_spv_score_treasures
+}
+ch_spv_lead_treasures = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_treasures > 0 }
+		global_var:ch_spv_holder_treasures = { add = ch_spv_shown_treasures }
+	}
+}
+ch_spv_need_treasures = {
+	value = ch_spv_lead_treasures
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_discreet_banking = {
 	value = 0
 	if = {
@@ -337,9 +990,28 @@ ch_spv_held_discreet_banking = {
 			exists = global_var:ch_spv_holder_discreet_banking
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_discreet_banking }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_discreet_banking = {
+	value = ch_spv_score_discreet_banking
+}
+ch_spv_lead_discreet_banking = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_discreet_banking > 0 }
+		global_var:ch_spv_holder_discreet_banking = { add = ch_spv_shown_discreet_banking }
+	}
+}
+ch_spv_need_discreet_banking = {
+	value = ch_spv_lead_discreet_banking
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_free_port = {
 	value = 0
 	if = {
@@ -348,9 +1020,28 @@ ch_spv_held_free_port = {
 			exists = global_var:ch_spv_holder_free_port
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_free_port }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_free_port = {
+	value = ch_spv_score_free_port
+}
+ch_spv_lead_free_port = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_free_port > 0 }
+		global_var:ch_spv_holder_free_port = { add = ch_spv_shown_free_port }
+	}
+}
+ch_spv_need_free_port = {
+	value = ch_spv_lead_free_port
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_heroes_of_labor = {
 	value = 0
 	if = {
@@ -359,9 +1050,28 @@ ch_spv_held_heroes_of_labor = {
 			exists = global_var:ch_spv_holder_heroes_of_labor
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_heroes_of_labor }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_heroes_of_labor = {
+	value = ch_spv_score_heroes_of_labor
+}
+ch_spv_lead_heroes_of_labor = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_heroes_of_labor > 0 }
+		global_var:ch_spv_holder_heroes_of_labor = { add = ch_spv_shown_heroes_of_labor }
+	}
+}
+ch_spv_need_heroes_of_labor = {
+	value = ch_spv_lead_heroes_of_labor
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_land_of_opportunity = {
 	value = 0
 	if = {
@@ -370,9 +1080,28 @@ ch_spv_held_land_of_opportunity = {
 			exists = global_var:ch_spv_holder_land_of_opportunity
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_land_of_opportunity }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_land_of_opportunity = {
+	value = ch_spv_score_land_of_opportunity
+}
+ch_spv_lead_land_of_opportunity = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_land_of_opportunity > 0 }
+		global_var:ch_spv_holder_land_of_opportunity = { add = ch_spv_shown_land_of_opportunity }
+	}
+}
+ch_spv_need_land_of_opportunity = {
+	value = ch_spv_lead_land_of_opportunity
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_hosts_of_the_games = {
 	value = 0
 	if = {
@@ -381,9 +1110,28 @@ ch_spv_held_hosts_of_the_games = {
 			exists = global_var:ch_spv_holder_hosts_of_the_games
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_hosts_of_the_games }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_hosts_of_the_games = {
+	value = ch_spv_score_hosts_of_the_games
+}
+ch_spv_lead_hosts_of_the_games = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_hosts_of_the_games > 0 }
+		global_var:ch_spv_holder_hosts_of_the_games = { add = ch_spv_shown_hosts_of_the_games }
+	}
+}
+ch_spv_need_hosts_of_the_games = {
+	value = ch_spv_lead_hosts_of_the_games
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_fast_food_empire = {
 	value = 0
 	if = {
@@ -392,9 +1140,28 @@ ch_spv_held_fast_food_empire = {
 			exists = global_var:ch_spv_holder_fast_food_empire
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_fast_food_empire }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_fast_food_empire = {
+	value = ch_spv_score_fast_food_empire
+}
+ch_spv_lead_fast_food_empire = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_fast_food_empire > 0 }
+		global_var:ch_spv_holder_fast_food_empire = { add = ch_spv_shown_fast_food_empire }
+	}
+}
+ch_spv_need_fast_food_empire = {
+	value = ch_spv_lead_fast_food_empire
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_porcelain_road = {
 	value = 0
 	if = {
@@ -403,9 +1170,28 @@ ch_spv_held_porcelain_road = {
 			exists = global_var:ch_spv_holder_porcelain_road
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_porcelain_road }
+			add = 1
+		}
 	}
 }
-
+ch_spv_shown_porcelain_road = {
+	value = ch_spv_score_porcelain_road
+}
+ch_spv_lead_porcelain_road = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_porcelain_road > 0 }
+		global_var:ch_spv_holder_porcelain_road = { add = ch_spv_shown_porcelain_road }
+	}
+}
+ch_spv_need_porcelain_road = {
+	value = ch_spv_lead_porcelain_road
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
 ch_spv_held_songs_of_the_diaspora = {
 	value = 0
 	if = {
@@ -414,5 +1200,256 @@ ch_spv_held_songs_of_the_diaspora = {
 			exists = global_var:ch_spv_holder_songs_of_the_diaspora
 		}
 		add = 1
+		if = {
+			limit = { this = global_var:ch_spv_holder_songs_of_the_diaspora }
+			add = 1
+		}
+	}
+}
+# Read at the census, not live: it walks every pop
+ch_spv_shown_songs_of_the_diaspora = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_spv_diaspora_people }
+		add = var:ch_spv_diaspora_people
+	}
+}
+ch_spv_lead_songs_of_the_diaspora = {
+	value = 0
+	if = {
+		limit = { ch_spv_held_songs_of_the_diaspora > 0 }
+		global_var:ch_spv_holder_songs_of_the_diaspora = { add = ch_spv_shown_songs_of_the_diaspora }
+	}
+}
+ch_spv_need_songs_of_the_diaspora = {
+	value = ch_spv_lead_songs_of_the_diaspora
+	multiply = ch_spv_rival_lead
+	ceiling = yes
+	min = 1
+}
+
+# Figures of single conditions
+ch_spv_people = {
+	value = total_population
+}
+
+ch_spv_prizes = {
+	value = 0
+	if = {
+		limit = { has_variable = te_wp_science_won }
+		add = var:te_wp_science_won
+	}
+}
+
+# The largest carnival state's part of our arts buildings, 0 to 1
+ch_spv_carnival_share = {
+	value = 0
+	if = {
+		limit = { ch_spv_arts_total > 0 }
+		ordered_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_LOUISIANA
+					state_region = s:STATE_VENETIA
+				}
+			}
+			order_by = ch_spv_arts_levels
+			position = 0
+			check_range_bounds = no
+			add = ch_spv_arts_levels
+		}
+		divide = ch_spv_arts_total
+	}
+}
+
+ch_spv_diaspora_cultures = {
+	value = 0
+	every_scope_culture = {
+		limit = {
+			ch_spv_diaspora_culture = yes
+			PREV = {
+				country_average_culture_pop_acceptance = {
+					culture = PREV
+					value >= acceptance_status_5
+				}
+			}
+		}
+		add = 1
+	}
+}
+
+# Our place among the makers of a good, 0 below the tenth: the rank is a
+# comparison only, so it is asked place by place
+ch_spv_rank_wine = {
+	value = 0
+	if = {
+		limit = { "goods_production_rank(g:wine)" <= 1 }
+		add = 1
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 2 }
+		add = 2
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 3 }
+		add = 3
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 4 }
+		add = 4
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 5 }
+		add = 5
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 6 }
+		add = 6
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 7 }
+		add = 7
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 8 }
+		add = 8
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 9 }
+		add = 9
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:wine)" <= 10 }
+		add = 10
+	}
+}
+ch_spv_rank_tea = {
+	value = 0
+	if = {
+		limit = { "goods_production_rank(g:tea)" <= 1 }
+		add = 1
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 2 }
+		add = 2
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 3 }
+		add = 3
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 4 }
+		add = 4
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 5 }
+		add = 5
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 6 }
+		add = 6
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 7 }
+		add = 7
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 8 }
+		add = 8
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 9 }
+		add = 9
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:tea)" <= 10 }
+		add = 10
+	}
+}
+ch_spv_rank_groceries = {
+	value = 0
+	if = {
+		limit = { "goods_production_rank(g:groceries)" <= 1 }
+		add = 1
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 2 }
+		add = 2
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 3 }
+		add = 3
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 4 }
+		add = 4
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 5 }
+		add = 5
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 6 }
+		add = 6
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 7 }
+		add = 7
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 8 }
+		add = 8
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 9 }
+		add = 9
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:groceries)" <= 10 }
+		add = 10
+	}
+}
+ch_spv_rank_digital_assets = {
+	value = 0
+	if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 1 }
+		add = 1
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 2 }
+		add = 2
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 3 }
+		add = 3
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 4 }
+		add = 4
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 5 }
+		add = 5
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 6 }
+		add = 6
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 7 }
+		add = 7
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 8 }
+		add = 8
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 9 }
+		add = 9
+	}
+	else_if = {
+		limit = { "goods_production_rank(g:digital_assets)" <= 10 }
+		add = 10
 	}
 }
