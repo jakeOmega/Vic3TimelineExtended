@@ -109,7 +109,7 @@
  je_ch_softpower_act_rally_tt:0 "#title Rally the Assembly#!\nFor five years:\n[GetStaticModifier('ch_rally_assembly').GetDesc]\nCosts #v 150#! [concept_ch_soft_power]."
  je_ch_softpower_act_rehabilitation:0 "Rehabilitation"
  je_ch_softpower_act_rehabilitation_status:0 "[SelectLocalization( GetScriptedGui('ch_act_rehabilitation_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'ch_policy_status_active', 'ch_policy_status_idle' )]"
- je_ch_softpower_act_rehabilitation_tt:0 "#title Rehabilitation#!\n10% of current infamy goes at once.\nFor five years:\n[GetStaticModifier('ch_rehabilitation').GetDesc]\nCosts #v 300#! [concept_ch_soft_power]."
+ je_ch_softpower_act_rehabilitation_tt:0 "#title Rehabilitation#!\nUp to #v 10#! infamy goes at once.\nFor five years:\n[GetStaticModifier('ch_rehabilitation').GetDesc]\nCosts #v 300#! [concept_ch_soft_power]."
  je_ch_softpower_act_renaissance:0 "Cultural Renaissance"
  je_ch_softpower_act_renaissance_status:0 "[SelectLocalization( GetScriptedGui('ch_act_renaissance_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'ch_policy_status_active', 'ch_policy_status_idle' )]"
  je_ch_softpower_act_renaissance_tt:0 "#title Cultural Renaissance#!\nFor five years the [concept_foreign_cultural_benchmark] costs half the legitimacy, and [concept_ch_establishment] rises twice as fast.\nCosts #v 250#! [concept_ch_soft_power]."

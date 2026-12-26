@@ -368,8 +368,8 @@
   "ja": "名誉回復"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "ja": "#title 名誉回復#!\\n現在の悪名の10%が即座に消えます。\\n5年間：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n#v 300#!の[concept_ch_soft_power]を消費します。"
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ja": "#title 名誉回復#!\\n悪名が最大#v 10#!、即座に消えます。\\n5年間：\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n#v 300#!の[concept_ch_soft_power]を消費します。"
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",

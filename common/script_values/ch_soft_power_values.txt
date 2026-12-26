@@ -51,8 +51,17 @@ ch_cost_institute_discount = 0.75
 ch_institute_reach = 0.4
 ch_charm_relations = 30
 ch_court_leverage = 100
-ch_rehabilitation_infamy_share = -0.1
+# Rehabilitation takes this much infamy at once: a flat amount (owner,
+# 2026-12-26), so the act is not worth most to the worst offender.
+ch_rehabilitation_infamy = 10
 ch_renaissance_benchmark_mult = 0.5
+
+# What it changes our infamy by: never more than we have. Scope: country.
+ch_rehabilitation_infamy_change = {
+	value = infamy
+	max = ch_rehabilitation_infamy
+	multiply = -1
+}
 
 ch_soft_power_value = {
 	value = 0

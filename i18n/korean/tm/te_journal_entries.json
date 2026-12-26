@@ -368,8 +368,8 @@
   "ko": "명예 회복"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "ko": "#title 명예 회복#!\\n현재 악명의 10%가 즉시 사라집니다.\\n5년 동안:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n[concept_ch_soft_power] #v 300#!이 듭니다."
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ko": "#title 명예 회복#!\\n악명이 최대 #v 10#!까지 즉시 사라집니다.\\n5년 동안:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\n[concept_ch_soft_power] #v 300#!이 듭니다."
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",

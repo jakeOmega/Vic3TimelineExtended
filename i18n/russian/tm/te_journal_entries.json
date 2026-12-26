@@ -368,8 +368,8 @@
   "ru": "Реабилитация"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "ru": "#title Реабилитация#!\\nСразу снимается 10% текущей дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "ru": "#title Реабилитация#!\\nСразу снимается до #v 10#! ед. дурной славы.\\nНа пять лет:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nСтоимость: #v 300#! ед. [Concept('concept_ch_soft_power','мягкой силы')]."
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",

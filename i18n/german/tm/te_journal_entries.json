@@ -368,8 +368,8 @@
   "de": "Rehabilitierung"
  },
  "je_ch_softpower_act_rehabilitation_tt": {
-  "en": "#title Rehabilitation#!\\n10% of current infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
-  "de": "#title Rehabilitierung#!\\n10% der aktuellen Verrufenheit entfallen sofort.\\nFünf Jahre lang:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nKostet #v 300#! [concept_ch_soft_power]."
+  "en": "#title Rehabilitation#!\\nUp to #v 10#! infamy goes at once.\\nFor five years:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nCosts #v 300#! [concept_ch_soft_power].",
+  "de": "#title Rehabilitierung#!\\nBis zu #v 10#! Verrufenheit entfallen sofort.\\nFünf Jahre lang:\\n[GetStaticModifier('ch_rehabilitation').GetDesc]\\nKostet #v 300#! [concept_ch_soft_power]."
  },
  "je_ch_softpower_act_renaissance": {
   "en": "Cultural Renaissance",
