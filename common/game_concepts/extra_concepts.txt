@@ -659,6 +659,7 @@ concept_ch_world_event = {}
 # Luminaries (docs/systems/mod_systems/luminaries.md)
 concept_te_luminary = {}
 concept_te_lum_appeal = {}
+concept_te_lum_room = {}
 
 # The World Prize (docs/systems/mod_systems/world_events.md)
 concept_te_world_prize = {}
