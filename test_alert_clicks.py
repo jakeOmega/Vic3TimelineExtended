@@ -62,6 +62,7 @@ CLICKS = {
     "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
     "te_alert_click_nation_tab": {"te_lum_leaving"},
     "te_alert_click_world_events": {"te_we_bids_open"},
+    "te_alert_click_ch_picker": {"ch_slot_empty"},
     "te_alert_click_organizations": {"te_io_vote_open"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
@@ -390,7 +391,8 @@ class ClickTest(unittest.TestCase):
     def test_each_tab_click_sets_its_views_then_the_tab_then_the_window(self):
         """As the state view's links open a tab (the tab, then the window), after the keys of the part it lands on."""
         self.assertEqual(set(TAB_CLICKS) | {"te_alert_click_pa_firm", "te_alert_click_pa_org",
-                                            "te_alert_click_world_events", "te_alert_click_organizations"},
+                                            "te_alert_click_world_events", "te_alert_click_organizations",
+                                            "te_alert_click_ch_picker"},
                          set(CLICKS))
         tabs = {tab.key for tab in window_gen.TABS}
         for click, (tab, views) in TAB_CLICKS.items():
@@ -405,6 +407,15 @@ class ClickTest(unittest.TestCase):
         got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_world_events"], "onclick")]
         self.assertEqual(got, ["[GetVariableSystem.Clear('te_we_page')]",
                                "[GetVariableSystem.Set('te_popup','world_events')]"])
+
+    def test_the_empty_slot_click_opens_the_picker_as_the_empty_tile_does(self):
+        widget = text(ROOT / "gui" / "journal_entry_widgets" / "cultural_hegemony_widget.gui")
+        tile = re.findall(r'onclick = "(.*)"', _type_body(widget, "ch_sp_tile_empty"))
+        expected = [squeeze(x).replace("[ScriptedGui.", "[GetScriptedGui('ch_specialty_sgui').")
+                    .replace("Country.MakeScope", "GetPlayer.MakeScope") for x in tile]
+        got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_ch_picker"], "onclick")]
+        self.assertEqual(len(got), 2)
+        self.assertEqual(got, expected)
 
     def test_the_organizations_click_opens_a_page_and_not_the_founding_one(self):
         got = [squeeze(x) for x in own_lines(self.bodies["te_alert_click_organizations"], "onclick")]
@@ -466,6 +477,7 @@ class ClickTest(unittest.TestCase):
             "te_seabed_claims_unused": "$te_window_tab_seabed$ " + window,
             "te_lum_leaving": "$te_window_tab_nation$ " + window,
             "te_we_bids_open": "$te_we_title$ window",
+            "ch_slot_empty": "$ch_sp_picker_title$ window",
         }
         for name, action in expected.items():
             with self.subTest(alert=name):

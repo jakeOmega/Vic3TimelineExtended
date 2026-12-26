@@ -34,6 +34,7 @@ ALERTS = {
     "banking_crash_risk": (SYSTEM_ALERTS, "te_banking_cycle_running", "yellow", "budget|te_banking"),
     "te_seabed_claims_unused": (SYSTEM_ALERTS, "te_global_commons_enabled", "green", "construction|default"),
     "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
+    "ch_slot_empty": (SYSTEM_ALERTS, "has_journal_entry", "green", "journal"),
     "te_we_bids_open": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "politics|default"),
     "te_io_vote_open": (SYSTEM_ALERTS, "te_io_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
@@ -316,6 +317,15 @@ class SecondFourTest(unittest.TestCase):
         possible = text("common/scripted_triggers/banking_policy_triggers.txt")
         self.assertIn("NOT = { has_variable = banking_bank_holiday_cooldown }", possible)
         self.assertIn("modifier:country_can_use_emergency_liquidity_bool = yes", possible)
+
+    def test_the_empty_slot_is_one_the_picker_can_fill(self):
+        valid = body(SYSTEM_ALERTS, "ch_slot_empty")["valid"]
+        self.assertEqual(valid["ch_slots_free"], (">=", "1"))
+        self.assertEqual(valid["NOT"], ("=", {"has_variable": ("=", "ch_signature")}))
+        # Its two tests are the picker's own (ch_sp_possible_slot).
+        possible = text("common/scripted_triggers/ch_specialty_triggers.txt").split("ch_sp_replacing_slotted = {")[0]
+        self.assertIn("ch_slots_free >= 1", possible)
+        self.assertIn("NOT = { has_variable = ch_signature }", possible)
 
     def test_the_exchange_reads_the_record_both_sides_hold(self):
         valid = body(SYSTEM_ALERTS, "nd_exchange_alert")["valid"]

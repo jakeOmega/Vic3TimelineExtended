@@ -256,7 +256,9 @@ You choose what your country is known for, from eighteen fields. The
 Specialties section shows your six slots as tiles. Every country has one slot,
 and Film, Mass Media, Television,
 Wireless Internet and Social Media each open one more; a slot still locked
-shows its technology's icon, dimmed.
+shows its technology's icon, dimmed. While an open slot is empty, a green Empty
+Specialty Slot alert shows at the top of the screen, and a click on it opens the
+list to choose from.
 
 Each specialty has one world **Prize** of raw cultural pull, worth 3% of the
 world's raw pull before specialties. The countries that chose the specialty

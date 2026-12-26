@@ -288,6 +288,25 @@ te_seabed_claims_unused = {
 	color = green
 }
 
+# ---- Specialties (cultural_hegemony.md) --------------------------------------
+# A specialty slot is open and holds nothing (ch_slots_free, the count the
+# panel's Choose tiles read). A Signature keeps the other slots empty, so it
+# hides the alert. A choice clears it at once. Green, a chance to act.
+ch_slot_empty = {
+	script_context = player_country
+	texture = "gfx/interface/icons/ch_icons/slot_empty.dds"
+
+	valid = {
+		has_journal_entry = je_cultural_hegemony
+		NOT = { has_variable = ch_signature }
+		ch_slots_free >= 1
+	}
+
+	open_panel = journal
+	type = alert
+	color = green
+}
+
 # ---- World Events (world_events.md) -----------------------------------------
 # Bids are open for a World Event and we have said neither yes nor Never: the
 # window takes the bid (docs/systems/mod_systems/world_events.md).
