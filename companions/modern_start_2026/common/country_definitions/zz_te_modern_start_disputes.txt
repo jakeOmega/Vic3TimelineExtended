@@ -1,0 +1,8 @@
+﻿# A country that only an event can found (common/scripted_effects/te_modern_start_disputes.txt)
+BGV = { # Bougainville
+	color = { 40 90 170 }
+	country_type = recognized
+	tier = principality
+	cultures = { melanesian }
+	capital = STATE_BOUGAINVILLE
+}

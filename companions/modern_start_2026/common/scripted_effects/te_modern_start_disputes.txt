@@ -1,0 +1,187 @@
+﻿# The 2026 start's disputes: what more than one event does, or what is long. docs/disputes_method.md
+# No scope. Venezuela drops its claim, and its companies may build in Guyana
+te_dispute_settle_essequibo = {
+	set_global_variable = { name = te_dispute_essequibo value = 3 }
+	s:STATE_GUAYANA = { remove_claim = c:VNZ }
+	if = {
+		limit = {
+			exists = c:GUY
+			exists = c:VNZ
+		}
+		c:GUY = { change_relations = { country = c:VNZ value = 40 } }
+		if = {
+			limit = {
+				c:GUY = {
+					NOT = {
+						any_scope_treaty = {
+							binds = c:VNZ
+							any_scope_article = {
+								has_type = foreign_investment_rights
+								source_country = c:GUY
+							}
+						}
+					}
+				}
+			}
+			create_treaty = {
+				name = te_dispute_treaty_essequibo
+				first_country = c:GUY
+				second_country = c:VNZ
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = foreign_investment_rights source_country = c:GUY target_country = c:VNZ }
+				}
+			}
+		}
+	}
+}
+
+# Country scope: Ethiopia. A rule for how much water the dam lets through in dry years
+te_dispute_sign_nile_rule = {
+	custom_tooltip = {
+		text = te_dispute_tt_nile_rule
+		set_global_variable = { name = te_dispute_nile value = 3 }
+		c:EGY ?= {
+			add_modifier = { name = te_dispute_nile_rule_egypt months = 120 }
+			trigger_event = { id = te_dispute.12 days = 6 popup = yes }
+		}
+	}
+	# The answer of 2026 no longer holds: a dam run as we please, or figures without a promise
+	if = {
+		limit = { has_modifier = te_dispute_dam_unbound }
+		remove_modifier = te_dispute_dam_unbound
+	}
+	if = {
+		limit = { has_modifier = te_dispute_flow_data }
+		remove_modifier = te_dispute_flow_data
+	}
+	add_modifier = { name = te_dispute_nile_rule months = 120 }
+	if = {
+		limit = { exists = c:EGY }
+		change_relations = { country = c:EGY value = 40 }
+	}
+	if = {
+		limit = { exists = c:SUD }
+		change_relations = { country = c:SUD value = 20 }
+	}
+}
+
+# Country scope: Armenia. The vote is a coin that its government's standing weights
+te_dispute_hold_referendum = {
+	if = {
+		limit = { government_legitimacy >= 50 }
+		random_list = {
+			60 = { te_dispute_referendum_passes = yes }
+			40 = { trigger_event = { id = te_dispute.22 days = 300 popup = yes } }
+		}
+	}
+	else = {
+		random_list = {
+			40 = { te_dispute_referendum_passes = yes }
+			60 = { trigger_event = { id = te_dispute.22 days = 300 popup = yes } }
+		}
+	}
+}
+
+# Country scope: Armenia
+te_dispute_referendum_passes = {
+	set_global_variable = te_dispute_amended
+	trigger_event = { id = te_dispute.21 days = 300 popup = yes }
+}
+
+# No scope. The peace treaty, with a right of transit each way
+te_dispute_sign_peace = {
+	if = {
+		limit = {
+			exists = c:ARM
+			exists = c:AZB
+		}
+		create_treaty = {
+			name = te_dispute_treaty_caucasus
+			first_country = c:ARM
+			second_country = c:AZB
+			is_draft = no
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = transit_rights source_country = c:ARM target_country = c:AZB }
+				{ article = transit_rights source_country = c:AZB target_country = c:ARM }
+			}
+		}
+		if = {
+			limit = { exists = c:TUR }
+			c:ARM = { change_relations = { country = c:TUR value = 30 } }
+		}
+	}
+}
+
+# No scope. The road across Armenia without a treaty of peace
+te_dispute_grant_road = {
+	if = {
+		limit = {
+			exists = c:ARM
+			exists = c:AZB
+		}
+		create_treaty = {
+			name = te_dispute_treaty_road
+			first_country = c:ARM
+			second_country = c:AZB
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = transit_rights source_country = c:ARM target_country = c:AZB }
+			}
+		}
+	}
+}
+
+# No scope. Yemen's government fights South Yemen for all of its land
+te_dispute_yemen_war = {
+	if = {
+		limit = {
+			exists = c:YEM
+			exists = s:STATE_YEMEN.region_state:SYE
+		}
+		c:YEM = {
+			create_diplomatic_play = {
+				target_state = s:STATE_YEMEN.region_state:SYE
+				war = yes # REVIEWED 2026-12-24: create_diplomatic_play parameter, effects.log 1.14.5 section create_diplomatic_play
+				type = dp_return_state
+			}
+		}
+	}
+}
+
+# No scope. South Yemen gives up its independence
+te_dispute_yemen_joins = {
+	if = {
+		limit = {
+			exists = c:YEM
+			exists = c:SYE
+		}
+		c:YEM = {
+			trigger_event = { id = te_dispute.32 days = 5 popup = yes }
+			annex = c:SYE
+		}
+	}
+}
+
+# No scope. Bougainville leaves Papua New Guinea
+te_dispute_free_bougainville = {
+	set_global_variable = te_dispute_bougainville_over
+	if = {
+		limit = {
+			NOT = { exists = c:BGV }
+			exists = s:STATE_BOUGAINVILLE.region_state:PPU
+		}
+		create_country = {
+			tag = BGV
+			origin = c:PPU
+			state = s:STATE_BOUGAINVILLE.region_state:PPU
+		}
+		if = {
+			limit = { exists = c:BGV }
+			c:PPU = { change_relations = { country = c:BGV value = 40 } }
+		}
+	}
+}

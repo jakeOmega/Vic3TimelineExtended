@@ -1,0 +1,34 @@
+﻿# The 2026 start: puts the armies at war on their fronts in the first days, and checks. Hidden
+namespace = te_modern_start_forces
+
+te_modern_start_forces.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_to_front = { TAG = RUS }
+		te_modern_start_to_front = { TAG = UKR }
+		te_modern_start_to_front = { TAG = SUD }
+		te_modern_start_to_front = { TAG = RSF }
+	}
+}
+
+te_modern_start_forces.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				c:RUS ?= { var:te_modern_start_front_army ?= { is_mobilized = yes is_on_front = yes } }
+				c:UKR ?= { var:te_modern_start_front_army ?= { is_mobilized = yes is_on_front = yes } }
+				c:SUD ?= { var:te_modern_start_front_army ?= { is_mobilized = yes is_on_front = yes } }
+				c:RSF ?= { var:te_modern_start_front_army ?= { is_mobilized = yes is_on_front = yes } }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_front_armies"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_front_armies (an army of Russia, Ukraine, Sudan or the RSF is not mobilized and on a front in the first week)"
+		}
+	}
+}

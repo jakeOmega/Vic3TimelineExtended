@@ -1,0 +1,40 @@
+﻿# The EU's leader and its members on January 1, 2026, and two truces. Written by hand; other relations are in te_modern_start_ties.txt. The EU's cohesion follows its leader's worst
+# relations with a member.
+DIPLOMACY = {
+	# The ceasefire of December 27, 2025
+	c:SIA ?= {
+		create_bidirectional_truce = { country = c:CAM months = 12 }
+	}
+	# Neither has won ground in Western Sahara for decades. In the sixth test game Morocco took all of it in September 2026
+	c:MOR ?= {
+		create_bidirectional_truce = { country = c:SAH months = 120 }
+	}
+	c:GER ?= {
+		set_relations = { country = c:FRA value = 60 }
+		set_relations = { country = c:AUS value = 60 }
+		set_relations = { country = c:BEL value = 60 }
+		set_relations = { country = c:BUL value = 60 }
+		set_relations = { country = c:CRO value = 60 }
+		set_relations = { country = c:CYP value = 60 }
+		set_relations = { country = c:CZE value = 60 }
+		set_relations = { country = c:DEN value = 60 }
+		set_relations = { country = c:EST value = 60 }
+		set_relations = { country = c:FIN value = 60 }
+		set_relations = { country = c:GRE value = 60 }
+		set_relations = { country = c:HUN value = 30 }
+		set_relations = { country = c:IRE value = 60 }
+		set_relations = { country = c:ITA value = 60 }
+		set_relations = { country = c:LAT value = 60 }
+		set_relations = { country = c:LIT value = 60 }
+		set_relations = { country = c:LUX value = 60 }
+		set_relations = { country = c:MLT value = 60 }
+		set_relations = { country = c:NET value = 60 }
+		set_relations = { country = c:POL value = 60 }
+		set_relations = { country = c:POR value = 60 }
+		set_relations = { country = c:ROM value = 60 }
+		set_relations = { country = c:SLV value = 60 }
+		set_relations = { country = c:SLO value = 60 }
+		set_relations = { country = c:SPA value = 60 }
+		set_relations = { country = c:SWE value = 60 }
+	}
+}

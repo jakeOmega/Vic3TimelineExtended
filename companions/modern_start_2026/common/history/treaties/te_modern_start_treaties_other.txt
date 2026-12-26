@@ -1,0 +1,147 @@
+﻿# Defense treaties of 2026 outside NATO, one a pair, as te_modern_start_treaties.txt has NATO's. Dates are when each came into force.
+# docs/systems_method.md has the sources, and what is left out
+TREATIES = {
+	create_treaty = {
+		name = te_modern_start_treaty_csto
+		first_country = c:RUS
+		second_country = c:BYE
+		is_draft = no
+		entered_into_force_on = 1994.4.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_csto
+		first_country = c:RUS
+		second_country = c:KAZ
+		is_draft = no
+		entered_into_force_on = 1994.4.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_csto
+		first_country = c:RUS
+		second_country = c:KYR
+		is_draft = no
+		entered_into_force_on = 1994.4.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_csto
+		first_country = c:RUS
+		second_country = c:TJI
+		is_draft = no
+		entered_into_force_on = 1994.4.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_russia_north_korea
+		first_country = c:RUS
+		second_country = c:NKO
+		is_draft = no
+		entered_into_force_on = 2024.12.4
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_china_north_korea
+		first_country = c:CHI
+		second_country = c:NKO
+		is_draft = no
+		entered_into_force_on = 1961.9.10
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_saudi_pakistan
+		first_country = c:ARA
+		second_country = c:PAK
+		is_draft = no
+		entered_into_force_on = 2025.9.17
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_shusha
+		first_country = c:TUR
+		second_country = c:AZB
+		is_draft = no
+		entered_into_force_on = 2022.2.14
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_sahel
+		first_country = c:MAL
+		second_country = c:MOS
+		is_draft = no
+		entered_into_force_on = 2023.9.16
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_sahel
+		first_country = c:MAL
+		second_country = c:NER
+		is_draft = no
+		entered_into_force_on = 2023.9.16
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_sahel
+		first_country = c:MOS
+		second_country = c:NER
+		is_draft = no
+		entered_into_force_on = 2023.9.16
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_abkhazia
+		first_country = c:RUS
+		second_country = c:ABK
+		is_draft = no
+		entered_into_force_on = 2015.3.5
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_modern_start_treaty_turkish_guarantee
+		first_country = c:TUR
+		second_country = c:TNC
+		is_draft = no
+		entered_into_force_on = 1983.11.15
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}

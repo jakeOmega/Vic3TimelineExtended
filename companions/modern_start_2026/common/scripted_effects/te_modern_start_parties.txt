@@ -1,0 +1,113 @@
+﻿# The 2026 start's political parties. data/parties.csv says who belongs where; tools/build_parties.py writes the names, the
+# weights and te_modern_start_join_parties.
+
+# No scope. The groups that belong in their country's PARTY of 2026 (te_modern_start_home_<party>) and are in another or in none
+# join it. te_modern_start_join_parties calls this for each party: as the campaign opens, so that one-party states name the right
+# party, and ten days in, ahead of the governments, because a party governs whole. The 1946 start showed that it works.
+te_modern_start_join_party = {
+	every_country = {
+		limit = { country_has_voting_franchise = yes }
+		every_interest_group = {
+			limit = {
+				is_marginal = no
+				te_modern_start_home_$PARTY$ = yes
+				NOT = { party ?= { is_party_type = $PARTY$ } }
+			}
+			debug_log = "TE_MODERN_START joins $PARTY$: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+			save_scope_as = te_modern_start_joiner
+			party ?= { remove_ig_from_party = scope:te_modern_start_joiner }
+			owner = {
+				py:$PARTY$ ?= { add_ig_to_party = scope:te_modern_start_joiner }
+			}
+		}
+	}
+}
+
+# No scope. Once a game, with the check on the rulers (te_modern_start_nations_month): a group outside its party of 2026 prints a
+# line, and five large ones are the self-check modern_start_parties
+te_modern_start_check_parties = {
+	te_modern_start_log_strays = yes
+	if = {
+		limit = {
+			c:USA ?= {
+				ig:ig_petty_bourgeoisie ?= { party ?= { is_party_type = conservative_party } }
+				ig:ig_trade_unions ?= { party ?= { is_party_type = liberal_party } }
+			}
+			c:GBR ?= {
+				ig:ig_trade_unions ?= { party ?= { is_party_type = socialist_party } }
+				ig:ig_petty_bourgeoisie ?= { party ?= { is_party_type = populist_party } }
+			}
+			c:CHI ?= {
+				ig:ig_trade_unions ?= { party ?= { is_party_type = communist_party } }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_parties Republicans, Democrats, Labour, Reform UK and the Chinese Communists hold their groups"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_parties a group of the United States, Britain or China is outside its party of 2026: the lines TE_MODERN_START joins and stray say which, and whether it was moved"
+	}
+}
+
+# No scope: te_modern_start_log_strays calls this for each party
+te_modern_start_log_stray = {
+	every_country = {
+		limit = { country_has_voting_franchise = yes }
+		every_interest_group = {
+			limit = {
+				is_marginal = no
+				te_modern_start_home_$PARTY$ = yes
+				NOT = { party ?= { is_party_type = $PARTY$ } }
+			}
+			debug_log = "TE_MODERN_START stray, belongs in $PARTY$: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+		}
+	}
+}
+
+# No scope. Once a game, on February 1, after te_modern_start_only_party: a one-party state whose ruler's group is too small to be in
+# a party (the soldiers of Egypt, Chad and Burundi) gets the party of the largest group in its government, or, if none of them has
+# one, of its largest group. Without this its other parties stay legal. Prints the self-check modern_start_one_party
+te_modern_start_only_party_left = {
+	every_country = {
+		limit = {
+			has_law = law_type:law_single_party_state
+			NOT = { has_variable = te_modern_start_party_named }
+			any_interest_group = { has_party = yes }
+		}
+		if = {
+			limit = { any_interest_group = { is_in_government = yes has_party = yes } }
+			ordered_interest_group = {
+				limit = { is_in_government = yes has_party = yes }
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_modern_start_party_group
+			}
+		}
+		else = {
+			ordered_interest_group = {
+				limit = { has_party = yes }
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_modern_start_party_group
+			}
+		}
+		set_only_legal_party_from_ig = scope:te_modern_start_party_group
+		set_variable = te_modern_start_party_named
+		scope:te_modern_start_party_group = {
+			debug_log = "TE_MODERN_START only party taken from: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting]"
+		}
+	}
+	if = {
+		limit = {
+			any_country = {
+				has_law = law_type:law_single_party_state
+				NOT = { has_variable = te_modern_start_party_named }
+			}
+		}
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_one_party a one-party state has no only legal party: none of its groups is in a party"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK OK modern_start_one_party every one-party state has named its party"
+	}
+}

@@ -1,0 +1,223 @@
+﻿# The 2026 start's opening, and its self-checks. Each check prints one TE_SELF_CHECK line to debug.log.
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_month
+	}
+}
+
+te_modern_start_opening = {
+	effect = {
+		te_modern_start_farmland_at_opening = yes
+		te_modern_start_log_census = yes
+		te_modern_start_people_again = yes
+		te_modern_start_skills_again = yes
+		te_modern_start_join_parties = yes
+		te_modern_start_only_party = yes
+		# Vanilla's election_contextual_events.4 kills party leaders over 60; its own cooldown holds it off for two years
+		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
+		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
+		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+		if = {
+			limit = {
+				game_date >= 2026.1.1
+				game_date < 2026.1.3
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_date date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_date (the campaign did not open on January 1, 2026: another mod sets START_DATE later in the load order)"
+		}
+		if = {
+			limit = {
+				exists = c:TWN
+				exists = c:SDS
+				exists = c:RSF
+				NOT = { exists = c:PRU }
+				NOT = { exists = c:SAR }
+				c:RUS ?= { any_scope_state = { state_region = s:STATE_CRIMEA } }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_map date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_map (Taiwan, South Sudan and the RSF should exist, Prussia and Sardinia should not, and Russia should hold Crimea: history/states was not read as ours alone)"
+		}
+		if = {
+			limit = {
+				c:USA ?= { total_population > 300000000 total_population < 380000000 }
+				c:BHT ?= { total_population > 1300000000 }
+				c:CHI ?= { total_population > 1250000000 }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_people date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_people (the United States should have about 350 million people, India about 1,470 and China about 1,420)"
+		}
+		if = {
+			limit = {
+				c:USA ?= { has_technology_researched = world_wide_web has_law = law_type:law_private_health_insurance }
+				c:NOR ?= { has_law = law_type:law_monarchy }
+				c:CHI ?= { is_country_type = recognized has_law = law_type:law_council_republic }
+				c:PPU ?= { is_country_type = recognized }
+				any_country = { count >= 202 }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_countries date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_countries (technology, laws or country types did not load, or fewer than 202 countries exist)"
+		}
+		if = {
+			limit = {
+				c:RUS ?= { has_war_with = c:UKR }
+				c:SUD ?= { has_war_with = c:RSF }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_wars date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_wars (Russia and Ukraine, or the two governments of Sudan, are not at war)"
+		}
+		if = {
+			limit = {
+				c:GER ?= { is_in_power_bloc = yes is_in_same_power_bloc = c:FRA is_in_same_power_bloc = c:POL is_in_same_power_bloc = c:IRE }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_eu date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_eu (Germany, France, Poland and Ireland should share a bloc)"
+		}
+		if = {
+			limit = {
+				c:USA ?= { any_scope_treaty = { binds = c:GBR any_scope_article = { has_type = defensive_pact } } }
+				c:USA ?= { any_scope_treaty = { binds = c:POL any_scope_article = { has_type = defensive_pact } } }
+				c:USA ?= { any_scope_treaty = { binds = c:TUR any_scope_article = { has_type = defensive_pact } } }
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_nato date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_nato (a defense treaty between the United States and an ally is missing)"
+		}
+		te_modern_start_nations_opening = yes
+		te_modern_start_people_opening = yes
+		te_modern_start_forces_opening = yes
+		te_modern_start_economy_opening = yes
+		te_modern_start_systems_opening = yes
+	}
+}
+
+# A census each month for the first year. In February the euro's members adopt, once the main mod has set money up
+te_modern_start_month = {
+	effect = {
+		if = {
+			limit = { game_date < 2027.1.2 }
+			te_modern_start_log_census = yes
+			te_modern_start_log_cut_off = yes
+			te_modern_start_log_poor = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_checked_year }
+				game_date >= 2027.1.1
+			}
+			set_global_variable = { name = te_modern_start_checked_year value = 1 }
+			if = {
+				limit = { c:GER ?= { is_power_bloc_leader = yes te_modern_start_eu_members >= 25 } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_year"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_year (Germany no longer leads the EU, or more than two members left it, within a year: a bloc ends when its leader is less than a major power)"
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_adopted }
+				game_date >= 2026.2.1
+			}
+			set_global_variable = { name = te_modern_start_adopted value = 1 }
+			te_modern_start_only_party = yes
+			te_modern_start_only_party_left = yes
+			# By an event, whose root is the country: the main mod's effect compares its treaties' parties with root
+			c:AUS ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:BEL ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:BUL ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:CRO ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:CYP ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:EST ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:FIN ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:FRA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:GRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:IRE ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:ITA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:LAT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:LIT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:LUX ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:MLT ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:NET ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:POR ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:SLV ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:SLO ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			c:SPA ?= { trigger_event = { id = te_modern_start_nations.13 } }
+			if = {
+				limit = { any_country = { te_modern_start_is_cut_off = yes } }
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit (landlocked countries can't trade through a neighbor's ports in February: the cut_off lines name them)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK modern_start_transit"
+			}
+			debug_log = "TE_SELF_CHECK OK modern_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_checked }
+				game_date >= 2026.4.1
+			}
+			set_global_variable = { name = te_modern_start_checked value = 1 }
+			if = {
+				limit = { any_country = { te_modern_start_is_cut_off = yes } }
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_transit_holds (landlocked countries can't trade in April: the cut_off lines name them)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK modern_start_transit_holds"
+			}
+			if = {
+				limit = { c:GER ?= { is_in_same_power_bloc = c:FRA is_in_same_power_bloc = c:AUS is_in_same_power_bloc = c:BEL is_in_same_power_bloc = c:BUL is_in_same_power_bloc = c:CRO is_in_same_power_bloc = c:CYP is_in_same_power_bloc = c:CZE is_in_same_power_bloc = c:DEN is_in_same_power_bloc = c:EST is_in_same_power_bloc = c:FIN is_in_same_power_bloc = c:GRE is_in_same_power_bloc = c:HUN is_in_same_power_bloc = c:IRE is_in_same_power_bloc = c:ITA is_in_same_power_bloc = c:LAT is_in_same_power_bloc = c:LIT is_in_same_power_bloc = c:LUX is_in_same_power_bloc = c:MLT is_in_same_power_bloc = c:NET is_in_same_power_bloc = c:POL is_in_same_power_bloc = c:POR is_in_same_power_bloc = c:ROM is_in_same_power_bloc = c:SLV is_in_same_power_bloc = c:SLO is_in_same_power_bloc = c:SPA is_in_same_power_bloc = c:SWE } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_holds"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_holds (a member left the EU within three months)"
+			}
+			if = {
+				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_members <= 27 } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_closed"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_closed (a country joined the EU within three months: see leverage_threshold_to_invite)"
+			}
+			if = {
+				limit = { c:GER ?= { is_in_power_bloc = yes te_modern_start_eu_target >= 40 } }
+				debug_log = "TE_SELF_CHECK OK modern_start_eu_cohesion"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_eu_cohesion (the EU heads for a cohesion under 40: the lines 'TE_MODERN_START eu' name the causes)"
+			}
+			if = {
+				limit = { c:FRA ?= { te_mon_is_union_adopter = yes } c:ITA ?= { te_mon_is_union_adopter = yes } }
+				debug_log = "TE_SELF_CHECK OK modern_start_euro_in_use"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_euro_in_use (France or Italy is not on the common currency two months after adopting it)"
+			}
+			if = {
+				limit = { c:RUS ?= { has_war_with = c:UKR } }
+				debug_log = "TE_SELF_CHECK OK modern_start_war_lasts"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_war_lasts (the war between Russia and Ukraine ended within three months)"
+			}
+		}
+	}
+}

@@ -1,0 +1,62 @@
+﻿# The 2026 start's governments and leaders: the check a month in, and a player's own changes on the first day
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_nations_month_pulse
+	}
+}
+
+te_modern_start_nations_month_pulse = {
+	effect = {
+		te_modern_start_nations_month = yes
+	}
+}
+
+# Root = Country
+on_government_reformed = {
+	on_actions = {
+		te_modern_start_player_reformed
+	}
+}
+
+# Root = Country. The lock on an AI's government ends with the election of data/nations, but the Legislature may call one earlier (Botswana's
+# in the fifth test game). Whoever wins it governs
+on_election_campaign_end = {
+	on_actions = {
+		te_modern_start_election_held
+	}
+}
+
+te_modern_start_election_held = {
+	trigger = { has_modifier = te_modern_start_settled_government }
+	effect = {
+		remove_modifier = te_modern_start_settled_government
+		debug_log = "TE_MODERN_START early election, government unlocked: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		# Three whose real result is known and was another. Twice, as the winner may form a government of their own a little later
+		if = {
+			limit = {
+				is_player = no
+				game_date < 2026.3.1
+				OR = {
+					c:BUG ?= this
+					c:POR ?= this
+					c:COS ?= this
+				}
+			}
+			trigger_event = { id = te_modern_start_nations.10 days = 1 }
+			trigger_event = { id = te_modern_start_nations.10 days = 14 }
+		}
+	}
+}
+
+# A government the player chose before the first day is over stays (te_modern_start_may_restore)
+te_modern_start_player_reformed = {
+	trigger = {
+		is_player = yes
+		has_global_variable = te_modern_start_nations_opened
+		NOT = { has_global_variable = te_modern_start_first_day_over }
+	}
+	effect = {
+		set_variable = te_modern_start_own_government
+		debug_log = "TE_MODERN_START player changed the government: [THIS.GetCountry.GetTagName]"
+	}
+}

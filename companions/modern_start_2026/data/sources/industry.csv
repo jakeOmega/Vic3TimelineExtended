@@ -1,0 +1,47 @@
+key,title,url
+owid_energy,"Our World in Data energy dataset: electricity by source, 2025 and 2024, from Ember and the Energy Institute",https://github.com/owid/energy-data
+owid_fao,"Our World in Data: production of cereals and of meat, 2024, from the FAO",https://ourworldindata.org/grapher/cereal-production
+owid_fao_fertilizer,"Our World in Data: fertilizer production by nutrient, 2024, from the FAO",https://ourworldindata.org/grapher/fertilizer-production-by-nutrient-type-npk
+owid_icao,"Our World in Data: passengers carried by the airlines registered in a country, to 2023, from the ICAO and the World Bank",https://ourworldindata.org/grapher/air-passengers-carried
+wna_ukraine,"World Nuclear Association: Nuclear Power in Ukraine, with the IEA's generation mix of 2024",https://world-nuclear.org/information-library/country-profiles/countries-t-z/ukraine
+worldsteel_2026,"World Steel Association: World Steel in Figures 2026, crude steel by country and by process in 2025",https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/
+asean_steel_2026,"Net-Zero Roadmap for the ASEAN Steel Industry, January 2026",https://static1.squarespace.com/static/5877e86f9de4bb8bce72105c/t/6985b1dcc7e4633d43ed90b0/1770369500847/ASEAN+steel+roadmap-+5Jan2026+Clean-E.2.pdf
+semi_2024,"SEMI: Global Semiconductor Fab Capacity Projected to Expand 6% in 2024 and 7% in 2025, June 2024",https://semi.org/en/news-media-press-releases/semi-press-releases/global-semiconductor-fab-capacity-projected-to-expand-6%25-in-2024-and-7%25-in-2025-semi-reports
+eu_swd_2026_504,"European Commission staff working document SWD(2026) 504: the EU's share of wafer capacity, and Leixlip",https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0504
+edb_singapore,"Cedar: Singapore's semiconductor industry in numbers, after the Economic Development Board",https://cedar-edu.com/en/singapore-semiconductor-2026/
+eurostat_sbs,"Eurostat: enterprises by detailed activity, net turnover in 2024 (sbs_ovw_act), in dollars at 1.0824 to the euro",https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act/default/table
+wits_8542,"StatRanker: integrated circuit exports by country in 2024, from the World Bank's WITS and UN Comtrade",https://statranker.org/economy/foreign-trade/top-100-countries-by-integrated-circuit-exports-in-2024/
+wp_electronics_exports,"Wikipedia: List of countries by electronics exports (HS 85) in 2024, from the ITC Trade Map",https://en.wikipedia.org/wiki/List_of_countries_by_electronics_exports
+oica_2025,"OICA: world motor vehicle production by country in 2025, as published by AFIA",https://www.afia.pt/wp-content/uploads/2026/04/prod-total-2025.pdf
+unctad_ships_2025,"Orbis: merchant ships delivered by country of building in 2025, from UNCTADstat and Clarksons Research",https://learnorbis.com/world/rankings/shipbuilding
+aia_2025,"Aerospace Industries Association: 2025 Facts & Figures, for 2024",https://www.aia-aerospace.org/news/american-aerospace-defense-industry-continues-economic-dominance/
+aiac_2026,"Aerospace Industries Association of Canada: State of Canada's Aerospace Industry 2026",https://aiac.ca/wp-content/uploads/2026/07/State-of-Canadas-Aerospace-Industry-2026-EN-Final.pdf
+sjac_2026,"Society of Japanese Aerospace Companies: Japanese Aerospace Industry 2026",https://www.sjac.or.jp/wp-content/uploads/2026/04/habataku2026E_spread.pdf
+trade_gov_uk,"U.S. International Trade Administration: United Kingdom, Aerospace and Defense",https://www.trade.gov/country-commercial-guides/united-kingdom-aerospace-and-defense
+wp_aerospace,"Wikipedia: Aerospace manufacturer, with the ranking of 2017 by AeroDynamic Advisory and the Teal Group",https://en.wikipedia.org/wiki/Aerospace_manufacturer
+wp_aircraft_exports,"Wikipedia: List of countries by aircraft and spacecraft exports (HS 8802) in 2023, from the OEC",https://en.wikipedia.org/wiki/List_of_countries_by_aircraft_and_spacecraft_exports
+fred_5415,"FRED: revenue of computer systems design and related services in the United States, 2024",https://fred.stlouisfed.org/series/AIES5415RCT00US
+fred_5112,"FRED: sectoral output of software publishers in the United States, 2025",https://fred.stlouisfed.org/series/IPUJN5112T300000000
+nbs_2025,"National Bureau of Statistics of China: Statistical Communiqué for 2025",https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html
+nasscom_2026,"YourStory: India tech industry revenue to touch $315B in FY26, from NASSCOM",https://yourstory.com/enterprise-story/2026/02/india-tech-industry-revenue-to-touch-315-billion-in-fy26-nasscom
+wb_ict_services,"World Bank: ICT service exports (BX.GSR.CCIS.CD) in 2024, by way of Agent Data Hub",https://api.agentdatahub.de/tables/wb.BX.GSR.CCIS.CD/WORLD
+atlas_ai_2026,"Atlas of the AI Buildout: data center capacity by country, beside Cushman & Wakefield's count of 2026 reported by OfficeChai",https://atlasofaibuildout.com/data/
+ifr_2026,"Robot Frontline: robot installations by country in 2025, from the International Federation of Robotics' World Robotics 2026",https://robotfrontline.com/data/market/
+jara_2024,"Robotics in Manufacturing: Japan's robot production in 2024, from the Japan Robot Association",https://roboticsinmfg.com/data/japan-robot-production
+hans_india_2026,"The Hans India: India could make one-fifth of the world's smartphones within two years, August 22, 2026",https://www.thehansindia.com/business/market-compass/india-could-make-one-fifth-of-worlds-smartphones-within-two-years-1112497
+wtex_refrigerators,World's Top Exports: refrigerator and freezer exports by country in 2025,https://www.worldstopexports.com/refrigerators-exports-country/
+wtex_air_conditioners,World's Top Exports: air conditioner exports by country in 2025,https://www.worldstopexports.com/air-conditioners-exports-country
+owid_unwto,"Our World in Data: arrivals of tourists from abroad, to 2024, from UN Tourism",https://ourworldindata.org/grapher/international-tourist-trips
+wp_tourism,"Wikipedia: World Tourism rankings, arrivals in 2024 and 2025 from UN Tourism",https://en.wikipedia.org/wiki/World_Tourism_rankings
+atlasbig_tourism,"AtlasBig: Tourism Revenue by Country, from UN Tourism and the IMF",https://www.atlasbig.com/tourism/tourism-revenue-by-country
+usda_cotton_2026_11,"USDA Foreign Agricultural Service: Cotton: World Markets and Trade, November 2026, for the harvest of 2025/26",https://apps.fas.usda.gov/psdonline/circulars/2026/11/cotton.pdf
+usgs_2026_cement,"U.S. Geological Survey: Mineral Commodity Summaries 2026, Cement",https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cement.pdf
+atlasbig_cement,"AtlasBig: Cement Production by Country, 2023, from the U.S. Geological Survey",https://www.atlasbig.com/industry/cement-production-by-country
+ei_2026_refining,"Energy Factbook: refining capacity and throughput by country in 2025, from the Energy Institute's Statistical Review of World Energy 2026",https://energyfactbook.com/world/refining/
+eurostat_oil,"Eurostat: refinery intake of crude oil in 2024 (nrg_cb_oil), at 7.33 barrels to the tonne",https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_oil/default/table
+sectorial_uk_2026,"Sectorial: the largest British industries, from the ONS Annual Business Survey for 2024",https://sectorial.io/resources/blog/largest-uk-industries
+chotatsu_2026,"Cho-tatsu Lab: Japan's information services industry, from METI's survey for 2024",https://cho-tatsu.com/lab/gyokai/market/market-size/
+statcan_2026,"Statistics Canada, The Daily: software development and computer services, 2024",https://www150.statcan.gc.ca/n1/daily-quotidien/260311/dq260311c-eng.htm
+www1_2025,"1.ru: sales of Russian IT solutions in 2024, from the digital development ministry",https://www1.ru/en/news/2025/03/19/prodazi-rossiiskix-it-resenii-v-2024-godu-dostigli-45-trln-rublei.html
+spri_2024,"SPRi: South Korea's software market in 2024",https://spri.kr/posts/view/23789
+abes_2025,"ABES: Brazil's software and IT services market in 2024",https://abes.org.br/noticia/brasil-acelera-crescimento-no-setor-de-ti

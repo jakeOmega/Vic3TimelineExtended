@@ -1,0 +1,16 @@
+state,owner,splits,claims,sources,note
+SAN_SALVADOR,ELS,,,,
+GUATEMALA,GUA,"p:xD0B040,x02073E,x7D333F>BLZ",GUA,wp_disputes,Guatemala claims southern Belize; the case is before the International Court of Justice
+HONDURAS,HON,,,,
+NICARAGUA,NIC,,,,
+COSTA_RICA,COS,,,,
+PANAMA,PNM,,,,
+HAITI,HAI,,,,
+SANTO_DOMINGO,DOM,,,,
+PUERTO_RICO,USA*,,,,
+BAHAMAS,BAH,p:x7A6FA3>GBR*,,,
+WEST_INDIES,NET*,"p:x33895B,x9C52CA>FRA; p:x335389,x606060>GBR*; p:x707080,xD496B1>TTO; p:x30F080>USA*; p:x89337A>KNA; p:x445B6C>BRB; p:x5299CA>LCA; p:x70F001>DMA; p:xF0F001>GRD; p:x446C63>VCT; p:x89334D>ATG; p:xF07001>VNZ",,,
+JAMAICA,JAM,p:x1E761E>GBR*,,,
+WESTERN_CUBA,CUB,,,,
+EASTERN_CUBA,CUB,,,,
+CENTRAL_CUBA,CUB,,,,

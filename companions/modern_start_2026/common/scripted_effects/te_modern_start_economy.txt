@@ -1,0 +1,168 @@
+﻿# The 2026 start: resources, money and companies. Money is in data/money.csv and docs/money_method.md, treasuries in
+# data/budgets.csv and docs/budgets_method.md, companies in data/companies.csv and docs/companies_method.md.
+
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_economy_setup = {
+	debug_log = "TE_MODERN_START setup economy"
+	# Now, and not as the campaign opens: the game settles people on free land as it works out the opening day, and later only
+	# a tenth of each farm's places a week. In the fourteenth test game 59% of India's workers had no work on January 1
+	te_modern_start_add_farmland = yes
+	every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+	te_modern_start_keep_own_money = { TAG = CZE }
+	te_modern_start_keep_own_money = { TAG = DEN }
+	te_modern_start_keep_own_money = { TAG = HUN }
+	te_modern_start_keep_own_money = { TAG = POL }
+	te_modern_start_keep_own_money = { TAG = ROM }
+	te_modern_start_keep_own_money = { TAG = SWE }
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_economy_opening = {
+	debug_log = "TE_MODERN_START opening economy"
+	te_modern_start_fill_investment_pools = yes
+	te_modern_start_building_work = yes
+	te_modern_start_free_to_join = { TAG = CZE }
+	te_modern_start_free_to_join = { TAG = DEN }
+	te_modern_start_free_to_join = { TAG = HUN }
+	te_modern_start_free_to_join = { TAG = POL }
+	te_modern_start_free_to_join = { TAG = ROM }
+	te_modern_start_free_to_join = { TAG = SWE }
+	te_modern_start_budget_treasuries = yes
+	te_modern_start_economy_log_budgets = yes
+	te_modern_start_economy_log_money = yes
+}
+
+# No scope. The members of the EU without the euro: the AI took four of them into it in the thirteenth to fifteenth test
+# games. The main mod's lock on adopting again after leaving keeps them out for ten years. It has to come while history
+# loads: the AI adopts as the campaign opens, before te_modern_start_economy_opening, which gives a player the choice back
+te_modern_start_keep_own_money = {
+	c:$TAG$ ?= { set_variable = { name = te_mon_union_lock_months value = 120 } }
+}
+
+te_modern_start_free_to_join = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { is_player = yes }
+			set_variable = { name = te_mon_union_lock_months value = 0 }
+		}
+	}
+}
+
+# No scope. Investors spend a 24th of their pool on construction a week (te_construction_market_private_spending_target), and the pool
+# starts empty: in the sixteenth test game America's held 85 thousand on February 1 and 298 million on July 1, and its building sites
+# used 22 units of construction and then 14,348. Building firms sold at 0.46 of the base price and then at 0.95, which made about
+# two thirds of the world's growth in between. On July 1 the pools of all countries together held 5% of their GDP
+te_modern_start_fill_investment_pools = {
+	every_country = {
+		limit = { gdp > 0 }
+		add_investment_pool = {
+			value = gdp
+			multiply = 0.05
+		}
+	}
+}
+
+# No scope. Building work under way as the campaign opens, paid for by investors. In the fifteenth test game construction sites used a
+# seventh as much on February 1 as was made for them, and world output rose as they filled. One order for each kind of plant a
+# large state has, from those the world was short of or built most
+te_modern_start_building_work = {
+	every_country = {
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_population >= 1000000
+			}
+			te_modern_start_order = { BUILDING = building_power_plant }
+			te_modern_start_order = { BUILDING = building_chemical_plant }
+			te_modern_start_order = { BUILDING = building_software_industry }
+			te_modern_start_order = { BUILDING = building_automotive_industry }
+			te_modern_start_order = { BUILDING = building_construction_sector }
+		}
+	}
+}
+
+# State scope
+te_modern_start_order = {
+	if = {
+		limit = { has_building = $BUILDING$ }
+		start_privately_funded_building_construction = $BUILDING$
+	}
+}
+
+# Any scope: every country's treasury, debt and budget, for `tools/build_budgets.py game`
+te_modern_start_economy_log_budgets = {
+	every_country = {
+		limit = { total_population > 0 }
+		debug_log = "TE_MODERN_START budget [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gold=[THIS.ScriptValue('te_modern_start_budget_gold')|0] gold_limit=[THIS.ScriptValue('te_modern_start_budget_gold_limit')|0] debt=[THIS.ScriptValue('te_modern_start_budget_debt')|0] credit=[THIS.ScriptValue('te_modern_start_budget_credit')|0] income=[THIS.ScriptValue('te_modern_start_budget_income')|0] expenses=[THIS.ScriptValue('te_modern_start_budget_expenses')|0]"
+	}
+}
+
+# Any scope: every country's inflation, rate and currency area, for `tools/build_money.py game`
+te_modern_start_economy_log_money = {
+	every_country = {
+		limit = {
+			total_population > 0
+			has_variable = te_inflation
+			has_variable = te_policy_rate
+		}
+		debug_log = "TE_MODERN_START money [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] inflation=[THIS.ScriptValue('te_modern_start_money_inflation')|1] expected=[THIS.ScriptValue('te_modern_start_money_expected')|1] rate=[THIS.ScriptValue('te_modern_start_money_rate')|1] tied=[THIS.ScriptValue('te_modern_start_money_tied')|0] cycle=[THIS.ScriptValue('te_modern_start_money_cycle')|0]"
+	}
+}
+
+# Any scope, two months in: did money, the currency areas and the treasuries come through?
+te_modern_start_economy_selfcheck = {
+	if = {
+		limit = {
+			c:USA ?= { has_variable = te_inflation has_variable = te_policy_rate var:te_inflation < 8 var:te_policy_rate > 1 var:te_policy_rate < 8 }
+			c:TUR ?= { has_variable = te_inflation has_variable = te_policy_rate var:te_inflation > 15 var:te_policy_rate > 15 }
+			c:VNZ ?= { has_variable = te_inflation var:te_inflation > 40 }
+			c:PNM ?= { te_mon_is_dollarised = yes }
+			c:ECU ?= { te_mon_is_dollarised = yes }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_money date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_money (two months in, American inflation and rates should be below 8, Turkish ones above 15, Venezuelan inflation above 40, and Panama and Ecuador on the dollar: the variables of history/countries/zz_te_modern_start_money.txt were not kept. The money lines have the figures)"
+	}
+	if = {
+		limit = {
+			c:ARA ?= { te_modern_start_tied_to = { TAG = USA } }
+			c:EOT ?= { te_modern_start_tied_to = { TAG = USA } }
+			c:DEN ?= { te_modern_start_tied_to = { TAG = GER } }
+			c:SEN ?= { te_modern_start_tied_to = { TAG = GER } }
+			c:NEP ?= { te_modern_start_tied_to = { TAG = BHT } }
+			c:NMB ?= { te_modern_start_tied_to = { TAG = SAF } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_currency_areas date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_currency_areas (Saudi Arabia and Jordan should be tied to the United States, Denmark and Senegal to Germany's euro, Nepal to India, Namibia to South Africa: see history/treaties/te_modern_start_money_treaties.txt. If only the last two are missing, the game wants an anchor of a higher rank)"
+	}
+	if = {
+		limit = {
+			c:FRA ?= { te_mon_is_union_member = yes }
+			c:BUL ?= { te_mon_is_union_member = yes }
+			c:POL ?= { OR = { is_ai = no te_mon_is_union_member = no } }
+			c:SWE ?= { OR = { is_ai = no te_mon_is_union_member = no } }
+			c:CZE ?= { OR = { is_ai = no te_mon_is_union_member = no } }
+			c:HUN ?= { OR = { is_ai = no te_mon_is_union_member = no } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_euro date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_euro (France and Bulgaria should share the euro; Poland, Sweden, Czechia and Hungary should not)"
+	}
+	if = {
+		limit = {
+			c:USA ?= { scaled_debt > 0.02 }
+			c:JAP ?= { scaled_debt > 0.02 }
+			c:ITA ?= { scaled_debt > 0.02 }
+			c:NOR ?= { scaled_debt < 0.02 scaled_gold_reserves > 0.2 }
+			c:ABU ?= { scaled_debt < 0.02 scaled_gold_reserves > 0.2 }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_treasuries date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_treasuries (the United States, Japan and Italy should be in debt, Norway and the United Arab Emirates not: te_modern_start_budget_treasuries did not take. The budget lines have the figures)"
+	}
+}

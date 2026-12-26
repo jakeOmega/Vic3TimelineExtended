@@ -1,0 +1,193 @@
+﻿# Effects the 2026 start's history files and opening call. Taken from the 1946 start's file of the same kind, whose comments give
+# the test games behind them.
+
+te_modern_start_people = {
+	set_variable = { name = te_modern_start_wealth value = $WEALTH$ }
+	set_variable = { name = te_modern_start_literacy value = $LITERACY$ }
+	every_scope_pop = {
+		set_pop_wealth = {
+			wealth_distribution = {
+				value = $WEALTH$
+				if = {
+					limit = { strata = upper }
+					add = 15
+				}
+				else_if = {
+					limit = { strata = middle }
+					add = 5
+				}
+				else_if = {
+					limit = {
+						OR = {
+							is_pop_type = laborers
+							is_pop_type = peasants
+						}
+					}
+					add = -2
+				}
+				min = 3
+			}
+		}
+		set_pop_literacy = {
+			literacy_rate = {
+				value = $LITERACY$
+				if = {
+					limit = {
+						OR = {
+							strata = upper
+							strata = middle
+						}
+					}
+					add = 0.3
+				}
+				max = 0.99
+			}
+		}
+	}
+}
+
+te_modern_start_people_again = {
+	every_state = {
+		limit = { has_variable = te_modern_start_wealth }
+		every_scope_pop = {
+			set_pop_wealth = {
+				wealth_distribution = {
+					value = state.var:te_modern_start_wealth
+					if = {
+						limit = { strata = upper }
+						add = 15
+					}
+					else_if = {
+						limit = { strata = middle }
+						add = 5
+					}
+					else_if = {
+						limit = {
+							OR = {
+								is_pop_type = laborers
+								is_pop_type = peasants
+							}
+						}
+						add = -2
+					}
+					min = wealth
+				}
+			}
+			set_pop_literacy = {
+				literacy_rate = {
+					value = state.var:te_modern_start_literacy
+					if = {
+						limit = {
+							OR = {
+								strata = upper
+								strata = middle
+							}
+						}
+						add = 0.3
+					}
+					max = 0.99
+				}
+			}
+		}
+		remove_variable = te_modern_start_wealth
+		remove_variable = te_modern_start_literacy
+	}
+}
+
+te_modern_start_skills_again = {
+	every_state = {
+		limit = { has_variable = te_dg_sk_year }
+		remove_variable = te_dg_sk_year
+		remove_variable = te_dg_sk_letters
+		remove_variable = te_dg_sk_science
+		remove_variable = te_dg_sk_mechanics
+		remove_variable = te_dg_sk_crafts
+		remove_variable = te_dg_sk_commerce
+		remove_variable = te_dg_sk_command
+	}
+	every_country = { trigger_event = { id = te_demog_events.1 } }
+}
+
+te_modern_start_first_past_the_post = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_distribution_of_power ?= {
+			add_amendment = {
+				type = amendment_first_past_the_post
+				sponsor = PREV.ig:ig_landowners
+			}
+		}
+		set_variable = te_fptp_var
+		set_variable = te_fptp_seed_checked
+	}
+}
+
+te_modern_start_merged_culture = {
+	cu:$RESULT$ = { save_temporary_scope_as = te_cm_result }
+	set_global_variable = { name = te_cm_state_$MERGE$ value = 2 }
+	set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 }
+	set_global_variable = { name = te_cm_switched_$CULTURE$ value = scope:te_cm_result }
+	# The result starts with the highest fervor of its cultures
+	cu:$CULTURE$ = { save_temporary_scope_as = te_cm_fervor_source }
+	if = {
+		limit = { cu:$RESULT$ = { culture_current_fervor < te_cm_fervor_of_source } }
+		cu:$RESULT$ = { te_cmg_set_fervor_from_source = yes }
+	}
+}
+
+te_modern_start_log_census = {
+	c:GER ?= {
+		if = {
+			limit = { is_in_power_bloc = yes }
+			debug_log = "TE_MODERN_START eu [TimeKeeper.GetCurrentDate.GetString] | leader_prestige=[THIS.ScriptValue('te_modern_start_eu_leader_prestige')|0] cohesion=[THIS.ScriptValue('te_modern_start_eu_cohesion')|1] heading_for=[THIS.ScriptValue('te_modern_start_eu_target')|1] members=[THIS.ScriptValue('te_modern_start_eu_members')|0] shortages=[THIS.ScriptValue('te_modern_start_eu_shortages')|0] least_dependent=[THIS.ScriptValue('te_modern_start_eu_least_dependent')|2] worst_relations=[THIS.ScriptValue('te_modern_start_eu_worst_relations')|0]"
+		}
+	}
+	every_country = {
+		limit = { total_population > 0 }
+		debug_log = "TE_MODERN_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_modern_start_census_gdp')|0] pop=[THIS.ScriptValue('te_modern_start_census_people')|0] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2] wealth=[THIS.ScriptValue('te_modern_start_census_wealth')|2] idle=[THIS.ScriptValue('te_modern_start_census_idle')|3] peasants=[THIS.ScriptValue('te_modern_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_modern_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
+	}
+}
+
+# Any scope: one-party states get their party. The law names it as it is activated, but history activates laws before there are
+# parties or rulers
+te_modern_start_only_party = {
+	every_country = {
+		limit = {
+			has_law = law_type:law_single_party_state
+			NOT = { has_variable = te_modern_start_party_named }
+			ruler ?= { interest_group ?= { has_party = yes } }
+		}
+		set_only_legal_party_from_ig = ruler.interest_group
+		set_variable = te_modern_start_party_named
+	}
+}
+
+# No scope: names the countries near the main mod's State Collapse, which opens under 4 and takes a country down a year later.
+# In run 4 ten were on the way at the end of 2026, small islands and landlocked countries most of them
+te_modern_start_log_poor = {
+	every_country = {
+		limit = {
+			total_population > 0
+			average_sol < 5
+		}
+		debug_log = "TE_MODERN_START poor [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2]"
+	}
+}
+
+# Country scope: puts its buildings of type BUILDING on PM, but for those that have it. A building switched to a method it
+# already has gets it twice, and makes, uses and employs double: in the seventh test game nearly every town center did
+te_modern_start_switch_on = {
+	every_scope_state = { te_modern_start_switch_on_here = { BUILDING = $BUILDING$ PM = $PM$ } }
+}
+
+# State scope: the same in one state
+te_modern_start_switch_on_here = {
+	if = {
+		limit = { b:$BUILDING$ ?= { NOT = { has_active_production_method = $PM$ } } }
+		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
+	}
+}
+
+# Country scope: a line for each day of January
+te_modern_start_log_day = {
+	debug_log = "TE_MODERN_START day [TimeKeeper.GetCurrentDate.GetString] | world_gdp=[THIS.ScriptValue('te_modern_start_day_gdp')|0] electric_states=[THIS.ScriptValue('te_modern_start_day_electric')|0] usa_gdp=[THIS.ScriptValue('te_modern_start_census_gdp')|0]"
+}

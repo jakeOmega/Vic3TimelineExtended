@@ -1,0 +1,203 @@
+﻿# The 2026 start: Chile, Honduras and the Netherlands had voted in 2025, but the winners took office only in the first weeks of 2026.
+# Without this the leaders of January 1 would stay until the next election. Uganda, Portugal and Costa Rica voted in the first weeks
+# of 2026, and the game's own count went against the real one: their presidents stay until the real change of power
+
+# Country scope, for a president: is the change of power still to come? A player keeps their own leader
+# OLD, NEW: character templates. GROUP: the new president's interest group, without ig_
+te_modern_start_hand_over_presidency = {
+	if = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+			ruler ?= { has_template = $OLD$ }
+			exists = ig:ig_$GROUP$
+		}
+		# The lock on the government (te_modern_start_settle_governments) opens for the new one, and closes behind it
+		if = {
+			limit = { has_modifier = te_modern_start_settled_government }
+			remove_modifier = te_modern_start_settled_government
+		}
+		# So that the AI may let the old president go
+		ruler ?= { remove_variable = te_modern_start_ruler }
+		create_character = {
+			template = $NEW$
+			save_scope_as = te_modern_start_successor
+			on_created = {
+				set_variable = te_modern_start_ruler
+				set_as_interest_group_leader = yes
+			}
+		}
+		ig:ig_$GROUP$ = {
+			save_scope_as = te_modern_start_new_group
+			if = {
+				limit = { is_in_government = no }
+				add_ruling_interest_group = yes
+			}
+		}
+		# A party governs whole, so the partners of the new president's group stay
+		every_interest_group = {
+			limit = {
+				is_in_government = yes
+				NOT = { this = scope:te_modern_start_new_group }
+				NOT = {
+					party ?= {
+						any_member = { this = scope:te_modern_start_new_group }
+					}
+				}
+			}
+			remove_ruling_interest_group = yes
+		}
+		if = {
+			limit = { enacting_any_law = yes }
+			cancel_enactment = yes
+		}
+		scope:te_modern_start_successor = { set_character_as_ruler = yes }
+		add_modifier = { name = te_modern_start_settled_government days = 600 }
+		set_variable = te_modern_start_handed_over
+		debug_log = "TE_MODERN_START power handed over: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_MODERN_START power not handed over: [THIS.GetCountry.GetTagName] (a player's, or another ruler already)"
+	}
+}
+
+# Country scope, right after hand_over_presidency: another group that governs beside the new president's
+te_modern_start_seat_partner = {
+	if = {
+		limit = {
+			is_player = no
+			has_variable = te_modern_start_handed_over
+			ig:ig_$GROUP$ ?= { is_in_government = no }
+		}
+		ig:ig_$GROUP$ = { add_ruling_interest_group = yes }
+	}
+}
+
+# Country scope, for a president whom the election of the game turned out, though in reality they stayed. A player keeps the result
+# NAME: character template. GROUP, PARTNER: the two groups of their government (the ruling column of data/nations), without ig_
+te_modern_start_keep_president = {
+	if = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+			any_scope_character = { has_template = $NAME$ }
+			exists = ig:ig_$GROUP$
+			exists = ig:ig_$PARTNER$
+		}
+		if = {
+			limit = { has_modifier = te_modern_start_settled_government }
+			remove_modifier = te_modern_start_settled_government
+		}
+		ig:ig_$GROUP$ = {
+			save_scope_as = te_modern_start_kept_group
+			if = {
+				limit = { is_in_government = no }
+				add_ruling_interest_group = yes
+			}
+		}
+		ig:ig_$PARTNER$ = {
+			save_scope_as = te_modern_start_kept_partner
+			if = {
+				limit = { is_in_government = no }
+				add_ruling_interest_group = yes
+			}
+		}
+		# A party governs whole, so the partners of both stay
+		every_interest_group = {
+			limit = {
+				is_in_government = yes
+				NOR = {
+					this = scope:te_modern_start_kept_group
+					this = scope:te_modern_start_kept_partner
+					party ?= {
+						any_member = {
+							OR = {
+								this = scope:te_modern_start_kept_group
+								this = scope:te_modern_start_kept_partner
+							}
+						}
+					}
+				}
+			}
+			remove_ruling_interest_group = yes
+		}
+		if = {
+			limit = { NOT = { ruler ?= { has_template = $NAME$ } } }
+			random_scope_character = {
+				limit = { has_template = $NAME$ }
+				set_character_as_ruler = yes
+			}
+			debug_log = "TE_MODERN_START president kept: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		add_modifier = { name = te_modern_start_settled_government days = 600 }
+	}
+	else = {
+		debug_log = "TE_MODERN_START president not kept: [THIS.GetCountry.GetTagName] (a player's, or gone)"
+	}
+}
+
+# Country scope, for a prime minister under a monarch, who leads an interest group here. Both governments rest on the same groups
+te_modern_start_hand_over_ministry = {
+	if = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+			ig:ig_$GROUP$ ?= {
+				leader ?= { has_template = $OLD$ }
+			}
+		}
+		create_character = {
+			template = $NEW$
+			save_scope_as = te_modern_start_successor
+			on_created = {
+				set_variable = te_modern_start_new_minister
+				set_as_interest_group_leader = yes
+			}
+		}
+		set_variable = te_modern_start_handed_over
+		debug_log = "TE_MODERN_START power handed over: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_MODERN_START power not handed over: [THIS.GetCountry.GetTagName] (a player's, or another leader already)"
+	}
+}
+
+# No scope. Once a game, on June 1: do the new leaders of the countries that changed hands still hold their post?
+te_modern_start_check_handovers = {
+	set_global_variable = { name = te_modern_start_handovers value = 0 }
+	set_global_variable = { name = te_modern_start_handovers_kept value = 0 }
+	every_country = {
+		limit = { has_variable = te_modern_start_handed_over }
+		change_global_variable = { name = te_modern_start_handovers add = 1 }
+		if = {
+			limit = {
+				OR = {
+					ruler ?= {
+						OR = {
+							has_template = te_modern_start_CHL_jose_antonio_kast
+							has_template = te_modern_start_HON_nasry_asfura
+							has_template = te_modern_start_POR_antonio_jose_seguro
+							has_template = te_modern_start_COS_laura_fernandez
+						}
+					}
+					any_interest_group = {
+						leader ?= { has_template = te_modern_start_NET_rob_jetten }
+					}
+				}
+			}
+			change_global_variable = { name = te_modern_start_handovers_kept add = 1 }
+		}
+		remove_variable = te_modern_start_handed_over
+	}
+	if = {
+		limit = { global_var:te_modern_start_handovers = 0 }
+		debug_log = "TE_MODERN_START no power handed over, nothing to check"
+	}
+	else_if = {
+		limit = { global_var:te_modern_start_handovers_kept = global_var:te_modern_start_handovers }
+		debug_log = "TE_SELF_CHECK OK modern_start_handovers done=[GetGlobalVariable('te_modern_start_handovers').GetValue|0]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_handovers done=[GetGlobalVariable('te_modern_start_handovers').GetValue|0] kept=[GetGlobalVariable('te_modern_start_handovers_kept').GetValue|0] (a leader who took office in early 2026 in Chile, Honduras, the Netherlands, Portugal or Costa Rica is gone by June 1; the fallback is to drop the five handover events)"
+	}
+}

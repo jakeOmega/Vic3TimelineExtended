@@ -1,0 +1,42 @@
+﻿# Of two script values with one name the game keeps the last it reads, so this file's name sorts after the main mod's.
+
+# The main mod's (extra_script_values.txt), with the first block added. By 2026 the leaders' technology has taken most of the
+# bar for joining a bloc away: in the third test game Iceland and Switzerland were in the EU by February 1, and Montenegro by
+# April 2. No country joined the real one in 2026, and none was expected to before 2028. A bloc's hold on a country can't
+# pass 1,000. Leaving the EU stays as easy as it was.
+leverage_threshold_to_invite = {
+	value = 200
+	if = {
+		limit = {
+			exists = this.power_bloc_leader
+			has_modifier = te_modern_start_eu_treaties
+			game_date < 2028.1.1
+		}
+		add = 2000
+	}
+	if = {
+		limit = { exists = this.power_bloc_leader }
+		power_bloc_leader = {
+			add = modifier:country_leverage_threshold_change_add
+		}
+	}
+	else_if = {
+		limit = { exists = this.power_bloc.power_bloc_leader }
+		power_bloc.power_bloc_leader = {
+			add = modifier:country_leverage_threshold_change_add
+		}
+	}
+}
+
+# Scope: the EU's leader. What te_modern_start_log_census prints of the bloc
+te_modern_start_eu_leader_prestige = { value = prestige }
+te_modern_start_eu_cohesion = { value = 0 power_bloc = { add = current_cohesion_number } }
+te_modern_start_eu_target = { value = 0 power_bloc = { add = target_cohesion_number } }
+te_modern_start_eu_members = { value = 0 power_bloc = { every_power_bloc_member = { add = 1 } } }
+te_modern_start_eu_shortages = { value = market.market_number_goods_shortages }
+te_modern_start_eu_least_dependent = { value = 0 power_bloc = { add = power_bloc_worst_economic_dependence } }
+te_modern_start_eu_worst_relations = { value = 0 power_bloc = { add = power_bloc_worst_leader_relations } }
+
+# Country scope, for the self-check's lines
+te_modern_start_actual_living = { value = average_sol }
+te_modern_start_expected_living = { value = average_expected_sol }

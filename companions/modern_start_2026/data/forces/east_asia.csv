@@ -1,0 +1,20 @@
+tag,name,kind,base,men,mix,ships,raised,front,commander,sources,note
+CHI,Armed Forces,army,BEIJING,2035,armor=3;artillery=5;aircraft=2,,SHANDONG=10;HENAN=9;CHONGQING=8;HUNAN=6;ZHILI=6;SICHUAN=5;JIANGSU=5;ZHEJIANG=5;GUANGDONG=4;NORTHERN_ANHUI=4;GUANGXI=4;SHENGJING=4;BEIJING=4;YUNNAN=4;SHAOZHOU=3;XIAN=3;SUZHOU=3;JIANGXI=3;GUIZHOU=3;WESTERN_HUBEI=3;SHANXI=3;SOUTHERN_MANCHURIA=3;FUJIAN=3;EASTERN_HUBEI=2,,Liu,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;simpleflying_stealth_2026,
+NKO,Armed Forces,army,PYONGYANG,1280,armor=4;artillery=5;aircraft=1,,PYONGYANG=10;SARIWON=5;SEOUL=2,,Ri,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+SKO,Armed Forces,army,SEOUL,450,armor=4;artillery=5;aircraft=2,,YANGHO=10;BUSAN=8;SEOUL=6,,Jin,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+VNM,Armed Forces,army,TONKIN,450,armor=4;artillery=5,,TONKIN=10;MEKONG=8;ANNAM=6,,Nguyễn,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+JAP,Armed Forces,army,KANTO,247,armor=3;artillery=5;aircraft=2,,KANTO=10;KYUSHU=7;TOKAI=6;TOHOKU=6;KANSAI=5;HOKUSHINETSU=5,,Uchikura,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack;wp_f35_operators,
+TWN,Armed Forces,army,FORMOSA,171,armor=6;artillery=5;aircraft=3,,FORMOSA=10,,,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
+SIA,Armed Forces,army,BANGKOK,361,armor=2;artillery=5;aircraft=1,,NAKHON_RATCHASIMA=10;BANGKOK=7;CHIANG_MAI=5;TENASSERIM=5,,Boontanondha,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters;gfp_2026_attack,
+CAM,Armed Forces,army,CAMBODIA,124,armor=4;artillery=5,,CAMBODIA=10,,Vong,wp_military_personnel;gfp_2026_tanks,
+LAO,Armed Forces,army,LAOS,29,armor=5;artillery=5,,,,Kommasith,wp_military_personnel;gfp_2026_tanks,
+MGL,Armed Forces,army,URGA,9.7,armor=6;artillery=5,,,,Ganbyamba,wp_military_personnel;gfp_2026_tanks,
+CHI,Northern Theater Navy,fleet,SHANDONG,,,carrier=1;guided_missile_destroyer=18;escort=30;submarine=20;nuclear_submarine=4,,,,gfp_2026_carriers;gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;gfp_2026_carriers;aerocorner_nuclear_submarines,The split between the three theaters is a round one from memory
+CHI,Eastern Theater Navy,fleet,ZHEJIANG,,,assault_ship=2;guided_missile_destroyer=17;escort=36;submarine=17,,,,gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,As the Northern Theater's
+CHI,Southern Theater Navy,fleet,GUANGDONG,,,carrier=2;assault_ship=2;guided_missile_destroyer=18;escort=30;submarine=12;nuclear_submarine=8,,,,gfp_2026_carriers;gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;gfp_2026_carriers;aerocorner_nuclear_submarines,As the Northern Theater's
+JAP,Navy,fleet,KANTO,,,light_carrier=4;guided_missile_destroyer=41;escort=8;submarine=23,,,,gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_submarines;gfp_2026_carriers,The four ships it calls helicopter destroyers count as light carriers: two of them fly the F-35B
+NKO,Navy,fleet,PYONGYANG,,,guided_missile_destroyer=2;escort=10;submarine=24,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+SIA,Navy,fleet,BANGKOK,,,assault_ship=1;escort=12,,,,gfp_2026_helicopter_carriers;gfp_2026_frigates;gfp_2026_corvettes,
+SKO,Navy,fleet,BUSAN,,,assault_ship=2;guided_missile_destroyer=14;escort=21;submarine=22,,,,gfp_2026_helicopter_carriers;gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+TWN,Navy,fleet,FORMOSA,,,guided_missile_destroyer=4;escort=28;submarine=4,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,
+VNM,Navy,fleet,ANNAM,,,escort=26;submarine=6,,,,gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines,

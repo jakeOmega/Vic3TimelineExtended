@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+BIHAR,BHT,,,,
+WEST_BENGAL,BHT,,,,
+EAST_BENGAL,BGD,,,,
+ASSAM,BHT,,,,
+DELHI,BHT,,,,
+AWADH,BHT,,,,
+AGRA,BHT,,,,
+GUJARAT,BHT,,,,
+BUNDELKHAND,BHT,,,,
+MALWA,BHT,,,,
+KASHMIR,BHT,"p:x2FF385,x5A0252,xF8D822,x00161D,x504561,x150D2C,xF48515,x1F1AF7,x963360,x37C3E4,x6326A6,xCDB7DB,xB0FE2D,x07D342,xF28F90,x15F552,x2969A3,xB4AA65,x43B99F>PAK",BHT;PAK,wp_disputes;wp_aksai_chin,Both claim all of Jammu and Kashmir
+PUNJAB,PAK,p:xCEAF5E>BHT,,,
+HILL_PUNJAB,BHT,,,,
+CENTRAL_PROVINCES,BHT,,,,
+SINDH,PAK,,,,
+RAJPUTANA,BHT,,,,
+CEYLON,CEY,p:x95AAA3>MLD; p:x5B5C22>GBR*,MUS,wp_chagos,Mauritius claims the Chagos islands; the May 2025 treaty to return them was still not in force in November 2026
+INDIAN_OCEAN_TERRITORY,FRA,p:xD0E090>MUS; p:x60E0B0>SYC,,,
+ORISSA,BHT,,,,
+CIRCARS,BHT,,,,
+MYSORE,BHT,,,,
+TRAVANCORE,BHT,,,,
+MADRAS,BHT,,,,
+KURNOOL,BHT,,,,
+HYDERABAD,BHT,,,,
+BOMBAY,BHT,,,,
+TENASSERIM,SIA,"p:x9381F1,xB36203,x94B7B9,x3911C1,xFE3639,xD0EF60,x169A4D,x9F6BAC,x958E99,x3F4145>BUR; p:x8000B0>MLY",,,
+KACHIN,BUR,,,,
+SHAN_STATES,BUR,"p:x5116F0,x70292A,x97D55A>UWS",BUR,wp_wa_state,The central government claims Wa State
+MANDALAY,BUR,,,,
+PEGU,BUR,"p:x67520F,xB030A0>BHT",,,
+ARAKAN,ARK,p:xE85BF0>BUR,BUR,wp_arakan_army,The central government claims what the Arakan Army holds

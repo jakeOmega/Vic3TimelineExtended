@@ -1,0 +1,124 @@
+country,type,name,headquarters,founded,size,strategy,fit,politics,status,holdings,sources,basis
+USA,amazon,,WASHINGTON,1994.7.5,5,5,5,5,pick,network_infrastructure=30,cmc_revenue;fortune_2026,"The world's largest company by revenue, 717 billion dollars in 2025. Its cloud business stands for it here"
+USA,microsoft,,WASHINGTON,1975.4.4,5,5,5,3,pick,software_industry=30,cmc_revenue;fortune_2026,"282 billion dollars. Windows, Office and the second largest cloud"
+USA,apple,,CALIFORNIA,1976.4.1,5,4,5,3,pick,electrics_industry_radio=35;electrics_industry_appliances=15;software_industry=10,cmc_revenue;fortune_2026,"416 billion dollars. Phones and computers, nearly all of them put together abroad"
+USA,google,Alphabet,CALIFORNIA,1998.9.4,5,5,5,4,pick,network_infrastructure=20;software_industry=20,cmc_revenue;fortune_2026,"403 billion dollars. Search, advertising, video and phones"
+USA,nvidia,,CALIFORNIA,1993.4.5,5,5,5,3,pick,electronic_components_and_semiconductor_industry=30;software_industry=3,cmc_revenue;fortune_2026,"216 billion dollars, from 27 billion three years before: the chips that artificial intelligence runs on"
+USA,standard_oil,ExxonMobil,TEXAS,1999.11.30,5,4,5,4,pick,oil_rig=11;GUY:oil_rig=45,cmc_revenue;fortune_2026,"332 billion dollars, the largest Western oil company and the main heir of the trust broken up in 1911. It runs all of Guyana's oil and holds 45% of it"
+USA,lockheed_martin,,MARYLAND,1995.3.15,4,5,5,5,pick,aerospace_industry=25;arms_industry=25;artillery_foundry=50,cmc_revenue,"79 billion dollars, the world's largest arms maker"
+USA,boeing,,VIRGINIA,1916.7.15,4,5,5,5,pick,aerospace_industry=35,cmc_revenue,"95 billion dollars. Half of the world's large airliners, and warplanes"
+USA,ford_motor,,MICHIGAN,1903.6.16,5,3,5,3,pick,automotive_industry=20;motor_industry=5,cmc_revenue;fortune_2026,"187 billion dollars, level with General Motors, which has no company in the game or the mod"
+USA,spacex,,TEXAS,2002.3.14,3,5,5,4,no,aerospace_industry=10,cmc_revenue,"32 billion dollars in the year to late 2026, and most of the world's launches. Scores just under the nine picked: the first to add when a slot is free"
+USA,general_electric,,OHIO,1892.4.15,4,4,4,2,no,,cmc_revenue,"Split in three by 2024. What keeps the name makes jet engines, 53 billion dollars"
+USA,verizon,,NEW_YORK,2000.6.30,5,3,4,2,no,,cmc_revenue,"139 billion dollars, but behind the nine picked on everything except size"
+USA,disney,,CALIFORNIA,1923.10.16,4,2,5,3,no,,cmc_revenue,102 billion dollars
+USA,intel,,CALIFORNIA,1968.7.18,4,4,5,3,no,,cmc_revenue,60 billion dollars. A tenth has belonged to the state since August 2025
+USA,pfizer,,NEW_YORK,1849.1.1,4,4,4,2,no,,cmc_revenue,64 billion dollars
+USA,openai,,CALIFORNIA,2015.12.11,2,5,4,4,no,,,"Famous, but its revenue of 2025 was about 13 billion dollars (from memory)"
+USA,us_steel,,PENNSYLVANIA,1901.2.25,2,3,5,2,no,,,Owned by Nippon Steel since June 2025
+USA,monsanto,,MISSOURI,,2,2,2,2,no,,,Part of Bayer since 2018
+USA,genentech,,CALIFORNIA,,2,2,2,2,no,,,Part of Roche since 2009
+CAN,shopify,,ONTARIO,2006.6.2,2,3,5,2,pick,software_industry=20;network_infrastructure=5,,"Canada's largest technology company. Its banks, pipelines and oil companies have no company type (from memory)"
+CAN,blackberry,,ONTARIO,1984.3.7,1,2,3,2,no,,,No longer makes phones
+CAN,hbc,,ONTARIO,1670.5.2,1,1,4,1,no,,,"Bankrupt, its last shops closed in June 2025"
+MEX,el_aguila,Pemex,MEXICO,1938.6.7,5,5,5,5,pick,oil_rig=95,wp_pemex,"The state oil company, among the most indebted companies in the world"
+CUB,bacardi,,WESTERN_CUBA,1862.2.4,2,1,3,1,no,,,Left Cuba in 1960. Its head office is in Bermuda
+BRZ,petrobras,,RIO_DE_JANEIRO,1953.10.3,5,5,5,5,pick,oil_rig=62,cmc_revenue,114 billion dollars. Pumps some 2.4 of Brazil's 3.8 million barrels a day
+BRZ,vale,,RIO_DE_JANEIRO,1942.6.1,4,5,5,3,pick,iron_mine=70;nickel_cobalt_mine=50;copper_mine=60;CAN:nickel_cobalt_mine=30,cmc_revenue,"41 billion dollars, the world's largest iron ore company beside Rio Tinto"
+BRZ,kablin,Klabin,SAO_PAULO,1899.1.1,2,2,5,2,pick,paper_mill=12;logging_camp=3,,Brazil's largest maker of packaging paper (from memory)
+BOL,estanifera_llallagua,Comibol,LA_PAZ,1952.10.2,3,4,4,4,pick,lead_mine=25;copper_mine=25,,"The state mining company, which took over Patiño's tin at Llallagua in 1952 and still runs Huanuni. Neither mine it may own here digs tin, so lead and copper stand for it (from memory)"
+VNZ,caribbean_petroleum,PDVSA,MIRANDA,1975.8.30,5,5,5,5,pick,oil_rig=75,wp_pdvsa,The state oil company. Chevron pumped about a quarter with it
+CHL,famae,,SANTIAGO,1811.10.8,1,3,4,2,no,,,A small state arsenal
+CHL,sudamericana_de_vapores,,SANTIAGO,1872.10.9,2,3,2,1,no,,,Now holds 30% of Hapag-Lloyd and runs no ships of its own
+ARG,bunge_born,,BUENOS_AIRES,,2,2,2,2,no,,,Bunge left Argentina long ago: its head office is in Missouri
+GBR,shell,Shell,HOME_COUNTIES,1907.4.23,5,4,5,4,pick,oil_rig=10;chemical_plant=15;BRZ:oil_rig=10;OMA:oil_rig=34;NIG:oil_rig=5,cmc_revenue;fortune_2026,"274 billion dollars, Britain's largest company. Second to Petrobras in Brazil, and holds 34% of Oman's national oil company"
+GBR,bp,,HOME_COUNTIES,1909.4.14,5,4,5,4,pick,oil_rig=12;AZB:oil_rig=30;USA:oil_rig=3,cmc_revenue;fortune_2026,193 billion dollars. Runs Azerbaijan's largest field and holds 30% of it
+GBR,bae_systems,,HOME_COUNTIES,1999.11.30,3,5,5,5,pick,arms_industry=50;artillery_foundry=70;shipyard=40;aerospace_industry=40,cmc_revenue,"39 billion dollars, Europe's largest arms maker: submarines, Typhoons and a share of the F-35"
+GBR,rolls_royce,,MIDLANDS,1906.3.15,3,5,5,4,pick,aerospace_industry=30;motor_industry=15,cmc_revenue,31 billion dollars. Jet engines and submarine reactors: the cars have been BMW's since 1998
+IRE,guinness,,LEINSTER,1759.12.31,2,1,4,2,no,,,Belongs to Diageo in London
+FRA,airbus,,LANGUEDOC,1970.12.18,4,5,5,5,pick,aerospace_industry=65;GER:aerospace_industry=50;SPA:aerospace_industry=60;GBR:aerospace_industry=10,cmc_revenue,87 billion dollars. Registered in the Netherlands and run from Toulouse. More than half of the world's large airliners
+FRA,renault,,ILE_DE_FRANCE,1899.2.25,4,3,5,3,pick,automotive_industry=30;motor_industry=10;ROM:automotive_industry=55,cmc_revenue,"69 billion dollars. Owns Dacia, the maker of most Romanian cars"
+FRA,michelin,,AUVERGNE_LIMOUSIN,1889.5.28,3,3,5,2,pick,synthetics_plant_rubber=60,cmc_revenue,"29 billion dollars, with Bridgestone the world's largest tire maker"
+FRA,dassault_aviation,,ILE_DE_FRANCE,1929.12.12,2,5,5,4,pick,aerospace_industry=15,,The Rafale and the nuclear bombers (from memory)
+GER,volkswagen,,BRUNSWICK,1937.5.28,5,4,5,5,pick,automotive_industry=45;motor_industry=5;CZE:automotive_industry=60,cmc_revenue;fortune_2026,"363 billion dollars, Europe's largest company by revenue. Lower Saxony holds a fifth of the votes. Owns the Czech car maker Škoda"
+GER,siemens_and_halske,Siemens,BAVARIA,1847.10.12,4,4,5,3,pick,electrics_industry=40;electrics_industry_appliances=10,cmc_revenue,"94 billion dollars. Factory automation, trains and medical scanners"
+GER,basf,,RHINELAND,1865.4.6,4,4,5,3,pick,chemical_plant=35;synthetics_plant=20,cmc_revenue,"72 billion dollars, the world's largest chemical company outside China"
+GER,bayer,,NORTH_RHINE,1863.8.1,4,3,4,2,pick,chemical_plant=15;synthetics_plant=20,cmc_revenue,"52 billion dollars. Medicines, and Monsanto's seeds since 2018"
+GER,sap,,BADEN,1972.4.1,4,4,5,3,pick,software_industry=40,cmc_revenue,"45 billion dollars, Europe's largest software company"
+GER,rheinmetall,,NORTH_RHINE,1889.4.13,2,5,5,5,pick,munition_plant=70;artillery_foundry=60;explosives_factory=12,,"Europe's largest maker of shells, growing by about a third a year since 2022 (from memory)"
+GER,thyssen,Thyssenkrupp,RUHR,1999.3.17,3,3,5,3,pick,steel_mill=28,cmc_revenue,"37 billion dollars. Germany's largest steelmaker, and Krupp's heir too"
+GER,biontech,,RHINELAND,2008.6.2,1,3,4,1,no,,,Far smaller since the Covid vaccine
+NET,asml,,GELRE,1984.4.1,4,5,5,5,pick,electronic_components_and_semiconductor_industry=40;tooling_workshop=25,cmc_revenue,45 billion dollars in the year to late 2026. The only maker of the machines that print the most advanced chips
+NET,philips,,HOLLAND,1891.5.15,3,2,4,2,pick,electrics_industry_appliances=25;electrics_industry=20,,"Medical equipment. Chips, lamps, televisions and kitchen appliances were sold off (from memory)"
+BEL,john_cockerill,,WALLONIA,1817.1.1,1,3,4,2,no,,,"Turrets and electrolyzers, but no steel since 1981"
+SWI,roche,,WEST_SWITZERLAND,1896.10.1,4,3,5,2,pick,chemical_plant=30;synthetics_plant_opium=30,cmc_revenue,"77 billion dollars, among the three largest makers of medicines"
+ITA,eni,,LAZIO,1953.2.10,5,4,5,4,pick,oil_rig=70;chemical_plant=20;power_plant=4;EGY:oil_rig=15;LBY:oil_rig=10,cmc_revenue,100 billion dollars. The state holds about a third
+ITA,fiat,Stellantis,PIEDMONT,2021.1.16,5,3,5,3,pick,automotive_industry=65;motor_industry=10;FRA:automotive_industry=30;USA:automotive_industry=10,cmc_revenue;fortune_2026,"173 billion dollars. Fiat, Chrysler and Peugeot in one since 2021, registered in the Netherlands, with the Agnelli family as largest owner"
+ITA,pirelli,,LOMBARDY,1872.1.28,2,2,5,2,pick,synthetics_plant_rubber=45,,Tires. Its largest owner is China's Sinochem (from memory)
+ITA,ferrari,,EMILIA,1947.3.12,2,2,5,3,no,automotive_industry=8,,"Worth more on the stock exchange than Stellantis, but it makes some 14,000 cars a year, and Stellantis stands for Italian cars"
+SWE,ericsson,,SVEALAND,1876.4.1,3,4,5,3,pick,electrics_industry=60,,Mobile networks: one of three makers left with Huawei and Nokia (from memory)
+SWE,ikea,,GOTALAND,1943.7.28,4,3,5,2,pick,furniture_manufactory=40;POL:furniture_manufactory=15;GER:furniture_manufactory=5,,"About 50 billion dollars of sales. Its parent is Dutch, its designers are in Älmhult and most of its own factories in Poland (from memory)"
+SWE,lkab,,NORRLAND,1890.12.18,2,4,5,3,pick,iron_mine=90,,"Four fifths of the European Union's iron ore, all the state's (from memory)"
+SWE,paradox,Paradox Interactive,SVEALAND,1999.1.1,1,1,5,1,no,,,Under a quarter of a billion dollars a year. The mod's type is the soda company of the 1800s
+DEN,novo_nordisk,,ZEALAND,1923.12.21,4,4,5,4,pick,synthetics_plant_opium=60;synthetics_plant_biomass=50,cmc_revenue,51 billion dollars. Its drugs against diabetes and obesity carried much of Denmark's growth
+DEN,ap_moller,Maersk,ZEALAND,1904.4.16,4,5,3,3,pick,shipyard=60,cmc_revenue,"60 billion dollars, the second largest container line, which the game shows as shipyards"
+NOR,norsk_hydro,Norsk Hydro,EASTERN_NORWAY,1905.12.2,3,4,4,3,pick,power_plant=13;chemical_plant=30,,Aluminum and the dams that feed it. The state holds a third. Equinor is five times larger and has no company type (from memory)
+NOR,aker_mek,,EASTERN_NORWAY,1841.1.1,2,3,3,2,no,,,The yard closed in 1982. Today's Aker is an investment company
+FIN,nokia,,UUSIMAA,1865.5.12,3,4,5,3,pick,software_industry=30,,Mobile networks. The type's paper mills and power plants were sold long ago (from memory)
+CZE,skoda,,BOHEMIA,1869.1.1,1,3,4,2,no,,,The Pilsen works make trams and trains. The car maker is Volkswagen's
+ROM,romanian_star,OMV Petrom,WALLACHIA,1997.10.27,3,4,5,4,pick,oil_rig=100,cmc_revenue,"Heir to Romania's state oil company, and 51% Austria's OMV, whose 33 billion dollars include it"
+SER,zastava,,WESTERN_SERBIA,1853.10.27,1,3,4,2,no,,,"The Kragujevac arms works, small"
+AUS,oevg,Steyr Arms,AUSTRIA,1864.4.16,1,2,4,1,no,,,"Small, and owned by a Czech group"
+SPA,secn,Navantia,NEW_CASTILE,2005.3.2,2,4,5,3,pick,shipyard=65,,"The state's shipyards, among them the one at Ferrol. Spain's great companies have no company type (from memory)"
+POL,ursus,,MAZOVIA,1893.1.1,1,1,3,1,no,,,"Bankrupt since 2021. Orlen, 79 billion dollars, has no company type"
+RUS,gazprom,,INGRIA,1989.8.8,5,5,5,5,pick,oil_rig=12;power_plant=15,cmc_revenue,"123 billion dollars. Gas, about an eighth of Russia's oil through Gazprom Neft, and the largest heat and power company"
+RUS,west_ural_petroleum,Lukoil,MOSCOW,1991.11.25,5,4,5,4,pick,oil_rig=15,cmc_revenue,"The largest private company, under American sanctions since October 2025. The figure of 28 billion dollars leaves out much of what it sells. Rosneft, 105 billion, has no company type"
+RUS,rosatom,,MOSCOW,2007.12.18,4,5,5,5,pick,nuclear_plant=100;advanced_material_fabricator=20;power_plant=3,,"Russia's reactors and warheads, and most of the reactors being built abroad (from memory)"
+RUS,sibur,,TOBOLSK,1995.3.7,3,3,5,4,pick,chemical_plant=35;synthetics_plant_rubber=50,,Russia's largest petrochemical company (from memory)
+RUS,roscosmos,,MOSCOW,1992.2.25,2,4,5,4,pick,aerospace_industry=35,,"Rockets, the space station and long-range missiles (from memory)"
+RUS,izhevsk_arms_plant,Kalashnikov,VYATKA,1807.6.10,2,5,5,4,pick,arms_industry=45;munition_plant=20,,"Most of Russia's rifles, and drones for the war. Owned in part by Rostec (from memory)"
+UKR,galician_carpathian_oil,Ukrnafta,KIEV,1994.3.31,3,4,5,4,pick,oil_rig=85,,"Ukraine's largest oil company, taken over by the state in November 2022 (from memory)"
+ARA,saudi_aramco,,NEJD,1933.5.29,5,5,5,5,pick,oil_rig=100,cmc_revenue;fortune_2026,"446 billion dollars, more than any other oil company, and most of the state's income"
+PER,national_iranian_oil,,IRAKAJEMI,1951.4.30,5,5,5,5,pick,oil_rig=100,wp_nioc,Owns all of Iran's oil
+IRQ,turkish_petroleum,Basra Oil Company,BASRA,2017.1.1,5,5,4,5,pick,oil_rig=75,,"The state company that runs the southern fields, about three quarters of Iraq's oil. The type is the company that first drilled there (from memory)"
+AZB,branobel,SOCAR,AZERBAIJAN,1992.9.13,5,5,4,5,pick,oil_rig=40,,The state oil company. The Nobels' fields became the state's in 1920 (from memory)
+EGY,suez_company,Suez Canal Authority,LOWER_EGYPT,1956.7.26,2,5,3,5,pick,trade_center=3,,The state's since 1956. The attacks in the Red Sea cut its income by more than half (from memory)
+EGY,misr,,LOWER_EGYPT,1927.1.1,1,2,5,2,no,,,"The great Mahalla mill, long in the red"
+MOR,office_cherifien_des_phosphates,OCP,MARRAKECH,1920.8.7,5,5,5,4,pick,chemical_plant=60,,"Owns the largest phosphate reserves in the world, and is Morocco's largest company (from memory)"
+SAF,de_beers,,NORTHERN_CAPE,1888.3.12,2,2,2,2,no,,,"Diamonds, for sale by Anglo American. Its type may own only gold mines here, where it has none"
+NIG,john_holt,,YORUBA_STATES,,1,1,3,1,no,,,A small trading company
+BHT,reliance,,BOMBAY,1973.5.8,5,4,5,5,pick,chemical_plant=12;oil_rig=5;network_infrastructure=40,cmc_revenue,"128 billion dollars, India's largest private company: refining, chemicals and the Jio telephone network"
+BHT,tata,,BIHAR,1907.8.26,5,4,5,4,pick,steel_mill=14;NET:steel_mill=60,cmc_revenue,"Some 180 billion dollars for the whole group (from memory), 38 for its cars alone. Steel stands for it here: about 21 of India's 150 million tonnes, and the Dutch works at IJmuiden"
+BHT,bengal_coal_company,Coal India,WEST_BENGAL,1975.11.1,3,4,5,4,pick,coal_mine=74,,The state's: three quarters of India's coal (from memory)
+BHT,jsw_steel,,BOMBAY,1994.3.15,3,3,5,3,pick,steel_mill=18,,"India's largest steelmaker, by a little (from memory)"
+BHT,infosys,,MYSORE,1981.7.2,3,4,5,3,pick,software_industry=12,,"19 billion dollars, second to Tata's own software company, which has no company type (from memory)"
+BHT,biocon,,MYSORE,1978.11.29,2,3,5,2,pick,synthetics_plant_opium=10;chemical_plant=1,,Insulin and copies of biological drugs (from memory)
+AST,bhp_group,BHP,VICTORIA,1885.8.13,5,4,5,4,pick,iron_mine=30;copper_mine=40;coal_mine=5;CHL:copper_mine=20,cmc_revenue,"59 billion dollars, the world's largest mining company. Holds most of Escondida in Chile, the largest copper mine"
+AST,cochlear,,NEW_SOUTH_WALES,1981.1.1,1,2,5,1,no,,,"Hearing implants, small"
+PHI,san_miguel,,LUZON,1890.9.29,4,3,5,4,pick,food_industry=12,,"The largest Philippine company: beer, food, power and roads (from memory)"
+SIA,siam_electrical_company_limited,,BANGKOK,1958.8.1,2,3,4,2,no,,,"The Metropolitan Electricity Authority, its heir, only distributes power. PTT, 88 billion dollars, has no company type"
+IDN,nederlandse_petroleum,Pertamina,WEST_JAVA,1957.12.10,5,5,5,5,pick,oil_rig=65,wp_pertamina,"The state oil company, Indonesia's largest"
+BUR,steel_brothers,,PEGU,,1,3,3,2,no,,,"The Myanma Oil and Gas Enterprise is its heir on paper, but pumps next to no oil"
+CHI,huawei,,GUANGDONG,1987.9.15,5,5,5,5,pick,electrics_industry=12;electrics_industry_appliances=8;network_infrastructure=10,,"Some 120 billion dollars. Telephone networks, phones and, cut off from America's, chips of its own (from memory)"
+CHI,tencent,,GUANGDONG,1998.11.11,5,4,5,4,pick,software_industry=25;network_infrastructure=10,cmc_revenue,100 billion dollars. WeChat and the world's largest games business
+CHI,alibaba,,ZHEJIANG,1999.4.4,5,4,5,4,pick,network_infrastructure=20;software_industry=10,cmc_revenue,156 billion dollars. Online shops and China's largest cloud
+CHI,bytedance,,BEIJING,2012.3.13,5,4,5,4,pick,software_industry=20,,"TikTok and Douyin, with revenue near that of Meta (from memory)"
+CHI,catl,,FUJIAN,2011.12.16,4,5,5,3,pick,advanced_material_fabricator=20;chemical_plant=3,cmc_revenue,"87 billion dollars in the year to late 2026, and more than a third of the world's car batteries"
+CHI,hanyang_arsenal,Norinco,BEIJING,1980.5.3,4,5,5,4,pick,arms_industry=45;artillery_foundry=70;munition_plant=60,sipri_top_100,"The army's main supplier. The arsenal's works passed to the state's arms industry, which it leads"
+CHI,kaiping_mining,Kailuan Group,ZHILI,1878.7.24,3,2,4,2,no,coal_mine=1,,"Heir to the Kaiping mines, but only one Chinese coal company among many"
+CHI,bgi,,GUANGDONG,1999.9.9,1,3,4,2,no,,,"Gene sequencing, small"
+CHI,foochow_arsenal,,FUJIAN,,1,3,4,2,no,,,The Mawei yard is one of hundreds
+CHI,jardine_matheson,,GUANGDONG,1832.7.1,3,1,4,2,no,,cmc_revenue,"33 billion dollars, but registered in Bermuda, and its business is shops and property"
+TWN,tsmc,,FORMOSA,1987.2.21,5,5,5,5,pick,electronic_components_and_semiconductor_industry=65;advanced_material_fabricator=10,cmc_revenue,155 billion dollars in the year to late 2026. Makes nearly all of the world's most advanced chips
+JAP,toyota,,TOKAI,1937.8.28,5,4,5,5,pick,automotive_industry=45;robotics_industry=5;USA:automotive_industry=12,cmc_revenue;fortune_2026,"336 billion dollars, the world's largest car maker"
+JAP,sony,,KANTO,1946.5.7,4,3,5,3,pick,electrics_industry_appliances=15;electronic_components_and_semiconductor_industry=15;art_academy=20,cmc_revenue,"83 billion dollars. Games, films, music and half of the world's camera chips"
+JAP,mitsubishi,Mitsubishi Heavy Industries,KANTO,1950.1.11,3,5,5,4,pick,shipyard=40,cmc_revenue,"30 billion dollars. Warships, missiles, turbines and rockets, still from Nagasaki. The trading house of the name is four times larger, but a separate company"
+JAP,sumitomo,,KANSAI,1919.12.24,4,3,5,2,pick,steel_mill=4;chemical_plant=10;copper_mine=30,cmc_revenue,49 billion dollars for the trading house. Sumitomo's chemical and metal companies are separate and stand for the group
+JAP,softbank,,KANTO,1981.9.3,4,4,4,3,pick,network_infrastructure=30,cmc_revenue,"53 billion dollars. A telephone company, and the largest backer of OpenAI after Microsoft"
+JAP,nintendo,,KYOTO,1889.9.23,2,2,5,3,pick,electrics_industry_appliances=8;software_industry=8,,The Switch 2 of June 2025 was its fastest seller (from memory)
+JAP,tokyo_electric_light_company,TEPCO,KANTO,1951.5.1,4,4,4,3,pick,power_plant=27,cmc_revenue,"41 billion dollars. The largest power company, in the state's hands since Fukushima"
+JAP,fanuc,,TOKAI,1972.5.12,2,4,5,2,pick,robotics_industry=30;tooling_workshop=8,,The world's largest maker of factory robots and of controls for machine tools (from memory)
+JAP,mitsui,,KANTO,1947.7.25,4,3,2,2,no,,cmc_revenue,"99 billion dollars, but a trading house that spins no cotton or silk, which is what its type may own"
+JAP,jsr,,KANTO,1957.12.10,1,3,5,2,no,,,Bought by a state fund in 2024
+SKO,samsung,,SEOUL,1938.3.1,5,5,5,5,pick,electrics_industry_appliances=55;electrics_industry_radio=65;shipyard=20;VNM:electrics_industry_radio=40,cmc_revenue;fortune_2026,"235 billion dollars for the electronics alone in 2025. Phones, screens, memory chips and ships, about half of the phones made in Vietnam"
+SKO,hyundai,,BUSAN,1967.12.29,5,4,5,4,pick,automotive_industry=75;motor_industry=15;BHT:automotive_industry=12,cmc_revenue,"128 billion dollars, and 84 more for Kia. The shipyards went their own way in 2002"

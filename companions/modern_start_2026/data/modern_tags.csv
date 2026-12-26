@@ -1,0 +1,247 @@
+natural_earth,owner,note
+ABW,NET*,overseas or special territory
+AFG,AFG,
+AGO,AGO,
+AIA,GBR*,overseas or special territory
+ALB,ALB,
+ALD,FIN,overseas or special territory
+AND,SPA,too small for a province
+ARE,ABU,
+ARG,ARG,
+ARM,ARM,
+ASM,USA*,overseas or special territory
+ATC,AST*,overseas or special territory
+ATF,FRA*,overseas or special territory
+AUS,AST,
+AUT,AUS,
+AZE,AZB,
+BDI,BRD,
+BEL,BEL,
+BEN,BEN,
+BFA,MOS,
+BGD,BGD,
+BGR,BUL,
+BHR,BHN,
+BHS,BAH,
+BIH,BOS,
+BLM,FRA*,overseas or special territory
+BLR,BYE,
+BLZ,BLZ,
+BMU,GBR*,overseas or special territory
+BOL,BOL,
+BRA,BRZ,
+BRB,BRB,
+BRI,BRZ,overseas or special territory
+BRN,BRU,
+BRT,EGY,overseas or special territory
+BTN,BHU,
+BWA,TSW,
+CAF,CAF,
+CAN,CAN,
+CHE,SWI,
+CHL,CHL,
+CHN,CHI,
+CIV,CIV,
+CLP,FRA*,overseas or special territory
+CMR,CMR,
+CNM,CYP,overseas or special territory
+COD,KON,
+COG,COG,
+COK,NZL*,overseas or special territory
+COL,CLM,
+COM,CMO,
+CPV,CPV,
+CRI,COS,
+CSI,AST*,overseas or special territory
+CUB,CUB,
+CUW,NET*,overseas or special territory
+CYM,GBR*,overseas or special territory
+CYN,TNC,Northern Cyprus
+CYP,CYP,
+CZE,CZE,
+DEU,GER,
+DJI,DJI,
+DNK,DEN,
+DOM,DOM,
+DZA,ALD,
+ECU,ECU,
+EGY,EGY,
+ERI,ERI,
+ESB,GBR*,overseas or special territory
+ESP,SPA,
+EST,EST,
+ETH,ETH,
+FIN,FIN,
+FJI,FJI,
+FLK,GBR*,overseas or special territory
+FRA,FRA,
+FRO,DEN*,overseas or special territory
+FSM,MCR,
+GAB,GAB,
+GBR,GBR,
+GEO,GEO,
+GGY,GBR,overseas or special territory
+GHA,GHA,
+GIB,GBR*,overseas or special territory
+GIN,GIN,
+GMB,GMB,
+GNB,GNB,
+GNQ,GNQ,
+GRC,GRE,
+GRL,DEN*,overseas or special territory
+GTM,GUA,
+GUM,USA*,overseas or special territory
+GUY,GUY,
+HKG,CHI,overseas or special territory
+HMD,AST*,overseas or special territory
+HND,HON,
+HRV,CRO,
+HTI,HAI,
+HUN,HUN,
+IDN,IDN,
+IMN,GBR,overseas or special territory
+IND,BHT,
+IOA,AST*,overseas or special territory
+IOT,GBR*,overseas or special territory
+IRL,IRE,
+IRN,PER,
+IRQ,IRQ,
+ISL,ICL,
+ISR,ISR,
+ITA,ITA,
+JAM,JAM,
+JEY,GBR,overseas or special territory
+JOR,EOT,
+JPN,JAP,
+KAB,KAZ,overseas or special territory
+KAS,BHT,overseas or special territory
+KAZ,KAZ,
+KEN,KEN,
+KGZ,KYR,
+KHM,CAM,
+KIR,KIR,
+KOR,SKO,
+KOS,KOS,
+KWT,KUW,
+LAO,LAO,
+LBN,LEB,
+LBR,LIB,
+LBY,LBY,
+LIE,SWI,too small for a province
+LKA,CEY,
+LSO,BST,
+LTU,LIT,
+LUX,LUX,
+LVA,LAT,
+MAC,CHI,overseas or special territory
+MAF,FRA,overseas or special territory
+MAR,MOR,
+MCO,FRA,too small for a province
+MDA,MOL,
+MDG,MAD,
+MDV,MLD,
+MEX,MEX,
+MHL,MHL,
+MKD,MKD,
+MLI,MAL,
+MLT,MLT,
+MMR,BUR,
+MNE,MON,
+MNG,MGL,
+MNP,USA*,overseas or special territory
+MOZ,MOZ,
+MRT,MRT,
+MSR,GBR*,overseas or special territory
+MUS,MUS,
+MWI,MWI,
+MYS,MLY,
+NAM,NMB,
+NCL,FRA*,overseas or special territory
+NER,NER,
+NFK,AST*,overseas or special territory
+NGA,NIG,
+NIC,NIC,
+NIU,NZL*,overseas or special territory
+NLD,NET,
+NOR,NOR,
+NPL,NEP,
+NRU,NRU,
+NZL,NZL,
+OMN,OMA,
+PAK,PAK,
+PAN,PNM,
+PCN,GBR*,overseas or special territory
+PER,PEU,
+PHL,PHI,
+PLW,PLW,
+PNG,PPU,
+POL,POL,
+PRI,USA*,overseas or special territory
+PRK,NKO,
+PRT,POR,
+PRY,PRG,
+PSX,PAL,
+PYF,FRA*,overseas or special territory
+QAT,QTR,
+ROU,ROM,
+RUS,RUS,
+RWA,RWD,
+SAH,SAH,MOR controls the west; see data/states
+SAU,ARA,
+SDN,SUD,
+SDS,SDS,
+SEN,SEN,
+SGP,SGP,
+SGS,GBR*,overseas or special territory
+SHN,GBR*,overseas or special territory
+SLB,SLB,
+SLE,SIL,
+SLV,ELS,
+SMR,ITA,too small for a province
+SOL,SOL,
+SOM,SOM,
+SPI,CHL,overseas or special territory
+SPM,FRA*,overseas or special territory
+SRB,SER,
+STP,STP,
+SUR,SRN,
+SVK,SLV,
+SVN,SLO,
+SWE,SWE,
+SWZ,SWZ,
+SXM,NET*,overseas or special territory
+SYC,SYC,
+SYR,SYR,
+TCA,GBR*,overseas or special territory
+TCD,TCD,
+TGO,TGO,
+THA,SIA,
+TJK,TJI,
+TKM,TRC,
+TLS,TLS,
+TON,TNG,
+TTO,TTO,
+TUN,TUN,
+TUR,TUR,
+TWN,TWN,
+TZA,TZA,
+UGA,BUG,
+UKR,UKR,
+UMI,USA*,overseas or special territory
+URY,URU,
+USA,USA,
+USG,CUB,overseas or special territory
+UZB,UZB,
+VAT,ITA,too small for a province
+VEN,VNZ,
+VGB,GBR*,overseas or special territory
+VIR,USA*,overseas or special territory
+VNM,VNM,
+VUT,VNT,
+WLF,FRA*,overseas or special territory
+WSB,GBR*,overseas or special territory
+WSM,WSM,
+YEM,YEM,
+ZAF,SAF,
+ZMB,ZMB,
+ZWE,ZIM,

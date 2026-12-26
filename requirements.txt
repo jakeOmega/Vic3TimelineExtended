@@ -7,6 +7,9 @@ pyyaml
 # numpy: used by pop_needs_curves.py for power-law extrapolation in the
 # auto-run buy_packages regenerator. matplotlib is only needed for --plot.
 numpy
+# scipy: the linear program in companions/modern_start_2026/tools/build_economy.py,
+# which test_modern_start_2026.py loads. test_icon_pipeline.py uses it when present.
+scipy
 
 # Image generation (gen_image.py); optional for headless / non-GPU setups.
 # Comment out on machines without CUDA or a HuggingFace account.

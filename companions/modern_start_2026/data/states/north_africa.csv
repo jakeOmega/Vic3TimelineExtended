@@ -1,0 +1,33 @@
+state,owner,splits,claims,sources,note
+LOWER_EGYPT,EGY,,,,
+UPPER_EGYPT,EGY,,,,
+MIDDLE_EGYPT,EGY,,,,
+EGYPTIAN_DESERT,EGY,,,,
+MATRUH,EGY,,,,
+SINAI,EGY,,,,
+ERITREA,ERI,"p:x40E050,x9B6C39,x3EE4D1,x9E8FDD>DJI",,,
+DONGOLA,SUD,"p:xA09909,x76A5E2,x20F9A6,xF09021,x324CD5>EGY",,,
+KORDOFAN,SUD,"p:xC4132F,xE47124,x1647C9,xFCDD6C,xCAA22A,xD6D2BA,x7EB8A8,xF762CD,x40DB33,xBD0B08,x6EA7DD,xD05060,x626379,x3C65B2,x62C35D,x9C967C,x9B588A,x57FCDD,xFCE1F9,x676377,xC5236B,x0EEDAA,x410939,x509EA3,xF020AE,xB241EF,xCBAC14,x6BD07F,x4A40BB,x784BF6,xD738FB,x510933,xCDE64E,x99652C,xE0D838,x70A245,xE18962,x1D7674>RSF; p:x8060D0,x68ED3B,xDCA5EF,x0C8466>SDS",SUD;RSF;SDS,swm_west_kordofan_2025_12;ajazeera_heglig_2025_12;euaa_south_kordofan;wp_gpu;wp_abyei,Rival governments of one country; South Sudan claims Abyei
+DARFUR,RSF,"p:x85CCF5,xF1FBFF,xB319F8,xD157C6,x4EB670,x4586BC,x8373D4>SUD",SUD,swm_west_kordofan_2025_12;euaa_sudan_2025;wp_gpu,Rival governments of one country
+BLUE_NILE,SUD,"p:xF7B5CB,x6A5420,xD42E9B,x16A922,xE0A090,xFAD09B,xC356F5,xEE4B02,x4AB4A0,x225C9E,x8CA984,xD07ADF,xC0D1A9,x51CD3D,xEF7C3C>SDS",RSF,euaa_sudan_2025;wp_gpu,Rival governments of one country. That the Nyala government claims all Sudan is an inference from its plan of eight regions
+MARRAKECH,MOR,,,,
+FEZ,MOR,,,,
+AL_RIF,MOR,,,,
+INNER_MOROCCO,MOR,,,,
+ALGIERS,ALD,,,,
+CONSTANTINE,ALD,,,,
+ORAN,ALD,,,,
+TUNISIA,TUN,,,,
+TRIPOLI,LBY,"p:x188727,x4C7050,x77D1BA,x96B6AF,xAFD438,xC0D0A0,xD5C61D,xE0D870,x281051,x522D29,xF8A389,xD61033,x8967B5>LBE",LBY;LBE,cfr_libya_2026;wp_libyan_crisis;wp_ghadames,"Both governments claim the whole country. Sirte is drawn as eastern: the LNA took it in 2020, and no later source was read. The page on Ghadames says the LNA captured it, without a date; it is drawn as western"
+LIBYA,LBE,,LBY,cfr_libya_2026;wp_libyan_crisis,Both governments claim the whole country
+LIBYAN_DESERT,LBE,,LBY,cfr_libya_2026;wp_libyan_crisis,Both governments claim the whole country. Sabha and Ghat are drawn as eastern without a dated source
+SAHARA,ALD,,,,
+EAST_SAHARA,ALD,,,,
+WEST_SAHARA,MOR,"p:x415205,x82A9C3,xAB9DE9,xC0970C,xE20DB2,x19094B,x3F400E,x4A82A1,x4D7B2F,x53DC1A,x7E1555,x7E5A63,x87BB99,x96009F,xA0EF00,xEB7C20>SAH",MOR;SAH,wp_western_sahara,Divided by the berm; each claims all of it
+MAURITANIA,MRT,,,,
+INNER_MAURITANIA,MRT,,,,
+EASTERN_MALI,MAL,,,,
+WESTERN_MALI,MAL,,,,
+TIMBUKTU,MAL,,,,
+NIGER,NER,,,,
+CHAD,TCD,,,,

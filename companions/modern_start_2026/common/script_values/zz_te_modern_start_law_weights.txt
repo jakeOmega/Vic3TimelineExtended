@@ -1,0 +1,27 @@
+﻿# The main mod's value of the same name (te_ai_law_weight_values.txt), with one addition. Of two script values with one name the game
+# keeps the one it reads last, so this file's name has to sort after the main mod's. Every law of the main mod's own groups adds
+# it to the AI's weight for the law, with scope:law set to that law
+
+# Until 2031 an AI country leaves alone whether it is a unitary or a federal state: in the fourth test game India stopped being a
+# federation in ten months, and the United States had a bill for it. Only a strong movement can outweigh this. Other laws stay free
+te_ai_mod_law_group_offset = {
+	value = 0
+	if = {
+		limit = { te_ai_social_laws_unreformed = yes }
+		value = TE_AI_MOD_LAW_GROUP_CUT
+	}
+	if = {
+		limit = {
+			game_date < 2031.1.1
+			scope:law ?= {
+				OR = {
+					type = law_type:law_feudal_contracts
+					type = law_type:law_unitary_state
+					type = law_type:law_federal_system
+					type = law_type:law_devolution
+				}
+			}
+		}
+		add = -1000
+	}
+}

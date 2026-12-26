@@ -1,0 +1,9 @@
+tag,name,adjective,type,tier,cultures,capital,color,sources,note
+MLY,Malaysia,Malaysian,recognized,kingdom,bornean dayak malay,MALAYA,140 77 77,,
+TLS,East Timor,Timorese,recognized,principality,moluccan,SUNDA_ISLANDS,184 229 69,,
+BGD,Bangladesh,Bangladeshi,recognized,kingdom,bengali,EAST_BENGAL,72 170 141,,
+SLB,Solomon Islands,Solomon Islander,recognized,principality,melanesian,SOLOMON_ISLANDS,229 189 126,,
+WSM,Samoa,Samoan,recognized,city_state,polynesian,TONGA,98 171 229,,
+MHL,Marshall Islands,Marshallese,recognized,principality,micronesian,EAST_MICRONESIA,125 140 42,,
+TVL,Tuvalu,Tuvaluan,recognized,city_state,polynesian,EAST_MICRONESIA,159 94 170,,
+UWS,Wa State,Wa,unrecognized,principality,mon shan yi,SHAN_STATES,60 115 140,,

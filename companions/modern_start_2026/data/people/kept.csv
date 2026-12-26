@@ -1,0 +1,27 @@
+state,owner,culture,religion,note
+BAVARIA;WESTPHALIA;HESSE;HANNOVER;SAXONY;WURTTEMBERG;RUHR,GER,ukrainian,,Refugees since 2022
+BAVARIA,GER,albanian,,
+BAVARIA;WURTTEMBERG;HESSE,GER,serb,,
+HESSE;WESTPHALIA,GER,romanian,,
+CALIFORNIA;NEW_YORK,USA,panjabi,sunni,Pakistanis
+NEW_YORK,USA,bengali,sunni,
+MICHIGAN,USA,mashriqi,sunni,The Arabs of Dearborn and Detroit
+MINNESOTA,USA,somali,sunni,
+CALIFORNIA;NEW_JERSEY;TEXAS,USA,cm_american,sunni,Muslims whom the census counts as white
+TEXAS;GEORGIA,USA,afro_american,sunni,
+HOME_COUNTIES;MIDLANDS,GBR,polish,,
+HOME_COUNTIES,GBR,romanian,,
+HOME_COUNTIES,GBR,mashriqi,,
+LOMBARDY;PIEDMONT,ITA,maghrebi,,
+LOMBARDY,ITA,albanian,,
+NEW_CASTILE;CATALONIA,SPA,colombian,,
+NEW_CASTILE,SPA,venezuelan,,
+MOSCOW,RUS,uzbek,,
+MOSCOW,RUS,tajik,,
+MOSCOW,RUS,armenian,,
+IRAKAJEMI;KHORASAN,PER,hazara,,Afghan refugees
+HUDAVENDIGAR;ANKARA,TUR,circassian,,
+ONTARIO,CAN,mashriqi,,
+HEDJAZ,ARA,pashtun,,Afghans and Pakistanis
+MOSUL,IRQ,assyrian,,The Christians of the Nineveh Plains
+TRANSVAAL,SAF,hindustani,,

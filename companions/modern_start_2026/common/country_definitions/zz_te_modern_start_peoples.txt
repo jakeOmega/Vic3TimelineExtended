@@ -1,0 +1,35 @@
+﻿# Countries whose tag vanilla or the main mod defines for another people: a colony's rulers, or the kingdom of Benin in
+# Nigeria. Hand-written. The cultures are the largest in each country's own population here, in the game's groups.
+
+REPLACE:BEN = { # Benin, once Dahomey
+	color = { 110 173 129 }
+	country_type = recognized
+	tier = principality
+	cultures = { fon mossi yoruba fulbe mande }
+	capital = STATE_DAHOMEY
+}
+
+REPLACE:SAF = { # South Africa
+	color = { 180 158 127 }
+	country_type = recognized
+	tier = kingdom
+	cultures = { zulu sotho xhosa tswana griqua boer british nguni tonga }
+	capital = STATE_CAPE_COLONY
+}
+
+REPLACE:SIL = { # Sierra Leone
+	color = { 123 206 101 }
+	country_type = recognized
+	tier = principality
+	cultures = { kissi mande }
+	capital = STATE_SIERRA_LEONE
+	is_named_from_capital = yes
+}
+
+REPLACE:BRU = { # Brunei
+	color = { 41 89 174 }
+	country_type = recognized
+	tier = principality
+	cultures = { malay dayak }
+	capital = STATE_NORTH_BORNEO
+}

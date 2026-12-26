@@ -1,0 +1,42 @@
+﻿# The 2026 start: governments and leaders
+
+# Country scope: may the script put its ruler of January 1 back? A player's only until
+# the first day is over, and not once they have changed the government themselves (common/on_actions/zz_te_modern_start_nations_on_actions.txt)
+te_modern_start_may_restore = {
+	OR = {
+		AND = {
+			is_player = no
+			OR = {
+				NOT = { has_global_variable = te_modern_start_governments_settled }
+				# Later only a prime minister whose government is still settled (te_modern_start_nations_month)
+				AND = {
+					has_modifier = te_modern_start_settled_government
+					government_transfer_of_power = parliamentary_elective
+				}
+			}
+		}
+		NOR = {
+			has_global_variable = te_modern_start_first_day_over
+			has_variable = te_modern_start_own_government
+		}
+	}
+}
+
+# Interest group scope: does it belong in its country's government of January 1 (the ruling column of data/nations)?
+te_modern_start_is_minister = {
+	save_temporary_scope_as = te_modern_start_minister
+	owner = {
+		is_target_in_variable_list = {
+			name = te_modern_start_government
+			target = scope:te_modern_start_minister
+		}
+	}
+}
+
+# Interest group scope: a marginal group governs only if it is the ruler's
+te_modern_start_can_be_seated = {
+	OR = {
+		is_marginal = no
+		leader ?= { has_variable = te_modern_start_ruler }
+	}
+}

@@ -1,0 +1,201 @@
+﻿# The 2026 start: the governments and rulers of January 1, put back again if they changed in the first days. Hidden
+namespace = te_modern_start_nations
+
+# A day in
+te_modern_start_nations.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_count_governments = { WHEN = first_day }
+		te_modern_start_seat_governments = yes
+		te_modern_start_find_felipe = yes
+		te_modern_start_restore_rulers = yes
+		set_global_variable = te_modern_start_first_day_over
+	}
+}
+
+# Three days in
+te_modern_start_nations.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_modern_start_check_governments = yes }
+}
+
+# Nine days in
+te_modern_start_nations.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_join_parties = yes
+		te_modern_start_seat_governments = yes
+		te_modern_start_restore_rulers = yes
+		te_modern_start_forget_governments = yes
+	}
+}
+
+# Two days later, in case the new governments brought rulers of their own
+te_modern_start_nations.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_restore_rulers = yes
+		te_modern_start_release_felipe = yes
+		te_modern_start_settle_governments = yes
+		set_global_variable = te_modern_start_governments_settled
+	}
+}
+
+# February 2: Honduras
+te_modern_start_nations.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:HON ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_HON_xiomara_castro
+				NEW = te_modern_start_HON_nasry_asfura
+				GROUP = petty_bourgeoisie
+			}
+		}
+	}
+}
+
+# February 23: the Netherlands
+te_modern_start_nations.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:NET ?= {
+			te_modern_start_hand_over_ministry = {
+				OLD = te_modern_start_NET_dick_schoof
+				NEW = te_modern_start_NET_rob_jetten
+				GROUP = intelligentsia
+			}
+		}
+	}
+}
+
+# March 11: Chile
+te_modern_start_nations.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:CHL ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_CHL_gabriel_boric
+				NEW = te_modern_start_CHL_jose_antonio_kast
+				GROUP = petty_bourgeoisie
+			}
+		}
+	}
+}
+
+# January 2 to 5, 9 and 16: until February 1, as it was in the seventh test game, countries set up a month of imports that they stopped
+# needing as their factories came on, and prices collapsed
+te_modern_start_nations.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_power_on = yes
+	}
+}
+
+# Each day of January: the world's output, to date the jump the monthly figures show
+te_modern_start_nations.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_log_day = yes
+		if = {
+			limit = { game_date < 2026.2.1 }
+			trigger_event = { id = te_modern_start_nations.9 days = 1 }
+		}
+	}
+}
+
+# Country scope, a day and two weeks after the elections of early 2026 (te_modern_start_election_held): Museveni won Uganda's, and the
+# presidents of Portugal and Costa Rica stayed until their successors took office
+te_modern_start_nations.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { c:BUG ?= this }
+			te_modern_start_keep_president = {
+				NAME = te_modern_start_BUG_yoweri_museveni
+				GROUP = industrialists
+				PARTNER = petty_bourgeoisie
+			}
+		}
+		else_if = {
+			limit = { c:POR ?= this }
+			te_modern_start_keep_president = {
+				NAME = te_modern_start_POR_marcelo_rebelo_de_sousa
+				GROUP = industrialists
+				PARTNER = petty_bourgeoisie
+			}
+		}
+		else_if = {
+			limit = { c:COS ?= this }
+			te_modern_start_keep_president = {
+				NAME = te_modern_start_COS_rodrigo_chaves
+				GROUP = intelligentsia
+				PARTNER = industrialists
+			}
+		}
+	}
+}
+
+# March 9: Portugal. The prime minister's group goes on governing
+te_modern_start_nations.11 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:POR ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_POR_marcelo_rebelo_de_sousa
+				NEW = te_modern_start_POR_antonio_jose_seguro
+				GROUP = trade_unions
+			}
+			te_modern_start_seat_partner = { GROUP = petty_bourgeoisie }
+		}
+	}
+}
+
+# May 8: Costa Rica. The president before stays on as a minister
+te_modern_start_nations.12 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		c:COS ?= {
+			te_modern_start_hand_over_presidency = {
+				OLD = te_modern_start_COS_rodrigo_chaves
+				NEW = te_modern_start_COS_laura_fernandez
+				GROUP = petty_bourgeoisie
+			}
+			te_modern_start_seat_partner = { GROUP = intelligentsia }
+		}
+	}
+}
+
+# February 1: a member of the euro adopts it
+te_modern_start_nations.13 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_mon_effect_union_adopt = yes
+	}
+}

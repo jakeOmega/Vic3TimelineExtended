@@ -1,0 +1,99 @@
+# The economy, 2026: the method
+
+`tools/build_economy.py` turns `data/economy/` (people, income, work and schooling by territory) into populations, buildings, methods,
+farmland and companies. How it balances a market is described in the 1946 start's `../../late_start_1946/docs/economy_method.md`.
+What differs in 2026 is below.
+
+## What stands where
+
+| What | Follows | From |
+|---|---|---|
+| Mines of coal, iron, copper, lead, sulfur, bauxite, manganese, graphite and the three of tech metals | each country's part of what the world digs | `data/minerals.csv` |
+| Steel, cars, chips, ships, fertilizer, aircraft, software, robots, tourism | each country's part of what the world makes, mixed with its own use (`MADE`) | `data/industry.csv` |
+| Nuclear, hydro and renewable plants | each country's own mix of power. The rest is burnt, in oil plants where oil leads | `data/industry.csv` |
+| Oil | wells, as far as the map has fields | `data/oil.csv` |
+| Dams | states with a river on the map | `data/rivers.csv`, by `build_map.py rivers` |
+| Everything else | the balance of what the country itself uses | |
+
+The shares are goals. Land, workers (`DIGGERS`) and income (`DIGGING`) stop a country short of them, and what one can't dig goes to
+the others. All of a country's mines together may bring in 40% of its income (`PITS`): Australia, among the first in six ores, dug
+until nothing else had workers. Where the plan has no answer at all, the country holds 60%, 30% or none of its goals, and the tool
+says so.
+
+**Mines need people nearby.** Much of the map's ore lies where hardly anyone lives. A state's mines may take 70% of its own workers
+(`MINERS`), the ores its country leads in come first, and where people are short the mines run their newest machines.
+
+By the tool's own count, a fifth of the world's steel stands in the wrong country, and a fifth to a quarter of its cars, ships and chips.
+**Still far off:** Taiwan makes 6% of the world's chips instead of 17%, though chips may take 45% of its income (`LIMITS`). Chile digs
+less than a third of its real part of copper, for want of people in its deserts, and next to no lithium. Three quarters of the cobalt are in the wrong
+countries, since the Congo is too poor in the plan to run more mines.
+
+## Money and work
+
+- **Starting wealth** follows what people settled at in the fifth test game for a given output a head: 20 in the rich countries, which had
+  started at 26, and 11 to 15 in the poor ones (`SETTLED`, `SETTLING`). None starts under 9. Shops and factories are planned for what
+  incomes could buy with everyone at work. Planned for the starting wealth, rich countries had a third less to do.
+- **Town centers** come with the other buildings, whatever anyone buys. A plan that is paid for filling jobs takes department stores
+  everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
+- **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`).
+  On the newest alone the plan has work for 68% of America's workers, and with the one before it for 83%.
+- **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
+  digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade
+  came from a world on its oldest machines. The methods used here are therefore copied without `required_input_goods`
+  (`zz_te_modern_start_free_methods.txt`, generated). They still buy the power. The cost: a building may now take them in a state without power, and run short.
+- **Methods that need electricity** come on by script as the campaign opens and again on January 2 to 5, 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
+  campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
+  seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
+- **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
+  method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
+  from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
+- **What the last game showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
+  February and July of the sixteenth test game. Russia stood at 1.15, China, India and Japan at 1.05, the United States at 0.96, Germany, France and Italy at 0.9
+  and Britain at 0.82. `measured` turns that into more or fewer buildings, part of the way; the four European ones are at its limit
+  of 1.5. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
+  are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
+  what people buy, not the number of workers, held their plans back.
+- **Growth in the first year.** World output grew 22% from February to December in the fifteenth test game and 11.8% from February to August in
+  the sixteenth. In the fifteenth, buildings took newer methods and pay rose two and a half times, so the start gives newer methods (`OLDER`) and higher
+  pay, and the AI looks for new methods less often (both in `zz_te_modern_start_defines.txt`). In the sixteenth only 9% of buildings changed methods by
+  July, and about two thirds of the growth was construction: investors spend a 24th of their pool a week, and the pools began empty. So
+  each country starts with a pool of 5% of its GDP (`te_modern_start_fill_investment_pools`), as all of them held on July 1, and
+  with orders waiting (`te_modern_start_building_work`).
+- **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
+  (`SPARE_POWER`).
+- **Gas.** The game has no plant on gas and no such good: a gas plant is a coal plant here. A country that burns more gas than coal
+  runs them with equipment that captures half the carbon (`on_gas`), about what gas saves. Without it America emitted more than China.
+- **Chips.** Newer methods use far more of them. Half of each country's own use is made at home, and no country may live on them for more than 30% of its
+  income: in the estimate the buyers' trade centers could not take in what Taiwan and South Korea made at the old 45%.
+- **Taiwan** keeps a fifth of its workers free of the plan instead of a tenth (`TIGHT`). It has next to no peasants to hire, and once every
+  job was taken its one state's trade centers, which carry all its chips, lost their clerks to better pay.
+- **Free land from the first day.** The new farmland comes while history loads (`te_modern_start_economy_setup`). If it is not there
+  when the campaign opens, it is added then, and the log says which. That was not enough: in the fifteenth test game the farms stood there on January 2 with 81 of
+  India's 21,572 levels at work, because a building hires a tenth of its places a week. Subsistence farms may now fill in a week or two
+  (`common/building_groups/zz_te_modern_start_building_groups.txt`).
+- **Subsistence farmers** are 63% of India's workers by July, 54% of China's, 55% of Brazil's and 43% of Mexico's. Read as everyone who works informally,
+  that is under the real share in India (88%) and Mexico (56%), and over it in Brazil (37%). (Wikipedia's list of informal employment by country, 2024 and 2025; it
+  has no figure for China.) More jobs would mean more output than these countries have, since a worker's output differs less in the game than in life.
+- **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple
+  factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
+- **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method
+  carries nine times as much as the plainest (`carried`). They get 15% more than the plan's trade fills (`HEADROOM`), since
+  large mines dig more than planned and other goods are traded too: about 10,700 in all. The sixth test game had 24,611, and people for 11,380
+  of them at the end of 2026, which carried all they could. The game runs 40 rounds of trade before the first day instead of its 10, or the
+  mines of Chile, Mexico and Australia sell nothing for two months and spend their savings. They stand in ports, or everywhere if the ports are too few, by
+  the workers there. Landlocked countries get no ports or shipyards. Nauru and Tuvalu are too small for a trade center.
+- **Small states** (under 500,000 people) get no power grid, and no data network or power plant unless it would be used.
+- **Memory.** A country opens a factory in a second state only past ten levels (`TOGETHER`). The files hold about as many buildings
+  as those of the fifth test game, which ran at the test laptop's limit.
+
+## Checking it without the game
+
+`tools/estimate_economy.py [TAG]...` reads the written files as the game would and works out prices, output and each building's
+profit on the first day. It carries goods between about 190 markets. In December 2026 most world prices came out within 20% of
+their base. Ships were half as dear again, and tanks, wine, tea and coffee a quarter to a third. Airports and tourism run at a loss
+everywhere, because the main mod's methods use nearly as much as they make.
+
+It is an estimate. It leaves out companies' and passing throughput bonuses, qualifications and tariffs, and its trade is freer than the game's.
+
+In the game, `TE_MODERN_START poor` names each month of 2026 the countries whose average standard of living is under 5. The main mod's
+State Collapse opens under 4 and takes a country down a year later.

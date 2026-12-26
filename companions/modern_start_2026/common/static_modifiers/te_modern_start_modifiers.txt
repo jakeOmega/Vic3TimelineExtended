@@ -1,0 +1,64 @@
+﻿# Modifiers of the 2026 start.
+
+# On the EU for 20 years (common/history/power_blocs). A trade league heads for a cohesion of 15, plus half its leader's share of
+# the world's output and 3 for each good it leads in, less five for each good its market runs short of, and less up to 35 when
+# some member hardly depends on the leader's economy, as none of the EU's does. What it loses for each member the euro gives
+# back. Through 2026 those came to between -22 and -1 (fourth test game), so with 70 the EU heads for about 48 to 69
+te_modern_start_eu_treaties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	power_bloc_cohesion_add = 70
+}
+
+# On Germany for the same 20 years. A bloc ends when its leader is less than a major power. In the fourth test game Germany fell to
+# a minor power on December 29, 2026, with a prestige of 2,977 where it needed 3,040 (2.5 times the average, less a tenth), and the EU
+# ended that day. A great power needs 6,755
+te_modern_start_eu_leader = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 2000
+}
+
+# On the AI's governments until their election, at most two years (te_modern_start_settle_governments).
+# A new coalition brings its own prime minister. The parties here follow clout, not the last real vote, so many of these governments
+# have little of it: the legitimacy is what vanilla gives a government that a coup has just seated (modifier_government_recently_couped)
+te_modern_start_settled_government = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 50
+	country_block_government_reform_bool = yes
+}
+
+# On each person of 75 or more as the campaign opens (te_modern_start_long_lives), times 1 to 4 by age. A point of health is
+# worth about 15 years of life
+te_modern_start_long_life = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	character_health_add = 0.25
+}
+
+# On Russia, Ukraine and Sudan's two governments for five years (te_modern_start_forces_setup). A battalion of the armies in data/forces
+# stands for 5,000 men, but the game drafts conscripts a thousand at a time, and those armies already count the men drafted
+# for the war. In the fifth test game Russia had 1,602 battalions of conscripts by September 2026 and Ukraine 459, and Ukraine was down to
+# 48,000 men of its 178,000. A fifth of the draft puts conscripts on the armies' scale. The figure adds to what technologies give,
+# which doubles the draft in countries that know them all, so a fifth of the whole is 1.6 less, not 0.8: with 0.8 Russia still had 479
+# battalions and Ukraine 143 in September of the sixth
+te_modern_start_men_already_called = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_conscription_rate_mult = -1.6
+}
+
+# On the same four for two years: fronts that drones watch hardly move
+te_modern_start_static_front = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	unit_army_defense_mult = 0.5
+}
+
+# On each country that opens with embargoes, times their number, for five years. An embargo costs 100 influence, and a country that
+# has kept its sanctions for years has long since found the room for them
+te_modern_start_sanctions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 100
+}
+
+# One for each embargo an AI gave up for want of influence and was given back, so that it can afford it
+te_modern_start_sanctions_upkeep = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 100
+}

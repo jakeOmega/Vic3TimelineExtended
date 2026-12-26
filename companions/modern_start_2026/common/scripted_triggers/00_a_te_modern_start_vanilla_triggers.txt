@@ -1,0 +1,12 @@
+﻿# VANILLA OVERRIDE. This file sorts before vanilla's 00_scripted_triggers.txt, and the first bare definition of a scripted
+# trigger wins; the engine logs one `Duplicated key` line at load. Copy it again when a patch changes vanilla's.
+
+# Power bloc scope, asked by the rule is_weak_power_bloc. Vanilla halves the cohesion of a bloc whose leader isn't a great power.
+# The EU is a union by treaty and doesn't stand on its largest member's rank. In the fourth test game this took its cohesion from
+# 74 to 37 (April 2, 2026)
+power_bloc_is_weak = {
+	NOT = { has_modifier = te_modern_start_eu_treaties }
+	power_bloc_leader = {
+		country_rank < rank_value:great_power
+	}
+}

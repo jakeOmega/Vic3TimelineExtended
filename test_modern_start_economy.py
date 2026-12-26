@@ -1,0 +1,480 @@
+"""companions/modern_start_2026: resources, money, budgets, companies and services. The tables hold together and the game files fit them."""
+
+import csv
+import importlib.util
+import re
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+import conftest  # noqa: F401  (stands in for the game's paths)
+from load_order_audit import load_state
+from paradox_file_parser import ParadoxFileParser
+
+REPO = Path(__file__).resolve().parent
+MOD = REPO / "companions" / "modern_start_2026"
+TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies", "build_services")
+
+
+def load_tools():
+    """This mod's tools, without leaving the 1946 start's of the same names replaced for other tests."""
+    before = {name: sys.modules.pop(name, None) for name in TOOLS}
+    path = list(sys.path)
+    try:
+        found = {}
+        for name in TOOLS:
+            spec = importlib.util.spec_from_file_location(name, MOD / "tools" / f"{name}.py")
+            found[name] = sys.modules[name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(found[name])
+        return found
+    finally:
+        sys.path[:] = path
+        for name, module in before.items():
+            sys.modules.pop(name, None)
+            if module:
+                sys.modules[name] = module
+
+
+def table(name):
+    with (MOD / "data" / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def script(name):
+    return (MOD / "common" / name).read_text(encoding="utf-8-sig")
+
+
+class EconomyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tools = load_tools()
+        cls.money, cls.budgets, cls.companies = (cls.tools[f"build_{n}"] for n in ("money", "budgets", "companies"))
+        cls.tags = set(cls.money.nations())
+
+
+class ResourcesTest(EconomyTest):
+    def test_rows_are_sound(self):
+        known = {r["key"] for r in table("sources/resources.csv")}
+        mines = set(re.findall(r"building_(\w+)_mine = \{", "".join(
+            p.read_text(encoding="utf-8-sig") for p in (REPO / "common" / "buildings").glob("*.txt"))))
+        mines |= {"coal", "iron", "copper", "lead", "sulfur"}       # vanilla's
+        for name, amount, key in (("oil", "kbd", ("tag",)), ("gold", "tonnes", ("tag",)), ("minerals", "kt", ("tag", "mineral"))):
+            rows = table(f"{name}.csv")
+            twice = [k for k, n in Counter(tuple(r[k] for k in key) for r in rows).items() if n > 1]
+            self.assertEqual([], twice, name)
+            for r in rows:
+                self.assertIn(r["tag"], self.tags, name)
+                self.assertGreater(float(r[amount]), 0, r)
+                self.assertTrue(r["sources"], r)
+                self.assertLessEqual(set(r["sources"].split(";")), known, r)
+                self.assertIn(r.get("mine", "coal"), mines, r)
+
+    def test_world_totals_are_near_the_sources(self):
+        self.assertAlmostEqual(85, sum(float(r["kbd"]) for r in table("oil.csv")) / 1000, delta=2)
+        self.assertAlmostEqual(3300, sum(float(r["tonnes"]) for r in table("gold.csv")), delta=300)
+
+
+class IndustryTest(EconomyTest):
+    # What the world makes, from the same sources or their own totals (docs/industry_method.md), and how far off the rows may be
+    WORLD = {"electricity": (31770, 0.02), "steel": (1849, 0.02), "semiconductor_capacity": (33700, 0.01),
+             "electronics_exports": (3154, 0.04), "motor_vehicles": (96384, 0.03), "oil_refining": (83102, 0.02),
+             "oil_refining_capacity": (103756, 0.03), "ships": (77300, 0.01),
+             "refrigerator_exports": (66, 0.03), "air_conditioner_exports": (70.3, 0.05), "tourist_arrivals": (1520, 0.16),
+             "air_passengers": (4269, 0.01), "grain": (3133, 0.01), "meat": (374, 0.01), "fertilizer": (215.6, 0.01),
+             "cotton": (26570, 0.05), "cement": (3800, 0.02)}
+
+    def test_rows_are_sound(self):
+        known = {r["key"] for r in table("sources/industry.csv")}
+        rows = table("industry.csv")
+        self.assertEqual([], [k for k, n in Counter((r["tag"], r["product"]) for r in rows).items() if n > 1])
+        units = {}
+        for r in rows:
+            self.assertIn(r["tag"], self.tags, r)
+            self.assertGreater(float(r["amount"]), 0, r)
+            self.assertTrue(2017 <= int(r["year"]) <= 2025, r)
+            self.assertTrue(r["sources"], r)
+            self.assertLessEqual(set(r["sources"].split(";")), known, r)
+            self.assertEqual(r["unit"], units.setdefault(r["product"], r["unit"]), r)
+        self.assertEqual(known, {key for r in rows for key in r["sources"].split(";")})
+
+    def test_world_totals_are_near_the_published_ones(self):
+        made = Counter()
+        for r in table("industry.csv"):
+            group = r["product"].split("_")[0]
+            made[group if group in ("electricity", "steel", "fertilizer") else r["product"]] += float(r["amount"])
+        for product, (world, margin) in self.WORLD.items():
+            self.assertAlmostEqual(1, made[product] / world, delta=margin, msg=product)
+
+    def test_an_old_figure_says_so(self):
+        for r in table("industry.csv"):
+            if int(r["year"]) < 2022:
+                self.assertIn("Old figure", r["note"], r)
+
+
+class FoodTest(unittest.TestCase):
+    def test_big_countries_grow_grain(self):
+        """Held to the 1% of people who farm today, Germany and the United States grew none (fourth test game)."""
+        script = "".join(path.read_text(encoding="utf-8-sig")
+                         for path in (MOD / "common/history/buildings").glob("te_modern_start_*.txt"))
+        grown = {}
+        for tag, block in re.findall(r"^\t\tregion_state:(\w+) = {\n(.*?)^\t\t}", script, re.S | re.M):
+            for name, body in re.findall(r'building = "building_(\w+)_farm"(.*?)activate_production_methods', block, re.S):
+                if name in ("wheat", "rye", "maize", "rice", "millet"):
+                    grown[tag] = grown.get(tag, 0) + sum(map(int, re.findall(r"levels = (\d+)", body)))
+        for tag in ("GER", "USA", "FRA", "POL", "CHI", "BHT", "RUS", "BRZ"):
+            self.assertGreater(grown.get(tag, 0), 20, tag)
+
+
+class EuropeanUnionTest(unittest.TestCase):
+    def test_its_leader_has_the_standing_to_lead(self):
+        """A bloc ends when its leader is less than a major power: Germany lost that rank on December 29, 2026 (fourth test game)."""
+        script = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(script, r"\n\t\tadd_modifier = \{ name = te_modern_start_eu_leader days = \d+ \}")
+        modifiers = (MOD / "common/static_modifiers/te_modern_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(modifiers, r"te_modern_start_eu_leader = \{[^}]*country_prestige_add = \d+")
+
+    def test_it_is_not_weak_for_its_leaders_rank(self):
+        """The rest of the trigger is vanilla's, and its file has to come before vanilla's to win."""
+        folder = MOD / "common/scripted_triggers"
+        name = "00_a_te_modern_start_vanilla_triggers.txt"
+        self.assertLess(name, "00_scripted_triggers.txt")
+        ours = re.search(r"^power_bloc_is_weak = \{\n.*?^\}", (folder / name).read_text(encoding="utf-8-sig"), re.S | re.M)[0]
+        self.assertIn("NOT = { has_modifier = te_modern_start_eu_treaties }", ours)
+        history = (MOD / "common/history/power_blocs/te_modern_start_power_blocs.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("name = te_modern_start_eu_treaties", history)
+
+
+class MoneyTest(EconomyTest):
+    def test_tables_and_files_have_no_problems(self):
+        self.assertEqual([], self.money.problems())
+        self.assertEqual([], self.budgets.problems())
+        for path, text in self.money.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
+        self.assertEqual(self.budgets.render(), self.budgets.OUTPUT.read_text(encoding="utf-8-sig"))
+
+    def test_only_planned_economies_have_no_row(self):
+        planned = {t for t, row in self.money.nations().items()
+                   if "law_command_economy" in self.tools["build_nations"].nation_laws(row).values()}
+        self.assertEqual(planned, self.tags - set(self.money.rows()))
+
+    def test_members_of_the_euro_have_no_peg(self):
+        """The opening script has them adopt the euro, which a country with a peg can't."""
+        adopters = set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_modern_start_nations\.13 ", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_mon_effect_union_adopt = yes", event.split("te_modern_start_nations.13 = {")[1])
+        kept = set(re.findall(r"te_modern_start_keep_own_money = \{ TAG = (\w+) \}", script("scripted_effects/te_modern_start_economy.txt")))
+        self.assertEqual({"CZE", "DEN", "HUN", "POL", "ROM", "SWE"}, kept)
+        self.assertFalse(kept & adopters)
+        self.assertGreater(len(adopters), 15)
+        self.assertEqual([], [t for t in sorted(adopters | {"GER"}) if self.money.rows()[t]["peg"]])
+
+    def test_a_country_above_the_crisis_line_is_spared_it(self):
+        start = self.money.render_start()
+        for tag, row in self.money.rows().items():
+            block = re.search(rf"c:{tag} \?= \{{(.*?)\n\t\}}", start, re.S)[1]
+            self.assertEqual(self.money.inflation(row) >= 50, "te_mon_hyper_cooldown" in block, tag)
+
+    def test_every_treaty_has_a_name(self):
+        names = (MOD / "localization/english/te_modern_start_economy_l_english.yml").read_text(encoding="utf-8-sig")
+        for name, _, _ in self.money.AREAS.values():
+            self.assertIn(f" {name}: ", names)
+
+    def test_a_treasury_follows_debt_less_what_is_held(self):
+        row = {"treasury": "", "debt": "100", "assets": "0"}
+        self.assertEqual(-0.2, self.budgets.treasury(row))
+        self.assertEqual(-0.35, self.budgets.treasury(row | {"debt": "300"}))
+        self.assertEqual(1, self.budgets.treasury(row | {"assets": "400"}))
+        self.assertEqual(0.25, self.budgets.treasury(row | {"assets": "101"}))
+        self.assertEqual(-0.5, self.budgets.treasury(row | {"treasury": "-50"}))
+
+    def test_the_log_is_read_as_it_is_written(self):
+        effects = script("scripted_effects/te_modern_start_economy.txt")
+        values = script("script_values/te_modern_start_values.txt")
+        for kind, tool in (("money", self.money), ("budget", self.budgets)):
+            line = re.search(rf'debug_log = "(TE_MODERN_START {kind} .*?)"\n', effects)[1]
+            for field, value in re.findall(r"(\w+)=\[THIS\.ScriptValue\('(\w+)'\)", line):
+                self.assertIn(f"{value} = {{", values)
+                line = line.replace(f"{field}=", f"{field}=1 ")
+            line = line.replace("[TimeKeeper.GetCurrentDate.GetString]", "January 1, 2026")
+            self.assertEqual("USA", tool.LOG.search(line.replace("[THIS.GetCountry.GetTagName]", "USA"))[2])
+
+
+class CompaniesTest(EconomyTest):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.before = cls.companies.without_companies(cls.companies.written())
+        cls.after = cls.companies.hand_over(cls.before)
+
+    def test_table_and_files_have_no_problems(self):
+        self.assertEqual([], self.companies.problems())
+        self.assertEqual([], self.companies.file_problems())
+
+    def test_a_company_owns_enough_to_stay_open(self):
+        has = self.companies.owned({p: self.after[p] for p in self.before})
+        self.assertGreater(len(has), 50)
+        self.assertEqual({}, {c: n for c, n in has.items() if n < self.companies.LEAST})
+        founded = set(re.findall(r"add_company = company_type:company_(\w+)", self.after[self.companies.COUNTRIES]))
+        self.assertEqual({name for _, name in has}, founded)
+
+    def test_nothing_but_owners_changes(self):
+        def rest(text):
+            return self.companies.BLOCK.sub(r"\1\4", text)
+        for path, text in self.before.items():
+            self.assertEqual(rest(text), rest(self.after[path]), path.name)
+
+    def test_checks_and_names_are_of_2026(self):
+        text = self.after[self.companies.CHECKS]
+        self.assertNotRegex(text, r"194\d|LATE_START|late_start")
+        self.assertIn(' company_standard_oil: "ExxonMobil"', self.after[self.companies.NAMES])
+
+    def test_slots_count_every_technology_and_law_that_gives_one(self):
+        from load_order_audit import load_state
+        game = load_state(str(REPO))
+        gives = set()
+        for kind in ("Technologies", "Laws"):
+            for name, entry in game.get_data(kind).items():
+                if "country_max_companies_add" in repr(entry):
+                    gives.add(name)
+        ahead = {"lab-grown_food", "neural_lace", "telepathic_communities", "law_algorithmic_governance"}     # nobody has them yet
+        self.assertEqual(gives - ahead, set(self.companies.SLOTS) & gives)
+
+
+class ServicesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tools()["build_services"]
+
+    def test_table_and_file_have_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+        for path, text in self.tool.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
+
+    def test_every_service_has_a_column_and_a_level_the_laws_allow(self):
+        for tag in self.tool.nations():
+            self.assertEqual(set(self.tool.held(tag)), set(self.tool.levels(tag)), f"{tag} has a service with no column")
+            for institution, level in self.tool.levels(tag).items():
+                self.assertTrue(1 <= level <= self.tool.most(tag, institution), (tag, institution, level))
+
+    def test_every_country_has_figures_or_levels_by_hand(self):
+        known = {tag for tag, found in self.tool.figures().items() if {"health_cover", "social_cover"} & set(found)}
+        # Abkhazia, Western Sahara, Somaliland and Transnistria are in no table of the UN's, and small
+        self.assertEqual({"ABK", "SAH", "SOL", "TNC"}, set(self.tool.nations()) - known - set(self.tool.rows()))
+
+    def test_levels_follow_the_figures(self):
+        def level(tag, column):
+            return self.tool.levels(tag)[self.tool.SERVICES[column]]
+        self.assertGreater(level("SWE", "health"), level("BRZ", "health"))
+        self.assertGreater(level("BRZ", "health"), level("NIG", "health"))
+        self.assertGreater(level("CHI", "commerce"), level("GER", "commerce"))
+        self.assertEqual(1, level("SOM", "police"))
+        self.assertEqual({1}, {n for i, n in self.tool.levels("TVL").items() if i != "institution_schools"})
+
+    def test_treasuries_stay_in_the_budget_table(self):
+        self.assertEqual({""}, {row["treasury"] for row in self.tool.rows().values()})
+
+
+class ModernEconomyTest(EconomyTest):
+    """The building files fit the tables of what countries really make (docs/economy_method.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.levels, cls.places, cls.sites = Counter(), Counter(), Counter()
+        for path in sorted((MOD / "common" / "history" / "buildings").glob("*.txt")):
+            tag = state = ""
+            for part in re.split(r"(?=s:STATE_\w+ = \{|region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
+                if m := re.match(r"s:STATE_(\w+)", part):
+                    state = m[1]
+                elif m := re.match(r"region_state:(\w+)", part):
+                    tag = m[1]
+                elif m := re.match(r'create_building = \{\s*building = "?building_(\w+)', part):
+                    n = sum(int(x) for x in re.findall(r"levels = (\d+)", part))
+                    cls.levels[tag, m[1]] += n
+                    cls.places[state, m[1]] += n
+                    cls.sites[tag, state, m[1]] += n
+
+    def most(self, building, among=6):
+        """The countries with the most levels of a building, largest first."""
+        found = Counter({tag: n for (tag, b), n in self.levels.items() if b == building})
+        return [tag for tag, _ in found.most_common(among)]
+
+    def test_industries_lead_where_they_really_do(self):
+        self.assertEqual("CHI", self.most("steel_mill")[0])
+        self.assertLessEqual({"CHI", "SKO", "JAP"}, set(self.most("shipyard")))
+        self.assertIn("USA", self.most("aerospace_industry", 3))
+        self.assertLessEqual({"CHI", "USA", "JAP", "SKO"}, set(self.most("electronic_components_and_semiconductor_industry", 8)))
+
+    def test_ores_are_dug_where_they_really_are(self):
+        self.assertLessEqual({"AST", "BRZ", "BHT"}, set(self.most("iron_mine", 10)))
+        self.assertLessEqual({"CHL", "PEU"}, set(self.most("copper_mine", 8)))
+        self.assertLessEqual({"AST", "ARG"}, set(self.most("lithium_mine")))
+        self.assertEqual("CHI", self.most("rare_earth_metals_mine")[0])
+        self.assertEqual("CHI", self.most("graphite_mine")[0])
+        self.assertLessEqual({"AST", "GIN", "BRZ"}, set(self.most("bauxite_mine")))
+        self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 8)))
+
+    def test_power_follows_each_countrys_own_mix(self):
+        self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)
+        self.assertGreater(self.levels["NOR", "hydro_plant"], self.levels["NOR", "power_plant"])
+        self.assertEqual(0, self.levels["AST", "nuclear_plant"])
+        self.assertEqual(0, self.levels["ITA", "nuclear_plant"])
+
+    def test_people_start_with_what_the_game_keeps_up(self):
+        # Rich countries fell from 26 to 20 within the fifth test game, and none below 10
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "population").glob("*.txt"))
+        written = [int(n) for n in re.findall(r"WEALTH = (\d+)", text)]
+        self.assertGreater(len(written), 700)
+        self.assertGreaterEqual(min(written), 9)
+        self.assertLessEqual(max(written), 24)
+
+    def test_mines_have_people_to_work_in_them(self):
+        # Trans-Baikal had eleven times as many jobs as workers. A newer method takes 2,500 people a level
+        people = Counter()
+        for path in (MOD / "common" / "history" / "pops").glob("*.txt"):
+            state = ""
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                if m := re.match(r"\ts:STATE_(\w+)", line):
+                    state = m[1]
+                elif m := re.search(r"size = (\d+)", line):
+                    people[state] += int(m[1])
+        mines = Counter()
+        for (state, building), n in self.places.items():
+            if building.endswith("_mine") or building == "oil_rig":
+                mines[state] += n
+        self.assertEqual([], [s for s, n in mines.items() if n > 5 and 2500 * n > 0.25 * people[s]])
+
+    def test_trade_centers_are_spread_out(self):
+        for tag in ("CHI", "USA", "BHT", "GER"):
+            most = max(n for (t, _, b), n in self.sites.items() if t == tag and b == "trade_center")
+            self.assertLess(most, 0.5 * self.levels[tag, "trade_center"], tag)
+
+    def test_there_are_about_as_many_trade_centers_as_earned_their_keep(self):
+        # The sixth test game had 24,611: 20,780 staffed in February, 11,380 at the end of the year. The fifteenth had 11,867 and staffed 9,382 in July
+        total = sum(n for (_, b), n in self.levels.items() if b == "trade_center")
+        self.assertTrue(10000 < total < 21000, total)
+
+    def test_landlocked_countries_have_no_ports(self):
+        for row in table("systems/transit.csv"):
+            self.assertEqual(0, self.levels[row["tag"], "port"] + self.levels[row["tag"], "shipyard"], row["tag"])
+
+    def test_dams_stand_on_rivers(self):
+        rivers = {r["state"] for r in table("rivers.csv")}
+        self.assertEqual(set(), {s for (s, b), n in self.places.items() if b == "hydro_plant" and n} - rivers)
+
+    def test_small_countries_can_trade(self):
+        for tag in ("CMO", "TNG", "VCT", "MLD", "BST"):
+            self.assertGreater(self.levels[tag, "trade_center"], 0, tag)
+
+    def test_credit_is_only_read_where_it_is_put_right(self):
+        # The trigger wraps past 2^31 (docs/budgets_method.md)
+        for path in (MOD / "common").rglob("*.txt"):
+            if "te_modern_start_budget_credit = {" not in (text := path.read_text(encoding="utf-8-sig")):
+                self.assertNotRegex(text, r"(?m)^[^#\n]*(= credit\b|\bcredit [<>])", path.name)
+
+    def test_a_player_keeps_what_january_brought(self):
+        text = (MOD / "common/scripted_effects/te_modern_start_budgets.txt").read_text(encoding="utf-8-sig")
+        player = text.split("is_player = yes")[1].split("\t\telse = {")[0]
+        self.assertIn("subtract = var:te_modern_start_budget_opened", player)
+        self.assertNotIn("principal", player)
+
+    def test_credit_is_put_right_at_the_opening_and_later(self):
+        """Millions, from the fifth test game's logs and saves: GDP, what the trigger read, and the real credit (the opening's by the
+        months after). GDP reads low on January 1, and counting by GDP alone took a whole 2^32 off China's."""
+        text = (MOD / "common/script_values/te_modern_start_values.txt").read_text(encoding="utf-8-sig")
+        body = text.split("te_modern_start_budget_credit = {")[1].split("\n}")[0]
+        opening, later = (float(n) for n in re.findall(r"multiply = ([\d.]+)", body)[:2])
+        self.assertIn("limit = { game_date < 2026.1.15 }", body)
+        turn = 2**32 / 1e6
+        for factor, gdp, read, real in ((opening, 3117, 1700, 5995), (opening, 1192, -2075, 2220), (opening, 1355, -1463, 2832),
+                                        (opening, 231, 497, 497), (later, 4422, -2007, 6583), (later, 2101, -1651, 2644),
+                                        (later, 1842, -1456, 2839), (later, 5687, -2093, 6497), (later, 1083, 1031, 1031)):
+            self.assertAlmostEqual(real, read + round((gdp * factor - read) / turn) * turn, delta=2)
+
+
+class ProductionMethods(unittest.TestCase):
+    def test_farmland_comes_while_history_loads(self):
+        """And once only: the opening adds it when it is not there."""
+        setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
+        self.assertIn("te_modern_start_add_farmland = yes", setup)
+        opening = script("on_actions/zz_te_modern_start_on_actions.txt")
+        self.assertIn("te_modern_start_farmland_at_opening = yes", opening)
+        self.assertNotIn("te_modern_start_add_farmland", opening)
+
+    def test_the_unemployed_take_up_farming_at_once(self):
+        groups = script("building_groups/zz_te_modern_start_building_groups.txt")
+        for group in ("bg_subsistence_agriculture", "bg_subsistence_ranching"):
+            self.assertRegex(groups, rf"INJECT:{group} = {{[^}}]*max_hiring_rate = 1\b")
+
+    def test_investors_start_with_money(self):
+        # Their pools were empty, and building sites used four times as much by July as in February
+        opening = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_opening = {")[1].split("\n}")[0]
+        self.assertLess(opening.index("te_modern_start_fill_investment_pools"), opening.index("te_modern_start_building_work"))
+
+    def test_members_with_their_own_money_are_held_back_before_the_ai_acts(self):
+        setup = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_economy_setup = {")[1].split("\n}")[0]
+        for tag in ("CZE", "DEN", "HUN", "POL", "ROM", "SWE"):
+            self.assertIn(f"te_modern_start_keep_own_money = {{ TAG = {tag} }}", setup)
+
+    def test_methods_need_no_power_on_the_opening_day(self):
+        """The copies are the main mod's methods but for the need of electricity or digital access, and cover all in use."""
+        def body(entry):
+            return entry[1][0] if isinstance(entry[1], list) else entry[1]
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common/production_methods/zz_te_modern_start_free_methods.txt"))
+        copies = {name.removeprefix("REPLACE:"): body(entry) for name, entry in parser.data.items()}
+        methods = {name: body(entry) for name, entry in load_state(str(REPO)).get_data("PMs").items()}
+        for name, copy in copies.items():
+            self.assertEqual({k: v for k, v in methods[name].items() if k != "required_input_goods"}, copy, name)
+        used = set()
+        for path in (MOD / "common/history").rglob("*.txt"):
+            text = path.read_text(encoding="utf-8-sig")
+            for block in re.findall(r"activate_production_methods = \{([^}]*)\}", text):
+                used.update(re.findall(r'"(\w+)"', block))
+            used.update(re.findall(r"production_method = (\w+)", text))
+        self.assertEqual({name for name in used if "required_input_goods" in methods.get(name, {})}, set(copies))
+
+    def test_nothing_switches_a_building_to_a_method_it_has(self):
+        """The game then runs the method twice: in the seventh test game 2,796 buildings used, made and employed double."""
+        switches = 0
+        for path in sorted([*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]):
+            lines = path.read_text(encoding="utf-8-sig").split("\n")
+            for i, line in enumerate(lines):
+                if not re.match(r"\s*(te_)?activate_production_method = ", line):
+                    continue
+                switches += 1
+                name = re.search(r"(?:PM|production_method) = ([\w$]+)", line)[1]
+                building = re.search(r"(?:BUILDING|building_type) = ([\w$]+)", line)[1]
+                asked = f"limit = {{ b:{building} ?= {{ NOT = {{ has_active_production_method = {name} }} }} }}"
+                self.assertEqual(asked, lines[i - 1].strip(), f"{path.name}:{i + 1}")
+        self.assertGreater(switches, 500)
+
+    def test_each_building_is_put_on_one_method_of_a_group(self):
+        """The effect runs twice. Were a state's building named for two methods of a group, it would go back and forth."""
+        text = (MOD / "common/scripted_effects/te_modern_start_power.txt").read_text(encoding="utf-8-sig")
+        everywhere, seen = set(), Counter()
+        for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            everywhere |= {(tag, *pair) for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block)}
+        for state, tag, block in re.findall(r"^\ts:(\w+)\.region_state:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block):
+                self.assertNotIn((tag, *pair), everywhere)
+                seen[state, tag, *pair] += 1
+        self.assertGreater(len(everywhere), 500)
+        self.assertEqual([], [k for k, n in seen.items() if n > 1])
+
+    def test_the_methods_come_on_in_january(self):
+        nations = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig").split("te_modern_start_nations.8 = {")[1]
+        self.assertIn("te_modern_start_nations.8 days = 8", nations)
+        self.assertIn("te_modern_start_power_on = yes", event)
+
+    def test_unions_are_of_countries_on_the_map(self):
+        tags = [r["tag"] for r in table("unions.csv")]
+        self.assertEqual(len(tags), len(set(tags)))
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        self.assertEqual([], [t for t in tags if f"region_state:{t} " not in text])
+
+
+if __name__ == "__main__":
+    unittest.main()

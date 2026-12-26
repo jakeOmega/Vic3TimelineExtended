@@ -1,0 +1,68 @@
+﻿# The start date. END_DATE stays Vic3TimelineExtended's (extra_defines.txt).
+# The last define loaded wins, and files load in name order, so keep the zz_ prefix.
+NGame = {
+	START_DATE = "2026.1.1"
+}
+
+# In a block of their own: the game refuses a value outside its range as it loads, and whether it still reads what follows in
+# the same block is unknown. Both are the 1946 start's, whose test games showed the need.
+NAI = {
+	# An AI member leaves once its view of the bloc falls below this, and that view starts at -100, so in vanilla any reason
+	# to leave at all is enough. The EU dates from 1993, so no member is held by a first few months. Hostility alone costs
+	# 1000, so an enemy still goes
+	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -600		# vanilla -100
+
+	# A leader still throws out a hostile member of a bloc that is falling apart
+	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
+}
+
+# By the main mod's technologies much of a navy of 2026 is obsolete: supercarriers once a country has hypersonic weapons, nuclear
+# submarines once it has rapid deployment forces, other submarines and carriers sooner. In the fifth test game the AI kept every
+# ship but two until April 2026 and had scrapped 142 of the 374 by September, all 11 American supercarriers and 15 of the 16 submarines of
+# the United States among them (a submarine stands for four). Both values are the 1946 start's, which had the same trouble
+NAI = {
+	OBSOLETE_SHIP_DISBAND_GRACE_DAYS = 1825		# vanilla 100
+	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 0.99		# vanilla 0.8, and the game takes nothing from 1 up: above this share of its sailors needed, the AI scraps at once
+}
+
+# How many rounds of trade the game runs before the first day. Each adds a few trades to a trade center, and after vanilla's ten
+# the world of 2026 was still far from done: in the sixth test game Chile had 39 trades of copper on February 1 and 611 on April 1.
+# Until then copper sold for nothing in Chile, Mexico and Australia, and the mines paid their workers out of their savings.
+# Sonora's had none left by April and kept 6 of its 99 levels
+NEconomy = {
+	# The game starts everyone on low pay and lets a building raise it little by little: in the fifteenth test game American pay rose
+	# from 468 on February 1 to 1,676 a year in, and shops sold more all the while. A building pays a fifth of what it adds in wages in
+	# February, so it can afford twice that. At 2.0, in the sixteenth, the world's average still rose from 575 to 744 by July 1
+	STARTING_WAGE_RATE_MULTIPLIER = 2.5		# vanilla 1.0
+
+	NUM_TIMES_TO_UPDATE_TRADE_DURING_INITIALIZATION = 40		# vanilla 10
+}
+
+# The game draws for each character an age to die at: vanilla's is 75 on average, 60 to 90 at most, so anyone past theirs
+# dies within weeks. In the fourth test game 59 of the start's 90 people in their seventies and eighties were gone by the end of 2026,
+# Trump, Modi and Lula among them. People with good care now live to about 84. Those over 75 as the campaign opens get more
+# (te_modern_start_long_lives)
+NCharacters = {
+	CHARACTER_LIFE_EXPECTANCY_BASE_YEARS = 84	# vanilla 75
+}
+
+# A battalion here stands for 5,000 men, and the game fights with thousands at a time: in the fifth test game one battle for
+# Taurida, 54 days long, cost Ukraine all 133,000 men in it. In the sixth Ukraine had 13,400 left by September 2026, of 173,000 in April.
+# Real losses in Ukraine have been a few percent of an army a month. A fifth of vanilla's
+NMilitary = {
+	BATTLE_LETHALITY_MIN = 0.0002		# vanilla 0.001
+	BATTLE_LETHALITY_MAX = 0.001		# vanilla 0.005
+	MIN_MANPOWER_CASUALTY_PER_ROUND = 1	# vanilla 5: four rounds a day, for each battalion, whatever the lethality
+}
+
+# Vanilla enforces a goal by itself after 20 weeks of holding what it asks for: half of one state, or of a country's states. In the
+# sixth test game the RSF was at 90 of 100 when Sudan's government gave in, and Russia at 20 in September. Two years instead
+NWar = {
+	DEFAULT_WAR_GOAL_ENFORCEMENT_FILL_PER_WEEK = 1	# vanilla 5
+}
+
+# How often the AI looks for a better method. In the fifteenth test game 26% of the farms, mines, plants and factories changed theirs between
+# February and July and 18% by the end of the year, and most of the world's growth of 22% came from it. Firms take years to modernize
+NAI = {
+	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.015	# the main mod's 0.05, vanilla 0.1
+}

@@ -1,0 +1,50 @@
+﻿# Replaces the main mod's file of the same path: the game starts in 2026.
+# Any scope. True after the day the game starts on.
+te_past_start_date = {
+	game_date > 2026.1.1
+}
+
+# Any scope. True once the first two months are over. A monthly pulse may reach a country on any day of its first month.
+te_past_start_months = {
+	game_date > 2026.3.1
+}
+
+# Country scope (a subject). No dated event decides any subject's future in this start.
+te_awaits_scripted_settlement = {
+	always = no
+}
+
+# State scope. No land leaves its empire by a script of ours.
+te_state_awaits_scripted_settlement = {
+	always = no
+}
+
+# Any scope. India, Indonesia, China, the Balkans and the entries in zz_te_modern_start_formations.txt begin with the
+# technology their unions need, and nothing else holds the AI back. The regional unions have the next trigger. The year is
+# a choice. Players may form these unions at any time.
+te_ai_may_found_unions = {
+	game_date >= 2046.1.1
+}
+
+# Any scope. The EU's members count from 1993. In the second test game the AI's United States, Canada and seven allies of
+# NATO were one Atlantic Union by February 1, 2026.
+te_ai_may_count_bloc_years = {
+	game_date >= 2036.1.1
+}
+
+# Any scope. No dated event decides an overseas territory's future, and the AI starts with the technology to free them all.
+te_ai_may_free_whole_empire = {
+	game_date >= 2046.1.1
+}
+
+# Any scope. Many countries qualify at once here: in the second test game Mexico, Iran, Brazil, India and Vietnam each led a
+# bloc of one by February 1, 2026. The year is the one for regional unions.
+te_ai_may_found_power_blocs = {
+	game_date >= 2036.1.1
+}
+
+# Any scope. The pill, second-wave feminism, the sexual revolution and globalization are decades old, and nearly every
+# country starts with their technologies.
+te_society_changes_are_news = {
+	always = no
+}
