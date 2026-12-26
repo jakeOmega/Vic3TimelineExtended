@@ -5,6 +5,11 @@
 # country that meets the conditions has it at once, and goes back to the
 # ordinary form once it no longer does. Country scope. The first match in
 # ch_spv_<specialty> (ch_specialty_variant_values.txt) wins.
+# Nine forms have one holder in the world: the yearly census (ch_spv_pick,
+# ch_specialty_effects.txt) gives ch_spv_holds_<name> to the country with the
+# highest ch_spv_score_<name> among those that pass ch_spv_may_<name>, and a
+# rival takes it only with a quarter more at two counts in a row. The holder
+# must still pass ch_spv_may_<name> every day.
 # docs/systems/mod_systems/cultural_hegemony.md, "Variants".
 # ============================================================================
 
@@ -173,6 +178,331 @@ ch_spv_is_carnival_republic = {
 		}
 		ch_spv_arts_levels >= 1
 		ch_spv_arts_fifth >= 0
+	}
+}
+
+# Treasures of the Ancients (art): one holder
+ch_spv_is_treasures = {
+	has_variable = ch_spv_holds_treasures
+	ch_spv_may_treasures = yes
+}
+ch_spv_may_treasures = {
+	has_journal_entry = je_cultural_hegemony
+	ch_spv_score_treasures >= 3
+}
+
+# The Pilgrim Road (tourism): one country per religion, the one with most of its
+# holy place's state region
+ch_spv_is_pilgrim_road = {
+	OR = {
+		AND = {
+			country_has_state_religion = rel:catholic
+			ch_spv_holds_place = { PLACE = STATE_LAZIO }
+		}
+		AND = {
+			country_has_state_religion = rel:protestant
+			ch_spv_holds_place = { PLACE = STATE_ANHALT }
+		}
+		AND = {
+			country_has_state_religion = rel:orthodox
+			ch_spv_holds_place = { PLACE = STATE_EASTERN_THRACE }
+		}
+		AND = {
+			country_has_state_religion = rel:oriental_orthodox
+			ch_spv_holds_place = { PLACE = STATE_GONDER }
+		}
+		AND = {
+			country_has_state_religion = rel:sunni
+			ch_spv_holds_place = { PLACE = STATE_HEDJAZ }
+		}
+		AND = {
+			country_has_state_religion = rel:shiite
+			ch_spv_holds_place = { PLACE = STATE_BAGHDAD }
+		}
+		AND = {
+			country_has_state_religion = rel:ibadi
+			ch_spv_holds_place = { PLACE = STATE_OMAN }
+		}
+		AND = {
+			country_has_state_religion = rel:jewish
+			ch_spv_holds_place = { PLACE = STATE_PALESTINE }
+		}
+		AND = {
+			country_has_state_religion = rel:mahayana
+			ch_spv_holds_place = { PLACE = STATE_SHANXI }
+		}
+		AND = {
+			country_has_state_religion = rel:theravada
+			ch_spv_holds_place = { PLACE = STATE_CEYLON }
+		}
+		AND = {
+			country_has_state_religion = rel:gelugpa
+			ch_spv_holds_place = { PLACE = STATE_LHASA }
+		}
+		AND = {
+			country_has_state_religion = rel:confucian
+			ch_spv_holds_place = { PLACE = STATE_SHANDONG }
+		}
+		AND = {
+			country_has_state_religion = rel:hindu
+			ch_spv_holds_place = { PLACE = STATE_AWADH }
+		}
+		AND = {
+			country_has_state_religion = rel:shinto
+			ch_spv_holds_place = { PLACE = STATE_KANSAI }
+		}
+		AND = {
+			country_has_state_religion = rel:sikh
+			ch_spv_holds_place = { PLACE = STATE_PUNJAB }
+		}
+	}
+}
+ch_spv_holds_place = {
+	any_scope_state = {
+		state_region = s:$PLACE$
+		is_largest_state_in_region = yes
+	}
+}
+
+# Discreet Banking (finance): one holder. ch_spv_war_month is the month it last
+# started or joined a war (ch_spv_war_opened, cultural_hegemony_on_actions.txt).
+ch_spv_is_discreet_banking = {
+	has_variable = ch_spv_holds_discreet_banking
+	ch_spv_may_discreet_banking = yes
+}
+ch_spv_may_discreet_banking = {
+	has_journal_entry = je_cultural_hegemony
+	total_population < 15000000
+	is_in_power_bloc = no
+	ch_spv_peace_years >= 30
+}
+
+# The Free Port (commerce): one holder
+ch_spv_is_free_port = {
+	has_variable = ch_spv_holds_free_port
+	ch_spv_may_free_port = yes
+}
+ch_spv_may_free_port = {
+	has_journal_entry = je_cultural_hegemony
+	has_law_or_variant = law_type:law_free_trade
+	total_population < 10000000
+}
+
+# Heroes of Labor (industry): one holder
+ch_spv_is_heroes_of_labor = {
+	has_variable = ch_spv_holds_heroes_of_labor
+	ch_spv_may_heroes_of_labor = yes
+}
+ch_spv_may_heroes_of_labor = {
+	has_journal_entry = je_cultural_hegemony
+	OR = {
+		has_law_or_variant = law_type:law_command_economy
+		has_law_or_variant = law_type:law_cooperative_ownership
+	}
+}
+
+# Beacon of Liberty (ideology): the statue stands once in the world
+ch_spv_is_beacon_of_liberty = {
+	monument_government_is_republican = yes
+	has_law_or_variant = law_type:law_universal_suffrage
+	any_scope_state = { has_building = building_statue_of_liberty }
+}
+
+# Land of Opportunity (prosperity): one holder. The migration figure is the
+# Demographics census's, so nobody holds it with that rule off.
+ch_spv_is_land_of_opportunity = {
+	has_variable = ch_spv_holds_land_of_opportunity
+	ch_spv_may_land_of_opportunity = yes
+}
+ch_spv_may_land_of_opportunity = {
+	has_journal_entry = je_cultural_hegemony
+	te_demog_cohorts_run = yes
+	has_law_or_variant = law_type:law_no_migration_controls
+	has_law_or_variant = law_type:law_homesteading
+}
+
+# Hosts of the Games (sport): one holder
+ch_spv_is_hosts_of_the_games = {
+	has_variable = ch_spv_holds_hosts_of_the_games
+	ch_spv_may_hosts_of_the_games = yes
+}
+ch_spv_may_hosts_of_the_games = {
+	has_journal_entry = je_cultural_hegemony
+	ch_spv_score_hosts_of_the_games >= 3
+}
+
+# The Happiest Place on Earth (cinema): Disney World has one site in the world
+ch_spv_is_happiest_place = {
+	any_scope_state = { has_building = building_disney_world }
+}
+
+# Home of the Console (digital): one country per company
+ch_spv_is_home_of_the_console = {
+	any_company = {
+		OR = {
+			is_company_type = company_type:company_nintendo
+			is_company_type = company_type:company_sony
+		}
+		company_is_prosperous = yes
+	}
+	"goods_production_rank(g:digital_assets)" <= 5
+}
+
+# The Cosmonaut's Smile (space): orbit is a first, so one country has it
+ch_spv_is_cosmonauts_smile = {
+	has_law_or_variant = law_type:law_command_economy
+	has_variable = sr_was_first_orbital
+	OR = {
+		has_variable = sr_was_first_suborbital
+		has_variable = sr_was_first_probe
+		has_variable = sr_was_first_moon_landing
+		has_variable = sr_was_first_moon_base
+		has_variable = sr_was_first_mars_landing
+		has_variable = sr_was_first_interstellar_probe
+	}
+}
+
+# The Fast Food Empire (cuisine): one holder. Every prestige good made of
+# groceries is here.
+ch_spv_is_fast_food_empire = {
+	has_variable = ch_spv_holds_fast_food_empire
+	ch_spv_may_fast_food_empire = yes
+}
+ch_spv_may_fast_food_empire = {
+	has_journal_entry = je_cultural_hegemony
+	has_technology_researched = pop_culture
+	OR = {
+		has_law_or_variant = law_type:law_laissez_faire
+		has_law_or_variant = law_type:law_free_trade
+	}
+	any_company = {
+		company_is_prosperous = yes
+		OR = {
+			can_potentially_produce_prestige_goods = prestige_good_generic_groceries
+			can_potentially_produce_prestige_goods = prestige_good_kikkoman_soy_sauce
+			can_potentially_produce_prestige_goods = prestige_good_maslosoyuz_butter
+		}
+	}
+}
+
+# The Porcelain Road (fashion): one holder
+ch_spv_is_porcelain_road = {
+	has_variable = ch_spv_holds_porcelain_road
+	ch_spv_may_porcelain_road = yes
+}
+ch_spv_may_porcelain_road = {
+	has_journal_entry = je_cultural_hegemony
+	any_company = {
+		is_producing_prestige_goods = yes
+		OR = {
+			can_potentially_produce_prestige_goods = prestige_good_canton_porcelain
+			can_potentially_produce_prestige_goods = prestige_good_meissen_porcelain
+			can_potentially_produce_prestige_goods = prestige_good_satsuma_ware
+		}
+	}
+}
+
+# Songs of the Diaspora (music): one holder
+ch_spv_is_songs_of_the_diaspora = {
+	has_variable = ch_spv_holds_songs_of_the_diaspora
+	ch_spv_may_songs_of_the_diaspora = yes
+}
+ch_spv_may_songs_of_the_diaspora = {
+	has_journal_entry = je_cultural_hegemony
+	any_scope_culture = {
+		count >= 3
+		ch_spv_diaspora_culture = yes
+		PREV = {
+			country_average_culture_pop_acceptance = {
+				culture = PREV
+				value >= acceptance_status_5
+			}
+		}
+	}
+}
+
+# Culture scope: an African diaspora or Caribbean culture. The heritages cover
+# the blended cultures of te_hybrid_cultures.txt too.
+ch_spv_diaspora_culture = {
+	OR = {
+		has_discrimination_trait = heritage_african_diaspora
+		has_discrimination_trait = heritage_caribbean
+		this = cu:caribeno # REVIEWED 2026-12-26 (culture_merge_ref): the merged Latin American culture is a continent's, not the Caribbean's
+	}
+}
+
+# State or container scope: $LANDMARK$ (gm_landmark on a state, gm_tr_landmark on
+# a monument beside the first) names a monument built by the year 500. The test
+# holds the list to the registry's building years.
+ch_spv_ancient_landmark = {
+	has_variable = $LANDMARK$
+	OR = {
+		var:$LANDMARK$ = flag:abu_simbel
+		var:$LANDMARK$ = flag:amphitheatre_of_el_djem
+		var:$LANDMARK$ = flag:antikythera_mechanism
+		var:$LANDMARK$ = flag:bust_of_nefertiti
+		var:$LANDMARK$ = flag:caral_supe
+		var:$LANDMARK$ = flag:chogha_zanbil
+		var:$LANDMARK$ = flag:cyrene
+		var:$LANDMARK$ = flag:dead_sea_scrolls
+		var:$LANDMARK$ = flag:deir_el_bahari_cache
+		var:$LANDMARK$ = flag:delphi
+		var:$LANDMARK$ = flag:diocletians_palace
+		var:$LANDMARK$ = flag:ephesus
+		var:$LANDMARK$ = flag:gobekli_tepe
+		var:$LANDMARK$ = flag:hattusa
+		var:$LANDMARK$ = flag:horses_of_saint_mark
+		var:$LANDMARK$ = flag:ishtar_gate_babylon
+		var:$LANDMARK$ = flag:lascaux_caves
+		var:$LANDMARK$ = flag:leptis_magna
+		var:$LANDMARK$ = flag:luxor_obelisk
+		var:$LANDMARK$ = flag:mawangdui_tombs
+		var:$LANDMARK$ = flag:merida_theatre
+		var:$LANDMARK$ = flag:mesha_stele
+		var:$LANDMARK$ = flag:mohenjo_daro
+		var:$LANDMARK$ = flag:monte_alban
+		var:$LANDMARK$ = flag:mount_nemrut
+		var:$LANDMARK$ = flag:mycenae_grave_circle
+		var:$LANDMARK$ = flag:nag_hammadi_library
+		var:$LANDMARK$ = flag:nineveh_library
+		var:$LANDMARK$ = flag:obelisks_of_karnak
+		var:$LANDMARK$ = flag:olympia
+		var:$LANDMARK$ = flag:otzi_the_iceman
+		var:$LANDMARK$ = flag:palace_of_knossos
+		var:$LANDMARK$ = flag:palmyra
+		var:$LANDMARK$ = flag:parthenon
+		var:$LANDMARK$ = flag:pergamon_altar
+		var:$LANDMARK$ = flag:persepolis
+		var:$LANDMARK$ = flag:petra
+		var:$LANDMARK$ = flag:piraeus_lion
+		var:$LANDMARK$ = flag:pompeii
+		var:$LANDMARK$ = flag:pont_du_gard
+		var:$LANDMARK$ = flag:pyramids_of_giza
+		var:$LANDMARK$ = flag:pyramids_of_meroe
+		var:$LANDMARK$ = flag:rosetta_stone
+		var:$LANDMARK$ = flag:royal_cemetery_at_ur
+		var:$LANDMARK$ = flag:royal_tombs_of_sipan
+		var:$LANDMARK$ = flag:sanxingdui_pits
+		var:$LANDMARK$ = flag:sidon_necropolis
+		var:$LANDMARK$ = flag:stelae_of_aksum
+		var:$LANDMARK$ = flag:swayambhunath
+		var:$LANDMARK$ = flag:temple_of_dendera
+		var:$LANDMARK$ = flag:temple_of_seti_abydos
+		var:$LANDMARK$ = flag:temples_of_baalbek
+		var:$LANDMARK$ = flag:teotihuacan
+		var:$LANDMARK$ = flag:terracotta_army
+		var:$LANDMARK$ = flag:tomb_of_alexander
+		var:$LANDMARK$ = flag:tomb_of_marquis_yi
+		var:$LANDMARK$ = flag:tomb_of_philip_ii
+		var:$LANDMARK$ = flag:tomb_of_tutankhamun
+		var:$LANDMARK$ = flag:troy_hisarlik
+		var:$LANDMARK$ = flag:valley_of_the_temples
+		var:$LANDMARK$ = flag:venus_de_milo
+		var:$LANDMARK$ = flag:villa_of_the_papyri
+		var:$LANDMARK$ = flag:vindolanda_tablets
+		var:$LANDMARK$ = flag:winged_victory_of_samothrace
+		var:$LANDMARK$ = flag:xanthos
+		var:$LANDMARK$ = flag:yungang_grottoes
 	}
 }
 

@@ -127,6 +127,13 @@ je_cultural_hegemony = {
 		modifier = ch_sp_art_modifier
 		value = {
 			value = ch_sp_art_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_art_on
+					ch_spv_art > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -159,6 +166,13 @@ je_cultural_hegemony = {
 		modifier = ch_sp_tourism_modifier
 		value = {
 			value = ch_sp_tourism_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_tourism_on
+					ch_spv_tourism > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -191,12 +205,26 @@ je_cultural_hegemony = {
 		modifier = ch_sp_finance_modifier
 		value = {
 			value = ch_sp_finance_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_finance_on
+					ch_spv_finance > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_commerce_modifier
 		value = {
 			value = ch_sp_commerce_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_commerce_on
+					ch_spv_commerce > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -216,6 +244,13 @@ je_cultural_hegemony = {
 		modifier = ch_sp_industry_modifier
 		value = {
 			value = ch_sp_industry_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_industry_on
+					ch_spv_industry > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -228,24 +263,52 @@ je_cultural_hegemony = {
 		modifier = ch_sp_ideology_modifier
 		value = {
 			value = ch_sp_ideology_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_ideology_on
+					ch_spv_ideology > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_prosperity_modifier
 		value = {
 			value = ch_sp_prosperity_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_prosperity_on
+					ch_spv_prosperity > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_sport_modifier
 		value = {
 			value = ch_sp_sport_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_sport_on
+					ch_spv_sport > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_cinema_modifier
 		value = {
 			value = ch_sp_cinema_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_cinema_on
+					ch_spv_cinema > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -265,12 +328,26 @@ je_cultural_hegemony = {
 		modifier = ch_sp_digital_modifier
 		value = {
 			value = ch_sp_digital_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_digital_on
+					ch_spv_digital > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_space_modifier
 		value = {
 			value = ch_sp_space_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_space_on
+					ch_spv_space > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	# Specialty variants (ch_specialty_variant_values.txt): the same fit, in place
@@ -440,6 +517,188 @@ je_cultural_hegemony = {
 				limit = {
 					has_variable = ch_sp_music_on
 					ch_spv_music = 2
+				}
+				add = ch_sp_music_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_treasures_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_art_on
+					ch_spv_art = 1
+				}
+				add = ch_sp_art_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_pilgrim_road_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_tourism_on
+					ch_spv_tourism = 1
+				}
+				add = ch_sp_tourism_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_discreet_banking_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_finance_on
+					ch_spv_finance = 1
+				}
+				add = ch_sp_finance_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_free_port_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_commerce_on
+					ch_spv_commerce = 1
+				}
+				add = ch_sp_commerce_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_heroes_of_labor_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_industry_on
+					ch_spv_industry = 1
+				}
+				add = ch_sp_industry_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_beacon_of_liberty_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_ideology_on
+					ch_spv_ideology = 1
+				}
+				add = ch_sp_ideology_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_land_of_opportunity_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_prosperity_on
+					ch_spv_prosperity = 1
+				}
+				add = ch_sp_prosperity_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_hosts_of_the_games_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_sport_on
+					ch_spv_sport = 1
+				}
+				add = ch_sp_sport_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_happiest_place_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cinema_on
+					ch_spv_cinema = 1
+				}
+				add = ch_sp_cinema_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_home_of_the_console_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_digital_on
+					ch_spv_digital = 1
+				}
+				add = ch_sp_digital_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_cosmonauts_smile_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_space_on
+					ch_spv_space = 1
+				}
+				add = ch_sp_space_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_fast_food_empire_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine = 5
+				}
+				add = ch_sp_cuisine_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_porcelain_road_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_fashion_on
+					ch_spv_fashion = 2
+				}
+				add = ch_sp_fashion_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_songs_of_the_diaspora_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_music_on
+					ch_spv_music = 3
 				}
 				add = ch_sp_music_fit_value
 			}

@@ -409,6 +409,12 @@ ch_we_tick = {
 						remove_variable = ch_we_$E$_spike
 					}
 					set_variable = { name = ch_we_$E$_hosted value = yes days = ch_we_hosted_days }
+					# every time, for good (Hosts of the Games, ch_spv_score_hosts_of_the_games)
+					if = {
+						limit = { NOT = { has_variable = ch_we_$E$_times } }
+						set_variable = { name = ch_we_$E$_times value = 0 }
+					}
+					change_variable = { name = ch_we_$E$_times add = 1 }
 					if = {
 						limit = { has_modifier = ch_we_$E$_building }
 						remove_modifier = ch_we_$E$_building

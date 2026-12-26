@@ -640,6 +640,7 @@
  ch_sponsor_orgs_cost_desc:0 "The running cost of funding kindred organizations abroad."
  ch_spv_coffeehouse:0 "The Coffeehouse"
  ch_spv_laureates:0 "Home of Laureates"
+ ch_spv_treasures:0 "Treasures of the Ancients"
  ch_state_propaganda:0 "State Propaganda"
  ch_state_propaganda_desc:0 "Cultural output has been redirected toward state messaging, boosting national [concept_prestige] and authority."
  ch_state_propaganda_ig_desc:0 "The intelligentsia chafes under the restrictions of state-directed cultural policy."

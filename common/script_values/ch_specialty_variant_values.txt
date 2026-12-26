@@ -7,6 +7,10 @@
 
 ch_spv_art = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_treasures = yes }
+		add = 1
+	}
 }
 
 ch_spv_language = {
@@ -39,10 +43,18 @@ ch_spv_cuisine = {
 		limit = { ch_spv_is_spice_table = yes }
 		add = 4
 	}
+	else_if = {
+		limit = { ch_spv_is_fast_food_empire = yes }
+		add = 5
+	}
 }
 
 ch_spv_tourism = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_pilgrim_road = yes }
+		add = 1
+	}
 }
 
 ch_spv_faith = {
@@ -71,10 +83,18 @@ ch_spv_science = {
 
 ch_spv_finance = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_discreet_banking = yes }
+		add = 1
+	}
 }
 
 ch_spv_commerce = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_free_port = yes }
+		add = 1
+	}
 }
 
 ch_spv_fashion = {
@@ -83,10 +103,18 @@ ch_spv_fashion = {
 		limit = { ch_spv_is_haute_couture = yes }
 		add = 1
 	}
+	else_if = {
+		limit = { ch_spv_is_porcelain_road = yes }
+		add = 2
+	}
 }
 
 ch_spv_industry = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_heroes_of_labor = yes }
+		add = 1
+	}
 }
 
 ch_spv_martial = {
@@ -95,18 +123,34 @@ ch_spv_martial = {
 
 ch_spv_ideology = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_beacon_of_liberty = yes }
+		add = 1
+	}
 }
 
 ch_spv_prosperity = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_land_of_opportunity = yes }
+		add = 1
+	}
 }
 
 ch_spv_sport = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_hosts_of_the_games = yes }
+		add = 1
+	}
 }
 
 ch_spv_cinema = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_happiest_place = yes }
+		add = 1
+	}
 }
 
 ch_spv_music = {
@@ -119,14 +163,26 @@ ch_spv_music = {
 		limit = { ch_spv_is_carnival_republic = yes }
 		add = 2
 	}
+	else_if = {
+		limit = { ch_spv_is_songs_of_the_diaspora = yes }
+		add = 3
+	}
 }
 
 ch_spv_digital = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_home_of_the_console = yes }
+		add = 1
+	}
 }
 
 ch_spv_space = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_cosmonauts_smile = yes }
+		add = 1
+	}
 }
 
 # State scope: levels of arts buildings (art academies and the tourism industry).
@@ -152,4 +208,211 @@ ch_spv_arts_fifth = {
 # Country scope: every arts building it has.
 ch_spv_arts_total = {
 	value = "country_has_building_group_levels(bg_arts)"
+}
+
+# ---- What the one holder of a form is picked by (ch_spv_pick), country scope ----
+
+# How much more than the holder a rival needs, at two counts in a row
+ch_spv_rival_lead = 1.25
+
+# Ancient monuments standing in its incorporated states
+ch_spv_score_treasures = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			is_incorporated = yes
+			has_building = building_grand_monument
+		}
+		if = {
+			limit = { ch_spv_ancient_landmark = { LANDMARK = gm_landmark } }
+			add = 1
+		}
+		if = {
+			limit = { has_variable_list = gm_monuments_here }
+			every_in_list = {
+				variable = gm_monuments_here
+				limit = { ch_spv_ancient_landmark = { LANDMARK = gm_tr_landmark } }
+				add = 1
+			}
+		}
+	}
+}
+
+# Levels of financial districts, and of trade centers: the specialty's own figure
+ch_spv_score_discreet_banking = {
+	value = ch_sp_finance_field
+}
+
+ch_spv_score_free_port = {
+	value = ch_sp_commerce_field
+}
+
+# Steel, groceries and porcelain made
+ch_spv_score_heroes_of_labor = {
+	value = 0
+	every_scope_state = {
+		sg:steel = { add = state_goods_production }
+	}
+}
+
+ch_spv_score_fast_food_empire = {
+	value = 0
+	every_scope_state = {
+		sg:groceries = { add = state_goods_production }
+	}
+}
+
+ch_spv_score_porcelain_road = {
+	value = 0
+	every_scope_state = {
+		sg:porcelain = { add = state_goods_production }
+	}
+}
+
+# People gained by migration at the last Demographics census. Below 0 in a year
+# that lost people: the holder keeps the form then, unless a rival gains.
+ch_spv_score_land_of_opportunity = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_net_migration }
+		add = var:te_dg_net_migration
+	}
+}
+
+# Olympic Games and World Cups held here, counted since the count was added
+# (ch_we_monthly's year of the event)
+ch_spv_score_hosts_of_the_games = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_games_times }
+		add = var:ch_we_games_times
+	}
+	if = {
+		limit = { has_variable = ch_we_cup_times }
+		add = var:ch_we_cup_times
+	}
+}
+
+# People of the African diaspora and Caribbean cultures
+ch_spv_score_songs_of_the_diaspora = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = { ch_spv_diaspora_culture = yes }
+		}
+		add = total_size
+	}
+}
+
+# Whole years since it last started or joined a war (or since it was first
+# counted). 0 before the first count.
+ch_spv_peace_years = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_spv_war_month }
+		add = te_history_month_index
+		subtract = var:ch_spv_war_month
+		divide = 12
+		floor = yes
+	}
+}
+
+# For the texts: 1 while a form has a holder
+ch_spv_held_treasures = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_treasures
+			exists = global_var:ch_spv_holder_treasures
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_discreet_banking = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_discreet_banking
+			exists = global_var:ch_spv_holder_discreet_banking
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_free_port = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_free_port
+			exists = global_var:ch_spv_holder_free_port
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_heroes_of_labor = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_heroes_of_labor
+			exists = global_var:ch_spv_holder_heroes_of_labor
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_land_of_opportunity = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_land_of_opportunity
+			exists = global_var:ch_spv_holder_land_of_opportunity
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_hosts_of_the_games = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_hosts_of_the_games
+			exists = global_var:ch_spv_holder_hosts_of_the_games
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_fast_food_empire = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_fast_food_empire
+			exists = global_var:ch_spv_holder_fast_food_empire
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_porcelain_road = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_porcelain_road
+			exists = global_var:ch_spv_holder_porcelain_road
+		}
+		add = 1
+	}
+}
+
+ch_spv_held_songs_of_the_diaspora = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = ch_spv_holder_songs_of_the_diaspora
+			exists = global_var:ch_spv_holder_songs_of_the_diaspora
+		}
+		add = 1
+	}
 }
