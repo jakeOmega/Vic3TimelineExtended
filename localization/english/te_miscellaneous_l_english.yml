@@ -7020,6 +7020,8 @@
  nd_alert_crisis_over:0 "This nuclear crisis is over."
  nd_alert_exchange_live:0 "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, the government that launched first makes an offer and the other answers it. If both stand down, the exchange ends in a five-year truce. If either refuses, a conventional war follows."
  nd_alert_exchange_over:0 "This nuclear exchange is over."
+ nd_alert_freeze_over_gone:0 "This freeze ended some time ago."
+ nd_alert_freeze_over_live:0 "The ten-year freeze on the nuclear weapons program of [GetPlayer.MakeScope.Var('nd_freeze_over_of').GetCountry.GetName], which we forced in a nuclear crisis, has ended. It is free to fund the program again."
  nd_authority_1:0 "Central Authorization"
  nd_authority_2:0 "Conditional Delegation"
  nd_authority_3:0 "Launch on Warning"
